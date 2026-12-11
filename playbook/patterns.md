@@ -48,7 +48,7 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,
-and make sure the road and canyon are open.  **Status:** working (2 seasons, 2 regions)
+and make sure the road and canyon are open.  **Status:** working (3 seasons, 2 regions)
 **When:** multi-day high-intensity snow with High or Extreme avalanche danger.
 **Expect:** SR-210 closures and interlodge (Big Cottonwood may stay open); Teton Pass closures and
 tram holds; I-80, US-40 and I-70 wind closures on the frontal day.
@@ -56,7 +56,8 @@ tram holds; I-80, US-40 and I-70 wind closures on the frontal day.
 (Cheyenne and Riverton for I-80, Grand Junction for I-70 west / US-40) and WYDOT/CDOT.
 **Jackson:** a jet-driven SW AR (>4" water, tram gusts in the 60s) shut both resorts and Teton Pass
 for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
-**Evidence:** `[case:2 utah-2024-01-12, jackson-2024-03-01]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
+**Overrides P7:** when the last storm is itself too big, the "finale" day can be lost behind a closed road.
+**Evidence:** `[case:3 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
 
 ## P6 — Wind board
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.

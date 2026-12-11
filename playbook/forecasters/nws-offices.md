@@ -47,4 +47,5 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | colorado-2025-03-23 (D-1) | BOU | 5–10" passes; dry and warmer through Thu | 2–12" I-70, ~8–9" A-Basin | hit |
 | jackson-2023-01-26 (D-1) | RIW | "Several feet possible" in the western mountains | 34–46" | hit (qualitative) |
 | jackson-2024-03-01 (D-1) | RIW | >90% for 18"+ mtns, isolated 3 ft; warning for Jackson Hole valley | 22–42" mtns; 16–21" in town | hit (beat Alan on the valley) |
+| utah-2023-04-03 (D-1) | SLC | Significant storm, rates to 3"/hr, moist unstable NW flow | 18–36" most, 60"+ LCC | hit (qualitative) |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

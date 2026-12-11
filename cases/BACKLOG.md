@@ -10,15 +10,19 @@ These matter most: we know how they actually skied for him.
 | utah-2026-04-02 | utah | ~Mar 30 – Apr 4, 2026 | OpenSnow Utah, AFDSLC, WWW, Alta-Collins |
 | colorado-2026-02-18 | colorado | ~Feb 15–20, 2026 | OpenSnow Colorado, AFDGJT |
 
-## Priority 2 — notable Utah and Jackson cycles, 2024–25 and 2025–26
-Mix of big hits, busts, warm storms, wind closures and too-big storms. 10–15 per region.
+## Gaps to fill (harvest against these, 3–5 a day)
+The library leans on 2025–26, a record-warm season. Balance it.
 
-| Candidate | Why |
-|---|---|
-| utah-2025-12-05 | Dense AR "concrete" (15" at 12% at Collins, Dec 6) that built the base |
+| Gap | Why it matters | Candidates |
+|---|---|---|
+| Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-02-15 (Feb 2024 cold storm), utah-2023-02 cycles, utah-2024-12 / 2025-01 storms |
+| Normal and cold seasons, Jackson | Same | jackson-2024-12-26 (5-day cycle, warm middle, cold powder finish), jackson-2025-01-09 (4 ft Jan 9–15 2025) |
+| Wind busts (good totals, bad skiing) | P6 thresholds | search Alan Smith posts for "wind affected", "tram closed" |
+| Colorado local finales and busts | Tier 3 decisions, baseline | Winter Park / A-Basin cycles in 2023–24 and 2024–25 |
+| Lake-effect hits and misses | P4 vs cold NW-flow rule | live/utah-2026-12-12 verification; past Jim Steenburgh lake-effect posts |
+| Forecast busts (big call, small storm) | Calibration in the other direction | any season |
 
-Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking each post's
-"Previous Daily Snow" link.
+Other candidates: utah-2025-12-05 (dense AR base-builder).
 
 ## NWS backfill
 Done Dec 10 2026 for jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04, utah-2025-02-13 and
@@ -38,3 +42,4 @@ the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17,
 - jackson-2025-12-24, jackson-2025-12-27 (one cycle, two cases: warm half + forecast arc; wind-hold Saturday + finale Sunday)
 - utah-2025-12-24 (same system as the Jackson pair; split-trough comparison)
 - utah-2026-01-02, jackson-2026-01-03 (paired; Utah finale was the better out-of-state target)
+- jackson-2023-01-26, jackson-2024-03-01, utah-2023-04-03 (gap cases: other seasons; cold record dump, Jackson too-big, Utah too-big)

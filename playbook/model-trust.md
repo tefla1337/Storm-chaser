@@ -14,10 +14,10 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 ## Wasatch
 
 ### Cold NW flow, Little Cottonwood (orographic)
-**Rule:** lean to the upper half of the ensemble range for upper LCC; blends run low.  **Status:** working (one season)
+**Rule:** lean to the upper half of the ensemble range for upper LCC; blends run low.  **Status:** working
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:2 utah-2026-01-02, utah-2025-12-24]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:3 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Lake-effect bands
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band

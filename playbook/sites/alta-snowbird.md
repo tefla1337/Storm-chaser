@@ -46,6 +46,8 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 - Jan 2024: SR-210 closed ~9 pm Sat → ~10:15 am Mon with interlodge, after ~87" at Alta in a week
   and 1.91" of water in 12 h at Collins. First data point for the closure threshold.
   `[case:1 utah-2024-01-12]`
+- Apr 2023: ~60" in ~3 days in LCC on a record base, big slides over the road, SR-210 closed 2+ days
+  while Big Cottonwood reopened first. Second closure data point. `[case:1 utah-2023-04-03]`
 - Watch: UDOT Cottonwood Canyons updates, Utah Avalanche Center danger, Alta and Snowbird
   ops reports.
 
