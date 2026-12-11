@@ -12,8 +12,10 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - `live/`: open (unverified) calls, the latest `live/season-*.md` if any, the last two briefs in
   `live/briefs/` (for "changed since yesterday").
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
-  - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed)
-  - `obs`: `latest/obs.md`
+  - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
+    `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
+    read the water, not its snow ratio)
+  - `obs`: `latest/obs.md`; `latest/stations.md` (Alta-Collins) once the Synoptic token is set
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
@@ -48,15 +50,38 @@ characters): for any destination at WATCH or higher, and weekly for the season n
 
 **When a target has a signal**
 - Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
+- **WeatherBell multi-run (lane E)** when Alta or Jackson has a storm signal 3–10 days out (Tier 1–2
+  destinations). Built-in browser, signed in (Dec 11). Per site, two images: Multi-run Total QPF from
+  the ECMWF ENS and the AIFS ENS. Each row is one run, newest at the top, so the read is the drift:
+  growing, steady or shrinking, and whether it's the timing or the amount that moves. Use QPF, not
+  WeatherBell snow (10:1 ratio). Details and codes: "WeatherBell" below.
+- **Seth's Weather Report** (Facebook group, built-in browser, Aybars's account) when Colorado has snow
+  in the next 5 days or a Colorado storm is at WATCH: open the group once, read the newest one or two
+  posts as text, paraphrase. No scrolling the feed, no other pages, at most once per run. If the
+  browser isn't signed in to Facebook, say so in data gaps (Aybars signs in once).
 
 **At WATCH or higher** (`decide.md` stages)
 - Lake effect (`plumes` branch `latest/lake-effect.md`) for Utah.
+- WeatherBell Member View & Mean, Total QPF, ECMWF ENS (`indiv_qpf`), for the WATCH site: are the
+  members one cluster or two (hit vs miss)?
 - Avalanche centers at COMMIT / EXECUTE only: one line per zone (danger, top problem) as a closure
   and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC.
 - Roads only once a chase is confirmed and we're driving.
 
-Not automated yet: Seth Linden / Chris Horner (Facebook), terrain-opening notes.
-Use them if Aybars has pasted something into the repo or the Project.
+Not automated yet: Chris Horner, terrain-opening notes. Use them if Aybars has pasted something into
+the repo or the Project.
+
+**WeatherBell: how to read it** (codes checked Dec 11)
+- Page: `https://maps.weatherbell.com/view/meteogram?t=meteogram&p=<product>&pr=<model>&d=<station>`.
+  Load it, get the chart's URL with page JS
+  (`[...document.images].map(i=>i.src).filter(s=>/meteogram/.test(s))`), open that image URL and
+  take one screenshot (1226×808, ~1.5k tokens). Don't screenshot the page around it.
+- Products: `total_precip_multirun` (Multi-run Total QPF), `indiv_qpf` (Member View & Mean, Total QPF).
+  Models: `ecmwf-ensemble`, `ecmwf-aifs-ensemble`.
+- Stations (nearest WeatherBell has; valley airports are proxies, so read trend, not amount): Alta
+  `ATAU1`; Jackson `KJAC`; Targhee `KDIJ` (Driggs); Winter Park `K0CO` (Berthoud Pass); A-Basin
+  `COET` (Eisenhower Tunnel); Copper `COVP` (Vail Pass); Steamboat `KSBS`; Aspen `KASE`.
+- Cap: 6 WeatherBell images per run. Colorado only if Aybars asks.
 
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely
@@ -90,7 +115,7 @@ possibly great storm as a WATCH rather than filter it out.
    Alta/Snowbird the same way when the flow direction favors one over the other.
    **Every amount is the system's call, not a copied number** (Aybars, Dec 11: what he can't get in
    a few minutes himself is the layering). Write it as: my range, then in brackets what went into
-   it, compressed: `5–9" (OpenSnow 4–8 · Euro ens ~9 · GFS ens ~4 · Joel flags upside)`. Add a few
+   it, compressed: `5–9" (OpenSnow 4–8 · NBM ~6 · Euro ens ~9 · GFS ens ~4 · Joel flags upside)`. Add a few
    words of why when the call sits off OpenSnow's number. A forecaster who disagrees gets named.
 
    ## Big picture
@@ -119,5 +144,6 @@ Append an `## Afternoon update (3 pm)` section to today's brief, update `live/` 
 push, and finish with the update.
 
 ## Cost discipline
-Text before images; each source read once; no screenshots for reading pages (use page text); stop
-when the brief is written. Morning run target: roughly 50–75k tokens.
+Text before images; each source read once; no screenshots for reading pages (use page text; the
+WeatherBell chart image is the exception); stop when the brief is written. Morning run target:
+roughly 50–75k tokens; a day with WeatherBell reads adds ~5–10k.

@@ -20,8 +20,8 @@ cancel often, not a confident forecast.
 
 ## 2. Rhythm
 - **Daily scan (1–10 days out):** a daily brief (agreed Dec 11, `pipeline/SCAN.md`), with any GO or new
-  WATCH at the top; originally planned as silent unless a threshold is crossed. Tier 1 heads-up at about
-  5–7 days, Tier 2 at about 4–5. Built on the pipeline (section 4); manual until then.
+  WATCH at the top. Tier 1 heads-up at about 5–7 days, Tier 2 at about 4–5. Built on the pipeline
+  (section 4).
 - **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
   verify within two days after. Verified logs count as evidence like cases.
 - **Timing (agreed Dec 11):** scheduled live updates and verifications run after the morning expert
@@ -65,29 +65,33 @@ stays one page.
 **Evidence counting.** `[case:N ...]` lists exactly N case or live-log ids. One storm seen in two
 regions counts once per region.
 
-## 4. Pipeline (priority; build in this order)
-1. **Snapshot format:** one file per day in `pipeline/data/`, per site: water, snow, SLR, snow
-   level vs base and summit, ridge-top wind during the heaviest snow, ensemble spread
-   (10th/50th/90th), by phase where possible. Keyed to the 00z and 12z runs (full-length ECMWF).
-2. **Public lane (GitHub Actions, after 00z and 12z):** Open-Meteo ensembles (ECMWF IFS ENS, AIFS
-   ENS, GEFS, AI GFS, WeatherNext 2), NWS discussions and point forecasts, SNOTEL, avalanche
-   centers, and University of Utah products (weather.utah.edu: Utah Snow Ensemble and RRFS
-   plumes, where machine-readable).
-3. **Daily scan:** a scheduled Claude run reads the snapshot plus the playbook and writes a one-line
-   radar; it messages Aybars only when a tier threshold is crossed.
-4. **Subscriber lane:** scheduled Claude runs on Aybars's always-on computer, using the desktop
-   app's built-in browser where he's signed in: OpenSnow daily posts and PEAKS numbers, WeatherBell
-   (ECMWF ENS meteograms, anomaly maps, deterministic runs). No passwords in GitHub. Modest pace;
-   store numbers and short notes, never copies.
-5. **Later:** a rarity percentile for each forecast cycle from the Alta-Collins and SNOTEL history.
+## 4. Pipeline (rewritten Dec 11 to match what's built)
+Status of each piece: `pipeline/README.md`. Lanes and effort ladder: `pipeline/PROPOSAL.md`. The daily
+run: `pipeline/SCAN.md`.
 
-Open-Meteo supplies the ensemble *numbers*; WeatherBell is for eyes on the pattern at WATCH.
+1. **Data lanes, not one snapshot file.** GitHub Actions write small, reduced tables to generated
+   branches, keyed to the 00z and 12z runs where that matters: `plumes` (Utah Snow Ensemble and RRFS
+   plumes, Alta numbers, lake effect), `flow` (700 hPa flow, run-to-run trend across five ensembles,
+   NBM by site), `obs` (SNOTEL; Alta-Collins via Synoptic once the token is set). No Claude usage and
+   no dependence on Aybars's computer.
+2. **Daily scan:** a scheduled Claude run (~10 am MT, after the expert posts) reads the lanes, the
+   expert inputs and the playbook, and writes a daily brief with a phone notification, GO or a new
+   WATCH first. A conditional ~3:15 pm second look follows the 12z runs when something is close.
+3. **Subscriber lane:** the same scheduled runs use the desktop app's built-in browser on Aybars's
+   always-on computer, where he's signed in: OpenSnow posts and resort pages, WeatherBell multi-run
+   and member charts when a storm is on the radar, Seth's Weather Report when Colorado has a storm.
+   No passwords in GitHub. Modest pace; store numbers and short notes, never copies.
+4. **Later:** a rarity percentile for each forecast cycle from the Alta-Collins and SNOTEL history;
+   CAIC 2 km Colorado points (lane C).
+
+Open-Meteo and the Utah products supply the ensemble *numbers*; the NBM is the baseline everyone
+adjusts from; WeatherBell is for eyes on run-to-run drift and member clusters.
 
 **Effort ladder (agreed Dec 11):** data depth scales with how close and how compelling a storm is,
-and with its tier. A site that looks dry for the period stops at OpenSnow and the Utah plumes. A
-storm on the radar adds the Open-Meteo flow table and WeatherBell multi-run trends; a Tier 1
+and with its tier. A site that looks dry for the period gets the daily tables and expert posts only.
+A storm on the radar adds plume images and WeatherBell multi-run trends; a WATCH or Tier 1
 possibility gets the most. Base depth comes from the resort report (OpenSnow or the resort site),
-not SNOTEL. Status of each lane and the open questions: `pipeline/PROPOSAL.md`.
+not SNOTEL.
 
 ## 5. Working agreements
 - Commit content straight to `main`: cases, rule updates within the card format, live logs,

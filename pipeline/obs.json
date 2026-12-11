@@ -21,5 +21,6 @@
     {"code": "SMASS", "for": "Aspen/Snowmass (proxies)", "stations": [
       {"triplet": "1326:CO:SNTL", "name": "Castle Peak",      "elev_ft": 11510},
       {"triplet": "542:CO:SNTL",  "name": "Independence Pass", "elev_ft": 10570}]}
-  ]
+  ],
+  "synoptic": {"stations": ["CLN"], "_note": "Synoptic/MesoWest stations for fetch_synoptic.py (needs the SYNOPTIC_TOKEN repo secret). CLN = Alta-Collins. Check on the first real data how CLN reports snow_interval (hourly vs board) before trusting the sums. Added Dec 11 2026."}
 }

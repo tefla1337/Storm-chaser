@@ -13,14 +13,16 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 | **Lane F: observations (SNOTEL)**, 11 stations near the 8 targets | `.github/workflows/obs.yml` runs `fetch_obs.py` at 6:05, 8:05 am and 3:05 pm MT; `obs` branch: `latest/obs.md` (depth, new water 24h/72h/7d, temps, daily new water for 10 days), `daily/` 30 days. Stations in `obs.json`. | Built Dec 11. Station depth, not resort base. Aspen uses two proxies. |
 | **Pattern discussions**: WPC Extended Forecast Discussion (`PMDEPD`, days 3–7, ~twice daily) and CPC 6–10/8–14 day discussion (`PMDMRD`, ~1 pm MT) | Read directly from the IEM archive (cloud-reachable); IEM keeps the history | Confirmed Dec 11. |
 | **Lane D: resort base and % open** | Daily scan reads the OpenSnow `snow-report` page (built-in browser) for destinations at WATCH+, and weekly for the season note | In `SCAN.md` since Dec 11. |
+| **NBM by site** (National Blend), 8 sites | Flow Action runs `fetch_nbm.py` on every check (continue-on-error); `flow` branch `latest/nbm.md`: ski mornings (24 h to 6 am MT, lift hours), water, snow, temps, gusts; `runs/nbm/` 7 days | Built Dec 11; tested offline, first live run Dec 11. Open-Meteo forecast API (not reachable from cloud sessions). Check its snow against the NWS point forecast on the first storms. |
+| **Lane E: WeatherBell** multi-run and member charts | Daily scan, built-in browser (signed in Dec 11), only when Alta/Jackson has a signal 3–10 days out | Product, model and station codes in `SCAN.md`. ~1.5k tokens per chart. |
 | RRFS plumes | Same Action; add codes to `rrfs_sites` while a storm is within ~60 h | Off by default. |
-| Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth Linden / Chris Horner (Facebook group): not automated yet | Run after ~9:30 am MT so posts are out. |
+| Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth's Weather Report: built-in browser when Colorado has a storm (Facebook sign-in unchecked). Chris Horner: not automated | Run after ~9:30 am MT so posts are out. |
 
 ## Works, with caveats
 | What | Caveat |
 |---|---|
 | weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions: use `pipeline/utah_get.sh <url> [out]`. The site chains to the emSign root, which current trust stores dropped; the script trusts that root for this host only (`pipeline/certs/`). GitHub runners still trust it; if lane A starts failing with certificate errors after a runner update, apply the same fix in `fetch_plumes.py`. |
-| WeatherBell (Chrome, signed in) | Meteograms readable (~1k tokens each). Needs Aybars's computer awake with Chrome open. 10:1 snow ratio and ~25 km grid: trend and agreement only, not totals. |
+| WeatherBell | Built-in browser signed in Dec 11 (Chrome also works). Needs the desktop app open. Stations are the nearest WeatherBell has, often valley airports; WeatherBell snow is 10:1: trend and agreement only, not totals. |
 | Built-in browser / Chrome generally | Both depend on Aybars's computer and the desktop app or extension being connected; the bridge dropped once on Dec 11. |
 | Unattended page fetches (web-fetch agent) | Can stall on a permission prompt nobody answers; prefer the browser or an Action. |
 | api.open-meteo.com from cloud sessions | Blocked (403) as of Dec 11; ensemble-api.open-meteo.com works. Anything on the forecast API (e.g. NBM) runs in an Action, not a cloud session. |
@@ -30,7 +32,9 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 |---|---|
 | Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. |
 
+## Built, waiting
+- Alta-Collins via Synoptic (`fetch_synoptic.py` in the obs Action): skips until the `SYNOPTIC_TOKEN`
+  repo secret exists; then writes `obs` branch `latest/stations.md`.
+
 ## Not started
-- NBM at every key site (scoping; see `TODO.md`).
-- Lane E: WeatherBell trend reads wired into the scan (signal 5–10 days out).
-- Rarity percentile (ROADMAP §4 step 5), season note automation.
+- Rarity percentile (ROADMAP §4), season note automation.

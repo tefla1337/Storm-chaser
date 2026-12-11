@@ -6,7 +6,7 @@ roadmap, pipeline design) still need Aybars's OK.
 ## Priorities (set Dec 11 2026)
 1. **Verify the plume Action** (Sat Dec 12, ~9:45 am MT check-in is scheduled).
 2. **Check lane B** (700 hPa flow table, built Dec 11): first scheduled runs Sat Dec 12 ~09:47 UTC
-   (00z) and ~21:47 UTC (12z) on the `flow` branch. Fold into the Sat check-in. Tune `flow.json`
+   (00z) and ~21:47 UTC (12z) on the `flow` branch. Also `latest/nbm.md` (NBM, added Dec 11). Fold into the Sat check-in. Tune `flow.json`
    (sites, wet threshold, P6 bold) after a real storm.
 3. **Calibrate trend and confidence** (built Dec 11: `flow` branch `latest/trend.md`, plumes branch
    `latest/alta.md`). Check the confidence heuristic (spread ≤25 pts and drift ≤15 = high; >50 or >30 =
@@ -20,14 +20,15 @@ roadmap, pipeline design) still need Aybars's OK.
 5. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).
 6. ~~**Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.~~ First note
    done Dec 11; weekly from Thu Dec 17.
-7. Then: brief format; lane C (CAIC, five sites already given); case harvesting.
+7. Then: lane C (CAIC, five sites already given; January); case harvesting.
 
 ## Decided Dec 11, to build into the scan and later lanes
 - **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly
   Colorado day trips), look again after the 12z runs and afternoon NWS discussions (~3 pm MT).
   Short-range signals rarely vanish outright. Obs Action already runs at 3:05 pm MT.
-- **NBM at every key site** (Aybars wants it): scope how to pull it (Open-Meteo NBM or NWS) and where
-  it shows. Pair with a model-trust research pass (NBM, PEAKS, AI vs physics ensembles).
+- **NBM at every key site: built Dec 11** (`fetch_nbm.py`, `flow` branch `latest/nbm.md`; in the scan
+  and the brief's layering). Still to do: check its snow against the NWS point forecast on the first
+  storms; model-trust research pass (NBM, PEAKS, AI vs physics ensembles).
 - **Avalanche centers: light lift only** (agreed Dec 11). One line per relevant zone (danger rating
   and top problem) as a closure / late-opening signal, read at COMMIT and EXECUTE only, not daily.
   UAC (Salt Lake), Bridger-Teton, CAIC. No bulk data pulls.
@@ -38,12 +39,15 @@ roadmap, pipeline design) still need Aybars's OK.
       after storms; Mineral Basin slow at Snowbird; Wildcat at Alta after mitigation). Sources to
       research: resort social posts (same-day timing the websites don't carry), resort ops pages,
       past cases. Goes into `playbook/sites/`.
-- [ ] **Facebook access for Seth's Weather Report** (Seth Linden, Chris Horner): work out how to read
-      the group (Aybars's signed-in browser at a modest pace, like OpenSnow; or Aybars pastes posts).
-      Respect Facebook's terms: no scraping. Forecaster files added Dec 11 (`seth-linden.md`,
-      `chris-horner.md`).
-- **Alta-Collins station data** (MesoWest/Synoptic) needs a free API token from Aybars if we want it
-  beyond the nearby SNOTELs (Atwater, Snowbird).
+- [x] **Seth's Weather Report** (decided Dec 11): built-in browser, Aybars's account, newest 1–2 posts
+      only when Colorado has a storm, once per run (`SCAN.md`). No feed scrolling. First run: check
+      the built-in browser is signed in to Facebook; if not, Aybars signs in once.
+- [ ] **Alta-Collins station data: built Dec 11, waiting on Aybars's token.** Aybars: get a free token
+      at synopticdata.com (open-access tier), then add it as the repo secret `SYNOPTIC_TOKEN`
+      (GitHub → Settings → Secrets and variables → Actions). Never paste it into the repo or chat.
+      Then: run the obs Action and check how CLN reports `snow_interval` before trusting the sums.
+- **WeatherBell trend reads: built Dec 11** (lane E in `SCAN.md`; built-in browser signed in). First
+  real use: the Dec 18–23 signal.
 
 ## Open now
 - [x] First `live/season-2026-27.md` weekly note (Dec 11): bases and snowpack by site, storms so
@@ -52,7 +56,7 @@ roadmap, pipeline design) still need Aybars's OK.
       (Alan, Dec 10). Open `live/jackson-…` if next week's storm reaches WATCH (4–6 days).
 - [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
       format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
-- [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
+- [x] Brief format: reworked with Aybars Dec 11 (`SCAN.md` §3). Keep iterating as briefs come in.
 - [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
 - [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
       looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
