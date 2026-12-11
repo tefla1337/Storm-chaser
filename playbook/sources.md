@@ -65,3 +65,7 @@ From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-
 - Min/max maps mix members point by point; not a plausible area-wide scenario, and not for hype.
   The control member shows one physically consistent run.
 - Before trusting a snow total, check that the SLR and wet-bulb distributions agree.
+- Alta-Collins plume URL (from Aybars, Dec 11 2026; the site was rebuilt in fall 2026, so old
+  bookmarks may fail): `https://weather.utah.edu/index.php?runcode=YYYYMMDDHH&t=ensgefsds&d=PL&r=CLN`.
+  `runcode` is the run (e.g. 2026121100 = 00z Dec 11), so the address changes every run.
+  The built-in browser failed to load it on Dec 11 while Aybars's own browser could.
