@@ -8,9 +8,10 @@ Sites come from flow.json; settings from its "nbm" block. Writes into the `flow`
   runs/nbm/<YYYYMMDDHHMM>.json   reduced numbers per fetch (7 days), for run-to-run checks
 
 Why: the NBM is the blend the NWS point forecasts start from, so it's the baseline that forecasters
-(and we) adjust from. It is deterministic: no spread. Water is the number to read; Open-Meteo's
-snowfall applies its own snow ratio, which runs low in cold storms (check it against the NWS point
-forecast on the first storms). Coordinates are the plume sites, so the 2.5 km cell is near the
+(and we) adjust from. It is deterministic: no spread. Snowfall carries the NBM's own variable snow
+ratio (first live run Dec 11: ~15:1 at Alta Sat, ~50:1 at Jackson Mon), and water and snow are separate
+fields, so a light-snow row can show snow with ~0 water. Check both against the NWS point forecast on
+the first storms. Coordinates are the plume sites, so the 2.5 km cell is near the
 summit or study plot; the cell's elevation is printed.
 
 Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
@@ -127,7 +128,7 @@ def render(cfg, sites, results, run, fetched):
         f"Run: {run.strftime('%Y-%m-%d %H:%MZ') if run else 'unknown'}; fetched "
         f"{fetched.astimezone(MT).strftime('%a %m/%d %H:%M MT')}.",
         "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
-        "(6 am-4 pm). Read the water; snowfall uses Open-Meteo's ratio, low in cold storms. "
+        "(6 am-4 pm). Snow uses the NBM's own snow ratio; water and snow are separate fields. "
         "No spread: this is the baseline, not the range.",
         "",
     ]

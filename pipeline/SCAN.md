@@ -14,7 +14,7 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
-    read the water, not its snow ratio)
+    snow carries the NBM's own snow ratio)
   - `obs`: `latest/obs.md`; `latest/stations.md` (Alta-Collins) once the Synoptic token is set
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
