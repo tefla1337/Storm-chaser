@@ -1,0 +1,24 @@
+{
+ "last_check": "2026-12-11T21:38+00:00",
+ "latest_runs": {
+  "ecmwf_aifs025_ensemble": "2026121112",
+  "ecmwf_ifs025_ensemble": null,
+  "google_weathernext2_ensemble": "2026121100",
+  "ncep_aigefs025": null,
+  "ncep_gefs05": "2026121112"
+ },
+ "sites": [
+  "CLN",
+  "JHRV",
+  "GTFM",
+  "STORM",
+  "CABTP",
+  "SCEC2",
+  "CO070",
+  "SMASS"
+ ],
+ "stored_this_check": [
+  "ecmwf_aifs025_ensemble",
+  "ncep_gefs05"
+ ]
+}
