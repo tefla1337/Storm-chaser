@@ -14,10 +14,11 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 ## Wasatch
 
 ### Cold NW flow, Little Cottonwood (orographic)
-**Rule:** lean to the upper half of the ensemble range for upper LCC; blends run low.  **Status:** working
+**Rule:** lean to the upper half of the ensemble range for upper LCC; blends run low, even for
+weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:3 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:4 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
@@ -73,10 +74,10 @@ and closure thresholds: see patterns P6.  **Status:** observed  **Evidence:** `[
 
 ## Both regions
 
-### Split troughs
-**Rule:** when the trough splits coming inland, lean high for the Tetons (northern branch) and low
-for the Wasatch (front stalls and weakens).  **Status:** observed (one system)
-**Evidence:** `[case:2 jackson-2025-12-24, utah-2025-12-24]` (one storm seen in both regions) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
+### Split or northern-track troughs
+**Rule:** when the trough splits coming inland or ensembles split on a northern track, lean high for
+the Tetons and low for the Wasatch; at D-3 compare destinations on the track, not the blend.  **Status:** working
+**Evidence:** `[case:3 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13]` (the first two are one storm in both regions) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
 
 ### Warm vs cold solutions at D-3
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
