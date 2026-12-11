@@ -13,7 +13,8 @@ Tier 1 target. About 8 hours' drive from Denver.
 
 ## What loads it
 - **Northwest flow** after a cold front is the classic Little Cottonwood producer; the
-  terrain wrings out post-frontal moisture. `[prior]`
+  terrain wrings out post-frontal moisture. `[prior]` `[case:1 utah-2025-12-24]` (Sat Dec 27 2025:
+  LCC 11–13" vs BCC 7–8" and Park City 5–6")
 - **Great Salt Lake effect** is possible in cold northwest-to-north flow when the lake is
   much warmer than the air aloft. Bands can hit the Cottonwoods hard but are poorly forecast
   (see `model-trust.md`). `[prior]` `[expert: Jim Steenburgh, 2026-12-10]`
@@ -27,7 +28,9 @@ Tier 1 target. About 8 hours' drive from Denver.
 ## Quality notes
 - Cold post-frontal snow has high snow-to-liquid ratios: small water amounts can still give
   several inches. `[expert: Evan Thayer, 2026-12-10]`
-- Dense-snow or rain risk is mostly in warm, southwest-flow storms. `[prior]`
+- Dense-snow or rain risk is mostly in warm, southwest-flow storms. `[prior]` `[case:1 utah-2025-12-24]`
+  In an extreme AR, rain reaches Alta-Collins (9,600 ft): 2" of snow from 1" of water on Christmas
+  Eve 2025.
 
 ## Access and "too big" risk
 - SR-210 is the only road. Heavy snow plus avalanche control means road closures and

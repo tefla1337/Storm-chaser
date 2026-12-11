@@ -19,7 +19,12 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2026-04-02 (storm 1) | 5–10" denser snow by Wed mid-morning (D-1) | 6–8" | hit |
 | utah-2026-04-02 (storm 2) | another 6–12", fluffier; 1"+ total SWE (D-0) | ~12"; 2.8" SWE at Alta-Collins for the event | hit (SWE above his floor) |
 | utah-2025-02-13 (final storm, D-1) | 5–10" (4–8" by first chair) | 10–13" Cottonwoods | slightly low |
+| utah-2025-12-24 (warm half, D-0) | 3–6" very highest Cottonwoods by Thu night | 2" at Collins (rain to 9,600 ft) | high |
+| utah-2025-12-24 (storm total, D-2 → D-0) | 6–12", up to 20" Cottonwoods → 12–20" Cottonwoods | Snowbird 19", Alta 16" | hit (lower half; flagged big bust potential at D-2) |
 | utah-2025-02-13 (pattern, D-4) | final storm then dry through end of Feb | dirty ridge, mostly dry into early March | hit |
+
+- Flags bust potential honestly in warm, split-trough storms ("not an equal-opportunity storm"),
+  and his ranges held. `[case:1 utah-2025-12-24]`
 
 ## How to weight him
 Primary daily input for Utah. Track whether his totals run high or low by pattern.

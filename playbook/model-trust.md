@@ -18,6 +18,20 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 - **Use:** ensemble range plus climatology (upper Cottonwoods favored over many events).
   Don't trust any single run's band placement.
 
+### Warm southwest flow / atmospheric river, Wasatch
+- HRRR snowfall doesn't account for rain losses near the melting layer; place the rain line with
+  the wet-bulb-zero height (snow line a few hundred feet below it). `[expert: Jim Steenburgh, 2025-12-24]`
+- Christmas 2025: HRRR 1.5" water / 8.4" snow at Alta-Collins vs 1.01" / 2" observed; the RRFS
+  ensemble's 0.45–1.2" bracketed the water. NWS SLC's "rain below 9,000–9,500 ft" verified.
+  `[case:1 utah-2025-12-24]`
+
+### Split troughs (cold front after an AR)
+- Same system, Dec 26–27 2025: the northern branch tracked across the northern Rockies and the
+  Tetons over-delivered (12–17" vs 7–16"), while Utah's front stalled to the north and weakened
+  early, landing in the low-middle of the range (Alta 16", Snowbird 19" vs 12–20"). When a trough
+  splits coming inland, lean high for the Tetons and low for the Wasatch.
+  `[case:2 jackson-2025-12-24, utah-2025-12-24 (one system)]` `[expert: Evan Thayer, 2025-12-27]`
+
 ### Frontal passage, Wasatch
 - Lay out the RRFS ensemble range and mean, HRRR, GFS and the Utah Snow Ensemble, and
   call the middle of the range with modest expectations when they disagree.

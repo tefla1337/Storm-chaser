@@ -10,6 +10,8 @@ chaser, not for snowpack or water supply.
   72–80 mph gusts, valley highs in the 40s–50s all week. Forecast correctly at D-3.
 - Christmas 2025: two AR storms in four days put rain to ~9,000 ft, then 9,000–10,000 ft (near
   Targhee's summit) in late December, at ~7:1, under a record-warm month. `[case:1 jackson-2025-12-24]`
+- **Wasatch version:** the same Christmas AR gave Alta-Collins (9,600 ft) 1.01" of water and 2" of
+  snow (~2:1), with rain to the top of Collins. Same verdict: SKIP. `[case:1 utah-2025-12-24]`
 
 - Trough along the West Coast, ridge over the central Rockies, strong jet between them.
   Subtropical moisture streams in from the southwest; storms come every 2–4 days.
@@ -37,7 +39,7 @@ chaser, not for snowpack or water supply.
 - **Chase verdict:** lower the score even when totals look big.
 
 ## P3 — Right-side-up storm
-`[prior]` `[case:2 utah-2026-04-02, jackson-2025-12-24]` `[yours]`
+`[prior]` `[case:3 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24]` `[yours]`
 
 - Apr 2026 Alta/Snowbird: 6–8" dense (Mar 31 night), then ~12" colder and fluffier (Apr 2),
   then clearing. ~30" at about 10:1 overall still skied "really fun"; the clearing day was best.
@@ -47,7 +49,9 @@ chaser, not for snowpack or water supply.
 
 - Starts warmer or wetter, ends colder: dense base, lighter snow on top. The classic good storm.
 - A right-side-up cold half can rescue a storm whose warm half rained on the base; judge the
-  stack from the first cold snow up, not from the storm total. `[case:1 jackson-2025-12-24]`
+  stack from the first cold snow up, not from the storm total. `[case:2 jackson-2025-12-24, utah-2025-12-24]`
+- New snow on a fresh rain crust sluffs easily and is hard to stop on, and slides can step down
+  to old facets; read the avalanche forecast before committing to steep terrain. `[case:1 utah-2025-12-24]`
 - Usually a warm sector followed by a strong cold front and cold post-frontal flow.
 - **Chase verdict:** raise the score. The best day is often the last storm day or the morning after.
 
@@ -87,7 +91,7 @@ chaser, not for snowpack or water supply.
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]` `[case:5 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27]`; missed opportunity in `[case: utah-2024-01-12]`
+`[yours]` `[case:6 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24]`; missed opportunity in `[case: utah-2024-01-12]`
 
 The strongest-evidenced pattern so far, and the one behind Aybars's best days (Winter Park
 Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
@@ -107,7 +111,8 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
 - Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.
 - Finales can line up across regions in the same week (Alta Feb 20 and Winter Park Feb 21, 2025).
   When they do, the local option usually wins on cost. `[case:3]` (Dec 28 2025: JHMR's best day
-  of the season and 12" at Winter Park the same morning from the same system, jackson-2025-12-27)
+  of the season, excellent skiing in the Wasatch, and 12" at Winter Park the same morning from the
+  same system; jackson-2025-12-27, utah-2025-12-24)
 - Result: one storm day plus several stellar bluebird days on a deep, soft base.
 - Can beat chasing the biggest single storm: lower closure risk, better conditions per day.
 - **What to check:** how many storms in the cycle, the density stack of the last one,

@@ -24,4 +24,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-12-24 (snow level) | RIW | "around 8,000 ft" (D-2), ~7,000 ft by Christmas sunrise (D-0) | Rain to ~9,000 ft JHMR, 9,500–10,000 ft elsewhere | low by 1,000–2,000 ft |
 | jackson-2025-12-24 (cold half) | RIW | Fri ≥4 in 5 for 6"+, <1 in 4 for 12"+; Sat continental, Tetons 1 in 3 for 6"+ (D-1) | 12–17" two-day at resorts | low (cold orographic) |
 | jackson-2025-12-27 (Sat wind) | RIW | 700 mb below 50 kt; high gusts isolated (D-0) | Significant JHMR lift closures | public-impact wind call, not a ridgetop forecast |
+| utah-2025-12-24 (snow level) | SLC | Rain below 9,000–9,500 ft N Utah through Thu AM (D-1) | Rain to 9,600 ft at Collins | hit |
+| utah-2025-12-24 (cold half) | SLC | 6–12", up to 20" upper Cottonwoods; high confidence (D-0) | Alta 16", Snowbird 19" storm totals | hit |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
