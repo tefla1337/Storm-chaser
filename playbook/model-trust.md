@@ -18,7 +18,7 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:4 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:5 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
@@ -95,3 +95,5 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.
   One hit so far: 15" for Alta on Jan 1–2 2026, observed 15" (utah-2026-01-02).
 - **AI ensembles** (AIFS ENS, AI GFS ensemble, WeatherNext 2) vs physics ensembles at 4–10 days.
+- **NBM in LCC:** said to do well there because it bias-corrects `[expert: Evan Thayer, 2025-03-15]`;
+  it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`.

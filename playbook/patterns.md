@@ -34,7 +34,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:10 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01]` `[yours]` `[prior]`
+**Evidence:** `[case:11 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -45,7 +45,9 @@ the avalanche forecast.
 the frontal snow alone is worth it, or the airmass and flow say cold orographic NW flow. Bands: models are "band happy" `[expert: Jim Steenburgh, 2026-12-10]`;
 most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 **Note:** cold *orographic* NW flow in LCC is a different, better bet than band placement; see
-`model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is.  **Reviewed:** 2026-12-10
+`model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is. Lake enhancement
+riding on a strong cold front and long NW flow is the good kind and beat forecasts
+`[case:2 utah-2025-03-17, utah-2024-12-13]`; a weak front with only band hopes stays untested.  **Reviewed:** 2026-12-10
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,

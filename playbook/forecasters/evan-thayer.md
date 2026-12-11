@@ -30,6 +30,8 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2023-02-21 (D-2 → D-0) | most areas 18–30" → 18–37" (1–2.5" water, ≥15:1) | 26–30" / 1.6–2.0" Central Wasatch by Thu AM | hit |
 | utah-2023-02-26 (D-1 → D-0) | Cottonwoods "not as impressive" as the north → 18–36" northern resorts by late Wed | 34" Upper Cottonwoods by Wed AM; 20–40" northern Utah plus Wed | hit at D-0, low at D-1 for LCC |
 | utah-2023-02-26 (extended, D-8) | Weak cold inside sliders; big storms tough in early March | LCC 43" Mar 5–6 | miss |
+| utah-2025-03-17 (Sat follow-up, D-0) | 4–8", maybe a foot in LCC | Alta 10", Snowbird 13", Brighton 18" | low (flagged upside) |
+| utah-2025-03-17 (Tue storm, D-3 → D-0) | 6–12" → 8–16", LCC could approach 2 ft | LCC 29–31" (2.05" SWE), BCC 15–20" | low at D-3; LCC upside flagged at D-0 |
 | utah-2024-12-13 (clipper, D-1) | 1–3" | LCC 12", 3–6" elsewhere | far low (cold NW flow, LCC) |
 | utah-2024-12-13 (weekend, D-1 → D-0) | 6–12" → 5–10"; moisture aimed north | 4–8" | slightly high; trend right |
 | utah-2025-02-13 (pattern, D-4) | final storm then dry through end of Feb | dirty ridge, mostly dry into early March | hit |
