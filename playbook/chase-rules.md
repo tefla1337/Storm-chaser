@@ -34,9 +34,12 @@ Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird a
 3. **Wind board:** wind compresses the snow so it doesn't ski like powder.
 
 ## Decision rules
+- **Rules are defaults, not vetoes** `[yours]` (Dec 10 2026): never miss a great storm because a
+  rule said SKIP. Override with stated reasons when a storm's own evidence is strong; when unsure,
+  surface it as a WATCH rather than filtering it out.
 - A Tier 1 or Tier 2 chase has to clearly beat the Colorado baseline for the same days, after the drive.
-- Skip pattern P1 (warm southwest flow / AR) and pattern P4 (weak front, lake-effect lottery)
-  unless something specific changes the picture.
+- Default to skipping pattern P1 (warm southwest flow / AR) and pattern P4 (weak front,
+  lake-effect lottery) unless something specific changes the picture.
 - For pattern P5 (too big), aim for the tail and the clearing day, not the peak.
 
 ## The season-level bar (from Aybars's answers below) `[yours]`

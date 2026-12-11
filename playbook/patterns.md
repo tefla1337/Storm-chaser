@@ -12,7 +12,8 @@ storms every 2–4 days.
 **Expect:** snow levels 6,500–8,500 ft, up to 9,000–10,000 ft in extreme plumes (rain to Alta-Collins
 or Targhee's summit); SLR ~6–10:1 (2:1 when rain reaches the snow plot); strong WSW wind, 80–90+
 mph at the JHMR tram.
-**Do:** SKIP for every tier outside Colorado. Look for the exit (P8) instead. Windows inside it
+**Do:** default SKIP outside Colorado; look for the exit (P8). Override if a specific storm in the
+pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front) are still dense and wind-affected.
 **Evidence:** `[case:4 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24]` `[yours]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
@@ -40,8 +41,8 @@ the avalanche forecast.
 **Rule:** a modest front plus hoped-for lake-effect bands is a lottery; don't drive 8 hours for it.
 **Status:** expert (being tested: `live/utah-2026-12-12`)
 **When:** weak front, then cold NW flow over the Great Salt Lake.
-**Do:** SKIP for Tier 1–2 unless a band is already organized and aimed at the Cottonwoods, or the
-frontal snow alone is worth it. Bands: models are "band happy" `[expert: Jim Steenburgh, 2026-12-10]`;
+**Do:** default SKIP for Tier 1–2 unless a band is already organized and aimed at the Cottonwoods,
+the frontal snow alone is worth it, or the airmass and flow say cold orographic NW flow. Bands: models are "band happy" `[expert: Jim Steenburgh, 2026-12-10]`;
 most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 **Note:** cold *orographic* NW flow in LCC is a different, better bet than band placement; see
 `model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is.  **Reviewed:** 2026-12-10

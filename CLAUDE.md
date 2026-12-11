@@ -21,6 +21,8 @@ destinations: Alta/Snowbird and Jackson Hole/Targhee. See `ROADMAP.md`.
 - Every rule you add or change in `playbook/` is a rule card (format, status ladder and size
   limits in `ROADMAP.md`) with evidence tags citing the case or source. Numbers and dated
   examples go in cases, not the playbook. Don't present `[prior]` rules as proven.
+- Rules are defaults, not vetoes: apply them with discretion. Never let a rule bury a storm that
+  looks exceptional on its own evidence; flag it, name the rule you're overriding and why.
 - Commit content straight to `main`; discuss structural changes with Aybars first.
 - Calls that could change a chase decision get logged in `live/` before the storm, using
   `live/_template.md`, and verified after. Verified logs feed lessons back into the playbook.

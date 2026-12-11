@@ -30,6 +30,13 @@ cancel often, not a confident forecast.
 - **Monthly:** playbook review: promote, demote, prune, check size limits.
 
 ## 3. Playbook rules
+**Rules are defaults, not vetoes.** Aybars should never miss a great storm because a rule said
+SKIP. Rules set the starting point and say what to check; judgment makes the call. When the
+evidence for a specific storm is strong (big, cold, light wind, good base, clean access), say so
+and override the default, naming the rule and why. Lean toward surfacing a possible exception
+early (a WATCH) rather than filtering it out. A missed great storm is a worse error than a
+cancelled soft plan. Every override gets logged in `live/` and scored like any other call.
+
 **Rule format.** Every rule in `playbook/` is a card:
 ```
 ### Short name

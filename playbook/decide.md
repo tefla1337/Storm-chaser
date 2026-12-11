@@ -1,6 +1,7 @@
 # Decide: GO / WATCH / SKIP
 
-The front door. One page. Details live in the files linked here; tiers are defined in
+The front door. One page. Rules give the default and the checklist; judgment makes the call.
+Never skip a storm that looks exceptional on its own evidence just because a rule says SKIP. Details live in the files linked here; tiers are defined in
 `ROADMAP.md` and `chase-rules.md`.
 
 ## 1. Which tier, and how much notice?
@@ -11,8 +12,8 @@ The front door. One page. Details live in the files linked here; tiers are defin
 | 3 (Colorado) | 1–2 days | Day before | Better than the other Colorado options |
 
 ## 2. What pattern is it? (`patterns.md`)
-- **P1 warm AR / ridge:** SKIP for Tiers 1–2; look for the exit (P8).
-- **P4 weak front + lake-effect hopes (Wasatch):** SKIP unless a band is organized, *or* it's really
+- **P1 warm AR / ridge:** default SKIP for Tiers 1–2; look for the exit (P8).
+- **P4 weak front + lake-effect hopes (Wasatch):** default SKIP unless a band is organized, *or* it's really
   a cold orographic NW-flow event in LCC (lean high, `model-trust.md`).
 - **P5 too big:** target the tail and clearing day; check roads and the drive-day wind.
 - **P7 finale:** the favorite. Look for "dry from day X" after a base-building run. Commit on the setup.
@@ -30,7 +31,12 @@ The front door. One page. Details live in the files linked here; tiers are defin
   totals in warm storms and low on Teton snow levels; Wasatch warm storms beat water forecasts
   with low SLR; cold NW flow in LCC beats the blend.
 
-## 5. Make the call
+## 5. Discretion check
+Before a SKIP: is anything about this storm unusual enough to beat the default (much colder, much
+calmer, much bigger, a finale on a deep base, an empty week otherwise)? If yes, call it a WATCH
+and say which rule you're overriding and why. Surfacing a maybe-great storm beats filtering it out.
+
+## 6. Make the call
 Brief format (`method.md`): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
 window, what would change it, sources leaned on. Compare against the Colorado baseline and the
 season so far (`live/season-*.md`). Log it in `live/` if it could change a decision.
