@@ -33,12 +33,12 @@ the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17,
 - utah-2024-01-12 (yours) — Evan's posts not found by search (IDs ~33,300–33,600); low priority, case covered by Jim/NWS/UAC
 - jackson-2025-02-01 (yours)
 - utah-2026-04-02 (yours)
-- colorado-2026-02-18 (yours, partial) — full OpenSnow posts and AFDGJT still to read
+- colorado-2026-02-18 (yours) — key Aspen posts and AFDGJT D-3 read Dec 10 2026
 
 - jackson-2025-02-13 (pair to jackson-2025-02-01)
 - utah-2025-02-13 (replaces the utah-2025-02-20 candidate; a news report had conflated the storms)
 - jackson-2025-12-04
-- colorado-2025-02-21, colorado-2025-03-23 (yours, summaries only)
+- colorado-2025-02-21, colorado-2025-03-23 (yours) — full posts read Dec 10 2026
 - jackson-2025-12-24, jackson-2025-12-27 (one cycle, two cases: warm half + forecast arc; wind-hold Saturday + finale Sunday)
 - utah-2025-12-24 (same system as the Jackson pair; split-trough comparison)
 - utah-2026-01-02, jackson-2026-01-03 (paired; Utah finale was the better out-of-state target)
