@@ -47,6 +47,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
 | colorado-2025-02-21 (D-3) | BOU | A few inches above 8,000 ft Thu–Fri; then "prolonged drying" | 11" Winter Park; dry Feb 22 – Mar 2 | low on the finale, hit on the dry spell |
 | colorado-2024-12-27 (D-1) | BOU | 6–12" most mountains, ~1 ft Park Range; more rounds Wed night – Thu | ~8" Winter Park mid-mtn; Thu 2–5" came | high on Winter Park, hit on the pattern |
+| colorado-2025-03-23 (D-2) | BOU | 6–12" Sat, locally more; "prolonged warming" next week | 8–12" at most I-70 resorts; dry, mild week | hit |
 | colorado-2025-03-23 (D-1) | BOU | 5–10" passes; dry and warmer through Thu | 2–12" I-70, ~8–9" A-Basin | hit |
 | jackson-2023-01-26 (D-1) | RIW | "Several feet possible" in the western mountains | 34–46" | hit (qualitative) |
 | jackson-2024-03-01 (D-1) | RIW | >90% for 18"+ mtns, isolated 3 ft; warning for Jackson Hole valley | 22–42" mtns; 16–21" in town | hit (beat Alan on the valley) |

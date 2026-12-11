@@ -11,12 +11,15 @@ statewide Colorado posts. A primary input for Tier 3 calls (Winter Park, Copper,
   through a deep layer `[expert: Joel Gratz, 2024-03-13]`.
 
 ## Observed tendencies
-- Names the P7 finale tell ("dry from day X") days ahead (D-7 in Feb 2025), and it held twice.
+- Names the P7 finale tell ("dry from day X") days ahead (D-4 to D-7), and it held twice.
   `[case:2 colorado-2025-02-21, colorado-2025-03-23]`
   **Against:** `[contradicted: 1 colorado-2024-12-27]` (D-4 "Jan 1–4 dry"; a small storm came Jan 2).
   NWS BOU's long-term had the next rounds right that time.
 - Flags upside in NW flow with the jet nearby (bands, snow after the 5 am report), and the upside
-  verified both times; read his range as a floor in that setup. `[case:2 colorado-2024-12-27, colorado-2025-02-21]`
+  verified all three times; read his range as a floor in that setup.
+  `[case:3 colorado-2024-12-27, colorado-2025-02-21, colorado-2025-03-23]`
+- Ran low on the finale storm itself at D-3/D-4 in all three Colorado finales, then caught up by D-1.
+  `[case:3 colorado-2024-12-27, colorado-2025-02-21, colorado-2025-03-23]`
 - His morning totals are the mid-mountain stake, 5 am to 5 am; snow falling during the day shows up
   the next morning. Compare like with like.
 
@@ -27,7 +30,9 @@ statewide Colorado posts. A primary input for Tier 3 calls (Winter Park, Copper,
 | colorado-2025-02-21 (storm 2, D-1) | 10–20" over 60 h, "significant upside" | 41" | far low, upside flagged |
 | colorado-2025-02-21 (finale, D-5 → D-1) | 3–8" → 2–5" → 5–10" → 7–12", high side likely | 11"; Fri one of Aybars's best days | hit at D-1; wobbled earlier |
 | colorado-2025-02-21 (dry spell, D-7 → D-1) | Drier from ~Feb 22–23 through the end of Feb | Dry Feb 22 – Mar 2 | hit |
-| colorado-2025-03-23 (pattern, D-6 → D-0) | Storms Mar 21–24, then very warm and dry | 2–12" I-70, ~8–9" A-Basin; warm and dry through Fri | hit |
+| colorado-2025-03-23 (clipper, D-2) | Coating to 2" Thu night | 5" | low |
+| colorado-2025-03-23 (finale, D-4 → D-0) | 2–5", "warming storm", low expectations → ~8–12" with upside if NW flow cools | 12" Winter Park, 9" A-Basin | low at D-4, hit at D-0 (upside verified) |
+| colorado-2025-03-23 (dry week, D-4) | Warm and dry Mon–Fri, highs into the upper 40s | Dry and very mild Mon–Fri | hit |
 | colorado-2026-02-18 (D-0, statewide) | 1–2 ft through Thu AM, another storm Fri–Sat | 17–20" Aspen by Thu; Summit County 3–6", Winter Park 8" (3 days) | hit for the favored south/central mountains; statewide number, not Winter Park |
 | colorado-2024-12-27 (finale, D-4 → D-1) | 3–6"+ → 4–8"+ with upside, "sneaky good" by day | ~8" (2–3" overnight, 5" by day, 1" Mon night) | hit (top of range) |
 | colorado-2024-12-27 (Mon AM, D-0) | Little more expected after 2–3" overnight | 5" more during the day | low (his D-1 upside call was right) |
