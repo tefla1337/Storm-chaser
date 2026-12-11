@@ -56,13 +56,14 @@ Apply `chase-rules.md`. Compare the target against the local baseline (Winter Pa
 Copper, A-Basin) for the same days: a long drive only makes sense if the target clearly
 wins. Name the best day or window, not just "go".
 
-For Tier 1 trips, also answer the season-level question: with only 2–3 Tier 1 chases a
+For Tier 1 and Tier 2 trips, also answer the season-level question: with only 2–3 out-of-state chases a
 season, is this likely one of the best cycles of the season? Weigh how big and how good it
 is against season-to-date, how much season is left, and how many chases remain. Check whether
 it is a cycle finale (pattern P7), which is often the best target.
 
-Decision stages by lead time:
-- **7–14 days:** pattern signal only. One-line heads-up at most.
+Decision stages by lead time (tier notice needs in `decide.md`):
+- **7–14 days:** pattern signal only. One-line heads-up at most. Tier 1: a soft plan can start
+  at 5–7 days; expect to cancel often.
 - **4–6 days:** WATCH. Track model agreement and run-to-run trend. Time to hold refundable
   plans or ask for PTO.
 - **2–3 days:** COMMIT or SKIP. Downscaled and high-res guidance, expert write-ups and

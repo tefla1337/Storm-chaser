@@ -19,6 +19,6 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
 ## Copper
 - No cases yet.
 
-## Using the local baseline in Tier 1 decisions
-- A Tier 1 chase has to beat the best local day in the same window, not an average local day.
-- If a local P7 finale lines up with a marginal Tier 1 storm, the local day usually wins.
+## Using the local baseline in Tier 1–2 decisions
+- A Tier 1 or 2 chase has to beat the best local day in the same window, not an average local day.
+- If a local P7 finale lines up with a marginal Utah or Jackson storm, the local day usually wins.

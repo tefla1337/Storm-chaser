@@ -44,3 +44,22 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 | SNOTEL | Snow depth / SWE at nearby sites |
 | Resort snow reports | Reported 24h / storm totals |
 | Forecaster recaps | Alan Smith posts measured totals, SLR, density and peak gusts after storms |
+
+## Tool notes
+
+### Utah Snow Ensemble (weather.utah.edu)
+From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html).
+`[expert: Jim Steenburgh, 2024-09]`
+- 82 members (51 ECMWF ENS + 31 GEFS), 10 days, 6-hourly. Precipitation downscaled from 0.25° to
+  800 m using climatological precipitation–elevation relationships, so it misses events where
+  orographic enhancement departs strongly from climatology.
+- SLR from a regression on temperature and wind profiles where model terrain is above the 0.5°C
+  wet-bulb level; below it SLR ramps to 0 over 200 m (0 means "would be rain"). Error sources:
+  warm noses, near-isothermal layers, graupel. No freezing rain or sleet.
+- Snow is summed in 6-hour boards, so totals run above depth change (settlement).
+- Plumes: compare the wet-bulb 0.5°C violin with the *model* elevation in the plume header. Short
+  violin = agreement; tall and sparse = wide range; two clusters = two distinct outcomes.
+  Red bar = median, thick black = middle 50%, thin red = middle 90%, whiskers = min/max.
+- Min/max maps mix members point by point; not a plausible area-wide scenario, and not for hype.
+  The control member shows one physically consistent run.
+- Before trusting a snow total, check that the SLR and wet-bulb distributions agree.

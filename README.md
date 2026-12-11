@@ -11,8 +11,10 @@ actually happened.
 ## Layout
 
 ```
+ROADMAP.md           Purpose, trip tiers, rhythm, rule format, pipeline plan. Read first.
 playbook/
-  method.md          How to reason about a storm, step by step. Read this first.
+  decide.md          One-page GO / WATCH / SKIP front door.
+  method.md          How to reason about a storm, step by step.
   patterns.md        Storm patterns and what each one does to ski quality.
   model-trust.md     Which tools to trust, by pattern, phase and lead time.
   chase-rules.md     Aybars's personal rules: costs, deal-breakers, local baseline.
@@ -38,5 +40,7 @@ strong ones trusted:
 | `[yours]` | From Aybars's own chase experience. |
 | `[contradicted: N]` | Cases that went against the rule. Review when this grows. |
 
-A rule is promoted when cases back it up and demoted or rewritten when cases contradict it.
-Every change to a rule should cite the case that caused it.
+Each rule also carries a **status** (prior, expert, yours, observed, working, trusted); the
+promotion ladder is in `ROADMAP.md`. A rule is promoted when cases back it up across seasons and
+demoted or rewritten when cases contradict it. Every change to a rule should cite the case that
+caused it.

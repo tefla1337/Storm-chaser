@@ -1,6 +1,6 @@
 # Alta / Snowbird (Little Cottonwood Canyon)
 
-Tier 1 target. About 8 hours' drive from Denver.
+Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 
 ## Elevations (approximate, verify)
 | Point | Elevation |

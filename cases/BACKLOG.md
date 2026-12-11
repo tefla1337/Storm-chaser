@@ -37,4 +37,4 @@ the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17,
 - colorado-2025-02-21, colorado-2025-03-23 (yours, summaries only)
 - jackson-2025-12-24, jackson-2025-12-27 (one cycle, two cases: warm half + forecast arc; wind-hold Saturday + finale Sunday)
 - utah-2025-12-24 (same system as the Jackson pair; split-trough comparison)
-- utah-2026-01-02, jackson-2026-01-03 (paired; Utah finale was the better Tier 1 target)
+- utah-2026-01-02, jackson-2026-01-03 (paired; Utah finale was the better out-of-state target)

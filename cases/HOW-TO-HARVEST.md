@@ -3,7 +3,7 @@
 The workflow used to build the case library. Follow it so cases stay comparable.
 
 ## 1. Pick the cycle
-Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Tier 1 Utah/Jackson).
+Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah/Jackson, aimed at the gaps listed in the backlog).
 
 ## 2. Find the OpenSnow posts
 - Web search: `opensnow <region> daily snow <Month D YYYY>` or `opensnow.com/dailysnow/<region>/post`.

@@ -1,0 +1,80 @@
+# Roadmap and working agreements
+
+Agreed with Aybars on Dec 10 2026. Future sessions follow this. Change it only after discussing
+with him.
+
+## 1. What the system is for
+Make good chase decisions with enough lead time, in this order of importance:
+
+| Trip tier | What it is | Destinations | Bar | Notice needed |
+|---|---|---|---|---|
+| **Tier 1** | The one longer trip of the season with Sarah (and the dog) | Jackson/Targhee (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
+| **Tier 2** | Solo ski-bum trips, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson/Targhee | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
+| **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything | 0–2 days |
+
+Taos is parked. "Destinations" are places; "tiers" are trip types. The core product is a
+GO / WATCH / SKIP call with a best day, early enough for the tier.
+
+At 5–7 days the models are weak. The goal there is a soft plan on the radar, expecting to
+cancel often, not a confident forecast.
+
+## 2. Rhythm
+- **Daily scan (1–10 days out):** silent unless a threshold is crossed. Tier 1 heads-up at about
+  5–7 days, Tier 2 at about 4–5. Built on the pipeline (section 4); manual until then.
+- **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
+  verify within two days after. Verified logs count as evidence like cases.
+- **Weekly:** a one-page `live/season-YYYY-YY.md` note: snowpack and base by region, notable
+  storms, chases used. The relative bar ("one of the best?") is judged against it.
+- **Harvesting:** 3–5 cases a day, depending on Aybars's weekly usage; aimed at gaps listed in
+  `cases/BACKLOG.md`, not at whatever comes next. Revisit the cadence after the first week.
+- **Monthly:** playbook review: promote, demote, prune, check size limits.
+
+## 3. Playbook rules
+**Rule format.** Every rule in `playbook/` is a card:
+```
+### Short name
+**Rule:** one sentence.  **Status:** trusted | working | observed | yours | expert | prior
+**When:** the setup it applies to.  **Do:** what it changes in the call.
+**Evidence:** tags.  **Against:** [contradicted: N] and cases.  **Reviewed:** YYYY-MM-DD
+```
+Dated examples and numbers live in the cases, not in the playbook; a rule cites them by id.
+
+**Promotion ladder.**
+- `prior` (general meteorology) or `expert` (a named forecaster said it): plausible, untested.
+- `yours`: from Aybars's own chases. `observed`: one case or verified live log.
+- **working:** 2+ cases or verified live logs, none against.
+- **trusted:** 4+ cases across at least 2 seasons, and against < a quarter of for.
+- When cases against reach cases for, rewrite or demote the rule.
+- One season can't make a rule trusted (2025–26 was a record-warm outlier).
+
+**Size limits.** About 15 lines per pattern and 4 lines per model-trust card. Any playbook file
+over about 300 lines gets a consolidation pass before new rules are added. `playbook/decide.md`
+stays one page.
+
+**Evidence counting.** `[case:N ...]` lists exactly N case or live-log ids. One storm seen in two
+regions counts once per region.
+
+## 4. Pipeline (priority; build in this order)
+1. **Snapshot format:** one file per day in `pipeline/data/`, per site: water, snow, SLR, snow
+   level vs base and summit, ridge-top wind during the heaviest snow, ensemble spread
+   (10th/50th/90th), by phase where possible. Keyed to the 00z and 12z runs (full-length ECMWF).
+2. **Public lane (GitHub Actions, after 00z and 12z):** Open-Meteo ensembles (ECMWF IFS ENS, AIFS
+   ENS, GEFS, AI GFS, WeatherNext 2), NWS discussions and point forecasts, SNOTEL, avalanche
+   centers, and University of Utah products (weather.utah.edu: Utah Snow Ensemble and RRFS
+   plumes, where machine-readable).
+3. **Daily scan:** a scheduled Claude run reads the snapshot plus the playbook and writes a one-line
+   radar; it messages Aybars only when a tier threshold is crossed.
+4. **Subscriber lane:** scheduled Claude runs on Aybars's always-on computer, using the desktop
+   app's built-in browser where he's signed in: OpenSnow daily posts and PEAKS numbers, WeatherBell
+   (ECMWF ENS meteograms, anomaly maps, deterministic runs). No passwords in GitHub. Modest pace;
+   store numbers and short notes, never copies.
+5. **Later:** a rarity percentile for each forecast cycle from the Alta-Collins and SNOTEL history.
+
+Open-Meteo supplies the ensemble *numbers*; WeatherBell is for eyes on the pattern at WATCH.
+
+## 5. Working agreements
+- Commit content straight to `main`: cases, rule updates within the card format, live logs,
+  scorecards.
+- Discuss first: anything that changes the project's structure (new folders or files in
+  `playbook/`, renamed concepts, changes to this roadmap, the pipeline's design).
+- Keep the core function (section 1) true, and keep the playbook from bloating (section 3).

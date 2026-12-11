@@ -2,13 +2,21 @@
 
 Personal rules the system applies on top of the forecast. Fields marked TODO need Aybars's input.
 
+## Trip tiers (agreed Dec 10 2026; see ROADMAP.md)
+| Tier | Trip | Destinations | Bar |
+|---|---|---|---|
+| 1 | The one longer trip with Sarah and the dog; 3–5+ days' notice; dog-friendly lodging | Jackson/Targhee (Victor/Driggs) or Alta/Snowbird | Plausibly the best cycle of the season |
+| 2 | Solo ski-bum, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson/Targhee | Clearly beats Colorado; a top-few cycle |
+| 3 | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat | Low; timing is everything |
+
+Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird and Jackson/Targhee.
+
 ## Home base and targets
 - Home: Denver (RiNo). Vehicle: AWD Subaru Outback Wilderness on Blizzaks, so chain laws
   aren't the limit; road closures are.
-- **Tier 1:** Alta/Snowbird, Jackson Hole/Targhee.
-- **Local baseline:** Winter Park, Copper, A-Basin.
-- **Drive range:** Aspen, Steamboat.
-- **Wildcard:** Taos.
+- **Destinations (Tier 1–2 trips):** Alta/Snowbird, Jackson Hole/Targhee.
+- **Tier 3 / local baseline:** Winter Park, Copper, A-Basin; Aspen and Steamboat in drive range.
+- **Parked:** Taos.
 
 ## Rough drive times from Denver (verify; conditions vary)
 | Target | Time |
@@ -26,28 +34,29 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
 3. **Wind board:** wind compresses the snow so it doesn't ski like powder.
 
 ## Decision rules
-- A Tier 1 chase has to clearly beat the local baseline for the same days, after the drive.
+- A Tier 1 or Tier 2 chase has to clearly beat the Colorado baseline for the same days, after the drive.
 - Skip pattern P1 (warm southwest flow / AR) and pattern P4 (weak front, lake-effect lottery)
   unless something specific changes the picture.
 - For pattern P5 (too big), aim for the tail and the clearing day, not the peak.
 
 ## The season-level bar (from Aybars's answers below) `[yours]`
-- **Tier 1 budget for 2026–27:** 2–3 chases total. One or two solo "ski-bum" trips (2–4 days,
-  cheapest decent lodging; SLC is cheaper than Jackson) and maybe one longer trip with Sarah.
-- **So the real question is relative:** is this likely one of the 2–3 best cycles of the
-  season? On a bad year the best storm may still be mediocre; on an average year the best is
+- **Out-of-state budget for 2026–27:** 2–3 chases total: one or two Tier 2 solo "ski-bum" trips
+  (2–4 days, cheapest decent lodging; SLC is cheaper than Jackson) and one Tier 1 trip with Sarah.
+- **So the real question is relative:** Tier 1, is this plausibly *the* best cycle? Tier 2, is it
+  one of the top few? On a bad year the best storm may still be mediocre; on an average year the best is
   usually a big one.
   - Planned system support (phase 2): place each forecast cycle in the historical distribution
     of storm cycles at the site (rarity percentile), alongside season-to-date and the outlook.
   - With a fixed number of chases, the bar should start high early in the season and come down
     as the season runs out with chases unused. `[prior]` (a standard limited-choices decision rule)
-- **Target conditions for a Tier 1 trip:** 20–40" across the cycle, right-side up, low density
+- **Target conditions for a Tier 1 or 2 trip:** 20–40" across the cycle, right-side up, low density
   (not ~9:1 slop), not wind-hammered; 2–3 good days; a bluebird day after is a big plus.
 - **Pattern preference:** often better to chase the end of a good cycle (pattern P7) than the
   biggest single storm.
 - **Local Colorado chasing:** nearly any day works, so the bar is low.
 - **Lead time:** 2–3 days to commit is fine; earlier heads-up (3–5 days) to start tentative
-  plans. Trips with Sarah need 3–5 days' notice and ideally dog-friendly lodging.
+  plans. Tier 1 (with Sarah) needs a soft plan on the radar at 5–7 days, expecting to cancel often,
+  and ideally dog-friendly lodging.
 - **Weekends:** soft preference for longer chases (easier to flex work); not a hard rule.
 - **Lodging:** SLC → cheap, well-reviewed Airbnb. Jackson → Victor/Driggs, Idaho (cheaper);
   Teton Pass conditions therefore matter every day of a Jackson trip.

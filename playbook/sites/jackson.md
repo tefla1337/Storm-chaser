@@ -1,6 +1,6 @@
 # Jackson Hole Mountain Resort / Grand Targhee (Tetons)
 
-Tier 1 target. About 8–9 hours' drive from Denver.
+Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denver.
 
 ## Elevations (approximate, verify)
 | Point | Elevation |
