@@ -12,6 +12,7 @@ destinations: Alta/Snowbird and Jackson Hole/Targhee. See `ROADMAP.md`.
 2. Read `playbook/patterns.md`, `playbook/model-trust.md` and `playbook/chase-rules.md`.
 3. Read the `playbook/sites/` and `playbook/forecasters/` files for the regions involved.
 4. Check `live/` for open (unverified) calls in the region.
+5. Check `TODO.md` for what's next; tick items off as they're done.
 
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →
