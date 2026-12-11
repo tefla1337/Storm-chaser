@@ -9,6 +9,10 @@ Where are the ridge and trough? Where is the jet? Where is the moisture coming f
 (Pacific northwest flow, subtropical/atmospheric river, southern track)? Is the airmass warm
 or cold for the date? Match it to a pattern in `patterns.md` if one fits.
 
+Then look past the storm: what comes after it? A cold pattern change right behind a warm cycle
+(pattern P8), or a cool, calm high after the last storm (pattern P7), is often the real target.
+Check the 5–10 day ensembles for when the current pattern breaks.
+
 ## 2. Split the storm into phases
 Most storms are not one event. Typical phases: pre-frontal (often southwest flow, warm,
 windy, sometimes dry), warm front / warm sector, cold frontal passage, post-frontal

@@ -4,7 +4,10 @@ Each pattern has an id so cases can reference it. Ski-quality verdicts are for a
 chaser, not for snowpack or water supply.
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
-**Where seen:** Tetons, Dec 2025 `[case:1 jackson-2025-12-17]`
+**Where seen:** Tetons, Dec 2025 and Feb 2025 `[case:2 jackson-2025-12-17, jackson-2025-02-01]` `[yours]`
+
+- Feb 2025 (Aybars's trip): 20–30" in 3 days at ~8:1 ("Sierra cement"), rain to 7,000–7,500 ft,
+  72–80 mph gusts, valley highs in the 40s–50s all week. Forecast correctly at D-3.
 
 - Trough along the West Coast, ridge over the central Rockies, strong jet between them.
   Subtropical moisture streams in from the southwest; storms come every 2–4 days.
@@ -25,10 +28,16 @@ chaser, not for snowpack or water supply.
 - Skis poorly: dense snow on top of fluff, often wind-affected too.
 - A cold front at the end can add a lighter top layer, but it is often brief and dries out fast
   `[expert: Alan Smith, 2025-12-20]`.
+- **Inside a big cycle:** a warm-advection surge between cold storms can put a dense layer in
+  the middle of the stack (Wasatch, Sat night Jan 13 2024: SLR below ~10:1, wet-bulb zero to
+  ~7,000 ft). Watch for 700 mb warming inside multi-day cycles. `[case:1 utah-2024-01-12]`
 - **Chase verdict:** lower the score even when totals look big.
 
 ## P3 — Right-side-up storm
-`[prior]`
+`[prior]` `[case:1 utah-2026-04-02]` `[yours]`
+
+- Apr 2026 Alta/Snowbird: 6–8" dense (Mar 31 night), then ~12" colder and fluffier (Apr 2),
+  then clearing. ~30" at about 10:1 overall still skied "really fun"; the clearing day was best.
 
 - Starts warmer or wetter, ends colder: dense base, lighter snow on top. The classic good storm.
 - Usually a warm sector followed by a strong cold front and cold post-frontal flow.
@@ -57,14 +66,20 @@ chaser, not for snowpack or water supply.
 - **Chase verdict:** don't arrive for the peak. Target the tail and the clearing day, and
   check whether you can actually get up the canyon or over the pass.
 - **Your example:** Jan 2024 SLC chase (left Denver Jan 12). I-80 closed for wind, the detour
-  via Steamboat closed too, overnight 2 hours short of SLC. Huge snow but very high winds,
-  variable quality, terrain slow to open. `[yours]` (case to be filed)
+  via Steamboat closed too (US-40 evacuated that night), overnight 2 hours short of SLC. Alta got
+  87" Jan 8–15; Extreme avalanche danger; SR-210 closed and interlodge most of Sun Jan 14; some
+  lifts closed for wind Mon. `[yours]` `[case:1 utah-2024-01-12]`
+- The cleanest day was likely after the cycle (Tue Jan 16: very cold, light winds). In an
+  outlier cycle, the tail is the target.
+- Big Cottonwood can stay open while SR-210 is shut: plan that fallback.
 - The drive is part of the "too big" risk: wind closures on I-80 and I-70 can stop you before
-  the canyon does. `[yours]`
+  the canyon does. Don't drive on the frontal / arctic-boundary wind day; check the route's NWS
+  offices (Cheyenne and Riverton for I-80, Grand Junction for US-40 / I-70 west) and WYDOT/CDOT.
+  `[yours]` `[case:1 utah-2024-01-12]`
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]`
+`[yours]` `[case:1 utah-2026-04-02]`; missed opportunity in `[case: utah-2024-01-12]`
 
 - A storm cycle builds conditions progressively; then a final storm (even only ~12") is followed
   by high pressure that stays cool with cooperative winds.
@@ -75,6 +90,17 @@ chaser, not for snowpack or water supply.
 - **Chase verdict:** GO when the finale is forecast to be right-side up and the post-storm high
   stays cool and calm. Arrive for the last storm day or the morning after.
 - Cases needed to define "stays cool enough" and the wind limit.
+
+## P8 — Warm cycle, then a cold pattern change
+`[case:1 jackson-2025-02-01]` `[yours]`
+
+- A warm, wet run of storms ends with a cold front, and a colder, active pattern follows.
+- The cold side is the target. Feb 2025 Jackson: a week of warm AR storms, then the cold end of
+  the trip had the best snow, and from ~Feb 11 a cold cycle delivered over 6 ft in a week.
+- **What to check:** in the 5–10 day ensembles, does the warm pattern break? Does colder air
+  arrive with storms still coming?
+- **Chase verdict:** don't spend trip days in the warm part. Time the arrival for the change,
+  and stay flexible to extend if the cold pattern keeps delivering.
 
 ## P6 — Wind board
 `[yours]` `[case:1]`

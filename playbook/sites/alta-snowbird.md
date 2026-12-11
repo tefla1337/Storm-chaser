@@ -30,7 +30,12 @@ Tier 1 target. About 8 hours' drive from Denver.
 - SR-210 is the only road. Heavy snow plus avalanche control means road closures and
   interlodge (people held indoors). Big storms can trap you at the resort or keep you out of
   the canyon. `[prior]`
-- Fallback when Little Cottonwood is shut: Big Cottonwood (Brighton, Solitude). `[prior]`
+- Fallback when Little Cottonwood is shut: Big Cottonwood (Brighton, Solitude). Big Cottonwood
+  stayed open on Sun Jan 14 2024 while SR-210 was closed all day under Extreme danger.
+  `[case:1 utah-2024-01-12]`
+- Jan 2024: SR-210 closed ~9 pm Sat → ~10:15 am Mon with interlodge, after ~87" at Alta in a week
+  and 1.91" of water in 12 h at Collins. First data point for the closure threshold.
+  `[case:1 utah-2024-01-12]`
 - Watch: UDOT Cottonwood Canyons updates, Utah Avalanche Center danger, Alta and Snowbird
   ops reports.
 

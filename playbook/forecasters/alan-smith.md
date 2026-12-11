@@ -23,6 +23,12 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2025-12-17 (Wed) | 2–5", trended up morning-of | 3–8" (5–8" JHMR) | slightly low |
 | jackson-2025-12-17 (Thu–Fri) | 10–20" JHMR upper | 9–17" above 8,000 ft | hit |
 | jackson-2025-12-17 (Wed gusts) | 70–100+ mph | 90 mph tram | hit |
+| jackson-2025-02-01 (pattern, D-3) | Sat Feb 1 best day; Sun–Mon AR with rain possibly to 8,000–8,500 ft; sided with warm ECMWF/UK/ICON over cold GFS | Rain to 7,000–7,500 ft, ~8:1 snow, 72–80 mph gusts | hit (warm call right; snow level slightly high) |
+| jackson-2025-02-01 (Fri night Jan 31 – Sat, D-3) | 5–12" above 8,000 ft | 4–9" Fri night (8–9" top of JHMR); 2-day totals to Sun AM 9–15", but those include the start of the AR | roughly in range |
+
+## More observed tendencies
+- Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:2]`
+- Picks sides in model disagreements and says why (e.g. multi-model warm consensus vs GFS).
 
 ## How to weight him
 Primary daily input for the Tetons, especially for snow levels, density and wind.

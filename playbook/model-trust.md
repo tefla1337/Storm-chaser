@@ -38,6 +38,20 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 - Strong diverging winds aloft (jet streak) can push heavy precipitation into the valleys
   well beyond what was expected. `[expert: Alan Smith, 2025-12-18]`
 
+### Warm vs cold solutions at D-3 (atmospheric-river setups)
+- Jackson Feb 2025: ECMWF, UKMET and ICON agreed on the warm AR solution (rain to 8,000+ ft); the
+  GFS alone kept it cold. The warm consensus verified. When several global models agree and the
+  GFS is the lone outlier, side with the consensus. `[case:1 jackson-2025-02-01]`
+
+### Dense layers inside multi-day cycles (Wasatch)
+- Jan 2024: HRRR and GFS both showed a dense warm-advection layer Sat night (SLR below 10:1); they
+  differed only in degree (wet-bulb zero ~7,000 vs ~6,000 ft). When both show it, believe it.
+  `[case:1 utah-2024-01-12]`
+
+### Weak, cold orographic setups (Tetons)
+- Models, even high-res ones, often run low on snowfall in weak-disturbance orographic setups.
+  `[expert: Alan Smith, 2025-02-08]`
+
 ### Any mountain site
 - Global models at about 25 km smooth the terrain and undercount orographic precipitation.
   Prefer downscaled products (the Utah Snow Ensemble) or site-calibrated blends.

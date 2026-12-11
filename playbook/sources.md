@@ -18,6 +18,7 @@
 | Boulder (AFDBOU) | Winter Park, Copper, A-Basin, I-70 / Berthoud Pass |
 | Grand Junction (AFDGJT) | Aspen, Steamboat |
 | Albuquerque (AFDABQ) | Taos |
+| Cheyenne (AFDCYS) | I-80 Laramie–Rawlins (route to Utah / Jackson) |
 
 **Archive (Iowa Environmental Mesonet), plain text by office and date:**
 `https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDSLC&sdate=2025-12-16&edate=2025-12-17&fmt=text&limit=10`

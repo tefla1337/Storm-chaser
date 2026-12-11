@@ -62,8 +62,22 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
 | Aspen Highlands | ~Feb 18, 2026 | Great snow, low base; fun but not quite worth it; car-camping trouble | colorado-2026-02-18 |
 | Alta/Snowbird with a friend | Apr 2–3, 2026 | Solid, variable quality; worth it in a rough season. Apr 3 best day | utah-2026-04-02 |
 
-Note: the last entry of your notes below (Jan 2024) is cut off mid-sentence ("It wa...").
-Add the rest when you get a chance.
+All four are now filed in `cases/` (Aspen is partial).
+
+## Rules learned from your past chases `[yours]`
+- **Big precip ≠ good skiing.** Total water, density stack, wind, access and timing together decide
+  it. (Jan 2024, Feb 2025)
+- **Don't drive on the wind day.** The frontal / arctic-boundary day closes I-80, US-40 and passes.
+  Leave after it passes. (Jan 2024)
+- **Don't arrive for the peak of an outlier cycle.** Extreme danger means SR-210 closures and
+  interlodge. Aim for the tail and the cold, calm day after. (Jan 2024)
+- **Size long trips to the good window, not the whole active period.** A week in a warm pattern
+  spends the trip; arrive for the cold change and stay flexible. (Feb 2025)
+- **The warm pattern is usually visible at D-3.** If the forecast says atmospheric river and rain to
+  7,500–8,500 ft, believe it. (Feb 2025)
+- **Right-side-up double storms into a clearing day work.** (Apr 2026)
+- **Base depth matters.** On a thin base, discount the totals; check open terrain. (Feb 2026)
+- **Aspen logistics:** arrive very early or book a place; no car camping. (Feb 2026)
 
 ## TODO — needs Aybars
 - [x] Season pass(es): Ikon / Epic / other?
@@ -82,4 +96,4 @@ Add the rest when you get a chance.
 In february 2026, roughly the 18th, i chased a storm to Aspen highlands. I remember it was great, but very low base, so it was fun, but nto quite worth, and i had to car camp which went rough because they're very strict about it aspen now. I can drive through anything (extensive winter driving experience, outback wilderness with fresh snow tires, lifted, etc.) but if the roads are closed or get blocked, im still screwed. So for aspen chases in particular, i gotta REALLY get up early, or camp there.
 April 2026, chased a storm to Alta/bird with a friend. This one was pretty solid, but variable quality snow. ID say it was worth, but in the context of a rough season. I remember april 2 was pretty good but stormy, April 3rd was my favorite day.
 February 2025, chased a storm to Jackson with Sarah. We stayed up there for about a week From feb 1 to feb 8 or 9. Another storm where there was some good and some bad. Very variable snow quality. It was a decent chase, but i definitely came away a little frustrated because for that many days... it wasn't quite worth it. I have often felt like i end up chasing the "wrong" storm
-January 2024 had a chase to SLC, this was a memorable one. Left denver on Jan 12, went up through i80 (i dont like this way, i prefer i70 when possible)  i80 shut down due to wind, went down to steamboat, then west again. TLDR: all the roads closed and i was fucked, had to find a hotel and stay somewhere 2 hours away from SLC for the night. From what I remember, there was a shit ton of snow, but the wind was so high, and again, somewhat variable snow, that things took forever to open, mixed quality snow etc. It wa
+January 2024 had a chase to SLC, this was a memorable one. Left denver on Jan 12, went up through i80 (i dont like this way, i prefer i70 when possible)  i80 shut down due to wind, went down to steamboat, then west again. TLDR: all the roads closed and i was fucked, had to find a hotel and stay somewhere 2 hours away from SLC for the night. From what I remember, there was a shit ton of snow, but the wind was so high, and again, somewhat variable snow, that things took forever to open, mixed quality snow etc. It wa[s an example of chasing big precip... but not all precip is created equal.] *(completed from chat, Dec 10 2026)*

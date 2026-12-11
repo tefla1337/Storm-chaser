@@ -1,6 +1,6 @@
 # Case backlog
 
-## Priority 1 — Aybars's own chases
+## Priority 1 — Aybars's own chases (all filed Dec 10 2026; see Done for gaps)
 These matter most: we know how they actually skied for him.
 
 | Case id | Region | Dates | Sources to pull |
@@ -26,3 +26,12 @@ Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking 
 
 ## Done
 - jackson-2025-12-17 (pilot)
+- utah-2024-01-12 (yours) — OpenSnow posts for that week still to read
+- jackson-2025-02-01 (yours)
+- utah-2026-04-02 (yours)
+- colorado-2026-02-18 (yours, partial) — full OpenSnow posts and AFDGJT still to read
+
+## Next candidates from the Feb 2025 case
+| Candidate | Why |
+|---|---|
+| jackson-2025-02-11 | The cold cycle right after the warm week: over 6 ft Feb 14–20, ~132" in Feb by the 25th. Pairs with jackson-2025-02-01 as the "right storm". |

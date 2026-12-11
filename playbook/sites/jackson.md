@@ -17,6 +17,10 @@ Tier 1 target. About 8–9 hours' drive from Denver.
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
   dense snow (see pattern P1). `[case:1]`
 
+## Lodging and access
+- Aybars stays in Victor/Driggs, so Teton Pass matters every day of a Jackson trip, not just
+  on arrival. Pocatello NWS (AFDPIH) covers Victor/Driggs.
+
 ## Snow levels that matter
 - ~6,500–7,000 ft: rain at the JHMR base and in the valley; upper mountain fine.
 - ~7,500–8,000 ft: rain can reach JHMR mid-mountain and Targhee's base.
