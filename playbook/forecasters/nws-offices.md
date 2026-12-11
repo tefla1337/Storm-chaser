@@ -14,7 +14,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - They forecast for public impacts (roads, valleys, warnings), not ski quality.
 - Riverton runs low on Teton snow levels in AR storms and low on cold orographic totals
   ("continental front, little moisture"), and high on range-wide totals in warm storms.
-  `[case:5 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13]`
+  `[case:6 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13, jackson-2025-03-13]`
   `[contradicted: 1 jackson-2024-03-01]` (a jet-driven SW storm where RIW's mountain and valley calls beat Alan's)
 - Its mountain range can hit in moderate NW-flow events (Dec 2025: 1–2 ft vs 18–19").
   `[case:1 jackson-2025-12-04]`
@@ -52,5 +52,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2024-02-15 (D-1) | SLC | 9–14" (25th–75th), "ceiling relatively low" | 15–21" at several resorts | low; percentiles too tight |
 | jackson-2024-12-26 (D-1) | RIW | 84+ h of snow, "impressive" totals (80%); 40% chance of valley rain/snow mix Sun | ~3 ft at 8–9k; valley rain Sun | hit (qualitative) |
 | jackson-2025-01-10 (D-1) | RIW | 8–14" Tetons; high pressure Mon night – end of week | 9–14" JHMR, 17" Targhee; dry Tue–Thu | hit (Targhee slightly over) |
+| jackson-2025-03-13 (weekend, D-3) | RIW | Light snow showers in the west; gusty wind Sat PM, stronger Sun | 17–30" Thu–Sat night; 71 mph summit gust Sun night | far low on snow, hit on wind |
+| jackson-2025-03-13 (Sun wind, D-1) | RIW | High Wind Warnings; 700 mb to 75 kt Sun evening; >3 in 5 for 6"+ Tetons Sun | 71 mph JHMR summit; 5–11" dense | hit |
 | utah-2023-02-21 (D-3) | SLC | Terrain 1–2 ft widespread, locally 3 ft+; "moderate to high impact" | 26–30" Central Wasatch by Thu AM, 36" Provo mtns | hit |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

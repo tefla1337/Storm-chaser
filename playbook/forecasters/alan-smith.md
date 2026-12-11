@@ -38,12 +38,16 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2024-03-01 (D-0) | 1–2.5 ft above 8,000 ft; valley uncertain | 22–42"; 16–21" in town | hit up high, low in valley |
 | jackson-2024-12-26 (cycle) | 2–4 ft above 8,000 ft over 5 days; Mon the best day | ~3 ft; Mon deep powder (Targhee 20:1) | hit |
 | jackson-2025-01-10 (D-2 → D-0) | 6–12" → 8–16" Targhee, 7–14" JHMR top; Sat the powder day | 17" Targhee, 9–14" JHMR; Sat deep and light | hit (Targhee top end) |
+| jackson-2025-03-13 (best days, D-3 → D-1) | Sat–Sun best → Sat best, Sun 50–60 mph SW and dense; Tue best after the front | Sat ~14:1 powder; Sun 7:1, 71 mph gust; Tue 14" Targhee right side up | hit |
 | jackson-2025-12-27 (best day, D-4 → D-2) | Sat, else Sun → Sun morning for wind-held terrain | Sat major wind closures; Sun best day of season | hit |
 
 ## More observed tendencies
-- Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases. `[case:5]`
-- Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:3]`
-- Best snow-level source in AR storms; beat NWS Riverton by 1,000–2,000 ft twice. `[case:1]`
+- Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases.
+  `[case:5 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26]`
+- Calls the best ski day inside a messy pattern, days ahead, and is usually right.
+  `[case:4 jackson-2025-02-01, jackson-2025-12-27, jackson-2024-12-26, jackson-2025-03-13]`
+- Best snow-level source in AR storms; closer than NWS Riverton in both on file (by 1,000–2,000 ft
+  in one). `[case:2 jackson-2025-12-24, jackson-2025-02-01]`
 - Picks sides in model disagreements and says why (e.g. multi-model warm consensus vs GFS).
 
 ## How to weight him

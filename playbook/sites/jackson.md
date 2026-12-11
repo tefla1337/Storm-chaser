@@ -48,6 +48,8 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
 - Upper-mountain holds don't need extreme flow: significant lift closures on Sat Dec 27 2025 with
   700 mb W–SW winds of roughly 40–50 kt during snow. Locally reported rule of thumb: the tram
   stops above ~70 mph gusts (SnowBrains report, Feb 2025). `[case:1 jackson-2025-12-27]` `[prior]`
+- A warm-front SW wind day inside a deep cycle (71 mph summit gust, 7:1 snow) was the day to skip;
+  the mornings before and after were the good ones. `[case:1 jackson-2025-03-13]`
 
 ## Best verification data
 Alan Smith's recaps (totals, snow-to-liquid ratio, density, peak gusts), JHMR and Targhee

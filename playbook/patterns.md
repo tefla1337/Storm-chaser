@@ -24,7 +24,7 @@ pattern comes in cold enough and calm enough to ski well. Windows inside it
 **When:** a warm front or warm sector after a cold start; also a warm-advection surge in the
 middle of a multi-day cycle (watch 700 mb warming).
 **Do:** lower the score. A brief cold finish adds little and dries out fast `[expert: Alan Smith, 2025-12-20]`.
-**Evidence:** `[case:3 jackson-2025-12-17, utah-2024-01-12, jackson-2024-12-26]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:4 jackson-2025-12-17, utah-2024-01-12, jackson-2024-12-26, jackson-2025-03-13]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P3 — Right-side-up storm or cycle
 **Rule:** dense first, light on top skis well; the best day is the last storm day or the morning after.
@@ -34,7 +34,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:8 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21]` `[yours]` `[prior]`
+**Evidence:** `[case:9 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -64,11 +64,12 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
 **Status:** working
 **When:** check 700–600 mb wind during the snowiest hours, not the daily average.
-**Thresholds so far (JHMR tram top):** 700 mb 60–80 kt → ~90 mph gusts and wind-affected snow;
+**Thresholds so far (JHMR tram top):** 700 mb 60–80 kt → ~70–90 mph gusts and wind-affected snow;
 ~40–50 kt W–SW during snow → significant lift closures, snow still good the next day.
-**Do:** lower the score for storm days; shift the target to the day after; note sheltered trees.
+**Do:** lower the score for storm days; shift the target to the calm day after, or the morning
+before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
-**Evidence:** `[case:3 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:4 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high
