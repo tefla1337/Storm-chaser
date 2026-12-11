@@ -16,7 +16,7 @@ The library leans on 2025–26, a record-warm season. Balance it.
 | Gap | Why it matters | Candidates |
 |---|---|---|
 | Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-12 / 2025-01 storms |
-| Normal and cold seasons, Jackson | Same | jackson-2025-01-01 (Jan 1–7 2025, ~3 ft); note: "4 ft Jan 9–15 2025" was wrong, see jackson-2025-01-10 |
+| Normal and cold seasons, Jackson | Same | more from 2022–23 / 2023–24 (jackson-2025-01-01 and -01-10 filed; "4 ft Jan 9–15 2025" was wrong) |
 | Wind busts (good totals, bad skiing) | P6 thresholds | more needed; candidates: jackson-2026-03-12 (multi-day wind event), Utah SW-wind storms; one filed (jackson-2025-03-13) |
 | Colorado local finales and busts | Tier 3 decisions, baseline | Winter Park / A-Basin cycles in 2023–24 and 2024–25 |
 | Lake-effect hits and misses | P4 vs cold NW-flow rule | live/utah-2026-12-12 verification; past Jim Steenburgh lake-effect posts |
@@ -51,3 +51,4 @@ the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17,
 - colorado-2024-12-27 (gap case: Colorado finale, normal season; pairs with jackson-2024-12-26)
 - utah-2024-12-13 (gap case: forecast busts both ways; northern track favored Jackson)
 - utah-2023-02-26 (gap case: cold season; westerly orographic, too big at the peak, cold culmination day)
+- jackson-2025-01-01 (gap case: normal season; cold dump, warm wobble, refills, then high pressure)

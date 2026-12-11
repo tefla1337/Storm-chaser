@@ -55,6 +55,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2023-04-03 (D-1) | SLC | Significant storm, rates to 3"/hr, moist unstable NW flow | 18–36" most, 60"+ LCC | hit (qualitative) |
 | utah-2024-02-15 (D-1) | SLC | 9–14" (25th–75th), "ceiling relatively low" | 15–21" at several resorts | low; percentiles too tight |
 | jackson-2024-12-26 (D-1) | RIW | 84+ h of snow, "impressive" totals (80%); 40% chance of valley rain/snow mix Sun | ~3 ft at 8–9k; valley rain Sun | hit (qualitative) |
+| jackson-2025-01-01 (D-1) | RIW | 60–80% for 6"+ in the Tetons Wed – Thu AM; advisories | 12–13" | hit |
 | jackson-2025-01-10 (D-1) | RIW | 8–14" Tetons; high pressure Mon night – end of week | 9–14" JHMR, 17" Targhee; dry Tue–Thu | hit (Targhee slightly over) |
 | jackson-2025-03-13 (weekend, D-3) | RIW | Light snow showers in the west; gusty wind Sat PM, stronger Sun | 17–30" Thu–Sat night; 71 mph summit gust Sun night | far low on snow, hit on wind |
 | jackson-2025-03-13 (Sun wind, D-1) | RIW | High Wind Warnings; 700 mb to 75 kt Sun evening; >3 in 5 for 6"+ Tetons Sun | 71 mph JHMR summit; 5–11" dense | hit |
