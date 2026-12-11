@@ -27,7 +27,7 @@ changes (new playbook files, roadmap, pipeline design) still need Aybars's OK.
             Snowmass Cirque chosen over Aspen Resort Summit; Freds Mt (Targhee) added (approved).
       - [ ] Sat Dec 12 ~9:45 am MT: verify the Dec 12 00z run was archived (scheduled check-in).
       - [ ] Discuss `pipeline/PROPOSAL.md` (lanes, effort ladder, open questions incl. a private repo).
-            WeatherBell products are personal-use: no WeatherBell images in the repo while it's public.
+            Repo stays public (decided Dec 11); rolling WeatherBell archive OK on its own branch.
 - [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 
 ## Tue Dec 15

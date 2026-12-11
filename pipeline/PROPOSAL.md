@@ -36,9 +36,9 @@ need his computer awake with Chrome (or the desktop app) signed in.
 - Browser steps (navigation, screenshots) cost more than the data. Batch everything into one run.
 
 ## Open questions for Aybars
-1. Repo private? WeatherBell products are for personal use; a private repo would let us keep a short
-   rolling archive of meteograms like the plumes. Private repos use GitHub Actions minutes (free tier
-   2,000/month); lanes A–C would use well under that.
+1. ~~Repo private?~~ **Decided Dec 11: stays public.** Rolling ~7-day archives of some products are
+   fine for personal use; keep longer only what a comparison or case needs. WeatherBell images, if
+   archived, go on their own branch with a source/personal-use note. If a provider ever asks, comply.
 2. Lane B: which levels besides 700 hPa (e.g. 500 hPa for the pattern, 600 hPa for Teton ridge-top wind)?
 3. Lane C: add CAIC sites for Vail Pass / Berthoud? Score its snow totals against CAIC and resort obs first.
 4. Brief format (separate to-do).
