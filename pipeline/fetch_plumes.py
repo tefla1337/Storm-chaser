@@ -7,12 +7,15 @@ The archive dir is the checked-out `plumes` branch. Layout:
   ens/<YYYYMMDDHH>/<CODE>.png     Utah Snow Ensemble plumes (82 members, 10 days)
   rrfs/<YYYYMMDDHH>/<CODE>.png    RRFS ensemble plumes, only for sites listed in rrfs_sites
   manifest.json                   latest run per product, per-site status, last check time
+  publish-times.csv               when each run first appeared (server Last-Modified, our fetch time);
+                                  never pruned, to learn when 12z runs post (or don't)
 
 Runs show up at uneven times (on Dec 11 2026 only 00z ensemble runs existed, posted ~11 UTC),
 so each check tries the newest few candidate runs and keeps whatever exists. Runs older than
 keep_days are pruned so the branch stays small (~0.8 MB per image).
 """
 import datetime as dt
+import email.utils
 import json
 import pathlib
 import shutil
@@ -102,6 +105,22 @@ def main():
         complete = [rc for rc, e in pman["runs"].items() if all(c in e for c in codes)] if codes else []
         pman["latest_complete_run"] = max(complete) if complete else None
         pman["sites"] = codes
+
+    # Publish-time log (never pruned): when each run first appeared on weather.utah.edu.
+    log = root / "publish-times.csv"
+    seen = set(l.split(",")[0] + "," + l.split(",")[1] for l in log.read_text().splitlines()[1:]) if log.exists() else set()
+    rows = []
+    for product, pman in manifest["products"].items():
+        for rc, entry in pman["runs"].items():
+            if entry and f"{product},{rc}" not in seen:
+                lm = sorted(email.utils.parsedate_to_datetime(e["last_modified"]).astimezone(dt.timezone.utc)
+                            for e in entry.values() if e.get("last_modified"))
+                first = lm[0].strftime("%Y-%m-%dT%H:%MZ") if lm else ""
+                rows.append(f"{product},{rc},{first},{min(e['fetched'] for e in entry.values())},{len(entry)}")
+    if rows:
+        header = "" if log.exists() else "product,run,first_last_modified,first_fetched,sites_at_first_seen\n"
+        with log.open("a") as f:
+            f.write(header + "\n".join(sorted(rows)) + "\n")
 
     manifest["last_check"] = now.isoformat(timespec="minutes")
     manifest["new_files_last_check"] = new_files

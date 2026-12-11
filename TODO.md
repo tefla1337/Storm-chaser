@@ -61,6 +61,11 @@ roadmap, pipeline design) still need Aybars's OK.
       `cases/BACKLOG.md` gaps (older-season Utah, Colorado finales and busts at Copper / A-Basin,
       utah-2025-12-05).
 
+- [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
+      Dec 11). 12z runs post late or not at all (Dec 9 12z: ~4:00 pm MT; 00z: ~4:05 am MT). Decide
+      whether the afternoon look (3:17 pm MT) should move later or add a later plume check. Keep the
+      current time until then.
+
 ## Sat Dec 12
 - [ ] ~9:45 am MT: verify the Dec 12 00z plume run was archived (check-in scheduled in the Dec 11 chat).
 - [ ] Same check-in: `flow` branch has the Dec 12 00z runs (5 models); `obs` branch filled; plumes branch has
