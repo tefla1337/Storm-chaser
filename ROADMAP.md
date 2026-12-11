@@ -82,6 +82,12 @@ regions counts once per region.
 
 Open-Meteo supplies the ensemble *numbers*; WeatherBell is for eyes on the pattern at WATCH.
 
+**Effort ladder (agreed Dec 11):** data depth scales with how close and how compelling a storm is,
+and with its tier. A site that looks dry for the period stops at OpenSnow and the Utah plumes. A
+storm on the radar adds the Open-Meteo flow table and WeatherBell multi-run trends; a Tier 1
+possibility gets the most. Base depth comes from the resort report (OpenSnow or the resort site),
+not SNOTEL. Status of each lane and the open questions: `pipeline/PROPOSAL.md`.
+
 ## 5. Working agreements
 - Commit content straight to `main`: cases, rule updates within the card format, live logs,
   scorecards.

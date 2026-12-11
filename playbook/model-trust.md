@@ -104,5 +104,11 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.
   One hit so far: 15" for Alta on Jan 1–2 2026, observed 15" (utah-2026-01-02).
 - **AI ensembles** (AIFS ENS, AI GFS ensemble, WeatherNext 2) vs physics ensembles at 4–10 days.
+  What ECMWF says about AIFS ENS `[expert: ECMWF Newsletter 185, 2025-10]`: up to 25% more skill than
+  IFS ENS on upper-air fields (the large-scale pattern), better 2 m temperature and early-range
+  precipitation; worse 10 m wind, weaker on precipitation extremes (~30 km grid), occasional anomalies
+  and cold biases over mountains, overdispersive aloft. So: lean on it for pattern and timing at 5–15
+  days, not for mountain totals or wind. On Open-Meteo's raw grid both ECMWF ensembles gave Alta less
+  than half the downscaled water (live/utah-2026-12-12).
 - **NBM in LCC:** said to do well there because it bias-corrects `[expert: Evan Thayer, 2025-03-15]`;
   it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`.

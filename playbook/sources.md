@@ -49,6 +49,24 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 
 ## Tool notes
 
+### CAIC WRF point forecasts (from Aybars, Dec 11 2026)
+- Plain text, hourly, 2 km WRF: `https://looper.avalanche.state.co.us/weather/ptfcst/wrfhr/current/<SITE>.txt`.
+  Sites so far: STEAMBOAT, FWAB (A-Basin), COPPERMTN, WINTERPARK, AHIGHLANDS (Aspen Highlands).
+  The folder isn't browsable, so new site names come from CAIC's pages.
+- Columns: temp, dewpoint, RH, wind dir/speed and gust (at the model surface), ceiling, visibility,
+  weather, precip, snow, wet-bulb; header gives the model elevation (Steamboat 9,593 ft); a summary
+  block gives totals. About 60 h long. Biases unknown: log it in `live/` before trusting it.
+- Also: CAIC's text weather discussion (avalanche.state.co.us/weather; thin unless a big storm) and
+  its station map, which includes ski-area stations.
+
+### Open-Meteo ensemble API (tested Dec 11 2026)
+- Has AIFS ENS (`ecmwf_aifs025_ensemble`) and IFS ENS (`ecmwf_ifs025`), 51 members each, with
+  per-member precipitation, snowfall, and 700 hPa temperature, wind speed and direction.
+  Freezing level came back empty for both. A raw 3-day pull for one site is ~290k characters, so
+  the pipeline must reduce it to percentiles before Claude reads it.
+- Raw ~25 km grid: use it for flow direction, 700 hPa wind and temperature, timing and agreement,
+  not mountain totals (see model-trust "To track").
+
 ### Utah Snow Ensemble (weather.utah.edu)
 From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html).
 `[expert: Jim Steenburgh, 2024-09]`

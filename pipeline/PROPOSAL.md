@@ -1,0 +1,44 @@
+# Pipeline proposal (draft, Dec 11 2026)
+
+For discussion with Aybars. Nothing here is built except where marked **live**. Principle (agreed):
+data depth scales with how close and how compelling a storm is, and with its tier.
+
+## Lanes
+
+| Lane | Source | How it's pulled | What it's for | Status |
+|---|---|---|---|---|
+| A | Utah Snow Ensemble plumes, 9 sites | GitHub Action, every 2 h, rolling 7 days (`plumes` branch) | Downscaled site totals, SLR, wet-bulb, spread and clusters | **live** |
+| A | RRFS ensemble plumes | Same Action; codes added to `plumes.json` only while a storm is within ~60 h | Short-range totals and timing | **live** (off by default) |
+| B | Open-Meteo IFS ENS + AIFS ENS | GitHub Action after 00z/12z; reduce to a small per-site table | 6-hourly 700 hPa wind, direction, temperature by percentile: flow, wind during the heaviest snow (P6), phases, agreement. Not totals. | proposed |
+| C | CAIC WRF point text (Colorado sites) | GitHub Action, keep the latest file per site | 2 km hourly timing, wet-bulb, surface wind at Colorado resorts | proposed; biases unknown |
+| D | Resort reports (base depth, open terrain) | Claude read of OpenSnow snow-report pages, or the resort site | Base depth at the resort, not SNOTEL | proposed |
+| E | WeatherBell: AIFS ENS and ECMWF ENS "Multi-run Total Snow" and "Member View" | Claude in Chrome, only when a target has a storm 3–10 days out | Run-to-run trend in one image; member clusters. Not totals (10:1, ~25 km). | proposed |
+| E | WeatherBell: ECMWF ENS 500 hPa anomaly, 3–4 frames (D+3/5/7/10) | Claude in Chrome, WATCH only | Ridge/trough timing; "dry from day X" (P7), cold change (P8) | proposed |
+| — | OpenSnow posts, NWS discussions, Jim's blog | Claude reads, after ~9:30 am MT | Expert inputs (unchanged) | running by hand |
+
+Lanes A–C run in GitHub Actions: no Claude usage and no dependence on Aybars's computer. Lanes D–E
+need his computer awake with Chrome (or the desktop app) signed in.
+
+## Effort ladder (per target, per run)
+| Radar state | Read |
+|---|---|
+| Dry for the period | OpenSnow summary + Utah plume glance. Stop. |
+| Storm signal 5–10 days out | + lane B flow table, + lane E multi-run trend (AIFS + ECMWF ENS) |
+| WATCH (4–6 days) or Tier 1 possibility | + lane E member view and 500 hPa frames, + NWS long-term section |
+| COMMIT (2–3 days) | + RRFS plumes on, + lane C (Colorado), + resort base, + all expert posts |
+| EXECUTE (0–1 day) | + avalanche center, roads (UDOT / CDOT / WYDOT), lift ops |
+
+## Rough Claude usage per daily run (estimates)
+- Fixed: reading the playbook and the latest live logs.
+- Utah plume images: ~3k tokens each at full size (1984×1962); cropping to the panels we read would
+  roughly halve that. Quiet day: 2–3 sites; busy day: all 9.
+- WeatherBell meteogram: ~1k tokens each (984×808 image). Lane B/C tables: a few hundred tokens per site once reduced.
+- Browser steps (navigation, screenshots) cost more than the data. Batch everything into one run.
+
+## Open questions for Aybars
+1. Repo private? WeatherBell products are for personal use; a private repo would let us keep a short
+   rolling archive of meteograms like the plumes. Private repos use GitHub Actions minutes (free tier
+   2,000/month); lanes A–C would use well under that.
+2. Lane B: which levels besides 700 hPa (e.g. 500 hPa for the pattern, 600 hPa for Teton ridge-top wind)?
+3. Lane C: add CAIC sites for Vail Pass / Berthoud? Score its snow totals against CAIC and resort obs first.
+4. Brief format (separate to-do).
