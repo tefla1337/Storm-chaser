@@ -13,7 +13,7 @@ roadmap, pipeline design) still need Aybars's OK.
    low) against the first storms in `live/`; adjust thresholds in `fetch_flow.py`.
 4. **Daily scan: built Dec 11** (`pipeline/SCAN.md`; briefs in `live/briefs/`, log in `live/radar.md`;
    scheduled ~10 am MT plus a conditional ~3:15 pm second look; phone notification daily). First run
-   Sat Dec 12: check the brief, cost, and that OpenSnow reads worked. Iterate the format with Aybars.
+   was Fri Dec 11 (task created 10:04 am MT, fired at 10:08): check the brief, cost, and that OpenSnow reads worked. Iterate the format with Aybars.
    Original note: one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.
@@ -47,8 +47,7 @@ roadmap, pipeline design) still need Aybars's OK.
 
 ## Open now
 - [x] First `live/season-2026-27.md` weekly note (Dec 11): bases and snowpack by site, storms so
-      far, chases used (none), the bar. Open question for Aybars: does the Nov Jackson trip with
-      Sarah count as the Tier 1?
+      far, chases used (none), the bar. Nov Jackson trip doesn't count as the Tier 1 (Aybars).
 - [ ] Storm check: Jackson Fri–Sat (Dec 11–12) plus an active pattern from Sun into next week
       (Alan, Dec 10). Open `live/jackson-…` if next week's storm reaches WATCH (4–6 days).
 - [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
