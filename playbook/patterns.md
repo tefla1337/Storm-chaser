@@ -56,7 +56,25 @@ chaser, not for snowpack or water supply.
   upper-mountain holds. Colorado: I-70 / Vail Pass / Berthoud Pass closures.
 - **Chase verdict:** don't arrive for the peak. Target the tail and the clearing day, and
   check whether you can actually get up the canyon or over the pass.
+- **Your example:** Jan 2024 SLC chase (left Denver Jan 12). I-80 closed for wind, the detour
+  via Steamboat closed too, overnight 2 hours short of SLC. Huge snow but very high winds,
+  variable quality, terrain slow to open. `[yours]` (case to be filed)
+- The drive is part of the "too big" risk: wind closures on I-80 and I-70 can stop you before
+  the canyon does. `[yours]`
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
+
+## P7 — Cycle finale (Aybars's favorite target)
+`[yours]`
+
+- A storm cycle builds conditions progressively; then a final storm (even only ~12") is followed
+  by high pressure that stays cool with cooperative winds.
+- Result: one storm day plus several stellar bluebird days on a deep, soft base.
+- Can beat chasing the biggest single storm: lower closure risk, better conditions per day.
+- **What to check:** how many storms in the cycle, the density stack of the last one,
+  temperatures and winds for 2–3 days after (does it stay cool? does wind strip it?).
+- **Chase verdict:** GO when the finale is forecast to be right-side up and the post-storm high
+  stays cool and calm. Arrive for the last storm day or the morning after.
+- Cases needed to define "stays cool enough" and the wind limit.
 
 ## P6 — Wind board
 `[yours]` `[case:1]`

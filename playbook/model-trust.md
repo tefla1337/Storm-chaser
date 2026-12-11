@@ -29,6 +29,12 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 - OpenSnow's model blend overdid peak gusts at the extreme end: forecast well over 100 mph,
   observed 90 mph at the JHMR tram. Trimming about 10% off extreme blend gusts verified.
   `[case:1 jackson-2025-12-17]`
+- 700 mb winds of 60–80 kt during heavy snow (NWS Riverton's D-1 number) produced 90 mph
+  gusts at the JHMR tram top, lift closures and wind-affected snow. First anchor for the P6
+  wind-board threshold. `[case:1 jackson-2025-12-17]`
+- NWS range-wide totals ("above 8,500 ft across the Tetons, Gros Ventre and Winds") ran
+  well above resort observations; the resort-specific OpenSnow call was closer.
+  `[case:1 jackson-2025-12-17]`
 - Strong diverging winds aloft (jet streak) can push heavy precipitation into the valleys
   well beyond what was expected. `[expert: Alan Smith, 2025-12-18]`
 

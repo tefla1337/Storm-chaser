@@ -17,7 +17,9 @@ Big picture: ridge/trough position, jet, moisture source, airmass. 2-4 sentences
 |---|---|---|---|---|---|
 
 ## How the call evolved
-Totals, snow levels and wind calls by lead time and source.
+Totals, snow levels and wind calls by lead time and source. Include the NWS discussion
+for the site's office (see `playbook/sources.md`) at each lead time alongside the
+OpenSnow forecaster and any Jim Steenburgh post. Note model-trust statements from each.
 
 | Lead | Source | Call | Confidence stated | Models trusted / discounted |
 |---|---|---|---|---|

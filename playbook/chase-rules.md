@@ -31,6 +31,40 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
   unless something specific changes the picture.
 - For pattern P5 (too big), aim for the tail and the clearing day, not the peak.
 
+## The season-level bar (from Aybars's answers below) `[yours]`
+- **Tier 1 budget for 2026–27:** 2–3 chases total. One or two solo "ski-bum" trips (2–4 days,
+  cheapest decent lodging; SLC is cheaper than Jackson) and maybe one longer trip with Sarah.
+- **So the real question is relative:** is this likely one of the 2–3 best cycles of the
+  season? On a bad year the best storm may still be mediocre; on an average year the best is
+  usually a big one.
+  - Planned system support (phase 2): place each forecast cycle in the historical distribution
+    of storm cycles at the site (rarity percentile), alongside season-to-date and the outlook.
+  - With a fixed number of chases, the bar should start high early in the season and come down
+    as the season runs out with chases unused. `[prior]` (a standard limited-choices decision rule)
+- **Target conditions for a Tier 1 trip:** 20–40" across the cycle, right-side up, low density
+  (not ~9:1 slop), not wind-hammered; 2–3 good days; a bluebird day after is a big plus.
+- **Pattern preference:** often better to chase the end of a good cycle (pattern P7) than the
+  biggest single storm.
+- **Local Colorado chasing:** nearly any day works, so the bar is low.
+- **Lead time:** 2–3 days to commit is fine; earlier heads-up (3–5 days) to start tentative
+  plans. Trips with Sarah need 3–5 days' notice and ideally dog-friendly lodging.
+- **Weekends:** soft preference for longer chases (easier to flex work); not a hard rule.
+- **Lodging:** SLC → cheap, well-reviewed Airbnb. Jackson → Victor/Driggs, Idaho (cheaper);
+  Teton Pass conditions therefore matter every day of a Jackson trip.
+- **Routes:** prefers I-70 over I-80 to Utah. Roads, not the car, are the limit.
+- **Aspen:** get there very early or stay over; car camping is strictly enforced now.
+
+## Past chases → cases to file (priority)
+| Chase | Dates | How it went | Case |
+|---|---|---|---|
+| SLC | Jan 12, 2024 + | Roads closed (I-80 wind, detour closed), huge snow, high wind, variable, slow openings | utah-2024-01-12 (P5) |
+| Jackson with Sarah | Feb 1–9, 2025 | Some good, some bad; very variable; not worth that many days; "chased the wrong storm" | jackson-2025-02-01 |
+| Aspen Highlands | ~Feb 18, 2026 | Great snow, low base; fun but not quite worth it; car-camping trouble | colorado-2026-02-18 |
+| Alta/Snowbird with a friend | Apr 2–3, 2026 | Solid, variable quality; worth it in a rough season. Apr 3 best day | utah-2026-04-02 |
+
+Note: the last entry of your notes below (Jan 2024) is cut off mid-sentence ("It wa...").
+Add the rest when you get a chance.
+
 ## TODO — needs Aybars
 - [x] Season pass(es): Ikon / Epic / other?
       Full ikon

@@ -6,8 +6,23 @@
 | Wasatch Weather Weenies — Jim Steenburgh | Wasatch | Public: wasatchweatherweenies.blogspot.com | Academic, strongest on model limits. Not daily. |
 | OpenSnow Utah Daily Snow — Evan Thayer | Utah | Subscriber: opensnow.com/dailysnow/utah | Daily in season. Uses OpenSnow PEAKS models + NBM. |
 | OpenSnow Jackson Hole–Targhee Daily Snow — Alan Smith | Tetons | Subscriber: opensnow.com/dailysnow/jacksonhole | Daily. Posts measured recaps (SLR, density, peak gusts) — great for verification. |
-| NWS Area Forecast Discussions | All | Public: SLC (Utah), RIW (Jackson), BOU/GJT (Colorado), ABQ (Taos) | Forecasters often say which models they discount. |
+| NWS Area Forecast Discussions (AFDs) | All | Public, archived (see below) | Issued about twice a day, so they show how a call evolves. Forecasters often say which models they trust or discount. Public domain: short verbatim quotes are fine in cases. |
 | Avalanche centers | All | Public: UAC, Bridger-Teton, CAIC, Taos Avalanche Center | Danger level + wind slab info feed the "too big" and "wind board" checks. |
+
+### NWS offices by site
+| Office (AFD id) | Covers |
+|---|---|
+| Salt Lake City (AFDSLC) | Alta, Snowbird, Big Cottonwood |
+| Riverton (AFDRIW) | JHMR, Targhee, Teton Pass |
+| Pocatello (AFDPIH) | Victor / Driggs (lodging, west side of the Tetons) |
+| Boulder (AFDBOU) | Winter Park, Copper, A-Basin, I-70 / Berthoud Pass |
+| Grand Junction (AFDGJT) | Aspen, Steamboat |
+| Albuquerque (AFDABQ) | Taos |
+
+**Archive (Iowa Environmental Mesonet), plain text by office and date:**
+`https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDSLC&sdate=2025-12-16&edate=2025-12-17&fmt=text&limit=10`
+Latest only: `...retrieve.py?pil=AFDSLC&limit=1&fmt=text`. Not reachable from the Claude cloud
+shell; open it in the browser (or from GitHub Actions in phase 2).
 
 OpenSnow post URLs follow `opensnow.com/dailysnow/<region>/post/<ID>`; IDs are per-region, and each
 post links to the previous one. A web search finds older posts by date. Read through the user's
