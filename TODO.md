@@ -22,8 +22,12 @@ changes (new playbook files, roadmap, pipeline design) still need Aybars's OK.
       (maybe Steamboat Springs), Berthoud Pass, E Eisenhower Tunnel, Snowmass Cirque or Aspen Resort
       Summit, Vail Pass, JHMR-Rendezvous Bowl; RRFS plumes only when something is in short range.
       Run times vary, so grab whatever run is newest. Plumes are plain PNGs (codes and address in
-      `playbook/sources.md`), so a GitHub Action can archive them with no browser or Claude usage.
-      Include a usage estimate per daily run (Pro plan limits).
+      `playbook/sources.md`). Include a usage estimate per daily run (Pro plan limits).
+      - [x] Plume archive Action live Dec 11 (`pipeline/plumes.json`, `plumes` branch, rolling 7 days).
+            Snowmass Cirque chosen over Aspen Resort Summit; Freds Mt (Targhee) added (approved).
+      - [ ] Sat Dec 12 ~9:45 am MT: verify the Dec 12 00z run was archived (scheduled check-in).
+      - [ ] WeatherBell lane: agree what to pull (proposal sent Dec 11). Products are personal-use
+            only, so read and log numbers; never archive WeatherBell images in this public repo.
 - [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 
 ## Tue Dec 15
