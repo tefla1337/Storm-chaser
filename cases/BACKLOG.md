@@ -15,12 +15,15 @@ Mix of big hits, busts, warm storms, wind closures and too-big storms. 10–15 p
 
 | Candidate | Why |
 |---|---|
-| utah-2026-01-02 | Alta's biggest storm of 2025–26 (29") into a bluebird powder day; first cold storm after the warm December |
-| jackson-2026-01-03 | Early-Jan cold-front storm Alan flagged as the best chance of quality snow after the Dec 28 finale |
 | utah-2025-12-05 | Dense AR "concrete" (15" at 12% at Collins, Dec 6) that built the base |
 
 Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking each post's
 "Previous Daily Snow" link.
+
+## Next: NWS backfill
+Cases with no NWS discussion yet: jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04,
+utah-2025-02-13, colorado-2025-02-21, colorado-2025-03-23, colorado-2026-02-18. Thin (one AFD):
+jackson-2025-12-17, utah-2024-01-12. Add the office's AFD at ~D-3 and ~D-1 to each.
 
 ## Done
 - jackson-2025-12-17 (pilot)
@@ -35,3 +38,4 @@ Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking 
 - colorado-2025-02-21, colorado-2025-03-23 (yours, summaries only)
 - jackson-2025-12-24, jackson-2025-12-27 (one cycle, two cases: warm half + forecast arc; wind-hold Saturday + finale Sunday)
 - utah-2025-12-24 (same system as the Jackson pair; split-trough comparison)
+- utah-2026-01-02, jackson-2026-01-03 (paired; Utah finale was the better Tier 1 target)

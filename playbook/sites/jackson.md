@@ -14,6 +14,8 @@ Tier 1 target. About 8–9 hours' drive from Denver.
 - **WSW flow:** strong winds aloft push the heaviest snow onto the upper east side of the range,
   which favors JHMR over Targhee. `[expert: Alan Smith, 2025-12-17]` `[case:1 jackson-2025-12-17]`
 - **WNW flow:** favors Targhee for the deepest totals. `[expert: Alan Smith, 2025-12-03]`
+  `[case:1 jackson-2026-01-03]` (Jan 8 2026: Targhee 8" at 15:1 vs 3" at JHMR; Jan 1–2 west flow
+  also favored Targhee)
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
   dense snow (see pattern P1). `[case:1]`
 

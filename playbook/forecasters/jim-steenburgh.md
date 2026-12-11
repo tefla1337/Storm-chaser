@@ -21,6 +21,10 @@ readers to official forecasts and road conditions.
   because the rain lasted longer. Flagged HRRR as wet and its snowfall as ignoring rain losses.
   `[case:1 utah-2025-12-24]`
 
+- Jan 3 2026: Utah Snow Ensemble mean ~3" water / ~40" through Jan 10 at Collins, flagged "an
+  upward trend". Observed ~4.6" / ~49" from storms 2–3: the trend call was right, the mean low.
+  `[case:1 utah-2026-01-02]`
+
 ## How to weight him
 Top input for Wasatch model-trust judgments. Not a ski-quality or chase forecaster; the system
 translates his read into a ski decision.

@@ -39,7 +39,7 @@ chaser, not for snowpack or water supply.
 - **Chase verdict:** lower the score even when totals look big.
 
 ## P3 — Right-side-up storm
-`[prior]` `[case:3 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24]` `[yours]`
+`[prior]` `[case:5 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03]` `[yours]`
 
 - Apr 2026 Alta/Snowbird: 6–8" dense (Mar 31 night), then ~12" colder and fluffier (Apr 2),
   then clearing. ~30" at about 10:1 overall still skied "really fun"; the clearing day was best.
@@ -47,6 +47,9 @@ chaser, not for snowpack or water supply.
 - Dec 2025 JHMR/Targhee: rain to 9–10k, then two cold fronts with 12–17" going dense → medium.
   Buried the rain crust; the clearing day after was the best of the season. `[case:1 jackson-2025-12-24]`
 
+- Jan 2026 Wasatch, a right-side-up *cycle*: 13" at ~7:1, 27" of graupel at ~7.5:1, then 22" at
+  ~22:1 → best day of the season. Tetons the same week: 8–9:1 → 10:1 → 12.5–15:1.
+  `[case:2 utah-2026-01-02, jackson-2026-01-03]`
 - Starts warmer or wetter, ends colder: dense base, lighter snow on top. The classic good storm.
 - A right-side-up cold half can rescue a storm whose warm half rained on the base; judge the
   stack from the first cold snow up, not from the storm total. `[case:2 jackson-2025-12-24, utah-2025-12-24]`
@@ -91,7 +94,7 @@ chaser, not for snowpack or water supply.
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]` `[case:6 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24]`; missed opportunity in `[case: utah-2024-01-12]`
+`[yours]` `[case:7 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02]`; missed opportunity in `[case: utah-2024-01-12]`
 
 The strongest-evidenced pattern so far, and the one behind Aybars's best days (Winter Park
 Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
@@ -106,6 +109,13 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
   Dec 28 2025 ~5 days (dry spell) and ~4 days (Sunday named as the fallback day). `[case:3]`
 - **If the last storm day is a wind-hold day, the morning after is the target**, not the storm day.
   `[case:1 jackson-2025-12-27]`
+- **Commit on the setup, not the finale's forecast total.** Jan 2026 Wasatch: a 27" dense base
+  already down, a cold NW-flow finale forecast at only 5–10", and "dry from Jan 10" visible 4–6
+  days out. The finale gave 22–27" at ~22:1 and a bluebird Fri Jan 9, the best day of the season.
+  `[case:1 utah-2026-01-02]`
+- **When both Tier 1 regions have a finale the same week, pick the lighter finale snow and the
+  clearer day after.** Jan 8–9 2026: Utah (22:1, bluebird) beat Jackson (15:1 at Targhee only,
+  cloudy Friday). `[case:2 utah-2026-01-02, jackson-2026-01-03]`
 - Local version (Colorado day trips): the bar is low and timing is everything; aim for the last
   refresh before the dry spell.
 - Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.

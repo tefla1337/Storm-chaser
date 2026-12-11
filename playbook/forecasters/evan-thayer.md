@@ -21,10 +21,18 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2025-02-13 (final storm, D-1) | 5–10" (4–8" by first chair) | 10–13" Cottonwoods | slightly low |
 | utah-2025-12-24 (warm half, D-0) | 3–6" very highest Cottonwoods by Thu night | 2" at Collins (rain to 9,600 ft) | high |
 | utah-2025-12-24 (storm total, D-2 → D-0) | 6–12", up to 20" Cottonwoods → 12–20" Cottonwoods | Snowbird 19", Alta 16" | hit (lower half; flagged big bust potential at D-2) |
+| utah-2026-01-02 (storm 1, D-1 / D-0) | 6–12" above 9,000 ft; PEAKS 15" Alta | Alta 15" (Collins 13" from 1.75") | hit |
+| utah-2026-01-02 (storm 2, D-0) | up to 27" upper LCC; 1–2.5" water | Alta 27"; 3.61" water | hit on snow, low on water |
+| utah-2026-01-02 (storm 3, D-1) | 5–10"; Alta 10" (down from 15") | Alta 22", Snowbird 27" | far low (cold NW-flow orographics) |
+| utah-2026-01-02 (pattern, D-3 to D-6) | cold storm Thu, then dry from Jan 10 | dry ~Jan 9–20 | hit |
 | utah-2025-02-13 (pattern, D-4) | final storm then dry through end of Feb | dirty ridge, mostly dry into early March | hit |
 
 - Flags bust potential honestly in warm, split-trough storms ("not an equal-opportunity storm"),
   and his ranges held. `[case:1 utah-2025-12-24]`
+
+- Runs low in cold NW-flow orographic events in LCC (Jan 8 2026), even while calling them
+  "wildcards" with upside; add to his number when the airmass is very cold and the base is down.
+  `[case:1 utah-2026-01-02]`
 
 ## How to weight him
 Primary daily input for Utah. Track whether his totals run high or low by pattern.

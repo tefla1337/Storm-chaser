@@ -17,6 +17,12 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
   not as "a band will hit the Cottonwoods". `[prior]`
 - **Use:** ensemble range plus climatology (upper Cottonwoods favored over many events).
   Don't trust any single run's band placement.
+- **Cold orographic NW flow in LCC is different from lake-effect bands: lean to the upper half of
+  the ensemble range.** Jan 8 2026: the blend fell from 15" to 10" for Alta at D-1 as the flow
+  trended more northerly; observed 22" at Alta and 27" at Snowbird from 1.02" of water (~22:1).
+  NWS SLC's ensemble range (8" to >20" upper Cottonwoods) caught it at the top. Dec 27 2025 (a
+  weakened front) gave LCC 11–13" in NW flow, mid-range. `[case:2 utah-2026-01-02, utah-2025-12-24]`
+  This matches the Teton rule below: cold orographic snow over-delivers.
 
 ### Warm southwest flow / atmospheric river, Wasatch
 - HRRR snowfall doesn't account for rain losses near the melting layer; place the rain line with
@@ -24,6 +30,9 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 - Christmas 2025: HRRR 1.5" water / 8.4" snow at Alta-Collins vs 1.01" / 2" observed; the RRFS
   ensemble's 0.45–1.2" bracketed the water. NWS SLC's "rain below 9,000–9,500 ft" verified.
   `[case:1 utah-2025-12-24]`
+- Warm SW storms can beat their water forecasts badly: Jan 1–2 2026 gave 1.75" vs 0.75–1.5", and
+  Jan 4–5 gave 3.61" vs 1–2.5" at Alta-Collins. Snow was capped by density (graupel, ~7–7.5:1),
+  not by water. Forecast the water high and the SLR low. `[case:1 utah-2026-01-02]`
 
 ### Split troughs (cold front after an AR)
 - Same system, Dec 26–27 2025: the northern branch tracked across the northern Rockies and the
@@ -69,11 +78,14 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 ### Cold orographic setups vs warm-front waves (Tetons)
 - Models, even high-res ones, often run low on snowfall in weak-disturbance orographic setups.
   `[expert: Alan Smith, 2025-02-08]`
-- **Cold, moist W–WNW orographic snow over-delivers; warm-front waves under-deliver.** Dec 2025:
+- **Cold, moist W–WNW orographic snow over-delivers; warm-front waves under-deliver.**
+  Refinement: it is the orographic forcing, not only the cold, that over-delivers. Jan 1–2 2026 was
+  mild and dense (8–9:1) but forced by W flow perpendicular to the range in a stable atmosphere,
+  and gave 7–13" vs 2–6" at D-2. `[case:1 jackson-2026-01-03]` Dec 2025:
   the cold wave gave 12–14" vs 4–8" forecast at JHMR upper; the warm-front wave gave 4–6" vs a
   share of 8–18". Feb 2025: storm 2 (moderate W–WSW, cold) was forecast at D-4 like the ~7–14"
   storm before it and produced ~47" at Rendezvous and Targhee. Lean high on cold orographic
-  phases and low on warm-front phases. `[case:3 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24]`
+  phases and low on warm-front phases. `[case:4 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03]`
   `[contradicted: 0]`
 - Christmas 2025: the cold half (two fronts, W–SW then brief NW) trended 4–12" (D-2) → 7–16" (D-0)
   and verified 12–17" at the resorts; NWS ensembles gave Sat only a 1 in 3 chance of 6"+. The
@@ -83,6 +95,9 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
 ### Downscaled guidance (Wasatch)
 - The U of U GFS-downscaled Little Cottonwood forecast tracked the Feb 20, 2025 storm on schedule
   at D-0. `[expert: Evan Thayer, 2025-02-20]`
+- Utah Snow Ensemble at D-6 (Jan 3 2026): mean ~3" water / ~40" at Alta-Collins through Jan 10;
+  observed ~4.6" / ~49" from the last two storms alone. The mean ran low on a wet warm storm plus a
+  cold orographic one; its upper members were the better guide. `[case:1 utah-2026-01-02]`
 
 ### Any mountain site
 - Global models at about 25 km smooth the terrain and undercount orographic precipitation.

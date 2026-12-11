@@ -24,6 +24,10 @@ Tier 1 target. About 8 hours' drive from Denver.
 
 - In shallow northerly post-frontal flow, the best enhancement can shift down-canyon (White Pine in
   LCC, Mill D in BCC) rather than the upper canyon. `[expert: Evan Thayer, 2025-02-19]`
+  Jan 8 2026: flow trended northerly; Snowbird 27" vs Alta 22". `[case:1 utah-2026-01-02]`
+- Snowbird SNOTEL went from below to 113% of median in one storm (Jan 4–5 2026, 3.6" of water)
+  while low and mid elevations stayed at record lows: in warm seasons, judge the base by
+  elevation, not the statewide number. `[case:1 utah-2026-01-02]`
 
 ## Quality notes
 - Cold post-frontal snow has high snow-to-liquid ratios: small water amounts can still give

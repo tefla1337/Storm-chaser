@@ -14,7 +14,10 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - They forecast for public impacts (roads, valleys, warnings), not ski quality.
 - Riverton runs low on Teton snow levels in AR storms and low on cold orographic totals
   ("continental front, little moisture"), and high on range-wide totals in warm storms.
-  `[case:2 jackson-2025-12-17, jackson-2025-12-24]`
+  `[case:3 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03]`
+- Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
+  but its headline level (advisory vs warning) can understate a big warm storm up high.
+  `[case:2 utah-2025-12-24, utah-2026-01-02]`
 
 ## Calibration so far
 | Case | Office | Call (lead) | Observed | Verdict |
@@ -26,4 +29,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-12-27 (Sat wind) | RIW | 700 mb below 50 kt; high gusts isolated (D-0) | Significant JHMR lift closures | public-impact wind call, not a ridgetop forecast |
 | utah-2025-12-24 (snow level) | SLC | Rain below 9,000–9,500 ft N Utah through Thu AM (D-1) | Rain to 9,600 ft at Collins | hit |
 | utah-2025-12-24 (cold half) | SLC | 6–12", up to 20" upper Cottonwoods; high confidence (D-0) | Alta 16", Snowbird 19" storm totals | hit |
+| utah-2026-01-02 (storm 2) | SLC | Warm, moisture-rich; Winter Weather Advisory only (D-1) | 27–35" Cottonwoods, 3.6" water | under-signaled |
+| utah-2026-01-02 (storm 3) | SLC | Upper Cottonwoods 8" to >20" depending on NW-flow duration (D-1) | Alta 22", Snowbird 27" | hit (top of range) |
+| jackson-2026-01-03 (storm 2) | RIW | 8–16" mtns, 18–24" locally Tetons, through Mon AM (D-1) | 7–13" by Mon AM | high |
+| jackson-2026-01-03 (storm 3) | RIW | 4–8" Tue + 12–18"+ Tue night – Wed; Thu "much lighter" (D-1) | 8–14" two-day; Thu 8" Targhee | high Tue–Wed, low Thu |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
