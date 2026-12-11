@@ -79,10 +79,21 @@ chaser, not for snowpack or water supply.
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]` `[case:1 utah-2026-04-02]`; missed opportunity in `[case: utah-2024-01-12]`
+`[yours]` `[case:3 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23]`; missed opportunity in `[case: utah-2024-01-12]`
 
-- A storm cycle builds conditions progressively; then a final storm (even only ~12") is followed
+The strongest-evidenced pattern so far, and the one behind Aybars's best days (Winter Park
+Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
+
+- A storm cycle builds conditions progressively; then a final storm (even only ~8–12") is followed
   by high pressure that stays cool with cooperative winds.
+- **Cumulative benefit:** how soft and deep the base already is matters as much as the final
+  total. 8–9" on a freshly refreshed base skied amazing (A-Basin). Track the last 5–10 days of
+  storms, not just the next one.
+- **The tell:** forecasts say "dry from day X," with snow the night before X. That morning is the
+  target. In the Winter Park case it was visible ~4–5 days ahead; at A-Basin ~2 days.
+- Local version (Colorado day trips): the bar is low and timing is everything; aim for the last
+  refresh before the dry spell.
+- Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.
 - Result: one storm day plus several stellar bluebird days on a deep, soft base.
 - Can beat chasing the biggest single storm: lower closure risk, better conditions per day.
 - **What to check:** how many storms in the cycle, the density stack of the last one,

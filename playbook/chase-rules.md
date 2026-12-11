@@ -62,7 +62,7 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
 | Aspen Highlands | ~Feb 18, 2026 | Great snow, low base; fun but not quite worth it; car-camping trouble | colorado-2026-02-18 |
 | Alta/Snowbird with a friend | Apr 2–3, 2026 | Solid, variable quality; worth it in a rough season. Apr 3 best day | utah-2026-04-02 |
 
-All four are now filed in `cases/` (Aspen is partial).
+All four are now filed in `cases/` (Aspen is partial). Two local day trips are filed too: Winter Park Feb 21 2025 and A-Basin Mar 23 2025 (both pattern P7).
 
 ## Rules learned from your past chases `[yours]`
 - **Big precip ≠ good skiing.** Total water, density stack, wind, access and timing together decide
@@ -78,6 +78,7 @@ All four are now filed in `cases/` (Aspen is partial).
 - **Right-side-up double storms into a clearing day work.** (Apr 2026)
 - **Base depth matters.** On a thin base, discount the totals; check open terrain. (Feb 2026)
 - **Aspen logistics:** arrive very early or book a place; no car camping. (Feb 2026)
+- **The best days are cycle finales.** The last refresh before a forecast dry spell, on a base that recent storms already softened. Even 8–9" can be all-time. (Winter Park Feb 21 2025, A-Basin Mar 23 2025, Alta Apr 3 2026)
 
 ## TODO — needs Aybars
 - [x] Season pass(es): Ikon / Epic / other?
