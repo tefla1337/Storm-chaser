@@ -21,6 +21,11 @@ Tier 1 target. About 8–9 hours' drive from Denver.
 - Aybars stays in Victor/Driggs, so Teton Pass matters every day of a Jackson trip, not just
   on arrival. Pocatello NWS (AFDPIH) covers Victor/Driggs.
 
+- Moderate W–WSW flow in a cold airmass is a powerhouse setup (~47" in four days, Feb 2025) with a
+  huge shadow on the valley (31" Raymer vs 0.8" in town). `[case:1 jackson-2025-02-13]`
+- A deep saturated column (to ~20,000 ft) spills much more snow onto the east side and the valley
+  than WNW flow normally allows. `[expert: Alan Smith, 2025-12-05]`
+
 ## Snow levels that matter
 - ~6,500–7,000 ft: rain at the JHMR base and in the valley; upper mountain fine.
 - ~7,500–8,000 ft: rain can reach JHMR mid-mountain and Targhee's base.

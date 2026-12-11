@@ -25,8 +25,12 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2025-12-17 (Wed gusts) | 70–100+ mph | 90 mph tram | hit |
 | jackson-2025-02-01 (pattern, D-3) | Sat Feb 1 best day; Sun–Mon AR with rain possibly to 8,000–8,500 ft; sided with warm ECMWF/UK/ICON over cold GFS | Rain to 7,000–7,500 ft, ~8:1 snow, 72–80 mph gusts | hit (warm call right; snow level slightly high) |
 | jackson-2025-02-01 (Fri night Jan 31 – Sat, D-3) | 5–12" above 8,000 ft | 4–9" Fri night (8–9" top of JHMR); 2-day totals to Sun AM 9–15", but those include the start of the AR | roughly in range |
+| jackson-2025-12-04 (D-0 total) | 1–3 ft | ~18–19" by Sat AM (cold wave over, warm wave well under) | low end |
+| jackson-2025-02-13 (storm 1, D-2) | 7–14" above 8,000 ft | 8–21" | hit |
+| jackson-2025-02-13 (storm 2, D-4) | "similar" to storm 1, lower confidence | ~47" Rendezvous / Targhee | far low (cold orographic setup) |
 
 ## More observed tendencies
+- Tends to be low on cold W–WNW orographic phases and high on warm-front phases. `[case:2]`
 - Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:2]`
 - Picks sides in model disagreements and says why (e.g. multi-model warm consensus vs GFS).
 

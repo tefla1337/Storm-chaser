@@ -79,7 +79,7 @@ chaser, not for snowpack or water supply.
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]` `[case:3 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23]`; missed opportunity in `[case: utah-2024-01-12]`
+`[yours]` `[case:4 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13]`; missed opportunity in `[case: utah-2024-01-12]`
 
 The strongest-evidenced pattern so far, and the one behind Aybars's best days (Winter Park
 Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
@@ -94,6 +94,8 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
 - Local version (Colorado day trips): the bar is low and timing is everything; aim for the last
   refresh before the dry spell.
 - Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.
+- Finales can line up across regions in the same week (Alta Feb 20 and Winter Park Feb 21, 2025).
+  When they do, the local option usually wins on cost. `[case:2]`
 - Result: one storm day plus several stellar bluebird days on a deep, soft base.
 - Can beat chasing the biggest single storm: lower closure risk, better conditions per day.
 - **What to check:** how many storms in the cycle, the density stack of the last one,
@@ -103,7 +105,13 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
 - Cases needed to define "stays cool enough" and the wind limit.
 
 ## P8 — Warm cycle, then a cold pattern change
-`[case:1 jackson-2025-02-01]` `[yours]`
+`[case:2 jackson-2025-02-01, jackson-2025-02-13]` `[yours]`
+
+- Same month, opposite outcomes (Jackson Feb 2025): the warm week had an anomalously warm airmass,
+  an AR, strong WSW winds (72–90 mph), snow levels 6,500–7,500 ft and ~8:1 snow. The cold cycle
+  had arctic air in place first, moderate W–WSW flow, valley-floor snow levels and 47–70" in six
+  days. Those are the variables to compare.
+- The cold change was on the radar at D-5 (Feb 8) and a solid call by D-2 (Feb 11).
 
 - A warm, wet run of storms ends with a cold front, and a colder, active pattern follows.
 - The cold side is the target. Feb 2025 Jackson: a week of warm AR storms, then the cold end of

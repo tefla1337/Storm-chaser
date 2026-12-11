@@ -21,6 +21,9 @@ Tier 1 target. About 8 hours' drive from Denver.
   `[expert: Jim Steenburgh, 2026-12-10]`
 - Southwest pre-frontal flow is often dry and windy here. `[expert: Jim Steenburgh, 2026-12-10]`
 
+- In shallow northerly post-frontal flow, the best enhancement can shift down-canyon (White Pine in
+  LCC, Mill D in BCC) rather than the upper canyon. `[expert: Evan Thayer, 2025-02-19]`
+
 ## Quality notes
 - Cold post-frontal snow has high snow-to-liquid ratios: small water amounts can still give
   several inches. `[expert: Evan Thayer, 2026-12-10]`

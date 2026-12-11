@@ -48,9 +48,19 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
   differed only in degree (wet-bulb zero ~7,000 vs ~6,000 ft). When both show it, believe it.
   `[case:1 utah-2024-01-12]`
 
-### Weak, cold orographic setups (Tetons)
+### Cold orographic setups vs warm-front waves (Tetons)
 - Models, even high-res ones, often run low on snowfall in weak-disturbance orographic setups.
   `[expert: Alan Smith, 2025-02-08]`
+- **Cold, moist W–WNW orographic snow over-delivers; warm-front waves under-deliver.** Dec 2025:
+  the cold wave gave 12–14" vs 4–8" forecast at JHMR upper; the warm-front wave gave 4–6" vs a
+  share of 8–18". Feb 2025: storm 2 (moderate W–WSW, cold) was forecast at D-4 like the ~7–14"
+  storm before it and produced ~47" at Rendezvous and Targhee. Lean high on cold orographic
+  phases and low on warm-front phases. `[case:2 jackson-2025-12-04, jackson-2025-02-13]`
+  `[contradicted: 0]`
+
+### Downscaled guidance (Wasatch)
+- The U of U GFS-downscaled Little Cottonwood forecast tracked the Feb 20, 2025 storm on schedule
+  at D-0. `[expert: Evan Thayer, 2025-02-20]`
 
 ### Any mountain site
 - Global models at about 25 km smooth the terrain and undercount orographic precipitation.

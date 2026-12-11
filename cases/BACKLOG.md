@@ -15,9 +15,7 @@ Mix of big hits, busts, warm storms, wind closures and too-big storms. 10–15 p
 
 | Candidate | Why |
 |---|---|
-| utah-2025-02-20 | ~4-day storm, about 50" in the northern Wasatch after a dry start to the season |
 | utah-2025-12-24 | Two-part storm: warm Christmas half, then colder, fluffier second half (right-side-up test) |
-| jackson-2025-12-04 | First big cycle of 2025–26: 1–3 ft forecast, called upside down; WNW flow favoring Targhee |
 | jackson-2025-12-24 | Christmas storm: rain to 9–10k, then cold sector trended up with very strong winds |
 | jackson-2025-12-27 | Wind closures Sat, then a great Sunday with powder, sun and light winds (finale-style day after) |
 
@@ -26,12 +24,12 @@ Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking 
 
 ## Done
 - jackson-2025-12-17 (pilot)
-- utah-2024-01-12 (yours) — OpenSnow posts for that week still to read
+- utah-2024-01-12 (yours) — Evan's posts not found by search (IDs ~33,300–33,600); low priority, case covered by Jim/NWS/UAC
 - jackson-2025-02-01 (yours)
 - utah-2026-04-02 (yours)
 - colorado-2026-02-18 (yours, partial) — full OpenSnow posts and AFDGJT still to read
 
-## Next candidates from the Feb 2025 case
-| Candidate | Why |
-|---|---|
-| jackson-2025-02-11 | The cold cycle right after the warm week: over 6 ft Feb 14–20, ~132" in Feb by the 25th. Pairs with jackson-2025-02-01 as the "right storm". |
+- jackson-2025-02-13 (pair to jackson-2025-02-01)
+- utah-2025-02-13 (replaces the utah-2025-02-20 candidate; a news report had conflated the storms)
+- jackson-2025-12-04
+- colorado-2025-02-21, colorado-2025-03-23 (yours, summaries only)
