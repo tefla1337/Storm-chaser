@@ -24,6 +24,16 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
 
+**If a generated branch is missing or stale** (newest commit older than ~18 h, or no `latest/`):
+dispatch its Action once (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/<flow|obs|plumes>.yml/dispatches -f ref=main`),
+do the other reading, and check back after ~5 min. Still nothing: say so in the brief's data-gaps line.
+Don't run the fetchers from the cloud shell instead: Open-Meteo resets connections from here and
+SNOTEL is blocked (Dec 11). The Utah text script works locally only with the emSign root added
+(`SSL_CERT_FILE` = the normal bundle + `pipeline/certs/emsign-root-ca-g1.pem`).
+
+**Resort base and % open** (built-in browser, `opensnow.com/location/<slug>/snow-report`, ~2,500
+characters): for any destination at WATCH or higher, and weekly for the season note.
+
 **When a target has a signal**
 - Colorado plume images (STORM, CABTP, SCEC2, CO070, SMASS) for any Colorado site with a signal
   ≥50% in `trend.md` within 5 days. Targhee (GTFM) only if Aybars asks: Jackson stands for it.
@@ -34,7 +44,7 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
   and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC.
 - Roads only once a chase is confirmed and we're driving.
 
-Not automated yet: Seth Linden / Chris Horner (Facebook), resort base depth, terrain-opening notes.
+Not automated yet: Seth Linden / Chris Horner (Facebook), terrain-opening notes.
 Use them if Aybars has pasted something into the repo or the Project.
 
 ## 2. Think
@@ -44,29 +54,44 @@ so far. Apply the effort ladder in `pipeline/PROPOSAL.md`. Rules are defaults, n
 possibly great storm as a WATCH rather than filter it out.
 
 ## 3. Write
-1. **`live/briefs/YYYY-MM-DD.md`** (date in MT), this format:
+1. **`live/briefs/YYYY-MM-DD.md`** (date in MT), this format (Aybars, Dec 11 2026: high level
+   first, then plain-English analysis, then per-location need-to-know, then the big picture):
 
    ```
    # Daily brief — Sat 12/12
-   **Headline:** the best option and its call (GO / WATCH / SKIP, best day), or "nothing worth a chase".
 
-   ## Utah (Alta/Snowbird)   [then Jackson, then Colorado]
-   - Setup: the pattern and phases in plain words.
-   - Snow potential: range with most likely; density and wind.
-   - Certainty: high / medium / low and why (model agreement, trend since yesterday).
-   - What others say: Evan / Alan / Joel / Sam / Seth / NWS, and where you agree or disagree.
-   - Chase angle: tier fit, best day, vs the Colorado baseline.
+   ## At a glance
+   - **Jackson:** WATCH · ski Wed 12/16          [one line per place; GO first, then WATCH, then SKIP]
+   - **Alta/Snowbird:** SKIP · Sat storm, one-and-done
+   - **Colorado:** no trip · a few cold inches Sat
+   - **Coming up:** Dec 18–23 looks big, West-wide
 
-   **Changed since yesterday:** one or two lines.
-   **Afternoon look:** yes / no, and why (yes when something within ~48 h could change a decision).
+   ## What's going on
+   One short informal paragraph (4–6 sentences): what the weather is doing and what it means for
+   Aybars. Talk like a ski buddy who knows weather: no model names, no jargon, no hedging stacks.
+
+   ## By location        [only the need-to-know; a quiet place is one line]
+   **Jackson — WATCH.** 2–4 short bullets: how much and how good (range, most likely, light or
+   heavy, wind), how sure, the plan (which day, when we decide). An expert's take only where I
+   disagree, in a clause.
+
+   ## Big picture
+   - **Next two weeks:** the pattern and the next real signal, and which tier it fits.
+   - **Season:** where the season stands (`live/season-*.md`), what this week does to the bar,
+     chases left, what we're waiting for.
+
+   ---
+   Changed since yesterday · Afternoon look: yes/no and why · Data gaps: only if something failed.
    ```
-   A quiet region is one line. Aim for 250–400 words. Put a GO or a new WATCH at the top.
+   Aim for 300–400 words. The forecasting detail (phases, model spread, which tools, expert-by-
+   expert) goes in the `live/` call, not the brief. The first "At a glance" line is the headline
+   (the phone banner): put a GO or a new WATCH there.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
 4. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
-5. Finish with the headline and the brief as the final message (Aybars gets it as a phone
-   notification every day).
+5. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
+   it as a phone notification every day).
 
 ## Afternoon second look (~3:15 pm MT)
 Read today's brief. If its afternoon look is "no", stop with a one-line message and write nothing.
