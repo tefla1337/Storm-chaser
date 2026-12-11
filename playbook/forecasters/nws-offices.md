@@ -60,6 +60,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-01-10 (D-1) | RIW | 8–14" Tetons; high pressure Mon night – end of week | 9–14" JHMR, 17" Targhee; dry Tue–Thu | hit (Targhee slightly over) |
 | jackson-2025-03-13 (weekend, D-3) | RIW | Light snow showers in the west; gusty wind Sat PM, stronger Sun | 17–30" Thu–Sat night; 71 mph summit gust Sun night | far low on snow, hit on wind |
 | jackson-2025-03-13 (Sun wind, D-1) | RIW | High Wind Warnings; 700 mb to 75 kt Sun evening; >3 in 5 for 6"+ Tetons Sun | 71 mph JHMR summit; 5–11" dense | hit |
+| utah-2024-01-12 (D-3) | SLC | Mountains 5–8 ft, 3–6" SWE Fri–Sun (AR-fed NW flow) | 87" at Alta Jan 8–15 | hit (order of magnitude) |
+| utah-2024-01-12 (D-1, route) | CYS | High Wind Warnings on I-80 corridors Fri; snow squalls Fri PM | I-80 closed for wind on the drive day | hit |
 | utah-2023-02-21 (D-3) | SLC | Terrain 1–2 ft widespread, locally 3 ft+; "moderate to high impact" | 26–30" Central Wasatch by Thu AM, 36" Provo mtns | hit |
 | utah-2023-02-26 (D-1) | SLC | Advisories; intense Mon band north of I-80; "more moderate" midweek amounts in the central/northern mountains | Upper Cottonwoods 34" / 2.7" by Wed AM | low (under-signaled) |
 | utah-2024-12-13 (weekend, D-3) | SLC | Track split 54% south / 46% north (Canadian-led) | North track verified; Wasatch 4–8", Tetons 23" | useful flag |

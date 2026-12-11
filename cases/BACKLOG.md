@@ -26,7 +26,7 @@ Other candidates: utah-2025-12-05 (dense AR base-builder).
 
 ## NWS backfill
 Done Dec 10 2026 for jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04, utah-2025-02-13 and
-the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17, utah-2024-01-12.
+the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) and utah-2024-01-12 (D-3 and D-1 SLC, D-1 Cheyenne) backfilled Dec 10 2026.
 
 ## Done
 - jackson-2025-12-17 (pilot)
