@@ -104,5 +104,15 @@
       "lon": -106.95
     }
   ],
-  "_models_note": "id = response key suffix and meta.json folder (they match for these five). table:false = stored in runs/ only. Checked Dec 11 2026: GEFS 0.5 deg has 700 hPa fields (the 0.25 deg one doesn't); WeatherNext 2 runs 00z/12z only, ready ~10 h after."
+  "_models_note": "id = response key suffix and meta.json folder (they match for these five). table:false = stored in runs/ only. Checked Dec 11 2026: GEFS 0.5 deg has 700 hPa fields (the 0.25 deg one doesn't); WeatherNext 2 runs 00z/12z only, ready ~10 h after.",
+  "nbm": {
+    "model": "ncep_nbm_conus",
+    "forecast_days": [
+      11,
+      7
+    ],
+    "mornings": 10,
+    "bold_water_in": 0.5,
+    "_note": "National Blend at the same sites, run by fetch_nbm.py in the flow Action (every check, not only new ENS runs). forecast_days: tried in order until one works (NBM length on Open-Meteo not confirmed). bold_water_in: bold a morning's 24 h water at or above this. Added Dec 11 2026."
+  }
 }

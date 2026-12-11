@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""NBM by site: the National Blend of Models at each target, from Open-Meteo.
+
+Run by .github/workflows/flow.yml after fetch_flow.py. Usage: fetch_nbm.py <flow.json> <archive_dir>
+Sites come from flow.json; settings from its "nbm" block. Writes into the `flow` branch checkout:
+  latest/nbm.md                  per site: ski-morning table (24 h to 6 am MT, lift hours 6 am-4 pm),
+                                 plus 5- and 10-day totals; one table per site, ~3k tokens in all
+  runs/nbm/<YYYYMMDDHHMM>.json   reduced numbers per fetch (7 days), for run-to-run checks
+
+Why: the NBM is the blend the NWS point forecasts start from, so it's the baseline that forecasters
+(and we) adjust from. It is deterministic: no spread. Water is the number to read; Open-Meteo's
+snowfall applies its own snow ratio, which runs low in cold storms (check it against the NWS point
+forecast on the first storms). Coordinates are the plume sites, so the 2.5 km cell is near the
+summit or study plot; the cell's elevation is printed.
+
+Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
+are dropped from the table. Runs every time the workflow runs; NBM updates hourly.
+"""
+import datetime as dt
+import json
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+API = "https://api.open-meteo.com"
+UA = "storm-chaser NBM table (github.com/tefla1337/Storm-chaser); 4x daily, 8 sites"
+MT = ZoneInfo("America/Denver")
+VARS = ("precipitation", "snowfall", "temperature_2m", "freezing_level_height", "wind_gusts_10m")
+
+
+def get_json(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            print(f"  HTTP {e.code} {url[:140]} {e.read()[:300]!r}")
+            if e.code < 500 and e.code != 429:
+                return None
+        except Exception as e:  # network hiccup
+            print(f"  error {e} {url[:140]}")
+        time.sleep(10 * (i + 1))
+    return None
+
+
+def model_run(model):
+    meta = get_json(f"{API}/data/{model}/static/meta.json", tries=1)
+    t = (meta or {}).get("last_run_initialisation_time")
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+
+
+def fetch(site, cfg):
+    for days in cfg["forecast_days"]:
+        q = {
+            "latitude": site["lat"], "longitude": site["lon"],
+            "hourly": ",".join(VARS), "models": cfg["model"],
+            "forecast_days": days, "past_days": 1, "timezone": "America/Denver",
+            "precipitation_unit": "inch", "temperature_unit": "fahrenheit",
+            "wind_speed_unit": "mph",
+        }
+        d = get_json(f"{API}/v1/forecast?{urllib.parse.urlencode(q)}")
+        if d and "hourly" in d:
+            return d
+    return None
+
+
+def periods(now_mt, n):
+    """Ski mornings: 24 h ending 6 am MT, from the next 6 am on."""
+    first = now_mt.replace(hour=6, minute=0, second=0, microsecond=0)
+    if now_mt >= first:
+        first += dt.timedelta(days=1)
+    return [first + dt.timedelta(days=i) for i in range(n)]
+
+
+def reduce(d, now_mt, n_days):
+    h = d["hourly"]
+    times = [dt.datetime.fromisoformat(t).replace(tzinfo=MT) for t in h["time"]]
+    col = {v: h.get(v) or [None] * len(times) for v in VARS}
+
+    def pick(var, t0, t1):
+        return [x for t, x in zip(times, col[var]) if t0 < t <= t1 and x is not None]
+
+    def hours(t0, t1):
+        return sum(1 for t in times if t0 < t <= t1)
+
+    rows = []
+    for morning in periods(now_mt, n_days):
+        prev = morning - dt.timedelta(hours=24)
+        lifts = morning + dt.timedelta(hours=10)
+        if hours(prev, morning) < 24:  # past the end of the forecast
+            break
+        water = pick("precipitation", prev, morning)
+        snow = pick("snowfall", prev, morning)
+        snow_day = pick("snowfall", morning, lifts)
+        temps = pick("temperature_2m", prev, morning)
+        fzl = pick("freezing_level_height", prev, morning)
+        gust = pick("wind_gusts_10m", prev, morning)
+        rows.append({
+            "morning": morning.strftime("%Y-%m-%d"),
+            "water_in": round(sum(water), 2) if water else None,
+            "snow_in": round(sum(snow), 1) if snow else None,
+            "snow_day_in": round(sum(snow_day), 1) if snow_day and hours(morning, lifts) >= 10 else None,
+            "t_lo_f": round(min(temps)) if temps else None,
+            "t_hi_f": round(max(temps)) if temps else None,
+            "fzl_min_ft": round(min(fzl) * 3.281 / 100) * 100 if fzl else None,
+            "gust_max_mph": round(max(gust)) if gust else None,
+        })
+    return {"grid_elev_ft": round((d.get("elevation") or 0) * 3.281), "days": rows}
+
+
+def fmt(x, nd=0):
+    if x is None:
+        return "–"
+    return f"{x:.{nd}f}" if nd else f"{x:.0f}"
+
+
+def render(cfg, sites, results, run, fetched):
+    lines = [
+        "# NBM by site (generated)",
+        "",
+        f"National Blend of Models via Open-Meteo (`{cfg['model']}`), 2.5 km, deterministic. "
+        f"Run: {run.strftime('%Y-%m-%d %H:%MZ') if run else 'unknown'}; fetched "
+        f"{fetched.astimezone(MT).strftime('%a %m/%d %H:%M MT')}.",
+        "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
+        "(6 am-4 pm). Read the water; snowfall uses Open-Meteo's ratio, low in cold storms. "
+        "No spread: this is the baseline, not the range.",
+        "",
+    ]
+    for s in sites:
+        r = results.get(s["code"])
+        lines.append(f"## {s['code']} · {s['name']} ({s['for']})")
+        if not r or not r["days"]:
+            lines += ["No data this fetch.", ""]
+            continue
+        days = r["days"]
+        tot = lambda k, n: sum(x[k] or 0 for x in days[:n])
+        lines.append(
+            f"Cell {r['grid_elev_ft']:,} ft · next 5 mornings: {tot('water_in', 5):.2f}\" water, "
+            f"{tot('snow_in', 5):.0f}\" snow · {len(days)} mornings: {tot('water_in', len(days)):.2f}\" water, "
+            f"{tot('snow_in', len(days)):.0f}\" snow")
+        cols = [("Morning", None, None), ("Water", "water_in", 2), ("Snow", "snow_in", 1),
+                ("Lift-hrs snow", "snow_day_in", 1), ("Lo/Hi °F", "temps", None),
+                ("Min frz lvl ft", "fzl_min_ft", 0), ("Max gust mph", "gust_max_mph", 0)]
+        keep = [c for c in cols if c[1] in (None, "temps") or any(x[c[1]] is not None for x in days)]
+        lines.append("| " + " | ".join(c[0] for c in keep) + " |")
+        lines.append("|" + "---|" * len(keep))
+        for x in days:
+            cells = []
+            for name, k, nd in keep:
+                if name == "Morning":
+                    cells.append(dt.date.fromisoformat(x["morning"]).strftime("%a %m/%d"))
+                elif k == "temps":
+                    cells.append(f"{fmt(x['t_lo_f'])}/{fmt(x['t_hi_f'])}")
+                else:
+                    v = fmt(x[k], nd)
+                    cells.append(f"**{v}**" if k == "water_in" and (x[k] or 0) >= cfg["bold_water_in"] else v)
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    cfg_all = json.loads(pathlib.Path(sys.argv[1]).read_text())
+    root = pathlib.Path(sys.argv[2])
+    cfg = cfg_all["nbm"]
+    sites = cfg_all["sites"]
+    now = dt.datetime.now(dt.timezone.utc)
+    run = model_run(cfg["model"])
+    results = {}
+    for s in sites:
+        d = fetch(s, cfg)
+        if d:
+            results[s["code"]] = reduce(d, now.astimezone(MT), cfg["mornings"])
+            print(f"  NBM {s['code']}: {len(results[s['code']]['days'])} mornings")
+        else:
+            print(f"  NBM {s['code']}: no data")
+    if not results:
+        print("NBM: nothing fetched; leaving the previous latest/nbm.md in place")
+        return
+    (root / "latest").mkdir(parents=True, exist_ok=True)
+    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now))
+    rdir = root / "runs" / "nbm"
+    rdir.mkdir(parents=True, exist_ok=True)
+    stamp = now.strftime("%Y%m%d%H%M")
+    (rdir / f"{stamp}.json").write_text(json.dumps(
+        {"run": run.isoformat() if run else None, "fetched": now.isoformat(), "sites": results},
+        separators=(",", ":")))
+    cutoff = (now - dt.timedelta(days=cfg_all.get("keep_days", 7))).strftime("%Y%m%d%H%M")
+    for f in rdir.glob("*.json"):
+        if f.stem < cutoff:
+            f.unlink()
+    print(f"NBM: wrote latest/nbm.md ({len(results)} sites)")
+
+
+if __name__ == "__main__":
+    main()
