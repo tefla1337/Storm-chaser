@@ -9,7 +9,7 @@
 | OpenSnow Winter Park / Colorado Daily Snow — Joel Gratz | Winter Park, I-70, Colorado | Subscriber: opensnow.com/dailysnow/winterpark (also `colorado`, `i70`) | Daily in season. Mid-mountain stake totals; strong on day-by-day timing. |
 | OpenSnow Aspen Snowmass / I-70 Daily Snow — Sam Collentine | Aspen, Snowmass, I-70 resorts | Subscriber: opensnow.com/dailysnow/aspensnowmass, `i70` | Daily in season. Resort-by-resort placement; names finale days. |
 | NWS Area Forecast Discussions (AFDs) | All | Public, archived (see below) | Issued about twice a day, so they show how a call evolves. Forecasters often say which models they trust or discount. Public domain: short verbatim quotes are fine in cases. |
-| Seth's Weather Report — Seth Linden (with Chris Horner) | Colorado | Facebook group; Aybars reads it | Local meteorologist Aybars weighs heavily for Colorado; Chris adds local-knowledge commentary models can't give. Not automated yet. |
+| Seth's Weather Report — Seth Linden (with Chris Horner) | Colorado | Facebook group; Aybars reads it | Local meteorologist Aybars weighs heavily for Colorado; Chris adds local-knowledge commentary models can't give. Not automated yet. Files: `forecasters/seth-linden.md`, `forecasters/chris-horner.md`. |
 | WPC Extended Forecast Discussion (`PMDEPD`) and CPC 6–10/8–14 day discussion (`PMDMRD`) | CONUS pattern | Public, IEM archive (same URL pattern, `pil=PMDEPD` / `pil=PMDMRD`) | Big picture for days 3–14: ridge/trough, storm track, pattern changes. |
 | Avalanche centers | All | Public: UAC, Bridger-Teton, CAIC, Taos Avalanche Center | Danger level + wind slab info feed the "too big" and "wind board" checks. |
 

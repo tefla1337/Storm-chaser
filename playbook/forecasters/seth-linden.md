@@ -1,0 +1,19 @@
+# Seth Linden — Seth's Weather Report (Facebook group)
+
+Colorado meteorologist and powder skier who runs the Facebook group "Seth's Weather Report".
+Aybars weighs his read heavily for Colorado because of his local knowledge (Dec 11 2026). A primary
+input for Tier 3 calls alongside Joel Gratz, Sam Collentine and NWS Boulder / Grand Junction.
+
+Access: Facebook group, Aybars's account. Not automated yet (`TODO.md`); until then Aybars pastes or
+summarizes posts that matter. Store short paraphrased notes and calls, never copies of posts.
+
+## What he's best at
+- Local Colorado knowledge that model data can't give: which ranges and resorts a setup favors.
+  `[yours]` (Aybars's view; to be checked against cases)
+
+## Observed tendencies
+None filed yet. Add calls from his posts to `live/` logs and Colorado cases, then score them here.
+
+## Calibration so far
+| Case | Call (lead) | Observed | Verdict |
+|---|---|---|---|

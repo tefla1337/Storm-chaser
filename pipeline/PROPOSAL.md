@@ -29,7 +29,7 @@ need his computer awake with Chrome (or the desktop app) signed in.
 | Storm signal 5–10 days out | + lane B flow table, + lane E multi-run trend (AIFS + ECMWF ENS) |
 | WATCH (4–6 days) or Tier 1 possibility | + lane E member view and 500 hPa frames, + NWS long-term section |
 | COMMIT (2–3 days) | + RRFS plumes on, + lane C (Colorado), + resort base, + all expert posts |
-| EXECUTE (0–1 day) | + avalanche center, roads (UDOT / CDOT / WYDOT), lift ops |
+| EXECUTE (0–1 day) | + avalanche center (one line per zone; also at COMMIT), lift ops and terrain-opening notes; roads (UDOT / CDOT / WYDOT) only once a chase is confirmed and we're driving |
 
 ## Rough Claude usage per daily run (estimates)
 - Fixed: reading the playbook and the latest live logs.

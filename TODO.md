@@ -24,14 +24,20 @@ roadmap, pipeline design) still need Aybars's OK.
   Short-range signals rarely vanish outright. Obs Action already runs at 3:05 pm MT.
 - **NBM at every key site** (Aybars wants it): scope how to pull it (Open-Meteo NBM or NWS) and where
   it shows. Pair with a model-trust research pass (NBM, PEAKS, AI vs physics ensembles).
-- **Day-of (EXECUTE) inputs:** avalanche danger/problems as a closure and late-opening signal (not
-  backcountry advice), road status (SR-210 restrictions and interlodge, Teton Pass, I-70 / I-80), and
-  terrain-opening patterns per resort (e.g. Highlands Bowl opens most days but late after storms;
-  Mineral Basin slow; Wildcat after mitigation). Start by interviewing Aybars for what he knows,
-  then grow it from cases. Resort social posts carry same-day timing the websites don't.
-- **Seth Linden / Chris Horner** (Seth's Weather Report, Facebook): Aybars weighs Seth heavily for
-  Colorado. Decide how to bring it in (Facebook needs his login; maybe a pasted note) and whether to
-  add `playbook/forecasters/seth-linden.md` (new playbook file: his call).
+- **Avalanche centers: light lift only** (agreed Dec 11). One line per relevant zone (danger rating
+  and top problem) as a closure / late-opening signal, read at COMMIT and EXECUTE only, not daily.
+  UAC (Salt Lake), Bridger-Teton, CAIC. No bulk data pulls.
+- **Roads: only once a chase is confirmed** (agreed Dec 11). Check SR-210, Teton Pass, I-70 / I-80
+  for drive days only; no road status or road outlook otherwise.
+- [ ] **Interview Aybars on terrain-opening patterns**, then research to fill gaps: per resort, what
+      opens late or stays closed after storms and why (e.g. Highlands Bowl opens most days but late
+      after storms; Mineral Basin slow at Snowbird; Wildcat at Alta after mitigation). Sources to
+      research: resort social posts (same-day timing the websites don't carry), resort ops pages,
+      past cases. Goes into `playbook/sites/`.
+- [ ] **Facebook access for Seth's Weather Report** (Seth Linden, Chris Horner): work out how to read
+      the group (Aybars's signed-in browser at a modest pace, like OpenSnow; or Aybars pastes posts).
+      Respect Facebook's terms: no scraping. Forecaster files added Dec 11 (`seth-linden.md`,
+      `chris-horner.md`).
 - **Alta-Collins station data** (MesoWest/Synoptic) needs a free API token from Aybars if we want it
   beyond the nearby SNOTELs (Atwater, Snowbird).
 
