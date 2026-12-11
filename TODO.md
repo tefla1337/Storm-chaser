@@ -24,7 +24,8 @@ roadmap, pipeline design) still need Aybars's OK.
       format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
 - [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 - [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
-- [ ] Cloud allowed sites: confirm in a new session that weather.utah.edu works; consider adding
+- [ ] Cloud allowed sites: weather.utah.edu and ensemble-api.open-meteo.com still blocked in a new
+      session (Dec 11, proxy 403): recheck the claude.ai allowed-domains list; consider adding
       ensemble-api.open-meteo.com, looper.avalanche.state.co.us, mesonet.agron.iastate.edu and
       wasatchweatherweenies.blogspot.com so scheduled runs need no browser for public sources.
 - [ ] Harvest 3: weak-front, band-only lake-effect case (P4); Utah big-call bust (lead: Feb 6–7 2017,

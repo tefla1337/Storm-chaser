@@ -13,7 +13,7 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last review
 ## Works, with caveats
 | What | Caveat |
 |---|---|
-| weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions were blocked on Dec 11 even after the allowed-sites change (may apply only to new sessions: test). |
+| weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions are blocked: still refused (proxy 403) in a new session on Dec 11, as is Open-Meteo. GitHub Actions and Chrome reach both. |
 | WeatherBell (Chrome, signed in) | Meteograms readable (~1k tokens each). Needs Aybars's computer awake with Chrome open. 10:1 snow ratio and ~25 km grid: trend and agreement only, not totals. |
 | Built-in browser / Chrome generally | Both depend on Aybars's computer and the desktop app or extension being connected; the bridge dropped once on Dec 11. |
 | Unattended page fetches (web-fetch agent) | Can stall on a permission prompt nobody answers; prefer the browser or an Action. |
