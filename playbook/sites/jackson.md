@@ -18,8 +18,8 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
 - **WNW flow:** favors Targhee for the deepest totals. `[expert: Alan Smith, 2025-12-03]`
   Exception: a deep, cold NW-flow storm loaded JHMR's upper plots more (46" vs 34" Targhee, Jan
   2023). `[case:1 jackson-2023-01-26]`
-  `[case:1 jackson-2026-01-03]` (Jan 8 2026: Targhee 8" at 15:1 vs 3" at JHMR; Jan 1–2 west flow
-  also favored Targhee)
+  `[case:2 jackson-2026-01-03, jackson-2024-12-26]` (Jan 8 2026: Targhee 8" at 15:1 vs 3" at JHMR;
+  Dec 30 2024: Targhee 10" at 20:1 vs 1–3" east side, in light, cold, unstable WNW flow)
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
   dense snow (see pattern P1). `[case:1]`
 

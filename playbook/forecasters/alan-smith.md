@@ -36,6 +36,7 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2026-01-03 (storm 3, D-1/D-0) | 6–14" + Thu 3–7" Targhee | 10–18"; Thu 8" Targhee | hit, slightly low west side |
 | jackson-2023-01-26 (D-1 → D-0) | 14–28" → 18–36" above 8,000 ft | 34–46" (record 48 h at Rendezvous) | low (cold orographic) |
 | jackson-2024-03-01 (D-0) | 1–2.5 ft above 8,000 ft; valley uncertain | 22–42"; 16–21" in town | hit up high, low in valley |
+| jackson-2024-12-26 (cycle) | 2–4 ft above 8,000 ft over 5 days; Mon the best day | ~3 ft; Mon deep powder (Targhee 20:1) | hit |
 | jackson-2025-12-27 (best day, D-4 → D-2) | Sat, else Sun → Sun morning for wind-held terrain | Sat major wind closures; Sun best day of season | hit |
 
 ## More observed tendencies

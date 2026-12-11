@@ -24,17 +24,17 @@ pattern comes in cold enough and calm enough to ski well. Windows inside it
 **When:** a warm front or warm sector after a cold start; also a warm-advection surge in the
 middle of a multi-day cycle (watch 700 mb warming).
 **Do:** lower the score. A brief cold finish adds little and dries out fast `[expert: Alan Smith, 2025-12-20]`.
-**Evidence:** `[case:2 jackson-2025-12-17, utah-2024-01-12]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:3 jackson-2025-12-17, utah-2024-01-12, jackson-2024-12-26]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P3 — Right-side-up storm or cycle
 **Rule:** dense first, light on top skis well; the best day is the last storm day or the morning after.
-**Status:** working (one season only)
+**Status:** trusted
 **When:** warm sector or warm storms, then a strong cold front and cold post-frontal flow; also
 across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:5 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03]` `[yours]` `[prior]`
+**Evidence:** `[case:6 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
