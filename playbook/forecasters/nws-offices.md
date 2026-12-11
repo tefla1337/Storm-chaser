@@ -69,4 +69,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2025-03-17 (D-2) | SLC | Mountains 6–12", locally more in upper Cottonwoods; lake-effect showers possible | LCC 30" / 2.05"; valley band transient | low |
 | jackson-2024-01-09 (D-3) | RIW | "More potent system" late Tue; ensembles split on timing and amounts | 17–20" by Thu AM | vague but right direction |
 | jackson-2024-01-09 (D-1, storm 2) | RIW | Weekend amounts decreased; High Wind / blizzard west of the Divide Fri (80–90%) | 14–17" Thu–Fri; 66 mph tram; weekend storm went south | hit on wind and the weekend trend |
+| jackson-2017-12-27 (D-3) | RIW | Fri–Sat: models "in general disagreement", took the Canadian middle | ~2" | useful flag |
+| jackson-2017-12-27 (D-1) | RIW | Winter Storm Warning; 20–28" above 9,500 ft, locally 34" | ~2" (5–6" for Dec 27–30) | far high |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

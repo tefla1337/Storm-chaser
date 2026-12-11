@@ -25,6 +25,11 @@ Primary input for Aspen (drive-range) calls and a second voice on the I-70 resor
 | colorado-2026-02-18 (after, D-2 → D-0) | Dry Sat–Tue; Sat the finale | Dry Sat–Tue; cold freshies Sat | hit |
 | colorado-2025-03-23 (finale, D-1) | 4–10" Fri night – Sat night; deepest at A-Basin, Loveland, Breck, Copper, Winter Park | 2–12"; A-Basin 9", Winter Park 12", Vail 5" | hit (placement right) |
 | colorado-2025-03-23 (after, D-0) | Dry and very mild Mon–Fri; ski new snow early | Dry, mild week | hit |
+| jackson-2017-12-27 (Wed wave, D-0) | 4–8" cut to 2–4" | ≤1" | high |
+| jackson-2017-12-27 (main storm, D-1 → D-0) | 12–18"+ → 8–14" | ~2" | far high (mild, jet-dependent) |
+
+- Wrote the Jackson posts in 2017–18. Called a mild, jet-dependent Teton storm "deep" at D-1 after
+  a low-confidence D-2; it busted. `[case:1 jackson-2017-12-27]`
 
 ## How to weight him
 Primary for Aspen, co-primary with Joel Gratz for I-70. His D-2 totals in a big cycle may need

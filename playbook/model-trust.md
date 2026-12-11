@@ -58,9 +58,16 @@ Possible reason (untested): climatological downscaling and graupel SLR errors.  
 ### Orographic forcing vs warm-front waves
 **Rule:** lean high on orographic phases (W–WNW flow into the range, cold or mild) and low on
 warm-front waves. Full AR plumes have verified near forecast.  **Status:** trusted
-**When:** flow roughly perpendicular to the range, moist, stable or cold; vs. a warm-advection wave.
+**When:** flow roughly perpendicular to the range, moist, cold or mild, with the jet over or south of
+the Tetons; vs. a warm-advection wave. Not under a ridge-topping jet (next card).
 **Evidence:** `[case:7 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10, jackson-2024-01-09]` `[expert: Alan Smith, 2025-02-08]`
-**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Against:** `[contradicted: 1 jackson-2017-12-27]` (mild, stable, jet to the north)  **Reviewed:** 2026-12-10
+
+### Ridge-topping jet (mild NW–WSW flow)
+**Rule:** when Teton snow depends on a jet riding over a West Coast ridge, in mild air with warm
+advection, treat even a consensus total as low confidence; misses run low (downslope, too little lift).
+**Status:** observed  **Do:** WATCH, not GO; commit only on obs that the jet and cold air are sagging south.
+**Evidence:** `[case:1 jackson-2017-12-27]`  **Reviewed:** 2026-12-10
 
 ### Warm SW flow / AR
 **Rule:** for snow levels, trust Alan Smith over NWS Riverton (RIW has run 1,000–2,000 ft low).
@@ -85,8 +92,9 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 **Status:** observed  **Evidence:** `[case:1 jackson-2025-02-01]`  **Reviewed:** 2026-12-10
 
 ### Trends
-**Rule:** a steady upward trend over the last three days before a storm has verified.
-**Status:** observed  **Evidence:** `[case:1 jackson-2025-12-17]`  **Reviewed:** 2026-12-10
+**Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves
+that keep getting cut and still miss warns the next one will too.
+**Status:** observed  **Evidence:** `[case:2 jackson-2025-12-17, jackson-2017-12-27]` (one each way)  **Reviewed:** 2026-12-10
 
 ### Global models at any mountain site
 **Rule:** ~25 km global models smooth terrain and undercount orographic precipitation; prefer
