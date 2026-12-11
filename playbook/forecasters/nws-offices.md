@@ -45,6 +45,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-02-13 (storm 2, D-1) | RIW | ≥8 in 10 chance of >1 ft through Mon night | 47" four-day | low (cold orographic) |
 | jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
+| colorado-2026-02-18 (D-3) | GJT | Gusty Mon–Tue; decent mountain snow Tue through much of the week, details uncertain | 21–28" Aspen resorts Tue–Fri; windy Tue | hit (qualitative) |
 | colorado-2025-02-21 (D-3) | BOU | A few inches above 8,000 ft Thu–Fri; then "prolonged drying" | 11" Winter Park; dry Feb 22 – Mar 2 | low on the finale, hit on the dry spell |
 | colorado-2024-12-27 (D-1) | BOU | 6–12" most mountains, ~1 ft Park Range; more rounds Wed night – Thu | ~8" Winter Park mid-mtn; Thu 2–5" came | high on Winter Park, hit on the pattern |
 | colorado-2025-03-23 (D-2) | BOU | 6–12" Sat, locally more; "prolonged warming" next week | 8–12" at most I-70 resorts; dry, mild week | hit |
