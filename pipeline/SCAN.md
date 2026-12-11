@@ -31,6 +31,13 @@ Don't run the fetchers from the cloud shell instead: Open-Meteo resets connectio
 SNOTEL is blocked (Dec 11). The Utah text script works locally only with the emSign root added
 (`SSL_CERT_FILE` = the normal bundle + `pipeline/certs/emsign-root-ca-g1.pem`).
 
+**Colorado by resort** (built-in browser, `opensnow.com/location/<slug>/snow-summary`, ~3,200
+characters each): `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen) whenever
+Colorado has snow in the next 5 days. Take the next-5-day total and the per-day lines. The per-day
+prose is machine-written and can oversell ("solid dump" on a 5" week): trust the numbers. Joel's
+regional range hides splits (Dec 11: "3–6" north" while Steamboat's point forecast was 4–8"), so
+the brief gives one line per resort.
+
 **Resort base and % open** (built-in browser, `opensnow.com/location/<slug>/snow-report`, ~2,500
 characters): for any destination at WATCH or higher, and weekly for the season note.
 
@@ -74,6 +81,9 @@ possibly great storm as a WATCH rather than filter it out.
    **Jackson — WATCH.** 2–4 short bullets: how much and how good (range, most likely, light or
    heavy, wind), how sure, the plan (which day, when we decide). An expert's take only where I
    disagree, in a clause.
+   **Colorado** always gets one line per resort in play (Steamboat, Winter Park, A-Basin, Copper,
+   Aspen): amount and best morning, plus % open when terrain limits it. Split Jackson/Targhee or
+   Alta/Snowbird the same way when the flow direction favors one over the other.
 
    ## Big picture
    - **Next two weeks:** the pattern and the next real signal, and which tier it fits.
