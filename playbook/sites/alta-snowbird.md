@@ -1,0 +1,44 @@
+# Alta / Snowbird (Little Cottonwood Canyon)
+
+Tier 1 target. About 8 hours' drive from Denver.
+
+## Elevations (approximate, verify)
+| Point | Elevation |
+|---|---|
+| Snowbird base | ~7,800 ft |
+| Alta base | ~8,500 ft |
+| Snowbird top (Hidden Peak) | ~11,000 ft |
+| Alta lift-served top | ~10,500 ft |
+| Alta-Collins (verification site) | upper Collins Gulch |
+
+## What loads it
+- **Northwest flow** after a cold front is the classic Little Cottonwood producer; the
+  terrain wrings out post-frontal moisture. `[prior]`
+- **Great Salt Lake effect** is possible in cold northwest-to-north flow when the lake is
+  much warmer than the air aloft. Bands can hit the Cottonwoods hard but are poorly forecast
+  (see `model-trust.md`). `[prior]` `[expert: Jim Steenburgh, 2026-12-10]`
+- Over many events, the upper Cottonwoods come out ahead, though individual events vary.
+  `[expert: Jim Steenburgh, 2026-12-10]`
+- Southwest pre-frontal flow is often dry and windy here. `[expert: Jim Steenburgh, 2026-12-10]`
+
+## Quality notes
+- Cold post-frontal snow has high snow-to-liquid ratios: small water amounts can still give
+  several inches. `[expert: Evan Thayer, 2026-12-10]`
+- Dense-snow or rain risk is mostly in warm, southwest-flow storms. `[prior]`
+
+## Access and "too big" risk
+- SR-210 is the only road. Heavy snow plus avalanche control means road closures and
+  interlodge (people held indoors). Big storms can trap you at the resort or keep you out of
+  the canyon. `[prior]`
+- Fallback when Little Cottonwood is shut: Big Cottonwood (Brighton, Solitude). `[prior]`
+- Watch: UDOT Cottonwood Canyons updates, Utah Avalanche Center danger, Alta and Snowbird
+  ops reports.
+
+## Best verification data
+Alta-Collins snowfall and SWE (MesoWest / Utah Avalanche Center), resort reports, Evan
+Thayer's and Jim Steenburgh's recaps.
+
+## Open questions (fill from cases)
+- SWE-per-24h and danger levels that reliably mean SR-210 closure / interlodge.
+- How much lake effect actually adds, case by case.
+- Wind thresholds for upper-mountain holds and wind-affected snow.

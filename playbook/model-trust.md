@@ -1,0 +1,55 @@
+# Model trust
+
+Which tools to lean on, by setup and lead time. Every entry carries its evidence tag.
+When a case confirms or contradicts an entry, update the tag and cite the case.
+
+## By setup
+
+### Post-frontal northwest flow, Wasatch (convective showers, lake effect)
+- 3-km models (HRRR, RRFS and its ensemble) can't realistically resolve post-frontal
+  convective and lake-effect showers. Members differ in intensity, placement and sometimes
+  physical structure. `[expert: Jim Steenburgh, 2026-12-10]`
+- They are "band happy": they generate lake-effect bands far more often than they happen,
+  and real bands are rarely isolated from surrounding mountain showers. `[expert: Jim Steenburgh, 2026-12-10]`
+- Most expected lake-effect bands turn out short-lived, disorganized or misdirected.
+  `[expert: Evan Thayer, 2026-12-10]`
+- U of U lake-effect guidance gives a probability; treat it as "conditions are favorable",
+  not as "a band will hit the Cottonwoods". `[prior]`
+- **Use:** ensemble range plus climatology (upper Cottonwoods favored over many events).
+  Don't trust any single run's band placement.
+
+### Frontal passage, Wasatch
+- Lay out the RRFS ensemble range and mean, HRRR, GFS and the Utah Snow Ensemble, and
+  call the middle of the range with modest expectations when they disagree.
+  `[expert: Jim Steenburgh, 2026-12-10]`
+
+### Warm southwest flow / atmospheric river, Tetons (pattern P1)
+- Gridded snowfall maps overdo valley snow near the rain/snow line because the grid is too
+  coarse to place it. `[expert: Alan Smith, 2025-12-17]`
+- OpenSnow's model blend overdid peak gusts at the extreme end: forecast well over 100 mph,
+  observed 90 mph at the JHMR tram. Trimming about 10% off extreme blend gusts verified.
+  `[case:1 jackson-2025-12-17]`
+- Strong diverging winds aloft (jet streak) can push heavy precipitation into the valleys
+  well beyond what was expected. `[expert: Alan Smith, 2025-12-18]`
+
+### Any mountain site
+- Global models at about 25 km smooth the terrain and undercount orographic precipitation.
+  Prefer downscaled products (the Utah Snow Ensemble) or site-calibrated blends.
+  Jackson and Taos have no Utah-style downscaled ensemble. `[prior]`
+
+## By lead time
+| Lead | Lean on | Use for |
+|---|---|---|
+| 7–14 days | ECMWF / AIFS / GFS / WeatherNext ensembles | Pattern and storm-signal probability only. Never totals. |
+| 4–6 days | Ensembles + deterministic runs; run-to-run trend | WATCH. Agreement and trend direction matter more than any one number. |
+| 2–3 days | Utah Snow Ensemble, NWS discussions, expert write-ups, PEAKS | COMMIT / SKIP. Phases, snow levels, density. |
+| 0–2 days | HRRR, RRFS ensemble, obs, avalanche forecasts | Timing, intensity, winds, closures. Not lake-effect placement. |
+
+## Trends
+- An upward trend over the last three days before a storm verified in the Jackson
+  Dec 2025 case: 6–12" → 6–16" → 10–20", observed 9–17". `[case:1 jackson-2025-12-17]`
+
+## To track (no verdict yet)
+- **OpenSnow PEAKS** (machine-learning model; Evan uses PEAKS-AIFS means and a PEAKS + NBM
+  blend). Log its numbers in `live/` and score it.
+- **AI ensembles** (AIFS ENS, AI GFS ensemble, WeatherNext 2) vs. physics ensembles at 4–10 days.

@@ -1,0 +1,83 @@
+# Method: how to reason about a storm
+
+This is the procedure every forecast run and every chase conversation follows. The goal is
+the quality of a good human forecaster: understand what kind of storm it is, know which tools
+work for that kind, and say how far to trust each number. Then turn that into a ski decision.
+
+## 1. Big picture first
+Where are the ridge and trough? Where is the jet? Where is the moisture coming from
+(Pacific northwest flow, subtropical/atmospheric river, southern track)? Is the airmass warm
+or cold for the date? Match it to a pattern in `patterns.md` if one fits.
+
+## 2. Split the storm into phases
+Most storms are not one event. Typical phases: pre-frontal (often southwest flow, warm,
+windy, sometimes dry), warm front / warm sector, cold frontal passage, post-frontal
+(northwest flow, colder, showery). For each phase note:
+- Timing (local time)
+- Flow direction aloft — this decides which sites get loaded (see `sites/`)
+- Snow level and temperatures against each resort's base, mid and summit
+- Expected snow-to-liquid ratio (density)
+- Ridge-top winds during the heaviest snow
+- Expected water (SWE) range
+
+## 3. Pick the right tools for each phase
+Use `model-trust.md`. Different phases get different trust. Lay out the spread for each
+phase in a table: ensemble range and mean, high-resolution runs, global deterministic runs,
+AI models, and each expert's call. Say which ones you are leaning on and why.
+
+When the models cannot resolve what matters (e.g. lake-effect bands, convective showers),
+say so and fall back on climatology and the site notes, not on any single run.
+
+## 4. Make the call
+Give a range with the most likely value in the middle, per phase and in total. State
+confidence plainly (high / medium / low) and the reason. Name the upside and downside
+triggers: what would have to happen for the high or low end.
+
+Expert forecasters are inputs, not answers. Where an expert and the raw models disagree in a
+setup the models handle badly, weight the expert. Where the system's own call differs from
+the experts, say so and say why.
+
+## 5. Judge the skiing, not just the snow
+- **Density stack:** right-side up (dense under light) is good; upside down (light under
+  dense) is bad, even with the same total.
+- **Wind:** strong ridge-top winds during the heaviest snow mean wind board and lift holds.
+  Note which terrain stays sheltered.
+- **Too big:** intense multi-day snow plus high avalanche danger means closures (interlodge
+  and SR-210 at Alta/Snowbird, Teton Pass, tram holds). Look for the tail and the clearing day.
+- **Snow level vs the resort:** rain or dense snow at the base or mid-mountain changes the call
+  even when the summit is fine.
+
+## 6. Turn it into a chase decision
+Apply `chase-rules.md`. Compare the target against the local baseline (Winter Park,
+Copper, A-Basin) for the same days: a long drive only makes sense if the target clearly
+wins. Name the best day or window, not just "go".
+
+Decision stages by lead time:
+- **7–14 days:** pattern signal only. One-line heads-up at most.
+- **4–6 days:** WATCH. Track model agreement and run-to-run trend. Time to hold refundable
+  plans or ask for PTO.
+- **2–3 days:** COMMIT or SKIP. Downscaled and high-res guidance, expert write-ups and
+  forecast discussions come into play.
+- **0–1 day:** EXECUTE. Roads, interlodge, avalanche forecasts, lift ops, which day to ski.
+
+## 7. Log it
+Every call that could change a decision goes in `live/` before the storm, using the
+template, and gets verified after. Lessons go back into the playbook with their evidence
+tag updated.
+
+## Brief format
+Lead with the decision. Keep it short.
+
+```
+REGION — dates — GO / WATCH / SKIP (confidence)
+One-sentence why.
+Phases: what falls when, at what density, with what wind.
+Best window: ...
+What would change the call: ...
+Models / experts leaned on: ...
+```
+
+## Style
+- Separate what the models say from the judgment.
+- Ranges over single numbers. Say "low confidence" when it is.
+- No hype. A skipped chase that would have been mediocre is a good call.
