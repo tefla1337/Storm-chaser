@@ -1,0 +1,39 @@
+# How to harvest a case
+
+The workflow used to build the case library. Follow it so cases stay comparable.
+
+## 1. Pick the cycle
+Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Tier 1 Utah/Jackson).
+
+## 2. Find the OpenSnow posts
+- Web search: `opensnow <region> daily snow <Month D YYYY>` or `opensnow.com/dailysnow/<region>/post`.
+  Search snippets give post IDs and dates. Regions: `utah`, `jacksonhole`, `colorado`, `winterpark`,
+  `i70`, `aspensnowmass`, `copper`.
+- URLs: `https://opensnow.com/dailysnow/<region>/post/<ID>`. IDs are per region; a wrong-region ID 404s.
+- Each post links to its neighbors: use `find` for "Previous Daily Snow" / "Next Daily Snow".
+- Read posts in the Claude desktop app's built-in browser (Aybars is signed in to OpenSnow there;
+  scripts are off on that site, so use navigate + get_page_text, `max_chars` ~4,000–7,000).
+- Read the arc: one post 3–5 days before, one the day before / day of, and the recap after.
+  Three to five posts per cycle is usually enough.
+
+## 3. Add the other sources
+- NWS discussions (public domain) from the IEM archive; see `playbook/sources.md` for offices and
+  the URL pattern. Open in the browser; the cloud shell can't reach it.
+- Jim Steenburgh's blog for Utah (public).
+- Station data and forecaster recaps beat news roundups for verification. News stories have
+  conflated storms before (see `utah-2025-02-13`).
+
+## 4. Write the case
+- Use `cases/_template.md`; file under `cases/<region>/<region>-YYYY-MM-DD.md`.
+- Paraphrase OpenSnow and blog content; store numbers, calls and short notes, never copies of posts.
+- Record what was forecast at each lead time, what happened, how it skied, and how a Denver
+  chaser should have played it.
+
+## 5. Update the playbook
+- Turn lessons into rules in `playbook/` with evidence tags; bump `[case:N]` counts and add
+  `[contradicted: N]` when a case goes against a rule.
+- Add the forecaster calls to the scorecards in `playbook/forecasters/`.
+- Move the item to Done in `cases/BACKLOG.md`.
+
+## 6. Commit and push
+Commit straight to `main` with a short message listing the cases and the rule changes.

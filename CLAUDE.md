@@ -19,6 +19,6 @@ Jackson Hole/Targhee.
   the case or source behind it. Don't present `[prior]` rules as proven.
 - Calls that could change a chase decision get logged in `live/` before the storm, using
   `live/_template.md`, and verified after. Verified logs feed lessons back into the playbook.
-- Past storm cycles go in `cases/<region>/` using `cases/_template.md`.
+- Past storm cycles go in `cases/<region>/` using `cases/_template.md`; follow `cases/HOW-TO-HARVEST.md`.
 - Store rules and short paraphrased notes from OpenSnow and blog posts, never copies of posts.
 - Keep briefs short and lead with GO / WATCH / SKIP.
