@@ -1,0 +1,31 @@
+# Sam Collentine — OpenSnow Aspen Snowmass and I-70 Daily Snow
+
+Meteorologist and OpenSnow's COO; lives in Basalt. Writes the Aspen Snowmass and I-70 posts.
+Primary input for Aspen (drive-range) calls and a second voice on the I-70 resorts.
+
+## What he's best at
+- Resort-by-resort placement along I-70 and around Aspen (which resorts the flow favors).
+- Day-by-day ski calls inside a storm, including naming the finale day.
+- Early pattern windows (7–10 days) with an explicit "clear your schedule" signal.
+
+## Observed tendencies
+- Named the dry spell after the storm 2+ days ahead, and it held both times.
+  `[case:2 colorado-2026-02-18, colorado-2025-03-23]` The Feb 2026 target window held from a week out.
+- Ran low two days out on a big Aspen cycle, then raised the call on the storm's first morning.
+  `[case:1 colorado-2026-02-18]`
+- Names the finale day ("grand finale", "first chair freshies") and adds sun-effect timing for
+  spring finales. `[case:2 colorado-2026-02-18, colorado-2025-03-23]`
+
+## Calibration so far
+| Case | Call (lead) | Observed | Verdict |
+|---|---|---|---|
+| colorado-2026-02-18 (window, D-7) | Significant snow likely Feb 17–21/22; target Feb 17–20 | 21–28" Tue–Fri | hit |
+| colorado-2026-02-18 (total, D-2) | 8–16"+ Mon night – Fri, Snowmass favored | Snowmass 28", Highlands 28", Aspen Mtn 23", Buttermilk 21" | low |
+| colorado-2026-02-18 (total, D-0) | 12–24" Tue–Thu + 2–4"+ Fri; Snowmass and Highland Bowl 24"+ | as above | hit |
+| colorado-2026-02-18 (after, D-2 → D-0) | Dry Sat–Tue; Sat the finale | Dry Sat–Tue; cold freshies Sat | hit |
+| colorado-2025-03-23 (finale, D-1) | 4–10" Fri night – Sat night; deepest at A-Basin, Loveland, Breck, Copper, Winter Park | 2–12"; A-Basin 9", Winter Park 12", Vail 5" | hit (placement right) |
+| colorado-2025-03-23 (after, D-0) | Dry and very mild Mon–Fri; ski new snow early | Dry, mild week | hit |
+
+## How to weight him
+Primary for Aspen, co-primary with Joel Gratz for I-70. His D-2 totals in a big cycle may need
+the upper end; his day-by-day ski calls and dry-spell timing have held.

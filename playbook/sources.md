@@ -7,6 +7,7 @@
 | OpenSnow Utah Daily Snow — Evan Thayer | Utah | Subscriber: opensnow.com/dailysnow/utah | Daily in season. Uses OpenSnow PEAKS models + NBM. |
 | OpenSnow Jackson Hole–Targhee Daily Snow — Alan Smith | Tetons | Subscriber: opensnow.com/dailysnow/jacksonhole | Daily. Posts measured recaps (SLR, density, peak gusts) — great for verification. |
 | OpenSnow Winter Park / Colorado Daily Snow — Joel Gratz | Winter Park, I-70, Colorado | Subscriber: opensnow.com/dailysnow/winterpark (also `colorado`, `i70`) | Daily in season. Mid-mountain stake totals; strong on day-by-day timing. |
+| OpenSnow Aspen Snowmass / I-70 Daily Snow — Sam Collentine | Aspen, Snowmass, I-70 resorts | Subscriber: opensnow.com/dailysnow/aspensnowmass, `i70` | Daily in season. Resort-by-resort placement; names finale days. |
 | NWS Area Forecast Discussions (AFDs) | All | Public, archived (see below) | Issued about twice a day, so they show how a call evolves. Forecasters often say which models they trust or discount. Public domain: short verbatim quotes are fine in cases. |
 | Avalanche centers | All | Public: UAC, Bridger-Teton, CAIC, Taos Avalanche Center | Danger level + wind slab info feed the "too big" and "wind board" checks. |
 

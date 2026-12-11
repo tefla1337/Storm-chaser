@@ -16,7 +16,8 @@ destinations: Alta/Snowbird and Jackson Hole/Targhee. See `ROADMAP.md`.
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →
   a range with a most-likely value and stated confidence → ski quality → chase decision.
-- Expert write-ups (Jim Steenburgh, Evan Thayer, Alan Smith, Joel Gratz, NWS discussions) are inputs to
+- Expert write-ups (Jim Steenburgh, Evan Thayer, Alan Smith, Joel Gratz, Sam Collentine, NWS
+  discussions) are inputs to
   weigh, not answers to repeat.
 - Every rule you add or change in `playbook/` is a rule card (format, status ladder and size
   limits in `ROADMAP.md`) with evidence tags citing the case or source. Numbers and dated
