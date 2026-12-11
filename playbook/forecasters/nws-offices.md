@@ -67,4 +67,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2024-12-13 (weekend, D-3) | SLC | Track split 54% south / 46% north (Canadian-led) | North track verified; Wasatch 4–8", Tetons 23" | useful flag |
 | utah-2024-12-13 (D-2) | SLC | Clipper 1–4" mtns; weekend ~70% for >0.5" SWE / 5–8", Cottonwoods 0.6–1.2" SWE | LCC 12" Fri; weekend 4–8" | far low (clipper); low end (weekend) |
 | utah-2025-03-17 (D-2) | SLC | Mountains 6–12", locally more in upper Cottonwoods; lake-effect showers possible | LCC 30" / 2.05"; valley band transient | low |
+| jackson-2024-01-09 (D-3) | RIW | "More potent system" late Tue; ensembles split on timing and amounts | 17–20" by Thu AM | vague but right direction |
+| jackson-2024-01-09 (D-1, storm 2) | RIW | Weekend amounts decreased; High Wind / blizzard west of the Divide Fri (80–90%) | 14–17" Thu–Fri; 66 mph tram; weekend storm went south | hit on wind and the weekend trend |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

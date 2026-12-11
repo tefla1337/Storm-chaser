@@ -24,7 +24,7 @@ pattern comes in cold enough and calm enough to ski well. Windows inside it
 **When:** a warm front or warm sector after a cold start; also a warm-advection surge in the
 middle of a multi-day cycle (watch 700 mb warming).
 **Do:** lower the score. A brief cold finish adds little and dries out fast `[expert: Alan Smith, 2025-12-20]`.
-**Evidence:** `[case:5 jackson-2025-12-17, utah-2024-01-12, jackson-2024-12-26, jackson-2025-03-13, jackson-2025-01-01]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:6 jackson-2025-12-17, utah-2024-01-12, jackson-2024-12-26, jackson-2025-03-13, jackson-2025-01-01, jackson-2024-01-09]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P3 — Right-side-up storm or cycle
 **Rule:** dense first, light on top skis well; the best day is the last storm day or the morning after.
@@ -34,7 +34,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:11 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17]` `[yours]` `[prior]`
+**Evidence:** `[case:12 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -61,6 +61,8 @@ tram holds; I-80, US-40 and I-70 wind closures on the frontal day.
 **Jackson:** a jet-driven SW AR (>4" water, tram gusts in the 60s) shut both resorts and Teton Pass
 for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Overrides P7:** when the last storm is itself too big, the "finale" day can be lost behind a closed road.
+**Check the other destination:** the same week can be too big (and warm) in one and right-sized and cold
+in the other `[case:1 jackson-2024-01-09]`.
 **Evidence:** `[case:4 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
 
 ## P6 — Wind board
@@ -72,7 +74,7 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
-**Evidence:** `[case:6 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:7 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high

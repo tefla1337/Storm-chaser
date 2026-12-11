@@ -16,7 +16,7 @@ The library leans on 2025–26, a record-warm season. Balance it.
 | Gap | Why it matters | Candidates |
 |---|---|---|
 | Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-12 / 2025-01 storms |
-| Normal and cold seasons, Jackson | Same | **next: jackson-2024-01-09** (nearly 4 ft Jan 9–15 **2024**, cold and dry; the original "2025" candidate had the wrong year; same week as Aybars's utah-2024-01-12 chase, so a cross-region pair). Sources so far: Buckrail Jan 17 2024 (Alan Smith); OpenSnow Jackson post IDs for Jan 2024 not yet found (try stepping back from post 34740, Mar 2 2024) |
+| Normal and cold seasons, Jackson | Same | filed: jackson-2024-01-09 (cold, nearly 4 ft; paired with utah-2024-01-12). More 2022–23 and 2023–24 storms welcome |
 | Wind busts (good totals, bad skiing) | P6 thresholds | more needed; candidates: jackson-2026-03-12 (multi-day wind event), Utah SW-wind storms; one filed (jackson-2025-03-13) |
 | Colorado local finales and busts | Tier 3 decisions, baseline | filed: colorado-2024-12-27, colorado-2024-04-27; more Copper / A-Basin cycles welcome |
 | Lake-effect hits and misses | P4 vs cold NW-flow rule | live/utah-2026-12-12 verification (after Dec 14); a weak-front, band-only case (hit or miss); one lake-enhanced hit filed (utah-2025-03-17) |
@@ -54,3 +54,4 @@ the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) an
 - jackson-2025-01-01 (gap case: normal season; cold dump, warm wobble, refills, then high pressure)
 - utah-2025-03-17 (gap case: lake-enhanced cold NW flow; LCC 30" vs 6–16" forecast)
 - colorado-2024-04-27 (gap case: big-call bust; east-wind upslope stayed east of the Divide)
+- jackson-2024-01-09 (gap case: cold season; nearly 4 ft, right side up; same week as utah-2024-01-12, track split favored Jackson) — OpenSnow IDs found via JHMR's Jan 13–19 conditions report (post 33483)

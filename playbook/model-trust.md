@@ -59,7 +59,7 @@ Possible reason (untested): climatological downscaling and graupel SLR errors.  
 **Rule:** lean high on orographic phases (W–WNW flow into the range, cold or mild) and low on
 warm-front waves. Full AR plumes have verified near forecast.  **Status:** trusted
 **When:** flow roughly perpendicular to the range, moist, stable or cold; vs. a warm-advection wave.
-**Evidence:** `[case:6 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10]` `[expert: Alan Smith, 2025-02-08]`
+**Evidence:** `[case:7 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10, jackson-2024-01-09]` `[expert: Alan Smith, 2025-02-08]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Warm SW flow / AR
@@ -75,9 +75,10 @@ and closure thresholds: see patterns P6.  **Status:** observed  **Evidence:** `[
 ## Both regions
 
 ### Split or northern-track troughs
-**Rule:** when the trough splits coming inland or ensembles split on a northern track, lean high for
-the Tetons and low for the Wasatch; at D-3 compare destinations on the track, not the blend.  **Status:** working
-**Evidence:** `[case:3 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13]` (the first two are one storm in both regions) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
+**Rule:** the track picks the destination: a northern track or inland split favors the Tetons; a
+southern track or AR into the Great Basin favors the Wasatch (wetter, warmer, more closures) while the
+Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, not the blend.  **Status:** working
+**Evidence:** `[case:5 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13, jackson-2024-01-09, utah-2024-01-12]` (two storms, each seen in both regions) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
 
 ### Warm vs cold solutions at D-3
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
