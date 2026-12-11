@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Lane B: reduce Open-Meteo ECMWF IFS ENS + AIFS ENS 700 hPa flow to small per-site tables.
+
+Run by .github/workflows/flow.yml. Usage: fetch_flow.py <config.json> <archive_dir>
+
+The archive dir is the checked-out `flow` branch. Layout:
+  latest/summary.md            one line per site per day (both models): the wettest 6 h step's
+                               wet share, 700 hPa direction, wind and temperature
+  latest/<CODE>.md             6-hourly table to day 15, both models side by side
+  runs/<model id>/<YYYYMMDDHH>.json   reduced numbers per run, for run-to-run comparisons
+  manifest.json                newest run per model, last check
+
+What is computed (all at 700 hPa, from the raw ~25 km grid, 51 members incl. control):
+  dir    ensemble-mean direction (unit-vector mean) and agreement R (0-1; 1 = every member same way)
+  wind   p10 / p50 / p90 in knots
+  temp   p10 / p50 / p90 in deg C
+  wet    share of members with >= wet_mm_6h of precipitation in the 6 h ending at the step.
+         Timing and agreement only: the raw grid is far too low on mountain totals.
+
+Runs: checks each model's meta.json and only processes 00z/12z runs (full 15 days). Open-Meteo
+pads the shorter 06z/18z IFS runs with the older run, so those are skipped. If a run changes
+while the data is being fetched, the model is dropped and picked up on the next check.
+"""
+import datetime as dt
+import json
+import math
+import pathlib
+import re
+import shutil
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+API = "https://ensemble-api.open-meteo.com"
+UA = "storm-chaser flow table (github.com/tefla1337/Storm-chaser); twice daily, 8 sites"
+VARS = ("wind_speed_700hPa", "wind_direction_700hPa", "temperature_700hPa", "precipitation")
+MT = ZoneInfo("America/Denver")
+COMPASS = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
+
+
+# ---------- fetching ----------
+
+def get_json(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            print(f"  HTTP {e.code} {url[:140]} {e.read()[:300]!r}")
+            if e.code < 500 and e.code != 429:
+                return None
+        except Exception as e:  # network hiccup
+            print(f"  error {e} {url[:140]}")
+        time.sleep(15 * (i + 1))
+    return None
+
+
+def model_run(model_id):
+    meta = get_json(f"{API}/data/{model_id}/static/meta.json")
+    t = (meta or {}).get("last_run_initialisation_time")
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+
+
+def fetch_site(site, models, days):
+    q = {
+        "latitude": site["lat"], "longitude": site["lon"],
+        "hourly": ",".join(VARS),
+        "models": ",".join(m["request"] for m in models),
+        "forecast_days": days, "wind_speed_unit": "kn", "timezone": "GMT",
+    }
+    return get_json(f"{API}/v1/ensemble?{urllib.parse.urlencode(q)}")
+
+
+# ---------- reduction ----------
+
+def pct(vals, q):
+    s = sorted(vals)
+    if not s:
+        return None
+    k = (len(s) - 1) * q
+    f = math.floor(k)
+    c = min(f + 1, len(s) - 1)
+    return s[f] + (s[c] - s[f]) * (k - f)
+
+
+def member_series(hourly, var, suffix):
+    """All member series (control + perturbed) for one variable and model, in member order."""
+    pat = re.compile(rf"^{re.escape(var)}(?:_member(\d+))?{re.escape(suffix)}$")
+    found = []
+    for k, v in hourly.items():
+        m = pat.match(k)
+        if m:
+            found.append((int(m.group(1) or 0), v))
+    return [v for _, v in sorted(found)]
+
+
+def reduce_site(data, model_id, init, wet_mm, suffix):
+    h = data["hourly"]
+    index = {t: i for i, t in enumerate(h["time"])}
+    spd = member_series(h, "wind_speed_700hPa", suffix)
+    drc = member_series(h, "wind_direction_700hPa", suffix)
+    tmp = member_series(h, "temperature_700hPa", suffix)
+    pcp = member_series(h, "precipitation", suffix)
+    if not spd:
+        raise ValueError(f"no {model_id} members in response")
+    i0 = index.get(init.strftime("%Y-%m-%dT%H:%M"))
+    if i0 is None:
+        raise ValueError(f"run time {init} not in response")
+    steps = []
+    for i in range(i0, len(h["time"]), 6):
+        s = [m[i] for m in spd if m[i] is not None]
+        if len(s) < len(spd) / 2:
+            break  # past the end of this model's data
+        d = [m[i] for m in drc if m[i] is not None]
+        t = [m[i] for m in tmp if m[i] is not None]
+        x = sum(math.sin(math.radians(a)) for a in d) / len(d) if d else 0.0
+        y = sum(math.cos(math.radians(a)) for a in d) / len(d) if d else 0.0
+        wet = None
+        if i - 5 > i0:
+            sums = []
+            for m in pcp:
+                w = m[i - 5:i + 1]
+                if all(v is not None for v in w):
+                    sums.append(sum(w))
+            if sums:
+                wet = round(sum(v >= wet_mm for v in sums) / len(sums), 2)
+        steps.append({
+            "valid": h["time"][i] + "Z",
+            "dir": round(math.degrees(math.atan2(x, y)) % 360) if d else None,
+            "agree": round(math.hypot(x, y), 2) if d else None,
+            "wind": [round(pct(s, q)) for q in (0.1, 0.5, 0.9)],
+            "temp": [round(pct(t, q), 1) for q in (0.1, 0.5, 0.9)] if t else None,
+            "wet": wet,
+            "n": len(s),
+        })
+    return {"grid": [data.get("latitude"), data.get("longitude")], "steps": steps}
+
+
+# ---------- rendering ----------
+
+def compass(deg):
+    return "–" if deg is None else COMPASS[int((deg + 11.25) // 22.5) % 16]
+
+
+def utc(valid):
+    return dt.datetime.strptime(valid, "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+
+
+def mt_label(valid, with_day=True):
+    t = utc(valid).astimezone(MT)
+    return t.strftime("%a %m/%d %H") if with_day else t.strftime("%H")
+
+
+def run_label(rc):
+    return f"{rc[:4]}-{rc[4:6]}-{rc[6:8]} {rc[8:]}z" if rc else "none yet"
+
+
+def fmt_temp(t):
+    return "–" if not t else f"{t[1]:.0f} ({t[0]:.0f}/{t[2]:.0f})"
+
+
+def fmt_wind(st, flag):
+    w = f"{st['wind'][0]}/{st['wind'][1]}/{st['wind'][2]}"
+    if st["wet"] is not None and st["wet"] >= flag["wet_fraction"] and st["wind"][1] >= flag["wind_p50_kt"]:
+        return f"**{w}**"
+    return w
+
+
+def fmt_wet(wet):
+    return "–" if wet is None else f"{round(wet * 100)}%"
+
+
+LEGEND = (
+    "700 hPa, ECMWF ensembles on the raw ~25 km grid (51 members each). **Dir**: ensemble-mean "
+    "direction and agreement (100% = all members the same way). **kt**: wind p10/p50/p90. "
+    "**°C**: temperature p50 (p10/p90). **Wet**: share of members with ≥{wet} mm in the 6 h ending "
+    "at that time: timing and agreement only, never amounts. **Bold** wind: median ≥{fw} kt while "
+    "≥{fp}% of members are wet (P6 check, not a call). Times MT."
+)
+
+
+def render_site(site, runs, cfg, dupes):
+    labels = [m["label"] for m in cfg["models"]]
+    lines = [f"# {site['code']} {site['name']} ({site['for']}): 700 hPa flow", ""]
+    grid = next((r["sites"][site["code"]]["grid"] for r in runs.values() if r), None)
+    g = f"Grid cell {grid[0]:.2f}, {grid[1]:.2f}" if grid else "Grid cell unknown"
+    if dupes:
+        g += f" (same cell as {', '.join(dupes)})"
+    lines.append(g + ". Runs: " + "; ".join(
+        f"{m['label']} ENS {run_label(runs[m['id']]['run'] if runs[m['id']] else None)}"
+        for m in cfg["models"]) + ".")
+    lines += ["", LEGEND.format(wet=cfg["wet_mm_6h"], fw=cfg["flag"]["wind_p50_kt"],
+                                fp=round(cfg["flag"]["wet_fraction"] * 100)), ""]
+    by_valid = {}
+    for m in cfg["models"]:
+        r = runs[m["id"]]
+        for st in (r["sites"][site["code"]]["steps"] if r else []):
+            by_valid.setdefault(st["valid"], {})[m["label"]] = st
+    head = "| MT |" + "".join(f" {l} dir | {l} kt | {l} °C | {l} wet |" for l in labels)
+    lines += [head, "|---|" + "---|" * (4 * len(labels))]
+    for v in sorted(by_valid):
+        row = f"| {mt_label(v)} |"
+        for l in labels:
+            st = by_valid[v].get(l)
+            if not st:
+                row += " | | | |"
+                continue
+            agree = "" if st["agree"] is None else f" {round(st['agree'] * 100)}%"
+            row += (f" {compass(st['dir'])}{agree} | {fmt_wind(st, cfg['flag'])} | "
+                    f"{fmt_temp(st['temp'])} | {fmt_wet(st['wet'])} |")
+        lines.append(row)
+    return "\n".join(lines) + "\n"
+
+
+def day_cell(steps, flag):
+    """Wettest 6 h step of the day; if nothing is meaningfully wet, the day's max median wind."""
+    if not steps:
+        return ""
+    wet_steps = [s for s in steps if s["wet"] is not None]
+    best = max(wet_steps, key=lambda s: (s["wet"], s["wind"][1]), default=None)
+    if best is None or best["wet"] < 0.2:
+        top = max(steps, key=lambda s: s["wind"][1])
+        return f"dry · max {compass(top['dir'])} {top['wind'][1]} kt"
+    temp = f" · {best['temp'][1]:.0f}°C" if best["temp"] else ""
+    return (f"{fmt_wet(best['wet'])} wet in 6 h to {mt_label(best['valid'], False)}h · {compass(best['dir'])} "
+            f"{fmt_wind(best, flag)} kt{temp}")
+
+
+def render_summary(runs, cfg, dupes):
+    labels = [m["label"] for m in cfg["models"]]
+    newest = max((dt.datetime.strptime(r["run"], "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
+                  for r in runs.values() if r), default=None)
+    lines = ["# 700 hPa flow summary (lane B)", "",
+             "Runs: " + "; ".join(f"{m['label']} ENS {run_label(runs[m['id']]['run'] if runs[m['id']] else None)}"
+                                  for m in cfg["models"]) + ".", "",
+             "Each cell is the day's wettest 6 h step (MT): share of members wet, then 700 hPa "
+             "direction, wind p10/p50/p90 kt and median °C at that step. \"dry\" = no step ≥20% wet; "
+             "then the day's strongest median wind. Raw grid: timing, flow and agreement, not amounts. "
+             "6-hourly detail per site: `latest/<CODE>.md`.", ""]
+    if newest is None:
+        return "\n".join(lines + ["No runs yet."]) + "\n"
+    end = newest + dt.timedelta(days=cfg["summary_days"])
+    for site in cfg["sites"]:
+        code = site["code"]
+        title = f"## {code} {site['name']} ({site['for']})"
+        if dupes.get(code):
+            title += f" (same grid cell as {', '.join(dupes[code])})"
+        lines += [title, "", "| Day |" + "".join(f" {l} |" for l in labels), "|---|" + "---|" * len(labels)]
+        days = {}
+        for m in cfg["models"]:
+            r = runs[m["id"]]
+            for st in (r["sites"][code]["steps"] if r else []):
+                if utc(st["valid"]) > end:
+                    continue
+                day = utc(st["valid"]).astimezone(MT).strftime("%a %m/%d")
+                days.setdefault((utc(st["valid"]).astimezone(MT).date(), day), {}).setdefault(
+                    m["label"], []).append(st)
+        for (_, day), per in sorted(days.items()):
+            lines.append(f"| {day} |" + "".join(f" {day_cell(per.get(l, []), cfg['flag'])} |" for l in labels))
+        lines.append("")
+    return "\n".join(lines)
+
+
+# ---------- main ----------
+
+def load_latest(root, model_id):
+    files = sorted((root / "runs" / model_id).glob("*.json"))
+    return json.loads(files[-1].read_text()) if files else None
+
+
+def main():
+    cfg = json.loads(pathlib.Path(sys.argv[1]).read_text())
+    root = pathlib.Path(sys.argv[2])
+    now = dt.datetime.now(dt.timezone.utc)
+    mpath = root / "manifest.json"
+    manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
+    models = cfg["models"]
+    suffix = {m["id"]: (f"_{m['id']}" if len(models) > 1 else "") for m in models}
+
+    # 1. Which models have a new full-length run?
+    todo = {}
+    for m in models:
+        run = model_run(m["id"])
+        rc = run.strftime("%Y%m%d%H") if run else None
+        have = (root / "runs" / m["id"] / f"{rc}.json").exists() if rc else False
+        print(f"{m['label']}: latest run {rc}; archived={have}")
+        if run and run.hour in cfg["run_hours_utc"] and not have:
+            todo[m["id"]] = run
+
+    # 2. Fetch and reduce
+    new = {mid: {"model": mid, "run": run.strftime("%Y%m%d%H"), "fetched": now.isoformat(timespec="minutes"),
+                 "sites": {}} for mid, run in todo.items()}
+    for site in cfg["sites"] if todo else []:
+        data = fetch_site(site, models, cfg["forecast_days"])
+        time.sleep(2)
+        for mid, run in todo.items():
+            try:
+                if not data:
+                    raise ValueError("no response")
+                new[mid]["sites"][site["code"]] = reduce_site(data, mid, run, cfg["wet_mm_6h"], suffix[mid])
+            except Exception as e:
+                print(f"  {site['code']} {mid}: {e}")
+                new[mid]["sites"][site["code"]] = {"grid": None, "steps": [], "error": str(e)}
+
+    # 3. Keep a model only if its run didn't change mid-fetch and at least one site worked
+    for mid, run in todo.items():
+        after = model_run(mid)
+        ok = sum(1 for s in new[mid]["sites"].values() if s["steps"])
+        if after != run or ok == 0:
+            print(f"{mid}: dropped (run now {after}, {ok} site(s) ok); retry next check")
+            continue
+        out = root / "runs" / mid / f"{new[mid]['run']}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(new[mid], separators=(",", ":")) + "\n")
+        print(f"{mid}: stored run {new[mid]['run']} ({ok}/{len(cfg['sites'])} sites)")
+
+    # 4. Prune old runs
+    cutoff = now - dt.timedelta(days=cfg.get("keep_days", 7))
+    for f in (root / "runs").glob("*/*.json"):
+        if dt.datetime.strptime(f.stem, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) < cutoff:
+            f.unlink()
+
+    # 5. Render latest/
+    runs = {m["id"]: load_latest(root, m["id"]) for m in models}
+    cells = {}
+    for site in cfg["sites"]:
+        for r in runs.values():
+            g = r and r["sites"].get(site["code"], {}).get("grid")
+            if g:
+                cells.setdefault(tuple(g), []).append(site["code"])
+                break
+    dupes = {c: [o for o in codes if o != c] for codes in cells.values() for c in codes if len(codes) > 1}
+    if any(runs.values()):
+        latest = root / "latest"
+        shutil.rmtree(latest, ignore_errors=True)
+        latest.mkdir(parents=True)
+        for site in cfg["sites"]:
+            if all(r and site["code"] in r["sites"] for r in runs.values() if r):
+                (latest / f"{site['code']}.md").write_text(render_site(site, runs, cfg, dupes.get(site["code"], [])))
+        (latest / "summary.md").write_text(render_summary(runs, cfg, dupes))
+
+    manifest.update({
+        "last_check": now.isoformat(timespec="minutes"),
+        "latest_runs": {m["id"]: (runs[m["id"]] or {}).get("run") for m in models},
+        "stored_this_check": sorted(k for k in todo if (root / "runs" / k / f"{new[k]['run']}.json").exists()),
+        "sites": [s["code"] for s in cfg["sites"]],
+    })
+    mpath.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    print("done:", json.dumps(manifest["latest_runs"]))
+
+
+if __name__ == "__main__":
+    main()

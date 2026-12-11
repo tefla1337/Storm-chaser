@@ -5,8 +5,9 @@ roadmap, pipeline design) still need Aybars's OK.
 
 ## Priorities (set Dec 11 2026)
 1. **Verify the plume Action** (Sat Dec 12, ~9:45 am MT check-in is scheduled).
-2. **Build lane B** (Open-Meteo 700 hPa flow table, IFS ENS + AIFS ENS) as a GitHub Action. 700 hPa
-   only for now: no 600 hPa (above the Tetons), no point 500 hPa (WeatherBell frames cover pattern).
+2. **Check lane B** (700 hPa flow table, built Dec 11): first scheduled runs Sat Dec 12 ~09:47 UTC
+   (00z) and ~21:47 UTC (12z) on the `flow` branch. Fold into the Sat check-in. Tune `flow.json`
+   (sites, wet threshold, P6 bold) after a real storm.
 3. **Daily scan** (ROADMAP §4 step 3): one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.
@@ -19,8 +20,8 @@ roadmap, pipeline design) still need Aybars's OK.
       notable storms so far, chases used (none).
 - [ ] Storm check: Jackson Fri–Sat (Dec 11–12) plus an active pattern from Sun into next week
       (Alan, Dec 10). Open `live/jackson-…` if next week's storm reaches WATCH (4–6 days).
-- [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); write
-      lane B's output format as part of building it.
+- [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
+      format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
 - [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 - [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
 - [ ] Cloud allowed sites: confirm in a new session that weather.utah.edu works; consider adding
@@ -33,6 +34,7 @@ roadmap, pipeline design) still need Aybars's OK.
 
 ## Sat Dec 12
 - [ ] ~9:45 am MT: verify the Dec 12 00z plume run was archived (check-in scheduled in the Dec 11 chat).
+- [ ] Same check-in: `flow` branch has the Dec 12 00z IFS + AIFS runs; skim `latest/summary.md`.
 
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
@@ -50,6 +52,7 @@ roadmap, pipeline design) still need Aybars's OK.
       needs a second case.
 
 ## Done
+- Dec 11 (later): lane B flow table Action (`flow.yml`, `fetch_flow.py`, `flow.json`, `flow` branch).
 - Dec 11: D-1 re-check of the Utah call (SKIP held; 9–14" after plumes); plume Action live (lane A);
   pipeline proposal and status pages; timing rule (after ~9:30 am MT); effort ladder; lane B/C
   decisions; AIFS ENS, Open-Meteo and CAIC notes; repo stays public; README refreshed.

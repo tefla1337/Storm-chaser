@@ -1,0 +1,52 @@
+name: 700 hPa flow table (lane B)
+
+# Open-Meteo had the Dec 11 06z ECMWF ensembles ready ~8.5-9 h after run time, so the 00z run lands
+# ~09 UTC and the 12z ~21 UTC. Check at :47 past 09 and 21 UTC, plus a retry two hours later.
+# Each check reads meta.json first and does nothing unless a new 00z/12z run is out.
+on:
+  schedule:
+    - cron: "47 9,11,21,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flow
+  cancel-in-progress: false
+
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main (script and site list)
+        uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Check out the flow branch (or start it)
+        run: |
+          git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
+            || { mkdir archive && cd archive && git init -q -b flow; }
+
+      - name: Fetch and reduce new runs
+        run: python3 main/pipeline/fetch_flow.py main/pipeline/flow.json archive
+
+      - name: Publish (single commit, rolling window)
+        run: |
+          cd archive
+          cat > README.md <<'EOF'
+          # 700 hPa flow tables (generated)
+          Lane B of the storm-chaser pipeline, written by `.github/workflows/flow.yml` on main.
+          One force-pushed commit; no history. Read `latest/summary.md` first, then
+          `latest/<CODE>.md` for a site. `runs/` keeps 7 days of reduced runs for trend checks.
+          Source: Open-Meteo Ensemble API (CC BY 4.0), ECMWF IFS ENS and AIFS ENS 0.25° open data.
+          EOF
+          rm -rf .git
+          git init -q -b flow
+          git config user.name "flow-table"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Flow table $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow

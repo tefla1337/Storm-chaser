@@ -66,6 +66,9 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
   the pipeline must reduce it to percentiles before Claude reads it.
 - Raw ~25 km grid: use it for flow direction, 700 hPa wind and temperature, timing and agreement,
   not mountain totals (see model-trust "To track").
+- Run time: `ensemble-api.open-meteo.com/data/<model id>/static/meta.json` (`last_run_initialisation_time`).
+  Ready ~8.5–9 h after run time. 06z/18z IFS ENS runs are ~6 days long and Open-Meteo pads the rest
+  with the older run, so use 00z/12z for anything past day 6. Lane B (`flow` branch) does this.
 
 ### Utah Snow Ensemble (weather.utah.edu)
 From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html).

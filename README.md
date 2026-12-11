@@ -37,12 +37,14 @@ playbook/
 cases/               Past storm cycles (utah/, jackson/, colorado/), cases/_template.md,
                      HOW-TO-HARVEST.md, BACKLOG.md.
 live/                Calls made before a storm, then verified. live/_template.md.
-pipeline/            Data feed: README (status), PROPOSAL (lanes, effort ladder), plume archiver.
-.github/workflows/   GitHub Actions (plumes.yml).
+pipeline/            Data feed: README (status), PROPOSAL (lanes, effort ladder), plume archiver,
+                     700 hPa flow table (fetch_flow.py, flow.json).
+.github/workflows/   GitHub Actions (plumes.yml, flow.yml).
 ```
 
 Branch `plumes`: generated rolling 7-day archive of University of Utah plume images (see
-`pipeline/README.md`). Don't edit it by hand.
+`pipeline/README.md`). Branch `flow`: generated 700 hPa flow tables (lane B; start at
+`latest/summary.md`). Don't edit either by hand.
 
 ## Evidence tags
 

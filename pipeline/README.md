@@ -6,6 +6,7 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last review
 | What | How | Notes |
 |---|---|---|
 | **Lane A: Utah Snow Ensemble plumes**, 9 sites | `.github/workflows/plumes.yml` runs `fetch_plumes.py` every 2 h; rolling 7 days on the `plumes` branch (`ens/<run>/<CODE>.png`, `manifest.json`). Sites in `plumes.json`. | First run Dec 11 archived 35 images (4 runs). Only 00z runs reliably exist (posted ~11 UTC); 12z sometimes. Images ~0.8 MB / ~3k tokens each. No Claude usage. First scheduled verification Sat Dec 12. |
+| **Lane B: Open-Meteo 700 hPa flow table**, IFS ENS + AIFS ENS, 8 sites | `.github/workflows/flow.yml` runs `fetch_flow.py` at 09:47/21:47 UTC (+2 h retry); only new 00z/12z runs (checked via Open-Meteo `meta.json`). Output on the `flow` branch: `latest/summary.md` (one line per site per day, ~3k tokens), `latest/<CODE>.md` (6-hourly to day 15, ~2.5k tokens), `runs/` (7 days of reduced JSON). Sites and thresholds in `flow.json`. | Built Dec 11; first run by hand Dec 11. 6-hourly 700 hPa direction + agreement, wind p10/p50/p90 kt, temp °C, share of members wet. Not totals. No Claude usage. |
 | RRFS plumes | Same Action; add codes to `rrfs_sites` while a storm is within ~60 h | Off by default. |
 | Reading expert inputs | OpenSnow (built-in browser, signed in), NWS SLC via IEM archive, Jim's blog (built-in browser or Chrome) | Run after ~9:30 am MT so posts are out. |
 
@@ -20,11 +21,10 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last review
 ## Tested, not built
 | What | Finding |
 |---|---|
-| Lane B: Open-Meteo IFS ENS + AIFS ENS | Works (tested in Chrome). Per-member 700 hPa wind/direction/temp is the useful part; mountain totals far too low (raw grid); freezing level empty. Needs an Action that reduces ~290k chars/site to a small table. **Next to build.** |
 | Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. |
 | Lane D: resort base depth | OpenSnow snow-report page has base, % open, snowpack %. |
 
 ## Not started
-- Daily scan (ROADMAP §4 step 3): the scheduled run that reads lanes A–B + OpenSnow and pings only
+- Daily scan (ROADMAP §4 step 3), **next to build**: the scheduled run that reads lanes A–B + OpenSnow and pings only
   when a tier threshold is crossed. **Until it exists, nothing watches the 5–10 day window.**
 - Snapshot spec (§4 step 1), season note automation, rarity percentile (§4 step 5).

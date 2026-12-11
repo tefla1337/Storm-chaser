@@ -1,0 +1,25 @@
+{
+  "_note": "Lane B: Open-Meteo 700 hPa flow table. Codes match plumes.json so the two lanes line up. Coordinates are the plume sites (summit or study plot); the API snaps them to the ~25 km (0.25 deg) grid, so neighbours can share a cell (flagged in the output). KSBS left out: same cell as STORM. Built Dec 11 2026.",
+  "keep_days": 7,
+  "run_hours_utc": [0, 12],
+  "_run_note": "Only 00z and 12z runs are full length (15 days) for IFS ENS; Open-Meteo pads 06z/18z with the older run, so those are skipped.",
+  "forecast_days": 16,
+  "wet_mm_6h": 1.0,
+  "summary_days": 10,
+  "flag": {"wind_p50_kt": 40, "wet_fraction": 0.5,
+           "_note": "Bold the wind when the median 700 hPa wind is at or above this while at least this share of members is wet (P6 wind during snow). A highlight, not a call."},
+  "models": [
+    {"request": "ecmwf_ifs025",           "id": "ecmwf_ifs025_ensemble",  "label": "IFS"},
+    {"request": "ecmwf_aifs025_ensemble", "id": "ecmwf_aifs025_ensemble", "label": "AIFS"}
+  ],
+  "sites": [
+    {"code": "CLN",   "name": "Alta-Collins",         "for": "Alta/Snowbird",  "lat": 40.577, "lon": -111.638},
+    {"code": "JHRV",  "name": "JHMR-Rendezvous Bowl", "for": "Jackson Hole",   "lat": 43.595, "lon": -110.870},
+    {"code": "GTFM",  "name": "Freds Mt",             "for": "Grand Targhee",  "lat": 43.787, "lon": -110.934},
+    {"code": "STORM", "name": "Storm Peak Lab",       "for": "Steamboat",      "lat": 40.455, "lon": -106.744},
+    {"code": "CABTP", "name": "Berthoud Pass",        "for": "Winter Park",    "lat": 39.798, "lon": -105.777},
+    {"code": "SCEC2", "name": "E Eisenhower Tunnel",  "for": "A-Basin",        "lat": 39.680, "lon": -105.910},
+    {"code": "CO070", "name": "Vail Pass",            "for": "Copper",         "lat": 39.531, "lon": -106.216},
+    {"code": "SMASS", "name": "Snowmass Cirque",      "for": "Aspen/Snowmass", "lat": 39.190, "lon": -106.950}
+  ]
+}
