@@ -16,8 +16,16 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 - Read the arc: one post 3–5 days before, one the day before / day of, and the recap after.
   Three to five posts per cycle is usually enough.
 
-## 2b. Seth's Weather Report (Facebook group)
-- Claude in Chrome (Aybars's Chrome, signed in). Group: `facebook.com/groups/212623405490878`. Use the
+## 2b. Seth Linden
+- **Website first:** `https://sethsweather.com/weather-report` lists every post since Nov 2024 by
+  date; posts are `/weather-report/<slug>`. Public, no sign-in. In the built-in browser, read the
+  index once, then fetch the cycle's post pages in one page-JS call (DOMParser, text from the first
+  `MM/DD/YY` stamp to "Like what you read"). His forecast map is the first large `framerusercontent`
+  PNG in a map post: open the image URL and take one zoomed screenshot (~1.5k tokens). Read only the
+  maps that carry the call being scored.
+- **Facebook** only for storms before Nov 2024 or posts the site doesn't have (it carries a quarter
+  to a third of them). Aybars can paste those.
+- Facebook mechanics: Claude in Chrome (Aybars's Chrome, signed in). Group: `facebook.com/groups/212623405490878`. Use the
   group's own search to land on the posts for one cycle; don't scroll the feed to collect posts.
 - What search can do (tested Dec 11): keyword search plus a year filter, results newest first. It
   doesn't match his date stamps and can't narrow to a month, so older storms are hit or miss. Cap it

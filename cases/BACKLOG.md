@@ -31,7 +31,7 @@ same group get the same treatment.
 
 | Step | What | Output |
 |---|---|---|
-| 1 | Backfill his calls into the five Colorado cases (Aybars pastes the posts; done: colorado-2026-02-18): colorado-2026-02-18 (yours), colorado-2025-02-21 (yours), colorado-2025-03-23 (yours), colorado-2024-12-27, colorado-2024-04-27 (bust) | A Seth line per lead time in each case; scorecard rows in `forecasters/seth-linden.md` |
+| 1 | Backfill his calls into the five Colorado cases (website for Nov 2024 on, Aybars pastes older; done: colorado-2026-02-18, colorado-2025-02-21): colorado-2026-02-18 (yours), colorado-2025-02-21 (yours), colorado-2025-03-23 (yours), colorado-2024-12-27, colorado-2024-04-27 (bust) | A Seth line per lead time in each case; scorecard rows in `forecasters/seth-linden.md` |
 | 2 | Score `live/colorado-2026-12-12` once verified | Scorecard row |
 | 3 | New Colorado cycles chosen from his posts: his big calls, his busts, finales at Copper / A-Basin / Winter Park / Steamboat | New cases that also fill the Colorado gap above |
 | 4 | After ~8 scored cycles: what he's best and worst at; Colorado tidbits (which flow favors which resort, upslope vs. westerly, I-70 corridor timing) | `[expert: Seth Linden, date]` cards in `sites/colorado-local.md`; promoted only as our cases back them |
