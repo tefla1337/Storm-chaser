@@ -68,4 +68,10 @@ From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-
 - Alta-Collins plume URL (from Aybars, Dec 11 2026; the site was rebuilt in fall 2026, so old
   bookmarks may fail): `https://weather.utah.edu/index.php?runcode=YYYYMMDDHH&t=ensgefsds&d=PL&r=CLN`.
   `runcode` is the run (e.g. 2026121100 = 00z Dec 11), so the address changes every run.
-  The built-in browser failed to load it on Dec 11 while Aybars's own browser could.
+  The built-in browser failed to load it on Dec 11 while Aybars's own browser and Claude in Chrome could.
+- The plume itself is one PNG: `https://weather.utah.edu/YYYYMMDD/images/models/ensgefsds/ENSGEFSDSPL_<CODE>YYYYMMDDHHF240.png`.
+  Only 00z runs showed up on Dec 11 (12z Dec 10 was "product not available"). RRFS plumes: `t=rrfsqsf`.
+- Plume codes (`r=`): Alta-Collins CLN; Storm Peak Lab STORM; Steamboat Springs KSBS; Berthoud Pass
+  CABTP; E Eisenhower Tunnel SCEC2; Keystone Summit KEYSS; Vail Pass CO070; Snowmass Cirque SMASS;
+  Aspen Resort Summit CAAXT; JHMR-Rendezvous Bowl JHRV; Freds Mt (Targhee) GTFM; Silver Lake
+  Brighton PKCU1. Check the model elevation in each plume header against the resort's.

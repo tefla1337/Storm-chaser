@@ -23,6 +23,9 @@ cancel often, not a confident forecast.
   5–7 days, Tier 2 at about 4–5. Built on the pipeline (section 4); manual until then.
 - **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
   verify within two days after. Verified logs count as evidence like cases.
+- **Timing (agreed Dec 11):** scheduled live updates and verifications run after the morning expert
+  posts are out, not before ~9:30 am MT. The NWS morning discussion is out by ~4 am MT; Evan's post
+  came out ~7:20 am MT on Dec 10; Jim posts irregularly. If a post isn't out yet, say so in the note.
 - **Weekly:** a one-page `live/season-YYYY-YY.md` note: snowpack and base by region, notable
   storms, chases used. The relative bar ("one of the best?") is judged against it.
 - **Harvesting:** 3–5 cases a day, depending on Aybars's weekly usage; aimed at gaps listed in

@@ -18,6 +18,13 @@ changes (new playbook files, roadmap, pipeline design) still need Aybars's OK.
       busts at Copper / A-Basin, utah-2025-12-05).
 - [ ] Pipeline step 1 (ROADMAP §4): draft the snapshot spec (per-site fields, file naming, 00z/12z
       keys) as a proposal. Build nothing until Aybars approves.
+      Input from Aybars (Dec 11): Utah Snow Ensemble plumes daily for Alta-Collins, Storm Peak Lab
+      (maybe Steamboat Springs), Berthoud Pass, E Eisenhower Tunnel, Snowmass Cirque or Aspen Resort
+      Summit, Vail Pass, JHMR-Rendezvous Bowl; RRFS plumes only when something is in short range.
+      Run times vary, so grab whatever run is newest. Plumes are plain PNGs (codes and address in
+      `playbook/sources.md`), so a GitHub Action can archive them with no browser or Claude usage.
+      Include a usage estimate per daily run (Pro plan limits).
+- [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
