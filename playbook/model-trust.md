@@ -119,7 +119,7 @@ How it's built and how to read it, from Jim's explainer
 - Before trusting a snow total, check that the SLR and wet-bulb distributions tell the same story.
 - How this fits our cases (to verify): the climatological downscaling is a plausible reason the
   mean ran low on the Jan 8 2026 cold NW-flow event, and graupel is a known SLR error source (Jan
-  4–5 2026 was mostly graupel). `[case:1 utah-2026-01-02]` (hypothesis, not yet tested)
+  4–5 2026 was mostly graupel; see utah-2026-01-02). Hypothesis only, not yet an evidence-backed rule.
 
 ### Any mountain site
 - Global models at about 25 km smooth the terrain and undercount orographic precipitation.
