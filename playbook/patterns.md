@@ -110,7 +110,7 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
   refresh before the dry spell.
 - Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.
 - Finales can line up across regions in the same week (Alta Feb 20 and Winter Park Feb 21, 2025).
-  When they do, the local option usually wins on cost. `[case:3]` (Dec 28 2025: JHMR's best day
+  When they do, the local option usually wins on cost. `[case:4]` (Dec 28 2025: JHMR's best day
   of the season, excellent skiing in the Wasatch, and 12" at Winter Park the same morning from the
   same system; jackson-2025-12-27, utah-2025-12-24)
 - Result: one storm day plus several stellar bluebird days on a deep, soft base.
