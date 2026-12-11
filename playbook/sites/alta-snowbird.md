@@ -22,6 +22,8 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
   `[expert: Jim Steenburgh, 2026-12-10]`
 - Southwest pre-frontal flow is often dry and windy here. `[expert: Jim Steenburgh, 2026-12-10]`
 
+- In straight westerly flow, Big Cottonwood and the northern Wasatch can beat LCC (Feb 15 2024:
+  Brighton 21", Solitude 17" vs Alta 11", Snowbird 9"). `[case:1 utah-2024-02-15]`
 - In shallow northerly post-frontal flow, the best enhancement can shift down-canyon (White Pine in
   LCC, Mill D in BCC) rather than the upper canyon. `[expert: Evan Thayer, 2025-02-19]`
   Jan 8 2026: flow trended northerly; Snowbird 27" vs Alta 22". `[case:1 utah-2026-01-02]`

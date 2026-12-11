@@ -19,6 +19,11 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
 **Evidence:** `[case:3 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
+### Westerly orographic storms (weak dynamics)
+**Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
+percentiles; the Teton orographic rule appears to hold here too.  **Status:** observed
+**Evidence:** `[case:1 utah-2024-02-15]`  **Reviewed:** 2026-12-10
+
 ### Lake-effect bands
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band
 happy". Use the ensemble range plus climatology (upper Cottonwoods favored over many events).
