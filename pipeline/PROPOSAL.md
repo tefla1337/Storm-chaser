@@ -39,6 +39,6 @@ need his computer awake with Chrome (or the desktop app) signed in.
 1. ~~Repo private?~~ **Decided Dec 11: stays public.** Rolling ~7-day archives of some products are
    fine for personal use; keep longer only what a comparison or case needs. WeatherBell images, if
    archived, go on their own branch with a source/personal-use note. If a provider ever asks, comply.
-2. Lane B: which levels besides 700 hPa (e.g. 500 hPa for the pattern, 600 hPa for Teton ridge-top wind)?
-3. Lane C: add CAIC sites for Vail Pass / Berthoud? Score its snow totals against CAIC and resort obs first.
+2. ~~Lane B levels~~ **Decided Dec 11:** 700 hPa only (the JHMR tram top is ~700 hPa; 600 hPa is above the Tetons; point 500 hPa is weak for pattern).
+3. ~~Lane C passes~~ **Decided Dec 11:** no; the resort points (WINTERPARK, COPPERMTN, FWAB, AHIGHLANDS, STEAMBOAT) cover it. Lane C is low priority.
 4. Brief format (separate to-do).

@@ -8,7 +8,7 @@ Tier 2 = solo ski-bum trips (2–4 days); Tier 3 = Colorado day trips (Winter Pa
 A-Basin, Aspen, Steamboat). Out-of-state destinations: Alta/Snowbird and Jackson Hole/Targhee.
 Taos is parked.
 
-The source of truth is the GitHub repo tefla1337/storm-chaser. At the start of any forecast or
+The source of truth is the GitHub repo tefla1337/Storm-chaser. At the start of any forecast or
 chase discussion, read from it (via the GitHub connector, or the synced project knowledge):
 - ROADMAP.md and playbook/decide.md first
 - playbook/method.md, and follow it

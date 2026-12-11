@@ -1,19 +1,30 @@
-# Pipeline (phase 2)
+# Pipeline: status
 
-Planned: a Python job on GitHub Actions, every 6 hours, that pulls point forecasts for each
-site (Open-Meteo ensembles: ECMWF IFS ENS, AIFS ENS, GFS ensemble, AI GFS ensemble,
-WeatherNext 2), the Utah Snow Ensemble text product, NWS forecast discussions, avalanche
-forecasts and SNOTEL, then computes per-phase metrics (SWE, snow level vs elevation, SLR
-estimate, ridge-top wind during heaviest snow) and writes them to `pipeline/data/`.
+Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last reviewed Dec 11 2026.
 
-Scheduled Claude runs read that output plus `playbook/` and write briefs and `live/` logs.
+## Working
+| What | How | Notes |
+|---|---|---|
+| **Lane A: Utah Snow Ensemble plumes**, 9 sites | `.github/workflows/plumes.yml` runs `fetch_plumes.py` every 2 h; rolling 7 days on the `plumes` branch (`ens/<run>/<CODE>.png`, `manifest.json`). Sites in `plumes.json`. | First run Dec 11 archived 35 images (4 runs). Only 00z runs reliably exist (posted ~11 UTC); 12z sometimes. Images ~0.8 MB / ~3k tokens each. No Claude usage. First scheduled verification Sat Dec 12. |
+| RRFS plumes | Same Action; add codes to `rrfs_sites` while a storm is within ~60 h | Off by default. |
+| Reading expert inputs | OpenSnow (built-in browser, signed in), NWS SLC via IEM archive, Jim's blog (built-in browser or Chrome) | Run after ~9:30 am MT so posts are out. |
 
-Not built yet: the playbook and case library come first.
+## Works, with caveats
+| What | Caveat |
+|---|---|
+| weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions were blocked on Dec 11 even after the allowed-sites change (may apply only to new sessions: test). |
+| WeatherBell (Chrome, signed in) | Meteograms readable (~1k tokens each). Needs Aybars's computer awake with Chrome open. 10:1 snow ratio and ~25 km grid: trend and agreement only, not totals. |
+| Built-in browser / Chrome generally | Both depend on Aybars's computer and the desktop app or extension being connected; the bridge dropped once on Dec 11. |
+| Unattended page fetches (web-fetch agent) | Can stall on a permission prompt nobody answers; prefer the browser or an Action. |
 
-## Built so far
+## Tested, not built
+| What | Finding |
+|---|---|
+| Lane B: Open-Meteo IFS ENS + AIFS ENS | Works (tested in Chrome). Per-member 700 hPa wind/direction/temp is the useful part; mountain totals far too low (raw grid); freezing level empty. Needs an Action that reduces ~290k chars/site to a small table. **Next to build.** |
+| Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. |
+| Lane D: resort base depth | OpenSnow snow-report page has base, % open, snowpack %. |
 
-**Plume archive** (Dec 11 2026): `.github/workflows/plumes.yml` runs `fetch_plumes.py` every
-2 hours and keeps a rolling 7-day archive of University of Utah plume images on the `plumes`
-branch (`ens/<run>/<CODE>.png`, `manifest.json`). Sites live in `plumes.json`; RRFS plumes
-only for codes added to `rrfs_sites` while something is in short range. Uses no Claude usage.
-Read it with `git fetch origin plumes` or the raw files on that branch.
+## Not started
+- Daily scan (ROADMAP §4 step 3): the scheduled run that reads lanes A–B + OpenSnow and pings only
+  when a tier threshold is crossed. **Until it exists, nothing watches the 5–10 day window.**
+- Snapshot spec (§4 step 1), season note automation, rarity percentile (§4 step 5).
