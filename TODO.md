@@ -24,10 +24,10 @@ roadmap, pipeline design) still need Aybars's OK.
       format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
 - [ ] Brief format: rework with Aybars (what goes first, length, numbers vs. words).
 - [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
-- [ ] Cloud allowed sites: weather.utah.edu and ensemble-api.open-meteo.com still blocked in a new
-      session (Dec 11, proxy 403): recheck the claude.ai allowed-domains list; consider adding
-      ensemble-api.open-meteo.com, looper.avalanche.state.co.us, mesonet.agron.iastate.edu and
-      wasatchweatherweenies.blogspot.com so scheduled runs need no browser for public sources.
+- [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
+      looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
+      weather.utah.edu is allowed but fails TLS (emSign root not trusted in the workspace); use the
+      plume Action's branch for images.
 - [ ] Harvest 3: weak-front, band-only lake-effect case (P4); Utah big-call bust (lead: Feb 6–7 2017,
       Jim's "Forecast Hits and Misses"); wind bust jackson-2026-03-12. Then 3–5 a day against
       `cases/BACKLOG.md` gaps (older-season Utah, Colorado finales and busts at Copper / A-Basin,
