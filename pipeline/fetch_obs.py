@@ -60,8 +60,12 @@ def to_utc(stamp, tz_hours):
     return dt.datetime.strptime(stamp, fmt).replace(tzinfo=dt.timezone(dt.timedelta(hours=tz_hours))).astimezone(dt.timezone.utc)
 
 
-def value_at(points, when, tolerance_h=3):
-    """Value nearest to `when` (within tolerance), from [(utc, value)]."""
+def value_at(points, when, tolerance_h=3, window_h=1.5):
+    """Median of the readings within +-window_h of `when` (hourly gauges jitter by 0.1-0.3");
+    falls back to the nearest reading within tolerance_h."""
+    near = sorted(v for t, v in points if v is not None and abs((t - when).total_seconds()) / 3600 <= window_h)
+    if near:
+        return near[len(near) // 2]
     best = None
     for t, v in points:
         if v is None:
@@ -103,7 +107,7 @@ def main():
     daily = series(get_json("data", dict(common, duration="DAILY",
                                          beginDate=str(today - dt.timedelta(days=16)), endDate=str(today))), "DAILY")
     hourly = series(get_json("data", dict(common, duration="HOURLY",
-                                          beginDate=f"{today - dt.timedelta(days=4)} 00:00",
+                                          beginDate=f"{today - dt.timedelta(days=8)} 00:00",
                                           endDate=f"{today} 23:00")), "HOURLY")
     if not daily and not hourly:
         print("no data from AWDB; leaving the archive as it is")
@@ -121,22 +125,22 @@ def main():
                    "as_of": last.isoformat(timespec="minutes") if last else None}
             if last:
                 for el in ("SNWD", "WTEQ", "PREC"):
-                    rec[f"{el}_now"] = value_at(H[el], last, 0.5)
-                for h in (24, 72):
+                    rec[f"{el}_now"] = value_at(H[el], last - dt.timedelta(hours=1), 1.5)
+                for h in (24, 72, 168):
                     when = last - dt.timedelta(hours=h)
                     rec[f"depth_chg_{h}h"] = diff(rec["SNWD_now"], value_at(H["SNWD"], when), nd=0)
                     rec[f"swe_chg_{h}h"] = diff(rec["WTEQ_now"], value_at(H["WTEQ"], when))
                     rec[f"water_{h}h"] = diff(rec["PREC_now"], value_at(H["PREC"], when), clamp=True)
                 temps = [v for tt, v in H["TOBS"] if v is not None and tt >= last - dt.timedelta(hours=24)]
-                rec["temp_now_f"] = value_at(H["TOBS"], last, 0.5)
+                rec["temp_now_f"] = value_at(H["TOBS"], last, 0.5, window_h=0)
                 rec["temp_min24_f"] = min(temps) if temps else None
             d_depth = dict(D["SNWD"])
             d_prec = dict(D["PREC"])
             days = sorted(d_prec)
-            wk = str(dt.date.fromisoformat(days[-1]) - dt.timedelta(days=7)) if days else None
-            if last and wk:
-                rec["depth_chg_7d"] = diff(rec.get("SNWD_now"), d_depth.get(wk), nd=0)
-                rec["water_7d"] = diff(rec.get("PREC_now"), d_prec.get(wk), clamp=True)
+            if last:  # 7 d from the same hourly gauge series as 24 h / 72 h (consistent basis)
+                rec["depth_chg_7d"] = rec.pop("depth_chg_168h", None)
+                rec["water_7d"] = rec.pop("water_168h", None)
+                rec.pop("swe_chg_168h", None)
             # daily new water for each of the last days (value at end of day minus previous day)
             rec["daily_water"] = {d: diff(d_prec[d], d_prec[p], clamp=True)
                                   for p, d in zip(days, days[1:]) if d_prec[d] is not None and d_prec[p] is not None}
