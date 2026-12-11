@@ -45,6 +45,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-02-13 (storm 2, D-1) | RIW | ≥8 in 10 chance of >1 ft through Mon night | 47" four-day | low (cold orographic) |
 | jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
+| colorado-2024-12-27 (D-1) | BOU | 6–12" most mountains, ~1 ft Park Range; more rounds Wed night – Thu | ~8" Winter Park mid-mtn; Thu 2–5" came | high on Winter Park, hit on the pattern |
 | colorado-2025-03-23 (D-1) | BOU | 5–10" passes; dry and warmer through Thu | 2–12" I-70, ~8–9" A-Basin | hit |
 | jackson-2023-01-26 (D-1) | RIW | "Several feet possible" in the western mountains | 34–46" | hit (qualitative) |
 | jackson-2024-03-01 (D-1) | RIW | >90% for 18"+ mtns, isolated 3 ft; warning for Jackson Hole valley | 22–42" mtns; 16–21" in town | hit (beat Alan on the valley) |

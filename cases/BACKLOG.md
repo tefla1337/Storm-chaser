@@ -48,3 +48,4 @@ the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17,
 - jackson-2025-01-10 (gap case: normal season; cold NW storm on a fresh base, then a high)
 - utah-2023-02-21 (gap case: cold season; pivoting front, 26–30" right side up)
 - jackson-2025-03-13 (gap case: wind; 2–4 ft cycle with a windy, upside-down middle)
+- colorado-2024-12-27 (gap case: Colorado finale, normal season; pairs with jackson-2024-12-26)

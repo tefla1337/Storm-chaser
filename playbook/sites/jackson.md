@@ -22,7 +22,7 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
   15:1 vs 3" at JHMR; Dec 30 2024: Targhee 10" at 20:1 vs 1–3" east side; Jan 10–11 2025: 17" vs
   9–14", with the terrain-driven backside snow nearly all at Targhee)
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
-  dense snow (see pattern P1). `[case:1]`
+  dense snow (see pattern P1). `[case:1 jackson-2025-12-17]`
 
 ## Lodging and access
 - Aybars stays in Victor/Driggs, so Teton Pass matters every day of a Jackson trip, not just
@@ -36,12 +36,12 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
 ## Snow levels that matter
 - ~6,500–7,000 ft: rain at the JHMR base and in the valley; upper mountain fine.
 - ~7,500–8,000 ft: rain can reach JHMR mid-mountain and Targhee's base.
-- ~8,500 ft+: significant snow only up high. `[case:1]`
+- ~8,500 ft+: significant snow only up high. `[case:1 jackson-2025-12-17]`
 
 ## Wind
 - The JHMR tram top is very exposed: 80–90 mph gusts measured in Dec 2025 storms. Strong
   southwest winds mean tram and upper-lift holds; the day after a cold front is often the
-  ski day. `[case:1]`
+  ski day. `[case:1 jackson-2025-12-17]`
 - Teton Pass gets temporary closures with heavy snow plus wind. `[expert: Alan Smith, 2025-12-17]`
   Closed all day Sat Mar 2 2024 along with both resorts (record SW dump). `[case:1 jackson-2024-03-01]`
   Avalanche debris closed it Dec 22 2025 in a warm AR storm. `[case:1 jackson-2025-12-24]`
