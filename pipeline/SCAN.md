@@ -15,7 +15,7 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio)
-  - `obs`: `latest/obs.md`; `latest/stations.md` (Alta-Collins) once the Synoptic token is set
+  - `obs`: `latest/obs.md`
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
@@ -59,6 +59,12 @@ characters): for any destination at WATCH or higher, and weekly for the season n
   in the next 5 days or a Colorado storm is at WATCH: open the group once, read the newest one or two
   posts as text, paraphrase. No scrolling the feed, no other pages, at most once per run. If the
   browser isn't signed in to Facebook, say so in data gaps (Aybars signs in once).
+
+**While a storm with an open `live/` call is falling, and the morning after** (Utah or Jackson)
+- OpenSnow `location/<alta|jacksonhole>/weather-stations` page text (~2,500 characters): new snow in
+  the last 12 h and 12–24 h at the plots the forecasters verify on (Alta-Collins; at Jackson, the
+  mountain stations listed there). Log one line per morning in the open call, so the storm total is
+  on file by verification day. The page only shows 24 h, so don't skip a morning.
 
 **At WATCH or higher** (`decide.md` stages)
 - Lake effect (`plumes` branch `latest/lake-effect.md`) for Utah.

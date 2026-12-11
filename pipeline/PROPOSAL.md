@@ -12,7 +12,7 @@ data depth scales with how close and how compelling a storm is, and with its tie
 | B | Open-Meteo IFS ENS + AIFS ENS | GitHub Action after 00z/12z; reduce to a small per-site table (`flow` branch) | 6-hourly 700 hPa wind, direction, temperature by percentile: flow, wind during the heaviest snow (P6), phases, agreement. Not totals. | **live** (Dec 11) |
 | A | Utah text: Alta-Collins ensemble numbers, lake-effect guidance | Same Action as the plumes | Numbers for Alta (trend, live logs), lake-effect probability (P4) | **live** (Dec 11) |
 | F | SNOTEL observations, 11 stations | GitHub Action 3x daily (`obs` branch) | Recent snow and water (P7 base building), verification, season note | **live** (Dec 11) |
-| F | Alta-Collins station (Synoptic / MesoWest) | Same obs Action, `fetch_synoptic.py`; needs the `SYNOPTIC_TOKEN` secret | The plot Alta forecasts verify on | built; waiting on the token |
+| F | Alta-Collins (and Jackson mountain stations) | Scan reads OpenSnow's `weather-stations` page each storm morning; Synoptic API dropped (paid or .edu only, Dec 11) | The plots Alta and Jackson forecasts verify on | **live** (Dec 11) |
 | B | NBM by site (Open-Meteo `ncep_nbm_conus`) | Flow Action, every check (`fetch_nbm.py`, `latest/nbm.md`) | The baseline the NWS and forecasters adjust from; ski-morning water | **live** (Dec 11; first real run pending) |
 | — | WPC extended (`PMDEPD`) and CPC 6–10/8–14 day (`PMDMRD`) discussions | Read directly from the IEM archive | Big-picture pattern for the 5–14 day window | **live** (Dec 11) |
 | C | CAIC WRF point text (Colorado sites) | GitHub Action, keep the latest file per site | 2 km hourly timing, wet-bulb, surface wind at Colorado resorts | proposed; biases unknown |
@@ -50,5 +50,5 @@ D–E need his computer awake with the desktop app open (built-in browser, signe
 3. ~~Lane C passes~~ **Decided Dec 11:** no; the resort points (WINTERPARK, COPPERMTN, FWAB, AHIGHLANDS, STEAMBOAT) cover it. Lane C is low priority.
 4. ~~Brief format~~ **Done Dec 11** (`SCAN.md` §3).
 5. ~~Build order~~ **Decided Dec 11:** NBM per site and WeatherBell trend reads now (ahead of the Dec
-   18–23 window); Alta-Collins via Synoptic (Aybars gets a token); Seth's posts via the signed-in
+   18–23 window); Alta-Collins from OpenSnow's station page (Synoptic is paid or .edu only); Seth's posts via the signed-in
    browser; lane C and the rarity score later.

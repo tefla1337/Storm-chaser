@@ -42,10 +42,8 @@ roadmap, pipeline design) still need Aybars's OK.
 - [x] **Seth's Weather Report** (decided Dec 11): built-in browser, Aybars's account, newest 1–2 posts
       only when Colorado has a storm, once per run (`SCAN.md`). No feed scrolling. First run: check
       the built-in browser is signed in to Facebook; if not, Aybars signs in once.
-- [ ] **Alta-Collins station data: built Dec 11, waiting on Aybars's token.** Aybars: get a free token
-      at synopticdata.com (open-access tier), then add it as the repo secret `SYNOPTIC_TOKEN`
-      (GitHub → Settings → Secrets and variables → Actions). Never paste it into the repo or chat.
-      Then: run the obs Action and check how CLN reports `snow_interval` before trusting the sums.
+- [x] **Alta-Collins station data** (Dec 11): Synoptic's free tier needs a .edu address, so no API. The scan reads
+      Alta-Collins from OpenSnow's weather-stations page each storm morning and logs it in the open call.
 - **WeatherBell trend reads: built Dec 11** (lane E in `SCAN.md`; built-in browser signed in). First
   real use: the Dec 18–23 signal.
 

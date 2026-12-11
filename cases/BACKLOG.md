@@ -24,6 +24,18 @@ The library leans on 2025–26, a record-warm season. Balance it.
 
 Other candidates: utah-2025-12-05 (dense AR base-builder).
 
+## Forecaster track record: Seth Linden (Colorado) — agreed Dec 11 2026
+Goal: learn how Seth forecasts and where he's right, then pull Colorado-specific knowledge into the
+playbook. Counts toward the 3–5 a day. Method: `HOW-TO-HARVEST.md` §2b. Chris Horner's posts in the
+same group get the same treatment.
+
+| Step | What | Output |
+|---|---|---|
+| 1 | Backfill his calls into the five Colorado cases: colorado-2026-02-18 (yours), colorado-2025-02-21 (yours), colorado-2025-03-23 (yours), colorado-2024-12-27, colorado-2024-04-27 (bust) | A Seth line per lead time in each case; scorecard rows in `forecasters/seth-linden.md` |
+| 2 | Score `live/colorado-2026-12-12` once verified | Scorecard row |
+| 3 | New Colorado cycles chosen from his posts: his big calls, his busts, finales at Copper / A-Basin / Winter Park / Steamboat | New cases that also fill the Colorado gap above |
+| 4 | After ~8 scored cycles: what he's best and worst at; Colorado tidbits (which flow favors which resort, upslope vs. westerly, I-70 corridor timing) | `[expert: Seth Linden, date]` cards in `sites/colorado-local.md`; promoted only as our cases back them |
+
 ## NWS backfill
 Done Dec 10 2026 for jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04, utah-2025-02-13 and
 the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) and utah-2024-01-12 (D-3 and D-1 SLC, D-1 Cheyenne) backfilled Dec 10 2026.

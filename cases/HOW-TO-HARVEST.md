@@ -16,6 +16,16 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 - Read the arc: one post 3–5 days before, one the day before / day of, and the recap after.
   Three to five posts per cycle is usually enough.
 
+## 2b. Seth's Weather Report (Facebook group)
+- Built-in browser, signed in as Aybars. Use the group's own search (resort names, "storm", month and
+  year) to land on the posts for one cycle; don't scroll the feed to collect posts.
+- Read post text only, 3–5 posts per cycle: 3–5 days before, the day before, and any recap. Store his
+  numbers, timing, which resorts he favored and why, in short paraphrase. Never copy posts or comments.
+- Human pace: one cycle at a time, within the daily 3–5. If Facebook shows a checkpoint or rate notice,
+  stop and tell Aybars.
+- Score each call in `playbook/forecasters/seth-linden.md` (calibration table) against the case's
+  observed numbers.
+
 ## 3. Add the other sources
 - NWS discussions (public domain) from the IEM archive; see `playbook/sources.md` for offices and
   the URL pattern. Open in the browser; the cloud shell can't reach it.

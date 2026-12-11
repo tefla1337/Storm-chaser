@@ -41,7 +41,7 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 | Open-Meteo ensemble API | ECMWF IFS ENS (51), ECMWF AIFS ENS (51), GFS ensemble (31), AI GFS ensemble (31), Google WeatherNext 2 (64): snowfall, freezing level, winds | Free, non-commercial. Reachable from cloud sessions since Dec 11; lane B (Action) reduces it. |
 | WeatherBell | Maps, meteograms (multi-run and member QPF) | Subscriber, no API. Built-in browser when a storm is on the radar; codes in `pipeline/SCAN.md`. |
 | National Blend (NBM) | Hourly blend at each site | Open-Meteo `ncep_nbm_conus`, `flow` branch `latest/nbm.md`. |
-| Synoptic / MesoWest | Alta-Collins station | `obs` branch `latest/stations.md` once the token is set. |
+| Alta-Collins and other resort stations | New snow last 12 h / 12–24 h | OpenSnow `location/<slug>/weather-stations` (built-in browser). Synoptic API: paid or .edu only (Dec 11). |
 
 ## Verification data
 | Source | What |

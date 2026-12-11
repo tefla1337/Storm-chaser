@@ -72,7 +72,7 @@ run: `pipeline/SCAN.md`.
 1. **Data lanes, not one snapshot file.** GitHub Actions write small, reduced tables to generated
    branches, keyed to the 00z and 12z runs where that matters: `plumes` (Utah Snow Ensemble and RRFS
    plumes, Alta numbers, lake effect), `flow` (700 hPa flow, run-to-run trend across five ensembles,
-   NBM by site), `obs` (SNOTEL; Alta-Collins via Synoptic once the token is set). No Claude usage and
+   NBM by site), `obs` (SNOTEL). No Claude usage and
    no dependence on Aybars's computer.
 2. **Daily scan:** a scheduled Claude run (~10 am MT, after the expert posts) reads the lanes, the
    expert inputs and the playbook, and writes a daily brief with a phone notification, GO or a new

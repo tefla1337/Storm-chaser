@@ -32,9 +32,10 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 |---|---|
 | Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. |
 
-## Built, waiting
-- Alta-Collins via Synoptic (`fetch_synoptic.py` in the obs Action): skips until the `SYNOPTIC_TOKEN`
-  repo secret exists; then writes `obs` branch `latest/stations.md`.
+## Dropped
+- Synoptic / MesoWest API for Alta-Collins (checked Dec 11): the free Open Access tier now needs a
+  .edu address; otherwise it's a 14-day trial, then paid. Instead the scan reads Alta-Collins from
+  OpenSnow's `weather-stations` page (last 12 h and 12–24 h) each storm morning (`SCAN.md`).
 
 ## Not started
 - Rarity percentile (ROADMAP §4), season note automation.

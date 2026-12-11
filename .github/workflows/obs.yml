@@ -31,12 +31,6 @@ jobs:
       - name: Fetch SNOTEL
         run: python3 main/pipeline/fetch_obs.py main/pipeline/obs.json archive
 
-      - name: Station obs from Synoptic (Alta-Collins; skipped until the SYNOPTIC_TOKEN secret exists)
-        continue-on-error: true
-        env:
-          SYNOPTIC_TOKEN: ${{ secrets.SYNOPTIC_TOKEN }}
-        run: python3 main/pipeline/fetch_synoptic.py main/pipeline/obs.json archive
-
       - name: Publish (single commit, rolling window)
         run: |
           cd archive
@@ -44,8 +38,7 @@ jobs:
           # Snow observations (generated)
           Observations lane of the storm-chaser pipeline, written by `.github/workflows/obs.yml` on main.
           One force-pushed commit; no history. Read `latest/obs.md`; `daily/` keeps 30 days of snapshots.
-          `latest/stations.md`: Alta-Collins (Synoptic), when the token is set.
-          Sources: USDA NRCS SNOTEL via the AWDB REST API (public domain); Synoptic Data (MesoWest).
+          Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
           EOT
           rm -rf .git
           git init -q -b obs
