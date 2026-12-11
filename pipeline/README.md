@@ -1,16 +1,18 @@
 # Pipeline: status
 
-Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last reviewed Dec 11 2026.
+Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: `SCAN.md`. Last reviewed Dec 11 2026.
 
 ## Working
 | What | How | Notes |
 |---|---|---|
+| **Daily scan + brief** | Scheduled Claude run ~10 am MT following `SCAN.md`, plus a conditional ~3:15 pm second look. Writes `live/briefs/YYYY-MM-DD.md` and a line in `live/radar.md`; daily phone notification. | Built Dec 11; first brief Dec 11 (feeds hadn't run yet at scan time; kicked by hand ~11 am). Format reworked Dec 11. |
 | **Lane A: Utah Snow Ensemble plumes**, 9 sites | `.github/workflows/plumes.yml` runs `fetch_plumes.py` every 2 h; rolling 7 days on the `plumes` branch (`ens/<run>/<CODE>.png`, `manifest.json`). Sites in `plumes.json`. | First run Dec 11 archived 35 images (4 runs). Only 00z runs reliably exist (posted ~11 UTC); 12z sometimes. Images ~0.8 MB / ~3k tokens each. No Claude usage. First scheduled verification Sat Dec 12. |
 | **Lane B: Open-Meteo 700 hPa flow table**, IFS ENS + AIFS ENS, 8 sites | `.github/workflows/flow.yml` runs `fetch_flow.py` at 09:47/21:47 UTC (+2 h retry); only new 00z/12z runs (checked via Open-Meteo `meta.json`). Output on the `flow` branch: `latest/summary.md` (one line per site per day, ~3k tokens), `latest/<CODE>.md` (6-hourly to day 15, ~2.5k tokens), `runs/` (7 days of reduced JSON). Sites and thresholds in `flow.json`. | Built Dec 11; first run by hand Dec 11. 6-hourly 700 hPa direction + agreement, wind p10/p50/p90 kt, temp °C, share of members wet. Not totals. No Claude usage. |
 | **Utah text products**: Alta-Collins ensemble numbers + Great Salt Lake-effect guidance | Same plume Action runs `fetch_utah_text.py`: `latest/alta.md` (totals by day, wet 6 h steps with SLR and wet-bulb height, day-by-day run-to-run trend), `latest/lake-effect.md`; `text/` keeps 7 days. | Built Dec 11. Alta only (no other site has the text page). Doesn't split ECMWF from GEFS: the plume image does. |
 | **Lane B extras**: GEFS, AI GEFS, WeatherNext 2 | Same flow Action; stored in `runs/` on the `flow` branch, not in the tables | Built Dec 11. For trend, agreement and model-trust checks. `latest/trend.md`: per site and day, signal (share of members with measurable water), raw-grid water, change vs the runs 24 h / 48 h earlier, first-guess confidence. Needs a day or two of runs before the Δ columns fill. |
 | **Lane F: observations (SNOTEL)**, 11 stations near the 8 targets | `.github/workflows/obs.yml` runs `fetch_obs.py` at 6:05, 8:05 am and 3:05 pm MT; `obs` branch: `latest/obs.md` (depth, new water 24h/72h/7d, temps, daily new water for 10 days), `daily/` 30 days. Stations in `obs.json`. | Built Dec 11. Station depth, not resort base. Aspen uses two proxies. |
 | **Pattern discussions**: WPC Extended Forecast Discussion (`PMDEPD`, days 3–7, ~twice daily) and CPC 6–10/8–14 day discussion (`PMDMRD`, ~1 pm MT) | Read directly from the IEM archive (cloud-reachable); IEM keeps the history | Confirmed Dec 11. |
+| **Lane D: resort base and % open** | Daily scan reads the OpenSnow `snow-report` page (built-in browser) for destinations at WATCH+, and weekly for the season note | In `SCAN.md` since Dec 11. |
 | RRFS plumes | Same Action; add codes to `rrfs_sites` while a storm is within ~60 h | Off by default. |
 | Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth Linden / Chris Horner (Facebook group): not automated yet | Run after ~9:30 am MT so posts are out. |
 
@@ -21,14 +23,14 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Last review
 | WeatherBell (Chrome, signed in) | Meteograms readable (~1k tokens each). Needs Aybars's computer awake with Chrome open. 10:1 snow ratio and ~25 km grid: trend and agreement only, not totals. |
 | Built-in browser / Chrome generally | Both depend on Aybars's computer and the desktop app or extension being connected; the bridge dropped once on Dec 11. |
 | Unattended page fetches (web-fetch agent) | Can stall on a permission prompt nobody answers; prefer the browser or an Action. |
+| api.open-meteo.com from cloud sessions | Blocked (403) as of Dec 11; ensemble-api.open-meteo.com works. Anything on the forecast API (e.g. NBM) runs in an Action, not a cloud session. |
 
 ## Tested, not built
 | What | Finding |
 |---|---|
 | Lane C: CAIC WRF point text (STEAMBOAT, FWAB, COPPERMTN, WINTERPARK, AHIGHLANDS) | Clean hourly text, 2 km. Cheap Action. Low priority (Tier 3); biases unknown. |
-| Lane D: resort base depth | OpenSnow snow-report page has base, % open, snowpack %. |
 
 ## Not started
-- Daily scan (ROADMAP §4 step 3), **next to build**: the scheduled run that reads lanes A–B + OpenSnow and pings only
-  when a tier threshold is crossed. **Until it exists, nothing watches the 5–10 day window.**
-- Snapshot spec (§4 step 1), season note automation, rarity percentile (§4 step 5).
+- NBM at every key site (scoping; see `TODO.md`).
+- Lane E: WeatherBell trend reads wired into the scan (signal 5–10 days out).
+- Rarity percentile (ROADMAP §4 step 5), season note automation.
