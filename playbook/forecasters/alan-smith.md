@@ -34,10 +34,12 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2026-01-03 (storm 1, D-2) | 2–6" above 8,000 ft | 7–13" | far low (orographic W flow) |
 | jackson-2026-01-03 (storm 2, D-1) | 10–20" above 8,500 ft | 9–19" | hit |
 | jackson-2026-01-03 (storm 3, D-1/D-0) | 6–14" + Thu 3–7" Targhee | 10–18"; Thu 8" Targhee | hit, slightly low west side |
+| jackson-2023-01-26 (D-1 → D-0) | 14–28" → 18–36" above 8,000 ft | 34–46" (record 48 h at Rendezvous) | low (cold orographic) |
+| jackson-2024-03-01 (D-0) | 1–2.5 ft above 8,000 ft; valley uncertain | 22–42"; 16–21" in town | hit up high, low in valley |
 | jackson-2025-12-27 (best day, D-4 → D-2) | Sat, else Sun → Sun morning for wind-held terrain | Sat major wind closures; Sun best day of season | hit |
 
 ## More observed tendencies
-- Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases. `[case:4]`
+- Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases. `[case:5]`
 - Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:3]`
 - Best snow-level source in AR storms; beat NWS Riverton by 1,000–2,000 ft twice. `[case:1]`
 - Picks sides in model disagreements and says why (e.g. multi-model warm consensus vs GFS).

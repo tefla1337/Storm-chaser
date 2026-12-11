@@ -13,7 +13,11 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
 ## What loads it
 - **WSW flow:** strong winds aloft push the heaviest snow onto the upper east side of the range,
   which favors JHMR over Targhee. `[expert: Alan Smith, 2025-12-17]` `[case:1 jackson-2025-12-17]`
+- **SW storms that hit the Sierra first:** favor the south end (JHMR, Teton Pass) `[expert: Alan Smith, 2024-02-29]`
+  `[case:1 jackson-2024-03-01]` (30" JHMR vs 20" Targhee in 24 h).
 - **WNW flow:** favors Targhee for the deepest totals. `[expert: Alan Smith, 2025-12-03]`
+  Exception: a deep, cold NW-flow storm loaded JHMR's upper plots more (46" vs 34" Targhee, Jan
+  2023). `[case:1 jackson-2023-01-26]`
   `[case:1 jackson-2026-01-03]` (Jan 8 2026: Targhee 8" at 15:1 vs 3" at JHMR; Jan 1–2 west flow
   also favored Targhee)
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
@@ -38,6 +42,7 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
   southwest winds mean tram and upper-lift holds; the day after a cold front is often the
   ski day. `[case:1]`
 - Teton Pass gets temporary closures with heavy snow plus wind. `[expert: Alan Smith, 2025-12-17]`
+  Closed all day Sat Mar 2 2024 along with both resorts (record SW dump). `[case:1 jackson-2024-03-01]`
   Avalanche debris closed it Dec 22 2025 in a warm AR storm. `[case:1 jackson-2025-12-24]`
 - Upper-mountain holds don't need extreme flow: significant lift closures on Sat Dec 27 2025 with
   700 mb W–SW winds of roughly 40–50 kt during snow. Locally reported rule of thumb: the tram

@@ -51,14 +51,14 @@ Possible reason (untested): climatological downscaling and graupel SLR errors.  
 **Rule:** lean high on orographic phases (W–WNW flow into the range, cold or mild) and low on
 warm-front waves. Full AR plumes have verified near forecast.  **Status:** trusted
 **When:** flow roughly perpendicular to the range, moist, stable or cold; vs. a warm-advection wave.
-**Evidence:** `[case:4 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03]` `[expert: Alan Smith, 2025-02-08]`
+**Evidence:** `[case:5 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26]` `[expert: Alan Smith, 2025-02-08]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Warm SW flow / AR
 **Rule:** for snow levels, trust Alan Smith over NWS Riverton (RIW has run 1,000–2,000 ft low).
 Gridded maps overdo valley snow near the rain line `[expert: Alan Smith, 2025-12-17]`. Jet-streak
 divergence can push heavy precip into the valleys `[expert: Alan Smith, 2025-12-18]`.
-**Status:** working  **Evidence:** `[case:2 jackson-2025-12-24, jackson-2025-02-01]`  **Reviewed:** 2026-12-10
+**Status:** working  **Evidence:** `[case:2 jackson-2025-12-24, jackson-2025-02-01]`; valley spillover as heavy snow, not rain, `[case:1 jackson-2024-03-01]`  **Reviewed:** 2026-12-10
 
 ### Wind
 **Rule:** trim ~10% off OpenSnow's extreme blend gusts (forecast >100, observed 90). Wind-board

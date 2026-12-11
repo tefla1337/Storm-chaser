@@ -15,6 +15,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - Riverton runs low on Teton snow levels in AR storms and low on cold orographic totals
   ("continental front, little moisture"), and high on range-wide totals in warm storms.
   `[case:5 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13]`
+  `[contradicted: 1 jackson-2024-03-01]` (a jet-driven SW storm where RIW's mountain and valley calls beat Alan's)
 - Its mountain range can hit in moderate NW-flow events (Dec 2025: 1–2 ft vs 18–19").
   `[case:1 jackson-2025-12-04]`
 - NWS long-term sections state the post-storm dry pattern plainly (SLC Feb 19 2025 "high
@@ -44,4 +45,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
 | colorado-2025-03-23 (D-1) | BOU | 5–10" passes; dry and warmer through Thu | 2–12" I-70, ~8–9" A-Basin | hit |
+| jackson-2023-01-26 (D-1) | RIW | "Several feet possible" in the western mountains | 34–46" | hit (qualitative) |
+| jackson-2024-03-01 (D-1) | RIW | >90% for 18"+ mtns, isolated 3 ft; warning for Jackson Hole valley | 22–42" mtns; 16–21" in town | hit (beat Alan on the valley) |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
