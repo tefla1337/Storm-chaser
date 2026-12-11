@@ -18,7 +18,8 @@ roadmap, pipeline design) still need Aybars's OK.
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.
 5. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).
-6. **Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.
+6. ~~**Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.~~ First note
+   done Dec 11; weekly from Thu Dec 17.
 7. Then: brief format; lane C (CAIC, five sites already given); case harvesting.
 
 ## Decided Dec 11, to build into the scan and later lanes
@@ -45,8 +46,9 @@ roadmap, pipeline design) still need Aybars's OK.
   beyond the nearby SNOTELs (Atwater, Snowbird).
 
 ## Open now
-- [ ] First `live/season-2026-27.md` weekly note: snowpack and base by region (resort reports),
-      notable storms so far, chases used (none).
+- [x] First `live/season-2026-27.md` weekly note (Dec 11): bases and snowpack by site, storms so
+      far, chases used (none), the bar. Open question for Aybars: does the Nov Jackson trip with
+      Sarah count as the Tier 1?
 - [ ] Storm check: Jackson Fri–Sat (Dec 11–12) plus an active pattern from Sun into next week
       (Alan, Dec 10). Open `live/jackson-…` if next week's storm reaches WATCH (4–6 days).
 - [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
