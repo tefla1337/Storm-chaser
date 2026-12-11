@@ -37,6 +37,10 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
   `[case:1 jackson-2025-12-17]`
 - Strong diverging winds aloft (jet streak) can push heavy precipitation into the valleys
   well beyond what was expected. `[expert: Alan Smith, 2025-12-18]`
+- **Snow levels in AR storms: trust Alan Smith over NWS Riverton.** In both AR storms of
+  Christmas week 2025, RIW put snow levels 1,000–2,000 ft too low ("closer to 7,000 ft",
+  "around 8,000 ft") when rain reached 9,000–10,000 ft; Alan's 8,500–10,000 ft verified.
+  `[case:1 jackson-2025-12-24]`
 
 ### Warm vs cold solutions at D-3 (atmospheric-river setups)
 - Jackson Feb 2025: ECMWF, UKMET and ICON agreed on the warm AR solution (rain to 8,000+ ft); the
@@ -55,8 +59,12 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
   the cold wave gave 12–14" vs 4–8" forecast at JHMR upper; the warm-front wave gave 4–6" vs a
   share of 8–18". Feb 2025: storm 2 (moderate W–WSW, cold) was forecast at D-4 like the ~7–14"
   storm before it and produced ~47" at Rendezvous and Targhee. Lean high on cold orographic
-  phases and low on warm-front phases. `[case:2 jackson-2025-12-04, jackson-2025-02-13]`
+  phases and low on warm-front phases. `[case:3 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24]`
   `[contradicted: 0]`
+- Christmas 2025: the cold half (two fronts, W–SW then brief NW) trended 4–12" (D-2) → 7–16" (D-0)
+  and verified 12–17" at the resorts; NWS ensembles gave Sat only a 1 in 3 chance of 6"+. The
+  warm AR half's water verified on forecast (neither high nor low), so "warm under-delivers" holds
+  for warm-front waves, not necessarily for full AR plumes. `[case:1 jackson-2025-12-24]`
 
 ### Downscaled guidance (Wasatch)
 - The U of U GFS-downscaled Little Cottonwood forecast tracked the Feb 20, 2025 storm on schedule

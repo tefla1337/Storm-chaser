@@ -28,10 +28,15 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2025-12-04 (D-0 total) | 1–3 ft | ~18–19" by Sat AM (cold wave over, warm wave well under) | low end |
 | jackson-2025-02-13 (storm 1, D-2) | 7–14" above 8,000 ft | 8–21" | hit |
 | jackson-2025-02-13 (storm 2, D-4) | "similar" to storm 1, lower confidence | ~47" Rendezvous / Targhee | far low (cold orographic setup) |
+| jackson-2025-12-24 (warm half snow level, D-2 → D-0) | 8,500–9,500 → 9,000–10,000 ft | ~9,000 ft JHMR, 9,500–10,000 ft elsewhere | hit (NWS ~1,500 ft low) |
+| jackson-2025-12-24 (warm half water, D-0) | 0.7–1.3" through Thu | 0.7–1.3" SWE above 8,000 ft | hit |
+| jackson-2025-12-24 (cold half, D-2 → D-0) | 4–12" → 7–16" | 12–15" JHMR, 17" Targhee | upper end / slightly low |
+| jackson-2025-12-27 (best day, D-4 → D-2) | Sat, else Sun → Sun morning for wind-held terrain | Sat major wind closures; Sun best day of season | hit |
 
 ## More observed tendencies
-- Tends to be low on cold W–WNW orographic phases and high on warm-front phases. `[case:2]`
-- Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:2]`
+- Tends to be low on cold W–WNW orographic phases and high on warm-front phases. `[case:3]`
+- Calls the best ski day inside a messy pattern, days ahead, and is usually right. `[case:3]`
+- Best snow-level source in AR storms; beat NWS Riverton by 1,000–2,000 ft twice. `[case:1]`
 - Picks sides in model disagreements and says why (e.g. multi-model warm consensus vs GFS).
 
 ## How to weight him

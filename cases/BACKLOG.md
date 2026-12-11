@@ -16,8 +16,6 @@ Mix of big hits, busts, warm storms, wind closures and too-big storms. 10–15 p
 | Candidate | Why |
 |---|---|
 | utah-2025-12-24 | Two-part storm: warm Christmas half, then colder, fluffier second half (right-side-up test) |
-| jackson-2025-12-24 | Christmas storm: rain to 9–10k, then cold sector trended up with very strong winds |
-| jackson-2025-12-27 | Wind closures Sat, then a great Sunday with powder, sun and light winds (finale-style day after) |
 
 Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking each post's
 "Previous Daily Snow" link.
@@ -33,3 +31,4 @@ Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking 
 - utah-2025-02-13 (replaces the utah-2025-02-20 candidate; a news report had conflated the storms)
 - jackson-2025-12-04
 - colorado-2025-02-21, colorado-2025-03-23 (yours, summaries only)
+- jackson-2025-12-24, jackson-2025-12-27 (one cycle, two cases: warm half + forecast arc; wind-hold Saturday + finale Sunday)

@@ -4,14 +4,17 @@ Each pattern has an id so cases can reference it. Ski-quality verdicts are for a
 chaser, not for snowpack or water supply.
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
-**Where seen:** Tetons, Dec 2025 and Feb 2025 `[case:2 jackson-2025-12-17, jackson-2025-02-01]` `[yours]`
+**Where seen:** Tetons, Dec 2025 and Feb 2025 `[case:3 jackson-2025-12-17, jackson-2025-02-01, jackson-2025-12-24]` `[yours]`
 
 - Feb 2025 (Aybars's trip): 20–30" in 3 days at ~8:1 ("Sierra cement"), rain to 7,000–7,500 ft,
   72–80 mph gusts, valley highs in the 40s–50s all week. Forecast correctly at D-3.
+- Christmas 2025: two AR storms in four days put rain to ~9,000 ft, then 9,000–10,000 ft (near
+  Targhee's summit) in late December, at ~7:1, under a record-warm month. `[case:1 jackson-2025-12-24]`
 
 - Trough along the West Coast, ridge over the central Rockies, strong jet between them.
   Subtropical moisture streams in from the southwest; storms come every 2–4 days.
-- Snow levels run 6,500–8,500 ft; rain to JHMR mid-mountain and Targhee's base at the high end.
+- Snow levels run 6,500–8,500 ft, and up to 9,000–10,000 ft in the most extreme plumes
+  (PW ~300% of normal) `[case:1 jackson-2025-12-24]`; rain to JHMR mid-mountain and Targhee's base at the high end.
 - Dense snow: measured snow-to-liquid ratios of about 6:1–10:1 (10–15% density).
 - Strong WSW winds, with gusts of 80–90+ mph at the JHMR tram top; lift holds and closures likely.
 - The pattern repeats: once it sets up, expect it to keep going until the ridge breaks.
@@ -34,12 +37,17 @@ chaser, not for snowpack or water supply.
 - **Chase verdict:** lower the score even when totals look big.
 
 ## P3 — Right-side-up storm
-`[prior]` `[case:1 utah-2026-04-02]` `[yours]`
+`[prior]` `[case:2 utah-2026-04-02, jackson-2025-12-24]` `[yours]`
 
 - Apr 2026 Alta/Snowbird: 6–8" dense (Mar 31 night), then ~12" colder and fluffier (Apr 2),
   then clearing. ~30" at about 10:1 overall still skied "really fun"; the clearing day was best.
 
+- Dec 2025 JHMR/Targhee: rain to 9–10k, then two cold fronts with 12–17" going dense → medium.
+  Buried the rain crust; the clearing day after was the best of the season. `[case:1 jackson-2025-12-24]`
+
 - Starts warmer or wetter, ends colder: dense base, lighter snow on top. The classic good storm.
+- A right-side-up cold half can rescue a storm whose warm half rained on the base; judge the
+  stack from the first cold snow up, not from the storm total. `[case:1 jackson-2025-12-24]`
 - Usually a warm sector followed by a strong cold front and cold post-frontal flow.
 - **Chase verdict:** raise the score. The best day is often the last storm day or the morning after.
 
@@ -79,7 +87,7 @@ chaser, not for snowpack or water supply.
 - Thresholds (SWE per 24h, danger rating, number of storm days) to be calibrated from cases.
 
 ## P7 — Cycle finale (Aybars's favorite target)
-`[yours]` `[case:4 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13]`; missed opportunity in `[case: utah-2024-01-12]`
+`[yours]` `[case:5 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27]`; missed opportunity in `[case: utah-2024-01-12]`
 
 The strongest-evidenced pattern so far, and the one behind Aybars's best days (Winter Park
 Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
@@ -90,12 +98,16 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
   total. 8–9" on a freshly refreshed base skied amazing (A-Basin). Track the last 5–10 days of
   storms, not just the next one.
 - **The tell:** forecasts say "dry from day X," with snow the night before X. That morning is the
-  target. In the Winter Park case it was visible ~4–5 days ahead; at A-Basin ~2 days.
+  target. In the Winter Park case it was visible ~4–5 days ahead; at A-Basin ~2 days; at Jackson
+  Dec 28 2025 ~5 days (dry spell) and ~4 days (Sunday named as the fallback day). `[case:3]`
+- **If the last storm day is a wind-hold day, the morning after is the target**, not the storm day.
+  `[case:1 jackson-2025-12-27]`
 - Local version (Colorado day trips): the bar is low and timing is everything; aim for the last
   refresh before the dry spell.
 - Tier 1 version: arrive for the last storm day or the morning after, plan 2–3 days.
 - Finales can line up across regions in the same week (Alta Feb 20 and Winter Park Feb 21, 2025).
-  When they do, the local option usually wins on cost. `[case:2]`
+  When they do, the local option usually wins on cost. `[case:3]` (Dec 28 2025: JHMR's best day
+  of the season and 12" at Winter Park the same morning from the same system, jackson-2025-12-27)
 - Result: one storm day plus several stellar bluebird days on a deep, soft base.
 - Can beat chasing the biggest single storm: lower closure risk, better conditions per day.
 - **What to check:** how many storms in the cycle, the density stack of the last one,
@@ -105,7 +117,7 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
 - Cases needed to define "stays cool enough" and the wind limit.
 
 ## P8 — Warm cycle, then a cold pattern change
-`[case:2 jackson-2025-02-01, jackson-2025-02-13]` `[yours]`
+`[case:3 jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-24]` `[yours]`
 
 - Same month, opposite outcomes (Jackson Feb 2025): the warm week had an anomalously warm airmass,
   an AR, strong WSW winds (72–90 mph), snow levels 6,500–7,500 ft and ~8:1 snow. The cold cycle
@@ -122,10 +134,13 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
   and stay flexible to extend if the cold pattern keeps delivering.
 
 ## P6 — Wind board
-`[yours]` `[case:1]`
+`[yours]` `[case:2 jackson-2025-12-17, jackson-2025-12-27]`
 
 - Strong ridge-top winds during the heaviest snowfall compress and redistribute the snow.
 - The total looks good on paper, but it skis like wind board or crust up high.
 - **Check:** winds aloft (roughly the 700–600 mb levels) during the hours of heaviest snow,
   not the daily average. Note sheltered tree terrain at each site.
-- Thresholds to be calibrated from cases.
+- Thresholds to be calibrated from cases. Anchors so far (JHMR tram top): 700 mb 60–80 kt → 90 mph
+  gusts and wind-affected snow `[case:1 jackson-2025-12-17]`; 700 mb ~40–50 kt in strong W–SW
+  flow during snow → significant lift closures and "medium density, not blower" snow, though the
+  snow still skied well the next day `[case:1 jackson-2025-12-27]`.

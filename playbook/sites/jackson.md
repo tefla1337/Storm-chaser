@@ -36,12 +36,23 @@ Tier 1 target. About 8–9 hours' drive from Denver.
   southwest winds mean tram and upper-lift holds; the day after a cold front is often the
   ski day. `[case:1]`
 - Teton Pass gets temporary closures with heavy snow plus wind. `[expert: Alan Smith, 2025-12-17]`
+  Avalanche debris closed it Dec 22 2025 in a warm AR storm. `[case:1 jackson-2025-12-24]`
+- Upper-mountain holds don't need extreme flow: significant lift closures on Sat Dec 27 2025 with
+  700 mb W–SW winds of roughly 40–50 kt during snow. Locally reported rule of thumb: the tram
+  stops above ~70 mph gusts (SnowBrains report, Feb 2025). `[case:1 jackson-2025-12-27]` `[prior]`
 
 ## Best verification data
 Alan Smith's recaps (totals, snow-to-liquid ratio, density, peak gusts), JHMR and Targhee
 snow reports, tram-top wind station.
 
+## The day after the cold front
+- Two cases so far. After a brief cold front ending a warm, dense storm (Sat Dec 20 2025):
+  "better than nothing". After two cold fronts and 12–17" right side up, with cold air staying
+  (Sun Dec 28 2025): best day of the season. The difference was how much cold snow fell after the
+  warm part and whether the cold stayed. `[case:2 jackson-2025-12-17, jackson-2025-12-27]`
+- Cold-sector totals can favor Targhee when the flow backs to NW at the end, even after SW flow
+  (17" Targhee vs 12–15" JHMR, Dec 26–27 2025). `[case:1 jackson-2025-12-24]`
+
 ## Open questions (fill from cases)
-- Wind thresholds for tram closure vs. a skiable upper mountain.
-- How often the "day after the cold front" window is actually good.
+- Wind thresholds for tram closure vs. a skiable upper mountain (one anchor: see Wind).
 - Which setups give classic, low-density Teton powder (cold northwest flow?) — need cases.
