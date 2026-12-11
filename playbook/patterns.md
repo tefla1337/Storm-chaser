@@ -1,8 +1,8 @@
 # Storm patterns
 
 Rule cards (format and promotion ladder in `ROADMAP.md`). Ski verdicts are for a powder chaser.
-Examples and numbers live in the cited cases. Seasons on file: 2023–24, 2024–25, 2025–26 (the
-last one record-warm, so treat single-season rules with care).
+Examples and numbers live in the cited cases. Seasons on file: 2022–23, 2023–24, 2024–25, 2025–26
+(2025–26 record-warm, so treat single-season rules with care).
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
 **Rule:** an AR under a ridge brings dense, windy, high-snow-level storms that repeat until the
@@ -34,7 +34,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:6 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26]` `[yours]` `[prior]`
+**Evidence:** `[case:8 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -83,7 +83,7 @@ refresh before the dry spell.
 lighter finale snow and clearer day after. Colorado finale the same day: the local option usually
 wins on cost.
 **Check:** density stack of the last storm; temps and wind for 2–3 days after.
-**Evidence:** `[case:7 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02]` `[yours]`
+**Evidence:** `[case:8 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10]` `[yours]`
 **Against:** `[contradicted: 0]`; missed opportunity in utah-2024-01-12.  **Open:** "cool enough" and wind limits.  **Reviewed:** 2026-12-10
 
 ## P8 — Warm cycle, then a cold pattern change

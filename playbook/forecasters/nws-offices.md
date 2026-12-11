@@ -19,8 +19,9 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - Its mountain range can hit in moderate NW-flow events (Dec 2025: 1–2 ft vs 18–19").
   `[case:1 jackson-2025-12-04]`
 - NWS long-term sections state the post-storm dry pattern plainly (SLC Feb 19 2025 "high
-  confidence"; BOU Mar 22 2025 "dry and progressively warmer"): use them as a second source for
-  the P7 finale tell. `[case:2 utah-2025-02-13, colorado-2025-03-23]`
+  confidence"; BOU Mar 22 2025 "dry and progressively warmer"; RIW Jan 8 2025 ridge from Tue):
+  use them as a second source for the P7 finale tell.
+  `[case:3 utah-2025-02-13, colorado-2025-03-23, jackson-2025-01-10]`
 - Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
   but its headline level (advisory vs warning) can understate a big warm storm up high.
   `[case:2 utah-2025-12-24, utah-2026-01-02]`
@@ -50,4 +51,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2023-04-03 (D-1) | SLC | Significant storm, rates to 3"/hr, moist unstable NW flow | 18–36" most, 60"+ LCC | hit (qualitative) |
 | utah-2024-02-15 (D-1) | SLC | 9–14" (25th–75th), "ceiling relatively low" | 15–21" at several resorts | low; percentiles too tight |
 | jackson-2024-12-26 (D-1) | RIW | 84+ h of snow, "impressive" totals (80%); 40% chance of valley rain/snow mix Sun | ~3 ft at 8–9k; valley rain Sun | hit (qualitative) |
+| jackson-2025-01-10 (D-1) | RIW | 8–14" Tetons; high pressure Mon night – end of week | 9–14" JHMR, 17" Targhee; dry Tue–Thu | hit (Targhee slightly over) |
+| utah-2023-02-21 (D-3) | SLC | Terrain 1–2 ft widespread, locally 3 ft+; "moderate to high impact" | 26–30" Central Wasatch by Thu AM, 36" Provo mtns | hit |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

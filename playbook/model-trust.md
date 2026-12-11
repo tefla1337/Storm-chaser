@@ -33,6 +33,8 @@ U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior
 ### Frontal passage
 **Rule:** lay out RRFS ensemble range and mean, HRRR, GFS and the Utah Snow Ensemble; call the
 middle with modest expectations when they disagree.  **Status:** expert
+When they cluster tightly a day out, the middle has verified; a stalling front puts the most snow
+near its pivot, which may not be the Cottonwoods `[case:1 utah-2023-02-21]`.
 **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]`  **Reviewed:** 2026-12-10
 
 ### Warm SW flow / AR
@@ -56,7 +58,7 @@ Possible reason (untested): climatological downscaling and graupel SLR errors.  
 **Rule:** lean high on orographic phases (W–WNW flow into the range, cold or mild) and low on
 warm-front waves. Full AR plumes have verified near forecast.  **Status:** trusted
 **When:** flow roughly perpendicular to the range, moist, stable or cold; vs. a warm-advection wave.
-**Evidence:** `[case:5 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26]` `[expert: Alan Smith, 2025-02-08]`
+**Evidence:** `[case:6 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10]` `[expert: Alan Smith, 2025-02-08]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Warm SW flow / AR
