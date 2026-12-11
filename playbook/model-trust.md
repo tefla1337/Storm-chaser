@@ -22,8 +22,8 @@ the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
-percentiles; the Teton orographic rule appears to hold here too.  **Status:** observed
-**Evidence:** `[case:1 utah-2024-02-15]`  **Reviewed:** 2026-12-10
+percentiles; the Teton orographic rule holds here too.  **Status:** working
+**Evidence:** `[case:2 utah-2024-02-15, utah-2023-02-26]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ### Lake-effect bands
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band

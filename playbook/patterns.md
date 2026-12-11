@@ -49,7 +49,7 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,
-and make sure the road and canyon are open.  **Status:** working (3 seasons, 2 regions)
+and make sure the road and canyon are open.  **Status:** trusted (2 seasons, 2 regions)
 **When:** multi-day high-intensity snow with High or Extreme avalanche danger.
 **Expect:** SR-210 closures and interlodge (Big Cottonwood may stay open); Teton Pass closures and
 tram holds; I-80, US-40 and I-70 wind closures on the frontal day.
@@ -58,7 +58,7 @@ tram holds; I-80, US-40 and I-70 wind closures on the frontal day.
 **Jackson:** a jet-driven SW AR (>4" water, tram gusts in the 60s) shut both resorts and Teton Pass
 for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Overrides P7:** when the last storm is itself too big, the "finale" day can be lost behind a closed road.
-**Evidence:** `[case:3 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
+**Evidence:** `[case:4 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
 
 ## P6 — Wind board
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
@@ -69,7 +69,7 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
-**Evidence:** `[case:5 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:6 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high
