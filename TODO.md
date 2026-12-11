@@ -26,8 +26,7 @@ roadmap, pipeline design) still need Aybars's OK.
 - [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
 - [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
       looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
-      weather.utah.edu is allowed but fails TLS (emSign root not trusted in the workspace); use the
-      plume Action's branch for images.
+      weather.utah.edu works through `pipeline/utah_get.sh` (emSign root trusted for that host only).
 - [ ] Harvest 3: weak-front, band-only lake-effect case (P4); Utah big-call bust (lead: Feb 6–7 2017,
       Jim's "Forecast Hits and Misses"); wind bust jackson-2026-03-12. Then 3–5 a day against
       `cases/BACKLOG.md` gaps (older-season Utah, Colorado finales and busts at Copper / A-Basin,

@@ -71,6 +71,8 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
   with the older run, so use 00z/12z for anything past day 6. Lane B (`flow` branch) does this.
 
 ### Utah Snow Ensemble (weather.utah.edu)
+- Cloud sessions fetch it with `pipeline/utah_get.sh <url> [out]` (certificate fix for this host only).
+  Text forecast for Little Cottonwood: `/text/ensgefsdslccforecast.html`.
 From Jim Steenburgh's explainer (wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html).
 `[expert: Jim Steenburgh, 2024-09]`
 - 82 members (51 ECMWF ENS + 31 GEFS), 10 days, 6-hourly. Precipitation downscaled from 0.25° to
