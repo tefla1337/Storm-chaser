@@ -109,6 +109,8 @@ Feb 21 2025, one of his all-time days; A-Basin Mar 23 2025; Alta Apr 3 2026).
   Dec 28 2025 ~5 days (dry spell) and ~4 days (Sunday named as the fallback day). `[case:3]`
 - **If the last storm day is a wind-hold day, the morning after is the target**, not the storm day.
   `[case:1 jackson-2025-12-27]`
+- **Second source for the tell:** NWS long-term discussions often state the post-storm dry
+  pattern with explicit confidence (SLC Feb 19 2025, BOU Mar 22 2025). `[case:2 utah-2025-02-13, colorado-2025-03-23]`
 - **Commit on the setup, not the finale's forecast total.** Jan 2026 Wasatch: a 27" dense base
   already down, a cold NW-flow finale forecast at only 5–10", and "dry from Jan 10" visible 4–6
   days out. The finale gave 22–27" at ~22:1 and a bluebird Fri Jan 9, the best day of the season.

@@ -20,10 +20,9 @@ Mix of big hits, busts, warm storms, wind closures and too-big storms. 10–15 p
 Find more by web search (`opensnow.com/dailysnow/<region>/post`) and by walking each post's
 "Previous Daily Snow" link.
 
-## Next: NWS backfill
-Cases with no NWS discussion yet: jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04,
-utah-2025-02-13, colorado-2025-02-21, colorado-2025-03-23, colorado-2026-02-18. Thin (one AFD):
-jackson-2025-12-17, utah-2024-01-12. Add the office's AFD at ~D-3 and ~D-1 to each.
+## NWS backfill
+Done Dec 10 2026 for jackson-2025-02-01, jackson-2025-02-13, jackson-2025-12-04, utah-2025-02-13 and
+the three Colorado cases (one or two AFDs each). Still thin: jackson-2025-12-17, utah-2024-01-12.
 
 ## Done
 - jackson-2025-12-17 (pilot)

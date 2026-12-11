@@ -99,6 +99,28 @@ When a case confirms or contradicts an entry, update the tag and cite the case.
   observed ~4.6" / ~49" from the last two storms alone. The mean ran low on a wet warm storm plus a
   cold orographic one; its upper members were the better guide. `[case:1 utah-2026-01-02]`
 
+### Reading the Utah Snow Ensemble (weather.utah.edu)
+How it's built and how to read it, from Jim's explainer
+(wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html). `[expert: Jim Steenburgh, 2024-09]`
+- 82 members (51 ECMWF ENS + 31 GEFS), 10 days, 6-hourly. Precipitation downscaled from 0.25° to
+  800 m with *climatological* precipitation–elevation relationships, so it misses events where
+  orographic enhancement departs strongly from climatology.
+- Snow-to-liquid ratio comes from a regression on temperature and wind profiles. Where model
+  terrain is above the 0.5°C wet-bulb level the regression applies; below it SLR ramps to 0 over
+  200 m (SLR 0 = would be rain, not "is raining"). Known error sources: warm noses, near-isothermal
+  layers and **graupel**; no freezing rain or sleet.
+- Snow is summed in 6-hour boards, so totals run above depth change (settlement).
+- Plumes: check the wet-bulb 0.5°C violin against the *model* elevation in the plume header (not
+  the station elevation). Short violin = members agree; tall and sparse = wide range; two clusters
+  (e.g. SLR ~0 and ~7) = two distinct outcomes, rain vs dense snow.
+- Statistics: red bar = median, thick black = middle 50%, thin red = middle 90%, whiskers = min/max.
+- Min/max maps mix members point by point: not a plausible area-wide scenario. Don't use the max
+  to hype a storm. Look at the control member for one physically consistent run.
+- Before trusting a snow total, check that the SLR and wet-bulb distributions tell the same story.
+- How this fits our cases (to verify): the climatological downscaling is a plausible reason the
+  mean ran low on the Jan 8 2026 cold NW-flow event, and graupel is a known SLR error source (Jan
+  4–5 2026 was mostly graupel). `[case:1 utah-2026-01-02]` (hypothesis, not yet tested)
+
 ### Any mountain site
 - Global models at about 25 km smooth the terrain and undercount orographic precipitation.
   Prefer downscaled products (the Utah Snow Ensemble) or site-calibrated blends.

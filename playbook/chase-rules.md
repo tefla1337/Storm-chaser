@@ -68,7 +68,8 @@ All four are now filed in `cases/` (Aspen is partial). Two local day trips are f
 - **Big precip ≠ good skiing.** Total water, density stack, wind, access and timing together decide
   it. (Jan 2024, Feb 2025)
 - **Don't drive on the wind day.** The frontal / arctic-boundary day closes I-80, US-40 and passes.
-  Leave after it passes. (Jan 2024)
+  Leave after it passes. (Jan 2024; NWS Grand Junction flagged squalls and ~70 mph mountain gusts
+  for the Tue Feb 17 2026 front, the Aspen drive day, colorado-2026-02-18)
 - **Don't arrive for the peak of an outlier cycle.** Extreme danger means SR-210 closures and
   interlodge. Aim for the tail and the cold, calm day after. (Jan 2024)
 - **Size long trips to the good window, not the whole active period.** A week in a warm pattern

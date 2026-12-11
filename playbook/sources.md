@@ -33,6 +33,7 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 | Source | What | Access |
 |---|---|---|
 | U of Utah Weather Center (weather.utah.edu) | Utah Snow Ensemble (downscaled), HRRR-snow, RRFS snow ensemble, Little Cottonwood text forecasts, lake-effect guidance | Public |
+| Jim Steenburgh's Utah Snow Ensemble explainer | How the ensemble is built and how to read plumes, violins and min/max maps: wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html (summary in `model-trust.md`) | Public |
 | Open-Meteo ensemble API | ECMWF IFS ENS (51), ECMWF AIFS ENS (51), GFS ensemble (31), AI GFS ensemble (31), Google WeatherNext 2 (64): snowfall, freezing level, winds | Free, non-commercial. Not reachable from the Claude cloud workspace; fetch from GitHub Actions. |
 | WeatherBell | Maps, meteograms | Subscriber, no API. Read in browser when useful. |
 

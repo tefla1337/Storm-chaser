@@ -14,7 +14,12 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - They forecast for public impacts (roads, valleys, warnings), not ski quality.
 - Riverton runs low on Teton snow levels in AR storms and low on cold orographic totals
   ("continental front, little moisture"), and high on range-wide totals in warm storms.
-  `[case:3 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03]`
+  `[case:5 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13]`
+- Its mountain range can hit in moderate NW-flow events (Dec 2025: 1–2 ft vs 18–19").
+  `[case:1 jackson-2025-12-04]`
+- NWS long-term sections state the post-storm dry pattern plainly (SLC Feb 19 2025 "high
+  confidence"; BOU Mar 22 2025 "dry and progressively warmer"): use them as a second source for
+  the P7 finale tell. `[case:2 utah-2025-02-13, colorado-2025-03-23]`
 - Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
   but its headline level (advisory vs warning) can understate a big warm storm up high.
   `[case:2 utah-2025-12-24, utah-2026-01-02]`
@@ -33,4 +38,10 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2026-01-02 (storm 3) | SLC | Upper Cottonwoods 8" to >20" depending on NW-flow duration (D-1) | Alta 22", Snowbird 27" | hit (top of range) |
 | jackson-2026-01-03 (storm 2) | RIW | 8–16" mtns, 18–24" locally Tetons, through Mon AM (D-1) | 7–13" by Mon AM | high |
 | jackson-2026-01-03 (storm 3) | RIW | 4–8" Tue + 12–18"+ Tue night – Wed; Thu "much lighter" (D-1) | 8–14" two-day; Thu 8" Targhee | high Tue–Wed, low Thu |
+| jackson-2025-02-01 (AR, D-3) | RIW | 3–4 ft favored slopes Fri night – Sun night; 30% chance of valley rain | 20–30" to Mon AM; rain to 7,000–7,500 ft, 0.8" in Jackson | high on totals, low on snow level |
+| jackson-2025-02-13 (storm 1, D-1) | RIW | 50–80% chance of 1 ft+ western mtns | 8–21" | hit |
+| jackson-2025-02-13 (storm 2, D-1) | RIW | ≥8 in 10 chance of >1 ft through Mon night | 47" four-day | low (cold orographic) |
+| jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
+| utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
+| colorado-2025-03-23 (D-1) | BOU | 5–10" passes; dry and warmer through Thu | 2–12" I-70, ~8–9" A-Basin | hit |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
