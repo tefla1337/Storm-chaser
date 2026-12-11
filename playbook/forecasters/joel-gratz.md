@@ -20,12 +20,16 @@ statewide Colorado posts. A primary input for Tier 3 calls (Winter Park, Copper,
   `[case:3 colorado-2024-12-27, colorado-2025-02-21, colorado-2025-03-23]`
 - Ran low on the finale storm itself at D-3/D-4 in all three Colorado finales, then caught up by D-1.
   `[case:3 colorado-2024-12-27, colorado-2025-02-21, colorado-2025-03-23]`
+- Far high once on an east-wind upslope storm for Winter Park; his own takeaway was to distrust big
+  totals with thunderstorms firing on the plains. `[case:1 colorado-2024-04-27]`
 - His morning totals are the mid-mountain stake, 5 am to 5 am; snow falling during the day shows up
   the next morning. Compare like with like.
 
 ## Calibration so far
 | Case | Call (lead) | Observed | Verdict |
 |---|---|---|---|
+| colorado-2024-04-27 (upslope, D-3 → D-0) | Sat–Sun 6–12"+ → Sat 8–14"+ → 5–10"+ more | 2" Sat (10" Thu night – Sat in all) | far high |
+| colorado-2024-04-27 (wave 1, D-3) | Thu night 1–4" | 6" | low |
 | colorado-2025-02-21 (storm 1, D-3 → D-1) | 3–7" + 6–12" → ~6–15" across three periods | 9" | low end (SW flow) |
 | colorado-2025-02-21 (storm 2, D-1) | 10–20" over 60 h, "significant upside" | 41" | far low, upside flagged |
 | colorado-2025-02-21 (finale, D-5 → D-1) | 3–8" → 2–5" → 5–10" → 7–12", high side likely | 11"; Fri one of Aybars's best days | hit at D-1; wobbled earlier |

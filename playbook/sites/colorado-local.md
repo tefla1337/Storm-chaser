@@ -11,6 +11,9 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
 - Warm storms sometimes surprise on the upside at its higher elevations. `[expert: Joel Gratz, 2026-02-24]`
 - In cooling NW flow near the jet, snow can keep falling after the 5 am report; the storm-day
   afternoon or next morning beats the morning report. `[case:1 colorado-2024-12-27]`
+- East-wind upslope storms pile snow just east of the Divide; Winter Park, Loveland and A-Basin get
+  much less, while Copper and Breck can catch spillover from South Park. Plains thunderstorms can
+  cut it off. `[case:1 colorado-2024-04-27]` `[expert: Joel Gratz, 2024-04-27]`
 - Can miss out when storms track south (Feb 2026: Summit County got 3–6" while Aspen got ~2 ft).
   `[case: colorado-2026-02-18]`
 
