@@ -47,7 +47,8 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 **Note:** cold *orographic* NW flow in LCC is a different, better bet than band placement; see
 `model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is. Lake enhancement
 riding on a strong cold front and long NW flow is the good kind and beat forecasts
-`[case:2 utah-2025-03-17, utah-2024-12-13]`; a weak front with only band hopes stays untested.  **Reviewed:** 2026-12-10
+`[case:1 utah-2025-03-17]`. Weak NW-flow fronts can surprise in LCC `[case:1 utah-2024-12-13]`,
+but nobody forecast it, so it isn't chaseable.  **Reviewed:** 2026-12-10
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,
