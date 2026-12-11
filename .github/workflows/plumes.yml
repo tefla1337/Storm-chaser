@@ -1,0 +1,50 @@
+name: Archive Utah plumes
+
+# Every 2 hours at :23 UTC. The 00z Utah Snow Ensemble posts around 11 UTC (4-4:30 am MT).
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plumes
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main (script and site list)
+        uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Check out the plumes branch (or start it)
+        run: |
+          git clone --depth 1 --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
+            || { mkdir archive && cd archive && git init -q -b plumes; }
+
+      - name: Fetch new plume images
+        run: python3 main/pipeline/fetch_plumes.py main/pipeline/plumes.json archive
+
+      - name: Publish (single commit, rolling window)
+        run: |
+          cd archive
+          cat > README.md <<'EOF'
+          # Plume archive (generated)
+          Rolling 7-day archive of University of Utah plume images for the storm-chaser sites,
+          written by `.github/workflows/plumes.yml` on main. One force-pushed commit; no history.
+          Source: University of Utah Weather Center (weather.utah.edu), built on NCEP and ECMWF data.
+          See `manifest.json` for the latest run and per-site status.
+          EOF
+          rm -rf .git
+          git init -q -b plumes
+          git config user.name "plume-archiver"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Plume archive $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes

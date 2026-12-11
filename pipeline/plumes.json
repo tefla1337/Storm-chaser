@@ -1,0 +1,17 @@
+{
+  "_note": "Sites for the plume archive (Utah Snow Ensemble). Codes come from weather.utah.edu (r= in the page address). Agreed with Aybars Dec 11 2026.",
+  "keep_days": 7,
+  "ensemble_sites": [
+    {"code": "CLN",   "name": "Alta-Collins",          "for": "Alta/Snowbird"},
+    {"code": "JHRV",  "name": "JHMR-Rendezvous Bowl",  "for": "Jackson Hole"},
+    {"code": "GTFM",  "name": "Freds Mt",              "for": "Grand Targhee"},
+    {"code": "STORM", "name": "Storm Peak Lab",        "for": "Steamboat (upper mountain)"},
+    {"code": "KSBS",  "name": "Steamboat Springs",     "for": "Steamboat (lower elevations, optional)"},
+    {"code": "CABTP", "name": "Berthoud Pass",         "for": "Winter Park"},
+    {"code": "SCEC2", "name": "E Eisenhower Tunnel",   "for": "A-Basin"},
+    {"code": "CO070", "name": "Vail Pass",             "for": "Copper"},
+    {"code": "SMASS", "name": "Snowmass Cirque",       "for": "Aspen/Snowmass"}
+  ],
+  "_rrfs_note": "RRFS plumes only when something is in short range: add codes here (e.g. \"CLN\") and remove them after the storm.",
+  "rrfs_sites": []
+}
