@@ -55,10 +55,12 @@ characters): for any destination at WATCH or higher, and weekly for the season n
   the ECMWF ENS and the AIFS ENS. Each row is one run, newest at the top, so the read is the drift:
   growing, steady or shrinking, and whether it's the timing or the amount that moves. Use QPF, not
   WeatherBell snow (10:1 ratio). Details and codes: "WeatherBell" below.
-- **Seth's Weather Report** (Facebook group, built-in browser, Aybars's account) when Colorado has snow
-  in the next 5 days or a Colorado storm is at WATCH: open the group once, read the newest one or two
-  posts as text, paraphrase. No scrolling the feed, no other pages, at most once per run. If the
-  browser isn't signed in to Facebook, say so in data gaps (Aybars signs in once).
+- **Seth's Weather Report** (Facebook, **Claude in Chrome**, Aybars's account; group
+  `facebook.com/groups/212623405490878`, "Seth's Weather Group") when Colorado has snow in the next 5
+  days or a Colorado storm is at WATCH: open the group once, read the newest one or two posts as text
+  (he starts each post with a date-time stamp), paraphrase. No scrolling the feed, at most once per
+  run. If Chrome isn't connected, say so in data gaps. Log his call in the open Colorado `live/` file
+  so it gets scored.
 
 **While a storm with an open `live/` call is falling, and the morning after** (Utah or Jackson)
 - OpenSnow `location/<alta|jacksonhole>/weather-stations` page text (~2,500 characters): new snow in

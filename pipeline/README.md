@@ -16,7 +16,7 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 | **NBM by site** (National Blend), 8 sites | Flow Action runs `fetch_nbm.py` on every check (continue-on-error); `flow` branch `latest/nbm.md`: ski mornings (24 h to 6 am MT, lift hours), water, snow, temps, gusts; `runs/nbm/` 7 days | Built Dec 11; tested offline, first live run Dec 11. Open-Meteo forecast API (not reachable from cloud sessions). Snow carries the NBM's own variable ratio (checked on the first live run). Check against the NWS point forecast on the first storms. |
 | **Lane E: WeatherBell** multi-run and member charts | Daily scan, built-in browser (signed in Dec 11), only when Alta/Jackson has a signal 3–10 days out | Product, model and station codes in `SCAN.md`. ~1.5k tokens per chart. |
 | RRFS plumes | Same Action; add codes to `rrfs_sites` while a storm is within ~60 h | Off by default. |
-| Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth's Weather Report: built-in browser when Colorado has a storm (Facebook sign-in unchecked). Chris Horner: not automated | Run after ~9:30 am MT so posts are out. |
+| Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth's Weather Report: Claude in Chrome when Colorado has a storm (signed in). Chris Horner: not automated | Run after ~9:30 am MT so posts are out. |
 
 ## Works, with caveats
 | What | Caveat |

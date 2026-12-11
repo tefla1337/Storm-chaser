@@ -17,7 +17,7 @@ data depth scales with how close and how compelling a storm is, and with its tie
 | — | WPC extended (`PMDEPD`) and CPC 6–10/8–14 day (`PMDMRD`) discussions | Read directly from the IEM archive | Big-picture pattern for the 5–14 day window | **live** (Dec 11) |
 | C | CAIC WRF point text (Colorado sites) | GitHub Action, keep the latest file per site | 2 km hourly timing, wet-bulb, surface wind at Colorado resorts | proposed; biases unknown |
 | D | Resort reports (base depth, open terrain) | Claude read of OpenSnow snow-report pages, or the resort site | Base depth at the resort, not SNOTEL | **live** (in `SCAN.md`) |
-| — | Seth's Weather Report (Facebook) | Built-in browser, Aybars's account; newest 1–2 posts when Colorado has a storm | Colorado local read | **live** (Dec 11; sign-in unchecked) |
+| — | Seth's Weather Report (Facebook) | Claude in Chrome, Aybars's account; newest 1–2 posts when Colorado has a storm | Colorado local read; scored through `live/` calls | **live** (Dec 11) |
 | E | WeatherBell: AIFS ENS and ECMWF ENS "Multi-run Total QPF" and "Member View" | Built-in browser (signed in Dec 11), only when Alta or Jackson has a storm 3–10 days out; member view at WATCH | Run-to-run trend in one image; member clusters. QPF, not WeatherBell snow (10:1). Codes in `SCAN.md`. | **live** (Dec 11) |
 | E | WeatherBell: ECMWF ENS 500 hPa anomaly, 3–4 frames (D+3/5/7/10) | Built-in browser, WATCH only | Ridge/trough timing; "dry from day X" (P7), cold change (P8) | proposed |
 | — | OpenSnow posts, NWS discussions, Jim's blog | Claude reads, after ~9:30 am MT | Expert inputs (unchanged) | running by hand |

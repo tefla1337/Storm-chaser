@@ -17,8 +17,12 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
   Three to five posts per cycle is usually enough.
 
 ## 2b. Seth's Weather Report (Facebook group)
-- Built-in browser, signed in as Aybars. Use the group's own search (resort names, "storm", month and
-  year) to land on the posts for one cycle; don't scroll the feed to collect posts.
+- Claude in Chrome (Aybars's Chrome, signed in). Group: `facebook.com/groups/212623405490878`. Use the
+  group's own search to land on the posts for one cycle; don't scroll the feed to collect posts.
+- What search can do (tested Dec 11): keyword search plus a year filter, results newest first. It
+  doesn't match his date stamps and can't narrow to a month, so older storms are hit or miss. Cap it
+  at 3 searches per cycle (resort + distinctive storm words); if nothing turns up, note "Seth: not
+  found" in the case and move on.
 - Read post text only, 3–5 posts per cycle: 3–5 days before, the day before, and any recap. Store his
   numbers, timing, which resorts he favored and why, in short paraphrase. Never copy posts or comments.
 - Human pace: one cycle at a time, within the daily 3–5. If Facebook shows a checkpoint or rate notice,
