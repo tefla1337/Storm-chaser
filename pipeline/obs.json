@@ -1,0 +1,25 @@
+{
+  "_note": "Observations lane: SNOTEL stations near each target, from the NRCS AWDB REST API (public, no key). Depth is settled depth at the station, not the resort's base (base comes from resort reports, ROADMAP section 4). Picked Dec 11 2026 by distance and elevation; Aspen has no close station, so two proxies.",
+  "keep_days": 30,
+  "sites": [
+    {"code": "CLN",   "for": "Alta/Snowbird",  "stations": [
+      {"triplet": "1308:UT:SNTL", "name": "Atwater (Alta)",   "elev_ft": 8750},
+      {"triplet": "766:UT:SNTL",  "name": "Snowbird",         "elev_ft": 9170}]},
+    {"code": "JHRV",  "for": "Jackson Hole",   "stations": [
+      {"triplet": "689:WY:SNTL",  "name": "Phillips Bench (Teton Pass)", "elev_ft": 8170}]},
+    {"code": "GTFM",  "for": "Grand Targhee",  "stations": [
+      {"triplet": "1082:WY:SNTL", "name": "Grand Targhee",    "elev_ft": 9260}]},
+    {"code": "STORM", "for": "Steamboat",      "stations": [
+      {"triplet": "825:CO:SNTL",  "name": "Tower (Buffalo Pass)", "elev_ft": 10610}]},
+    {"code": "CABTP", "for": "Winter Park",    "stations": [
+      {"triplet": "335:CO:SNTL",  "name": "Berthoud Summit",  "elev_ft": 11300}]},
+    {"code": "SCEC2", "for": "A-Basin",        "stations": [
+      {"triplet": "505:CO:SNTL",  "name": "Grizzly Peak",     "elev_ft": 11110},
+      {"triplet": "602:CO:SNTL",  "name": "Loveland Basin",   "elev_ft": 11410}]},
+    {"code": "CO070", "for": "Copper",         "stations": [
+      {"triplet": "415:CO:SNTL",  "name": "Copper Mountain",  "elev_ft": 10500}]},
+    {"code": "SMASS", "for": "Aspen/Snowmass (proxies)", "stations": [
+      {"triplet": "1326:CO:SNTL", "name": "Castle Peak",      "elev_ft": 11510},
+      {"triplet": "542:CO:SNTL",  "name": "Independence Pass", "elev_ft": 10570}]}
+  ]
+}

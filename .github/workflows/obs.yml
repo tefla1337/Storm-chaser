@@ -1,0 +1,49 @@
+name: Snow observations (SNOTEL)
+
+# 6:05 and 8:05 am MT (before the ~9:30 scan) and 3:05 pm MT (afternoon second look).
+on:
+  schedule:
+    - cron: "5 13,15,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obs
+  cancel-in-progress: false
+
+jobs:
+  obs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (script and station list)
+        uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Check out the obs branch (or start it)
+        run: |
+          git clone --depth 1 --branch obs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
+            || { mkdir archive && cd archive && git init -q -b obs; }
+
+      - name: Fetch SNOTEL
+        run: python3 main/pipeline/fetch_obs.py main/pipeline/obs.json archive
+
+      - name: Publish (single commit, rolling window)
+        run: |
+          cd archive
+          cat > README.md <<'EOT'
+          # Snow observations (generated)
+          Observations lane of the storm-chaser pipeline, written by `.github/workflows/obs.yml` on main.
+          One force-pushed commit; no history. Read `latest/obs.md`; `daily/` keeps 30 days of snapshots.
+          Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
+          EOT
+          rm -rf .git
+          git init -q -b obs
+          git config user.name "obs-archiver"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Obs $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs

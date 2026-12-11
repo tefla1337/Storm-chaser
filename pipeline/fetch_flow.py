@@ -17,6 +17,10 @@ What is computed (all at 700 hPa, from the raw ~25 km grid, 51 members incl. con
   wet    share of members with >= wet_mm_6h of precipitation in the 6 h ending at the step.
          Timing and agreement only: the raw grid is far too low on mountain totals.
 
+Models: IFS ENS and AIFS ENS go in the tables; models with "table": false in flow.json (GEFS,
+AI GEFS, WeatherNext 2) are reduced the same way and stored in runs/ only, for trend, agreement
+and model-trust checks.
+
 Runs: checks each model's meta.json and only processes 00z/12z runs (full 15 days). Open-Meteo
 pads the shorter 06z/18z IFS runs with the older run, so those are skipped. If a run changes
 while the data is being fetched, the model is dropped and picked up on the next check.
@@ -59,13 +63,15 @@ def get_json(url, tries=3):
     return None
 
 
-def model_run(model_id):
-    meta = get_json(f"{API}/data/{model_id}/static/meta.json")
+def model_run(meta_id):
+    meta = get_json(f"{API}/data/{meta_id}/static/meta.json")
     t = (meta or {}).get("last_run_initialisation_time")
     return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
 
 
 def fetch_site(site, models, days):
+    """One request for the given models. Open-Meteo suffixes keys with the model only when
+    more than one model is requested."""
     q = {
         "latitude": site["lat"], "longitude": site["lon"],
         "hourly": ",".join(VARS),
@@ -279,12 +285,12 @@ def main():
     mpath = root / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
     models = cfg["models"]
-    suffix = {m["id"]: (f"_{m['id']}" if len(models) > 1 else "") for m in models}
+    shown = [m for m in models if m.get("table", True)]
 
     # 1. Which models have a new full-length run?
     todo = {}
     for m in models:
-        run = model_run(m["id"])
+        run = model_run(m.get("meta", m["id"]))
         rc = run.strftime("%Y%m%d%H") if run else None
         have = (root / "runs" / m["id"] / f"{rc}.json").exists() if rc else False
         print(f"{m['label']}: latest run {rc}; archived={have}")
@@ -294,8 +300,10 @@ def main():
     # 2. Fetch and reduce
     new = {mid: {"model": mid, "run": run.strftime("%Y%m%d%H"), "fetched": now.isoformat(timespec="minutes"),
                  "sites": {}} for mid, run in todo.items()}
+    want = [m for m in models if m["id"] in todo]
+    suffix = {m["id"]: (f"_{m.get('suffix', m['id'])}" if len(want) > 1 else "") for m in want}
     for site in cfg["sites"] if todo else []:
-        data = fetch_site(site, models, cfg["forecast_days"])
+        data = fetch_site(site, want, cfg["forecast_days"])
         time.sleep(2)
         for mid, run in todo.items():
             try:
@@ -307,8 +315,9 @@ def main():
                 new[mid]["sites"][site["code"]] = {"grid": None, "steps": [], "error": str(e)}
 
     # 3. Keep a model only if its run didn't change mid-fetch and at least one site worked
+    meta_of = {m["id"]: m.get("meta", m["id"]) for m in models}
     for mid, run in todo.items():
-        after = model_run(mid)
+        after = model_run(meta_of[mid])
         ok = sum(1 for s in new[mid]["sites"].values() if s["steps"])
         if after != run or ok == 0:
             print(f"{mid}: dropped (run now {after}, {ok} site(s) ok); retry next check")
@@ -325,7 +334,9 @@ def main():
             f.unlink()
 
     # 5. Render latest/
-    runs = {m["id"]: load_latest(root, m["id"]) for m in models}
+    allruns = {m["id"]: load_latest(root, m["id"]) for m in models}
+    runs = {m["id"]: allruns[m["id"]] for m in shown}
+    tcfg = dict(cfg, models=shown)
     cells = {}
     for site in cfg["sites"]:
         for r in runs.values():
@@ -340,12 +351,12 @@ def main():
         latest.mkdir(parents=True)
         for site in cfg["sites"]:
             if all(r and site["code"] in r["sites"] for r in runs.values() if r):
-                (latest / f"{site['code']}.md").write_text(render_site(site, runs, cfg, dupes.get(site["code"], [])))
-        (latest / "summary.md").write_text(render_summary(runs, cfg, dupes))
+                (latest / f"{site['code']}.md").write_text(render_site(site, runs, tcfg, dupes.get(site["code"], [])))
+        (latest / "summary.md").write_text(render_summary(runs, tcfg, dupes))
 
     manifest.update({
         "last_check": now.isoformat(timespec="minutes"),
-        "latest_runs": {m["id"]: (runs[m["id"]] or {}).get("run") for m in models},
+        "latest_runs": {m["id"]: (allruns[m["id"]] or {}).get("run") for m in models},
         "stored_this_check": sorted(k for k in todo if (root / "runs" / k / f"{new[k]['run']}.json").exists()),
         "sites": [s["code"] for s in cfg["sites"]],
     })

@@ -8,12 +8,32 @@ roadmap, pipeline design) still need Aybars's OK.
 2. **Check lane B** (700 hPa flow table, built Dec 11): first scheduled runs Sat Dec 12 ~09:47 UTC
    (00z) and ~21:47 UTC (12z) on the `flow` branch. Fold into the Sat check-in. Tune `flow.json`
    (sites, wet threshold, P6 bold) after a real storm.
-3. **Daily scan** (ROADMAP §4 step 3): one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
+3. **Run-to-run trend and confidence** (agreed Dec 11, next): how each run moved vs the last few,
+   and how much the models agree, by site and storm window. Inputs: lane B `runs/` (5 ensembles),
+   `latest/alta.md` trend, plume archive. Decide whether lane B shows it or the scan computes it.
+4. **Daily scan** (ROADMAP §4 step 3): one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.
-4. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).
-5. **Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.
-6. Then: brief format; lane C (CAIC, five sites already given); case harvesting.
+5. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).
+6. **Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.
+7. Then: brief format; lane C (CAIC, five sites already given); case harvesting.
+
+## Decided Dec 11, to build into the scan and later lanes
+- **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly
+  Colorado day trips), look again after the 12z runs and afternoon NWS discussions (~3 pm MT).
+  Short-range signals rarely vanish outright. Obs Action already runs at 3:05 pm MT.
+- **NBM at every key site** (Aybars wants it): scope how to pull it (Open-Meteo NBM or NWS) and where
+  it shows. Pair with a model-trust research pass (NBM, PEAKS, AI vs physics ensembles).
+- **Day-of (EXECUTE) inputs:** avalanche danger/problems as a closure and late-opening signal (not
+  backcountry advice), road status (SR-210 restrictions and interlodge, Teton Pass, I-70 / I-80), and
+  terrain-opening patterns per resort (e.g. Highlands Bowl opens most days but late after storms;
+  Mineral Basin slow; Wildcat after mitigation). Start by interviewing Aybars for what he knows,
+  then grow it from cases. Resort social posts carry same-day timing the websites don't.
+- **Seth Linden / Chris Horner** (Seth's Weather Report, Facebook): Aybars weighs Seth heavily for
+  Colorado. Decide how to bring it in (Facebook needs his login; maybe a pasted note) and whether to
+  add `playbook/forecasters/seth-linden.md` (new playbook file: his call).
+- **Alta-Collins station data** (MesoWest/Synoptic) needs a free API token from Aybars if we want it
+  beyond the nearby SNOTELs (Atwater, Snowbird).
 
 ## Open now
 - [ ] First `live/season-2026-27.md` weekly note: snowpack and base by region (resort reports),
@@ -34,7 +54,8 @@ roadmap, pipeline design) still need Aybars's OK.
 
 ## Sat Dec 12
 - [ ] ~9:45 am MT: verify the Dec 12 00z plume run was archived (check-in scheduled in the Dec 11 chat).
-- [ ] Same check-in: `flow` branch has the Dec 12 00z IFS + AIFS runs; skim `latest/summary.md`.
+- [ ] Same check-in: `flow` branch has the Dec 12 00z runs (5 models); `obs` branch filled; plumes branch has
+      `latest/alta.md` and `latest/lake-effect.md`, and the 2-hourly plume runs skip images already archived.
 
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
@@ -52,6 +73,9 @@ roadmap, pipeline design) still need Aybars's OK.
       needs a second case.
 
 ## Done
+- Dec 11 (afternoon): Alta ensemble numbers + lake-effect text (plume Action), lane B + GEFS / AI GEFS /
+  WeatherNext 2, SNOTEL obs Action (`obs` branch), WPC/CPC pattern discussions confirmed; cloud
+  access to Open-Meteo, IEM, CAIC, Jim's blog, weather.utah.edu (via `pipeline/utah_get.sh`).
 - Dec 11 (later): lane B flow table Action (`flow.yml`, `fetch_flow.py`, `flow.json`, `flow` branch).
 - Dec 11: D-1 re-check of the Utah call (SKIP held; 9–14" after plumes); plume Action live (lane A);
   pipeline proposal and status pages; timing rule (after ~9:30 am MT); effort ladder; lane B/C

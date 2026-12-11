@@ -9,6 +9,8 @@
 | OpenSnow Winter Park / Colorado Daily Snow — Joel Gratz | Winter Park, I-70, Colorado | Subscriber: opensnow.com/dailysnow/winterpark (also `colorado`, `i70`) | Daily in season. Mid-mountain stake totals; strong on day-by-day timing. |
 | OpenSnow Aspen Snowmass / I-70 Daily Snow — Sam Collentine | Aspen, Snowmass, I-70 resorts | Subscriber: opensnow.com/dailysnow/aspensnowmass, `i70` | Daily in season. Resort-by-resort placement; names finale days. |
 | NWS Area Forecast Discussions (AFDs) | All | Public, archived (see below) | Issued about twice a day, so they show how a call evolves. Forecasters often say which models they trust or discount. Public domain: short verbatim quotes are fine in cases. |
+| Seth's Weather Report — Seth Linden (with Chris Horner) | Colorado | Facebook group; Aybars reads it | Local meteorologist Aybars weighs heavily for Colorado; Chris adds local-knowledge commentary models can't give. Not automated yet. |
+| WPC Extended Forecast Discussion (`PMDEPD`) and CPC 6–10/8–14 day discussion (`PMDMRD`) | CONUS pattern | Public, IEM archive (same URL pattern, `pil=PMDEPD` / `pil=PMDMRD`) | Big picture for days 3–14: ridge/trough, storm track, pattern changes. |
 | Avalanche centers | All | Public: UAC, Bridger-Teton, CAIC, Taos Avalanche Center | Danger level + wind slab info feed the "too big" and "wind board" checks. |
 
 ### NWS offices by site
@@ -24,8 +26,8 @@
 
 **Archive (Iowa Environmental Mesonet), plain text by office and date:**
 `https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDSLC&sdate=2025-12-16&edate=2025-12-17&fmt=text&limit=10`
-Latest only: `...retrieve.py?pil=AFDSLC&limit=1&fmt=text`. Not reachable from the Claude cloud
-shell; open it in the browser (or from GitHub Actions in phase 2).
+Latest only: `...retrieve.py?pil=AFDSLC&limit=1&fmt=text`. Reachable from cloud sessions (allowed
+sites, Dec 11).
 
 OpenSnow post URLs follow `opensnow.com/dailysnow/<region>/post/<ID>`; IDs are per-region, and each
 post links to the previous one. A web search finds older posts by date. Read through the user's
@@ -36,14 +38,14 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 |---|---|---|
 | U of Utah Weather Center (weather.utah.edu) | Utah Snow Ensemble (downscaled), HRRR-snow, RRFS snow ensemble, Little Cottonwood text forecasts, lake-effect guidance | Public |
 | Jim Steenburgh's Utah Snow Ensemble explainer | How the ensemble is built and how to read plumes, violins and min/max maps: wasatchweatherweenies.blogspot.com/2024/09/the-utah-snow-ensemble.html (summary in `model-trust.md`) | Public |
-| Open-Meteo ensemble API | ECMWF IFS ENS (51), ECMWF AIFS ENS (51), GFS ensemble (31), AI GFS ensemble (31), Google WeatherNext 2 (64): snowfall, freezing level, winds | Free, non-commercial. Not reachable from the Claude cloud workspace; fetch from GitHub Actions. |
+| Open-Meteo ensemble API | ECMWF IFS ENS (51), ECMWF AIFS ENS (51), GFS ensemble (31), AI GFS ensemble (31), Google WeatherNext 2 (64): snowfall, freezing level, winds | Free, non-commercial. Reachable from cloud sessions since Dec 11; lane B (Action) reduces it. |
 | WeatherBell | Maps, meteograms | Subscriber, no API. Read in browser when useful. |
 
 ## Verification data
 | Source | What |
 |---|---|
 | Alta-Collins (MesoWest / Utah Avalanche Center) | Upper Little Cottonwood snowfall and SWE |
-| SNOTEL | Snow depth / SWE at nearby sites |
+| SNOTEL | Snow depth / SWE / new water at 11 stations near the targets: `obs` branch, `latest/obs.md` (stations in `pipeline/obs.json`) |
 | Resort snow reports | Reported 24h / storm totals |
 | Forecaster recaps | Alan Smith posts measured totals, SLR, density and peak gusts after storms |
 

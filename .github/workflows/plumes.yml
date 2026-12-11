@@ -31,6 +31,10 @@ jobs:
       - name: Fetch new plume images
         run: python3 main/pipeline/fetch_plumes.py main/pipeline/plumes.json archive
 
+      - name: Fetch Utah text products (Alta ensemble numbers, lake effect)
+        continue-on-error: true
+        run: python3 main/pipeline/fetch_utah_text.py archive
+
       - name: Publish (single commit, rolling window)
         run: |
           cd archive
@@ -40,6 +44,8 @@ jobs:
           written by `.github/workflows/plumes.yml` on main. One force-pushed commit; no history.
           Source: University of Utah Weather Center (weather.utah.edu), built on NCEP and ECMWF data.
           See `manifest.json` for the latest run and per-site status.
+          Text products (`pipeline/fetch_utah_text.py`): `latest/alta.md` (Utah Snow Ensemble numbers for
+          Alta-Collins, with run-to-run trend), `latest/lake-effect.md`; raw/parsed runs under `text/`.
           EOF
           rm -rf .git
           git init -q -b plumes
