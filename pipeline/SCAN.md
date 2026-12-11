@@ -37,13 +37,17 @@ Colorado has snow in the next 5 days. Take the next-5-day total and the per-day 
 prose is machine-written and can oversell ("solid dump" on a 5" week): trust the numbers. Joel's
 regional range hides splits (Dec 11: "3–6" north" while Steamboat's point forecast was 4–8"), so
 the brief gives one line per resort.
+OpenSnow's numbers are only the starting point; Aybars sees them on his favorites page. Whenever
+Colorado has snow in the next 5 days, also read the Colorado plumes in one image
+(`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, no need to wait for `trend.md`) and note
+the ECMWF vs GEFS means per resort. Dec 11: ECMWF ran about twice GEFS for Fri night at every
+Colorado site, the reverse of the Utah split.
 
 **Resort base and % open** (built-in browser, `opensnow.com/location/<slug>/snow-report`, ~2,500
 characters): for any destination at WATCH or higher, and weekly for the season note.
 
 **When a target has a signal**
-- Colorado plume images (STORM, CABTP, SCEC2, CO070, SMASS) for any Colorado site with a signal
-  ≥50% in `trend.md` within 5 days. Targhee (GTFM) only if Aybars asks: Jackson stands for it.
+- Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
 
 **At WATCH or higher** (`decide.md` stages)
 - Lake effect (`plumes` branch `latest/lake-effect.md`) for Utah.
@@ -84,6 +88,10 @@ possibly great storm as a WATCH rather than filter it out.
    **Colorado** always gets one line per resort in play (Steamboat, Winter Park, A-Basin, Copper,
    Aspen): amount and best morning, plus % open when terrain limits it. Split Jackson/Targhee or
    Alta/Snowbird the same way when the flow direction favors one over the other.
+   **Every amount is the system's call, not a copied number** (Aybars, Dec 11: what he can't get in
+   a few minutes himself is the layering). Write it as: my range, then in brackets what went into
+   it, compressed: `5–9" (OpenSnow 4–8 · Euro ens ~9 · GFS ens ~4 · Joel flags upside)`. Add a few
+   words of why when the call sits off OpenSnow's number. A forecaster who disagrees gets named.
 
    ## Big picture
    - **Next two weeks:** the pattern and the next real signal, and which tier it fits.
