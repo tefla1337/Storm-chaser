@@ -8,6 +8,8 @@
   "_run_note": "Only 00z and 12z runs are full length (15 days) for IFS ENS; Open-Meteo pads 06z/18z with the older run, so those are skipped.",
   "forecast_days": 16,
   "wet_mm_6h": 1.0,
+  "wet_day_mm": 1.0,
+  "trend_days": 10,
   "summary_days": 10,
   "flag": {
     "wind_p50_kt": 40,

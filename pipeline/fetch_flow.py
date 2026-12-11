@@ -7,6 +7,8 @@ The archive dir is the checked-out `flow` branch. Layout:
   latest/summary.md            one line per site per day (both models): the wettest 6 h step's
                                wet share, 700 hPa direction, wind and temperature
   latest/<CODE>.md             6-hourly table to day 15, both models side by side
+  latest/trend.md              per site and day, all five ensembles: signal, water, change vs the runs
+                               24 h and 48 h earlier, and a first-guess confidence
   runs/<model id>/<YYYYMMDDHH>.json   reduced numbers per run, for run-to-run comparisons
   manifest.json                newest run per model, last check
 
@@ -104,7 +106,30 @@ def member_series(hourly, var, suffix):
     return [v for _, v in sorted(found)]
 
 
-def reduce_site(data, model_id, init, wet_mm, suffix):
+def reduce_days(h, pcp, i0, wet_day_mm):
+    """Per MT day: member daily water totals (inches, percentiles) and share of members >= wet_day_mm.
+    Hourly precipitation at time t covers the hour ending at t."""
+    days = {}
+    for j in range(i0 + 1, len(h["time"])):
+        t = dt.datetime.strptime(h["time"][j], "%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc)
+        day = (t - dt.timedelta(minutes=30)).astimezone(MT).date().isoformat()
+        vals = [m[j] for m in pcp]
+        if sum(v is not None for v in vals) < len(pcp) / 2:
+            break
+        d = days.setdefault(day, {"hours": 0, "sums": [0.0] * len(pcp)})
+        d["hours"] += 1
+        for k, v in enumerate(vals):
+            d["sums"][k] += v or 0.0
+    out = {}
+    for day, d in days.items():
+        sums = d["sums"]
+        out[day] = {"hours": d["hours"],
+                    "water_in": [round(pct(sums, q) / 25.4, 2) for q in (0.1, 0.5, 0.9)],
+                    "p_wet": round(sum(x >= wet_day_mm for x in sums) / len(sums), 2)}
+    return out
+
+
+def reduce_site(data, model_id, init, wet_mm, suffix, wet_day_mm=1.0):
     h = data["hourly"]
     index = {t: i for i, t in enumerate(h["time"])}
     spd = member_series(h, "wind_speed_700hPa", suffix)
@@ -143,7 +168,8 @@ def reduce_site(data, model_id, init, wet_mm, suffix):
             "wet": wet,
             "n": len(s),
         })
-    return {"grid": [data.get("latitude"), data.get("longitude")], "steps": steps}
+    return {"grid": [data.get("latitude"), data.get("longitude")], "steps": steps,
+            "days": reduce_days(h, pcp, i0, wet_day_mm) if pcp else {}}
 
 
 # ---------- rendering ----------
@@ -271,6 +297,95 @@ def render_summary(runs, cfg, dupes):
     return "\n".join(lines)
 
 
+# ---------- trend and confidence ----------
+
+def load_history(root, model_id):
+    return {f.stem: json.loads(f.read_text()) for f in sorted((root / "runs" / model_id).glob("*.json"))}
+
+
+def back(rc, hours):
+    t = dt.datetime.strptime(rc, "%Y%m%d%H") - dt.timedelta(hours=hours)
+    return t.strftime("%Y%m%d%H")
+
+
+def confidence(spread, drift, n):
+    """First-guess heuristic, to calibrate against live/ logs: agreement across models (spread of the
+    wet-day share, in points) and run-to-run drift (change vs the run 24 h earlier, in points)."""
+    if n < 3:
+        return "–"
+    if spread > 50 or (drift is not None and drift > 30):
+        c = "low"
+    elif spread <= 25 and (drift is None or drift <= 15):
+        c = "high"
+    else:
+        c = "medium"
+    return c + (" (no trend yet)" if drift is None else "")
+
+
+def render_trend(cfg, hist):
+    """hist: {model id: {run: data}}. One table per site: days with a signal in any model."""
+    labels = {m["id"]: m["label"] for m in cfg["models"]}
+    latest = {mid: runs[max(runs)] for mid, runs in hist.items() if runs}
+    if not latest:
+        return "# Trend and confidence\n\nNo runs yet.\n"
+    newest = max(r["run"] for r in latest.values())
+    horizon = (dt.datetime.strptime(newest, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
+               + dt.timedelta(days=cfg.get("trend_days", 10))).astimezone(MT).date().isoformat()
+    lines = ["# Trend and confidence (lane B, all ensembles)", "",
+             "Latest runs: " + "; ".join(f"{labels[m]} {run_label(r['run'])}" for m, r in latest.items()) + ".", "",
+             "Per MT day, for each target. **Signal** = share of members with measurable water that day "
+             "(≥1 mm), averaged over the models (lowest–highest model). **Water** = median of the models' median daily "
+             "water (lowest–highest model), raw ~25 km grid: compare runs and models, never use as a "
+             "mountain total. **Δ 24 h / 48 h** = change vs each model's run 24 / 48 h earlier (signal "
+             "points, water). **Confidence** = how far to trust the signal (agreement and stability), not the "
+             "chance of snow. First-guess heuristic: high = models within 25 points and "
+             "moved ≤15 points since yesterday; low = spread >50 or moved >30. Calibrate it in `live/`.", ""]
+    for site in cfg["sites"]:
+        code = site["code"]
+        days = sorted({d for r in latest.values() for d, v in r["sites"].get(code, {}).get("days", {}).items()
+                       if v["hours"] >= 18 and d <= horizon})
+        rows, quiet = [], 0
+        for d in days:
+            now, d24, d48, wat24, wat48 = {}, [], [], [], []
+            for mid, r in latest.items():
+                v = r["sites"].get(code, {}).get("days", {}).get(d)
+                if not v or v["hours"] < 18:
+                    continue
+                now[mid] = v
+                for hrs, dsig, dwat in ((24, d24, wat24), (48, d48, wat48)):
+                    old = hist[mid].get(back(r["run"], hrs))
+                    ov = old and old["sites"].get(code, {}).get("days", {}).get(d)
+                    if ov and ov["hours"] >= 18:
+                        dsig.append(v["p_wet"] - ov["p_wet"])
+                        dwat.append(v["water_in"][1] - ov["water_in"][1])
+            if not now:
+                continue
+            sig = [v["p_wet"] for v in now.values()]
+            wat = sorted(v["water_in"][1] for v in now.values())
+            if max(sig) < 0.2 and max(v["water_in"][2] for v in now.values()) < 0.1:
+                quiet += 1
+                continue
+            mean_sig = sum(sig) / len(sig)
+            med_w = wat[len(wat) // 2]
+            spread = (max(sig) - min(sig)) * 100
+            drift = abs(sum(d24) / len(d24)) * 100 if d24 else None
+
+            def delta(ds, ws):
+                if not ds:
+                    return "–"
+                return f"{sum(ds) / len(ds) * 100:+.0f} pts, {sorted(ws)[len(ws) // 2]:+.2f}\""
+            lead = (dt.date.fromisoformat(d) - dt.datetime.strptime(newest, "%Y%m%d%H").date()).days
+            rows.append(f"| {dt.date.fromisoformat(d):%a %m/%d} (D+{lead}) | {mean_sig * 100:.0f}% "
+                        f"({min(sig) * 100:.0f}–{max(sig) * 100:.0f}) | {med_w:.2f}\" ({wat[0]:.2f}–{wat[-1]:.2f}) | "
+                        f"{delta(d24, wat24)} | {delta(d48, wat48)} | {confidence(spread, drift, len(now))} |")
+        lines += [f"## {code} {site['name']} ({site['for']})", ""]
+        if rows:
+            lines += ["| Day | Signal | Water (raw grid) | Δ 24 h | Δ 48 h | Confidence |", "|---|---|---|---|---|---|", *rows]
+        lines += [f"{'' if not rows else chr(10)}{quiet} other day(s) in the next {cfg.get('trend_days', 10)}: "
+                  f"no model with a signal.", ""]
+    return "\n".join(lines) + "\n"
+
+
 # ---------- main ----------
 
 def load_latest(root, model_id):
@@ -309,7 +424,7 @@ def main():
             try:
                 if not data:
                     raise ValueError("no response")
-                new[mid]["sites"][site["code"]] = reduce_site(data, mid, run, cfg["wet_mm_6h"], suffix[mid])
+                new[mid]["sites"][site["code"]] = reduce_site(data, mid, run, cfg["wet_mm_6h"], suffix[mid], cfg.get("wet_day_mm", 1.0))
             except Exception as e:
                 print(f"  {site['code']} {mid}: {e}")
                 new[mid]["sites"][site["code"]] = {"grid": None, "steps": [], "error": str(e)}
@@ -353,6 +468,7 @@ def main():
             if all(r and site["code"] in r["sites"] for r in runs.values() if r):
                 (latest / f"{site['code']}.md").write_text(render_site(site, runs, tcfg, dupes.get(site["code"], [])))
         (latest / "summary.md").write_text(render_summary(runs, tcfg, dupes))
+        (latest / "trend.md").write_text(render_trend(cfg, {m["id"]: load_history(root, m["id"]) for m in models}))
 
     manifest.update({
         "last_check": now.isoformat(timespec="minutes"),

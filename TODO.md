@@ -8,9 +8,9 @@ roadmap, pipeline design) still need Aybars's OK.
 2. **Check lane B** (700 hPa flow table, built Dec 11): first scheduled runs Sat Dec 12 ~09:47 UTC
    (00z) and ~21:47 UTC (12z) on the `flow` branch. Fold into the Sat check-in. Tune `flow.json`
    (sites, wet threshold, P6 bold) after a real storm.
-3. **Run-to-run trend and confidence** (agreed Dec 11, next): how each run moved vs the last few,
-   and how much the models agree, by site and storm window. Inputs: lane B `runs/` (5 ensembles),
-   `latest/alta.md` trend, plume archive. Decide whether lane B shows it or the scan computes it.
+3. **Calibrate trend and confidence** (built Dec 11: `flow` branch `latest/trend.md`, plumes branch
+   `latest/alta.md`). Check the confidence heuristic (spread ≤25 pts and drift ≤15 = high; >50 or >30 =
+   low) against the first storms in `live/`; adjust thresholds in `fetch_flow.py`.
 4. **Daily scan** (ROADMAP §4 step 3): one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.

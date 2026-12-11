@@ -100,6 +100,24 @@ def render_alta(cur, history):
                          f"{trio(T['wetbulb_ft'], i, '{:.0f}')} |")
     if not wet:
         lines.append("| no wet steps | | | | |")
+    lines += ["", "## Run-to-run trend by day (≈ median water, 11 pm to 11 pm MT, newest run first)", ""]
+    runs = history[-5:][::-1]
+    lines += ["| Day | " + " | ".join(f"{h['run'][4:6]}/{h['run'][6:8]} {h['run'][8:]}z" for h in runs) + " |",
+              "|---|" + "---|" * len(runs)]
+    for end in [t for t in times if t.endswith("06:00Z")]:
+        start = (dt.datetime.strptime(end, "%Y-%m-%dT%H:%MZ") - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%MZ")
+        cells = []
+        for h in runs:
+            w = h["tables"]["water_total"]
+            idx = {tt: i for i, tt in enumerate(w["times"])}
+            init = dt.datetime.strptime(h["run"], "%Y%m%d%H").strftime("%Y-%m-%dT%H:%MZ")
+            p50 = w["rows"]["P50"]
+            a = 0.0 if start == init else (p50[idx[start]] if start in idx else None)
+            b = p50[idx[end]] if end in idx else None
+            cells.append("–" if a is None or b is None else f"{max(b - a, 0):.2f}")
+        if cells and cells[0] != "–":
+            lines.append(f"| {mt(end, '%a %m/%d')} | " + " | ".join(cells) + " |")
+    lines.append("\nDifferences of cumulative medians, so approximate. A day a run doesn't fully cover shows –.")
     lines += ["", "## Run-to-run trend (10-day totals, P50 and P10–P90)", "",
               "| Run | Water | Snow |", "|---|---|---|"]
     for h in history[-8:]:
