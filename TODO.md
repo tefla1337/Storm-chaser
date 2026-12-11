@@ -11,7 +11,10 @@ roadmap, pipeline design) still need Aybars's OK.
 3. **Calibrate trend and confidence** (built Dec 11: `flow` branch `latest/trend.md`, plumes branch
    `latest/alta.md`). Check the confidence heuristic (spread ≤25 pts and drift ≤15 = high; >50 or >30 =
    low) against the first storms in `live/`; adjust thresholds in `fetch_flow.py`.
-4. **Daily scan** (ROADMAP §4 step 3): one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
+4. **Daily scan: built Dec 11** (`pipeline/SCAN.md`; briefs in `live/briefs/`, log in `live/radar.md`;
+   scheduled ~10 am MT plus a conditional ~3:15 pm second look; phone notification daily). First run
+   Sat Dec 12: check the brief, cost, and that OpenSnow reads worked. Iterate the format with Aybars.
+   Original note: one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
    following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
    nothing watches the 5–10 day window yet.
 5. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).

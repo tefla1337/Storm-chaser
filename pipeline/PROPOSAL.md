@@ -25,9 +25,10 @@ need his computer awake with Chrome (or the desktop app) signed in.
 ## Effort ladder (per target, per run)
 | Radar state | Read |
 |---|---|
-| Dry for the period | OpenSnow summary + Utah plume glance. Stop. |
-| Storm signal 5–10 days out | + lane B flow table, + lane E multi-run trend (AIFS + ECMWF ENS) |
-| WATCH (4–6 days) or Tier 1 possibility | + lane E member view and 500 hPa frames, + NWS long-term section |
+| Every day (scan, Dec 11) | Lane B trend + summary, obs, Alta numbers, NWS AFDs (SLC, RIW, BOU, GJT), WPC/CPC discussions, OpenSnow posts, Jim if new, Alta + Jackson plumes. See `SCAN.md`. |
+| Dry for the period | Nothing more. |
+| Storm signal 5–10 days out | + Colorado plumes for sites with a signal within 5 days, + lane E multi-run trend (AIFS + ECMWF ENS) |
+| WATCH (4–6 days) or Tier 1 possibility | + lane E member view and 500 hPa frames, + lake effect (Utah) |
 | COMMIT (2–3 days) | + RRFS plumes on, + lane C (Colorado), + resort base, + all expert posts |
 | EXECUTE (0–1 day) | + avalanche center (one line per zone; also at COMMIT), lift ops and terrain-opening notes; roads (UDOT / CDOT / WYDOT) only once a chase is confirmed and we're driving |
 

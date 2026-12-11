@@ -1,0 +1,6 @@
+# Daily briefs
+
+One file per day, `YYYY-MM-DD.md` (MT date), written by the morning scan (~10 am MT) and extended by
+the afternoon second look (~3:15 pm) when that runs. Procedure and format: `pipeline/SCAN.md`.
+Agreed with Aybars Dec 11 2026; the format will be iterated. Briefs are calls too: score them
+alongside `live/` logs.

@@ -19,7 +19,8 @@ At 5–7 days the models are weak. The goal there is a soft plan on the radar, e
 cancel often, not a confident forecast.
 
 ## 2. Rhythm
-- **Daily scan (1–10 days out):** silent unless a threshold is crossed. Tier 1 heads-up at about
+- **Daily scan (1–10 days out):** a daily brief (agreed Dec 11, `pipeline/SCAN.md`), with any GO or new
+  WATCH at the top; originally planned as silent unless a threshold is crossed. Tier 1 heads-up at about
   5–7 days, Tier 2 at about 4–5. Built on the pipeline (section 4); manual until then.
 - **Per storm:** open a `live/` log at WATCH (4–6 days), update at COMMIT (2–3) and EXECUTE (0–1),
   verify within two days after. Verified logs count as evidence like cases.
