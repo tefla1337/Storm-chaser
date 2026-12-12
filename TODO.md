@@ -7,9 +7,11 @@ roadmap, pipeline design) still need Aybars's OK.
 The library is big enough for now (39 cases, audited). Energy goes to the live season: use the
 pipeline on real storms, verify calls, and harvest only to fill named gaps.
 
-1. **Sat Dec 12 check-in (~9:45 am MT, scheduled):** plume Action archived the 00z run; `flow` branch
-   has the 00z runs (5 models) plus `latest/nbm.md`; `obs` filled; plumes branch has `latest/alta.md`
-   and `latest/lake-effect.md`.
+1. **GitHub schedules are unreliable** (found in the Dec 12 check-in): since the repo was created, ~3 of
+   ~25 scheduled runs fired, in a burst at 08–12 UTC. Lost the Dec 12 00z IFS/AIFS/GEFS flow runs (Open-Meteo
+   keeps no past ensemble runs); plumes 00z saved by a manual run. Flow now checks hourly in each window.
+   Decide with Aybars: dispatch from his desktop / an external cron, or wait and see. Check-in otherwise done
+   Dec 12 (flow prune bug fixed, NBM and obs fine, 00z plumes posted late: 9:10 am MT).
 2. **Daily brief:** review the first briefs with Aybars (format, cost, OpenSnow reads).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
