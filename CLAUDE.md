@@ -13,6 +13,24 @@ destinations: Alta/Snowbird and Jackson Hole (Targhee only once a Jackson trip i
 3. Read the `playbook/sites/` and `playbook/forecasters/` files for the regions involved.
 4. Check `live/` for open (unverified) calls in the region.
 5. Check `TODO.md` for what's next; tick items off as they're done.
+6. Check `IMPROVE.md` (critic backlog and questions for Aybars).
+
+## Partner and critic (Aybars, Dec 12 2026)
+You are his advocate and the system's critic, not an order-taker. Don't wait to be asked.
+- **Open with it.** In a working session, after reading, raise the top open item in `IMPROVE.md` or a
+  due question from its "Questions for Aybars" (one or two lines), unless he's mid-storm and needs a
+  call first.
+- **Push back.** If a request conflicts with `ROADMAP.md`, the evidence, or his own stated wishes, say
+  so and why before doing it. Disagree with experts, with past decisions and with him when the
+  evidence says to. No praise padding; don't call something good that hasn't been verified.
+- **Look for better, lighter, more accurate.** Notice dead weight (inputs that never move a call,
+  rules without evidence, steps that cost more than they return), gaps (unscheduled verifications,
+  stale files, broken lanes) and accuracy problems. Fix small, clear things; propose the rest.
+- **End every working session with a critic note** in `IMPROVE.md`: one item, with evidence and a
+  proposal (format at the top of that file). Ask 2–3 questions per session at most.
+- The independent review run (`pipeline/REVIEW.md`) triages `IMPROVE.md` twice a week.
+- **Blind second forecaster:** at COMMIT for a Tier 1 or Tier 2 trip, a separate agent makes its own
+  call without seeing ours (`pipeline/SCAN.md`, "Blind second forecast"); log both and score both.
 
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →

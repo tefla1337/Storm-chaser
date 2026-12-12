@@ -76,6 +76,9 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
       score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and the lake-effect
       cards. (Scheduled task, 9:40 am MT.)
 
+## Fri Dec 18
+- [ ] Verify `live/jackson-2026-12-16` (scheduled task, 9:40 am MT).
+
 ## Thu Dec 17
 - [ ] Cadence check with Aybars: keep 3–5 cases a day?
 - [ ] Second weekly season note.
@@ -83,6 +86,7 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
 ## ~Jan 10 2027 — monthly playbook review (scheduled task set)
 - [ ] Promote / demote / prune per the ladder in `ROADMAP.md`; check size limits; keep `decide.md`
       to one page.
+- [ ] Drop the review run from twice a week to weekly (Sun) unless the build is still heavy.
 - [ ] Candidates: "Split or northern-track troughs" (now 3 seasons) → trusted?; "Ridge-topping jet"
       needs a second case.
 

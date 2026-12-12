@@ -35,6 +35,9 @@ Terrain openings (resort Instagram / lift status, EXECUTE and the day after): wh
 when, versus the site notes in `playbook/sites/`.
 
 ## Score and lessons
-- Total: hit / high / low
+- Total: hit / high / low (observed inside the stated range?)
+- Confidence stated: low / medium / high, and was it earned?
 - Chase call: right / wrong, and why
+- Blind second forecast (Tier 1–2 COMMIT): its call vs ours vs what happened
+- Inputs that moved the call, and whether they were right
 - Lessons → which playbook rules to update

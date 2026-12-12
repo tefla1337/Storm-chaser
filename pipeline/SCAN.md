@@ -158,6 +158,7 @@ the season's best: seasons vary too much for that to be checkable.
 
    ---
    Changed since yesterday · Afternoon look: yes/no and why · Data gaps: only if something failed.
+   Moved the call: the one or two inputs that changed a call or range today, or "nothing new".
    ```
    Aim for 300–400 words. The forecasting detail (phases, model spread, which tools, expert-by-
    expert) goes in the `live/` call, not the brief. The first "At a glance" line is the headline
@@ -165,8 +166,10 @@ the season's best: seasons vary too much for that to be checkable.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
-4. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
-5. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
+4. If the run noticed a system problem (a source that keeps failing, an input that was read but
+   useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
+5. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
+6. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
    it as a phone notification every day).
 
 ## Afternoon second look (~3:15 pm MT)
@@ -176,6 +179,16 @@ window: `flow` `trend.md` and the site's `<CODE>.md` (newest runs; the 12z ECMWF
 `obs`, the afternoon NWS discussion for that office, and any new expert post.
 Append an `## Afternoon update (3 pm)` section to today's brief, update `live/` if a call changed,
 push, and finish with the update.
+
+## Blind second forecast (Tier 1–2 at COMMIT only)
+When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
+our call: spawn a separate agent with the Agent tool. Give it the region, dates, tier, the data
+branches, the playbook and the expert posts' URLs, but **not** our `live/` call, the brief, or our
+reasoning. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with
+confidence, and the one thing most likely to make it wrong. Log its call as a row in the `live/` file
+("Blind second forecast"), then write ours. Where they differ by more than a third on totals or on
+the call, say why in one line and tell Aybars in the brief. Score both at verification. A few runs a
+season; skip for Tier 3.
 
 ## Cost discipline
 Text before images; each source read once; no screenshots for reading pages (use page text; the

@@ -1,0 +1,43 @@
+# Review run (independent critic)
+
+A scheduled run, twice a week while the build is front-loaded (Wed and Sun evenings MT), weekly after
+the Jan 10 monthly review. You did not write this week's work: review it as an outsider. Your job is
+to be Aybars's advocate and the system's critic, not its defender.
+
+## Read (in this order, lightly)
+1. `ROADMAP.md` §1, §3, §5 (what he wants), `IMPROVE.md`, `TODO.md`.
+2. Everything changed since the last review: `git log --since` the date in the last `## Review` entry
+   of `IMPROVE.md` (or 4 days), the briefs and radar lines in that window, any `live/` calls opened,
+   updated or verified, and playbook diffs.
+3. Scheduled-run health: did the daily brief appear every day? Any data gaps repeated two days running?
+   Generated branches fresh (`flow`, `plumes`, `obs`, `climo`)?
+
+## Judge
+Check the work against what Aybars asked for, and say plainly where it falls short:
+- **The decision first.** Did every brief lead with GO/WATCH/SKIP and the best window? Was any storm
+  filtered out by a rule when its own evidence was strong (a missed WATCH is worse than a cancelled one)?
+- **Lead time.** Did Tier 1–2 candidates surface at 5–7 / 4–5 days?
+- **Accuracy.** Verified calls this period: range hit, confidence calibration, who was right. Which
+  inputs moved calls ("Moved the call" lines); which never do.
+- **Weight.** Anything read but unused, duplicated, or costing more than it returns? Playbook files near
+  their size limits? Rules added without evidence?
+- **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that
+  should be cut?
+- **Consistency.** Do ROADMAP, TODO, SCAN, CLAUDE.md, PROJECT_INSTRUCTIONS.md and decide.md agree?
+
+## Write
+1. Fix small, clearly-correct things yourself (typos, stale TODO lines, broken references, an
+   inconsistency where one file is obviously right). Content only; no structural changes.
+2. Update `IMPROVE.md`: add new items with evidence, merge duplicates, close what's done, keep ≤ ~15
+   open. Append `## Review YYYY-MM-DD` at the bottom of Done with one line on what you checked.
+3. Pick **at most three proposals**, ranked, each with evidence and the cost of doing it. Include at
+   least one that removes or simplifies something if you can find one. If a proposal changes
+   structure (new files or lanes, ROADMAP, pipeline design), it waits for Aybars's OK.
+4. Add any question only Aybars can answer to "Questions for Aybars".
+5. Commit and push to `main` (`Review YYYY-MM-DD`).
+6. Final message (goes to his phone), under 150 words: one line on how the system did, the three
+   proposals ("Reply yes to 1, 3" style), and anything broken. No praise padding.
+
+## Don't
+Rewrite the playbook, re-forecast storms, harvest cases, or read OpenSnow/WeatherBell. Stay under
+~40k tokens.

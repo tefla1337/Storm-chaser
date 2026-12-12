@@ -33,6 +33,10 @@ cancel often, not a confident forecast.
 - **Harvesting:** 3–5 cases a day, depending on Aybars's weekly usage; aimed at gaps listed in
   `cases/BACKLOG.md`, not at whatever comes next. Revisit the cadence after the first week.
 - **Monthly:** playbook review: promote, demote, prune, check size limits.
+- **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the
+  build is front-loaded (Wed and Sun evenings), weekly after the Jan 10 review. It triages
+  `IMPROVE.md` and sends at most three ranked proposals. Every working session also ends with one
+  critic note there (CLAUDE.md, "Partner and critic").
 
 ## 3. Playbook rules
 **Rules are defaults, not vetoes.** Aybars should never miss a great storm because a rule said

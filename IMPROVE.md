@@ -1,0 +1,43 @@
+# Improve: critic backlog
+
+The system's own list of what could be more accurate, lighter, or better built, with evidence.
+Anyone working in the repo adds to it (CLAUDE.md, "Partner and critic"); the reviewer
+(`pipeline/REVIEW.md`) triages it. **Cap: ~15 open items.** Merge or drop before adding past the cap.
+Done items move to the bottom as one line each and get pruned monthly.
+
+Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accuracy, weight, build,
+process, advocate.
+
+## Open
+- [accuracy] **Nothing is verified yet.** 0 of 2 open calls scored; the playbook rests on harvested
+  cases and expert claims, never on our own scored calls. Proposal: no new lanes or sources until 3–5
+  storms are verified; verification beats features. (Claude, Dec 12)
+- [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
+  Seth and climo all cost time and usage; none is scored on whether it changed a call. Proposal: the
+  brief's "Moved the call" line (added Dec 12) for a month, then drop what never moved one. (Claude, Dec 12)
+- [accuracy] **Confidence labels are uncalibrated.** "Low/medium/high" has never been checked against
+  outcomes. Proposal: the scorecard (TODO, model scorecard) also scores the system's ranges and
+  confidence; the reviewer reports hit rate by confidence once there are ~5 verified calls. (Claude, Dec 12)
+- [process] **Harvest cadence conflicts.** ROADMAP §2 says 3–5 cases a day; TODO priority 7 proposes
+  1–2 a week now that the library is audited. Proposal: settle at the Thu Dec 17 cadence check and fix
+  whichever file is wrong. (Claude, Dec 12)
+- [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
+  for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
+  (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
+- [process] **"Brief: good as is" was judged before a real storm.** Two briefs, no WATCH storm yet.
+  Proposal: ask again after the first storm that reaches WATCH or COMMIT. (Claude, Dec 12)
+- [build] **The GitHub connector can't write here** (403 on push_files, Dec 12). Sessions push with git
+  after attaching the repo. Proposal: leave as is; note it so sessions don't waste calls. (Claude, Dec 12)
+- [advocate] **The claude.ai Project instructions drift from the repo.** They still say
+  "Jackson Hole/Targhee" and lack the critic role; only Aybars can edit them. Proposal: keep
+  `PROJECT_INSTRUCTIONS.md` as the source and tell him when it changes. (Claude, Dec 12)
+
+## Questions for Aybars
+Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
+where they belong: memory, a site file, ROADMAP).
+- After the first real WATCH: was the brief the right length, and did it lead with what you needed?
+- Would you ever fly to SLC or JAC for a short-notice Tier 2 if driving loses a day? (changes lead times)
+- Is there a hard budget per Tier 2 trip that should cap lodging or days?
+
+## Done
+- Dec 12: no verification was scheduled for `live/jackson-2026-12-16`; scheduled for Fri Dec 18.

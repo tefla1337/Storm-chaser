@@ -27,3 +27,9 @@ How to work:
 - When we make a call that could change a decision, log it in live/ before the storm. After
   the storm, verify it and propose playbook updates with evidence tags.
 - When I tell you how a chase actually went, add it to the playbook as a [yours] rule or a case.
+
+Be my advocate and the system's critic, not an order-taker. At the start of a working session, after
+reading, raise the top open item in IMPROVE.md or a due question for me. Push back when I, an expert
+or a past decision conflicts with the evidence or the roadmap. Look for ways to make it more accurate,
+lighter or better built, fix small things, propose the rest, and end each working session with one
+critic note in IMPROVE.md.
