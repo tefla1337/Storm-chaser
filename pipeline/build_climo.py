@@ -16,8 +16,10 @@ overlap, so each storm counts once):
   Alta:   light snow  = new snow on days with density <= 10%      (ski quality, the headline)
           powder days = days with >= 6" new and density <= 10%
           snow, water = totals
-  SNOTEL: cold water  = new water on days with mean temp <= 25 F    (light-snow proxy, the headline)
-          water       = total new water; warm share = water on days > 30 F
+  SNOTEL: cold snow   = settled-depth gain on days with mean temp <= 28 F (ski headline; undercounts
+                        big totals by ~half, but ranks storms well: Dec 11 checks)
+          cold water  = new water on days <= 28 F
+          water       = total new water
 Tiers per measure: notable >= p75, rare >= p90, very rare >= p97 of declustered events, with how often
 a season sees one. Wind isn't in these records: apply P6 from the forecast.
 
@@ -37,7 +39,7 @@ UA = "storm-chaser climatology (github.com/tefla1337/Storm-chaser); weekly, one 
 AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data"
 ALTA = "https://www.alta.com"
 FIRST_ALTA_SEASON = 2004
-COLD_F, WARM_F = 25.0, 30.0
+COLD_F, WARM_F = 28.0, 32.0
 LIGHT_DENSITY = 10.0
 TIERS = (("notable", 0.75), ("rare", 0.90), ("very rare", 0.97))
 
@@ -135,7 +137,7 @@ def alta_history(root):
 
 
 def snotel(triplet):
-    url = (f"{AWDB}?stationTriplets={triplet}&elements=PREC,TAVG&duration=DAILY"
+    url = (f"{AWDB}?stationTriplets={triplet}&elements=PREC,TAVG,SNWD&duration=DAILY"
            f"&beginDate=1978-10-01&endDate={dt.date.today()}")
     for i in range(3):
         try:
@@ -173,7 +175,7 @@ def alta_daily(rows):
 
 
 def snotel_daily(series):
-    prec, tavg = series.get("PREC", {}), series.get("TAVG", {})
+    prec, tavg, depth = series.get("PREC", {}), series.get("TAVG", {}), series.get("SNWD", {})
     out = {}
     for d in sorted(prec):
         p = d - dt.timedelta(1)
@@ -182,7 +184,10 @@ def snotel_daily(series):
         w = prec[d] if (d.month == 10 and d.day == 1) else prec[d] - prec[p]
         w = max(0.0, min(w, 6.0))
         t = tavg.get(d)
-        out[d] = {"cold_water": w if (t is not None and t <= COLD_F) else 0.0,
+        cold = t is not None and t <= COLD_F
+        gain = depth[d] - depth[p] if (d in depth and p in depth) else 0.0
+        out[d] = {"cold_snow": max(0.0, gain) if cold else 0.0,
+                  "cold_water": w if cold else 0.0,
                   "water": w, "warm_water": w if (t is not None and t > WARM_F) else 0.0,
                   "has_temp": 1.0 if t is not None else 0.0}
     return out
@@ -227,14 +232,16 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     result = {"built": now.isoformat(timespec="minutes"), "targets": {}}
     lines = ["# Storm rarity: climatology (generated)", "",
-             f"Built {now:%Y-%m-%d %H:%M} UTC. Ski quality first: **light snow** (Alta) and **cold water** "
-             f"(SNOTEL, water on days averaging ≤ {COLD_F:.0f} °F) are the headline; total water is context. "
+             f"Built {now:%Y-%m-%d %H:%M} UTC. Ski quality first: **light snow** (Alta, new snow at ≤10% density) "
+             f"and **cold new snow** (SNOTEL settled-depth gain on days averaging ≤ {COLD_F:.0f} °F; it undercounts big "
+             "totals by about half but ranks storms well) are the headline; water is context. "
              "Thresholds are percentiles of all storms in the record (declustered 3- and 7-day windows, "
              "Nov 15 – Apr 15): notable = top 25%, rare = top 10%, very rare = top 3%. \"Rare+ per season\" "
              "= how many rare-or-bigger storms an average season sees. Wind isn't in these records: apply P6.",
              "",
-             "**How the scan uses it:** convert the forecast cycle to the same units (light snow at Alta; cold "
-             "water at the station for other targets), call it common / notable / rare / very rare on the ski "
+             "**How the scan uses it:** convert the forecast cycle to the same units (Alta: light snow; other "
+             "targets: cold new snow, roughly half the forecast upper-mountain inches in a cold storm), call it "
+             "common / notable / rare / very rare on the ski "
              "measure, then mention water. If water is two tiers above the ski measure, it's a wet storm, not a "
              "rare ski storm. A simple read, not a promise about the season's best.", ""]
 
@@ -268,10 +275,11 @@ def main():
                 continue
             meas = []
             for W in (3, 7):
-                for key, label, floor in (("cold_water", "cold water, in", 0.1), ("water", "new water, in", 0.2)):
+                for key, label, floor, nd in (("cold_snow", "cold new snow (settled), in", 2, 0),
+                                              ("cold_water", "cold water, in", 0.1, 1), ("water", "new water, in", 0.2, 1)):
                     c = climo(sd, key, W, floor)
                     if c["seasons"] >= 8:
-                        meas.append((f"{W}-day {label}", c, 1))
+                        meas.append((f"{W}-day {label}", c, nd))
                         result["targets"].setdefault(st["triplet"], {"name": st["name"], "for": site["for"]})[f"{key}_{W}d"] = {
                             k: (dict(v) if k == "cuts" else v) for k, v in c.items() if k != "current"}
             if not meas:
@@ -279,10 +287,10 @@ def main():
                 continue
             lines += section(f"{site['for']}: {st['name']} SNOTEL ({st['elev_ft']:,} ft)",
                              f"{meas[0][1]['span']}, {meas[0][1]['seasons']} seasons with temperature.", meas)
-            c7 = climo(sd, "cold_water", 7, 0.1)
+            c7 = climo(sd, "cold_snow", 7, 2)
             if c7["current"]:
-                lines += ["", "This season so far (7-day cold water): " + "; ".join(
-                    f"week to {d:%b %d}: {v['cold_water']:.1f}\" cold of {v['water']:.1f}\" ({tier(v['cold_water'], c7['cuts'])})"
+                lines += ["", "This season so far (7-day cold new snow): " + "; ".join(
+                    f"week to {d:%b %d}: {v['cold_snow']:.0f}\" cold snow, {v['water']:.1f}\" water ({tier(v['cold_snow'], c7['cuts'])})"
                     for d, v in c7["current"])]
             lines.append("")
 

@@ -9,7 +9,9 @@ but aren't the headline.
 **What's built:** see `pipeline/README.md` (lane G) and `latest/climo.md` on the `climo` branch.
 Alta's own daily Collins record (new snow, water, density since 2004–05) turned out to be published
 behind the season chart on alta.com/weather; that's now the LCC source, with light snow (≤10%
-density) as the headline measure. SNOTEL cold water (water on days ≤25 °F) covers every other target.
+density) as the headline measure. SNOTEL cold new snow (settled-depth gain on days averaging ≤28 °F) covers every other target; cold
+water ranked a record cold Jackson dump (Jan 2023) as common because cold storms carry little water,
+while cold new snow ranks it notable and Mar 2024 rare, and calls the warm AR weeks common (Dec 11 check).
 The research below led to it.
 
 ## 1. Data

@@ -100,8 +100,9 @@ possibly great storm as a WATCH rather than filter it out.
 
 **Rarity (for anything at WATCH or higher; Aybars, Dec 11):** a simple read of how rare the cycle is
 in an average season, ski quality first. From `latest/climo.md`: put the forecast in the same units
-(Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold water, i.e. water
-falling with station temps ≤25 °F, roughly 700 hPa ≤ -9 °C) and call it common / notable / rare /
+(Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold new snow, i.e.
+settled-depth gain at the SNOTEL on days averaging ≤28 °F, roughly half the forecast upper-mountain
+inches in a cold storm) and call it common / notable / rare /
 very rare, then give the water tier. A wet storm (water two tiers above the ski measure) is called
 wet, not rare. Forecast wind (P6) can knock the call down a tier. Don't estimate the chance it's
 the season's best: seasons vary too much for that to be checkable.
