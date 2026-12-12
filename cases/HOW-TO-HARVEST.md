@@ -58,6 +58,14 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 - Paraphrase OpenSnow and blog content; store numbers, calls and short notes, never copies of posts.
 - Record what was forecast at each lead time, what happened, how it skied, and how a Denver
   chaser should have played it.
+- **Ski verdicts come from ski reports, day by day** (audit Dec 11 2026: 3 of 8 spot-checked verdicts
+  were gloomier than the reports, all inferred from forecast wording like "Sat–Sun trend dense").
+  Use after-the-fact sources: forecaster recaps, resort stories and conditions reports, avalanche
+  center write-ups, SnowBrains-style reports, Aybars. Check at least the worst-rated day against one
+  independent report. Anything inferred gets "(forecast wording, no ski report found)". A warm or wet
+  cycle often has a good morning before the warm-up; don't lump it with the bad days.
+- Every Utah case gets Jim (or "no post", checked against his blog feed), every Jackson case Alan/Sam
+  and RIW, every Colorado case Joel/Sam, Seth and BOU/GJT; each call gets a scorecard row.
 
 ## 5. Update the playbook
 - Turn lessons into rules in `playbook/` with evidence tags; bump `[case:N]` counts and add
@@ -65,5 +73,6 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 - Add the forecaster calls to the scorecards in `playbook/forecasters/`.
 - Move the item to Done in `cases/BACKLOG.md`.
 
-## 6. Commit and push
-Commit straight to `main` with a short message listing the cases and the rule changes.
+## 6. Check, commit and push
+Run `python3 cases/lint_cases.py` (pattern labels vs rule cards, forecaster coverage, scorecard rows,
+orphans). Then commit straight to `main` with a short message listing the cases and the rule changes.

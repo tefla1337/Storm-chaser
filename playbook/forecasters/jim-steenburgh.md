@@ -38,6 +38,19 @@ readers to official forecasts and road conditions.
 - Reads a flow direction's local climatology (WSW skunks Alta; W–WNW less band-friendly) better
   than the models do; give his caveats as much weight as his numbers. `[case:2 utah-2017-02-06, utah-2022-11-28]`
 
+- Gap-fill rows (audit, Dec 11 2026):
+
+| Case | Call (lead) | Observed | Verdict |
+|---|---|---|---|
+| utah-2023-02-21 (D-0) | Downscaled SREF for Collins 17–26" through Wed 8 am, high confidence; pivot placement hard | 26–30" Central Wasatch by Thu AM; heaviest near the pivot (Provo mtns) | hit (top end); placement caveat right |
+| utah-2023-02-26 (D-1) | GFS-downscaled ~2" / 30" at Collins; SREF >2" / 35" | Upper Cottonwoods 34" / 2.7" by Wed AM | hit |
+| utah-2023-04-03 (D-0, one day) | 5–10" at Collins 7 am – 6 pm Mon | Part of a 57–63" LCC cycle | not scored (day window) |
+| utah-2024-01-12 (D-2 → D-0) | Over/under ~80" for the cycle (NBM); Sat HRRR 2.63" / 28" vs GFS 1.7" / 21", "deeply in outlier territory" | 87" at Alta Jan 8–15; 1.91" / ~20" Sat night | hit (cycle); HRRR wet |
+| utah-2024-12-13 (D-3 → D-0) | No confidence in either system (USE 0–2.5" water); Fri AM models 1–6" at Collins | LCC 12" Fri; weekend 4–8" | honest low confidence; models far low on the clipper |
+| utah-2025-02-13 (D-2) | 1.5–3" water, 25–40" at Collins Thu – Sat; GFS a floor in NW flow | Up to 35" at Alta Feb 13–15 | hit |
+| utah-2025-03-17 (D-0) | Tue "a pretty good powder day"; NWS valley/bench numbers | LCC 30" / 2.05" | qualitative hit |
+| utah-2026-04-02 (D-2) | Laid out GFS 1.88" / 18", HRRR 1.33" / 11", RRFS ~1" / 10" through Apr 1; no own number | Storm 1 6–8" | RRFS/HRRR closer |
+
 ## How to weight him
 Top input for Wasatch model-trust judgments. Not a ski-quality or chase forecaster; the system
 translates his read into a ski decision.

@@ -80,4 +80,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2018-02-18 (D-0) | SLC | Lake band the "biggest question mark", low confidence; warnings extended | Alta 3" Mon night; benches >20" storm total | honest (low confidence was right) |
 | utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |
 | jackson-2026-03-10 (Thu wind, D-1) | RIW | 700 mb 50–90 kt; 40–60 mph gusts, isolated 70; 60–90% for >55 mph | Tram 69 mph by early Thu, 110 Surprise Pinnacle | hit |
+| utah-2026-04-02 (D-0) | SLC | Progressively colder storms; advisory 4–8" more through Fri AM | ~12" storm 2 | low end / slightly low |
+| colorado-2026-03-06 (D-1) | BOU | 6–14" mountains and foothills; warnings for two zones | Winter Park 14", >12" Summit/Grand | hit |
+| colorado-2026-03-06 (Tue wave, D-0) | BOU | Northern mountains up to 3" | 4–9" | low |
+| colorado-2025-03-13 (D-1) | BOU | Several inches Thu night, a few more Sat PM | Winter Park 11" | low-ish (qualitative) |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
