@@ -1,0 +1,257 @@
+{
+ "last_check": "2026-12-12T08:16+00:00",
+ "new_files_last_check": 9,
+ "products": {
+  "ens": {
+   "latest_complete_run": "2026121112",
+   "runs": {
+    "2026120900": {
+     "CABTP": {
+      "bytes": 739270,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:01 GMT"
+     },
+     "CLN": {
+      "bytes": 732405,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:01 GMT"
+     },
+     "CO070": {
+      "bytes": 674553,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:00 GMT"
+     },
+     "GTFM": {
+      "bytes": 753257,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:08:59 GMT"
+     },
+     "JHRV": {
+      "bytes": 773945,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:09:49 GMT"
+     },
+     "KSBS": {
+      "bytes": 642009,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:00 GMT"
+     },
+     "SCEC2": {
+      "bytes": 703978,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:00 GMT"
+     },
+     "SMASS": {
+      "bytes": 676318,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:00 GMT"
+     },
+     "STORM": {
+      "bytes": 743236,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:04:01 GMT"
+     }
+    },
+    "2026120912": {
+     "CABTP": {
+      "bytes": 733417,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:19 GMT"
+     },
+     "CLN": {
+      "bytes": 720617,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:19 GMT"
+     },
+     "CO070": {
+      "bytes": 695130,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:20 GMT"
+     },
+     "GTFM": {
+      "bytes": 739915,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:08:08 GMT"
+     },
+     "JHRV": {
+      "bytes": 730912,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:07:26 GMT"
+     },
+     "KSBS": {
+      "bytes": 665577,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:20 GMT"
+     },
+     "SCEC2": {
+      "bytes": 701752,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:18 GMT"
+     },
+     "SMASS": {
+      "bytes": 644437,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:17 GMT"
+     },
+     "STORM": {
+      "bytes": 768792,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Wed, 09 Dec 2026 23:02:22 GMT"
+     }
+    },
+    "2026121000": {
+     "CLN": {
+      "bytes": 707504,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:40 GMT"
+     },
+     "CO070": {
+      "bytes": 669197,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:38 GMT"
+     },
+     "GTFM": {
+      "bytes": 806299,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:08:05 GMT"
+     },
+     "JHRV": {
+      "bytes": 777295,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:07:32 GMT"
+     },
+     "KSBS": {
+      "bytes": 608102,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:40 GMT"
+     },
+     "SCEC2": {
+      "bytes": 672851,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:38 GMT"
+     },
+     "SMASS": {
+      "bytes": 651476,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:37 GMT"
+     },
+     "STORM": {
+      "bytes": 763580,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:02:38 GMT"
+     }
+    },
+    "2026121100": {
+     "CABTP": {
+      "bytes": 759531,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:10 GMT"
+     },
+     "CLN": {
+      "bytes": 769716,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:10 GMT"
+     },
+     "CO070": {
+      "bytes": 678821,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:10 GMT"
+     },
+     "GTFM": {
+      "bytes": 801876,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:21:57 GMT"
+     },
+     "JHRV": {
+      "bytes": 799771,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:21:13 GMT"
+     },
+     "KSBS": {
+      "bytes": 636094,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:07 GMT"
+     },
+     "SCEC2": {
+      "bytes": 701731,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:12 GMT"
+     },
+     "SMASS": {
+      "bytes": 678325,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:11 GMT"
+     },
+     "STORM": {
+      "bytes": 862017,
+      "fetched": "2026-12-11T15:28+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:16:09 GMT"
+     }
+    },
+    "2026121112": {
+     "CABTP": {
+      "bytes": 742891,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:37 GMT"
+     },
+     "CLN": {
+      "bytes": 755211,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:35 GMT"
+     },
+     "CO070": {
+      "bytes": 694837,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:38 GMT"
+     },
+     "GTFM": {
+      "bytes": 763448,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:21:22 GMT"
+     },
+     "JHRV": {
+      "bytes": 755378,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:21:09 GMT"
+     },
+     "KSBS": {
+      "bytes": 657726,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:34 GMT"
+     },
+     "SCEC2": {
+      "bytes": 713196,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:37 GMT"
+     },
+     "SMASS": {
+      "bytes": 671320,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:36 GMT"
+     },
+     "STORM": {
+      "bytes": 876347,
+      "fetched": "2026-12-12T08:16+00:00",
+      "last_modified": "Fri, 11 Dec 2026 23:15:35 GMT"
+     }
+    }
+   },
+   "sites": [
+    "CLN",
+    "JHRV",
+    "GTFM",
+    "STORM",
+    "KSBS",
+    "CABTP",
+    "SCEC2",
+    "CO070",
+    "SMASS"
+   ]
+  },
+  "rrfs": {
+   "latest_complete_run": null,
+   "runs": {},
+   "sites": []
+  }
+ }
+}
