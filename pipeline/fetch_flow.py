@@ -444,9 +444,11 @@ def main():
 
     # 4. Prune old runs
     cutoff = now - dt.timedelta(days=cfg.get("keep_days", 7))
-    for f in (root / "runs").glob("*/*.json"):
-        if dt.datetime.strptime(f.stem, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) < cutoff:
-            f.unlink()
+    # Model folders only: runs/nbm/ is fetch_nbm.py's (12-digit stamps) and it prunes its own.
+    for m in models:
+        for f in (root / "runs" / m["id"]).glob("*.json"):
+            if dt.datetime.strptime(f.stem, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) < cutoff:
+                f.unlink()
 
     # 5. Render latest/
     allruns = {m["id"]: load_latest(root, m["id"]) for m in models}
