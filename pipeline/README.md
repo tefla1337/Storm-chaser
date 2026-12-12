@@ -38,4 +38,4 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
   OpenSnow's `weather-stations` page (last 12 h and 12–24 h) each storm morning (`SCAN.md`).
 
 ## Not started
-- Rarity percentile (ROADMAP §4), season note automation.
+- Rarity percentile (ROADMAP §4), season note automation. Research and a proposal: `pipeline/RARITY.md` (Dec 11, awaiting OK).

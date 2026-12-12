@@ -1,0 +1,78 @@
+# Rarity: research notes and a proposal (Dec 11 2026)
+
+ROADMAP §4 item 4 and `chase-rules.md` (season-level bar) ask: is this cycle plausibly *the* best of
+the season (Tier 1) or one of the top few (Tier 2)? This note says what data can answer that, shows
+prototype numbers, and proposes a design. **Nothing is built; the design needs Aybars's OK.**
+
+## 1. Data
+
+| Source | What | Record | Access | Verdict |
+|---|---|---|---|---|
+| SNOTEL daily (NRCS AWDB API) | Accumulated precip (water), SWE, depth, temp | Snowbird 1989–, Phillips Bench 1979–, Targhee 2006–, Berthoud/Copper/Grizzly/Tower/Independence 1978–80–, Loveland 1992–; Atwater 2022–, Castle Peak 2024– (too short) | Public, no key; reachable from cloud sessions and Actions (tested Dec 11, one call per station) | **Use now** for water |
+| JHMR Rendezvous Bowl / Raymer plots (BTAC "white sheet") | Daily new snow and water, by hand | 1974– | BTAC Snowpack Tracker and the archive's historical-data page | **Best Jackson source** for inches; check access before relying on it |
+| Alta-Collins study plot | 12-hourly new snow and water | 1980– | Season and month totals in Alta's posts; daily data held by Alta Patrol / U of U, not public | Season context only, unless Jim or Alta share it |
+| Resort season totals (OnTheSnow, recaps) | Season and month totals | ~10–15 yr | Public | Context only |
+| Colorado plot data | — | — | None found like BTAC's | SNOTEL only |
+
+Facts worth keeping (season context, not rules):
+- Alta averages 548" at Collins (44 years) with mean density 8.36%. 2025–26 was the least snowy season
+  on record (321") but water was 80% of average: a warm season looks far worse in inches than in water.
+- Wasserstein & Steenburgh (2024): Alta's top-5% 12-h events are ≥12" or ≥1.1" water. Water
+  extremes come in SW and WNW flow about equally; snow extremes favor WNW (colder, higher SLR).
+
+## 2. What the prototype shows
+
+Method: daily new water = day-to-day change in SNOTEL accumulated precip (clamped ≥0). Ski season
+Nov 15 – Apr 15. Rolling 3- and 7-day sums, declustered (biggest window first, no overlap). For each
+season: the best and third-best event. Complete seasons only, through 2025–26.
+
+**Depth vs water check (Snowbird SNOTEL, 7 days):** settled-depth gain undercounts big cycles by about
+half (Jan 2024: 34" gain vs Alta 87"; Apr 2023: 35" vs 57–63"; Jan 2026: 31" vs ~64"); small storms
+come out close. **Water is the ranking unit.** Snow inches need plot data or an SLR estimate.
+
+**Water overrates warm storms:** Phillips Bench's Dec 2025 AR was a 99th-percentile 5-day water event,
+with rain well up the mountain. A rarity score needs a warm flag (station temperature, or the forecast
+snow level vs resort elevation).
+
+Season-best 7-day water (inches), complete seasons:
+
+| Station (target) | Seasons | Season best p10 / p50 / p90 | 3rd-best p50 | 2026–27 so far |
+|---|---|---|---|---|
+| Snowbird (LCC) | 37 | 3.7 / 5.2 / 7.4 | 3.4 | 4.1 |
+| Phillips Bench (Teton Pass / JHMR) | 46 | 2.9 / 3.6 / 5.5 | 2.5 | 2.7 |
+| Grand Targhee | 20 | 2.9 / 3.7 / 4.5 | 2.6 | 3.6 |
+| Berthoud Summit (Winter Park) | 47 | 2.1 / 2.9 / 4.2 | 1.9 | 1.6 |
+| Copper Mountain | 47 | 1.5 / 2.2 / 3.3 | 1.4 | 1.1 |
+
+How often a season's best 7-day water stayed below X:
+- Snowbird: 4" 16%, 5" 46%, 6" 73%, 7" 86%
+- Phillips Bench: 3" 15%, 4" 61%, 5" 85%, 6" 93%
+- Berthoud: 2.5" 30%, 3" 53%, 3.5" 70%, 4" 79%
+
+Timing: the season's best 7-day event came after Dec 11 in 84% (Snowbird), 80% (Phillips Bench) and
+81% (Berthoud) of seasons. January is the most common month at all three.
+
+Spot checks against cases (Snowbird 5-day percentile of all events): Jan 2–9 2026 99th (6.3"),
+Jan 2024 90th, Apr 2023 89th, Mar 2025 80th, Feb 2018 49th. These line up with how the cases ranked.
+Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-length window.
+
+## 3. Proposed design (for discussion)
+
+1. **Climatology tables (new lane, rebuilt monthly or once a season).** Per target: event
+   percentiles (3- and 7-day water), season-best and 3rd-best distributions, by month. A small
+   markdown table on a data branch, the same way the other lanes work. No Claude usage.
+2. **In the daily scan, for any WATCH:** forecast cycle water at the matching station → event
+   percentile, "chance this beats the season's eventual best" and "chance it's top 3", adjusted for
+   season-to-date (a season that already had a 4"+ week raises the Tier 1 bar). Flag warm cycles.
+   Converting forecast water at the resort point (Utah Snow Ensemble at Collins, NBM) to the station
+   needs a ratio per site, fit from past storms (e.g. Collins vs Snowbird SNOTEL).
+3. **Later:** inches and SLR from BTAC's Rendezvous Bowl record for Jackson; ask whether Alta-Collins
+   12-h data can be shared (Jim or Alta) for LCC.
+4. **The bar itself:** with 2–3 chases a season and ~80% of season-bests still to come in
+   mid-December, an early-season Tier 1 GO should need roughly a 90th-percentile cycle. The bar
+   falls as the season runs out (the limited-choices rule in `chase-rules.md`). Tune with Aybars.
+
+## 4. Questions for Aybars
+- OK to build step 1 (a new data lane) and the scan addition in step 2?
+- Rank by 7-day cycle water, or by a "good days" measure (cold, light wind) too?
+- Reach out to Jim or Alta for the Collins record?

@@ -62,6 +62,7 @@ roadmap, pipeline design) still need Aybars's OK.
 - [x] Harvest 3 (Dec 11): utah-2017-02-06, utah-2022-11-28, jackson-2026-03-10.
 - [x] Dec 11 (later): Seth backfill step 1 done (all five Colorado cases); utah-2018-02-18 (lake bands).
 - [x] Dec 11 (night): colorado-2026-03-06 (Seth step 3), utah-2025-12-05; forecast lake-band hit searched, none found.
+- [ ] **Rarity:** discuss `pipeline/RARITY.md` with Aybars (new climatology lane, scan addition, the bar).
 - [ ] Next harvest: more Seth step 3 cycles (Copper / A-Basin finales); a big-total Jackson wind bust.
 
 - [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
