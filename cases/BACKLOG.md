@@ -34,7 +34,7 @@ same group get the same treatment.
 |---|---|---|
 | 1 | Backfill his calls into the five Colorado cases (website for Nov 2024 on, Aybars pastes older; done: colorado-2026-02-18, colorado-2025-02-21, colorado-2025-03-23, colorado-2024-12-27 (Seth away for its D-2+), colorado-2024-04-27 — step 1 complete): colorado-2026-02-18 (yours), colorado-2025-02-21 (yours), colorado-2025-03-23 (yours), colorado-2024-12-27, colorado-2024-04-27 (bust) | A Seth line per lead time in each case; scorecard rows in `forecasters/seth-linden.md` |
 | 2 | Score `live/colorado-2026-12-12` once verified | Scorecard row |
-| 3 | (started Dec 11: colorado-2026-03-06) New Colorado cycles chosen from his posts: his big calls, his busts, finales at Copper / A-Basin / Winter Park / Steamboat | New cases that also fill the Colorado gap above |
+| 3 | (started Dec 11: colorado-2026-03-06, colorado-2025-03-13) New Colorado cycles chosen from his posts: his big calls, his busts, finales at Copper / A-Basin / Winter Park / Steamboat | New cases that also fill the Colorado gap above |
 | 4 | After ~8 scored cycles: what he's best and worst at; Colorado tidbits (which flow favors which resort, upslope vs. westerly, I-70 corridor timing) | `[expert: Seth Linden, date]` cards in `sites/colorado-local.md`; promoted only as our cases back them |
 
 ## NWS backfill
@@ -75,5 +75,6 @@ the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) an
 - utah-2018-02-18 (gap case: lake bands both ways on a strong cold front; Dec 11 2026)
 - colorado-2026-03-06 (Seth step 3: over-performing slow low, jet-streak wave, then heat; Dec 11 2026)
 - utah-2025-12-05 (dense AR base-builder; ENS beat GEFS on the next week's track; Dec 11 2026)
+- colorado-2025-03-13 (Seth step 3: two-wave storm, west of Vail Pass favored as called; base for the Mar 23 finale; Dec 11 2026)
 - jackson-2017-02-06 (record AR week, valley windstorm closed JHMR five days; pairs with utah-2017-02-06; Dec 11 2026)
 - Seth backfill step 1 complete (Dec 11 2026): colorado-2025-03-23, colorado-2024-12-27, colorado-2024-04-27

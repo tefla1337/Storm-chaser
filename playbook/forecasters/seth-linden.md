@@ -47,6 +47,7 @@ Add calls from his posts to `live/` logs and Colorado cases, then score them her
 | colorado-2025-02-21 | Finale map, Thu 2pm – Fri 9am (D-1): Winter Park 7–13, Vail/Breck 5–10 | Winter Park 11 | Hit, right resort favored |
 | colorado-2026-02-18 | First wave to 5am Wed (D-1 AM): San Juans 10–16, Elks 9–15, NW 6–12, Summit/Grand/Clear Creek 4–10 | 48 h to Wed AM: San Juans 12–15, Aspen 9–12, Steamboat 9, Vail 7, Copper 6, Breck/A-Basin 4, Winter Park 2 | Hit west and south; low end to below east of Vail Pass |
 | colorado-2026-02-18 | Map to 8am Thu (D-1 PM): Aspen 24–36, Wolf Creek 30–40, Steamboat/Vail 12–18, I-70 east of Vail Pass 9–15 | 72 h: Aspen 19–20, Wolf Creek 28, Steamboat/Vail 13, Loveland 10, Copper 8, Breck/Winter Park 6, A-Basin 5 | Ranking right, amounts high (Aspen below his low end; I-70 about half) |
+| colorado-2025-03-13 | Two-wave storm (D-2 map): I-70 ski areas 7–15", west of Vail Pass favored; San Juans 14–24" | Vail 16", Snowmass 20", Winter Park 11", most 5–12"; Wolf Creek 30" | Hit, placement right; San Juans low |
 | colorado-2025-03-23 | Tue storm (D-1): 6–12" ski areas, west of Vail Pass favored | Winter Park 9", Highlands/Steamboat 8", Vail 5", BC 4" (24 h, plus 1–4") | Amounts in range; placement wrong (he said so) |
 | colorado-2025-03-23 | Clipper Thu night – Fri (D-1): 2–6" north-central | Winter Park 5" | Hit (Joel: coating–2") |
 | colorado-2025-03-23 | Finale Sat (D-3): 6–12" favoring north of I-70; big warm-up after | Winter Park 12" Fri night – Sat night, A-Basin 9"; warm, dry week | Hit, best call on file at D-3 |
