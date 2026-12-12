@@ -55,7 +55,7 @@ roadmap, pipeline design) still need Aybars's OK.
 - [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
       format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
 - [x] Brief format: reworked with Aybars Dec 11 (`SCAN.md` §3). Keep iterating as briefs come in.
-- [ ] Paste `PROJECT_INSTRUCTIONS.md` into the claude.ai Project (its instructions predate the tiers).
+- [x] Project instructions in claude.ai now carry the tiers (seen Dec 11).
 - [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
       looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
       weather.utah.edu works through `pipeline/utah_get.sh` (emSign root trusted for that host only).
