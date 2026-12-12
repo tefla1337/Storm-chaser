@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Case-library lint (audit Dec 11 2026). Run from the repo root: python3 cases/lint_cases.py
 Checks: frontmatter, sections, pattern labels vs rule-card evidence, forecaster coverage per region,
-scorecard rows, orphans, season context. Prints one line per case with issues. Some flags are
-known and fine (e.g. Evan not found for utah-2024-01-12; no Jim post for utah-2024-02-15)."""
-import re,glob,os,collections
+scorecard rows, orphans, season context, and evidence counts ([case:N ...] lists exactly N ids).
+Prints one line per case with issues and exits 1 on any issue not in KNOWN (runs on every push:
+.github/workflows/lint.yml). Add a flag to KNOWN only when it's a real gap we accept."""
+import re,glob,os,collections,sys
+KNOWN={('utah-2024-01-12','no Evan in call table')}  # Evan's posts for that week never found
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 cases=sorted(glob.glob('cases/*/*.md')); cases=[c for c in cases if not os.path.basename(c).startswith(('_','BACKLOG','HOW','AUDIT','lint'))]
 pb={p:open(p).read() for p in glob.glob('playbook/**/*.md',recursive=True)}
@@ -41,9 +43,21 @@ for c in cases:
     if cid not in allpb: issues[cid].append('ORPHAN: not cited anywhere in playbook')
     # scorecard rows for forecasters named in the call table
     calls=t.split('## How the call evolved')[1].split('## What happened')[0] if '## How the call evolved' in t else ''
+    calls='\n'.join(l for l in calls.split('\n') if not re.search(r'no forecast post|not found|not yet read',l,re.I))
     for n,rx in [('Evan',r'Evan'),('Jim',r'Jim Steenburgh'),('Alan',r'Alan Smith'),('Joel',r'Joel Gratz'),('Seth',r'Seth Linden'),('Sam',r'Sam Collentine'),('NWS',r'NWS')]:
         if re.search(rx,calls) and cid not in sc[n]: issues[cid].append(f'{n} called it but no scorecard row')
     if not re.search(r'season',fm,re.I) and 'note:' not in fm and 'yours' not in fm: issues[cid].append('no season context in note')
+# evidence counts across the playbook
+for f,txt in sorted(pb.items()):
+    for m in re.finditer(r'\[(case|contradicted):\s*(\d+)\s+([^\]]*)\]',txt):
+        ids=re.findall(r'(?:utah|jackson|colorado)-\d{4}-\d{2}-\d{2}',m.group(3))
+        if ids and len(ids)!=int(m.group(2)):
+            issues[f].append(f'[{m.group(1)}:{m.group(2)}] lists {len(ids)} ids: {m.group(3)[:60]}')
+new=0
 for cid in sorted(issues):
-    print(cid, '|', '; '.join(issues[cid]))
-print('cases:',len(cases),'with issues:',len(issues))
+    flags=[i for i in issues[cid] if (cid,i) not in KNOWN]
+    known=[i for i in issues[cid] if (cid,i) in KNOWN]
+    new+=len(flags)
+    print(cid, '|', '; '.join(flags + [k+' (known)' for k in known]))
+print('cases:',len(cases),'with issues:',len(issues),'new:',new)
+sys.exit(1 if new else 0)

@@ -1,0 +1,27 @@
+name: Case and playbook lint
+
+# Runs cases/lint_cases.py on every push that touches cases or the playbook. A red X on the commit
+# means a new flag: a wrong evidence count, a missing section, a pattern label the card doesn't
+# cite, a forecaster call with no scorecard row. Read the job log for the line.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cases/**"
+      - "playbook/**"
+  pull_request:
+    paths:
+      - "cases/**"
+      - "playbook/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 cases/lint_cases.py

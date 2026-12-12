@@ -40,3 +40,7 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 
 ## Not started
 - Season note automation. BTAC Rendezvous Bowl record (1974–) for Jackson inches: the Snowpack Tracker is a Bokeh server app (data over a websocket, no plain endpoint); the archive's historical-data form is multi-step (Data Details → date → station area) and can give, per calendar date or date range, every year's new snow at every Teton station. Pullable with the built-in browser one season-window at a time, or ask BTAC for a CSV. Not done (Dec 11).
+  Other resorts' histories (checked Dec 11): no daily record worth pulling. JHMR's own daily numbers *are*
+  BTAC's Raymer and Rendezvous Bowl plots; OnTheSnow has only monthly and season totals for JHMR, Snowbird
+  and Winter Park, with gaps; Snowstash's daily reports start in 2025. Alta stays the only resort daily
+  record; SNOTEL covers the rest.

@@ -3,24 +3,22 @@
 Working list. Check items off and prune as they're done. Structural changes (new playbook files,
 roadmap, pipeline design) still need Aybars's OK.
 
-## Priorities (set Dec 11 2026)
-1. **Verify the plume Action** (Sat Dec 12, ~9:45 am MT check-in is scheduled).
-2. **Check lane B** (700 hPa flow table, built Dec 11): first scheduled runs Sat Dec 12 ~09:47 UTC
-   (00z) and ~21:47 UTC (12z) on the `flow` branch. Also `latest/nbm.md` (NBM, added Dec 11). Fold into the Sat check-in. Tune `flow.json`
-   (sites, wet threshold, P6 bold) after a real storm.
-3. **Calibrate trend and confidence** (built Dec 11: `flow` branch `latest/trend.md`, plumes branch
-   `latest/alta.md`). Check the confidence heuristic (spread ≤25 pts and drift ≤15 = high; >50 or >30 =
-   low) against the first storms in `live/`; adjust thresholds in `fetch_flow.py`.
-4. **Daily scan: built Dec 11** (`pipeline/SCAN.md`; briefs in `live/briefs/`, log in `live/radar.md`;
-   scheduled ~10 am MT plus a conditional ~3:15 pm second look; phone notification daily). First run
-   was Fri Dec 11 (task created 10:04 am MT, fired at 10:08): check the brief, cost, and that OpenSnow reads worked. Iterate the format with Aybars.
-   Original note: one scheduled run ~9:30 am MT reading lanes A–B + OpenSnow,
-   following the effort ladder, silent unless a tier threshold is crossed. Biggest functional gap:
-   nothing watches the 5–10 day window yet.
-5. **Tue Dec 15 verification** of `live/utah-2026-12-12` (scheduled, 9:40 am MT).
-6. ~~**Season note** `live/season-2026-27.md`: sets the relative bar for Tier 1–2.~~ First note
-   done Dec 11; weekly from Thu Dec 17.
-7. Then: lane C (CAIC, five sites already given; January); case harvesting.
+## Priorities (reset Dec 11 2026, night)
+The library is big enough for now (39 cases, audited). Energy goes to the live season: use the
+pipeline on real storms, verify calls, and harvest only to fill named gaps.
+
+1. **Sat Dec 12 check-in (~9:45 am MT, scheduled):** plume Action archived the 00z run; `flow` branch
+   has the 00z runs (5 models) plus `latest/nbm.md`; `obs` filled; plumes branch has `latest/alta.md`
+   and `latest/lake-effect.md`.
+2. **Daily brief:** review the first briefs with Aybars (format, cost, OpenSnow reads).
+3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
+4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
+5. **First real rarity test:** `live/jackson-2026-12-16` and the Dec 18–23 signal. Check the light-snow
+   and cold-water tiers against what happens.
+6. **Terrain-opening interview** with Aybars (below), then research to fill gaps.
+7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
+   big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
+8. **January:** lane C (CAIC 2 km points).
 
 ## Decided Dec 11, to build into the scan and later lanes
 - **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly
@@ -48,36 +46,17 @@ roadmap, pipeline design) still need Aybars's OK.
   real use: the Dec 18–23 signal.
 
 ## Open now
-- [x] First `live/season-2026-27.md` weekly note (Dec 11): bases and snowpack by site, storms so
-      far, chases used (none), the bar. Nov Jackson trip doesn't count as the Tier 1 (Aybars).
-- [ ] Storm check: Jackson Fri–Sat (Dec 11–12) plus an active pattern from Sun into next week
-      (Alan, Dec 10). Open `live/jackson-…` if next week's storm reaches WATCH (4–6 days).
-- [ ] Snapshot spec (ROADMAP §4 step 1): now folded into `pipeline/PROPOSAL.md` (lanes); lane B's
-      format is in `pipeline/fetch_flow.py` (docstring) and `pipeline/README.md`.
-- [x] Brief format: reworked with Aybars Dec 11 (`SCAN.md` §3). Keep iterating as briefs come in.
-- [x] Project instructions in claude.ai now carry the tiers (seen Dec 11).
-- [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
-      looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
-      weather.utah.edu works through `pipeline/utah_get.sh` (emSign root trusted for that host only).
-- [x] Harvest 3 (Dec 11): utah-2017-02-06, utah-2022-11-28, jackson-2026-03-10.
-- [x] Dec 11 (later): Seth backfill step 1 done (all five Colorado cases); utah-2018-02-18 (lake bands).
-- [x] Dec 11 (night): colorado-2026-03-06 (Seth step 3), utah-2025-12-05; forecast lake-band hit searched, none found.
-- [x] **Rarity lane built** (Dec 11): `climo.yml`, `build_climo.py`, scan reads it at WATCH+.
-- [ ] Rarity follow-ups: check the first scheduled run (Mon Dec 14); check light-snow and cold-water
-      tiers against the first live WATCH; Jackson inches from BTAC (Snowpack Tracker or ask); other
-      resorts' published histories (Snowbird, JHMR, Winter Park); optional: ask Jim about older
-      Alta-Collins data (pre-2004).
-- [ ] Next harvest: more Seth step 3 cycles (Copper / A-Basin finales); a big-total Jackson wind bust.
+- [ ] Rarity follow-ups: check light-snow and cold-water tiers against the first live WATCH (priority 5);
+      Jackson inches from BTAC (built-in browser one window at a time, or ask BTAC for a CSV); optional:
+      ask Jim about older Alta-Collins data (pre-2004). Other resorts' histories checked Dec 11: none
+      worth pulling (`pipeline/README.md`).
+- [ ] Monthly review item: `model-trust.md` is the biggest playbook file (130 lines); fine for now, recheck
+      at ~Jan 10.
 
 - [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
       Dec 11). 12z runs post late or not at all (Dec 9 12z: ~4:00 pm MT; 00z: ~4:05 am MT). Decide
       whether the afternoon look (3:17 pm MT) should move later or add a later plume check. Keep the
       current time until then.
-
-## Sat Dec 12
-- [ ] ~9:45 am MT: verify the Dec 12 00z plume run was archived (check-in scheduled in the Dec 11 chat).
-- [ ] Same check-in: `flow` branch has the Dec 12 00z runs (5 models); `obs` branch filled; plumes branch has
-      `latest/alta.md` and `latest/lake-effect.md`, and the 2-hourly plume runs skip images already archived.
 
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
@@ -95,12 +74,7 @@ roadmap, pipeline design) still need Aybars's OK.
       needs a second case.
 
 ## Done
-- Dec 11 (afternoon): Alta ensemble numbers + lake-effect text (plume Action), lane B + GEFS / AI GEFS /
-  WeatherNext 2, SNOTEL obs Action (`obs` branch), WPC/CPC pattern discussions confirmed; cloud
-  access to Open-Meteo, IEM, CAIC, Jim's blog, weather.utah.edu (via `pipeline/utah_get.sh`).
-- Dec 11 (later): lane B flow table Action (`flow.yml`, `fetch_flow.py`, `flow.json`, `flow` branch).
-- Dec 11: D-1 re-check of the Utah call (SKIP held; 9–14" after plumes); plume Action live (lane A);
-  pipeline proposal and status pages; timing rule (after ~9:30 am MT); effort ladder; lane B/C
-  decisions; AIFS ENS, Open-Meteo and CAIC notes; repo stays public; README refreshed.
-- Dec 10: jackson-2024-01-09 (paired with utah-2024-01-12), jackson-2017-12-27 (big-call bust);
-  live/utah-2026-12-12 marked pending.
+Dec 10–11: roadmap and tiers; lanes A (plumes), B (flow, NBM, trend), obs, G (climo/rarity); daily scan
+and brief; season note; WeatherBell and Seth reads; cases to 39 (Seth step 1, lake bands, AR weeks,
+jet-streak waves); case audit and lint (`cases/AUDIT-2026-12-11.md`, `cases/lint_cases.py`, runs on every
+push); `decide.md` updated with the audit and harvest insights. Details in git history.

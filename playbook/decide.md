@@ -12,16 +12,20 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 | 3 (Colorado) | 1–2 days | Day before | Better than the other Colorado options |
 
 ## 2. What pattern is it? (`patterns.md`)
-- **P1 warm AR / ridge:** default SKIP for Tiers 1–2; look for the exit (P8).
+- **P1 warm AR / ridge:** default SKIP for Tiers 1–2; look for the exit (P8). Already on a trip in it?
+  Find the one good window: the cold morning before the warm-up, or sheltered terrain under a wind hold.
 - **P4 weak front + lake-effect hopes (Wasatch):** default SKIP unless a band is organized, *or* it's really
-  a cold orographic NW-flow event in LCC (lean high, `model-trust.md`).
+  a cold orographic NW-flow event in LCC (lean high, `model-trust.md`). Never chase a forecast band's
+  placement, however confident the forecast: bands are a bonus, not a plan.
 - **P5 too big:** target the tail and clearing day; check roads and the drive-day wind.
 - **P7 finale:** the favorite. Look for "dry from day X" after a base-building run. Commit on the setup.
-- **P8 warm → cold change:** time the arrival for the cold side.
+- **P8 warm → cold change:** time the arrival for the cold side; the cold end is the prize, so don't
+  leave the day it arrives.
 
 ## 3. Will it ski? (`method.md` step 5)
 - Density stack: right side up (P3) raises the score; upside down (P2) lowers it.
-- Wind during the heaviest snow (P6): 700 mb ≥40–50 kt at Jackson means holds.
+- Wind during the heaviest snow (P6): 700 mb ≥40–50 kt at Jackson means holds; 50–90 kt has meant the
+  tram closes. Wind is the most common ski-quality killer on file.
 - Snow level vs base and mid-mountain; base depth (thin base → discount totals).
 - Avalanche danger and road/canyon access (SR-210, Teton Pass, I-80/I-70).
 
@@ -30,6 +34,9 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 - Known biases: Teton orographic phases run high vs forecast; NWS Riverton is high on range-wide
   totals in warm storms and low on Teton snow levels; Wasatch warm storms beat water forecasts
   with low SLR; cold NW flow in LCC beats the blend.
+- Jet-streak front with light model precip: can run 3–4x high. Mention the upside; for Tier 3, check
+  the morning report.
+- Track decides the destination at D-1 to D-3 (northern/split → Tetons; southern/AR → Wasatch).
 
 ## 5. Discretion check
 Before a SKIP: is anything about this storm unusual enough to beat the default (much colder, much
@@ -39,4 +46,5 @@ and say which rule you're overriding and why. Surfacing a maybe-great storm beat
 ## 6. Make the call
 Brief format (`method.md`): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
 window, what would change it, sources leaned on. Compare against the Colorado baseline and the
-season so far (`live/season-*.md`). Log it in `live/` if it could change a decision.
+season so far (`live/season-*.md`). At WATCH and up, add the two-part rarity read from the `climo`
+branch (how rare, and what kind: "rare ski storm" vs "rare wet storm, ski quality common"). Log it in `live/` if it could change a decision.

@@ -14,9 +14,11 @@ or Targhee's summit); SLR ~6–10:1 (2:1 when rain reaches the snow plot); stron
 mph at the JHMR tram.
 **Do:** default SKIP outside Colorado; look for the exit (P8). Override if a specific storm in the
 pattern comes in cold enough and calm enough to ski well. Windows inside it
-(cold morning before the warm front, day after a cold front) are still dense and wind-affected.
+(cold morning before the warm front, day after a cold front, sheltered terrain under a wind hold)
+can ski well even when the week doesn't; on a trip already in the pattern, plan around them
+(audit Dec 11: three of four "bad week" verdicts had missed one).
 **Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]`
-**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
+**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11 (windows line)
 
 ## P2 — Upside-down storm
 **Rule:** cold light snow first, then warmer dense snow on top skis poorly even with a big total.
