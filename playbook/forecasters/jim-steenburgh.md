@@ -31,6 +31,8 @@ readers to official forecasts and road conditions.
 - Feb 10 2017: 6–12" at Alta, right side up, low confidence after the bust. `[case:1 utah-2017-02-06]`
 - Feb 18–19 2018: Alta-Collins 7–14" by 9 am Mon (observed 18"); for the forecast Mon-night lake
   band (U of U 90%) he warned extreme cold would cut SLR, and only 3" came. `[case:1 utah-2018-02-18]`
+- Dec 5 2025 (warm AR): Collins 1.2–2.2" / 12–22" at D-0 → 1.79" / 15": hit. Dec 7: leaned to the dry ENS
+  over wetter GEFS members for the next week; right. `[case:1 utah-2025-12-05]`
 - Nov 28 2022: 6–12" frontal, 12–18" storm total at Collins, refused to rank HRRR (1.61") over GFS
   (0.87"). Observed 14": hit, with the GFS nearly exact. `[case:1 utah-2022-11-28]`
 - Reads a flow direction's local climatology (WSW skunks Alta; W–WNW less band-friendly) better

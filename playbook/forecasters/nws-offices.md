@@ -73,6 +73,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2017-12-27 (D-1) | RIW | Winter Storm Warning; 20–28" above 9,500 ft, locally 34" | ~2" (5–6" for Dec 27–30) | far high |
 | utah-2017-02-06 (D-0) | SLC | Winter Storm Warning N of I-70: 1–2 ft, ridge gusts >80 mph | Alta 5", N Wasatch 14–23"; Ogden Peak 94 mph | hit north and on wind; far high in LCC |
 | utah-2017-02-06 (D-3) | SLC | Mid-week jet drifting north, significance "waning"; WAA areas of the north favored | Plume went north; LCC skunked | right direction |
+| utah-2025-12-05 (D-1) | SLC | Mountains 1–3 ft of heavy, wet snow; Winter Storm Warning | Alta 15", Snowbird 13", 8–12" elsewhere | high on snow (SLR <10:1) |
 | utah-2018-02-18 (D-1) | SLC | Significant, very cold storm; questioned models' dry Monday QPF | 12–23" resorts; Monday snow showers came | hit |
 | utah-2018-02-18 (D-0) | SLC | Lake band the "biggest question mark", low confidence; warnings extended | Alta 3" Mon night; benches >20" storm total | honest (low confidence was right) |
 | utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |

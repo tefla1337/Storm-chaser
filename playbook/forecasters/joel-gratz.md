@@ -41,6 +41,9 @@ statewide Colorado posts. A primary input for Tier 3 calls (Winter Park, Copper,
 | colorado-2024-12-27 (finale, D-4 → D-1) | 3–6"+ → 4–8"+ with upside, "sneaky good" by day | ~8" (2–3" overnight, 5" by day, 1" Mon night) | hit (top of range) |
 | colorado-2024-12-27 (Mon AM, D-0) | Little more expected after 2–3" overnight | 5" more during the day | low (his D-1 upside call was right) |
 | colorado-2024-12-27 (pattern, D-4) | Jan 1–4 dry | Dry Tue–Wed only; 2–5" Thu Jan 2 | miss |
+| colorado-2026-03-06 (Fri storm, D-1) | 8–12", 12–15" if the heaviest snow tracks over | 14" | hit (upside) |
+| colorado-2026-03-06 (Tue wave, D-1) | Storm "fizzled"; a few flakes | 6" + 1–2" | far low |
+| colorado-2026-03-06 (pattern, D-7) | Mar 16–22 dry and warm, 40s | Record heat from Mar 18 | hit |
 
 ## How to weight him
 Primary daily input for Winter Park and the I-70 resorts. Trust his D-1 timing and upside flags;

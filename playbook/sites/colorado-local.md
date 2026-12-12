@@ -31,7 +31,8 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
   `[case:1 colorado-2025-03-23]`
 
 ## Copper
-- No cases yet.
+- In a slow, stalled low, Summit County resorts (Copper, Breck, Keystone) got >12" despite a modeled
+  downslope hole; a northern NW-flow wave favored Breck (9") over A-Basin (4"). `[case:1 colorado-2026-03-06]`
 
 ## Using the local baseline in Tier 1–2 decisions
 - A Tier 1 or 2 chase has to beat the best local day in the same window, not an average local day.

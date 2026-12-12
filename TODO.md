@@ -61,8 +61,8 @@ roadmap, pipeline design) still need Aybars's OK.
       weather.utah.edu works through `pipeline/utah_get.sh` (emSign root trusted for that host only).
 - [x] Harvest 3 (Dec 11): utah-2017-02-06, utah-2022-11-28, jackson-2026-03-10.
 - [x] Dec 11 (later): Seth backfill step 1 done (all five Colorado cases); utah-2018-02-18 (lake bands).
-- [ ] Next harvest, against `cases/BACKLOG.md` gaps: Seth step 3 (new Colorado cycles from his big
-      calls and busts, Copper / A-Basin finales); a forecast lake band that hit LCC; utah-2025-12-05.
+- [x] Dec 11 (night): colorado-2026-03-06 (Seth step 3), utah-2025-12-05; forecast lake-band hit searched, none found.
+- [ ] Next harvest: more Seth step 3 cycles (Copper / A-Basin finales); a big-total Jackson wind bust.
 
 - [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
       Dec 11). 12z runs post late or not at all (Dec 9 12z: ~4:00 pm MT; 00z: ~4:05 am MT). Decide

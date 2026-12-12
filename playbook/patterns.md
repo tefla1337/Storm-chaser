@@ -15,7 +15,7 @@ mph at the JHMR tram.
 **Do:** default SKIP outside Colorado; look for the exit (P8). Override if a specific storm in the
 pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front) are still dense and wind-affected.
-**Evidence:** `[case:5 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06]` `[yours]`
+**Evidence:** `[case:6 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05]` `[yours]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P2 — Upside-down storm
@@ -91,7 +91,7 @@ refresh before the dry spell.
 lighter finale snow and clearer day after. Colorado finale the same day: the local option usually
 wins on cost.
 **Check:** density stack of the last storm; temps and wind for 2–3 days after.
-**Evidence:** `[case:9 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27]` `[yours]`
+**Evidence:** `[case:10 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27, colorado-2026-03-06]` `[yours]`
 **Against:** `[contradicted: 0]`; missed opportunity in utah-2024-01-12.  **Open:** "cool enough" and wind limits.  **Reviewed:** 2026-12-10
 
 ## P8 — Warm cycle, then a cold pattern change

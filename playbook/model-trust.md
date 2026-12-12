@@ -47,7 +47,7 @@ near its pivot, which may not be the Cottonwoods `[case:1 utah-2023-02-21]`.
 height, not model snowfall (HRRR snowfall ignores rain losses).  **Status:** working (one season)
 **When:** subtropical SW flow; graupel-heavy storms cap snow even with big water. Not LCC in WSW
 flow with the plume aimed north: there the water can come in below every member.
-**Evidence:** `[case:2 utah-2025-12-24, utah-2026-01-02]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
+**Evidence:** `[case:3 utah-2025-12-24, utah-2026-01-02, utah-2025-12-05]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
 
 ### Dense layers inside multi-day cycles
 **Rule:** when HRRR and GFS both show a warm-advection dense layer, believe it; they differ only in degree.
@@ -87,8 +87,8 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 
 ### Jet-streak bands (marginal moisture)
 **Rule:** with a cold front under the jet's left exit, models showing light precipitation can run
-3–4x low; mention upside in the brief, don't chase it.  **Status:** observed
-**Evidence:** `[case:1 jackson-2026-03-10]` `[expert: Alan Smith, 2026-03-11]`  **Reviewed:** 2026-12-11
+3–4x low; mention upside in the brief, don't chase it (Tier 3: check the morning report).  **Status:** working
+**Evidence:** `[case:2 jackson-2026-03-10, colorado-2026-03-06]` (one wave, both regions) `[expert: Alan Smith, 2026-03-11]`  **Reviewed:** 2026-12-11
 
 ## Both regions
 
@@ -96,7 +96,7 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 **Rule:** the track picks the destination: a northern track or inland split favors the Tetons; a
 southern track or AR into the Great Basin favors the Wasatch (wetter, warmer, more closures) while the
 Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, not the blend.  **Status:** working
-**Evidence:** `[case:5 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13, jackson-2024-01-09, utah-2024-01-12]` (two storms, each seen in both regions) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:6 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13, jackson-2024-01-09, utah-2024-01-12, utah-2025-12-05]` (ENS beat GEFS on a northern AR track, Dec 2025) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
 
 ### Warm vs cold solutions at D-3
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
@@ -112,6 +112,8 @@ that keep getting cut and still miss warns the next one will too.
 downscaled or site-calibrated products. Jackson has no Utah-style downscaled ensemble.  **Status:** prior
 
 ## To track (no verdict yet)
+- **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
+  miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.
   One hit so far: 15" for Alta on Jan 1–2 2026, observed 15" (utah-2026-01-02).
 - **Convection-allowing ensembles** (NCAR ensemble then, RRFS ensemble now) are less
