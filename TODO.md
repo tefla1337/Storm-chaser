@@ -13,13 +13,17 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    the headers; the scan dispatches `flow` at its start. First IFS ENS run captured (06z Dec 12).
    Plumes and obs don't lose data when late (Utah keeps past runs; SNOTEL any time). Optional, if
    freshness matters for the afternoon look: an external trigger (cron-job.org + fine-grained token
-   with Actions write on this repo) for ~09:30 and ~21:30 UTC.
-2. **Daily brief:** review the first briefs with Aybars (format, cost, OpenSnow reads).
+   with Actions write on this repo) for ~09:30 and ~21:30 UTC. **Dec 12: Aybars said yes; setting it up
+   together** (he holds the token; it never goes in the repo).
+2. ~~**Daily brief:** review the first briefs with Aybars~~ **Done Dec 12: good as is** (format, length, OpenSnow reads).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
 5. **First real rarity test:** `live/jackson-2026-12-16` and the Dec 18–23 signal. Check the light-snow
-   and cold-water tiers against what happens.
-6. **Terrain-opening interview** with Aybars (below), then research to fill gaps.
+   and cold-water tiers against what happens. **Dec 19–21: Aybars can't travel (Colorado only, said
+   Dec 12)**, so the Dec 19–22 storm is a Tier 3 watch for Colorado ~Dec 21–22; still track Jackson and
+   Utah for verification and rarity, but no out-of-state WATCH for those dates.
+6. **Terrain-opening interview** with Aybars (below), then research to fill gaps. Split by location
+   (Aybars, Dec 12): one site at a time, starting with Alta/Snowbird, then Jackson/Targhee, then Colorado.
 7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
 8. **January:** lane C (CAIC 2 km points).
