@@ -56,6 +56,19 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
 - Surprise Pinnacle (GTNP) routinely logs the range's highest gusts (110 mph twice in Mar 2026 vs
   69–75 at the tram); don't read it as the tram. `[expert: Alan Smith, 2026-03-12]` `[case:1 jackson-2026-03-10]`
 
+## Terrain opening after storms
+General order: see "Terrain opens in order" in `chase-rules.md`. `[yours]` (interview, Dec 12 2026)
+- The tram usually runs right away, but the terrain off it may be limited at first. Sublette
+  (Aybars's favorite) opens fairly quickly, not always at first chair: some terrain below it needs
+  mitigation. Hike-to upper terrain can take a while, sometimes until the next day. `[yours]`
+- Ski patrol fires seven Gaz-Ex units on the Headwall and above Pepi's Bench before running hand
+  routes (JHSP page). Headwall, Casper Bowl and the Crags are 5–10 minute hikes from the gondola top
+  or the Tensleep traverse; wind tends to fill Casper Bowl deeper than the rest of the mountain.
+  `[prior]`
+- **A next-day opening can ski heavy.** On the Feb 2025 trip, hike-to terrain opened a day late,
+  after a warm storm and then sun, and the snow had gone heavy. `[yours]` See "Late openings can bake".
+- Open: per-zone timing for the hike-to terrain and Targhee (questions out to Aybars, Dec 12).
+
 ## Best verification data
 Alan Smith's recaps (totals, snow-to-liquid ratio, density, peak gusts), JHMR and Targhee
 snow reports, tram-top wind station.

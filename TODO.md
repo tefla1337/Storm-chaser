@@ -25,8 +25,10 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    and cold-water tiers against what happens. **Dec 19–21: Aybars can't travel (Colorado only, said
    Dec 12)**, so the Dec 19–22 storm is a Tier 3 watch for Colorado ~Dec 21–22; still track Jackson and
    Utah for verification and rarity, but no out-of-state WATCH for those dates.
-6. **Terrain-opening interview** with Aybars (below), then research to fill gaps. Split by location
-   (Aybars, Dec 12): one site at a time, starting with Alta/Snowbird, then Jackson/Targhee, then Colorado.
+6. **Terrain-opening interview: first pass done Dec 12** (all regions, in `sites/` + two `[yours]` rules in
+   `chase-rules.md`; first research pass done). Still open: Jackson hike-to zones one by one and Targhee
+   (questions sent Dec 12); how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
+   towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
 7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
 8. **January:** lane C (CAIC 2 km points).
@@ -43,7 +45,7 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
   UAC (Salt Lake), Bridger-Teton, CAIC. No bulk data pulls.
 - **Roads: only once a chase is confirmed** (agreed Dec 11). Check SR-210, Teton Pass, I-70 / I-80
   for drive days only; no road status or road outlook otherwise.
-- [ ] **Interview Aybars on terrain-opening patterns**, then research to fill gaps: per resort, what
+- [x] **Interview Aybars on terrain-opening patterns** (first pass Dec 12; see priority 6), then research to fill gaps: per resort, what
       opens late or stays closed after storms and why (e.g. Highlands Bowl opens most days but late
       after storms; Mineral Basin slow at Snowbird; Wildcat at Alta after mitigation). Sources to
       research: resort social posts (same-day timing the websites don't carry), resort ops pages,

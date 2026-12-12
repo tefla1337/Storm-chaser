@@ -57,6 +57,33 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 - Watch: UDOT Cottonwood Canyons updates, Utah Avalanche Center danger, Alta and Snowbird
   ops reports.
 
+## Terrain opening after storms
+General order (all resorts): see "Terrain opens in order" in `chase-rules.md`. Wind loading matters
+more than snow amount for the slow zones here. `[yours]` (interview, Dec 12 2026)
+- **Snowbird:** Gad side first; Cirque in the middle; Peruvian slower and more wind-affected (at
+  times reachable only by tram); **Mineral Basin last**, especially after a wind-loaded storm.
+  `[yours]` Snowbird's own guidance agrees: on stormy mornings Gadzoom, Peruvian Express and the tram
+  can be held for mitigation, and Wilbere is the lap while waiting (Snowbird blog, Feb 2023). One
+  trip report: Cirque and Gad open, Peruvian mid-afternoon, Mineral still closed (Unofficial
+  Networks). `[prior]`
+- **Alta:** Wildcat first (mostly trees, natural anchors). Supreme, East Castle, Devil's Castle and
+  Baldy Chutes take longer. `[yours]` The Castles and Baldy often open only in the clear break
+  after a cycle, sometimes days later, and stay shut through active avalanche cycles (Alta stories
+  and trip reports 2012–2025). Four new Wyssen towers (remote avalanche control) went in at Devil's
+  Castle and Sugarloaf for 2025–26, which may speed openings there; unverified. One extreme morning:
+  significant slides during control plus 100 mph at Baldy delayed Alta's opening to 12:30 pm. `[prior]`
+- **The canyon:** SR-210 often closes early for mitigation and reopens mid-morning, with uphill
+  traffic lined up at the mouth. A midday closure with you already up is a "country club day"
+  (uphill held at the mouth, downhill held at Snowbird Entry 1). `[prior]` Aybars prefers waiting for
+  LCC over switching canyons; interlodge doesn't bother him. Switch to Big Cottonwood (Brighton,
+  Solitude) only if LCC looks unlikely to open, or to open very late. `[yours]`
+- **Brighton / Solitude:** back side and steeper, more remote terrain last; Honeycomb Canyon
+  (Solitude) is typically last. `[yours]` Solitude: seven of eight chairs serve terrain affected by
+  mitigation, so lift openings can wait on slide-path work (Solitude blog, Jan 2025). `[prior]`
+- **Morning checks (EXECUTE day only):** @UDOTCottonwoods for SR-210 (X, Instagram stories); resort
+  Instagram accounts (@snowbird, @altaskiarea) for delays, rope drops and holds; resort lift-status
+  pages (a little delayed) and Snowbird's daily report. `[yours]`
+
 ## Best verification data
 Alta-Collins snowfall and SWE (MesoWest / Utah Avalanche Center), resort reports, Evan
 Thayer's and Jim Steenburgh's recaps.

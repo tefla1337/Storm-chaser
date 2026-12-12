@@ -93,6 +93,15 @@ All four are now filed in `cases/` (Aspen is partial). Two local day trips are f
 - **Right-side-up double storms into a clearing day work.** (Apr 2026)
 - **Base depth matters.** On a thin base, discount the totals; check open terrain. (Feb 2026)
 - **Aspen logistics:** arrive very early or book a place; no car camping. (Feb 2026)
+- **Terrain opens in order** (interview, Dec 12 2026). Patrol opens the busiest lift-served terrain
+  first, plus whatever avalanche terrain sits above it. Steeper, more exposed, wind-loaded zones and
+  zones far from the base (longer rescues) come later, often late morning, afternoon or the next
+  day. Wind loading usually matters more than the snow amount. Do: on a storm day, plan the morning
+  around what opens first and treat the deep zones as a bonus; resort Instagram is the fastest
+  source. Details by resort in `sites/`.
+- **Late openings can bake.** In a warm storm, or with sun the next day, terrain that opens a day
+  late can ski heavy (Jackson, Feb 2025). Low, sun-facing pods (Copper's Resolution, Highlands' Deep
+  Temerity) go first, so ski them at opening and move on.
 - **The best days are cycle finales.** The last refresh before a forecast dry spell, on a base that recent storms already softened. Even 8–9" can be all-time. (Winter Park Feb 21 2025, A-Basin Mar 23 2025, Alta Apr 3 2026)
 
 ## TODO — needs Aybars
