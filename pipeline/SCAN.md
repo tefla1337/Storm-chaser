@@ -27,10 +27,12 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
 
-**First thing every scan: dispatch `flow` once** (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/dispatches -f ref=main`),
-then read the playbook and experts and fetch the branch ~5 min later. GitHub drops most scheduled
-runs here (Dec 12), and the fetcher now stores whatever cycle is newest (00/06/12/18z), so this
-dispatch guarantees fresh ECMWF flow every scan. A 06z/18z IFS header says where the older run takes over.
+**First thing every scan: dispatch `flow`, `plumes` and `obs` once each**
+(`for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`),
+then read the playbook and experts and fetch the branches ~5–8 min later. GitHub drops most
+scheduled runs here (Dec 12), so the scan is the reliable trigger. Each job only fetches what's new.
+The flow fetcher stores whatever cycle is newest (00/06/12/18z); a 06z/18z IFS header says where the
+older run takes over.
 
 **If another generated branch is missing or stale** (newest commit older than ~18 h, or no `latest/`):
 dispatch its Action once (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/<flow|obs|plumes|climo>.yml/dispatches -f ref=main`; `climo` is stale only after ~8 days),
@@ -169,8 +171,9 @@ the season's best: seasons vary too much for that to be checkable.
 
 ## Afternoon second look (~3:15 pm MT)
 Read today's brief. If its afternoon look is "no", stop with a one-line message and write nothing.
-If "yes": re-read only what bears on the flagged window: `flow` `trend.md` and the site's `<CODE>.md`
-(12z runs), `obs` (3:05 pm run), the afternoon NWS discussion for that office, and any new expert post.
+If "yes": first dispatch `flow` and `obs` (as in Read), then re-read only what bears on the flagged
+window: `flow` `trend.md` and the site's `<CODE>.md` (newest runs; the 12z ECMWF lands ~2 pm MT),
+`obs`, the afternoon NWS discussion for that office, and any new expert post.
 Append an `## Afternoon update (3 pm)` section to today's brief, update `live/` if a call changed,
 push, and finish with the update.
 

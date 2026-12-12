@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out main (script and site list)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: main
 
