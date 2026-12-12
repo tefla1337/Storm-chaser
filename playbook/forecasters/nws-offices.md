@@ -71,4 +71,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2024-01-09 (D-1, storm 2) | RIW | Weekend amounts decreased; High Wind / blizzard west of the Divide Fri (80–90%) | 14–17" Thu–Fri; 66 mph tram; weekend storm went south | hit on wind and the weekend trend |
 | jackson-2017-12-27 (D-3) | RIW | Fri–Sat: models "in general disagreement", took the Canadian middle | ~2" | useful flag |
 | jackson-2017-12-27 (D-1) | RIW | Winter Storm Warning; 20–28" above 9,500 ft, locally 34" | ~2" (5–6" for Dec 27–30) | far high |
+| utah-2017-02-06 (D-0) | SLC | Winter Storm Warning N of I-70: 1–2 ft, ridge gusts >80 mph | Alta 5", N Wasatch 14–23"; Ogden Peak 94 mph | hit north and on wind; far high in LCC |
+| utah-2017-02-06 (D-3) | SLC | Mid-week jet drifting north, significance "waning"; WAA areas of the north favored | Plume went north; LCC skunked | right direction |
+| utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |
+| jackson-2026-03-10 (Thu wind, D-1) | RIW | 700 mb 50–90 kt; 40–60 mph gusts, isolated 70; 60–90% for >55 mph | Tram 69 mph by early Thu, 110 Surprise Pinnacle | hit |
 | utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |

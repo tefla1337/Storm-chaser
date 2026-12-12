@@ -25,6 +25,15 @@ readers to official forecasts and road conditions.
   upward trend". Observed ~4.6" / ~49" from storms 2–3: the trend call was right, the mean low.
   `[case:1 utah-2026-01-02]`
 
+- Feb 6 2017 (warm AR, WSW): northern Wasatch 2–3" water (hit: 1.6–3.5"); Alta-Collins 1–2" water
+  in 24 h (observed 0.46"), while noting WSW "sometimes" skunks Alta. Ogden Peak gusts >100 mph
+  expected (94). Wrote his own post-mortem the same day. `[case:1 utah-2017-02-06]`
+- Feb 10 2017: 6–12" at Alta, right side up, low confidence after the bust. `[case:1 utah-2017-02-06]`
+- Nov 28 2022: 6–12" frontal, 12–18" storm total at Collins, refused to rank HRRR (1.61") over GFS
+  (0.87"). Observed 14": hit, with the GFS nearly exact. `[case:1 utah-2022-11-28]`
+- Reads a flow direction's local climatology (WSW skunks Alta; W–WNW less band-friendly) better
+  than the models do; give his caveats as much weight as his numbers. `[case:2 utah-2017-02-06, utah-2022-11-28]`
+
 ## How to weight him
 Top input for Wasatch model-trust judgments. Not a ski-quality or chase forecaster; the system
 translates his read into a ski decision.

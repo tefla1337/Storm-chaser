@@ -18,7 +18,8 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:5 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:5 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
+(NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition.)  **Reviewed:** 2026-12-11
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
@@ -28,8 +29,9 @@ percentiles; the Teton orographic rule holds here too.  **Status:** working
 ### Lake-effect bands
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band
 happy". Use the ensemble range plus climatology (upper Cottonwoods favored over many events).
-**Status:** expert  **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]` `[expert: Evan Thayer, 2026-12-10]`
-U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior]`.  **Reviewed:** 2026-12-10
+**Status:** observed  **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]` `[expert: Evan Thayer, 2026-12-10]`
+`[case:1 utah-2022-11-28]` (NWS >80%, CAMs unanimous; band formed, missed LCC; HRRR ~24" vs 14")
+U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior]`.  **Reviewed:** 2026-12-11
 
 ### Frontal passage
 **Rule:** lay out RRFS ensemble range and mean, HRRR, GFS and the Utah Snow Ensemble; call the
@@ -41,8 +43,9 @@ near its pivot, which may not be the Cottonwoods `[case:1 utah-2023-02-21]`.
 ### Warm SW flow / AR
 **Rule:** forecast the water high and the SLR low; place the rain line with the wet-bulb-zero
 height, not model snowfall (HRRR snowfall ignores rain losses).  **Status:** working (one season)
-**When:** subtropical SW flow; graupel-heavy storms cap snow even with big water.
-**Evidence:** `[case:2 utah-2025-12-24, utah-2026-01-02]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**When:** subtropical SW flow; graupel-heavy storms cap snow even with big water. Not LCC in WSW
+flow with the plume aimed north: there the water can come in below every member.
+**Evidence:** `[case:2 utah-2025-12-24, utah-2026-01-02]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
 
 ### Dense layers inside multi-day cycles
 **Rule:** when HRRR and GFS both show a warm-advection dense layer, believe it; they differ only in degree.
@@ -76,8 +79,14 @@ divergence can push heavy precip into the valleys `[expert: Alan Smith, 2025-12-
 **Status:** working  **Evidence:** `[case:2 jackson-2025-12-24, jackson-2025-02-01]`; valley spillover as heavy snow, not rain, `[case:1 jackson-2024-03-01]`  **Reviewed:** 2026-12-10
 
 ### Wind
-**Rule:** trim ~10% off OpenSnow's extreme blend gusts (forecast >100, observed 90). Wind-board
-and closure thresholds: see patterns P6.  **Status:** observed  **Evidence:** `[case:1 jackson-2025-12-17]`  **Reviewed:** 2026-12-10
+**Rule:** trim ~10% off extreme blend gusts (forecast >100, observed 90); Alan's own summit-point
+gust forecasts have verified untrimmed. Wind-board and closure thresholds: see patterns P6.
+**Status:** working  **Evidence:** `[case:2 jackson-2025-12-17, jackson-2026-03-10]`; Wasatch: Jim's >100 → 94 mph `[case:1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
+
+### Jet-streak bands (marginal moisture)
+**Rule:** with a cold front under the jet's left exit, models showing light precipitation can run
+3–4x low; mention upside in the brief, don't chase it.  **Status:** observed
+**Evidence:** `[case:1 jackson-2026-03-10]` `[expert: Alan Smith, 2026-03-11]`  **Reviewed:** 2026-12-11
 
 ## Both regions
 
@@ -103,6 +112,9 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
 ## To track (no verdict yet)
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.
   One hit so far: 15" for Alta on Jan 1–2 2026, observed 15" (utah-2026-01-02).
+- **Convection-allowing ensembles** (NCAR ensemble then, RRFS ensemble now) are less
+  underdispersive than GEFS or ECMWF ENS for mountain precip `[expert: Jim Steenburgh, 2017-02-08]`;
+  still missed LCC low in WSW flow (utah-2017-02-06).
 - **AI ensembles** (AIFS ENS, AI GFS ensemble, WeatherNext 2) vs physics ensembles at 4–10 days.
   What ECMWF says about AIFS ENS `[expert: ECMWF Newsletter 185, 2025-10]`: up to 25% more skill than
   IFS ENS on upper-air fields (the large-scale pattern), better 2 m temperature and early-range

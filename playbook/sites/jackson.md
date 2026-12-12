@@ -50,6 +50,8 @@ Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denve
   stops above ~70 mph gusts (SnowBrains report, Feb 2025). `[case:1 jackson-2025-12-27]` `[prior]`
 - A warm-front SW wind day inside a deep cycle (71 mph summit gust, 7:1 snow) was the day to skip;
   the mornings before and after were the good ones. `[case:1 jackson-2025-03-13]`
+- Surprise Pinnacle (GTNP) routinely logs the range's highest gusts (110 mph twice in Mar 2026 vs
+  69–75 at the tram); don't read it as the tram. `[expert: Alan Smith, 2026-03-12]` `[case:1 jackson-2026-03-10]`
 
 ## Best verification data
 Alan Smith's recaps (totals, snow-to-liquid ratio, density, peak gusts), JHMR and Targhee

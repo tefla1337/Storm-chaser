@@ -59,10 +59,10 @@ roadmap, pipeline design) still need Aybars's OK.
 - [x] Cloud allowed sites (Dec 11): ensemble-api.open-meteo.com, mesonet.agron.iastate.edu,
       looper.avalanche.state.co.us and wasatchweatherweenies.blogspot.com work from cloud sessions.
       weather.utah.edu works through `pipeline/utah_get.sh` (emSign root trusted for that host only).
-- [ ] Harvest 3: weak-front, band-only lake-effect case (P4); Utah big-call bust (lead: Feb 6–7 2017,
-      Jim's "Forecast Hits and Misses"); wind bust jackson-2026-03-12. Then 3–5 a day against
-      `cases/BACKLOG.md` gaps (older-season Utah, Colorado finales and busts at Copper / A-Basin,
-      utah-2025-12-05).
+- [x] Harvest 3 (Dec 11): utah-2017-02-06, utah-2022-11-28, jackson-2026-03-10.
+- [ ] Next harvest, against `cases/BACKLOG.md` gaps: Seth backfill colorado-2025-03-23 /
+      colorado-2024-12-27 / colorado-2024-04-27; a lake band that hit LCC; Colorado finales and
+      busts at Copper / A-Basin; utah-2025-12-05; older-season Utah.
 
 - [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
       Dec 11). 12z runs post late or not at all (Dec 9 12z: ~4:00 pm MT; 00z: ~4:05 am MT). Decide

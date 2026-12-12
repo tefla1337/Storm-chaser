@@ -1,7 +1,7 @@
 # Storm patterns
 
 Rule cards (format and promotion ladder in `ROADMAP.md`). Ski verdicts are for a powder chaser.
-Examples and numbers live in the cited cases. Seasons on file: 2022–23, 2023–24, 2024–25, 2025–26
+Examples and numbers live in the cited cases. Seasons on file: 2016–17, 2017–18, 2022–23, 2023–24, 2024–25, 2025–26
 (2025–26 record-warm, so treat single-season rules with care).
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
@@ -15,8 +15,8 @@ mph at the JHMR tram.
 **Do:** default SKIP outside Colorado; look for the exit (P8). Override if a specific storm in the
 pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front) are still dense and wind-affected.
-**Evidence:** `[case:4 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24]` `[yours]`
-**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:5 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06]` `[yours]`
+**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P2 — Upside-down storm
 **Rule:** cold light snow first, then warmer dense snow on top skis poorly even with a big total.
@@ -39,7 +39,7 @@ the avalanche forecast.
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
 **Rule:** a modest front plus hoped-for lake-effect bands is a lottery; don't drive 8 hours for it.
-**Status:** expert (being tested: `live/utah-2026-12-12`)
+**Status:** observed (being tested: `live/utah-2026-12-12`)
 **When:** weak front, then cold NW flow over the Great Salt Lake.
 **Do:** default SKIP for Tier 1–2 unless a band is already organized and aimed at the Cottonwoods,
 the frontal snow alone is worth it, or the airmass and flow say cold orographic NW flow. Bands: models are "band happy" `[expert: Jim Steenburgh, 2026-12-10]`;
@@ -48,7 +48,8 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 `model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is. Lake enhancement
 riding on a strong cold front and long NW flow is the good kind and beat forecasts
 `[case:1 utah-2025-03-17]`. Weak NW-flow fronts can surprise in LCC `[case:1 utah-2024-12-13]`,
-but nobody forecast it, so it isn't chaseable.  **Reviewed:** 2026-12-10
+but nobody forecast it, so it isn't chaseable. A band forecast at >80% with CAMs unanimous formed
+and went to the valley; the front and orographics gave the middle of the range `[case:1 utah-2022-11-28]`.  **Reviewed:** 2026-12-11
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,
@@ -69,12 +70,13 @@ in the other `[case:1 jackson-2024-01-09]`.
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
 **Status:** trusted (3 seasons, 2 regions)
 **When:** check 700–600 mb wind during the snowiest hours, not the daily average.
-**Thresholds so far (JHMR tram top):** 700 mb 60–80 kt → ~70–90 mph gusts and wind-affected snow;
+**Thresholds so far (JHMR tram top):** 700 mb 60–80 kt → ~70–90 mph gusts and wind-affected snow
+(50–90 kt → 69–75 mph and lower-mountain-only days `[case:1 jackson-2026-03-10]`);
 ~40–50 kt W–SW during snow → significant lift closures, snow still good the next day.
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
-**Evidence:** `[case:7 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:9 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high

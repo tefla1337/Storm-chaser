@@ -47,6 +47,10 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2024-01-09 (storm 3, D-1) | 10–20" upper terrain, upside down | 10–18", denser | hit |
 | jackson-2025-03-13 (best days, D-3 → D-1) | Sat–Sun best → Sat best, Sun 50–60 mph SW and dense; Tue best after the front | Sat ~14:1 powder; Sun 7:1, 71 mph gust; Tue 14" Targhee right side up | hit |
 | jackson-2025-12-27 (best day, D-4 → D-2) | Sat, else Sun → Sun morning for wind-held terrain | Sat major wind closures; Sun best day of season | hit |
+| jackson-2026-03-10 (Tue, D-0) | 1–3", isolated higher, little valley snow | 8–9" resorts, 8–12" core Tetons at 14:1 | far low (jet-streak bands; he said so) |
+| jackson-2026-03-10 (Thu gusts, D-0) | 70–80 mph tram, 50+ Targhee | 69 tram, 52 Targhee by early morning; peak not found | hit so far |
+| jackson-2026-03-10 (Sat, D-1 → D-0) | 65–75 → 70–80 tram, 45–55 → 50–60 Targhee; 3–6" with the front | 75 tram, 64 Targhee; 2–6" | hit (Targhee slightly over) |
+| jackson-2026-03-10 (pattern, D-6) | Drier and windy; Mar 14–15 the only real chance, low agreement | Wind week, 2–6" Sat, then record warmth | hit |
 
 ## More observed tendencies
 - Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases.

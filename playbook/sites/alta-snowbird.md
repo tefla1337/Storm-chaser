@@ -21,6 +21,8 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 - Over many events, the upper Cottonwoods come out ahead, though individual events vary.
   `[expert: Jim Steenburgh, 2026-12-10]`
 - Southwest pre-frontal flow is often dry and windy here. `[expert: Jim Steenburgh, 2026-12-10]`
+  WSW-flow AR aimed at the northern Wasatch (Feb 7 2017): Alta 5" / 0.46" in 24 h vs Ben Lomond
+  ~3.5", Brighton 17", Beaver Mtn 23"; called 1–2 ft. `[case:1 utah-2017-02-06]`
 
 - In straight westerly flow, Big Cottonwood and the northern Wasatch can beat LCC (Feb 15 2024:
   Brighton 21", Solitude 17" vs Alta 11", Snowbird 9"). `[case:1 utah-2024-02-15]`

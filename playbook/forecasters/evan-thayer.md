@@ -35,6 +35,10 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2024-12-13 (clipper, D-1) | 1–3" | LCC 12", 3–6" elsewhere | far low (cold NW flow, LCC) |
 | utah-2024-12-13 (weekend, D-1 → D-0) | 6–12" → 5–10"; moisture aimed north | 4–8" | slightly high; trend right |
 | utah-2025-02-13 (pattern, D-4) | final storm then dry through end of Feb | dirty ridge, mostly dry into early March | hit |
+| utah-2017-02-06 (AR, D-1 → D-0) | up to 30" dense above 7,500 ft → 1–2 ft, high end hard | Alta 5", Snowbird 9"; Brighton 17", Beaver Mtn 23" | far high in LCC (WSW skunk); hit for SW-favored areas |
+| utah-2017-02-06 (Feb 10–11, D-0) | 6–12" way up high; Sat AM the window | Sticky, then right side up; no total found | hit (qualitative) |
+| utah-2022-11-28 (D-5) | "a foot or more" if the trend holds | 10–17" N Utah | hit |
+| utah-2022-11-28 (D-0) | 6–12" most, up to 18" LCC with lake enhancement | 14–15" Cottonwoods; band missed | hit; LCC upside didn't come |
 
 - Flags bust potential honestly in warm, split-trough storms ("not an equal-opportunity storm"),
   and his ranges held. `[case:1 utah-2025-12-24]`
@@ -42,6 +46,9 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 - Runs low in cold NW-flow orographic events in LCC (Jan 8 2026), even while calling them
   "wildcards" with upside; add to his number when the airmass is very cold and the base is down.
   `[case:1 utah-2026-01-02]`
+
+- Owns misses the next day and says why (Feb 2017: LCC "skunked" by the flow; Nov 2022: no lake
+  "cherry on top"). `[case:2 utah-2017-02-06, utah-2022-11-28]`
 
 ## How to weight him
 Primary daily input for Utah. Track whether his totals run high or low by pattern.
