@@ -91,6 +91,33 @@ def tier(value, thresholds):
     return name
 
 
+ORDER = ["common", "notable", "rare", "very rare"]
+
+
+def label(ski, water):
+    """Two-part read (Aybars, Dec 11): how rare, and what kind of rare. A big wet storm is still rare;
+    it's the wrong kind of rare for skiing, and the label says so instead of calling it common."""
+    if ski == "common" and water == "common":
+        return "common"
+    if ORDER.index(ski) >= ORDER.index(water):
+        return f"{ski} ski storm" + (f" (water {water})" if water != "common" else "")
+    return f"{water} wet storm (ski quality {ski})"
+
+
+def season_lines(daily, ski_key, ski_floor, water_floor, fmt_ski):
+    """This season's biggest 7-day windows by either measure, with the two-part label."""
+    cs, cw = climo(daily, ski_key, 7, ski_floor), climo(daily, "water", 7, water_floor)
+    picks = {}
+    for d, v in cs["current"] + cw["current"]:
+        if not any(abs((d - k).days) < 7 for k in picks):
+            picks[d] = v
+    out = []
+    for d, v in sorted(picks.items()):
+        out.append(f"week to {d:%b %d}: {fmt_ski(v)}, {v['water']:.1f}\" water → "
+                   f"{label(tier(v[ski_key], cs['cuts']), tier(v['water'], cw['cuts']))}")
+    return out
+
+
 # ---------- sources ----------
 def alta_history(root):
     cache = root / "data" / "alta_collins_daily.csv"
@@ -242,8 +269,10 @@ def main():
              "**How the scan uses it:** convert the forecast cycle to the same units (Alta: light snow; other "
              "targets: cold new snow, roughly half the forecast upper-mountain inches in a cold storm), call it "
              "common / notable / rare / very rare on the ski "
-             "measure, then mention water. If water is two tiers above the ski measure, it's a wet storm, not a "
-             "rare ski storm. A simple read, not a promise about the season's best.", ""]
+             "measure and on water, and give both in one label: how rare, and what kind of rare. "
+             "Examples: \"rare ski storm\", \"very rare wet storm (ski quality common)\", \"notable ski storm "
+             "(water rare)\". A big wet storm is still rare; it's the wrong kind of rare for skiing. A simple "
+             "read, not a promise about the season's best.", ""]
 
     rows = alta_history(root)
     ad = alta_daily(rows)
@@ -259,11 +288,9 @@ def main():
         lines += section("Alta-Collins (study plot, 9,662 ft)",
                          f"Alta's daily record, {meas[0][1]['span']} ({meas[0][1]['seasons']} seasons). Light = new snow "
                          f"on days ≤ {LIGHT_DENSITY:.0f}% density (Alta's long-run mean is ~8.4%).", meas)
-        cur = climo(ad, "light", 7, 2)["current"]
-        cuts = climo(ad, "light", 7, 2)["cuts"]
+        cur = season_lines(ad, "light", 2, 0.2, lambda v: f"{v['light']:.0f}\" light of {v['snow']:.0f}\"")
         if cur:
-            lines += ["", "This season so far (7-day light snow): " + "; ".join(
-                f"week to {d:%b %d}: {v['light']:.0f}\" light of {v['snow']:.0f}\" ({tier(v['light'], cuts)})" for d, v in cur)]
+            lines += ["", "This season so far (biggest 7-day windows): " + "; ".join(cur)]
         lines.append("")
 
     for site in cfg["sites"]:
@@ -287,11 +314,9 @@ def main():
                 continue
             lines += section(f"{site['for']}: {st['name']} SNOTEL ({st['elev_ft']:,} ft)",
                              f"{meas[0][1]['span']}, {meas[0][1]['seasons']} seasons with temperature.", meas)
-            c7 = climo(sd, "cold_snow", 7, 2)
-            if c7["current"]:
-                lines += ["", "This season so far (7-day cold new snow): " + "; ".join(
-                    f"week to {d:%b %d}: {v['cold_snow']:.0f}\" cold snow, {v['water']:.1f}\" water ({tier(v['cold_snow'], c7['cuts'])})"
-                    for d, v in c7["current"])]
+            cur = season_lines(sd, "cold_snow", 2, 0.2, lambda v: f"{v['cold_snow']:.0f}\" cold new snow")
+            if cur:
+                lines += ["", "This season so far (biggest 7-day windows): " + "; ".join(cur)]
             lines.append("")
 
     (root / "latest").mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,8 @@
 branch). The read is simple: is this cycle rare for an average season? Ski quality counts slightly
 more than water, because AR storms can bring huge water and ski like slop or wind board. No "chance
 it's the season's best": seasons vary too much for that to be checkable. Percentiles can be quoted
-but aren't the headline.
+but aren't the headline. The label has two parts, how rare and what kind of rare: a big AR week is
+a "very rare wet storm (ski quality common)", never just "common" (Aybars, Dec 11).
 
 **What's built:** see `pipeline/README.md` (lane G) and `latest/climo.md` on the `climo` branch.
 Alta's own daily Collins record (new snow, water, density since 2004–05) turned out to be published

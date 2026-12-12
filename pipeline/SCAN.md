@@ -102,9 +102,10 @@ possibly great storm as a WATCH rather than filter it out.
 in an average season, ski quality first. From `latest/climo.md`: put the forecast in the same units
 (Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold new snow, i.e.
 settled-depth gain at the SNOTEL on days averaging ≤28 °F, roughly half the forecast upper-mountain
-inches in a cold storm) and call it common / notable / rare /
-very rare, then give the water tier. A wet storm (water two tiers above the ski measure) is called
-wet, not rare. Forecast wind (P6) can knock the call down a tier. Don't estimate the chance it's
+inches in a cold storm), tier both the ski measure and water, and give one two-part label: how rare,
+and what kind of rare (Aybars, Dec 11). E.g. "rare ski storm", "notable ski storm (water rare)",
+"very rare wet storm (ski quality common)". Never call a big wet storm common: it's rare, just the
+wrong kind. Forecast wind (P6) can knock the ski side down a tier. Don't estimate the chance it's
 the season's best: seasons vary too much for that to be checkable.
 
 ## 3. Write
