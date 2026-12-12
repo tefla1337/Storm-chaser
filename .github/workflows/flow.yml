@@ -1,11 +1,13 @@
 name: 700 hPa flow table (lane B)
 
 # Open-Meteo had the Dec 11 06z ECMWF ensembles ready ~8.5-9 h after run time, so the 00z run lands
-# ~09 UTC and the 12z ~21 UTC. Check at :47 past 09 and 21 UTC, plus a retry two hours later.
+# ~09 UTC and the 12z ~21 UTC, and each stays "latest" only until the 06z/18z replaces it (~6 h).
+# Open-Meteo keeps no past ensemble runs, so a missed window loses the run for good. GitHub drops
+# scheduled runs often (3 of the first 4 never fired), so check hourly through each window.
 # Each check reads meta.json first and does nothing unless a new 00z/12z run is out.
 on:
   schedule:
-    - cron: "47 9,11,21,23 * * *"
+    - cron: "47 0,1,2,9,10,11,12,13,14,21,22,23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   flow:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out main (script and site list)
         uses: actions/checkout@v4
@@ -26,18 +28,26 @@ jobs:
           path: main
 
       - name: Check out the flow branch (or start it)
+        id: archive
         run: |
           git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
             || { mkdir archive && cd archive && git init -q -b flow; }
 
+      # Own time limit so a hung fetch still leaves time to publish what it stored.
       - name: Fetch and reduce new runs
+        timeout-minutes: 12
         run: python3 main/pipeline/fetch_flow.py main/pipeline/flow.json archive
 
       - name: NBM by site (every check; a failure here doesn't block the flow tables)
+        if: always() && steps.archive.outcome == 'success'
         continue-on-error: true
+        timeout-minutes: 4
         run: python3 main/pipeline/fetch_nbm.py main/pipeline/flow.json archive
 
+      # Runs even if the fetch failed, so runs already stored this check aren't lost
+      # (the job still shows as failed).
       - name: Publish (single commit, rolling window)
+        if: always() && steps.archive.outcome == 'success'
         run: |
           cd archive
           cat > README.md <<'EOF'

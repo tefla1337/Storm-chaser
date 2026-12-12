@@ -53,7 +53,7 @@ def get_json(url, tries=3):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:  # stuck handshakes: fail fast, retry
                 return json.load(r)
         except urllib.error.HTTPError as e:
             print(f"  HTTP {e.code} {url[:140]} {e.read()[:300]!r}")
