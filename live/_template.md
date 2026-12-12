@@ -31,6 +31,9 @@ The system's own call, written before the storm so it can be scored.
 | Measure | Called | Observed | Source |
 |---|---|---|---|
 
+Terrain openings (resort Instagram / lift status, EXECUTE and the day after): which zones opened
+when, versus the site notes in `playbook/sites/`.
+
 ## Score and lessons
 - Total: hit / high / low
 - Chase call: right / wrong, and why

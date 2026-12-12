@@ -69,8 +69,10 @@ more than snow amount for the slow zones here. `[yours]` (interview, Dec 12 2026
 - **Alta:** Wildcat first (mostly trees, natural anchors). Supreme, East Castle, Devil's Castle and
   Baldy Chutes take longer. `[yours]` The Castles and Baldy often open only in the clear break
   after a cycle, sometimes days later, and stay shut through active avalanche cycles (Alta stories
-  and trip reports 2012–2025). Four new Wyssen towers (remote avalanche control) went in at Devil's
-  Castle and Sugarloaf for 2025–26, which may speed openings there; unverified. One extreme morning:
+  and trip reports 2012–2025). Four new Wyssen towers (remote avalanche control) went in between the far wall of Devil's
+  Castle and Sugarloaf for 2025–26; Alta says they help patrol judge Castle openings between storm
+  cycles. They don't promise faster openings; Solitude made that claim for its own towers. Check on
+  real storm days. One extreme morning:
   significant slides during control plus 100 mph at Baldy delayed Alta's opening to 12:30 pm. `[prior]`
 - **The canyon:** SR-210 often closes early for mitigation and reopens mid-morning, with uphill
   traffic lined up at the mouth. A midday closure with you already up is a "country club day"

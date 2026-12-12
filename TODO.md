@@ -27,7 +27,7 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    Utah for verification and rarity, but no out-of-state WATCH for those dates.
 6. **Terrain-opening interview: first pass done Dec 12** (all regions, in `sites/` + two `[yours]` rules in
    `chase-rules.md`; first research pass done). Jackson zones answered Dec 12; Targhee is out of the decision
-   for now (decide on JHMR). Still open: how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
+   for now (decide on JHMR). Verify site notes on real storm days (rows added to the Utah and Jackson calls and `live/_template.md`). Still open: how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
    towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
 7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).

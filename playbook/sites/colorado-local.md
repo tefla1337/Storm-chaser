@@ -54,8 +54,11 @@ General order: see "Terrain opens in order" in `chase-rules.md`. All `[yours]` u
 - **Aspen Highlands:** Deep Temerity opened ~10:30 am on his Feb 2026 chase. Like Resolution,
   it's temperature- and sun-sensitive, so ski it early. Highland Bowl opens most days, but often
   not until early afternoon (~1–1:30 pm on that chase), so plan the day around a late bowl.
-  `[yours]` Not every day: it stayed closed after a series of large slides (Dec 2016) and in a
-  spring heat wave (Mar 2026). `[prior]` Unverified how often it stays closed after big storms.
+  `[yours]` Not every day: it stayed closed after a series of large slides (Dec 2016), and mitigation slides have
+  closed the bowl together with Deep Temerity and Steeplechase (Deep Temerity lift not running) for a day
+  (Apr 2023). Warmth closes it too: in spring heat, patrol ropes off Temerity/Steeplechase by noon, and
+  the bowl shut in the Mar 2026 heat wave. `[prior]` No source counts how often it stays shut after a big
+  midwinter storm; log it from @aspensnowmass on real storm days.
 
 ## Using the local baseline in Tier 1–2 decisions
 - A Tier 1 or 2 chase has to beat the best local day in the same window, not an average local day.

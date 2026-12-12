@@ -144,8 +144,8 @@ the season's best: seasons vary too much for that to be checkable.
    (which day, when we decide). An expert's take only where I
    disagree, in a clause.
    **Colorado** always gets one line per resort in play (Steamboat, Winter Park, A-Basin, Copper,
-   Aspen): amount and best morning, plus % open when terrain limits it. Split Jackson/Targhee or
-   Alta/Snowbird the same way when the flow direction favors one over the other.
+   Aspen): amount and best morning, plus % open when terrain limits it. Split Alta/Snowbird (and
+   Jackson/Targhee once a Jackson trip is planned) the same way when the flow direction favors one over the other.
    **Every amount is the system's call, not a copied number** (Aybars, Dec 11: what he can't get in
    a few minutes himself is the layering). Write it as: my range, then in brackets what went into
    it, compressed: `5–9" (OpenSnow 4–8 · NBM ~6 · Euro ens ~9 · GFS ens ~4 · Joel flags upside)`. Add a few

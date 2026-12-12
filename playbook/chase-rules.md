@@ -5,16 +5,16 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
 ## Trip tiers (agreed Dec 10 2026; see ROADMAP.md)
 | Tier | Trip | Destinations | Bar |
 |---|---|---|---|
-| 1 | The one longer trip with Sarah and the dog; 3–5+ days' notice; dog-friendly lodging | Jackson/Targhee (Victor/Driggs) or Alta/Snowbird | Plausibly the best cycle of the season |
-| 2 | Solo ski-bum, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson/Targhee | Clearly beats Colorado; a top-few cycle |
+| 1 | The one longer trip with Sarah and the dog; 3–5+ days' notice; dog-friendly lodging | Jackson (Victor/Driggs) or Alta/Snowbird | Plausibly the best cycle of the season |
+| 2 | Solo ski-bum, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado; a top-few cycle |
 | 3 | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat | Low; timing is everything |
 
-Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird and Jackson/Targhee.
+Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird and Jackson.
 
 ## Home base and targets
 - Home: Denver (RiNo). Vehicle: AWD Subaru Outback Wilderness on Blizzaks, so chain laws
   aren't the limit; road closures are.
-- **Destinations (Tier 1–2 trips):** Alta/Snowbird, Jackson Hole/Targhee.
+- **Destinations (Tier 1–2 trips):** Alta/Snowbird, Jackson Hole (Targhee only once a Jackson trip is planned).
 - **Tier 3 / local baseline:** Winter Park, Copper, A-Basin; Aspen and Steamboat in drive range.
 - **Parked:** Taos.
 
