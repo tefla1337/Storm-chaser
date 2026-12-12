@@ -23,9 +23,13 @@ Models: IFS ENS and AIFS ENS go in the tables; models with "table": false in flo
 AI GEFS, WeatherNext 2) are reduced the same way and stored in runs/ only, for trend, agreement
 and model-trust checks.
 
-Runs: checks each model's meta.json and only processes 00z/12z runs (full 15 days). Open-Meteo
-pads the shorter 06z/18z IFS runs with the older run, so those are skipped. If a run changes
-while the data is being fetched, the model is dropped and picked up on the next check.
+Runs: checks each model's meta.json and processes every new cycle (00/06/12/18z). Open-Meteo keeps
+only the newest run, so a check that skips the 06z/18z runs loses the 00z/12z for good once they are
+replaced (~6 h later), and GitHub drops most scheduled checks. The 06z/18z IFS ENS runs end at
++144 h; Open-Meteo fills the rest with the previous run. The run's own horizon (meta.json
+data_end_time) is stored as "own_until" and shown in the headers, so a 06z table reads "06z, older
+run after <time>". AIFS ENS and GEFS run to ~15 days at every cycle. If a run changes while the data
+is being fetched, the model is dropped and picked up on the next check.
 """
 import datetime as dt
 import json
@@ -65,10 +69,16 @@ def get_json(url, tries=3):
     return None
 
 
+def model_meta(meta_id):
+    """(init time, end of that run's own data) from meta.json; (None, None) on failure."""
+    meta = get_json(f"{API}/data/{meta_id}/static/meta.json") or {}
+    t, e = meta.get("last_run_initialisation_time"), meta.get("data_end_time")
+    f = lambda x: dt.datetime.fromtimestamp(x, dt.timezone.utc) if x else None
+    return f(t), f(e)
+
+
 def model_run(meta_id):
-    meta = get_json(f"{API}/data/{meta_id}/static/meta.json")
-    t = (meta or {}).get("last_run_initialisation_time")
-    return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
+    return model_meta(meta_id)[0]
 
 
 def fetch_site(site, models, days):
@@ -191,6 +201,17 @@ def run_label(rc):
     return f"{rc[:4]}-{rc[4:6]}-{rc[6:8]} {rc[8:]}z" if rc else "none yet"
 
 
+def run_desc(r):
+    """Run label for headers; flags a short run (06z/18z IFS) that Open-Meteo pads with the older run."""
+    if not r:
+        return run_label(None)
+    own = r.get("own_until")
+    if not own:
+        return run_label(r["run"])
+    t = dt.datetime.fromisoformat(own).astimezone(MT)
+    return f"{run_label(r['run'])} (older run after {t.strftime('%a %m/%d %H')}h MT)"
+
+
 def fmt_temp(t):
     return "–" if not t else f"{t[1]:.0f} ({t[0]:.0f}/{t[2]:.0f})"
 
@@ -223,7 +244,7 @@ def render_site(site, runs, cfg, dupes):
     if dupes:
         g += f" (same cell as {', '.join(dupes)})"
     lines.append(g + ". Runs: " + "; ".join(
-        f"{m['label']} ENS {run_label(runs[m['id']]['run'] if runs[m['id']] else None)}"
+        f"{m['label']} ENS {run_desc(runs[m['id']])}"
         for m in cfg["models"]) + ".")
     lines += ["", LEGEND.format(wet=cfg["wet_mm_6h"], fw=cfg["flag"]["wind_p50_kt"],
                                 fp=round(cfg["flag"]["wet_fraction"] * 100)), ""]
@@ -267,7 +288,7 @@ def render_summary(runs, cfg, dupes):
     newest = max((dt.datetime.strptime(r["run"], "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
                   for r in runs.values() if r), default=None)
     lines = ["# 700 hPa flow summary (lane B)", "",
-             "Runs: " + "; ".join(f"{m['label']} ENS {run_label(runs[m['id']]['run'] if runs[m['id']] else None)}"
+             "Runs: " + "; ".join(f"{m['label']} ENS {run_desc(runs[m['id']])}"
                                   for m in cfg["models"]) + ".", "",
              "Each cell is the day's wettest 6 h step (MT): share of members wet, then 700 hPa "
              "direction, wind p10/p50/p90 kt and median °C at that step. \"dry\" = no step ≥20% wet; "
@@ -332,7 +353,7 @@ def render_trend(cfg, hist):
     horizon = (dt.datetime.strptime(newest, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
                + dt.timedelta(days=cfg.get("trend_days", 10))).astimezone(MT).date().isoformat()
     lines = ["# Trend and confidence (lane B, all ensembles)", "",
-             "Latest runs: " + "; ".join(f"{labels[m]} {run_label(r['run'])}" for m, r in latest.items()) + ".", "",
+             "Latest runs: " + "; ".join(f"{labels[m]} {run_desc(r)}" for m, r in latest.items()) + ".", "",
              "Per MT day, for each target. **Signal** = share of members with measurable water that day "
              "(≥1 mm), averaged over the models (lowest–highest model). **Water** = median of the models' median daily "
              "water (lowest–highest model), raw ~25 km grid: compare runs and models, never use as a "
@@ -403,18 +424,22 @@ def main():
     shown = [m for m in models if m.get("table", True)]
 
     # 1. Which models have a new full-length run?
-    todo = {}
+    todo, own = {}, {}
     for m in models:
-        run = model_run(m.get("meta", m["id"]))
+        run, end = model_meta(m.get("meta", m["id"]))
         rc = run.strftime("%Y%m%d%H") if run else None
         have = (root / "runs" / m["id"] / f"{rc}.json").exists() if rc else False
-        print(f"{m['label']}: latest run {rc}; archived={have}")
+        short = bool(run and end and end < run + dt.timedelta(days=cfg["forecast_days"] - 2))
+        print(f"{m['label']}: latest run {rc}; ends {end:%m-%d %HZ}{' (short run)' if short else ''}; archived={have}"
+              if end else f"{m['label']}: latest run {rc}; archived={have}")
         if run and run.hour in cfg["run_hours_utc"] and not have:
             todo[m["id"]] = run
+            if short:
+                own[m["id"]] = end.isoformat(timespec="minutes")
 
     # 2. Fetch and reduce
     new = {mid: {"model": mid, "run": run.strftime("%Y%m%d%H"), "fetched": now.isoformat(timespec="minutes"),
-                 "sites": {}} for mid, run in todo.items()}
+                 **({"own_until": own[mid]} if mid in own else {}), "sites": {}} for mid, run in todo.items()}
     want = [m for m in models if m["id"] in todo]
     suffix = {m["id"]: (f"_{m.get('suffix', m['id'])}" if len(want) > 1 else "") for m in want}
     for site in cfg["sites"] if todo else []:

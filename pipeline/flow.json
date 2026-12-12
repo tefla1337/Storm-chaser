@@ -3,9 +3,11 @@
   "keep_days": 7,
   "run_hours_utc": [
     0,
-    12
+    6,
+    12,
+    18
   ],
-  "_run_note": "Only 00z and 12z runs are full length (15 days) for IFS ENS; Open-Meteo pads 06z/18z with the older run, so those are skipped.",
+  "_run_note": "Every cycle (Dec 12): Open-Meteo keeps only the newest run, so skipping 06z/18z lost the 00z/12z whenever a check missed its ~6 h window. 06z/18z IFS ENS end at +144 h and are padded with the older run; that horizon is stored as own_until and shown in the headers. AIFS ENS and GEFS are full length every cycle.",
   "forecast_days": 16,
   "wet_mm_6h": 1.0,
   "wet_day_mm": 1.0,

@@ -27,7 +27,12 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
 
-**If a generated branch is missing or stale** (newest commit older than ~18 h, or no `latest/`):
+**First thing every scan: dispatch `flow` once** (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/dispatches -f ref=main`),
+then read the playbook and experts and fetch the branch ~5 min later. GitHub drops most scheduled
+runs here (Dec 12), and the fetcher now stores whatever cycle is newest (00/06/12/18z), so this
+dispatch guarantees fresh ECMWF flow every scan. A 06z/18z IFS header says where the older run takes over.
+
+**If another generated branch is missing or stale** (newest commit older than ~18 h, or no `latest/`):
 dispatch its Action once (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/<flow|obs|plumes|climo>.yml/dispatches -f ref=main`; `climo` is stale only after ~8 days),
 do the other reading, and check back after ~5 min. Still nothing: say so in the brief's data-gaps line.
 Don't run the fetchers from the cloud shell instead: Open-Meteo resets connections from here.
@@ -56,12 +61,15 @@ characters): for any destination at WATCH or higher, and weekly for the season n
   the ECMWF ENS and the AIFS ENS. Each row is one run, newest at the top, so the read is the drift:
   growing, steady or shrinking, and whether it's the timing or the amount that moves. Use QPF, not
   WeatherBell snow (10:1 ratio). Details and codes: "WeatherBell" below.
-- **Seth Linden** when Colorado has snow in the next 5 days or a Colorado storm is at WATCH: the newest
-  one or two posts from `sethsweather.com/weather-report` (public; built-in browser or web fetch), plus
-  his map if a post has one. If the site has nothing from the last day, fall back to the Facebook group
-  (Claude in Chrome; `facebook.com/groups/212623405490878`), newest one or two posts, no feed
-  scrolling. Paraphrase. Log his call in the open Colorado `live/` file
-  so it gets scored.
+- **Seth Linden** when Colorado has snow in the next 5 days or a Colorado storm is at WATCH (Aybars,
+  Dec 12: his live posts are on Facebook, not the website). Claude in Chrome (Aybars is signed in),
+  his main page **`facebook.com/SethsWeatherReport`**: the group only reshares some of these, and the
+  website lags by a day or more. One JS call after the page loads: click the first few "See more"
+  buttons (`div[role="button"]` with text "See more"), then read `innerText` of the first 3
+  `div[aria-posinset]` posts (strip the "Facebook" filler). Each post starts with a stamp like
+  "12/11/26 9:45pm". Take posts from the last ~24 h, plus his map if one has it (one screenshot of
+  the image only). No feed scrolling beyond that. Fallback: `sethsweather.com/weather-report`.
+  Paraphrase. Log his call in the open Colorado `live/` file so it gets scored.
 
 **While a storm with an open `live/` call is falling, and the morning after** (Utah or Jackson)
 - OpenSnow `location/<alta|jacksonhole>/weather-stations` page text (~2,500 characters): new snow in
