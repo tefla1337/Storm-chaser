@@ -81,8 +81,10 @@ run: `pipeline/SCAN.md`.
    always-on computer, where he's signed in: OpenSnow posts and resort pages, WeatherBell multi-run
    and member charts when a storm is on the radar, Seth's Weather Report when Colorado has a storm.
    No passwords in GitHub. Modest pace; store numbers and short notes, never copies.
-4. **Later:** a rarity percentile for each forecast cycle from the Alta-Collins and SNOTEL history;
-   CAIC 2 km Colorado points (lane C).
+4. **Rarity (built Dec 11):** a weekly climatology lane (`climo` branch, Alta-Collins daily since
+   2004–05 plus SNOTEL) gives each WATCH a simple common / notable / rare / very rare read, ski
+   quality first (light snow, cold water), water second. No "chance it's the season's best": seasons
+   vary too much to check it (Aybars, Dec 11). **Later:** CAIC 2 km Colorado points (lane C).
 
 Open-Meteo and the Utah products supply the ensemble *numbers*; the NBM is the baseline everyone
 adjusts from; WeatherBell is for eyes on run-to-run drift and member clusters.

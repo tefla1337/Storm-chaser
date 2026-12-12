@@ -1,0 +1,50 @@
+name: Storm rarity climatology
+
+# Weekly, Monday ~2:37 am MT. Past Alta seasons are cached on the branch, so a normal run makes
+# one Alta request (current season) and one SNOTEL request per station.
+on:
+  schedule:
+    - cron: "37 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: climo
+  cancel-in-progress: false
+
+jobs:
+  climo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main (script and station list)
+        uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Check out the climo branch (or start it)
+        run: |
+          git clone --depth 1 --branch climo "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
+            || { mkdir archive && cd archive && git init -q -b climo; }
+
+      - name: Build climatology
+        run: python3 main/pipeline/build_climo.py main/pipeline/obs.json archive
+
+      - name: Publish (single commit; keeps the data/ cache)
+        run: |
+          cd archive
+          cat > README.md <<'EOT'
+          # Storm rarity climatology (generated)
+          Written weekly by `.github/workflows/climo.yml` on main. Read `latest/climo.md`.
+          `data/alta_collins_daily.csv` caches Alta's published daily Collins record (alta.com/weather,
+          season chart) so past seasons aren't re-requested. SNOTEL: USDA NRCS AWDB (public domain).
+          EOT
+          rm -rf .git
+          git init -q -b climo
+          git config user.name "climo-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Climo $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" climo

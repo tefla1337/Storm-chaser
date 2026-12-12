@@ -16,6 +16,7 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio)
   - `obs`: `latest/obs.md`
+  - `climo` (weekly): `latest/climo.md`, only when something is at WATCH or higher (see Think)
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
@@ -27,10 +28,10 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
 
 **If a generated branch is missing or stale** (newest commit older than ~18 h, or no `latest/`):
-dispatch its Action once (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/<flow|obs|plumes>.yml/dispatches -f ref=main`),
+dispatch its Action once (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/<flow|obs|plumes|climo>.yml/dispatches -f ref=main`; `climo` is stale only after ~8 days),
 do the other reading, and check back after ~5 min. Still nothing: say so in the brief's data-gaps line.
-Don't run the fetchers from the cloud shell instead: Open-Meteo resets connections from here and
-SNOTEL is blocked (Dec 11). The Utah text script works locally only with the emSign root added
+Don't run the fetchers from the cloud shell instead: Open-Meteo resets connections from here.
+(SNOTEL and alta.com did answer from a cloud session on Dec 11 late evening, but keep it in the Actions.) The Utah text script works locally only with the emSign root added
 (`SSL_CERT_FILE` = the normal bundle + `pipeline/certs/emsign-root-ca-g1.pem`).
 
 **Colorado by resort** (built-in browser, `opensnow.com/location/<slug>/snow-summary`, ~3,200
@@ -97,6 +98,14 @@ value and confidence, ski quality, then the chase call against the Colorado base
 so far. Apply the effort ladder in `pipeline/PROPOSAL.md`. Rules are defaults, not vetoes: surface a
 possibly great storm as a WATCH rather than filter it out.
 
+**Rarity (for anything at WATCH or higher; Aybars, Dec 11):** a simple read of how rare the cycle is
+in an average season, ski quality first. From `latest/climo.md`: put the forecast in the same units
+(Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold water, i.e. water
+falling with station temps ≤25 °F, roughly 700 hPa ≤ -9 °C) and call it common / notable / rare /
+very rare, then give the water tier. A wet storm (water two tiers above the ski measure) is called
+wet, not rare. Forecast wind (P6) can knock the call down a tier. Don't estimate the chance it's
+the season's best: seasons vary too much for that to be checkable.
+
 ## 3. Write
 1. **`live/briefs/YYYY-MM-DD.md`** (date in MT), this format (Aybars, Dec 11 2026: high level
    first, then plain-English analysis, then per-location need-to-know, then the big picture):
@@ -116,7 +125,8 @@ possibly great storm as a WATCH rather than filter it out.
 
    ## By location        [only the need-to-know; a quiet place is one line]
    **Jackson — WATCH.** 2–4 short bullets: how much and how good (range, most likely, light or
-   heavy, wind), how sure, the plan (which day, when we decide). An expert's take only where I
+   heavy, wind), how rare ("rare for an average season", ski quality first), how sure, the plan
+   (which day, when we decide). An expert's take only where I
    disagree, in a clause.
    **Colorado** always gets one line per resort in play (Steamboat, Winter Park, A-Basin, Copper,
    Aspen): amount and best morning, plus % open when terrain limits it. Split Jackson/Targhee or

@@ -48,8 +48,9 @@ Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird a
 - **So the real question is relative:** Tier 1, is this plausibly *the* best cycle? Tier 2, is it
   one of the top few? On a bad year the best storm may still be mediocre; on an average year the best is
   usually a big one.
-  - Planned system support (phase 2): place each forecast cycle in the historical distribution
-    of storm cycles at the site (rarity percentile), alongside season-to-date and the outlook.
+  - System support (built Dec 11, `pipeline/RARITY.md`): a simple rarity read for each cycle (is this
+    rare for an average season?), ski quality weighted above water, since big-water AR storms can ski
+    like slop. Not a "season's best" probability: seasons vary too much to make that checkable. `[yours]`
   - With a fixed number of chases, the bar should start high early in the season and come down
     as the season runs out with chases unused. `[prior]` (a standard limited-choices decision rule)
 - **Target conditions for a Tier 1 or 2 trip:** 20–40" across the cycle, right-side up, low density

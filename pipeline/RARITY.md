@@ -1,8 +1,16 @@
-# Rarity: research notes and a proposal (Dec 11 2026)
+# Rarity: research notes and design (Dec 11 2026)
 
-ROADMAP §4 item 4 and `chase-rules.md` (season-level bar) ask: is this cycle plausibly *the* best of
-the season (Tier 1) or one of the top few (Tier 2)? This note says what data can answer that, shows
-prototype numbers, and proposes a design. **Nothing is built; the design needs Aybars's OK.**
+**Decided with Aybars, Dec 11:** build the climatology lane (`climo.yml`, `build_climo.py`, `climo`
+branch). The read is simple: is this cycle rare for an average season? Ski quality counts slightly
+more than water, because AR storms can bring huge water and ski like slop or wind board. No "chance
+it's the season's best": seasons vary too much for that to be checkable. Percentiles can be quoted
+but aren't the headline.
+
+**What's built:** see `pipeline/README.md` (lane G) and `latest/climo.md` on the `climo` branch.
+Alta's own daily Collins record (new snow, water, density since 2004–05) turned out to be published
+behind the season chart on alta.com/weather; that's now the LCC source, with light snow (≤10%
+density) as the headline measure. SNOTEL cold water (water on days ≤25 °F) covers every other target.
+The research below led to it.
 
 ## 1. Data
 
@@ -10,7 +18,7 @@ prototype numbers, and proposes a design. **Nothing is built; the design needs A
 |---|---|---|---|---|
 | SNOTEL daily (NRCS AWDB API) | Accumulated precip (water), SWE, depth, temp | Snowbird 1989–, Phillips Bench 1979–, Targhee 2006–, Berthoud/Copper/Grizzly/Tower/Independence 1978–80–, Loveland 1992–; Atwater 2022–, Castle Peak 2024– (too short) | Public, no key; reachable from cloud sessions and Actions (tested Dec 11, one call per station) | **Use now** for water |
 | JHMR Rendezvous Bowl / Raymer plots (BTAC "white sheet") | Daily new snow and water, by hand | 1974– | BTAC Snowpack Tracker and the archive's historical-data page | **Best Jackson source** for inches; check access before relying on it |
-| Alta-Collins study plot | 12-hourly new snow and water | 1980– | Season and month totals in Alta's posts; daily data held by Alta Patrol / U of U, not public | Season context only, unless Jim or Alta share it |
+| Alta-Collins study plot | Daily new snow, water, density | 2004–05 on alta.com (plot since 1980) | Alta's season chart (`/ajax/snowfall-history`, one POST per season); older seasons list snow days only | **In use** (lane G) |
 | Resort season totals (OnTheSnow, recaps) | Season and month totals | ~10–15 yr | Public | Context only |
 | Colorado plot data | — | — | None found like BTAC's | SNOTEL only |
 
@@ -56,7 +64,7 @@ Spot checks against cases (Snowbird 5-day percentile of all events): Jan 2–9 2
 Jan 2024 90th, Apr 2023 89th, Mar 2025 80th, Feb 2018 49th. These line up with how the cases ranked.
 Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-length window.
 
-## 3. Proposed design (for discussion)
+## 3. Design notes (first proposal; superseded where the decision above differs)
 
 1. **Climatology tables (new lane, rebuilt monthly or once a season).** Per target: event
    percentiles (3- and 7-day water), season-best and 3rd-best distributions, by month. A small
@@ -72,7 +80,9 @@ Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-
    mid-December, an early-season Tier 1 GO should need roughly a 90th-percentile cycle. The bar
    falls as the season runs out (the limited-choices rule in `chase-rules.md`). Tune with Aybars.
 
-## 4. Questions for Aybars
-- OK to build step 1 (a new data lane) and the scan addition in step 2?
-- Rank by 7-day cycle water, or by a "good days" measure (cold, light wind) too?
-- Reach out to Jim or Alta for the Collins record?
+## 4. Still open
+- Jackson inches: BTAC Rendezvous Bowl (1974–). The archive form refused a scripted POST (Dec 11);
+  try the Snowpack Tracker, or ask BTAC.
+- Other resorts' published daily histories (Snowbird, JHMR, Winter Park): check like Alta's.
+- Pre-2004 Alta-Collins: Jim likely knows how to get it; low priority.
+- Wind isn't in any of these records; the scan applies P6 from the forecast.

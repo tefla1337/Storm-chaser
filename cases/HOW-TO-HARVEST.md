@@ -15,6 +15,12 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
   scripts are off on that site, so use navigate + get_page_text, `max_chars` ~4,000–7,000).
 - Read the arc: one post 3–5 days before, one the day before / day of, and the recap after.
   Three to five posts per cycle is usually enough.
+- **Pace (Aybars, Dec 11: don't risk the account).** OpenSnow is read through his paid login, so
+  browse like a person: one page at a time, at least ~20–30 s between page loads, no more than ~25
+  OpenSnow pages in a session and ~50 in a day, no scripted loops or ID scans (Dec 11 a ~60-request
+  ID scan happened once; don't repeat it). Find post IDs with web search or the Previous / Next links.
+  Same courtesy for Facebook (also his login). Public sites (Jim's blog, IEM, sethsweather.com,
+  alta.com) can go a bit faster, but still one request at a time.
 
 ## 2b. Seth Linden
 - **Website first:** `https://sethsweather.com/weather-report` lists every post since Nov 2024 by
