@@ -85,6 +85,9 @@ the repo or the Project.
   Load it, get the chart's URL with page JS
   (`[...document.images].map(i=>i.src).filter(s=>/meteogram/.test(s))`), open that image URL and
   take one screenshot (1226×808, ~1.5k tokens). Don't screenshot the page around it.
+  Dec 12: in the built-in browser, opening the image URL started a download instead. Replace the
+  page body with the image instead (`document.body.innerHTML='<img src="…" style="width:100vw">'`,
+  one JS call after the page loads), then take one screenshot.
 - Products: `total_precip_multirun` (Multi-run Total QPF), `indiv_qpf` (Member View & Mean, Total QPF).
   Models: `ecmwf-ensemble`, `ecmwf-aifs-ensemble`.
 - Stations (nearest WeatherBell has; valley airports are proxies, so read trend, not amount): Alta
