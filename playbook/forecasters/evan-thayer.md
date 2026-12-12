@@ -37,6 +37,7 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2025-02-13 (pattern, D-4) | final storm then dry through end of Feb | dirty ridge, mostly dry into early March | hit |
 | utah-2017-02-06 (AR, D-1 → D-0) | up to 30" dense above 7,500 ft → 1–2 ft, high end hard | Alta 5", Snowbird 9"; Brighton 17", Beaver Mtn 23" | far high in LCC (WSW skunk); hit for SW-favored areas |
 | utah-2017-02-06 (Feb 10–11, D-0) | 6–12" way up high; Sat AM the window | Sticky, then right side up; no total found | hit (qualitative) |
+| utah-2018-02-18 (D-1) | 10–20" most, LCC up to 2 ft (middle of 12 km and 3 km NAM) | 12–23" resorts, Alta 22" | hit |
 | utah-2022-11-28 (D-5) | "a foot or more" if the trend holds | 10–17" N Utah | hit |
 | utah-2022-11-28 (D-0) | 6–12" most, up to 18" LCC with lake enhancement | 14–15" Cottonwoods; band missed | hit; LCC upside didn't come |
 

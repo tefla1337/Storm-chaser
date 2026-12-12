@@ -18,7 +18,7 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:5 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
+**Evidence:** `[case:6 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
 (NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition.)  **Reviewed:** 2026-12-11
 
 ### Westerly orographic storms (weak dynamics)
@@ -29,8 +29,10 @@ percentiles; the Teton orographic rule holds here too.  **Status:** working
 ### Lake-effect bands
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band
 happy". Use the ensemble range plus climatology (upper Cottonwoods favored over many events).
-**Status:** observed  **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]` `[expert: Evan Thayer, 2026-12-10]`
-`[case:1 utah-2022-11-28]` (NWS >80%, CAMs unanimous; band formed, missed LCC; HRRR ~24" vs 14")
+**Status:** working  **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]` `[expert: Evan Thayer, 2026-12-10]`
+`[case:2 utah-2022-11-28, utah-2018-02-18]` (forecast bands missed LCC or added little; the band that
+mattered in 2018 wasn't forecast). In extreme cold (650 hPa below ~-20°C) SLR runs lower and band
+amounts disappoint `[expert: Jim Steenburgh, 2018-02-19]`.
 U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior]`.  **Reviewed:** 2026-12-11
 
 ### Frontal passage

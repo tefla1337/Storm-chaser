@@ -27,10 +27,12 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
   to a third of them). Aybars can paste those.
 - Facebook mechanics: Claude in Chrome (Aybars's Chrome, signed in). Group: `facebook.com/groups/212623405490878`. Use the
   group's own search to land on the posts for one cycle; don't scroll the feed to collect posts.
-- What search can do (tested Dec 11): keyword search plus a year filter, results newest first. It
-  doesn't match his date stamps and can't narrow to a month, so older storms are hit or miss. Cap it
-  at 3 searches per cycle (resort + distinctive storm words); if nothing turns up, note "Seth: not
-  found" in the case and move on.
+- What search can do (tested Dec 11): keyword search plus a date filter, results newest first. The UI
+  offers years only, but the `filters` URL parameter takes a day range: base64 of
+  `{"rp_creation_time:0": "{\"name\":\"creation_time\",\"args\":\"{...start_day: 2025-3-19, end_day: 2025-3-23...}\"}"}`
+  (args also need start_year, end_year, start_month, end_month). Build it in page JS and search a
+  common word (`snow`, `mountains`) for the cycle's 3–5 days: that lands on every post in the window.
+  Cap it at 3 searches per cycle; if nothing turns up, note "Seth: not found" (or "away") and move on.
 - Read post text only, 3–5 posts per cycle: 3–5 days before, the day before, and any recap. Store his
   numbers, timing, which resorts he favored and why, in short paraphrase. Never copy posts or comments.
 - Human pace: one cycle at a time, within the daily 3–5. If Facebook shows a checkpoint or rate notice,

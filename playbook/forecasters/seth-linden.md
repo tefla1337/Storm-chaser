@@ -34,6 +34,10 @@ still paste posts that matter. Store short paraphrased notes and calls, never co
   10–20" with "significant upside"). `[case:1 colorado-2025-02-21]` So far he runs high in SW flow and
   low in big NW flow: if it holds, NW flow is where to lean above his numbers.
 
+- Named the finale and the warm, dry week after it at D-3, with resorts north of I-70 favored, in
+  NW flow; beat OpenSnow's D-4 by a wide margin. `[case:2 colorado-2025-03-23, colorado-2025-02-21]`
+- Away for stretches (holidays, spring break); log "Seth: away" rather than "not found".
+
 Add calls from his posts to `live/` logs and Colorado cases, then score them here.
 
 ## Calibration so far
@@ -43,4 +47,9 @@ Add calls from his posts to `live/` logs and Colorado cases, then score them her
 | colorado-2025-02-21 | Finale map, Thu 2pm – Fri 9am (D-1): Winter Park 7–13, Vail/Breck 5–10 | Winter Park 11 | Hit, right resort favored |
 | colorado-2026-02-18 | First wave to 5am Wed (D-1 AM): San Juans 10–16, Elks 9–15, NW 6–12, Summit/Grand/Clear Creek 4–10 | 48 h to Wed AM: San Juans 12–15, Aspen 9–12, Steamboat 9, Vail 7, Copper 6, Breck/A-Basin 4, Winter Park 2 | Hit west and south; low end to below east of Vail Pass |
 | colorado-2026-02-18 | Map to 8am Thu (D-1 PM): Aspen 24–36, Wolf Creek 30–40, Steamboat/Vail 12–18, I-70 east of Vail Pass 9–15 | 72 h: Aspen 19–20, Wolf Creek 28, Steamboat/Vail 13, Loveland 10, Copper 8, Breck/Winter Park 6, A-Basin 5 | Ranking right, amounts high (Aspen below his low end; I-70 about half) |
+| colorado-2025-03-23 | Tue storm (D-1): 6–12" ski areas, west of Vail Pass favored | Winter Park 9", Highlands/Steamboat 8", Vail 5", BC 4" (24 h, plus 1–4") | Amounts in range; placement wrong (he said so) |
+| colorado-2025-03-23 | Clipper Thu night – Fri (D-1): 2–6" north-central | Winter Park 5" | Hit (Joel: coating–2") |
+| colorado-2025-03-23 | Finale Sat (D-3): 6–12" favoring north of I-70; big warm-up after | Winter Park 12" Fri night – Sat night, A-Basin 9"; warm, dry week | Hit, best call on file at D-3 |
+| colorado-2024-12-27 | Finale rest of Mon (D-0): 1–5" north-central | Winter Park 5" by day + 1" | Hit |
+| colorado-2024-04-27 | Upslope storm (D-4): strongest Sat – Sun; 1–3" liquid for the Front Range / northern CO; foothills heavy snow | Den/Bou 1.25–3" rain, foothills 10–26"; I-70 resorts 12–20" over 72 h, little on Sat | Hit on where the water went; no resort call |
 | colorado-2026-02-18 | Fri wave (D-0): I-70/locals 4–8, Elks–San Juans 6–16, San Juans a foot+ | 48 h to Sat: Wolf Creek 32, Silverton/Purgatory 12, Snowmass 8, Highlands 4, Copper/Winter Park 5, A-Basin 2, Keystone 1 | San Juans hit; Aspen and I-70 at or below the low end |

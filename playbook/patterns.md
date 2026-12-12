@@ -34,8 +34,8 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:12 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09]` `[yours]` `[prior]`
-**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:13 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18]` `[yours]` `[prior]`
+**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
 **Rule:** a modest front plus hoped-for lake-effect bands is a lottery; don't drive 8 hours for it.
@@ -47,7 +47,7 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 **Note:** cold *orographic* NW flow in LCC is a different, better bet than band placement; see
 `model-trust.md` (Cold NW flow, Little Cottonwood). Decide which one the storm is. Lake enhancement
 riding on a strong cold front and long NW flow is the good kind and beat forecasts
-`[case:1 utah-2025-03-17]`. Weak NW-flow fronts can surprise in LCC `[case:1 utah-2024-12-13]`,
+`[case:2 utah-2025-03-17, utah-2018-02-18]`. Weak NW-flow fronts can surprise in LCC `[case:1 utah-2024-12-13]`,
 but nobody forecast it, so it isn't chaseable. A band forecast at >80% with CAMs unanimous formed
 and went to the valley; the front and orographics gave the middle of the range `[case:1 utah-2022-11-28]`.  **Reviewed:** 2026-12-11
 
