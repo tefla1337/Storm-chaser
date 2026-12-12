@@ -27,9 +27,12 @@ Primary input for Aspen (drive-range) calls and a second voice on the I-70 resor
 | colorado-2025-03-23 (after, D-0) | Dry and very mild Mon–Fri; ski new snow early | Dry, mild week | hit |
 | jackson-2017-12-27 (Wed wave, D-0) | 4–8" cut to 2–4" | ≤1" | high |
 | jackson-2017-12-27 (main storm, D-1 → D-0) | 12–18"+ → 8–14" | ~2" | far high (mild, jet-dependent) |
+| jackson-2017-02-06 (SW AR wave, D-0) | JHMR 12–18", Targhee 6–12" by Tue AM | 15" / 9" | hit |
+| jackson-2017-02-06 (quality, D-0) | Ski early in the week; Thu–Fri poor, snow levels 7–8k ft | Rain-affected AR days; resort closed anyway | hit |
 
 - Wrote the Jackson posts in 2017–18. Called a mild, jet-dependent Teton storm "deep" at D-1 after
-  a low-confidence D-2; it busted. `[case:1 jackson-2017-12-27]`
+  a low-confidence D-2; it busted. `[case:1 jackson-2017-12-27]` Nailed the SW-flow AR wave and its
+  JHMR-over-Targhee split in Feb 2017. `[case:1 jackson-2017-02-06]`
 
 ## How to weight him
 Primary for Aspen, co-primary with Joel Gratz for I-70. His D-2 totals in a big cycle may need

@@ -17,7 +17,7 @@ The library leans on 2025–26, a record-warm season. Balance it.
 |---|---|---|
 | Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-12 / 2025-01 storms |
 | Normal and cold seasons, Jackson | Same | filed: jackson-2024-01-09 (cold, nearly 4 ft; paired with utah-2024-01-12). More 2022–23 and 2023–24 storms welcome |
-| Wind busts (good totals, bad skiing) | P6 thresholds | filed: jackson-2025-03-13, jackson-2026-03-10 (wind week, little snow), utah-2017-02-06 (Utah SW wind). Still wanted: a big-total Jackson storm ruined by wind in a normal season. Lead: Jim's "The Jackson Windstorm" (Feb 14 2017) |
+| Wind busts (good totals, bad skiing) | P6 thresholds | filed: jackson-2025-03-13, jackson-2026-03-10 (wind week, little snow), utah-2017-02-06 (Utah SW wind). jackson-2017-02-06 (record AR week, valley windstorm, resort closed). Still wanted: a cold big-total Jackson storm ruined by ridge-top wind |
 | Colorado local finales and busts | Tier 3 decisions, baseline | filed: colorado-2024-12-27, colorado-2024-04-27; more Copper / A-Basin cycles welcome |
 | Lake-effect hits and misses | P4 vs cold NW-flow rule | live/utah-2026-12-12 verification (after Dec 14); filed: utah-2025-03-17 (lake-enhanced hit), utah-2022-11-28 (confident band missed LCC). utah-2018-02-18 (unforecast frontal band hit LCC; forecast band added 3"). Still wanted: a forecast band that hit. Searched Jim's archive Dec 11 2026 and found none: Nov 25–26 2019 (forecast band went to the Oquirrhs) and Feb 1–2 2022 (western valley) were more misses; LCC band hits on record were unforecast (Feb 2018 frontal band, Dec 30 2021 SW-flow band off the Oquirrhs, Apr 2011). Leave this open for the live logs. Second weak-trough miss lead: Feb 1–2 2022 (Jim's "About Last Night": Alta 1" at -2°F, heaviest in the western valley and Oquirrhs) |
 | Forecast busts (big call, small storm) | Calibration in the other direction | filed: utah-2024-12-13 (mild), colorado-2024-04-27, jackson-2017-12-27 (consensus 12–28", ~2" fell), utah-2017-02-06 (1–2 ft called, Alta 5") |
@@ -75,4 +75,5 @@ the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) an
 - utah-2018-02-18 (gap case: lake bands both ways on a strong cold front; Dec 11 2026)
 - colorado-2026-03-06 (Seth step 3: over-performing slow low, jet-streak wave, then heat; Dec 11 2026)
 - utah-2025-12-05 (dense AR base-builder; ENS beat GEFS on the next week's track; Dec 11 2026)
+- jackson-2017-02-06 (record AR week, valley windstorm closed JHMR five days; pairs with utah-2017-02-06; Dec 11 2026)
 - Seth backfill step 1 complete (Dec 11 2026): colorado-2025-03-23, colorado-2024-12-27, colorado-2024-04-27

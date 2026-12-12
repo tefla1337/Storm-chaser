@@ -69,6 +69,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2025-03-17 (D-2) | SLC | Mountains 6–12", locally more in upper Cottonwoods; lake-effect showers possible | LCC 30" / 2.05"; valley band transient | low |
 | jackson-2024-01-09 (D-3) | RIW | "More potent system" late Tue; ensembles split on timing and amounts | 17–20" by Thu AM | vague but right direction |
 | jackson-2024-01-09 (D-1, storm 2) | RIW | Weekend amounts decreased; High Wind / blizzard west of the Divide Fri (80–90%) | 14–17" Thu–Fri; 66 mph tram; weekend storm went south | hit on wind and the weekend trend |
+| jackson-2017-02-06 (D-1) | RIW | Up to 20" Tetons through Fri, then 12–22" heavy wet snow; 2.75–3" water mtns, 1.5–2" valley mostly rain; flood watch | 1.8" / 24 h at Rendezvous; 76" in 7 days; ~1.6" rain in town | high-impact call right; snow total low for the week |
+| jackson-2017-02-06 (wind, D-0) | RIW | 700 mb SW to 70 kt; wind products east of the Divide only | 90+ mph valley gusts reported, poles down | missed the Jackson valley windstorm |
 | jackson-2017-12-27 (D-3) | RIW | Fri–Sat: models "in general disagreement", took the Canadian middle | ~2" | useful flag |
 | jackson-2017-12-27 (D-1) | RIW | Winter Storm Warning; 20–28" above 9,500 ft, locally 34" | ~2" (5–6" for Dec 27–30) | far high |
 | utah-2017-02-06 (D-0) | SLC | Winter Storm Warning N of I-70: 1–2 ft, ridge gusts >80 mph | Alta 5", N Wasatch 14–23"; Ogden Peak 94 mph | hit north and on wind; far high in LCC |

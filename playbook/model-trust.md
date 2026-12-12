@@ -96,7 +96,7 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 **Rule:** the track picks the destination: a northern track or inland split favors the Tetons; a
 southern track or AR into the Great Basin favors the Wasatch (wetter, warmer, more closures) while the
 Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, not the blend.  **Status:** working
-**Evidence:** `[case:6 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13, jackson-2024-01-09, utah-2024-01-12, utah-2025-12-05]` (ENS beat GEFS on a northern AR track, Dec 2025) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
+**Evidence:** `[case:6 jackson-2025-12-24, utah-2025-12-24, utah-2024-12-13, jackson-2024-01-09, utah-2024-01-12, utah-2025-12-05, jackson-2017-02-06]` (ENS beat GEFS on a northern AR track, Dec 2025; Feb 2017 AR: Tetons hammered, LCC skunked) `[expert: Evan Thayer, 2025-12-27]`  **Reviewed:** 2026-12-10
 
 ### Warm vs cold solutions at D-3
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.

@@ -15,7 +15,7 @@ mph at the JHMR tram.
 **Do:** default SKIP outside Colorado; look for the exit (P8). Override if a specific storm in the
 pattern comes in cold enough and calm enough to ski well. Windows inside it
 (cold morning before the warm front, day after a cold front) are still dense and wind-affected.
-**Evidence:** `[case:6 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05]` `[yours]`
+**Evidence:** `[case:7 jackson-2025-02-01, jackson-2025-12-17, jackson-2025-12-24, utah-2025-12-24, utah-2017-02-06, utah-2025-12-05, jackson-2017-02-06]` `[yours]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P2 — Upside-down storm
@@ -64,7 +64,7 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Overrides P7:** when the last storm is itself too big, the "finale" day can be lost behind a closed road.
 **Check the other destination:** the same week can be too big (and warm) in one and right-sized and cold
 in the other `[case:1 jackson-2024-01-09]`.
-**Evidence:** `[case:4 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
+**Evidence:** `[case:5 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26, jackson-2017-02-06]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-10
 
 ## P6 — Wind board
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
@@ -76,7 +76,7 @@ in the other `[case:1 jackson-2024-01-09]`.
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
-**Evidence:** `[case:9 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
+**Evidence:** `[case:10 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06, jackson-2017-02-06]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high
