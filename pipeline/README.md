@@ -44,3 +44,7 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
   BTAC's Raymer and Rendezvous Bowl plots; OnTheSnow has only monthly and season totals for JHMR, Snowbird
   and Winter Park, with gaps; Snowstash's daily reports start in 2025. Alta stays the only resort daily
   record; SNOTEL covers the rest.
+
+**External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` at 09:30/21:30 UTC and
+`plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
+(Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.

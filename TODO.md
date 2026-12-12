@@ -13,8 +13,11 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    the headers; the scan dispatches `flow` at its start. First IFS ENS run captured (06z Dec 12).
    Plumes and obs don't lose data when late (Utah keeps past runs; SNOTEL any time). Optional, if
    freshness matters for the afternoon look: an external trigger (cron-job.org + fine-grained token
-   with Actions write on this repo) for ~09:30 and ~21:30 UTC. **Dec 12: Aybars said yes; setting it up
-   together** (he holds the token; it never goes in the repo).
+   with Actions write on this repo). **Built Dec 12:** cron-job.org (Aybars's account) POSTs a
+   `workflow_dispatch` to `flow` at 09:30/21:30 UTC and `plumes` at 11:30/23:30 UTC; both test runs
+   returned 204 and started runs. Token: fine-grained, Storm-chaser only, Actions read/write, expires
+   **Dec 12 2027** (renew then). It lives only in cron-job.org. If those runs stop appearing, check the
+   cron-job.org job history first.
 2. ~~**Daily brief:** review the first briefs with Aybars~~ **Done Dec 12: good as is** (format, length, OpenSnow reads).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
