@@ -7,11 +7,13 @@ roadmap, pipeline design) still need Aybars's OK.
 The library is big enough for now (39 cases, audited). Energy goes to the live season: use the
 pipeline on real storms, verify calls, and harvest only to fill named gaps.
 
-1. **GitHub schedules are unreliable** (found in the Dec 12 check-in): since the repo was created, ~3 of
-   ~25 scheduled runs fired, in a burst at 08–12 UTC. Lost the Dec 12 00z IFS/AIFS/GEFS flow runs (Open-Meteo
-   keeps no past ensemble runs); plumes 00z saved by a manual run. Flow now checks hourly in each window.
-   Decide with Aybars: dispatch from his desktop / an external cron, or wait and see. Check-in otherwise done
-   Dec 12 (flow prune bug fixed, NBM and obs fine, 00z plumes posted late: 9:10 am MT).
+1. **GitHub schedules are unreliable** (Dec 12: ~3 of ~25 scheduled runs fired since the repo was made).
+   **Flow fixed Dec 12** (with Aybars): the fetcher now stores every cycle (00/06/12/18z), so a missed
+   check costs freshness, not a run; 06z/18z IFS ENS (+144 h, padded with the older run) are flagged in
+   the headers; the scan dispatches `flow` at its start. First IFS ENS run captured (06z Dec 12).
+   Plumes and obs don't lose data when late (Utah keeps past runs; SNOTEL any time). Optional, if
+   freshness matters for the afternoon look: an external trigger (cron-job.org + fine-grained token
+   with Actions write on this repo) for ~09:30 and ~21:30 UTC.
 2. **Daily brief:** review the first briefs with Aybars (format, cost, OpenSnow reads).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
