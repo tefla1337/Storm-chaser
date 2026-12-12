@@ -102,6 +102,10 @@ All four are now filed in `cases/` (Aspen is partial). Two local day trips are f
 - **Late openings can bake.** In a warm storm, or with sun the next day, terrain that opens a day
   late can ski heavy (Jackson, Feb 2025). Low, sun-facing pods (Copper's Resolution, Highlands' Deep
   Temerity) go first, so ski them at opening and move on.
+- **Storm days need trees.** In flat light, tree-lined terrain (glades, or chutes with trees on both sides,
+  like Jackson's Alta Chutes) skis far better than open slopes. Moderate open pitches are the hardest
+  to read, harder than steep ones. Do: score a storm day by how much tree-protected terrain is likely
+  to be open; save the open bowls for the clear day after. (Dec 12 2026)
 - **The best days are cycle finales.** The last refresh before a forecast dry spell, on a base that recent storms already softened. Even 8–9" can be all-time. (Winter Park Feb 21 2025, A-Basin Mar 23 2025, Alta Apr 3 2026)
 
 ## TODO — needs Aybars

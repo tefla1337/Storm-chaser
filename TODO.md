@@ -26,8 +26,8 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    Dec 12)**, so the Dec 19–22 storm is a Tier 3 watch for Colorado ~Dec 21–22; still track Jackson and
    Utah for verification and rarity, but no out-of-state WATCH for those dates.
 6. **Terrain-opening interview: first pass done Dec 12** (all regions, in `sites/` + two `[yours]` rules in
-   `chase-rules.md`; first research pass done). Still open: Jackson hike-to zones one by one and Targhee
-   (questions sent Dec 12); how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
+   `chase-rules.md`; first research pass done). Jackson zones answered Dec 12; Targhee is out of the decision
+   for now (decide on JHMR). Still open: how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
    towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
 7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).

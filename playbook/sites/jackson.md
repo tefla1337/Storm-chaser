@@ -2,6 +2,9 @@
 
 Out-of-state destination (Tier 1–2 trips). About 8–9 hours' drive from Denver.
 
+**Decide on JHMR.** Targhee stays in the data, but it isn't part of the go/no-go: Aybars has never skied it
+and is unlikely to this season. Look at Targhee only once a Jackson trip is on. `[yours]` (Dec 12 2026)
+
 ## Elevations (approximate, verify)
 | Point | Elevation |
 |---|---|
@@ -67,7 +70,18 @@ General order: see "Terrain opens in order" in `chase-rules.md`. `[yours]` (inte
   `[prior]`
 - **A next-day opening can ski heavy.** On the Feb 2025 trip, hike-to terrain opened a day late,
   after a warm storm and then sun, and the snow had gone heavy. `[yours]` See "Late openings can bake".
-- Open: per-zone timing for the hike-to terrain and Targhee (questions out to Aybars, Dec 12).
+- **By zone** (rough order, earliest first) `[yours]`:
+  - **Rendezvous Bowl:** open when the tram is, at least in part (it's the main way down from the tram).
+  - **Alta Chutes (off Sublette):** his favorite terrain on the mountain; open early, and right away
+    on the Feb 2025 trip. Tree-lined, so they ski well on storm days.
+  - **Tower Three:** about two-thirds of the way up; not first, but well before Casper Bowl.
+  - **Headwall:** usually opens fairly quickly; not worth the hike for him (few turns).
+  - **Expert Chutes:** probably later than the Alta Chutes; individual chutes open one at a time.
+  - **Casper Bowl and the Crags:** worth it, but slow. On the Feb 2025 trip Casper opened only the
+    day after the storm, on the calm day, and the snow had gone off by then.
+  - **Hobacks:** late (no lift of their own, on the side of the mountain). They roast fast in any
+    warmth, and the light goes flat because there are few trees. Skip them in marginal temps.
+  - Corbet's: not on his list; don't track it.
 
 ## Best verification data
 Alan Smith's recaps (totals, snow-to-liquid ratio, density, peak gusts), JHMR and Targhee
