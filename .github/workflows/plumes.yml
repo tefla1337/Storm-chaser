@@ -1,9 +1,11 @@
 name: Archive Utah plumes
 
-# Every 2 hours at :23 UTC. The 00z Utah Snow Ensemble posts around 11 UTC (4-4:30 am MT).
+# Hourly at :41 UTC. The 00z Utah Snow Ensemble posts around 11 UTC (4-4:30 am MT).
+# GitHub drops scheduled runs under load (Dec 11-12: 2 of ~12 two-hourly runs fired), so run
+# hourly and off the busy top of the hour; a check with nothing new costs ~3 requests.
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
