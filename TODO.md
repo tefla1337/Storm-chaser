@@ -18,6 +18,9 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    returned 204 and started runs. Token: fine-grained, Storm-chaser only, Actions read/write, expires
    **Dec 12 2027** (renew then). It lives only in cron-job.org. If those runs stop appearing, check the
    cron-job.org job history first.
+   **Timing gap (Dec 12 check):** the 12z IFS ENS reached Open-Meteo at 23:00 UTC (~11 h after init),
+   after the 21:30 dispatch; caught only by a manual run at 23:21. The 00z IFS likely lands ~11 UTC, after
+   09:30. Suggested: add `flow` dispatches at 11:30/23:30 UTC in cron-job.org (Aybars's account).
 2. ~~**Daily brief:** review the first briefs with Aybars~~ **Done Dec 12: good as is** (format, length, OpenSnow reads).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
