@@ -39,8 +39,9 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    `chase-rules.md`; first research pass done). Jackson zones answered Dec 12; Targhee is out of the decision
    for now (decide on JHMR). Verify site notes on real storm days (rows added to the Utah and Jackson calls and `live/_template.md`). Still open: how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
    towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
-7. **Harvest 1–2 cases a week** (agreed Dec 12; ROADMAP updated): a cold,
-   big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
+7. **Harvesting paused (Aybars, Dec 13)** after jackson-2019-02-23 and utah-2021-02-11 (41 cases, 167 index
+   rows). Restart only on his word; next targets are in `cases/BACKLOG.md`. Meanwhile, if time allows: the
+   Hours backfill for Utah NW-flow rows (IMPROVE, Dec 13), which uses sources already read.
 8. **Hold new builds (agreed Dec 12)** until 3–5 live calls are verified; verification and fixes to what
    exists come first. Exception, built Dec 12 (Aybars asked): the automatic forecast log and scorecard
    (`live/forecasts.csv`, `pipeline/score_forecasts.py`), which covers every storm, chased or not, and

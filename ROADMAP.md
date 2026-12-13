@@ -30,9 +30,10 @@ cancel often, not a confident forecast.
   came out ~7:20 am MT on Dec 10; Jim posts irregularly. If a post isn't out yet, say so in the note.
 - **Weekly:** a one-page `live/season-YYYY-YY.md` note: snowpack and base by region, notable
   storms, chases used. The relative bar ("one of the best?") is judged against it.
-- **Harvesting (changed Dec 13):** 3–4 cases a week, aimed at the missing seasons (2018–19 to 2021–22)
-  and the gaps in `cases/BACKLOG.md`, with extra during dry spells when nothing needs forecasting. Each
-  new case fills its `## Index` rows. Verification of real storms still comes first.
+- **Harvesting: paused (Aybars, Dec 13)** after the first two missing-season cases (jackson-2019-02-23,
+  utah-2021-02-11). Restart only when Aybars says so; then 3–4 cases a week, aimed at the missing seasons
+  (2018–19 to 2021–22) and the gaps in `cases/BACKLOG.md`. Each new case fills its `## Index` rows.
+  Verification of real storms comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
   `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the

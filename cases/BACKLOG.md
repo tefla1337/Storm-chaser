@@ -10,7 +10,7 @@ These matter most: we know how they actually skied for him.
 | utah-2026-04-02 | utah | ~Mar 30 – Apr 4, 2026 | OpenSnow Utah, AFDSLC, WWW, Alta-Collins |
 | colorado-2026-02-18 | colorado | ~Feb 15–20, 2026 | OpenSnow Colorado, AFDGJT |
 
-## Gaps to fill (harvest against these, 3–4 a week; ROADMAP, Dec 13)
+## Gaps to fill (harvesting paused Dec 13 by Aybars; when restarted, 3–4 a week, ROADMAP §2)
 The library leans on 2025–26, a record-warm season. Balance it.
 
 | Gap | Why it matters | Candidates |
