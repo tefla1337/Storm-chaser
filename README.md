@@ -1,203 +1,200 @@
 # Storm Chaser
 
-**My own mountain meteorologist. Every morning it tells me whether any storm in the Rockies is worth
-the drive, which day to ski, how sure it is, and how the snow will actually ski.**
+A forecasting and decision system for chasing mountain snowstorms in the Wasatch (Alta, Snowbird),
+the Tetons (Jackson Hole) and Colorado. It turns ensemble output, NWS discussions and forecaster
+write-ups into a **GO / WATCH / SKIP** call with a best day, a range, a most-likely value and a stated
+confidence. Every call is logged before the storm and scored against what fell.
 
-![How Storm Chaser decides: gather, weigh, decide, keep score, learn](docs/img/how-it-works.svg)
+## The short version
 
-## In plain English
+Snow apps report totals. Totals don't decide whether a storm is worth a multi-day trip. What decides
+it is the order the snow falls in (light on dense skis well, dense on light doesn't), wind during the
+heaviest snow, the snow level, the base underneath, and whether the road stays open. Storm Chaser
+reads the same inputs a mountain forecaster reads and weighs them against a playbook built from 41
+past storm cycles. Each morning it issues one call per region. It writes each forecast down before
+the storm and checks it afterward, so its rules gain or lose trust on evidence rather than on
+opinion.
 
-I live in Denver and chase big snowstorms to Utah (Alta and Snowbird) and Wyoming (Jackson Hole).
-That's an 8-hour drive and a few days off work, so the storm has to be worth it. A weather app tells
-you how many inches are coming. It can't tell you whether those inches will be the best day of the
-season or a waste of the trip: heavy wet snow, wind that shuts the lifts, a road closed for
-avalanches.
+## How it works
 
-Storm Chaser is an AI weather analyst built to answer that question. Each morning it reads the same
-material a professional mountain forecaster would: several computer forecast models, the National
-Weather Service, and the human forecasters I follow. It checks them against a playbook built from
-41 past storms, then sends one short message to my phone: **GO, WATCH or SKIP**, and the best day.
+![System architecture: sources → GitHub Actions ingest → scheduled Claude scan → live/ outputs, with knowledge and feedback loops](docs/img/architecture.svg)
 
-Think of a good financial advisor. They read every analyst report, know which analysts run too
-hot, and keep a record of their own calls so they can't fool themselves. Same idea, for snow.
+**Ingest.** Four GitHub Actions pull model and station data and reduce it to small markdown tables on
+generated branches (`plumes`, `flow`, `obs`, `climo`). No LLM runs in this layer. The daily scan
+reads a few thousand tokens of numbers instead of hundreds of charts. GitHub's cron drops runs, so an
+external scheduler dispatches the main workflows as a backup.
 
-## Why the inches lie
+**Scan.** A scheduled Claude run ([`pipeline/SCAN.md`](pipeline/SCAN.md)) at 10:00 MT, with a second
+look at 17:17 MT after the 12z runs. It follows [`playbook/method.md`](playbook/method.md): big picture
+→ split the storm into phases → pick the tool to trust for each phase → a range with a most-likely
+value and confidence → ski quality → the call against the trip tier's bar. Expert inputs are weighed,
+not repeated: the brief says where it agrees with the NWS or OpenSnow, where it doesn't, and why.
+Signed-in sources (OpenSnow, WeatherBell) are read through a desktop browser on an always-on machine,
+so no credentials live in GitHub.
 
-![Two storms: 30 inches that skis badly vs 12 inches that skis beautifully](docs/img/inches-lie.svg)
+**Knowledge.** The playbook is a set of rule cards: storm patterns, tool trust by setup and lead
+time, site access, and per-forecaster scorecards. The case library holds past storm cycles, split
+into phases in [`cases/INDEX.md`](cases/INDEX.md).
 
-How a storm skis depends on more than how much falls:
-- **The order the snow comes in.** Light snow on top of heavier snow ("right side up") skis
-  beautifully. Heavy snow on top of light snow ("upside down") skis like cement.
-- **Wind during the heaviest snow.** It packs the snow into crust and closes the lifts.
-- **Whether it rains low on the mountain**, how deep the base already is, and whether the road
-  will be open.
+**Outputs.** A daily brief (pushed to a phone), an append-only forecast log
+([`live/forecasts.csv`](live/forecasts.csv)), and a storm log in `live/` for any storm that could
+change a trip.
 
-The system forecasts all of these, not just the total.
+**Feedback.** Storm logs are verified one to two days after the storm. An automatic scorecard compares
+every logged forecast with SNOTEL and with the National Blend of Models (NBM) as it stood at issue
+time. Verified calls count as evidence for the rules, the same as cases.
 
-## A real example: 103 inches you couldn't ski
+## One storm, by lead time
 
-In February 2021, Alta got 103 inches of snow in one week, one of the biggest weeks on record.
-The obvious move is to go. But the last storm buried the only road under avalanche debris. The
-canyon was closed for two and a half days, everyone up at Alta was ordered indoors for 60 hours,
-and both resorts stayed shut for two days. The official forecast had called for far less snow than
-fell.
+![A storm's lifecycle: radar, watch, commit, execute, verify; tools trusted at each lead, trip-tier decision windows, and what gets written](docs/img/lifecycle.svg)
 
-The days to be there were the weekend *before* the lockdown (Sunday was the local forecaster's
-best powder day of the season) or the weekend *after* it. That's the kind of call this system
-exists to make: not "how much?" but "when, and will I be able to get there?"
-([the full case](cases/utah/utah-2021-02-11.md))
+Forecast skill in the mountains drops off fast with lead time, so the system changes what it trusts as
+a storm gets closer ([`playbook/model-trust.md`](playbook/model-trust.md)). At 7–14 days, ensembles
+give a pattern and a storm-signal probability, never totals. At 4–6 days, the run-to-run trend and the
+agreement between ensembles matter more than any one number. At 2–3 days, the downscaled Utah Snow
+Ensemble, NWS discussions and expert write-ups give phases, snow levels and density. Inside two days,
+convection-allowing models, observations and avalanche forecasts give timing, rates, wind and
+closures.
 
-## What makes it different
+Trips come in three tiers, and each has its own bar and notice window
+([`ROADMAP.md`](ROADMAP.md) §1):
+- **Tier 1** is the longest trip of the season. It gets a soft plan at 5–7 days and a commit at 2–3.
+  Its bar is plausibly the season's best cycle.
+- **Tier 2** is an out-of-state trip of 2–4 days. It has to clearly beat the local option.
+- **Tier 3** is a Colorado day trip, decided the day before.
 
-1. **It forecasts the skiing, not just the snow.** Eight storm patterns
-   ([`playbook/patterns.md`](playbook/patterns.md)) say what each kind of storm does to ski
-   quality. My favorite target is the *cycle finale*: the last storm of a stormy stretch lands on a
-   deep base, then it turns cold, calm and sunny.
+## Design choices
 
-2. **It weighs sources instead of repeating one.** Anyone can read one forecast in two minutes.
-   Comparing five model ensembles, the University of Utah's snow forecasts, the National Blend of
-   Models, the NWS discussions and each forecaster's track record takes much longer. The system
-   does it every day and says where it disagrees and why.
+1. **Ski quality is the target, totals are an input.** Every call checks:
+   - the density stack ([P2 upside down, P3 right side up](playbook/patterns.md));
+   - 700 mb wind during the peak snowfall rates (P6; at the JHMR tram, 60–80 kt has meant 70–90 mph
+     gusts and wind-affected snow);
+   - snow level against base and mid-mountain;
+   - base depth;
+   - access: SR-210, Teton Pass, I-80 and I-70.
 
-3. **It knows which forecast to trust, and when.** Trust depends on the type of storm, its phase and
-   how far out it is. Two examples from the playbook: cold northwest flow in Little Cottonwood
-   Canyon beats the blended forecasts, and at 5–7 days out only the big-picture trend means
-   anything, so the system says so.
+2. **Tool trust is conditional.** It depends on the pattern, the phase and the lead time, and the
+   playbook records known biases. Two examples:
+   - Cold northwest flow in Little Cottonwood has run above the blend in 7 cases, with one against.
+     That miss was a half-day event, so duration is probably the condition.
+   - NWS Riverton runs high on range-wide totals in warm storms.
 
-4. **It remembers past storms.** 41 storm cycles from 2016 to 2026, rebuilt from what the
-   forecasters said at the time, what fell and how it skied, are split into 167 storm phases in
-   [`cases/INDEX.md`](cases/INDEX.md). When a new storm looks like an old one, the old one shows
-   how wide the range should be and how it may ski. Nothing in a case is guessed: if the sources
-   didn't say, the cell stays blank.
+3. **Cases are evidence, not anecdotes.** The library holds 41 cycles from 8 seasons (2016–17 to
+   2025–26; 2019–20 and 2021–22 are missing). Each was rebuilt from what the forecasters published at
+   the time, NWS discussions, avalanche-center write-ups and resort reports. Every case is split into
+   phases in the index, and nothing is inferred: if a source didn't say, the cell stays `–`. Lookalike
+   phases widen the range and show how a storm may ski. Rule cards set the most-likely number. The
+   library leans toward 2024–26 (25 of the 41 cases), and the index records why each case was filed,
+   so that sampling bias stays visible.
 
-5. **It keeps score.** Every number it forecasts is logged before the storm
-   ([`live/forecasts.csv`](live/forecasts.csv)) and scored automatically against what fell, and
-   against the National Weather Service's baseline, so I can see whether it adds anything. Every
-   rule carries its evidence and a status (prior → expert → observed → working → trusted), and
-   rules move down as well as up.
+4. **Every number is scored.** The brief appends each site amount to `forecasts.csv` before its window
+   opens. `score_forecasts.py` scores each one against SNOTEL water and against the NBM: range hit
+   rate and bias, broken down by confidence, lead time and site. That shows whether the system adds
+   anything over the baseline it adjusts from.
 
-6. **It criticizes itself.** An independent review run checks the system twice a week. Every
-   working session ends with one written critique ([`IMPROVE.md`](IMPROVE.md)). Before a big trip, a
-   second forecaster that can't see the first one's work makes its own call, and both get scored.
+5. **Rules are cards on an evidence ladder.** The ladder runs prior → expert → observed → working →
+   trusted. "Trusted" needs 4 or more cases across at least two seasons, with fewer than a quarter
+   against, and one season can't make a rule trusted. Rules are defaults, not vetoes. A storm that
+   looks exceptional on its own evidence becomes a WATCH that names the rule it overrides, and the
+   override is scored like any other call.
 
-7. **It's built around real trips, and rules are defaults, not vetoes.** Three trip tiers set the
-   bar and the notice needed: Tier 1, the one long trip with Sarah and the dog (soft plan 5–7 days
-   out); Tier 2, solo trips that must clearly beat Colorado; Tier 3, Colorado day trips. Missing a
-   great storm is worse than cancelling a soft plan, so a storm that looks exceptional becomes a
-   WATCH even when a rule says skip.
+6. **The system is built to be argued with.** It has three checks:
+   - An independent critic run reviews it twice a week ([`pipeline/REVIEW.md`](pipeline/REVIEW.md)).
+     It triages [`IMPROVE.md`](IMPROVE.md), which is capped at about 15 open items.
+   - Every working session ends with one critic note.
+   - At COMMIT for Tier 1–2 trips, a second forecaster that hasn't seen the first call makes its own,
+     and both are scored.
 
-8. **It's cheap to run.** GitHub Actions collect and shrink the data for free, so the daily AI run
-   reads small tables instead of hundreds of charts. Effort scales with the storm: a dry week gets a
-   quick look, a possible big trip gets the full workup.
+7. **Cost scales with the storm.** A dry week gets the daily tables and the expert posts. A storm on
+   the radar adds plume images and WeatherBell run-to-run charts. A possible Tier 1 gets the full
+   workup ([`pipeline/PROPOSAL.md`](pipeline/PROPOSAL.md), effort ladder).
 
-## What a morning brief looks like
+## Example output
 
-It arrives around 10 am MT and opens with the headline. From Sunday, Dec 13, 2026:
+The headline of the Dec 13, 2026 brief:
 
 > **Nothing worth a trip this week. The best local morning is Wednesday, and it favors Steamboat and
 > Aspen over the I-70 hills. The one to think about is Dec 22–23: the cold end of the first real
 > storm cycle of the month, probably in Utah.**
 
-Then comes the big picture in plain words, what fell and how the last forecast did, and a section
-per place. It owns its misses: on Dec 13 it reported that Alta got 17" against its 9–14".
-Full brief: [`live/briefs/2026-12-13.md`](live/briefs/2026-12-13.md).
+Site lines show what went into each number (Dec 11 brief):
 
-## Where it stands (Dec 13, 2026)
+> **Steamboat:** 5–9" Sat AM (OpenSnow 4–8 · Euro ens ~9 · GFS ens ~4 · Joel flags upside, since its
+> lower elevation is warm enough to grow flakes well)
 
-Built and running daily since Dec 11. What it doesn't have yet is a track record: the first real
-calls (Utah and Colorado Dec 12, Jackson Dec 16) get formally verified this week. Until 3–5 storms
-are scored, new features are on hold, and harvesting old storms is paused, so the system gets
-judged on real storms first.
+The next brief reports how the last call did. On Dec 13, Alta came in at 17" against a 9–14" call,
+above the top of the range. That's the cold northwest-flow bias the playbook already flags; the call
+didn't lean high enough. Full briefs: [`live/briefs/`](live/briefs/).
 
-## Under the hood
+## Status (Dec 13, 2026)
 
-| Feed | Source | How often |
-|---|---|---|
-| Snow plumes, 9 sites; Alta numbers; lake effect | University of Utah Snow Ensemble (+ RRFS when a storm is close) | Hourly |
-| 700 mb wind, temperature, agreement and run-to-run trend, 8 sites | Open-Meteo: ECMWF IFS ENS, AIFS ENS, GEFS, AI GEFS, WeatherNext 2 | After the 00z and 12z runs |
-| National Blend of Models, 8 sites | Open-Meteo | With the flow feed |
-| Snow observations, 11 stations | SNOTEL | 3× daily |
-| Forecast scorecard | Our logged forecasts vs SNOTEL and the National Blend | Daily |
-| Rarity (how unusual is this storm?) | Alta-Collins daily since 2004–05, plus SNOTEL | Weekly |
-| Pattern outlooks | WPC (days 3–7), CPC (days 6–14) | Daily |
-| Expert reads | NWS (Salt Lake, Riverton, Boulder, Grand Junction), OpenSnow, Jim Steenburgh; Seth Linden for Colorado storms | Daily, after ~9:30 am MT |
+- The system has run daily since Dec 11. Three storm logs are open: Utah and Colorado Dec 12
+  (Utah verified Tue Dec 15) and Jackson Dec 16 (verified Fri Dec 18).
+- No call has been formally verified yet. Until 3–5 are, the playbook rests on harvested cases and
+  expert claims.
+- Early pattern: the ranges have been the model envelope, and outcomes have landed on its edges
+  (IMPROVE.md).
+- New builds are on hold and case harvesting is paused until 3–5 storms are verified.
 
-**Rhythm:** the daily brief (~10 am MT) and an afternoon second look after the 12z runs (~5:17 pm
-MT, daily through Jan 3 for practice). Each storm worth a trip gets a log that moves through
-WATCH (4–6 days out), COMMIT (2–3) and EXECUTE (0–1), then gets verified. Weekly season note,
-twice-weekly critic review, monthly playbook review. Details: [`ROADMAP.md`](ROADMAP.md),
-[`pipeline/`](pipeline/).
+## Data feeds
 
-**Plumbing:** GitHub Actions write small tables to generated branches (`plumes`, `flow`, `obs`,
-`climo`); an external scheduler backs up GitHub's unreliable cron. Signed-in sources (OpenSnow,
-WeatherBell) are read through the Claude desktop app's browser on an always-on computer, so no
-passwords live in GitHub. A lint job checks the case library and playbook on every push.
+| Feed | Source | Cadence | Output |
+|---|---|---|---|
+| Snow plumes (9 sites), Alta-Collins ensemble text, lake-effect guidance | University of Utah Snow Ensemble (+ RRFS inside ~60 h) | Hourly | `plumes` branch |
+| 700 mb wind, temperature, member agreement, run-to-run trend (8 sites) | Open-Meteo: ECMWF IFS ENS, AIFS ENS, GEFS, AI GEFS, WeatherNext 2 | After 00z / 12z | `flow` branch |
+| NBM by site | Open-Meteo | With the flow job | `flow/latest/nbm.md` |
+| Snow depth and water (11 stations) | NRCS SNOTEL | 3× daily | `obs` branch |
+| Forecast scorecard | `live/forecasts.csv` vs SNOTEL and NBM | Daily | `obs/latest/scorecard.md` |
+| Rarity tiers | Alta-Collins daily since 2004–05, SNOTEL | Weekly | `climo` branch |
+| Pattern outlooks | WPC (days 3–7), CPC (days 6–14), IEM archive | Daily | read by the scan |
+| Expert reads | NWS AFDs (SLC, RIW, BOU, GJT), OpenSnow, Jim Steenburgh; Seth Linden for Colorado | Daily, after ~9:30 MT | read by the scan |
+
+**Rhythm:**
+- A daily brief.
+- A storm log for each storm that could change a trip. It moves through WATCH (4–6 days out),
+  COMMIT (2–3) and EXECUTE (0–1), and gets verified within two days after.
+- A weekly season note: base, snowpack and the season's bar.
+- The critic run, twice a week.
+- A monthly playbook review: promote, demote, prune.
 
 ## Roadmap
 
-**Shipped (Dec 2026)**
-- Playbook: 8 storm patterns, model-trust cards, site and forecaster files.
-- Case library: 41 storms across 8 seasons, with a 167-row phase index for finding lookalikes.
-- Data feeds: Utah plumes and Alta numbers, five-ensemble flow and trend tables, National Blend,
-  SNOTEL, rarity climatology, WPC/CPC.
-- Daily brief to my phone, afternoon second look, live calls with before/after verification,
-  automatic forecast scorecard.
-- Self-critique: critic notes, twice-weekly review run, blind second forecaster for big trips.
-
-**Now**
-- Verify the first live calls (Utah Tue Dec 15, Jackson Fri Dec 18) and read the first scorecard.
-- First real test of the case index on a live storm.
-- Builds and case harvesting on hold until 3–5 storms are verified.
-
 **Next**
-- Find out which inputs actually change a call, and drop the ones that don't.
-- Check whether "high confidence" earns its name and whether ranges catch ~80% of outcomes.
-- Fill storm-duration hours for the Utah northwest-flow cases (the open question on the Little
-  Cottonwood rule).
+- Score the first live calls and read the first scorecard. Test the case index on a real storm.
+- Find out which inputs actually moved a call and drop the ones that never do.
+- Check whether "high confidence" earns its name and whether stated ranges catch about 80% of
+  outcomes.
+- Fill in NW-flow duration for the Utah cases (the open condition on the Little Cottonwood rule).
 
 **Later**
-- 2 km Colorado model points for day-trip timing (January).
-- A short weekly look at weeks 2–4, framed as tendencies.
-- Restart harvesting for the missing seasons (2019–20, 2021–22) and the gaps in
-  [`cases/BACKLOG.md`](cases/BACKLOG.md).
-
-## Glossary
-
-| Term | Meaning |
-|---|---|
-| GO / WATCH / SKIP | Book it / keep an eye on it / not worth the trip. |
-| Right side up / upside down | Light snow on top of heavier snow (good) / heavy on top of light (bad). |
-| Wind board | Snow packed hard by wind; looks like fresh snow, skis like a crust. |
-| Interlodge | Alta's order to stay indoors during avalanche control; the road is usually closed too. |
-| Ensemble | One forecast model run dozens of times with small changes; the spread shows the uncertainty. |
-| 700 mb | The air around ridge-top height (~10,000 ft); its wind and temperature drive mountain snow. |
-| Cycle finale | The last storm of a stormy stretch, followed by cold, calm, clear weather. |
+- 2 km CAIC WRF points for Colorado day-trip timing.
+- A weekly look at weeks 2–4, framed as tendencies with their low skill stated.
+- Restart harvesting: the missing seasons and the gaps in [`cases/BACKLOG.md`](cases/BACKLOG.md).
 
 ## Repo map
 
 ```
-README.md            This page. Graphics in docs/img/ (regenerate with the make_*.py scripts there).
-ROADMAP.md           Purpose, trip tiers, rhythm, rule format, pipeline plan. Read first.
+ROADMAP.md           Purpose, trip tiers, rhythm, rule format and ladder, pipeline plan. Read first.
 TODO.md              Working list and priorities.
-IMPROVE.md           Critic backlog and questions for me.
+IMPROVE.md           Critic backlog (capped) and open questions.
 CLAUDE.md            Instructions for Claude sessions in this repo.
 PROJECT_INSTRUCTIONS.md  Text for the claude.ai Project's instructions.
 playbook/
   decide.md          One-page GO / WATCH / SKIP front door.
-  method.md          How to reason about a storm, step by step.
-  patterns.md        Storm patterns (P1–P8) and what each does to ski quality.
-  model-trust.md     Which tools to trust, by pattern, phase and lead time.
-  chase-rules.md     Personal rules, tiers, past chases.
-  sources.md         Data and expert sources; tool notes, URLs, site codes.
-  sites/             alta-snowbird, jackson, colorado-local.
+  method.md          The reasoning procedure, step by step.
+  patterns.md        Storm patterns P1–P8 and what each does to ski quality.
+  model-trust.md     Tool trust by pattern, phase and lead time.
+  chase-rules.md     Trip tiers, bars, past chases.
+  sources.md         Data and expert sources; URLs, site codes, tool notes.
+  sites/             alta-snowbird, jackson, colorado-local: access, terrain openings.
   forecasters/       Jim Steenburgh, Evan Thayer, Alan Smith, Joel Gratz, Sam Collentine,
-                     Seth Linden, Chris Horner, NWS: how each forecasts, and their scorecards.
-cases/               Past storm cycles (utah/, jackson/, colorado/), template, HOW-TO-HARVEST,
-                     BACKLOG, INDEX.md (phase index, built by build_index.py), lint_cases.py.
-live/                Calls before a storm, then verified; briefs/, forecasts.csv, radar.md,
-                     season notes.
-pipeline/            README (status), PROPOSAL, SCAN (daily run), REVIEW (critic run),
-                     RARITY, fetchers and the scorer.
+                     Seth Linden, Chris Horner, NWS: tendencies and scorecards.
+cases/               Storm cycles by region; _template.md, HOW-TO-HARVEST.md, BACKLOG.md,
+                     INDEX.md (built by build_index.py), lint_cases.py, archive700.json.
+live/                Storm logs, briefs/, forecasts.csv, radar.md, season notes.
+pipeline/            README (status), PROPOSAL (lanes, effort ladder), SCAN (daily run),
+                     REVIEW (critic run), RARITY, fetchers, score_forecasts.py.
+docs/img/            README diagrams and the scripts that draw them.
 .github/workflows/   plumes, flow, obs, climo, lint, archive700.
 ```
 
@@ -208,11 +205,25 @@ Generated branches (don't edit by hand): `plumes`, `flow` (start at `latest/summ
 
 | Tag | Meaning |
 |---|---|
-| `[case:N]` | Backed by N filed cases or verified `live/` logs. |
+| `[case:N ...]` | Backed by N filed cases or verified `live/` logs, listed by id. |
 | `[expert: name, date]` | Stated by a named forecaster; not yet checked against cases. |
 | `[prior]` | General meteorology; plausible, unverified here. |
-| `[yours]` | From my own chases. |
-| `[contradicted: N]` | Cases that went against the rule. |
+| `[yours]` | From the owner's own chases. |
+| `[contradicted: N ...]` | Cases that went against the rule. |
 
-The promotion ladder and rule-card format are in [`ROADMAP.md`](ROADMAP.md). Every change to a
-rule cites the case that caused it.
+Rule-card format and the promotion ladder: [`ROADMAP.md`](ROADMAP.md) §3. Every change to a rule cites
+the case or verified call that caused it.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| Ensemble | One model run many times with perturbed starting conditions; the spread is the uncertainty. |
+| 700 mb | The pressure level near Wasatch and Teton ridge tops (~10,000 ft). Its wind and temperature drive orographic snow and ski quality. |
+| AFD | NWS Area Forecast Discussion: the forecasters' reasoning behind the official forecast. |
+| NBM | National Blend of Models: the bias-corrected baseline NWS forecasts start from. |
+| SLR | Snow-to-liquid ratio. 10:1 is dense; 15–20:1 is light. |
+| Density stack | The order of dense and light layers in new snow. Right side up (light on dense) skis well. |
+| Wind board | Snow packed by wind during deposition: looks fresh, skis like crust. |
+| Interlodge | Alta's order to stay indoors during avalanche control; SR-210 is usually closed too. |
+| Cycle finale (P7) | The last storm of a cycle on a deep base, followed by a cold, calm high. |
