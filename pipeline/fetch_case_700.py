@@ -5,8 +5,8 @@ in the case index, plus two checks, before anything goes into cases/INDEX.md.
 Usage (run by .github/workflows/archive700.yml): fetch_case_700.py <repo_root> <out_dir>
 
 Source: Open-Meteo Historical Forecast API (archived first hours of each model run, not observations).
-GFS (gfs_seamless, pressure levels from Mar 2021) for every case it covers; ECMWF IFS for older cases
-if the archive has it. Per row: the MT day of the phase date, start (00 MT) → end (23 MT) and the
+GFS (gfs_seamless, pressure levels from Mar 2021) for every case it covers. The first run (Dec 13)
+found no 700 hPa archive before 2021 in any model, so the 2017–18 cases stay blank. Per row: the MT day of the phase date, start (00 MT) → end (23 MT) and the
 day's min/max, so a front passing mid-day shows as a change rather than a blurred average.
 
 Checks written to CHECK.md:
@@ -96,7 +96,7 @@ def fetch(site, start, end, model):
     req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 d = json.loads(r.read())
             time.sleep(1.5)
             h = d.get("hourly", {})
@@ -105,7 +105,7 @@ def fetch(site, start, end, model):
             return d
         except Exception as e:
             print(f"  {site} {model} {start}: {e}")
-            time.sleep(10 * (i + 1))
+            time.sleep(5 * (i + 1))
     return None
 
 
@@ -139,7 +139,7 @@ def main():
         model, d = None, None
         if start >= GFS_FROM:
             model, d = "gfs_seamless", fetch(c["site"], start, end, "gfs_seamless")
-        if d is None:
+        if d is None and start >= dt.date(2021, 3, 23):  # Dec 13 run: no 700 hPa archive before 2021 in any model
             for m in ECMWF:
                 d = fetch(c["site"], start, end, m)
                 if d:
