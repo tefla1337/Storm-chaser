@@ -32,9 +32,11 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    `chase-rules.md`; first research pass done). Jackson zones answered Dec 12; Targhee is out of the decision
    for now (decide on JHMR). Verify site notes on real storm days (rows added to the Utah and Jackson calls and `live/_template.md`). Still open: how often Highland Bowl stays shut after big storms; whether Alta's new Wyssen
    towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
-7. **Harvest 1–2 cases a week** (proposed; confirm at the Thu Dec 17 cadence check): a cold,
+7. **Harvest 1–2 cases a week** (agreed Dec 12; ROADMAP updated): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
-8. **January:** lane C (CAIC 2 km points).
+8. **Hold new builds (agreed Dec 12)** until 3–5 live calls are verified: the model scorecard and other
+   new lanes wait; verification and fixes to what exists come first.
+9. **January:** lane C (CAIC 2 km points).
 
 ## Decided Dec 11, to build into the scan and later lanes
 - **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly

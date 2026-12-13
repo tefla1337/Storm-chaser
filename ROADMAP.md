@@ -30,8 +30,8 @@ cancel often, not a confident forecast.
   came out ~7:20 am MT on Dec 10; Jim posts irregularly. If a post isn't out yet, say so in the note.
 - **Weekly:** a one-page `live/season-YYYY-YY.md` note: snowpack and base by region, notable
   storms, chases used. The relative bar ("one of the best?") is judged against it.
-- **Harvesting:** 3–5 cases a day, depending on Aybars's weekly usage; aimed at gaps listed in
-  `cases/BACKLOG.md`, not at whatever comes next. Revisit the cadence after the first week.
+- **Harvesting (changed Dec 12):** 1–2 cases a week, aimed at gaps listed in `cases/BACKLOG.md`, until
+  3–5 live calls are verified; then revisit. Verification of real storms comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits.
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the
   build is front-loaded (Wed and Sun evenings), weekly after the Jan 10 review. It triages

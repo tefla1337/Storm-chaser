@@ -23,9 +23,6 @@ process, advocate.
 - [accuracy] **Confidence labels are uncalibrated.** "Low/medium/high" has never been checked against
   outcomes. Proposal: the scorecard (TODO, model scorecard) also scores the system's ranges and
   confidence; the reviewer reports hit rate by confidence once there are ~5 verified calls. (Claude, Dec 12)
-- [process] **Harvest cadence conflicts.** ROADMAP §2 says 3–5 cases a day; TODO priority 7 proposes
-  1–2 a week now that the library is audited. Proposal: settle at the Thu Dec 17 cadence check and fix
-  whichever file is wrong. (Claude, Dec 12)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
@@ -45,4 +42,5 @@ where they belong: memory, a site file, ROADMAP).
 - Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 12: harvest cadence settled at 1–2 a week until 3–5 calls verified; new builds on hold until then (Aybars).
 - Dec 12: no verification was scheduled for `live/jackson-2026-12-16`; scheduled for Fri Dec 18.
