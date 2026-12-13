@@ -51,12 +51,15 @@ Each lesson links to a playbook rule and says whether it is NEW, CONFIRMS or CON
 
 ## Index
 One row per phase (`cases/build_index.py` builds `cases/INDEX.md`; vocabulary is checked). Left of
-"D-1 call → fell": what a forecaster could see before the storm. Use – when unknown; don't guess.
+"D-1 call → fell": what a forecaster could see before the storm. **Every cell must trace to the
+case's own text; when the case doesn't say, write –. Don't infer.** 700 T comes from 700 mb or
+mountaintop temperatures only, never valley ones. Name the lead when it isn't D-1 ("(D-0)").
 - **Filed for:** why this case was harvested (bust, chase = Aybars's own trip, gap = a BACKLOG gap,
   live = a verified `live/` call, other). Keeps the library's sampling bias visible.
 - **Date** MM-DD of the phase start. **Type:** prefrontal, warm-sector, AR, warm-advection, front,
-  post-frontal, orographic, clipper, jet-streak, closed-low, upslope, lake-effect, clearing (a dry
-  ski day after a storm).
+  post-frontal, orographic, clipper, shortwave (a weak wave the case doesn't call a clipper or front),
+  jet-streak, closed-low, upslope, lake-effect, clearing (a dry ski day after a storm), – (the case
+  doesn't say what kind of storm it was).
 - **Flow 700:** direction, e.g. NW or W→NW. **700 T:** warm (>0 °C), mild (0 to −5), cool (−5 to −10),
   cold (−10 to −15), very cold (< −15). **Hours:** phase length. **Track:** north, split, central,
   south, AR. **Families:** agree, ENS wetter, GEFS wetter, track split (ensembles disagree on track).

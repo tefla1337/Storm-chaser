@@ -24,7 +24,7 @@ COLS = ["Date", "Phase", "Type", "Flow 700", "700 T", "Hours", "Track", "Familie
         "D-1 call → fell", "Ratio", "Closest", "Skied"]
 VOCAB = {
     "Type": {"prefrontal", "warm-sector", "AR", "warm-advection", "front", "post-frontal", "orographic",
-             "clipper", "jet-streak", "closed-low", "upslope", "lake-effect", "clearing"},
+             "clipper", "shortwave", "jet-streak", "closed-low", "upslope", "lake-effect", "clearing", "–"},
     "700 T": {"warm", "mild", "cool", "cold", "very cold", "–"},
     "Track": {"north", "split", "central", "south", "AR", "–"},
     "Families": {"agree", "ENS wetter", "GEFS wetter", "track split", "–"},
