@@ -33,8 +33,6 @@ process, advocate.
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
-- [process] **"Brief: good as is" was judged before a real storm.** Two briefs, no WATCH storm yet.
-  Proposal: ask again after the first storm that reaches WATCH or COMMIT. (Claude, Dec 12)
 - [build] **The GitHub connector can't write here** (403 on push_files, Dec 12). Sessions push with git
   after attaching the repo. Proposal: leave as is; note it so sessions don't waste calls. (Claude, Dec 12)
 - [advocate] **The claude.ai Project instructions drift from the repo.** They still say
@@ -44,10 +42,13 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- After the first real WATCH: was the brief the right length, and did it lead with what you needed?
+- After a week of the Dec 13 format: is the length right (the first one ran ~1,400 words), and is the
+  "What fell" table worth its space every day?
 - Would you ever fly to SLC or JAC for a short-notice Tier 2 if driving loses a day? (changes lead times)
 - Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 13: brief format reworked with Aybars (prose like an OpenSnow post, resort-reported snow, every
+  number with source and window); `pipeline/SCAN.md` §3.1. Replaces the Dec 12 "good as is" item.
 - Dec 12: harvest cadence settled at 1–2 a week until 3–5 calls verified; new builds on hold until then (Aybars).
 - Dec 12: no verification was scheduled for `live/jackson-2026-12-16`; scheduled for Fri Dec 18.

@@ -54,8 +54,12 @@ Colorado has snow in the next 5 days, also read the Colorado plumes in one image
 the ECMWF vs GEFS means per resort. Dec 11: ECMWF ran about twice GEFS for Fri night at every
 Colorado site, the reverse of the Utah split.
 
-**Resort base and % open** (built-in browser, `opensnow.com/location/<slug>/snow-report`, ~2,500
-characters): for any destination at WATCH or higher, and weekly for the season note.
+**Resort snow reports, every scan** (built-in browser, `opensnow.com/location/<slug>/snow-report`;
+Aybars, Dec 13): Alta, Snowbird, Jackson Hole (`jacksonhole`), Grand Targhee (`grandtarghee`),
+Steamboat, Winter Park, A-Basin (`arapahoebasin`), Copper, Snowmass, Aspen Highlands
+(`aspenhighlands`). One JS call per page, after it loads: click "Show Snowfall History", then take
+`main` innerText from "Recent Snow" to "Season Snowfall" (24 h, 5 days, base, % open, report time,
+per-day reported snow this month). ~150 tokens each. These are the numbers the brief reports.
 
 **When a target has a signal**
 - Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
@@ -127,47 +131,52 @@ wrong kind. Forecast wind (P6) can knock the ski side down a tier. Don't estimat
 the season's best: seasons vary too much for that to be checkable.
 
 ## 3. Write
-1. **`live/briefs/YYYY-MM-DD.md`** (date in MT), this format (Aybars, Dec 11 2026: high level
-   first, then plain-English analysis, then per-location need-to-know, then the big picture):
+1. **`live/briefs/YYYY-MM-DD.md`** (date in MT). **Format reworked with Aybars, Dec 13 2026**
+   (replaces the Dec 11 "at a glance" format). Model: an OpenSnow daily post (Alan, Evan), but
+   for his project. Talk to him first, then the quick list. Sections:
 
    ```
-   # Daily brief — Sat 12/12
+   # Daily brief — Sun 12/13
 
-   ## At a glance
-   - **Jackson:** WATCH · ski Wed 12/16          [one line per place; GO first, then WATCH, then SKIP]
-   - **Alta/Snowbird:** SKIP · Sat storm, one-and-done
-   - **Colorado:** no trip · a few cold inches Sat
-   - **Coming up:** Dec 18–23 looks big, West-wide
+   **Two or three plain sentences: the most important thing today** (phone banner = first line).
+   A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict.
 
-   ## What's going on
-   One short informal paragraph (4–6 sentences): what the weather is doing and what it means for
-   Aybars. Talk like a ski buddy who knows weather: no model names, no jargon, no hedging stacks.
+   ## The big picture
+   Prose, 2–4 paragraphs: what the pattern is doing and why, what comes after, the phases of
+   the next real storm. Say how confident you are *relative to normal for that lead time*, and why.
 
-   ## By location        [only the need-to-know; a quiet place is one line]
-   **Jackson — WATCH.** 2–4 short bullets: how much and how good (range, most likely, light or
-   heavy, wind), how rare ("rare for an average season", ski quality first), how sure, the plan
-   (which day, when we decide). An expert's take only where I
-   disagree, in a clause.
-   **Colorado** always gets one line per resort in play (Steamboat, Winter Park, A-Basin, Copper,
-   Aspen): amount and best morning, plus % open when terrain limits it. Split Alta/Snowbird (and
-   Jackson/Targhee once a Jackson trip is planned) the same way when the flow direction favors one over the other.
-   **Every amount is the system's call, not a copied number** (Aybars, Dec 11: what he can't get in
-   a few minutes himself is the layering). Write it as: my range, then in brackets what went into
-   it, compressed: `5–9" (OpenSnow 4–8 · NBM ~6 · Euro ens ~9 · GFS ens ~4 · Joel flags upside)`. Add a few
-   words of why when the call sits off OpenSnow's number. A forecaster who disagrees gets named.
+   ## What fell (resort-reported, <window with dates>)
+   Table, every destination, one row per resort: the resort's reported 24 h for each morning of the
+   storm, storm total, base, % open. Then a few lines: how our last calls did against it.
 
-   ## Big picture
-   - **Next two weeks:** the pattern and the next real signal, and which tier it fits.
-   - **Season:** where the season stands (`live/season-*.md`), what this week does to the bar,
-     chases left, what we're waiting for.
+   ## Colorado · ## Utah (Alta/Snowbird) · ## Jackson (JHMR · Targhee)
+   Every region always gets a section (all are reachable; season progress matters even when quiet;
+   a quiet region can be one short paragraph). Prose: what's coming, my call and the reasoning,
+   where I agree or disagree with the experts and why, the uncertainty and what would change it,
+   confidence vs normal, ski quality (density, wind, terrain open), then a short season line.
+   Per-resort amounts (bullets are fine) with the best morning. Order the regions by what matters
+   today.
+
+   ## On the radar
+   Quick list: date · place · what and why · what's needed from Aybars / when we decide.
 
    ---
-   Changed since yesterday · Afternoon look: yes/no and why · Data gaps: only if something failed.
-   Moved the call: the one or two inputs that changed a call or range today, or "nothing new".
+   Afternoon look: yes/no and why · Data gaps · Read today: sources, one line.
    ```
-   Aim for 300–400 words. The forecasting detail (phases, model spread, which tools, expert-by-
-   expert) goes in the `live/` call, not the brief. The first "At a glance" line is the headline
-   (the phone banner): put a GO or a new WATCH there.
+   Rules for the writing (Aybars, Dec 13):
+   - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
+     number and from when to when.
+   - **Reported snow = what the resort reports**, read from OpenSnow's `location/<slug>/snow-report`
+     ("reported by the resort"; per-day history under "Show Snowfall History"). Not experts' recaps
+     (secondhand), not SNOTEL. SNOTEL and Alta-Collins stay for scoring and the `live/` files.
+   - **Sources with discretion:** name a source when it matters (they disagree, one is notable, or
+     they all agree), not as a bracket after every number. Plain words for models ("the European
+     ensemble", "the Blend"), no codes.
+   - **Explain the thinking:** why I sit where I do vs OpenSnow, NWS and the models; what I'm unsure of.
+   - No verdict line for its own sake; say "this is the trip" only when the setup earns it.
+   - Length: whatever the day needs; a quiet day is short. Phases, member counts and table-level
+     model detail still go in the `live/` call, not the brief.
+   - Ask Aybars at most one or two questions, in "On the radar".
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
@@ -180,7 +189,7 @@ the season's best: seasons vary too much for that to be checkable.
 5. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
 6. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
-7. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
+7. Finish with the brief as the final message, its bold opening sentences first (Aybars gets
    it as a phone notification every day).
 
 ## Afternoon second look (~3:15 pm MT)
