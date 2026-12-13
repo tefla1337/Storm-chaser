@@ -85,6 +85,11 @@ Phase-level index of cases and verified live calls (`cases/build_index.py` → `
 - [x] Wired in Dec 13: `SCAN.md` (Lookalikes), `method.md` steps 3–4, `live/_template.md` (score + Index
       section), ROADMAP monthly review. Open calls (utah-2026-12-12, jackson-2026-12-16) get their Index
       rows at verification.
+- [x] Archived 700 mb column added Dec 13 (`cases/archive700.json`, `pipeline/fetch_case_700.py`): 35 of 39
+      cases; GFS vs ECMWF 0.7 °C apart; 9 of 10 case-text numbers agree. Pre-2021 cases: no archive.
+- [ ] After each verification: dispatch `archive700` so verified live calls get the column too
+      (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`,
+      then copy `archive700.json` from that branch to `cases/` and rebuild the index).
 - [ ] Then harvest toward the missing seasons (2018–19 to 2021–22).
 
 ## Tue Dec 15

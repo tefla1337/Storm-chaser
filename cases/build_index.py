@@ -15,6 +15,7 @@ The `## Index` section in a case (format in cases/_template.md):
 """
 import datetime as dt
 import glob
+import json
 import os
 import re
 import sys
@@ -78,7 +79,16 @@ def rows_of(path):
     return cid, filed.group(1) if filed else "?", out, errs
 
 
+def archive():
+    """Archived 700 hPa cells (cases/archive700.json, built by pipeline/fetch_case_700.py, Dec 13)."""
+    try:
+        return json.load(open("cases/archive700.json"))["cases"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def build():
+    arc = archive()
     files = sorted(glob.glob("cases/*/*.md"))
     files = [f for f in files if not os.path.basename(f).startswith("_")]
     live = [f for f in sorted(glob.glob("live/*.md")) if re.search(r"^verified:\s*yes", open(f).read(), re.M)]
@@ -99,16 +109,24 @@ def build():
              "it); the rest is what happened. Lookalikes widen the range, pick the tool and say how it may ski; "
              "rule cards set the most likely number unless several close lookalikes from different seasons "
              "agree (say so and log it). **Filed** shows why a case was harvested: the library over-samples "
-             "busts and chases, so it is not a random sample of storms. Ratio = fell ÷ the middle of the D-1 call.",
+             "busts and chases, so it is not a random sample of storms. Ratio = fell ÷ the middle of the D-1 call. "
+             "**700 mb archive** = archived GFS first-hour data (Open-Meteo), 06 MT on the phase date to 12 MT the "
+             "next day: start→end temperature, the window's minimum, and wind. Match temperature on this column; "
+             "the case-text **700 T** is coarse (Dec 13 check: 12 of 37 one bin off) and is kept for cases before "
+             "2021, which have no archive. GFS and ECMWF agreed within 0.7 °C on average. Wind is approximate at "
+             "JHRV and the Colorado Divide, where the model ground sits near or above 700 mb.",
              "", f"{n} phase rows. Not yet indexed: {len(missing)} file(s)"
              + (f" ({', '.join(missing)})." if missing else "."), ""]
     for reg in sorted(regions):
         lines += [f"## {reg.capitalize()}", "",
-                  "| Case | Filed | Date | Stage | Phase | Type | Flow 700 | 700 T | Hours | Track | Families | "
+                  "| Case | Filed | Date | Stage | Phase | Type | Flow 700 | 700 T | 700 mb archive | Hours | Track | Families | "
                   "Snow level | Base | D-1 call → Fell | Ratio | Closest | Skied |",
-                  "|" + "---|" * 17]
+                  "|" + "---|" * 18]
         for cid, filed, r in sorted(regions[reg], key=lambda x: (x[2]["Type"], x[0], x[2]["Date"])):
-            lines.append(f"| {cid} | {filed} | {r['Date']} | {r['Stage']} | " + " | ".join(r[c] for c in COLS[1:]) + " |")
+            a = ((arc.get(cid) or {}).get("days") or {}).get(r["Date"]) or {}
+            cells = [r[c] for c in COLS[1:]]
+            cells.insert(4, re.sub(r"(?<![\d.])-0(?![\d.])", "0", a.get("cell", "–")))
+            lines.append(f"| {cid} | {filed} | {r['Date']} | {r['Stage']} | " + " | ".join(cells) + " |")
         lines.append("")
     return "\n".join(lines), missing, errors
 

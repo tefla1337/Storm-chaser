@@ -45,18 +45,15 @@ process, advocate.
   "Jackson Hole/Targhee" and lack the critic role; only Aybars can edit them. Proposal: keep
   `PROJECT_INSTRUCTIONS.md` as the source and tell him when it changes. (Claude, Dec 12)
 
-- [accuracy] **The index can match old cases on type and flow, but rarely on temperature, track or
-  model family.** Backfill Dec 13 (155 rows, no inference): type 80% filled, flow 86%, 700 mb temp 28%,
-  track 18%, ENS-vs-GEFS 2%, phase length 7%. Those are the columns that separate a cold-smoke NW storm
-  from a dense one. Proposal (needs Aybars's OK, it's a new data pull): fill 700 mb temperature and
-  wind for each phase date from archived model data: measured, not guessed. **Checked Dec 13:**
-  Open-Meteo's ERA5 archive has no pressure levels, but its Historical Forecast API does (700 mb
-  temperature and wind; GFS from Mar 2021, so 35 of 39 cases; ECMWF HRES from 2017 might cover the
-  four older ones, untested). One test call worked. About 40–80 calls once, run as a one-off GitHub
-  Action (the cloud shell's shared IP hits Open-Meteo's daily cap), so no Claude usage. Lands as a
-  separate measured column in the index; case-text cells stay untouched. Family and track stay blank for old cases; live calls fill
-  them. Also: the Skied 1–5 grades are Claude's reading of each case's ski verdict; treat them as
-  approximate. (Claude, Dec 13, session critic note)
+- [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
+  column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
+  case-text word bins were one bin off in 12 of 37 rows, so matching uses the archive. Limits: (1) the
+  phase window (06 MT → 12 MT next day) misses fronts that pass before dawn (utah-2024-02-15, 2.1 °C
+  off); phase start times in the rows would fix it. (2) At JHRV and the Colorado Divide the model ground
+  sits near or above 700 mb, so wind there is approximate (GFS vs ECMWF up to 11 kt / 38° at Berthoud);
+  for Colorado 600 mb may be the better level. Proposal: leave both until a few verified live calls show
+  whether the column helps matching. Track, families and phase length stay sparse for old cases.
+  (Claude, Dec 13)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

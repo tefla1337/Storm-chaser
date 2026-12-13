@@ -134,9 +134,10 @@ the season's best: seasons vary too much for that to be checkable.
 
 **Lookalikes (agreed Dec 13; `cases/INDEX.md`).** Only for a region with a storm within ~7 days.
 Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns:
-type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the
-flow lane gives these for the coming storm). Old cases often leave temperature, track and families
-blank; match on what's there and say how close the match is.
+type and flow first, then 700 mb temperature (use the **700 mb archive** column, measured; the
+case-text 700 T is coarse), track, ensemble families, season stage and base (the flow lane gives
+these for the coming storm). Old cases often leave track and families blank; match on what's there
+and say how close the match is.
 - 7–10 days: one line at most ("lookalikes: …, they suggest …"), no case files opened.
 - WATCH (4–6 days): open the 1–3 closest case files.
 - COMMIT (1–3 days): match phase by phase on which tool or forecaster was closest.

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""One-off (agreed with Aybars Dec 13 2026): archived 700 hPa temperature and wind for every phase row
+"""Agreed with Aybars Dec 13 2026 (first run Dec 13; rerun after verifications to add live calls): archived 700 hPa temperature and wind for every phase row
 in the case index, plus two checks, before anything goes into cases/INDEX.md.
 
 Usage (run by .github/workflows/archive700.yml): fetch_case_700.py <repo_root> <out_dir>
 
 Source: Open-Meteo Historical Forecast API (archived first hours of each model run, not observations).
 GFS (gfs_seamless, pressure levels from Mar 2021) for every case it covers. The first run (Dec 13)
-found no 700 hPa archive before 2021 in any model, so the 2017–18 cases stay blank. Per row: the MT day of the phase date, start (00 MT) → end (23 MT) and the
-day's min/max, so a front passing mid-day shows as a change rather than a blurred average.
+found no 700 hPa archive before 2021 in any model, so the 2017–18 cases stay blank. Per row: 06 MT on the phase date to 12 MT the next day, start → end and the window's min/max, so a
+front shows as a change rather than a blurred average, and night-starting phases get their cold air.
 
 Checks written to CHECK.md:
   1. GFS vs ECMWF IFS on up to 12 case dates from Nov 2022 on (both archived). Pass: mean absolute
@@ -66,7 +66,9 @@ def site_for(region, sites):
 
 def case_rows(root):
     out = {}
-    for f in sorted(glob.glob(os.path.join(root, "cases/*/*.md"))):
+    live = [f for f in sorted(glob.glob(os.path.join(root, "live/*.md")))
+            if re.search(r"^verified:\s*yes", open(f).read(), re.M)]
+    for f in sorted(glob.glob(os.path.join(root, "cases/*/*.md"))) + live:
         cid = os.path.basename(f)[:-3]
         if cid.startswith("_"):
             continue
@@ -219,7 +221,7 @@ def main():
         for s in r["days"].values():
             if s:
                 s.pop("hourly", None)
-                s["cell"] = (f"{s['t0']:.0f}→{s['t1']:.0f} °C (min {s['tmin']:.0f}), {compass(s['d0'])} {s['s0']}→"
+                s["cell"] = (f"{s['t0'] + 0:.0f}→{s['t1']:.0f} °C (min {s['tmin']:.0f}), {compass(s['d0'])} {s['s0']}→"
                              f"{compass(s['d1'])} {s['s1']} kt")
     json.dump({"source": "Open-Meteo Historical Forecast API (archived model first hours, not observations)",
                "built": dt.datetime.utcnow().isoformat(timespec="minutes") + "Z",
