@@ -46,7 +46,8 @@ when, versus the site notes in `playbook/sites/`.
 ## Index
 Fill at verification, one row per phase (format and vocabulary in `cases/_template.md`; every cell
 from this file or the verification sources, – when unknown). Then run `python3 cases/build_index.py`
-and commit `cases/INDEX.md` with the verification (the lint job fails if it's stale).
+and commit `cases/INDEX.md` with the verification (the lint job fails if it's stale). Then dispatch the
+`archive700` workflow so this call gets the archived 700 mb column (steps in `TODO.md`, Case index).
 Filed for: live
 
 | Date | Phase | Type | Flow 700 | 700 T | Hours | Track | Families | Snow level | Base | D-1 call → fell | Ratio | Closest | Skied |
