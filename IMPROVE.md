@@ -57,10 +57,11 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 - After a week of the Dec 13 format: is the length right (the first one ran ~1,400 words), and is the
   "What fell" table worth its space every day?
-- Would you ever fly to SLC or JAC for a short-notice Tier 2 if driving loses a day? (changes lead times)
-- Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 13: Aybars: always drives, never flies; days are the budget (Tier 2 ~3 nights, Tier 1 5–6 max), in
+  `chase-rules.md`. Harvest cadence 3–4 a week toward missing seasons (ROADMAP). Afternoon look runs daily
+  until Jan 3 (practice mode).
 - Dec 13: Project instructions updated by Aybars (critic role, Jackson wording); drift item closed.
 - Dec 13: case index built and backfilled (`cases/INDEX.md`, 155 phase rows); wired into the scan, method,
   verification and monthly review. Number provenance check: 584 numbers, 1 from a paired case (labeled);

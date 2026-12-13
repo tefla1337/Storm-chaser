@@ -6,7 +6,7 @@ Personal rules the system applies on top of the forecast. Fields marked TODO nee
 | Tier | Trip | Destinations | Bar |
 |---|---|---|---|
 | 1 | The one longer trip with Sarah and the dog; 3–5+ days' notice; dog-friendly lodging | Jackson (Victor/Driggs) or Alta/Snowbird | Plausibly the best cycle of the season |
-| 2 | Solo ski-bum, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado; a top-few cycle |
+| 2 | Solo ski-bum, ~3 nights (longer if really good), cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado; a top-few cycle |
 | 3 | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat | Low; timing is everything |
 
 Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird and Jackson.
@@ -44,7 +44,9 @@ Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird a
 
 ## The season-level bar (from Aybars's answers below) `[yours]`
 - **Out-of-state budget for 2026–27:** 2–3 chases total: one or two Tier 2 solo "ski-bum" trips
-  (2–4 days, cheapest decent lodging; SLC is cheaper than Jackson) and one Tier 1 trip with Sarah.
+  (~3 nights, stretched if it's really good; cheapest decent lodging; SLC is cheaper than Jackson) and
+  one Tier 1 trip with Sarah (5–6 nights at most). Days are the real budget. Always driving, never
+  flying, for Utah and Jackson alike (Aybars, Dec 13), so lead times assume a full drive day each way.
 - **So the real question is relative:** Tier 1, is this plausibly *the* best cycle? Tier 2, is it
   one of the top few? On a bad year the best storm may still be mediocre; on an average year the best is
   usually a big one.

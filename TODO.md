@@ -1,5 +1,12 @@
 # To-do
 
+## Next working session (raise this first; due once Tue Dec 15's verification is in)
+- [ ] From `live/utah-2026-12-12` verification: did we lean high enough on Alta, and should the RRFS mean be
+      the anchor in long cold NW flow (process audit in that file)? Propose the model-trust change with evidence.
+- [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
+- [ ] Would the index lookalikes have helped that call? First test of `cases/INDEX.md` on a real storm.
+- [ ] Wed Dec 16 Colorado: did "high west of the Divide, low on the Divide" hold?
+
 Working list. Check items off and prune as they're done. Structural changes (new playbook files,
 roadmap, pipeline design) still need Aybars's OK.
 
@@ -96,6 +103,9 @@ Phase-level index of cases and verified live calls (`cases/build_index.py` → `
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
       score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and the lake-effect
       cards. (Scheduled task, 9:40 am MT.)
+
+## Sun Jan 3 2027
+- [ ] Afternoon look practice mode ends: ask Aybars whether to switch back to running only when flagged (`SCAN.md`).
 
 ## Fri Dec 18
 - [ ] Verify `live/jackson-2026-12-16` (scheduled task, 9:40 am MT).

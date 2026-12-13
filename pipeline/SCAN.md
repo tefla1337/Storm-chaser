@@ -181,7 +181,7 @@ and say how close the match is.
    Quick list: date · place · what and why · what's needed from Aybars / when we decide.
 
    ---
-   Afternoon look: yes/no and why · Data gaps · Read today: sources, one line.
+   Afternoon look: yes/no and why (until Jan 3 it runs anyway; "yes" means a full look) · Data gaps · Read today: sources, one line.
    ```
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
@@ -219,8 +219,16 @@ and say how close the match is.
 Timed for the 12z runs (moved from 3:15 pm with Aybars, Dec 13): the 12z IFS ENS reaches Open-Meteo
 ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes` `publish-times.csv`; one came at ~9 pm).
 At 3:15 the look saw neither.
-Read today's brief. If its afternoon look is "no", stop with a one-line message and write nothing.
-If "yes": first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the
+**Practice mode until Sun Jan 3 2027 (Aybars, Dec 13): run every day, flagged or not**, to get reps on
+the data pulls, the analysis and the format. On Jan 3 ask Aybars whether to switch back to running
+only when the morning brief says yes (TODO.md).
+- **Nothing flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
+  NBM) and the afternoon NWS discussions, and append a short `## Afternoon update`: one line per region
+  on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
+  were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
+- **Something flagged:** the full look below.
+
+Full look: first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the
 flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah),
 `obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs
 were in; if one isn't, say so rather than waiting.

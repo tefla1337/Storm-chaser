@@ -9,7 +9,7 @@ Make good chase decisions with enough lead time, in this order of importance:
 | Trip tier | What it is | Destinations | Bar | Notice needed |
 |---|---|---|---|---|
 | **Tier 1** | The one longer trip of the season with Sarah (and the dog) | Jackson (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
-| **Tier 2** | Solo ski-bum trips, 2–4 days, cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
+| **Tier 2** | Solo ski-bum trips, ~3 nights (longer if it's really good), cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
 | **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything | 0–2 days |
 
 Taos is parked. Jackson means JHMR: Grand Targhee stays in the data but is looked at only once a
@@ -30,8 +30,9 @@ cancel often, not a confident forecast.
   came out ~7:20 am MT on Dec 10; Jim posts irregularly. If a post isn't out yet, say so in the note.
 - **Weekly:** a one-page `live/season-YYYY-YY.md` note: snowpack and base by region, notable
   storms, chases used. The relative bar ("one of the best?") is judged against it.
-- **Harvesting (changed Dec 12):** 1–2 cases a week, aimed at gaps listed in `cases/BACKLOG.md`, until
-  3–5 live calls are verified; then revisit. Verification of real storms comes first.
+- **Harvesting (changed Dec 13):** 3–4 cases a week, aimed at the missing seasons (2018–19 to 2021–22)
+  and the gaps in `cases/BACKLOG.md`, with extra during dry spells when nothing needs forecasting. Each
+  new case fills its `## Index` rows. Verification of real storms still comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
   `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the
