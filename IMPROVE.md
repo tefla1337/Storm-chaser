@@ -52,6 +52,14 @@ process, advocate.
   whether the column helps matching. Track, families and phase length stay sparse for old cases.
   (Claude, Dec 13)
 
+- [accuracy] **The LCC NW-flow card's open question is duration, and the index can't answer it.** 24 of 30
+  Utah NW-flow rows in `cases/INDEX.md` have Hours "–". The two ends of the card both turn on it:
+  utah-2022-11-28 (half a day, upper end far high) vs utah-2021-02-11 (~48 h, Alta 65" vs an NWS advisory).
+  SLC discussions usually state the expected NW-flow duration at D-1 ("36+ h", "through Wednesday"), which
+  is forecast-visible, so it isn't inference. Proposal: one pass over the Utah cases whose AFDs are already
+  in `sources_read`, filling Hours from the D-1 discussion's stated duration (labeled as forecast); then
+  check whether ≥24 h vs ≤12 h splits the D-1 ratios. If it does, add it to the card's **When**. (Claude, Dec 13)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).

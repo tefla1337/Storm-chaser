@@ -18,8 +18,9 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:6 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
-(NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition.)  **Reviewed:** 2026-12-11
+**Evidence:** `[case:7 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18, utah-2021-02-11]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
+(NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition;
+~48 h of moist, unstable NW flow gave the largest LCC outcome on file, far above NWS and the blend `[case:1 utah-2021-02-11]`.)  **Reviewed:** 2026-12-13
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
@@ -100,7 +101,7 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 
 ### Warm vs cold solutions at D-3
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
-**Status:** observed  **Evidence:** `[case:1 jackson-2025-02-01]`  **Reviewed:** 2026-12-10
+**Status:** observed  **Evidence:** `[case:2 jackson-2025-02-01, utah-2021-02-11]` (arctic GFS folded to the ECMWF/Canadian by D-1)  **Reviewed:** 2026-12-13
 
 ### Trends
 **Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves

@@ -39,6 +39,10 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2017-02-06 (Feb 10–11, D-0) | 6–12" way up high; Sat AM the window | Sticky, then right side up; no total found | hit (qualitative) |
 | utah-2025-12-05 (D-1) | 10–20" high Wasatch, Cottonwoods could exceed 20"; low SLR flagged | Alta 15", Snowbird 13", 8–12" elsewhere; 1.7–1.8" water | hit (snow mid-range; blends >20" high) |
 | utah-2018-02-18 (D-1) | 10–20" most, LCC up to 2 ft (middle of 12 km and 3 km NAM) | 12–23" resorts, Alta 22" | hit |
+| utah-2021-02-11 (storm 1, D-1) | 0.5–1.3" water, 5–13" N Utah, dense | 13" / 1.36" upper LCC | hit (top; water above) |
+| utah-2021-02-11 (storm 2, D-1 → D-0) | Cottonwoods 8–16" → 12–18" | Alta 19" | hit at D-0, slightly low at D-1 |
+| utah-2021-02-11 (cycle, D-0 → D-1) | 2–5 ft by Wed; over/under 60" upper LCC (Feb 14) | Alta 87" by Wed AM, 103" Feb 11–18 | low (over); range hit |
+| utah-2021-02-11 (storm 3, D-1 → D-0) | 1–2 ft, LCC could top 3 ft → favored 2–3 ft, more in upper LCC | Alta 65" | far low on the range; LCC upside flagged |
 | utah-2022-11-28 (D-5) | "a foot or more" if the trend holds | 10–17" N Utah | hit |
 | utah-2022-11-28 (D-0) | 6–12" most, up to 18" LCC with lake enhancement | 14–15" Cottonwoods; band missed | hit; LCC upside didn't come |
 

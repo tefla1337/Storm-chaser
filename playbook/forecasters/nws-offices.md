@@ -24,7 +24,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
   `[case:3 utah-2025-02-13, colorado-2025-03-23, jackson-2025-01-10]`
 - Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
   but its headline level (advisory vs warning) and wording ("moderate") can understate a big
-  storm up high, warm or cold. `[case:3 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26]`
+  storm up high, warm or cold. `[case:4 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26, utah-2021-02-11]`
 
 ## Calibration so far
 | Case | Office | Call (lead) | Observed | Verdict |
@@ -79,6 +79,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2025-12-05 (D-1) | SLC | Mountains 1–3 ft of heavy, wet snow; Winter Storm Warning | Alta 15", Snowbird 13", 8–12" elsewhere | high on snow (SLR <10:1) |
 | utah-2018-02-18 (D-1) | SLC | Significant, very cold storm; questioned models' dry Monday QPF | 12–23" resorts; Monday snow showers came | hit |
 | utah-2018-02-18 (D-0) | SLC | Lake band the "biggest question mark", low confidence; warnings extended | Alta 3" Mon night; benches >20" storm total | honest (low confidence was right) |
+| utah-2021-02-11 (cycle, D-1) | SLC | Widespread 2–3" SWE in the mountains, locally up to 5", over 7 days; storm 2 10–20" higher terrain | LCC 4.0–6.65" SWE (Feb 12–18); Alta 19" storm 2 | low on the cycle (LCC above "locally up to 5""); storm 2 hit |
+| utah-2021-02-11 (storm 3, D-1) | SLC | Winter Weather Advisory, several 12 h periods of ~4–8" through Tue night | Alta 65" Mon 11 pm – Thu AM; Extreme danger, SR-210 closed 2 days | far low (headline and amounts) |
 | utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |
 | jackson-2026-03-10 (Thu wind, D-1) | RIW | 700 mb 50–90 kt; 40–60 mph gusts, isolated 70; 60–90% for >55 mph | Tram 69 mph by early Thu, 110 Surprise Pinnacle | hit |
 | utah-2026-04-02 (D-0) | SLC | Progressively colder storms; advisory 4–8" more through Fri AM | ~12" storm 2 | low end / slightly low |

@@ -54,6 +54,8 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
   `[case:1 utah-2024-01-12]`
 - Apr 2023: ~60" in ~3 days in LCC on a record base, big slides over the road, SR-210 closed 2+ days
   while Big Cottonwood reopened first. Second closure data point. `[case:1 utah-2023-04-03]`
+- Feb 2021: 20" then 27–30" in 24 h in NW flow under Extreme danger; SR-210 closed Mon 11 pm → Thu 2 pm
+  (downhill only), Alta and Snowbird closed two days, 60 h interlodge. Third data point. `[case:1 utah-2021-02-11]`
 - Watch: UDOT Cottonwood Canyons updates, Utah Avalanche Center danger, Alta and Snowbird
   ops reports.
 

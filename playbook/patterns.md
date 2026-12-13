@@ -1,7 +1,7 @@
 # Storm patterns
 
 Rule cards (format and promotion ladder in `ROADMAP.md`). Ski verdicts are for a powder chaser.
-Examples and numbers live in the cited cases. Seasons on file: 2016–17, 2017–18, 2022–23, 2023–24, 2024–25, 2025–26
+Examples and numbers live in the cited cases. Seasons on file: 2016–17, 2017–18, 2018–19, 2020–21, 2022–23, 2023–24, 2024–25, 2025–26
 (2025–26 record-warm, so treat single-season rules with care).
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
@@ -36,7 +36,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:14 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06]` `[yours]` `[prior]`
+**Evidence:** `[case:15 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -66,7 +66,8 @@ for a full day; from Victor/Driggs that's a lost day. Target the reopening day.
 **Overrides P7:** when the last storm is itself too big, the "finale" day can be lost behind a closed road.
 **Check the other destination:** the same week can be too big (and warm) in one and right-sized and cold
 in the other `[case:1 jackson-2024-01-09]`.
-**Evidence:** `[case:5 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26, jackson-2017-02-06]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-11
+**Thin base:** a thin-base season doesn't change it; the front half or the tail can still be the season's best `[case:1 utah-2021-02-11]`.
+**Evidence:** `[case:6 utah-2024-01-12, jackson-2024-03-01, utah-2023-04-03, utah-2023-02-26, jackson-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`  **Open:** SWE/danger thresholds.  **Reviewed:** 2026-12-13
 
 ## P6 — Wind board
 **Rule:** strong ridge-top wind during the heaviest snow turns a good total into wind board or holds.
