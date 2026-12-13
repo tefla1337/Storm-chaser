@@ -110,13 +110,18 @@ def fetch(site, start, end, model):
 
 
 def day_summary(d, day):
+    """Phase window: 06 MT on the phase date to 12 MT the next day (30 h). Rows carry only a start
+    date and many phases start at night ("Thu night – Fri"); a calendar day missed their cold air
+    (first run, Dec 13: utah-2022-11-28, utah-2024-12-13, utah-2026-01-02)."""
     h = d["hourly"]
-    idx = [i for i, t in enumerate(h["time"]) if t.startswith(day.isoformat())]
+    a_t = f"{day.isoformat()}T06:00"
+    b_t = f"{(day + dt.timedelta(days=1)).isoformat()}T12:00"
+    idx = [i for i, t in enumerate(h["time"]) if a_t <= t <= b_t]
     T = [h["temperature_700hPa"][i] for i in idx]
     S = [h["wind_speed_700hPa"][i] for i in idx]
     D = [h["wind_direction_700hPa"][i] for i in idx]
     ok = [i for i in range(len(idx)) if None not in (T[i], S[i], D[i])]
-    if len(ok) < 18:
+    if len(ok) < 24:
         return None
     a, b = ok[0], ok[-1]
     return {"t0": round(T[a], 1), "t1": round(T[b], 1), "tmin": round(min(T[i] for i in ok), 1),
@@ -135,7 +140,7 @@ def main():
     cases = case_rows(root)
     result, ecmwf_model, cmp_pool = {}, {}, []
     for cid, c in cases.items():
-        start, end = c["dates"][0], c["dates"][-1]
+        start, end = c["dates"][0], c["dates"][-1] + dt.timedelta(days=1)
         model, d = None, None
         if start >= GFS_FROM:
             model, d = "gfs_seamless", fetch(c["site"], start, end, "gfs_seamless")
@@ -162,7 +167,7 @@ def main():
         day = c["dates"][0]
         de, me = None, None
         for m in ECMWF:
-            de = fetch(c["site"], day, day, m)
+            de = fetch(c["site"], day, day + dt.timedelta(days=1), m)
             if de:
                 me = m
                 break
@@ -202,19 +207,19 @@ def main():
              f"## 1. GFS vs ECMWF IFS ({'PASS' if p1 else 'FAIL'}: mean |ΔT| "
              f"{(sum(dT) / len(dT)) if dT else float('nan'):.1f} °C, mean |Δwind| "
              f"{(sum(dS) / len(dS)) if dS else float('nan'):.1f} kt; pass ≤ 2 °C and ≤ 5 kt)", "",
-             "Hourly, the MT day of each case's first phase.", "",
+             "Hourly, 06 MT on each case's first phase date to 12 MT the next day.", "",
              "| Case | Day | Site | ECMWF model | mean abs ΔT | mean abs Δwind | mean abs Δdir | 00→23 MT |",
              "|---|---|---|---|---|---|---|---|", *rows1, "",
              f"## 2. Archive vs the case texts' own 700 mb numbers ({'PASS' if p2 else 'FAIL'}: "
-             f"{hits} of {tried} agree within ±2 °C of the day's range; pass ≥ 80%)", "",
+             f"{hits} of {tried} agree within ±2 °C of the window's range; pass ≥ 80%)", "",
              "The case numbers are mostly forecasts quoted by NWS or forecasters, not observations.", "",
-             "| Case | Day | Case text says | Archive day min–max | Result |", "|---|---|---|---|---|", *rows2, ""]
+             "| Case | Day | Case text says | Archive window min–max | Result |", "|---|---|---|---|---|", *rows2, ""]
     open(os.path.join(out, "CHECK.md"), "w").write("\n".join(lines))
     for r in result.values():
         for s in r["days"].values():
             if s:
                 s.pop("hourly", None)
-                s["cell"] = (f"{s['t0']:.0f}→{s['t1']:.0f} °C, {compass(s['d0'])} {s['s0']}→"
+                s["cell"] = (f"{s['t0']:.0f}→{s['t1']:.0f} °C (min {s['tmin']:.0f}), {compass(s['d0'])} {s['s0']}→"
                              f"{compass(s['d1'])} {s['s1']} kt")
     json.dump({"source": "Open-Meteo Historical Forecast API (archived model first hours, not observations)",
                "built": dt.datetime.utcnow().isoformat(timespec="minutes") + "Z",
