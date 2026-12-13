@@ -9,6 +9,11 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The new SPLIT flag can't say which days the families disagree on.** It reads cumulative
+  percentiles, so a split in today's storm shows on every later day (Dec 18–20 in the 00z Dec 12 run).
+  The `flow` lane already stores raw GEFS and IFS ENS members (`runs/`, GEFS `table: false`). Proposal:
+  a per-day GEFS/ENS median water ratio at CLN in `latest/alta.md`, no new fetch; the downscaling
+  scales both families alike, so the raw ratio should carry over. Check it against the plume first. (Claude, Dec 12)
 - [accuracy] **Nothing is verified yet.** 0 of 2 open calls scored; the playbook rests on harvested
   cases and expert claims, never on our own scored calls. Proposal: no new lanes or sources until 3–5
   storms are verified; verification beats features. (Claude, Dec 12)
