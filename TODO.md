@@ -39,6 +39,11 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    (`live/forecasts.csv`, `pipeline/score_forecasts.py`), which covers every storm, chased or not, and
    replaces most of the planned model scorecard. First rows: Dec 13 brief. Check it scored by ~Dec 16.
 9. **January:** lane C (CAIC 2 km points).
+10. **Long range beyond ~10 days (Aybars, Dec 13; low priority, after the build hold):** a few lines
+    once a week on weeks 2–4 (CPC 8–14 day and week 3–4, ECMWF extended / weeklies if reachable,
+    MJO or other big-pattern drivers when relevant), framed as tendencies with their low skill
+    stated. Lightest version first: a "Beyond 10 days" section in the weekly `live/season-*.md`
+    note (Thursdays) rather than a new product; the daily brief already covers ~10 days.
 
 ## Decided Dec 11, to build into the scan and later lanes
 - **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly
