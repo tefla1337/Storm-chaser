@@ -34,8 +34,10 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    towers speed Castle openings. Verify against real storm days via resort Instagram at EXECUTE.
 7. **Harvest 1–2 cases a week** (agreed Dec 12; ROADMAP updated): a cold,
    big-total Jackson storm that busted on wind; Copper / A-Basin finales (Seth step 3).
-8. **Hold new builds (agreed Dec 12)** until 3–5 live calls are verified: the model scorecard and other
-   new lanes wait; verification and fixes to what exists come first.
+8. **Hold new builds (agreed Dec 12)** until 3–5 live calls are verified; verification and fixes to what
+   exists come first. Exception, built Dec 12 (Aybars asked): the automatic forecast log and scorecard
+   (`live/forecasts.csv`, `pipeline/score_forecasts.py`), which covers every storm, chased or not, and
+   replaces most of the planned model scorecard. First rows: Dec 13 brief. Check it scored by ~Dec 16.
 9. **January:** lane C (CAIC 2 km points).
 
 ## Decided Dec 11, to build into the scan and later lanes

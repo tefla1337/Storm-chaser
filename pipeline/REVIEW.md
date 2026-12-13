@@ -9,7 +9,9 @@ to be Aybars's advocate and the system's critic, not its defender.
 2. Everything changed since the last review: `git log --since` the date in the last `## Review` entry
    of `IMPROVE.md` (or 4 days), the briefs and radar lines in that window, any `live/` calls opened,
    updated or verified, and playbook diffs.
-3. Scheduled-run health: did the daily brief appear every day? Any data gaps repeated two days running?
+3. The scorecard (obs branch, `latest/scorecard.md`): range hit rate vs ~80%, bias, us vs NBM,
+   storms with no forecast logged. This is the main accuracy evidence.
+4. Scheduled-run health: did the daily brief appear every day? Any data gaps repeated two days running?
    Generated branches fresh (`flow`, `plumes`, `obs`, `climo`)?
 
 ## Judge

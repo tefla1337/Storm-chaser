@@ -1,0 +1,7 @@
+# Forecast log: every site amount the system calls, scored automatically by pipeline/score_forecasts.py
+# (obs workflow, daily) into the obs branch's latest/scorecard.md. Append only; never edit old rows.
+# issued: brief date (MT). site: obs code (CLN JHRV GTFM STORM CABTP SCEC2 CO070 SMASS).
+# start/end: calendar days MT, inclusive, start >= issued + 1. water_*: inches of water at the site's
+# SNOTEL station(s) (ml = most likely; lo-hi = ~10th-90th percentile). snow_ml: upper-mountain inches.
+# conf: low|medium|high. source: system|blind. note: optional, no commas.
+issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note

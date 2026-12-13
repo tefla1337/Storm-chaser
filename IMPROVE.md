@@ -20,9 +20,13 @@ process, advocate.
 - [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
   Seth and climo all cost time and usage; none is scored on whether it changed a call. Proposal: the
   brief's "Moved the call" line (added Dec 12) for a month, then drop what never moved one. (Claude, Dec 12)
-- [accuracy] **Confidence labels are uncalibrated.** "Low/medium/high" has never been checked against
-  outcomes. Proposal: the scorecard (TODO, model scorecard) also scores the system's ranges and
-  confidence; the reviewer reports hit rate by confidence once there are ~5 verified calls. (Claude, Dec 12)
+- [accuracy] **Confidence labels are uncalibrated.** Now measurable: the scorecard reports range hit rate
+  by confidence. Proposal: once a slice has ~5 storms, the reviewer says whether "high" earns it and
+  whether ranges hit ~80%. (Claude, Dec 12)
+- [accuracy] **Scorer caveats to watch.** SNOTEL sits lower than the resorts (water is fair, inches rough);
+  the NBM window is 6 h shifted; a brief that skips rows makes misses look like gaps. Proposal: after
+  two weeks, check that rows are being written every storm day and that the misses list is real.
+  (Claude, Dec 12)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)

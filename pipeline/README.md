@@ -48,3 +48,8 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 **External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` at 09:30/21:30 UTC and
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
+
+**Forecast scorecard (Dec 12):** the brief logs every site amount to `live/forecasts.csv`; `score_forecasts.py`
+runs in the obs workflow (no Claude usage) and scores each ended window against SNOTEL water and against the
+NBM frozen at issue time, into the obs branch's `latest/scorecard.md` (range hit rate, bias, us vs NBM, by
+confidence, lead and site; storms with no forecast logged). Written verifications stay for WATCH+ storms.

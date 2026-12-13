@@ -106,6 +106,10 @@ the repo or the Project.
   `COET` (Eisenhower Tunnel); Copper `COVP` (Vail Pass); Steamboat `KSBS`; Aspen `KASE`.
 - Cap: 6 WeatherBell images per run. Colorado only if Aybars asks.
 
+- **Scorecard (obs branch, `latest/scorecard.md`):** read only the table at the top (~10 lines). If
+  a site or lead time runs consistently wet or dry against SNOTEL, or the NBM is beating us there,
+  adjust today's call for it and say so in the live call. Ignore it until a slice has ~5 storms.
+
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely
 value and confidence, ski quality, then the chase call against the Colorado baseline and the season
@@ -167,10 +171,16 @@ the season's best: seasons vary too much for that to be checkable.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
-4. If the run noticed a system problem (a source that keeps failing, an input that was read but
+4. **Forecast log (`live/forecasts.csv`, append only):** one row per site per storm window you gave
+   an amount for today, wherever the most likely water is ≥ 0.15" or the site is at WATCH, Tier 3
+   included, chase or not. Window = calendar days MT starting tomorrow or later; water in inches at
+   the site's SNOTEL (low–high ≈ 10th–90th percentile); `conf` = the confidence you stated. Repeat
+   the row on later days as the call evolves (lead-time scoring needs it). Dry days need no row;
+   storms that fall with no row show up as misses. The scorer is automatic (obs workflow).
+5. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-5. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
-6. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
+6. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
+7. Finish with the brief as the final message, its first "At a glance" line first (Aybars gets
    it as a phone notification every day).
 
 ## Afternoon second look (~3:15 pm MT)
@@ -187,7 +197,7 @@ our call: spawn a separate agent with the Agent tool. Give it the region, dates,
 branches, the playbook and the expert posts' URLs, but **not** our `live/` call, the brief, or our
 reasoning. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with
 confidence, and the one thing most likely to make it wrong. Log its call as a row in the `live/` file
-("Blind second forecast"), then write ours. Where they differ by more than a third on totals or on
+("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours. Where they differ by more than a third on totals or on
 the call, say why in one line and tell Aybars in the brief. Score both at verification. A few runs a
 season; skip for Tier 3.
 

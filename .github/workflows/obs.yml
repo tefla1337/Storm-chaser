@@ -31,6 +31,12 @@ jobs:
       - name: Fetch SNOTEL
         run: python3 main/pipeline/fetch_obs.py main/pipeline/obs.json archive
 
+      - name: Check out the flow branch (NBM runs, for the baseline)
+        run: git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow || mkdir -p flow
+
+      - name: Score logged forecasts (no Claude usage)
+        run: python3 main/pipeline/score_forecasts.py main archive flow || echo "scoring failed; obs still published"
+
       - name: Publish (single commit, rolling window)
         run: |
           cd archive
@@ -38,6 +44,7 @@ jobs:
           # Snow observations (generated)
           Observations lane of the storm-chaser pipeline, written by `.github/workflows/obs.yml` on main.
           One force-pushed commit; no history. Read `latest/obs.md`; `daily/` keeps 30 days of snapshots.
+          `latest/scorecard.md` scores every logged forecast (main's `live/forecasts.csv`); `scores/` holds its state.
           Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
           EOT
           rm -rf .git
