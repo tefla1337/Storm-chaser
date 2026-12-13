@@ -43,6 +43,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2025-02-01 (AR, D-3) | RIW | 3–4 ft favored slopes Fri night – Sun night; 30% chance of valley rain | 20–30" to Mon AM; rain to 7,000–7,500 ft, 0.8" in Jackson | high on totals, low on snow level |
 | jackson-2025-02-13 (storm 1, D-1) | RIW | 50–80% chance of 1 ft+ western mtns | 8–21" | hit |
 | jackson-2025-02-13 (storm 2, D-1) | RIW | ≥8 in 10 chance of >1 ft through Mon night | 47" four-day | low (cold orographic) |
+| jackson-2019-02-23 (D-0, Sat PM) | RIW | ~4 ft storm total western mountains, 2 ft valleys | Rendezvous 63", Raymer 62" (6 pm Sat – 5 pm Wed) | low (mild orographic); Tue update ~5.5 ft close |
 | jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
 | colorado-2026-02-18 (D-3) | GJT | Gusty Mon–Tue; decent mountain snow Tue through much of the week, details uncertain | 21–28" Aspen resorts Tue–Fri; windy Tue | hit (qualitative) |
