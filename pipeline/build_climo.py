@@ -23,6 +23,13 @@ overlap, so each storm counts once):
 Tiers per measure: notable >= p75, rare >= p90, very rare >= p97 of declustered events, with how often
 a season sees one. Wind isn't in these records: apply P6 from the forecast.
 
+Which seasons count (audit F-03/F-13, Dec 13 2026): every past season with data on at least COVERAGE of its
+ski days for that measure, quiet or busy. A missing value stays missing: a SNOTEL day without a
+temperature or depth reading has no cold-snow value (it used to count as zero), and a window needs every
+day. "Per season" divides by the seasons that count, and "median season's best" includes each season's
+biggest window even when it stayed below the event floor. The table says how many seasons were left out
+for gaps. Alta's record lists only snow days for older seasons, so there a missing day means no new snow.
+
 Outputs: latest/climo.md (for the scan), latest/climo.json (thresholds), data/ (cache).
 """
 import csv
@@ -42,6 +49,7 @@ FIRST_ALTA_SEASON = 2004
 COLD_F, WARM_F = 28.0, 32.0
 LIGHT_DENSITY = 10.0
 TIERS = (("notable", 0.75), ("rare", 0.90), ("very rare", 0.97))
+COVERAGE = 0.9  # share of a season's ski days that must have a value for the measure
 
 
 # ---------- helpers ----------
@@ -63,14 +71,19 @@ def pct(xs, p):
     return xs[lo] + (xs[hi] - xs[lo]) * (i - lo)
 
 
-def events(daily, key, W, floor):
-    """Declustered W-day windows ranked by sum of daily[key]; daily = {date: {key: value}}."""
-    days = sorted(d for d in daily if in_ski(d))
+def window_sums(daily, key, W):
+    """{end date: {measure: W-day sum}} for ski days whose whole window has a value for `key`."""
     sums = {}
-    for d in days:
+    for d in sorted(d for d in daily if in_ski(d)):
         win = [d - dt.timedelta(i) for i in range(W)]
-        if all(w in daily for w in win):
-            sums[d] = {k: sum(daily[w].get(k, 0) or 0 for w in win) for k in daily[d]}
+        if all(w in daily and daily[w].get(key) is not None for w in win):
+            sums[d] = {k: sum(daily[w].get(k) or 0 for w in win) for k in daily[d]}
+    return sums
+
+
+def events(daily, key, W, floor, sums=None):
+    """Declustered W-day windows ranked by sum of daily[key]; daily = {date: {key: value}}."""
+    sums = window_sums(daily, key, W) if sums is None else sums
     used, out = set(), []
     for d, v in sorted(sums.items(), key=lambda x: -x[1][key]):
         if v[key] < floor:
@@ -212,28 +225,49 @@ def snotel_daily(series):
         w = max(0.0, min(w, 6.0))
         t = tavg.get(d)
         cold = t is not None and t <= COLD_F
-        gain = depth[d] - depth[p] if (d in depth and p in depth) else 0.0
-        out[d] = {"cold_snow": max(0.0, gain) if cold else 0.0,
-                  "cold_water": w if cold else 0.0,
-                  "water": w, "warm_water": w if (t is not None and t > WARM_F) else 0.0,
+        gain = depth[d] - depth[p] if (d in depth and p in depth) else None
+        # Missing temperature or depth = unknown, not zero (audit F-13)
+        out[d] = {"cold_snow": None if t is None or gain is None else (max(0.0, gain) if cold else 0.0),
+                  "cold_water": None if t is None else (w if cold else 0.0),
+                  "water": w, "warm_water": None if t is None else (w if t > WARM_F else 0.0),
                   "has_temp": 1.0 if t is not None else 0.0}
     return out
 
 
 # ---------- climatology ----------
-def climo(daily, key, W, floor, min_events=4):
-    ev = events(daily, key, W, floor)
+def ski_days(y):
+    d, out = dt.date(y, 11, 15), []
+    while d <= dt.date(y + 1, 4, 15):
+        out.append(d)
+        d += dt.timedelta(1)
+    return out
+
+
+def eligible_seasons(daily, key, current):
+    """Past seasons with a value for `key` on at least COVERAGE of their ski days, and those left out."""
+    seen = {season_of(d) for d in daily if in_ski(d)} - {current}
+    ok, gaps = [], []
+    for y in sorted(seen):
+        days = ski_days(y)
+        have = sum(1 for d in days if d in daily and daily[d].get(key) is not None)
+        (ok if have >= COVERAGE * len(days) else gaps).append(y)
+    return ok, gaps
+
+
+def climo(daily, key, W, floor):
+    current = season_of(dt.date.today())
+    full, gaps = eligible_seasons(daily, key, current)
+    sums = window_sums(daily, key, W)
+    ev = events(daily, key, W, floor, sums)
     by = {}
     for d, v in ev:
         by.setdefault(season_of(d), []).append((d, v))
-    current = season_of(dt.date.today())
-    full = [y for y in by if y != current and len(by[y]) >= min_events]
-    vals = [v[key] for y in full for _, v in by[y]]
+    vals = [v[key] for y in full for _, v in by.get(y, [])]
     cuts = [(n, pct(vals, p)) for n, p in TIERS]
     per = {n: (sum(1 for x in vals if c is not None and x >= c) / len(full) if full else None) for n, c in cuts}
-    best = [max(v[key] for _, v in by[y]) for y in full]
+    best = [max((v[key] for d, v in sums.items() if season_of(d) == y), default=0.0) for y in full]
     cur = sorted(by.get(current, []), key=lambda x: -x[1][key])[:3]
-    return {"seasons": len(full), "span": f"{min(full)}–{max(full) + 1}" if full else "–",
+    return {"seasons": len(full), "left_out": len(gaps), "span": f"{min(full)}–{max(full) + 1}" if full else "–",
             "typical": pct(vals, 0.5), "cuts": cuts, "per_season": per,
             "season_best_median": pct(best, 0.5), "current": cur}
 
@@ -244,12 +278,13 @@ def fmt(x, nd=1):
 
 def section(title, note, measures):
     out = [f"### {title}", note, "",
-           "| Measure | Typical storm | Notable ≥ | Rare ≥ | Very rare ≥ | Rare+ per season | Median season's best |",
-           "|---|---|---|---|---|---|---|"]
+           "| Measure | Typical storm | Notable ≥ | Rare ≥ | Very rare ≥ | Rare+ per season | Median season's best | Seasons (left out: gaps or before the sensor) |",
+           "|---|---|---|---|---|---|---|---|"]
     for label, c, nd in measures:
         cuts = dict(c["cuts"])
         out.append(f"| {label} | {fmt(c['typical'], nd)} | {fmt(cuts['notable'], nd)} | {fmt(cuts['rare'], nd)} | "
-                   f"{fmt(cuts['very rare'], nd)} | {fmt(c['per_season']['rare'], 1)} | {fmt(c['season_best_median'], nd)} |")
+                   f"{fmt(cuts['very rare'], nd)} | {fmt(c['per_season']['rare'], 1)} | {fmt(c['season_best_median'], nd)} | "
+                   f"{c['seasons']} ({c.get('left_out', 0)}) |")
     return out
 
 
@@ -264,7 +299,9 @@ def main():
              "totals by about half but ranks storms well) are the headline; water is context. "
              "Thresholds are percentiles of all storms in the record (declustered 3- and 7-day windows, "
              "Nov 15 – Apr 15): notable = top 25%, rare = top 10%, very rare = top 3%. \"Rare+ per season\" "
-             "= how many rare-or-bigger storms an average season sees. Wind isn't in these records: apply P6.",
+             "= how many rare-or-bigger storms an average season sees. Every past season with data on ≥90% of "
+             "its ski days counts, quiet ones included; seasons with gaps are left out and counted in the last "
+             "column, and a missing reading is never read as zero. Wind isn't in these records: apply P6.",
              "",
              "**How the scan uses it:** convert the forecast cycle to the same units (Alta: light snow; other "
              "targets: cold new snow, roughly half the forecast upper-mountain inches in a cold storm), call it "
@@ -313,7 +350,8 @@ def main():
                 lines += [f"### {site['for']}: {st['name']}", "Record too short for percentiles (fewer than 8 seasons).", ""]
                 continue
             lines += section(f"{site['for']}: {st['name']} SNOTEL ({st['elev_ft']:,} ft)",
-                             f"{meas[0][1]['span']}, {meas[0][1]['seasons']} seasons with temperature.", meas)
+                             f"{meas[0][1]['span']}, {meas[0][1]['seasons']} seasons with ≥90% of ski days covered for cold new "
+                             "snow (temperature and depth); see the last column per measure.", meas)
             cur = season_lines(sd, "cold_snow", 2, 0.2, lambda v: f"{v['cold_snow']:.0f}\" cold new snow")
             if cur:
                 lines += ["", "This season so far (biggest 7-day windows): " + "; ".join(cur)]

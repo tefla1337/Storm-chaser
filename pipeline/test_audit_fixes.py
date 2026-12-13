@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Regression checks for the Tier 1 audit fixes (Dec 13 2026). No network, no pytest needed.
+"""Regression checks for the Tier 1 and Tier 2 audit fixes (Dec 13 2026). No network, no pytest needed.
 Run from anywhere: python3 pipeline/test_audit_fixes.py   (exits 1 on the first failure)
 
 F-01 700 hPa vs terrain · F-04 Alta skew flag names no family · F-06 partial runs retried, nbm.md kept
-F-11 missing members are not dry members (flow and NBM)."""
+F-11 missing members are not dry members (flow and NBM). Tier 2: F-02 durable score ledger, F-08 matched
+NBM baseline and fixed stations, F-13 consecutive-date water, F-12 DST-safe windows, F-05 stability,
+F-03 coverage-based climatology."""
 import contextlib
 import datetime as dt
 import io
@@ -14,9 +16,12 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import build_climo as bc  # noqa: E402
 import fetch_flow as ff  # noqa: E402
 import fetch_nbm as fn  # noqa: E402
+import fetch_obs as fo  # noqa: E402
 import fetch_utah_text as fu  # noqa: E402
+import score_forecasts as sf  # noqa: E402
 
 CFG = json.loads((HERE / "flow.json").read_text())
 SITES = {s["code"]: s for s in CFG["sites"]}
@@ -52,7 +57,7 @@ check(d["water_in"] == [0.28, 0.28, 0.28] and d["n_valid"] == 9,
       "F-11 one member missing every other hour: left out, not summed short")
 
 mt = fn.MT
-t0 = dt.datetime(2026, 12, 13, 0, tzinfo=mt)
+t0 = dt.datetime(2026, 12, 13, 7, tzinfo=dt.timezone.utc)  # NBM is requested in GMT (F-12): 00:00 MT
 times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(72)]
 pr = [0.02] * 72
 pr[20] = None
@@ -162,5 +167,127 @@ with tempfile.TemporaryDirectory() as tmp:
     man = json.loads((root / "manifest.json").read_text())
     check(man["nbm"]["status"] == "failed" and (root / "latest" / "nbm.md").exists(),
           "F-06 a failed NBM fetch is recorded and the previous page stays")
+
+
+# ================= Tier 2 =================
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note\n"
+ROW = "2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,test\n"
+
+
+def snap(stations):
+    return json.dumps({"fetched": "x", "stations": {t: {"site": "CLN", "daily_water": w, "daily_depth": {}}
+                                                     for t, w in stations.items()}})
+
+
+def score(main, obs, flow=""):
+    sys.argv = ["score_forecasts.py", str(main), str(obs), str(flow)]
+    with contextlib.redirect_stdout(io.StringIO()):
+        sf.main()
+    with (obs / "scores" / "scored.csv").open() as f:
+        return list(__import__("csv").DictReader(f))
+
+
+DAYS = {"2026-12-14": 0.1, "2026-12-15": 0.1, "2026-12-16": 0.1}
+with tempfile.TemporaryDirectory() as tmp:  # F-02: scores survive the snapshot window
+    t = pathlib.Path(tmp)
+    write(t / "main/live/forecasts.csv", HEAD + ROW)
+    write(t / "obs/daily/2026-12-17.json", snap({"766:UT:SNTL": DAYS}))
+    first = score(t / "main", t / "obs")
+    (t / "obs/daily/2026-12-17.json").unlink()
+    write(t / "obs/daily/2027-02-15.json", snap({"766:UT:SNTL": {"2027-02-15": 0.0}}))
+    second = score(t / "main", t / "obs")
+    ledger = (t / "obs/scores/ledger.csv").read_text().splitlines()
+    check(len(first) == 1 and len(second) == 1 and second[0]["obs_water"] == "0.3" and len(ledger) == 2,
+          "F-02 the scored row survives its snapshot's expiry (one ledger entry, obs 0.30)")
+    entry = next(__import__("csv").DictReader(ledger))
+    check(json.loads(entry["daily"])["766:UT:SNTL"]["2026-12-16"] == 0.1 and entry["snapshots"] == "2026-12-17..2026-12-17",
+          "F-02 the ledger keeps the station-day values and the snapshot they came from")
+
+with tempfile.TemporaryDirectory() as tmp:  # F-08: fixed station set, no mean of fewer stations
+    t = pathlib.Path(tmp)
+    write(t / "main/live/forecasts.csv", HEAD + ROW)
+    write(t / "obs/daily/2026-12-17.json", snap({"766:UT:SNTL": DAYS, "1308:UT:SNTL": {"2026-12-14": 0.3}}))
+    rows = score(t / "main", t / "obs")
+    card = (t / "obs/latest/scorecard.md").read_text()
+    check(rows == [] and "no water for 1308:UT:SNTL on 2026-12-15" in card,
+          "F-08 a station missing a day makes the row unscorable, with the reason, not a mean of one station")
+    check("conditional on that rule" in card, "F-09 the scorecard names its scored population")
+
+with tempfile.TemporaryDirectory() as tmp:  # F-08: the Blend the brief saw, over the same days
+    t = pathlib.Path(tmp)
+    write(t / "main/live/forecasts.csv", HEAD + ROW)
+    write(t / "main/live/briefs/2026-12-13.inputs.json", json.dumps({
+        "issued_utc": "2026-12-13T17:18:12Z", "nbm": {"snapshot": "202612131715"},
+        "snotel": {"CLN": ["766:UT:SNTL"]}}))
+    hrs = 24 * 5
+    t0 = "2026-12-13T07:00Z"  # 00:00 MT Dec 13; value at hour i covers the hour ending at t0 + i h
+    water = [0.01] * hrs
+    write(t / "flow/runs/nbm/202612131715.json", json.dumps({"sites": {"CLN": {
+        "days": [], "hourly_water": {"t0": t0, "in": water}}}}))
+    write(t / "flow/runs/nbm/202612131750.json", json.dumps({"sites": {"CLN": {
+        "days": [], "hourly_water": {"t0": t0, "in": [0.05] * hrs}}}}))
+    write(t / "obs/daily/2026-12-17.json", snap({"766:UT:SNTL": DAYS, "1308:UT:SNTL": {}}))
+    rows = score(t / "main", t / "obs", t / "flow")
+    fz = json.loads((t / "obs/scores/nbm_frozen.json").read_text())
+    v = next(iter(fz.values()))
+    check(v == {"value": 0.72, "method": "matched", "snapshot": "202612131715"},
+          "F-08 baseline = the 17:15 snapshot the brief read, 72 h of the forecast's own days (0.72\"), not 17:50's")
+    check(rows and rows[0]["nbm_method"] == "matched" and rows[0]["iscore"] == "0.43",
+          "F-08 the row is scored on the issued station only, with an interval score (0.43)")
+    check(sf.interval_score(0.12, 0.55, 0.80) == 0.43 + 10 * 0.25, "F-08 interval score adds 10x the miss beyond P90")
+
+# ---------- F-13: daily water needs consecutive dates ----------
+dw = fo.daily_water({"2026-12-10": 20.0, "2026-12-11": 20.3, "2026-12-13": 21.0})
+check(dw == {"2026-12-11": 0.3}, "F-13 a missing date gives no daily value, not a two-day total on the 13th")
+
+# ---------- F-12: DST-safe windows ----------
+mdt = [f"2027-03-{d:02d}T{h:02d}:00Z" for d in (20, 21) for h in (0, 6, 12, 18)]
+tabm = {"times": mdt, "rows": {k: [0.0] * 8 for k in fu.ROWS}}
+pg = fu.render_alta({"run": "2027032000", "point": "t", "tables": {k: tabm for k in fu.TABLES}},
+                    [{"run": "2027032000", "point": "t", "tables": {k: tabm for k in fu.TABLES}}])
+check(pg.count("| Fri 03/19 18 |") == 1 and pg.count("| Sat 03/20 18 |") == 1,
+      "F-12 Alta daily rows still appear after the DST change (18 MDT = 00 UTC)")
+t0 = dt.datetime(2027, 3, 12, 7, tzinfo=dt.timezone.utc)
+times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(96)]
+nb = fn.reduce({"hourly": {"time": times, "precipitation": [0.01] * 96}}, dt.datetime(2027, 3, 13, 5, tzinfo=mt), 2)
+check(nb["days"][0]["morning"] == "2027-03-13" and nb["days"][1]["water_in"] == 0.23,
+      "F-12 NBM ski morning across spring-forward is a 23-hour day (0.23\"), and isn't dropped")
+
+# ---------- F-05: stability ----------
+day = "2026-12-20"
+mk = lambda rc, p: {"run": rc, "sites": {"CLN": {"days": {day: {"hours": 24, "p_wet": p, "water_in": [0.1, 0.3, 0.6]}}}}}  # noqa: E731
+hist = {"A": {"2026121300": mk("2026121300", .3), "2026121400": mk("2026121400", .7)},
+        "B": {"2026121300": mk("2026121300", 1.0), "2026121400": mk("2026121400", .6)},
+        "C": {"2026121300": mk("2026121300", .6), "2026121400": mk("2026121400", .6)}}
+tc = {"models": [{"id": x, "label": x} for x in "ABC"], "sites": [{"code": "CLN", "name": "A", "for": "A"}], "trend_days": 10}
+line = next(x for x in ff.render_trend(tc, hist).splitlines() if x.startswith("| Sun"))
+check("+0 pts (27 typ)" in line and "| high" not in line and "(3)" in line,
+      "F-05 +40/-40/0 reads 0 net, 27 typical, not high confidence, 3 models")
+
+# ---------- F-03: climatology by coverage ----------
+daily = {}
+evs = {2021: [dt.date(2021, 12, 1), dt.date(2022, 1, 1), dt.date(2022, 2, 1), dt.date(2022, 3, 1)],
+       2022: [dt.date(2023, 1, 15)], 2023: []}
+for y, e in evs.items():
+    x = dt.date(y, 11, 1)
+    while x <= dt.date(y + 1, 4, 30):
+        daily[x] = {"water": 1.0 if x in e else 0.0}
+        x += dt.timedelta(1)
+c = bc.climo(daily, "water", 3, 0.5)
+check(c["seasons"] == 3 and abs(c["per_season"]["rare"] - 5 / 3) < 1e-9 and c["season_best_median"] == 1.0,
+      "F-03 a quiet full season counts: 3 seasons, 5 events / 3 = 1.67 a season")
+for x in [dt.date(2021, 12, 1) + dt.timedelta(i) for i in range(30)]:
+    daily[x]["water"] = None
+c = bc.climo(daily, "water", 3, 0.5)
+check(c["seasons"] == 2 and c["left_out"] == 1, "F-03 a season with a 30-day gap is left out and counted")
+sd = bc.snotel_daily({"PREC": {dt.date(2026, 1, 1): 10.0, dt.date(2026, 1, 2): 10.5},
+                      "TAVG": {}, "SNWD": {dt.date(2026, 1, 1): 40, dt.date(2026, 1, 2): 45}})
+check(sd[dt.date(2026, 1, 2)]["cold_snow"] is None and sd[dt.date(2026, 1, 2)]["water"] == 0.5,
+      "F-13 no temperature = unknown cold snow, not zero; water still counts")
 
 print("all checks passed")

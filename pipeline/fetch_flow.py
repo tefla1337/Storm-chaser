@@ -499,10 +499,12 @@ def render_trend(cfg, hist):
              "Per MT day, for each target. **Signal** = share of members with measurable water that day "
              "(≥1 mm), averaged over the models (lowest–highest model). **Water** = median of the models' median daily "
              "water (lowest–highest model), raw ~25 km grid: compare runs and models, never use as a "
-             "mountain total. **Δ 24 h / 48 h** = change vs each model's run 24 / 48 h earlier (signal "
-             "points, water). **Confidence** = how far to trust the signal (agreement and stability), not the "
-             "chance of snow. First-guess heuristic: high = models within 25 points and "
-             "moved ≤15 points since yesterday; low = spread >50 or moved >30. Calibrate it in `live/`. "
+             "mountain total. **Δ 24 h / 48 h** = change vs each model's run 24 / 48 h earlier: net signal "
+             "change (models averaged, so opposite moves cancel), then in brackets the typical move of one model "
+             "(mean of the absolute changes), then the median water change. **Confidence** = how far to trust the "
+             "signal (agreement and stability), not the chance of snow. First-guess heuristic: high = models "
+             "within 25 points and each moved ≤15 points on average since yesterday; low = spread >50 or a "
+             "typical move >30; (n) = models counted. Calibrate it in `live/`. "
              "**IFS · GEFS** = each family's own daily water (p50/p90, raw grid) and, in bold, which family is "
              "wetter that day (p50s ≥2× apart with one ≥0.05\", or a wet tail: p90s ≥2× apart with one ≥0.15\"). "
              "Per day, unlike the Alta plume SKEW flag, which is cumulative and carries an early flag to every "
@@ -542,17 +544,20 @@ def render_trend(cfg, hist):
             mean_sig = sum(sig) / len(sig)
             med_w = wat[len(wat) // 2]
             spread = (max(sig) - min(sig)) * 100
-            drift = abs(sum(d24) / len(d24)) * 100 if d24 else None
+            # Typical move of one model, not the net move: +40 / -40 / 0 is 27 points of churn, not 0 (audit F-05)
+            drift = sum(abs(x) for x in d24) / len(d24) * 100 if d24 else None
 
             def delta(ds, ws):
                 if not ds:
                     return "–"
-                return f"{sum(ds) / len(ds) * 100:+.0f} pts, {sorted(ws)[len(ws) // 2]:+.2f}\""
+                net = round(sum(ds) / len(ds) * 100) + 0  # + 0 turns -0 into 0
+                return (f"{net:+d} pts ({sum(abs(x) for x in ds) / len(ds) * 100:.0f} typ), "
+                        f"{sorted(ws)[len(ws) // 2]:+.2f}\"")
             lead = (dt.date.fromisoformat(d) - dt.datetime.strptime(newest, "%Y%m%d%H").date()).days
             fam = family_cell(latest, code, d)
             rows.append(f"| {dt.date.fromisoformat(d):%a %m/%d} (D+{lead}) | {mean_sig * 100:.0f}% "
                         f"({min(sig) * 100:.0f}–{max(sig) * 100:.0f}) | {med_w:.2f}\" ({wat[0]:.2f}–{wat[-1]:.2f}) | "
-                        f"{delta(d24, wat24)} | {delta(d48, wat48)} | {confidence(spread, drift, len(now))} | {fam} |")
+                        f"{delta(d24, wat24)} | {delta(d48, wat48)} | {confidence(spread, drift, len(now))} ({len(now)}) | {fam} |")
         lines += [f"## {code} {site['name']} ({site['for']})", ""]
         if rows:
             lines += ["| Day | Signal | Water (raw grid) | Δ 24 h | Δ 48 h | Confidence | IFS · GEFS p50/p90 |",

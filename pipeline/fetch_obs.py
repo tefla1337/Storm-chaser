@@ -91,6 +91,15 @@ def fmt(v, nd=0, sign=False):
     return f"{v:+.{nd}f}" if sign else f"{v:.{nd}f}"
 
 
+def daily_water(d_prec):
+    """{date: new water} from end-of-day accumulated precipitation {date: value}. Only consecutive dates:
+    an omitted date would otherwise fold two days into one (audit F-13). Small negative jitter -> 0."""
+    days = sorted(d_prec)
+    return {d: diff(d_prec[d], d_prec[p], clamp=True) for p, d in zip(days, days[1:])
+            if d_prec[d] is not None and d_prec[p] is not None
+            and dt.date.fromisoformat(d) - dt.date.fromisoformat(p) == dt.timedelta(days=1)}
+
+
 def main():
     cfg = json.loads(pathlib.Path(sys.argv[1]).read_text())
     root = pathlib.Path(sys.argv[2])
@@ -141,9 +150,7 @@ def main():
                 rec["depth_chg_7d"] = rec.pop("depth_chg_168h", None)
                 rec["water_7d"] = rec.pop("water_168h", None)
                 rec.pop("swe_chg_168h", None)
-            # daily new water for each of the last days (value at end of day minus previous day)
-            rec["daily_water"] = {d: diff(d_prec[d], d_prec[p], clamp=True)
-                                  for p, d in zip(days, days[1:]) if d_prec[d] is not None and d_prec[p] is not None}
+            rec["daily_water"] = daily_water(d_prec)
             rec["daily_depth"] = {d: d_depth[d] for d in days if d_depth.get(d) is not None}
             snap["stations"][t] = rec
 

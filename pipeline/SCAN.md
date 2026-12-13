@@ -147,8 +147,9 @@ the season's best: seasons vary too much for that to be checkable.
 
 **Lookalikes (agreed Dec 13; `cases/INDEX.md`).** Only for a region with a storm within ~7 days.
 Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns:
-type and flow first, then 700 mb temperature (use the **700 mb archive** column, measured; the
-case-text 700 T is coarse), track, ensemble families, season stage and base (the flow lane gives
+type and flow first, then 700 mb temperature (use the **700 mb archive** column: archived short-lead
+model output, not a measurement (audit F-10); at the Colorado pass sites 700 mb lies under the
+model's ground on most days, so read those as regional; the case-text 700 T is coarser still), track, ensemble families, season stage and base (the flow lane gives
 these for the coming storm). Old cases often leave track and families blank; match on what's there
 and say how close the match is.
 - 7–10 days: one line at most ("lookalikes: …, they suggest …"), no case files opened.
@@ -201,9 +202,12 @@ and say how close the match is.
    and fetch time), the plume manifest's newest complete run, and any stale notice at the top of
    `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it
    holds back (e.g. "no ECMWF for JHRV this cycle: Jackson Tuesday wind from GEFS/AIFS only").
-   **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): the issue time is when you
-   commit the brief, in UTC; the rest is copied from the manifests and pages you actually read, so the
-   scorer can later use the Blend you saw and nobody has to guess which runs a call rested on.
+   **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
+   to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
+   the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
+   brief. The scorer uses that file's NBM snapshot and SNOTEL stations for every row issued that day,
+   so the baseline is the Blend you actually saw and the station set can't drift. If the script fails,
+   write the line by hand from the manifests and say so in the data-gaps line.
 
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
@@ -230,11 +234,12 @@ and say how close the match is.
    included, chase or not. Window = calendar days MT starting tomorrow or later; water in inches at
    the site's SNOTEL (low–high ≈ 10th–90th percentile); `conf` = the confidence you stated. Repeat
    the row on later days as the call evolves (lead-time scoring needs it). Dry days need no row;
-   storms that fall with no row show up as misses. The scorer is automatic (obs workflow). Commit the
-   rows together with the brief that carries the "Inputs as issued" line.
+   storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
+   every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
+   and its `.inputs.json` (see "Inputs as issued").
 5. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-6. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
+6. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`.
 7. Finish with the brief as the final message, its bold opening sentences first (Aybars gets
    it as a phone notification every day).
 

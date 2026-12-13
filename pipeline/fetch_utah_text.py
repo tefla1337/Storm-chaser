@@ -105,7 +105,9 @@ def render_alta(cur, history):
              "Percentiles across members (P10/P50/P90). Water in inches, snow in inches, SLR = snow-to-liquid "
              "ratio, wet-bulb = height of the 0.5 °C wet-bulb (ft MSL; snow level proxy, Alta-Collins is 9,662 ft). "
              "ECMWF vs GEFS clusters: see the plume image `ens/<run>/CLN.png`. Times MT.", ""]
-    rows = [i for i, v in enumerate(times) if mt(v, "%H") == "17" or i == len(times) - 1]  # MT day ends + last step
+    # One row per day at 00 UTC (5 pm MST, 6 pm MDT), plus the last step. Picked by UTC, not by the MT hour
+    # string, so the rows survive the switch to daylight time (audit F-12).
+    rows = [i for i, v in enumerate(times) if v.endswith("T00:00Z") or i == len(times) - 1]
     splits = {i: split_at(T["water_total"], i) for i in rows}
     hits = [(i, x) for i, x in splits.items() if x]
     if hits:
@@ -136,7 +138,8 @@ def render_alta(cur, history):
                          f"{trio(T['wetbulb_ft'], i, '{:.0f}')} |")
     if not wet:
         lines.append("| no wet steps | | | | |")
-    lines += ["", "## Run-to-run trend by day (≈ median water, 11 pm to 11 pm MT, newest run first)", ""]
+    lines += ["", "## Run-to-run trend by day (≈ median water, 06 to 06 UTC: 11 pm–11 pm MST, midnight in MDT; "
+              "newest run first)", ""]
     runs = history[-5:][::-1]
     lines += ["| Day | " + " | ".join(f"{h['run'][4:6]}/{h['run'][6:8]} {h['run'][8:]}z" for h in runs) + " |",
               "|---|" + "---|" * len(runs)]

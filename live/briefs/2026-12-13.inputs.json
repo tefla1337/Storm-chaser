@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-13",
+ "backfilled": "Written Dec 13 2026 evening from the audit review's provenance check (Claude Doc 'Storm Chaser audit review and implementation plan', Baseline section), not by issue_record.py at issue time. Branch states are those the brief commit b34d780 could have read.",
+ "issued_utc": "2026-12-13T17:18:12Z",
+ "main_sha": "d1d49ecdeedd8d3af4547d685c872f4235489008",
+ "flow": {
+  "published": "2026-12-13T17:15:45+00:00",
+  "source_sha": null,
+  "runs": {
+   "ecmwf_aifs025_ensemble": "2026121306",
+   "ecmwf_ifs025_ensemble": "2026121306",
+   "google_weathernext2_ensemble": "2026121300",
+   "ncep_aigefs025": "2026121306",
+   "ncep_gefs05": "2026121306"
+  },
+  "status": {
+   "ecmwf_ifs025_ensemble": {"run": "2026121306", "own_until": "2026-12-19T09:00+00:00", "sites_missing": []},
+   "ecmwf_aifs025_ensemble": {"run": "2026121306", "sites_missing": []}
+  }
+ },
+ "nbm": {"snapshot": "202612131715", "run": "2026-12-13T16:00:00+00:00", "fetched": "2026-12-13T17:15+00:00", "status": "ok"},
+ "plumes": {"published": "2026-12-13T17:11:37+00:00", "ens_run": "2026121300", "alta_run": "2026121300", "alta_stale": false},
+ "obs": {"fetched": "2026-12-13T17:11+00:00", "as_of_range": ["2026-12-13T16:00+00:00", "2026-12-13T17:00+00:00"]},
+ "snotel": {
+  "CLN": ["1308:UT:SNTL", "766:UT:SNTL"],
+  "JHRV": ["689:WY:SNTL"],
+  "STORM": ["825:CO:SNTL"]
+ },
+ "rows": [
+  "2026-12-13|CLN|2026-12-14|2026-12-16|system",
+  "2026-12-13|JHRV|2026-12-14|2026-12-15|system",
+  "2026-12-13|STORM|2026-12-14|2026-12-16|system",
+  "2026-12-13|JHRV|2026-12-19|2026-12-22|system"
+ ]
+}

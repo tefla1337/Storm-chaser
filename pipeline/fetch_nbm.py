@@ -65,7 +65,7 @@ def fetch(site, cfg):
         q = {
             "latitude": site["lat"], "longitude": site["lon"],
             "hourly": ",".join(VARS), "models": cfg["model"],
-            "forecast_days": days, "past_days": 1, "timezone": "America/Denver",
+            "forecast_days": days, "past_days": 1, "timezone": "GMT",
             "precipitation_unit": "inch", "temperature_unit": "fahrenheit",
             "wind_speed_unit": "mph",
         }
@@ -85,7 +85,9 @@ def periods(now_mt, n):
 
 def reduce(d, now_mt, n_days):
     h = d["hourly"]
-    times = [dt.datetime.fromisoformat(t).replace(tzinfo=MT) for t in h["time"]]
+    # Requested in GMT and converted here: Open-Meteo's local times use one fixed offset for the whole
+    # response, which is an hour off across a DST change (audit F-12).
+    times = [dt.datetime.fromisoformat(t).replace(tzinfo=dt.timezone.utc).astimezone(MT) for t in h["time"]]
     col = {v: h.get(v) or [None] * len(times) for v in VARS}
 
     def pick(var, t0, t1):
@@ -105,7 +107,8 @@ def reduce(d, now_mt, n_days):
     for morning in periods(now_mt, n_days):
         prev = morning - dt.timedelta(hours=24)
         lifts = morning + dt.timedelta(hours=10)
-        if hours(prev, morning) < 24:  # past the end of the forecast
+        # past the end of the forecast? (a DST day is 23 or 25 hours, so count real hours, not 24)
+        if hours(prev, morning) < round((morning - prev.astimezone(dt.timezone.utc)).total_seconds() / 3600):
             break
         temps = pick("temperature_2m", prev, morning)
         fzl = pick("freezing_level_height", prev, morning)
@@ -203,6 +206,10 @@ def main():
         d = fetch(s, cfg)
         if d:
             results[s["code"]] = reduce(d, now.astimezone(MT), cfg["mornings"])
+            # Hourly water in UTC, kept in runs/ only, so the scorer can sum the Blend over exactly the
+            # forecast's own window (audit F-08). Value at hour t covers the hour ending at t.
+            results[s["code"]]["hourly_water"] = {"t0": d["hourly"]["time"][0] + "Z",
+                                                  "in": d["hourly"].get("precipitation")}
             print(f"  NBM {s['code']}: {len(results[s['code']]['days'])} mornings")
         else:
             print(f"  NBM {s['code']}: no data")
@@ -215,7 +222,7 @@ def main():
         print("NBM: nothing fetched; leaving the previous latest/nbm.md in place")
         return
     (root / "latest").mkdir(parents=True, exist_ok=True)
-    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now))
+    (root / "latest" / "nbm.md").write_text(render(cfg, sites, results, run, now))  # render ignores hourly_water
     rdir = root / "runs" / "nbm"
     rdir.mkdir(parents=True, exist_ok=True)
     stamp = now.strftime("%Y%m%d%H%M")

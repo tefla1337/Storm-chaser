@@ -3,7 +3,8 @@
 A forecasting and decision system for chasing mountain snowstorms in the Wasatch (Alta, Snowbird),
 the Tetons (Jackson Hole) and Colorado. It turns ensemble output, NWS discussions and forecaster
 write-ups into a **GO / WATCH / SKIP** call with a best day, a range, a most-likely value and a stated
-confidence. Every call is logged before the storm and scored against what fell.
+confidence. Every call with a real snow signal (most-likely water ≥ 0.15" or a WATCH) is logged before the
+storm and scored against what fell.
 
 ## The short version
 
@@ -87,8 +88,9 @@ Trips come in three tiers, and each has its own bar and notice window
    library leans toward 2024–26 (25 of the 41 cases), and the index records why each case was filed,
    so that sampling bias stays visible.
 
-4. **Every number is scored.** The brief appends each site amount to `forecasts.csv` before its window
-   opens. `score_forecasts.py` scores each one against SNOTEL water and against the NBM: range hit
+4. **Every logged number is scored.** The brief appends each site amount with a real signal (most-likely
+   water ≥ 0.15" or a WATCH) to `forecasts.csv` before its window opens; the scores are conditional on
+   that rule, and storms that fell with no row are listed as misses. `score_forecasts.py` scores each one against SNOTEL water and against the NBM: range hit
    rate and bias, broken down by confidence, lead time and site. That shows whether the system adds
    anything over the baseline it adjusts from.
 

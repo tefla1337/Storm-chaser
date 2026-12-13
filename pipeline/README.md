@@ -49,7 +49,11 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
 
-**Forecast scorecard (Dec 12):** the brief logs every site amount to `live/forecasts.csv`; `score_forecasts.py`
-runs in the obs workflow (no Claude usage) and scores each ended window against SNOTEL water and against the
-NBM frozen at issue time, into the obs branch's `latest/scorecard.md` (range hit rate, bias, us vs NBM, by
-confidence, lead and site; storms with no forecast logged). Written verifications stay for WATCH+ storms.
+**Forecast scorecard (Dec 12; reworked Dec 13 after the audit):** the brief logs each site amount with a real
+signal to `live/forecasts.csv` and, at issue, runs `issue_record.py`, which writes `live/briefs/<date>.inputs.json`
+(issue instant, model cycles, the NBM snapshot it read, SNOTEL stations, `main` SHA). `score_forecasts.py` runs
+in the obs workflow (no Claude usage) and scores each ended window against SNOTEL water at those stations and
+against that NBM snapshot summed over the same calendar days, into the obs branch's `latest/scorecard.md`
+(range hit, width, interval score, bias, us vs NBM on matched windows, by confidence, lead and site;
+unscorable rows with reasons; storms with no forecast logged). Every score goes into the append-only
+`scores/ledger.csv`, so it outlives the 30-day snapshots. Written verifications stay for WATCH+ storms.
