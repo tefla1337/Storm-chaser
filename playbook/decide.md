@@ -24,8 +24,10 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 
 ## 3. Will it ski? (`method.md` step 5)
 - Density stack: right side up (P3) raises the score; upside down (P2) lowers it.
-- Wind during the heaviest snow (P6): 700 mb ≥40–50 kt at Jackson means holds; 50–90 kt has meant the
-  tram closes. Wind is the most common ski-quality killer on file.
+- Wind during the heaviest snow (P6): regional 700 mb flow ≥40–50 kt at Jackson means holds; 50–90 kt has
+  meant the tram closes. Wind is the most common ski-quality killer on file. (700 mb runs ~100–200 m
+  below the JHMR summit: a flow index, as the rule was built, not a summit wind. Where `flow` says
+  700 hPa is under the model's ground, it gives no wind.)
 - Snow level vs base and mid-mountain; base depth (thin base → discount totals).
 - Avalanche danger and road/canyon access (SR-210, Teton Pass, I-80/I-70).
 

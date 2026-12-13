@@ -80,10 +80,12 @@ SPLIT_MIN_IQR = 0.20  # inches of water; below this the spread is too small to m
 
 
 def split_at(t, i):
-    """Two-cluster check on one total-water step, from percentiles alone.
+    """Skew check on one total-water step, from pooled percentiles alone.
     Gap ratio = the wider of (P75-P50, P50-P25) over the narrower. A wide gap above the median means a
-    wetter minority (likely the 31 GEFS members); below it, a drier minority (likely GEFS drier).
-    Returns (ratio, side) or None. Calibration and reasoning: live/utah-2026-12-12, Dec 12 2026."""
+    wet tail; below it, a dry tail. Pooled percentiles carry no member identity, so this cannot say which
+    family (51 ECMWF, 31 GEFS) is wetter, or that there are two clusters at all: a single right-skewed
+    precipitation distribution trips it too (audit F-04, Dec 13 2026). It is a trigger to read the plume
+    image, nothing more. Returns (ratio, side) or None. Calibration: live/utah-2026-12-12, Dec 12 2026."""
     r = t["rows"]
     p25, p50, p75 = r["P25"][i], r["P50"][i], r["P75"][i]
     if None in (p25, p50, p75) or p75 - p25 < SPLIT_MIN_IQR:
@@ -92,7 +94,7 @@ def split_at(t, i):
     ratio = max(lo, hi) / max(min(lo, hi), 0.01)
     if ratio < SPLIT_RATIO:
         return None
-    return ratio, ("likely GEFS wetter" if hi > lo else "likely GEFS drier")
+    return ratio, ("wet tail" if hi > lo else "dry tail")
 
 
 def render_alta(cur, history):
@@ -108,16 +110,16 @@ def render_alta(cur, history):
     hits = [(i, x) for i, x in splits.items() if x]
     if hits:
         i, (ratio, side) = hits[0]
-        lines += [f"**SPLIT: two clusters from {mt(times[i])} on ({side}; gap ratio {ratio:.1f}, "
-                  f"flag at {SPLIT_RATIO}).** P50 is roughly the ECMWF answer (51 of 82 members) and P90 the GEFS "
-                  "answer; no member need be near either. Read the plume image before quoting a number, and give "
-                  "the two clusters separately. The flag is cumulative: a split on one day carries to every later "
-                  "day. Which days the families actually differ on: the IFS · GEFS column for CLN in flow "
-                  "`latest/trend.md`.", ""]
+        lines += [f"**SKEW: {side} in total water from {mt(times[i])} on (gap ratio {ratio:.1f}, flag at "
+                  f"{SPLIT_RATIO}).** Possibly two clusters, possibly one skewed spread: these percentiles pool all "
+                  "82 members and can't tell which. Check the plume image `ens/<run>/CLN.png` before saying the "
+                  "families differ, and name a family (ECMWF or GEFS) only from the image. If the image shows two "
+                  "clusters, give them separately; if it shows one, the blended P10/P50/P90 stands. The flag is "
+                  "cumulative: a skew on one day carries to every later day.", ""]
     else:
-        lines += ["No two-cluster split in total water.", ""]
+        lines += ["No skew flag in total water.", ""]
     lines += ["## Totals since the run started", "",
-              "| By | Water P10/P50/P90 | Snow P10/P50/P90 | Split |", "|---|---|---|---|"]
+              "| By | Water P10/P50/P90 | Snow P10/P50/P90 | Skew |", "|---|---|---|---|"]
     for i in rows:
         x = splits[i]
         flag = f"{x[0]:.1f}, {x[1]}" if x else ""
@@ -208,17 +210,24 @@ def main():
 
     alta_dir = root / "text" / "alta"
     alta_dir.mkdir(parents=True, exist_ok=True)
+    failed = None
     try:
         cur = parse_alta(get(ALTA_URL))
         path = alta_dir / f"{cur['run']}.json"
         print(f"Alta text: run {cur['run']} ({'already archived' if path.exists() else 'new'})")
         path.write_text(json.dumps(cur, separators=(",", ":")) + "\n")
     except Exception as e:
+        failed = str(e)[:120]
         print(f"Alta text: failed: {e}")
     prune(alta_dir, ".json", now)
     history = [json.loads(f.read_text()) for f in sorted(alta_dir.glob("*.json"))]
     if history:
-        (latest / "alta.md").write_text(render_alta(history[-1], history))
+        page = render_alta(history[-1], history)
+        if failed:  # say so on the page, so a fresh branch doesn't pass off an old run (audit F-06)
+            head, rest = page.split("\n", 1)
+            page = (f"{head}\n\n**The fetch at {now.astimezone(MT):%a %m/%d %H:%M} MT failed ({failed}); "
+                    f"this is still the {history[-1]['run'][:8]} {history[-1]['run'][8:]}z run.**\n{rest}")
+        (latest / "alta.md").write_text(page)
 
     lake_dir = root / "text" / "lake"
     lake_dir.mkdir(parents=True, exist_ok=True)

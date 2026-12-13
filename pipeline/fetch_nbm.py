@@ -14,11 +14,16 @@ fields, so a light-snow row can show snow with ~0 water. Check both against the 
 the first storms. Coordinates are the plume sites, so the 2.5 km cell is near the
 summit or study plot; the cell's elevation is printed.
 
+A water or snow sum is only given when every hour of its window is present; a gap leaves it blank
+rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into the flow branch's
+manifest.json ("nbm"), and a failed fetch leaves the previous page in place with its own fetch time.
+
 Columns whose values are all missing (e.g. freezing level, if Open-Meteo doesn't carry it for NBM)
 are dropped from the table. Runs every time the workflow runs; NBM updates hourly.
 """
 import datetime as dt
 import json
+import os
 import pathlib
 import sys
 import time
@@ -89,23 +94,27 @@ def reduce(d, now_mt, n_days):
     def hours(t0, t1):
         return sum(1 for t in times if t0 < t <= t1)
 
+    def total(var, t0, t1, nd):
+        """Sum over the window, or None if any hour in it is missing."""
+        vals = [x for t, x in zip(times, col[var]) if t0 < t <= t1]
+        if not vals or any(x is None for x in vals):
+            return None
+        return round(sum(vals), nd)
+
     rows = []
     for morning in periods(now_mt, n_days):
         prev = morning - dt.timedelta(hours=24)
         lifts = morning + dt.timedelta(hours=10)
         if hours(prev, morning) < 24:  # past the end of the forecast
             break
-        water = pick("precipitation", prev, morning)
-        snow = pick("snowfall", prev, morning)
-        snow_day = pick("snowfall", morning, lifts)
         temps = pick("temperature_2m", prev, morning)
         fzl = pick("freezing_level_height", prev, morning)
         gust = pick("wind_gusts_10m", prev, morning)
         rows.append({
             "morning": morning.strftime("%Y-%m-%d"),
-            "water_in": round(sum(water), 2) if water else None,
-            "snow_in": round(sum(snow), 1) if snow else None,
-            "snow_day_in": round(sum(snow_day), 1) if snow_day and hours(morning, lifts) >= 10 else None,
+            "water_in": total("precipitation", prev, morning, 2),
+            "snow_in": total("snowfall", prev, morning, 1),
+            "snow_day_in": total("snowfall", morning, lifts, 1) if hours(morning, lifts) >= 10 else None,
             "t_lo_f": round(min(temps)) if temps else None,
             "t_hi_f": round(max(temps)) if temps else None,
             "fzl_min_ft": round(min(fzl) * 3.281 / 100) * 100 if fzl else None,
@@ -139,11 +148,13 @@ def render(cfg, sites, results, run, fetched):
             lines += ["No data this fetch.", ""]
             continue
         days = r["days"]
-        tot = lambda k, n: sum(x[k] or 0 for x in days[:n])
+        def tot(k, n, f):
+            xs = [x[k] for x in days[:n]]
+            return "–" if any(v is None for v in xs) else format(sum(xs), f)
         lines.append(
-            f"Cell {r['grid_elev_ft']:,} ft · next 5 mornings: {tot('water_in', 5):.2f}\" water, "
-            f"{tot('snow_in', 5):.0f}\" snow · {len(days)} mornings: {tot('water_in', len(days)):.2f}\" water, "
-            f"{tot('snow_in', len(days)):.0f}\" snow")
+            f"Cell {r['grid_elev_ft']:,} ft · next 5 mornings: {tot('water_in', 5, '.2f')}\" water, "
+            f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: {tot('water_in', len(days), '.2f')}\" water, "
+            f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
         cols = [("Morning", None, None), ("Water", "water_in", 2), ("Snow", "snow_in", 1),
                 ("Lift-hrs snow", "snow_day_in", 1), ("Lo/Hi °F", "temps", None),
                 ("Min frz lvl ft", "fzl_min_ft", 0), ("Max gust mph", "gust_max_mph", 0)]
@@ -165,6 +176,21 @@ def render(cfg, sites, results, run, fetched):
     return "\n".join(lines)
 
 
+def set_status(root, status):
+    """Record this fetch in the flow branch's manifest.json, keeping the last good fetch time."""
+    mpath = root / "manifest.json"
+    try:
+        manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
+    except ValueError:
+        manifest = {}
+    old = manifest.get("nbm") or {}
+    if "fetched" not in status and old.get("fetched"):
+        status["fetched"] = old["fetched"]
+        status["run"] = old.get("run")
+    manifest["nbm"] = status
+    mpath.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+
+
 def main():
     cfg_all = json.loads(pathlib.Path(sys.argv[1]).read_text())
     root = pathlib.Path(sys.argv[2])
@@ -180,6 +206,11 @@ def main():
             print(f"  NBM {s['code']}: {len(results[s['code']]['days'])} mornings")
         else:
             print(f"  NBM {s['code']}: no data")
+    missing = [s["code"] for s in sites if s["code"] not in results]
+    set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,
+                      "attempted": now.isoformat(timespec="minutes"),
+                      **({"fetched": now.isoformat(timespec="minutes")} if results else {}),
+                      "sites_missing": missing, "source_sha": os.environ.get("GITHUB_SHA")})
     if not results:
         print("NBM: nothing fetched; leaving the previous latest/nbm.md in place")
         return

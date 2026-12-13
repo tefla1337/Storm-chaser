@@ -117,7 +117,7 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   ~3–4x wetter for three straight runs; the storm landed between the clusters, near the RRFS mean
   (utah-2026-12-12; partial at logging: Atwater 0.7" water, +13" by Sat 3 pm). Guess: GFS
   parameterized showers fill the grid box and the downscaling multiplies them up. Log the family
-  split vs observed in `live/` whenever `latest/alta.md` flags SPLIT.
+  split vs observed in `live/` whenever the plume image shows one (`latest/alta.md` SKEW is only a cue to look).
 - **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
   miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.

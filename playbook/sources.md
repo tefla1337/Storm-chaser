@@ -69,7 +69,10 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
   Freezing level came back empty for both. A raw 3-day pull for one site is ~290k characters, so
   the pipeline must reduce it to percentiles before Claude reads it.
 - Raw ~25 km grid: use it for flow direction, 700 hPa wind and temperature, timing and agreement,
-  not mountain totals (see model-trust "To track").
+  not mountain totals (see model-trust "To track"). The grid smooths the terrain: at Berthoud Pass,
+  Eisenhower Tunnel and Vail Pass the model's ground is ~3,100–3,330 m, above 700 hPa (~3,000 m)
+  on most days, so those 700 hPa values are extrapolated; at Jackson and Steamboat 700 hPa is real
+  but ~100–200 m below the summit (checked Dec 13 2026, audit F-01; `flow.json` terrain).
 - Run time: `ensemble-api.open-meteo.com/data/<model id>/static/meta.json` (`last_run_initialisation_time`).
   Ready ~8.5–9 h after run time. 06z/18z IFS ENS runs are ~6 days long and Open-Meteo pads the rest
   with the older run, so use 00z/12z for anything past day 6. Lane B (`flow` branch) does this.

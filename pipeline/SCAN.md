@@ -14,7 +14,12 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
-    snow carries the NBM's own snow ratio)
+    snow carries the NBM's own snow ratio), `manifest.json` (`flow_status` and `nbm`: each model's run,
+    fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
+    "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
+    which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
+    (CABTP, SCEC2, CO070 on most days) means no 700 hPa wind or temperature exists there in that model:
+    don't cite one for those sites; use the nearest site with real flow and say so.
   - `obs`: `latest/obs.md`
   - `climo` (weekly): `latest/climo.md`, only when something is at WATCH or higher (see Think)
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
@@ -26,9 +31,12 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Jim Steenburgh's blog: only if there's a post in the last 3 days.
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta. If `latest/alta.md` says
-  **SPLIT**, give the two clusters separately in the brief, never the blended P50 or P90, but only for
-  the days the families differ on (flag is cumulative; check the IFS · GEFS column in `flow` `trend.md`
-  and the plume image).
+  **SKEW**, open the plume image: the flag comes from pooled percentiles and fires on any lopsided
+  spread (it said "GEFS wetter" in 5 of 5 runs Dec 11–13; audit F-04). Name a family only from the image.
+  If the image shows two clusters, give them separately for the days they differ, never the blended
+  P50 or P90; if it shows one, the blend stands. The IFS · GEFS column in `flow` `trend.md` says which
+  days the families differ on the raw grid; its direction is unproven (IMPROVE.md), so don't take the
+  wetter family from it alone.
 
 **First thing every scan: dispatch `flow`, `plumes` and `obs` once each**
 (`for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`),
@@ -92,7 +100,12 @@ per-day reported snow this month). ~150 tokens each. These are the numbers the b
   members one cluster or two (hit vs miss)?
 - Avalanche centers at COMMIT / EXECUTE only: one line per zone (danger, top problem) as a closure
   and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC.
-- Roads only once a chase is confirmed and we're driving.
+- **Roads at COMMIT** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). For a
+  Tier 1–2 trip at COMMIT, one line per planned route from the official source (UDOT for SR-210 and
+  I-80, WYDOT for WY-22 Teton Pass, CDOT for I-70): status, time checked, next scheduled update.
+  Refresh it on departure morning. Tier 3: the evening before and the morning of. The line goes next
+  to the call, not in the footer; if the status can't be read, write "route status unavailable" there.
+  An open road now is no promise it stays open in the storm. Not at RADAR or WATCH: usage.
 
 Not automated yet: Chris Horner, terrain-opening notes. Use them if Aybars has pasted something into
 the repo or the Project.
@@ -182,7 +195,16 @@ and say how close the match is.
 
    ---
    Afternoon look: yes/no and why (until Jan 3 it runs anyway; "yes" means a full look) · Data gaps · Read today: sources, one line.
+   Inputs as issued: <HH:MM>Z · flow IFS/AIFS <cycle> (IFS own data to <time>), GEFS/AIGEFS <cycle>, WN2 <cycle> · NBM run <HH>z fetched <HH:MM>Z · Utah ensemble <cycle> · obs as of <time MT> · SNOTEL for logged sites: <triplets> · main <short SHA>
    ```
+   **Data gaps** (audit F-06): from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status
+   and fetch time), the plume manifest's newest complete run, and any stale notice at the top of
+   `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it
+   holds back (e.g. "no ECMWF for JHRV this cycle: Jackson Tuesday wind from GEFS/AIFS only").
+   **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): the issue time is when you
+   commit the brief, in UTC; the rest is copied from the manifests and pages you actually read, so the
+   scorer can later use the Blend you saw and nobody has to guess which runs a call rested on.
+
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
      number and from when to when.
@@ -208,7 +230,8 @@ and say how close the match is.
    included, chase or not. Window = calendar days MT starting tomorrow or later; water in inches at
    the site's SNOTEL (low–high ≈ 10th–90th percentile); `conf` = the confidence you stated. Repeat
    the row on later days as the call evolves (lead-time scoring needs it). Dry days need no row;
-   storms that fall with no row show up as misses. The scorer is automatic (obs workflow).
+   storms that fall with no row show up as misses. The scorer is automatic (obs workflow). Commit the
+   rows together with the brief that carries the "Inputs as issued" line.
 5. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
 6. Commit and push to `main` (message: `Brief YYYY-MM-DD`).
