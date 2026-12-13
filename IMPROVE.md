@@ -49,8 +49,12 @@ process, advocate.
   model family.** Backfill Dec 13 (155 rows, no inference): type 80% filled, flow 86%, 700 mb temp 28%,
   track 18%, ENS-vs-GEFS 2%, phase length 7%. Those are the columns that separate a cold-smoke NW storm
   from a dense one. Proposal (needs Aybars's OK, it's a new data pull): fill 700 mb temperature and
-  wind for each phase date from a reanalysis (ERA5, if Open-Meteo's historical API serves pressure
-  levels): measured data, not guesses. Family and track stay blank for old cases; live calls fill
+  wind for each phase date from archived model data: measured, not guessed. **Checked Dec 13:**
+  Open-Meteo's ERA5 archive has no pressure levels, but its Historical Forecast API does (700 mb
+  temperature and wind; GFS from Mar 2021, so 35 of 39 cases; ECMWF HRES from 2017 might cover the
+  four older ones, untested). One test call worked. About 40–80 calls once, run as a one-off GitHub
+  Action (the cloud shell's shared IP hits Open-Meteo's daily cap), so no Claude usage. Lands as a
+  separate measured column in the index; case-text cells stay untouched. Family and track stay blank for old cases; live calls fill
   them. Also: the Skied 1–5 grades are Claude's reading of each case's ski verdict; treat them as
   approximate. (Claude, Dec 13, session critic note)
 
