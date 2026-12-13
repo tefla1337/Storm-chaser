@@ -45,6 +45,15 @@ process, advocate.
   "Jackson Hole/Targhee" and lack the critic role; only Aybars can edit them. Proposal: keep
   `PROJECT_INSTRUCTIONS.md` as the source and tell him when it changes. (Claude, Dec 12)
 
+- [accuracy] **The index can match old cases on type and flow, but rarely on temperature, track or
+  model family.** Backfill Dec 13 (155 rows, no inference): type 80% filled, flow 86%, 700 mb temp 28%,
+  track 18%, ENS-vs-GEFS 2%, phase length 7%. Those are the columns that separate a cold-smoke NW storm
+  from a dense one. Proposal (needs Aybars's OK, it's a new data pull): fill 700 mb temperature and
+  wind for each phase date from a reanalysis (ERA5, if Open-Meteo's historical API serves pressure
+  levels): measured data, not guesses. Family and track stay blank for old cases; live calls fill
+  them. Also: the Skied 1–5 grades are Claude's reading of each case's ski verdict; treat them as
+  approximate. (Claude, Dec 13, session critic note)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
@@ -54,6 +63,9 @@ where they belong: memory, a site file, ROADMAP).
 - Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 13: case index built and backfilled (`cases/INDEX.md`, 155 phase rows); wired into the scan, method,
+  verification and monthly review. Number provenance check: 584 numbers, 1 from a paired case (labeled);
+  6 ratio slips fixed.
 - Dec 13: afternoon look moved 3:15 → 5:17 pm MT so the 12z IFS ENS and Utah plumes are in (Aybars OK'd);
   brief's "how we did" must compare like for like; Tier 1–2 items get Claude's own call before a question.
 - Dec 13: Dec 22–23 not a Tier 2 (Aybars; Claude agrees); early-season bar rule now `[yours]`.
