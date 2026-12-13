@@ -41,9 +41,6 @@ process, advocate.
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
 - [build] **The GitHub connector can't write here** (403 on push_files, Dec 12). Sessions push with git
   after attaching the repo. Proposal: leave as is; note it so sessions don't waste calls. (Claude, Dec 12)
-- [advocate] **The claude.ai Project instructions drift from the repo.** They still say
-  "Jackson Hole/Targhee" and lack the critic role; only Aybars can edit them. Proposal: keep
-  `PROJECT_INSTRUCTIONS.md` as the source and tell him when it changes. (Claude, Dec 12)
 
 - [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
   column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
@@ -64,6 +61,7 @@ where they belong: memory, a site file, ROADMAP).
 - Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 13: Project instructions updated by Aybars (critic role, Jackson wording); drift item closed.
 - Dec 13: case index built and backfilled (`cases/INDEX.md`, 155 phase rows); wired into the scan, method,
   verification and monthly review. Number provenance check: 584 numbers, 1 from a paired case (labeled);
   6 ratio slips fixed.
