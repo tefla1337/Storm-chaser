@@ -55,6 +55,8 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 
 ## 4. Write the case
 - Use `cases/_template.md`; file under `cases/<region>/<region>-YYYY-MM-DD.md`.
+- Fill the `## Index` section (one row per phase), then run `python3 cases/build_index.py` and commit
+  `cases/INDEX.md` with the case (the lint job fails if the index is stale).
 - Paraphrase OpenSnow and blog content; store numbers, calls and short notes, never copies of posts.
 - Record what was forecast at each lead time, what happened, how it skied, and how a Denver
   chaser should have played it.
