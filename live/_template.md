@@ -40,4 +40,14 @@ when, versus the site notes in `playbook/sites/`.
 - Chase call: right / wrong, and why
 - Blind second forecast (Tier 1–2 COMMIT): its call vs ours vs what happened
 - Inputs that moved the call, and whether they were right
+- Lookalikes cited (`cases/INDEX.md`): did they point the right way, wrong way, or not help?
 - Lessons → which playbook rules to update
+
+## Index
+Fill at verification, one row per phase (format and vocabulary in `cases/_template.md`; every cell
+from this file or the verification sources, – when unknown). Then run `python3 cases/build_index.py`
+and commit `cases/INDEX.md` with the verification (the lint job fails if it's stale).
+Filed for: live
+
+| Date | Phase | Type | Flow 700 | 700 T | Hours | Track | Families | Snow level | Base | D-1 call → fell | Ratio | Closest | Skied |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

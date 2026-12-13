@@ -32,10 +32,15 @@ AI models, and each expert's call. Say which ones you are leaning on and why.
 When the models cannot resolve what matters (e.g. lake-effect bands, convective showers),
 say so and fall back on climatology and the site notes, not on any single run.
 
+Check `cases/INDEX.md` for lookalike phases (same region, type, flow, temperature): which tool or
+forecaster was closest there, and how far the outcome ran from the D-1 call (procedure in
+`pipeline/SCAN.md`, "Lookalikes").
+
 ## 4. Make the call
 Give a range with the most likely value in the middle, per phase and in total. State
 confidence plainly (high / medium / low) and the reason. Name the upside and downside
-triggers: what would have to happen for the high or low end.
+triggers: what would have to happen for the high or low end. Lookalikes widen the range and
+name the triggers; the rule cards set the middle unless several close lookalikes agree.
 
 Expert forecasters are inputs, not answers. Where an expert and the raw models disagree in a
 setup the models handle badly, weight the expert. Where the system's own call differs from

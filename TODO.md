@@ -81,10 +81,10 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
 ## Case index (agreed Dec 13; exception to the build hold)
 Phase-level index of cases and verified live calls (`cases/build_index.py` → `cases/INDEX.md`).
 - [x] Script, template, lint check; pilot on utah-2024-12-13, jackson-2025-12-24, colorado-2024-12-27.
-- [ ] Aybars checks the pilot rows; then backfill the other 36 cases (one session, read each case once).
-- [ ] Then wire it in: `SCAN.md` (region rows at ≤7 days, open 1–3 lookalikes at WATCH, phase-by-phase
-      at COMMIT, blind forecaster gets the index), `method.md` steps 3–4, verification template
-      ("did the lookalikes point the right way?"), monthly review counts evidence from the index.
+- [x] Backfill done Dec 13: 155 phase rows, 39 cases; number and ratio checks run (`cases/INDEX.md`).
+- [x] Wired in Dec 13: `SCAN.md` (Lookalikes), `method.md` steps 3–4, `live/_template.md` (score + Index
+      section), ROADMAP monthly review. Open calls (utah-2026-12-12, jackson-2026-12-16) get their Index
+      rows at verification.
 - [ ] Then harvest toward the missing seasons (2018–19 to 2021–22).
 
 ## Tue Dec 15

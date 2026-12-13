@@ -132,6 +132,20 @@ and what kind of rare (Aybars, Dec 11). E.g. "rare ski storm", "notable ski stor
 wrong kind. Forecast wind (P6) can knock the ski side down a tier. Don't estimate the chance it's
 the season's best: seasons vary too much for that to be checkable.
 
+**Lookalikes (agreed Dec 13; `cases/INDEX.md`).** Only for a region with a storm within ~7 days.
+Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns:
+type and flow first, then 700 mb temperature, track, ensemble families, season stage and base (the
+flow lane gives these for the coming storm). Old cases often leave temperature, track and families
+blank; match on what's there and say how close the match is.
+- 7–10 days: one line at most ("lookalikes: …, they suggest …"), no case files opened.
+- WATCH (4–6 days): open the 1–3 closest case files.
+- COMMIT (1–3 days): match phase by phase on which tool or forecaster was closest.
+- What they do: widen the range and name the upside or downside, pick the tool to trust, say how
+  it might ski. The rule cards set the most likely number. Exception: when three or more close
+  lookalikes from different seasons agree on a direction, they can move it; say so and log it in
+  `live/` like a rule override. Read the **Filed** column: busts and chases are over-sampled.
+- No close match is information too: say so and hold confidence a notch lower.
+
 ## 3. Write
 1. **`live/briefs/YYYY-MM-DD.md`** (date in MT). **Format reworked with Aybars, Dec 13 2026**
    (replaces the Dec 11 "at a glance" format). Model: an OpenSnow daily post (Alan, Evan), but
@@ -214,7 +228,7 @@ push, and finish with the update.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
-our call: spawn a separate agent with the Agent tool. Give it the region, dates, tier, the data
+our call: spawn a separate agent with the Agent tool. Give it the region, dates, tier, `cases/INDEX.md`, the data
 branches, the playbook and the expert posts' URLs, but **not** our `live/` call, the brief, or our
 reasoning. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with
 confidence, and the one thing most likely to make it wrong. Log its call as a row in the `live/` file

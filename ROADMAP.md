@@ -32,7 +32,8 @@ cancel often, not a confident forecast.
   storms, chases used. The relative bar ("one of the best?") is judged against it.
 - **Harvesting (changed Dec 12):** 1–2 cases a week, aimed at gaps listed in `cases/BACKLOG.md`, until
   3–5 live calls are verified; then revisit. Verification of real storms comes first.
-- **Monthly:** playbook review: promote, demote, prune, check size limits.
+- **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
+  `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the
   build is front-loaded (Wed and Sun evenings), weekly after the Jan 10 review. It triages
   `IMPROVE.md` and sends at most three ranked proposals. Every working session also ends with one
