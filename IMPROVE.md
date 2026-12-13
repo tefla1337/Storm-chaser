@@ -9,14 +9,20 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [accuracy] **The new SPLIT flag can't say which days the families disagree on.** It reads cumulative
-  percentiles, so a split in today's storm shows on every later day (Dec 18–20 in the 00z Dec 12 run).
-  The `flow` lane already stores raw GEFS and IFS ENS members (`runs/`, GEFS `table: false`). Proposal:
-  a per-day GEFS/ENS median water ratio at CLN in `latest/alta.md`, no new fetch; the downscaling
-  scales both families alike, so the raw ratio should carry over. Check it against the plume first. (Claude, Dec 12)
-  More evidence Dec 13 (00z run): SPLIT flagged from Sun 12/20, but by eye from the plume the families add
-  about the same amount Dec 21–22 at CLN (ENS ~+11", GEFS ~+13"). The gap was earlier GEFS-wet days
-  carried forward, so a reader who follows the flag would wrongly split the Dec 21–22 storm. (Claude, Dec 13)
+- [accuracy] **Per-day family column: is the direction right?** Built Dec 13: `trend.md` now has an
+  IFS · GEFS column per site and day (raw grid, from stored runs; no new fetch), and the Alta SPLIT flag
+  points to it. First check disagrees on direction: Mon 12/21 at CLN the raw grid says IFS ~2× wetter
+  (06z), while the plume by eye had GEFS slightly wetter Dec 21–22. Likely cause: GEFS sits on a 0.5° grid
+  and reads drier in mountain flow. Proposal: for a week, compare the column with the plume on any
+  split day; if the direction keeps disagreeing, show only "families differ" and drop the direction.
+  (Claude, Dec 13)
+- [accuracy] **Our ranges are the model envelope, and outcomes land on its edges.** Dec 11–13, two
+  regions: Colorado's D-1 ranges ran GEFS-to-ECMWF and every site finished at or just past an edge
+  (Steamboat, Snowmass over; Winter Park under). Alta finished at the top of 9–14" with the RRFS
+  mean, not the ENS anchor, closest on water (process audits in both `live/` files). Ensembles are
+  underdispersive in the mountains, so an envelope isn't an 80% range. Proposal: when stating a range,
+  go ~a quarter past each family's end; let the scorecard's range hit rate say after ~2 weeks whether
+  that's enough. (Claude, Dec 13, session critic note)
 - [accuracy] **Nothing is verified yet.** 0 of 2 open calls scored; the playbook rests on harvested
   cases and expert claims, never on our own scored calls. Proposal: no new lanes or sources until 3–5
   storms are verified; verification beats features. (Claude, Dec 12)
@@ -48,6 +54,9 @@ where they belong: memory, a site file, ROADMAP).
 - Is there a hard budget per Tier 2 trip that should cap lodging or days?
 
 ## Done
+- Dec 13: afternoon look moved 3:15 → 5:17 pm MT so the 12z IFS ENS and Utah plumes are in (Aybars OK'd);
+  brief's "how we did" must compare like for like; Tier 1–2 items get Claude's own call before a question.
+- Dec 13: Dec 22–23 not a Tier 2 (Aybars; Claude agrees); early-season bar rule now `[yours]`.
 - Dec 13: brief format reworked with Aybars (prose like an OpenSnow post, resort-reported snow, every
   number with source and window); `pipeline/SCAN.md` §3.1. Replaces the Dec 12 "good as is" item.
 - Dec 12: harvest cadence settled at 1–2 a week until 3–5 calls verified; new builds on hold until then (Aybars).

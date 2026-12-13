@@ -18,10 +18,10 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
    returned 204 and started runs. Token: fine-grained, Storm-chaser only, Actions read/write, expires
    **Dec 12 2027** (renew then). It lives only in cron-job.org. If those runs stop appearing, check the
    cron-job.org job history first.
-   **Timing gap (Dec 12 check):** the 12z IFS ENS reached Open-Meteo at 23:00 UTC (~11 h after init),
-   after the 21:30 dispatch; caught only by a manual run at 23:21. The 00z IFS likely lands ~11 UTC, after
-   09:30. Suggested: add `flow` dispatches at 11:30/23:30 UTC in cron-job.org (Aybars's account).
-2. ~~**Daily brief:** review the first briefs with Aybars~~ **Done Dec 12: good as is** (format, length, OpenSnow reads).
+   **Timing gap: resolved Dec 13.** The 12z IFS ENS and 12z Utah plumes land ~4 pm MT, so the afternoon
+   look moved from 3:15 to 5:17 pm MT and now dispatches `flow`, `plumes` and `obs` itself (`SCAN.md`).
+   No extra cron-job.org dispatches needed.
+2. ~~**Daily brief:** review the first briefs with Aybars~~ **Done:** format reworked Dec 13 (`SCAN.md` §3.1); length check after a week (IMPROVE question).
 3. **Mon Dec 14:** first scheduled climo run (`climo` branch).
 4. **Tue Dec 15 (9:40 am MT, scheduled):** verify `live/utah-2026-12-12`.
 5. **First real rarity test:** `live/jackson-2026-12-16` and the Dec 18–23 signal. Check the light-snow
@@ -47,7 +47,7 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
 
 ## Decided Dec 11, to build into the scan and later lanes
 - **Afternoon second look:** if the 00z data shows something interesting within ~24–48 h (mostly
-  Colorado day trips), look again after the 12z runs and afternoon NWS discussions (~3 pm MT).
+  Colorado day trips), look again after the 12z runs and afternoon NWS discussions (~5:15 pm MT since Dec 13).
   Short-range signals rarely vanish outright. Obs Action already runs at 3:05 pm MT.
 - **NBM at every key site: built Dec 11** (`fetch_nbm.py`, `flow` branch `latest/nbm.md`; in the scan
   and the brief's layering). Still to do: check its snow against the NWS point forecast on the first
@@ -78,11 +78,6 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
 - [ ] Monthly review item: `model-trust.md` is the biggest playbook file (130 lines); fine for now, recheck
       at ~Jan 10.
 
-- [ ] **~Dec 26: review Utah plume publish times** (`plumes` branch `publish-times.csv`, logged since
-      Dec 11). 12z runs post late or not at all (Dec 9 12z: ~4:00 pm MT; 00z: ~4:05 am MT). Decide
-      whether the afternoon look (3:17 pm MT) should move later or add a later plume check. Keep the
-      current time until then.
-
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
       score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and the lake-effect
@@ -92,7 +87,6 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
 - [ ] Verify `live/jackson-2026-12-16` (scheduled task, 9:40 am MT).
 
 ## Thu Dec 17
-- [ ] Cadence check with Aybars: keep 3–5 cases a day?
 - [ ] Second weekly season note.
 
 ## ~Jan 10 2027 — monthly playbook review (scheduled task set)
@@ -103,6 +97,8 @@ pipeline on real storms, verify calls, and harvest only to fill named gaps.
       needs a second case.
 
 ## Done
+Dec 13: afternoon look moved to 5:17 pm MT for the 12z runs (plume publish-time review settled early); per-day
+IFS · GEFS column in `trend.md` (SPLIT flag fix); case cadence question settled (stays 1–2 a week).
 Dec 10–11: roadmap and tiers; lanes A (plumes), B (flow, NBM, trend), obs, G (climo/rarity); daily scan
 and brief; season note; WeatherBell and Seth reads; cases to 39 (Seth step 1, lake bands, AR weeks,
 jet-streak waves); case audit and lint (`cases/AUDIT-2026-12-11.md`, `cases/lint_cases.py`, runs on every

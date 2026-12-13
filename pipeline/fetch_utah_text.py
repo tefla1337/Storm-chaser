@@ -111,7 +111,9 @@ def render_alta(cur, history):
         lines += [f"**SPLIT: two clusters from {mt(times[i])} on ({side}; gap ratio {ratio:.1f}, "
                   f"flag at {SPLIT_RATIO}).** P50 is roughly the ECMWF answer (51 of 82 members) and P90 the GEFS "
                   "answer; no member need be near either. Read the plume image before quoting a number, and give "
-                  "the two clusters separately.", ""]
+                  "the two clusters separately. The flag is cumulative: a split on one day carries to every later "
+                  "day. Which days the families actually differ on: the IFS · GEFS column for CLN in flow "
+                  "`latest/trend.md`.", ""]
     else:
         lines += ["No two-cluster split in total water.", ""]
     lines += ["## Totals since the run started", "",

@@ -1,7 +1,7 @@
 # Daily scan: procedure
 
 Agreed with Aybars Dec 11 2026. Scheduled tasks run this file: the morning scan (~10 am MT, after
-the expert posts) and the afternoon second look (~3:15 pm MT). Change it here, not in the task
+the expert posts) and the afternoon second look (~5:15 pm MT). Change it here, not in the task
 prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to read and what to write.
 
 ## 1. Read (text first, images last; read each thing once)
@@ -26,7 +26,9 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 - Jim Steenburgh's blog: only if there's a post in the last 3 days.
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
   ECMWF split in the top panels; the Alta numbers cover the rest for Alta. If `latest/alta.md` says
-  **SPLIT**, give the two clusters separately in the brief, never the blended P50 or P90.
+  **SPLIT**, give the two clusters separately in the brief, never the blended P50 or P90, but only for
+  the days the families differ on (flag is cumulative; check the IFS · GEFS column in `flow` `trend.md`
+  and the plume image).
 
 **First thing every scan: dispatch `flow`, `plumes` and `obs` once each**
 (`for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`),
@@ -147,7 +149,10 @@ the season's best: seasons vary too much for that to be checkable.
 
    ## What fell (resort-reported, <window with dates>)
    Table, every destination, one row per resort: the resort's reported 24 h for each morning of the
-   storm, storm total, base, % open. Then a few lines: how our last calls did against it.
+   storm, storm total, base, % open. Then a few lines: how our last calls did against it, like for
+   like: the same point and window the call used (a call for Alta-Collins through Sat evening is
+   scored on Alta-Collins through Sat evening, not on the resort's Sat + Sun mornings). When only
+   the resort number is in, say the comparison is rough. (Dec 13: "17" vs 9–14"" mixed the two.)
 
    ## Colorado · ## Utah (Alta/Snowbird) · ## Jackson (JHMR · Targhee)
    Every region always gets a section (all are reachable; season progress matters even when quiet;
@@ -177,6 +182,9 @@ the season's best: seasons vary too much for that to be checkable.
    - Length: whatever the day needs; a quiet day is short. Phases, member counts and table-level
      model detail still go in the `live/` call, not the brief.
    - Ask Aybars at most one or two questions, in "On the radar".
+   - **Tier 1–2 items: give my own call before any question** (Aybars, Dec 13): "In your shoes: I'd
+     go / I'd save the trip", with the reason, including what spending one of the season's few
+     trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
@@ -192,12 +200,16 @@ the season's best: seasons vary too much for that to be checkable.
 7. Finish with the brief as the final message, its bold opening sentences first (Aybars gets
    it as a phone notification every day).
 
-## Afternoon second look (~3:15 pm MT)
+## Afternoon second look (~5:15 pm MT)
+Timed for the 12z runs (moved from 3:15 pm with Aybars, Dec 13): the 12z IFS ENS reaches Open-Meteo
+~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes` `publish-times.csv`; one came at ~9 pm).
+At 3:15 the look saw neither.
 Read today's brief. If its afternoon look is "no", stop with a one-line message and write nothing.
-If "yes": first dispatch `flow` and `obs` (as in Read), then re-read only what bears on the flagged
-window: `flow` `trend.md` and the site's `<CODE>.md` (newest runs; the 12z ECMWF lands ~2 pm MT),
-`obs`, the afternoon NWS discussion for that office, and any new expert post.
-Append an `## Afternoon update (3 pm)` section to today's brief, update `live/` if a call changed,
+If "yes": first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the
+flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah),
+`obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs
+were in; if one isn't, say so rather than waiting.
+Append an `## Afternoon update` section to today's brief, update `live/` if a call changed,
 push, and finish with the update.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)

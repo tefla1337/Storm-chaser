@@ -343,6 +343,30 @@ def confidence(spread, drift, n):
     return c + (" (no trend yet)" if drift is None else "")
 
 
+FAMILIES = ("ecmwf_ifs025_ensemble", "ncep_gefs05")
+
+
+def family_cell(latest, code, d):
+    """IFS ENS vs GEFS daily water at one site: 'p50/p90 · p50/p90', plus which family is wetter.
+    Per day, so a split on one day doesn't carry to the next (the Utah plume SPLIT flag is cumulative)."""
+    v = []
+    for mid in FAMILIES:
+        x = latest.get(mid, {}).get("sites", {}).get(code, {}).get("days", {}).get(d)
+        if not x or x["hours"] < 18:
+            return "–"
+        v.append(x["water_in"])
+    (i10, i50, i90), (g10, g50, g90) = v
+    cell = f"{i50:.2f}/{i90:.2f} · {g50:.2f}/{g90:.2f}"
+
+    def ratio(a, b):
+        return max(a, b) / max(min(a, b), 0.01)
+    if max(i50, g50) >= 0.05 and ratio(i50, g50) >= 2:
+        cell += f" **{'IFS' if i50 > g50 else 'GEFS'} wetter**"
+    elif max(i90, g90) >= 0.15 and ratio(i90, g90) >= 2:
+        cell += f" **{'IFS' if i90 > g90 else 'GEFS'} wet tail**"
+    return cell
+
+
 def render_trend(cfg, hist):
     """hist: {model id: {run: data}}. One table per site: days with a signal in any model."""
     labels = {m["id"]: m["label"] for m in cfg["models"]}
@@ -360,7 +384,13 @@ def render_trend(cfg, hist):
              "mountain total. **Δ 24 h / 48 h** = change vs each model's run 24 / 48 h earlier (signal "
              "points, water). **Confidence** = how far to trust the signal (agreement and stability), not the "
              "chance of snow. First-guess heuristic: high = models within 25 points and "
-             "moved ≤15 points since yesterday; low = spread >50 or moved >30. Calibrate it in `live/`.", ""]
+             "moved ≤15 points since yesterday; low = spread >50 or moved >30. Calibrate it in `live/`. "
+             "**IFS · GEFS** = each family's own daily water (p50/p90, raw grid) and, in bold, which family is "
+             "wetter that day (p50s ≥2× apart with one ≥0.05\", or a wet tail: p90s ≥2× apart with one ≥0.15\"). "
+             "Per day, unlike the Alta plume SPLIT flag, which is cumulative and carries an early split to every "
+             "later day: use this column to see which days the families disagree on. Raw grid amounts are far too "
+             "low, and GEFS sits on a coarser 0.5° grid, so it may read drier than IFS in mountain flow: trust "
+             "the days flagged more than the direction, and check the direction on the plume image.", ""]
     for site in cfg["sites"]:
         code = site["code"]
         days = sorted({d for r in latest.values() for d, v in r["sites"].get(code, {}).get("days", {}).items()
@@ -396,12 +426,14 @@ def render_trend(cfg, hist):
                     return "–"
                 return f"{sum(ds) / len(ds) * 100:+.0f} pts, {sorted(ws)[len(ws) // 2]:+.2f}\""
             lead = (dt.date.fromisoformat(d) - dt.datetime.strptime(newest, "%Y%m%d%H").date()).days
+            fam = family_cell(latest, code, d)
             rows.append(f"| {dt.date.fromisoformat(d):%a %m/%d} (D+{lead}) | {mean_sig * 100:.0f}% "
                         f"({min(sig) * 100:.0f}–{max(sig) * 100:.0f}) | {med_w:.2f}\" ({wat[0]:.2f}–{wat[-1]:.2f}) | "
-                        f"{delta(d24, wat24)} | {delta(d48, wat48)} | {confidence(spread, drift, len(now))} |")
+                        f"{delta(d24, wat24)} | {delta(d48, wat48)} | {confidence(spread, drift, len(now))} | {fam} |")
         lines += [f"## {code} {site['name']} ({site['for']})", ""]
         if rows:
-            lines += ["| Day | Signal | Water (raw grid) | Δ 24 h | Δ 48 h | Confidence |", "|---|---|---|---|---|---|", *rows]
+            lines += ["| Day | Signal | Water (raw grid) | Δ 24 h | Δ 48 h | Confidence | IFS · GEFS p50/p90 |",
+                      "|---|---|---|---|---|---|---|", *rows]
         lines += [f"{'' if not rows else chr(10)}{quiet} other day(s) in the next {cfg.get('trend_days', 10)}: "
                   f"no model with a signal.", ""]
     return "\n".join(lines) + "\n"

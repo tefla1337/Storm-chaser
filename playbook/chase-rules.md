@@ -51,8 +51,9 @@ Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird a
   - System support (built Dec 11, `pipeline/RARITY.md`): a simple rarity read for each cycle (is this
     rare for an average season?), ski quality weighted above water, since big-water AR storms can ski
     like slop. Not a "season's best" probability: seasons vary too much to make that checkable. `[yours]`
-  - With a fixed number of chases, the bar should start high early in the season and come down
-    as the season runs out with chases unused. `[prior]` (a standard limited-choices decision rule)
+  - With a fixed number of chases, the bar starts high early in the season and comes down as the
+    season runs out with chases unused. `[yours]` (Dec 13 2026: passed on a decent Dec 22–23 Utah
+    storm as "too early to spend a Tier 2 on"; was `[prior]`)
 - **Target conditions for a Tier 1 or 2 trip:** 20–40" across the cycle, right-side up, low density
   (not ~9:1 slop), not wind-hammered; 2–3 good days; a bluebird day after is a big plus.
 - **Pattern preference:** often better to chase the end of a good cycle (pattern P7) than the

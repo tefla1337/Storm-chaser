@@ -88,7 +88,7 @@ flowchart LR
   X["Expert reads: NWS, WPC/CPC,<br/>OpenSnow, Jim Steenburgh"]
   P[("Playbook: patterns,<br/>model trust, sites, forecasters")]
   C[("31 historical cases")]
-  Feeds --> S["Daily scan ~10 am MT<br/>(+3:15 pm second look)"]
+  Feeds --> S["Daily scan ~10 am MT<br/>(+5:15 pm second look)"]
   X --> S
   P --> S
   S --> Br["Brief → phone"]
