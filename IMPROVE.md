@@ -9,6 +9,7 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The Jackson Tuesday hold call has drifted below its own rule.** The open call (`live/jackson-2026-12-16.md`, Quality) says holds likely from Dec 11's 37 kt p50 / 44 kt p90 at 700 mb. The 12z Dec 13 tables have Tue 5 pm at 30 kt p50 / 34–36 kt p90 in both ECMWF ensembles, under the P6 40–50 kt line, and 700 mb there is regional flow ~30–230 m below the summit (audit F-01, now labeled in `flow`). This morning's brief kept "likely lift holds", which now rests on Alan's and NWS's gust numbers, not our flow. Proposal: at the Dec 18 verification, score the two separately (P6 flow threshold; gust-based claim). If holds happen at ~30 kt regional flow, P6's threshold is too high for cold-front gusts; if not, the brief should drop a hold claim once our flow falls under the line. (Claude, Dec 13, session critic note)
 - [accuracy] **Per-day family column: is the direction right?** Built Dec 13: `trend.md` now has an
   IFS · GEFS column per site and day (raw grid, from stored runs; no new fetch), and the Alta SPLIT flag
   points to it. First check disagrees on direction: Mon 12/21 at CLN the raw grid says IFS ~2× wetter
