@@ -1,0 +1,31 @@
+name: Archived 700 hPa data for the case index (one-off)
+
+# Agreed with Aybars Dec 13 2026. Pulls archived 700 hPa temperature and wind for every phase row in
+# cases/INDEX.md and runs two checks (GFS vs ECMWF IFS; archive vs the cases' own quoted numbers).
+# Writes to the archive700 branch only; nothing reaches the index until the checks are read.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive700:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - name: Fetch and check
+        run: python3 main/pipeline/fetch_case_700.py main out
+      - name: Publish to the archive700 branch
+        if: always()
+        run: |
+          cd out
+          git init -q -b archive700
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Archived 700 hPa data and checks"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive700
