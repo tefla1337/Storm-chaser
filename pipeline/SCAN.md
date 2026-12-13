@@ -25,7 +25,8 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
   `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - Jim Steenburgh's blog: only if there's a post in the last 3 days.
 - Plume images, last: `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs
-  ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
+  ECMWF split in the top panels; the Alta numbers cover the rest for Alta. If `latest/alta.md` says
+  **SPLIT**, give the two clusters separately in the brief, never the blended P50 or P90.
 
 **First thing every scan: dispatch `flow`, `plumes` and `obs` once each**
 (`for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`),

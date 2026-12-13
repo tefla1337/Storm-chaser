@@ -75,6 +75,26 @@ def trio(t, i, fmt="{:.2f}"):
     return "/".join("–" if r[k][i] is None else fmt.format(r[k][i]) for k in ("P10", "P50", "P90"))
 
 
+SPLIT_RATIO = 2.5     # gap ratio that flags a split (ordinary skewed precip runs ~1.3-2.3; family splits Dec 2026: 3-7)
+SPLIT_MIN_IQR = 0.20  # inches of water; below this the spread is too small to matter
+
+
+def split_at(t, i):
+    """Two-cluster check on one total-water step, from percentiles alone.
+    Gap ratio = the wider of (P75-P50, P50-P25) over the narrower. A wide gap above the median means a
+    wetter minority (likely the 31 GEFS members); below it, a drier minority (likely GEFS drier).
+    Returns (ratio, side) or None. Calibration and reasoning: live/utah-2026-12-12, Dec 12 2026."""
+    r = t["rows"]
+    p25, p50, p75 = r["P25"][i], r["P50"][i], r["P75"][i]
+    if None in (p25, p50, p75) or p75 - p25 < SPLIT_MIN_IQR:
+        return None
+    lo, hi = p50 - p25, p75 - p50
+    ratio = max(lo, hi) / max(min(lo, hi), 0.01)
+    if ratio < SPLIT_RATIO:
+        return None
+    return ratio, ("likely GEFS wetter" if hi > lo else "likely GEFS drier")
+
+
 def render_alta(cur, history):
     T = cur["tables"]
     times = T["water_total"]["times"]
@@ -82,12 +102,24 @@ def render_alta(cur, history):
              f"82 members (51 ECMWF + 31 GEFS), downscaled to 800 m; point {cur['point']}. "
              "Percentiles across members (P10/P50/P90). Water in inches, snow in inches, SLR = snow-to-liquid "
              "ratio, wet-bulb = height of the 0.5 °C wet-bulb (ft MSL; snow level proxy, Alta-Collins is 9,662 ft). "
-             "ECMWF vs GEFS clusters: see the plume image `ens/<run>/CLN.png`. Times MT.", "",
-             "## Totals since the run started", "",
-             "| By | Water P10/P50/P90 | Snow P10/P50/P90 |", "|---|---|---|"]
-    for i, v in enumerate(times):
-        if mt(v, "%H") == "17" or i == len(times) - 1:  # end of each MT day (00z) and the last step
-            lines.append(f"| {mt(v)} | {trio(T['water_total'], i)} | {trio(T['snow_total'], i, '{:.0f}')} |")
+             "ECMWF vs GEFS clusters: see the plume image `ens/<run>/CLN.png`. Times MT.", ""]
+    rows = [i for i, v in enumerate(times) if mt(v, "%H") == "17" or i == len(times) - 1]  # MT day ends + last step
+    splits = {i: split_at(T["water_total"], i) for i in rows}
+    hits = [(i, x) for i, x in splits.items() if x]
+    if hits:
+        i, (ratio, side) = hits[0]
+        lines += [f"**SPLIT: two clusters from {mt(times[i])} on ({side}; gap ratio {ratio:.1f}, "
+                  f"flag at {SPLIT_RATIO}).** P50 is roughly the ECMWF answer (51 of 82 members) and P90 the GEFS "
+                  "answer; no member need be near either. Read the plume image before quoting a number, and give "
+                  "the two clusters separately.", ""]
+    else:
+        lines += ["No two-cluster split in total water.", ""]
+    lines += ["## Totals since the run started", "",
+              "| By | Water P10/P50/P90 | Snow P10/P50/P90 | Split |", "|---|---|---|---|"]
+    for i in rows:
+        x = splits[i]
+        flag = f"{x[0]:.1f}, {x[1]}" if x else ""
+        lines.append(f"| {mt(times[i])} | {trio(T['water_total'], i)} | {trio(T['snow_total'], i, '{:.0f}')} | {flag} |")
     lines += ["", "## Wet 6 h steps (P90 water ≥ 0.05\")", "",
               "| 6 h to (MT) | Water | Snow | SLR P25/P50/P75 | Wet-bulb ft P10/P50/P90 |", "|---|---|---|---|---|"]
     wet = 0
