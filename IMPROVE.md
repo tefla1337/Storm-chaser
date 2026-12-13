@@ -14,6 +14,9 @@ process, advocate.
   The `flow` lane already stores raw GEFS and IFS ENS members (`runs/`, GEFS `table: false`). Proposal:
   a per-day GEFS/ENS median water ratio at CLN in `latest/alta.md`, no new fetch; the downscaling
   scales both families alike, so the raw ratio should carry over. Check it against the plume first. (Claude, Dec 12)
+  More evidence Dec 13 (00z run): SPLIT flagged from Sun 12/20, but by eye from the plume the families add
+  about the same amount Dec 21–22 at CLN (ENS ~+11", GEFS ~+13"). The gap was earlier GEFS-wet days
+  carried forward, so a reader who follows the flag would wrongly split the Dec 21–22 storm. (Claude, Dec 13)
 - [accuracy] **Nothing is verified yet.** 0 of 2 open calls scored; the playbook rests on harvested
   cases and expert claims, never on our own scored calls. Proposal: no new lanes or sources until 3–5
   storms are verified; verification beats features. (Claude, Dec 12)
