@@ -14,6 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- Where the two named stakes are read: Steamboat from the resort's mountain report (the Daily Message gives
+  summit and mid-mountain). Jackson: Aybars named the resort's mountain report, but it shows only "Summit"
+  (Dec 14: 11, which was Raymer; Rendezvous Bowl had 5), so Rendezvous Bowl and Raymer are read from the
+  avalanche center's 5AM–5AM sheet, the data that report is built from. For Aybars to confirm. → `SCAN.md`, `pipeline/obs.json`
 - PRs 6 (snow score) and 7 (storm archive) merged now, ahead of ChatGPT's re-review of the final heads, so
   Wednesday's calls are logged with snow ranges and the cited Dec 14 RRFS plumes are kept before they
   prune. Anything ChatGPT finds at those heads is a follow-up fix on main. → `pipeline/score_forecasts.py`,

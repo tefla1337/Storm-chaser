@@ -83,10 +83,19 @@ stake, how high, which hours) is written down in `pipeline/obs.json` "reports": 
 an entry is wrong or still unconfirmed, fix it there.
 Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
 row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
-**Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Where to read them is
-in `obs.json`. Log the plot's own 24 h to 5 am with `window` = `report`. If only an automated station's
-rolling 24 h is on hand at scan time, log it with `window` = `rolling-10am`: it is shown, not scored, because
-five hours can move snow from one ski day to the next. In the brief, **Steamboat always gets both numbers**,
+**Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Read them here (built-in
+browser, one JS call each after the page loads; checked Dec 14 2026, details in `obs.json`), `kind` =
+`reported`, `window` = `report`:
+- **Jackson:** `https://view.btjhwxavyproject.com/` (the avalanche center's 5AM–5AM sheet; the resort's own
+  report shows only "Summit", which is the higher plot). Check the "For <date>" line is today, then take the
+  rows `RBowl 9,580` and `Raymer 9,360`: New Snow is cell 13, water 14, density 15
+  (`[...document.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('th,td')].map(c=>c.innerText.trim())).filter(c=>/^(Summit|RBowl|Raymer|Mid Mtn)/.test(c[0]||''))`).
+  The `Summit 10,450` row's 24 h average wind and max gust go in the open call for the wind check.
+- **Steamboat:** `https://www.steamboat.com/the-mountain/mountain-report`, the Daily Message ("snow report
+  from 5am"): "At Mid Mountain, we've had N new inches … past 24 hours" and "At the Summit, we've had N new
+  inches … past 24 hours". Check its date is today. The tiles show mid-mountain only.
+If a page fails and only an automated station's rolling 24 h is on hand, log that with `window` =
+`rolling-10am`: it is shown, not scored, because five hours can move snow from one ski day to the next. In the brief, **Steamboat always gets both numbers**,
 summit and mid-mountain (a poor mid-mountain number means an elevation-driven storm, which matters even
 when the summit did well). For Jackson give Raymer beside Rendezvous Bowl whenever they are far apart (4"+
 and a third of the larger): Raymer well above the bowl usually means wind in the bowl.

@@ -10,9 +10,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 - [ ] Would the index lookalikes have helped that call? First test of `cases/INDEX.md` on a real storm.
 - [ ] Wed Dec 16 Colorado: did "high west of the Divide, low on the Divide" hold?
-- [ ] Snow score (PR "Score snow"): after merge, check the first brief logs `snow_lo/hi/from/to` and appends
-      `live/reported.csv`; on Tue-Wed Dec 15-16 settle where the scan reads Rendezvous Bowl's 5 am number and Steamboat's summit stake, and fix
-      `pipeline/obs.json` "reports" where storm days show otherwise.
+- [ ] Snow score: check the first brief logs `snow_lo/hi/from/to`, appends `live/reported.csv`, and reads
+      Rendezvous Bowl and Steamboat's summit stake from the pages in `SCAN.md` without an approval prompt
+      stalling the run.
 
 ## Dated
 - [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
