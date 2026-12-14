@@ -17,6 +17,11 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - What to score: resort-reported snowfall is the primary measure (the number the brief gives him and the
   terrain he skis); water at SNOTEL stays as the diagnostic behind it. For now the aim is amount accuracy
   and talking calls through with him; most calls will be SKIP. Scorer design to be agreed, then a PR. → `IMPROVE.md`
+- Snow scoring approved as a build-hold exception, as a PR for ChatGPT's review: score each resort on its
+  easiest-to-see headline report, and write down per resort what that number measures; Alta's is the
+  Collins plot. Snow ranges, windows named by report morning, per-storm counting. → PR "Score snow", `pipeline/obs.json`
+- Plumes: keep them for storms with a logged call (not everything; the branch is a rolling 7 days). Which
+  runs to keep per storm: Claude to propose. → `IMPROVE.md`
 - Claude's review run cut from twice a week to weekly (Sun); ChatGPT covers Tue/Fri. → `pipeline/REVIEW.md`, ROADMAP §2
 - Rule ladder unchanged: well-documented patterns (e.g. Little Cottonwood in NW flow) don't need a live
   verification to be trusted; the job is recognizing them and their effects. → ROADMAP §3
