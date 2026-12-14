@@ -14,6 +14,15 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- What to score: resort-reported snowfall is the primary measure (the number the brief gives him and the
+  terrain he skis); water at SNOTEL stays as the diagnostic behind it. For now the aim is amount accuracy
+  and talking calls through with him; most calls will be SKIP. Scorer design to be agreed, then a PR. → `IMPROVE.md`
+- Claude's review run cut from twice a week to weekly (Sun); ChatGPT covers Tue/Fri. → `pipeline/REVIEW.md`, ROADMAP §2
+- Rule ladder unchanged: well-documented patterns (e.g. Little Cottonwood in NW flow) don't need a live
+  verification to be trusted; the job is recognizing them and their effects. → ROADMAP §3
+- One home per fact: Claude manages it (table in CLAUDE.md; `TODO.md` is open actions only; the weekly
+  review checks for second copies). → CLAUDE.md
+- Repo stays public for now.
 - PR 5 (flag a stale Utah ensemble by run age, >30 h) approved and merged as a build-hold exception after ChatGPT's review and Claude's verification. → `pipeline/fetch_utah_text.py`, `issue_record.py`
 - Every brief and afternoon look opens with the GitHub link to that day's brief file. → `SCAN.md` §3.1, Afternoon
 - No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes

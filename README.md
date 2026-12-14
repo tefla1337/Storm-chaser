@@ -261,7 +261,7 @@ which rule it overrode and why.
 Cards cite `[case:N …]` and `[contradicted: N …]` by ID. When contrary cases equal or exceed
 supporting cases, the rule needs revision or demotion. The monthly review also prunes the playbook.
 
-Claude handles daily forecasting and maintenance. A [twice-weekly review](pipeline/REVIEW.md)
+Claude handles daily forecasting and maintenance. A [weekly review](pipeline/REVIEW.md)
 triages open findings. ChatGPT independently checks technical changes and forecast performance.
 Both can research and implement changes, with one implementer per change. The [review pilot](IMPROVE.md)
 uses explicit pull requests for second opinions. Ordinary pushes do not request a review.

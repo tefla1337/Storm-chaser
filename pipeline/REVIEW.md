@@ -1,7 +1,7 @@
 # Review run (independent critic)
 
-A scheduled run, twice a week while the build is front-loaded (Wed and Sun evenings MT), weekly after
-the Jan 10 monthly review. You did not write this week's work: review it as an outsider. Your job is
+A scheduled run, weekly on Sunday evenings MT (Aybars, Dec 14 2026: cut from twice a week because
+ChatGPT's Tue/Fri reviews cover the midweek slot). You did not write this week's work: review it as an outsider. Your job is
 to be Aybars's advocate and the system's critic, not its defender.
 
 ## Read (in this order, lightly)
@@ -39,7 +39,9 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
   their size limits? Rules added without evidence?
 - **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that
   should be cut?
-- **Consistency.** Do ROADMAP, TODO, SCAN, CLAUDE.md, PROJECT_INSTRUCTIONS.md and decide.md agree?
+- **Consistency.** Check the "One home per fact" table in CLAUDE.md: any fact restated outside its home
+  (tiers, clock times, counts, decisions)? Is `TODO.md` open actions only? Does `PROJECT_INSTRUCTIONS.md`
+  match the Project instructions you were given? Delete second copies; don't update them.
 
 ## Write
 1. Fix small, clearly-correct things yourself (typos, stale TODO lines, broken references, an

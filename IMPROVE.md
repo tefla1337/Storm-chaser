@@ -9,6 +9,18 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The scorecard doesn't score the number Aybars is given.** The brief calls upper-mountain
+  snow and reports what the resort reported; `score_forecasts.py` scores only water at SNOTEL (`snow_ml` is
+  logged and never read; there is no snow range column). The stations are off the hill for several sites
+  (JHRV = Phillips Bench on Teton Pass, STORM = Tower on Buffalo Pass, SMASS = two proxies), and the
+  water→snow step is where recent misses sat (Dec 14: Alta 5" on 0.23" water vs a 1–3" call). Resort
+  numbers are read every scan and kept only as a prose table in the brief. Aybars, Dec 14: resort-reported
+  snow is what he cares about. Proposal: (1) the scan appends each resort's reported 24 h to a small CSV
+  from the page it already reads; (2) `forecasts.csv` gains `snow_lo`/`snow_hi` and windows named by report
+  morning; (3) the scorer scores snow vs the resort report first and keeps water vs SNOTEL beside it, so a
+  miss splits into "storm wrong" vs "density wrong"; NBM snow as the baseline; (4) hit rates counted per
+  storm window, not per row. Scorer change: design with Aybars, then a PR for ChatGPT. (Claude, Dec 14,
+  session critic note)
 - [accuracy] **The Jackson Tuesday hold call has drifted below its own rule.** The open call (`live/jackson-2026-12-16.md`, Quality) says holds likely from Dec 11's 37 kt p50 / 44 kt p90 at 700 mb. The 12z Dec 13 tables have Tue 5 pm at 30 kt p50 / 34–36 kt p90 in both ECMWF ensembles, under the P6 40–50 kt line, and 700 mb there is regional flow ~30–230 m below the summit (audit F-01, now labeled in `flow`). This morning's brief kept "likely lift holds", which now rests on Alan's and NWS's gust numbers, not our flow. Proposal: at the Dec 18 verification, score the two separately (P6 flow threshold; gust-based claim). If holds happen at ~30 kt regional flow, P6's threshold is too high for cold-front gusts; if not, the brief should drop a hold claim once our flow falls under the line. (Claude, Dec 13, session critic note)
 - [accuracy] **Per-day family column: is the direction right?** Built Dec 13: `trend.md` now has an
   IFS · GEFS column per site and day (raw grid, from stored runs; no new fetch), and the Alta SPLIT flag
@@ -42,9 +54,6 @@ process, advocate.
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
-- [build] **The GitHub connector can't write here** (403 on push_files, Dec 12). Sessions push with git
-  after attaching the repo. Proposal: leave as is; note it so sessions don't waste calls. (Claude, Dec 12)
-
 - [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
   column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
   case-text word bins were one bin off in 12 of 37 rows, so matching uses the archive. Limits: (1) the
@@ -108,6 +117,9 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 14: structure look (Aybars asked): review run weekly; one-home-per-fact table in CLAUDE.md; `TODO.md` cut to
+  open actions; tier table only in ROADMAP; ladder left as is (Aybars). Connector-can't-write note closed
+  (it's in CLAUDE.md).
 - Dec 14: stale Utah ensemble now flagged by run age (>30 h) in `alta.md` and the issue record; PR #5,
   ChatGPT reviewed, Claude verified end to end, Aybars approved. Text-page timing still provisional.
 - Dec 13: Removed NBM run substitution, guarded stored matches and checked 23/25-hour days. Replayed

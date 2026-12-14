@@ -36,8 +36,8 @@ cancel often, not a confident forecast.
   Verification of real storms comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
   `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
-- **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`) twice a week while the
-  build is front-loaded (Wed and Sun evenings), weekly after the Jan 10 review. It triages
+- **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`), weekly on Sunday
+  evenings (cut from twice a week Dec 14: ChatGPT reviews Tue/Fri). It triages
   `IMPROVE.md` and sends at most three ranked proposals. Every working session also ends with one
   critic note there (CLAUDE.md, "Partner and critic").
 

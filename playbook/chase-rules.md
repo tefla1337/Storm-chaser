@@ -2,14 +2,10 @@
 
 Personal rules the system applies on top of the forecast. Fields marked TODO need Aybars's input.
 
-## Trip tiers (agreed Dec 10 2026; see ROADMAP.md)
-| Tier | Trip | Destinations | Bar |
-|---|---|---|---|
-| 1 | The one longer trip with Sarah and the dog; 3–5+ days' notice; dog-friendly lodging | Jackson (Victor/Driggs) or Alta/Snowbird | Plausibly the best cycle of the season |
-| 2 | Solo ski-bum, ~3 nights (longer if really good), cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado; a top-few cycle |
-| 3 | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat | Low; timing is everything |
-
-Taos is parked. Below, "Tier 1 destinations" in older text means Alta/Snowbird and Jackson.
+## Trip tiers
+Defined in `ROADMAP.md` §1 (the only copy of the table; `decide.md` carries the notice and bar per
+tier for the call). Tier 1 lodging must be dog-friendly. Taos is parked. Below, "Tier 1 destinations"
+in older text means Alta/Snowbird and Jackson.
 
 ## Home base and targets
 - Home: Denver (RiNo). Vehicle: AWD Subaru Outback Wilderness on Blizzaks, so chain laws

@@ -28,7 +28,7 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
   stale files, broken lanes) and accuracy problems. Fix small, clear things; propose the rest.
 - **End every working session with a critic note** in `IMPROVE.md`: one item, with evidence and a
   proposal (format at the top of that file). Ask 2–3 questions per session at most.
-- The independent review run (`pipeline/REVIEW.md`) triages `IMPROVE.md` twice a week.
+- The independent review run (`pipeline/REVIEW.md`) triages `IMPROVE.md` weekly (Sun).
 - **Blind second forecaster:** at COMMIT for a Tier 1 or Tier 2 trip, a separate agent makes its own
   call without seeing ours (`pipeline/SCAN.md`, "Blind second forecast"); log both and score both.
 
@@ -63,6 +63,22 @@ Aybars decides priorities, architecture and travel. GitHub is the shared record.
   `GH_TOKEN` if gh calls the token invalid). If `git push` gets 403, attach the repo to the session
   with push access first.
 - Claude's operational schedule is unchanged. ChatGPT reviews Tue/Fri afternoons MT (DECISIONS.md).
+
+## One home per fact (Aybars, Dec 14 2026)
+Each kind of fact lives in one file. Everywhere else, link to it; don't restate it. If you find a
+second copy, delete it rather than update it.
+| Fact | Home |
+|---|---|
+| Tiers, bars, notice, rule ladder, size limits | `ROADMAP.md` (`decide.md` keeps its one-page table for the call) |
+| What Aybars decided | `DECISIONS.md` |
+| Clock times, schedules, what each run reads and writes | `pipeline/SCAN.md`, `pipeline/REVIEW.md` |
+| What's built and how it's triggered | `pipeline/README.md` |
+| Open problems and proposals | `IMPROVE.md` |
+| Open actions with a date or trigger | `TODO.md` (no history, no decisions; delete when done) |
+| Counts (cases, index rows, scores) | generated files only (`cases/INDEX.md`, the scorecard); never typed into prose |
+| Availability and season state | `live/season-*.md` |
+`PROJECT_INSTRUCTIONS.md` must match the Project's actual instructions: when it changes, tell Aybars to
+paste it, and the weekly review compares the two.
 
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →
