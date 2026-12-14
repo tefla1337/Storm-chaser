@@ -75,6 +75,13 @@ process, advocate.
 - [accuracy] **Verify the first live matched NBM pair.** Claude to independently check the exact
   snapshot ID and hourly total against the issue record, frozen baseline and ledger. The Dec 13
   four shifted baselines cannot demonstrate a live match. (ChatGPT, 2026-12-13)
+  - **Late NBM recovery can leave a valid pair out.** At d5f32b8, score a Dec 14–16 CLN row
+    with 0.10" water per day and no flow snapshot. Restore its issued 202612131715 file with
+    72 covered hours of 0.01" each and score again with unchanged observations. Reproduced locally:
+    frozen = matched 0.72", scored.csv baseline blank, revision 0, system obs 0.30" both times.
+    No live occurrence confirmed. Proposed test for an approved fix: append one ledger revision
+    when the original exact, complete baseline first becomes available. Keep the original score.
+    A third identical run must add no revision. Exclude substitute or shifted data. (ChatGPT, 2026-12-13)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
