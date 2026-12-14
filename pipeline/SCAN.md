@@ -169,7 +169,14 @@ grades against this line.
 
 That is about 5 images per look at most. RRFS runs post ~5 h after their start (Dec 14: 00z at ~22 MT,
 06z at ~04 MT): the morning scan usually has 06z (12z lands near 10 MT), and the 17:17 look has 18z.
-If the archive's newest RRFS run is more than ~12 h old, open the live page once and say so in data gaps.
+Take each site's newest run from `manifest.json` `products.rrfs.latest_by_site`, not
+`latest_complete_run` (one failing site holds that back). If a site's newest run is more than ~12 h old
+or missing, open the live page once and say so in data gaps.
+
+**More sites than plume slots** (e.g. Jackson at COMMIT plus two Colorado candidates): give the slots
+to the site with the nearest decision deadline, then to the one where a check could change the call.
+Log each deferred site as `deferred` (not `unchanged`), with the reason. At 17:17 the starting point is
+the morning's already-informed call: grade only what the afternoon read changed.
 Read the grid-point elevation in the plot header: it can sit hundreds of feet off the site (Alta-Collins
 point 9,287 ft vs the 9,662 ft plot, Dec 14).
 
@@ -181,6 +188,20 @@ If coverage ends mid-storm, label the overlap and retain longer guidance for the
 Never treat missing hours as zero or compare different accumulation periods. Use only plots
 available at decision time. Avoid rereading an unchanged chart. If stale, unreadable or out of range, record the gap and proceed
 without waiting. Do not credit an expert's model reference as a direct read.
+
+**Weighing it** (`model-trust.md`, "Inside 60 hours"; pending Aybars's sign-off at merge). Timing
+evidence and amount evidence are separate:
+- *Timing* (arrival, peak hours, end, snow-level drop, wind at peak rates): RRFS and HRRR carry
+  substantial weight. If timing moves snow from after opening to before it (or the reverse), change
+  the ski window even when the storm total stays put.
+- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same
+  quantity (water vs water, snow vs snow), a comparable elevation (check the grid-point heights) and
+  the same valid hours. Write down the physical reason and the corroborating evidence (e.g. HRRR
+  accumulated water for the same hours, the Utah ensemble's upper members, NWS or an expert).
+  An outlying RRFS mean alone triggers a closer look, not a change. Two HRRR frames of arrival and
+  wind say nothing about amounts.
+- *Stale anchor*: when the Utah Snow Ensemble is stale or missing (data gaps), use the freshest
+  guidance for the range and state confidence a notch lower; say which anchor stood in.
 
 **After reading**, record one compact `Short-range trial` entry per look in the storm log
 (or the brief's data notes if no log exists). Include site, check time MT, product and cycle UTC,
@@ -194,7 +215,10 @@ no duplicate forecast row.
 **No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
 Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
 are too rough to score. If a text product appears, log RRFS rows in `live/forecasts.csv` with
-`source` = rrfs (Aybars, Dec 14).
+`source` = rrfs (Aybars, Dec 14), but only after two prerequisites: windows matched to station water
+(calendar days MT, whole days inside the 60 h), and a scorer regression test. Today any logged row
+counts as coverage in the missed-storm list (`score_forecasts.py`, `covered`), so an RRFS-only row would
+hide a storm the system never called (ChatGPT's synthetic test, Dec 14). Fix and test that first.
 
 At verification compare the provisional and revised choices with observed timing, reported snow,
 wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside

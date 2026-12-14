@@ -12,10 +12,10 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 | 0–2.5 days (≤60 h) | RRFS ensemble, HRRR, obs, avalanche forecasts | Timing, intensity, wind, closures; totals inside the Utah ensemble range (below). Not lake-effect placement. |
 
 ## Inside 60 hours
-**Rule:** for timing (arrival, peak, end, snow-level drop, wind at peak rates) lean on the RRFS ensemble
-and HRRR; for amounts keep the Utah Snow Ensemble range, let the RRFS mean move the most likely value
-inside it when HRRR agrees, and widen toward RRFS when it falls outside. Six raw-grid members: never
-use their spread as the range; check the grid-point elevation.  **Status:** prior (trial, Dec 14 2026;
+**Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
+and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
+most likely or widens the range only on a like-for-like comparison (quantity, elevation, valid hours)
+with a stated reason and corroboration (`SCAN.md`). Six raw-grid members: never their spread as the range.  **Status:** prior (trial, Dec 14 2026;
 reweigh Jan 3)  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  **Reviewed:** 2026-12-14
 
 ## Wasatch
