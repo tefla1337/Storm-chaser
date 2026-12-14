@@ -195,6 +195,28 @@ def render_lake(text, rc):
     return "\n".join(lines) + "\n"
 
 
+# A run posts ~11 h after its start, sometimes ~16 h (plumes publish-times.csv, Dec 9-13 2026), and the next one
+# starts 12 h later, so the newest run is normally at most ~28 h old. Older than this = at least one cycle missed.
+STALE_HOURS = 30
+
+
+def run_age_h(run, now):
+    """Hours from a run's start (YYYYMMDDHH, UTC) to now."""
+    return (now - dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+
+
+def stale_note(run, now):
+    """A STALE line for the top of alta.md when no newer run has posted (IMPROVE, Dec 14 2026). The failed-fetch
+    notice only covers our side; this covers the site not posting. None when the run is fresh enough."""
+    age = run_age_h(run, now)
+    if age <= STALE_HOURS:
+        return None
+    return (f"**STALE: the {run[:8]} {run[8:]}z run is {age:.0f} h old at this check "
+            f"({now.astimezone(MT):%a %m/%d %H:%M} MT); no newer run has posted. Runs normally post 11-16 h after "
+            f"their start, so the newest should be under ~28 h old. Treat these numbers as a stale anchor "
+            f"(SCAN.md, Weighing it).**")
+
+
 def prune(folder, suffix, now):
     for f in folder.glob(f"*{suffix}"):
         try:
@@ -230,6 +252,9 @@ def main():
             head, rest = page.split("\n", 1)
             page = (f"{head}\n\n**The fetch at {now.astimezone(MT):%a %m/%d %H:%M} MT failed ({failed}); "
                     f"this is still the {history[-1]['run'][:8]} {history[-1]['run'][8:]}z run.**\n{rest}")
+        if note := stale_note(history[-1]["run"], now):
+            head, rest = page.split("\n", 1)
+            page = f"{head}\n\n{note}\n{rest}"
         (latest / "alta.md").write_text(page)
 
     lake_dir = root / "text" / "lake"

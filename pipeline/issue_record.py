@@ -20,6 +20,9 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fetch_utah_text import STALE_HOURS, run_age_h  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MT = ZoneInfo("America/Denver")
 BRANCHES = ("flow", "plumes", "obs")
@@ -32,6 +35,13 @@ def git(*args):
 
 def show(branch, path):
     return git("show", f"refs/remotes/origin/{branch}:{path}")
+
+
+def alta_stale(page, age_h):
+    """Stale if our last fetch failed (notice on the page) or the newest run is too old at issue time, whether
+    or not the archive job noticed (the site stopped posting for 34+ h on Dec 13-14 2026 with no flag)."""
+    failed = "fetch at" in page[:400] and "failed" in page[:400]
+    return failed or (age_h is not None and age_h > STALE_HOURS)
 
 
 def short_run(rc):
@@ -62,10 +72,12 @@ def main():
     pm = json.loads(show("plumes", "manifest.json") or "{}")
     alta = show("plumes", "latest/alta.md") or ""
     m = re.search(r"\((\d{8}) (\d{2})z\)", alta.split("\n", 1)[0])
+    alta_run = m.group(1) + m.group(2) if m else None
     rec["plumes"] = {"published": (git("log", "-1", "--format=%cI", "refs/remotes/origin/plumes") or "").strip() or None,
                      "ens_run": ((pm.get("products") or {}).get("ens") or {}).get("latest_complete_run"),
-                     "alta_run": m.group(1) + m.group(2) if m else None,
-                     "alta_stale": "fetch at" in alta[:400] and "failed" in alta[:400]}
+                     "alta_run": alta_run,
+                     "alta_age_h": round(run_age_h(alta_run, now), 1) if alta_run else None}
+    rec["plumes"]["alta_stale"] = alta_stale(alta, rec["plumes"]["alta_age_h"])
 
     obs_files = sorted((git("ls-tree", "--name-only", "refs/remotes/origin/obs", "daily/") or "").split())
     snap = json.loads(show("obs", obs_files[-1]) or "{}") if obs_files else {}
@@ -97,7 +109,8 @@ def main():
             f"AIFS {short_run(runs.get('ecmwf_aifs025_ensemble'))}, GEFS {short_run(runs.get('ncep_gefs05'))}, "
             f"AIGEFS {short_run(runs.get('ncep_aigefs025'))}, WN2 {short_run(runs.get('google_weathernext2_ensemble'))}"
             f"{' (missing: ' + str(missing) + ')' if missing else ''} · {nbm_txt} · "
-            f"Utah ensemble {short_run(rec['plumes']['alta_run'])}{' (stale)' if rec['plumes']['alta_stale'] else ''} · "
+            f"Utah ensemble {short_run(rec['plumes']['alta_run'])}"
+            f"{' (stale, ' + str(round(rec['plumes']['alta_age_h'])) + ' h old)' if rec['plumes']['alta_stale'] and rec['plumes']['alta_age_h'] else (' (stale)' if rec['plumes']['alta_stale'] else '')} · "
             f"{obs_txt} · SNOTEL: {sn} · main {(rec['main_sha'] or '')[:7]}")
     print(line)
     print(f"wrote {out.relative_to(ROOT)}", file=sys.stderr)
