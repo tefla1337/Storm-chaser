@@ -10,7 +10,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 - [ ] Would the index lookalikes have helped that call? First test of `cases/INDEX.md` on a real storm.
 - [ ] Wed Dec 16 Colorado: did "high west of the Divide, low on the Divide" hold?
-- [ ] Scoring on resort-reported snow (Aybars, Dec 14): agree the design with him, then a PR (`IMPROVE.md`).
+- [ ] Snow score (PR "Score snow"): after merge, check the first brief logs `snow_lo/hi/from/to` and appends
+      `live/reported.csv`; on Wed Dec 16 confirm Steamboat's headline is the mid-mountain stake and fix
+      `pipeline/obs.json` "reports" where storm days show otherwise.
 
 ## Dated
 - [ ] **Tue Dec 15, 9:40 am MT (scheduled):** verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins,

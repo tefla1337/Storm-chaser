@@ -73,6 +73,13 @@ Steamboat, Winter Park, A-Basin (`arapahoebasin`), Copper, Snowmass, Aspen Highl
 (`aspenhighlands`). One JS call per page, after it loads: click "Show Snowfall History", then take
 `main` innerText from "Recent Snow" to "Season Snowfall" (24 h, 5 days, base, % open, report time,
 per-day reported snow this month). ~150 tokens each. These are the numbers the brief reports.
+Then append one row per resort to `live/reported.csv` (Aybars, Dec 14: resort-reported snow is the primary
+score): `morning` = today (MT); `kind` = `reported` if the page says "Reported at …" this morning,
+`estimated` if it says "Estimated at …" (OpenSnow's model; never scored); base, % open and report time as
+shown. If an earlier morning this month has no row, add it from the history panel with `kind` = `history`.
+To correct a value, append a new row (the last one wins). What each resort's number measures (which
+stake, how high, which hours) is written down in `pipeline/obs.json` "reports": when a storm day shows
+an entry is wrong or still unconfirmed, fix it there.
 
 **When a target has a signal**
 - Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
@@ -336,7 +343,12 @@ and say how close the match is.
    an amount for today, wherever the most likely water is ≥ 0.15" or the site is at WATCH, Tier 3
    included, chase or not. Window = calendar days MT starting tomorrow or later; water in inches at
    the site's SNOTEL (low–high ≈ 10th–90th percentile); `conf` = the confidence you stated. Repeat
-   the row on later days as the call evolves (lead-time scoring needs it). Dry days need no row;
+   the row on later days as the call evolves (lead-time scoring needs it). **Snow (the primary score,
+   Dec 14):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the
+   site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings
+   `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning,
+   Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast the resort's stake, not the summit.
+   Water stays in the row as the diagnostic (storm wrong, or density wrong). Dry days need no row;
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").

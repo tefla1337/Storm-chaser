@@ -45,6 +45,10 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
   and Winter Park, with gaps; Snowstash's daily reports start in 2025. Alta stays the only resort daily
   record; SNOTEL covers the rest.
 
+**Snow score (Dec 14):** `score_forecasts.py` scores snow against each resort's own report
+(`live/reported.csv`, appended by the scan; what each number measures: `obs.json` "reports") and keeps water at
+SNOTEL as the diagnostic. Tests: `python3 pipeline/test_snow_scoring.py`.
+
 **External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` at 09:30/21:30 UTC and
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
