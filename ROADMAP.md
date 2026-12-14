@@ -74,7 +74,7 @@ stays one page.
 regions counts once per region.
 
 ## 4. Pipeline (rewritten Dec 11 to match what's built)
-Status of each piece: `pipeline/README.md`. Lanes and effort ladder: `pipeline/PROPOSAL.md`. The daily
+Status of each piece and the lanes: `pipeline/README.md`. Effort ladder by radar state: `pipeline/SCAN.md` §1. The daily
 run: `pipeline/SCAN.md`.
 
 1. **Data lanes, not one snapshot file.** GitHub Actions write small, reduced tables to generated

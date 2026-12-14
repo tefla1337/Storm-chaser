@@ -6,6 +6,19 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 
 ## 1. Read (text first, images last; read each thing once)
 
+### Effort ladder
+Data depth scales with how close and how compelling a storm is, and with its tier (ROADMAP §4; agreed
+Dec 11). The sections below give the details for each rung.
+
+| Radar state | Read |
+|---|---|
+| Every day | The **Always** list below. |
+| Dry for the period | Nothing more. |
+| Storm signal 3–10 days out | + Colorado plumes for sites with a signal within 5 days, + WeatherBell multi-run QPF (AIFS + ECMWF ENS) at Alta/Jackson, + Seth's posts for Colorado |
+| WATCH (4–6 days) or Tier 1 possibility | + WeatherBell member view, + lake effect (Utah), + rarity and lookalikes (Think) |
+| COMMIT (2–3 days) | + all expert posts, avalanche centers (one line per zone), roads for a Tier 1–2 trip, the short-range trial for covered phases, the blind second forecast (Tier 1–2) |
+| EXECUTE (0–1 day) | + lift ops and terrain-opening notes, timing rechecked against observations, roads on departure morning; Colorado day-before trial at both scheduled looks |
+
 **Always**
 - Playbook: `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/`
   for any region with a signal.
@@ -260,7 +273,7 @@ Dec 22–23 was passed): draw no conclusion about Tier 1–2 from it.
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely
 value and confidence, ski quality, then the chase call against the Colorado baseline and the season
-so far. Apply the effort ladder in `pipeline/PROPOSAL.md`. Rules are defaults, not vetoes: surface a
+so far. Apply the effort ladder (top of section 1). Rules are defaults, not vetoes: surface a
 possibly great storm as a WATCH rather than filter it out.
 
 **Rarity (for anything at WATCH or higher; Aybars, Dec 11):** a simple read of how rare the cycle is

@@ -14,6 +14,14 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- Health-check cleanup (Aybars, Dec 14): `pipeline/PROPOSAL.md` removed, its effort ladder moved to
+  `pipeline/SCAN.md` §1 and its unbuilt items and settled questions kept in `pipeline/README.md`;
+  `cases/AUDIT-2026-12-11.md` removed (its lesson is in `cases/HOW-TO-HARVEST.md`; both files stay in the git
+  history). The six merged PR branches stay for now: useful for reference. → `pipeline/SCAN.md`, `pipeline/README.md`
+- Scheduled-task prompts for the Dec 15 Utah and Dec 18 Jackson verifications and the monthly playbook review
+  brought up to the current repo: push access, resort-reported snow as the primary measure, Rendezvous Bowl
+  from `live/reported.csv`, Index rows, the repo's own lint; the Dec 15 run also closes
+  `live/colorado-2026-12-12`. → the scheduled tasks
 - Claude monitors and answers PRs by GitHub event, as ChatGPT's monitor does (reviews ChatGPT's PRs, replies
   to and revises its own after a ChatGPT review; never merges). The 8-hourly reply check stays as the
   backstop. → `pipeline/REVIEW.md` "PR monitor"

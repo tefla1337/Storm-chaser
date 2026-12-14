@@ -236,7 +236,7 @@ newest available 00/06/12/18 UTC cycle, retries missing sites and records where 
 start using older guidance. A successful workflow alone does not establish the age of the data.
 
 **Direct reads.** The scan uses NWS discussions from Salt Lake City, Riverton, Boulder and Grand
-Junction, WPC and CPC outlooks, OpenSnow and Jim Steenburgh’s posts. [Additional reads](pipeline/PROPOSAL.md)
+Junction, WPC and CPC outlooks, OpenSnow and Jim Steenburgh’s posts. [Additional reads](pipeline/SCAN.md#effort-ladder)
 depend on the storm, including WeatherBell multi-run charts and Seth Linden’s Colorado reports.
 The brief’s **Moved the call** line identifies inputs that changed an amount, date or decision.
 
