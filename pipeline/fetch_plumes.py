@@ -22,6 +22,7 @@ import shutil
 import sys
 import urllib.error
 import urllib.request
+from zoneinfo import ZoneInfo
 
 BASE = "https://weather.utah.edu"
 PRODUCTS = {
@@ -32,7 +33,11 @@ PRODUCTS = {
 # Don't ask for a run before it can have posted (publish-times.csv: ens 00z ~11 h after the run,
 # 12z 11-16 h; rrfs ~5 h). Saves a 404 per site on every hourly check.
 EARLIEST_H = {"ens": 10, "rrfs": 4}
-MISSES_TO_SKIP_RUN = 2  # this many sites missing (and none archived) = run not posted yet
+MISSES_TO_SKIP_RUN = 2  # this many sites missing (and none archived) = run not posted yet...
+# ...but only while the run is young. Past this age a run has posted, so two dead sites can't hide it
+# from the rest (ChatGPT review, Dec 14: CLN + JHRV failing left Colorado 12 h behind).
+LATE_H = {"ens": 18, "rrfs": 8}
+MT = ZoneInfo("America/Denver")
 UA = "storm-chaser plume archiver (github.com/tefla1337/Storm-chaser); once per site per run"
 
 
@@ -80,12 +85,14 @@ def main():
         codes = [s["code"] if isinstance(s, dict) else s for s in sites]
         pman = manifest["products"].setdefault(product, {"runs": {}})
         until = cfg.get(f"{product}_until")  # e.g. rrfs_until: last day to fetch (trial end)
-        if until and now.date() > dt.date.fromisoformat(until):
+        if until and now.astimezone(MT).date() > dt.date.fromisoformat(until):  # local date: covers the last 17:17 look
             if codes:
                 print(f"  {product}: past {product}_until {until}; not fetching (archive still pruned)")
             codes_to_fetch = []
         else:
-            codes_to_fetch = codes
+            # sites that worked recently go first, so a dead site never decides whether a run has posted
+            prev = pman.get("latest_by_site", {})
+            codes_to_fetch = sorted(codes, key=lambda c: prev.get(c) is None)
         due = [r for r in candidate_runs(now, PRODUCTS[product][3])
                if now - r >= dt.timedelta(hours=EARLIEST_H[product])] if codes_to_fetch else []
         # Per site, newest due run first: stop at the first run already archived for that site, or after
@@ -118,7 +125,8 @@ def main():
                     site_misses[code] += 1
                     if site_misses[code] >= 2:
                         done_sites.add(code)  # give up on this site for this check
-                    if not entry and misses >= MISSES_TO_SKIP_RUN:
+                    young = now - run < dt.timedelta(hours=LATE_H[product])
+                    if young and not entry and misses >= MISSES_TO_SKIP_RUN:
                         break  # run not posted yet; try the next older run
             if not entry:
                 del pman["runs"][rc]

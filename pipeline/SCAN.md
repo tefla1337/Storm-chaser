@@ -170,8 +170,10 @@ grades against this line.
 That is about 5 images per look at most. RRFS runs post ~5 h after their start (Dec 14: 00z at ~22 MT,
 06z at ~04 MT): the morning scan usually has 06z (12z lands near 10 MT), and the 17:17 look has 18z.
 Take each site's newest run from `manifest.json` `products.rrfs.latest_by_site`, not
-`latest_complete_run` (one failing site holds that back). If a site's newest run is more than ~12 h old
-or missing, open the live page once and say so in data gaps.
+`latest_complete_run` (one failing site holds that back). Check that run's actual age even if the
+archive job just ran: if it is more than ~12 h old or missing, open the live page once and say so in
+data gaps. Fetching stops after `rrfs_until` (Denver date); if the trial is still on that afternoon,
+the same live check covers a missing 18z run.
 
 **More sites than plume slots** (e.g. Jackson at COMMIT plus two Colorado candidates): give the slots
 to the site with the nearest decision deadline, then to the one where a check could change the call.
@@ -189,7 +191,7 @@ Never treat missing hours as zero or compare different accumulation periods. Use
 available at decision time. Avoid rereading an unchanged chart. If stale, unreadable or out of range, record the gap and proceed
 without waiting. Do not credit an expert's model reference as a direct read.
 
-**Weighing it** (`model-trust.md`, "Inside 60 hours"; pending Aybars's sign-off at merge). Timing
+**Weighing it** (`model-trust.md`, "Inside 60 hours"; Aybars signed off Dec 14). Timing
 evidence and amount evidence are separate:
 - *Timing* (arrival, peak hours, end, snow-level drop, wind at peak rates): RRFS and HRRR carry
   substantial weight. If timing moves snow from after opening to before it (or the reverse), change

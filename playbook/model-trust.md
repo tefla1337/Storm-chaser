@@ -15,7 +15,7 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 **Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
 and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
 most likely or widens the range only on a like-for-like comparison (quantity, elevation, valid hours)
-with a stated reason and corroboration (`SCAN.md`). Six raw-grid members: never their spread as the range.  **Status:** prior (trial, Dec 14 2026;
+with a stated reason and corroboration (`SCAN.md`). Six raw-grid members: never their spread as the range.  **Status:** prior (trial; Aybars signed off Dec 14 2026;
 reweigh Jan 3)  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  **Reviewed:** 2026-12-14
 
 ## Wasatch

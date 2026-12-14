@@ -22,8 +22,9 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
   weighed most inside their range; HRRR included (capped); deterministic RRFS only as a tiebreaker.
   Sites on by default, listed in the brief; Aybars adds or drops them in any chat. → `SCAN.md`,
   `pipeline/plumes.json`
-- How to weigh RRFS and HRRR: Claude proposes (`model-trust.md` "Inside 60 hours"); merging PR 4
-  confirms it. → `playbook/model-trust.md`
+- How to weigh RRFS and HRRR: Claude's proposal as revised after ChatGPT's review (timing can move
+  the ski window; amounts move only like for like, with corroboration). Aybars signed off and merged
+  after ChatGPT's technical sign-off. → `playbook/model-trust.md`, `SCAN.md`
 - If the Utah site publishes RRFS numbers as text, log RRFS rows in the scorecard (none found Dec 14).
   → `SCAN.md`
 - Leaning toward keeping the afternoon look daily after Jan 3; decide then. → `SCAN.md`, TODO.md
