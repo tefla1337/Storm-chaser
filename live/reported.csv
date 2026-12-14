@@ -10,7 +10,9 @@
 # window: report = the stake's own 24 h as written in obs.json (to its ~5 am report); anything else names what
 # was read instead (rolling-10am = an automated station's last 24 h at scan time). Only kind reported on
 # window report counts toward a hit rate; history and other windows are shown beside the call, not counted.
-morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window
+# swe_24h: inches of water the same stake reported for the same 24 h, where it reports water (the avalanche
+# center's plots at Jackson: the sheet's SWE column). Blank elsewhere. Scored against pw_* in forecasts.csv.
+morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h
 2026-12-12,alta,8,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,snowbird,5,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,jacksonhole,6,history,,,,2026-12-14,from the Dec 14 brief table
@@ -47,3 +49,6 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window
 2026-12-14,jacksonhole-raymer,11.0,reported,46,,5:00am,2026-12-14,BTAC 5AM-5AM sheet; water 0.8 density 7.3%,report
 2026-12-14,steamboat-summit,4,reported,34,8,5:00am,2026-12-14,Steamboat Daily Message,report
 2026-12-14,steamboat-mid,2.5,reported,20,8,5:00am,2026-12-14,Steamboat Daily Message,report
+2026-12-14,jacksonhole-rendezvous-bowl,5.0,reported,45,,5:00am,2026-12-14,BTAC 5AM-5AM sheet; density 8%,report,0.4
+2026-12-14,jacksonhole-raymer,11.0,reported,46,,5:00am,2026-12-14,BTAC 5AM-5AM sheet; density 7.3%,report,0.8
+2026-12-13,jacksonhole-rendezvous-bowl,1.0,history,42,,5:09am,2026-12-14,BTAC 5AM-5AM sheet for Dec 13 read a day later; density 7.5%,report,0.075

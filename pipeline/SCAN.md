@@ -88,7 +88,7 @@ browser, one JS call each after the page loads; checked Dec 14 2026, details in 
 `reported`, `window` = `report`:
 - **Jackson:** `https://view.btjhwxavyproject.com/` (the avalanche center's 5AM–5AM sheet; the resort's own
   report shows only "Summit", which is the higher plot). Check the "For <date>" line is today, then take the
-  rows `RBowl 9,580` and `Raymer 9,360`: New Snow is cell 13, water 14, density 15
+  rows `RBowl 9,580` and `Raymer 9,360`: New Snow is cell 13, water 14 (log it as `swe_24h`), density 15
   (`[...document.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('th,td')].map(c=>c.innerText.trim())).filter(c=>/^(Summit|RBowl|Raymer|Mid Mtn)/.test(c[0]||''))`).
   The `Summit 10,450` row's 24 h average wind and max gust go in the open call for the wind check.
 - **Steamboat:** `https://www.steamboat.com/the-mountain/mountain-report`, the Daily Message ("snow report
@@ -369,7 +369,10 @@ and say how close the match is.
    site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings
    `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning,
    Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point.
-   Water stays in the row as the diagnostic (storm wrong, or density wrong). Dry days need no row;
+   Where the scored stake reports its own water (`obs.json` "reports", `water`: Jackson's Rendezvous Bowl),
+   also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the
+   water the snow number was built from. That is what splits a miss into storm or ratio.
+   Water at SNOTEL stays in the row as the second measure. Dry days need no row;
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").

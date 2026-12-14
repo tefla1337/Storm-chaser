@@ -47,7 +47,9 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
 
 **Snow score (Dec 14):** `score_forecasts.py` scores snow against each resort's own report
 (`live/reported.csv`, appended by the scan; what each number measures: `obs.json` "reports") and keeps water at
-SNOTEL as the diagnostic. Tests: `python3 pipeline/test_snow_scoring.py`.
+SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson's Rendezvous Bowl, from the
+avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings, which splits a
+snow miss into storm or ratio. Tests: `python3 pipeline/test_snow_scoring.py`.
 
 **External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` at 09:30/21:30 UTC and
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token

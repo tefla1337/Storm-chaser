@@ -36,7 +36,8 @@ def write(path, text):
 
 OLD_HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note\n"
 HEAD = OLD_HEAD.strip() + ",snow_lo,snow_hi,snow_from,snow_to\n"
-REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window\n"
+REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h\n"
+PW_HEAD = HEAD.strip() + ",pw_ml,pw_lo,pw_hi\n"
 OBS_JSON = json.dumps({"sites": [], "reports": {
     "STORM": [{"slug": "steamboat", "primary": True}, {"slug": "steamboat-mid", "compare": True}],
     "CLN": [{"slug": "alta", "primary": True}, {"slug": "snowbird", "primary": False}]}})
@@ -47,8 +48,8 @@ WATER = {"2026-12-15": 0.2, "2026-12-16": 0.1}
 T17 = dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc)
 
 
-def rep(morning, resort, snow, kind="reported", window="report", note=""):
-    return f"{morning},{resort},{snow},{kind},,,,{morning},{note},{window}\n"
+def rep(morning, resort, snow, kind="reported", window="report", note="", swe=""):
+    return f"{morning},{resort},{snow},{kind},,,,{morning},{note},{window},{swe}\n"
 
 
 def snap(site, trip, days):
@@ -277,6 +278,67 @@ with tempfile.TemporaryDirectory() as tmp:  # NBM snow: issued snapshot only, ve
     check(s[0]["nbm_snow"] == "" and s[0]["hit"] == "True" and "no NBM pairs" in card(t), "the issue record removed: zero NBM pairs, the resort score stays")
     write(rec, json.dumps({"nbm": {"snapshot": "202612141715"}}))
     check(run(t)[0]["nbm_snow"] == "5.0", "the matching ID back: the pair returns")
+
+RB = "jacksonhole-rendezvous-bowl"
+JROW = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,5,medium,system,t,3,8,2026-12-16,2026-12-16,0.40,0.20,0.60\n"
+
+
+def jsetup(t, rows=JROW, reported="", head=PW_HEAD):
+    setup(t, rows=rows, reported=reported, head=head, obs_json=REAL_OBS_JSON)
+    write(t / "obs/daily/2026-12-17.json", snap("JHRV", "689:WY:SNTL", {"2026-12-15": 0.9, "2026-12-16": 0.6}))
+
+
+with tempfile.TemporaryDirectory() as tmp:  # plot water: the same stake and mornings as the snow
+    t = pathlib.Path(tmp)
+    jsetup(t, reported=rep("2026-12-16", RB, 9, swe=0.5) + rep("2026-12-16", "jacksonhole-raymer", 11, swe=0.8))
+    s = run(t)
+    check(s[0]["resort"] == RB and s[0]["hit"] == "False" and s[0]["obs_pw"] == "0.5" and s[0]["pw_hit"] == "True"
+          and s[0]["obs_density"] == "5.6" and s[0]["fc_ratio"] == "12.5" and s[0]["obs_ratio"] == "18.0",
+          "Rendezvous Bowl: 9 in on 0.5 in of water against 5 in on 0.40: snow missed, plot water hit, density and ratios recorded")
+    check(s[0]["water"] == "plot water in range: the snow-to-water ratio was off (called 12.5:1, fell 18:1)",
+          "with water from the same stake and mornings the miss is named as the ratio, and SNOTEL (which was far over) is not consulted")
+    c = card(t)
+    check("### Water at the scored plot" in c and "| Plot water: every row | 1 | 100% |" in c and "12:1 vs 18:1 (n=1)" in c
+          and "0.40 (0.20-0.60) → 0.5\", 5.6%" in c, "the scorecard shows the plot-water score and called vs fell ratio")
+    run(t)
+    check(len(ledger(t)) == 1 and ledger(t)[0]["obs_pw"] == "0.5", "idempotent, with the plot water in the ledger")
+    more(t, rep("2026-12-16", RB, 9, swe=0.9, note="water corrected"))
+    s = run(t)
+    led = ledger(t)
+    check(len(led) == 2 and led[1]["obs_pw"] == "0.9" and led[0]["obs_pw"] == "0.5" and s[0]["pw_hit"] == "False"
+          and s[0]["water"] == "plot water also under-forecast",
+          "a corrected plot water appends a revision; water and snow both under-called reads as the storm")
+    more(t, rep("2026-12-16", RB, 9, kind="history", swe=0.9))
+    s = run(t)
+    check(s[0]["pw_counted"] == "False" and s[0]["counted"] == "False" and "### Water at the scored plot" not in card(t),
+          "plot water follows the same eligibility as snow: a history fill is shown, not counted")
+
+with tempfile.TemporaryDirectory() as tmp:  # plot water missing or uncalled never blocks the snow score
+    t = pathlib.Path(tmp)
+    row2 = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,9,low,system,t,5,14,2026-12-16,2026-12-17,0.70,0.40,1.10\n"
+    jsetup(t, rows=row2, reported=rep("2026-12-16", RB, 14, swe=0.9) + rep("2026-12-17", RB, 6))
+    s = run(t)
+    check(s[0]["obs_snow"] == "20.0" and s[0]["obs_pw"] == "" and s[0]["pw_counted"] == "False"
+          and s[0]["water"] == "water also under-forecast",
+          "one morning without plot water: no partial sum; the snow is still scored and the note falls back to SNOTEL")
+    jsetup(t, rows=",".join(JROW.strip().split(",")[:15]) + "\n", head=HEAD, reported=rep("2026-12-16", RB, 9, swe=0.5))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    s = run(t)
+    check(s[0]["obs_pw"] == "0.5" and s[0]["pw_counted"] == "False" and "no call → 0.5" in card(t) and "### Water at the scored plot" not in card(t),
+          "a row with no plot-water call still shows what fell, and is not scored on it")
+
+with tempfile.TemporaryDirectory() as tmp:  # a snow ledger written before the plot-water columns
+    t = pathlib.Path(tmp)
+    setup(t, reported=rep("2026-12-16", "steamboat", 6))
+    old_cols = sf.SNOW_LEDGER[:-2]
+    old_row = "2026-12-14|STORM|2026-12-15|2026-12-16|system,0,2026-12-16T18:00+00:00,2026-12-14c,2026-12-14,STORM,steamboat,2026-12-16,2026-12-16,explicit,system,5.0,\"{\"\"2026-12-16\"\":5.0}\",\"{\"\"2026-12-16\"\":\"\"reported/report\"\"}\",,,first score\n"
+    write(t / "obs/scores/snow_ledger.csv", ",".join(old_cols) + "\n" + old_row)
+    s = run(t)
+    text = (t / "obs/scores/snow_ledger.csv").read_text().splitlines()
+    led = ledger(t)
+    check(text[0] == ",".join(sf.SNOW_LEDGER) and text[1] == old_row.strip() and len(led) == 2 and led[1]["revision"] == "1"
+          and led[1]["obs_snow"] == "6.0" and s[0]["obs_snow"] == "6.0",
+          "an older ledger gains the new columns in its header only; its rows are untouched and new revisions line up")
 
 with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow columns
     a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"
