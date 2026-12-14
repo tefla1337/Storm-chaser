@@ -15,6 +15,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       stalling the run.
 
 ## Dated
+- [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
+      cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
+      (`pipeline/REVIEW.md` "PR monitor").
 - [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
       `b245592`; take any finding as a fix on main and reply on the PR.
 - [ ] **Tue Dec 15, 9:40 am MT (scheduled):** verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins,

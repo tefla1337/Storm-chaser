@@ -62,7 +62,8 @@ Aybars decides priorities, architecture and travel. GitHub is the shared record.
   `GH_TOKEN= gh api repos/tefla1337/Storm-chaser/issues/<n>/comments -F body=@note.md` (blank
   `GH_TOKEN` if gh calls the token invalid). If `git push` gets 403, attach the repo to the session
   with push access first.
-- Claude's operational schedule is unchanged. ChatGPT reviews Tue/Fri afternoons MT (DECISIONS.md).
+- Claude's operational schedule is unchanged. ChatGPT reviews Tue/Fri afternoons MT (DECISIONS.md). Both
+  systems also react to PR events as they happen (`pipeline/REVIEW.md`, "PR monitor").
 
 ## One home per fact (Aybars, Dec 14 2026)
 Each kind of fact lives in one file. Everywhere else, link to it; don't restate it. If you find a
