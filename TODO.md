@@ -15,6 +15,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       `pipeline/obs.json` "reports" where storm days show otherwise.
 
 ## Dated
+- [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
+      `b245592`; take any finding as a fix on main and reply on the PR.
 - [ ] **Tue Dec 15, 9:40 am MT (scheduled):** verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins,
       UAC, Evan and Jim recaps; score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and
       the lake-effect cards. Same run: close `live/colorado-2026-12-12` (fill WP/A-Basin/Copper from resort

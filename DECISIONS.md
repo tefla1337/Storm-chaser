@@ -14,6 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- PRs 6 (snow score) and 7 (storm archive) merged now, ahead of ChatGPT's re-review of the final heads, so
+  Wednesday's calls are logged with snow ranges and the cited Dec 14 RRFS plumes are kept before they
+  prune. Anything ChatGPT finds at those heads is a follow-up fix on main. → `pipeline/score_forecasts.py`,
+  `pipeline/archive_storms.py`
 - What to score: resort-reported snowfall is the primary measure (the number the brief gives him and the
   terrain he skis); water at SNOTEL stays as the diagnostic behind it. For now the aim is amount accuracy
   and talking calls through with him; most calls will be SKIP. Scorer design to be agreed, then a PR. → `IMPROVE.md`
