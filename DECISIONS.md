@@ -17,6 +17,11 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - What to score: resort-reported snowfall is the primary measure (the number the brief gives him and the
   terrain he skis); water at SNOTEL stays as the diagnostic behind it. For now the aim is amount accuracy
   and talking calls through with him; most calls will be SKIP. Scorer design to be agreed, then a PR. → `IMPROVE.md`
+- Jackson is forecast and scored on the Rendezvous Bowl plot; flag a big gap to Raymer. Steamboat is forecast
+  and scored on the summit stake; always show the mid-mountain stake beside it (elevation-driven storms).
+  Other resorts: the headline report as documented. → PR #6, `pipeline/obs.json` "reports"
+- Plume archive for logged storms: build it as a second PR (build-hold exception), with the options and
+  trade-offs written up for ChatGPT. → PR "Keep plumes for logged storms"
 - Snow scoring approved as a build-hold exception, as a PR for ChatGPT's review: score each resort on its
   easiest-to-see headline report, and write down per resort what that number measures; Alta's is the
   Collins plot. Snow ranges, windows named by report morning, per-storm counting. → PR "Score snow", `pipeline/obs.json`
