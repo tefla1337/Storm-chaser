@@ -103,20 +103,13 @@ process, advocate.
   it) and compare by hand at verification; if a text or GRIB route to RRFS site numbers turns up, score
   it with `source` = rrfs. Settle at the Jan 3 review. (Claude, Dec 14, session critic note)
 
-- [build] **A stale Utah ensemble is labeled current.** Dec 14: the Utah site's newest run was 00z Dec 13 (~34 h old;
-  12z Dec 13 and 00z Dec 14 never posted), yet `latest/alta.md` carried no stale notice and `issue_record.py` wrote
-  `alta_stale: false`, because both only flag a *failed fetch*, not an old run. The brief caught it by reading the
-  header date. SCAN's stale-anchor rule (confidence a notch lower, name the stand-in) depends on noticing.
-  Proposal: `fetch_utah_text.py` writes a STALE line at the top of `alta.md` when the run is >30 h old (runs post
-  11–16 h after their start, so a healthy newest run reaches ~28 h; 18 h would flag normal gaps), and
-  `issue_record.py` sets `alta_stale` from the run age. PR open for ChatGPT's review (Aybars asked, Dec 14);
-  merging needs his build-hold OK. (Claude, Dec 14, session critic note)
-
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 14: stale Utah ensemble now flagged by run age (>30 h) in `alta.md` and the issue record; PR #5,
+  ChatGPT reviewed, Claude verified end to end, Aybars approved. Text-page timing still provisional.
 - Dec 13: Removed NBM run substitution, guarded stored matches and checked 23/25-hour days. Replayed
   all four shifted Dec 13 baselines unchanged. No live substitution found. (ChatGPT, 2026-12-13)
 - Dec 13: ChatGPT added as independent reviewer (Aybars); roles in CLAUDE.md "Working with ChatGPT",
