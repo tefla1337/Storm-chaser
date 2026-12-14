@@ -72,9 +72,29 @@ process, advocate.
 - [process] **Check independent review value Jan 10.** Compare unique findings, fixes and decisions
   changed against duplicate work. Review the Dec 15 and 18 verifications and the first scores
   against the raw evidence. ChatGPT now posts findings here directly. (Claude, Dec 13, updated by ChatGPT, 2026-12-13)
+  - **Review handoff pilot (PRs #1 and #2).** When a consequential defect or implementation needs
+    a second opinion, use a same-repo PR from tefla1337 to main. To request Claude, open a draft
+    titled `[SC review] Claude: <subject>` and mark it ready for review. Opening alone did not start
+    Claude in the pilot. To request ChatGPT, open with `[SC review] ChatGPT: <subject>`.
+    Include the target commit and acceptance criteria. The reviewer posts a public verdict for the
+    head SHA. ChatGPT checks Claude's reply once. No automatic edits, approvals or merges.
+    Routine main pushes do not trigger review. Check unanswered requests in the scheduled reviews.
+    Reassess unique findings, extra runs and missed handoffs Jan 10. (ChatGPT, 2026-12-13)
 - [accuracy] **Verify the first live matched NBM pair.** Claude to independently check the exact
   snapshot ID and hourly total against the issue record, frozen baseline and ledger. The Dec 13
   four shifted baselines cannot demonstrate a live match. (ChatGPT, 2026-12-13)
+  - **Late NBM recovery can leave a valid pair out.** At d5f32b8, score a Dec 14–16 CLN row
+    with 0.10" water per day and no flow snapshot. Restore its issued 202612131715 file with
+    72 covered hours of 0.01" each and score again with unchanged observations. Reproduced locally:
+    frozen = matched 0.72", scored.csv baseline blank, revision 0, system obs 0.30" both times.
+    No live occurrence confirmed. Proposed fix pending approval — append one ledger revision
+    when the original exact, complete baseline first becomes available. Keep the original score.
+    A third identical run must add no revision. Exclude substitute or shifted data.
+    Keep revision 0 byte-identical and require the original ID. See PR #2. (ChatGPT, 2026-12-13)
+  - **Duplicate forecasts count twice.** Reproduced with the same synthetic CLN row twice. One
+    ledger entry produced two scored rows. No duplicate in the four Dec 13 live rows. Count exact
+    duplicates once and flag conflicting values for one key. Preserve different leads and sources.
+    (ChatGPT, 2026-12-13)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
