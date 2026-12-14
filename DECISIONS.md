@@ -16,6 +16,19 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 ## 2026-12-14
 - No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes
   through `gh` (the connector can't). → CLAUDE.md "Working with ChatGPT"
+- PRs 3 (README) and 4 (short-range trial) approved as exceptions to the build hold: grading the
+  system needs short-range data, and RRFS and HRRR matter most at 24–48 h. → README.md, `SCAN.md`
+- Short-range trial through the Jan 3 review: RRFS Snow Ensemble plumes archived for 7 sites and
+  weighed most inside their range; HRRR included (capped); deterministic RRFS only as a tiebreaker.
+  Sites on by default, listed in the brief; Aybars adds or drops them in any chat. → `SCAN.md`,
+  `pipeline/plumes.json`
+- How to weigh RRFS and HRRR: Claude's proposal as revised after ChatGPT's review (timing can move
+  the ski window; amounts move only like for like, with corroboration). Aybars signed off and merged
+  after ChatGPT's technical sign-off. → `playbook/model-trust.md`, `SCAN.md`
+- If the Utah site publishes RRFS numbers as text, log RRFS rows in the scorecard (none found Dec 14).
+  → `SCAN.md`
+- Leaning toward keeping the afternoon look daily after Jan 3; decide then. → `SCAN.md`, TODO.md
+- PR 4: ChatGPT drafted, Claude revised, ChatGPT reviews, then Claude responds. → PR #4
 
 ## 2026-12-13
 - Claude and ChatGPT share research and implementation. Claude keeps operations, daily forecasting

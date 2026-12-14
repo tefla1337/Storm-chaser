@@ -95,6 +95,13 @@ process, advocate.
     ledger entry produced two scored rows. No duplicate in the four Dec 13 live rows. Count exact
     duplicates once and flag conflicting values for one key. Preserve different leads and sources.
     (ChatGPT, 2026-12-13)
+- [accuracy] **The short-range trial counts call changes but can't score the products.** The Utah
+  site publishes RRFS numbers only as plume images (checked Dec 14; the only text product is the Alta
+  Utah Snow Ensemble page), so no RRFS rows reach the scorecard. Through Jan 3 the review can say
+  whether RRFS and HRRR moved a call, not whether the RRFS ensemble beat the Utah ensemble or the Blend.
+  Proposal: keep the mean and spread for the decisive window in each trial entry (SCAN.md now asks for
+  it) and compare by hand at verification; if a text or GRIB route to RRFS site numbers turns up, score
+  it with `source` = rrfs. Settle at the Jan 3 review. (Claude, Dec 14, session critic note)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

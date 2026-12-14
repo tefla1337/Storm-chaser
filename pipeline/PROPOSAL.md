@@ -7,9 +7,9 @@ data depth scales with how close and how compelling a storm is, and with its tie
 
 | Lane | Source | How it's pulled | What it's for | Status |
 |---|---|---|---|---|
-| A | Utah Snow Ensemble plumes, 9 sites | GitHub Action, every 2 h, rolling 7 days (`plumes` branch) | Downscaled site totals, SLR, wet-bulb, spread and clusters | **live** |
-| A | RRFS ensemble plumes | Same Action; codes added to `plumes.json` only while a storm is within ~60 h | Short-range totals and timing | **live** (off by default) |
-| B | Open-Meteo IFS ENS + AIFS ENS | GitHub Action after 00z/12z; reduce to a small per-site table (`flow` branch) | 6-hourly 700 hPa wind, direction, temperature by percentile: flow, wind during the heaviest snow (P6), phases, agreement. Not totals. | **live** (Dec 11) |
+| A | Utah Snow Ensemble plumes, 9 sites | GitHub Action, hourly checks, rolling 7 days (`plumes` branch) | Downscaled site totals, SLR, wet-bulb, spread and clusters | **live** |
+| A | RRFS ensemble plumes | Same Action; `rrfs_sites` on for 7 sites during the [short-range trial](SCAN.md#short-range-guidance-trial) (Aybars, Dec 14), kept 4 days | Short-range timing, spread and totals (60 h) | **live** (trial, to Jan 3) |
+| B | Open-Meteo IFS ENS + AIFS ENS | GitHub Action checks hourly for 00/06/12/18z cycles and reduces to a small per-site table (`flow` branch) | 6-hourly 700 hPa wind, direction, temperature by percentile: flow, wind during the heaviest snow (P6), phases, agreement. Not totals. | **live** (Dec 11) |
 | A | Utah text: Alta-Collins ensemble numbers, lake-effect guidance | Same Action as the plumes | Numbers for Alta (trend, live logs), lake-effect probability (P4) | **live** (Dec 11) |
 | F | SNOTEL observations, 11 stations | GitHub Action 3x daily (`obs` branch) | Recent snow and water (P7 base building), verification, season note | **live** (Dec 11) |
 | F | Alta-Collins (and Jackson mountain stations) | Scan reads OpenSnow's `weather-stations` page each storm morning; Synoptic API dropped (paid or .edu only, Dec 11) | The plots Alta and Jackson forecasts verify on | **live** (Dec 11) |
@@ -32,8 +32,8 @@ D–E need his computer awake with the desktop app open (built-in browser, signe
 | Dry for the period | Nothing more. |
 | Storm signal 3–10 days out | + Colorado plumes for sites with a signal within 5 days, + lane E multi-run QPF (AIFS + ECMWF ENS) at Alta/Jackson, + Seth's posts for Colorado |
 | WATCH (4–6 days) or Tier 1 possibility | + lane E member view and 500 hPa frames, + lake effect (Utah) |
-| COMMIT (2–3 days) | + RRFS plumes on, + lane C (Colorado), + resort base, + all expert posts |
-| EXECUTE (0–1 day) | + avalanche center (one line per zone; also at COMMIT), lift ops and terrain-opening notes; roads (UDOT / CDOT / WYDOT) only once a chase is confirmed and we're driving |
+| COMMIT (2–3 days) | + resort base, all expert posts, avalanche centers (one line per zone). Short-range trial (RRFS ensemble, HRRR) for covered phases per `SCAN.md`. Lane C remains proposed. |
+| EXECUTE (0–1 day) | + avalanche center (one line per zone; also at COMMIT), lift ops and terrain-opening notes; Colorado day-before trial at both scheduled looks; recheck timing with observations; roads only once a chase is confirmed (`SCAN.md`: COMMIT and departure morning) |
 
 ## Rough Claude usage per daily run (estimates)
 - Fixed: reading the playbook and the latest live logs.

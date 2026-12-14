@@ -1,7 +1,7 @@
 # Daily scan: procedure
 
 Agreed with Aybars Dec 11 2026. Scheduled tasks run this file: the morning scan (~10 am MT, after
-the expert posts) and the afternoon second look (~5:15 pm MT). Change it here, not in the task
+the expert posts) and the afternoon second look (17:17 MT). Change it here, not in the task
 prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to read and what to write.
 
 ## 1. Read (text first, images last; read each thing once)
@@ -132,6 +132,104 @@ the repo or the Project.
   a site or lead time runs consistently wet or dry against SNOTEL, or the NBM is beating us there,
   adjust today's call for it and say so in the live call. Ignore it until a slice has ~5 storms.
 
+### Short-range guidance trial
+
+Approved by Aybars on Dec 14 2026 as a build-hold exception (grading the system needs short-range
+data). Runs from merge through the January 3, 2027 review. It tests whether short-range guidance
+changes a trip decision in time to act, and it keeps what that guidance said so it can be checked
+afterward. Skip dry periods, dates already ruled out and sites that cannot change the choice. Keep the
+normal forecast and logging rules. How to weigh it: `playbook/model-trust.md`, "Inside 60 hours".
+
+**Which sites: on by default.** A Tier 1–2 destination at COMMIT or EXECUTE. For Tier 3, the Colorado
+resorts the morning brief names as tomorrow's candidates: the two leading options, or one if there is
+no contest. That includes a weather SKIP whose reopen condition the brief states. List them in the
+footer (`Short-range check: …`, or `none`). Aybars can add or drop sites in any chat, and that holds
+until he changes it (log it in `DECISIONS.md`). Don't ask and wait: run the checks on the listed sites.
+
+- **Tier 1–2:** At COMMIT (2–3 days out), check the phase that could change GO / SKIP, arrival
+  or the best day. Recheck at the existing afternoon look while that choice is open. At EXECUTE,
+  update the timing against observations, access and lift reports. Keep the second call blind.
+- **Tier 3:** Compare snow before opening vs during lift hours, snow level and wind at peak rates.
+  Mark **Afternoon look: light + trial** even if the morning verdict is a weather SKIP with a stated
+  reopen condition, and revisit at 17:17 MT before settling the destination or skipping. A trip first
+  identified in the afternoon gets one check then. This is the last scheduled look before an early
+  drive. Keep the existing road checks. Do not promise a later evening or pre-departure run.
+
+**First, write down the provisional call** (site, window, verdict, most likely amount) in the storm log,
+or in the brief's data notes if there is no log, *before* opening any short-range product. The trial
+grades against this line.
+
+**Then read, in this order, within the cap:**
+
+| Product | Where | What for | Cap per look |
+|---|---|---|---|
+| RRFS Snow Ensemble plume (6 members, 60 h on 00/06/12/18z) | `plumes` branch `rrfs/<run>/<CODE>.png`; newest run in `manifest.json` `products.rrfs` | Timing, hourly snow, SLR, wet-bulb line vs the station elevation, member spread | 1 per listed site (2 max) |
+| HRRR / HRRR-Snow (48 h on 00/06/12/18z, 18 h otherwise) | weather.utah.edu `t=hrrrext`, `t=hrrrqsf` | Arrival, peak hours and wind for the decisive phase at the resort | 2 frames |
+| Deterministic RRFS (84 h) | weather.utah.edu `t=rrfsext` | Tiebreaker only, when HRRR and the RRFS ensemble disagree on timing | 1 frame |
+
+That is about 5 images per look at most. RRFS runs post ~5 h after their start (Dec 14: 00z at ~22 MT,
+06z at ~04 MT): the morning scan usually has 06z (12z lands near 10 MT), and the 17:17 look has 18z.
+Take each site's newest run from `manifest.json` `products.rrfs.latest_by_site`, not
+`latest_complete_run` (one failing site holds that back). Check that run's actual age even if the
+archive job just ran: if it is more than ~12 h old or missing, open the live page once and say so in
+data gaps. Fetching stops after `rrfs_until` (Denver date); if the trial is still on that afternoon,
+the same live check covers a missing 18z run.
+
+**More sites than plume slots** (e.g. Jackson at COMMIT plus two Colorado candidates): give the slots
+to the site with the nearest decision deadline, then to the one where a check could change the call.
+Log each deferred site as `deferred` (not `unchanged`), with the reason. At 17:17 the starting point is
+the morning's already-informed call: grade only what the afternoon read changed.
+Read the grid-point elevation in the plot header: it can sit hundreds of feet off the site (Alta-Collins
+point 9,287 ft vs the 9,662 ft plot, Dec 14).
+
+Extended cycles start at 00/06/12/18 UTC. Convert target hours to UTC using the date in
+`America/Denver`. Use the newest available run covering the **relevant phase**, checking the
+actual last valid hour. A newer short run can miss tomorrow morning. Compare the same valid hours
+and quantity. For example, Monday 12 UTC HRRR at +48 h ends Wednesday 05:00 MST, before a 09:00 opening.
+If coverage ends mid-storm, label the overlap and retain longer guidance for the rest.
+Never treat missing hours as zero or compare different accumulation periods. Use only plots
+available at decision time. Avoid rereading an unchanged chart. If stale, unreadable or out of range, record the gap and proceed
+without waiting. Do not credit an expert's model reference as a direct read.
+
+**Weighing it** (`model-trust.md`, "Inside 60 hours"; Aybars signed off Dec 14). Timing
+evidence and amount evidence are separate:
+- *Timing* (arrival, peak hours, end, snow-level drop, wind at peak rates): RRFS and HRRR carry
+  substantial weight. If timing moves snow from after opening to before it (or the reverse), change
+  the ski window even when the storm total stays put.
+- *Amounts*: move the most likely value, or widen the range, only when the comparison uses the same
+  quantity (water vs water, snow vs snow), a comparable elevation (check the grid-point heights) and
+  the same valid hours. Write down the physical reason and the corroborating evidence (e.g. HRRR
+  accumulated water for the same hours, the Utah ensemble's upper members, NWS or an expert).
+  An outlying RRFS mean alone triggers a closer look, not a change. Two HRRR frames of arrival and
+  wind say nothing about amounts.
+- *Stale anchor*: when the Utah Snow Ensemble is stale or missing (data gaps), use the freshest
+  guidance for the range and state confidence a notch lower; say which anchor stood in.
+
+**After reading**, record one compact `Short-range trial` entry per look in the storm log
+(or the brief's data notes if no log exists). Include site, check time MT, product and cycle UTC,
+valid window MT or gap, what the RRFS ensemble showed (mean and spread for the window, timing of
+the peak), provisional → final call and what changed or stayed unchanged. Write the numbers into
+the entry: the archive keeps RRFS images only 4 days. Identify the specific evidence for any revision.
+A single band placement or large deterministic snow total is insufficient. Use the existing “Moved
+the call” line for material changes. An afternoon update preserves the morning issue record and adds
+no duplicate forecast row.
+
+**No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
+Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
+are too rough to score. If a text product appears, log RRFS rows in `live/forecasts.csv` with
+`source` = rrfs (Aybars, Dec 14), but only after two prerequisites: windows matched to station water
+(calendar days MT, whole days inside the 60 h), and a scorer regression test. Today any logged row
+counts as coverage in the missed-storm list (`score_forecasts.py`, `covered`), so an RRFS-only row would
+hide a storm the system never called (ChatGPT's synthetic test, Dec 14). Fix and test that first.
+
+At verification compare the provisional and revised choices with observed timing, reported snow,
+wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside
+the Utah Snow Ensemble's and ours. Record helped / hurt / unchanged / unknown and why. Count
+unavailable products separately. Where no storm log exists, use the next brief's “How we did”
+section when comparable reports arrive. End the extra checks after January 3 unless renewed.
+Expect the sample through Jan 3 to be almost all Colorado day trips (Dec 19–21 is Colorado only;
+Dec 22–23 was passed): draw no conclusion about Tier 1–2 from it.
+
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely
 value and confidence, ski quality, then the chase call against the Colorado baseline and the season
@@ -198,7 +296,7 @@ and say how close the match is.
    Quick list: date · place · what and why · what's needed from Aybars / when we decide.
 
    ---
-   Afternoon look: yes/no and why (until Jan 3 it runs anyway; "yes" means a full look) · Data gaps · Read today: sources, one line.
+   Afternoon look: full / light / light + trial, and why (it runs daily through Jan 3) · Short-range check: <sites> or none · Data gaps · Read today: sources, one line.
    Moved the call: the one or two inputs that changed a call, range or radar date today (input → what moved), or "nothing new".
    Inputs as issued: <HH:MM>Z · flow IFS/AIFS <cycle> (IFS own data to <time>), GEFS/AIGEFS <cycle>, WN2 <cycle> · NBM run <HH>z fetched <HH:MM>Z · Utah ensemble <cycle> · obs as of <time MT> · SNOTEL for logged sites: <triplets> · main <short SHA>
    ```
@@ -247,31 +345,38 @@ and say how close the match is.
 7. Finish with the brief as the final message, its bold opening sentences first (Aybars gets
    it as a phone notification every day).
 
-## Afternoon second look (~5:15 pm MT)
+## Afternoon second look (17:17 MT)
 Timed for the 12z runs (moved from 3:15 pm with Aybars, Dec 13): the 12z IFS ENS reaches Open-Meteo
 ~4 pm MT and the 12z Utah plumes post ~4–4:15 pm MT (`plumes` `publish-times.csv`; one came at ~9 pm).
 At 3:15 the look saw neither.
 **Practice mode until Sun Jan 3 2027 (Aybars, Dec 13): run every day, flagged or not**, to get reps on
 the data pulls, the analysis and the format. On Jan 3 ask Aybars whether to switch back to running
 only when the morning brief says yes (TODO.md).
-- **Nothing flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
+- **Trial check:** apply the [short-range triggers](#short-range-guidance-trial) before choosing the
+  branch below, including new candidates since morning. If only the trial is flagged, do the
+  light look plus the targeted comparison. Skip unrelated subscriber reads. On Jan 3, if Aybars
+  renews the trial but the afternoon look goes back to running only when flagged, a short-range
+  check counts as a flag (Aybars is leaning toward keeping the look daily; decide Jan 3).
+- **Nothing else flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
   NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (Aybars may have ruled on a window
   since the morning; don't re-propose it), and append a short `## Afternoon update`: one line per region
   on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
   were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
-- **Something flagged:** the full look below.
+- **Other flags:** the full look below.
 
 Full look: first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the
 flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah),
 `obs`, the afternoon NWS discussion for that office, and any new expert post. Name which 12z runs
 were in; if one isn't, say so rather than waiting.
-Append an `## Afternoon update` section to today's brief, update `live/` if a call changed,
-push, and finish with the update.
+
+For either look, append trial results for qualifying windows even if unchanged. Update today's
+`## Afternoon update` and any changed storm log, push, and finish with the update.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
 our call: spawn a separate agent with the Agent tool. Give it the region, dates, tier, `cases/INDEX.md`, the data
-branches, the playbook and the expert posts' URLs, but **not** our `live/` call, the brief, or our
+branches, the playbook, the same covering short-range product links and cycles during the trial,
+and the expert posts' URLs, but **not** our `live/` call, the brief, or our
 reasoning. Ask for: most likely total and range, best day, ski quality, GO / WATCH / SKIP with
 confidence, and the one thing most likely to make it wrong. Log its call as a row in the `live/` file
 ("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours. Where they differ by more than a third on totals or on
@@ -280,5 +385,5 @@ season; skip for Tier 3.
 
 ## Cost discipline
 Text before images; each source read once; no screenshots for reading pages (use page text; the
-WeatherBell chart image is the exception); stop when the brief is written. Morning run target:
+WeatherBell and trial model charts are exceptions, the trial capped at ~5 images a look); stop when the brief is written. Morning run target:
 roughly 50–75k tokens; a day with WeatherBell reads adds ~5–10k.

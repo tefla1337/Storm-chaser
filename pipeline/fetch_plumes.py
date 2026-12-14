@@ -22,6 +22,7 @@ import shutil
 import sys
 import urllib.error
 import urllib.request
+from zoneinfo import ZoneInfo
 
 BASE = "https://weather.utah.edu"
 PRODUCTS = {
@@ -29,6 +30,14 @@ PRODUCTS = {
     "ens": ("ensgefsds", "ENSGEFSDSPL", "F240", (0, 12)),
     "rrfs": ("rrfsqsf", "RRFSPL", "F060", (0, 6, 12, 18)),
 }
+# Don't ask for a run before it can have posted (publish-times.csv: ens 00z ~11 h after the run,
+# 12z 11-16 h; rrfs ~5 h). Saves a 404 per site on every hourly check.
+EARLIEST_H = {"ens": 10, "rrfs": 4}
+MISSES_TO_SKIP_RUN = 2  # this many sites missing (and none archived) = run not posted yet...
+# ...but only while the run is young. Past this age a run has posted, so two dead sites can't hide it
+# from the rest (ChatGPT review, Dec 14: CLN + JHRV failing left Colorado 12 h behind).
+LATE_H = {"ens": 18, "rrfs": 8}
+MT = ZoneInfo("America/Denver")
 UA = "storm-chaser plume archiver (github.com/tefla1337/Storm-chaser); once per site per run"
 
 
@@ -75,35 +84,66 @@ def main():
     for product, sites in (("ens", cfg["ensemble_sites"]), ("rrfs", cfg.get("rrfs_sites", []))):
         codes = [s["code"] if isinstance(s, dict) else s for s in sites]
         pman = manifest["products"].setdefault(product, {"runs": {}})
-        for run in candidate_runs(now, PRODUCTS[product][3]) if codes else []:
+        until = cfg.get(f"{product}_until")  # e.g. rrfs_until: last day to fetch (trial end)
+        if until and now.astimezone(MT).date() > dt.date.fromisoformat(until):  # local date: covers the last 17:17 look
+            if codes:
+                print(f"  {product}: past {product}_until {until}; not fetching (archive still pruned)")
+            codes_to_fetch = []
+        else:
+            # sites that worked recently go first, so a dead site never decides whether a run has posted
+            prev = pman.get("latest_by_site", {})
+            codes_to_fetch = sorted(codes, key=lambda c: prev.get(c) is None)
+        due = [r for r in candidate_runs(now, PRODUCTS[product][3])
+               if now - r >= dt.timedelta(hours=EARLIEST_H[product])] if codes_to_fetch else []
+        # Per site, newest due run first: stop at the first run already archived for that site, or after
+        # two misses for that site (bounded fallback). A run is skipped for everyone only when the first
+        # MISSES_TO_SKIP_RUN sites tried all miss and nothing is archived for it, so one failing site
+        # can't hide the others (review of #4, Dec 14).
+        done_sites, site_misses = set(), {c: 0 for c in codes_to_fetch}
+        for run in due:
             rc = run.strftime("%Y%m%d%H")
             rdir = root / product / rc
             entry = pman["runs"].setdefault(rc, {})
-            if codes and all(c in entry for c in codes):
-                break  # newest complete run reached; older runs are already archived
-            for i, code in enumerate(codes):
-                if (rdir / f"{code}.png").exists():
+            misses = 0
+            for code in codes_to_fetch:
+                if code in done_sites:
+                    continue
+                if code in entry or (rdir / f"{code}.png").exists():
+                    done_sites.add(code)  # newest archived run for this site reached
                     continue
                 body, lastmod = fetch(image_url(product, run, code))
-                if not body and i == 0 and not entry:
-                    break  # first site missing and nothing archived: run not posted yet
                 if body:
                     rdir.mkdir(parents=True, exist_ok=True)
                     (rdir / f"{code}.png").write_bytes(body)
                     entry[code] = {"fetched": now.isoformat(timespec="minutes"),
                                    "last_modified": lastmod, "bytes": len(body)}
                     new_files += 1
+                    done_sites.add(code)
                     print(f"  + {product} {rc} {code}")
+                else:
+                    misses += 1
+                    site_misses[code] += 1
+                    if site_misses[code] >= 2:
+                        done_sites.add(code)  # give up on this site for this check
+                    young = now - run < dt.timedelta(hours=LATE_H[product])
+                    if young and not entry and misses >= MISSES_TO_SKIP_RUN:
+                        break  # run not posted yet; try the next older run
             if not entry:
                 del pman["runs"][rc]
+            if len(done_sites) == len(codes_to_fetch):
+                break
         # prune old runs
-        cutoff = now - dt.timedelta(days=cfg.get("keep_days", 7))
+        # per-product window (e.g. rrfs_keep_days) falls back to keep_days: RRFS adds 4 runs a day
+        cutoff = now - dt.timedelta(days=cfg.get(f"{product}_keep_days", cfg.get("keep_days", 7)))
         for rc in list(pman["runs"]):
             if dt.datetime.strptime(rc, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) < cutoff:
                 shutil.rmtree(root / product / rc, ignore_errors=True)
                 del pman["runs"][rc]
         complete = [rc for rc, e in pman["runs"].items() if all(c in e for c in codes)] if codes else []
         pman["latest_complete_run"] = max(complete) if complete else None
+        # newest archived run per site: read this, not latest_complete_run, when one site lags
+        pman["latest_by_site"] = {c: max((rc for rc, e in pman["runs"].items() if c in e), default=None)
+                                  for c in codes}
         pman["sites"] = codes
 
     # Publish-time log (never pruned): when each run first appeared on weather.utah.edu.
