@@ -80,6 +80,12 @@ shown. If an earlier morning this month has no row, add it from the history pane
 To correct a value, append a new row (the last one wins). What each resort's number measures (which
 stake, how high, which hours) is written down in `pipeline/obs.json` "reports": when a storm day shows
 an entry is wrong or still unconfirmed, fix it there.
+Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
+row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
+**Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Where to read them is
+in `obs.json`. In the brief give both numbers whenever they are far apart (4"+ and a third of the larger):
+Raymer well above Rendezvous Bowl usually means wind in the bowl; a poor mid-mountain number at Steamboat
+means an elevation-driven storm, which matters even when the summit did well.
 
 **When a target has a signal**
 - Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
@@ -347,7 +353,7 @@ and say how close the match is.
    Dec 14):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the
    site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings
    `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning,
-   Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast the resort's stake, not the summit.
+   Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point.
    Water stays in the row as the diagnostic (storm wrong, or density wrong). Dry days need no row;
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief

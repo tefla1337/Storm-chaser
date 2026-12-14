@@ -46,8 +46,10 @@ record, else every station mapped to the site; a day missing at any of them make
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
 
-Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the primary resort's
-reported 24 h, summed over the report mornings snow_from..snow_to. A row counts toward hit rates only
+Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
+entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
+Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
+flagged when the two are far apart; it is never scored. Observed is the reported 24 h, summed over the report mornings snow_from..snow_to. A row counts toward hit rates only
 with its own snow range and explicit mornings ("ranged"); earlier rows (snow_ml only) are shown as
 "legacy" on the mornings start+1..end+1 and never counted. A morning the page marked "estimated" is
 OpenSnow's model, not a report: the row waits, then becomes unscorable. A snow miss is labelled by the
@@ -227,17 +229,25 @@ def read_ledger(path):
 
 # ---------------------------------------------------------------- snow at the resort
 def load_resorts(main_dir):
-    """site code -> primary resort slug (pipeline/obs.json "reports")."""
+    """(site code -> scored slug, site code -> [slugs shown beside it]) from pipeline/obs.json "reports".
+    A slug is a resort's headline (alta) or a named stake (jacksonhole-rendezvous-bowl)."""
     try:
         cfg = json.loads((main_dir / "pipeline" / "obs.json").read_text())
     except Exception:
-        return {}
-    out = {}
+        return {}, {}
+    out, beside = {}, {}
     for code, reps in (cfg.get("reports") or {}).items():
         for r in reps:
             if r.get("primary") and r.get("slug"):
                 out[code] = r["slug"]
-    return out
+            elif r.get("compare") and r.get("slug"):
+                beside.setdefault(code, []).append(r["slug"])
+    return out, beside
+
+
+def stakes_apart(a, b):
+    """Two stakes for the same mornings differ enough to say so: 4 in or more, and a third of the larger."""
+    return abs(a - b) >= 4 and abs(a - b) >= max(a, b) / 3
 
 
 def load_reported(main_dir):
@@ -330,7 +340,7 @@ def final_calls(xs, a, b):
 
 def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     """Returns (scored, waiting, unscorable). Writes the snow ledger and frozen NBM snow."""
-    resorts, reported = load_resorts(main_dir), load_reported(main_dir)
+    (resorts, beside), reported = load_resorts(main_dir), load_reported(main_dir)
     today = now.astimezone(MT).date()
     frozen_p = obs_dir / "scores" / "nbm_snow_frozen.json"
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
@@ -383,6 +393,11 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         ranged = how == "explicit" and lo is not None and hi is not None and lo <= hi
         nbm = None if prev.get("nbm_snow") in (None, "") else float(prev["nbm_snow"])
         hit = (lo <= o <= hi) if ranged else None
+        other = []  # the stakes logged beside the scored one, for the same mornings (shown, never scored)
+        for slug in beside.get(r["site"], []):
+            v = snow_obs(slug, reported, first, last)[0]
+            if v is not None:
+                other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
         why = ""
         if ranged and not hit:
             w = water_by_key.get(key)
@@ -401,6 +416,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             "width": round(hi - lo, 1) if ranged else None,
             "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
             "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1), "why": why,
+            "other": "; ".join(other),
         })
     frozen_p.write_text(json.dumps(frozen, indent=1, sort_keys=True))
     if new_entries:
@@ -411,7 +427,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 w.writeheader()
             w.writerows(new_entries)
     cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "lead", "obs_snow",
-                     "revision", "kinds", "hit", "err", "width", "iscore", "nbm_snow", "nbm_err", "why"]
+                     "revision", "kinds", "hit", "err", "width", "iscore", "nbm_snow", "nbm_err", "why", "other"]
     with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -465,14 +481,15 @@ def snow_section(scored, waiting, unscorable):
             out.append(block("Snow: blind second forecaster", blind))
     if scored:
         out += ["", "### Latest snow scores (newest 10)",
-                "| Issued | Site (resort) | Report mornings | Ours (lo-hi) | Reported | NBM | Hit | Miss kind |",
-                "|---|---|---|---|---|---|---|---|"]
+                "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM | Hit | Miss kind |",
+                "|---|---|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["snow_to"], x["issued"]))[-10:]:
             rng = f"{x['snow_ml']} ({x['snow_lo']}-{x['snow_hi']})" if x["ranged"] else f"{x['snow_ml']} (no range)"
             hit = "legacy" if not x["ranged"] else ("yes" if x["hit"] else "no")
             tag = " (from history)" if "history" in x["kinds"] else ""
             out.append(f"| {x['issued']} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
-                       f"{x['obs_snow']:g}{tag} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | {x['why'] or '—'} |")
+                       f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | "
+                       f"{x['why'] or '—'} |")
     late = [(r, resort, a, b, why) for r, resort, a, b, why in waiting if why]
     if late:
         out += ["", "### Waiting on a resort report"]

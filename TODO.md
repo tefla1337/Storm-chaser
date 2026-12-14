@@ -11,7 +11,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Would the index lookalikes have helped that call? First test of `cases/INDEX.md` on a real storm.
 - [ ] Wed Dec 16 Colorado: did "high west of the Divide, low on the Divide" hold?
 - [ ] Snow score (PR "Score snow"): after merge, check the first brief logs `snow_lo/hi/from/to` and appends
-      `live/reported.csv`; on Wed Dec 16 confirm Steamboat's headline is the mid-mountain stake and fix
+      `live/reported.csv`; on Tue-Wed Dec 15-16 settle where the scan reads Rendezvous Bowl's 5 am number and Steamboat's summit stake, and fix
       `pipeline/obs.json` "reports" where storm days show otherwise.
 
 ## Dated

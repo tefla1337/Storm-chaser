@@ -18,8 +18,7 @@ process, advocate.
   snow is what he cares about. **Built Dec 14 (PR "Score snow", build-hold exception):** `live/reported.csv`, snow range and report-morning
   columns, snow scored first with water beside it (miss kind: density or storm), NBM snow baseline, per-storm
   counts, per-resort notes in `pipeline/obs.json` "reports". Still open: (1) several stakes are unconfirmed
-  (Steamboat headline mid-mountain vs summit; Jackson's headline looked like the higher of Raymer and
-  Rendezvous Bowl on two days; Snowmass's 4 pm clear; elevations at Winter Park, A-Basin, Copper, Targhee):
+  (where the scan reads Rendezvous Bowl's 5 am number and Steamboat's summit stake, the two Aybars scores on; Snowmass's 4 pm clear; elevations at Winter Park, A-Basin, Copper, Targhee):
   check each on its first storm day. (2) The NBM snow is a grid cell at the Blend's ratio, hundreds of feet
   off some stakes. (3) Resort reports are rounded and promotional; ±1" is noise. (4) `history` rows are scored
   though the page doesn't say per day whether they were reported or estimated. Revisit at the Jan 10 review.

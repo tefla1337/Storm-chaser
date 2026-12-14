@@ -2,6 +2,8 @@
 # scan from OpenSnow's location/<slug>/snow-report page. What each resort's number measures: pipeline/obs.json
 # "reports". Scored by pipeline/score_forecasts.py. Append only: to correct a value, append a new row for
 # the same morning and resort (the last row wins).
+# resort: a resort's headline (alta) or a named stake (jacksonhole-rendezvous-bowl, steamboat-summit), spelled
+# as in pipeline/obs.json "reports".
 # morning: the date of the report (MT). kind: reported = the page said "Reported at ..." that morning;
 # estimated = it said "Estimated at ..." (OpenSnow's model, never scored); history = filled in later from
 # the page's Snowfall History panel. base, pct_open, report_time: as shown, blank if not. note: no commas.
@@ -36,3 +38,5 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note
 2026-12-14,copper,1,history,21,15,,2026-12-14,from the Dec 14 brief table
 2026-12-14,snowmass,1,history,30,22,,2026-12-14,from the Dec 14 brief table
 2026-12-14,aspenhighlands,1,history,33,80,,2026-12-14,from the Dec 14 brief table
+2026-12-14,jacksonhole-rendezvous-bowl,5,history,,,,2026-12-14,from the Dec 14 brief (Alan's plot list)
+2026-12-14,jacksonhole-raymer,11,history,,,,2026-12-14,from the Dec 14 brief (Alan's plot list)

@@ -36,7 +36,7 @@ OLD_HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source
 HEAD = OLD_HEAD.strip() + ",snow_lo,snow_hi,snow_from,snow_to\n"
 REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note\n"
 OBS_JSON = json.dumps({"sites": [], "reports": {
-    "STORM": [{"slug": "steamboat", "primary": True}],
+    "STORM": [{"slug": "steamboat", "primary": True}, {"slug": "steamboat-mid", "compare": True}],
     "CLN": [{"slug": "alta", "primary": True}, {"slug": "snowbird", "primary": False}]}})
 # Steamboat: water Tue-Wed, snow called for Wednesday morning's report only.
 ROW = "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t,3,8,2026-12-16,2026-12-16\n"
@@ -101,6 +101,14 @@ with tempfile.TemporaryDirectory() as tmp:  # hit, idempotence, correction
     card = (t / "obs/latest/scorecard.md").read_text()
     check(card.index("## Snow at the resort") < card.index("## Water at SNOTEL") and "| All |" in card
           and "| Snow: every row | 1 | 0% |" in card, "the scorecard leads with snow and keeps the water table")
+
+with tempfile.TemporaryDirectory() as tmp:  # a stake logged beside the scored one
+    t = pathlib.Path(tmp)
+    setup(t, reported="2026-12-16,steamboat,6,reported,,,,2026-12-16,\n2026-12-16,steamboat-mid,1,reported,,,,2026-12-16,\n")
+    s = run(t)
+    check(s[0]["obs_snow"] == "6.0" and s[0]["hit"] == "True" and s[0]["other"] == "steamboat-mid 1 (far apart)",
+          "the compare stake is shown beside the scored one and flagged when far apart, never scored")
+    check(not sf.stakes_apart(6, 4) and not sf.stakes_apart(20, 15) and sf.stakes_apart(11, 5), "far apart = 4 in or more and a third of the larger")
 
 with tempfile.TemporaryDirectory() as tmp:  # storm miss: water and snow both too low
     t = pathlib.Path(tmp)
