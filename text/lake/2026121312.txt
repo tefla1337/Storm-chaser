@@ -1,0 +1,170 @@
+GFS-DERIVED GREAT SALT LAKE-EFFECT FORECAST GUIDANCE
+**************************************************************
+* THIS IS AN EXPERIMENTAL, AUTOMATED AND UNOFFICIAL FORECAST *
+**************************************************************
+
+CREATED/MAINTAINED BY TREVOR ALCOTT AND JIM STEENBURGH
+BASED PARTLY ON ALCOTT ET AL. (2012, WEATHER AND FORECASTING)
+Contact: jim.steenburgh@utah.edu
+
+7-DAY MEDIAN GREAT SALT LAKE (SOUTH ARM) TEMPERATURE FROM AVHRR
+Not available
+
+CLIMATOLOGICAL LAKE TEMPERATURE
+2.8 C
+
+LAKE TEMPERATURE USED IN CALCULATIONS
+2.8 C
+
+DUE TO CHANGES AT NOAA DATA SOURCE RECENT LAKE TEMPERATURES UNAVAILABLE
+THIS PRODUCT WILL BE BASED ON CLIMATOLOGY FOR NOW
+
+For more on GSL temperatures: http://home.chpc.utah.edu/~u0198116/AVHRR/gsltemp.html
+
+12-13-2026 12Z GFS
+FORECAST HOURS 0-120
+FHR VALID TIME  WETBULBZERO    T700    LAKE-700   EXCESS   RH850-700     WIND700    LAPSE700-500   GSLE PROB (%)    AFFECTED AREAS
+  0  Sun 05 AM        0 FT   -17.1 C    19.9 C     5.8 C      73%      WNW  15 KT     3.4 C/KM        18%           BOUNTIFUL 
+  1  Sun 06 AM        0 FT   -17.2 C    20.0 C     5.9 C      71%      WNW  16 KT     2.7 C/KM        18%           BOUNTIFUL 
+  2  Sun 07 AM        0 FT   -16.9 C    19.7 C     5.6 C      66%      WNW  18 KT     2.6 C/KM         8%           BOUNTIFUL 
+  3  Sun 08 AM        0 FT   -16.6 C    19.4 C     5.3 C      68%      NW   21 KT     2.9 C/KM         7%           BOUNTIFUL 
+  4  Sun 09 AM        0 FT   -16.6 C    19.4 C     5.3 C      70%      NW   22 KT     2.6 C/KM        10%           SLC/COTTONWOODS 
+  5  Sun 10 AM        0 FT   -16.4 C    19.2 C     5.1 C      64%      NW   25 KT     2.8 C/KM        10%           SLC/COTTONWOODS 
+  6  Sun 11 AM        0 FT   -15.9 C    18.7 C     4.6 C      59%      NW   27 KT     3.0 C/KM         8%           SLC/COTTONWOODS 
+  7  Sun 12 PM        0 FT   -15.0 C    17.8 C     3.7 C      54%      NW   26 KT     3.4 C/KM         0%          
+  8  Sun 01 PM        0 FT   -15.1 C    17.9 C     3.8 C      51%      WNW  28 KT     3.4 C/KM         0%          
+  9  Sun 02 PM        0 FT   -14.6 C    17.4 C     3.3 C      48%      WNW  28 KT     3.7 C/KM         0%          
+ 10  Sun 03 PM        0 FT   -13.5 C    16.3 C     2.2 C      46%      NW   28 KT     4.1 C/KM         0%          
+ 11  Sun 04 PM        0 FT   -13.5 C    16.3 C     2.2 C      47%      WNW  30 KT     4.1 C/KM         0%          
+ 12  Sun 05 PM        0 FT   -11.8 C    14.6 C     0.5 C      53%      WNW  31 KT     4.6 C/KM         0%          
+ 13  Sun 06 PM        0 FT   -11.2 C    14.0 C     0.0 C      58%      NW   33 KT     4.7 C/KM         0%          
+ 14  Sun 07 PM        0 FT   -10.6 C    13.4 C     0.0 C      64%      NW   33 KT     4.6 C/KM         0%          
+ 15  Sun 08 PM        0 FT   -10.1 C    12.9 C     0.0 C      71%      NW   35 KT     4.6 C/KM         0%          
+ 16  Sun 09 PM        0 FT    -9.9 C    12.7 C     0.0 C      77%      NW   36 KT     4.4 C/KM         0%          
+ 17  Sun 10 PM        0 FT    -9.6 C    12.4 C     0.0 C      84%      NW   37 KT     4.6 C/KM         0%          
+ 18  Sun 11 PM        0 FT    -9.8 C    12.6 C     0.0 C      92%      NW   37 KT     4.5 C/KM         0%          
+ 19  Mon 12 AM        0 FT   -10.1 C    12.9 C     0.0 C      93%      NW   36 KT     4.4 C/KM         0%          
+ 20  Mon 01 AM        0 FT   -10.1 C    12.9 C     0.0 C      94%      NW   37 KT     4.2 C/KM         0%          
+ 21  Mon 02 AM        0 FT    -9.6 C    12.4 C     0.0 C      94%      NW   40 KT     4.2 C/KM         0%          
+ 22  Mon 03 AM        0 FT    -9.4 C    12.2 C     0.0 C      95%      NW   39 KT     3.9 C/KM         0%          
+ 23  Mon 04 AM        0 FT    -9.0 C    11.8 C     0.0 C      94%      NW   37 KT     4.1 C/KM         0%          
+ 24  Mon 05 AM        0 FT    -8.8 C    11.6 C     0.0 C      94%      NW   36 KT     4.2 C/KM         0%          
+ 25  Mon 06 AM        0 FT    -8.6 C    11.4 C     0.0 C      94%      NW   34 KT     4.3 C/KM         0%          
+ 26  Mon 07 AM        0 FT    -8.6 C    11.4 C     0.0 C      95%      NW   31 KT     4.1 C/KM         0%          
+ 27  Mon 08 AM        0 FT    -8.2 C    11.0 C     0.0 C      94%      NNW  32 KT     4.2 C/KM         0%          
+ 28  Mon 09 AM        0 FT    -7.7 C    10.5 C     0.0 C      94%      NNW  32 KT     4.3 C/KM         0%          
+ 29  Mon 10 AM        0 FT    -7.9 C    10.7 C     0.0 C      95%      NW   27 KT     4.1 C/KM         0%          
+ 30  Mon 11 AM        0 FT    -7.7 C    10.5 C     0.0 C      95%      NW   25 KT     4.0 C/KM         0%          
+ 31  Mon 12 PM        0 FT    -7.6 C    10.4 C     0.0 C      95%      NW   22 KT     3.8 C/KM         0%          
+ 32  Mon 01 PM        0 FT    -7.4 C    10.2 C     0.0 C      96%      NW   21 KT     3.5 C/KM         0%          
+ 33  Mon 02 PM        0 FT    -7.3 C    10.1 C     0.0 C      96%      NW   18 KT     3.3 C/KM         0%          
+ 34  Mon 03 PM        0 FT    -7.2 C    10.0 C     0.0 C      95%      NW   17 KT     3.2 C/KM         0%          
+ 35  Mon 04 PM        0 FT    -7.1 C     9.9 C     0.0 C      96%      NW   18 KT     3.3 C/KM         0%          
+ 36  Mon 05 PM        0 FT    -6.8 C     9.6 C     0.0 C      95%      NW   16 KT     3.5 C/KM         0%          
+ 37  Mon 06 PM        0 FT    -7.0 C     9.8 C     0.0 C      97%      NW   15 KT     3.3 C/KM         0%          
+ 38  Mon 07 PM        0 FT    -7.2 C    10.0 C     0.0 C      97%      NW   13 KT     3.2 C/KM         0%          
+ 39  Mon 08 PM        0 FT    -7.4 C    10.2 C     0.0 C      97%      NW   13 KT     3.2 C/KM         0%          
+ 40  Mon 09 PM        0 FT    -7.7 C    10.5 C     0.0 C      98%      NW   12 KT     3.2 C/KM         0%          
+ 41  Mon 10 PM        0 FT    -7.8 C    10.6 C     0.0 C      97%      NW   12 KT     3.2 C/KM         0%          
+ 42  Mon 11 PM        0 FT    -7.6 C    10.4 C     0.0 C      95%      NW   14 KT     3.3 C/KM         0%          
+ 43  Tue 12 AM        0 FT    -7.5 C    10.3 C     0.0 C      93%      NW   16 KT     3.4 C/KM         0%          
+ 44  Tue 01 AM        0 FT    -6.7 C     9.5 C     0.0 C      90%      NW   18 KT     3.9 C/KM         0%          
+ 45  Tue 02 AM        0 FT    -5.9 C     8.7 C     0.0 C      88%      NW   21 KT     4.2 C/KM         0%          
+ 46  Tue 03 AM        0 FT    -5.8 C     8.6 C     0.0 C      87%      NW   21 KT     4.2 C/KM         0%          
+ 47  Tue 04 AM        0 FT    -5.4 C     8.2 C     0.0 C      84%      WNW  23 KT     4.5 C/KM         0%          
+ 48  Tue 05 AM        0 FT    -5.7 C     8.5 C     0.0 C      83%      WNW  24 KT     4.4 C/KM         0%          
+ 49  Tue 06 AM        0 FT    -4.4 C     7.2 C     0.0 C      81%      WNW  24 KT     5.1 C/KM         0%          
+ 50  Tue 07 AM        0 FT    -4.7 C     7.5 C     0.0 C      80%      WNW  23 KT     5.0 C/KM         0%          
+ 51  Tue 08 AM        0 FT    -4.6 C     7.4 C     0.0 C      79%      W    24 KT     5.2 C/KM         0%          
+ 52  Tue 09 AM        0 FT    -4.3 C     7.1 C     0.0 C      78%      W    24 KT     5.6 C/KM         0%          
+ 53  Tue 10 AM        0 FT    -4.3 C     7.1 C     0.0 C      75%      W    26 KT     5.9 C/KM         0%          
+ 54  Tue 11 AM     4500 FT    -4.2 C     7.0 C     0.0 C      72%      W    25 KT     6.2 C/KM         0%          
+ 55  Tue 12 PM     4900 FT    -3.9 C     6.7 C     0.0 C      71%      W    29 KT     6.4 C/KM         0%          
+ 56  Tue 01 PM     5100 FT    -4.3 C     7.1 C     0.0 C      73%      W    32 KT     6.3 C/KM         0%          
+ 57  Tue 02 PM     5300 FT    -4.9 C     7.7 C     0.0 C      72%      W    34 KT     6.2 C/KM         0%          
+ 58  Tue 03 PM     5400 FT    -5.1 C     7.9 C     0.0 C      73%      W    37 KT     6.2 C/KM         0%          
+ 59  Tue 04 PM     5300 FT    -6.4 C     9.2 C     0.0 C      79%      W    31 KT     5.7 C/KM         0%          
+ 60  Tue 05 PM     5300 FT    -8.4 C    11.2 C     0.0 C      87%      W    29 KT     5.1 C/KM         0%          
+ 61  Tue 06 PM     4800 FT    -9.1 C    11.9 C     0.0 C      98%      WNW  25 KT     5.2 C/KM         0%          
+ 62  Tue 07 PM        0 FT    -9.1 C    11.9 C     0.0 C      92%      WNW  36 KT     5.8 C/KM         0%          
+ 63  Tue 08 PM        0 FT   -10.4 C    13.2 C     0.0 C      91%      WNW  44 KT     5.1 C/KM         0%          
+ 64  Tue 09 PM        0 FT   -11.2 C    14.0 C     0.0 C      85%      WNW  39 KT     4.3 C/KM         0%          
+ 65  Tue 10 PM        0 FT   -12.3 C    15.1 C     1.1 C      72%      WNW  37 KT     3.5 C/KM         4%           BOUNTIFUL 
+ 66  Tue 11 PM        0 FT   -12.2 C    15.0 C     1.0 C      69%      WNW  35 KT     3.5 C/KM         2%           BOUNTIFUL 
+ 67  Wed 12 AM        0 FT   -11.9 C    14.7 C     0.8 C      65%      WNW  32 KT     3.5 C/KM         2%           BOUNTIFUL 
+ 68  Wed 01 AM        0 FT   -11.5 C    14.3 C     0.4 C      63%      WNW  31 KT     3.6 C/KM         2%           BOUNTIFUL 
+ 69  Wed 02 AM        0 FT   -10.9 C    13.7 C     0.0 C      61%      WNW  31 KT     3.8 C/KM         0%          
+ 70  Wed 03 AM        0 FT   -11.2 C    14.0 C     0.1 C      62%      NW   30 KT     3.5 C/KM         2%           BOUNTIFUL 
+ 71  Wed 04 AM        0 FT   -10.9 C    13.7 C     0.0 C      62%      WNW  29 KT     3.4 C/KM         0%          
+ 72  Wed 05 AM        0 FT    -9.8 C    12.6 C     0.0 C      59%      WNW  27 KT     3.7 C/KM         0%          
+ 73  Wed 06 AM        0 FT    -8.9 C    11.7 C     0.0 C      55%      NW   25 KT     3.7 C/KM         0%          
+ 74  Wed 07 AM        0 FT    -8.5 C    11.3 C     0.0 C      51%      NW   26 KT     3.7 C/KM         0%          
+ 75  Wed 08 AM        0 FT    -7.9 C    10.7 C     0.0 C      50%      NW   27 KT     3.8 C/KM         0%          
+ 76  Wed 09 AM        0 FT    -6.9 C     9.7 C     0.0 C      48%      NW   26 KT     4.0 C/KM         0%          
+ 77  Wed 10 AM        0 FT    -6.8 C     9.6 C     0.0 C      47%      NW   25 KT     4.0 C/KM         0%          
+ 78  Wed 11 AM        0 FT    -5.8 C     8.6 C     0.0 C      44%      NW   23 KT     4.3 C/KM         0%          
+ 79  Wed 12 PM        0 FT    -5.3 C     8.1 C     0.0 C      42%      NW   21 KT     4.6 C/KM         0%          
+ 80  Wed 01 PM        0 FT    -4.8 C     7.6 C     0.0 C      41%      NW   20 KT     4.8 C/KM         0%          
+ 81  Wed 02 PM        0 FT    -5.5 C     8.3 C     0.0 C      41%      NW   19 KT     4.4 C/KM         0%          
+ 82  Wed 03 PM        0 FT    -4.9 C     7.7 C     0.0 C      39%      WNW  18 KT     4.6 C/KM         0%          
+ 83  Wed 04 PM        0 FT    -4.4 C     7.2 C     0.0 C      38%      NW   18 KT     4.9 C/KM         0%          
+ 84  Wed 05 PM        0 FT    -4.4 C     7.2 C     0.0 C      38%      NW   17 KT     4.9 C/KM         0%          
+ 85  Wed 06 PM        0 FT    -3.9 C     6.7 C     0.0 C      37%      NW   17 KT     5.1 C/KM         0%          
+ 86  Wed 07 PM        0 FT    -2.6 C     5.4 C     0.0 C      32%      NW   16 KT     5.9 C/KM         0%          
+ 87  Wed 08 PM        0 FT    -2.5 C     5.3 C     0.0 C      29%      NW   13 KT     6.1 C/KM         0%          
+ 88  Wed 09 PM        0 FT    -2.2 C     5.0 C     0.0 C      28%      NW   12 KT     6.5 C/KM         0%          
+ 89  Wed 10 PM        0 FT    -1.9 C     4.7 C     0.0 C      28%      NW   11 KT     6.8 C/KM         0%          
+ 90  Wed 11 PM        0 FT    -1.4 C     4.2 C     0.0 C      27%      WNW   9 KT     7.1 C/KM         0%          
+ 91  Thu 12 AM        0 FT    -1.3 C     4.1 C     0.0 C      27%      W     8 KT     7.3 C/KM         0%          
+ 92  Thu 01 AM        0 FT    -1.2 C     4.0 C     0.0 C      28%      WSW   9 KT     7.4 C/KM         0%          
+ 93  Thu 02 AM        0 FT    -1.3 C     4.1 C     0.0 C      29%      SW   11 KT     7.4 C/KM         0%          
+ 94  Thu 03 AM        0 FT    -0.9 C     3.7 C     0.0 C      27%      SW   14 KT     7.8 C/KM         0%          
+ 95  Thu 04 AM        0 FT    -1.5 C     4.3 C     0.0 C      30%      SW   15 KT     7.5 C/KM         0%          
+ 96  Thu 05 AM        0 FT    -1.7 C     4.5 C     0.0 C      30%      WSW  18 KT     7.6 C/KM         0%          
+ 97  Thu 06 AM        0 FT    -1.4 C     4.2 C     0.0 C      29%      WSW  23 KT     7.6 C/KM         0%          
+ 98  Thu 07 AM        0 FT    -1.8 C     4.6 C     0.0 C      27%      WSW  23 KT     7.4 C/KM         0%          
+ 99  Thu 08 AM        0 FT    -2.5 C     5.3 C     0.0 C      28%      W    23 KT     7.1 C/KM         0%          
+100  Thu 09 AM        0 FT    -3.2 C     6.0 C     0.0 C      31%      W    24 KT     6.5 C/KM         0%          
+101  Thu 10 AM        0 FT    -3.9 C     6.7 C     0.0 C      33%      WNW  26 KT     6.2 C/KM         0%          
+102  Thu 11 AM        0 FT    -5.4 C     8.2 C     0.0 C      36%      WNW  27 KT     5.5 C/KM         0%          
+103  Thu 12 PM        0 FT    -6.6 C     9.4 C     0.0 C      44%      WNW  29 KT     5.3 C/KM         0%          
+104  Thu 01 PM        0 FT    -7.1 C     9.9 C     0.0 C      54%      WNW  29 KT     5.3 C/KM         0%          
+105  Thu 02 PM        0 FT    -7.7 C    10.5 C     0.0 C      64%      WNW  30 KT     5.1 C/KM         0%          
+106  Thu 03 PM        0 FT    -7.5 C    10.3 C     0.0 C      65%      WNW  32 KT     5.1 C/KM         0%          
+107  Thu 04 PM        0 FT    -7.8 C    10.6 C     0.0 C      63%      WNW  31 KT     4.8 C/KM         0%          
+108  Thu 05 PM        0 FT    -8.2 C    11.0 C     0.0 C      61%      WNW  31 KT     4.7 C/KM         0%          
+109  Thu 06 PM        0 FT    -8.3 C    11.1 C     0.0 C      60%      WNW  30 KT     4.6 C/KM         0%          
+110  Thu 07 PM        0 FT    -8.5 C    11.3 C     0.0 C      61%      WNW  26 KT     4.4 C/KM         0%          
+111  Thu 08 PM        0 FT    -8.9 C    11.7 C     0.0 C      63%      WNW  22 KT     4.3 C/KM         0%          
+112  Thu 09 PM        0 FT    -9.1 C    11.9 C     0.0 C      64%      NW   18 KT     4.2 C/KM         0%          
+113  Thu 10 PM        0 FT    -9.1 C    11.9 C     0.0 C      63%      NW   15 KT     4.2 C/KM         0%          
+114  Thu 11 PM        0 FT    -9.1 C    11.9 C     0.0 C      62%      NW   13 KT     4.1 C/KM         0%          
+115  Fri 12 AM        0 FT    -8.9 C    11.7 C     0.0 C      59%      NW   13 KT     4.1 C/KM         0%          
+116  Fri 01 AM        0 FT    -8.7 C    11.5 C     0.0 C      59%      NW   13 KT     4.0 C/KM         0%          
+117  Fri 02 AM        0 FT    -8.5 C    11.3 C     0.0 C      58%      NW   13 KT     3.9 C/KM         0%          
+118  Fri 03 AM        0 FT    -8.3 C    11.1 C     0.0 C      59%      NW   14 KT     3.8 C/KM         0%          
+119  Fri 04 AM        0 FT    -7.9 C    10.7 C     0.0 C      59%      NW   16 KT     3.7 C/KM         0%          
+120  Fri 05 AM        0 FT    -7.6 C    10.4 C     0.0 C      58%      NW   18 KT     3.7 C/KM         0%          
+
+FORECAST HOURS 123-180
+FHR VALID TIME  WETBULBZERO    T700    LAKE-700   EXCESS   RH850-700     WIND700    LAPSE700-500   GSLE PROB (%)    AFFECTED AREAS
+123  Fri 08 AM        0 FT    -6.7 C     9.5 C     0.0 C      56%      NW   18 KT     3.8 C/KM         0%          
+126  Fri 11 AM        0 FT    -6.3 C     9.1 C     0.0 C      52%      NW   17 KT     3.9 C/KM         0%          
+129  Fri 02 PM        0 FT    -5.6 C     8.4 C     0.0 C      51%      WNW  20 KT     4.0 C/KM         0%          
+132  Fri 05 PM        0 FT    -4.9 C     7.7 C     0.0 C      49%      WNW  24 KT     4.2 C/KM         0%          
+135  Fri 08 PM        0 FT    -2.8 C     5.6 C     0.0 C      47%      WNW  25 KT     4.5 C/KM         0%          
+138  Fri 11 PM        0 FT    -2.8 C     5.6 C     0.0 C      45%      WNW  28 KT     4.8 C/KM         0%          
+141  Sat 02 AM        0 FT    -3.7 C     6.5 C     0.0 C      45%      WNW  24 KT     4.5 C/KM         0%          
+144  Sat 05 AM        0 FT    -4.2 C     7.0 C     0.0 C      46%      WNW  18 KT     4.9 C/KM         0%          
+147  Sat 08 AM        0 FT    -3.9 C     6.7 C     0.0 C      46%      W    22 KT     5.3 C/KM         0%          
+150  Sat 11 AM     4300 FT    -3.4 C     6.2 C     0.0 C      48%      W    25 KT     5.7 C/KM         0%          
+153  Sat 02 PM     5100 FT    -1.8 C     4.6 C     0.0 C      44%      W    24 KT     6.2 C/KM         0%          
+156  Sat 05 PM     5200 FT    -1.4 C     4.2 C     0.0 C      44%      WNW  24 KT     6.3 C/KM         0%          
+159  Sat 08 PM     5400 FT    -1.0 C     3.8 C     0.0 C      41%      WNW  21 KT     6.3 C/KM         0%          
+162  Sat 11 PM     6000 FT    -0.3 C     3.1 C     0.0 C      41%      W    19 KT     6.5 C/KM         0%          
+165  Sun 02 AM     6900 FT     0.7 C     2.1 C     0.0 C      40%      WSW  21 KT     6.9 C/KM         0%          
+168  Sun 05 AM     7600 FT     1.7 C     1.1 C     0.0 C      36%      WSW  22 KT     7.3 C/KM         0%          
+171  Sun 08 AM     7800 FT     2.6 C     0.2 C     0.0 C      34%      SW   23 KT     7.9 C/KM         0%          
+174  Sun 11 AM     7500 FT     2.7 C     0.1 C     0.0 C      35%      WSW  25 KT     8.2 C/KM         0%          
+177  Sun 02 PM     7400 FT     1.8 C     1.0 C     0.0 C      37%      WSW  31 KT     8.1 C/KM         0%          
+180  Sun 05 PM     7700 FT     0.8 C     2.0 C     0.0 C      32%      W    45 KT     8.0 C/KM         0%          
