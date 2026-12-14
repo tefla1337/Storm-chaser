@@ -1,52 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="458" viewBox="0 0 1080 458" role="img" aria-labelledby="title desc">
-<title id="title">When to make the call</title>
-<desc id="desc">Plan the long trip 5–7 days out and flag solo trips 4–5 days out. Decide both 2–3 days out. Look at Colorado 1–2 days out and decide the day before.</desc>
-<rect width="1080" height="458" fill="#0C2438"/>
-<circle cx="901" cy="71" r="43" fill="#FFCA70"/>
-<path fill="#28506A" d="M475 126L558 90 582 98 663 60 683 64 715 48 825 94 922 58 947 68 1011 41 1030 51 1080 31V126Z"/>
-<path fill="#5787A1" d="M529 126L643 83 659 87 694 72 759 94 796 77 832 85 870 74 956 101 1020 65 1080 90V126Z"/>
-<path fill="#ACCEDD" d="M604 126L705 85 724 86 803 27 827 53 837 51 884 87 916 95 976 65 995 83 1037 96 1080 85V126Z"/>
-<path fill="#F5FBFF" d="M643 118L705 85 724 86 803 27 782 65 751 83 769 65 716 103 711 96ZM803 27L827 53 837 51 864 73 833 63 830 70ZM916 95L976 65 958 87 960 79Z"/>
-<path fill="#21435C" d="M594 126L683 105 707 109 741 96 807 56 800 74 829 91 842 81 874 101 904 110 966 88 997 107 1080 77V126Z"/>
-<path fill="#132F47" d="M654 126L775 97 792 99 809 88 888 116 913 110 934 113 990 95 1010 98 1080 71V126Z"/>
-<text x="36" y="47" fill="#7FE3D1" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">STORM CHASER     /     TRIP PLANNING</text>
-<text x="34" y="96" fill="#F5FBFF" font-size="42" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">When to make the call</text>
-<text x="36" y="166" fill="#BDD6E4" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">DAYS OUT</text>
-<text x="335" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">7</text>
-<path d="M280 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="445" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">6</text>
-<path d="M390 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="555" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">5</text>
-<path d="M500 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="665" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">4</text>
-<path d="M610 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="775" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">3</text>
-<path d="M720 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="885" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">2</text>
-<path d="M830 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<text x="995" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">1</text>
-<path d="M940 184V436" stroke="#345064" stroke-dasharray="4 5"/>
-<path d="M30 126H1050" stroke="#345064"/>
-<path d="M30 184H1050" stroke="#345064"/>
-<path d="M30 268H1050" stroke="#345064"/>
-<path d="M30 352H1050" stroke="#345064"/>
-<path d="M30 436H1050" stroke="#345064"/>
-<text x="36" y="217" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 1</text>
-<text x="35" y="245" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Long trip</text>
-<rect x="285" y="201" width="320" height="50" rx="7" fill="#7FE3D1"/>
-<text x="445" y="233" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Soft plan</text>
-<rect x="725" y="201" width="210" height="50" rx="7" fill="#FFCA70"/>
-<text x="830" y="233" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
-<text x="36" y="301" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 2</text>
-<text x="35" y="329" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Solo trip</text>
-<rect x="505" y="285" width="210" height="50" rx="7" fill="#7FE3D1"/>
-<text x="610" y="317" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Heads-up</text>
-<rect x="725" y="285" width="210" height="50" rx="7" fill="#FFCA70"/>
-<text x="830" y="317" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
-<text x="36" y="385" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 3</text>
-<text x="35" y="413" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Colorado day</text>
-<rect x="835" y="369" width="100" height="50" rx="7" fill="#7FE3D1"/>
-<text x="885" y="401" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Check</text>
-<rect x="945" y="369" width="100" height="50" rx="7" fill="#FFCA70"/>
-<text x="995" y="401" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" viewBox="0 0 1160 770" role="img" aria-labelledby="title desc">
+<title id="title">One storm by lead time</title>
+<desc id="desc">Read down from radar to verification. Each stage lists its guidance, decision and record. The lower axis shows planning and decision windows in days before skiing.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="43" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#152535" text-anchor="start">One storm by lead time</text>
+<text x="1132" y="42" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="end">Guidance, decisions and records at each stage</text>
+<text x="47" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">STAGE</text>
+<text x="231" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">GUIDANCE</text>
+<text x="550" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">DECISION</text>
+<text x="869" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">RECORD</text>
+<rect x="28" y="103" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
+<rect x="28" y="103" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="46" y="135" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">RADAR</text>
+<text x="46" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">7–14 days out</text>
+<text x="231" y="135" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Global ensembles</text>
+<text x="231" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Track, timing, agreement</text>
+<text x="550" y="135" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Is there a storm signal?</text>
+<text x="550" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Keep totals out of the call.</text>
+<text x="869" y="135" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">radar.md</text>
+<text x="869" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Pattern and dates</text>
+<rect x="28" y="180" width="1104" height="77" fill="#F5F7F9" stroke="#BFCCD6"/>
+<rect x="28" y="180" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="46" y="212" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">WATCH</text>
+<text x="46" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">4–6 days out</text>
+<text x="231" y="212" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">24 / 48 h trend, plumes</text>
+<text x="231" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Closest cases, climatology</text>
+<text x="550" y="212" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Is a trip plausible?</text>
+<text x="550" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Compare rarity and base.</text>
+<text x="869" y="212" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">live/&lt;region&gt;-&lt;date&gt;.md</text>
+<text x="869" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Open the storm log</text>
+<rect x="28" y="257" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
+<rect x="28" y="257" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="46" y="289" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">COMMIT</text>
+<text x="46" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">2–3 days out</text>
+<text x="231" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Utah ensemble, NBM</text>
+<text x="231" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">NWS, expert calls, roads</text>
+<text x="550" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">GO or SKIP for Tiers 1–2</text>
+<text x="550" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Check the blind forecast.</text>
+<text x="869" y="289" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">forecasts.csv</text>
+<text x="869" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Log both forecasts</text>
+<rect x="28" y="334" width="1104" height="77" fill="#F5F7F9" stroke="#BFCCD6"/>
+<rect x="28" y="334" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="46" y="366" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">EXECUTE</text>
+<text x="46" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">0–1 day out</text>
+<text x="231" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">HRRR, RRFS, observations</text>
+<text x="231" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Lift, road and hazard reports</text>
+<text x="550" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Which window is accessible?</text>
+<text x="550" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Recheck wind and openings.</text>
+<text x="869" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Storm log</text>
+<text x="869" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Update timing and access</text>
+<rect x="28" y="411" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
+<rect x="28" y="411" width="184" height="77" fill="#FBF2EC" stroke="#BFCCD6"/>
+<text x="46" y="443" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#90421E" text-anchor="start">VERIFY</text>
+<text x="46" y="468" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">1–2 days after</text>
+<text x="231" y="443" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Station and resort reports</text>
+<text x="231" y="468" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Observed terrain openings</text>
+<text x="550" y="443" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Did the call hold up?</text>
+<text x="550" y="468" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Separate amount from access.</text>
+<text x="869" y="443" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">cases/INDEX.md</text>
+<text x="869" y="468" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Index verified phases</text>
+<path d="M531 103V488" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M850 103V488" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="28" y="535" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#152535" text-anchor="start">Trip decisions</text>
+<text x="1132" y="534" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="end">Days before the target ski day</text>
+<text x="307" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">7</text>
+<path d="M252 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="417" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">6</text>
+<path d="M362 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="527" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">5</text>
+<path d="M472 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="637" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">4</text>
+<path d="M582 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="747" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">3</text>
+<path d="M692 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="857" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">2</text>
+<path d="M802 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="967" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">1</text>
+<path d="M912 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<text x="1077" y="569" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#46596A" text-anchor="middle">Ski day</text>
+<path d="M1022 582V738" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+<path d="M28 582H1132" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M28 634H1132" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M28 686H1132" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M28 738H1132" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="32" y="614" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Tier 1   Long trip</text>
+<text x="32" y="666" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Tier 2   Short trip</text>
+<text x="32" y="718" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Tier 3   Colorado</text>
+<rect x="255" y="590" width="324" height="36" fill="#EDF5FB" stroke="#155887"/>
+<text x="417.0" y="614" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Soft plan</text>
+<rect x="475" y="642" width="214" height="36" fill="#EDF5FB" stroke="#155887"/>
+<text x="582.0" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Heads-up</text>
+<rect x="695" y="590" width="214" height="36" fill="#155887" stroke="#155887"/>
+<text x="802.0" y="614" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">Commit or skip</text>
+<rect x="695" y="642" width="214" height="36" fill="#155887" stroke="#155887"/>
+<text x="802.0" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">Commit or skip</text>
+<rect x="805" y="694" width="104" height="36" fill="#EDF5FB" stroke="#155887"/>
+<text x="857.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Check</text>
+<rect x="915" y="694" width="104" height="36" fill="#155887" stroke="#155887"/>
+<text x="967.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">Decide</text>
+<rect x="1025" y="694" width="104" height="36" fill="#EDF5FB" stroke="#155887"/>
+<text x="1077.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Recheck</text>
 </svg>

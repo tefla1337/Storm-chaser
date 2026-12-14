@@ -1,48 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="628" viewBox="0 0 1080 628" role="img" aria-labelledby="title desc">
-<title id="title">From the daily scan to verification</title>
-<desc id="desc">Weather data, forecasters and the playbook inform the brief. Storm logs check the trip call against conditions. The automated scorecard checks logged water forecasts against SNOTEL, with matching National Blend runs as a baseline.</desc>
-<rect width="1080" height="628" fill="#EFF6FA"/>
-<rect x="30" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
-<text x="52" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">GITHUB ACTIONS</text>
-<text x="52" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Weather data</text>
-<text x="52" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Ensembles, observations</text>
-<text x="52" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">and historical thresholds</text>
-<path d="M194 187V217" stroke="#06685F" stroke-width="3"/>
-<path d="M194 222l-8 -10h16Z" fill="#06685F"/>
-<rect x="376" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
-<text x="398" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">DIRECT READS</text>
-<text x="398" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Local forecasts</text>
-<text x="398" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">NWS discussions, expert</text>
-<text x="398" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">posts and resort reports</text>
-<path d="M540 187V217" stroke="#06685F" stroke-width="3"/>
-<path d="M540 222l-8 -10h16Z" fill="#06685F"/>
-<rect x="722" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
-<text x="744" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">REPOSITORY</text>
-<text x="744" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Trip context</text>
-<text x="744" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Playbook, past storms</text>
-<text x="744" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">and the season so far</text>
-<path d="M886 187V217" stroke="#06685F" stroke-width="3"/>
-<path d="M886 222l-8 -10h16Z" fill="#06685F"/>
-<rect x="30" y="224" width="1020" height="126" rx="12" fill="#0C2438"/>
-<text x="56" y="268" fill="#7FE3D1" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700">DAILY SCAN    /    CLAUDE</text>
-<text x="55" y="316" fill="#FFCA70" font-size="36" font-family="Arial, Helvetica, sans-serif" font-weight="700">GO / WATCH / SKIP</text>
-<path d="M455 248V326" stroke="#507086" stroke-width="2"/>
-<text x="488" y="277" fill="#EFF6FA" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Which mountain and which morning?</text>
-<text x="488" y="314" fill="#EFF6FA" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Snow range, confidence and what could change</text>
-<path d="M279 350V382" stroke="#06685F" stroke-width="3"/>
-<path d="M279 387l-8 -10h16Z" fill="#06685F"/>
-<rect x="30" y="390" width="498" height="210" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
-<path d="M801 350V382" stroke="#06685F" stroke-width="3"/>
-<path d="M801 387l-8 -10h16Z" fill="#06685F"/>
-<rect x="552" y="390" width="498" height="210" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
-<text x="54" y="429" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">STORM LOG    /    TRIP REVIEW</text>
-<text x="54" y="473" fill="#0C2438" font-size="29" font-family="Arial, Helvetica, sans-serif" font-weight="700">Was the call right?</text>
-<text x="54" y="513" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Check snow quality, terrain and access.</text>
-<text x="54" y="544" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Compare the best window with Colorado.</text>
-<text x="54" y="575" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Feed verified lessons into the playbook.</text>
-<text x="576" y="429" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">SCORECARD    /    AUTOMATED</text>
-<text x="576" y="473" fill="#0C2438" font-size="29" font-family="Arial, Helvetica, sans-serif" font-weight="700">How close was the forecast?</text>
-<text x="576" y="513" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Check water totals against SNOTEL.</text>
-<text x="576" y="544" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Compare with the National Blend only</text>
-<text x="576" y="575" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">when the snapshot and hours match.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="942" viewBox="0 0 1160 942" role="img" aria-labelledby="title desc">
+<title id="title">Forecast pipeline and verification</title>
+<desc id="desc">Four generated branches, expert reads and case evidence inform the scan. The brief and issue record support separate reviews of the trip and forecast water.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#152535" text-anchor="start">System architecture</text>
+<text x="1130" y="41" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="end">Workflow schedules in UTC   /   Forecast times in MT</text>
+<text x="30" y="85" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">SOURCE</text>
+<text x="370" y="85" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">GITHUB ACTIONS</text>
+<text x="682" y="85" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">GENERATED BRANCH  /  FILES</text>
+<rect x="28" y="98" width="286" height="66" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="42" y="125" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152535" text-anchor="start">University of Utah</text>
+<text x="42" y="149" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Snow Ensemble, lake effect</text>
+<rect x="358" y="98" width="268" height="66" fill="white" stroke="#BFCCD6"/>
+<text x="372" y="125" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#152535" text-anchor="start">plumes.yml</text>
+<text x="372" y="149" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Hourly at :41</text>
+<rect x="670" y="98" width="427" height="66" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="684" y="125" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#155887" text-anchor="start">plumes</text>
+<text x="684" y="149" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" fill="#152535" text-anchor="start">ens/&lt;run&gt;/  ·  latest/alta.md</text>
+<path d="M314 131h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M356 131l-10 -5v10Z" fill="#155887"/>
+<path d="M626 131h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M668 131l-10 -5v10Z" fill="#155887"/>
+<path d="M1097 131H1128" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="28" y="164" width="286" height="66" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="42" y="191" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152535" text-anchor="start">Open-Meteo</text>
+<text x="42" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Five ensembles and NBM</text>
+<rect x="358" y="164" width="268" height="66" fill="white" stroke="#BFCCD6"/>
+<text x="372" y="191" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#152535" text-anchor="start">flow.yml</text>
+<text x="372" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Hourly at :47</text>
+<rect x="670" y="164" width="427" height="66" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="684" y="191" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#155887" text-anchor="start">flow</text>
+<text x="684" y="215" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" fill="#152535" text-anchor="start">latest/{summary,trend,nbm}.md</text>
+<path d="M314 197h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M356 197l-10 -5v10Z" fill="#155887"/>
+<path d="M626 197h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M668 197l-10 -5v10Z" fill="#155887"/>
+<path d="M1097 197H1128" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="28" y="230" width="286" height="66" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="42" y="257" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152535" text-anchor="start">NRCS SNOTEL</text>
+<text x="42" y="281" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Station water and depth</text>
+<rect x="358" y="230" width="268" height="66" fill="white" stroke="#BFCCD6"/>
+<text x="372" y="257" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#152535" text-anchor="start">obs.yml</text>
+<text x="372" y="281" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">13:05  /  15:05  /  22:05</text>
+<rect x="670" y="230" width="427" height="66" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="684" y="257" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#155887" text-anchor="start">obs</text>
+<text x="684" y="281" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" fill="#152535" text-anchor="start">daily/  ·  latest/obs.md</text>
+<path d="M314 263h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M356 263l-10 -5v10Z" fill="#155887"/>
+<path d="M626 263h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M668 263l-10 -5v10Z" fill="#155887"/>
+<path d="M1097 263H1128" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="28" y="296" width="286" height="66" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="42" y="323" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152535" text-anchor="start">Alta-Collins and SNOTEL</text>
+<text x="42" y="347" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Historical daily records</text>
+<rect x="358" y="296" width="268" height="66" fill="white" stroke="#BFCCD6"/>
+<text x="372" y="323" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#152535" text-anchor="start">climo.yml</text>
+<text x="372" y="347" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Monday at 09:37</text>
+<rect x="670" y="296" width="427" height="66" fill="#EDF5FB" stroke="#BFCCD6"/>
+<text x="684" y="323" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#155887" text-anchor="start">climo</text>
+<text x="684" y="347" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" fill="#152535" text-anchor="start">latest/climo.md</text>
+<path d="M314 329h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M356 329l-10 -5v10Z" fill="#155887"/>
+<path d="M626 329h34" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M668 329l-10 -5v10Z" fill="#155887"/>
+<path d="M1097 329H1128" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M1128 131V387H580V408" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M580 417l-5 -10h10Z" fill="#155887"/>
+<text x="28" y="395" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Inputs read directly by the scheduled scan</text>
+<rect x="28" y="418" width="315" height="142" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="44" y="451" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#152535" text-anchor="start">Expert reads</text>
+<text x="44" y="483" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">NWS discussions, OpenSnow</text>
+<text x="44" y="509" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">WeatherBell, resort reports</text>
+<text x="44" y="535" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Forecaster posts and blogs</text>
+<path d="M343 489h31" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M383 489l-10 -5v10Z" fill="#155887"/>
+<rect x="28" y="578" width="315" height="142" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="44" y="611" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#152535" text-anchor="start">Evidence on main</text>
+<text x="44" y="643" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" fill="#152535" text-anchor="start">playbook/  ·  cases/INDEX.md</text>
+<text x="44" y="669" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" fill="#152535" text-anchor="start">live/season-*.md</text>
+<text x="44" y="695" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" fill="#152535" text-anchor="start">DECISIONS.md  ·  open logs</text>
+<path d="M343 649h31" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M383 649l-10 -5v10Z" fill="#155887"/>
+<rect x="385" y="418" width="390" height="302" fill="#EDF5FB" stroke="#155887"/>
+<text x="404" y="452" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#155887" text-anchor="start">Claude  /  pipeline/SCAN.md</text>
+<text x="404" y="480" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#46596A" text-anchor="start">10:00 scan   ·   17:17 second look</text>
+<path d="M404 496H756" stroke="#BFCCD6" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="403" y="525" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">01</text>
+<text x="439" y="525" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Check run age and coverage</text>
+<text x="403" y="554" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">02</text>
+<text x="439" y="554" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Identify the pattern and phases</text>
+<text x="403" y="583" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">03</text>
+<text x="439" y="583" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Select guidance for each phase</text>
+<text x="403" y="612" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">04</text>
+<text x="439" y="612" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Compare similar historical phases</text>
+<text x="403" y="641" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">05</text>
+<text x="439" y="641" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Set range, center and confidence</text>
+<text x="403" y="670" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">06</text>
+<text x="439" y="670" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Assess ski quality and access</text>
+<text x="403" y="699" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">07</text>
+<text x="439" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Apply trip criteria and pick a day</text>
+<path d="M775 569H806" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M815 569l-10 -5v10Z" fill="#155887"/>
+<rect x="817" y="418" width="315" height="302" fill="white" stroke="#BFCCD6"/>
+<text x="833" y="452" font-family="Consolas, Liberation Mono, monospace" font-size="20" font-weight="700" fill="#152535" text-anchor="start">main  /  live/</text>
+<text x="833" y="486" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">briefs/&lt;date&gt;.md</text>
+<text x="833" y="508" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Brief and afternoon update</text>
+<text x="833" y="535" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">briefs/&lt;date&gt;.inputs.json</text>
+<text x="833" y="557" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Runs, snapshot and stations</text>
+<text x="833" y="584" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">forecasts.csv</text>
+<text x="833" y="606" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Site, dates, source and range</text>
+<text x="833" y="633" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">&lt;region&gt;-&lt;date&gt;.md</text>
+<text x="833" y="655" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Storm log and trip decision</text>
+<text x="833" y="682" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#155887" text-anchor="start">radar.md</text>
+<text x="833" y="704" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Daily regional calls</text>
+<path d="M975 720V744H308V758M975 744V758" stroke="#155887" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M308 766l-5 -10h10Z" fill="#155887"/>
+<path d="M975 766l-5 -10h10Z" fill="#155887"/>
+<path d="M92 768V729" stroke="#90421E" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M92 721l-5 10h10Z" fill="#90421E"/>
+<rect x="28" y="768" width="540" height="148" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="44" y="803" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#90421E" text-anchor="start">Storm review  /  live log</text>
+<text x="44" y="836" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Check snow, openings and the travel call.</text>
+<text x="44" y="864" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Index verified phases in cases/INDEX.md.</text>
+<text x="44" y="892" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Reassess the rule against supporting and contrary cases.</text>
+<rect x="592" y="768" width="540" height="148" fill="#F5F7F9" stroke="#BFCCD6"/>
+<text x="608" y="803" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#152535" text-anchor="start">Water verification  /  obs.yml</text>
+<text x="608" y="836" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">score_forecasts.py reads issue records, flow and obs.</text>
+<text x="608" y="864" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Record scores and revisions in scores/ledger.csv.</text>
+<text x="608" y="892" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#152535" text-anchor="start">Publish matched comparisons in latest/scorecard.md.</text>
 </svg>

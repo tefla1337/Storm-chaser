@@ -1,80 +1,107 @@
 #!/usr/bin/env python3
-"""Draw the trip decision windows from ROADMAP.md §1 and playbook/decide.md.
+"""Build docs/img/lifecycle.svg from the documented workflows and scan procedure.
 
-Run with python3 docs/img/make_lifecycle.py. No external dependencies.
+Run from the repository root with python3 docs/img/make_lifecycle.py.
 """
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-NIGHT, GRID, WHITE = "#0C2438", "#345064", "#F5FBFF"
-ICE, TEAL, SUN = "#BDD6E4", "#7FE3D1", "#FFCA70"
+INK, MUTED, RULE = "#152535", "#46596A", "#BFCCD6"
+BLUE, PALE, GRAY = "#155887", "#EDF5FB", "#F5F7F9"
+RUST = "#90421E"
 svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="458" '
-    'viewBox="0 0 1080 458" role="img" aria-labelledby="title desc">',
-    '<title id="title">When to make the call</title>',
-    '<desc id="desc">Plan the long trip 5–7 days out and flag solo trips 4–5 days out. '
-    'Decide both 2–3 days out. Look at Colorado 1–2 days out and decide the day before.</desc>',
-    f'<rect width="1080" height="458" fill="{NIGHT}"/>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" '
+    'viewBox="0 0 1160 770" role="img" aria-labelledby="title desc">',
+    '<title id="title">One storm by lead time</title>',
+    '<desc id="desc">Read down from radar to verification. Each stage lists its guidance, decision and record. The lower axis shows planning and decision windows in days before skiing.</desc>',
+    '<rect width="100%" height="100%" fill="white"/>',
 ]
 
 
-def label(x, y, text, size=22, color=WHITE, weight=400, anchor="start"):
-    svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-               f'font-family="Arial, Helvetica, sans-serif" font-weight="{weight}" '
-               f'text-anchor="{anchor}">{escape(text)}</text>')
+def text(x, y, s, size=18, color=INK, bold=False, mono=False, align="start"):
+    font = "Consolas, Liberation Mono, monospace" if mono else "Arial, Helvetica, sans-serif"
+    weight = 700 if bold else 400
+    svg.append(f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" '
+               f'font-weight="{weight}" fill="{color}" text-anchor="{align}">{escape(s)}</text>')
 
 
-# A schematic mountain horizon separates the title from the time axis.
-svg += [
-    f'<circle cx="901" cy="71" r="43" fill="{SUN}"/>',
-    '<path fill="#28506A" d="M475 126L558 90 582 98 663 60 683 64 715 48 825 94 '
-    '922 58 947 68 1011 41 1030 51 1080 31V126Z"/>',
-    '<path fill="#5787A1" d="M529 126L643 83 659 87 694 72 759 94 796 77 '
-    '832 85 870 74 956 101 1020 65 1080 90V126Z"/>',
-    '<path fill="#ACCEDD" d="M604 126L705 85 724 86 803 27 827 53 837 51 884 87 '
-    '916 95 976 65 995 83 1037 96 1080 85V126Z"/>',
-    '<path fill="#F5FBFF" d="M643 118L705 85 724 86 803 27 782 65 751 83 769 65 '
-    '716 103 711 96ZM803 27L827 53 837 51 864 73 833 63 830 70ZM916 95L976 65 958 87 960 79Z"/>',
-    '<path fill="#21435C" d="M594 126L683 105 707 109 741 96 807 56 800 74 829 91 '
-    '842 81 874 101 904 110 966 88 997 107 1080 77V126Z"/>',
-    '<path fill="#132F47" d="M654 126L775 97 792 99 809 88 888 116 913 110 934 113 '
-    '990 95 1010 98 1080 71V126Z"/>',
+def box(x, y, w, h, fill="white", stroke=RULE):
+    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}"/>')
+
+
+def line(d, color=RULE, width=1, dash="none"):
+    svg.append(f'<path d="{d}" stroke="{color}" stroke-width="{width}" '
+               f'stroke-dasharray="{dash}" fill="none"/>')
+
+
+text(28, 43, "One storm by lead time", 28, INK, True)
+text(1132, 42, "Guidance, decisions and records at each stage", 17, MUTED, align="end")
+
+# playbook/model-trust.md and pipeline/SCAN.md. Stage durations are not a linear scale.
+for x, label in [(47, "STAGE"), (231, "GUIDANCE"), (550, "DECISION"), (869, "RECORD")]:
+    text(x, 88, label, 16, MUTED, True)
+
+stages = [
+    ("RADAR", "7–14 days out",
+     ("Global ensembles", "Track, timing, agreement"),
+     ("Is there a storm signal?", "Keep totals out of the call."),
+     ("radar.md", "Pattern and dates")),
+    ("WATCH", "4–6 days out",
+     ("24 / 48 h trend, plumes", "Closest cases, climatology"),
+     ("Is a trip plausible?", "Compare rarity and base."),
+     ("live/<region>-<date>.md", "Open the storm log")),
+    ("COMMIT", "2–3 days out",
+     ("Utah ensemble, NBM", "NWS, expert calls, roads"),
+     ("GO or SKIP for Tiers 1–2", "Check the blind forecast."),
+     ("forecasts.csv", "Log both forecasts")),
+    ("EXECUTE", "0–1 day out",
+     ("HRRR, RRFS, observations", "Lift, road and hazard reports"),
+     ("Which window is accessible?", "Recheck wind and openings."),
+     ("Storm log", "Update timing and access")),
+    ("VERIFY", "1–2 days after",
+     ("Station and resort reports", "Observed terrain openings"),
+     ("Did the call hold up?", "Separate amount from access."),
+     ("cases/INDEX.md", "Index verified phases")),
 ]
-label(36, 47, "STORM CHASER     /     TRIP PLANNING", 17, TEAL, 700)
-label(34, 96, "When to make the call", 42, WHITE, 700)
+for i, (stage, lead, tools, decision, record) in enumerate(stages):
+    y = 103 + i * 77
+    box(28, y, 1104, 77, "white" if i % 2 == 0 else GRAY)
+    box(28, y, 184, 77, PALE if i < 4 else "#FBF2EC")
+    text(46, y + 32, stage, 19, BLUE if i < 4 else RUST, True)
+    text(46, y + 57, lead, 17, MUTED)
+    for x, pair in [(231, tools), (550, decision), (869, record)]:
+        code = x == 869 and "." in pair[0]
+        text(x, y + 32, pair[0], 16 if code else 18, INK, True, code)
+        text(x, y + 57, pair[1], 17, MUTED)
+for x in (531, 850):
+    line(f"M{x} 103V488")
 
-# One column per lead day. Use inclusive bounds for every tier.
-LEFT, STEP = 280, 110
-label(36, 166, "DAYS OUT", 18, ICE, 700)
-for i, day in enumerate(range(7, 0, -1)):
-    x = LEFT + i * STEP
-    label(x + STEP // 2, 167, str(day), 23, WHITE, 700, "middle")
-    svg.append(f'<path d="M{x} 184V436" stroke="{GRID}" stroke-dasharray="4 5"/>')
-for y in (126, 184, 268, 352, 436):
-    svg.append(f'<path d="M30 {y}H1050" stroke="{GRID}"/>')
+# Trip notice and commitment windows from playbook/decide.md.
+text(28, 535, "Trip decisions", 22, INK, True)
+text(1132, 534, "Days before the target ski day", 17, MUTED, align="end")
+for day in range(7, -1, -1):
+    x = 252 + (7 - day) * 110
+    text(x + 55, 569, str(day) if day else "Ski day", 17, MUTED, True, align="middle")
+    line(f"M{x} 582V738", RULE, 1, "3 4")
+for y in (582, 634, 686, 738):
+    line(f"M28 {y}H1132")
 
 
-def window(y, first, last, text, fill):
-    left = LEFT + (7 - first) * STEP
-    width = (first - last + 1) * STEP
-    svg.append(f'<rect x="{left + 5}" y="{y - 25}" width="{width - 10}" '
-               f'height="50" rx="7" fill="{fill}"/>')
-    label(left + width // 2, y + 7, text, 21, NIGHT, 700, "middle")
+def window(y, start, end, label, commit=False):
+    x, w = 252 + (7 - start) * 110, (start - end + 1) * 110
+    box(x + 3, y - 18, w - 6, 36, BLUE if commit else PALE, BLUE)
+    text(x + w / 2, y + 6, label, 17, "white" if commit else BLUE, True, align="middle")
 
 
-for i, (trip, start, stop, action) in enumerate([
-    ("Long trip", 7, 5, "Soft plan"),
-    ("Solo trip", 5, 4, "Heads-up"),
-    ("Colorado day", 2, 2, "Check"),
-]):
-    y = 226 + 84 * i
-    label(36, y - 9, f"TIER {i + 1}", 16, ICE, 700)
-    label(35, y + 19, trip, 25, WHITE, 700)
-    window(y, start, stop, action, TEAL)
-    if i < 2:
-        window(y, 3, 2, "Decide", SUN)
-    else:
-        window(y, 1, 1, "Decide", SUN)
+for i, title in enumerate(["Tier 1   Long trip", "Tier 2   Short trip", "Tier 3   Colorado"]):
+    text(32, 614 + 52 * i, title, 18, INK, True)
+window(608, 7, 5, "Soft plan")
+window(660, 5, 4, "Heads-up")
+for y in (608, 660):
+    window(y, 3, 2, "Commit or skip", True)
+window(712, 2, 2, "Check")
+window(712, 1, 1, "Decide", True)
+window(712, 0, 0, "Recheck")
 
 svg.append("</svg>")
 Path(__file__).with_name("lifecycle.svg").write_bytes(("\n".join(svg) + "\n").encode("utf-8"))
