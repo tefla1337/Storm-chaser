@@ -10,8 +10,8 @@ INK, MUTED, RULE = "#152535", "#46596A", "#BFCCD6"
 BLUE, PALE, GRAY = "#155887", "#EDF5FB", "#F5F7F9"
 RUST = "#90421E"
 svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" '
-    'viewBox="0 0 1160 770" role="img" aria-labelledby="title desc">',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="862" '
+    'viewBox="0 0 1160 862" role="img" aria-labelledby="title desc">',
     '<title id="title">One storm by lead time</title>',
     '<desc id="desc">Read down from radar to verification. Each stage lists its guidance, decision and record. The lower axis shows planning and decision windows in days before skiing.</desc>',
     '<rect width="100%" height="100%" fill="white"/>',
@@ -35,7 +35,7 @@ def line(d, color=RULE, width=1, dash="none"):
 
 
 text(28, 43, "One storm by lead time", 28, INK, True)
-text(1132, 42, "Guidance, decisions and records at each stage", 17, MUTED, align="end")
+text(1132, 42, "The forecast window can span several decision stages", 17, MUTED, align="end")
 
 # playbook/model-trust.md and pipeline/SCAN.md. Stage durations are not a linear scale.
 for x, label in [(47, "STAGE"), (231, "GUIDANCE"), (550, "DECISION"), (869, "RECORD")]:
@@ -51,13 +51,13 @@ stages = [
      ("Is a trip plausible?", "Compare rarity and base."),
      ("live/<region>-<date>.md", "Open the storm log")),
     ("COMMIT", "2–3 days out",
-     ("Utah ensemble, NBM", "NWS, expert calls, roads"),
-     ("GO or SKIP for Tiers 1–2", "Check the blind forecast."),
+     ("Utah ensemble, NBM, NWS", "RRFS and HRRR if in range"),
+     ("GO or SKIP for Tiers 1–2", "Compare with the blind call."),
      ("forecasts.csv", "Log both forecasts")),
     ("EXECUTE", "0–1 day out",
-     ("HRRR, RRFS, observations", "Lift, road and hazard reports"),
-     ("Which window is accessible?", "Recheck wind and openings."),
-     ("Storm log", "Update timing and access")),
+     ("Observations, HRRR, RRFS", "Lift, road and hazard reports"),
+     ("Decide the Colorado trip", "Recheck wind and openings."),
+     ("Brief and storm log", "Timing and access changes")),
     ("VERIFY", "1–2 days after",
      ("Station and resort reports", "Observed terrain openings"),
      ("Did the call hold up?", "Separate amount from access."),
@@ -66,8 +66,11 @@ stages = [
 for i, (stage, lead, tools, decision, record) in enumerate(stages):
     y = 103 + i * 77
     box(28, y, 1104, 77, "white" if i % 2 == 0 else GRAY)
-    box(28, y, 184, 77, PALE if i < 4 else "#FBF2EC")
-    text(46, y + 32, stage, 19, BLUE if i < 4 else RUST, True)
+    color = [BLUE, BLUE, "#006A65", "#006A65", RUST][i]
+    fill = [PALE, PALE, "#E6F5F1", "#E6F5F1", "#FBF2EC"][i]
+    box(28, y, 184, 77, fill)
+    line(f"M30 {y + 1}v75", color, 4)
+    text(46, y + 32, stage, 19, color, True)
     text(46, y + 57, lead, 17, MUTED)
     for x, pair in [(231, tools), (550, decision), (869, record)]:
         code = x == 869 and "." in pair[0]
@@ -99,9 +102,15 @@ window(608, 7, 5, "Soft plan")
 window(660, 5, 4, "Heads-up")
 for y in (608, 660):
     window(y, 3, 2, "Commit or skip", True)
-window(712, 2, 2, "Check")
+window(712, 2, 2, "Compare")
 window(712, 1, 1, "Decide", True)
 window(712, 0, 0, "Recheck")
+
+# These maxima are measured from initialization, not the time of the scan.
+box(28, 761, 1104, 78, "#132F48", "none")
+text(46, 793, "Extended runs", 19, "#82E1D1", True)
+text(235, 793, "RRFS deterministic  84 h     /     RRFS ensemble  60 h     /     HRRR  48 h", 20, "white", True)
+text(46, 820, "From 00, 06, 12 or 18 UTC initialization. Check the actual valid hours before comparing storm phases.", 17, "white")
 
 svg.append("</svg>")
 Path(__file__).with_name("lifecycle.svg").write_bytes(("\n".join(svg) + "\n").encode("utf-8"))

@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" viewBox="0 0 1160 770" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="862" viewBox="0 0 1160 862" role="img" aria-labelledby="title desc">
 <title id="title">One storm by lead time</title>
 <desc id="desc">Read down from radar to verification. Each stage lists its guidance, decision and record. The lower axis shows planning and decision windows in days before skiing.</desc>
 <rect width="100%" height="100%" fill="white"/>
 <text x="28" y="43" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#152535" text-anchor="start">One storm by lead time</text>
-<text x="1132" y="42" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="end">Guidance, decisions and records at each stage</text>
+<text x="1132" y="42" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="end">The forecast window can span several decision stages</text>
 <text x="47" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">STAGE</text>
 <text x="231" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">GUIDANCE</text>
 <text x="550" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">DECISION</text>
 <text x="869" y="88" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#46596A" text-anchor="start">RECORD</text>
 <rect x="28" y="103" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
 <rect x="28" y="103" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<path d="M30 104v75" stroke="#155887" stroke-width="4" stroke-dasharray="none" fill="none"/>
 <text x="46" y="135" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">RADAR</text>
 <text x="46" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">7–14 days out</text>
 <text x="231" y="135" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Global ensembles</text>
@@ -20,6 +21,7 @@
 <text x="869" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Pattern and dates</text>
 <rect x="28" y="180" width="1104" height="77" fill="#F5F7F9" stroke="#BFCCD6"/>
 <rect x="28" y="180" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
+<path d="M30 181v75" stroke="#155887" stroke-width="4" stroke-dasharray="none" fill="none"/>
 <text x="46" y="212" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">WATCH</text>
 <text x="46" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">4–6 days out</text>
 <text x="231" y="212" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">24 / 48 h trend, plumes</text>
@@ -29,27 +31,30 @@
 <text x="869" y="212" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">live/&lt;region&gt;-&lt;date&gt;.md</text>
 <text x="869" y="237" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Open the storm log</text>
 <rect x="28" y="257" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
-<rect x="28" y="257" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
-<text x="46" y="289" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">COMMIT</text>
+<rect x="28" y="257" width="184" height="77" fill="#E6F5F1" stroke="#BFCCD6"/>
+<path d="M30 258v75" stroke="#006A65" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<text x="46" y="289" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#006A65" text-anchor="start">COMMIT</text>
 <text x="46" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">2–3 days out</text>
-<text x="231" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Utah ensemble, NBM</text>
-<text x="231" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">NWS, expert calls, roads</text>
+<text x="231" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Utah ensemble, NBM, NWS</text>
+<text x="231" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">RRFS and HRRR if in range</text>
 <text x="550" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">GO or SKIP for Tiers 1–2</text>
-<text x="550" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Check the blind forecast.</text>
+<text x="550" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Compare with the blind call.</text>
 <text x="869" y="289" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" fill="#152535" text-anchor="start">forecasts.csv</text>
 <text x="869" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Log both forecasts</text>
 <rect x="28" y="334" width="1104" height="77" fill="#F5F7F9" stroke="#BFCCD6"/>
-<rect x="28" y="334" width="184" height="77" fill="#EDF5FB" stroke="#BFCCD6"/>
-<text x="46" y="366" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#155887" text-anchor="start">EXECUTE</text>
+<rect x="28" y="334" width="184" height="77" fill="#E6F5F1" stroke="#BFCCD6"/>
+<path d="M30 335v75" stroke="#006A65" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<text x="46" y="366" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#006A65" text-anchor="start">EXECUTE</text>
 <text x="46" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">0–1 day out</text>
-<text x="231" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">HRRR, RRFS, observations</text>
+<text x="231" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Observations, HRRR, RRFS</text>
 <text x="231" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Lift, road and hazard reports</text>
-<text x="550" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Which window is accessible?</text>
+<text x="550" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Decide the Colorado trip</text>
 <text x="550" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Recheck wind and openings.</text>
-<text x="869" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Storm log</text>
-<text x="869" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Update timing and access</text>
+<text x="869" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Brief and storm log</text>
+<text x="869" y="391" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">Timing and access changes</text>
 <rect x="28" y="411" width="1104" height="77" fill="white" stroke="#BFCCD6"/>
 <rect x="28" y="411" width="184" height="77" fill="#FBF2EC" stroke="#BFCCD6"/>
+<path d="M30 412v75" stroke="#90421E" stroke-width="4" stroke-dasharray="none" fill="none"/>
 <text x="46" y="443" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#90421E" text-anchor="start">VERIFY</text>
 <text x="46" y="468" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#46596A" text-anchor="start">1–2 days after</text>
 <text x="231" y="443" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152535" text-anchor="start">Station and resort reports</text>
@@ -94,9 +99,13 @@
 <rect x="695" y="642" width="214" height="36" fill="#155887" stroke="#155887"/>
 <text x="802.0" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">Commit or skip</text>
 <rect x="805" y="694" width="104" height="36" fill="#EDF5FB" stroke="#155887"/>
-<text x="857.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Check</text>
+<text x="857.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Compare</text>
 <rect x="915" y="694" width="104" height="36" fill="#155887" stroke="#155887"/>
 <text x="967.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">Decide</text>
 <rect x="1025" y="694" width="104" height="36" fill="#EDF5FB" stroke="#155887"/>
 <text x="1077.0" y="718" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#155887" text-anchor="middle">Recheck</text>
+<rect x="28" y="761" width="1104" height="78" fill="#132F48" stroke="none"/>
+<text x="46" y="793" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#82E1D1" text-anchor="start">Extended runs</text>
+<text x="235" y="793" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="start">RRFS deterministic  84 h     /     RRFS ensemble  60 h     /     HRRR  48 h</text>
+<text x="46" y="820" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="white" text-anchor="start">From 00, 06, 12 or 18 UTC initialization. Check the actual valid hours before comparing storm phases.</text>
 </svg>

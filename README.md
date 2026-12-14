@@ -17,12 +17,19 @@ before the storm so a skipped trip can be reviewed as closely as one that went a
 
 ## System architecture
 
-[![System architecture. Four GitHub Actions publish data to plumes, flow, obs and climo. A scheduled Claude scan combines them with expert reads and the playbook, writes the brief and forecast records, and feeds two verification paths.](docs/img/architecture.svg)](docs/img/architecture.svg)
+[![System architecture. Four GitHub Actions publish data to plumes, flow, obs and climo. The scheduled scan combines the branches with direct reads and playbook evidence. Trip review and water scoring use separate records.](docs/img/architecture.svg)](docs/img/architecture.svg)
 
 **Ingest.** Four [GitHub Actions workflows](.github/workflows/) reduce model and station data to
 site tables, images and rolling archives on generated branches. No language model runs in this step.
 The scan reads the tables first and opens the relevant plots when the tabular summary loses
 information, such as two clusters of ensemble members that disagree on snowfall.
+
+**Short-range products.** NOAA runs HRRR and RRFS. The [University of Utah Weather Center](https://weather.utah.edu/)
+publishes HRRR-Snow maps, deterministic RRFS guidance and RRFS Snow Ensemble plumes. The
+[plume fetcher](pipeline/fetch_plumes.py) archives Utah Snow Ensemble plots routinely. Its separate
+RRFS archive runs only for sites in [`rrfs_sites`](pipeline/plumes.json), empty by default.
+HRRR and deterministic RRFS charts are direct reads. A successful `plumes` job does not imply
+that any short-range product was checked.
 
 **Forecast.** A scheduled Claude run follows [`pipeline/SCAN.md`](pipeline/SCAN.md) around 10:00 MT,
 after the morning expert posts. It reads the latest runs alongside the [playbook](playbook/method.md),
@@ -32,8 +39,9 @@ use a signed-in desktop browser. The data workflows run independently of that ma
 
 **Issue.** The scan commits the [brief](live/briefs/), [radar entry](live/radar.md), qualifying
 [forecast rows](live/forecasts.csv) and [input record](pipeline/issue_record.py) together on `main`.
-The input record identifies the model cycles, National Blend of Models (NBM) snapshot and SNOTEL
-stations for that issue. A storm that could change a trip also gets a [storm log](live/_template.md)
+The input record identifies the archived ensemble cycles, National Blend of Models (NBM) snapshot
+and SNOTEL stations. Direct chart reads need a separate note with the cycle and valid hours.
+A storm that could change a trip also gets a [storm log](live/_template.md)
 with the competing forecasts, assumptions and revisions.
 
 **Verification.** The observations workflow scores water forecasts. A separate review checks
@@ -43,14 +51,27 @@ trip call if the lifts stay closed through the best snow.
 
 ## One storm, by lead time
 
-[![Radar at 7–14 days, WATCH at 4–6, COMMIT at 2–3, EXECUTE at 0–1 and VERIFY within two days after the storm. The lower chart shows the decision windows for all three trip tiers.](docs/img/lifecycle.svg)](docs/img/lifecycle.svg)
+[![Radar at 7–14 days, WATCH at 4–6, COMMIT at 2–3, EXECUTE at 0–1 and VERIFY after the storm. RRFS and HRRR can inform both COMMIT and EXECUTE when their valid hours overlap the storm. The lower chart shows the decision windows for all three trip tiers.](docs/img/lifecycle.svg)](docs/img/lifecycle.svg)
 
 [Model trust](playbook/model-trust.md) changes with lead time. At 7–14 days, global ensembles
 support a pattern and a storm signal. Site totals wait. At 4–6 days, the scan compares the last
 24 and 48 hours of runs and checks whether the model families agree on the track. At 2–3 days,
 the downscaled Utah Snow Ensemble, NWS discussions and local forecasts help resolve the phases.
-Inside two days, short-range models and observations narrow the timing of peak rates, wind and
-snow-level changes.
+
+**Match each model run to the storm phase.** A trip can be three days away
+while the front that determines its value is only 36 hours out. In that case short-range
+guidance can change the COMMIT decision. For the 00, 06, 12 and 18 UTC cycles, the
+[deterministic RRFS reaches 84 hours and its ensemble members reach 60](https://www.weather.gov/media/notification/pdf_2026/scn26-48_RRFS_and_REFS_Implementation.pdf).
+[HRRR reaches 48 hours on those cycles and 18 on other hourly runs](https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php).
+
+For example, Monday’s 12 UTC HRRR ends Wednesday at 05:00 MST. It can cover Tuesday night’s
+snowfall but cannot resolve wind at a 09:00 Wednesday opening. Compare only the hours each run
+covers, then reassess the open questions against newer runs and observations.
+
+The [Utah storm log](live/utah-2026-12-12.md) includes HRRR and the RRFS ensemble. The proposed
+[short-range trial](https://github.com/tefla1337/Storm-chaser/pull/4) specifies when to repeat
+those checks. For Colorado, it compares the leading sites the day before skiing at the morning
+scan and again at 17:17 MT, when destination and timing can still change.
 
 The [trip tiers](playbook/chase-rules.md) set separate notice windows and thresholds. WATCH keeps
 a plan open. GO recommends committing the days. SKIP preserves them for a better window.
@@ -202,10 +223,10 @@ in a site or lead-time group before adjusting for a recurring error.
 
 | Source | Scheduled check (UTC) | Generated data |
 |---|---|---|
-| University of Utah Snow Ensemble, 9 sites | Hourly at :41 | [Plumes](https://github.com/tefla1337/Storm-chaser/tree/plumes), [Alta-Collins totals](https://github.com/tefla1337/Storm-chaser/blob/plumes/latest/alta.md) and lake-effect guidance. RRFS sites are configurable. |
+| University of Utah Weather Center, 9 ensemble sites | Hourly at :41 | [Plumes](https://github.com/tefla1337/Storm-chaser/tree/plumes), [Alta-Collins totals](https://github.com/tefla1337/Storm-chaser/blob/plumes/latest/alta.md) and lake-effect guidance. RRFS plumes are opt-in. |
 | Open-Meteo, 8 sites | Hourly at :47 | [IFS and AIFS flow](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/summary.md), [five-ensemble trend](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/trend.md) including GEFS, AI GEFS and WeatherNext 2, plus [NBM](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/nbm.md) |
 | NRCS SNOTEL, 11 stations | 13:05, 15:05, 22:05 | [Station observations](https://github.com/tefla1337/Storm-chaser/blob/obs/latest/obs.md), 30 days of snapshots, score ledger and scorecard |
-| Alta-Collins and SNOTEL history | Monday 09:37 | [Three- and seven-day rarity thresholds](https://github.com/tefla1337/Storm-chaser/blob/climo/latest/climo.md) |
+| [Resort and station archives](pipeline/build_climo.py) | Monday 09:37 | [Three- and seven-day rarity thresholds](https://github.com/tefla1337/Storm-chaser/blob/climo/latest/climo.md) |
 
 **Freshness.** GitHub schedules have missed runs. The scan dispatches `flow`, `plumes` and `obs`
 at startup. An external scheduler also triggers `flow` and `plumes`. The flow job captures the
