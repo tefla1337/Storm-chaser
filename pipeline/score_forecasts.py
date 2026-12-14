@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Score every logged forecast against SNOTEL, and against the NBM the forecaster saw at issue time.
+"""Score every logged forecast: snow against the resort's own report (the primary score, Dec 14 2026),
+and water against SNOTEL (the diagnostic behind it), each against the NBM the forecaster saw at issue time.
 
 Run by .github/workflows/obs.yml after fetch_obs.py. No Claude usage.
 Usage: score_forecasts.py <main_checkout> <obs_archive_dir> <flow_checkout_or_empty>
@@ -13,7 +14,17 @@ Inputs
   <obs>/daily/*.json              SNOTEL snapshots from fetch_obs.py (daily_water, daily_depth)
   <flow>/runs/nbm/*.json          NBM by site per fetch (kept 7 days on the flow branch)
 
+  <main>/live/reported.csv        resort-reported 24 h snow per report morning, appended by the scan
+  <main>/pipeline/obs.json        "reports": each site's primary resort and what its number measures
+
 Outputs (into the obs archive, so they ride the obs branch)
+  scores/snow_ledger.csv          APPEND-ONLY, like ledger.csv, for the snow score: one row the first time a
+                                  forecast's report mornings are all in, a new revision only if a report
+                                  is later corrected.
+  scores/nbm_snow_frozen.json     NBM snow for the same report mornings (its ski mornings: 24 h to 6 am MT,
+                                  at the NBM's own snow ratio and grid-cell elevation), from the snapshot
+                                  named in the issue record, frozen the first time it can be read.
+  scores/scored_snow.csv          latest snow scores.
   scores/ledger.csv               APPEND-ONLY. One row the first time a forecast is scored, with the
                                   per-station daily water it used; a new row (revision + 1) only if the
                                   observations or the station set later change. Never pruned, so a
@@ -34,6 +45,20 @@ Every metric is conditional on that rule (audit F-09). Station set: the stations
 record, else every station mapped to the site; a day missing at any of them makes the row unscorable,
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
+
+Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
+entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
+Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
+flagged when the two are far apart; it is never scored. Observed is the reported 24 h, summed over the report mornings snow_from..snow_to. A row counts toward hit rates only
+with its own snow range and explicit mornings ("ranged"), and only when every morning is kind "reported" on window "report" (read that
+morning as the resort's report, on the stake's own 24 h). History-panel fills, other accumulation windows
+(a rolling 24 h read at 10 am for a 5 am stake) and earlier rows (snow_ml only, shown as "legacy" on the
+mornings start+1..end+1) are displayed and never counted. A morning marked "estimated" is OpenSnow's
+model: the row waits, then becomes unscorable; if a report a score rested on is later corrected to an
+estimate, an invalidation is appended to the ledger and the row drops out until a valid report restores
+it. A snow miss carries a note on how the SNOTEL water call for the same row did; that is a description,
+not a cause (different place, calendar days). Per-storm rates use only a final call issued before the
+storm's first morning that covers all of it. Stakes differ by resort, so compare a site with itself.
 """
 import csv
 import datetime as dt
@@ -44,12 +69,16 @@ import sys
 from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
-SCORER = "2026-12-13c"
+SCORER = "2026-12-14c"
 MIN_STORM = 0.5      # inches of water (site mean) in a run of wet days = a storm worth forecasting
 WET_DAY = 0.1        # a day counts as wet at this much water
 ALPHA = 0.2          # lo-hi is logged as ~P10-P90, a central 80% interval
 FIELDS = ["issued", "site", "start", "end", "water_ml", "water_lo", "water_hi", "snow_ml",
           "conf", "source", "note"]
+SNOW_FIELDS = ["snow_lo", "snow_hi", "snow_from", "snow_to"]
+SNOW_LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "resort", "snow_from", "snow_to",
+               "window", "source", "obs_snow", "daily", "provenance", "nbm_snow", "nbm_snapshot", "reason"]
+SNOW_GRACE = 3       # days after the last report morning before a missing report makes a row unscorable
 LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "start", "end", "source",
           "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason"]
 
@@ -202,6 +231,337 @@ def read_ledger(path):
         return list(csv.DictReader(f))
 
 
+# ---------------------------------------------------------------- snow at the resort
+def load_resorts(main_dir):
+    """(site code -> scored slug, site code -> [slugs shown beside it]) from pipeline/obs.json "reports".
+    A slug is a resort's headline (alta) or a named stake (jacksonhole-rendezvous-bowl)."""
+    try:
+        cfg = json.loads((main_dir / "pipeline" / "obs.json").read_text())
+    except Exception:
+        return {}, {}
+    out, beside = {}, {}
+    for code, reps in (cfg.get("reports") or {}).items():
+        for r in reps:
+            if r.get("primary") and r.get("slug"):
+                out[code] = r["slug"]
+            elif r.get("compare") and r.get("slug"):
+                beside.setdefault(code, []).append(r["slug"])
+    return out, beside
+
+
+def stakes_apart(a, b):
+    """Two stakes for the same mornings differ enough to say so: 4 in or more, and a third of the larger."""
+    return abs(a - b) >= 4 and abs(a - b) >= max(a, b) / 3
+
+
+def load_reported(main_dir):
+    """(resort, morning) -> {"snow", "kind", "window"}. Append-only file; the last row for a key wins."""
+    p = main_dir / "live" / "reported.csv"
+    out = {}
+    if not p.exists():
+        return out
+    with p.open() as f:
+        for r in csv.DictReader(line for line in f if not line.startswith("#")):
+            try:
+                v = float(r["snow_24h"])
+                day = d(r["morning"]).isoformat()
+            except Exception:
+                continue
+            out[(r["resort"].strip(), day)] = {"snow": v, "kind": (r.get("kind") or "").strip().lower(),
+                                               "window": (r.get("window") or "").strip().lower()}
+    return out
+
+
+def num(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+
+def snow_window(r):
+    """(first report morning, last, "explicit" | "derived"). Derived = the mornings after each water day."""
+    a, b = (r.get("snow_from") or "").strip(), (r.get("snow_to") or "").strip()
+    try:
+        if a and b and d(a) <= d(b):
+            return d(a), d(b), "explicit"
+    except ValueError:
+        pass
+    return d(r["start"]) + dt.timedelta(1), d(r["end"]) + dt.timedelta(1), "derived"
+
+
+def snow_obs(resort, reported, first, last):
+    """(total, daily, provenance, reason). Every morning must be there and not an OpenSnow estimate.
+    provenance: morning -> "kind/window", e.g. "reported/report"."""
+    daily, prov = {}, {}
+    for n in range((last - first).days + 1):
+        x = (first + dt.timedelta(n)).isoformat()
+        rep = reported.get((resort, x))
+        if rep is None:
+            return None, {}, {}, f"no {resort} report for {x}"
+        if rep["kind"] not in ("reported", "history"):
+            return None, {}, {}, f"{resort} {x} is {rep['kind'] or 'unlabelled'}, not a resort report"
+        daily[x] = rep["snow"]
+        prov[x] = f"{rep['kind']}/{rep['window'] or 'unstated'}"
+    return round(sum(daily.values()), 1), daily, prov, None
+
+
+def verified_report(prov):
+    """Counts toward a rate only when every morning was read as the resort's report that morning, on the
+    stake's own 24 h. History-panel fills and other accumulation windows are shown, never counted."""
+    return bool(prov) and all(v == "reported/report" for v in prov.values())
+
+
+def nbm_snow_for(row, flow_dir, rec, first, last):
+    """(value, snapshot) from the issued snapshot only, every morning present, or None."""
+    stem = issued_snapshot(rec)
+    if not flow_dir or not stem:
+        return None
+    try:
+        data = json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())
+    except Exception:
+        return None
+    by_morning = {x["morning"]: x.get("snow_in") for x in (data.get("sites", {}).get(row["site"]) or {}).get("days") or []}
+    mornings = [(first + dt.timedelta(n)).isoformat() for n in range((last - first).days + 1)]
+    if any(by_morning.get(m) is None for m in mornings):
+        return None
+    return round(sum(by_morning[m] for m in mornings), 1), stem
+
+
+def storms_of(xs, a, b):
+    """Group rows into storms: same site and source, windows that overlap or touch. xs carry dates at a, b."""
+    out = []
+    for site_src in sorted({(x["site"], x.get("source") or "system") for x in xs}):
+        mine = sorted((x for x in xs if (x["site"], x.get("source") or "system") == site_src), key=lambda x: x[a])
+        cur, end = [], None
+        for x in mine:
+            if cur and x[a] > end:
+                out.append(cur)
+                cur, end = [], None
+            cur.append(x)
+            end = x[b] if end is None else max(end, x[b])
+        if cur:
+            out.append(cur)
+    return out
+
+
+def final_calls(xs, a, b):
+    """(storms, final calls). A storm's final call is the last row issued before the storm's first day
+    that covers the whole storm. A storm with only narrower or mid-storm updates has none and is left
+    out of the final-call rate (ChatGPT review of PR 6: a Dec 14 update for Dec 15-16 must not stand in
+    for a Dec 14-16 storm)."""
+    storms = storms_of(xs, a, b)
+    finals = []
+    for s in storms:
+        lo, hi = min(x[a] for x in s), max(x[b] for x in s)
+        ok = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo]
+        if ok:
+            finals.append(max(ok, key=lambda x: x["issued"]))
+    return storms, finals
+
+
+def water_note(w, snow_err):
+    """How the SNOTEL water call on the same row did. A description, not a cause: the station is off the
+    hill at several sites and its days are calendar days, not report mornings."""
+    if w is None:
+        return "water not scored"
+    if w["hit"]:
+        return "water in range"
+    if (w["err"] > 0) == (snow_err > 0):
+        return "water also " + ("over" if snow_err > 0 else "under") + "-forecast"
+    return "water missed the other way"
+
+
+def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
+    """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow.
+    windows: every logged row with its own snow range and mornings, scored or not, so storms are grouped
+    on what was issued, not on what happened to be scorable (ChatGPT review of PR 6)."""
+    (resorts, beside), reported = load_resorts(main_dir), load_reported(main_dir)
+    today = now.astimezone(MT).date()
+    frozen_p = obs_dir / "scores" / "nbm_snow_frozen.json"
+    frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
+    ledger_p = obs_dir / "scores" / "snow_ledger.csv"
+    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
+    for r in rows:
+        ml = num(r.get("snow_ml"))
+        resort = resorts.get(r["site"])
+        if ml is None:
+            continue
+        key = key_of(r)
+        first, last, how = snow_window(r)
+        if how == "explicit" and num(r.get("snow_lo")) is not None and num(r.get("snow_hi")) is not None:
+            windows.append({"key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
+                            "snow_from": first, "snow_to": last})
+        rec = issue_record(main_dir, r["issued"])
+        if key not in frozen:
+            v = nbm_snow_for(r, flow_dir, rec, first, last)
+            if v is not None:
+                frozen[key] = {"value": v[0], "snapshot": v[1], "from": first.isoformat(), "to": last.isoformat()}
+        if not resort:
+            unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
+            continue
+        obs, daily, prov, reason = (None, {}, {}, None)
+        if last <= today:
+            obs, daily, prov, reason = snow_obs(resort, reported, first, last)
+        prev = latest.get(key)
+        live = prev is not None and prev["obs_snow"] not in (None, "")   # the latest entry is a score, not an invalidation
+        # NBM snow counts only while the frozen value still names the snapshot in the issue record and
+        # the same mornings (checked on every read, like the water baseline).
+        nb = frozen.get(key) or {}
+        if not nb or nb.get("snapshot") != issued_snapshot(rec) or (nb.get("from"), nb.get("to")) != (first.isoformat(), last.isoformat()):
+            nb = {}
+        base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
+                "issued": r["issued"], "site": r["site"], "resort": resort,
+                "snow_from": first.isoformat(), "snow_to": last.isoformat(), "window": how,
+                "source": r.get("source") or "system"}
+        daily_s = json.dumps(daily, separators=(",", ":"), sort_keys=True)
+        prov_s = json.dumps(prov, separators=(",", ":"), sort_keys=True)
+        if obs is not None and (not live or prev["daily"] != daily_s or prev["provenance"] != prov_s
+                                or prev["resort"] != resort
+                                or (prev["snow_from"], prev["snow_to"]) != (first.isoformat(), last.isoformat())):
+            entry = {**base, "revision": 0 if prev is None else int(prev["revision"]) + 1, "obs_snow": obs,
+                     "daily": daily_s, "provenance": prov_s,
+                     "nbm_snow": nb.get("value"), "nbm_snapshot": nb.get("snapshot"),
+                     "reason": "first score" if prev is None else ("restored" if not live else "report, provenance, resort or mornings changed")}
+            new_entries.append(entry)
+            latest[key] = prev = entry
+            live = True
+        elif obs is None and live and last <= today:
+            # A report this score rested on is no longer eligible (corrected to an estimate, say). Keep the
+            # old revisions, append an invalidation, and leave the row out until a valid report restores it.
+            entry = {**base, "revision": int(prev["revision"]) + 1, "obs_snow": "", "daily": "", "provenance": "",
+                     "nbm_snow": "", "nbm_snapshot": "", "reason": f"invalidated: {reason}"}
+            new_entries.append(entry)
+            latest[key] = prev = entry
+            live = False
+        if not live:
+            if last > today or (today - last).days <= SNOW_GRACE:
+                waiting.append((r, resort, first, last, reason))
+            else:
+                unscorable.append((r, reason))
+            continue
+        o = float(prev["obs_snow"])
+        lo, hi = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        ranged = how == "explicit" and lo is not None and hi is not None and lo <= hi
+        verified = verified_report(json.loads(prev["provenance"] or "{}"))
+        nbm = nb.get("value")
+        hit = (lo <= o <= hi) if ranged else None
+        other = []  # the stakes logged beside the scored one, for the same mornings (shown, never scored)
+        for slug in beside.get(r["site"], []):
+            v = snow_obs(slug, reported, first, last)[0]
+            if v is not None:
+                other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
+        scored.append({
+            **r, "key": key, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
+            "verified": verified, "counted": ranged and verified,
+            "lead": (first - d(r["issued"])).days, "obs_snow": o, "revision": prev["revision"],
+            "provenance": "+".join(sorted(set(json.loads(prev["provenance"] or "{}").values()))),
+            "hit": hit, "err": round(ml - o, 1),
+            "width": round(hi - lo, 1) if ranged else None,
+            "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
+            "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1),
+            "water": water_note(water_by_key.get(key), ml - o) if ranged and not hit else "",
+            "other": "; ".join(other),
+        })
+    frozen_p.write_text(json.dumps(frozen, indent=1, sort_keys=True))
+    if new_entries:
+        exists = ledger_p.exists()
+        with ledger_p.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SNOW_LEDGER)
+            if not exists:
+                w.writeheader()
+            w.writerows(new_entries)
+    cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "verified", "counted",
+                     "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
+                     "nbm_err", "water", "other"]
+    with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(scored)
+    return scored, waiting, unscorable, windows
+
+
+def snow_section(scored, waiting, unscorable, windows=()):
+    out = ["## Snow at the resort (primary score)",
+           "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
+           "summed over the report mornings each call named. Range = our low-high, ~P10-P90, so ~80% should hit. "
+           "Error = forecast minus reported (positive = too much). A row counts only with its own snow range and "
+           "mornings, and only when every morning was read as the resort's report that morning on the stake's own "
+           "24 h; history-panel fills, other accumulation windows and older rows are shown, not counted. NBM snow "
+           "is an approximate comparison: the Blend's ski mornings (24 h to 6 am) at its own ratio and grid-cell "
+           "height, from the snapshot the brief read. Stakes differ by resort, so compare a site with itself.", ""]
+    sysrows = [x for x in scored if x["counted"] and (x.get("source") or "system") == "system"]
+    if not sysrows:
+        out.append("No ranged snow forecasts scored yet.")
+    else:
+        def block(title, xs):
+            n, hits = len(xs), sum(1 for x in xs if x["hit"])
+            if not n:
+                return f"| {title} | 0 | — | — | — | — | — | — |"
+            paired = [x for x in xs if x["nbm_err"] is not None]
+            nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
+                  f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
+                  if paired else "no NBM pairs")
+            return (f"| {title} | {n} | {pct(n, hits)} | {st.mean(x['width'] for x in xs):.1f} | "
+                    f"{st.mean(x['iscore'] for x in xs):.1f} | {st.mean(abs(x['err']) for x in xs):.1f} | "
+                    f"{st.mean(x['err'] for x in xs):+.1f} | {nb} |")
+        # Storms and their final calls come from every issued window; a final call then counts only if
+        # that same row is scored and counted. An update can't be promoted because the full call lost its report.
+        storms, issued_finals = final_calls([w for w in windows if w["source"] == "system"], "snow_from", "snow_to")
+        by_key = {x["key"]: x for x in sysrows}
+        finals = [by_key[f["key"]] for f in issued_finals if f["key"] in by_key]
+        out += ["| Slice | N | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
+                "|---|---|---|---|---|---|---|---|",
+                block("Snow: storms (final call each)", finals), block("Snow: every row", sysrows)]
+        for c in ("high", "medium", "low"):
+            xs = [x for x in sysrows if x["conf"].strip().lower().startswith(c[:3])]
+            if xs:
+                out.append(block(f"Snow: confidence {c}", xs))
+        for name, a, b in (("Snow: lead 1 morning", 0, 1), ("Snow: lead 2-3", 2, 3), ("Snow: lead 4+", 4, 99)):
+            xs = [x for x in sysrows if a <= x["lead"] <= b]
+            if xs:
+                out.append(block(name, xs))
+        for s in sorted({x["site"] for x in sysrows}):
+            xs = [x for x in sysrows if x["site"] == s]
+            out.append(block(f"Snow: {s} ({xs[0]['resort']})", xs))
+        out += ["", f"Storms: {len(storms)} (every issued row for one site whose report mornings overlap or touch is one "
+                f"storm). {len(issued_finals)} have a final call: the last row issued before the storm's first morning "
+                f"that covers all of it; {len(finals)} of those are scored and counted. A storm with only narrower or "
+                "mid-storm updates, or whose final call has no verified report, is not in the final-call rate; its "
+                "rows count under \"every row\" only."]
+        misses = [x for x in sysrows if not x["hit"]]
+        if misses:
+            kinds = {}
+            for x in misses:
+                kinds[x["water"]] = kinds.get(x["water"], 0) + 1
+            out += ["", "Snow misses, with how the SNOTEL water call on the same row did: " +
+                    ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())) +
+                    ". A pointer, not a cause: the station is off the hill at several sites and counts calendar days."]
+        blind = [x for x in scored if x["counted"] and x.get("source") == "blind"]
+        if blind:
+            out.append(block("Snow: blind second forecaster", blind))
+    if scored:
+        out += ["", "### Latest snow scores (newest 10)",
+                "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | SNOTEL water, same row |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for x in sorted(scored, key=lambda x: (x["snow_to"], x["issued"]))[-10:]:
+            rng = f"{x['snow_ml']} ({x['snow_lo']}-{x['snow_hi']})" if x["ranged"] else f"{x['snow_ml']} (no range)"
+            hit = "legacy" if not x["ranged"] else ("yes" if x["hit"] else "no")
+            tag = "" if x["verified"] else f" ({x['provenance']}: shown, not counted)"
+            out.append(f"| {x['issued']} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
+                       f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | "
+                       f"{x['water'] or '—'} |")
+    late = [(r, resort, a, b, why) for r, resort, a, b, why in waiting if why]
+    if late:
+        out += ["", "### Waiting on a resort report"]
+        out += [f"- {r['issued']} {r['site']} {a}..{b}: {why}" for r, resort, a, b, why in late]
+    if unscorable:
+        out += ["", "### Snow unscorable"]
+        out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
+    return out + [""]
+
+
 def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
@@ -287,6 +647,13 @@ def main():
                 w.writeheader()
             w.writerows(new_entries)
 
+    water_by_key = {key_of(x): x for x in scored}
+    try:
+        snow_scored, snow_waiting, snow_unscorable, snow_windows = score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key)
+    except Exception as e:  # the snow score must never take the water score down with it
+        snow_scored, snow_waiting, snow_unscorable, snow_windows = [], [], [], []
+        print(f"snow scoring failed: {e!r}")
+
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
                      "nbm_err", "obs_depth_gain"]
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
@@ -307,9 +674,15 @@ def main():
                 if not covered and first_log and a > first_log:
                     missed.append((s, a, b, tot))
 
+    for x in scored:
+        x["_a"], x["_b"] = d(x["start"]), d(x["end"])
     sysrows = [x for x in scored if x.get("source", "system") in ("", "system")]
     out = ["# Forecast scorecard (generated)", "",
-           f"Updated {now:%Y-%m-%d %H:%MZ}. Water at SNOTEL (site mean over the stations fixed at issue), calendar "
+           f"Updated {now:%Y-%m-%d %H:%MZ}. Snow at the resort is the primary score; water at SNOTEL is kept beside "
+           "it as a second measure.", ""]
+    out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    out += ["## Water at SNOTEL (diagnostic)",
+           f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
            "Scored population: only the rows the brief logs (most likely water ≥ 0.15\" or the site at WATCH), so "
@@ -332,7 +705,7 @@ def main():
             nb = (f"{st.mean(abs(x['err']) for x in paired):.2f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.2f} "
                   f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
                   if paired else "no matched NBM pairs")
-            storms = len({(x['site'], x['end']) for x in xs})
+            storms = len(storms_of(xs, "_a", "_b"))
             return (f"| {title} | {n} ({storms} storms) | {pct(n, hits)} | {width:.2f} | {isc:.2f} | {mae:.2f} | "
                     f"{bias:+.2f} | {nb} |")
         out += ["| Slice | Rows | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM, mean abs err |",
@@ -352,19 +725,27 @@ def main():
         blind = [x for x in scored if x.get("source") == "blind"]
         if blind:
             out.append(block("Blind second forecaster", blind))
-        out += ["", "## Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
+        # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
+        logged = [{"key": key_of(r), "site": r["site"], "source": "system", "issued": r["issued"],
+                   "_a": d(r["start"]), "_b": d(r["end"])} for r in rows if r.get("source", "system") in ("", "system")]
+        storms, issued_finals = final_calls(logged, "_a", "_b")
+        finals = [water_by_key[f["key"]] for f in issued_finals if f["key"] in water_by_key]
+        out += ["", f"Storms: {len(storms)} (every logged row for one site whose days overlap or touch is one storm). "
+                f"{len(issued_finals)} have a final call (the last row issued before the storm's first day that covers all "
+                f"of it); {len(finals)} of those are scored: {sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
+        out += ["", "### Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
             nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}"
             out.append(f"| {x['issued']} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
                        f"| {x['obs_water']} | {nbt} | {'yes' if x['hit'] else 'no'} |")
     if unscorable:
-        out += ["", "## Unscorable (window over, observations incomplete)"]
+        out += ["", "### Unscorable (window over, observations incomplete)"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
-    out += ["", f"## Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
+    out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
     (obs_dir / "latest" / "scorecard.md").write_text("\n".join(out) + "\n")
-    print("\n".join(out[:12]))
+    print("\n".join(out[:16]))
 
 
 if __name__ == "__main__":

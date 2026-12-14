@@ -15,12 +15,14 @@ process, advocate.
   (JHRV = Phillips Bench on Teton Pass, STORM = Tower on Buffalo Pass, SMASS = two proxies), and the
   water→snow step is where recent misses sat (Dec 14: Alta 5" on 0.23" water vs a 1–3" call). Resort
   numbers are read every scan and kept only as a prose table in the brief. Aybars, Dec 14: resort-reported
-  snow is what he cares about. Proposal: (1) the scan appends each resort's reported 24 h to a small CSV
-  from the page it already reads; (2) `forecasts.csv` gains `snow_lo`/`snow_hi` and windows named by report
-  morning; (3) the scorer scores snow vs the resort report first and keeps water vs SNOTEL beside it, so a
-  miss splits into "storm wrong" vs "density wrong"; NBM snow as the baseline; (4) hit rates counted per
-  storm window, not per row. Scorer change: design with Aybars, then a PR for ChatGPT. (Claude, Dec 14,
-  session critic note)
+  snow is what he cares about. **Built Dec 14 (PR "Score snow", build-hold exception):** `live/reported.csv`, snow range and report-morning
+  columns, snow scored first with water beside it (miss kind: density or storm), NBM snow baseline, per-storm
+  counts, per-resort notes in `pipeline/obs.json` "reports". Still open: (1) several stakes are unconfirmed
+  (where the scan reads Rendezvous Bowl's 5 am number and Steamboat's summit stake, the two Aybars scores on; Snowmass's 4 pm clear; elevations at Winter Park, A-Basin, Copper, Targhee):
+  check each on its first storm day. (2) The NBM snow is a grid cell at the Blend's ratio, hundreds of feet
+  off some stakes. (3) Resort reports are rounded and promotional; ±1" is noise. (4) `history` rows are scored
+  though the page doesn't say per day whether they were reported or estimated. Revisit at the Jan 10 review.
+  (Claude, Dec 14, session critic note)
 - [accuracy] **The Jackson Tuesday hold call has drifted below its own rule.** The open call (`live/jackson-2026-12-16.md`, Quality) says holds likely from Dec 11's 37 kt p50 / 44 kt p90 at 700 mb. The 12z Dec 13 tables have Tue 5 pm at 30 kt p50 / 34–36 kt p90 in both ECMWF ensembles, under the P6 40–50 kt line, and 700 mb there is regional flow ~30–230 m below the summit (audit F-01, now labeled in `flow`). This morning's brief kept "likely lift holds", which now rests on Alan's and NWS's gust numbers, not our flow. Proposal: at the Dec 18 verification, score the two separately (P6 flow threshold; gust-based claim). If holds happen at ~30 kt regional flow, P6's threshold is too high for cold-front gusts; if not, the brief should drop a hold claim once our flow falls under the line. (Claude, Dec 13, session critic note)
 - [accuracy] **Per-day family column: is the direction right?** Built Dec 13: `trend.md` now has an
   IFS · GEFS column per site and day (raw grid, from stored runs; no new fetch), and the Alta SPLIT flag

@@ -1,0 +1,45 @@
+# Resort-reported snow: the number each resort gives for the 24 h to its morning report, as read by the
+# scan from OpenSnow's location/<slug>/snow-report page. What each resort's number measures: pipeline/obs.json
+# "reports". Scored by pipeline/score_forecasts.py. Append only: to correct a value, append a new row for
+# the same morning and resort (the last row wins).
+# resort: a resort's headline (alta) or a named stake (jacksonhole-rendezvous-bowl, steamboat-summit), spelled
+# as in pipeline/obs.json "reports".
+# morning: the date of the report (MT). kind: reported = the page said "Reported at ..." that morning;
+# estimated = it said "Estimated at ..." (OpenSnow's model, never scored); history = filled in later from
+# the page's Snowfall History panel. base, pct_open, report_time: as shown, blank if not. note: no commas.
+# window: report = the stake's own 24 h as written in obs.json (to its ~5 am report); anything else names what
+# was read instead (rolling-10am = an automated station's last 24 h at scan time). Only kind reported on
+# window report counts toward a hit rate; history and other windows are shown beside the call, not counted.
+morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window
+2026-12-12,alta,8,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,snowbird,5,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,jacksonhole,6,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,grandtarghee,9,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,steamboat,10,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,winterpark,2,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,arapahoebasin,3,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,copper,3,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,snowmass,7,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-12,aspenhighlands,5,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,alta,9,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,snowbird,11,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,jacksonhole,1,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,grandtarghee,7,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,steamboat,5,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,winterpark,1,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,arapahoebasin,0,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,copper,1,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,snowmass,1,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-13,aspenhighlands,1,history,,,,2026-12-14,from the Dec 14 brief table
+2026-12-14,alta,5,history,61,38,,2026-12-14,from the Dec 14 brief table
+2026-12-14,snowbird,2,history,54,61,,2026-12-14,from the Dec 14 brief table
+2026-12-14,jacksonhole,11,history,46,44,,2026-12-14,from the Dec 14 brief table
+2026-12-14,grandtarghee,15,history,57,89,,2026-12-14,from the Dec 14 brief table
+2026-12-14,steamboat,3,history,20,8,,2026-12-14,from the Dec 14 brief table
+2026-12-14,winterpark,1,history,18,8,,2026-12-14,from the Dec 14 brief table
+2026-12-14,arapahoebasin,1,history,18,5,,2026-12-14,from the Dec 14 brief table
+2026-12-14,copper,1,history,21,15,,2026-12-14,from the Dec 14 brief table
+2026-12-14,snowmass,1,history,30,22,,2026-12-14,from the Dec 14 brief table
+2026-12-14,aspenhighlands,1,history,33,80,,2026-12-14,from the Dec 14 brief table
+2026-12-14,jacksonhole-rendezvous-bowl,5,history,,,,2026-12-14,from the Dec 14 brief (Alan's plot list)
+2026-12-14,jacksonhole-raymer,11,history,,,,2026-12-14,from the Dec 14 brief (Alan's plot list)

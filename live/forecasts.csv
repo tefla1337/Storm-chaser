@@ -4,7 +4,11 @@
 # start/end: calendar days MT, inclusive, start >= issued + 1. water_*: inches of water at the site's
 # SNOTEL station(s) (ml = most likely; lo-hi = ~10th-90th percentile). snow_ml: upper-mountain inches.
 # conf: low|medium|high. source: system|blind. note: optional, no commas.
-issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note
+# Snow (rows from Dec 15 2026; earlier rows have snow_ml only and are not range-scored): snow_ml and
+# snow_lo-snow_hi (~10th-90th percentile) are inches in the resort's own report, summed over the report
+# mornings snow_from..snow_to (MT dates). A call for "Wednesday morning's report" has both = Wednesday.
+# The resort scored for each site is its primary entry in pipeline/obs.json "reports".
+issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
 2026-12-13,STORM,2026-12-14,2026-12-16,0.45,0.20,0.80,8,medium,system,Sun night tail + Tue night wave; lean ECMWF
