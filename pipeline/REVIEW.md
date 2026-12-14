@@ -27,6 +27,12 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
 - **Lead time.** Did Tier 1–2 candidates surface at 5–7 / 4–5 days?
 - **Accuracy.** Verified calls this period: range hit, confidence calibration, who was right. Which
   inputs moved calls ("Moved the call" lines); which never do.
+- **[Short-range trial](SCAN.md#short-range-guidance-trial).** Through the January 3, 2027 review,
+  compare eligible windows with recorded checks, including Colorado morning and afternoon coverage.
+  Count distinct storm windows, product gaps and actual changes, separating helpful, harmful,
+  unchanged and unknown outcomes. At the first review on or after January 3 recommend keeping,
+  narrowing or dropping the checks based on verified decisions and extra work. State where the
+  sample is too small. Do not infer forecast skill from availability or agreement.
 - **Weight.** Anything read but unused, duplicated, or costing more than it returns? Playbook files near
   their size limits? Rules added without evidence?
 - **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that
