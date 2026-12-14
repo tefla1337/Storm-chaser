@@ -98,12 +98,15 @@ Phase-level index of cases and verified live calls (`cases/build_index.py` → `
 - [ ] After each verification: dispatch `archive700` so verified live calls get the column too
       (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`,
       then copy `archive700.json` from that branch to `cases/` and rebuild the index).
-- [ ] Then harvest toward the missing seasons (2018–19 to 2021–22).
+- [ ] Harvest toward the missing seasons (2018–19 to 2021–22) once Aybars restarts harvesting (paused Dec 13, ROADMAP).
 
 ## Tue Dec 15
 - [ ] Verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins, UAC, Evan and Jim recaps;
       score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and the lake-effect
       cards. (Scheduled task, 9:40 am MT.)
+- [ ] Same run: close `live/colorado-2026-12-12` (no verification was ever scheduled; its observations are
+      already in the file). Fill WP/A-Basin/Copper from resort reports, Score and lessons, `verified: yes`,
+      Index rows. (Review Dec 13)
 
 ## Sun Jan 3 2027
 - [ ] Afternoon look practice mode ends: ask Aybars whether to switch back to running only when flagged (`SCAN.md`).
@@ -123,7 +126,7 @@ Phase-level index of cases and verified live calls (`cases/build_index.py` → `
 
 ## Done
 Dec 13: afternoon look moved to 5:17 pm MT for the 12z runs (plume publish-time review settled early); per-day
-IFS · GEFS column in `trend.md` (SPLIT flag fix); case cadence question settled (stays 1–2 a week).
+IFS · GEFS column in `trend.md` (SPLIT flag fix); harvesting paused after two missing-season cases (ROADMAP).
 Dec 10–11: roadmap and tiers; lanes A (plumes), B (flow, NBM, trend), obs, G (climo/rarity); daily scan
 and brief; season note; WeatherBell and Seth reads; cases to 39 (Seth step 1, lake bands, AR weeks,
 jet-streak waves); case audit and lint (`cases/AUDIT-2026-12-11.md`, `cases/lint_cases.py`, runs on every

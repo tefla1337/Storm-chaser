@@ -24,12 +24,19 @@ process, advocate.
   underdispersive in the mountains, so an envelope isn't an 80% range. Proposal: when stating a range,
   go ~a quarter past each family's end; let the scorecard's range hit rate say after ~2 weeks whether
   that's enough. (Claude, Dec 13, session critic note)
-- [accuracy] **Nothing is verified yet.** 0 of 2 open calls scored; the playbook rests on harvested
-  cases and expert claims, never on our own scored calls. Proposal: no new lanes or sources until 3–5
-  storms are verified; verification beats features. (Claude, Dec 12)
-- [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
-  Seth and climo all cost time and usage; none is scored on whether it changed a call. Proposal: the
-  brief's "Moved the call" line (added Dec 12) for a month, then drop what never moved one. (Claude, Dec 12)
+- [accuracy] **Nothing is verified yet, and the build hold is leaking.** Still 0 of 3 calls scored. `live/colorado-2026-12-12`
+  said "fill in Sat–Sun" and has its observations in the file, but Score and lessons are blank and it had no
+  scheduled verification (added to Tue Dec 15 by the Dec 13 review). Meanwhile Dec 13, under the Dec 12 hold,
+  shipped the case index (agreed exception), archive700 workflow, the per-day family column, two README
+  rewrites with graphics, and ~1,100 lines of audit fixes. Audit fixes are "fixes to what exists"; the rest
+  is new build. Proposal: nothing new (docs, graphics, one-off data pulls included) until Colorado, Utah
+  and Jackson are scored (Dec 18). (Claude, Dec 12; review Dec 13)
+- [weight] **No input has to earn its place, and its meter was removed.** Five ensembles, NBM, Utah plumes,
+  WeatherBell, OpenSnow, Seth and climo all cost time and usage; none is scored on whether it changed a call.
+  The brief's "Moved the call" footer (added Dec 12) was dropped in the Dec 13 format rework (541ddb3,
+  SCAN.md §3.1); the Dec 13 brief has no such line, so this item and REVIEW.md's "which inputs moved calls"
+  have no data. Proposal: restore the one footer line ("Moved the call: <input> → <call/range>, or nothing
+  new") for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 - [accuracy] **Confidence labels are uncalibrated.** Now measurable: the scorecard reports range hit rate
   by confidence. Proposal: once a slice has ~5 storms, the reviewer says whether "high" earns it and
   whether ranges hit ~80%. (Claude, Dec 12)
@@ -64,13 +71,17 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- After a week of the Dec 13 format: is the length right (the first one ran ~1,400 words), and is the
-  "What fell" table worth its space every day?
+- After a week of the Dec 13 format: is the length right, and is the "What fell" table worth its space
+  every day? Evidence so far: 503 words Dec 12, 651 Dec 11, 1,852 Dec 13 with the afternoon update, on a
+  week with nothing worth a trip. Reviewer's suggestion: ~800 words max, "What fell" only the morning after
+  a storm, afternoon update ≤5 lines when nothing moved.
+- Does the Dec 12 build hold cover docs/README graphics and one-off data pulls (archive700), or only
+  pipeline lanes? Dec 13 shipped both under the hold (review Dec 13).
 
 ## Done
 - Dec 13: Aybars: always drives, never flies; days are the budget (Tier 2 ~3 nights, Tier 1 5–6 max), in
-  `chase-rules.md`. Harvest cadence 3–4 a week toward missing seasons (ROADMAP). Afternoon look runs daily
-  until Jan 3 (practice mode).
+  `chase-rules.md`. Harvesting paused after two missing-season cases; 3–4 a week toward missing seasons once
+  Aybars restarts it (ROADMAP). Afternoon look runs daily until Jan 3 (practice mode).
 - Dec 13: Project instructions updated by Aybars (critic role, Jackson wording); drift item closed.
 - Dec 13: case index built and backfilled (`cases/INDEX.md`, 155 phase rows); wired into the scan, method,
   verification and monthly review. Number provenance check: 584 numbers, 1 from a paired case (labeled);
@@ -82,3 +93,10 @@ where they belong: memory, a site file, ROADMAP).
   number with source and window); `pipeline/SCAN.md` §3.1. Replaces the Dec 12 "good as is" item.
 - Dec 12: harvest cadence settled at 1–2 a week until 3–5 calls verified; new builds on hold until then (Aybars).
 - Dec 12: no verification was scheduled for `live/jackson-2026-12-16`; scheduled for Fri Dec 18.
+- Dec 13 (review): the 5:20 pm afternoon update kept "heads-up Thu 12/17 / commit Sat 12/19" for Dec 22–23
+  Utah ~4 h after Aybars ruled it not a Tier 2 (season note; reopen only at ≥1.5" water at Alta-Collins; the
+  brief's Blend had ~10" snow). The afternoon look didn't read the season note; it now does (SCAN.md).
+  Harvest cadence lines in TODO/IMPROVE aligned with ROADMAP (paused). Colorado verification scheduled.
+
+## Review 2026-12-13
+Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows, 0 scored; Dec 11–13 storm predates logging), lane freshness (all fresh), cross-file consistency.

@@ -251,7 +251,8 @@ At 3:15 the look saw neither.
 the data pulls, the analysis and the format. On Jan 3 ask Aybars whether to switch back to running
 only when the morning brief says yes (TODO.md).
 - **Nothing flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
-  NBM) and the afternoon NWS discussions, and append a short `## Afternoon update`: one line per region
+  NBM), the afternoon NWS discussions, and `git log` since the morning brief plus the season note's
+  availability and decision lines (Aybars may have ruled on a window since; don't re-propose it), and append a short `## Afternoon update`: one line per region
   on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
   were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
 - **Something flagged:** the full look below.
