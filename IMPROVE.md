@@ -24,19 +24,14 @@ process, advocate.
   underdispersive in the mountains, so an envelope isn't an 80% range. Proposal: when stating a range,
   go ~a quarter past each family's end; let the scorecard's range hit rate say after ~2 weeks whether
   that's enough. (Claude, Dec 13, session critic note)
-- [accuracy] **Nothing is verified yet, and the build hold is leaking.** Still 0 of 3 calls scored. `live/colorado-2026-12-12`
-  said "fill in Sat–Sun" and has its observations in the file, but Score and lessons are blank and it had no
-  scheduled verification (added to Tue Dec 15 by the Dec 13 review). Meanwhile Dec 13, under the Dec 12 hold,
-  shipped the case index (agreed exception), archive700 workflow, the per-day family column, two README
-  rewrites with graphics, and ~1,100 lines of audit fixes. Audit fixes are "fixes to what exists"; the rest
-  is new build. Proposal: nothing new (docs, graphics, one-off data pulls included) until Colorado, Utah
-  and Jackson are scored (Dec 18). (Claude, Dec 12; review Dec 13)
-- [weight] **No input has to earn its place, and its meter was removed.** Five ensembles, NBM, Utah plumes,
-  WeatherBell, OpenSnow, Seth and climo all cost time and usage; none is scored on whether it changed a call.
-  The brief's "Moved the call" footer (added Dec 12) was dropped in the Dec 13 format rework (541ddb3,
-  SCAN.md §3.1); the Dec 13 brief has no such line, so this item and REVIEW.md's "which inputs moved calls"
-  have no data. Proposal: restore the one footer line ("Moved the call: <input> → <call/range>, or nothing
-  new") for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
+- [accuracy] **Nothing is verified yet.** 0 of 3 calls scored; the playbook rests on harvested cases and
+  expert claims, never on our own scored calls. `live/colorado-2026-12-12` never had a verification
+  scheduled; now on Tue Dec 15 with Utah, then Jackson Fri Dec 18. (Claude, Dec 12; review Dec 13)
+- [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
+  Seth and climo all cost time and usage; none is scored on whether it changed a call. The brief's "Moved
+  the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
+  run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
+
 - [accuracy] **Confidence labels are uncalibrated.** Now measurable: the scorecard reports range hit rate
   by confidence. Proposal: once a slice has ~5 storms, the reviewer says whether "high" earns it and
   whether ranges hit ~80%. (Claude, Dec 12)
@@ -71,14 +66,11 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- After a week of the Dec 13 format: is the length right, and is the "What fell" table worth its space
-  every day? Evidence so far: 503 words Dec 12, 651 Dec 11, 1,852 Dec 13 with the afternoon update, on a
-  week with nothing worth a trip. Reviewer's suggestion: ~800 words max, "What fell" only the morning after
-  a storm, afternoon update ≤5 lines when nothing moved.
-- Does the Dec 12 build hold cover docs/README graphics and one-off data pulls (archive700), or only
-  pipeline lanes? Dec 13 shipped both under the hold (review Dec 13).
 
 ## Done
+- Dec 13: brief format and length settled; Aybars prefers the new format (worked through in the Dec 13
+  chat). Not a review target.
+  Review proposal to tighten the build hold withdrawn (Aybars declined).
 - Dec 13: Aybars: always drives, never flies; days are the budget (Tier 2 ~3 nights, Tier 1 5–6 max), in
   `chase-rules.md`. Harvesting paused after two missing-season cases; 3–4 a week toward missing seasons once
   Aybars restarts it (ROADMAP). Afternoon look runs daily until Jan 3 (practice mode).

@@ -196,6 +196,7 @@ and say how close the match is.
 
    ---
    Afternoon look: yes/no and why (until Jan 3 it runs anyway; "yes" means a full look) · Data gaps · Read today: sources, one line.
+   Moved the call: the one or two inputs that changed a call, range or radar date today (input → what moved), or "nothing new".
    Inputs as issued: <HH:MM>Z · flow IFS/AIFS <cycle> (IFS own data to <time>), GEFS/AIGEFS <cycle>, WN2 <cycle> · NBM run <HH>z fetched <HH:MM>Z · Utah ensemble <cycle> · obs as of <time MT> · SNOTEL for logged sites: <triplets> · main <short SHA>
    ```
    **Data gaps** (audit F-06): from `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status
