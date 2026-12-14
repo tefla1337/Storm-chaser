@@ -9,6 +9,9 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
 **Always**
 - Playbook: `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/`
   for any region with a signal.
+- `DECISIONS.md` (last ~2 weeks). Sync: read the project memory file
+  `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md`; any decision there that's missing
+  from `DECISIONS.md` gets a line (dated as the memory says, "via chat"), committed with the brief.
 - `live/`: open (unverified) calls, the latest `live/season-*.md` if any, the last two briefs in
   `live/briefs/` (for "changed since yesterday").
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
@@ -252,8 +255,8 @@ At 3:15 the look saw neither.
 the data pulls, the analysis and the format. On Jan 3 ask Aybars whether to switch back to running
 only when the morning brief says yes (TODO.md).
 - **Nothing flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
-  NBM), the afternoon NWS discussions, and `git log` since the morning brief plus the season note's
-  availability and decision lines (Aybars may have ruled on a window since; don't re-propose it), and append a short `## Afternoon update`: one line per region
+  NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (Aybars may have ruled on a window
+  since the morning; don't re-propose it), and append a short `## Afternoon update`: one line per region
   on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
   were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
 - **Something flagged:** the full look below.

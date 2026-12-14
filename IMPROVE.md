@@ -68,6 +68,8 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 13: decision log built at Aybars's request (`DECISIONS.md`, backfilled Dec 10–13; scan syncs from project
+  memory; review checks it before proposing).
 - Dec 13: brief format and length settled; Aybars prefers the new format (worked through in the Dec 13
   chat). Not a review target.
   Review proposal to tighten the build hold withdrawn (Aybars declined).

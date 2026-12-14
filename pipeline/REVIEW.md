@@ -5,7 +5,11 @@ the Jan 10 monthly review. You did not write this week's work: review it as an o
 to be Aybars's advocate and the system's critic, not its defender.
 
 ## Read (in this order, lightly)
-1. `ROADMAP.md` §1, §3, §5 (what he wants), `IMPROVE.md`, `TODO.md`.
+1. `ROADMAP.md` §1, §3, §5 (what he wants), `DECISIONS.md`, `IMPROVE.md`, `TODO.md`, and the project
+   memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` (decisions made in
+   chats that couldn't push). **Before proposing anything, check it against these:** don't re-propose a
+   decision Aybars made unless there's new evidence since, and then name the `DECISIONS.md` line you're
+   challenging and what changed. (Dec 13 review re-proposed a brief format he'd settled that morning.)
 2. Everything changed since the last review: `git log --since` the date in the last `## Review` entry
    of `IMPROVE.md` (or 4 days), the briefs and radar lines in that window, any `live/` calls opened,
    updated or verified, and playbook diffs.

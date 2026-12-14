@@ -178,6 +178,7 @@ didn't lean high enough. Full briefs: [`live/briefs/`](live/briefs/).
 ```
 ROADMAP.md           Purpose, trip tiers, rhythm, rule format and ladder, pipeline plan. Read first.
 TODO.md              Working list and priorities.
+DECISIONS.md         Every decision Aybars has made, newest first, with where it lives.
 IMPROVE.md           Critic backlog (capped) and open questions.
 CLAUDE.md            Instructions for Claude sessions in this repo.
 PROJECT_INSTRUCTIONS.md  Text for the claude.ai Project's instructions.

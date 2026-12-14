@@ -1,0 +1,56 @@
+# Decisions log
+
+Every decision Aybars makes, from any chat, in one place. One line each, newest first: date ·
+what he decided · where it now lives. Read this before proposing anything; don't re-propose a decision
+without new evidence, and name the line you're challenging when you do.
+
+**How lines get here**
+- A session that can push appends the line in the same commit as the change (CLAUDE.md).
+- A chat that can't push (the GitHub connector can't write): the project memory file
+  `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` picks up stated decisions
+  automatically. The daily scan copies anything there that's missing here (`pipeline/SCAN.md`).
+- Superseded? Strike it through (`~~…~~`) and add the new line; never delete.
+
+Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
+
+## 2026-12-13
+- Decision log: keep this file; reviews check it (and the memory file) before proposing. → here, `pipeline/REVIEW.md`
+- Brief keeps the "Moved the call" footer line. → `pipeline/SCAN.md` §3.1
+- Review proposals declined: no tighter build hold; no brief length cap ("I like the new format"). → IMPROVE Done
+- Harvesting paused; on restart, 3–4 a week toward the missing seasons (2018–19 to 2021–22). → ROADMAP §2
+- Independent audit: Tier 1 and Tier 2 fixes approved (exception to the build hold); Tier 3 not yet. → git log
+- Road status: official check at COMMIT and departure morning only (Tier 3: evening before and morning of). → `SCAN.md`
+- Case index built (exception to the build hold): one row per storm phase; lookalikes widen the range,
+  don't set the most-likely; nothing invented when extracting (unknown stays "–"). → `cases/INDEX.md`
+- Dec 22–23 Utah/Jackson is not a Tier 2: early season, decent single storm. Reopen only if ≥1.5" water
+  Sun–Tue at Alta-Collins, steady through Thu's runs. → `live/season-2026-27.md`, `chase-rules.md` `[yours]`
+- Tier 1–2 items in the brief: Claude gives its own "in your shoes" call before any question. → `SCAN.md`
+- Brief format: prose like an OpenSnow post, resort-reported snow, every number with source and window,
+  length whatever the day needs, no verdict line for its own sake. → `SCAN.md` §3.1
+- Afternoon look at 5:17 pm MT (12z runs in); runs daily, flagged or not, until Jan 3 (practice mode). → `SCAN.md`
+- Always drives, never flies; days are the budget (Tier 2 ~3 nights, Tier 1 5–6 max). → `chase-rules.md`
+- Long range (weeks 2–4): low priority, after the build hold; lightest version first. → TODO #10
+- Project instructions updated (critic role, Jackson wording). → `PROJECT_INSTRUCTIONS.md`
+
+## 2026-12-12
+- Hold new builds until 3–5 live calls are verified; exception: automatic forecast log and scorecard. → TODO #8
+- ~~Harvest 1–2 cases a week~~ (superseded Dec 13: paused).
+- Partner and critic role: raise problems unprompted, push back, end sessions with a critic note;
+  independent review twice a week; blind second forecaster at Tier 1–2 COMMIT. → CLAUDE.md, `pipeline/REVIEW.md`
+- Keep the full start-of-chat playbook read for now; revisit only if usage becomes a problem. → IMPROVE
+- Jackson means JHMR; Targhee only once a Jackson trip is planned. → ROADMAP §1
+- Dec 19–21: Colorado only, no out-of-state travel. → `live/season-2026-27.md`
+- External trigger: cron-job.org dispatches `flow` and `plumes` (token expires Dec 12 2027). → TODO #1
+- Seth's Weather Report read via his Facebook page, in Chrome unless much more expensive. → `SCAN.md`, `sources.md`
+
+## 2026-12-11
+- Daily brief every day with a phone notification; GO or new WATCH at the top. → ROADMAP §2
+- Scheduled updates and verifications run after the morning expert posts (~9:30 am MT or later). → ROADMAP §2
+- Effort ladder: data depth scales with lead time, tier and how compelling the storm is. → ROADMAP §4
+- Rarity: two-part read (how rare + what kind); no "chance it's the season's best". → ROADMAP §4, `RARITY.md`
+- The November Jackson trip doesn't count as this season's Tier 1. → `live/season-2026-27.md`
+
+## 2026-12-10
+- Roadmap and tiers agreed; commit content to `main`, discuss structural changes first; keep the
+  playbook from bloating. → ROADMAP
+- Rules are defaults, not vetoes: never miss a great storm because a rule said SKIP. → ROADMAP §3

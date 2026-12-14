@@ -6,8 +6,8 @@ trip with Sarah; Tier 2 = solo ski-bum trips; Tier 3 = Colorado day trips. Out-o
 destinations: Alta/Snowbird and Jackson Hole (Targhee only once a Jackson trip is planned). See `ROADMAP.md`.
 
 ## Before any forecast or chase discussion
-0. Read `ROADMAP.md` (purpose, rhythm, rule format, what needs discussion first) and
-   `playbook/decide.md` (the one-page front door).
+0. Read `ROADMAP.md` (purpose, rhythm, rule format, what needs discussion first),
+   `playbook/decide.md` (the one-page front door) and `DECISIONS.md` (what Aybars has already decided).
 1. Read `playbook/method.md` and follow it.
 2. Read `playbook/patterns.md`, `playbook/model-trust.md` and `playbook/chase-rules.md`.
 3. Read the `playbook/sites/` and `playbook/forecasters/` files for the regions involved.
@@ -43,6 +43,7 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
 - Rules are defaults, not vetoes: apply them with discretion. Never let a rule bury a storm that
   looks exceptional on its own evidence; flag it, name the rule you're overriding and why.
 - Commit content straight to `main`; discuss structural changes with Aybars first.
+- When Aybars decides something, add one line to `DECISIONS.md` in the same commit as the change.
 - Calls that could change a chase decision get logged in `live/` before the storm, using
   `live/_template.md`, and verified after. Verified logs feed lessons back into the playbook.
 - Past storm cycles go in `cases/<region>/` using `cases/_template.md`; follow `cases/HOW-TO-HARVEST.md`.
