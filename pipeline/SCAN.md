@@ -269,6 +269,7 @@ and say how close the match is.
 
    ```
    # Daily brief — Sun 12/13
+   https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/2026-12-13.md
 
    **Two or three plain sentences: the most important thing today** (phone banner = first line).
    A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict.
@@ -342,8 +343,10 @@ and say how close the match is.
 5. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
 6. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`.
-7. Finish with the brief as the final message, its bold opening sentences first (Aybars gets
-   it as a phone notification every day).
+7. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
+   (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
+   its bold opening sentences (Aybars gets it as a phone notification every day). The file carries the same
+   link under its title.
 
 ## Afternoon second look (17:17 MT)
 Timed for the 12z runs (moved from 3:15 pm with Aybars, Dec 13): the 12z IFS ENS reaches Open-Meteo
@@ -370,7 +373,8 @@ flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/a
 were in; if one isn't, say so rather than waiting.
 
 For either look, append trial results for qualifying windows even if unchanged. Update today's
-`## Afternoon update` and any changed storm log, push, and finish with the update.
+`## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
+same GitHub link to today's brief file (Aybars, Dec 14).
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing

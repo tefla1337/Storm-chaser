@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- Every brief and afternoon look opens with the GitHub link to that day's brief file. → `SCAN.md` §3.1, Afternoon
 - No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes
   through `gh` (the connector can't). → CLAUDE.md "Working with ChatGPT"
 - PRs 3 (README) and 4 (short-range trial) approved as exceptions to the build hold: grading the
