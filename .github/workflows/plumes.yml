@@ -56,3 +56,25 @@ jobs:
           git add -A
           git commit -q -m "Plume archive $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes
+
+      # Aybars, Dec 14 2026: the branches above are rolling (7 days; RRFS 4), so a storm can't be looked at
+      # again once it's verified. This copies the runs a logged call was plausibly made on to a
+      # storms-<season> branch that is never pruned (rule and reasons: pipeline/archive_storms.py).
+      # It runs after the publish and can't block it. It clones the archive only when there is something new.
+      - name: Keep plumes and model runs for storms with a logged call
+        continue-on-error: true
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          B=$(python3 main/pipeline/archive_storms.py branch)
+          curl -sfL -H "Authorization: Bearer ${{ github.token }}" \
+            "https://raw.githubusercontent.com/${{ github.repository }}/$B/index.json" -o index.json || echo '{}' > index.json
+          git clone -q --depth 1 --branch flow "$REPO" flow || mkdir -p flow
+          if python3 main/pipeline/archive_storms.py plan main archive flow index.json; then
+            git clone -q --depth 1 --branch "$B" "$REPO" storms || { mkdir storms && git -C storms init -q -b "$B"; }
+            python3 main/pipeline/archive_storms.py copy main archive flow storms
+            cd storms
+            git config user.name "storm-archiver"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet || { git commit -q -m "Storm archive $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q "$REPO" "HEAD:$B"; }
+          fi

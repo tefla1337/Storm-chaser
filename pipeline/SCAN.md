@@ -226,7 +226,9 @@ evidence and amount evidence are separate:
 (or the brief's data notes if no log exists). Include site, check time MT, product and cycle UTC,
 valid window MT or gap, what the RRFS ensemble showed (mean and spread for the window, timing of
 the peak), provisional → final call and what changed or stayed unchanged. Write the numbers into
-the entry: the archive keeps RRFS images only 4 days. Identify the specific evidence for any revision.
+the entry: the archive keeps RRFS images only 4 days. End the entry with one line naming the plumes it
+read, `runs: rrfs/<YYYYMMDDHH> <CODES>` (add `; ens/<run> <CODES>` for a Utah Snow Ensemble plume opened in
+an update): the storm archive keeps exactly those runs for that storm's log (`pipeline/archive_storms.py`). Identify the specific evidence for any revision.
 A single band placement or large deterministic snow total is insufficient. Use the existing “Moved
 the call” line for material changes. An afternoon update preserves the morning issue record and adds
 no duplicate forecast row.

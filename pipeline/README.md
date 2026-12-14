@@ -53,6 +53,10 @@ SNOTEL as the diagnostic. Tests: `python3 pipeline/test_snow_scoring.py`.
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
 
+**Storm archive (Dec 14):** `archive_storms.py`, run at the end of the `plumes` workflow, copies the plumes and
+model run files for storms with a `live/` log to a `storms-<season>` branch that is never pruned (which runs,
+and why: the script's header; settings: `plumes.json` "storm_archive"). Tests: `python3 pipeline/test_archive_storms.py`.
+
 **Forecast scorecard (Dec 12; reworked Dec 13 after the audit):** the brief logs each site amount with a real
 signal to `live/forecasts.csv` and, at issue, runs `issue_record.py`, which writes `live/briefs/<date>.inputs.json`
 (issue instant, model cycles, the NBM snapshot it read, SNOTEL stations, `main` SHA). `score_forecasts.py` runs
