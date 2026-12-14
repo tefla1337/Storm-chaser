@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-14",
+ "issued_utc": "2026-12-14T17:20:23Z",
+ "main_sha": "4915bbe6f23ed9285009cf8f38ee1bc757a1118d",
+ "flow": {
+  "published": "2026-12-14T17:15:59+00:00",
+  "source_sha": "4915bbe6f23ed9285009cf8f38ee1bc757a1118d",
+  "runs": {
+   "ecmwf_aifs025_ensemble": "2026121406",
+   "ecmwf_ifs025_ensemble": "2026121406",
+   "google_weathernext2_ensemble": "2026121400",
+   "ncep_aigefs025": "2026121406",
+   "ncep_gefs05": "2026121406"
+  },
+  "status": {
+   "ecmwf_aifs025_ensemble": {
+    "fetched": "2026-12-14T17:11+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026121406",
+    "sites_missing": []
+   },
+   "ecmwf_ifs025_ensemble": {
+    "fetched": "2026-12-14T17:11+00:00",
+    "own_until": "2026-12-20T09:00+00:00",
+    "patched": null,
+    "run": "2026121406",
+    "sites_missing": []
+   },
+   "google_weathernext2_ensemble": {
+    "fetched": "2026-12-14T11:00+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026121400",
+    "sites_missing": []
+   },
+   "ncep_aigefs025": {
+    "fetched": "2026-12-14T17:11+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026121406",
+    "sites_missing": []
+   },
+   "ncep_gefs05": {
+    "fetched": "2026-12-14T17:11+00:00",
+    "own_until": null,
+    "patched": null,
+    "run": "2026121406",
+    "sites_missing": []
+   }
+  }
+ },
+ "nbm": {
+  "snapshot": "202612141715",
+  "run": "2026-12-14T16:00:00+00:00",
+  "fetched": "2026-12-14T17:15+00:00",
+  "status": "ok"
+ },
+ "plumes": {
+  "published": "2026-12-14T17:11:44+00:00",
+  "ens_run": "2026121300",
+  "alta_run": "2026121300",
+  "alta_stale": false
+ },
+ "obs": {
+  "fetched": "2026-12-14T17:11+00:00",
+  "as_of_range": [
+   "2026-12-14T16:00+00:00",
+   "2026-12-14T17:00+00:00"
+  ]
+ },
+ "snotel": {
+  "CLN": [
+   "1308:UT:SNTL",
+   "766:UT:SNTL"
+  ],
+  "JHRV": [
+   "689:WY:SNTL"
+  ],
+  "GTFM": [
+   "1082:WY:SNTL"
+  ],
+  "STORM": [
+   "825:CO:SNTL"
+  ],
+  "CABTP": [
+   "335:CO:SNTL"
+  ],
+  "SCEC2": [
+   "505:CO:SNTL",
+   "602:CO:SNTL"
+  ],
+  "CO070": [
+   "415:CO:SNTL"
+  ],
+  "SMASS": [
+   "1326:CO:SNTL",
+   "542:CO:SNTL"
+  ]
+ },
+ "rows": [
+  "2026-12-14|CLN|2026-12-15|2026-12-16|system",
+  "2026-12-14|JHRV|2026-12-15|2026-12-16|system",
+  "2026-12-14|STORM|2026-12-15|2026-12-16|system",
+  "2026-12-14|JHRV|2026-12-19|2026-12-22|system",
+  "2026-12-14|CLN|2026-12-21|2026-12-22|system",
+  "2026-12-14|STORM|2026-12-21|2026-12-22|system",
+  "2026-12-14|SMASS|2026-12-21|2026-12-22|system"
+ ]
+}

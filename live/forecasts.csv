@@ -9,3 +9,10 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
 2026-12-13,STORM,2026-12-14,2026-12-16,0.45,0.20,0.80,8,medium,system,Sun night tail + Tue night wave; lean ECMWF
 2026-12-13,JHRV,2026-12-19,2026-12-22,0.90,0.40,1.60,15,low,system,warm Sat then cold front Sun-Mon
+2026-12-14,CLN,2026-12-15,2026-12-16,0.15,0.05,0.35,2,medium,system,Tue evening grazing front
+2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,5,medium,system,Tue quick-hit cold front
+2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,Tue night wave; RRFS+NBM trimmed from 6
+2026-12-14,JHRV,2026-12-19,2026-12-22,1.40,0.80,2.20,20,low,system,warm WSW Sat then cold Sun-Tue; Blend up
+2026-12-14,CLN,2026-12-21,2026-12-22,0.40,0.15,0.90,6,low,system,one-off storm (Evan); Utah ens stale
+2026-12-14,STORM,2026-12-21,2026-12-22,0.40,0.15,0.80,7,low,system,cold Mon-Tue storm; ECMWF wetter
+2026-12-14,SMASS,2026-12-21,2026-12-22,0.45,0.15,0.90,8,low,system,cold Mon-Tue storm; ECMWF wetter
