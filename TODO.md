@@ -25,7 +25,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       the lake-effect cards. Same run: close `live/colorado-2026-12-12` (fill WP/A-Basin/Copper from resort
       reports, Score and lessons, `verified: yes`, Index rows).
 - [ ] **~Wed Dec 16:** check the scorecard scored its first rows.
-- [ ] **Thu Dec 17:** second weekly season note.
+- [ ] **Thu Dec 17:** second weekly season note: first one written by the scan (`pipeline/SCAN.md` §3 step 5); check it happened.
 - [ ] **Fri Dec 18, 9:40 am MT (scheduled):** verify `live/jackson-2026-12-16`. First real rarity test: check the
       light-snow and cold-water tiers against it and the Dec 18–23 signal.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning

@@ -23,7 +23,10 @@ prompts. Read `ROADMAP.md` §1–3 for tiers and rules; this file says what to r
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
     (CABTP, SCEC2, CO070 on most days) means no 700 hPa wind or temperature exists there in that model:
     don't cite one for those sites; use the nearest site with real flow and say so.
-  - `obs`: `latest/obs.md`
+  - `obs`: `latest/obs.md`, and the top of `latest/scorecard.md` (snow at the resort first, water at
+    SNOTEL beside it; ~10 lines each). If a site or lead time runs consistently high or low against the
+    resort's report, or the NBM is beating us there, adjust today's call for it and say so in the live
+    call. Ignore it until a slice has ~5 storms.
   - `climo` (weekly): `latest/climo.md`, only when something is at WATCH or higher (see Think)
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
@@ -153,10 +156,6 @@ the repo or the Project.
   `ATAU1`; Jackson `KJAC`; Targhee `KDIJ` (Driggs); Winter Park `K0CO` (Berthoud Pass); A-Basin
   `COET` (Eisenhower Tunnel); Copper `COVP` (Vail Pass); Steamboat `KSBS`; Aspen `KASE`.
 - Cap: 6 WeatherBell images per run. Colorado only if Aybars asks.
-
-- **Scorecard (obs branch, `latest/scorecard.md`):** read only the table at the top (~10 lines). If
-  a site or lead time runs consistently wet or dry against SNOTEL, or the NBM is beating us there,
-  adjust today's call for it and say so in the live call. Ignore it until a slice has ~5 storms.
 
 ### Short-range guidance trial
 
@@ -377,10 +376,17 @@ and say how close the match is.
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
-5. If the run noticed a system problem (a source that keeps failing, an input that was read but
+5. **Thursdays: the weekly season note** (`live/season-*.md`; ROADMAP §2 asks for it weekly and no run
+   wrote it until Dec 14). From reads this scan already made: rewrite **Standing** (base and % open from
+   today's snow-report pages; a cell today's page doesn't show keeps its old value and date) and **The bar
+   right now**; add the week's storms to the list with their `live/` file or brief; update Chases used,
+   Watching, the "Last updated / Next" line and one Weekly log line. Leave the Availability lines alone
+   unless `DECISIONS.md` has a newer ruling. Keep it to one page. If Thursday's scan didn't run, the next
+   scan does it.
+6. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-6. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`.
-7. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
+7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`.
+8. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
    (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
    its bold opening sentences (Aybars gets it as a phone notification every day). The file carries the same
    link under its title.

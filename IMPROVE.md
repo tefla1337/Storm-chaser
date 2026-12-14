@@ -49,13 +49,12 @@ process, advocate.
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
   run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 
-- [accuracy] **Confidence labels are uncalibrated.** Now measurable: the scorecard reports range hit rate
-  by confidence. Proposal: once a slice has ~5 storms, the reviewer says whether "high" earns it and
-  whether ranges hit ~80%. (Claude, Dec 12)
-- [accuracy] **Scorer caveats to watch.** SNOTEL sits lower than the resorts (water is fair, inches rough);
-  Dec 13's four NBM windows are shifted 6 h and excluded. Skipped rows can hide misses. After
-  two weeks, check that rows are being written every storm day and that the misses list is real.
-  (Claude, Dec 12)
+- [accuracy] **Watch the scorecard once it has rows: calibration and coverage.** Confidence labels are
+  uncalibrated; the scorecard reports range hit rate by confidence. SNOTEL sits lower than the resorts
+  (water is fair, inches rough); Dec 13's four NBM windows are shifted 6 h and excluded; skipped rows can
+  hide misses. Proposal: after two weeks, check that rows are written every storm day and the misses list
+  is real; once a slice has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit
+  ~80%. (Claude, Dec 12; two items merged Dec 14)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
@@ -116,6 +115,17 @@ process, advocate.
   Proposal: keep the mean and spread for the decisive window in each trial entry (SCAN.md now asks for
   it) and compare by hand at verification; if a text or GRIB route to RRFS site numbers turns up, score
   it with `source` = rrfs. Settle at the Jan 3 review. (Claude, Dec 14, session critic note)
+
+- [build] **One failed read can erase a data branch, and the score ledger lives on one.** `flow.yml`, `obs.yml`,
+  `plumes.yml` and `climo.yml` each run `git clone … || start an empty folder`, then force-push a single
+  commit. The fallback is meant for the first run, but any clone failure (a GitHub blip) takes it, and the
+  publish then replaces the branch with only that run's files: the 7 days of model runs and NBM snapshots,
+  `publish-times.csv`, the 30 days of obs, and `scores/` (ledgers and frozen NBM baselines, which can't be
+  rebuilt once `flow` prunes). No history to restore from. Not seen in ~60 runs Dec 11–14; found reading the
+  workflows in the Dec 14 health check. The `storms-<season>` archive is safe (plain push, rejected if it
+  can't fast-forward). Proposal: start empty only when `git ls-remote` says the branch doesn't exist, fail
+  the job on any other error (PR "Don't publish over a data branch that couldn't be read"). Second step,
+  not built: copy `scores/` to the storms branch so the ledger has history. (Claude, Dec 14, session critic note)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
