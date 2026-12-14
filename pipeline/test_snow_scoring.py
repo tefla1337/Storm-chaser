@@ -222,6 +222,28 @@ with tempfile.TemporaryDirectory() as tmp:  # per-storm counting: the final call
     groups = sf.storms_of([r("2026-01-01", f"2026-01-0{d1}", f"2026-01-0{d2}") for d1, d2 in ((1, 2), (2, 3), (5, 5))], "a", "b")
     check([len(g) for g in groups] == [2, 1], "overlapping windows merge into one storm; a gap starts a new one")
 
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT: an update must not be promoted when the full call loses its report
+    t = pathlib.Path(tmp)
+    rows = ("2026-12-13,STORM,2026-12-14,2026-12-16,0.30,0.15,0.55,9,low,system,full,5,14,2026-12-15,2026-12-17\n"
+            "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,6,medium,system,update,3,9,2026-12-16,2026-12-17\n")
+    setup(t, rows=rows, reported=rep("2026-12-15", "steamboat", 3) + rep("2026-12-16", "steamboat", 4) + rep("2026-12-17", "steamboat", 2))
+    late = dt.datetime(2026, 12, 25, 18, tzinfo=dt.timezone.utc)
+    s = run(t, late)
+    check(len(s) == 2 and "| Snow: storms (final call each) | 1 | 100% |" in card(t) and "| Snow: every row | 2 | 100% |" in card(t),
+          "a full call and a narrower update: one storm, its final call is the full Dec 13 call")
+    more(t, rep("2026-12-15", "steamboat", 3, kind="estimated"))
+    s = run(t, late)
+    check(len(s) == 1 and s[0]["note"] == "update" and "| Snow: storms (final call each) | 0 |" in card(t)
+          and "| Snow: every row | 1 | 100% |" in card(t) and "1 have a final call" in card(t) and "0 of those are scored and counted" in card(t),
+          "Dec 15's report corrected to an estimate: zero finals; the update stays in every-row stats and is not promoted")
+    more(t, rep("2026-12-15", "steamboat", 3, kind="history"))
+    run(t, late)
+    check("| Snow: storms (final call each) | 0 |" in card(t), "the same with a history fill: the full call is shown, not counted, and the update is still not promoted")
+    more(t, rep("2026-12-15", "steamboat", 3))
+    run(t, late)
+    check("| Snow: storms (final call each) | 1 | 100% |" in card(t) and "| Snow: every row | 2 | 100% |" in card(t),
+          "restoring the report brings back the original final call")
+
 with tempfile.TemporaryDirectory() as tmp:  # one storm count throughout the water table too
     t = pathlib.Path(tmp)
     rows = ("2026-12-13,STORM,2026-12-14,2026-12-16,0.30,0.15,0.55,5,medium,system,t\n"

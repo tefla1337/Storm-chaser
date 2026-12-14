@@ -69,7 +69,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
-SCORER = "2026-12-14b"
+SCORER = "2026-12-14c"
 MIN_STORM = 0.5      # inches of water (site mean) in a run of wet days = a storm worth forecasting
 WET_DAY = 0.1        # a day counts as wet at this much water
 ALPHA = 0.2          # lo-hi is logged as ~P10-P90, a central 80% interval
@@ -373,14 +373,16 @@ def water_note(w, snow_err):
 
 
 def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
-    """Returns (scored, waiting, unscorable). Writes the snow ledger and frozen NBM snow."""
+    """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow.
+    windows: every logged row with its own snow range and mornings, scored or not, so storms are grouped
+    on what was issued, not on what happened to be scorable (ChatGPT review of PR 6)."""
     (resorts, beside), reported = load_resorts(main_dir), load_reported(main_dir)
     today = now.astimezone(MT).date()
     frozen_p = obs_dir / "scores" / "nbm_snow_frozen.json"
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
     ledger_p = obs_dir / "scores" / "snow_ledger.csv"
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
-    new_entries, scored, waiting, unscorable = [], [], [], []
+    new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     for r in rows:
         ml = num(r.get("snow_ml"))
         resort = resorts.get(r["site"])
@@ -388,6 +390,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             continue
         key = key_of(r)
         first, last, how = snow_window(r)
+        if how == "explicit" and num(r.get("snow_lo")) is not None and num(r.get("snow_hi")) is not None:
+            windows.append({"key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
+                            "snow_from": first, "snow_to": last})
         rec = issue_record(main_dir, r["issued"])
         if key not in frozen:
             v = nbm_snow_for(r, flow_dir, rec, first, last)
@@ -448,7 +453,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             if v is not None:
                 other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
         scored.append({
-            **r, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
+            **r, "key": key, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
             "verified": verified, "counted": ranged and verified,
             "lead": (first - d(r["issued"])).days, "obs_snow": o, "revision": prev["revision"],
             "provenance": "+".join(sorted(set(json.loads(prev["provenance"] or "{}").values()))),
@@ -474,10 +479,10 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
-    return scored, waiting, unscorable
+    return scored, waiting, unscorable, windows
 
 
-def snow_section(scored, waiting, unscorable):
+def snow_section(scored, waiting, unscorable, windows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
            "summed over the report mornings each call named. Range = our low-high, ~P10-P90, so ~80% should hit. "
@@ -501,7 +506,11 @@ def snow_section(scored, waiting, unscorable):
             return (f"| {title} | {n} | {pct(n, hits)} | {st.mean(x['width'] for x in xs):.1f} | "
                     f"{st.mean(x['iscore'] for x in xs):.1f} | {st.mean(abs(x['err']) for x in xs):.1f} | "
                     f"{st.mean(x['err'] for x in xs):+.1f} | {nb} |")
-        storms, finals = final_calls(sysrows, "snow_from", "snow_to")
+        # Storms and their final calls come from every issued window; a final call then counts only if
+        # that same row is scored and counted. An update can't be promoted because the full call lost its report.
+        storms, issued_finals = final_calls([w for w in windows if w["source"] == "system"], "snow_from", "snow_to")
+        by_key = {x["key"]: x for x in sysrows}
+        finals = [by_key[f["key"]] for f in issued_finals if f["key"] in by_key]
         out += ["| Slice | N | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
                 "|---|---|---|---|---|---|---|---|",
                 block("Snow: storms (final call each)", finals), block("Snow: every row", sysrows)]
@@ -516,10 +525,11 @@ def snow_section(scored, waiting, unscorable):
         for s in sorted({x["site"] for x in sysrows}):
             xs = [x for x in sysrows if x["site"] == s]
             out.append(block(f"Snow: {s} ({xs[0]['resort']})", xs))
-        out += ["", f"Storms: {len(storms)} (rows for one site whose report mornings overlap or touch are one storm). "
-                f"{len(finals)} have a final call: the last row issued before the storm's first morning that covers "
-                f"all of it. The other {len(storms) - len(finals)} have only narrower or mid-storm updates; those rows "
-                "count under \"every row\" only."]
+        out += ["", f"Storms: {len(storms)} (every issued row for one site whose report mornings overlap or touch is one "
+                f"storm). {len(issued_finals)} have a final call: the last row issued before the storm's first morning "
+                f"that covers all of it; {len(finals)} of those are scored and counted. A storm with only narrower or "
+                "mid-storm updates, or whose final call has no verified report, is not in the final-call rate; its "
+                "rows count under \"every row\" only."]
         misses = [x for x in sysrows if not x["hit"]]
         if misses:
             kinds = {}
@@ -639,9 +649,9 @@ def main():
 
     water_by_key = {key_of(x): x for x in scored}
     try:
-        snow_scored, snow_waiting, snow_unscorable = score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key)
+        snow_scored, snow_waiting, snow_unscorable, snow_windows = score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key)
     except Exception as e:  # the snow score must never take the water score down with it
-        snow_scored, snow_waiting, snow_unscorable = [], [], []
+        snow_scored, snow_waiting, snow_unscorable, snow_windows = [], [], [], []
         print(f"snow scoring failed: {e!r}")
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
@@ -670,7 +680,7 @@ def main():
     out = ["# Forecast scorecard (generated)", "",
            f"Updated {now:%Y-%m-%d %H:%MZ}. Snow at the resort is the primary score; water at SNOTEL is kept beside "
            "it as a second measure.", ""]
-    out += snow_section(snow_scored, snow_waiting, snow_unscorable)
+    out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "
@@ -715,10 +725,14 @@ def main():
         blind = [x for x in scored if x.get("source") == "blind"]
         if blind:
             out.append(block("Blind second forecaster", blind))
-        storms, finals = final_calls(sysrows, "_a", "_b")
-        out += ["", f"Storms: {len(storms)} (rows for one site whose days overlap or touch are one storm). {len(finals)} have "
-                "a final call (the last row issued before the storm's first day that covers all of it): "
-                f"{sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
+        # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
+        logged = [{"key": key_of(r), "site": r["site"], "source": "system", "issued": r["issued"],
+                   "_a": d(r["start"]), "_b": d(r["end"])} for r in rows if r.get("source", "system") in ("", "system")]
+        storms, issued_finals = final_calls(logged, "_a", "_b")
+        finals = [water_by_key[f["key"]] for f in issued_finals if f["key"] in water_by_key]
+        out += ["", f"Storms: {len(storms)} (every logged row for one site whose days overlap or touch is one storm). "
+                f"{len(issued_finals)} have a final call (the last row issued before the storm's first day that covers all "
+                f"of it); {len(finals)} of those are scored: {sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
         out += ["", "### Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
