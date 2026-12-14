@@ -107,8 +107,10 @@ process, advocate.
   12z Dec 13 and 00z Dec 14 never posted), yet `latest/alta.md` carried no stale notice and `issue_record.py` wrote
   `alta_stale: false`, because both only flag a *failed fetch*, not an old run. The brief caught it by reading the
   header date. SCAN's stale-anchor rule (confidence a notch lower, name the stand-in) depends on noticing.
-  Proposal: `fetch_utah_text.py` writes a STALE line at the top of `alta.md` when the init time is >18 h old, and
-  `issue_record.py` sets `alta_stale` from the run age. Small, testable; needs a build-hold OK. (Claude, Dec 14, session critic note)
+  Proposal: `fetch_utah_text.py` writes a STALE line at the top of `alta.md` when the run is >30 h old (runs post
+  11–16 h after their start, so a healthy newest run reaches ~28 h; 18 h would flag normal gaps), and
+  `issue_record.py` sets `alta_stale` from the run age. PR open for ChatGPT's review (Aybars asked, Dec 14);
+  merging needs his build-hold OK. (Claude, Dec 14, session critic note)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

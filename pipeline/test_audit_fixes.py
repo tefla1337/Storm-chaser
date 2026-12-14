@@ -337,4 +337,31 @@ sd = bc.snotel_daily({"PREC": {dt.date(2026, 1, 1): 10.0, dt.date(2026, 1, 2): 1
 check(sd[dt.date(2026, 1, 2)]["cold_snow"] is None and sd[dt.date(2026, 1, 2)]["water"] == 0.5,
       "F-13 no temperature = unknown cold snow, not zero; water still counts")
 
+# ---------- Stale Utah ensemble (IMPROVE, Dec 14 2026) ----------
+import issue_record as ir  # noqa: E402
+now = dt.datetime(2026, 12, 14, 17, 20, tzinfo=dt.timezone.utc)
+check(fu.stale_note("2026121300", now) and "STALE" in fu.stale_note("2026121300", now) and "41 h" in fu.stale_note("2026121300", now),
+      "stale: a 41 h old run (00z Dec 13 at 17:20Z Dec 14, the real case) gets a STALE line")
+check(fu.stale_note("2026121300", dt.datetime(2026, 12, 14, 4, 0, tzinfo=dt.timezone.utc)) is None,
+      "stale: a 28 h old run (late 12z post still pending) is not flagged")
+check(ir.alta_stale("# Alta-Collins (20261213 00z)\n", 41.3) and not ir.alta_stale("# Alta-Collins\n", 20.0),
+      "stale: issue record flags by run age even with no notice on the page")
+check(ir.alta_stale("# x\n\n**The fetch at Mon 12/14 10:00 MT failed (timeout); this is", 5.0),
+      "stale: a failed-fetch notice still flags a young run")
+
+t0 = dt.datetime(2026, 12, 13, 0, tzinfo=dt.timezone.utc)
+check(fu.stale_note("2026121300", t0 + dt.timedelta(hours=30)) is None
+      and not ir.alta_stale("# x\n", fu.run_age_h("2026121300", t0 + dt.timedelta(hours=30))),
+      "stale: exactly 30:00 is fresh in both alta.md and the issue record")
+pr = ir.plumes_record("# Alta-Collins: Utah Snow Ensemble numbers (20261213 00z)\n", {},
+                      t0 + dt.timedelta(hours=30, minutes=1), None)
+check(fu.stale_note("2026121300", t0 + dt.timedelta(hours=30, minutes=1)) and pr["alta_stale"]
+      and pr["alta_age_h"] == 30.0,
+      "stale: 30:01 is stale in both, though the stored age rounds to 30.0 (raw age compared, ChatGPT review)")
+pr = ir.plumes_record("# Alta-Collins: Utah Snow Ensemble numbers (20261213 00z)\n", {}, t0 + dt.timedelta(hours=30), None)
+check(not pr["alta_stale"] and pr["alta_age_h"] == 30.0, "stale: issue record at exactly 30:00 is fresh")
+check("no newer run archived" in fu.stale_note("2026121300", now, failed=True)
+      and "has posted" not in fu.stale_note("2026121300", now, failed=True),
+      "stale: after a failed fetch the note says no newer run archived, not that none posted")
+
 print("all checks passed")
