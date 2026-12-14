@@ -1,6 +1,16 @@
 {
   "_note": "Sites for the plume archive (Utah Snow Ensemble). Codes come from weather.utah.edu (r= in the page address). Agreed with Aybars Dec 11 2026.",
   "keep_days": 7,
+  "_storm_archive_note": "Storm archive (Aybars, Dec 14 2026): plumes and model numbers kept for storms with a live/ log, on a storms-<season> branch (pipeline/archive_storms.py; rule and reasons in its header). site_names maps the names used in a live file's `sites:` line to plume codes; add a name here when a live file uses a new one. max_mb stops the copying before the branch gets heavy.",
+  "storm_archive": {
+    "max_mb": 800,
+    "ens_12z_within_h": 72,
+    "rrfs_hours": [6, 18],
+    "rrfs_within_h": 60,
+    "flow_hours": [0, 12],
+    "site_names": {"alta": "CLN", "snowbird": "CLN", "jhmr": "JHRV", "jackson": "JHRV", "jacksonhole": "JHRV", "targhee": "GTFM", "grandtarghee": "GTFM", "steamboat": "STORM", "winterpark": "CABTP", "abasin": "SCEC2", "arapahoebasin": "SCEC2", "copper": "CO070", "snowmass": "SMASS", "aspen": "SMASS", "highlands": "SMASS", "aspenhighlands": "SMASS"},
+    "region_default": {"utah": ["CLN"], "jackson": ["JHRV"], "colorado": ["STORM", "CABTP", "SCEC2", "CO070", "SMASS"]}
+  },
   "ensemble_sites": [
     {"code": "CLN",   "name": "Alta-Collins",          "for": "Alta/Snowbird"},
     {"code": "JHRV",  "name": "JHMR-Rendezvous Bowl",  "for": "Jackson Hole"},
