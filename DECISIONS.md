@@ -23,6 +23,8 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
   avalanche center's 5AM–5AM sheet, the data that report is built from. Aybars confirmed: "the bowl is fine". → `SCAN.md`, `pipeline/obs.json`
 - Water at the scored plot (the same sheet gives Rendezvous Bowl's water and density): build it as a PR for
   ChatGPT, a build-hold exception. → PR "Score water at the plot" 
+- PR 8 (plot water) merged at Aybars's instruction after ChatGPT's re-review of head 9b1cbd7 found no
+  blocker. Phillips Bench stays a separate comparison; Alta and a plot-water NBM baseline wait. → `pipeline/score_forecasts.py`
 - PRs 6 (snow score) and 7 (storm archive) merged now, ahead of ChatGPT's re-review of the final heads, so
   Wednesday's calls are logged with snow ranges and the cited Dec 14 RRFS plumes are kept before they
   prune. Anything ChatGPT finds at those heads is a follow-up fix on main. → `pipeline/score_forecasts.py`,
