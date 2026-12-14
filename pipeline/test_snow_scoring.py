@@ -381,6 +381,30 @@ with tempfile.TemporaryDirectory() as tmp:  # ChatGPT (PR 8): invalid amounts, a
     check([r["slug"] for reps in cfg["reports"].values() for r in reps if r.get("water") is True] == [RB],
           "the opt-in is a boolean in obs.json, and only Rendezvous Bowl has it")
 
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT (PR 8, 5cdb1b4): a correction with no valid snow value
+    t = pathlib.Path(tmp)
+    late = dt.datetime(2026, 12, 25, 18, tzinfo=dt.timezone.utc)
+    for bad, kind in (("", "estimated"), ("nan", "estimated"), ("", "reported"), ("-3", "reported")):
+        jsetup(t, reported=rep("2026-12-16", RB, 5, swe=0.4))
+        if (t / "obs/scores/snow_ledger.csv").exists():
+            (t / "obs/scores/snow_ledger.csv").unlink()
+        s = run(t, late)
+        check(s[0]["hit"] == "True" and s[0]["pw_counted"] == "True", f"[{bad!r}/{kind}] a valid 5 in on 0.40 in scores snow and plot water")
+        more(t, rep("2026-12-16", RB, bad, kind=kind, swe=0.4))
+        s = run(t, late)
+        led = ledger(t)
+        check(s == [] and len(led) == 2 and led[1]["obs_snow"] == "" and led[1]["reason"].startswith("invalidated")
+              and "| Snow: every row" not in card(t) and "### Water at the scored plot" not in card(t),
+              f"[{bad!r}/{kind}] the latest row has no valid snow: both old scores stop counting, one invalidation appended")
+        run(t, late)
+        check(len(ledger(t)) == 2, f"[{bad!r}/{kind}] reruns while invalid add nothing")
+        more(t, rep("2026-12-16", RB, 5, swe=0.4))
+        s = run(t, late)
+        run(t, late)
+        led = ledger(t)
+        check(len(s) == 1 and s[0]["pw_counted"] == "True" and len(led) == 3 and led[2]["reason"] == "restored",
+              f"[{bad!r}/{kind}] a valid correction restores snow and plot water once; reruns add nothing")
+
 with tempfile.TemporaryDirectory() as tmp:  # plot water missing or uncalled never blocks the snow score
     t = pathlib.Path(tmp)
     row2 = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,9,low,system,t,5,14,2026-12-16,2026-12-17,0.70,0.40,1.10\n"

@@ -279,7 +279,8 @@ def stakes_apart(a, b):
 
 
 def load_reported(main_dir):
-    """(resort, morning) -> {"snow", "kind", "window"}. Append-only file; the last row for a key wins."""
+    """(resort, morning) -> {"snow", "kind", "window", "swe"}. Append-only file; the last row for a key wins,
+    including a correction with a blank or invalid snow value: that morning then has no report (snow None)."""
     p = main_dir / "live" / "reported.csv"
     out = {}
     if not p.exists():
@@ -291,11 +292,9 @@ def load_reported(main_dir):
                 day = d(r["morning"]).isoformat()
             except Exception:
                 continue
-            if v is None:
-                continue
             out[(r["resort"].strip(), day)] = {"snow": v, "kind": (r.get("kind") or "").strip().lower(),
                                                "window": (r.get("window") or "").strip().lower(),
-                                               "swe": num(r.get("swe_24h"))}
+                                               "swe": num(r.get("swe_24h")) if v is not None else None}
     return out
 
 
@@ -328,6 +327,8 @@ def snow_obs(resort, reported, first, last):
         rep = reported.get((resort, x))
         if rep is None:
             return None, {}, {}, f"no {resort} report for {x}"
+        if rep["snow"] is None:
+            return None, {}, {}, f"{resort} {x}: latest row has no valid snow amount"
         if rep["kind"] not in ("reported", "history"):
             return None, {}, {}, f"{resort} {x} is {rep['kind'] or 'unlabelled'}, not a resort report"
         daily[x] = rep["snow"]
