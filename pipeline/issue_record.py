@@ -44,6 +44,18 @@ def alta_stale(page, age_h):
     return failed or (age_h is not None and age_h > STALE_HOURS)
 
 
+def plumes_record(alta, pm, now, published):
+    """The plumes part of the issue record. Staleness compares the raw run age; the stored age is rounded."""
+    m = re.search(r"\((\d{8}) (\d{2})z\)", alta.split("\n", 1)[0])
+    alta_run = m.group(1) + m.group(2) if m else None
+    age = run_age_h(alta_run, now) if alta_run else None
+    return {"published": published,
+            "ens_run": ((pm.get("products") or {}).get("ens") or {}).get("latest_complete_run"),
+            "alta_run": alta_run,
+            "alta_age_h": round(age, 1) if age is not None else None,
+            "alta_stale": alta_stale(alta, age)}
+
+
 def short_run(rc):
     return f"{rc[4:6]}/{rc[6:8]} {rc[8:]}z" if rc else "none"
 
@@ -71,13 +83,8 @@ def main():
 
     pm = json.loads(show("plumes", "manifest.json") or "{}")
     alta = show("plumes", "latest/alta.md") or ""
-    m = re.search(r"\((\d{8}) (\d{2})z\)", alta.split("\n", 1)[0])
-    alta_run = m.group(1) + m.group(2) if m else None
-    rec["plumes"] = {"published": (git("log", "-1", "--format=%cI", "refs/remotes/origin/plumes") or "").strip() or None,
-                     "ens_run": ((pm.get("products") or {}).get("ens") or {}).get("latest_complete_run"),
-                     "alta_run": alta_run,
-                     "alta_age_h": round(run_age_h(alta_run, now), 1) if alta_run else None}
-    rec["plumes"]["alta_stale"] = alta_stale(alta, rec["plumes"]["alta_age_h"])
+    rec["plumes"] = plumes_record(alta, pm, now,
+                                  (git("log", "-1", "--format=%cI", "refs/remotes/origin/plumes") or "").strip() or None)
 
     obs_files = sorted((git("ls-tree", "--name-only", "refs/remotes/origin/obs", "daily/") or "").split())
     snap = json.loads(show("obs", obs_files[-1]) or "{}") if obs_files else {}

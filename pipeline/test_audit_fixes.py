@@ -349,4 +349,19 @@ check(ir.alta_stale("# Alta-Collins (20261213 00z)\n", 41.3) and not ir.alta_sta
 check(ir.alta_stale("# x\n\n**The fetch at Mon 12/14 10:00 MT failed (timeout); this is", 5.0),
       "stale: a failed-fetch notice still flags a young run")
 
+t0 = dt.datetime(2026, 12, 13, 0, tzinfo=dt.timezone.utc)
+check(fu.stale_note("2026121300", t0 + dt.timedelta(hours=30)) is None
+      and not ir.alta_stale("# x\n", fu.run_age_h("2026121300", t0 + dt.timedelta(hours=30))),
+      "stale: exactly 30:00 is fresh in both alta.md and the issue record")
+pr = ir.plumes_record("# Alta-Collins: Utah Snow Ensemble numbers (20261213 00z)\n", {},
+                      t0 + dt.timedelta(hours=30, minutes=1), None)
+check(fu.stale_note("2026121300", t0 + dt.timedelta(hours=30, minutes=1)) and pr["alta_stale"]
+      and pr["alta_age_h"] == 30.0,
+      "stale: 30:01 is stale in both, though the stored age rounds to 30.0 (raw age compared, ChatGPT review)")
+pr = ir.plumes_record("# Alta-Collins: Utah Snow Ensemble numbers (20261213 00z)\n", {}, t0 + dt.timedelta(hours=30), None)
+check(not pr["alta_stale"] and pr["alta_age_h"] == 30.0, "stale: issue record at exactly 30:00 is fresh")
+check("no newer run archived" in fu.stale_note("2026121300", now, failed=True)
+      and "has posted" not in fu.stale_note("2026121300", now, failed=True),
+      "stale: after a failed fetch the note says no newer run archived, not that none posted")
+
 print("all checks passed")

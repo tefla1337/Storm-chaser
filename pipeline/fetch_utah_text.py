@@ -205,14 +205,16 @@ def run_age_h(run, now):
     return (now - dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
 
 
-def stale_note(run, now):
+def stale_note(run, now, failed=False):
     """A STALE line for the top of alta.md when no newer run has posted (IMPROVE, Dec 14 2026). The failed-fetch
     notice only covers our side; this covers the site not posting. None when the run is fresh enough."""
     age = run_age_h(run, now)
     if age <= STALE_HOURS:
         return None
     return (f"**STALE: the {run[:8]} {run[8:]}z run is {age:.0f} h old at this check "
-            f"({now.astimezone(MT):%a %m/%d %H:%M} MT); no newer run has posted. Runs normally post 11-16 h after "
+            f"({now.astimezone(MT):%a %m/%d %H:%M} MT); "
+            f"{'no newer run archived (our fetch failed, so whether one posted is unknown)' if failed else 'no newer run has posted'}"
+            f". Runs normally post 11-16 h after "
             f"their start, so the newest should be under ~28 h old. Treat these numbers as a stale anchor "
             f"(SCAN.md, Weighing it).**")
 
@@ -252,7 +254,7 @@ def main():
             head, rest = page.split("\n", 1)
             page = (f"{head}\n\n**The fetch at {now.astimezone(MT):%a %m/%d %H:%M} MT failed ({failed}); "
                     f"this is still the {history[-1]['run'][:8]} {history[-1]['run'][8:]}z run.**\n{rest}")
-        if note := stale_note(history[-1]["run"], now):
+        if note := stale_note(history[-1]["run"], now, failed=bool(failed)):
             head, rest = page.split("\n", 1)
             page = f"{head}\n\n{note}\n{rest}"
         (latest / "alta.md").write_text(page)
