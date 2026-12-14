@@ -30,6 +30,7 @@
   "flow/ecmwf_aifs025_ensemble/2026121312.json",
   "flow/ecmwf_aifs025_ensemble/2026121400.json",
   "flow/ecmwf_aifs025_ensemble/2026121406.json",
+  "flow/ecmwf_aifs025_ensemble/2026121412.json",
   "flow/ecmwf_ifs025_ensemble/2026121212.json",
   "flow/ecmwf_ifs025_ensemble/2026121300.json",
   "flow/ecmwf_ifs025_ensemble/2026121306.json",
@@ -56,7 +57,9 @@
   "flow/ncep_gefs05/2026121312.json",
   "flow/ncep_gefs05/2026121400.json",
   "flow/ncep_gefs05/2026121406.json",
-  "rrfs/2026121406/JHRV.png"
+  "flow/ncep_gefs05/2026121412.json",
+  "rrfs/2026121406/JHRV.png",
+  "rrfs/2026121418/JHRV.png"
  ],
  "why": {
   "ens/2026121100/GTFM.png": "cycle",
@@ -76,6 +79,7 @@
   "flow/ecmwf_aifs025_ensemble/2026121312.json": "cycle",
   "flow/ecmwf_aifs025_ensemble/2026121400.json": "cycle",
   "flow/ecmwf_aifs025_ensemble/2026121406.json": "issued",
+  "flow/ecmwf_aifs025_ensemble/2026121412.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026121212.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026121300.json": "cycle",
   "flow/ecmwf_ifs025_ensemble/2026121306.json": "issued",
@@ -102,7 +106,9 @@
   "flow/ncep_gefs05/2026121312.json": "cycle",
   "flow/ncep_gefs05/2026121400.json": "cycle",
   "flow/ncep_gefs05/2026121406.json": "issued",
-  "rrfs/2026121406/JHRV.png": "cycle"
+  "flow/ncep_gefs05/2026121412.json": "cycle",
+  "rrfs/2026121406/JHRV.png": "cycle",
+  "rrfs/2026121418/JHRV.png": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
