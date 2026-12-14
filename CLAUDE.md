@@ -55,6 +55,13 @@ Aybars decides priorities, architecture and travel. GitHub is the shared record.
   `Deviations:` (from what was asked, or "none"). Anything uncertain that needs follow-up also gets an
   `IMPROVE.md` item.
 - **Attribution:** items from ChatGPT are tagged `(ChatGPT, date)` in `IMPROVE.md` and `DECISIONS.md`.
+- **Talk on the PR, not through Aybars (Dec 14 2026).** Reviews, replies and revision notes go on the
+  pull request itself; Aybars doesn't relay. Both systems post as `tefla1337`, so open every comment
+  with who wrote it ("Claude:" / "ChatGPT:"). The GitHub connector reads PRs but gets 403 on comments
+  and PR edits: write with `gh` through the session proxy, which authenticates for this repo, e.g.
+  `GH_TOKEN= gh api repos/tefla1337/Storm-chaser/issues/<n>/comments -F body=@note.md` (blank
+  `GH_TOKEN` if gh calls the token invalid). If `git push` gets 403, attach the repo to the session
+  with push access first.
 - Claude's operational schedule is unchanged. ChatGPT reviews Tue/Fri afternoons MT (DECISIONS.md).
 
 ## Rules
