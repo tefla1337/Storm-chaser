@@ -63,6 +63,12 @@ process, advocate.
   in `sources_read`, filling Hours from the D-1 discussion's stated duration (labeled as forecast); then
   check whether ≥24 h vs ≤12 h splits the D-1 ratios. If it does, add it to the card's **When**. (Claude, Dec 13)
 
+- [build] **The 5:17 pm look often misses the 12z Utah ensemble.** `plumes` `publish-times.csv`: Dec 11 12z
+  posted 23:15Z (4:15 pm MT), Dec 12 12z at 04:12Z (9:12 pm), Dec 13 12z not in by the 00:18Z capture; the
+  Dec 13 afternoon update ran on the 00z Alta plume. SCAN.md says "~4–4:15 pm, one came at ~9 pm".
+  Proposal: no schedule change yet; the afternoon update must name the Alta plume cycle it used, and after
+  a week of publish times decide whether Utah plume news waits for the next morning. (review Dec 13)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
