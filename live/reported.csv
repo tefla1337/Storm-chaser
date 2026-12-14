@@ -11,7 +11,8 @@
 # was read instead (rolling-10am = an automated station's last 24 h at scan time). Only kind reported on
 # window report counts toward a hit rate; history and other windows are shown beside the call, not counted.
 # swe_24h: inches of water the same stake reported for the same 24 h, where it reports water (the avalanche
-# center's plots at Jackson: the sheet's SWE column). Blank elsewhere. Scored against pw_* in forecasts.csv.
+# center's plots at Jackson: the sheet's SWE column, a preliminary estimate). Blank elsewhere. Scored against
+# pw_* in forecasts.csv only for a stake with "water": true in pipeline/obs.json.
 morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h
 2026-12-12,alta,8,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,snowbird,5,history,,,,2026-12-14,from the Dec 14 brief table

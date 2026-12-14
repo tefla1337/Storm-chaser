@@ -8,9 +8,9 @@
 # snow_lo-snow_hi (~10th-90th percentile) are inches in the resort's own report, summed over the report
 # mornings snow_from..snow_to (MT dates). A call for "Wednesday morning's report" has both = Wednesday.
 # The resort scored for each site is its primary entry in pipeline/obs.json "reports".
-# Plot water (only where that entry says the stake reports water: Jackson's Rendezvous Bowl): pw_ml and
-# pw_lo-pw_hi are inches of water at that stake for the same report mornings as the snow call. It is the
-# water the snow number was built from (snow = water x ratio), so a miss can be split into storm or ratio.
+# Plot water (only where that entry has "water": true: Jackson's Rendezvous Bowl): pw_ml and
+# pw_lo-pw_hi are inches of water at that stake for the same report mornings as the snow call: the water
+# the snow number was built from (snow = water x ratio). Scored only on rows whose snow call counts.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front

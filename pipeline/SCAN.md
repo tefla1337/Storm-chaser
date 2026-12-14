@@ -369,9 +369,10 @@ and say how close the match is.
    site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings
    `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning,
    Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point.
-   Where the scored stake reports its own water (`obs.json` "reports", `water`: Jackson's Rendezvous Bowl),
-   also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the
-   water the snow number was built from. That is what splits a miss into storm or ratio.
+   Where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also
+   give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the
+   snow number was built from. The scorecard then shows the water error and the called and observed
+   ratios side by side; it does not say which one caused a miss, and neither should the brief on that alone.
    Water at SNOTEL stays in the row as the second measure. Dry days need no row;
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief

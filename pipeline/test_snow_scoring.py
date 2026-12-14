@@ -293,25 +293,93 @@ with tempfile.TemporaryDirectory() as tmp:  # plot water: the same stake and mor
     jsetup(t, reported=rep("2026-12-16", RB, 9, swe=0.5) + rep("2026-12-16", "jacksonhole-raymer", 11, swe=0.8))
     s = run(t)
     check(s[0]["resort"] == RB and s[0]["hit"] == "False" and s[0]["obs_pw"] == "0.5" and s[0]["pw_hit"] == "True"
-          and s[0]["obs_density"] == "5.6" and s[0]["fc_ratio"] == "12.5" and s[0]["obs_ratio"] == "18.0",
-          "Rendezvous Bowl: 9 in on 0.5 in of water against 5 in on 0.40: snow missed, plot water hit, density and ratios recorded")
-    check(s[0]["water"] == "plot water in range: the snow-to-water ratio was off (called 12.5:1, fell 18:1)",
-          "with water from the same stake and mornings the miss is named as the ratio, and SNOTEL (which was far over) is not consulted")
+          and s[0]["obs_density"] == "5.6" and s[0]["fc_ratio"] == "12.5" and s[0]["obs_ratio"] == "18.0" and s[0]["pw_err"] == "-0.1",
+          "Rendezvous Bowl: 9 in on 0.5 in of water against 5 in on 0.40: plot water, density, error and both ratios recorded")
     c = card(t)
     check("### Water at the scored plot" in c and "| Plot water: every row | 1 | 100% |" in c and "12:1 vs 18:1 (n=1)" in c
-          and "0.40 (0.20-0.60) → 0.5\", 5.6%" in c, "the scorecard shows the plot-water score and called vs fell ratio")
+          and '0.40 (0.20-0.60) → 0.5", error -0.10", in range; called 12.5:1, fell 18:1' in c and "preliminary" in c,
+          "the scorecard shows the call, what fell, the signed error, the range result and both ratios")
+    check(s[0]["water"] == "water also under-forecast" and "ratio was off" not in c and "names the cause" not in c,
+          "the SNOTEL note stays separate and nothing on the card names a cause")
     run(t)
     check(len(ledger(t)) == 1 and ledger(t)[0]["obs_pw"] == "0.5", "idempotent, with the plot water in the ledger")
     more(t, rep("2026-12-16", RB, 9, swe=0.9, note="water corrected"))
     s = run(t)
     led = ledger(t)
     check(len(led) == 2 and led[1]["obs_pw"] == "0.9" and led[0]["obs_pw"] == "0.5" and s[0]["pw_hit"] == "False"
-          and s[0]["water"] == "plot water also under-forecast",
-          "a corrected plot water appends a revision; water and snow both under-called reads as the storm")
+          and 'error -0.50", out of range; called 12.5:1, fell 10:1' in card(t),
+          "a corrected plot water appends a revision; water and ratio both off are shown side by side, with no verdict")
     more(t, rep("2026-12-16", RB, 9, kind="history", swe=0.9))
     s = run(t)
     check(s[0]["pw_counted"] == "False" and s[0]["counted"] == "False" and "### Water at the scored plot" not in card(t),
           "plot water follows the same eligibility as snow: a history fill is shown, not counted")
+
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT (PR 8): equal ratios, undefined ratios
+    t = pathlib.Path(tmp)
+    eq = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,3,medium,system,t,2,4,2026-12-16,2026-12-16,0.24,0.15,0.45\n"
+    jsetup(t, rows=eq, reported=rep("2026-12-16", RB, 5, swe=0.4))
+    s = run(t)
+    c = card(t)
+    check(s[0]["hit"] == "False" and s[0]["pw_hit"] == "True" and s[0]["fc_ratio"] == "12.5" and s[0]["obs_ratio"] == "12.5"
+          and 'error -0.16", in range; called 12.5:1, fell 12.5:1' in c and "ratio was off" not in c,
+          "3 in on 0.24 against 5 in on 0.40: the same 12.5:1 both times, a water hit and a snow miss, and no blame on the ratio")
+    dry = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,0,medium,system,t,0,1,2026-12-16,2026-12-16,0,0,0.10\n"
+    jsetup(t, rows=dry, reported=rep("2026-12-16", RB, 0, swe=0))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    s = run(t)
+    check(s[0]["hit"] == "True" and s[0]["pw_hit"] == "True" and s[0]["obs_pw"] == "0.0" and s[0]["obs_ratio"] == "" and s[0]["fc_ratio"] == ""
+          and "called ratio n/a, fell ratio n/a" in card(t) and "| Plot water: every row | 1 | 100% | 0.10 | 0.00 | +0.00 | — |" in card(t),
+          "a dry morning: zeros are legitimate, both ratios are undefined and shown as n/a, nothing is diagnosed")
+
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT (PR 8): plot water never counts on a snow row that doesn't
+    t = pathlib.Path(tmp)
+    base = "2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,9,medium,system,{n},{lo},{hi},2026-12-16,2026-12-16,0.50,0.30,0.70\n"
+    for n, lo, hi in (("no lower", "", "12"), ("no upper", "5", ""), ("reversed", "12", "5")):
+        jsetup(t, rows=base.format(n=n, lo=lo, hi=hi), reported=rep("2026-12-16", RB, 9, swe=0.5))
+        if (t / "obs/scores/snow_ledger.csv").exists():
+            (t / "obs/scores/snow_ledger.csv").unlink()
+        s = run(t)
+        check(s[0]["ranged"] == "False" and s[0]["pw_counted"] == "False" and "### Water at the scored plot" not in card(t),
+              f"snow bounds {n}: the snow row doesn't count, so its plot-water hit doesn't either")
+    # a later reversed-range row for the same morning must not disturb the storm's final call
+    good = base.format(n="good", lo="5", hi="12")
+    bad = "2026-12-15,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,9,medium,system,bad,12,5,2026-12-16,2026-12-16,0.50,0.30,0.70\n"
+    jsetup(t, rows=good, reported=rep("2026-12-16", RB, 9, swe=0.5))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    run(t)
+    one = card(t)
+    jsetup(t, rows=good + bad, reported=rep("2026-12-16", RB, 9, swe=0.5))
+    run(t)
+    check("| Snow: storms (final call each) | 1 | 100% |" in one and "| Snow: storms (final call each) | 1 | 100% |" in card(t)
+          and "| Plot water: every row | 1 | 100% |" in card(t),
+          "a later row with a reversed snow range leaves the final-call count at 1 and the plot-water count at 1")
+
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT (PR 8): invalid amounts, and the opt-in
+    t = pathlib.Path(tmp)
+    jsetup(t, reported=rep("2026-12-16", RB, 9, swe="nan"))
+    s = run(t)
+    check(s[0]["obs_snow"] == "9.0" and s[0]["obs_pw"] == "" and s[0]["pw_counted"] == "False" and "nan" not in card(t),
+          "a NaN plot water is not an amount: the snow score stands, the plot water is blank")
+    jsetup(t, reported=rep("2026-12-16", RB, 9, swe=-0.5))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    s = run(t)
+    check(s[0]["obs_pw"] == "" and s[0]["obs_density"] == "" and s[0]["pw_counted"] == "False", "a negative plot water is rejected: no negative density, no counted miss")
+    jsetup(t, rows=JROW.replace(",0.40,0.20,0.60\n", ",nan,0.20,0.60\n"), reported=rep("2026-12-16", RB, 9, swe=0.5))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    s = run(t)
+    check(s[0]["pw_counted"] == "False" and s[0]["obs_pw"] == "0.5" and "nan" not in card(t) and "no call → 0.5" in card(t),
+          "a NaN plot-water call is no call: nothing enters the averages")
+    jsetup(t, reported=rep("2026-12-16", RB, "nan", swe=0.5))
+    (t / "obs/scores/snow_ledger.csv").unlink()
+    check(run(t) == [], "a NaN snow report is not a report")
+    arow = "2026-12-14,CLN,2026-12-15,2026-12-16,0.40,0.20,0.70,5,medium,system,t,3,8,2026-12-16,2026-12-16,0.40,0.20,0.60\n"
+    jsetup(t, rows=arow, reported=rep("2026-12-16", "alta", 5, swe=0.4))
+    s = run(t)
+    check(s[0]["resort"] == "alta" and s[0]["hit"] == "True" and s[0]["obs_pw"] == "" and s[0]["pw_counted"] == "False",
+          "Alta is not opted in (obs.json water: false): a logged swe_24h is ignored there, and the snow score is unaffected")
+    cfg = json.loads(REAL_OBS_JSON)
+    check([r["slug"] for reps in cfg["reports"].values() for r in reps if r.get("water") is True] == [RB],
+          "the opt-in is a boolean in obs.json, and only Rendezvous Bowl has it")
 
 with tempfile.TemporaryDirectory() as tmp:  # plot water missing or uncalled never blocks the snow score
     t = pathlib.Path(tmp)
@@ -320,7 +388,7 @@ with tempfile.TemporaryDirectory() as tmp:  # plot water missing or uncalled nev
     s = run(t)
     check(s[0]["obs_snow"] == "20.0" and s[0]["obs_pw"] == "" and s[0]["pw_counted"] == "False"
           and s[0]["water"] == "water also under-forecast",
-          "one morning without plot water: no partial sum; the snow is still scored and the note falls back to SNOTEL")
+          "one morning without plot water: no partial sum; the snow is still scored")
     jsetup(t, rows=",".join(JROW.strip().split(",")[:15]) + "\n", head=HEAD, reported=rep("2026-12-16", RB, 9, swe=0.5))
     (t / "obs/scores/snow_ledger.csv").unlink()
     s = run(t)
@@ -339,6 +407,12 @@ with tempfile.TemporaryDirectory() as tmp:  # a snow ledger written before the p
     check(text[0] == ",".join(sf.SNOW_LEDGER) and text[1] == old_row.strip() and len(led) == 2 and led[1]["revision"] == "1"
           and led[1]["obs_snow"] == "6.0" and s[0]["obs_snow"] == "6.0",
           "an older ledger gains the new columns in its header only; its rows are untouched and new revisions line up")
+    crlf = (",".join(old_cols) + "\r\n" + old_row.strip() + "\r\n").encode()
+    (t / "obs/scores/snow_ledger.csv").write_bytes(crlf)
+    sf.upgrade_header(t / "obs/scores/snow_ledger.csv", sf.SNOW_LEDGER)
+    raw = (t / "obs/scores/snow_ledger.csv").read_bytes()
+    check(raw == (",".join(sf.SNOW_LEDGER) + "\r\n" + old_row.strip() + "\r\n").encode(),
+          "the header upgrade keeps the file's own line endings and every row byte for byte")
 
 with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow columns
     a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"

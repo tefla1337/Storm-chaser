@@ -56,24 +56,26 @@ morning as the resort's report, on the stake's own 24 h). History-panel fills, o
 mornings start+1..end+1) are displayed and never counted. A morning marked "estimated" is OpenSnow's
 model: the row waits, then becomes unscorable; if a report a score rested on is later corrected to an
 estimate, an invalidation is appended to the ledger and the row drops out until a valid report restores
-it. Plot water (Dec 14 2026): where the scored stake also reports water (`swe_24h` in reported.csv; the
-avalanche-center plots at Jackson), the scorer records it for the same mornings, gives the observed
-density, and scores pw_ml / pw_lo-pw_hi against it. That is the same place and hours as the snow, so a
-snow miss with the plot water in range is the ratio, and one with the plot water off the same way is the
-storm. Without plot water, a snow miss carries a note on how the SNOTEL water call for the same row did;
-that is a description, not a cause (different place, calendar days). Per-storm rates use only a final call issued before the
+it. Plot water (Dec 14 2026): for a scored stake marked `"water": true` in obs.json (the avalanche-center
+plot at Jackson; preliminary automated estimates), the scorer records `swe_24h` for the same mornings, the
+observed density, and scores pw_ml / pw_lo-pw_hi against it, counted only on rows whose snow call counts.
+It reports the signed water error, the range result and the called and observed snow-to-water ratios where
+defined. It names no cause: a water call inside its range does not show the ratio was at fault. Every
+amount must be finite and nonnegative. A snow miss also carries a note on how the SNOTEL water call for
+the same row did, kept separate; that too is a description (different place, calendar days). Per-storm rates use only a final call issued before the
 storm's first morning that covers all of it. Stakes differ by resort, so compare a site with itself.
 """
 import csv
 import datetime as dt
 import json
+import math
 import pathlib
 import statistics as st
 import sys
 from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
-SCORER = "2026-12-14d"
+SCORER = "2026-12-14e"
 MIN_STORM = 0.5      # inches of water (site mean) in a run of wet days = a storm worth forecasting
 WET_DAY = 0.1        # a day counts as wet at this much water
 ALPHA = 0.2          # lo-hi is logged as ~P10-P90, a central 80% interval
@@ -230,13 +232,16 @@ def pct(n, k):
 
 
 def upgrade_header(path, fields):
-    """Append-only ledgers gain columns at the end: replace only the header line, never a row."""
+    """Append-only ledgers gain columns at the end: replace only the header's text, never a row, and keep
+    the file's own line endings byte for byte."""
     if not path.exists():
         return
-    lines = path.read_text().splitlines(keepends=True)
-    want = ",".join(fields)
-    if lines and lines[0].strip() != want and want.startswith(lines[0].strip()):
-        path.write_text(want + "\n" + "".join(lines[1:]))
+    raw = path.read_bytes()
+    head, sep, rest = raw.partition(b"\n")
+    eol = b"\r" if head.endswith(b"\r") else b""
+    old, want = head.rstrip(b"\r").decode(), ",".join(fields)
+    if old != want and want.startswith(old):
+        path.write_bytes(want.encode() + eol + sep + rest)
 
 
 def read_ledger(path):
@@ -248,20 +253,24 @@ def read_ledger(path):
 
 # ---------------------------------------------------------------- snow at the resort
 def load_resorts(main_dir):
-    """(site code -> scored slug, site code -> [slugs shown beside it]) from pipeline/obs.json "reports".
-    A slug is a resort's headline (alta) or a named stake (jacksonhole-rendezvous-bowl)."""
+    """(site code -> scored slug, site code -> [slugs shown beside it], slugs whose water is scored) from
+    pipeline/obs.json "reports". A slug is a resort's headline (alta) or a named stake
+    (jacksonhole-rendezvous-bowl). Plot water is used only for a stake marked `"water": true`: a logged
+    swe_24h alone does not opt a stake in (its hours may not match the snow report's)."""
     try:
         cfg = json.loads((main_dir / "pipeline" / "obs.json").read_text())
     except Exception:
-        return {}, {}
-    out, beside = {}, {}
+        return {}, {}, set()
+    out, beside, water = {}, {}, set()
     for code, reps in (cfg.get("reports") or {}).items():
         for r in reps:
+            if r.get("water") is True and r.get("slug"):
+                water.add(r["slug"])
             if r.get("primary") and r.get("slug"):
                 out[code] = r["slug"]
             elif r.get("compare") and r.get("slug"):
                 beside.setdefault(code, []).append(r["slug"])
-    return out, beside
+    return out, beside, water
 
 
 def stakes_apart(a, b):
@@ -278,9 +287,11 @@ def load_reported(main_dir):
     with p.open() as f:
         for r in csv.DictReader(line for line in f if not line.startswith("#")):
             try:
-                v = float(r["snow_24h"])
+                v = num(r["snow_24h"])
                 day = d(r["morning"]).isoformat()
             except Exception:
+                continue
+            if v is None:
                 continue
             out[(r["resort"].strip(), day)] = {"snow": v, "kind": (r.get("kind") or "").strip().lower(),
                                                "window": (r.get("window") or "").strip().lower(),
@@ -289,10 +300,12 @@ def load_reported(main_dir):
 
 
 def num(x):
+    """A finite, nonnegative number or None. NaN, infinities and negatives are not amounts of snow or water."""
     try:
-        return float(x)
+        v = float(x)
     except Exception:
         return None
+    return v if math.isfinite(v) and v >= 0 else None
 
 
 def snow_window(r):
@@ -339,14 +352,20 @@ def ratio(snow, water):
     return round(snow / water, 1) if snow is not None and water and water > 0 else None
 
 
-def plot_water_note(pw_hit, pw_err, snow_err, called, fell):
-    """A snow miss explained with water from the same stake and mornings, so here the cause can be named."""
-    if pw_hit:
-        r = f" (called {called:g}:1, fell {fell:g}:1)" if called and fell else ""
-        return "plot water in range: the snow-to-water ratio was off" + r
-    if (pw_err > 0) == (snow_err > 0):
-        return "plot water also " + ("over" if snow_err > 0 else "under") + "-forecast"
-    return "plot water missed the other way"
+def plot_water_text(x):
+    """What we called and what the stake reported, with the signed error and both ratios where defined.
+    Descriptive only: a water call inside its range does not show the ratio was the problem (a 3 in call
+    on 0.24 in against 5 in on 0.40 in has the same 12.5:1 both times), so no cause is named."""
+    if x["obs_pw"] is None:
+        return "—"
+    fell = f"{x['obs_pw']:g}\""
+    fr = f"{x['obs_ratio']:g}:1" if x["obs_ratio"] else "ratio n/a"
+    if not x["pw_ranged"]:
+        return f"no call → {fell} ({fr})"
+    cr = f"{x['fc_ratio']:g}:1" if x["fc_ratio"] else "ratio n/a"
+    where = "in range" if x["pw_hit"] else "out of range"
+    return (f"{x['pw_ml']} ({x['pw_lo']}-{x['pw_hi']}) → {fell}, error {x['pw_err']:+.2f}\", {where}; "
+            f"called {cr}, fell {fr}")
 
 
 def verified_report(prov):
@@ -419,7 +438,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow.
     windows: every logged row with its own snow range and mornings, scored or not, so storms are grouped
     on what was issued, not on what happened to be scorable (ChatGPT review of PR 6)."""
-    (resorts, beside), reported = load_resorts(main_dir), load_reported(main_dir)
+    (resorts, beside, water_ok), reported = load_resorts(main_dir), load_reported(main_dir)
     today = now.astimezone(MT).date()
     frozen_p = obs_dir / "scores" / "nbm_snow_frozen.json"
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
@@ -434,7 +453,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             continue
         key = key_of(r)
         first, last, how = snow_window(r)
-        if how == "explicit" and num(r.get("snow_lo")) is not None and num(r.get("snow_hi")) is not None:
+        lo_, hi_ = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        if how == "explicit" and lo_ is not None and hi_ is not None and lo_ <= hi_:   # the same test as "ranged"
             windows.append({"key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
                             "snow_from": first, "snow_to": last})
         rec = issue_record(main_dir, r["issued"])
@@ -461,7 +481,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 "source": r.get("source") or "system"}
         daily_s = json.dumps(daily, separators=(",", ":"), sort_keys=True)
         prov_s = json.dumps(prov, separators=(",", ":"), sort_keys=True)
-        pw, pw_daily = plot_water(resort, reported, first, last) if obs is not None else (None, {})
+        pw, pw_daily = plot_water(resort, reported, first, last) if obs is not None and resort in water_ok else (None, {})
         pw_s = json.dumps(pw_daily, separators=(",", ":"), sort_keys=True) if pw is not None else ""
         if obs is not None and (not live or prev["daily"] != daily_s or prev["provenance"] != prov_s
                                 or (prev.get("pw_daily") or "") != pw_s
@@ -499,6 +519,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         opw = num(prev.get("obs_pw"))
         pml, plo, phi = num(r.get("pw_ml")), num(r.get("pw_lo")), num(r.get("pw_hi"))
         pw_ranged = (how == "explicit" and opw is not None and None not in (pml, plo, phi) and plo <= phi)
+        pw_counted = pw_ranged and ranged and verified   # never on a snow row that itself doesn't count
         pw_hit = (plo <= opw <= phi) if pw_ranged else None
         pw_err = round(pml - opw, 3) if pw_ranged else None
         other = []  # the stakes logged beside the scored one, for the same mornings (shown, never scored)
@@ -515,11 +536,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             "width": round(hi - lo, 1) if ranged else None,
             "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
             "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1),
-            "water": "" if not ranged or hit else (
-                plot_water_note(pw_hit, pw_err, ml - o, ratio(ml, pml), ratio(o, opw)) if pw_ranged and verified
-                else water_note(water_by_key.get(key), ml - o)),
+            "water": water_note(water_by_key.get(key), ml - o) if ranged and not hit else "",
             "obs_pw": opw, "obs_ratio": ratio(o, opw), "obs_density": round(100 * opw / o, 1) if opw is not None and o > 0 else None,
-            "pw_ranged": pw_ranged, "pw_counted": pw_ranged and verified, "pw_hit": pw_hit, "pw_err": pw_err,
+            "pw_ranged": pw_ranged, "pw_counted": pw_counted, "pw_hit": pw_hit, "pw_err": pw_err,
             "pw_width": round(phi - plo, 3) if pw_ranged else None, "fc_ratio": ratio(ml, pml),
             "other": "; ".join(other),
         })
@@ -595,10 +614,9 @@ def snow_section(scored, waiting, unscorable, windows=()):
             kinds = {}
             for x in misses:
                 kinds[x["water"]] = kinds.get(x["water"], 0) + 1
-            out += ["", "Snow misses, with the water check on the same row: " +
+            out += ["", "Snow misses, with how the SNOTEL water call on the same row did: " +
                     ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())) +
-                    ". \"Plot water\" is the same stake and mornings as the snow, so it names the cause. A SNOTEL "
-                    "note is a pointer only: the station is off the hill at several sites and counts calendar days."]
+                    ". A pointer, not a cause: the station is off the hill at several sites and counts calendar days."]
         blind = [x for x in scored if x["counted"] and x.get("source") == "blind"]
         if blind:
             out.append(block("Snow: blind second forecaster", blind))
@@ -606,9 +624,10 @@ def snow_section(scored, waiting, unscorable, windows=()):
     if pws:
         both = [x for x in pws if x["fc_ratio"] and x["obs_ratio"]]
         out += ["", "### Water at the scored plot",
-                "Water the same stake reported for the same mornings as the snow, where it reports water (the "
-                "avalanche-center plots at Jackson). Same place and hours as the snow score, so a miss here is the "
-                "storm and a hit with a snow miss is the ratio.",
+                "Water the same stake reported for the same mornings as the snow, for stakes opted in under "
+                "`pipeline/obs.json` \"reports\" (`water`: true). These are the avalanche center's preliminary "
+                "automated station estimates. Counted only on rows whose snow call counts. The ratio column is what "
+                "we called against what fell; neither it nor a range hit says why a snow call missed.",
                 "| Slice | N | Range hit | Mean width | Mean abs err | Bias | Snow-to-water ratio, called vs fell |",
                 "|---|---|---|---|---|---|---|"]
         for title, xs in [("Plot water: every row", pws)] + [(f"Plot water: {s}", [x for x in pws if x["site"] == s])
@@ -621,18 +640,13 @@ def snow_section(scored, waiting, unscorable, windows=()):
                        f"{st.mean(x['pw_err'] for x in xs):+.2f} | {rt} |")
     if scored:
         out += ["", "### Latest snow scores (newest 10)",
-                "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | Plot water: ours → fell | Water check on a miss |",
+                "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | Plot water: ours → fell | SNOTEL water, same row |",
                 "|---|---|---|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["snow_to"], x["issued"]))[-10:]:
             rng = f"{x['snow_ml']} ({x['snow_lo']}-{x['snow_hi']})" if x["ranged"] else f"{x['snow_ml']} (no range)"
             hit = "legacy" if not x["ranged"] else ("yes" if x["hit"] else "no")
             tag = "" if x["verified"] else f" ({x['provenance']}: shown, not counted)"
-            if x["obs_pw"] is None:
-                pwt = "—"
-            else:
-                ours = f"{x['pw_ml']} ({x['pw_lo']}-{x['pw_hi']})" if x["pw_ranged"] else "no call"
-                dens = f", {x['obs_density']:g}%" if x["obs_density"] is not None else ""
-                pwt = f"{ours} → {x['obs_pw']:g}\"{dens}"
+            pwt = plot_water_text(x)
             out.append(f"| {x['issued']} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
                        f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | "
                        f"{pwt} | {x['water'] or '—'} |")
