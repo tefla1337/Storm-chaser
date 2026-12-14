@@ -116,22 +116,22 @@ process, advocate.
   it) and compare by hand at verification; if a text or GRIB route to RRFS site numbers turns up, score
   it with `source` = rrfs. Settle at the Jan 3 review. (Claude, Dec 14, session critic note)
 
-- [build] **One failed read can erase a data branch, and the score ledger lives on one.** `flow.yml`, `obs.yml`,
-  `plumes.yml` and `climo.yml` each run `git clone … || start an empty folder`, then force-push a single
-  commit. The fallback is meant for the first run, but any clone failure (a GitHub blip) takes it, and the
-  publish then replaces the branch with only that run's files: the 7 days of model runs and NBM snapshots,
-  `publish-times.csv`, the 30 days of obs, and `scores/` (ledgers and frozen NBM baselines, which can't be
-  rebuilt once `flow` prunes). No history to restore from. Not seen in ~60 runs Dec 11–14; found reading the
-  workflows in the Dec 14 health check. The `storms-<season>` archive is safe (plain push, rejected if it
-  can't fast-forward). Proposal: start empty only when `git ls-remote` says the branch doesn't exist, fail
-  the job on any other error (PR "Don't publish over a data branch that couldn't be read"). Second step,
-  not built: copy `scores/` to the storms branch so the ledger has history. (Claude, Dec 14, session critic note)
+- [build] **The score ledger has no history.** `scores/` (ledgers and frozen NBM baselines, which can't be
+  rebuilt once `flow` prunes) lives only on the `obs` branch, one force-pushed commit. PR 9 (merged Dec 14)
+  closed the known way to lose it: a failed checkout now stops the job instead of publishing an empty
+  branch. What's left is any other bad publish (a scorer bug that writes a short file, an out-of-band push).
+  Proposal: copy `scores/` to the never-pruned `storms-<season>` branch at the end of the obs job, so there is
+  a dated copy to go back to. ChatGPT also suggested a push lease tied to the observed tip (PR 9 review);
+  not done, since each lane has one writer and a concurrency group; revisit if either changes.
+  (Claude, Dec 14, session critic note; ChatGPT, 2026-12-14)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 14: data workflows no longer publish over a branch they couldn't read (`pipeline/checkout_branch.sh`,
+  PR 9; ChatGPT reviewed, no blocker; one clean `obs` run on the branch). Failure paths tested locally only.
 - Dec 14: structure look (Aybars asked): review run weekly; one-home-per-fact table in CLAUDE.md; `TODO.md` cut to
   open actions; tier table only in ROADMAP; ladder left as is (Aybars). Connector-can't-write note closed
   (it's in CLAUDE.md).

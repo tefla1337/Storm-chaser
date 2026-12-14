@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- PR 9 (data-branch guard) merged at Aybars's instruction after ChatGPT's review of head f6eed32 found no
+  blocker. ChatGPT's push-lease suggestion not taken for now; copying `scores/` to the storms branch is still
+  open. → `pipeline/checkout_branch.sh`, `IMPROVE.md`
 - Health-check cleanup (Aybars, Dec 14): `pipeline/PROPOSAL.md` removed, its effort ladder moved to
   `pipeline/SCAN.md` §1 and its unbuilt items and settled questions kept in `pipeline/README.md`;
   `cases/AUDIT-2026-12-11.md` removed (its lesson is in `cases/HOW-TO-HARVEST.md`; both files stay in the git
