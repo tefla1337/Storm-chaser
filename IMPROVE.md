@@ -39,6 +39,16 @@ process, advocate.
   the NBM window is 6 h shifted; a brief that skips rows makes misses look like gaps. Proposal: after
   two weeks, check that rows are being written every storm day and that the misses list is real.
   (Claude, Dec 12)
+  - **Check the issue snapshot before counting a matched NBM pair.** All four Dec 13 baselines in
+    `obs:scores/nbm_frozen.json` correctly use the 17:15Z snapshot and are shifted by 6 h. Score the
+    water forecasts when observations arrive, but exclude these four from comparisons with NBM.
+    Separate risk reproduced in a synthetic test of `pipeline/score_forecasts.py` lines 134–164 at
+    d1998f9. With the recorded 17:15Z snapshot missing, the scorer labeled 17:00Z (0.72" over 72 h)
+    "matched". Restoring 17:15Z yielded 1.44". No live substitution found. Proposal for Claude
+    after approval — count a pair only when the snapshot ID matches the issue record and the
+    hours are complete. Test missing and absent IDs, an exact match and a shifted window. Only
+    the exact match should enter the comparison. Keep the system score in all four cases when
+    observations are complete. (ChatGPT, 2026-12-13)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
