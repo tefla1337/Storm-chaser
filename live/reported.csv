@@ -7,7 +7,10 @@
 # morning: the date of the report (MT). kind: reported = the page said "Reported at ..." that morning;
 # estimated = it said "Estimated at ..." (OpenSnow's model, never scored); history = filled in later from
 # the page's Snowfall History panel. base, pct_open, report_time: as shown, blank if not. note: no commas.
-morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note
+# window: report = the stake's own 24 h as written in obs.json (to its ~5 am report); anything else names what
+# was read instead (rolling-10am = an automated station's last 24 h at scan time). Only kind reported on
+# window report counts toward a hit rate; history and other windows are shown beside the call, not counted.
+morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window
 2026-12-12,alta,8,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,snowbird,5,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,jacksonhole,6,history,,,,2026-12-14,from the Dec 14 brief table

@@ -4,8 +4,10 @@ Run from anywhere: python3 pipeline/test_snow_scoring.py   (exits 1 on the first
 
 Covers: range hit and miss on resort reports, explicit report mornings, legacy rows never counted,
 estimated mornings never scored, a missing morning waits then goes unscorable, corrections append a
-revision and nothing else does, last reported row wins, per-storm counting, miss kind from the water
-score, NBM snow only from the issued snapshot, and the water score unchanged by the snow columns."""
+revision and nothing else does, an estimated correction invalidates and a valid one restores, history
+fills and other accumulation windows shown but never counted, provenance changes at the same value,
+per-storm final calls, the water note, NBM snow only while the issued snapshot matches, the real
+steamboat-summit mapping, and the water score unchanged by the snow columns."""
 import contextlib
 import csv
 import datetime as dt
@@ -34,13 +36,19 @@ def write(path, text):
 
 OLD_HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note\n"
 HEAD = OLD_HEAD.strip() + ",snow_lo,snow_hi,snow_from,snow_to\n"
-REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note\n"
+REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window\n"
 OBS_JSON = json.dumps({"sites": [], "reports": {
     "STORM": [{"slug": "steamboat", "primary": True}, {"slug": "steamboat-mid", "compare": True}],
     "CLN": [{"slug": "alta", "primary": True}, {"slug": "snowbird", "primary": False}]}})
+REAL_OBS_JSON = (HERE / "obs.json").read_text()
 # Steamboat: water Tue-Wed, snow called for Wednesday morning's report only.
 ROW = "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t,3,8,2026-12-16,2026-12-16\n"
 WATER = {"2026-12-15": 0.2, "2026-12-16": 0.1}
+T17 = dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc)
+
+
+def rep(morning, resort, snow, kind="reported", window="report", note=""):
+    return f"{morning},{resort},{snow},{kind},,,,{morning},{note},{window}\n"
 
 
 def snap(site, trip, days):
@@ -48,7 +56,7 @@ def snap(site, trip, days):
 
 
 class FakeNow(dt.datetime):
-    at = dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc)
+    at = T17
 
     @classmethod
     def now(cls, tz=None):
@@ -59,12 +67,11 @@ sf.dt.datetime = FakeNow  # the scorer reads the clock once per run
 
 
 def run(t, when=None):
-    FakeNow.at = when or dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc)
+    FakeNow.at = when or T17
     sys.argv = ["score_forecasts.py", str(t / "main"), str(t / "obs"), str(t / "flow")]
     with contextlib.redirect_stdout(io.StringIO()):
         sf.main()
-    p = t / "obs/scores/scored_snow.csv"
-    with p.open() as f:
+    with (t / "obs/scores/scored_snow.csv").open() as f:
         return list(csv.DictReader(f))
 
 
@@ -73,112 +80,181 @@ def ledger(t):
     return list(csv.DictReader(p.open())) if p.exists() else []
 
 
-def setup(t, rows=ROW, reported="", head=HEAD):
+def card(t):
+    return (t / "obs/latest/scorecard.md").read_text()
+
+
+def more(t, text):
+    with (t / "main/live/reported.csv").open("a") as f:
+        f.write(text)
+
+
+def setup(t, rows=ROW, reported="", head=HEAD, obs_json=OBS_JSON):
     write(t / "main/live/forecasts.csv", head + rows)
     write(t / "main/live/reported.csv", "# comment\n" + REP_HEAD + reported)
-    write(t / "main/pipeline/obs.json", OBS_JSON)
+    write(t / "main/pipeline/obs.json", obs_json)
     write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", WATER))
 
 
 with tempfile.TemporaryDirectory() as tmp:  # hit, idempotence, correction
     t = pathlib.Path(tmp)
-    setup(t, reported="2026-12-16,steamboat,6,reported,24,10,5:02am,2026-12-16,\n"
-                       "2026-12-16,snowbird,99,reported,,,,2026-12-16,\n")
+    setup(t, reported=rep("2026-12-16", "steamboat", 6) + rep("2026-12-16", "snowbird", 99))
     s = run(t)
-    check(len(s) == 1 and s[0]["obs_snow"] == "6.0" and s[0]["hit"] == "True" and s[0]["resort"] == "steamboat",
-          "a 3-8 call for Wednesday's report hits on Steamboat's 6 (the primary resort, not another slug)")
+    check(len(s) == 1 and s[0]["obs_snow"] == "6.0" and s[0]["hit"] == "True" and s[0]["resort"] == "steamboat" and s[0]["counted"] == "True",
+          "a 3-8 call for Wednesday's report hits on Steamboat's 6 (the scored stake, not another slug)")
     check(s[0]["err"] == "-1.0" and s[0]["width"] == "5.0" and s[0]["lead"] == "2", "error, width and lead in report mornings")
     run(t)
     run(t)
     check(len(ledger(t)) == 1, "three identical runs leave one snow ledger row")
-    with (t / "main/live/reported.csv").open("a") as f:
-        f.write("2026-12-16,steamboat,9,reported,24,10,7:40am,2026-12-17,corrected\n")
+    more(t, rep("2026-12-16", "steamboat", 9, note="corrected"))
     s = run(t)
     led = ledger(t)
     check(s[0]["obs_snow"] == "9.0" and s[0]["hit"] == "False" and len(led) == 2 and led[1]["revision"] == "1"
           and led[0]["obs_snow"] == "6.0", "a corrected report (last row wins) appends revision 1 and keeps revision 0")
-    check(s[0]["why"] == "density", "snow missed while water (0.30 in 0.15-0.55) hit: the miss is labelled density")
-    card = (t / "obs/latest/scorecard.md").read_text()
-    check(card.index("## Snow at the resort") < card.index("## Water at SNOTEL") and "| All |" in card
-          and "| Snow: every row | 1 | 0% |" in card, "the scorecard leads with snow and keeps the water table")
+    check(s[0]["water"] == "water in range", "a snow miss says how the SNOTEL water call did, without naming a cause")
+    c = card(t)
+    check(c.index("## Snow at the resort") < c.index("## Water at SNOTEL") and "| All |" in c
+          and "| Snow: every row | 1 | 0% |" in c and "density" not in c, "the scorecard leads with snow and keeps the water table")
+
+with tempfile.TemporaryDirectory() as tmp:  # ChatGPT: a scored report corrected to an estimate
+    t = pathlib.Path(tmp)
+    setup(t, reported=rep("2026-12-16", "steamboat-summit", 6), obs_json=REAL_OBS_JSON)
+    s = run(t)
+    check(s[0]["resort"] == "steamboat-summit" and s[0]["hit"] == "True", "with the real obs.json, STORM is scored on the summit stake")
+    more(t, rep("2026-12-16", "steamboat-summit", 6, kind="estimated"))
+    late = dt.datetime(2026, 12, 25, 18, tzinfo=dt.timezone.utc)
+    s = run(t, late)
+    led = ledger(t)
+    check(s == [] and len(led) == 2 and led[0]["obs_snow"] == "6.0" and led[0]["revision"] == "0"
+          and led[1]["obs_snow"] == "" and led[1]["reason"].startswith("invalidated") and "| Snow: every row" not in card(t),
+          "corrected to an estimate, past the grace days: the hit no longer counts, revision 0 stays, an invalidation is appended")
+    run(t, late)
+    run(t, late)
+    check(len(ledger(t)) == 2, "reruns while invalid add nothing")
+    more(t, rep("2026-12-16", "steamboat-summit", 7))
+    s = run(t, late)
+    led = ledger(t)
+    check(len(s) == 1 and s[0]["obs_snow"] == "7.0" and len(led) == 3 and led[2]["reason"] == "restored" and led[2]["revision"] == "2",
+          "a valid correction restores it once")
+    run(t, late)
+    check(len(ledger(t)) == 3, "and reruns after the restore add nothing")
+
+with tempfile.TemporaryDirectory() as tmp:  # provenance: history, same value later reported, wrong window
+    t = pathlib.Path(tmp)
+    setup(t, reported=rep("2026-12-16", "steamboat", 6, kind="history"))
+    s = run(t)
+    check(len(s) == 1 and s[0]["hit"] == "True" and s[0]["counted"] == "False" and "No ranged snow forecasts scored yet." in card(t)
+          and "history/report: shown, not counted" in card(t), "a history-panel fill is shown beside the call and never counted in a rate")
+    more(t, rep("2026-12-16", "steamboat", 6))
+    s = run(t)
+    led = ledger(t)
+    check(s[0]["counted"] == "True" and len(led) == 2 and "reported/report" in led[1]["provenance"] and "history" in led[0]["provenance"],
+          "the same value later read as the resort's report: provenance changes, a revision is appended, and it counts")
+    more(t, rep("2026-12-16", "steamboat", 11, window="rolling-10am"))
+    s = run(t)
+    check(s[0]["obs_snow"] == "11.0" and s[0]["counted"] == "False" and "| Snow: every row" not in card(t)
+          and "reported/rolling-10am: shown, not counted" in card(t),
+          "a rolling 10 am total logged against a 5 am stake is shown and never scored")
 
 with tempfile.TemporaryDirectory() as tmp:  # a stake logged beside the scored one
     t = pathlib.Path(tmp)
-    setup(t, reported="2026-12-16,steamboat,6,reported,,,,2026-12-16,\n2026-12-16,steamboat-mid,1,reported,,,,2026-12-16,\n")
+    setup(t, reported=rep("2026-12-16", "steamboat", 6) + rep("2026-12-16", "steamboat-mid", 1))
     s = run(t)
     check(s[0]["obs_snow"] == "6.0" and s[0]["hit"] == "True" and s[0]["other"] == "steamboat-mid 1 (far apart)",
           "the compare stake is shown beside the scored one and flagged when far apart, never scored")
     check(not sf.stakes_apart(6, 4) and not sf.stakes_apart(20, 15) and sf.stakes_apart(11, 5), "far apart = 4 in or more and a third of the larger")
 
-with tempfile.TemporaryDirectory() as tmp:  # storm miss: water and snow both too low
+with tempfile.TemporaryDirectory() as tmp:  # water note directions
     t = pathlib.Path(tmp)
-    setup(t, reported="2026-12-16,steamboat,14,reported,,,,2026-12-16,\n")
+    setup(t, reported=rep("2026-12-16", "steamboat", 14))
     write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", {"2026-12-15": 0.6, "2026-12-16": 0.5}))
-    check(run(t)[0]["why"] == "storm", "snow and water both under-called: the miss is labelled storm")
+    check(run(t)[0]["water"] == "water also under-forecast", "snow and water both under-called: the note says so")
+    write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", {"2026-12-15": 0.0, "2026-12-16": 0.05}))
+    check(run(t)[0]["water"] == "water missed the other way", "snow under, water over: the note says they disagree")
 
-with tempfile.TemporaryDirectory() as tmp:  # estimated and missing mornings
+with tempfile.TemporaryDirectory() as tmp:  # estimated and missing mornings, never scored in the first place
     t = pathlib.Path(tmp)
-    setup(t, reported="2026-12-16,steamboat,6,estimated,,,,2026-12-16,\n")
+    setup(t, reported=rep("2026-12-16", "steamboat", 6, kind="estimated"))
     check(run(t) == [] and ledger(t) == [], "an OpenSnow-estimated morning is never scored")
-    card = (t / "obs/latest/scorecard.md").read_text()
-    check("Waiting on a resort report" in card and "estimated, not a resort report" in card, "it waits, with the reason shown")
+    check("Waiting on a resort report" in card(t) and "estimated, not a resort report" in card(t), "it waits, with the reason shown")
     run(t, dt.datetime(2026, 12, 21, 18, tzinfo=dt.timezone.utc))
-    check("### Snow unscorable" in (t / "obs/latest/scorecard.md").read_text(), "after the grace days it is listed unscorable")
+    check("### Snow unscorable" in card(t) and ledger(t) == [], "after the grace days it is listed unscorable, with no ledger entry")
     write(t / "main/live/reported.csv", REP_HEAD)
     check(run(t) == [], "no report at all: nothing scored, nothing invented")
-    with (t / "main/live/reported.csv").open("a") as f:
-        f.write("2026-12-16,steamboat,4,history,,,,2026-12-22,\n")
-    s = run(t, dt.datetime(2026, 12, 22, 18, tzinfo=dt.timezone.utc))
-    check(len(s) == 1 and s[0]["kinds"] == "history" and s[0]["hit"] == "True", "a late fill from the history panel scores and is marked history")
 
 with tempfile.TemporaryDirectory() as tmp:  # multi-morning sum needs every morning
     t = pathlib.Path(tmp)
     row = "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,9,low,system,t,5,14,2026-12-16,2026-12-17\n"
-    setup(t, rows=row, reported="2026-12-16,steamboat,6,reported,,,,2026-12-16,\n")
+    setup(t, rows=row, reported=rep("2026-12-16", "steamboat", 6))
     check(run(t) == [], "two report mornings, one in: not scored on a partial sum")
-    with (t / "main/live/reported.csv").open("a") as f:
-        f.write("2026-12-17,steamboat,2.5,reported,,,,2026-12-17,\n")
+    more(t, rep("2026-12-17", "steamboat", 2.5))
     check(run(t)[0]["obs_snow"] == "8.5", "both mornings in: the sum is scored")
 
 with tempfile.TemporaryDirectory() as tmp:  # legacy rows
     t = pathlib.Path(tmp)
     legacy = "2026-12-13,STORM,2026-12-14,2026-12-15,0.30,0.15,0.55,5,medium,system,old\n"
-    setup(t, rows=legacy, head=OLD_HEAD, reported="2026-12-15,steamboat,1,reported,,,,2026-12-15,\n"
-                                                  "2026-12-16,steamboat,6,reported,,,,2026-12-16,\n")
+    setup(t, rows=legacy, head=OLD_HEAD, reported=rep("2026-12-15", "steamboat", 1) + rep("2026-12-16", "steamboat", 6))
     write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", {"2026-12-14": 0.1, "2026-12-15": 0.2}))
     s = run(t)
     check(len(s) == 1 and s[0]["ranged"] == "False" and s[0]["hit"] == "" and s[0]["obs_snow"] == "7.0"
           and s[0]["window"] == "derived", "a row without snow columns is shown on the mornings after its water days")
-    card = (t / "obs/latest/scorecard.md").read_text()
-    check("No ranged snow forecasts scored yet." in card and "| legacy |" in card, "and never counted in a hit rate")
+    check("No ranged snow forecasts scored yet." in card(t) and "| legacy |" in card(t), "and never counted in a hit rate")
 
-with tempfile.TemporaryDirectory() as tmp:  # per-storm counting
+with tempfile.TemporaryDirectory() as tmp:  # per-storm counting: the final call must precede and cover the storm
     t = pathlib.Path(tmp)
     rows = ("2026-12-12,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,12,low,system,t,9,16,2026-12-16,2026-12-16\n"
             "2026-12-13,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,10,low,system,t,7,14,2026-12-16,2026-12-16\n"
             "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t,3,8,2026-12-16,2026-12-16\n"
             "2026-12-14,CLN,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t,3,8,2026-12-17,2026-12-17\n")
-    setup(t, rows=rows, reported="2026-12-16,steamboat,6,reported,,,,2026-12-16,\n2026-12-17,alta,2,reported,,,,2026-12-17,\n")
+    setup(t, rows=rows, reported=rep("2026-12-16", "steamboat", 6) + rep("2026-12-17", "alta", 2))
     s = run(t)
-    card = (t / "obs/latest/scorecard.md").read_text()
-    check(len(s) == 4 and "| Snow: storms (final call each) | 2 | 50% |" in card and "| Snow: every row | 4 | 25% |" in card,
-          "three calls on one Steamboat morning are one storm, scored on the last call; Alta is another")
-    groups = sf.storms_of([{"site": "A", "source": "system", "a": dt.date(2026, 1, d1), "b": dt.date(2026, 1, d2)}
-                           for d1, d2 in ((1, 2), (2, 3), (5, 5))], "a", "b")
+    check(len(s) == 4 and "| Snow: storms (final call each) | 2 | 50% |" in card(t) and "| Snow: every row | 4 | 25% |" in card(t),
+          "three calls on one Steamboat morning are one storm, scored on the last call before it; Alta is another")
+
+    def r(issued, a, b):
+        return {"site": "CLN", "source": "system", "issued": issued, "a": dt.date.fromisoformat(a), "b": dt.date.fromisoformat(b)}
+    # ChatGPT's live case: a Dec 13 call for Dec 14-16, then a Dec 14 update for Dec 15-16 only
+    xs = [r("2026-12-13", "2026-12-14", "2026-12-16"), r("2026-12-14", "2026-12-15", "2026-12-16")]
+    storms, finals = sf.final_calls(xs, "a", "b")
+    check(len(storms) == 1 and finals == [xs[0]], "a narrower update issued after the storm began never replaces the call that covered all of it")
+    storms, finals = sf.final_calls(xs[1:] + [r("2026-12-14", "2026-12-14", "2026-12-16")], "a", "b")
+    check(len(storms) == 1 and finals == [], "a storm with only mid-storm or narrower rows has no final call and leaves the final-call rate")
+    groups = sf.storms_of([r("2026-01-01", f"2026-01-0{d1}", f"2026-01-0{d2}") for d1, d2 in ((1, 2), (2, 3), (5, 5))], "a", "b")
     check([len(g) for g in groups] == [2, 1], "overlapping windows merge into one storm; a gap starts a new one")
 
-with tempfile.TemporaryDirectory() as tmp:  # NBM snow: issued snapshot only, every morning
+with tempfile.TemporaryDirectory() as tmp:  # one storm count throughout the water table too
     t = pathlib.Path(tmp)
-    setup(t, reported="2026-12-16,steamboat,6,reported,,,,2026-12-16,\n")
-    write(t / "main/live/briefs/2026-12-14.inputs.json", json.dumps({"nbm": {"snapshot": "202612141715"}}))
+    rows = ("2026-12-13,STORM,2026-12-14,2026-12-16,0.30,0.15,0.55,5,medium,system,t\n"
+            "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t\n")
+    setup(t, rows=rows, head=OLD_HEAD)
+    write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", {"2026-12-14": 0.1, "2026-12-15": 0.2, "2026-12-16": 0.1}))
+    run(t)
+    c = card(t)
+    check("| All | 2 (1 storms) |" in c and "Storms: 1 " in c and "1 have a final call" in c and "1 of 1 in range" in c,
+          "water: two rows on overlapping days are one storm, and its final call is the Dec 13 row that covered it")
+
+with tempfile.TemporaryDirectory() as tmp:  # NBM snow: issued snapshot only, verified on every read
+    t = pathlib.Path(tmp)
+    setup(t, reported=rep("2026-12-16", "steamboat", 6))
+    rec = t / "main/live/briefs/2026-12-14.inputs.json"
+    write(rec, json.dumps({"nbm": {"snapshot": "202612141715"}}))
     days = [{"morning": "2026-12-16", "snow_in": 5.0, "water_in": 0.23}]
     write(t / "flow/runs/nbm/202612141715.json", json.dumps({"sites": {"STORM": {"days": days}}}))
     write(t / "flow/runs/nbm/202612150515.json", json.dumps({"sites": {"STORM": {"days": [{"morning": "2026-12-16", "snow_in": 9.0}]}}}))
     s = run(t)
     check(s[0]["nbm_snow"] == "5.0" and s[0]["nbm_err"] == "-1.0", "NBM snow comes from the snapshot the brief recorded, not a later one")
-    check("vs NBM 1.0 (n=1" in (t / "obs/latest/scorecard.md").read_text(), "and is compared on the same report morning")
+    check("vs NBM 1.0 (n=1" in card(t) and "(approx.)" in card(t), "it is compared on the same report morning and labelled approximate")
     (t / "flow/runs/nbm/202612141715.json").unlink()
-    check(run(t)[0]["nbm_snow"] == "5.0", "the frozen NBM snow survives the snapshot being pruned")
+    check(run(t)[0]["nbm_snow"] == "5.0", "the frozen NBM snow survives the raw snapshot being pruned while the issue ID still matches")
+    write(rec, json.dumps({"nbm": {"snapshot": "202612150515"}}))
+    s = run(t)
+    check(s[0]["nbm_snow"] == "" and s[0]["hit"] == "True" and "no NBM pairs" in card(t),
+          "ChatGPT: the issue record now names another snapshot: zero NBM pairs, the resort score stays")
+    rec.unlink()
+    s = run(t)
+    check(s[0]["nbm_snow"] == "" and s[0]["hit"] == "True" and "no NBM pairs" in card(t), "the issue record removed: zero NBM pairs, the resort score stays")
+    write(rec, json.dumps({"nbm": {"snapshot": "202612141715"}}))
+    check(run(t)[0]["nbm_snow"] == "5.0", "the matching ID back: the pair returns")
 
 with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow columns
     a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"
@@ -194,7 +270,7 @@ with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow 
     sf.load_reported = lambda _: (_ for _ in ()).throw(RuntimeError("boom"))
     (a / "obs/scores/ledger.csv").unlink()
     run(a)
-    check((a / "obs/scores/ledger.csv").exists() and "No ranged snow forecasts" in (a / "obs/latest/scorecard.md").read_text(),
+    check((a / "obs/scores/ledger.csv").exists() and "No ranged snow forecasts" in card(a),
           "if the snow pass crashes, the water score is still written")
 
 print("all checks passed")

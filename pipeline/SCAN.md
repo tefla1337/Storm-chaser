@@ -76,16 +76,20 @@ per-day reported snow this month). ~150 tokens each. These are the numbers the b
 Then append one row per resort to `live/reported.csv` (Aybars, Dec 14: resort-reported snow is the primary
 score): `morning` = today (MT); `kind` = `reported` if the page says "Reported at …" this morning,
 `estimated` if it says "Estimated at …" (OpenSnow's model; never scored); base, % open and report time as
-shown. If an earlier morning this month has no row, add it from the history panel with `kind` = `history`.
+shown; `window` = `report` (the resort's own morning number). If an earlier morning this month has no row,
+add it from the history panel with `kind` = `history` (shown beside the call, never counted in a rate).
 To correct a value, append a new row (the last one wins). What each resort's number measures (which
 stake, how high, which hours) is written down in `pipeline/obs.json` "reports": when a storm day shows
 an entry is wrong or still unconfirmed, fix it there.
 Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
 row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
 **Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Where to read them is
-in `obs.json`. In the brief give both numbers whenever they are far apart (4"+ and a third of the larger):
-Raymer well above Rendezvous Bowl usually means wind in the bowl; a poor mid-mountain number at Steamboat
-means an elevation-driven storm, which matters even when the summit did well.
+in `obs.json`. Log the plot's own 24 h to 5 am with `window` = `report`. If only an automated station's
+rolling 24 h is on hand at scan time, log it with `window` = `rolling-10am`: it is shown, not scored, because
+five hours can move snow from one ski day to the next. In the brief, **Steamboat always gets both numbers**,
+summit and mid-mountain (a poor mid-mountain number means an elevation-driven storm, which matters even
+when the summit did well). For Jackson give Raymer beside Rendezvous Bowl whenever they are far apart (4"+
+and a third of the larger): Raymer well above the bowl usually means wind in the bowl.
 
 **When a target has a signal**
 - Colorado plume images: see "Colorado by resort" above (one montage, not five images). Targhee (GTFM) only if Aybars asks: Jackson stands for it.
