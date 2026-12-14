@@ -43,6 +43,13 @@ Aybars decides priorities, architecture and travel. GitHub is the shared record.
   The other reviewer should independently reproduce key results. Mark self-tests as such.
   ChatGPT's scheduled reviews can append tagged findings to IMPROVE.md only. Other ChatGPT writes
   require specific authorization.
+- **Review pilot.** For a significant technical finding or implementation needing a second opinion,
+  open a same-repository PR to main under tefla1337 with `[SC review] Claude: ` or
+  `[SC review] ChatGPT: ` followed by the subject. Name the reviewer in the title when opening.
+  Cite the change and acceptance criteria. Ordinary pushes and backlog entries do not trigger this.
+  The requested reviewer posts one public verdict with evidence and the full PR head SHA.
+  ChatGPT checks Claude's reply once. No automated merges, approvals, file changes or repeat requests.
+  If delivery fails or the request stays unanswered, flag it in the next scheduled review.
 - **Evaluate, don't defer.** When reviewing a ChatGPT recommendation, judge it on the evidence like
   any proposal: check it against `DECISIONS.md`, then agree, disagree with reasons and evidence, or say
   what would settle it. The same applies the other way; neither system's view wins by default.
