@@ -1,137 +1,80 @@
 #!/usr/bin/env python3
-"""Builds docs/img/lifecycle.svg: one storm from first signal to verification, by lead time.
-Sources: ROADMAP.md §1–2 (tiers, rhythm), playbook/model-trust.md (By lead time)."""
-import os
+"""Draw the trip decision windows from ROADMAP.md §1 and playbook/decide.md.
+
+Run with python3 docs/img/make_lifecycle.py. No external dependencies.
+"""
+from pathlib import Path
 from xml.sax.saxutils import escape
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lifecycle.svg")
-W, H = 1440, 524
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-INK, MUTED, RULE, PANEL = "#1F2328", "#59636E", "#D1D9E0", "#F6F8FA"
-BLUE, FEED = "#0969DA", "#BC4C00"
-o = []
-a = o.append
-
-
-def t(x, y, s, size=12, color=INK, weight=400, mono=False, anchor="start", ls=None):
-    fam = MONO if mono else SANS
-    extra = f' letter-spacing="{ls}"' if ls else ""
-    a(f'<text x="{x}" y="{y}" font-family="{fam}" font-size="{size}" fill="{color}" '
-      f'font-weight="{weight}" text-anchor="{anchor}"{extra}>{escape(s)}</text>')
-
-
-# piecewise axis: (label, first day, last day, width)
-SEGS = [("RADAR", -14, -7, 300), ("WATCH", -6, -4, 250), ("COMMIT", -3, -2, 250),
-        ("EXECUTE", -1, 0, 230), ("VERIFY", 1, 2, 190)]
-X0 = 220
-edges, x = [], X0
-for s in SEGS:
-    edges.append((x, x + s[3]))
-    x += s[3]
-XEND = x
-
-
-def dx(day):
-    """x position of the start of a lead day."""
-    for (lab, d0, d1, w), (xa, xb) in zip(SEGS, edges):
-        if d0 <= day <= d1 + 1:
-            return xa + (day - d0) / (d1 - d0 + 1) * w
-    return XEND
-
-
-a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
-a(f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>')
-t(32, 44, "One storm, by lead time", 22, INK, 700)
-t(32, 68, "What the system leans on at each stage, when each trip tier decides, and what gets written. Axis not to scale.", 13, MUTED)
-
-TOP = 96
-# stage header band
-for i, ((lab, d0, d1, w), (xa, xb)) in enumerate(zip(SEGS, edges)):
-    fill = PANEL if i % 2 == 0 else "#FFFFFF"
-    a(f'<rect x="{xa}" y="{TOP}" width="{xb-xa}" height="{H-TOP-28}" fill="{fill}"/>')
-    t((xa + xb) / 2, TOP + 24, lab, 13, INK if lab != "VERIFY" else FEED, 700, anchor="middle", ls="0.08em")
-    rng = f"D{d0}…D{d1}" if d0 < 0 and d1 < 0 else (f"D{d0}…D-0 (storm)" if d1 == 0 else f"D+{d0}…D+{d1}")
-    t((xa + xb) / 2, TOP + 42, rng.replace("D-14…D-7", "D-14…D-7"), 11.5, MUTED, mono=True, anchor="middle")
-a(f'<line x1="{X0}" y1="{TOP+54}" x2="{XEND}" y2="{TOP+54}" stroke="{RULE}"/>')
-# storm marker at D-0
-sx = dx(0)
-
-
-rows = [("Lean on", 72), ("Question", 52), ("Trip tiers", 116), ("Written to", 96)]
-ry = TOP + 64
-row_y = {}
-for name, h in rows:
-    row_y[name] = ry
-    t(32, ry + 22, name.upper(), 11, MUTED, 700, ls="0.08em")
-    a(f'<line x1="32" y1="{ry+h}" x2="{XEND}" y2="{ry+h}" stroke="{RULE}"/>')
-    ry += h
-
-# lean on (model-trust.md, By lead time)
-lean = [
-    ["Global ensembles, 00z + 12z", "(IFS ENS, AIFS ENS, GEFS, AI models)", "Pattern, storm signal. Never totals."],
-    ["Ensembles + deterministic runs", "Run-to-run trend; agreement over", "any single number"],
-    ["Utah Snow Ensemble, NWS AFDs,", "expert write-ups, PEAKS, NBM", "Phases, snow level, density"],
-    ["HRRR, RRFS ensemble, obs,", "avalanche forecasts", "Timing, rates, wind, closures"],
-    ["Resort reports, SNOTEL,", "Alta-Collins, UAC / BTAC", "What fell, how it skied"],
+NIGHT, GRID, WHITE = "#0C2438", "#345064", "#F5FBFF"
+ICE, TEAL, SUN = "#BDD6E4", "#7FE3D1", "#FFCA70"
+svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="458" '
+    'viewBox="0 0 1080 458" role="img" aria-labelledby="title desc">',
+    '<title id="title">When to make the call</title>',
+    '<desc id="desc">Plan the long trip 5–7 days out and flag solo trips 4–5 days out. '
+    'Decide both 2–3 days out. Look at Colorado 1–2 days out and decide the day before.</desc>',
+    f'<rect width="1080" height="458" fill="{NIGHT}"/>',
 ]
-for (xa, xb), ls_ in zip(edges, lean):
-    y0 = row_y["Lean on"]
-    t(xa + 12, y0 + 22, ls_[0], 12, INK, 600)
-    t(xa + 12, y0 + 39, ls_[1], 12, INK)
-    t(xa + 12, y0 + 57, ls_[2], 11.5, MUTED)
-
-q = ["Is a storm coming, and where?", "Worth a soft plan?", "Which day, how much, how it skis",
-     "Go: roads, wind, openings", "Was the call right?"]
-for (xa, xb), s in zip(edges, q):
-    t(xa + 12, row_y["Question"] + 31, s, 12.5, INK, 500)
-
-# tier bars
-TY = row_y["Trip tiers"]
 
 
-def bar(y, d0, d1, label, color, solid=True):
-    x1, x2 = dx(d0), dx(d1 + 1)
-    if solid:
-        a(f'<rect x="{x1+2}" y="{y}" width="{x2-x1-4}" height="22" rx="4" fill="{color}"/>')
-        t((x1 + x2) / 2, y + 15, label, 11.5, "#FFFFFF", 700, anchor="middle")
+def label(x, y, text, size=22, color=WHITE, weight=400, anchor="start"):
+    svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
+               f'font-family="Arial, Helvetica, sans-serif" font-weight="{weight}" '
+               f'text-anchor="{anchor}">{escape(text)}</text>')
+
+
+# A schematic mountain horizon separates the title from the time axis.
+svg += [
+    f'<circle cx="901" cy="71" r="43" fill="{SUN}"/>',
+    '<path fill="#28506A" d="M475 126L558 90 582 98 663 60 683 64 715 48 825 94 '
+    '922 58 947 68 1011 41 1030 51 1080 31V126Z"/>',
+    '<path fill="#5787A1" d="M529 126L643 83 659 87 694 72 759 94 796 77 '
+    '832 85 870 74 956 101 1020 65 1080 90V126Z"/>',
+    '<path fill="#ACCEDD" d="M604 126L705 85 724 86 803 27 827 53 837 51 884 87 '
+    '916 95 976 65 995 83 1037 96 1080 85V126Z"/>',
+    '<path fill="#F5FBFF" d="M643 118L705 85 724 86 803 27 782 65 751 83 769 65 '
+    '716 103 711 96ZM803 27L827 53 837 51 864 73 833 63 830 70ZM916 95L976 65 958 87 960 79Z"/>',
+    '<path fill="#21435C" d="M594 126L683 105 707 109 741 96 807 56 800 74 829 91 '
+    '842 81 874 101 904 110 966 88 997 107 1080 77V126Z"/>',
+    '<path fill="#132F47" d="M654 126L775 97 792 99 809 88 888 116 913 110 934 113 '
+    '990 95 1010 98 1080 71V126Z"/>',
+]
+label(36, 47, "STORM CHASER     /     TRIP PLANNING", 17, TEAL, 700)
+label(34, 96, "When to make the call", 42, WHITE, 700)
+
+# One column per lead day. Use inclusive bounds for every tier.
+LEFT, STEP = 280, 110
+label(36, 166, "DAYS OUT", 18, ICE, 700)
+for i, day in enumerate(range(7, 0, -1)):
+    x = LEFT + i * STEP
+    label(x + STEP // 2, 167, str(day), 23, WHITE, 700, "middle")
+    svg.append(f'<path d="M{x} 184V436" stroke="{GRID}" stroke-dasharray="4 5"/>')
+for y in (126, 184, 268, 352, 436):
+    svg.append(f'<path d="M30 {y}H1050" stroke="{GRID}"/>')
+
+
+def window(y, first, last, text, fill):
+    left = LEFT + (7 - first) * STEP
+    width = (first - last + 1) * STEP
+    svg.append(f'<rect x="{left + 5}" y="{y - 25}" width="{width - 10}" '
+               f'height="50" rx="7" fill="{fill}"/>')
+    label(left + width // 2, y + 7, text, 21, NIGHT, 700, "middle")
+
+
+for i, (trip, start, stop, action) in enumerate([
+    ("Long trip", 7, 5, "Soft plan"),
+    ("Solo trip", 5, 4, "Heads-up"),
+    ("Colorado day", 2, 2, "Check"),
+]):
+    y = 226 + 84 * i
+    label(36, y - 9, f"TIER {i + 1}", 16, ICE, 700)
+    label(35, y + 19, trip, 25, WHITE, 700)
+    window(y, start, stop, action, TEAL)
+    if i < 2:
+        window(y, 3, 2, "Decide", SUN)
     else:
-        a(f'<rect x="{x1+2}" y="{y}" width="{x2-x1-4}" height="22" rx="4" fill="#FFFFFF" stroke="{color}" stroke-width="1.5" stroke-dasharray="4 3"/>')
-        t((x1 + x2) / 2, y + 15, label, 11.5, color, 700, anchor="middle")
+        window(y, 1, 1, "Decide", SUN)
 
-
-tiers = [("Tier 1 · long trip", [(-7, -5, "soft plan", False), (-3, -2, "commit", True)]),
-         ("Tier 2 · solo, out of state", [(-5, -4, "heads-up", False), (-3, -2, "commit", True)]),
-         ("Tier 3 · Colorado day", [(-2, -1, "day-before call", True)])]
-for i, (lab, bars) in enumerate(tiers):
-    y = TY + 12 + i * 34
-    t(X0 + 12, y + 15, lab, 12, INK, 600)
-    for d0, d1, l, solid in bars:
-        bar(y, d0, d1, l, BLUE, solid)
-# blind forecast marker
-bx = dx(-3) + 4
-t(dx(-2) + 4, TY + 30, "", 1)
-
-# written to
-WY = row_y["Written to"]
-wr = [
-    (edges[0], ["live/briefs/  forecasts.csv", "daily, every site; radar.md"]),
-    (edges[1], ["live/<region>-<date>.md opened", "only storms that could move a trip"]),
-    (edges[2], ["log updated; blind second", "forecast for Tier 1–2"]),
-    (edges[3], ["log: EXECUTE; road and", "opening checks"]),
-    (edges[4], ["log verified; scorecard;", "evidence tags, rule status"]),
-]
-for (xa, xb), ls_ in wr:
-    for j, s in enumerate(ls_):
-        mono = j == 0 and ("live/" in s or s.startswith("forecasts"))
-        t(xa + 12, WY + 24 + j * 19, s, 11.5 if mono else 12, INK if j == 0 else MUTED, mono=mono)
-    if (xa, xb) == edges[1]:
-        pass
-# feedback arrow from verify back to the start
-fy = WY + 72
-a(f'<path d="M{edges[4][0]+12},{fy} L{edges[0][0]+12},{fy}" stroke="{FEED}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>')
-a(f'<path d="M{edges[0][0]+12},{fy} l8,-4.5 l0,9 z" fill="{FEED}"/>')
-t(edges[1][0] + 12, fy - 6, "verified calls count as evidence for the next storm (playbook, cases/INDEX.md)", 11.5, FEED)
-a('</svg>')
-open(OUT, "w").write("\n".join(o))
-print(OUT)
+svg.append("</svg>")
+Path(__file__).with_name("lifecycle.svg").write_bytes(("\n".join(svg) + "\n").encode("utf-8"))

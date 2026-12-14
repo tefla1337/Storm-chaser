@@ -1,194 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
-<rect width="1440" height="900" fill="#FFFFFF"/>
-<text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1F2328" font-weight="700" text-anchor="start">Storm Chaser: system architecture</text>
-<text x="32" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636E" font-weight="400" text-anchor="start">Data is reduced to small tables by scheduled jobs; one scheduled model run reasons over them and the playbook; every call is logged and scored.</text>
-<path d="M1010,100 L1044,100" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M1044,100 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<text x="1052" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">data</text>
-<path d="M1102,100 L1136,100" fill="none" stroke="#BC4C00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M1136,100 l-8,-4.5 l0,9 z" fill="#BC4C00"/>
-<text x="1144" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">feedback</text>
-<rect x="1220" y="91" width="18" height="16" rx="6" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1"/>
-<text x="1244" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">GitHub Action</text>
-<rect x="1340" y="91" width="18" height="16" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
-<text x="1364" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">Claude run</text>
-<text x="32" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">SOURCES</text>
-<rect x="32" y="140" width="292" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">University of Utah</text>
-<text x="44" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Snow Ensemble plumes, 9 sites</text>
-<text x="44" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Alta-Collins ensemble text; lake effect</text>
-<text x="44" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">RRFS plumes when a storm is ≤60 h out</text>
-<rect x="32" y="239" width="292" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">Open-Meteo</text>
-<text x="44" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">IFS ENS · AIFS ENS · GEFS</text>
-<text x="44" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">AI GEFS · WeatherNext 2</text>
-<text x="44" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">National Blend of Models (NBM)</text>
-<rect x="32" y="338" width="292" height="53" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="359" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">NRCS SNOTEL</text>
-<text x="44" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">11 stations near 8 targets</text>
-<rect x="32" y="403" width="292" height="53" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">alta.com</text>
-<text x="44" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Alta-Collins daily, 2004–05 on</text>
-<rect x="32" y="468" width="292" height="70" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="489" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">IEM text archive</text>
-<text x="44" y="508" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">AFD SLC · RIW · BOU · GJT</text>
-<text x="44" y="525" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">WPC PMDEPD · CPC PMDMRD</text>
-<rect x="32" y="550" width="292" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="571" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">Signed-in, via desktop browser</text>
-<text x="44" y="590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">OpenSnow Daily Snow, resort reports</text>
-<text x="44" y="607" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">WeatherBell (storm 3–10 d out)</text>
-<text x="44" y="624" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Seth's Weather Report (Colorado)</text>
-<rect x="32" y="649" width="292" height="53" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="44" y="670" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">Public</text>
-<text x="44" y="689" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Jim Steenburgh (Wasatch Weather Weenies)</text>
-<text x="368" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">INGEST · GITHUB ACTIONS, NO LLM</text>
-<rect x="358" y="136" width="338" height="440" rx="8" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1"/>
-<rect x="368" y="148" width="318" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="380" y="169" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">plumes.yml · hourly</text>
-<text x="380" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">→ branch plumes</text>
-<text x="380" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">ens/&lt;run&gt;/&lt;SITE&gt;.png</text>
-<text x="380" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/alta.md  latest/lake-effect.md</text>
-<rect x="368" y="247" width="318" height="104" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="380" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">flow.yml · after 00z / 12z</text>
-<text x="380" y="287" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">→ branch flow</text>
-<text x="380" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/summary.md   700 mb, 15 days</text>
-<text x="380" y="321" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/trend.md     run-to-run Δ</text>
-<text x="380" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/nbm.md       NBM by site</text>
-<rect x="368" y="363" width="318" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="380" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">obs.yml · 3× daily</text>
-<text x="380" y="403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">→ branch obs</text>
-<text x="380" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/obs.md</text>
-<text x="380" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/scorecard.md ← score_forecasts.py</text>
-<rect x="368" y="462" width="318" height="70" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="380" y="483" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">climo.yml · weekly</text>
-<text x="380" y="502" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">→ branch climo</text>
-<text x="380" y="519" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">latest/climo.md     rarity tiers</text>
-<text x="368" y="550" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">Triggers: GitHub cron + cron-job.org</text>
-<text x="368" y="567" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">workflow_dispatch backups</text>
-<path d="M324,183.5 L346,183.5 L346,191.5 L366,191.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M366,191.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M324,282.5 L346,282.5 L346,299.0 L366,299.0" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M366,299.0 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M324,364.5 L346,364.5 L346,406.5 L366,406.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M366,406.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M324,429.5 L346,429.5 L346,497.0 L366,497.0" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M366,497.0 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<text x="730" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">SCAN · SCHEDULED CLAUDE RUN</text>
-<rect x="730" y="140" width="318" height="440" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
-<text x="744" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#1F2328" font-weight="700" text-anchor="start">pipeline/SCAN.md</text>
-<text x="744" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">10:00 MT brief · 17:17 MT second look</text>
-<circle cx="754" cy="216" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">1</text>
-<text x="772" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Read the lanes and expert posts</text>
-<circle cx="754" cy="248" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">2</text>
-<text x="772" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Pattern + phases</text>
-<text x="772" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">patterns.md P1–P8</text>
-<circle cx="754" cy="294" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">3</text>
-<text x="772" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Which tool to trust, per phase</text>
-<text x="772" y="315" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">model-trust.md, forecasters/</text>
-<circle cx="754" cy="340" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">4</text>
-<text x="772" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Lookalike phases widen the range</text>
-<text x="772" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">cases/INDEX.md</text>
-<circle cx="754" cy="386" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">5</text>
-<text x="772" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Range · most likely · confidence</text>
-<circle cx="754" cy="418" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">6</text>
-<text x="772" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">Ski quality: density stack, 700 mb</text>
-<text x="772" y="439" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">wind at peak rates, snow level, access</text>
-<circle cx="754" cy="464" r="9" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.2"/>
-<text x="754" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1F2328" font-weight="700" text-anchor="middle">7</text>
-<text x="772" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="600" text-anchor="start">GO / WATCH / SKIP + best day</text>
-<text x="772" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">decide.md, tier bar</text>
-<line x1="744" y1="506" x2="1034" y2="506" stroke="#D1D9E0"/>
-<text x="744" y="526" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">At WATCH: rarity read (climo)</text>
-<text x="744" y="544" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">At COMMIT, Tier 1–2: blind second forecast</text>
-<text x="744" y="562" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">Signed-in reads scale with the storm</text>
-<path d="M696,400 L728,400" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M728,400 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M686,191.5 L708,191.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M686,299.0 L708,299.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M686,406.5 L708,406.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M686,497.0 L708,497.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M708,191.5 L708,497.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M324,503.0 L336,503.0 L336,585.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M324,593.5 L336,593.5 L336,585.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M324,675.5 L336,675.5 L336,585.0" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M336,585.0 L336,612 L704,612 L704,540 L728,540" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M728,540 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<text x="350" y="606" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">expert reads, direct</text>
-<text x="1092" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">OUTPUTS · LIVE/</text>
-<rect x="1092" y="140" width="316" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="1104" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">briefs/YYYY-MM-DD.md</text>
-<text x="1104" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Headline call per region, then phases,</text>
-<text x="1104" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">numbers with sources, two-week outlook</text>
-<text x="1104" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">→ push notification</text>
-<rect x="1092" y="239" width="316" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="1104" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">forecasts.csv</text>
-<text x="1104" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Every site amount the brief calls:</text>
-<text x="1104" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">window, range, most likely, confidence</text>
-<text x="1104" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">Append-only</text>
-<rect x="1092" y="338" width="316" height="87" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="1104" y="359" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">&lt;region&gt;-&lt;date&gt;.md</text>
-<text x="1104" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">One log per storm that could move a trip:</text>
-<text x="1104" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">WATCH → COMMIT → EXECUTE → verified</text>
-<text x="1104" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">Both forecasts when a blind run exists</text>
-<rect x="1092" y="437" width="316" height="53" rx="6" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="1104" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1F2328" font-weight="700" text-anchor="start">radar.md · season-YYYY-YY.md</text>
-<text x="1104" y="477" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Running radar; weekly base and bar</text>
-<path d="M1048,183.5 L1070,183.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M1070,183.5 L1090,183.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M1090,183.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M1048,282.5 L1070,282.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M1070,282.5 L1090,282.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M1090,282.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M1048,381.5 L1070,381.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M1070,381.5 L1090,381.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M1090,381.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M1048,463.5 L1070,463.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M1070,463.5 L1090,463.5" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M1090,463.5 l-8,-4.5 l0,9 z" fill="#0969DA"/>
-<path d="M1070,183.5 L1070,463.5" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<path d="M1048,400 L1070,400" stroke="#0969DA" stroke-width="1.6" fill="none"/>
-<text x="358" y="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">KNOWLEDGE · MAIN BRANCH</text>
-<rect x="358" y="652" width="690" height="210" rx="8" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="372" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#1F2328" font-weight="700" text-anchor="start">playbook/</text>
-<text x="372" y="702" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">decide.md</text>
-<text x="522" y="702" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">one-page GO / WATCH / SKIP</text>
-<text x="372" y="726" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">method.md</text>
-<text x="522" y="726" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">the reasoning procedure</text>
-<text x="372" y="750" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">patterns.md</text>
-<text x="522" y="750" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">8 storm patterns → ski quality</text>
-<text x="372" y="774" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">model-trust.md</text>
-<text x="522" y="774" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">tool trust by setup and lead</text>
-<text x="372" y="798" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">chase-rules.md</text>
-<text x="522" y="798" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">trip tiers and bars</text>
-<text x="372" y="822" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">sites/  forecasters/</text>
-<text x="522" y="822" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">access; per-forecaster scorecards</text>
-<text x="760" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#1F2328" font-weight="700" text-anchor="start">cases/</text>
-<text x="760" y="702" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">41 storm cycles, 8 seasons</text>
-<text x="760" y="726" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">utah/  jackson/  colorado/</text>
-<text x="760" y="750" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">INDEX.md  167 phase rows</text>
-<text x="760" y="774" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">← build_index.py (vocab-checked)</text>
-<text x="760" y="798" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">lint_cases.py on every push</text>
-<text x="760" y="822" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">no inference: unknown stays –</text>
-<path d="M790,652 L790,582" fill="none" stroke="#0969DA" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M790,582 l-4.5,8 l9,0 z" fill="#0969DA"/>
-<text x="1092" y="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#BC4C00" font-weight="700" text-anchor="start" letter-spacing="0.08em">FEEDBACK</text>
-<rect x="1092" y="652" width="316" height="210" rx="8" fill="#FFFFFF" stroke="#BC4C00" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="1106" y="678" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Verify each storm log at D+1–2</text>
-<text x="1106" y="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">against resort reports, SNOTEL, AFDs</text>
-<text x="1106" y="722" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Scorecard: range hit rate, bias,</text>
-<text x="1106" y="744" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">us vs NBM, by confidence and lead</text>
-<text x="1106" y="766" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Rules move on evidence:</text>
-<text x="1106" y="788" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">prior → observed → working → trusted</text>
-<text x="1106" y="810" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">REVIEW.md critic run, Wed + Sun</text>
-<text x="1106" y="832" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">→ IMPROVE.md (≤15 open items)</text>
-<path d="M1250.0,490 L1250.0,650" fill="none" stroke="#BC4C00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M1250.0,650 l-4.5,-8 l9,0 z" fill="#BC4C00"/>
-<path d="M1092,802 L1050,802" fill="none" stroke="#BC4C00" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M1050,802 l8,-4.5 l0,9 z" fill="#BC4C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="628" viewBox="0 0 1080 628" role="img" aria-labelledby="title desc">
+<title id="title">From the daily scan to verification</title>
+<desc id="desc">Weather data, forecasters and the playbook inform the brief. Storm logs check the trip call against conditions. The automated scorecard checks logged water forecasts against SNOTEL, with matching National Blend runs as a baseline.</desc>
+<rect width="1080" height="628" fill="#EFF6FA"/>
+<rect x="30" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
+<text x="52" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">GITHUB ACTIONS</text>
+<text x="52" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Weather data</text>
+<text x="52" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Ensembles, observations</text>
+<text x="52" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">and historical thresholds</text>
+<path d="M194 187V217" stroke="#06685F" stroke-width="3"/>
+<path d="M194 222l-8 -10h16Z" fill="#06685F"/>
+<rect x="376" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
+<text x="398" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">DIRECT READS</text>
+<text x="398" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Local forecasts</text>
+<text x="398" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">NWS discussions, expert</text>
+<text x="398" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">posts and resort reports</text>
+<path d="M540 187V217" stroke="#06685F" stroke-width="3"/>
+<path d="M540 222l-8 -10h16Z" fill="#06685F"/>
+<rect x="722" y="28" width="328" height="158" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
+<text x="744" y="64" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">REPOSITORY</text>
+<text x="744" y="101" fill="#0C2438" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Trip context</text>
+<text x="744" y="134" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Playbook, past storms</text>
+<text x="744" y="161" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">and the season so far</text>
+<path d="M886 187V217" stroke="#06685F" stroke-width="3"/>
+<path d="M886 222l-8 -10h16Z" fill="#06685F"/>
+<rect x="30" y="224" width="1020" height="126" rx="12" fill="#0C2438"/>
+<text x="56" y="268" fill="#7FE3D1" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700">DAILY SCAN    /    CLAUDE</text>
+<text x="55" y="316" fill="#FFCA70" font-size="36" font-family="Arial, Helvetica, sans-serif" font-weight="700">GO / WATCH / SKIP</text>
+<path d="M455 248V326" stroke="#507086" stroke-width="2"/>
+<text x="488" y="277" fill="#EFF6FA" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">Which mountain and which morning?</text>
+<text x="488" y="314" fill="#EFF6FA" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Snow range, confidence and what could change</text>
+<path d="M279 350V382" stroke="#06685F" stroke-width="3"/>
+<path d="M279 387l-8 -10h16Z" fill="#06685F"/>
+<rect x="30" y="390" width="498" height="210" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
+<path d="M801 350V382" stroke="#06685F" stroke-width="3"/>
+<path d="M801 387l-8 -10h16Z" fill="#06685F"/>
+<rect x="552" y="390" width="498" height="210" rx="12" fill="#FFFFFF" stroke="#C4D8E2" stroke-width="2"/>
+<text x="54" y="429" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">STORM LOG    /    TRIP REVIEW</text>
+<text x="54" y="473" fill="#0C2438" font-size="29" font-family="Arial, Helvetica, sans-serif" font-weight="700">Was the call right?</text>
+<text x="54" y="513" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Check snow quality, terrain and access.</text>
+<text x="54" y="544" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Compare the best window with Colorado.</text>
+<text x="54" y="575" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Feed verified lessons into the playbook.</text>
+<text x="576" y="429" fill="#06685F" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700">SCORECARD    /    AUTOMATED</text>
+<text x="576" y="473" fill="#0C2438" font-size="29" font-family="Arial, Helvetica, sans-serif" font-weight="700">How close was the forecast?</text>
+<text x="576" y="513" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Check water totals against SNOTEL.</text>
+<text x="576" y="544" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">Compare with the National Blend only</text>
+<text x="576" y="575" fill="#324F65" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="400">when the snapshot and hours match.</text>
 </svg>

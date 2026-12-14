@@ -1,76 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 524" width="1440" height="524">
-<rect width="1440" height="524" fill="#FFFFFF"/>
-<text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1F2328" font-weight="700" text-anchor="start">One storm, by lead time</text>
-<text x="32" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636E" font-weight="400" text-anchor="start">What the system leans on at each stage, when each trip tier decides, and what gets written. Axis not to scale.</text>
-<rect x="220" y="96" width="300" height="400" fill="#F6F8FA"/>
-<text x="370.0" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1F2328" font-weight="700" text-anchor="middle" letter-spacing="0.08em">RADAR</text>
-<text x="370.0" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="middle">D-14…D-7</text>
-<rect x="520" y="96" width="250" height="400" fill="#FFFFFF"/>
-<text x="645.0" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1F2328" font-weight="700" text-anchor="middle" letter-spacing="0.08em">WATCH</text>
-<text x="645.0" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="middle">D-6…D-4</text>
-<rect x="770" y="96" width="250" height="400" fill="#F6F8FA"/>
-<text x="895.0" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1F2328" font-weight="700" text-anchor="middle" letter-spacing="0.08em">COMMIT</text>
-<text x="895.0" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="middle">D-3…D-2</text>
-<rect x="1020" y="96" width="230" height="400" fill="#FFFFFF"/>
-<text x="1135.0" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1F2328" font-weight="700" text-anchor="middle" letter-spacing="0.08em">EXECUTE</text>
-<text x="1135.0" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="middle">D-1…D-0 (storm)</text>
-<rect x="1250" y="96" width="190" height="400" fill="#F6F8FA"/>
-<text x="1345.0" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#BC4C00" font-weight="700" text-anchor="middle" letter-spacing="0.08em">VERIFY</text>
-<text x="1345.0" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="middle">D+1…D+2</text>
-<line x1="220" y1="150" x2="1440" y2="150" stroke="#D1D9E0"/>
-<text x="32" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">LEAN ON</text>
-<line x1="32" y1="232" x2="1440" y2="232" stroke="#D1D9E0"/>
-<text x="32" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">QUESTION</text>
-<line x1="32" y1="284" x2="1440" y2="284" stroke="#D1D9E0"/>
-<text x="32" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">TRIP TIERS</text>
-<line x1="32" y1="400" x2="1440" y2="400" stroke="#D1D9E0"/>
-<text x="32" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E" font-weight="700" text-anchor="start" letter-spacing="0.08em">WRITTEN TO</text>
-<line x1="32" y1="496" x2="1440" y2="496" stroke="#D1D9E0"/>
-<text x="232" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Global ensembles, 00z + 12z</text>
-<text x="232" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">(IFS ENS, AIFS ENS, GEFS, AI models)</text>
-<text x="232" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">Pattern, storm signal. Never totals.</text>
-<text x="532" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Ensembles + deterministic runs</text>
-<text x="532" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Run-to-run trend; agreement over</text>
-<text x="532" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">any single number</text>
-<text x="782" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Utah Snow Ensemble, NWS AFDs,</text>
-<text x="782" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">expert write-ups, PEAKS, NBM</text>
-<text x="782" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">Phases, snow level, density</text>
-<text x="1032" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">HRRR, RRFS ensemble, obs,</text>
-<text x="1032" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">avalanche forecasts</text>
-<text x="1032" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">Timing, rates, wind, closures</text>
-<text x="1262" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Resort reports, SNOTEL,</text>
-<text x="1262" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">Alta-Collins, UAC / BTAC</text>
-<text x="1262" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E" font-weight="400" text-anchor="start">What fell, how it skied</text>
-<text x="232" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="500" text-anchor="start">Is a storm coming, and where?</text>
-<text x="532" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="500" text-anchor="start">Worth a soft plan?</text>
-<text x="782" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="500" text-anchor="start">Which day, how much, how it skis</text>
-<text x="1032" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="500" text-anchor="start">Go: roads, wind, openings</text>
-<text x="1262" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1F2328" font-weight="500" text-anchor="start">Was the call right?</text>
-<text x="232" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Tier 1 · long trip</text>
-<rect x="484.5" y="296" width="200.16666666666663" height="22" rx="4" fill="#FFFFFF" stroke="#0969DA" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="584.5833333333333" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#0969DA" font-weight="700" text-anchor="middle">soft plan</text>
-<rect x="772.0" y="296" width="246.0" height="22" rx="4" fill="#0969DA"/>
-<text x="895.0" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">commit</text>
-<text x="232" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Tier 2 · solo, out of state</text>
-<rect x="605.3333333333334" y="330" width="162.66666666666663" height="22" rx="4" fill="#FFFFFF" stroke="#0969DA" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="686.6666666666667" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#0969DA" font-weight="700" text-anchor="middle">heads-up</text>
-<rect x="772.0" y="330" width="246.0" height="22" rx="4" fill="#0969DA"/>
-<text x="895.0" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">commit</text>
-<text x="232" y="379" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="600" text-anchor="start">Tier 3 · Colorado day</text>
-<rect x="897.0" y="364" width="236.0" height="22" rx="4" fill="#0969DA"/>
-<text x="1015.0" y="379" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">day-before call</text>
-<text x="899.0" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="1" fill="#1F2328" font-weight="400" text-anchor="start"></text>
-<text x="232" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">live/briefs/  forecasts.csv</text>
-<text x="232" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">daily, every site; radar.md</text>
-<text x="532" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#1F2328" font-weight="400" text-anchor="start">live/&lt;region&gt;-&lt;date&gt;.md opened</text>
-<text x="532" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">only storms that could move a trip</text>
-<text x="782" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">log updated; blind second</text>
-<text x="782" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">forecast for Tier 1–2</text>
-<text x="1032" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">log: EXECUTE; road and</text>
-<text x="1032" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">opening checks</text>
-<text x="1262" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1F2328" font-weight="400" text-anchor="start">log verified; scorecard;</text>
-<text x="1262" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E" font-weight="400" text-anchor="start">evidence tags, rule status</text>
-<path d="M1262,472 L232,472" stroke="#BC4C00" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
-<path d="M232,472 l8,-4.5 l0,9 z" fill="#BC4C00"/>
-<text x="532" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#BC4C00" font-weight="400" text-anchor="start">verified calls count as evidence for the next storm (playbook, cases/INDEX.md)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="458" viewBox="0 0 1080 458" role="img" aria-labelledby="title desc">
+<title id="title">When to make the call</title>
+<desc id="desc">Plan the long trip 5–7 days out and flag solo trips 4–5 days out. Decide both 2–3 days out. Look at Colorado 1–2 days out and decide the day before.</desc>
+<rect width="1080" height="458" fill="#0C2438"/>
+<circle cx="901" cy="71" r="43" fill="#FFCA70"/>
+<path fill="#28506A" d="M475 126L558 90 582 98 663 60 683 64 715 48 825 94 922 58 947 68 1011 41 1030 51 1080 31V126Z"/>
+<path fill="#5787A1" d="M529 126L643 83 659 87 694 72 759 94 796 77 832 85 870 74 956 101 1020 65 1080 90V126Z"/>
+<path fill="#ACCEDD" d="M604 126L705 85 724 86 803 27 827 53 837 51 884 87 916 95 976 65 995 83 1037 96 1080 85V126Z"/>
+<path fill="#F5FBFF" d="M643 118L705 85 724 86 803 27 782 65 751 83 769 65 716 103 711 96ZM803 27L827 53 837 51 864 73 833 63 830 70ZM916 95L976 65 958 87 960 79Z"/>
+<path fill="#21435C" d="M594 126L683 105 707 109 741 96 807 56 800 74 829 91 842 81 874 101 904 110 966 88 997 107 1080 77V126Z"/>
+<path fill="#132F47" d="M654 126L775 97 792 99 809 88 888 116 913 110 934 113 990 95 1010 98 1080 71V126Z"/>
+<text x="36" y="47" fill="#7FE3D1" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">STORM CHASER     /     TRIP PLANNING</text>
+<text x="34" y="96" fill="#F5FBFF" font-size="42" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">When to make the call</text>
+<text x="36" y="166" fill="#BDD6E4" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">DAYS OUT</text>
+<text x="335" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">7</text>
+<path d="M280 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="445" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">6</text>
+<path d="M390 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="555" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">5</text>
+<path d="M500 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="665" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">4</text>
+<path d="M610 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="775" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">3</text>
+<path d="M720 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="885" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">2</text>
+<path d="M830 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<text x="995" y="167" fill="#F5FBFF" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">1</text>
+<path d="M940 184V436" stroke="#345064" stroke-dasharray="4 5"/>
+<path d="M30 126H1050" stroke="#345064"/>
+<path d="M30 184H1050" stroke="#345064"/>
+<path d="M30 268H1050" stroke="#345064"/>
+<path d="M30 352H1050" stroke="#345064"/>
+<path d="M30 436H1050" stroke="#345064"/>
+<text x="36" y="217" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 1</text>
+<text x="35" y="245" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Long trip</text>
+<rect x="285" y="201" width="320" height="50" rx="7" fill="#7FE3D1"/>
+<text x="445" y="233" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Soft plan</text>
+<rect x="725" y="201" width="210" height="50" rx="7" fill="#FFCA70"/>
+<text x="830" y="233" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
+<text x="36" y="301" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 2</text>
+<text x="35" y="329" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Solo trip</text>
+<rect x="505" y="285" width="210" height="50" rx="7" fill="#7FE3D1"/>
+<text x="610" y="317" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Heads-up</text>
+<rect x="725" y="285" width="210" height="50" rx="7" fill="#FFCA70"/>
+<text x="830" y="317" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
+<text x="36" y="385" fill="#BDD6E4" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">TIER 3</text>
+<text x="35" y="413" fill="#F5FBFF" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start">Colorado day</text>
+<rect x="835" y="369" width="100" height="50" rx="7" fill="#7FE3D1"/>
+<text x="885" y="401" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Check</text>
+<rect x="945" y="369" width="100" height="50" rx="7" fill="#FFCA70"/>
+<text x="995" y="401" fill="#0C2438" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">Decide</text>
 </svg>
