@@ -32,7 +32,9 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
   Count distinct storm windows, product gaps and actual changes, separating helpful, harmful,
   unchanged and unknown outcomes. At the first review on or after January 3 recommend keeping,
   narrowing or dropping the checks based on verified decisions and extra work. State where the
-  sample is too small. Do not infer forecast skill from availability or agreement.
+  sample is too small. Do not infer forecast skill from availability or agreement. Through Jan 3 the
+  sample is almost all Colorado day trips: draw no Tier 1–2 conclusion from it. Say whether the
+  `model-trust.md` "Inside 60 hours" weighting held where the logs give RRFS numbers beside ours.
 - **Weight.** Anything read but unused, duplicated, or costing more than it returns? Playbook files near
   their size limits? Rules added without evidence?
 - **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that

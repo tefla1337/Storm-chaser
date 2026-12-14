@@ -97,7 +97,8 @@ def main():
             if not entry:
                 del pman["runs"][rc]
         # prune old runs
-        cutoff = now - dt.timedelta(days=cfg.get("keep_days", 7))
+        # per-product window (e.g. rrfs_keep_days) falls back to keep_days: RRFS adds 4 runs a day
+        cutoff = now - dt.timedelta(days=cfg.get(f"{product}_keep_days", cfg.get("keep_days", 7)))
         for rc in list(pman["runs"]):
             if dt.datetime.strptime(rc, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) < cutoff:
                 shutil.rmtree(root / product / rc, ignore_errors=True)

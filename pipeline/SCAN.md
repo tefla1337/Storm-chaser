@@ -134,31 +134,44 @@ the repo or the Project.
 
 ### Short-range guidance trial
 
-From merge through the January 3, 2027 afternoon-run review, test whether short-range guidance
-changes a trip decision in time to act. Use existing runs only. Skip dry periods, dates already
-ruled out and sites that cannot change the choice. Keep the normal forecast and logging rules.
+Approved by Aybars on Dec 14 2026 as a build-hold exception (grading the system needs short-range
+data). Runs from merge through the January 3, 2027 review. It tests whether short-range guidance
+changes a trip decision in time to act, and it keeps what that guidance said so it can be checked
+afterward. Skip dry periods, dates already ruled out and sites that cannot change the choice. Keep the
+normal forecast and logging rules. How to weigh it: `playbook/model-trust.md`, "Inside 60 hours".
+
+**Which sites: on by default.** A Tier 1–2 destination at COMMIT or EXECUTE. For Tier 3, the Colorado
+resorts the morning brief names as tomorrow's candidates: the two leading options, or one if there is
+no contest. That includes a weather SKIP whose reopen condition the brief states. List them in the
+footer (`Short-range check: …`, or `none`). Aybars can add or drop sites in any chat, and that holds
+until he changes it (log it in `DECISIONS.md`). Don't ask and wait: run the checks on the listed sites.
 
 - **Tier 1–2:** At COMMIT (2–3 days out), check the phase that could change GO / SKIP, arrival
   or the best day. Recheck at the existing afternoon look while that choice is open. At EXECUTE,
   update the timing against observations, access and lift reports. Keep the second call blind.
-- **Tier 3:** For a plausible Colorado trip tomorrow, compare the two leading options (one if
-  uncontested) in the morning scan. Mark **Afternoon look: yes (short-range trial)** even if the morning verdict is
-  SKIP on weather grounds. Revisit at 17:17 MT before settling the destination or skipping.
-  Compare snow before opening vs during lift hours, snow level and wind at peak rates. A trip
-  first identified in the afternoon gets one check then. This is the last scheduled look before
-  an early drive. Keep the existing road checks. Do not promise a later evening or pre-departure run.
+- **Tier 3:** Compare snow before opening vs during lift hours, snow level and wind at peak rates.
+  Mark **Afternoon look: light + trial** even if the morning verdict is a weather SKIP with a stated
+  reopen condition, and revisit at 17:17 MT before settling the destination or skipping. A trip first
+  identified in the afternoon gets one check then. This is the last scheduled look before an early
+  drive. Keep the existing road checks. Do not promise a later evening or pre-departure run.
 
-**Before opening the short-range products**, note the provisional call, site and window from the usual guidance. Then use
-the [Utah Weather Center](https://weather.utah.edu/) model and Snow Guidance menus for the
-relevant location. Read timestamps on the actual plots. Prefer an existing archived plume if
-it covers the same site and run. With `rrfs_sites` empty, read directly. No config edits or
-workflow changes. Use chart images only for the relevant frames and keep short notes.
+**First, write down the provisional call** (site, window, verdict, most likely amount) in the storm log,
+or in the brief's data notes if there is no log, *before* opening any short-range product. The trial
+grades against this line.
 
-| Product | What to check |
-|---|---|
-| Deterministic RRFS | Track and timing of the front or heaviest precipitation. Extended cycles reach 84 h. |
-| RRFS Snow Ensemble | Plumes for the site (`t=rrfsqsf`, `d=PL`, codes in `pipeline/plumes.json`). Check timing, spread and clusters through 60 h. |
-| HRRR / HRRR-Snow | Use regional hourly guidance for arrival, peak and wind. Snow maps give spatial context. Extended runs reach 48 h, other hourly HRRR runs 18 h. |
+**Then read, in this order, within the cap:**
+
+| Product | Where | What for | Cap per look |
+|---|---|---|---|
+| RRFS Snow Ensemble plume (6 members, 60 h on 00/06/12/18z) | `plumes` branch `rrfs/<run>/<CODE>.png`; newest run in `manifest.json` `products.rrfs` | Timing, hourly snow, SLR, wet-bulb line vs the station elevation, member spread | 1 per listed site (2 max) |
+| HRRR / HRRR-Snow (48 h on 00/06/12/18z, 18 h otherwise) | weather.utah.edu `t=hrrrext`, `t=hrrrqsf` | Arrival, peak hours and wind for the decisive phase at the resort | 2 frames |
+| Deterministic RRFS (84 h) | weather.utah.edu `t=rrfsext` | Tiebreaker only, when HRRR and the RRFS ensemble disagree on timing | 1 frame |
+
+That is about 5 images per look at most. RRFS runs post ~5 h after their start (Dec 14: 00z at ~22 MT,
+06z at ~04 MT): the morning scan usually has 06z (12z lands near 10 MT), and the 17:17 look has 18z.
+If the archive's newest RRFS run is more than ~12 h old, open the live page once and say so in data gaps.
+Read the grid-point elevation in the plot header: it can sit hundreds of feet off the site (Alta-Collins
+point 9,287 ft vs the 9,662 ft plot, Dec 14).
 
 Extended cycles start at 00/06/12/18 UTC. Convert target hours to UTC using the date in
 `America/Denver`. Use the newest available run covering the **relevant phase**, checking the
@@ -171,15 +184,25 @@ without waiting. Do not credit an expert's model reference as a direct read.
 
 **After reading**, record one compact `Short-range trial` entry per look in the storm log
 (or the brief's data notes if no log exists). Include site, check time MT, product and cycle UTC,
-valid window MT or gap, provisional → final call and what changed or stayed unchanged. Identify
-the specific evidence for any revision. A single band placement or large deterministic snow
-total is insufficient. Use the existing “Moved the call” line for material changes. An afternoon
-update preserves the morning issue record and adds no duplicate forecast row.
+valid window MT or gap, what the RRFS ensemble showed (mean and spread for the window, timing of
+the peak), provisional → final call and what changed or stayed unchanged. Write the numbers into
+the entry: the archive keeps RRFS images only 4 days. Identify the specific evidence for any revision.
+A single band placement or large deterministic snow total is insufficient. Use the existing “Moved
+the call” line for material changes. An afternoon update preserves the morning issue record and adds
+no duplicate forecast row.
+
+**No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
+Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
+are too rough to score. If a text product appears, log RRFS rows in `live/forecasts.csv` with
+`source` = rrfs (Aybars, Dec 14).
 
 At verification compare the provisional and revised choices with observed timing, reported snow,
-wind and openings, including SKIPs. Record helped / hurt / unchanged / unknown and why. Count
+wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside
+the Utah Snow Ensemble's and ours. Record helped / hurt / unchanged / unknown and why. Count
 unavailable products separately. Where no storm log exists, use the next brief's “How we did”
 section when comparable reports arrive. End the extra checks after January 3 unless renewed.
+Expect the sample through Jan 3 to be almost all Colorado day trips (Dec 19–21 is Colorado only;
+Dec 22–23 was passed): draw no conclusion about Tier 1–2 from it.
 
 ## 2. Think
 Follow `playbook/method.md`: big picture, phases, which tools to trust, a range with a most-likely
@@ -247,7 +270,7 @@ and say how close the match is.
    Quick list: date · place · what and why · what's needed from Aybars / when we decide.
 
    ---
-   Afternoon look: yes/no and why (through Jan 3 it runs anyway. Trial alone adds only the targeted check. Other flags mean a full look) · Data gaps · Read today: sources, one line.
+   Afternoon look: full / light / light + trial, and why (it runs daily through Jan 3) · Short-range check: <sites> or none · Data gaps · Read today: sources, one line.
    Moved the call: the one or two inputs that changed a call, range or radar date today (input → what moved), or "nothing new".
    Inputs as issued: <HH:MM>Z · flow IFS/AIFS <cycle> (IFS own data to <time>), GEFS/AIGEFS <cycle>, WN2 <cycle> · NBM run <HH>z fetched <HH:MM>Z · Utah ensemble <cycle> · obs as of <time MT> · SNOTEL for logged sites: <triplets> · main <short SHA>
    ```
@@ -305,7 +328,9 @@ the data pulls, the analysis and the format. On Jan 3 ask Aybars whether to swit
 only when the morning brief says yes (TODO.md).
 - **Trial check:** apply the [short-range triggers](#short-range-guidance-trial) before choosing the
   branch below, including new candidates since morning. If only the trial is flagged, do the
-  light look plus the targeted comparison. Skip unrelated subscriber reads.
+  light look plus the targeted comparison. Skip unrelated subscriber reads. On Jan 3, if Aybars
+  renews the trial but the afternoon look goes back to running only when flagged, a short-range
+  check counts as a flag (Aybars is leaning toward keeping the look daily; decide Jan 3).
 - **Nothing else flagged:** dispatch `flow`, `plumes` and `obs`, read the 12z runs (`trend.md`, `alta.md`, the
   NBM), the afternoon NWS discussions, and `DECISIONS.md` plus the season note's availability lines (Aybars may have ruled on a window
   since the morning; don't re-propose it), and append a short `## Afternoon update`: one line per region
@@ -334,5 +359,5 @@ season; skip for Tier 3.
 
 ## Cost discipline
 Text before images; each source read once; no screenshots for reading pages (use page text; the
-WeatherBell and trial model charts are exceptions); stop when the brief is written. Morning run target:
+WeatherBell and trial model charts are exceptions, the trial capped at ~5 images a look); stop when the brief is written. Morning run target:
 roughly 50–75k tokens; a day with WeatherBell reads adds ~5–10k.

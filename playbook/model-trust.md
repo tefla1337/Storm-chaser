@@ -9,7 +9,14 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 | 7–14 days | ECMWF / AIFS / GFS / WeatherNext ensembles (00z and 12z) | Pattern and storm-signal probability. Never totals. Tier 1 radar. |
 | 4–6 days | Ensembles + deterministic runs; run-to-run trend | WATCH. Agreement and trend matter more than any number. |
 | 2–3 days | Utah Snow Ensemble, NWS discussions, expert write-ups, PEAKS | COMMIT / SKIP. Phases, snow levels, density. |
-| 0–2 days | HRRR, RRFS ensemble, obs, avalanche forecasts | Timing, intensity, wind, closures. Not lake-effect placement. |
+| 0–2.5 days (≤60 h) | RRFS ensemble, HRRR, obs, avalanche forecasts | Timing, intensity, wind, closures; totals inside the Utah ensemble range (below). Not lake-effect placement. |
+
+## Inside 60 hours
+**Rule:** for timing (arrival, peak, end, snow-level drop, wind at peak rates) lean on the RRFS ensemble
+and HRRR; for amounts keep the Utah Snow Ensemble range, let the RRFS mean move the most likely value
+inside it when HRRR agrees, and widen toward RRFS when it falls outside. Six raw-grid members: never
+use their spread as the range; check the grid-point elevation.  **Status:** prior (trial, Dec 14 2026;
+reweigh Jan 3)  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  **Reviewed:** 2026-12-14
 
 ## Wasatch
 

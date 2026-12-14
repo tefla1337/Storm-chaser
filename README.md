@@ -27,7 +27,8 @@ information, such as two clusters of ensemble members that disagree on snowfall.
 **Short-range products.** NOAA runs HRRR and RRFS. The [University of Utah Weather Center](https://weather.utah.edu/)
 publishes HRRR-Snow maps, deterministic RRFS guidance and RRFS Snow Ensemble plumes. The
 [plume fetcher](pipeline/fetch_plumes.py) archives Utah Snow Ensemble plots routinely. Its separate
-RRFS archive runs only for sites in [`rrfs_sites`](pipeline/plumes.json), empty by default.
+RRFS archive covers the sites in [`rrfs_sites`](pipeline/plumes.json): seven sites, kept four days,
+during the short-range trial through the January 3, 2027 review.
 HRRR and deterministic RRFS charts are direct reads. A successful `plumes` job does not imply
 that any short-range product was checked.
 
@@ -68,9 +69,10 @@ For example, Monday’s 12 UTC HRRR ends Wednesday at 05:00 MST. It can cover Tu
 snowfall but cannot resolve wind at a 09:00 Wednesday opening. Compare only the hours each run
 covers, then reassess the open questions against newer runs and observations.
 
-The [Utah storm log](live/utah-2026-12-12.md) includes HRRR and the RRFS ensemble. The proposed
-[short-range trial](https://github.com/tefla1337/Storm-chaser/pull/4) specifies when to repeat
-those checks. For Colorado, it compares the leading sites the day before skiing at the morning
+The [Utah storm log](live/utah-2026-12-12.md) includes HRRR and the RRFS ensemble. The
+[short-range trial](pipeline/SCAN.md#short-range-guidance-trial), through the January 3, 2027 review,
+specifies when to repeat those checks, and [model trust](playbook/model-trust.md) says how to weigh
+them: RRFS and HRRR lead on timing, while the Utah Snow Ensemble keeps the range for amounts. For Colorado, it compares the leading sites the day before skiing at the morning
 scan and again at 17:17 MT, when destination and timing can still change.
 
 The [trip tiers](playbook/chase-rules.md) set separate notice windows and thresholds. WATCH keeps
@@ -223,7 +225,7 @@ in a site or lead-time group before adjusting for a recurring error.
 
 | Source | Scheduled check (UTC) | Generated data |
 |---|---|---|
-| University of Utah Weather Center, 9 ensemble sites | Hourly at :41 | [Plumes](https://github.com/tefla1337/Storm-chaser/tree/plumes), [Alta-Collins totals](https://github.com/tefla1337/Storm-chaser/blob/plumes/latest/alta.md) and lake-effect guidance. RRFS plumes are opt-in. |
+| University of Utah Weather Center, 9 ensemble sites | Hourly at :41 | [Plumes](https://github.com/tefla1337/Storm-chaser/tree/plumes), [Alta-Collins totals](https://github.com/tefla1337/Storm-chaser/blob/plumes/latest/alta.md) and lake-effect guidance. RRFS ensemble plumes for seven sites during the short-range trial. |
 | Open-Meteo, 8 sites | Hourly at :47 | [IFS and AIFS flow](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/summary.md), [five-ensemble trend](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/trend.md) including GEFS, AI GEFS and WeatherNext 2, plus [NBM](https://github.com/tefla1337/Storm-chaser/blob/flow/latest/nbm.md) |
 | NRCS SNOTEL, 11 stations | 13:05, 15:05, 22:05 | [Station observations](https://github.com/tefla1337/Storm-chaser/blob/obs/latest/obs.md), 30 days of snapshots, score ledger and scorecard |
 | [Resort and station archives](pipeline/build_climo.py) | Monday 09:37 | [Three- and seven-day rarity thresholds](https://github.com/tefla1337/Storm-chaser/blob/climo/latest/climo.md) |
@@ -267,17 +269,10 @@ The owner decides priorities, architecture and travel.
 
 ## Status and next checks
 
-The [December 14, 2026 scorecard](https://github.com/tefla1337/Storm-chaser/blob/9e0fec5a2497b0ad6192f62227382bef5254a3d5/latest/scorecard.md) had four pending rows,
-zero scored and no eligible NBM pairs. All three storm logs were still open. Live calibration and improvement over the NBM remain unproven.
-
-- **December 15 and 18.** Verify Utah and Colorado, then Jackson. Check the Alta guidance choice,
-  Colorado’s west-to-east split and the Jackson wind-hold call against the actual outcomes.
-- **First matched NBM pair.** Recompute the hourly sum from the recorded snapshot. The
-  [open scoring issues](IMPROVE.md) include late baseline recovery and duplicate rows. Both
-  have been reproduced on synthetic data. Neither has a confirmed live impact.
-- **After 3–5 verified calls.** Revisit the build hold. New case collection remains paused
-  separately. [Later work](TODO.md) includes Colorado high-resolution guidance and a low-priority
-  weeks 2–4 outlook.
+Current state lives in the [scorecard](https://github.com/tefla1337/Storm-chaser/blob/obs/latest/scorecard.md),
+the open [storm logs](live/), [`TODO.md`](TODO.md) and [`IMPROVE.md`](IMPROVE.md). This section only
+points to them so it can't go stale. Live calibration and any edge over the NBM stay unproven until
+those show scored rows.
 
 ## Repository map
 

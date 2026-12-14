@@ -13,6 +13,20 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-14
+- PRs 3 (README) and 4 (short-range trial) approved as exceptions to the build hold: grading the
+  system needs short-range data, and RRFS and HRRR matter most at 24–48 h. → README.md, `SCAN.md`
+- Short-range trial through the Jan 3 review: RRFS Snow Ensemble plumes archived for 7 sites and
+  weighed most inside their range; HRRR included (capped); deterministic RRFS only as a tiebreaker.
+  Sites on by default, listed in the brief; Aybars adds or drops them in any chat. → `SCAN.md`,
+  `pipeline/plumes.json`
+- How to weigh RRFS and HRRR: Claude proposes (`model-trust.md` "Inside 60 hours"); merging PR 4
+  confirms it. → `playbook/model-trust.md`
+- If the Utah site publishes RRFS numbers as text, log RRFS rows in the scorecard (none found Dec 14).
+  → `SCAN.md`
+- Leaning toward keeping the afternoon look daily after Jan 3; decide then. → `SCAN.md`, TODO.md
+- PR 4: ChatGPT drafted, Claude revised, ChatGPT reviews, then Claude responds. → PR #4
+
 ## 2026-12-13
 - Claude and ChatGPT share research and implementation. Claude keeps operations, daily forecasting
   and maintenance. Aybars approved direct changes to main for this role update and the NBM scorer fix.

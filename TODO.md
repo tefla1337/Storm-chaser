@@ -109,7 +109,8 @@ Phase-level index of cases and verified live calls (`cases/build_index.py` → `
       Index rows. (Review Dec 13)
 
 ## Sun Jan 3 2027
-- [ ] Afternoon look practice mode ends: ask Aybars whether to switch back to running only when flagged (`SCAN.md`).
+- [ ] Afternoon look practice mode ends: ask Aybars whether to switch back to running only when flagged (`SCAN.md`). He's leaning toward keeping it daily (Dec 14).
+- [ ] Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60 hours", and ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped.
 
 ## Fri Dec 18
 - [ ] Verify `live/jackson-2026-12-16` (scheduled task, 9:40 am MT).
