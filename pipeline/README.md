@@ -45,13 +45,13 @@ Plan and open questions: `PROPOSAL.md` (lanes A–E, effort ladder). Daily run: 
   and Winter Park, with gaps; Snowstash's daily reports start in 2025. Alta stays the only resort daily
   record; SNOTEL covers the rest.
 
-**Storm archive (Dec 14):** `archive_storms.py`, run at the end of the `plumes` workflow, copies the plumes and
-model run files for storms with a `live/` log to a `storms-<season>` branch that is never pruned (which runs,
-and why: the script's header; settings: `plumes.json` "storm_archive"). Tests: `python3 pipeline/test_archive_storms.py`.
-
 **External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` at 09:30/21:30 UTC and
 `plumes` at 11:30/23:30 UTC, on top of GitHub's own schedules and the scan's dispatch. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
+
+**Storm archive (Dec 14):** `archive_storms.py`, run at the end of the `plumes` workflow, copies the plumes and
+model run files for storms with a `live/` log to a `storms-<season>` branch that is never pruned (which runs,
+and why: the script's header; settings: `plumes.json` "storm_archive"). Tests: `python3 pipeline/test_archive_storms.py`.
 
 **Forecast scorecard (Dec 12; reworked Dec 13 after the audit):** the brief logs each site amount with a real
 signal to `live/forecasts.csv` and, at issue, runs `issue_record.py`, which writes `live/briefs/<date>.inputs.json`
