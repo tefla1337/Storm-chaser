@@ -13,6 +13,10 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-14
+- No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes
+  through `gh` (the connector can't). → CLAUDE.md "Working with ChatGPT"
+
 ## 2026-12-13
 - Claude and ChatGPT share research and implementation. Claude keeps operations, daily forecasting
   and maintenance. Aybars approved direct changes to main for this role update and the NBM scorer fix.
