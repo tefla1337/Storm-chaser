@@ -69,11 +69,22 @@ process, advocate.
   Proposal: no schedule change yet; the afternoon update must name the Alta plume cycle it used, and after
   a week of publish times decide whether Utah plume news waits for the next morning. (review Dec 13)
 
+- [process] **ChatGPT reviewing an unscored system mostly gets to review prose.** As of Dec 13, 0 of 3 live
+  calls are verified and the scorecard has 0 scored rows, so for ~1–2 weeks there's no forecast
+  performance to review. Until then a second reviewer sees how the work is described, which Claude
+  wrote, and that's the weakest kind of independence. Its recommendations also reach Claude only through
+  Aybars relaying them in chat. Proposal: point ChatGPT first at the verifications (Colorado/Utah Dec 15,
+  Jackson Dec 18) and the scorecard, against raw outcomes, not at the playbook. At the Jan 10 monthly
+  review, check whether its items and the twice-weekly review run's items overlap enough to cut one.
+  (Claude, Dec 13, session critic note)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 13: ChatGPT added as independent reviewer (Aybars); roles in CLAUDE.md "Working with ChatGPT",
+  PROJECT_INSTRUCTIONS.md, `pipeline/REVIEW.md`; schedule unchanged.
 - Dec 13: decision log built at Aybars's request (`DECISIONS.md`, backfilled Dec 10–13; scan syncs from project
   memory; review checks it before proposing).
 - Dec 13: brief format and length settled; Aybars prefers the new format (worked through in the Dec 13

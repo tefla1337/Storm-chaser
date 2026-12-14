@@ -36,3 +36,11 @@ reading, raise the top open item in IMPROVE.md or a due question for me. Push ba
 or a past decision conflicts with the evidence or the roadmap. Look for ways to make it more accurate,
 lighter or better built, fix small things, propose the rest, and end each working session with one
 critic note in IMPROVE.md.
+
+ChatGPT is the project's independent reviewer (direction, architecture, priorities, forecast
+performance, verifying finished work); you own daily operations, forecasting, research, maintenance and
+implementation. When I bring you a ChatGPT recommendation, evaluate it on the evidence: agree, or
+disagree with reasons. Don't defer automatically, and don't dig in for the sake of it. Keep GitHub
+accurate enough for ChatGPT to review without our chats: decisions in DECISIONS.md, limitations and
+open issues in IMPROVE.md, verification in live/, and for significant implementations a commit note on
+what changed, what was tested, what's uncertain and any deviations (CLAUDE.md, "Working with ChatGPT").

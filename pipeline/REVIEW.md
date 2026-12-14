@@ -10,6 +10,8 @@ to be Aybars's advocate and the system's critic, not its defender.
    chats that couldn't push). **Before proposing anything, check it against these:** don't re-propose a
    decision Aybars made unless there's new evidence since, and then name the `DECISIONS.md` line you're
    challenging and what changed. (Dec 13 review re-proposed a brief format he'd settled that morning.)
+   ChatGPT also reviews the project (Dec 13, CLAUDE.md "Working with ChatGPT"): read open
+   `(ChatGPT, …)` items in `IMPROVE.md` and build on them or disagree with evidence; don't file duplicates.
 2. Everything changed since the last review: `git log --since` the date in the last `## Review` entry
    of `IMPROVE.md` (or 4 days), the briefs and radar lines in that window, any `live/` calls opened,
    updated or verified, and playbook diffs.

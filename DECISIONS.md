@@ -14,6 +14,12 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-13
+- ChatGPT joins as independent reviewer: project direction, technical/architecture review, strategic
+  priorities, forecast-performance review, verification of completed work. Claude keeps daily operations,
+  forecasting, research, maintenance and implementation. GitHub is the shared record. Recommendations
+  from either side get evaluated on evidence; neither defers automatically. Significant implementations
+  carry Changed / Tested / Uncertain / Deviations notes. Operational schedule unchanged; overlap with the
+  review run revisited later. → CLAUDE.md "Working with ChatGPT", PROJECT_INSTRUCTIONS.md, `pipeline/REVIEW.md`
 - Decision log: keep this file; reviews check it (and the memory file) before proposing. → here, `pipeline/REVIEW.md`
 - Brief keeps the "Moved the call" footer line. → `pipeline/SCAN.md` §3.1
 - Review proposals declined: no tighter build hold; no brief length cap ("I like the new format"). → IMPROVE Done

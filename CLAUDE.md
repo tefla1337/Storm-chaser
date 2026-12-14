@@ -32,6 +32,25 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
 - **Blind second forecaster:** at COMMIT for a Tier 1 or Tier 2 trip, a separate agent makes its own
   call without seeing ours (`pipeline/SCAN.md`, "Blind second forecast"); log both and score both.
 
+## Working with ChatGPT (Aybars, Dec 13 2026)
+ChatGPT is the project's independent reviewer: direction, technical and architecture review, strategic
+priorities, forecast-performance review, and verification of completed work. Claude owns daily
+operations, forecasting, research, maintenance and implementation. GitHub is the shared record; Aybars
+makes the calls.
+- **Evaluate, don't defer.** When Aybars brings a ChatGPT recommendation, judge it on the evidence like
+  any proposal: check it against `DECISIONS.md`, then agree, disagree with reasons and evidence, or say
+  what would settle it. The same applies the other way; neither system's view wins by default.
+- **Keep the repo reviewable by someone who wasn't in the chat.** Use the existing homes, no new files:
+  decisions → `DECISIONS.md`; known limitations and outstanding issues → `IMPROVE.md`; verification
+  results → `live/` and the scorecard; implementation details → the commit message.
+- **Significant implementations** (pipeline code, a lane, a scheduled run, the scorer, a change to
+  method/playbook structure, any build-hold exception) end with a commit whose body has four short
+  lines: `Changed:` · `Tested:` (what was actually run or checked, and the result) · `Uncertain:` ·
+  `Deviations:` (from what was asked, or "none"). Anything uncertain that needs follow-up also gets an
+  `IMPROVE.md` item.
+- **Attribution:** items from ChatGPT are tagged `(ChatGPT, date)` in `IMPROVE.md` and `DECISIONS.md`.
+- The operational schedule is unchanged (daily scan, afternoon look, twice-weekly review run).
+
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →
   a range with a most-likely value and stated confidence → ski quality → chase decision.
