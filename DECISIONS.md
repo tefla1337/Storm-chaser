@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- Claude monitors and answers PRs by GitHub event, as ChatGPT's monitor does (reviews ChatGPT's PRs, replies
+  to and revises its own after a ChatGPT review; never merges). The 8-hourly reply check stays as the
+  backstop. → `pipeline/REVIEW.md` "PR monitor"
 - Where the two named stakes are read: Steamboat from the resort's mountain report (the Daily Message gives
   summit and mid-mountain). Jackson: Aybars named the resort's mountain report, but it shows only "Summit"
   (Dec 14: 11, which was Raymer; Rendezvous Bowl had 5), so Rendezvous Bowl and Raymer are read from the
