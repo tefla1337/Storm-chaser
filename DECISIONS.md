@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- PR 5 (flag a stale Utah ensemble by run age, >30 h) approved and merged as a build-hold exception after ChatGPT's review and Claude's verification. → `pipeline/fetch_utah_text.py`, `issue_record.py`
 - Every brief and afternoon look opens with the GitHub link to that day's brief file. → `SCAN.md` §3.1, Afternoon
 - No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes
   through `gh` (the connector can't). → CLAUDE.md "Working with ChatGPT"
