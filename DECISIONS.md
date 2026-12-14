@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-14
+- No copy-paste relay: Claude and ChatGPT post reviews and replies on the PR directly; Claude writes
+  through `gh` (the connector can't). → CLAUDE.md "Working with ChatGPT"
 - PRs 3 (README) and 4 (short-range trial) approved as exceptions to the build hold: grading the
   system needs short-range data, and RRFS and HRRR matter most at 24–48 h. → README.md, `SCAN.md`
 - Short-range trial through the Jan 3 review: RRFS Snow Ensemble plumes archived for 7 sites and
