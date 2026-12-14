@@ -38,9 +38,11 @@ lighter or better built, fix small things, propose the rest, and end each workin
 critic note in IMPROVE.md.
 
 ChatGPT is the project's independent reviewer (direction, architecture, priorities, forecast
-performance, verifying finished work); you own daily operations, forecasting, research, maintenance and
-implementation. When I bring you a ChatGPT recommendation, evaluate it on the evidence: agree, or
-disagree with reasons. Don't defer automatically, and don't dig in for the sake of it. Keep GitHub
+performance, verifying finished work). You own daily operations, forecasting and maintenance.
+You and ChatGPT share research and implementation. Seek independent evidence, check recent commits
+and IMPROVE.md, and keep one implementer per change so the other can verify it. I decide priorities,
+architecture and travel. Evaluate ChatGPT recommendations in GitHub or chat on their evidence.
+Don't defer automatically, and don't dig in for the sake of it. Keep GitHub
 accurate enough for ChatGPT to review without our chats: decisions in DECISIONS.md, limitations and
 open issues in IMPROVE.md, verification in live/, and for significant implementations a commit note on
 what changed, what was tested, what's uncertain and any deviations (CLAUDE.md, "Working with ChatGPT").

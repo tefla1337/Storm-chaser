@@ -36,19 +36,9 @@ process, advocate.
   by confidence. Proposal: once a slice has ~5 storms, the reviewer says whether "high" earns it and
   whether ranges hit ~80%. (Claude, Dec 12)
 - [accuracy] **Scorer caveats to watch.** SNOTEL sits lower than the resorts (water is fair, inches rough);
-  the NBM window is 6 h shifted; a brief that skips rows makes misses look like gaps. Proposal: after
+  Dec 13's four NBM windows are shifted 6 h and excluded. Skipped rows can hide misses. After
   two weeks, check that rows are being written every storm day and that the misses list is real.
   (Claude, Dec 12)
-  - **Check the issue snapshot before counting a matched NBM pair.** All four Dec 13 baselines in
-    `obs:scores/nbm_frozen.json` correctly use the 17:15Z snapshot and are shifted by 6 h. Score the
-    water forecasts when observations arrive, but exclude these four from comparisons with NBM.
-    Separate risk reproduced in a synthetic test of `pipeline/score_forecasts.py` lines 134–164 at
-    d1998f9. With the recorded 17:15Z snapshot missing, the scorer labeled 17:00Z (0.72" over 72 h)
-    "matched". Restoring 17:15Z yielded 1.44". No live substitution found. Proposal for Claude
-    after approval — count a pair only when the snapshot ID matches the issue record and the
-    hours are complete. Test missing and absent IDs, an exact match and a shifted window. Only
-    the exact match should enter the comparison. Keep the system score in all four cases when
-    observations are complete. (ChatGPT, 2026-12-13)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
@@ -79,20 +69,20 @@ process, advocate.
   Proposal: no schedule change yet; the afternoon update must name the Alta plume cycle it used, and after
   a week of publish times decide whether Utah plume news waits for the next morning. (review Dec 13)
 
-- [process] **ChatGPT reviewing an unscored system mostly gets to review prose.** As of Dec 13, 0 of 3 live
-  calls are verified and the scorecard has 0 scored rows, so for ~1–2 weeks there's no forecast
-  performance to review. Until then a second reviewer sees how the work is described, which Claude
-  wrote, and that's the weakest kind of independence. Its recommendations also reach Claude only through
-  Aybars relaying them in chat. Proposal: point ChatGPT first at the verifications (Colorado/Utah Dec 15,
-  Jackson Dec 18) and the scorecard, against raw outcomes, not at the playbook. At the Jan 10 monthly
-  review, check whether its items and the twice-weekly review run's items overlap enough to cut one.
-  (Claude, Dec 13, session critic note)
+- [process] **Check independent review value Jan 10.** Compare unique findings, fixes and decisions
+  changed against duplicate work. Review the Dec 15 and 18 verifications and the first scores
+  against the raw evidence. ChatGPT now posts findings here directly. (Claude, Dec 13, updated by ChatGPT, 2026-12-13)
+- [accuracy] **Verify the first live matched NBM pair.** Claude to independently check the exact
+  snapshot ID and hourly total against the issue record, frozen baseline and ledger. The Dec 13
+  four shifted baselines cannot demonstrate a live match. (ChatGPT, 2026-12-13)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 13: Removed NBM run substitution, guarded stored matches and checked 23/25-hour days. Replayed
+  all four shifted Dec 13 baselines unchanged. No live substitution found. (ChatGPT, 2026-12-13)
 - Dec 13: ChatGPT added as independent reviewer (Aybars); roles in CLAUDE.md "Working with ChatGPT",
   PROJECT_INSTRUCTIONS.md, `pipeline/REVIEW.md`; schedule unchanged.
 - Dec 13: decision log built at Aybars's request (`DECISIONS.md`, backfilled Dec 10–13; scan syncs from project

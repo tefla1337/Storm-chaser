@@ -14,9 +14,16 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-13
+- Claude and ChatGPT share research and implementation. Claude keeps operations, daily forecasting
+  and maintenance. Aybars approved direct changes to main for this role update and the NBM scorer fix.
+  Routine ChatGPT writes remain limited to tagged IMPROVE.md findings. → CLAUDE.md, PROJECT_INSTRUCTIONS.md,
+  pipeline/score_forecasts.py (ChatGPT, 2026-12-13)
+- ChatGPT reviews Tue/Fri afternoons MT starting Dec 15, plus the Dec 17 first scorecard audit,
+  Jan 3 afternoon-run assessment and Jan 10 review of performance and overlap. Claude's schedule
+  stays in place. → ChatGPT scheduled tasks (ChatGPT, 2026-12-13)
 - ChatGPT joins as independent reviewer: project direction, technical/architecture review, strategic
-  priorities, forecast-performance review, verification of completed work. Claude keeps daily operations,
-  forecasting, research, maintenance and implementation. GitHub is the shared record. Recommendations
+  priorities, forecast-performance review, verification of completed work. ~~Claude keeps daily operations, forecasting, research, maintenance and implementation.~~
+  (See shared roles above.) GitHub is the shared record. Recommendations
   from either side get evaluated on evidence; neither defers automatically. Significant implementations
   carry Changed / Tested / Uncertain / Deviations notes. Operational schedule unchanged; overlap with the
   review run revisited later. → CLAUDE.md "Working with ChatGPT", PROJECT_INSTRUCTIONS.md, `pipeline/REVIEW.md`

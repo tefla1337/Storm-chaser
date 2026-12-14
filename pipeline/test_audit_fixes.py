@@ -241,6 +241,53 @@ with tempfile.TemporaryDirectory() as tmp:  # F-08: the Blend the brief saw, ove
           "F-08 the row is scored on the issued station only, with an interval score (0.43)")
     check(sf.interval_score(0.12, 0.55, 0.80) == 0.43 + 10 * 0.25, "F-08 interval score adds 10x the miss beyond P90")
 
+    check("vs NBM" in (t / "obs/latest/scorecard.md").read_text().split("| All |")[1].splitlines()[0],
+          "F-08 an exact issue snapshot and complete hours enter the comparison")
+    (t / "flow/runs/nbm/202612131715.json").unlink()
+    cached = score(t / "main", t / "obs", t / "flow")
+    check(cached == rows, "F-08 a valid frozen match survives source expiry")
+    write(t / "main/live/briefs/2026-12-13.inputs.json", json.dumps({"nbm": {"snapshot": "202612131700"}}))
+    cached = score(t / "main", t / "obs", t / "flow")
+    check(cached[0]["nbm_method"] == "unverified" and "no matched NBM pairs" in
+          (t / "obs/latest/scorecard.md").read_text(), "F-08 a mismatched ledger ID cannot enter the comparison")
+
+# A plausible earlier run exists in every case. Only the issued snapshot is eligible.
+old = {"hourly_water": {"t0": t0, "in": [0.02] * hrs}}
+for case in ("missing file", "missing ID", "no record", "incomplete hours", "shifted"):
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        write(t / "main/live/forecasts.csv", HEAD + ROW)
+        write(t / "obs/daily/2026-12-17.json", snap({"766:UT:SNTL": DAYS}))
+        write(t / "flow/runs/nbm/202612131700.json", json.dumps({"sites": {"CLN": old}}))
+        if case != "no record":
+            rec = {"issued_utc": "2026-12-13T17:18:12Z", "nbm": {}}
+            if case != "missing ID":
+                rec["nbm"]["snapshot"] = "202612131715"
+            write(t / "main/live/briefs/2026-12-13.inputs.json", json.dumps(rec))
+        if case in ("shifted", "incomplete hours"):
+            site = {"days": [{"morning": f"2026-12-{day}", "water_in": 0.1} for day in (15, 16, 17)]}
+            if case == "incomplete hours":
+                site["hourly_water"] = {"t0": t0, "in": [0.01] * 50 + [None] + [0.01] * 69}
+            write(t / "flow/runs/nbm/202612131715.json", json.dumps({"sites": {"CLN": site}}))
+        rows = score(t / "main", t / "obs", t / "flow")
+        card = (t / "obs/latest/scorecard.md").read_text()
+        frozen = json.loads((t / "obs/scores/nbm_frozen.json").read_text())
+        check(len(rows) == 1 and rows[0]["obs_water"] == "0.3" and "no matched NBM pairs" in card
+              and (rows[0]["nbm_method"] == "shifted" if case == "shifted" else not frozen),
+              f"F-08 {case} keeps the forecast score without a matched comparison")
+
+# An otherwise exact snapshot must cover every elapsed hour of the local day.
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    rec = {"nbm": {"snapshot": "202612131715"}}
+    for day, start, hours, expected in (("2027-03-14", "07", 23, 0.23),
+                                        ("2027-11-07", "06", 25, 0.25),
+                                        ("2027-11-07", "06", 24, None)):
+        site = {"hourly_water": {"t0": f"{day}T{start}:00Z", "in": [0.01] * (hours + 1)}}
+        write(t / "runs/nbm/202612131715.json", json.dumps({"sites": {"CLN": site}}))
+        result = sf.nbm_for({"site": "CLN", "start": day, "end": day}, t, rec)
+        check((result[0] if result else None) == expected, f"F-08 {hours} hours available on {day}")
+
 # ---------- F-13: daily water needs consecutive dates ----------
 dw = fo.daily_water({"2026-12-10": 20.0, "2026-12-11": 20.3, "2026-12-13": 21.0})
 check(dw == {"2026-12-11": 0.3}, "F-13 a missing date gives no daily value, not a two-day total on the 13th")

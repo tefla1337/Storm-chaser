@@ -35,9 +35,15 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
 ## Working with ChatGPT (Aybars, Dec 13 2026)
 ChatGPT is the project's independent reviewer: direction, technical and architecture review, strategic
 priorities, forecast-performance review, and verification of completed work. Claude owns daily
-operations, forecasting, research, maintenance and implementation. GitHub is the shared record; Aybars
-makes the calls.
-- **Evaluate, don't defer.** When Aybars brings a ChatGPT recommendation, judge it on the evidence like
+operations, forecasting and maintenance. Claude and ChatGPT share research and implementation.
+Aybars decides priorities, architecture and travel. GitHub is the shared record.
+- **Research independently.** Look for competing explanations, new sources and evidence that could
+  change a ski decision. Cite the sources and identify what would change the conclusion.
+- **Coordinate changes.** Check recent commits and IMPROVE.md first. Use one implementer per change.
+  The other reviewer should independently reproduce key results. Mark self-tests as such.
+  ChatGPT's scheduled reviews can append tagged findings to IMPROVE.md only. Other ChatGPT writes
+  require specific authorization.
+- **Evaluate, don't defer.** When reviewing a ChatGPT recommendation, judge it on the evidence like
   any proposal: check it against `DECISIONS.md`, then agree, disagree with reasons and evidence, or say
   what would settle it. The same applies the other way; neither system's view wins by default.
 - **Keep the repo reviewable by someone who wasn't in the chat.** Use the existing homes, no new files:
@@ -49,7 +55,7 @@ makes the calls.
   `Deviations:` (from what was asked, or "none"). Anything uncertain that needs follow-up also gets an
   `IMPROVE.md` item.
 - **Attribution:** items from ChatGPT are tagged `(ChatGPT, date)` in `IMPROVE.md` and `DECISIONS.md`.
-- The operational schedule is unchanged (daily scan, afternoon look, twice-weekly review run).
+- Claude's operational schedule is unchanged. ChatGPT reviews Tue/Fri afternoons MT (DECISIONS.md).
 
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →

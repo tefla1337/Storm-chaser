@@ -19,12 +19,12 @@ Outputs (into the obs archive, so they ride the obs branch)
                                   observations or the station set later change. Never pruned, so a
                                   score survives the 30-day snapshot window (audit F-02, Dec 13 2026).
   scores/nbm_frozen.json          NBM baseline per forecast row, frozen the first time it can be computed:
-                                  {value, method, snapshot}. method "matched" = the snapshot the brief
-                                  read (or the newest before the issue instant), summed over exactly the
-                                  forecast's calendar days MT; "shifted" = older snapshots with ski
+                                  {value, method, snapshot}. method "matched" = the snapshot named in
+                                  the issue record, summed over the forecast's calendar
+                                  days MT; "shifted" = older snapshots with ski
                                   mornings only (06-06 MT, six hours late); "legacy" = frozen before
                                   Dec 13 2026's change (audit F-08).
-  scores/scored.csv               the latest ledger entry per forecast, with its metrics
+  scores/scored.csv               latest scores. A stored match with no confirming issue ID is "unverified".
   latest/scorecard.md             summary: range hit rate, width, interval score, error vs NBM (matched
                                   windows only), bias, by confidence, lead and site; unscorable rows with
                                   the reason; storms that fell with no forecast logged
@@ -44,7 +44,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 MT = ZoneInfo("America/Denver")
-SCORER = "2026-12-13b"
+SCORER = "2026-12-13c"
 MIN_STORM = 0.5      # inches of water (site mean) in a run of wet days = a storm worth forecasting
 WET_DAY = 0.1        # a day counts as wet at this much water
 ALPHA = 0.2          # lo-hi is logged as ~P10-P90, a central 80% interval
@@ -131,24 +131,20 @@ def issue_record(main_dir, issued):
         return None
 
 
+def issued_snapshot(rec):
+    """Only the recorded snapshot can establish which NBM run to compare."""
+    nbm = rec.get("nbm") if isinstance(rec, dict) else None
+    stem = nbm.get("snapshot") if isinstance(nbm, dict) else None
+    return stem if isinstance(stem, str) and len(stem) == 12 and stem.isdigit() else None
+
+
 def nbm_for(row, flow_dir, rec):
-    """(value, method, snapshot) or None. Snapshot = the one the brief read, else the newest at or
-    before the issue instant (else 18:30 UTC on the issue date, the old rule)."""
-    if not flow_dir:
+    """Return (value, method, snapshot) or None. Never substitute another run."""
+    stem = issued_snapshot(rec)
+    if not flow_dir or not stem:
         return None
-    files = {f.stem: f for f in (flow_dir / "runs" / "nbm").glob("*.json")}
-    stem = (rec or {}).get("nbm", {}).get("snapshot")
-    if stem not in files:
-        if rec and rec.get("issued_utc"):
-            cutoff = dt.datetime.fromisoformat(rec["issued_utc"].replace("Z", "+00:00")).strftime("%Y%m%d%H%M")
-        else:
-            cutoff = d(row["issued"]).strftime("%Y%m%d") + "1830"
-        older = sorted(s for s in files if s <= cutoff)
-        if not older:
-            return None
-        stem = older[-1]
     try:
-        data = json.loads(files[stem].read_text())
+        data = json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())
     except Exception:
         return None
     site = (data.get("sites", {}).get(row["site"]) or {})
@@ -159,7 +155,8 @@ def nbm_for(row, flow_dir, rec):
         a = dt.datetime.combine(start, dt.time(0), MT)
         b = dt.datetime.combine(end + dt.timedelta(1), dt.time(0), MT)
         vals = [v for i, v in enumerate(hw["in"]) if a < t0 + dt.timedelta(hours=i) <= b]
-        need = round((b - a).total_seconds() / 3600)
+        # Count elapsed hours, including 23/25-hour Denver days.
+        need = round((b.timestamp() - a.timestamp()) / 3600)
         if len(vals) == need and all(v is not None for v in vals):
             return round(sum(vals), 2), "matched", stem
         return None
@@ -268,11 +265,15 @@ def main():
         ml, lo, hi = float(r["water_ml"]), float(r["water_lo"]), float(r["water_hi"])
         o = float(prev["obs_water"])
         nbm = None if prev.get("nbm") in (None, "") else float(prev["nbm"])
+        method = prev.get("nbm_method") or ""
+        # Older scorers could freeze a substitute. Keep the audit trail but exclude it.
+        if method == "matched" and (not prev.get("nbm_snapshot") or prev["nbm_snapshot"] != issued_snapshot(rec)):
+            method = "unverified"
         scored.append({
             **r, "lead": (start - d(r["issued"])).days, "obs_water": o, "revision": prev["revision"],
             "hit": lo <= o <= hi, "err": round(ml - o, 2), "width": round(hi - lo, 2),
             "iscore": round(interval_score(lo, hi, o), 2),
-            "nbm": nbm, "nbm_method": prev.get("nbm_method") or "",
+            "nbm": nbm, "nbm_method": method,
             "nbm_err": None if nbm is None else round(nbm - o, 2),
             "obs_depth_gain": depth_gain(prev["stations"].split(), depth, start, end),
         })
@@ -315,8 +316,8 @@ def main():
            "every number here is conditional on that rule; storms outside it show only in the last list.",
            "Range = our low-high, logged as ~P10-P90, so ~80% should hit. Width = hi - lo. Interval score = width "
            f"plus {2 / ALPHA:.0f}× the distance outside the range (lower is better). Error = forecast minus observed "
-           "(positive = too wet). NBM = the Blend the brief saw, summed over the same days (matched pairs only; "
-           "older 6 h-shifted baselines are listed but not compared).", ""]
+           "(positive = too wet). NBM comparisons require the recorded issue snapshot and complete hourly water "
+           "over the same days. Shifted, legacy and unverified values are excluded.", ""]
     if not sysrows:
         out.append("No scored forecasts yet.")
     else:
