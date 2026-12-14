@@ -28,9 +28,9 @@ jobs:
 
       - name: Check out the flow branch (or start it)
         id: archive
-        run: |
-          git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
-            || { mkdir archive && cd archive && git init -q -b flow; }
+        # Starts an empty branch only if flow truly doesn't exist; any other failure stops the job
+        # before the publish step, which would otherwise replace the branch (pipeline/checkout_branch.sh).
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow archive
 
       # Own time limit so a hung fetch still leaves time to publish what it stored.
       - name: Fetch and reduce new runs

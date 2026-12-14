@@ -26,9 +26,9 @@ jobs:
           path: main
 
       - name: Check out the plumes branch (or start it)
-        run: |
-          git clone --depth 1 --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
-            || { mkdir archive && cd archive && git init -q -b plumes; }
+        # Starts an empty branch only if plumes truly doesn't exist; any other failure stops the job
+        # before the publish step, which would otherwise replace the branch (pipeline/checkout_branch.sh).
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes archive
 
       - name: Fetch new plume images
         run: python3 main/pipeline/fetch_plumes.py main/pipeline/plumes.json archive
