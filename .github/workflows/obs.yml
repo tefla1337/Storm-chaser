@@ -24,9 +24,9 @@ jobs:
           path: main
 
       - name: Check out the obs branch (or start it)
-        run: |
-          git clone --depth 1 --branch obs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive \
-            || { mkdir archive && cd archive && git init -q -b obs; }
+        # Starts an empty branch only if obs truly doesn't exist; any other failure stops the job
+        # before the publish step, which would otherwise replace the branch (pipeline/checkout_branch.sh).
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs archive
 
       - name: Fetch SNOTEL
         run: python3 main/pipeline/fetch_obs.py main/pipeline/obs.json archive

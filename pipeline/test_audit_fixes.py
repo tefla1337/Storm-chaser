@@ -364,4 +364,55 @@ check("no newer run archived" in fu.stale_note("2026121300", now, failed=True)
       and "has posted" not in fu.stale_note("2026121300", now, failed=True),
       "stale: after a failed fetch the note says no newer run archived, not that none posted")
 
+# --- Data-branch checkout guard (Dec 14 2026): a failed read must stop the job, never start an empty branch
+import os  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+GUARD = str(HERE / "checkout_branch.sh")
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td)
+    g = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "init.defaultBranch=main"]
+    src = td / "src"
+    src.mkdir()
+    subprocess.run(g + ["init", "-q", "-b", "obs", str(src)], check=True)
+    (src / "scores").mkdir()
+    (src / "scores" / "ledger.csv").write_text("kept\n")
+    subprocess.run(g + ["-C", str(src), "add", "-A"], check=True)
+    subprocess.run(g + ["-C", str(src), "commit", "-qm", "obs"], check=True)
+    remote = td / "remote.git"
+    subprocess.run(g + ["clone", "-q", "--bare", str(src), str(remote)], check=True)
+    url = f"file://{remote}"
+    env = dict(os.environ, CHECKOUT_RETRY_S="0")
+
+    r = subprocess.run(["bash", GUARD, url, "obs", str(td / "a")], env=env, capture_output=True, text=True)
+    check(r.returncode == 0 and (td / "a" / "scores" / "ledger.csv").read_text() == "kept\n",
+          "guard: an existing branch is checked out with its files")
+
+    r = subprocess.run(["bash", GUARD, url, "newlane", str(td / "b")], env=env, capture_output=True, text=True)
+    head = subprocess.run(["git", "-C", str(td / "b"), "symbolic-ref", "--short", "HEAD"], capture_output=True, text=True)
+    check(r.returncode == 0 and head.stdout.strip() == "newlane" and not any(x.name != ".git" for x in (td / "b").iterdir()),
+          "guard: a branch the remote says doesn't exist starts empty (first run)")
+
+    r = subprocess.run(["bash", GUARD, f"file://{td}/gone.git", "obs", str(td / "c")], env=env, capture_output=True, text=True)
+    check(r.returncode != 0 and not (td / "c").exists(),
+          "guard: an unreachable remote stops the job and leaves no folder to publish")
+
+    # The branch exists but the clone itself fails twice: a stand-in git that refuses `clone`.
+    fake = td / "bin"
+    fake.mkdir()
+    real = shutil.which("git")
+    (fake / "git").write_text(f'#!/usr/bin/env bash\nfor a in "$@"; do [ "$a" = clone ] && exit 128; done\nexec {real} "$@"\n')
+    (fake / "git").chmod(0o755)
+    env2 = dict(env, PATH=f"{fake}:{os.environ['PATH']}")
+    r = subprocess.run(["bash", GUARD, url, "obs", str(td / "d")], env=env2, capture_output=True, text=True)
+    check(r.returncode != 0 and not (td / "d").exists(),
+          "guard: a clone that fails twice on an existing branch stops the job (the old fallback started empty here)")
+
+    # What the old one-liner did in that same situation, for the record: it produced an empty folder.
+    old = f'git clone --depth 1 --branch obs "{url}" "{td}/e" || {{ mkdir "{td}/e" && cd "{td}/e" && git init -q -b obs; }}'
+    r = subprocess.run(["bash", "-c", old], env=env2, capture_output=True, text=True)
+    check(r.returncode == 0 and (td / "e").exists() and not (td / "e" / "scores").exists(),
+          "guard: the old `clone || start empty` line reproduces the wipe (exit 0, empty folder)")
+
 print("all checks passed")

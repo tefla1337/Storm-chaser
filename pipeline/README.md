@@ -57,6 +57,11 @@ Actions log for Dec 13–14 shows both arriving at 11:30 and 23:30 UTC and no 09
 00z and 12z runs are in by then either way). `obs` is not on it. Fine-grained token
 (Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
 
+**Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
+a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote
+says the branch doesn't exist, and fails the job on any other error so a failed read can't be published over
+the data. Tests: `python3 pipeline/test_audit_fixes.py` (guard section).
+
 **Storm archive (Dec 14):** `archive_storms.py`, run at the end of the `plumes` workflow, copies the plumes and
 model run files for storms with a `live/` log to a `storms-<season>` branch that is never pruned (which runs,
 and why: the script's header; settings: `plumes.json` "storm_archive"). Tests: `python3 pipeline/test_archive_storms.py`.
