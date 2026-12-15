@@ -1,0 +1,81 @@
+name: Research probe (Open-Meteo archive coverage, one-off)
+
+# One-off coverage probe for the backtest (research/PLAN.md section 1). Lives only on branch
+# research/probe; runs on push there or by hand. Writes probe/ to the `research-data` data branch
+# (`research` itself can't exist: branches research/month-plan and research/probe already use that prefix).
+# Coverage only: reads no observations and scores nothing. At most 380 Open-Meteo requests per run.
+on:
+  push:
+    branches: [research/probe]
+    paths:
+      - "pipeline/probe_archive.py"
+      - ".github/workflows/research-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read   # read run 1's log to recover its report (its publish step failed)
+
+concurrency:
+  group: research-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out this branch (script and site list)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Check out the research-data branch (or start it)
+        id: data
+        # Starts an empty branch only if research-data truly doesn't exist; any other failure stops the job.
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+
+      # Run 1 (49590701350) ran every phase but could not publish (branch name refused); its report is in its log.
+      - name: Recover run 1's report from its log
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/probe
+          [ -f data/probe/run1-report.md ] && exit 0
+          job=$(gh api repos/${{ github.repository }}/actions/runs/49590701350/jobs --jq '.jobs[0].id')
+          # gh refuses to print logs (escape sequences), so fetch them with curl
+          curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -o run1.log \
+            "https://api.github.com/repos/${{ github.repository }}/actions/jobs/$job/logs"
+          awk '/# Open-Meteo archive coverage probe/{on=1} /##\[group\]Run cd data/{on=0} on' run1.log \
+            | sed -E 's/^[0-9T:.Z-]+ //' > data/probe/run1-report.md
+          { echo; echo "_Recovered from the log of run 49590701350 (all phases, 248 requests); that run's raw.json was never published._"; } >> data/probe/run1-report.md
+          wc -l data/probe/run1-report.md
+
+      - name: Probe
+        timeout-minutes: 30
+        env:
+          # Run 4: grid elevations (run 3's F had no model list) and retries of run 3's handshake timeouts.
+          # Runs 1-3 used 306 requests (+1 from a cloud session) of the 400 budget.
+          PROBE_PHASES: F,X
+          PROBE_MODELS: ecmwf_ifs025,ecmwf_ifs,ecmwf_aifs025_single,gfs_global,gfs_graphcast025,ncep_aigfs025,ncep_nbm_conus,ncep_hgefs025_ensemble_mean,gem_global,icon_global,jma_gsm,ukmo_global_deterministic_10km
+          PROBE_MAX_REQ: "30"
+          PROBE_GAP_S: "4"
+        run: python3 main/pipeline/probe_archive.py main/pipeline/flow.json main/pipeline/obs.json data/probe/followup2
+
+      - name: Show report
+        if: always()
+        run: cat data/probe/report.md || true
+
+      # Adds a commit on top of what research already holds (no force push: other research jobs share it).
+      - name: Publish probe/
+        if: always() && steps.data.outcome == 'success'
+        run: |
+          cd data
+          git config user.name "research-probe"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A probe
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -q -m "Archive coverage probe $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q "$url" HEAD:research-data || { sleep 5; git pull -q --rebase "$url" research-data && git push -q "$url" HEAD:research-data; }
