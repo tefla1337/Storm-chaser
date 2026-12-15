@@ -210,9 +210,10 @@ observation. Verified from returned data unless marked.
    history exists to test that.** What can be measured is the spread across the deterministic models above
    and how far past it a range must go to hold 80% of outcomes. That is kept **as a deterministic
    benchmark only**: the findings page must say that this is not the ensemble envelope and may not
-   transfer to it, and it supports no change to how the briefs set a range from the ensembles. Two ways to get at the real thing, neither
-   started: NOAA's own archive of GEFS members (not checked), and keeping the ensemble numbers the `flow`
-   lane already fetches each day, which builds a record from now on (a live-pipeline change: Aybars's call).
+   transfer to it, and it supports no change to how the briefs set a range from the ensembles. The real thing is being built from now on: since
+   Dec 15 the `runs-<season>` branch keeps every reduced ensemble run the `flow` lane fetches
+   (`pipeline/README.md`), for a range check against outcomes at season's end. NOAA's own archive of past
+   GEFS members is the other route and has not been checked.
 3. **Ratio:** observed snow and water at Alta-Collins (the `climo` cache) against lead-0 700 hPa
    temperature and wind. Rendezvous Bowl's archive has new snow only (`research-data`,
    `rendezvous-bowl/`), so Jackson's ratio rests on the live plot-water rows alone until the avalanche

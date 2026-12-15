@@ -1,0 +1,63 @@
+name: Keep model runs (season archive of flow/runs)
+
+# The flow branch keeps 7 days of reduced runs and nobody else archives ensemble forecasts for our points
+# (archive probe, Dec 15 2026). This copies them to runs-<season>, which is never pruned, so ranges can be
+# checked against outcomes later. It only reads the flow branch; it cannot change the flow lane.
+on:
+  workflow_run:
+    workflows: ["700 hPa flow table (lane B)"]
+    types: [completed]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keep-runs
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (scripts)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Name the season's archive branch
+        id: name
+        run: echo "branch=$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the flow branch (read only; a failure stops the job)
+        run: git clone -q --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow
+
+      - name: Check out the archive branch (or start it)
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ steps.name.outputs.branch }}" keep
+
+      - name: Copy run files (never deletes)
+        run: python3 main/pipeline/keep_runs.py flow keep
+
+      # Adds a commit on top; no force push, so a bad run cannot remove what is already kept.
+      - name: Publish
+        run: |
+          cd keep
+          cat > README.md <<'TXT'
+          # Model runs kept for the season (generated)
+          Written by `.github/workflows/keep_runs.yml` on main. Every `runs/<model>/<stamp>.json` that has
+          appeared on the `flow` branch since Dec 8 2026, copied here and never pruned: per site and day,
+          the 10th/50th/90th percentile water and the 700 hPa flow summary for IFS ENS, AIFS ENS, GEFS,
+          AI GEFS and WeatherNext 2, and the National Blend by site (`runs/nbm/`). File format:
+          `pipeline/fetch_flow.py` and `pipeline/fetch_nbm.py`. Source: Open-Meteo (CC BY 4.0) and NOAA.
+          Kept so stated ranges can be checked against what fell; nothing else archives these.
+          TXT
+          git config user.name "keep-runs"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Runs kept $(date -u +%Y-%m-%dT%H:%MZ)"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q "$url" "HEAD:${{ steps.name.outputs.branch }}" || { sleep 5; git pull -q --rebase "$url" "${{ steps.name.outputs.branch }}" && git push -q "$url" "HEAD:${{ steps.name.outputs.branch }}"; }

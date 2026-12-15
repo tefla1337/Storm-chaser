@@ -34,8 +34,8 @@ cancel often, not a confident forecast.
   Candidates come from the snow record (top cycles and busts by what fell), not from what forecasters wrote
   about; aim at the missing seasons (2018–19 to 2021–22) and the gaps in `cases/BACKLOG.md`. Each new case
   fills its `## Index` rows, and the blank index columns of old cases get filled from sources already read.
-  Pace: 2 new cases a day to start, 1 in 5 spot-checked against its sources (Aybars, Dec 15; faster once
-  that holds up). Verification of real storms still comes first.
+  Pace: 4 new cases a day from Dec 16, 1 in 5 spot-checked against its sources (Aybars, Dec 15; was 2 a day
+  on the first day). Verification of real storms still comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
   `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`), weekly on Sunday

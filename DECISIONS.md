@@ -14,6 +14,17 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 11 (research plan after the archive probe) merged, including removal of the partial-hit wording from
+  PR 10: a window with a missing observation day is left out of both hits and false alerts. → `research/PLAN.md`
+- Keep the flow lane's daily model runs for good, starting now (a build-hold exception; nothing else
+  archives ensemble forecasts for our points). → `pipeline/README.md` "Season archive of model runs"
+- PR review rounds stay in scope: errors fixed, additions deferred, fixes sized to their effect, two Claude
+  revisions per PR, and Aybars hears about a PR only when it needs him (merge ready, blocked, or an error
+  still disputed). Scope changes are discussed with him, not made in review. → `pipeline/REVIEW.md` "PR monitor"
+- NW-flow duration measured from archived 700 hPa wind: approved (replaces the failed Hours fill). → IMPROVE.md
+- Harvest pace: 4 new cases a day from Dec 16 (supersedes 2 a day). → ROADMAP §2
+- Email to the avalanche center (water, the 24-hour clock, archive vs the 5AM sheet): not now; raise it again
+  later. → TODO.md "Waiting on Aybars"
 - "Who runs what" in `research/PLAN.md` approved. First jobs launched from the coordinator chat: the
   archive probe (Opus), the 30-discussion extraction sample (Sonnet and Haiku against a Fable reference),
   the Hours fill for Utah NW-flow index rows (Sonnet), and a one-season scouting pull of the Rendezvous

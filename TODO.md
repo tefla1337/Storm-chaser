@@ -56,5 +56,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
+- Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
+  and the 5AM sheet are one series (drafted Dec 15; he said to raise it again later: ask at the Dec 22 check).
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.
