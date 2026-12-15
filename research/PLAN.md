@@ -141,6 +141,12 @@ brief has a measured bias and a measured range.
       forecast is slightly staler than a scan would have had, never fresher. Where that column does not
       exist (lead 6, which would need `previous_day8`), the site-day goes in a separate table headed
       "approximate", with the number of hours involved, and supports no rule-card proposal.
+    - *Replaced hours are counted and their effect measured (ChatGPT, PR 11).* Every stitched table
+      reports, by model and lead, how many hours were read from `previous_day(N+2)` and out of how many.
+      For HRES, on the dates where whole runs also exist, the stitched lead-N daily water (replacements
+      included) is set beside the same days from the whole 00z run of day S-N, the freshest run a scan
+      could have read, and the difference is reported by lead. That measures what the older inputs cost;
+      it is reported beside the strict tables and corrects nothing in them, and it is HRES only.
     - *Not yet verified, and a gate on the fetch code:* the stitching rule was inferred from temperature
       on one day at one site for HRES and GFS only. Before any result is read, the code rebuilds a sample
       of stitched **precipitation** hours from whole runs for each model used (possible on 2026 dates,
@@ -227,7 +233,9 @@ hour whose source run is the 06z run of day S-N is read from `previous_day(N+2)`
 GFS, in January and in April (standard and daylight time); the same hour for the Blend is kept; at lead 6
 that site-day lands in the "approximate" table and not in the strict one; the cutoff is 13:00Z on a
 January date and 12:00Z on an April date; a model whose sample of stitched precipitation hours does not
-rebuild from whole runs is refused.
+rebuild from whole runs is refused; the replaced-hour count in each table equals the number of hours that
+failed the check, by model and lead, and is zero for the Blend; the stitched-against-whole HRES comparison
+uses only dates and leads both sources cover, and drops a day either one lacks.
 
 **Done when:** `research/backtest.md` answers the four questions with counts, says what it could not
 answer, and lists the rule-card changes it supports.
@@ -273,6 +281,6 @@ Dec 15 it counts the system's own rows only, `pipeline/score_forecasts.py`.)
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
    (`hours-fill/RESULT.md`); the harvest candidate list (`harvest/candidates.md`).
-2. Next: ChatGPT re-reviews this revision; then the backtest's fetch and scoring code (Opus, as a PR) for
+2. Next: the backtest's fetch and scoring code (Opus, as a PR) for
    questions 1 to 3, and question 4 once frozen; extraction spec v2 on 30 fresh texts; harvest at 2 a day.
 3. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
