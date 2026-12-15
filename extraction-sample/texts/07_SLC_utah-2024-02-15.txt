@@ -1,0 +1,134 @@
+906 
+FXUS65 KSLC 142159
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+259 PM MST Wed Feb 14 2024
+
+.SYNOPSIS...A quick but potent storm system will impact northern
+Utah through Thursday afternoon, followed by a weaker system
+Friday. The active pattern will continue into the weekend. 
+
+&&
+
+.SHORT TERM (Through 12Z Friday)...A quick but potent winter storm
+will bring accumulating snow to the northern mountains tonight
+into Thursday evening with another period of snow Friday into the
+long term portion of the forecast (though the second part will be
+more limited to the northern mountains north of I-84).
+
+A significant trend in the high resolution guidance has shifted
+to a much more intense band of snow passing through the northern
+Utah mountains early to late Thursday morning. The current QPF
+forecast reflects the mean of QPF for the 12-18Z period Thursday
+morning, with even the 10th percentile of the HREF suggesting
+higher values than a good portion of the more coarse, global
+guidance. 
+
+Getting ahead of ourselves there though. The shortwave ridge
+over the Interior West will continue to shift eastward tonight. A
+relatively strong shortwave trough currently near the Pacific
+Coast will quickly cross the Great Basin Thursday morning into
+Thursday afternoon. With strong dynamic support, models suggest a
+band of moderate to heavy precipitation will cross northern Utah
+early Thursday morning into early Thursday afternoon. Atmospheric
+profiles will support the heaviest precipitation on areas that
+favor west to southwest flow.
+
+This heavy mountain snow will likely be ongoing during the
+Thursday morning commute for those who travel through Parleys
+Canyon and those heading up the Cottonwood Canyons as well as
+across Logan Summit. Winter driving conditions are expected for
+mountain routes and traction restrictions are possible.
+
+There is a 30-40% rain may mix with or change to snow at times for
+valley floor locations during the heaviest precipitation Thursday
+morning, but accumulations are not expected outside of slushy on
+grassy surfaces. Benches have a better chance of brief slushy
+accumulations on roadways in heavier precipitation and this will
+need to be monitored with the 00Z guidance. 
+
+For now, issued a winter weather advisory for all northern
+mountains and will let the evening shift adjust the forecast if
+needed if 00Z model trends vary from earlier trends. 
+
+Another round of snow will begin Friday morning across the far
+northern portions of the state.
+
+.LONG TERM (After 12Z Friday)...Southwest Wyoming and Utah will 
+be positioned between a departing trough and an incoming ridge, 
+which will be near the Pacific coast Friday morning. Models and 
+ensembles are in good agreement in snow continuing for mountain 
+locations in northern Utah that get upslope enhancement with 
+unstable northwest flow. A grazing shortwave will track into 
+southwest Wyoming and far northern Utah Friday. Combined with the 
+departing trough and shortwave, snow accumulations of roughly 2-5 
+inches are forecast through the day. Snow levels will primarily 
+stay above valley floors, but light snow accumulation is likely 
+for the Cache and Bear River valleys.
+
+As the aforementioned ridge tracks eastward Friday into Saturday,
+snow will taper off. The ridge will be transient, but bring dry 
+conditions through Saturday. The ridge axis will track over 
+southwest Wyoming and Utah Saturday evening.
+
+An atmospheric river event will bring rain and snow along the 
+west coast starting Saturday. Upper diffluence on the eastern 
+periphery of that trough will bring an increase in clouds locally 
+Saturday into Sunday. Moisture fetch in a west to southwest flow 
+will cause quite a bit of precipitation shadowing east of the 
+Sierras. Shortwave energy and moisture advection associated with 
+the atmospheric river event will bring valley rain and snow to 
+locations higher than roughly 5500 feet. Snow accumulations will 
+be rather light for the mountains from this event, as it will push
+through fast with weak forcing.
+
+A ridge will build in Monday as a closed low digs off the Pacific
+coast. Ensembles are in good agreement that the low will stay off
+the coast through Tuesday. Isolated to scattered showers are 
+forecast through then, with snow levels higher than most valley 
+floors. There is more uncertainty with its inland track later in 
+the week, but it is likely to be lifting and weakening if it gets 
+to Utah.
+
+Ridging or relatively moist west to southwest flow from Friday 
+into next week will bring temperatures around 5-10F warmer than 
+normal throughout soutwest Wyoming and Utah.
+
+&&
+
+.AVIATION...KSLC...The SLC terminal see see VFR conditions 
+through the evening. Light and variable or light northwesterly 
+winds are expected to increase out of the south during the 
+evening. Rain is expected to move into the terminal Thursday 
+morning, bringing cigs below 6000 feet AGL with a 40 percent 
+chance of periods of MVFR conditions in heavier rain. 
+
+.REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see VFR 
+conditions through the evening with increasing clouds and 
+southerly winds increasing somewhat during the night. A storm 
+system will bring valley rain and mountain snow beginning 
+overnight for areas near the Utah/Idaho border, with precipitation
+becoming widespread across northern Utah during the morning. This
+will bring MVFR to IFR conditions with widespread mountain 
+obscurations. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 8 PM this evening to 5 PM MST 
+     Friday for UTZ110.
+
+     Winter Weather Advisory from 11 PM this evening to 1 PM MST 
+     Thursday for UTZ111>113.
+
+WY...None.
+&&
+
+$$
+
+Kruse/Wilson/Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

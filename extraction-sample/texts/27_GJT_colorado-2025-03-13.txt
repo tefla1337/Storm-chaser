@@ -1,0 +1,147 @@
+724 
+FXUS65 KGJT 122152
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+352 PM MDT Wed Mar 12 2025
+
+.KEY MESSAGES...
+
+- Winter returns Thursday evening as a cold front moves through.
+  Ahead of the cold front, gusty winds will move through during
+  the day Thursday. Wind Advisories have been issued for the
+  northern valleys and Four Corners for gusts reaching 45 mph.
+
+- Snowfall amounts will generally range from the 6 to 12 inch
+  range across the higher terrain of eastern Utah and the
+  Western Slope by Friday A few inches may fall in the valleys.
+
+- Temperatures will be noticeably cooler on Friday.
+
+- Unsettled weather and breezy afternoons continue into next
+  week. 
+
+&&
+
+.SHORT TERM /THROUGH FRIDAY/...
+Issued at 325 PM MDT Wed Mar 12 2025
+
+A weak shortwave is currently moving across the CWA and is
+responsible for the mostly cloudy skies for the southern half of
+the CWA. A quick shower was noted in Cortez along with some wet
+roads down in the Four Corners region. Heading to the evening
+hours, the wave will fill and lift northeastward as a quick
+transitory ridge moves through overnight. All eyes then turn
+westward to the next long wave trough and associated cold front
+that will bring a return to winter like conditions for eastern
+Utah and the Western Slope. All ingredients remain in place as
+far as jet support aloft, the location and strength of the QG
+lift accompanying the front, and available moisture.
+
+Once the ridge axis shifts downstream later this evening, broad
+southwesterly flow will setup across the CWA. This flow will
+remain through tomorrow ahead of the trough and cold front. The
+surface pressure gradient will tighten ahead of the trough and
+with some deeper mixing expected, some gusty winds will be
+realized at the surface. These winds were borderline advisory 
+but taking into account some showery precip that is likely 
+during the day, do expect wind gusts to reach 45 mph for the
+northern valleys and Four Corners region. Thus, the current wind
+advisories in effect for tomorrow. Speaking of showers, some are
+also expected as early as daybreak thanks to orographic lift 
+and increased moisture that will move in.
+
+The best chances for precip will be along and just behind the
+cold front. The front will reach the UT/CO border between 6 and
+9PM tomorrow and will continue to move across the area 
+overnight. It should be fairly obvious as it moves through as 
+winds increase and snow/rain starts falling. Winter weather 
+advisories remain in effect for a good 6 to 12 inches of new 
+snow over the higher terrain of the CWA. Did add zone 3 to the 
+going advisories for 4 to 8 inches there...issued more for 
+impacts over Douglas Pass. The good news is this a quick moving 
+storm so by midmorning Friday widespread heavy snow will be
+decreasing. More on that below.
+
+&&
+
+.LONG TERM /FRIDAY THROUGH WEDNESDAY/...
+Issued at 325 PM MDT Wed Mar 12 2025
+
+Widespread precipitation will be ongoing Friday morning, but rates 
+will be decreasing throughout the day. PWAT values drop to about 75-
+100% of normal, and will remain near or below normal until early 
+next week. The passing trough, which is a source of upper-level 
+support for this widespread event, should be east of the continental 
+divide Friday morning. The decrease in atmospheric moisture and 
+passage of the trough will lead to a lull in precipitation Friday 
+night. However, unsettled weather is expected to continue 
+periodically throughout the remainder of the long term. A shift to 
+northwesterly flow behind the trough will allow for favorable 
+orographics. The orographics, along with energy from passing wave, 
+will support light snowfall on Saturday. Although, the lack of 
+atmospheric moisture should limit Saturday's snowfall to a few 
+inches at most. High pressure builds in on Sunday, which will help 
+keep our CWA generally dry until early next week, when a long-wave 
+trough looks to propagate across the western US. Due to model 
+differences on the timing of the trough passage, there is 
+uncertainty regarding the onset of this system. However, both the 
+ECMWF Ens and the GFS Ens are currently suggesting only moderate 
+PWAT anomalies, which could limit snow totals. 
+
+The jet will be situated over our CWA multiple times during the long 
+term. As a result, gusty afternoon winds are expected to be a 
+frequent occurrence throughout the forecast period, especially in 
+areas of higher terrain. 
+
+High temperatures, which have been above average, will drop on 
+Friday as cold air advects into the region. High temperatures on 
+Friday and Saturday will be 10 to 20 degrees below normal. On Sunday 
+high temperatures begin to increase while our CWA is under ridging 
+aloft. However, this increase is brief as temperatures drop again on 
+Tuesday.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z THURSDAY/...
+Issued at 1134 AM MDT Wed Mar 12 2025
+
+Some midlevel ceilings around 7K feet persist at this hour for 
+KTEX and KDRO though HREF guidance is suggesting these clouds 
+will lift during the afternoon hours. Elsewhere, some high 
+clouds are drifting overhead. VFR conditions remain in place. A 
+few gusty winds are possible this afternoon but should only 
+reach around 25kts or so. Ahead of the next system, clouds will 
+begin to increase though VFR conditions with many TAF sites 
+seeing broken skies though ceilings should remain above 10K 
+feet. More widespread gusty winds will move in late tomorrow 
+morning for much of the day on Thursday.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Wind Advisory from 11 AM to 7 PM MDT Thursday for COZ001-002-
+     021.
+     Winter Weather Advisory from 6 PM Thursday to noon MDT Friday 
+     for COZ003.
+     Winter Weather Advisory from 6 PM Thursday to 6 PM MDT Friday 
+     for COZ004-010-013.
+     Winter Weather Advisory from noon Thursday to 6 PM MDT Friday 
+     for COZ009-012.
+     Winter Weather Advisory from noon Thursday to noon MDT Friday 
+     for COZ017>019.
+UT...Wind Advisory from 11 AM to 7 PM MDT Thursday for UTZ022.
+     Winter Weather Advisory from noon Thursday to noon MDT Friday 
+     for UTZ028.
+     Winter Weather Advisory from 6 AM Thursday to noon MDT Friday 
+     for UTZ023.
+
+&&
+
+$$
+
+SHORT TERM...TGR
+LONG TERM...GF
+AVIATION...TGJT

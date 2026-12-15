@@ -1,0 +1,155 @@
+244 
+FXUS65 KSLC 122244
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+344 PM MST Wed Feb 12 2025
+
+.SYNOPSIS...A cold airmass will remain in place through early
+Thursday. From Thursday on into the weekend, a moisture rich 
+atmospheric river type setup will yield significant mountain snow 
+accumulations across Utah and southwest Wyoming.
+
+&&
+
+.SHORT TERM (Through 00Z Sunday/ 5PM Saturday)...A multi-faceted 
+winter storm system will impact the forecast area through the 
+short term period. This upper trough is currently near 140W with 
+an associated atmospheric river/IVT plume approaching the northern
+California coast. Closer to home, a cold airmass is situated 
+across northern and central Utah this afternoon, where afternoon 
+temperatures have remained below freezing across the valleys 
+including the Wasatch Front. A weak shortwave is crossing northern
+Utah/southwest Wyoming inducing some weak snow showers north of 
+I-80. These should largely die off as this wave quickly moves east
+and daytime "heating". 
+
+The moisture plume/remnant AR associated with the approaching
+trough will spread inland tonight, with the initial surge of warm
+advection/moisture advection overrunning the cold airmass
+currently in place across the forecast area. This will result in
+areas of snow developing by early afternoon, with a transition to
+rain across valleys below roughly 5500 feet in the north, and 6000
+feet in the south Thursday evening. Before this changeover, snow
+will spread across areas favored in southwest flow including the
+Wasatch Front north of I-80. As such have issued a Winter Wx
+Advisory for valleys north of I-80 where the evening commute will
+likely be impacted. One area to keep an eye on is the southern
+Salt Lake Valley, which typically struggles to receive measurable
+snowfall with gusty south winds, but at times can see spillover
+and this scenario is advertised by some of the hi-res guidance. 
+
+As the remnant AR rounds the base of the Sierra later Thursday
+into Thursday night, expect an increase in precip rates across
+much of the forecast area...enhanced within upslope areas
+including Brian Head, Provo Canyon, etc... This will also bring
+the first measurable rainfall to St George in quite some time. 
+
+The warm phase of the system persists through much of the day
+Friday, although the deeper moisture plume will have largely
+shifted east by midday Friday. As the upper trough swings through
+the region a transition to cold and unstable northwest flow will
+follow for Friday night through Saturday morning. This will favor
+areas such as the upper Cottonwoods, as well as drop snow levels
+back down to the valley floors across northern and central Utah.
+As the upper trough axis and associated cold pool aloft move east
+of the area Saturday afternoon, rising heights and increasing
+stability will bring an end to precipitation across the forecast
+area. 
+
+.LONG TERM (After 00Z Sunday/5PM Saturday)...Big picture of the 
+extended forecast period revolves around an active weather pattern 
+that will continue through at least the middle of the week, with the 
+wavetrain slowing by late next weekend. Increasingly stable 
+conditions will filter into the forecast area Saturday evening 
+through early Sunday as shortwave ridging crests over the forecast 
+area. As a result, should see drying conditions over the higher 
+terrain across northern Utah and temporarily decreasing winds. 
+
+Shortly after one storm departs the region, another will follow 
+quickly in its heels by Sunday evening. Being sourced from the PacNW 
+region, this storm will carry significantly less threat of producing 
+high SWE numbers across the mountains of Utah. That said, there is 
+still around a 25% chance that SWE totals through the storm exceed 1 
+inch in the upper Cottonwoods Canyons and northern Bear River 
+mountains. Current ensemble guidance shows borderline temperatures 
+to produce snowfall down to the valley floors along the Wasatch 
+Front, with lower chances for snow to the south of KSLC, and higher 
+chance for snow to the north of KSLC. All things considered though, 
+there is still a generally high amount of uncertainty revolving 
+around the depth of the trough which will ultimately affect how far 
+south precipitation will reach and how much cold air actually gets 
+into the region. Current guidance favors roughly the northern half 
+of the forecast area for snowfall in the high terrain and a mix of 
+snow and rain for the lower elevation valleys while the higher 
+elevation valleys see predominantly snow.
+
+This trailing storm will depart the region late Tuesday/ early 
+Wednesday, marking a potential short-lived end to mountain and 
+valley precipitation. About 55-60% of models maintain a trough over 
+the region through Thursday, with deterministic guidance supporting 
+yet another trailing shortwave trough. Only about 20% of guidance 
+actually supports a ridge building into the region by late Thursday, 
+which would effectively cut off precipitation. All this to say, 
+there is still a 20-30% chance that the northern Utah mountains will 
+hold onto at least light precipitation in between systems.  
+
+&&
+
+.AVIATION...KSLC...A calmer day at the terminal appears likely 
+featuring a few wind shifts throughout the day. Winds are expected 
+to maintain a northwesterly component before becoming southeasterly 
+around 02z. Tomorrow morning will see winds increase out of the 
+southeast ahead of an approaching system. Gusts greater than 20kts 
+are possible following 18z. VCSH is also possible at 18z, though 
+there is some uncertainty if snow showers will have already 
+developed at the terminal by then. 
+
+.REST OF UTAH AND SOUTHWEST WYOMING...A few wind shifts to 
+northwesterly and southerly / southwesterly are expected to occur 
+across all sites today. Some gusts greater than or equal to 20kts 
+is possible at KEVW, though they will subside by 02z. 
+Additionally, gusts greater than or equal to 24kts are possible at
+KBCE from 19z through 02z. Otherwise, VFR conditions will prevail
+through this TAF period. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory from 9 AM Thursday to 5 AM MST Friday for UTZ102.
+
+     Winter Weather Advisory from noon to 11 PM MST Thursday for 
+     UTZ103-104-107.
+
+     Winter Storm Warning from 11 AM Thursday to 11 AM MST Saturday 
+     for UTZ108.
+
+     Winter Weather Advisory from noon Thursday to 5 PM MST Friday 
+     for UTZ109.
+
+     Winter Storm Warning from 11 AM Thursday to 5 PM MST Saturday 
+     for UTZ110>113-117.
+
+     Winter Weather Advisory from 5 PM Thursday to 11 AM MST Friday 
+     for UTZ114-120.
+
+     Winter Storm Warning from 11 AM Thursday to 11 PM MST Friday for 
+     UTZ125.
+
+     Winter Weather Advisory from noon Thursday to noon MST Friday 
+     for UTZ126-127.
+
+WY...Winter Weather Advisory from noon Thursday to 5 PM MST Friday 
+     for WYZ021.
+
+&&
+
+$$
+
+SHORT TERM...Seaman
+LONG TERM...Webber
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

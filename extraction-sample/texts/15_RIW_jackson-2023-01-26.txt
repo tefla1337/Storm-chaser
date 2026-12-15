@@ -1,0 +1,132 @@
+400 
+FXUS65 KRIW 252331
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+431 PM MST Wed Jan 25 2023
+
+.SYNOPSIS...
+ISSUED AT 128 PM MST Wed Jan 25 2023
+
+Wyoming will remain on the western side of a broad trough that 
+encompasses most of North America. This keeps a northwest flow 
+pattern with embedded shortwaves over the region. These waves will 
+bring snow showers to mainly northern portions of the area and good 
+accumulating snow to the northern and southwestern Bighorn Mountains 
+through the rest of the week. A strong weather system is then set to 
+impact Wyoming late this week through the weekend. Substantial 
+snowfall is expected in the mountains across the area and moderate 
+snowfall for lower elevations east of the Continental Divide. Snow 
+will be falling for many areas from Friday through Sunday, with 
+almost no breaks across the west. Once this system passes temps will 
+plummet for the beginning of next week. Temps will be comparable to 
+the Arctic outbreak last month, but shouldn't be quite as frigid.
+
+&&
+
+.DISCUSSION...(This evening through Wednesday)
+Issued at 128 PM MST Wed Jan 25 2023
+
+Today and tomorrow will be relatively quiet compared to this 
+weekend. Scattered snow showers will impact portions of northern and 
+central Wyoming today and tomorrow. More widespread snow is then 
+expected for Johnson and Natrona County Thursday afternoon through 
+Thursday evening. Up to 2 inches of new snowfall is possible at the 
+most favored locations during that time. Thursday night is when the 
+next system will start to impact the CWA. Snow will ramp up across 
+the west quickly and continue through Sunday Night. There is high 
+confidence this will be a long duration high end snow event for 
+western mountains. Western valleys are likely to receive warning 
+amounts as well. It's possible Alpine may receive up to 2 feet of 
+snow once the storm ends Monday. By Monday morning up to 5 feet of 
+snow is possible in the Tetons. For lower elevations east of the 
+Continental Divide amounts will mostly be Advisory with some areas 
+possibly reaching Warning criteria for snow. The tricky part is 
+hammering down exact timing and whether or not the long duration 
+will result in impacts that would warrant a Warning vs an Advisory. 
+For now will go with Winter Storm Watches for western mountains and 
+valleys, which is a slam dunk. The Bighorn Mountains will also 
+receive Warning amounts over a long period of time, but for now will 
+punt to upcoming shifts as an Advisory remains in effect there until 
+00Z this evening.
+
+Another major characteristic with this system is the Arctic air that 
+will be dropping down into Wyoming to begin the next week. For now, 
+it looks like the coldest air will stay east of the Continental 
+Divide with lows down into the negative teens and negative twenties. 
+It's not out of the realm of possibility that the bottom of basins 
+could drop below -30F Monday night.
+
+The wind cannot be forgotten. Thursday afternoon/evening strong wind 
+is expected for the Cody Foothills down to the Upper Wind River 
+Basin. Gusts in these areas could approach High Wind (50 knots), but 
+confidence and spatial coverage of the highest gusts is not great 
+enough to warrant High Wind Warnings at this time. It will also be 
+quite windy across southern Wyoming Thursday into Friday. Gusts of 
+40 to 50 mph, from the west, will be frequent along I-80, especially 
+Friday afternoon as an initial shortwave passes through the area. It 
+will also be breezy to windy up through southeast Fremont County 
+into Natrona County both Thursday and Friday. This will undoubtedly 
+result in drifting snow and areas of blowing snow, which would 
+reduce visibility and make travel difficult.
+
+&&
+
+.AVIATION...(For the 00Z TAFS through 00Z Thursday evening)
+Issued at 428 PM MST Wed Jan 25 2023
+
+West of the Divide...KBPI/KJAC/KPNA/KRKS Terminals.
+
+Light snow showers will continue at times in the vicinity of KJAC 
+today as an active northwest flow pattern continues. Occasional MVFR 
+conditions are possible there through the period. Otherwise, KBPI, 
+KPNA, and KRKS will see a breezy wind through the rest of the 
+afternoon, decreasing after sunset. Wind will begin increasing at 
+these terminals late Thursday morning, especially at KRKS where 
+gusts over 35 kts are likely. KJAC will begin to see a better chance 
+of terminal impacts late in the period as a winter storm approaches, 
+but will keep VCSH for now.
+
+East of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals.
+
+The northwest flow pattern will keep light snow chances across much 
+of the area through the period. Terminals most likely for impacts 
+will be KCPR and KCOD, with a lesser chance at KWRL. Occasional MVFR 
+conditions are possible at these terminals. KCOD and KCPR will also 
+see increased winds by sunrise Thursday, with gusts of 30 kts likely.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on icing and turbulence forecasts.
+
+&&
+
+.FIRE WEATHER...
+Issued AT 128 PM MST Wed Jan 25 2023
+
+Snow chances remain in the forecast for northern and eastern zones 
+today into tomorrow, with higher chances of significant snowfall 
+beginning Thursday night. Wind will be breezy to windy for many 
+zones Thursday afternoon through Friday afternoon. Gusts as high as 
+50 mph will be possible in zone 276, 283, 286, and 288 Thursday 
+afternoon/evening. Then Friday afternoon gusts of 40 to 50 mph will 
+be frequent across zones 277, 279, 289, 280, and 300. A major 
+cooldown is expected next week, beginning Sunday. Smoke dispersal 
+will remain poor for the next three days.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Watch from Thursday afternoon through Sunday 
+morning for WYZ001-002-012-013-023-024.
+
+Winter Weather Advisory until 5 PM MST this afternoon for WYZ008.
+
+&&
+
+$$
+
+SYNOPSIS...Rowe
+DISCUSSION...Rowe
+AVIATION...Myers
+FIRE WEATHER...Rowe

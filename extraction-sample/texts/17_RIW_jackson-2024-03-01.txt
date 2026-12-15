@@ -1,0 +1,124 @@
+636 
+FXUS65 KRIW 292130
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+230 PM MST Thu Feb 29 2024
+
+.KEY MESSAGES...
+
+- Strong wind continues today and tonight. High Wind Likely for
+  Central Wyoming on Friday.
+
+- Long duration heavy snow event is likely (90%) for western
+  Wyoming from tonight through Saturday afternoon, with strong
+  to High wind as well.
+
+- Winter Storm Warnings and High Wind Warnings are in place as
+  this weather system takes aim at Wyoming.
+
+- This late week/weekend weather system will bring cool
+  temperatures back to the area into early next week.
+
+&&
+
+.DISCUSSION...
+Issued at 230 AM MST Thu Feb 29 2024
+
+The Pacific low is poised to move into the PACNW Friday through 
+Sunday. Moist southwesterly flow ahead of this low is set to begin 
+tonight across western Wyoming, so snow chances will be on the 
+increase beginning this evening. This will be a substantial snow 
+maker for western mountains/valleys and wind maker for the forecast 
+area as a whole. It will result in significant snowfall 
+accumulations for western mountains as model guidance has the low 
+taking its sweet time to move onshore and moisture continuously 
+pumping up in the region. This would keep the moist southwesterly 
+flow in place for close to 48 hours. This is almost certain to occur 
+(95+%) as model guidance is in good agreement with regards to this 
+weather system. There will be another strong cold front with this 
+system, but it should not be as cold as the cold front that occurred 
+earlier this week due to the Pacific airmass associated with it.
+
+There are Winter Storm Warnings, High Wind Warnings, and a High Wind 
+Watch in place at this time. Of particular note is the High Wind 
+Watch for the Lander Thursday night through Friday afternoon. 
+Mountain waves are possible Thursday night into Friday with strong 
+southwesterly flow in place, which brings the potential for very 
+strong wind on the southeast slopes of the Wind River Mountains. 
+Gusts to 75 mph are possible along the higher slopes of the Lander 
+Foothills, with gusts to 60 mph possible in Lander proper. Will be 
+keeping an eye on this and the potential impacts are quite high if 
+this does occur. Decided to keep it as a Watch for now since 
+confidence remains low (20-40%). The FV3 is the only model that 
+shows widespread high wind and mountain wave formation tonight into 
+Friday for the Lander Foothills, so it is risky to believe one 
+model, although it usually does handle mountain waves well. Will let 
+the next shift decide on whether to cancel or upgrade. 
+
+Model guidance does keep an active weather pattern across the 
+region. It may not even stop snowing across western 
+mountains/valleys until Wednesday as moist westerly/southwesterly 
+may redevelop late Monday. Confidence remains low, for the forecast 
+early next week, at this time.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z FRIDAY/...
+Issued at 1012 AM MST Thu Feb 29 2024
+
+West of the Divide... KBPI/KJAC/KPNA/KRKS Terminals
+
+VFR conditions to start the period with some nearing light snow
+west of JAC, carrying VCSH as such. Otherwise, relatively light
+southerly winds less than 10kts will increasing to 25kt gusts by
+22Z at JAC through the overnight due to downsloping. Winds will
+not increase at RKS until later Friday morning towards the end
+of the period. Higher confidence in snow on station at PNA, BPI,
+and JAC by 12-13Z Friday morning with the stronger first wave.
+MVFR ceilings and visibility at that point in alignment with
+LAMP and BUFKIT sounding data. This will last through the end of
+the period and into the next TAF cycle throughout much of
+Friday. 
+
+East of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals
+
+VFR conditions expected for all TAF sites throughout the period
+with some scattered mid and upper level clouds. Gusty winds at
+COD and CPR with funneling out of the southwest up to 25-35kt
+respectively. RIW and WRL will remain relatively light around 
+10-12kts. LND will be the same as well, however, models are 
+hinting at a downsloping nocturnal wind event after 05Z gusting 
+up to 45kts down snow showers over the Winds near to the south 
+and southwest until around 12Z before sunrise Friday morning.
+Medium confidence with short term FVS data supporting occurrence
+as well as some others but not as high in velocity. 
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on icing and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Warning until 11 PM MST Saturday for WYZ001-002-
+012>015-023>025.
+
+Winter Storm Warning from 11 PM this evening to 11 PM MST 
+Saturday for WYZ016.
+
+High Wind Watch from 8 PM MST this evening through Friday 
+morning for WYZ018.
+
+High Wind Warning from 11 PM this evening to 5 PM MST Friday 
+for WYZ019-020.
+
+Winter Storm Warning from 5 PM Friday to 11 PM MST Saturday 
+for WYZ027.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...Lowe

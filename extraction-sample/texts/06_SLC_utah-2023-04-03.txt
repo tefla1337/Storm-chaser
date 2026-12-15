@@ -1,0 +1,202 @@
+595 
+FXUS65 KSLC 022301
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+501 PM MDT Sun Apr 2 2023
+
+.SYNOPSIS...An exceptional late season winter storm will impact 
+much of the region tonight through Wednesday, brining significant
+mountain and valley snowfall across the forecast area. Warmer and
+drier conditions are likely to build into the region by the
+weekend, bringing more spring-like weather.
+
+&&
+
+.SHORT TERM (Through 12Z/6AM Wednesday)...A broad trough
+positioning just offshore of the PacNW coast this afternoon will
+continue to dig south and east through the evening, influencing an
+area of strong synoptic lift across the eastern Great Basin
+region. This area of strong synoptic lift will be attributed to 1)
+a negatively tilted trough axis, 2) a jet streak intensifying
+overhead, and 3) a region of strong 700mb frontogenesis pushing
+through the region. With 0.3 to 0.5 inches of PWAT forecast to be
+over the region, this area of strong lift will generate an area 
+of moderate to heavy precipitation focused along a 700mb 
+baroclinic zone later this evening through much of the day 
+tomorrow. Current radar trends show an area of showers focused
+along a stalled boundary along the Utah/ Idaho/ Nevada border
+region in which the Cache Valley has already been experiencing
+periods of moderate snowfall. This area of showers will intensify
+later this evening and shift southward somewhat rapidly.
+
+The duration of higher intensity precipitation will vary from 
+north to south, but for the most part expect a period of moderate
+to heavy precip across northern Utah late this evening through 
+late tomorrow morning and from mid-morning to late evening on 
+Monday for central and southern Utah. Given warm antecedent 
+temperatures, most areas will begin as rain (with the exception of
+the Cache Valley and potentially the Ogden Valley) but quickly 
+transition to snowfall has high intensity rates, lack of solar 
+insolation, and cold H7 temperatures accompany the band. For the
+Wasatch Front, this transition is anticipated to occur between
+roughly midnight and 3AM. Areas spending less time in higher
+intensity precipitation will transition a bit later, whereas areas
+spending more time under heavy precipitation will likely
+transition earlier. Nonetheless, a transition to snowfall is
+likely before the morning commute. The most certain impact to the
+morning commute will be the significant reduction in visibility
+due to more moderate to heavy snowfall. The part of this forecast
+that is less certain is whether or not paved surfaces will see
+accumulating snowfall. In coordination with UDOT meteorologists,
+the thinking is that while we'll be seeing heavier snowfall it may
+take quite some time to accumulate snow on roadways and we may end
+up with more of a slush rather than snow. However, as colder
+temperatures filter into the region behind the aforementioned
+frontal boundary, probability of accumulating road snow will only
+increase.
+
+For the Wasatch Front, this band of heavier precipitation should
+wrap up by the late morning to early afternoon hours, but will
+continue spreading southward where it will bring similar impacts.
+The one challenge here is that, although precipitation rates will
+be just as high and 700mb temperatures will be cold enough for
+valley snowfall, the band will be heading through central and
+southern Utah during the peak heating hours. With strong April
+solar insolation, this may be enough to offset the cold
+temperatures and limit accumulating snowfall on paved surfaces.
+For unpaved surfaces, however, there is a high (>80%) likelihood 
+of seeing snow accumulations across Utah and southwest Wyoming.
+
+All of the above can be characterized as "Part 1" of this storm.
+Part 2 will feature much colder temperatures alongside relatively
+unstable, cold, and moist northwesterly flow as opposed to warmer
+southwesterly flow. Moreso, part 2 will occur within the post
+frontal environment, meaning that northern Utah and southwest
+Wyoming will enter this phase much earlier than central and
+southern Utah.
+
+In the colder post-frontal environment, valley areas will see much
+better chances at seeing accumulating snowfall on both paved and
+unpaved surfaces. The mid-level trough and associated cold pool
+will settle over the region late Monday through at least Wednesday
+morning, favoring instability driven snow showers (particularly
+over the high terrain). That said, there will be enough low level
+moisture and disturbed mid-level flow to kick off scattered snow
+showers across northern Utah and southwest Wyoming as daytime
+heating is introduced on Tuesday. This is where the real potential
+for accumulating snowfall begins. For the areas surrounding the
+Great Salt Lake, especially Salt Lake and Davis/ Weber Counties,
+there is a fairly high (40-65%) chance of seeing lake enhanced 
+snowfall, or even a full blown lake effect band, early Tuesday
+through early Wednesday. Would like to see more hi-res guidance
+come into agreement on this, but have bumped up snowfall totals in
+the areas south and east of the GSL given this strong potential.
+
+Bottom-line, were looking at a long duration winter storm
+containing near record 700mb cold temperatures and total 
+atmospheric moisture for this time of year... an exceptional
+winter storm. When is all said and done, lower elevation northern
+Utah valleys could see 6-12 inches of snowfall, higher elevation
+valleys of northern Utah and southwest Wyoming seeing 1 to 2 feet,
+northern mountains seeing 2 to 3 feet with locally in excess of 4
+feet in the upper Cottonwood Canyons and Bountiful area mountains,
+1 to 2 feet in the central and southern Utah mountains, and
+generally 5 to 10 inches for the central and southern valleys
+(excluding lower Washington County and eastern Utah valleys).
+
+.LONG TERM (After 12Z/6AM Wednesday)...Northwest flow combined with 
+a moist and fairly unstable environment will produce lingering 
+showers on Wednesday across northern Utah. Following this, expect an 
+overall warming and drying trend across much of the area, much 
+different than what we've seen here recently. 
+
+Northern Utah is expected to see lingering snow showers on 
+Wednesday, due to lingering moisture combined with mid-level 
+dynamics along the backside of the trough. Southern and central Utah 
+lose their moisture quicker, thus any snowfall will likely end by 
+mid-day Wednesday. Lake-effect snow is also possible across the 
+Great Salt Lake, with a 30% likelihood of lake-effect across roughly 
+the Bountiful-Ogden area on Wednesday morning, perhaps lingering 
+into the afternoon. Mountain showers are likely to continue in areas 
+prone to orographic enhancement in northwest flow due to some 
+residual instability. The column begins to dry out Wednesday 
+evening, likely cutting off those showers.
+
+The remainder of the long-term period will be mainly dry, however a 
+couple of lingering shortwave troughs could produce some very light 
+showers across far northern Utah on Friday (50% likelihood) and 
+Saturday (20% likelihood). Overall, expect fairly zonal flow, with a 
+gradually building ridge over the western US through the weekend. 
+
+As far as temperatures go, hard freeze conditions are possible 
+across Lower Washington County and lower elevations of Zion NP early 
+Wednesday morning, ahead of the incoming warming trend. Around 12z 
+Wednesday, an ensemble mean of -15C at H7 will be the coldest of the 
+long-term period, rising to -5C by Friday morning and even near 
+freezing late in the weekend. What does this mean for surface 
+temperatures? Expect near-normal temperatures by Sunday, with the 
+middle 50% maximum temperature on Sunday between 55-63F at KSLC and 
+71-79F in St George. Despite more seasonable temperatures and 
+quiescent weather, this warming trend means that snowmelt and runoff 
+potential is certainly worth monitoring moving forward.
+
+&&
+
+.AVIATION...KSLC...Clouds and precip chances increase Sunday evening 
+ahead of another significant winter storm. Initially expect onset of 
+of RA/SN mix near midnight with MVFR VIS/CIGS developing. Within an 
+hour or two after onset, thermal profile supports change to all SN, 
+and anticipate long duration of moderate to at times heavy SN with 
+significantly deteriorated VIS/CIGS. Some breaks possible by Monday 
+afternoon, but in general snow chances remain high through the day. 
+Winds expected to remain northerly throughout TAF period.
+
+.REST OF UTAH AND SOUTHWEST WYOMING...Another significant winter 
+storm expected to impact the region through the TAF period. At 
+southern terminals, expect gusty conditions to develop and persist, 
+with clouds and precipitation chances increasing by Monday morning. 
+For northern terminals, expect precipitation to gradually continue 
+spreading southward Sunday evening, with prolonged precipitation 
+expected into the daytime Monday. While LGU/EVW/HCR likely to start 
+off as SN, OGD/PVU more likely to see a brief RA/SN mix before 
+changeover to all SN. With snow moderate to heavy, expecting 
+prolonged IFR to at times LIFR conditions for many area terminals.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from midnight tonight to 6 PM MDT Monday 
+     for UTZ101.
+
+     Winter Storm Warning from 3 AM Monday to 6 PM MDT Tuesday for 
+     UTZ102-105-106.
+
+     Winter Storm Warning from midnight tonight to 6 PM MDT Tuesday 
+     for UTZ103-104-107>109.
+
+     Winter Storm Warning until 6 PM MDT Tuesday for UTZ110>112.
+
+     Winter Storm Warning from 6 AM Monday to 6 PM MDT Tuesday for 
+     UTZ113-115>118.
+
+     Wind Advisory from 9 AM to 9 PM MDT Monday for UTZ121-129.
+
+     Winter Storm Warning from noon Monday to 6 AM MDT Tuesday for 
+     UTZ122-125.
+
+     High Wind Warning from 9 AM to 9 PM MDT Monday for UTZ128-130-
+     131.
+
+WY...Winter Storm Warning from midnight tonight to 6 PM MDT Tuesday 
+     for WYZ021.
+
+&&
+
+$$
+
+Webber / Cunningham / Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

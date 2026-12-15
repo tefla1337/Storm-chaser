@@ -1,0 +1,113 @@
+755 
+FXUS65 KSLC 052202
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+302 PM MST Sun Feb 5 2017
+
+.SYNOPSIS...An active and wet pattern will develop across the
+region through midweek, with a series of weather systems forecast
+to pass through the area.
+
+&&
+
+.SHORT TERM (Through 00Z Thursday)...A shortwave trough
+approaching the Pacific Coast is forecast to eject inland and
+through the Great Basin tonight through Monday morning.
+Considerable mid and high level moisture is streaming into the
+Great Basin ahead of this feature this afternoon, and with a
+combination of cloud cover and southerly gradient, overnight min
+temps should remain elevated across most areas. As this wave
+crosses the forecast area overnight expect to see a period of
+higher elevation snow develop after midnight and persist into the
+morning hours Monday. Given the weakening nature of this wave,
+snow levels near 7 kft, and relatively high density snow, have
+held off on issuance of any winter weather headlines at this time
+for this first system. 
+
+In the wake of the ejecting wave, many areas will likely see a
+lull in precipitation Monday afternoon into Monday evening,
+however areas favored within southwesterly flow/warm advection
+such as the Ogden Valley, northern Wasatch Front as well as
+Timpanogos, Ben Lomond, etc..., will likely continue to see
+precipitation dribble on through this time.
+
+A strong upper jet is forecast to spread inland during the mid-
+week period, while another atmospheric river makes landfall in
+central California. The northern periphery of this moisture axis
+is forecast to spill into the northern Great Basin and bring
+periods of valley rain and mountain snow late Monday night through
+Tuesday. Will likely see the heaviest precipitation during this
+timeframe, and would anticipate needing winter headlines for the
+higher terrain given the combination of heavier precipitation and
+stronger winds. Have bumped POPs another 10-20 percent across
+northern and central Utah during this timeframe. Precipitation may
+linger into the day Wednesday but become more orographic with
+time, while snow levels are expected to remain above the valley
+floors. 
+
+.LONG TERM (After 00z Thursday)...Short wave ridging/building
+heights will provide net stabilization of the vertical profile Wed
+night into Thursday. Though modest moisture will remain in place,
+this coupled with the upper jet buckling well north will prohibit
+much if any precip through much of Thursday (outside of potentially
+along the UT/ID border region). Have reduced PoPs through the
+period, and may need to go lower if trends in globals remain status-
+quo run to run. 
+
+Upstream the next Pacific trough will continue translating ESE
+within a progressive pattern, with another solidly deep moisture tap
+(originating from the ITCZ). Though the bulk of this moisture will
+surge NE into the PacNW prior to landfall on Thursday, models
+continue to portray modest IVT developing Thursday night across the
+the far north within another round of WAA, this owing to increasing
+PoPs/areal cover of precip generally north of the SLC valley attm.
+Very mild temps are expected areawide due to the breadth of WAA and
+deep mixing potential, with snow levels rising to and above 8500ft
+across the north. Anticipating a continued need to monitor snow melt
+and/or rain on snow across the far northern valleys (especially
+Ogden Valley where the deepest snowpack resides).
+
+Continued ESE translation of the trough on Friday will allow the tail
+of the deepest moisture tap to sneak around the southern tip of the
+high Sierras, this increasing PWAT/IVT along and downstream of a
+sharpening baroclinic zone (attendant cold front) that appears
+somewhat frontogenic over NW Utah/NE Nevada. Aided forcing from this
+front as it tracks ESE late Friday into the overnight hours coupled
+with the deep moisture in place should once again yield widespread
+and potentially significant precip for a period late Friday into the
+overnight hours as the front continues to sag SE across the area.
+Bulk of precip looks likely to remain valley rain/mtn snow, though
+snow levels will be trending to lower. Will have to continue
+monitoring details in guidance regarding breadth of cold advection
+in the post frontal environment, and extent of moisture remaining
+for any valley snow potential, though suspect much of this moisture
+will shift downstream with passage allowing a sharp decline in
+precip within the cold sector. Have retained generally chance Pops
+(largely snow) over northern/central Utah for now.
+
+&&
+
+.AVIATION...VFR conditions with south winds will prevail through the
+night into Mon morning at the KSLC terminal. CIGS will lower to
+around 6000 ft after about 09z along with an increasing chance of
+rain showers continuing through Mon morning. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+Seaman/Merrill/Wilensky
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
+
+For frequently asked questions about the Area Forecast Discussion
+visit...
+http://weather.gov/saltlakecity/general/afd_faqs.php

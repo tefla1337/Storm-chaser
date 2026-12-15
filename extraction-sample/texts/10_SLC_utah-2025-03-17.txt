@@ -1,0 +1,190 @@
+019 
+FXUS65 KSLC 162140
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+340 PM MDT Sun Mar 16 2025
+
+.SYNOPSIS...A windy day is in store across much of the region
+Monday afternoon before a strong cold front brings plummeting snow
+levels Monday evening into Monday night. Moderate to heavy snow is
+expected behind the front, gradually transitioning to showers by
+Tuesday afternoon. Another weak system is expected to bring more
+mountain snow Thursday as the active pattern continues.
+
+&&
+
+.SHORT TERM (Through 00Z Wednesday)...An energetic early spring
+cold front will bring strong, gusty winds and valley snow to the
+region Monday into Tuesday. Early afternoon upper air and
+satellite analysis indicates shortwave ridging continues to build
+into the area. Deep southwest flow is in place across the Interior
+West. The next upper level trough is currently approaching the
+Pacific Coast.
+
+With 700mb flow near 50-60kts across Uinta County, WY this
+afternoon, wind gusts up to 70 mph have been reported. Expect wind
+gusts to remain quite elevated through the late evening. A High
+Wind Warning is now in effect for this area through midnight.
+
+Given 700mb winds remain elevated across northern Utah with a
+tightening gradient across western Utah overnight, CAMS suggest
+winds will remain strong and gusty across the Rush Valley, Tooele
+Valley (particularly the east side of the valley) as well as along
+I-80 near the Stansbury and Oquirrh ranges. A wind advisory goes
+in to effect for the Tooele and Rush Valleys at midnight. Winds
+may briefly decrease Monday morning...but will ramp back up again
+ahead of a strong cold front.
+
+Speaking of the strong cold front, the upper level trough will
+strengthen and dig into the central California Coast by late
+Monday morning. By Monday evening, this same energetic trough 
+will be crossing the Great Basin. Ahead of the trough, 700mb flow 
+will increase to 50 to 60 kts across western Utah by late Monday 
+morning. This will bring widespread wind gusts in excess of 45 to 
+55 mph across west central to southwest Utah as well as the Sevier
+Valley by late Monday morning. While lower Washington County may 
+take a bit longer to see winds surface, expect strong winds in 
+this area by 2 PM or so. Given the potential for deep mixing, 
+gusts in excess of 60 mph cannot be ruled out, especially for 
+areas such as southern Cedar City, Milford and Delta and other 
+typically wind locations. Right now, the probability of wind gusts
+in excess of 58 mph is around 40%, so went with a wind advisory 
+for these areas. This will need to be monitored however, for a 
+potential upgrade.
+
+As the cold front crosses into western Utah Monday evening, a
+period of frontogenesis is expected, with the best forcing largely
+south of Brigham City. Given 700mb temperatures at or below -9C
+and high precipitation intensity with the front, expect rain to
+quickly change to snow all the way to valleys floors Monday
+evening into Monday night across northern Utah. A period of
+moderate to heavy snow will continue in the wake of the front
+across areas south of Brigham City. While precipitation may shift
+to a more showery mode for a time behind the heavy snow band,
+expect additional snow to develop as a trailing shortwave dives
+south across the region. 
+
+Strong winds, with isolated gusts to 60 mph are likely behind the
+cold front Monday evening into Monday night near Wendover and
+downwind of the Raft River Range.
+
+As far as snow, warm antecedent conditions may hamper
+accumulations on road surfaces, especially for valley floors of
+the Wasatch Front, however, given this system is coming through in
+the overnight hours, between nocturnal passage and precipitation
+rates, expect most valley travel to be impacted by snow during the
+overnight hours Monday night into the Tuesday morning commute. 
+Currently expect the heaviest accumulations for eastern benches 
+south of Brigham City and the Tooele area. Note the Utah County 
+valley floor areas may see substantially less snow than much of 
+the rest of the Wasatch Front. 
+
+Further south, expect a similar morphology for the I-15 corridor
+from Nephi to Cedar City, the Sanpete Valley and the central and
+southern mountains. Winter weather advisories are now in effect
+for these areas. 
+
+For now, held off on any winter headlines for the Cache and
+eastern Box Elder County given the best forcing with the front
+occurs to the south...limiting total accumulations. If the heavier
+snow band potential shifts north, advisories may need to be
+shifted further north. Additionally, if strong, gusty winds are
+expected across the Salt Lake Valley, wind advisories will need to
+be added.
+
+.LONG TERM (After 00Z Wednesday)...Initially, northwest flow will
+prevail as ridging builds into the area following the exit of a 
+longwave trough to our east. Some lingering showers may be present
+as some remnant moisture should remain present, though these will
+likely subside as the large scale forcing exits the area. 
+Although, there is a chance for some lake effect showers in the 
+Salt Lake Valley as we enter a relatively favorable regime for 
+this to occur. Overall magnitude and areal extent is pretty 
+uncertain at the moment, thus kept PoPs generally capped around 
+30% downwind from the Great Salt Lake with a cutoff just before 
+the Utah Valley. Moisture quality will continue to dwindle by 12z 
+with showers likely coming to a halt soon after. 
+
+Southerly flow will then resume once again on Thursday as another
+longwave trough approaches the region. Transient ridging ahead of
+this system will have led to a warm air advection regime bumping 
+up temperatures somewhat Thursday, though not nearly as notably as
+the previous system. More active weather will accompany this 
+system, though it does not appear nearly as impressive as previous
+systems at this time as overall synoptic forcing and moisture 
+(generally 0.4- 0.5" across our northern mountains) will lead to 
+lower end snow accumulations. There is a chance that it could 
+bring some below average temperatures to the area briefly across 
+northern Utah, as hinted on the EFI page, though inconsistent 
+guidance at this time does not lead to much confidence at this 
+time. 
+
+Into the weekend, another longwave trough will traverse the area 
+to our north providing just enough forcing for some more snowfall 
+accumulations across our northern mountains. It appears quite 
+similar to the Thursday system as forcing remains relatively weak 
+and somewhat moisture starved. Following this, guidance diverges 
+somewhat regarding whether the active pattern will continue or if 
+large scale ridging takes place putting a halt to the active 
+pattern we have been locked into.
+
+&&
+
+.AVIATION...KSLC...Main concern today is strong southerly low-
+level winds, with gusts exceeding 26 kts through around 12z 
+Monday. Winds ease slightly Monday morning before switching out of
+the northwest and ticking up in conjunction with a cold front 
+passage roughly after 00z Tuesday. Otherwise, VFR conditions 
+expected through the TAF period, with the next chance for 
+precipitation arriving behind the front Monday evening.
+
+.REST OF UTAH AND SOUTHWEST WYOMING...Strong southerly low-level 
+winds will continue across most of Utah and southwest Wyoming 
+through this evening. Winds are expected to ease in most areas 
+overnight into Monday morning, before increasing again out of the 
+south early Monday afternoon ahead of a strong cold front passage,
+especially across southern Utah and the West Desert. Winds are 
+expected to switch to the northwest behind the frontal passage 
+Monday evening across the northern airspace and early Tuesday 
+morning across the southern airspace. A brief period of heavy 
+precipitation is also expected to accompany this frontal passage, 
+with potential to bring a period of MVFR/IFR conditions to most 
+terminals late Monday into Tuesday morning.
+
+&& 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory from 4 PM to 10 PM MDT Monday for UTZ101.
+
+     Wind Advisory from midnight tonight to 8 PM MDT Monday for 
+     UTZ102.
+
+     Winter Weather Advisory from 9 PM Monday to 6 PM MDT Tuesday for 
+     UTZ102-104>106.
+
+     Winter Weather Advisory from 6 PM Monday to 6 PM MDT Tuesday for 
+     UTZ108.
+
+     Winter Weather Advisory from 6 PM Monday to 9 PM MDT Tuesday for 
+     UTZ110>113-117.
+
+     Wind Advisory from 9 AM Monday to midnight MDT Monday night for 
+     UTZ115-119-122-123.
+
+     Winter Weather Advisory from midnight Monday night to 4 PM MDT 
+     Tuesday for UTZ116-118-122-125.
+
+WY...High Wind Warning until midnight MDT tonight for WYZ021.
+
+&&
+
+$$
+
+Kruse/Worster/Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

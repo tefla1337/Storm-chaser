@@ -1,0 +1,147 @@
+921 
+FXUS65 KRIW 122058
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+158 PM MST Wed Feb 12 2025
+
+.KEY MESSAGES...
+
+- A large trough will keep the cold air across Wyoming through
+  Thursday morning. Cold Weather Advisories are in effect for 
+  through Thursday morning. 
+
+- Light fluffy snow will fall west of the Continental Divide
+  through this afternoon. Snowfall accumulations will be up to 
+  a dusting.
+
+- A weather system will bring snow to western Wyoming Thursday
+  night through Saturday. Winter Storm Warnings are in effect. 
+  East of the Continental Divide will stay mostly dry.
+
+- Warmer on Friday, with another cold front cooling things down
+  on Saturday before a greater warmup Sunday into next week.
+
+&&
+
+.DISCUSSION...
+Issued at 157 PM MST Wed Feb 12 2025
+
+A shortwave on the backside of the trough dives into the region from 
+the north today, which will keep the large area of cold air aloft in 
+place through tonight. There is not much moisture with this trough 
+noted by PWAT's of 0.1" on average across the area. The lack of 
+moisture will prevent snow formation for most locations, but some 
+light snow in the form of diamond dust has occurred/will occur this 
+afternoon west of the Continental Divide. The fine powdery nature of 
+this snow will keep snow amounts minimal (up to a dusting).
+
+The cold is the most impactful weather concern for the next 24 
+hours. This morning lows dropped into the negative teens and 
+negative twenties in the Bighorn Basin where dense snowpack exists.
+Tonight skies will clear out, once again. Cold Weather Advisories 
+remain in effect for western portions of the area as well as the 
+Bighorn Basin through Thursday morning.
+
+A short-lived ridge will move overhead on Thursday, which will allow 
+a warming trend to occur through Friday as the next trough pushes 
+into the west coast from the Pacific Ocean. Warm southwesterly flow 
+will develop Thursday night into Friday morning ahead of this 
+trough. This southwesterly flow will be strong as noted by forecast 
+700 mb windspeeds of 50-60 knots Thursday afternoon/evening across 
+eastern portions of the area. Due to this High Wind Watches have 
+been issued for portions of central Wyoming where the strongest wind 
+will develop Thursday morning through Thursday night. As this trough 
+moves east it will bring another cold front down from the north on 
+Friday. There remains low confidence on the exact timing of this 
+cold front, but it appears high temperatures will be Friday morning 
+ahead of this cold front for at least northern Wyoming. Cloud cover 
+will be quite dense Friday night into Saturday morning, which will 
+limit radiational cooling. As such, temperatures will not drop below 
+zero for most locations, but will be in the single digits Saturday 
+morning across the Bighorn Basin and Johnson County.
+
+The trough late this week will bring accumulating snow to locations 
+west of the Continental Divide. Have upgraded all of the Winter 
+Storm Watches to Warnings for western Mountains and to an Advisory 
+for YNP. In addition to this, have issued Winter Storm Warnings for 
+Jackson and Star Valley, as well as Upper Green River Basin. 
+Also...(phew a lot of weather happening) have issued Advisories for 
+South Lincoln County as well as the rest of the Green River Basin. 
+In these areas snowfall amounts have increased due to a strong push 
+of snow Thursday afternoon into Thursday night. Snowfall rates 
+during this time will be around an inch per hour during the heaviest 
+snow thanks to a deep saturated dendritic growth zone. After the 
+initial push of moisture and lift Thursday night, the bulk of mid-
+level energy will pass well to the south of the area, which will 
+lead to greatly reduced snow rates by Friday morning, although light 
+snow will continue to accumulate through Saturday morning for most 
+western locations. For specific timing on these Warnings and 
+Advisories please visit weather.gov/riw. 
+
+According to model guidance this trough just doesn't want to go 
+anywhere into next week as another shortwave develops on the 
+backside of the large trough and keeps snow chances going across 
+western Wyoming in moist northwest flow. Temperatures certainly look 
+to be warmer though, as the large trough (and cold air aloft) 
+settles into the eastern half of the US and Canada, and the air 
+advecting into the area is more Pacific in nature.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z THURSDAY/...
+Issued at 1053 AM MST Wed Feb 12 2025
+
+A compact weather system will bring widespread MVFR conditions 
+due to light snow at western terminals (namely JAC, BPI, PNA, 
+and RKS) through the daylight hours today. IFR conditions are 
+unlikely (30% chance) with these light snow showers, and if they
+do occur, will be short-lived. Expect a light dusting of fresh 
+snow for airport operations, as seen in Jackson, WY area 
+webcams currently. Little to no aviation impacts are expected
+for sites east of the Continental Divide.
+
+West to southwest breezes develop at COD and CPR overnight ahead
+of the next weather system, with gusts in the 20 to 30 kt 
+range.
+
+The next large weather system brings snow to the western side 
+of the state Thursday afternoon and into the evening hours. High
+clouds increase during the AM hours Thursday, with widespread 
+MVFR to IFR conditions for airports west of the Continental 
+Divide by the afternoon.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 1 PM Thursday to 11 AM MST 
+Saturday for WYZ001.
+
+Cold Weather Advisory from 8 PM this evening to 10 AM MST 
+Thursday for WYZ003-004-006.
+
+Cold Weather Advisory until 10 AM MST Thursday for WYZ012-013-
+023-025-026.
+
+Winter Storm Warning from 1 PM Thursday to 11 AM MST Saturday 
+for WYZ012-013-023-024.
+
+Winter Weather Advisory from 1 PM Thursday to 11 AM MST Friday 
+for WYZ014.
+
+High Wind Watch from Thursday morning through late Thursday 
+night for WYZ019-020.
+
+Winter Storm Warning from 1 PM Thursday to 8 AM MST Friday for 
+WYZ025.
+
+Winter Weather Advisory from 1 PM Thursday to 8 AM MST Friday 
+for WYZ026-027.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...VandenBoogart

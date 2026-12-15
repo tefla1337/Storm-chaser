@@ -1,0 +1,174 @@
+812 
+FXUS65 KBOU 221901
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+101 PM MDT Sat Mar 22 2025
+
+.KEY MESSAGES... 
+
+- Mountain snow will lead to travel impacts late tonight and
+  Saturday with 5-10" of accumulation and localized higher 
+  amounts for the higher elevations.
+
+- Gusty winds will be widespread by this afternoon/evening, with
+  critical fire weather conditions for much of the plains/urban
+  corridor.
+
+- Dry and progressively warmer through Thursday.
+
+- Change coming late next week, but no big storms foreseen. 
+
+&&
+
+.UPDATE...
+Issued at 1101 AM MDT Sat Mar 22 2025
+
+Widespread mountain snowfall is ongoing this morning although the
+coverage is lowering. The webcams show the ski resorts got a few
+inches so far with Winter Park seeing the highest amounts. There
+hasn't been much of a change to the forecast as the strong winds
+will start around noon. It is possible that a few sprinkles form
+over the plains today but it is not expected to be much more. The
+main concern is still the critical fire weather conditions this
+afternoon. 
+
+&&
+
+.SHORT TERM /Through Tonight/...
+Issued at 131 AM MDT Sat Mar 22 2025
+
+Moisture aloft is gradually increasing with isolated mountain snow 
+showers developing at this time. Snow will become steadier after 
+sunrise with as the moisture profile deepens and mid-level westerly 
+flow strengthens. Perhaps the better potential for locally heavier 
+snow showers will come later this afternoon and evening however, 
+with a second reinforcing wave. The left exit region of the 
+associated jet should provide a slight boost, as it's already doing 
+over Utah early this morning. Nudged snowfall amounts down slightly 
+for the first half of the day, and up slightly for the latter half, 
+with just a small reduction in storm-total snowfall amounts - 
+generally expecting 5-10" for most passes, with locally higher 
+amounts mainly confined to higher and favored NW-facing slopes.
+
+We remain on track for windier conditions to develop near midday and 
+spread across the lower elevations through the afternoon and 
+evening, with gusts 30-40 mph being quite widespread. Wind-prone 
+areas near the foothills as well as our northern plains/Cheyenne 
+Ridge may see gusts approach 50 mph. With little if any improvement 
+in humidity today, critical fire weather conditions will be present 
+across a broad portion of the I-25 corridor and plains, especially 
+along/north of the I-76 axis where winds will be strongest. Breezy 
+conditions will extend into the late evening and overnight hours as 
+a front descends through the forecast area. Can't completely rule 
+out some virga or a local sprinkle both this afternoon and with the 
+front tonight for the lower elevations, but it will be too dry near 
+the surface to support anything more than that. Highs will warm into 
+the 60's for a majority of the plains/urban corridor under the 
+downslope flow regime.
+
+&&
+
+.LONG TERM /Sunday through Friday/...
+Issued at 245 AM MDT Sat Mar 22 2025
+
+We'll start this period in slightly cooler northwest flow aloft, 
+and just a bit of shallow moisture trapped in the mountains. 
+That'll likely be just enough to keep a few flurries or very 
+light snow showers in the mountains Sunday, but no additional 
+accumulation is expected. The northwest flow aloft and continued 
+subsidence means steep low level lapse rates and good mixing in
+the leeward side of the mountains, so it will be breezy 
+especially over the northern border area and in/near the Front 
+Range. See fire weather section of this discussion for fire 
+weather concerns.
+
+The upper level ridge will shift a bit eastward toward Monday,
+supporting warm advection and high temperatures pushing a good 10
+degrees above normal. That means highs close to 70F across the
+plains and I-25 Corridor. There may be a brief pause in the warmup
+for Tuesday with a weak backdoor cold front, but Wednesday and  
+Thursday will see the warming trend resume. That occurs as the 
+upper level ridge axis shifts eastward across the Central 
+Rockies. Temperatures will respond accordingly, with highs 
+potentially pushing records by Thursday (Denver's is 78F set in 
+1988). There's an old rule of thumb that 1000-500 mb thickness of
+570dm equates to a high of 80F in Denver, and deterministic progs
+are very close to that. Ensembles are slightly cooler, while NBM 
+highs ~80F by Thursday seem reasonable with the built-in bias 
+correction. 
+
+We do see a change toward Friday and Saturday of next week when
+there's good ensemble agreement for the arrival of the next 
+trough. That shows a pretty healthy chance of precipitation, and a
+few are even cold enough for snow. We'll be watching that one 
+over the next several days to see if we can finally get some 
+beneficial precip for the I-25 Corridor and much of the plains. No
+promises yet. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Sunday/...
+Issued at 1216 PM MDT Sat Mar 22 2025
+
+VFR conditions are expected through the TAF period. Strong
+westerly winds have developed this afternoon and they will
+continue through the rest of the afternoon. After sunset, winds
+will relax so a from group was added at 01Z to bring down the
+winds. A cold front will then come through between 05-07Z at all
+terminals. This will have gusts up to 25-30 knots associated with
+it with a northerly direction. Winds will slowly weaken overnight
+and will eventually be light and variable in the morning. It seems
+likely that west-northwest winds will develop in the afternoon but
+there is low confidence in when they will develop. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 245 AM MDT Sat Mar 22 2025
+
+West winds will strengthen this afternoon and spread east into the
+lower elevations starting near midday. Gusts 30-40 mph will be
+widespread for the urban corridor and plains, and locally higher
+gusts nearing 50 mph will be possible for wind-prone areas near
+the foothills as well as the Cheyenne Ridge. Relative humidity 
+will drop into the 13-20% range, resulting in development of
+critical fire weather conditions for the urban corridor and
+northern plains, particularly along and north of I-76 where winds
+will be strongest. Fingers of stronger winds could also extend
+into eastern Adams/Arapahoe and southern Lincoln Counties, where
+near-critical conditions can be expected. Elsewhere in the plains
+for areas absent of snow cover, elevated to near-critical
+conditions will be present. A front will bring a shift to breezy
+north winds late evening/overnight and improved humidity recovery.
+
+Sunday will be another dry and breezy day, with at least elevated
+fire weather conditions over the northern plains and lower foothills.
+That's where winds will gust to around 30-35 mph, and humidities 
+drop to ~20% or slightly less. Overall, conditions will be a
+smudge less severe than today. Somewhat lighter winds can be 
+expected across the Denver metro area and nearby plains. 
+
+Monday could still see elevated fire weather conditions due to
+warmer temperatures, but overall winds will be lighter than 
+Sunday. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until midnight MDT tonight for COZ031-
+033-034.
+
+Red Flag Warning until 8 PM MDT this evening for COZ238>240-
+242>244-248-250-251.
+
+&&
+
+$$
+
+UPDATE...Danielson
+SHORT TERM...Rodriguez
+LONG TERM...Barjenbruch
+AVIATION...Danielson
+FIRE WEATHER...Rodriguez/Barjenbruch

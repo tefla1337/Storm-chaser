@@ -1,0 +1,127 @@
+925 
+FXUS65 KSLC 122308
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+408 PM MST Thu Dec 12 2024
+
+.SYNOPSIS...A weak storm system will track across Utah Thursday
+night into Friday, bringing light snow accumulations to northern
+Utah. After high pressure slides in Friday into Saturday, another
+storm system will build in Saturday afternoon. Mountain snow is
+likely through Sunday.
+
+&&
+
+.SHORT TERM (Through 12Z/5AM Saturday)...A longwave trough to the
+west will track into Utah Friday, bringing valley and mountain 
+snow early in the day. Ahead of the trough, gusty southwest winds, 
+peaking around 50 mph, have been recorded for portions of
+southwest Utah and at higher elevations for much of the state.
+
+The trough and associated baroclinc zone will push into western
+Utah Thursday evening and into eastern portions of the state early
+Friday. Forcing and moisture will be limited, but timing and cold
+enough conditions could bring impacts to the morning commute. As 
+the baroclinic zone pushes through, flow will transition from 
+southwest to west/northwest, bringing the best orographics from 
+roughly Bountiful to Brigham City, with the Salt Lake Valley 
+shadowed by the Oquirrhs. HREF indicates a most likely snowfall 
+range from a trace-2 inches, from around 3 or 4 a.m. through the 
+morning. With temperatures in the mid 20s around the time of the 
+commute, there is potential for slick roads for much of northern 
+Utah.
+
+As the trough axis tracks east into the afternoon, precipitation
+will taper off. Mountain snowfall will be relatively light, with
+accumulations of roughly 1-4 inches. Dry conditions are likely 
+Friday night into Saturday, with another trough building in 
+Saturday afternoon.
+
+.LONG TERM (After 12Z/5AM Saturday)...Big story of the extended 
+forecast period is that there is generally high confidence that a 
+period of active weather will continue from late in the weekend 
+through midweek. With the Arctic Oscillation (AO) trending into a 
+positive phase (encouraging poleward concentration of cold air) and 
+the Pacific-North American (PNA) pattern trending strongly positive 
+(favoring ridging in the West), it seems like this period of active 
+weather will be rather short-lived. That said, we still have a 
+couple of troughs to work through until we get into a period of 
+potentially inactive weather once again. The first trough expected 
+to push through the region from late Saturday through late 
+Sunday/early Monday. The second wave is currently progged to follow 
+shortly thereafter, progressing from Tuesday into Wednesday. 
+Wednesday forward, it appears ridging is expected to develop and 
+persist through the second half of the week. The highest confidence 
+in wetter, cooler weather will exist across the northern half of the 
+forecast area while the southern half will highly depend on the 
+overall depth of the incoming storm systems.
+
+The first, and more significant, storm system stands out the most 
+during this active period as it brings high potential (~70% or 
+greater) for appreciable snow and water amounts for the mountains 
+(>0.5" SWE/ 5-8" snow) of northern Utah. Currently progged to begin 
+moving into the region during the second half of Saturday, this 
+storm will feature anomalous (90th-97th percentile) precipitable 
+water and integrated water vapor transport (IVT). The latter 
+anomaly (IVT) will tend to favor mountainous terrain, but valley 
+areas will still benefit from the anomalous PW when combined with 
+forcing from the trough. All this to say, current 25th-75th 
+percentile forecasts for the northern Utah mountains range from 
+0.3-0.7in SWE (with locally up to 0.6-1.2in SWE in favored terrain
+like the Cottonwoods, Wellsvilles, and Bear Rivers). Valley areas
+range generally from 0.15-0.4" of water across northern Utah, 
+with amounts being lower and uncertainty being higher for areas 
+south of roughly Delta. Warm advection ahead of the main frontal 
+boundary will force higher snow levels, limited valley snow 
+accumulation to the highest elevations (i.e. Park City area). The 
+post frontal environment will likely be cold enough to produce 
+snowfall in the valleys, but whether or not there's enough 
+moisture to support significant accumulations is yet to be seen. 
+Current 75th percentile snowfall for the Wasatch Front is right 
+around 0.2 inches... so it appears the potential is low. Will 
+continue to monitor trends in the models going forward, but for 
+now this appears to be another mountain focused snowfall event.
+
+With the PNA trending more positive through the remainder of the 
+week, ridging will attempt to reestablish while the last of the cold 
+air tries to hold on. The result over our area is looking like a 
+weak, grazing trough that will bring a period of light snow 
+accumulation. Again, this storm will heavily favor the northern half 
+of Utah. Current NBM 75th percentile SWE accumulations for this 
+Tuesday through Wednesday storm only amounts to around 0.3 inches in 
+the most favored terrain... so it's not looking like we'll see much 
+in the way of significant impacts to society, nor to the snowpack... 
+just something to keep the valleys mixed out. The second half of the 
+week, however, does not appear all that promising for the building 
+of snowpack or for keeping valley areas well mixed.
+
+&&
+
+.AVIATION...KSLC...Northwest to west winds will shift to the south 
+around 02-03Z. An area of light snow is forecast to reach the 
+terminal near 08-10Z. This will likely bring periodic reductions 
+to IFR in heavier snow showers. Any lingering snow will end 
+between 14-16Z.
+
+.REST OF UTAH AND SOUTHWEST WYOMING...Mainly terrain driven winds 
+will continue into the overnight period. An area of light snow 
+will impact northern terminals between 06-18Z Friday bringing 
+periodic reductions to IFR in heavier snow.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+SHORT TERM...Wilson
+LONG TERM...Webber
+AVIATION...Kruse
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

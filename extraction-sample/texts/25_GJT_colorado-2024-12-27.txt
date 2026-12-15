@@ -1,0 +1,147 @@
+863 
+FXUS65 KGJT 262359
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+459 PM MST Thu Dec 26 2024
+
+.KEY MESSAGES...
+
+- Snow will continue this evening into the overnight hours
+  across most of the eastern Utah and western Colorado
+  mountains...but continuing to favor the northern mountains for
+  the heaviest amounts. 
+
+- Snow or a mixture of rain and snow will fall over the valleys
+  but with the milder conditions in place accumulations will be
+  limited. There is some probability of snow bands bringing
+  localized heavier amounts however.  
+
+- Multiple rounds of snow are expected in a progressive pattern
+  over the coming days. Much of this snow will favor the
+  northern half of the forecast area.
+
+&&
+
+.SHORT TERM /THROUGH FRIDAY NIGHT/...
+Issued at 259 PM MST Thu Dec 26 2024
+
+Nothing like unrelenting AR moisture in progressive Northwest flow
+to test your resolve in the forecasting batter's box.
+Unfortunately I have already already swung and missed a curve
+ball with this morning's push of moisture and bonus snow in many
+places. Water vapor and specifically the ALPW imagery show this
+first moisture plume attached to an AR that had dropped south 
+of the Sierras. Another AR is currently impinging on the NorCal
+coast. This batch will push through the Intermountain West
+overnight and spread across the CWA post sunrise and bring
+another round of moderate to heavy precipitation to the northern
+and central Colorado mountains. First however...we will be 
+squeezing out the current plume with the wave now digging across
+the CO/UT state line as seen in the darkening of the water vapor
+imagery. As this wave moves through the precipitation is 
+expected to take on a bit more of a convective signature as PV 
+lobe rotates through. The West to Northwest orographics and a 
+brief shot of frontogenesis is still favoring the northern 
+Colorado mountains for heavier snowfall through sunrise...though
+another round of snow will push across all our ranges during 
+the early morning hours. Negative EPV values through the 
+overnight verify the banded precipitation signature in Hi-Res 
+solutions and this of course will again lead to some bonus 
+inches in some areas. For now just kept the advisory over the 
+Elkhead/Park Ranges...but the Flat Tops...top of the Elks/West 
+Elks and north slopes of the San Juans could are just on the 
+outside looking in with a few spots likely seeing 6+ inches by 
+morning. There does look like a short break tomorrow morning 
+before the jet moves in aloft with the next batch of anomalous 
+moisture and lighter precipitation breaks out over the western 
+1/3 of the CWA by mid morning. Another wave dropping through the
+fast NW flow arrives to northern Utah in the afternoon and 
+again increases the ascent aloft and decreases the stability 
+through the early morning hours on Saturday. The forecast is 
+skewed heavily toward a milder sounding associated with these 
+deep moisture AR set ups. This means lower than average Snow-to-
+Liquid ratios and the possibility of mixed precipitation in the
+valleys and even rainfall in the lowest elevations. 
+Unfortunately the real world isn't as clear cut with just a bit 
+more lift and cooler PBL temperatures means a whole different 
+PType. Expect more swings and misses over the next few days and 
+will be vigilant about watching webcams and obs for forecast 
+updates. Stay tuned.
+
+&&
+
+.LONG TERM /SATURDAY THROUGH THURSDAY/...
+Issued at 259 PM MST Thu Dec 26 2024
+
+A bubble of high pressure anchored offshore of Baja will continue to 
+exert influence on the frontal boundary draped across the West from 
+NORCAL to the Rockies. Intermittent height rises will shove the 
+front northward enough Saturday morning for a brief pause in the 
+active weather pattern. This will likely only register if one is 
+measuring snow closely because mountain snow is likely to continue, 
+just not as heavily. The persistent jet aloft, favorable 
+orographics, and bottomless pool of moisture will keep snow showers 
+falling across our northern mountains and lighter accumulations 
+southward into the Central Mountains. Winter highlights are not in 
+place for Saturday afternoon yet,but will likely arise for the Park 
+Range given the snow totals trending as they are. Subtle shifts in 
+the frontal boundary could quickly put the Central Mountains and 
+Flat Tops in the crosshairs on Saturday and Sunday as well. 
+Regardless of winter highlights, snow is expected to fall across the 
+mountains through the weekend, with the highest accumulations north 
+of I-70 and little to no snow south of highway 50. Sorry San Juan 
+snow lovers. Low pressure in the Gulf of Alaska drives the jet 
+stream, and the front, southward Monday and encourages a bit of hope 
+for snow on the northern fringes of the San Juans, with more 
+accumulating snow for the Park Range, Flat Tops, and Central 
+Mountains. This could lead to some Monday morning commuting problems 
+across Rabbit Ears and Vail Passes. Models begin to turn the tap of 
+Pacific moisture off on Tuesday. This will likely mute accumulations 
+below the highlight level, but my gut feeling at this point says to 
+expect a few orographic snow showers over the mountains to continue. 
+High pressure building over the Great Basin by Wednesday could 
+welcome the New Year with some sunshine for eastern Utah and western 
+Colorado. We'll see, there's a lot of snow to shovel before that 
+becomes a reality.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SATURDAY/...
+Issued at 428 PM MST Thu Dec 26 2024
+
+Showers are diminishing and ceilings lifting mostly south of the
+I-70 corridor as a lull in the weather moves in across the 
+region from the west, but low level moisture trapped in the 
+lower valleys along and north of the I-70 corridor is keeping
+low ceilings in the forecast. Look for more widespread snow 
+showers favoring the higher elevations with lighter showers in 
+the lower valleys to begin after about 10Z as the next system 
+arrives. MVFR to IFR conditions will continue at most of the 
+central and northern TAF sites of Colorado through TAF period 
+with conditions deteriorating at the other sites as this next 
+system arrives. Expect conditions below ILS breakpoints for the 
+Colorado TAF sites through next 24 hrs.
+
+
+
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory until 9 AM MST Friday for COZ004.
+     Winter Storm Warning from noon Friday to 6 AM MST Saturday for 
+     COZ004.
+     Winter Weather Advisory from noon Friday to 6 AM MST Saturday 
+     for COZ010-012-013.
+UT...None.
+
+&&
+
+$$
+
+SHORT TERM...15
+LONG TERM...LTB
+AVIATION...DB
