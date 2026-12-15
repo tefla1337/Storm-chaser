@@ -97,11 +97,14 @@ brief has a measured bias and a measured range.
     overlapping days, then nearest start, and a signal or cycle once paired is out. One long signal
     cannot claim two storms.
   - **Missed window:** an observed cycle of a tier with no paired signal of at least that tier at that
-    lead. **False alert:** a signal of a tier with no paired cycle of at least that tier, counted only if
-    observations cover every day of its window; a signal over an observation gap is left out of the
-    false-alert rate and the number left out is reported. A signal whose observed days already reach the
-    tier pairs as a hit even if some days are missing (missing days can only add water). A false alert is
-    not a wasted trip: trips actually taken and regretted are counted only from `live/` and the season
+    lead. **False alert:** a signal of a tier with no paired cycle of at least that tier. **A signal is
+    scored, as a hit or as a false alert, only if observations cover every day of its window;** a signal
+    over an observation gap is left out of both and the number left out is reported. (Changed Dec 15 after
+    ChatGPT's review of PR 11. The earlier text let a partly observed window that already reached the tier
+    pair as a hit. The event rule cannot build a cycle from a window with a missing day
+    (`window_sums` in `pipeline/build_climo.py`), and a gap can hide the bigger window that would have
+    been kept first, so a partial total reaching a tier does not establish which cycle the signal met.) A
+    false alert is not a wasted trip: trips actually taken and regretted are counted only from `live/` and the season
     file, in their own line, however few.
   - **Independent events.** The n is events, not site-days. Sites in one region whose windows overlap are
     one event in the headline count (per-site numbers beside it). Repeats are grouped within each lead (7, 5, 3)
@@ -115,17 +118,37 @@ brief has a measured bias and a measured range.
     answers which question"). It uses whole runs of ECMWF HRES, which are 15 days long from September
     2024 (10 days from March to June 2024), so a 3-day window is complete at leads 3, 5 and 7 and a 7-day
     window at lead 7 in the 15-day runs, and at lead 3 only in the 10-day runs.
-- **Issue cutoff (changed after the probe).** The rule stays: a lead-N forecast is what a scan could have
-  read by 6 am MT on the day N days before the first day of the window. How each archive meets it:
+- **Issue cutoff (changed after the probe, and again after ChatGPT's review of PR 11).** The rule stays:
+  a lead-N forecast is what a scan could have read by 6 am Mountain time on the day N days before the
+  first day S of the window. That is 13:00Z in standard time and 12:00Z in daylight time (from the second
+  Sunday of March), and the code uses the one that applied on the date. How each archive meets it:
   - *Whole runs (question 4):* the 00z run of that day, the latest **full-length** run readable by the
     cutoff (HRES is published about 6 h after run time; its 06z and 18z runs are only 6 days long and are
     never used).
   - *Stitched leads (questions 1 and 2):* Open-Meteo's `previous_dayN` gives, for each valid hour, the
     newest run started at least 24·N hours before that hour, so one day mixes four runs and the later ones
-    were not readable at the cutoff. Lead N is therefore read from `previous_day(N+1)`: every run in it
-    started at least a day earlier and was published before the cutoff (the last hour of an MT day rests
-    on the 06z run, published around 5 to 6 am MT: borderline, stated in the findings). Consequence:
-    stitched leads run 1 to 6, not 1 to 7, and every table built on them says "stitched".
+    were not readable at the cutoff. Lead N is therefore read from `previous_day(N+1)` as the starting
+    point, **and every contributing hour is then checked on its own**; N+1 alone does not guarantee it.
+    The last one or two hours of a Mountain day rest on the 06z run of day S-N, and on the one day
+    measured that run was published at 13:05Z for IFS 0.25° (after the winter cutoff), 11:59Z for HRES
+    and 11:32Z for GFS (after or within half an hour of the 12:00Z daylight-time cutoff).
+    - *The check.* For each valid hour the source run is worked out from the stitching rule. A run counts
+      as readable if, for a model that runs every 6 or 12 hours, it started no later than 00z on day S-N
+      (the same run question 4 uses; published 5 to 7 hours later, so 5 hours or more before the cutoff),
+      and for the hourly Blend if it started at least 3 hours before the cutoff (measured delay 1 hour).
+      Past delays are not known, which is why the margins are wide.
+    - *An hour that fails* is read one more day back, from `previous_day(N+2)`: a run a day older, so the
+      forecast is slightly staler than a scan would have had, never fresher. Where that column does not
+      exist (lead 6, which would need `previous_day8`), the site-day goes in a separate table headed
+      "approximate", with the number of hours involved, and supports no rule-card proposal.
+    - *Not yet verified, and a gate on the fetch code:* the stitching rule was inferred from temperature
+      on one day at one site for HRES and GFS only. Before any result is read, the code rebuilds a sample
+      of stitched **precipitation** hours from whole runs for each model used (possible on 2026 dates,
+      where whole runs exist for all of them), including the hours around 06z. A model whose
+      precipitation does not rebuild is dropped from the strict tables, not assumed.
+    Consequence: strict stitched leads run 1 to 5 for IFS 0.25°, HRES and GFS (lead 6 is "approximate")
+    and 1 to 6 for GEM and the Blend, whose hours all pass; never 7. Every table built on them says
+    "stitched".
 - **Ski quality.** The archive can't score it: it has no wind hold, crust or skied grade. Question 4 is
   therefore counted on water tiers, with the temperature bin from question 1 and the rarity label's
   "what kind of rare" as the only quality splits. Skied grades exist only for cases in `cases/INDEX.md`
@@ -156,45 +179,55 @@ observation. Verified from returned data unless marked.
   HRES and GFS. Useful for flow and temperature bins, not for forecast skill.
 - **Grid cells sit below the sites, most of all at Jackson:** JHRV (3,123 m) is at 2,067 to 2,484 m in
   every model checked; Alta-Collins (2,891 m) is at 2,905 m in the Blend and 2,249 to 2,775 m elsewhere.
-- **Publication delay** is known for today's runs only (about 6 h for HRES and GFS, 7 h for IFS 0.25°,
-  1 h for the Blend); past delays are assumed the same. *Inferred, one day at one site:* how each
-  stitched hour is sourced.
+- **Publication delay** is known for today's runs only (06z runs of Dec 15: HRES at 11:59Z, GFS at
+  11:32Z, IFS 0.25° at 13:05Z; the Blend about 1 h after run time); past delays are not known. *Inferred,
+  one day at one site, temperature only, HRES and GFS only:* how each stitched hour is sourced (some GFS
+  hours matched more than one run).
 - **The Blend's own archive on AWS** (from about May 2020) is reachable from cloud sessions. Its station
   bulletins lack the resort stakes, so resort points need the grid files, read by byte range. Not sized yet.
 - **NWS discussions** (IEM) are reachable from cloud sessions (workstream 3).
 
 **Which source answers which question (changed after the probe).**
-1. **Bias:** stitched leads 1 to 6 for IFS 0.25°, GFS, GEM (two full seasons, 2024–25 and 2025–26, plus
-   part of early 2024) and the Blend (2024–25 on). Flow and temperature bins come from lead-0 700 hPa at
+1. **Bias:** stitched leads (1 to 5 or 1 to 6 by model, "Issue cutoff") for IFS 0.25°, GFS, GEM (two
+   full seasons, 2024–25 and 2025–26, plus part of early 2024) and the Blend (2024–25 on). Flow and temperature bins come from lead-0 700 hPa at
    the valid time (the same archive `cases/INDEX.md` uses), so a bin describes the storm that happened,
    not the one forecast.
 2. **Range:** the question was written for the spread of the ensembles the briefs use. **No ensemble
    history exists to test that.** What can be measured is the spread across the deterministic models above
-   and how far past it a range must go to hold 80% of outcomes. The findings page must say that this is
-   not the ensemble envelope and may not transfer to it. Two ways to get at the real thing, neither
+   and how far past it a range must go to hold 80% of outcomes. That is kept **as a deterministic
+   benchmark only**: the findings page must say that this is not the ensemble envelope and may not
+   transfer to it, and it supports no change to how the briefs set a range from the ensembles. Two ways to get at the real thing, neither
    started: NOAA's own archive of GEFS members (not checked), and keeping the ensemble numbers the `flow`
    lane already fetches each day, which builds a record from now on (a live-pipeline change: Aybars's call).
 3. **Ratio:** observed snow and water at Alta-Collins (the `climo` cache) against lead-0 700 hPa
    temperature and wind. Rendezvous Bowl's archive has new snow only (`research-data`,
    `rendezvous-bowl/`), so Jackson's ratio rests on the live plot-water rows alone until the avalanche
    center supplies water.
-4. **Lead time:** whole HRES runs, one model, 2024–25 and 2025–26 with March–April 2024 at short leads.
-   That is two seasons, one of them the warm outlier, so the rare tier will be a list of storms, not a
-   rate. The Blend's grid archive (six seasons, runs about 11 days long) is the way to more seasons if
+4. **Lead time (exploratory):** whole HRES runs, one model, 2024–25 and 2025–26 with March–April 2024 at
+   short leads. That is two seasons, one of them the warm outlier, so the rare tier will be a list of
+   storms, not a rate, and nothing from it alone changes a notice rule. It is built now, while the
+   Blend's archive is sized (both reviews agree, PR 11). The Blend's grid archive (six seasons, runs about 11 days long) is the way to more seasons if
    the byte-range read is affordable; it gets its own small sizing probe before anyone commits to it.
    Jackson's signals are tiered from a grid cell 640 to 1,060 m below the plot with no correction, as
    the plan already says for bias in general: expect misses there that are elevation, not timing.
 
 **Known limits:** two seasons of forecasts for most of this, one of them the warm outlier; one model for
-question 4; no ensemble history; a grid cell is not a stake; Alta is the only stake with water.
+question 4; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
+publication delays are unknown; rare events are too few for rates.
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
 a false alert is dated from its own issue date; a window built from two runs is rejected; an incomplete
 lead window is left out, not scored as a miss; a signal over an observation gap is excluded, not false; a
-partly observed window that already reaches the tier is a hit; one storm signalled at two leads is one
-event in each lead; a 6-day run is never used for a lead-N window; stitched lead N is read from
-`previous_day(N+1)` and a request for stitched lead 7 is refused.
+partly observed window that already reaches the tier is excluded too, not a hit; one storm signalled at
+two leads is one event in each lead; a 6-day run is never used for a lead-N window.
+
+**Tests for the stitched fetch (questions 1 and 2):** a request for stitched lead 7 is refused; a valid
+hour whose source run is the 06z run of day S-N is read from `previous_day(N+2)` for IFS 0.25°, HRES and
+GFS, in January and in April (standard and daylight time); the same hour for the Blend is kept; at lead 6
+that site-day lands in the "approximate" table and not in the strict one; the cutoff is 13:00Z on a
+January date and 12:00Z on an April date; a model whose sample of stitched precipitation hours does not
+rebuild from whole runs is refused.
 
 **Done when:** `research/backtest.md` answers the four questions with counts, says what it could not
 answer, and lists the rule-card changes it supports.
