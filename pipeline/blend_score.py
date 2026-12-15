@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""Scoring the National Blend from NOAA's own archive (research/PLAN.md section 1, "Which source answers which
+question": item 1's "same forecast-binned table on six seasons of the Blend" and item 2's "daily range test
+from the Blend").
+
+Usage:
+    blend_score.py coverage   <data_dir> <out_dir>            counts only (no forecast-vs-observed number)
+    blend_score.py crosscheck <data_dir> <out_dir>            NOAA's Blend against Open-Meteo's (forecast vs forecast)
+    blend_score.py score      <data_dir> <out_dir> --reviewed the question 1 and question 2 tables
+
+"Design before results": `score` refuses to run without --reviewed, as backtest_score.py does. `coverage` and
+`crosscheck` never set a forecast beside an observation.
+
+<data_dir> is a checkout of the research-data branch:
+    blend/core/<season>.csv, <season>-log.csv   07z run, 6 h totals (mm) ending 00/06/12/18Z, f011..f263
+    blend/qmd/<season>.csv,  <season>-log.csv   06z run, 24 h totals p10/p50/p90/bare (mm)
+    backtest/obs/...                            SNOTEL and Alta-Collins (as backtest_score.py reads them)
+    backtest/prev/ncep_nbm_conus/, backtest/gate/  Open-Meteo's stitched Blend (crosscheck only)
+
+Matching (PLAN.md, "Matching the Blend's windows to observation days", fixed before scoring):
+  * Lead N for observation day S = the run of day S-N (07z core, 06z qmd; the logged fallback run of that day
+    where the log says so). A gap day is missing, never zero.
+  * Core: the four 6 h totals ending at the synoptic hour nearest the observation day's own end and the three
+    before it. SNOTEL day (00 PST to 00 PST = 08Z to 08Z): totals ending 12Z S .. 06Z S+1 (two hours early).
+    Alta stake row (04 MST to 04 MST = 11Z to 11Z): totals ending 18Z S .. 12Z S+1 (one hour late). A day
+    missing any of the four is left out.
+  * qmd: the 24 h period of that run whose end is nearest the observation day's own end. Where the plan's
+    period (06Z / 12Z end) exists it is always the nearest (offset -2 h SNOTEL, +1 h stake); otherwise the
+    nearest other one, if within MAX_OFFSET_H. The offset (period end minus the observation day's end, hours)
+    is kept on every row and printed beside every table.
+"""
+import csv
+import datetime as dt
+import pathlib
+import statistics
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import backtest_score as bs  # noqa: E402
+
+UTC = dt.timezone.utc
+H6 = dt.timedelta(hours=6)
+MODEL = "ncep_nbm_conus"          # rows carry the Blend's key so backtest_score's tables label them "Blend"
+SEASONS = [2020, 2021, 2022, 2023, 2024, 2025]   # 2020-21 .. 2025-26
+LEADS = range(1, 8)
+MAX_OFFSET_H = 12                 # a qmd period ending further than this from the day's end is not matched
+RANGE_WET_IN = 0.10               # range test subset: p50 at least this
+XCHECK_SEASONS = [2024, 2025]
+XCHECK_WET_IN = 0.10
+
+
+def season_name(y):
+    return f"{y}-{str(y + 1)[2:]}"
+
+
+def season_run_days(y):
+    """Run-days a full season holds (Nov 1 to Apr 30, as blend_archive_fetch.py pulls them)."""
+    return (dt.date(y + 1, 5, 1) - dt.date(y, 11, 1)).days
+
+
+# ---------------------------------------------------------------- the observation day's clock
+def day_end(day, clock):
+    """UTC end of an observation day. SNOTEL ("calendar day"): midnight PST at the end of the day (08Z on S+1;
+    the 11 stations all report in UTC-8, backtest/obs/snotel_meta.json). Alta-Collins stake row: 04:00 MST on
+    S+1 = 11Z (research-data clocks/CLOCKS.md)."""
+    nd = day + dt.timedelta(days=1)
+    if clock == "calendar day":
+        return dt.datetime(nd.year, nd.month, nd.day, 8, tzinfo=UTC)
+    if clock.startswith("stake"):
+        return dt.datetime(nd.year, nd.month, nd.day, 11, tzinfo=UTC)
+    raise ValueError(f"unknown clock {clock}")
+
+
+def matched_end(day, clock):
+    """End of the plan's 24 h forecast window: the synoptic hour (00/06/12/18Z) nearest the day's end
+    (06Z for SNOTEL's 08Z, 12Z for the stake's 11Z)."""
+    e = day_end(day, clock)
+    base = e.replace(hour=0)
+    return min((base + H6 * i for i in range(-1, 6)), key=lambda t: abs(t - e))
+
+
+def core_ends(day, clock):
+    """valid_end of the four 6 h totals that make the forecast day."""
+    e = matched_end(day, clock)
+    return [e - H6 * i for i in (3, 2, 1, 0)]
+
+
+# ---------------------------------------------------------------- loading
+def parse_z(s):
+    """'2020-11-01T18Z' -> datetime (UTC)."""
+    return dt.datetime.strptime(s, "%Y-%m-%dT%HZ").replace(tzinfo=UTC)
+
+
+def read_log(path):
+    """{run_date: (status, cycle, detail)} from a <season>-log.csv (absent file: empty)."""
+    out = {}
+    if path.exists():
+        with path.open() as fh:
+            for r in csv.DictReader(fh):
+                out[dt.date.fromisoformat(r["run_date"])] = (r["status"], r["cycle_utc"], r["detail"])
+    return out
+
+
+def load_product(root, product):
+    """Every season file of a product under root/blend/<product>/.
+    Returns {"data": {(site, run_date): {valid_end: record}}, "seasons": {y: info}} where record is
+    {"mm": float} (core) or {"p10", "p50", "p90", "bare", "start", "cycle"} in mm (qmd), and info has
+    stored / gap / fallback / partial run-days and "present". Rows of a run-day the log calls a gap are
+    dropped (a gap is missing, never zero); a blank value is missing, never zero."""
+    data, seasons = {}, {}
+    d = root / "blend" / product
+    for y in SEASONS:
+        f = d / f"{season_name(y)}.csv"
+        log = read_log(d / f"{season_name(y)}-log.csv")
+        gaps = {k for k, v in log.items() if v[0] == "gap"}
+        info = {"present": f.exists(), "gap": sorted(gaps),
+                "fallback": sorted(k for k, v in log.items() if v[0] == "fallback"),
+                "partial": sorted(k for k, v in log.items() if v[0] == "partial"),
+                "stored": set(), "expected": season_run_days(y)}
+        seasons[y] = info
+        if not f.exists():
+            continue
+        with f.open() as fh:
+            for r in csv.DictReader(fh):
+                rd = dt.date.fromisoformat(r["run_date"])
+                if rd in gaps:
+                    continue
+                info["stored"].add(rd)
+                end, start = parse_z(r["valid_end"]), parse_z(r["valid_start"])
+                if product == "core":
+                    if r["apcp_6h_mm"] == "" or end - start != H6:
+                        continue
+                    rec = {"mm": float(r["apcp_6h_mm"])}
+                else:
+                    if "" in (r["p10_mm"], r["p50_mm"], r["p90_mm"]) or end - start != 4 * H6:
+                        continue
+                    rec = {k: float(r[f"{k}_mm"]) for k in ("p10", "p50", "p90")}
+                    rec.update(bare=float(r["bare_mm"]) if r["bare_mm"] != "" else None, cycle=r["cycle_utc"])
+                data.setdefault((r["site"], rd), {})[end] = rec
+        info["stored"] = sorted(info["stored"])
+    return {"data": data, "seasons": seasons}
+
+
+def load_obs(root):
+    """Observed series as backtest_score builds them (SNOTEL calendar days and the Alta-Collins stake rows).
+    Rendezvous Bowl (snow only) is not used."""
+    import json
+    bt = root / "backtest"
+    snotel, meta = bs.load_snotel(bt)
+    alta = bs.load_alta(bt) if (bt / "obs" / "alta_collins_daily.csv").exists() else {}
+    obs_cfg = json.loads((HERE / "obs.json").read_text())
+    return bs.obs_series(obs_cfg, snotel, meta, alta, {})
+
+
+# ---------------------------------------------------------------- item 1: daily water from the 6 h totals
+def core_daily(core, site, day, clock, lead):
+    """Forecast daily water (in) at a lead, or None if the run-day is missing or any of the four totals is."""
+    run = core["data"].get((site, day - dt.timedelta(days=lead)))
+    if not run:
+        return None
+    vals = [run.get(e) for e in core_ends(day, clock)]
+    if any(v is None for v in vals):
+        return None
+    return sum(v["mm"] for v in vals) / bs.MM_PER_IN
+
+
+def core_rows(core, series_list, leads=LEADS):
+    """One row per (series, day, lead) with a forecast and an observation in the ski season, in the shape
+    backtest_score's tables read (model key = the Blend)."""
+    rows = []
+    for s in series_list:
+        for day in sorted(s["water"]):
+            if not bs.in_ski(day) or s["water"][day] is None:
+                continue
+            for lead in leads:
+                fc = core_daily(core, s["site"], day, s["clock"], lead)
+                if fc is None:
+                    continue
+                ob = s["water"][day]
+                rows.append({"model": MODEL, "site": s["site"], "region": bs.REGION.get(s["site"], s["site"]),
+                             "series": s["name"], "clock": s["clock"], "day": day, "season": bs.season_of(day),
+                             "lead": lead, "fc_in": fc, "obs_in": ob, "water_flag": ob >= bs.WATER_FLAG_IN,
+                             "snow_flag": s["snow_flag"].get(day), "approximate": False,
+                             "offset_h": (matched_end(day, s["clock"]) - day_end(day, s["clock"])) / dt.timedelta(hours=1)})
+    return rows
+
+
+# ---------------------------------------------------------------- item 2: the matched 24 h period
+def qmd_period(qmd, site, day, clock, lead):
+    """(record, offset hours) of the 24 h period of the run of day S-N whose end is nearest the observation
+    day's end, or None if the run-day is missing or no period ends within MAX_OFFSET_H."""
+    run = qmd["data"].get((site, day - dt.timedelta(days=lead)))
+    if not run:
+        return None
+    e = day_end(day, clock)
+    end = min(run, key=lambda t: (abs(t - e), t))
+    off = (end - e) / dt.timedelta(hours=1)
+    if abs(off) > MAX_OFFSET_H:
+        return None
+    return run[end], off
+
+
+def inside(obs_in, rec):
+    """'inside' if p10 <= observed <= p90 (an observation equal to either is inside), else 'below' / 'above'.
+    Compared in mm, rounded to 1e-6 so an observation of 0.00" against a p10 of 0.00 mm is inside."""
+    o = round(obs_in * bs.MM_PER_IN, 6)
+    if o < round(rec["p10"], 6):
+        return "below"
+    if o > round(rec["p90"], 6):
+        return "above"
+    return "inside"
+
+
+def qmd_rows(qmd, series_list, leads=LEADS):
+    rows = []
+    for s in series_list:
+        for day in sorted(s["water"]):
+            if not bs.in_ski(day) or s["water"][day] is None:
+                continue
+            for lead in leads:
+                m = qmd_period(qmd, s["site"], day, s["clock"], lead)
+                if m is None:
+                    continue
+                rec, off = m
+                rows.append({"model": MODEL, "site": s["site"], "region": bs.REGION.get(s["site"], s["site"]),
+                             "series": s["name"], "clock": s["clock"], "day": day, "season": bs.season_of(day),
+                             "lead": lead, "obs_in": s["water"][day], "p10": rec["p10"], "p50": rec["p50"],
+                             "p90": rec["p90"], "offset_h": off, "fc_in": rec["p50"] / bs.MM_PER_IN})
+    return rows
+
+
+def qmd_site_days(rows):
+    """One row per (site, clock, day, lead): two gauges under one site share one forecast, so their observed
+    water is averaged (as backtest_score.site_days) before the range test."""
+    g = {}
+    for r in rows:
+        g.setdefault((r["site"], r["clock"], r["day"], r["lead"]), []).append(r)
+    return [dict(v[0], obs_in=statistics.fmean(x["obs_in"] for x in v)) for v in g.values()]
+
+
+def range_cell(rs):
+    if not rs:
+        return "none"
+    c = {k: sum(1 for r in rs if inside(r["obs_in"], r) == k) for k in ("inside", "below", "above")}
+    n = len(rs)
+    return (f"n={n}{bs.thin(n)}: inside {100 * c['inside'] / n:.0f}%, below {100 * c['below'] / n:.0f}%, "
+            f"above {100 * c['above'] / n:.0f}%")
+
+
+def season_note(info, product):
+    present = [season_name(y) for y in SEASONS if info[y]["present"]]
+    missing = [season_name(y) for y in SEASONS if not info[y]["present"]]
+    partial = [f"{season_name(y)} ({len(info[y]['stored'])} of {info[y]['expected']} run-days)"
+               for y in SEASONS if info[y]["present"] and len(info[y]["stored"]) + len(info[y]["gap"]) < info[y]["expected"]]
+    out = [f"{product} seasons present: {', '.join(present) or 'none'}; **missing (not pulled, not empty): "
+           f"{', '.join(missing) or 'none'}**."]
+    if partial:
+        out.append(f"Seasons only partly pulled: {', '.join(partial)}.")
+    return out
+
+
+def group_cell(rs, seasons_wanted, info, fn):
+    """A season-group cell: 'not pulled' when none of the group's seasons is present."""
+    if not any(info[y]["present"] for y in seasons_wanted):
+        return "not pulled"
+    return fn([r for r in rs if r["season"] in seasons_wanted])
+
+
+EARLY = [y for y in SEASONS if y < bs.STRESS_FROM]
+STRESS = [y for y in SEASONS if y >= bs.STRESS_FROM]
+
+
+def offsets_line(rs):
+    c = {}
+    for r in rs:
+        c[r["offset_h"]] = c.get(r["offset_h"], 0) + 1
+    return ", ".join(f"{o:+g} h: {n}" for o, n in sorted(c.items())) or "none"
+
+
+def range_md(rows, info):
+    rows = qmd_site_days(rows)
+    out = ["# Question 2: daily range test, the Blend's 24 h percentiles (NOAA archive)", "",
+           "Share of observed 24 h water inside the Blend's 10th to 90th percentile (80% if calibrated), below "
+           "p10 and above p90; an observation equal to p10 or p90 is inside. 06z run of day S-N (00z where "
+           "logged as the fallback). The 24 h period is the one ending nearest the observation day's end; "
+           "\"offsets\" = period end minus the day's end, in hours, with the site-days at each. A site with two "
+           "gauges counts once a day (their mean). Cells under 20 site-days are marked **thin**. This speaks for "
+           "the percentile product alone, not the ensemble envelope or the Blend's 6 h totals.", "",
+           *season_note(info, "Percentile (qmd)"), ""]
+    for clock in sorted({r["clock"] for r in rows}) or ["calendar day"]:
+        out += [f"## {'SNOTEL (calendar day)' if clock == 'calendar day' else 'Alta-Collins stake (' + clock + ')'}", "",
+                f"| region | lead | offsets | before {season_name(bs.STRESS_FROM)}: all days | {season_name(bs.STRESS_FROM)}: all days "
+                f"| before {season_name(bs.STRESS_FROM)}: p50 >= {RANGE_WET_IN:.2f}\" | {season_name(bs.STRESS_FROM)}: p50 >= {RANGE_WET_IN:.2f}\" |",
+                "|---|---|---|---|---|---|---|"]
+        rc = [r for r in rows if r["clock"] == clock]
+        for reg in sorted({r["region"] for r in rc}):
+            for lead in LEADS:
+                g = [r for r in rc if r["region"] == reg and r["lead"] == lead]
+                wet = [r for r in g if r["p50"] >= RANGE_WET_IN * bs.MM_PER_IN - 1e-9]
+                if not g:
+                    out.append(f"| {reg} | {lead} | none | no period within {MAX_OFFSET_H} h | | | |")
+                    continue
+                out.append(f"| {reg} | {lead} | {offsets_line(g)} | {group_cell(g, EARLY, info, range_cell)} | "
+                           f"{group_cell(g, STRESS, info, range_cell)} | {group_cell(wet, EARLY, info, range_cell)} | "
+                           f"{group_cell(wet, STRESS, info, range_cell)} |")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def q1_md(rows, info):
+    out = ["# Question 1: the Blend from NOAA's archive (07z run, 6 h totals), six seasons", "",
+           "Daily forecast water = the four 6 h totals ending at the synoptic hour nearest the observation day's "
+           "end and the three before it (SNOTEL day: 06Z to 06Z, offset -2 h; Alta-Collins stake: 12Z to 12Z, "
+           "offset +1 h). Lead N = the run of day S-N. \"Blend\" below is this NOAA series, not Open-Meteo's. "
+           "Cells under 20 site-days are marked **thin**.", "",
+           *season_note(info, "Core"), ""]
+    if any(r["clock"].startswith("stake") for r in rows):
+        out += [bs.STAKE_CLOCK_DOUBT, ""]
+    out += bs.fc_binned_table(rows) + [""]
+    out += bs.bias_table(rows, ["model", "series", "lead", "season"], "By site, lead and season (all days, and the two storm-day flags)")
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- coverage (counts only)
+def coverage_md(core, qmd, crows, qrows):
+    """crows / qrows: the rows of core_rows and qmd_rows; collapsed to site-days here."""
+    def by(rows):
+        c = {}
+        for r in rows:
+            k = (r["clock"], r["lead"], r["season"])
+            c[k] = c.get(k, 0) + 1
+        return c
+
+    out = ["# Blend (NOAA archive) coverage: counts only", "",
+           "Site-days (one per site, clock and day; two gauges under one site count once) in the ski season "
+           "(Nov 15 to Apr 15) with a forecast at the lead and an observation. No forecast or observed value is "
+           "used here.", ""]
+    for name, prod, srows in (("Core 6 h totals (question 1)", core, bs.site_days(crows)),
+                              ("Percentiles (question 2)", qmd, qmd_site_days(qrows))):
+        info = prod["seasons"]
+        sd = by(srows)
+        out += [f"## {name}", "", *season_note(info, name.split()[0]), "",
+                "| season | file | run-days stored | expected | gap days (logged) | fallback days | partial days | not fetched |",
+                "|---|---|---|---|---|---|---|---|"]
+        for y in SEASONS:
+            i = info[y]
+            nf = i["expected"] - len(i["stored"]) - len(i["gap"]) if i["present"] else i["expected"]
+            out.append(f"| {season_name(y)} | {'yes' if i['present'] else 'missing'} | {len(i['stored'])} | {i['expected']} | "
+                       f"{', '.join(map(str, i['gap'])) or 0} | {', '.join(map(str, i['fallback'])) or 0} | "
+                       f"{len(i['partial'])} | {nf} |")
+        out += ["", "| clock | lead | " + " | ".join(season_name(y) for y in SEASONS) + " | before 2025-26 | 2025-26 |",
+                "|---|---|" + "---|" * (len(SEASONS) + 2)]
+        for clock in sorted({k[0] for k in sd}):
+            for lead in LEADS:
+                cells = [sd.get((clock, lead, y), 0) for y in SEASONS]
+                out.append(f"| {clock} | {lead} | " + " | ".join(map(str, cells)) +
+                           f" | {sum(sd.get((clock, lead, y), 0) for y in EARLY)} | {sum(sd.get((clock, lead, y), 0) for y in STRESS)} |")
+        out += ["", "Offsets used (period end minus the observation day's end, hours: site-days):", "",
+                "| clock | lead | offsets |", "|---|---|---|"]
+        for clock in sorted({r["clock"] for r in srows}):
+            for lead in LEADS:
+                out.append(f"| {clock} | {lead} | {offsets_line([r for r in srows if r['clock'] == clock and r['lead'] == lead])} |")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- item 3: NOAA's Blend against Open-Meteo's
+def ratio_pct(xs, q):
+    """Percentile that tolerates infinite ratios (Open-Meteo 0, NOAA > 0)."""
+    s = sorted(xs)
+    pos = (len(s) - 1) * q / 100
+    lo, hi = int(pos), min(int(pos) + 1, len(s) - 1)
+    if s[hi] == float("inf"):
+        return float("inf") if pos > lo or s[lo] == float("inf") else s[lo]
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo)
+
+
+def crosscheck_rows(core, prev, series_list, seasons=XCHECK_SEASONS):
+    """For each site, clock and ski-season day of the given seasons and each lead Open-Meteo's strict Blend
+    has (1-6): NOAA's lead-N daily water (core_daily) and Open-Meteo's (backtest_score.assemble on the same
+    clock's hours), both in inches. No observation is used; a site's days are those of its series' clock."""
+    rows, seen = [], set()
+    for s in series_list:
+        key = (s["site"], s["clock"])
+        if key in seen:
+            continue
+        seen.add(key)
+        p = prev.get(s["site"], {})
+        if not p:
+            continue
+        hours_fn = s["hours"]
+        d = dt.date(min(seasons), 11, 15)
+        last = dt.date(max(seasons) + 1, 4, 15)
+        while d <= last:
+            if bs.in_ski(d) and bs.season_of(d) in seasons:
+                for lead in range(1, bs.MAX_K):
+                    a = core_daily(core, s["site"], d, s["clock"], lead)
+                    if a is None:
+                        continue
+                    f = bs.assemble(MODEL, p, hours_fn(d), d, lead)
+                    if f is None or f["approximate"]:
+                        continue
+                    rows.append({"site": s["site"], "clock": s["clock"], "day": d, "season": bs.season_of(d),
+                                 "lead": lead, "noaa_in": a, "om_in": f["mm"] / bs.MM_PER_IN})
+            d += dt.timedelta(days=1)
+    return rows
+
+
+def ratio_cell(rs):
+    w = [r for r in rs if max(r["noaa_in"], r["om_in"]) >= XCHECK_WET_IN - 1e-9]
+    if not w:
+        return "none"
+    rat = [r["noaa_in"] / r["om_in"] if r["om_in"] > 0 else float("inf") for r in w]
+    z = sum(1 for r in w if r["om_in"] == 0)
+    zn = sum(1 for r in w if r["noaa_in"] == 0)
+    f = lambda x: "inf" if x == float("inf") else f"{x:.2f}"  # noqa: E731
+    return (f"n={len(w)}{bs.thin(len(w))} (of {len(rs)} days): median {f(ratio_pct(rat, 50))} "
+            f"[{f(ratio_pct(rat, 25))}, {f(ratio_pct(rat, 75))}]; Open-Meteo 0: {z}, NOAA 0: {zn}")
+
+
+def crosscheck_md(rows, refused):
+    out = ["# The Blend from NOAA's archive against the Blend from Open-Meteo (forecast against forecast)", "",
+           "Ratio = NOAA daily water / Open-Meteo daily water, on site-days where either is at least "
+           f"{XCHECK_WET_IN:.2f}\"; median and [25th, 75th percentile]. NOAA: the 07z run of day S-N, four 6 h totals "
+           "(SNOTEL clock 06Z to 06Z; stake 12Z to 12Z). Open-Meteo: stitched hourly values at lead N under the "
+           "issue cutoff (backtest_score.py), on the observation clock's own hours (SNOTEL 08Z to 08Z; stake 11Z to "
+           "11Z); strict days only. Different cycles and windows, so exact agreement is not expected; a stable "
+           "ratio near 1 is. A ratio is infinite where Open-Meteo has 0 and NOAA does not. No observation is used.", ""]
+    if refused:
+        out += [f"Open-Meteo Blend leads refused by the gate (not compared): {', '.join(map(str, refused))}.", ""]
+    for clock in sorted({r["clock"] for r in rows}):
+        rc = [r for r in rows if r["clock"] == clock]
+        sites = sorted({r["site"] for r in rc})
+        out += [f"## {clock} ({', '.join(sites)})", "",
+                "| lead | " + " | ".join(season_name(y) for y in XCHECK_SEASONS) + " | both seasons |",
+                "|---|" + "---|" * (len(XCHECK_SEASONS) + 1)]
+        for lead in sorted({r["lead"] for r in rc}):
+            g = [r for r in rc if r["lead"] == lead]
+            out.append(f"| {lead} | " + " | ".join(ratio_cell([r for r in g if r["season"] == y]) for y in XCHECK_SEASONS)
+                       + f" | {ratio_cell(g)} |")
+        out.append("")
+        if len(sites) > 1:
+            leads = sorted({r["lead"] for r in rc})
+            out += [f"By site, both seasons pooled ({clock}):", "",
+                    "| site | " + " | ".join(f"lead {l}" for l in leads) + " |", "|---|" + "---|" * len(leads)]
+            for site in sites:
+                out.append(f"| {site} | " + " | ".join(ratio_cell([r for r in rc if r["site"] == site and r["lead"] == l])
+                                                     .split(";")[0] for l in leads) + " |")
+            out.append("")
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- CLI
+def main(argv):
+    if len(argv) < 4 or argv[1] not in ("coverage", "score", "crosscheck"):
+        sys.exit(__doc__)
+    root, out = pathlib.Path(argv[2]), pathlib.Path(argv[3])
+    if argv[1] == "score" and "--reviewed" not in argv:
+        sys.exit("score refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
+    core = load_product(root, "core")
+    series_list = load_obs(root)
+    out.mkdir(parents=True, exist_ok=True)
+    if argv[1] == "crosscheck":
+        bt = root / "backtest"
+        refused = bs.refused_leads(MODEL, bs.gate_columns(bt, MODEL))
+        prev = {s: bs.load_prev(bt, MODEL, s) for s in sorted({x["site"] for x in series_list})}
+        rows = [r for r in crosscheck_rows(core, prev, series_list) if r["lead"] not in refused]
+        (out / "crosscheck.md").write_text(crosscheck_md(rows, refused))
+        return
+    qmd = load_product(root, "qmd")
+    crows, qrows = core_rows(core, series_list), qmd_rows(qmd, series_list)
+    if argv[1] == "coverage":
+        (out / "coverage.md").write_text(coverage_md(core, qmd, crows, qrows))
+        return
+    (out / "q1_blend.md").write_text(q1_md(crows, core["seasons"]))
+    (out / "q2_range.md").write_text(range_md(qrows, qmd["seasons"]))
+
+
+if __name__ == "__main__":
+    main(sys.argv)
