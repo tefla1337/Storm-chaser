@@ -32,3 +32,7 @@ Requests: 83 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {200: 52, 'error'
 - gate gem_global: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 530/530, all 2304/2304; runs missing: {'December 2026': [], 'April 2026 (in season)': ['2026-04-19T12', '2026-04-20T00', '2026-04-20T12', '2026-04-21T00']}
 - gate ncep_nbm_conus: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 372/372, all 768/768; runs missing: {'December 2026': [], 'April 2026 (in season)': []}
 
+## Run 2026-12-15 23:06Z (49670304799)
+
+Requests: 0 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {}; stopped early: no.
+
