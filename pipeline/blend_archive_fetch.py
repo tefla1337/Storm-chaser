@@ -297,7 +297,7 @@ def fetch_day(client, day, product, grid, decoder=decode):
 # ---------------------------------------------------------------- season files
 class Store:
     def __init__(self, data_dir, product, season):
-        self.dir = pathlib.Path(data_dir) / "blend" / product
+        self.dir = pathlib.Path(data_dir).resolve() / "blend" / product
         self.product, self.season = product, season
         self.csv = self.dir / f"{season}.csv"
         self.log = self.dir / f"{season}-log.csv"
@@ -423,7 +423,7 @@ def cmd_fetch(a):
 
 
 def cmd_readme(a):
-    root = pathlib.Path(a.data) / "blend"
+    root = pathlib.Path(a.data).resolve() / "blend"
     stats = sorted(root.glob("*/*-stats.json"))
     lines = [
         "# National Blend archive pull (forecast numbers only)",
