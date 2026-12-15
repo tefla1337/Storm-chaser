@@ -8,7 +8,10 @@ Usage: score_forecasts.py <main_checkout> <obs_archive_dir> <flow_checkout_or_em
 Inputs
   <main>/live/forecasts.csv       one row per site per storm window, appended by the daily brief
                                   (pipeline/SCAN.md, "Forecast log"). Water in inches; window in
-                                  calendar days MT (midnight to midnight, like SNOTEL's daily water).
+                                  calendar days MT (midnight to midnight). SNOTEL's daily water runs
+                                  midnight to midnight PST, so the observed day starts and ends 1 h later
+                                  than this window in standard time and 2 h later in daylight time
+                                  (checked Dec 15 2026; research-data, clocks/CLOCKS.md). Not corrected.
   <main>/live/briefs/<issued>.inputs.json   issue-time record (pipeline/issue_record.py): the issue
                                   instant, the NBM snapshot the brief read, and each site's SNOTEL stations
   <obs>/daily/*.json              SNOTEL snapshots from fetch_obs.py (daily_water, daily_depth)

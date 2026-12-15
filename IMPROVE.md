@@ -155,6 +155,17 @@ process, advocate.
   not change a range, a tool choice or a GO/WATCH/SKIP gets one line and no card. Check at the Jan 10 review.
   (Claude, Dec 15, session critic note)
 
+- [accuracy] **Observation clocks: two small offsets and one column not to trust.** Checked Dec 15 against
+  documentation and data (`research-data`, `clocks/CLOCKS.md`). (1) A SNOTEL day runs midnight to midnight
+  PST; the live scorer sums forecast and Blend water over Mountain midnights, so the windows differ by 1 h
+  in winter and 2 h in spring: at most 1/24 to 2/24 of a day's hours, no fixed sign. Left as is and stated
+  in the scorer's header; aligning it would change the window for rows already frozen, which costs more
+  than it returns. (2) An Alta row dated D covers 04 MST on D to 04 MST on D+1, snow and water alike, so
+  the backtest's "provisional" mark on the Alta stake can be lifted (a small PR). (3) Alta's density
+  column often does not equal water ÷ snow (Dec 13 2026: 5" and 0.37" but density 0), and `build_climo.py`
+  uses it for the light-snow tiers. Proposal: compute density from water ÷ snow in the climo lane and see
+  how many powder-day labels move; a pipeline change, so it needs Aybars's OK. (Claude, Dec 15)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
