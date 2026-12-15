@@ -83,8 +83,10 @@ for month in (1, 4):
         check(r == dt.datetime(day.year, day.month, day.day - lead, 6, tzinfo=UTC) and not bs.readable(m, r, day - dt.timedelta(days=lead)),
               f"{bs.MODELS[m]['label']}, {day:%B}: the last hour's source is the unreadable 06z run of S-N")
         f = bs.assemble(m, S, hours, day, lead)
-        # 22 hours from previous_day3 (3 mm each) and 2 from previous_day4 (4 mm each)
-        check(f["failed"] == 2 and f["replaced"] == 2 and abs(f["mm"] - (22 * 3 + 2 * 4)) < 1e-9 and not f["approximate"],
+        # 06Z and 07Z of S+1 come from that run (IFS 0.25, 3-hourly steps: 04Z to 07Z), so 22 hours (20) are
+        # read from previous_day3 (3 mm each) and 2 (4) from previous_day4 (4 mm each)
+        n = 4 if bs.MODELS[m].get("step") == 3 else 2
+        check(f["failed"] == n and f["replaced"] == n and abs(f["mm"] - ((24 - n) * 3 + n * 4)) < 1e-9 and not f["approximate"],
               f"{bs.MODELS[m]['label']}, {day:%B}: those hours are read from previous_day(N+2), the rest from previous_day(N+1)")
     f = bs.assemble("ncep_nbm_conus", S, hours, day, lead)
     check(f["failed"] == 0 and f["replaced"] == 0 and abs(f["mm"] - 24 * 3) < 1e-9,
@@ -102,7 +104,9 @@ for m in bs.MODELS:
             ok = fail == 0 and rep == 0 and not any(f["approximate"] for f in fs)
             check(ok, f"{bs.MODELS[m]['label']} lead {lead}: no hour fails, none replaced")
         elif lead <= 5:
-            check(fail == rep and fail > 0 and not any(f["approximate"] for f in fs),
+            # zero only where the 06z run is too short to feed previous_day(N+1) (IFS 0.25 at lead 5: 141 h < 144 h)
+            reach = bs.MODELS[m]["length"][6] >= 24 * (lead + 1)
+            check(fail == rep and (fail > 0) == reach and not any(f["approximate"] for f in fs),
                   f"{bs.MODELS[m]['label']} lead {lead}: failed = replaced ({fail})")
         elif m == "gfs_global":
             check(rep == 0 and fail > 0 and all(f["approximate"] for f in fs),

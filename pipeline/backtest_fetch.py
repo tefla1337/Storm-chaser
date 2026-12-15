@@ -50,12 +50,16 @@ PREV_FROM = {"ecmwf_ifs025": dt.date(2024, 2, 3), "gfs_global": dt.date(2024, 1,
 L0_MODEL = "gfs_seamless"  # the archive cases/INDEX.md's 700 mb column uses
 
 # Reconstruction gate: whole runs on 2026 dates (Single Runs API has every model from April 2026; GEM
-# answered for 2026-11-20). Runs of Dec 7-9 2026 valid 2 to 7 days later cover the Dec 11-14 storm cycle.
+# answered for 2026-11-20). Runs valid 2 to 7 days later cover the Dec 11-14 2026 storm cycle.
+# Version 1 used runs of Dec 7-9; IFS 0.25 failed it and the stitching rule was refitted on that sample
+# (3-hourly steps, 06z/18z runs to 141 h: backtest_score.MODELS), so version 2 checks every model on
+# runs version 1 did not use. Single Runs keeps the Blend's 00/03/06/09... runs only (v1: the others
+# answered "not available"), so only Blend hours whose predicted run is one of those can be checked.
 GATE_RUNS = {
-    "ecmwf_ifs025": ["2026-12-07T12", "2026-12-07T18", "2026-12-08T00", "2026-12-08T06", "2026-12-08T12", "2026-12-08T18"],
-    "gfs_global": ["2026-12-07T12", "2026-12-07T18", "2026-12-08T00", "2026-12-08T06", "2026-12-08T12", "2026-12-08T18"],
-    "gem_global": ["2026-12-07T12", "2026-12-08T00", "2026-12-08T12", "2026-12-09T00"],
-    "ncep_nbm_conus": [f"2026-12-08T{h:02d}" for h in range(12)],
+    "ecmwf_ifs025": ["2026-12-06T00", "2026-12-06T06", "2026-12-06T12", "2026-12-06T18", "2026-12-07T00", "2026-12-07T06"],
+    "gfs_global": ["2026-12-06T00", "2026-12-06T06", "2026-12-06T12", "2026-12-06T18", "2026-12-07T00", "2026-12-07T06"],
+    "gem_global": ["2026-12-05T12", "2026-12-06T00", "2026-12-06T12", "2026-12-07T00"],
+    "ncep_nbm_conus": [f"2026-12-07T{h:02d}" for h in range(0, 24, 3)],
 }
 GATE_TOL_MM = 0.051   # values come rounded to 0.1 mm
 GATE_WET_MM = 0.1
@@ -91,7 +95,7 @@ def get(url, params, tries=3):
         print(f"  #{N['req']} {full[:140]}", flush=True)
         try:
             req = urllib.request.Request(full, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 body = r.read()
                 N["status"][r.status] = N["status"].get(r.status, 0) + 1
                 print(f"     {r.status}, {len(body)} bytes, {time.time() - _last[0]:.1f} s", flush=True)
@@ -108,7 +112,7 @@ def get(url, params, tries=3):
         except Exception as e:  # network (the probe saw TLS handshake timeouts)
             N["status"]["error"] = N["status"].get("error", 0) + 1
             print(f"  error {e} {full[:150]}")
-        time.sleep(10 * (i + 1))
+        time.sleep(5 * (i + 1))
     return {"_error": "network", "_reason": "retries exhausted"}
 
 
@@ -244,7 +248,7 @@ def gate(model, sites, root, log):
     rate = lambda cs: (sum(c["match"] for c in cs) / len(cs)) if cs else None  # noqa: E731
     ok = (len(wet) >= GATE_MIN_WET and rate(wet) >= GATE_PASS
           and (bs.MODELS[model]["cycle"] == 12 or (r06 and rate(r06) >= GATE_PASS)))
-    res = {"model": model, "version": GATE_VERSION, "runs": [r.strftime("%Y-%m-%dT%H") for r in runs],
+    res = {"model": model, "version": GATE_VERSION, "source_rule": bs.MODELS[model], "runs": [r.strftime("%Y-%m-%dT%H") for r in runs],
            "runs_missing": [r.strftime("%Y-%m-%dT%H") for r in runs if whole.get(r) is None],
            "hours_checked": len(checks), "matched": sum(c["match"] for c in checks),
            "wet_checked": len(wet), "wet_matched": sum(c["match"] for c in wet),
@@ -270,7 +274,8 @@ def gate_md(root):
             lines.append(f"| {bs.MODELS[m]['label']} | not run yet | | | | | |")
             continue
         r = json.loads(f.read_text())["result"]
-        lines.append(f"| {bs.MODELS[m]['label']} | {'PASS' if r['pass'] else 'FAIL'} | {r['wet_matched']}/{r['wet_checked']} | "
+        verdict = ('PASS' if r['pass'] else 'FAIL') if r.get("version") == GATE_VERSION else f"stale (version {r.get('version', 1)}; refetched next run)"
+        lines.append(f"| {bs.MODELS[m]['label']} | {verdict} | {r['wet_matched']}/{r['wet_checked']} | "
                      f"{r['run06_matched']}/{r['run06_checked']} | {r['matched']}/{r['hours_checked']} | "
                      f"{', '.join(r['runs'])} | {', '.join(r['runs_missing']) or '–'} |")
     lines += ["", "Rule: " + (json.loads((root / "gate" / f"{bs.FETCHED[0]}.json").read_text())["result"]["rule"]

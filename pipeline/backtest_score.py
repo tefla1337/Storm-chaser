@@ -47,7 +47,9 @@ STAKE_REPORT_HOUR = 4  # Alta-Collins: "24 h to the early-morning report", storm
 # picks an older run than Open-Meteo would (a too-short length would keep a fresher, unreadable value).
 # ecmwf_ifs (HRES) is not fetched for questions 1 and 3; it is here because the plan's tests name it.
 MODELS = {
-    "ecmwf_ifs025": {"label": "IFS 0.25", "cycle": 6, "length": {0: 360, 6: 144, 12: 360, 18: 144}},
+    # IFS 0.25: the gate (Dec 15, runs of Dec 7-8 2026) rebuilt every hour only with 3-hourly steps (an hour
+    # takes the run of the step it ends in, e.g. 04Z and 05Z go with 06Z) and the 06z/18z runs used to 141 h.
+    "ecmwf_ifs025": {"label": "IFS 0.25", "cycle": 6, "step": 3, "length": {0: 360, 6: 141, 12: 360, 18: 141}},
     "ecmwf_ifs": {"label": "HRES", "cycle": 6, "length": {0: 360, 6: 144, 12: 360, 18: 144}},
     "gfs_global": {"label": "GFS", "cycle": 6, "length": {0: 384, 6: 384, 12: 384, 18: 384}},
     "gem_global": {"label": "GEM", "cycle": 12, "length": {0: 240, 12: 240}},
@@ -72,8 +74,11 @@ def stitched_columns(lead):
 
 def source_run(model, t, k):
     """Run that feeds valid hour t in previous_dayK: the newest run started at least 24*K h before t that
-    still reaches t. Inferred from the probe (A4); checked for precipitation by the reconstruction gate."""
+    still reaches t, where t is first moved to the end of the model's native output step ("step", hours).
+    Inferred from the probe (A4) and the reconstruction gate's IFS 0.25 sample; checked by the gate."""
     m = MODELS[model]
+    step = m.get("step", 1)
+    t = t + dt.timedelta(hours=(-t.hour) % step) if step > 1 else t  # end of the native step holding t
     base = t - dt.timedelta(hours=24 * k)
     r = base.replace(minute=0, second=0, microsecond=0)
     r -= dt.timedelta(hours=r.hour % m["cycle"])
