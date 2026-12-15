@@ -1,0 +1,87 @@
+name: Research Blend archive pull (one-off)
+
+# One-off pull of National Blend point forecasts from NOAA's public archive for the backtest
+# (research/PLAN.md section 1). Lives only on branch research/blend-archive and runs on push there;
+# research/blend_run.json names the products, seasons and (optionally) months. Writes blend/ on the
+# `research-data` branch with ordinary commits (other research jobs share that branch; never force-pushed).
+# Forecast numbers only: no observations, nothing scored. GRIB files are never stored.
+# Politeness: 2 matrix jobs at a time x 2 download threads each = at most 4 downloads at once.
+on:
+  push:
+    branches: [research/blend-archive]
+    paths:
+      - "pipeline/blend_archive_fetch.py"
+      - ".github/workflows/research-blend.yml"
+      - "research/blend_run.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-blend
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      months: ${{ steps.m.outputs.months }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        # Product order is kept (core jobs are listed, and so started, first).
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("research/blend_run.json"))
+          inc = [{"product": p, "season": s} for p in r["products"] for s in r["seasons"]]
+          print("matrix=" + json.dumps({"include": inc}))
+          print("months=" + ",".join(r.get("months") or []))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: fetch ${{ matrix.product }} ${{ matrix.season }}
+    steps:
+      - name: Check out this branch (script and site list)
+        uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pygrib numpy
+      - name: Check out the research-data branch
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+      - name: Fetch (publishes every 10 run-days; stops itself after 320 min, a rerun resumes)
+        run: |
+          git -C data config user.name "research-blend"
+          git -C data config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/blend_archive_fetch.py fetch --product ${{ matrix.product }} \
+            --season ${{ matrix.season }} --months "${{ needs.plan.outputs.months }}" \
+            --data data --sites main/pipeline/flow.json --threads 2 --batch-days 10 --max-minutes 320 \
+            --run-id ${{ github.run_id }} --publish
+
+  readme:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - name: Check out the research-data branch
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+      - name: Rewrite blend/README.md
+        run: |
+          git -C data config user.name "research-blend"
+          git -C data config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/blend_archive_fetch.py readme --data data --publish
