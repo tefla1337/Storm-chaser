@@ -3,7 +3,8 @@
 fetch", the lines that apply to questions 1 and 3). Synthetic inputs only; no network, no pytest.
 Run: python3 pipeline/test_backtest.py   (exits 1 on the first failure)
 
-Not covered here (out of this job's scope): the stitched-against-whole HRES comparison and its two tests."""
+Not covered here (out of this job's scope): the stitched-against-whole HRES comparison and its two tests.
+The reconstruction gate's own comparison is tested with synthetic API answers (no network)."""
 import contextlib
 import csv
 import datetime as dt
@@ -117,6 +118,17 @@ for m in bs.MODELS:
             # comes from a 06z run. The reconstruction gate checks that length against whole runs.
             check(rep == 0 and fail == 0 and not any(f["approximate"] for f in fs),
                   f"{bs.MODELS[m]['label']} lead 6: no hour fails (6-day 06z/18z runs cannot reach 168 h)")
+
+# --- the stake clock (24 h to 04 MT): IFS 0.25's 3-hourly steps put 10Z-11Z with the 12Z step, so at lead 6
+#     those hours come from the 12z run of S-6, are newer than the cutoff and have no previous_day8: the day
+#     is approximate (the plan's lead-6 test line, which the calendar day cannot show for IFS 0.25). The Blend
+#     also fails hours on this clock (runs later than cutoff - 3 h): the plan's "all Blend hours pass" holds
+#     for the calendar day only; the code applies the rule as written.
+f = bs.assemble("ecmwf_ifs025", S, bs.stake_hours(dt.date(2025, 1, 20)), dt.date(2025, 1, 20), 6)
+check(f["failed"] > 0 and f["replaced"] == 0 and f["approximate"],
+      f"IFS 0.25 lead 6, stake clock: {f['failed']} hours failed, none replaced, day approximate")
+f = bs.assemble("ncep_nbm_conus", S, bs.stake_hours(dt.date(2025, 1, 20)), dt.date(2025, 1, 20), 1)
+check(f["failed"] == f["replaced"] == 1, "Blend lead 1, stake clock (January): the 11Z hour fails and is replaced")
 
 
 # --- end to end on a synthetic backtest folder: lead 6 lands in "approximate", a model that fails the gate
@@ -239,7 +251,7 @@ def fake_api(model, true_len06):
 
 sites = [{"code": "A", "lat": 40.0, "lon": -111.0}, {"code": "B", "lat": 43.0, "lon": -110.0}]
 real_get = bf.get
-for true_len, want in ((144, True), (90, False)):
+for true_len, want in ((bs.MODELS["ecmwf_ifs025"]["length"][6], True), (90, False)):
     with tempfile.TemporaryDirectory() as tmp:
         bf.get = fake_api("ecmwf_ifs025", true_len)
         log = []
