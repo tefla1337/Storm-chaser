@@ -286,4 +286,14 @@ check([c.strip() for c in hdr.strip("|").split("|")][3:] == ['water >= 0.25", be
 check(row[3].startswith("6.7 sum") and row[4].startswith("22.2 sum") and row[5] == row[6] and row[5].startswith("12.0 sum")
       and all("n=20" in c for c in row[3:]),
       "question 3: 4\" on 0.18\" counts under the stake test only; stress-season days stay out of the pooled columns")
+# regression (PR 14 review 2): Alta's water clock is unconfirmed, so both reports say the stake numbers are provisional
+check("Provisional" in q3 and "into no fit" in q3 and "same stake clock" not in q3 and "does not depend" not in q3,
+      "question 3 is marked provisional and no longer claims a shared clock")
+srow = lambda name, clock: {"model": "gfs_global", "site": "CLN", "series": name, "clock": clock, "day": dt.date(2025, 1, 10),  # noqa: E731
+                            "season": 2024, "lead": 1, "fc_in": 0.5, "obs_in": 0.4, "hours": 24, "failed": 0, "replaced": 0,
+                            "approximate": False, "water_flag": True, "snow_flag": True, "tbin": "cold", "dbin": "NW"}
+stake_name = bs.obs_series({"sites": []}, {}, {}, {dt.date(2025, 1, 10): (4.0, 0.3)}, {})[0]
+check("provisional" in stake_name["name"] and "Provisional" in bs.q1_md([srow(stake_name["name"], stake_name["clock"])], [])
+      and "Provisional" not in bs.q1_md([srow("X (SNOTEL)", "calendar day")], []),
+      "question 1 marks the stake rows provisional, and only when stake rows are present")
 print("all checks passed")

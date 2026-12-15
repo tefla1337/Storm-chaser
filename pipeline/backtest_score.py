@@ -275,6 +275,11 @@ def gate_passed(root, model):
 
 
 # ---------------------------------------------------------------- observation series
+# Alta's daily water is not confirmed to cover the same 24 h as its snow report (obs.json, CLN "water_note").
+# One row of Alta's history gives both, which does not show the two were accumulated over the same hours.
+STAKE_WATER_NOTE = ("**Provisional: Alta-Collins stake water.** Not confirmed that Alta's daily water covers the "
+                    "same 24 h as its snow report (obs.json, CLN \"water_note\"). Until it is, these numbers go "
+                    "into no fit and support no rule-card proposal.")
 def obs_series(obs_cfg, snotel, meta, alta, rb):
     """Every observed water series: [{"site", "name", "clock", "water": {date: in}, "snow_flag": {date: bool},
     "hours": f(date)}]. SNOTEL = calendar day; the Alta-Collins stake = its report clock. The stake-snow
@@ -295,7 +300,7 @@ def obs_series(obs_cfg, snotel, meta, alta, rb):
                         "water": snotel.get(st["triplet"], {}), "snow_flag": sflag,
                         "hours": (lambda d, tz=tz: snotel_hours(d, tz))})
     if alta:
-        out.append({"site": "CLN", "name": "Alta-Collins (stake)", "clock": "stake, 04 MT",
+        out.append({"site": "CLN", "name": "Alta-Collins (stake, provisional)", "clock": "stake, 04 MT",
                     "water": {d: w for d, (s, w) in alta.items()},
                     "snow_flag": {d: s >= SNOW_FLAG_IN for d, (s, w) in alta.items()}, "hours": stake_hours})
     return out
@@ -416,6 +421,9 @@ def q1_md(rows, refused):
            "lead-0 GFS 700 hPa over the same 24 h (mean temperature, vector-mean direction).", ""]
     if refused:
         out += ["Refused by the reconstruction gate (in no table): " + ", ".join(MODELS[m]["label"] for m in refused), ""]
+    if any(r["clock"].startswith("stake") for r in rows):
+        out += [STAKE_WATER_NOTE + " The provisional rows are the ones named \"stake, provisional\"; SNOTEL rows "
+                "are not affected.", ""]
     for name, part in (("Strict", [r for r in rows if not r["approximate"]]),
                        ("Approximate (supports no rule-card proposal)", [r for r in rows if r["approximate"]])):
         out += [f"## {name}", "", *hour_counts(part), ""]
@@ -447,12 +455,13 @@ def ratio_cell(rs):
 
 def q3_md(rows):
     out = ["# Question 3: snow-to-water ratio at Alta-Collins", "",
-           "Observed snow per inch of observed water on the same stake clock, days with both > 0. \"sum\" = total "
+           "Observed snow per inch of observed water from the same row of Alta's daily history, days with both "
+           "> 0. \"sum\" = total "
            "snow / total water; \"median\" = median of daily ratios. 700 hPa = lead-0 GFS over the stake's 24 h. "
            "Season columns are all days. The two storm-day tests (PLAN.md) are separate columns, pooled over "
-           "the seasons before 2025-26 and shown apart for the stress test. Not confirmed: that Alta's water "
-           "is dated like its snow, by the day it fell (obs.json, CLN \"water_note\"); snow and water come "
-           "from one row, so the ratio does not depend on it, but the 700 hPa bin does.", ""]
+           "the seasons before 2025-26 and shown apart for the stress test.", "",
+           STAKE_WATER_NOTE + " This covers every table below: a mismatch would change the ratios and the 700 hPa "
+           "bins.", ""]
     storm = [(f"{flag}, {span}", test, part)
              for span, part in (("before 2025-26", lambda r: r["season"] < STRESS_FROM),
                                 ("stress test", lambda r: r["season"] >= STRESS_FROM))
