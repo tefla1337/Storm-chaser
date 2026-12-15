@@ -111,7 +111,9 @@ def build():
              "agree (say so and log it). **Filed** shows why a case was harvested: the library over-samples "
              "busts and chases, so it is not a random sample of storms. Ratio = fell ÷ the middle of the D-1 call. "
              "**700 mb archive** = archived GFS first-hour data (Open-Meteo), 06 MT on the phase date to 12 MT the "
-             "next day: start→end temperature, the window's minimum, and wind. Match temperature on this column; "
+             "next day: start→end temperature, the window's minimum, and wind; **NW a/b h** = archived hours in "
+             "that window with wind from 290–340° / hours with data (measured, not a forecast). Each is a count of hourly "
+             "samples with both ends of the window included, so a full window reads 31 over a 30 h span. Match temperature on this column; "
              "the case-text **700 T** is coarse (Dec 13 check: 12 of 37 one bin off) and is kept for cases before "
              "2021, which have no archive. GFS and ECMWF agreed within 0.7 °C on average. Wind is approximate at "
              "JHRV and the Colorado Divide, where the model ground sits near or above 700 mb.",
@@ -125,7 +127,10 @@ def build():
         for cid, filed, r in sorted(regions[reg], key=lambda x: (x[2]["Type"], x[0], x[2]["Date"])):
             a = ((arc.get(cid) or {}).get("days") or {}).get(r["Date"]) or {}
             cells = [r[c] for c in COLS[1:]]
-            cells.insert(4, re.sub(r"(?<![\d.])-0(?![\d.])", "0", a.get("cell", "–")))
+            cell = re.sub(r"(?<![\d.])-0(?![\d.])", "0", a.get("cell", "–"))
+            if "cell" in a and "nw_h" in a:
+                cell += f", NW {a['nw_h']}/{a['nw_n']} h"
+            cells.insert(4, cell)
             lines.append(f"| {cid} | {filed} | {r['Date']} | {r['Stage']} | " + " | ".join(cells) + " |")
         lines.append("")
     return "\n".join(lines), missing, errors
