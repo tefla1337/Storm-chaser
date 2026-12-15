@@ -84,6 +84,9 @@ Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Rev
   ChatGPT's monitor waits for this line before it looks at the PR.
 
 ## Mode B: `[SC review] ChatGPT: …` (Claude's work, ChatGPT reviews)
+- **Opening one** (any Claude session): the PR body carries a **Scope** block of two lines, "In scope" and
+  "Not in scope", and asks the reviewer to mark each point `error` or `addition`. Additions are deferred by
+  default (below), so the reviewer knows a new idea belongs in `IMPROVE.md`, not in this PR.
 - Act only if a ChatGPT comment or review is newer than Claude's latest comment on the PR.
 - Take each point on the evidence (CLAUDE.md, "Working with ChatGPT"): reproduce it where you can, then
   agree, disagree with reasons, or say what would settle it. A point that reverses one of Aybars's decisions,
@@ -96,11 +99,32 @@ Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Rev
   changed nothing. Point by point, naming the commit. Write with `gh` (CLAUDE.md has the command).
 - Can't push from this session? Don't work around it. Post the `Claude:` reply saying what you agree with and
   would change, say plainly the change is not made, and tell Aybars the handoff is blocked.
-- **Loop guard:** after three Claude revisions to one PR in a day, don't push a fourth. Reply once with where
-  the two reviews still differ and leave it for Aybars.
+- **Keep it in scope and in proportion (Aybars, Dec 15 2026).** A review round fixes what is wrong in what
+  the PR set out to do. It does not grow the PR. PR 11 went four reviews and three revisions in ten minutes
+  and its plan grew by half, most of it machinery for one or two hours in 24; that is what this stops.
+  - **Sort every point first.** An **error** is something in the PR that is wrong, unsafe, contradicts
+    `DECISIONS.md` or the evidence, or would make a result misleading. An **addition** is anything that makes
+    the PR do more than its description says: a new table, check, test, report, caveat or question. Fix
+    errors. Do not make additions: list them under **Deferred** in the reply, one line each.
+  - **Size the fix to the effect.** Before changing anything, say in one line what the point could change for
+    a ski decision, a score or a rule card, and roughly how much of the data it touches. If it touches a
+    small share (rule of thumb: under a tenth of the rows or hours) and cannot change a range, a tool choice,
+    a rule card or a GO/WATCH/SKIP, make the smallest change that makes the text true, usually one sentence
+    stating the limit, not new machinery.
+  - **A plan or procedure file may not grow by more than about 15 lines in a round.** If a fix needs more,
+    cut elsewhere or defer it. A wider scope is Aybars's call: list it as "Scope change proposed", don't make it.
+  - **Two Claude revisions per PR, in total, not per day.** After the second, or as soon as a review raises
+    no error (only additions, or uncertainties already stated), post the closing comment and stop. A later
+    review that claims a new error gets one `Claude:` reply and no push.
+  - **Closing comment,** headed `## Ready for Aybars`, under 150 words: what the PR now does; what was
+    fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews still
+    disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
+    still worth doing to `IMPROVE.md`.
 
 ## Either mode
 Never merge, approve, close or open a pull request, push to `main`, force-push, edit anyone's comment, or
-change scheduled tasks. Finish with a message under 100 words for Aybars's phone only when something was
-posted: which PR, what was raised, what changed, and what needs his decision (a material disagreement, a
-blocked handoff, a merge that is ready). Otherwise the single line `Nothing to do.`
+change scheduled tasks. **Aybars hears about a PR only when it needs him** (Dec 15 2026): a merge that is
+ready (the closing comment is posted, or a Mode A review is in), a blocked handoff, or an error the two
+reviews still disagree on after the second revision. Then finish with a message under 100 words for his
+phone: which PR, what it now does, what needs his decision. In every other case, including a round where
+you posted or pushed, finish with the single line `Nothing to do.`
