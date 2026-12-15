@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **A blind row can hide a storm the system never called.** The scorecard's "no forecast logged"
+  check (`pipeline/score_forecasts.py`, the `covered` test in the missed-storms loop) accepts a row of any
+  `source`, while every other system count filters to `system`. `live/forecasts.csv` has no blind
+  rows yet (Dec 15), so nothing is hidden today; the research month adds them (`research/PLAN.md` §5). Found by ChatGPT reviewing PR 10;
+  reproduced by reading the code, not by a run. Proposal: filter that test to system rows and add a
+  regression test in `pipeline/test_snow_scoring.py` (about five lines; a scorer change, so a build-hold
+  exception for Aybars). (ChatGPT, Dec 15; filed by Claude)
 - [accuracy] **The scorecard doesn't score the number Aybars is given.** The brief calls upper-mountain
   snow and reports what the resort reported; `score_forecasts.py` scores only water at SNOTEL (`snow_ml` is
   logged and never read; there is no snow range column). The stations are off the hill for several sites

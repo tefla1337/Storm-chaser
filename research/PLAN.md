@@ -8,8 +8,9 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
   Nothing here may raise what the daily scan costs after the month (the plan goes back to Pro).
 - **The build hold stays for the live pipeline.** This is offline research. A result changes the live
   system only through a rule card on the normal ladder (ROADMAP §3) or a change Aybars approves.
-- **Design before results.** For the backtest, the questions, definitions and the held-out season below
-  are fixed in this file and reviewed by ChatGPT before anyone looks at a result.
+- **Design before results.** For the backtest, the questions, definitions and the stress-test season below
+  are fixed in this file and reviewed by ChatGPT before anyone looks at a result. **Status Dec 15: not
+  frozen.** ChatGPT's first review (PR 10) changed the definitions; the freeze waits for its re-review.
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on a `research` data branch**, not on `main`. `main` gets scripts, this plan, one findings
   page per workstream and the rule-card changes.
@@ -35,7 +36,8 @@ coordinator, and the model is changed if that batch fails its gate.
 
 ## 1. Backtest (the main one)
 **Goal:** replace anecdotes with counts. Compare what the models said 1 to 7 days ahead with what fell, for
-every storm day at every site, so each number in a brief has a measured bias and a measured range.
+every site-day with a forecast and an observation (dry days and dry busts included), so each number in a
+brief has a measured bias and a measured range.
 
 **Questions, fixed now:**
 1. **Bias.** Forecast minus observed water, by site, lead day and model; split by 700 mb flow direction
@@ -43,12 +45,40 @@ every storm day at every site, so each number in a brief has a measured bias and
 2. **Range.** How far past the spread of the models a range must go for 80% of outcomes to land inside.
 3. **Ratio.** Observed snow per inch of water by 700 mb temperature and wind, where a stake reports both.
 4. **Lead time.** Of the cycles that reached a rarity tier (`pipeline/RARITY.md`), how many showed at 7, 5
-   and 3 days; and of the signals that size at 5 to 7 days, how many verified. This is the Tier 1 and
-   Tier 2 notice question.
+   and 3 days (missed windows); and of the signals that size at 5 to 7 days, how many verified (false
+   trips). This is the Tier 1 and Tier 2 notice question.
 
-**Definitions, fixed now:** a storm day is a 24 h report morning with at least 0.25" of water at the
-site's SNOTEL station(s) or 3" on the scored stake. Sites and stations are those in `pipeline/obs.json`.
-2025–26 (record warm) is held out: fit on everything earlier, then report how the fit does on it.
+**Definitions (revised Dec 15 after ChatGPT's review of PR 10; to be frozen at its re-review):**
+- **Population.** Every site-day in the ski season (Nov 15 to Apr 15, as `pipeline/RARITY.md`) that has
+  both a forecast at that lead and an observation. Nothing is selected on what fell: a forecast storm that
+  came in dry is a row. Sites and stations are those in `pipeline/obs.json`.
+- **Storm-day subgroup.** At least 0.25" of water or at least 3" on the scored stake. Reported beside the
+  all-days numbers, never instead of them. The two tests are separate flags, since a day can pass one
+  and fail the other (Alta, Dec 14 2026: 5" on 0.23" of water, `live/utah-2026-12-12.md`).
+- **Two clocks, never mixed.** SNOTEL water is a calendar day and is matched to the forecast's water for
+  that same calendar day. A stake is a report morning and is matched to the forecast for the 24 h ending
+  at that site's report time (`pipeline/obs.json` "reports"). Question 3 (ratio) uses only stakes that
+  report snow and water on the same clock.
+- **Cycle (question 4).** Observed: the scorer's own rule, a run of days with at least 0.1" of water
+  summing to at least 0.5" (`find_storms` in `pipeline/score_forecasts.py`), ranked into rarity tiers by
+  the `climo` lane's method. Forecast signal: the same rule applied to one model run's daily water. A
+  signal and a cycle match when their day runs overlap by at least one day at the same site. A missed
+  window is an observed cycle of a given tier with no matching signal of at least that tier's water in
+  the run at that lead; a false trip is a signal of that size with no matching cycle of that tier.
+- **Issue cutoff.** A lead-N forecast is the latest run a scan could have read by 6 am MT on the day N
+  days before the first day of the window (run time plus the product's publication lag, set per model
+  in the fetch script before any pull). Later runs don't count for that lead.
+- **Ski quality.** The archive can't score it: it has no wind hold, crust or skied grade. Question 4 is
+  therefore counted on amount tiers, with the temperature bin from question 1 and the rarity label's
+  "what kind of rare" as the only quality splits. Skied grades exist only for cases in `cases/INDEX.md`
+  and are reported as a separate, small table.
+- **Fitting.** The 80% range (question 2) and every other fitted number are fitted on seasons before
+  2025–26 only. 2025–26 (record warm) is a **stress test, not a clean hold-out**: `cases/INDEX.md` and the
+  rule cards already draw on it, so only numbers fitted from the archive are out-of-sample there, and
+  nothing that compares against the playbook is. With Open-Meteo starting January 2024 the fit has about
+  one and a half seasons; the findings page says so wherever it applies.
+- **Counts.** Every number is reported with its n. A cell with fewer than 20 site-days is printed as
+  "too few" and supports no rule-card proposal.
 
 **Data:**
 - Past forecasts: Open-Meteo's Previous Runs API (lead 1 to 7 days, from January 2024) and Historical
@@ -97,11 +127,18 @@ blank Hours, Track and Families cells of existing rows from sources already in e
 
 ## 5. Blind second forecasts
 For the month, run the blind second forecast (`pipeline/SCAN.md`) once per storm per region at two days
-out, not only at a Tier 1–2 COMMIT. **Proposed change for review:** the blind agent today reads the playbook
-and the index, so it tests a second reading of the same rules. A second arm that gets the data and the
-expert links but no playbook would test whether the playbook adds anything. Both are logged with
-`source` = blind (the cold arm as `blind-cold`) and scored. This raises the scan's cost on storm days for
-the month only; it ends Jan 15 unless Aybars renews it.
+out, not only at a Tier 1–2 COMMIT. It ends Jan 15 unless Aybars renews it.
+
+**Cold arm: an offline pilot, not part of the scan (revised Dec 15 after ChatGPT's review of PR 10).** The
+blind agent reads the playbook and the index, so it tests a second reading of the same rules. A cold arm
+with no playbook tests whether the playbook adds anything. It runs as a pair at two days out: the scan
+saves the exact inputs the blind agent was given, and a separate session forecasts from that same saved
+set minus the playbook and index, before the storm. Cold rows go to a file on the `research` branch,
+**not** to `live/forecasts.csv`, and are scored there against the same observations. No `blind-cold`
+source value is added: the scorer prints only `source` = blind and, at the "no forecast logged" check,
+counts a row of any source as coverage (`pipeline/score_forecasts.py`, the `covered` test), so a new
+source could hide a storm the system never called. That check already lets a blind row do the same
+(IMPROVE.md); fixing it is a scorer change and waits for Aybars.
 
 ## Order
 1. Now: probe Action for workstream 1; start workstream 2 (slowest, blocks Jackson); 30-text sample for 3.
