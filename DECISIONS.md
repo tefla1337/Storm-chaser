@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 16 (backtest findings for bias and the snow-to-water ratio) merged. Proposals only; no rule card or
+  brief changes until Aybars takes one. → `research/backtest.md`
 - Scope addition approved: run the backtest's forecast-binned table on the six seasons of Blend data from
   NOAA too, since two seasons leave Alta's big-forecast cells too thin. → `research/PLAN.md` item 1
 - PR 15 (backtest scorer follow-up) merged: GFS past 120 h refused (the data provider's archive holds a

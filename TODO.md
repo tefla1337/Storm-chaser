@@ -13,6 +13,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       Divide, low on the Divide" hold this time (Mon night went the other way), and did the trial help or hurt?
 
 ## Dated
+- [ ] **Before any IFS statement at leads 4 to 6, or any GEM statement at Jackson, is used:** check the two
+      suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
+      water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
+      looked wrong".
 - [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md`.
       Next: ChatGPT's re-review of the plan revision made after the archive probe (question 4, the lead
       mapping for stitched forecasts, and what question 2 can use); then the backtest code as a PR.
