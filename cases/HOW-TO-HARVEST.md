@@ -8,7 +8,7 @@ Take the next item from `cases/BACKLOG.md` (Aybars's own chases first, then Utah
 ## 2. Find the OpenSnow posts
 - Web search: `opensnow <region> daily snow <Month D YYYY>` or `opensnow.com/dailysnow/<region>/post`.
   Search snippets give post IDs and dates. Regions: `utah`, `jacksonhole`, `colorado`, `winterpark`,
-  `i70`, `aspensnowmass`, `copper`.
+  `i70`, `aspensnowmass`, `copper`. Older Utah posts (2018–19 at least) sit under `skiutah`, not `utah`.
 - URLs: `https://opensnow.com/dailysnow/<region>/post/<ID>`. IDs are per region; a wrong-region ID 404s.
 - Each post links to its neighbors: use `find` for "Previous Daily Snow" / "Next Daily Snow".
 - Read posts in the Claude desktop app's built-in browser (Aybars is signed in to OpenSnow there;

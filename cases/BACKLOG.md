@@ -15,7 +15,7 @@ The library leans on 2025–26, a record-warm season. Balance it.
 
 | Gap | Why it matters | Candidates |
 |---|---|---|
-| Missing seasons 2018–19 to 2021–22 (added Dec 13) | No cases from these four seasons; regimes differ by season | filed: jackson-2019-02-23, utah-2021-02-11. Next: a 2021–22 Jackson storm; a Colorado one from any of the four; a 2019–20 storm |
+| Missing seasons 2018–19 to 2021–22 (added Dec 13) | No cases from these four seasons; regimes differ by season | filed: jackson-2019-02-23, utah-2021-02-11, utah-2019-02-02. Next: a 2021–22 Jackson storm; a Colorado one from any of the four; a 2019–20 storm |
 | Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-12 / 2025-01 storms |
 | Normal and cold seasons, Jackson | Same | filed: jackson-2024-01-09 (cold, nearly 4 ft; paired with utah-2024-01-12). More 2022–23 and 2023–24 storms welcome |
 | Wind busts (good totals, bad skiing) | P6 thresholds | filed: jackson-2025-03-13, jackson-2026-03-10 (wind week, little snow), utah-2017-02-06 (Utah SW wind). jackson-2017-02-06 (record AR week, valley windstorm, resort closed). Still wanted: a cold big-total Jackson storm ruined by ridge-top wind |
@@ -80,4 +80,5 @@ the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) an
 - jackson-2017-02-06 (record AR week, valley windstorm closed JHMR five days; pairs with utah-2017-02-06; Dec 11 2026)
 - jackson-2019-02-23 (missing-seasons gap: ~7 ft in mild SW flow, under-called back half, bluebird finale; picked as a wind-bust candidate but wasn't one; Dec 13 2026)
 - utah-2021-02-11 (missing-seasons gap: La Niña thin base, three colder storms, 103" at Alta, 60 h interlodge; NWS advisory far low on the NW-flow finale; Dec 13 2026)
+- utah-2019-02-02 (missing-seasons gap, chosen from the snow record: warm AR then very cold front, ~5 ft right side up at Collins, 5-star clearing day; Evan ×2 low, NWS headlines right; Jim away, no post; Dec 15 2026)
 - Seth backfill step 1 complete (Dec 11 2026): colorado-2025-03-23, colorado-2024-12-27, colorado-2024-04-27

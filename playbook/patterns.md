@@ -36,8 +36,8 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:15 utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`
-**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
+**Evidence:** `[case:16 utah-2019-02-02, utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`
+**Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-15
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
 **Rule:** a modest front plus hoped-for lake-effect bands is a lottery; don't drive 8 hours for it.
@@ -96,8 +96,8 @@ refresh before the dry spell.
 lighter finale snow and clearer day after. Colorado finale the same day: the local option usually
 wins on cost.
 **Check:** density stack of the last storm; temps and wind for 2–3 days after.
-**Evidence:** `[case:12 utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27, colorado-2026-03-06, colorado-2025-03-13, jackson-2026-01-03]` `[yours]`
-**Against:** `[contradicted: 0]`; missed opportunity in utah-2024-01-12.  **Open:** "cool enough" and wind limits.  **Reviewed:** 2026-12-11
+**Evidence:** `[case:13 utah-2019-02-02, utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27, colorado-2026-03-06, colorado-2025-03-13, jackson-2026-01-03]` `[yours]`
+**Against:** `[contradicted: 0]`; missed opportunity in utah-2024-01-12.  **Open:** "cool enough" and wind limits.  **Reviewed:** 2026-12-15
 
 ## P8 — Warm cycle, then a cold pattern change
 **Rule:** don't spend trip days in the warm part; time the arrival for the cold change.

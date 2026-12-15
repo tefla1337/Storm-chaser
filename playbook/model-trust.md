@@ -53,10 +53,10 @@ near its pivot, which may not be the Cottonwoods `[case:1 utah-2023-02-21]`.
 
 ### Warm SW flow / AR
 **Rule:** forecast the water high and the SLR low; place the rain line with the wet-bulb-zero
-height, not model snowfall (HRRR snowfall ignores rain losses).  **Status:** working (one season)
+height, not model snowfall (HRRR snowfall ignores rain losses).  **Status:** working (two seasons)
 **When:** subtropical SW flow; graupel-heavy storms cap snow even with big water. Not LCC in WSW
 flow with the plume aimed north: there the water can come in below every member.
-**Evidence:** `[case:3 utah-2025-12-24, utah-2026-01-02, utah-2025-12-05]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
+**Evidence:** `[case:4 utah-2025-12-24, utah-2026-01-02, utah-2025-12-05, utah-2019-02-02]` `[expert: Jim Steenburgh, 2025-12-24]`  **Against:** `[contradicted: 1 utah-2017-02-06]`  **Reviewed:** 2026-12-15
 
 ### Dense layers inside multi-day cycles
 **Rule:** when HRRR and GFS both show a warm-advection dense layer, believe it; they differ only in degree.
