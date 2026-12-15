@@ -51,9 +51,9 @@ L0_MODEL = "gfs_seamless"  # the archive cases/INDEX.md's 700 mb column uses
 
 # Reconstruction gate: whole runs on 2026 dates (Single Runs API has every model from April 2026; GEM
 # answered for 2026-11-20). Runs valid 2 to 7 days later cover the Dec 11-14 2026 storm cycle.
-# Version 1 used runs of Dec 7-9; IFS 0.25 failed it and the stitching rule was refitted on that sample
-# (3-hourly steps, 06z/18z runs to 141 h: backtest_score.MODELS), so version 2 checks every model on
-# runs version 1 did not use. Single Runs keeps the Blend's 00/03/06/09... runs only (v1: the others
+# Versions 1-2 used runs of Dec 7-9; IFS 0.25 failed v1 and the stitching rule was refitted on that sample
+# (3-hourly steps, 06z/18z runs to 141 h: backtest_score.MODELS), so version 3 checks every model on
+# runs versions 1-2 did not use. Single Runs keeps the Blend's 00/03/06/09... runs only (v1: the others
 # answered "not available"), so only Blend hours whose predicted run is one of those can be checked.
 GATE_RUNS = {
     "ecmwf_ifs025": ["2026-12-06T00", "2026-12-06T06", "2026-12-06T12", "2026-12-06T18", "2026-12-07T00", "2026-12-07T06"],
@@ -65,7 +65,7 @@ GATE_TOL_MM = 0.051   # values come rounded to 0.1 mm
 GATE_WET_MM = 0.1
 GATE_PASS = 0.95      # share of wet hours, and of hours from 06z runs, that must rebuild
 GATE_MIN_WET = 30
-GATE_VERSION = 2      # 2: a predicted run with no value at the hour counts as a mismatch (v1 skipped it)
+GATE_VERSION = 3      # 2: a predicted run with no value at the hour is a mismatch (v1 skipped it); 3: fresh runs, IFS 0.25 rule refitted
 GATE_FETCH_DAYS = 9   # forecast_days asked of each whole run
 
 

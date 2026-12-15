@@ -40,7 +40,7 @@ MIN_N = 20           # PLAN.md "Counts": fewer site-days print as "too few"
 WATER_FLAG_IN = 0.25  # storm-day subgroup, water test
 SNOW_FLAG_IN = 3.0    # storm-day subgroup, stake test
 BLEND_MARGIN = dt.timedelta(hours=3)
-GATE_MIN_VERSION = 2  # gate v1 skipped hours its predicted run did not reach, so a wrong run length passed
+GATE_MIN_VERSION = 3  # v1 skipped hours its predicted run did not reach; v2 ran the pre-refit IFS 0.25 rule on the v1 runs
 STAKE_REPORT_HOUR = 4  # Alta-Collins: "24 h to the early-morning report", storm totals tallied at 4 am (obs.json)
 
 # Run cycles and lengths (hours). Lengths are the longest each cycle is known to run, so the rule never

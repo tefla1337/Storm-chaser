@@ -142,7 +142,7 @@ with tempfile.TemporaryDirectory() as tmp:
         write_csv(root / "prev" / m / "CLN_2024.csv", ["time"] + [f"p{k}" for k in range(2, 8)],
                   [[x.strftime("%Y-%m-%dT%H:%M")] + [0.5] * 6 for x in hrs])
         (root / "gate").mkdir(parents=True, exist_ok=True)
-        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {"pass": m != "gem_global", "version": 2}}))
+        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {"pass": m != "gem_global", "version": 3}}))
     write_csv(root / "l0_700" / "CLN_2024.csv", ["time", "t", "ws", "wd"],
               [[x.strftime("%Y-%m-%dT%H:%M"), -12.0, 30.0, 300.0] for x in hrs])
     acc, rows = 10.0, []
@@ -160,7 +160,7 @@ with tempfile.TemporaryDirectory() as tmp:
           and not bs.gate_passed(root, "no_such_model"),
           "gate: a failed or missing gate result is not a pass")
     (root / "gate" / "v1.json").write_text(json.dumps({"result": {"pass": True}}))
-    check(not bs.gate_passed(root, "v1"), "gate: a pass from gate version 1 (skipped unreached hours) is not accepted")
+    check(not bs.gate_passed(root, "v1"), "gate: a pass from an older gate version is not accepted")
     buf = io.StringIO()
     try:
         with contextlib.redirect_stderr(buf):
