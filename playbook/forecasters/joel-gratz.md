@@ -45,6 +45,9 @@ statewide Colorado posts. A primary input for Tier 3 calls (Winter Park, Copper,
 | colorado-2026-03-06 (Fri storm, D-1) | 8–12", 12–15" if the heaviest snow tracks over | 14" | hit (upside) |
 | colorado-2026-03-06 (Tue wave, D-1) | Storm "fizzled"; a few flakes | 6" + 1–2" | far low |
 | colorado-2026-03-06 (pattern, D-7) | Mar 16–22 dry and warm, 40s | Record heat from Mar 18 | hit |
+| colorado-2026-12-12 (Fri night, D-0) | 3–6" north and central; watching Steamboat for more | Steamboat 10" (13" summit), WP 2", A-Basin/Copper 3" | split: low at Steamboat (upside flagged), high at WP |
+| colorado-2026-12-12 (Sun night, D-1) | 1–3" north, 3–6" Steamboat | 1" north, Steamboat 3" (summit 4") | hit (low end) |
+| colorado-2026-12-12 (Mon night, D-0) | nothing in the forecast | WP 6", A-Basin 5", Steamboat 6" | far low (everyone; he said so) |
 
 ## How to weight him
 Primary daily input for Winter Park and the I-70 resorts. Trust his D-1 timing and upside flags;

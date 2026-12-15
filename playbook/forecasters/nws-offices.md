@@ -24,7 +24,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
   `[case:3 utah-2025-02-13, colorado-2025-03-23, jackson-2025-01-10]`
 - Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
   but its headline level (advisory vs warning) and wording ("moderate") can understate a big
-  storm up high, warm or cold. `[case:4 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26, utah-2021-02-11]`
+  storm up high, warm or cold. `[case:5 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26, utah-2021-02-11, utah-2026-12-12]`
 
 ## Calibration so far
 | Case | Office | Call (lead) | Observed | Verdict |
@@ -87,4 +87,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | colorado-2026-03-06 (D-1) | BOU | 6–14" mountains and foothills; warnings for two zones | Winter Park 14", >12" Summit/Grand | hit |
 | colorado-2026-03-06 (Tue wave, D-0) | BOU | Northern mountains up to 3" | 4–9" | low |
 | colorado-2025-03-13 (D-1) | BOU | Several inches Thu night, a few more Sat PM | Winter Park 11" | low-ish (qualitative) |
-| utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band (D-1) | pending | |
+| utah-2026-12-12 | SLC | 5–9" Cottonwoods, locally >12" upper Cottonwoods; confident lake-effect band, most mountain snow from it (D-1) | Alta 17–18", Snowbird 16", BCC 8–13"; band 4–5 h over Davis Co., not LCC | hit on upper LCC amount and band placement; wrong on why LCC got it (orographic) |
+| utah-2026-12-12 | SLC | Stepped back: confidence "quite low", no advisories (D-0) | as above | under-signaled |
+| colorado-2026-12-12 (Fri night) | BOU / GJT | Mountains 2–6" (BOU), 4–6" with "anemic" moisture (GJT) (D-0) | Divide 2–3"; Steamboat 10–13", Snowmass 7"; GJT: models underperformed | BOU hit on the Divide; GJT low west of it |
+| colorado-2026-12-12 (Sun night) | BOU / GJT | 0.5–2" north (BOU); Park Range under 3" (GJT) (D-1) | WP/A-Basin 1", Steamboat 3" | hit |

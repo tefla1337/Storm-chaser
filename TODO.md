@@ -5,11 +5,12 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first, once Tue Dec 15's verification is in)
-- [ ] From `live/utah-2026-12-12` verification: did we lean high enough on Alta, and should the RRFS mean be
-      the anchor in long cold NW flow (process audit in that file)? Propose the model-trust change with evidence.
+- [ ] Raise with Aybars: the RRFS-mean anchor proposal for cold NW flow at Alta (`IMPROVE.md`, from the Dec 15
+      verification: we didn't lean high enough, 9–14" vs 17–18").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
-- [ ] Would the index lookalikes have helped that call? First test of `cases/INDEX.md` on a real storm.
-- [ ] Wed Dec 16 Colorado: did "high west of the Divide, low on the Divide" hold?
+- [ ] Wed Dec 16 (Thu fallback) Colorado: score the Tue night wave in `live/colorado-2026-12-12` (the file is
+      verified for Fri–Mon; this wave and both short-range trial entries are still open): did "high west of the
+      Divide, low on the Divide" hold this time (Mon night went the other way), and did the trial help or hurt?
 - [ ] Snow score: check the first brief logs `snow_lo/hi/from/to`, appends `live/reported.csv`, and reads
       Rendezvous Bowl and Steamboat's summit stake from the pages in `SCAN.md` without an approval prompt
       stalling the run.
@@ -34,10 +35,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       (`pipeline/REVIEW.md` "PR monitor").
 - [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
       `b245592`; take any finding as a fix on main and reply on the PR.
-- [ ] **Tue Dec 15, 9:40 am MT (scheduled):** verify `live/utah-2026-12-12` (fallback Wed Dec 16): Alta-Collins,
-      UAC, Evan and Jim recaps; score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and
-      the lake-effect cards. Same run: close `live/colorado-2026-12-12` (fill WP/A-Basin/Copper from resort
-      reports, Score and lessons, `verified: yes`, Index rows).
 - [ ] **Fri Dec 18 (ChatGPT's review):** the scorer's "no forecast logged" fix (`1e0a719`) went to main
       without a PR; take any finding as a fix on main and reply on PR 10.
 - [ ] **~Wed Dec 16:** check the scorecard scored its first rows; the "no forecast logged" list should read

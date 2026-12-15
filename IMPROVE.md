@@ -46,16 +46,24 @@ process, advocate.
   (Claude, Dec 13)
 - [accuracy] **Ranges and confidence labels are uncalibrated.** (two items merged Dec 15) Dec 11–13, two
   regions: Colorado's D-1 ranges ran GEFS-to-ECMWF and every site finished at or just past an edge; Alta
-  finished at the top of 9–14" with the RRFS mean closest on water (process audits in both `live/` files).
+  finished above 9–14" (17–18" on the manual plot) with the RRFS mean closest on water (both `live/` files,
+  verified Dec 15: Colorado Fri night 2 of 5 inside, both on an edge).
   Ensembles are underdispersive in the mountains, so an envelope isn't an 80% range. Scorecard caveats:
   SNOTEL sits lower than the resorts, Dec 13's four NBM windows are shifted 6 h and excluded, skipped rows
   can hide misses. Proposal: the backtest's range question (`research/PLAN.md`) sets how far past the
   envelope a range should go; until it reports, go ~a quarter past each family's end. Once a slice of the
   live scorecard has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit ~80%.
   (Claude, Dec 12–13; merged Dec 15)
-- [accuracy] **Nothing is verified yet.** 0 of 3 calls scored; the playbook rests on harvested cases and
-  expert claims, never on our own scored calls. `live/colorado-2026-12-12` never had a verification
-  scheduled; now on Tue Dec 15 with Utah, then Jackson Fri Dec 18. (Claude, Dec 12; review Dec 13)
+- [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? (proposal for Aybars)** One verified storm
+  (`live/utah-2026-12-12`, Score and lessons): Alta 17" reported, Collins 18" / 1.07" water. RRFS mean (06z Dec 11)
+  ~13" / 0.82", closest of every tool on water and on snow; Utah ensemble P50 9" / 0.50"; the ENS and GEFS
+  clusters (~8" / ~27") missed by the same amount on either side; our three lean-high steps ended at 9–14".
+  The outcome sat at the RRFS top member, so the mean read as a floor, not a middle. Proposal: in the
+  cold NW-flow LCC setup (card **When**) with ≥24 h of NW flow forecast, put the most likely at or above the
+  RRFS mean (like for like: Collins point, same hours) and the top of the range past its top member; when the
+  global families split, don't side with either. Status stays one-storm evidence: add it to the card only after a
+  second verified storm (or the backtest) agrees. Weakness: one storm, and the RRFS has 6 members. (Claude, Dec 15,
+  Utah verification)
 - [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
   Seth and climo all cost time and usage; none is scored on whether it changed a call. The brief's "Moved
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
@@ -144,6 +152,11 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 15: first two live calls verified (`live/utah-2026-12-12`, `live/colorado-2026-12-12`; Jackson Fri Dec 18).
+  Session critic note, fixed: the Dec 13 process audit "corrected" Alta to ~14" by summing the automated
+  Collins sensor's rolling 24 h reads; the manual plot (the scored number) had 17–18", so the audit moved the
+  verdict the wrong way. `pipeline/obs.json` (CLN notes) now says never to sum sensor reads into a storm total
+  and to quote the manual record (alta.com via `climo`, or the resort report) when comparing to a call.
 - Dec 15: the scorecard's "no forecast logged" list counts only the system's own rows as coverage, so a
   blind row can't hide a storm the system never called (`pipeline/score_forecasts.py`; found by ChatGPT on
   PR 10; build-hold exception, Aybars). Regression test in `pipeline/test_snow_scoring.py`. Self-tested;

@@ -41,7 +41,7 @@ the avalanche forecast.
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
 **Rule:** a modest front plus hoped-for lake-effect bands is a lottery; don't drive 8 hours for it.
-**Status:** observed (being tested: `live/utah-2026-12-12`)
+**Status:** observed
 **When:** weak front, then cold NW flow over the Great Salt Lake.
 **Do:** default SKIP for Tier 1–2 unless a band is already organized and aimed at the Cottonwoods,
 the frontal snow alone is worth it, or the airmass and flow say cold orographic NW flow. Bands: models are "band happy" `[expert: Jim Steenburgh, 2026-12-10]`;
@@ -51,7 +51,9 @@ most bands disappoint `[expert: Evan Thayer, 2026-12-10]`.
 riding on a strong cold front and long NW flow is the good kind and beat forecasts
 `[case:2 utah-2025-03-17, utah-2018-02-18]`. Weak NW-flow fronts can surprise in LCC `[case:1 utah-2024-12-13]`,
 but nobody forecast it, so it isn't chaseable. A band forecast at >80% with CAMs unanimous formed
-and went to the valley; the front and orographics gave the middle of the range `[case:1 utah-2022-11-28]`.  **Reviewed:** 2026-12-11
+and went to the valley; the front and orographics gave the middle of the range `[case:1 utah-2022-11-28]`.
+Verified live: weak front, band went to Davis County as placed, cold orographic NW flow gave LCC ~17"; SKIP
+right (one storm, not a cycle), but the orographic half beat every forecast `[case:1 utah-2026-12-12]`.  **Reviewed:** 2026-12-15
 
 ## P5 — Too big
 **Rule:** don't arrive for the peak of an outlier cycle; target the tail and the clearing day,

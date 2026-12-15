@@ -24,8 +24,8 @@ still paste posts that matter. Store short paraphrased notes and calls, never co
 
 ## Observed tendencies
 - Says northwest flow over-delivers for the north-central mountains; on Dec 9 2026 a Trace–2"
-  outlook became 2–6" at the northern ski areas. `[expert: Seth Linden, 2026-12-09]` Check against
-  Colorado NW-flow cases.
+  outlook became 2–6" at the northern ski areas. `[expert: Seth Linden, 2026-12-09]` Held Dec 14–15 2026
+  (unforecast 5–6" at WP and A-Basin) `[case:1 colorado-2026-12-12]`; check against more NW-flow cases.
 
 - Ran high on amounts in a multi-day SW-flow cycle: ~20–40% at Aspen, roughly double east of Vail
   Pass, for the 1–2 day map; under-24 h numbers were close. Sam Collentine verified better for
@@ -56,4 +56,5 @@ Add calls from his posts to `live/` logs and Colorado cases, then score them her
 | colorado-2026-03-06 | Slow low (D-1): west side 7–13", Front Range mtns 6–12", Summit/Grand 4–10" (downslope hole) | Winter Park 14", >12" many Summit/Grand resorts, foothills 9–15" | Low on Summit/Grand (trusted the hole); hit east of the Divide |
 | colorado-2026-03-06 | Tue-night wave (D-1 → D-0): T–2" → 1–4" ski areas | 4–9" (Breck 9", WP 7") | Far low (everyone was) |
 | colorado-2026-03-06 | Sun wave (D-1): 4–10", A-Basin/Loveland/WP favored | Winter Park 5" | Low end |
+| colorado-2026-12-12 | Sat night add-on (D-0, Sat 5 pm): +½–3"; recap said the Fri storm favored NW/W Colorado and gave Loveland–WP "much less than expected" | Sun AM: Steamboat 5", others 0–1" | hit; honest recap |
 | colorado-2026-02-18 | Fri wave (D-0): I-70/locals 4–8, Elks–San Juans 6–16, San Juans a foot+ | 48 h to Sat: Wolf Creek 32, Silverton/Purgatory 12, Snowmass 8, Highlands 4, Copper/Winter Park 5, A-Basin 2, Keystone 1 | San Juans hit; Aspen and I-70 at or below the low end |

@@ -15,7 +15,8 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 ## Calibration so far
 | Case | Call | Observed | Verdict |
 |---|---|---|---|
-| utah-2026-12-12 | 0.25–0.5" water, 3–6" with pockets higher | pending | |
+| utah-2026-12-12 (D-1 → D-0) | 0.25–0.5" water, 3–6" with pockets higher → 5–10" Cottonwoods; band skeptic | Alta 17" reported (Collins 18"), 0.85" water (his read) | far low → low (cold NW orographics); right that the band would miss LCC |
+| utah-2026-12-12 (Sun night, D-1) | 1–3" at best | LCC 4–5" | low |
 | utah-2026-04-02 (storm 1) | 5–10" denser snow by Wed mid-morning (D-1) | 6–8" | hit |
 | utah-2026-04-02 (storm 2) | another 6–12", fluffier; 1"+ total SWE (D-0) | ~12"; 2.8" SWE at Alta-Collins for the event | hit (SWE above his floor) |
 | utah-2025-02-13 (final storm, D-1) | 5–10" (4–8" by first chair) | 10–13" Cottonwoods | slightly low |
@@ -49,9 +50,9 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 - Flags bust potential honestly in warm, split-trough storms ("not an equal-opportunity storm"),
   and his ranges held. `[case:1 utah-2025-12-24]`
 
-- Runs low in cold NW-flow orographic events in LCC (Jan 8 2026), even while calling them
-  "wildcards" with upside; add to his number when the airmass is very cold and the base is down.
-  `[case:1 utah-2026-01-02]`
+- Runs low in cold NW-flow orographic events in LCC (Jan 8 2026; Dec 12 2026, ×2.3 at D-0), even while
+  calling them "wildcards" with upside; add to his number when the airmass is very cold and the base is down.
+  `[case:2 utah-2026-01-02, utah-2026-12-12]`
 
 - Owns misses the next day and says why (Feb 2017: LCC "skunked" by the flow; Nov 2022: no lake
   "cherry on top"). `[case:2 utah-2017-02-06, utah-2022-11-28]`

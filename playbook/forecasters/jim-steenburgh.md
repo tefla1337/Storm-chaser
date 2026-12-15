@@ -13,8 +13,10 @@ Ranges, a "middle of the range" pick, and explicit low confidence where it's ear
 readers to official forecasts and road conditions.
 
 ## Observed tendencies
-- Dec 2026: modest frontal call (2–4" at Alta-Collins, middle of a 0.4–5.8" ensemble range),
-  low confidence in post-frontal amounts. Outcome pending: `live/utah-2026-12-12.md`.
+- Dec 10–12 2026: modest frontal call (2–4" at Alta-Collins, middle of a 0.4–5.8" ensemble range),
+  low confidence in post-frontal amounts, CAMs "band happy". Frontal snow ~1–3" (rough hit); the band formed
+  over Davis County and LCC's snow was mostly orographic, as he said (Dec 12), but he gave no post-frontal
+  number and Alta got 17–18". Right on the mechanism, silent on the total. `[case:1 utah-2026-12-12]`
 
 - Dec 24 2025 (warm AR half): RRFS range 0.45–1.2" water, 3–8" at Collins, rain possible to
   Collins, low-to-moderate confidence. Observed 1.01" / 2": water and rain line right; snow high

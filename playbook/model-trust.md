@@ -25,9 +25,10 @@ reweigh Jan 3)  **Evidence:** `[expert: Jim Steenburgh, 2024-11-05]` `[yours]`  
 weak fronts.  **Status:** trusted (3 seasons)
 **When:** very cold post-frontal NW flow with lasting westerly component. In shallow northerly flow
 the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 2025-02-19]`.
-**Evidence:** `[case:7 utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18, utah-2021-02-11]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
+**Evidence:** `[case:8 utah-2026-12-12, utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18, utah-2021-02-11]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
 (NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition;
-~48 h of moist, unstable NW flow gave the largest LCC outcome on file, far above NWS and the blend `[case:1 utah-2021-02-11]`.)  **Reviewed:** 2026-12-13
+~48 h of moist, unstable NW flow gave the largest LCC outcome on file, far above NWS and the blend `[case:1 utah-2021-02-11]`.)
+On the one verified live call, three lean-high steps all stopped short and even the RRFS mean ran ~30% low `[case:1 utah-2026-12-12]`.  **Reviewed:** 2026-12-15
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
@@ -38,10 +39,10 @@ percentiles; the Teton orographic rule holds here too.  **Status:** working
 **Rule:** don't trust any run's band placement; 3-km models can't resolve the bands and are "band
 happy". Use the ensemble range plus climatology (upper Cottonwoods favored over many events).
 **Status:** working  **Evidence:** `[expert: Jim Steenburgh, 2026-12-10]` `[expert: Evan Thayer, 2026-12-10]`
-`[case:2 utah-2022-11-28, utah-2018-02-18]` (forecast bands missed LCC or added little; the band that
-mattered in 2018 wasn't forecast). In extreme cold (650 hPa below ~-20°C) SLR runs lower and band
+`[case:3 utah-2026-12-12, utah-2022-11-28, utah-2018-02-18]` (forecast bands missed LCC or added little; the band that
+mattered in 2018 wasn't forecast; in Dec 2026 the CAMs placed the band right, Davis County, and LCC's snow was orographic). In extreme cold (650 hPa below ~-20°C) SLR runs lower and band
 amounts disappoint `[expert: Jim Steenburgh, 2018-02-19]`.
-U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior]`.  **Reviewed:** 2026-12-11
+U of U lake-effect probabilities mean "favorable", not "a band will hit" `[prior]`.  **Reviewed:** 2026-12-15
 
 ### Frontal passage
 **Rule:** lay out RRFS ensemble range and mean, HRRR, GFS and the Utah Snow Ensemble; call the
@@ -98,6 +99,13 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 3–4x low; mention upside in the brief, don't chase it (Tier 3: check the morning report).  **Status:** working
 **Evidence:** `[case:2 jackson-2026-03-10, colorado-2026-03-06]` (one wave, both regions) `[expert: Alan Smith, 2026-03-11]`  **Reviewed:** 2026-12-11
 
+## Colorado
+
+### Fast NW-flow front: families split by side of the Divide
+**Rule:** when ECMWF and GEFS split on a fast cold front, expect ECMWF-plus west of the Divide (Park Range, Elks)
+and GEFS or less along it; widen each side's range past its family, not to the envelope.  **Status:** observed
+**Evidence:** `[case:1 colorado-2026-12-12]` (Fri night wave). Three days later unforecast NW-flow fluff favored the Divide (Mon night): a lesson about this front's track, not about NW flow.  **Reviewed:** 2026-12-15
+
 ## Both regions
 
 ### Split or northern-track troughs
@@ -121,10 +129,11 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
 
 ## To track (no verdict yet)
 - **GEFS vs ECMWF ENS at Alta in post-frontal NW flow** (Utah Snow Ensemble): the GEFS cluster ran
-  ~3–4x wetter for three straight runs; the storm landed between the clusters, near the RRFS mean
-  (utah-2026-12-12; partial at logging: Atwater 0.7" water, +13" by Sat 3 pm). Guess: GFS
-  parameterized showers fill the grid box and the downscaling multiplies them up. Log the family
-  split vs observed in `live/` whenever the plume image shows one (`latest/alta.md` SKEW is only a cue to look).
+  ~3–4x wetter for three straight runs; verified, the storm landed between the clusters, about equally far
+  from each, with the RRFS mean closest on water (utah-2026-12-12). Guess: GFS parameterized showers fill the
+  grid box and the downscaling multiplies them up. Don't side with either family on "the calibrated tools
+  agree with ENS" alone. Log the family split vs observed in `live/` whenever the plume image shows one
+  (`latest/alta.md` SKEW is only a cue to look). Proposal to anchor on the RRFS mean: `IMPROVE.md`.
 - **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
   miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.

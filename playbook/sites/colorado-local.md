@@ -10,7 +10,9 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
   numbers east of Vail Pass in SW flow; a Tier 3 day there means Aspen or Steamboat.
   `[expert: Seth Linden, 2026-02-21]` `[case:1 colorado-2026-02-18]`
 - **NW flow**: the north-central mountains tend to over-deliver on forecasts.
-  `[expert: Seth Linden, 2026-12-09]` (see Winter Park below)
+  `[expert: Seth Linden, 2026-12-09]` (see Winter Park below). Dec 14–15 2026: unforecast NW-flow fluff gave
+  Winter Park 6" and A-Basin 5" overnight while Snowmass got 0"; a fast front three days earlier did the reverse
+  (Divide low, west side high) `[case:1 colorado-2026-12-12]`.
 
 ## Winter Park
 - Does best in cold northwest to north-northwest flow with mountaintop temps around 5–10 °F

@@ -25,6 +25,8 @@ Primary input for Aspen (drive-range) calls and a second voice on the I-70 resor
 | colorado-2026-02-18 (after, D-2 → D-0) | Dry Sat–Tue; Sat the finale | Dry Sat–Tue; cold freshies Sat | hit |
 | colorado-2025-03-23 (finale, D-1) | 4–10" Fri night – Sat night; deepest at A-Basin, Loveland, Breck, Copper, Winter Park | 2–12"; A-Basin 9", Winter Park 12", Vail 5" | hit (placement right) |
 | colorado-2025-03-23 (after, D-0) | Dry and very mild Mon–Fri; ski new snow early | Dry, mild week | hit |
+| colorado-2026-12-12 (Fri night, D-0) | Aspen 2–4", conservative, upside if moisture and temps cooperate | Snowmass 7", Highlands 5" | low (upside flagged) |
+| colorado-2026-12-12 (Sun–Mon, D-1) | dusting–3" | Snowmass 1" | hit |
 | jackson-2017-12-27 (Wed wave, D-0) | 4–8" cut to 2–4" | ≤1" | high |
 | jackson-2017-12-27 (main storm, D-1 → D-0) | 12–18"+ → 8–14" | ~2" | far high (mild, jet-dependent) |
 | jackson-2017-02-06 (SW AR wave, D-0) | JHMR 12–18", Targhee 6–12" by Tue AM | 15" / 9" | hit |
