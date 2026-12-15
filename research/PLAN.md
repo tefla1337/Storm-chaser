@@ -215,7 +215,8 @@ observation. Verified from returned data unless marked.
    (`pipeline/README.md`), for a range check against outcomes at season's end. NOAA's archive of past GEFS
    members was sized and is not pulled (1.9 million requests for six seasons; `research-data`, `noaa-sizing/`).
    **Added Dec 15 (Aybars): a daily range test from the Blend.** NOAA's archive holds the Blend's 24 h
-   water percentiles at every lead since May 2020. For six seasons, leads 1 to 7, count how often the
+   water percentiles since May 2020, in the 00/06/12/18z runs only; the 06z run is used (out about an hour
+   later, before the cutoff), with 24 h periods ending every 6 h to 90 h ahead and every 12 h after that. For six seasons, leads 1 to 7, count how often the
    observed 24 h water at each site falls between the 10th and 90th percentile (80% if the product is
    calibrated), by site, lead and season. Single days only (daily percentiles cannot be added into a 3-day
    range), water only, and the percentile product is not the same as the Blend's main 6 h totals, so the
@@ -227,9 +228,10 @@ observation. Verified from returned data unless marked.
    center supplies water.
 4. **Lead time (moved to the Blend, Dec 15, Aybars; scope change after the sizing).** Whole runs of the
    Blend from NOAA's own archive, six seasons (2020–21 to 2025–26), one run a day: the 07z cycle, which is
-   published about an hour later (well before the cutoff in both standard and daylight time), runs 264 h,
-   and whose 6 h totals end at 07z, midnight Mountain standard time (one hour off in daylight time, stated
-   in the findings). Main-file 6 h totals only, never mixed with the percentile files (the two disagree
+   published about an hour later (well before the cutoff in both standard and daylight time), runs 264 h.
+   Its 6 h totals end at 00, 06, 12 and 18z (the pull found this; the plan first said 07z), so a day of
+   four totals ends at 06z: midnight Mountain daylight time, one hour before midnight standard time. The
+   offset is stated in the findings and the matching to observation days is fixed before scoring. Main-file 6 h totals only, never mixed with the percentile files (the two disagree
    for the same day). A 264 h run holds a 3-day window at leads 3, 5 and 7 and a 7-day window at lead 3;
    7-day windows at leads 5 and 7 are out of reach. Two days are missing in January 2021. Six seasons
    still leaves the rare tier as a list of storms; counts are reported with their n, and a notice rule
