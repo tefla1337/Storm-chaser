@@ -15,6 +15,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       stalling the run.
 
 ## Dated
+- [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md` (PR open Dec 15).
+      Next: the backtest probe Action (which models and variables Open-Meteo's past-forecast archive holds
+      at our points), then the design review.
 - [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
       cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
       (`pipeline/REVIEW.md` "PR monitor").
@@ -54,6 +57,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
-- Harvesting: paused; restart on his word, targets in `cases/BACKLOG.md`.
+- Harvest cadence for the research month (Claude proposed up to 2 a day, 1 in 5 spot-checked).
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.

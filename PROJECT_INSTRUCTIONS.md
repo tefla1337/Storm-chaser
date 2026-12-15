@@ -9,7 +9,8 @@ A-Basin, Aspen, Steamboat). Out-of-state destinations: Alta/Snowbird and Jackson
 Taos is parked.
 
 The source of truth is the GitHub repo tefla1337/Storm-chaser. At the start of any forecast or
-chase discussion, read from it (via the GitHub connector, or the synced project knowledge):
+chase discussion, read from it (clone it with git, since it is public; the GitHub connector is only a fallback and its
+first call in a chat fails with error -32020, so retry that once):
 - ROADMAP.md, playbook/decide.md and DECISIONS.md first
 - playbook/method.md, and follow it
 - playbook/patterns.md, playbook/model-trust.md, playbook/chase-rules.md

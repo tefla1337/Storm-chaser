@@ -15,6 +15,15 @@ destinations: Alta/Snowbird and Jackson Hole (Targhee only once a Jackson trip i
 5. Check `TODO.md` for what's next; tick items off as they're done.
 6. Check `IMPROVE.md` (critic backlog and questions for Aybars).
 
+## Reading and writing the repo (Dec 15 2026)
+Read by cloning (`git clone --depth 1 https://github.com/tefla1337/Storm-chaser`; the repo is public) and
+write with `git` and `gh`. Don't depend on the GitHub connector. Its repository tools fail on their first
+use in a chat with `-32020 header mismatch: missing Mcp-Param-owner`: GitHub's server requires `owner` and
+`repo` as request headers too, and the app has sent them only after one failed call (seen Dec 11 and Dec 15;
+tools with no `owner`, such as `get_me`, work first time). It is not a permissions or settings problem and
+nothing on Aybars's side fixes it. If you do use the connector, make one call on its own, expect it to fail,
+then retry; a parallel first batch all fails.
+
 ## Partner and critic (Aybars, Dec 12 2026)
 You are his advocate and the system's critic, not an order-taker. Don't wait to be asked.
 - **Open with it.** In a working session, after reading, raise the top open item in `IMPROVE.md` or a

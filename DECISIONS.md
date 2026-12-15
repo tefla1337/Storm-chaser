@@ -13,6 +13,21 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-15
+- Claude Max for a month (to about Jan 15): spend the extra usage on one-time offline research whose results
+  land in the repo, not on raising the daily running cost. The build hold stays for the live pipeline. Five
+  workstreams approved: backtest of archived forecasts against what fell, the Rendezvous Bowl record, bulk
+  forecaster scoring, harvesting, and more blind second forecasts. → `research/PLAN.md` (PR for ChatGPT's
+  review of the design before any results are read)
+- Backtest feasibility check starts today. → `research/PLAN.md` "Feasibility"
+- Harvesting restarts (supersedes the Dec 13 pause): candidates chosen from the snow record, aimed at
+  2018–19 to 2021–22, and the blank index columns get filled. Cadence still to be set with Aybars. → ROADMAP §2,
+  `cases/BACKLOG.md`
+- Claude coordinates the month from a Fable chat and delegates the workstreams to other Claude sessions; model
+  per workstream is Claude's recommendation. → `research/PLAN.md` "Who runs what"
+- GitHub connector: Aybars asked for the cause to be found for good. Finding and the standing workaround
+  (read by clone, write with git and gh; connector optional). → CLAUDE.md "Reading and writing the repo"
+
 ## 2026-12-14
 - PR 9 (data-branch guard) merged at Aybars's instruction after ChatGPT's review of head f6eed32 found no
   blocker. ChatGPT's push-lease suggestion not taken for now; copying `scores/` to the storms branch is still
@@ -94,7 +109,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - Decision log: keep this file; reviews check it (and the memory file) before proposing. → here, `pipeline/REVIEW.md`
 - Brief keeps the "Moved the call" footer line. → `pipeline/SCAN.md` §3.1
 - Review proposals declined: no tighter build hold; no brief length cap ("I like the new format"). → IMPROVE Done
-- Harvesting paused; on restart, 3–4 a week toward the missing seasons (2018–19 to 2021–22). → ROADMAP §2
+- ~~Harvesting paused; on restart, 3–4 a week toward the missing seasons (2018–19 to 2021–22).~~ (superseded Dec 15: restarted) → ROADMAP §2
 - Independent audit: Tier 1 and Tier 2 fixes approved (exception to the build hold); Tier 3 not yet. → git log
 - Road status: official check at COMMIT and departure morning only (Tier 3: evening before and morning of). → `SCAN.md`
 - Case index built (exception to the build hold): one row per storm phase; lookalikes widen the range,

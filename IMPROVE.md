@@ -34,13 +34,15 @@ process, advocate.
   and reads drier in mountain flow. Proposal: for a week, compare the column with the plume on any
   split day; if the direction keeps disagreeing, show only "families differ" and drop the direction.
   (Claude, Dec 13)
-- [accuracy] **Our ranges are the model envelope, and outcomes land on its edges.** Dec 11–13, two
-  regions: Colorado's D-1 ranges ran GEFS-to-ECMWF and every site finished at or just past an edge
-  (Steamboat, Snowmass over; Winter Park under). Alta finished at the top of 9–14" with the RRFS
-  mean, not the ENS anchor, closest on water (process audits in both `live/` files). Ensembles are
-  underdispersive in the mountains, so an envelope isn't an 80% range. Proposal: when stating a range,
-  go ~a quarter past each family's end; let the scorecard's range hit rate say after ~2 weeks whether
-  that's enough. (Claude, Dec 13, session critic note)
+- [accuracy] **Ranges and confidence labels are uncalibrated.** (two items merged Dec 15) Dec 11–13, two
+  regions: Colorado's D-1 ranges ran GEFS-to-ECMWF and every site finished at or just past an edge; Alta
+  finished at the top of 9–14" with the RRFS mean closest on water (process audits in both `live/` files).
+  Ensembles are underdispersive in the mountains, so an envelope isn't an 80% range. Scorecard caveats:
+  SNOTEL sits lower than the resorts, Dec 13's four NBM windows are shifted 6 h and excluded, skipped rows
+  can hide misses. Proposal: the backtest's range question (`research/PLAN.md`) sets how far past the
+  envelope a range should go; until it reports, go ~a quarter past each family's end. Once a slice of the
+  live scorecard has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit ~80%.
+  (Claude, Dec 12–13; merged Dec 15)
 - [accuracy] **Nothing is verified yet.** 0 of 3 calls scored; the playbook rests on harvested cases and
   expert claims, never on our own scored calls. `live/colorado-2026-12-12` never had a verification
   scheduled; now on Tue Dec 15 with Utah, then Jackson Fri Dec 18. (Claude, Dec 12; review Dec 13)
@@ -49,12 +51,6 @@ process, advocate.
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
   run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 
-- [accuracy] **Watch the scorecard once it has rows: calibration and coverage.** Confidence labels are
-  uncalibrated; the scorecard reports range hit rate by confidence. SNOTEL sits lower than the resorts
-  (water is fair, inches rough); Dec 13's four NBM windows are shifted 6 h and excluded; skipped rows can
-  hide misses. Proposal: after two weeks, check that rows are written every storm day and the misses list
-  is real; once a slice has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit
-  ~80%. (Claude, Dec 12; two items merged Dec 14)
 - [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
   for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
   (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
@@ -124,6 +120,14 @@ process, advocate.
   a dated copy to go back to. ChatGPT also suggested a push lease tied to the observed tip (PR 9 review);
   not done, since each lane has one writer and a concurrency group; revisit if either changes.
   (Claude, Dec 14, session critic note; ChatGPT, 2026-12-14)
+
+- [weight] **The research month can bury the playbook in tables.** Five workstreams will produce far more
+  numbers than the 41 cases did, and the playbook's size limits and "no bloat" rule (ROADMAP §3) were written
+  for a trickle. Nothing yet says how a result becomes a rule. Proposal: data stays on a `research` data
+  branch; each workstream ends in one page of findings and a short list of rule-card changes (or "no
+  change"), which go through the normal ladder and Aybars before the playbook moves; a result that would
+  not change a range, a tool choice or a GO/WATCH/SKIP gets one line and no card. Check at the Jan 10 review.
+  (Claude, Dec 15, session critic note)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
