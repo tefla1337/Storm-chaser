@@ -1,2 +1,3 @@
 run_date,status,cycle_utc,detail
 2021-01-05,fallback,00,06z missing f126
+2021-01-22,gap,,06z missing; 00z missing
