@@ -1,0 +1,1097 @@
+{
+ "built": "2026-12-15T16:40+00:00",
+ "targets": {
+  "alta-collins": {
+   "light_3d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 14.0,
+    "cuts": {
+     "notable": 24.5,
+     "rare": 34.70000000000002,
+     "very rare": 46.5
+    },
+    "per_season": {
+     "notable": 4.318181818181818,
+     "rare": 1.7272727272727273,
+     "very rare": 0.6363636363636364
+    },
+    "season_best_median": 40.75
+   },
+   "powder_days_3d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 2.0,
+     "rare": 3.0,
+     "very rare": 3.0
+    },
+    "per_season": {
+     "notable": 5.7727272727272725,
+     "rare": 1.5454545454545454,
+     "very rare": 1.5454545454545454
+    },
+    "season_best_median": 3.0
+   },
+   "snow_3d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 15.5,
+    "cuts": {
+     "notable": 27.0,
+     "rare": 37.45000000000002,
+     "very rare": 47.0
+    },
+    "per_season": {
+     "notable": 4.954545454545454,
+     "rare": 2.0,
+     "very rare": 0.6818181818181818
+    },
+    "season_best_median": 46.5
+   },
+   "water_3d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 1.41,
+    "cuts": {
+     "notable": 2.1774999999999998,
+     "rare": 3.343,
+     "very rare": 4.329400000000001
+    },
+    "per_season": {
+     "notable": 4.7727272727272725,
+     "rare": 1.9090909090909092,
+     "very rare": 0.5909090909090909
+    },
+    "season_best_median": 4.285
+   },
+   "light_7d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 25.0,
+    "cuts": {
+     "notable": 41.0,
+     "rare": 55.949999999999974,
+     "very rare": 85.075
+    },
+    "per_season": {
+     "notable": 2.3181818181818183,
+     "rare": 0.9090909090909091,
+     "very rare": 0.2727272727272727
+    },
+    "season_best_median": 69.25
+   },
+   "powder_days_7d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 2.0,
+    "cuts": {
+     "notable": 3.0,
+     "rare": 4.0,
+     "very rare": 6.0
+    },
+    "per_season": {
+     "notable": 2.8636363636363638,
+     "rare": 1.7727272727272727,
+     "very rare": 0.3181818181818182
+    },
+    "season_best_median": 4.5
+   },
+   "snow_7d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 33.5,
+    "cuts": {
+     "notable": 49.0,
+     "rare": 68.30000000000003,
+     "very rare": 86.89999999999998
+    },
+    "per_season": {
+     "notable": 2.4545454545454546,
+     "rare": 0.9545454545454546,
+     "very rare": 0.3181818181818182
+    },
+    "season_best_median": 71.25
+   },
+   "water_7d": {
+    "seasons": 22,
+    "left_out": 0,
+    "span": "2004\u20132026",
+    "typical": 2.645,
+    "cuts": {
+     "notable": 4.0175,
+     "rare": 5.995000000000001,
+     "very rare": 6.9728
+    },
+    "per_season": {
+     "notable": 2.3181818181818183,
+     "rare": 0.9545454545454546,
+     "very rare": 0.3181818181818182
+    },
+    "season_best_median": 6.3100000000000005
+   }
+  },
+  "766:UT:SNTL": {
+   "name": "Snowbird",
+   "for": "Alta/Snowbird",
+   "cold_snow_3d": {
+    "seasons": 23,
+    "left_out": 14,
+    "span": "2002\u20132026",
+    "typical": 9.0,
+    "cuts": {
+     "notable": 14.0,
+     "rare": 20.0,
+     "very rare": 25.19999999999999
+    },
+    "per_season": {
+     "notable": 4.304347826086956,
+     "rare": 1.608695652173913,
+     "very rare": 0.4782608695652174
+    },
+    "season_best_median": 25.0
+   },
+   "cold_water_3d": {
+    "seasons": 23,
+    "left_out": 14,
+    "span": "2002\u20132026",
+    "typical": 0.9000000000000012,
+    "cuts": {
+     "notable": 1.5999999999999996,
+     "rare": 2.2000000000000024,
+     "very rare": 3.299999999999999
+    },
+    "per_season": {
+     "notable": 4.434782608695652,
+     "rare": 1.7391304347826086,
+     "very rare": 0.5652173913043478
+    },
+    "season_best_median": 2.9000000000000057
+   },
+   "water_3d": {
+    "seasons": 37,
+    "left_out": 0,
+    "span": "1989\u20132026",
+    "typical": 1.1000000000000014,
+    "cuts": {
+     "notable": 1.8000000000000034,
+     "rare": 2.8000000000000007,
+     "very rare": 3.732999999999994
+    },
+    "per_season": {
+     "notable": 4.675675675675675,
+     "rare": 1.945945945945946,
+     "very rare": 0.5675675675675675
+    },
+    "season_best_median": 3.5
+   },
+   "cold_snow_7d": {
+    "seasons": 23,
+    "left_out": 14,
+    "span": "2002\u20132026",
+    "typical": 14.0,
+    "cuts": {
+     "notable": 21.25,
+     "rare": 33.19999999999999,
+     "very rare": 43.03
+    },
+    "per_season": {
+     "notable": 2.1739130434782608,
+     "rare": 0.8695652173913043,
+     "very rare": 0.2608695652173913
+    },
+    "season_best_median": 36.0
+   },
+   "cold_water_7d": {
+    "seasons": 23,
+    "left_out": 14,
+    "span": "2002\u20132026",
+    "typical": 1.6999999999999997,
+    "cuts": {
+     "notable": 2.6000000000000014,
+     "rare": 4.049999999999999,
+     "very rare": 4.984999999999999
+    },
+    "per_season": {
+     "notable": 2.3043478260869565,
+     "rare": 0.9130434782608695,
+     "very rare": 0.30434782608695654
+    },
+    "season_best_median": 4.400000000000002
+   },
+   "water_7d": {
+    "seasons": 37,
+    "left_out": 0,
+    "span": "1989\u20132026",
+    "typical": 2.3000000000000007,
+    "cuts": {
+     "notable": 3.574999999999996,
+     "rare": 4.899999999999999,
+     "very rare": 5.900000000000001
+    },
+    "per_season": {
+     "notable": 2.3513513513513513,
+     "rare": 0.972972972972973,
+     "very rare": 0.2972972972972973
+    },
+    "season_best_median": 5.199999999999999
+   }
+  },
+  "689:WY:SNTL": {
+   "name": "Phillips Bench (Teton Pass)",
+   "for": "Jackson Hole",
+   "cold_snow_3d": {
+    "seasons": 24,
+    "left_out": 23,
+    "span": "2002\u20132026",
+    "typical": 7.0,
+    "cuts": {
+     "notable": 10.0,
+     "rare": 15.0,
+     "very rare": 19.329999999999984
+    },
+    "per_season": {
+     "notable": 4.833333333333333,
+     "rare": 1.8333333333333333,
+     "very rare": 0.5
+    },
+    "season_best_median": 19.0
+   },
+   "cold_water_3d": {
+    "seasons": 38,
+    "left_out": 9,
+    "span": "1988\u20132026",
+    "typical": 0.6000000000000014,
+    "cuts": {
+     "notable": 1.2000000000000004,
+     "rare": 1.8000000000000003,
+     "very rare": 2.5
+    },
+    "per_season": {
+     "notable": 4.7368421052631575,
+     "rare": 1.9210526315789473,
+     "very rare": 0.631578947368421
+    },
+    "season_best_median": 2.3499999999999996
+   },
+   "water_3d": {
+    "seasons": 45,
+    "left_out": 2,
+    "span": "1980\u20132026",
+    "typical": 0.8000000000000007,
+    "cuts": {
+     "notable": 1.3999999999999986,
+     "rare": 1.9000000000000004,
+     "very rare": 2.703999999999999
+    },
+    "per_season": {
+     "notable": 4.711111111111111,
+     "rare": 2.066666666666667,
+     "very rare": 0.5555555555555556
+    },
+    "season_best_median": 2.5
+   },
+   "cold_snow_7d": {
+    "seasons": 24,
+    "left_out": 23,
+    "span": "2002\u20132026",
+    "typical": 12.0,
+    "cuts": {
+     "notable": 18.0,
+     "rare": 24.0,
+     "very rare": 30.0
+    },
+    "per_season": {
+     "notable": 2.3333333333333335,
+     "rare": 0.9583333333333334,
+     "very rare": 0.3333333333333333
+    },
+    "season_best_median": 26.0
+   },
+   "cold_water_7d": {
+    "seasons": 38,
+    "left_out": 9,
+    "span": "1988\u20132026",
+    "typical": 1.4000000000000004,
+    "cuts": {
+     "notable": 2.3499999999999996,
+     "rare": 3.1999999999999984,
+     "very rare": 4.2
+    },
+    "per_season": {
+     "notable": 2.289473684210526,
+     "rare": 0.9210526315789473,
+     "very rare": 0.3157894736842105
+    },
+    "season_best_median": 3.4000000000000004
+   },
+   "water_7d": {
+    "seasons": 45,
+    "left_out": 2,
+    "span": "1980\u20132026",
+    "typical": 1.8000000000000003,
+    "cuts": {
+     "notable": 2.6999999999999993,
+     "rare": 3.400000000000001,
+     "very rare": 4.449000000000003
+    },
+    "per_season": {
+     "notable": 2.4,
+     "rare": 0.9333333333333333,
+     "very rare": 0.28888888888888886
+    },
+    "season_best_median": 3.6000000000000014
+   }
+  },
+  "1082:WY:SNTL": {
+   "name": "Grand Targhee",
+   "for": "Grand Targhee",
+   "cold_snow_3d": {
+    "seasons": 18,
+    "left_out": 2,
+    "span": "2006\u20132024",
+    "typical": 8.0,
+    "cuts": {
+     "notable": 12.0,
+     "rare": 17.0,
+     "very rare": 24.0
+    },
+    "per_season": {
+     "notable": 5.555555555555555,
+     "rare": 2.1666666666666665,
+     "very rare": 0.6666666666666666
+    },
+    "season_best_median": 23.5
+   },
+   "cold_water_3d": {
+    "seasons": 18,
+    "left_out": 2,
+    "span": "2006\u20132024",
+    "typical": 0.6999999999999993,
+    "cuts": {
+     "notable": 1.2000000000000024,
+     "rare": 1.7900000000000011,
+     "very rare": 2.3999999999999986
+    },
+    "per_season": {
+     "notable": 5.333333333333333,
+     "rare": 2.1666666666666665,
+     "very rare": 0.7222222222222222
+    },
+    "season_best_median": 2.55
+   },
+   "water_3d": {
+    "seasons": 19,
+    "left_out": 1,
+    "span": "2006\u20132025",
+    "typical": 0.8000000000000007,
+    "cuts": {
+     "notable": 1.3000000000000007,
+     "rare": 1.8199999999999992,
+     "very rare": 2.5659999999999967
+    },
+    "per_season": {
+     "notable": 5.368421052631579,
+     "rare": 2.0,
+     "very rare": 0.631578947368421
+    },
+    "season_best_median": 2.5999999999999996
+   },
+   "cold_snow_7d": {
+    "seasons": 18,
+    "left_out": 2,
+    "span": "2006\u20132024",
+    "typical": 16.0,
+    "cuts": {
+     "notable": 22.0,
+     "rare": 28.599999999999994,
+     "very rare": 35.079999999999984
+    },
+    "per_season": {
+     "notable": 2.611111111111111,
+     "rare": 0.9444444444444444,
+     "very rare": 0.2777777777777778
+    },
+    "season_best_median": 30.0
+   },
+   "cold_water_7d": {
+    "seasons": 18,
+    "left_out": 2,
+    "span": "2006\u20132024",
+    "typical": 1.6999999999999993,
+    "cuts": {
+     "notable": 2.5,
+     "rare": 3.0,
+     "very rare": 3.886
+    },
+    "per_season": {
+     "notable": 2.5555555555555554,
+     "rare": 1.0555555555555556,
+     "very rare": 0.3333333333333333
+    },
+    "season_best_median": 3.5500000000000007
+   },
+   "water_7d": {
+    "seasons": 19,
+    "left_out": 1,
+    "span": "2006\u20132025",
+    "typical": 1.8000000000000007,
+    "cuts": {
+     "notable": 2.6999999999999993,
+     "rare": 3.2000000000000024,
+     "very rare": 4.199999999999999
+    },
+    "per_season": {
+     "notable": 2.473684210526316,
+     "rare": 1.0,
+     "very rare": 0.3684210526315789
+    },
+    "season_best_median": 3.6999999999999993
+   }
+  },
+  "825:CO:SNTL": {
+   "name": "Tower (Buffalo Pass)",
+   "for": "Steamboat",
+   "cold_snow_3d": {
+    "seasons": 16,
+    "left_out": 31,
+    "span": "2010\u20132026",
+    "typical": 9.0,
+    "cuts": {
+     "notable": 14.0,
+     "rare": 19.600000000000023,
+     "very rare": 25.75999999999999
+    },
+    "per_season": {
+     "notable": 4.875,
+     "rare": 1.9375,
+     "very rare": 0.625
+    },
+    "season_best_median": 25.5
+   },
+   "cold_water_3d": {
+    "seasons": 37,
+    "left_out": 10,
+    "span": "1986\u20132026",
+    "typical": 0.9000000000000021,
+    "cuts": {
+     "notable": 1.6000000000000014,
+     "rare": 2.510000000000002,
+     "very rare": 3.400000000000001
+    },
+    "per_season": {
+     "notable": 5.5675675675675675,
+     "rare": 2.135135135135135,
+     "very rare": 0.6486486486486487
+    },
+    "season_best_median": 3.3999999999999995
+   },
+   "water_3d": {
+    "seasons": 47,
+    "left_out": 0,
+    "span": "1979\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.6999999999999993,
+     "rare": 2.570000000000003,
+     "very rare": 3.4000000000000004
+    },
+    "per_season": {
+     "notable": 5.23404255319149,
+     "rare": 2.0851063829787235,
+     "very rare": 0.6382978723404256
+    },
+    "season_best_median": 3.3000000000000007
+   },
+   "cold_snow_7d": {
+    "seasons": 16,
+    "left_out": 31,
+    "span": "2010\u20132026",
+    "typical": 17.0,
+    "cuts": {
+     "notable": 25.0,
+     "rare": 31.5,
+     "very rare": 39.0
+    },
+    "per_season": {
+     "notable": 2.375,
+     "rare": 0.9375,
+     "very rare": 0.375
+    },
+    "season_best_median": 34.0
+   },
+   "cold_water_7d": {
+    "seasons": 37,
+    "left_out": 10,
+    "span": "1986\u20132026",
+    "typical": 2.1999999999999993,
+    "cuts": {
+     "notable": 3.5,
+     "rare": 4.639999999999998,
+     "very rare": 5.999999999999999
+    },
+    "per_season": {
+     "notable": 2.4324324324324325,
+     "rare": 0.9459459459459459,
+     "very rare": 0.2972972972972973
+    },
+    "season_best_median": 4.900000000000002
+   },
+   "water_7d": {
+    "seasons": 47,
+    "left_out": 0,
+    "span": "1979\u20132026",
+    "typical": 2.3000000000000007,
+    "cuts": {
+     "notable": 3.4000000000000017,
+     "rare": 4.699999999999999,
+     "very rare": 6.0
+    },
+    "per_season": {
+     "notable": 2.3617021276595747,
+     "rare": 0.9574468085106383,
+     "very rare": 0.2978723404255319
+    },
+    "season_best_median": 5.0
+   }
+  },
+  "335:CO:SNTL": {
+   "name": "Berthoud Summit",
+   "for": "Winter Park",
+   "cold_snow_3d": {
+    "seasons": 22,
+    "left_out": 26,
+    "span": "2002\u20132026",
+    "typical": 5.0,
+    "cuts": {
+     "notable": 8.0,
+     "rare": 12.900000000000034,
+     "very rare": 17.0
+    },
+    "per_season": {
+     "notable": 5.818181818181818,
+     "rare": 2.0,
+     "very rare": 0.8181818181818182
+    },
+    "season_best_median": 17.0
+   },
+   "cold_water_3d": {
+    "seasons": 38,
+    "left_out": 10,
+    "span": "1985\u20132026",
+    "typical": 0.5999999999999996,
+    "cuts": {
+     "notable": 0.9000000000000004,
+     "rare": 1.3000000000000007,
+     "very rare": 2.0999999999999996
+    },
+    "per_season": {
+     "notable": 5.605263157894737,
+     "rare": 2.3684210526315788,
+     "very rare": 0.6842105263157895
+    },
+    "season_best_median": 2.1000000000000005
+   },
+   "water_3d": {
+    "seasons": 48,
+    "left_out": 0,
+    "span": "1978\u20132026",
+    "typical": 0.6000000000000014,
+    "cuts": {
+     "notable": 1.0,
+     "rare": 1.3999999999999986,
+     "very rare": 2.1000000000000014
+    },
+    "per_season": {
+     "notable": 5.104166666666667,
+     "rare": 2.0625,
+     "very rare": 0.6458333333333334
+    },
+    "season_best_median": 2.1000000000000005
+   },
+   "cold_snow_7d": {
+    "seasons": 22,
+    "left_out": 26,
+    "span": "2002\u20132026",
+    "typical": 12.0,
+    "cuts": {
+     "notable": 16.0,
+     "rare": 20.0,
+     "very rare": 26.0
+    },
+    "per_season": {
+     "notable": 2.4545454545454546,
+     "rare": 0.9545454545454546,
+     "very rare": 0.3181818181818182
+    },
+    "season_best_median": 22.5
+   },
+   "cold_water_7d": {
+    "seasons": 38,
+    "left_out": 10,
+    "span": "1985\u20132026",
+    "typical": 1.3000000000000007,
+    "cuts": {
+     "notable": 1.9000000000000001,
+     "rare": 2.5999999999999996,
+     "very rare": 3.5
+    },
+    "per_season": {
+     "notable": 2.3157894736842106,
+     "rare": 0.9473684210526315,
+     "very rare": 0.3157894736842105
+    },
+    "season_best_median": 2.849999999999999
+   },
+   "water_7d": {
+    "seasons": 48,
+    "left_out": 0,
+    "span": "1978\u20132026",
+    "typical": 1.3999999999999986,
+    "cuts": {
+     "notable": 2.0,
+     "rare": 2.7,
+     "very rare": 3.5
+    },
+    "per_season": {
+     "notable": 2.4166666666666665,
+     "rare": 0.9375,
+     "very rare": 0.3125
+    },
+    "season_best_median": 2.9000000000000012
+   }
+  },
+  "505:CO:SNTL": {
+   "name": "Grizzly Peak",
+   "for": "A-Basin",
+   "cold_snow_3d": {
+    "seasons": 17,
+    "left_out": 29,
+    "span": "2009\u20132026",
+    "typical": 5.0,
+    "cuts": {
+     "notable": 8.0,
+     "rare": 13.0,
+     "very rare": 18.0
+    },
+    "per_season": {
+     "notable": 4.294117647058823,
+     "rare": 1.8235294117647058,
+     "very rare": 0.6470588235294118
+    },
+    "season_best_median": 17.0
+   },
+   "cold_water_3d": {
+    "seasons": 41,
+    "left_out": 5,
+    "span": "1983\u20132026",
+    "typical": 0.40000000000000036,
+    "cuts": {
+     "notable": 0.7000000000000002,
+     "rare": 1.1999999999999993,
+     "very rare": 1.9000000000000004
+    },
+    "per_season": {
+     "notable": 4.951219512195122,
+     "rare": 1.975609756097561,
+     "very rare": 0.6341463414634146
+    },
+    "season_best_median": 1.9
+   },
+   "water_3d": {
+    "seasons": 46,
+    "left_out": 0,
+    "span": "1980\u20132026",
+    "typical": 0.5,
+    "cuts": {
+     "notable": 0.8000000000000003,
+     "rare": 1.3000000000000007,
+     "very rare": 2.0
+    },
+    "per_season": {
+     "notable": 4.304347826086956,
+     "rare": 1.826086956521739,
+     "very rare": 0.6086956521739131
+    },
+    "season_best_median": 1.9000000000000001
+   },
+   "cold_snow_7d": {
+    "seasons": 17,
+    "left_out": 29,
+    "span": "2009\u20132026",
+    "typical": 10.0,
+    "cuts": {
+     "notable": 14.0,
+     "rare": 20.0,
+     "very rare": 24.939999999999998
+    },
+    "per_season": {
+     "notable": 2.3529411764705883,
+     "rare": 1.0588235294117647,
+     "very rare": 0.29411764705882354
+    },
+    "season_best_median": 20.0
+   },
+   "cold_water_7d": {
+    "seasons": 41,
+    "left_out": 5,
+    "span": "1983\u20132026",
+    "typical": 0.9000000000000004,
+    "cuts": {
+     "notable": 1.4000000000000004,
+     "rare": 2.2,
+     "very rare": 3.243000000000001
+    },
+    "per_season": {
+     "notable": 2.4634146341463414,
+     "rare": 0.975609756097561,
+     "very rare": 0.2926829268292683
+    },
+    "season_best_median": 2.3999999999999995
+   },
+   "water_7d": {
+    "seasons": 46,
+    "left_out": 0,
+    "span": "1980\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.5,
+     "rare": 2.3,
+     "very rare": 3.563999999999999
+    },
+    "per_season": {
+     "notable": 2.4782608695652173,
+     "rare": 0.9130434782608695,
+     "very rare": 0.2826086956521739
+    },
+    "season_best_median": 2.6
+   }
+  },
+  "602:CO:SNTL": {
+   "name": "Loveland Basin",
+   "for": "A-Basin",
+   "cold_snow_3d": {
+    "seasons": 19,
+    "left_out": 15,
+    "span": "2005\u20132026",
+    "typical": 5.0,
+    "cuts": {
+     "notable": 8.0,
+     "rare": 12.400000000000034,
+     "very rare": 16.620000000000005
+    },
+    "per_season": {
+     "notable": 4.7894736842105265,
+     "rare": 1.8421052631578947,
+     "very rare": 0.5789473684210527
+    },
+    "season_best_median": 14.0
+   },
+   "cold_water_3d": {
+    "seasons": 32,
+    "left_out": 2,
+    "span": "1994\u20132026",
+    "typical": 0.40000000000000036,
+    "cuts": {
+     "notable": 0.7000000000000002,
+     "rare": 1.1800000000000066,
+     "very rare": 1.603999999999996
+    },
+    "per_season": {
+     "notable": 5.0625,
+     "rare": 2.0,
+     "very rare": 0.59375
+    },
+    "season_best_median": 1.5
+   },
+   "water_3d": {
+    "seasons": 34,
+    "left_out": 0,
+    "span": "1992\u20132026",
+    "typical": 0.5,
+    "cuts": {
+     "notable": 0.8000000000000007,
+     "rare": 1.2000000000000002,
+     "very rare": 1.7000000000000002
+    },
+    "per_season": {
+     "notable": 4.470588235294118,
+     "rare": 1.7941176470588236,
+     "very rare": 0.5882352941176471
+    },
+    "season_best_median": 1.5
+   },
+   "cold_snow_7d": {
+    "seasons": 19,
+    "left_out": 15,
+    "span": "2005\u20132026",
+    "typical": 10.0,
+    "cuts": {
+     "notable": 14.0,
+     "rare": 20.0,
+     "very rare": 25.78
+    },
+    "per_season": {
+     "notable": 2.526315789473684,
+     "rare": 1.0,
+     "very rare": 0.3157894736842105
+    },
+    "season_best_median": 22.0
+   },
+   "cold_water_7d": {
+    "seasons": 32,
+    "left_out": 2,
+    "span": "1994\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.5,
+     "rare": 2.1100000000000034,
+     "very rare": 2.905999999999995
+    },
+    "per_season": {
+     "notable": 2.5625,
+     "rare": 0.9375,
+     "very rare": 0.28125
+    },
+    "season_best_median": 2.4
+   },
+   "water_7d": {
+    "seasons": 34,
+    "left_out": 0,
+    "span": "1992\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.5999999999999996,
+     "rare": 2.1699999999999986,
+     "very rare": 2.9610000000000016
+    },
+    "per_season": {
+     "notable": 2.3529411764705883,
+     "rare": 0.9411764705882353,
+     "very rare": 0.29411764705882354
+    },
+    "season_best_median": 2.4000000000000004
+   }
+  },
+  "415:CO:SNTL": {
+   "name": "Copper Mountain",
+   "for": "Copper",
+   "cold_snow_3d": {
+    "seasons": 21,
+    "left_out": 27,
+    "span": "2005\u20132026",
+    "typical": 5.0,
+    "cuts": {
+     "notable": 7.0,
+     "rare": 10.0,
+     "very rare": 17.25999999999999
+    },
+    "per_season": {
+     "notable": 5.523809523809524,
+     "rare": 2.142857142857143,
+     "very rare": 0.5238095238095238
+    },
+    "season_best_median": 14.0
+   },
+   "cold_water_3d": {
+    "seasons": 40,
+    "left_out": 8,
+    "span": "1985\u20132026",
+    "typical": 0.40000000000000036,
+    "cuts": {
+     "notable": 0.6000000000000014,
+     "rare": 1.0,
+     "very rare": 1.5
+    },
+    "per_season": {
+     "notable": 4.875,
+     "rare": 2.0,
+     "very rare": 0.6
+    },
+    "season_best_median": 1.2999999999999998
+   },
+   "water_3d": {
+    "seasons": 48,
+    "left_out": 0,
+    "span": "1978\u20132026",
+    "typical": 0.5,
+    "cuts": {
+     "notable": 0.7000000000000011,
+     "rare": 1.0999999999999996,
+     "very rare": 1.5
+    },
+    "per_season": {
+     "notable": 4.479166666666667,
+     "rare": 2.0,
+     "very rare": 0.7291666666666666
+    },
+    "season_best_median": 1.5
+   },
+   "cold_snow_7d": {
+    "seasons": 21,
+    "left_out": 27,
+    "span": "2005\u20132026",
+    "typical": 9.0,
+    "cuts": {
+     "notable": 12.5,
+     "rare": 19.400000000000006,
+     "very rare": 23.419999999999987
+    },
+    "per_season": {
+     "notable": 2.238095238095238,
+     "rare": 0.9047619047619048,
+     "very rare": 0.2857142857142857
+    },
+    "season_best_median": 19.0
+   },
+   "cold_water_7d": {
+    "seasons": 40,
+    "left_out": 8,
+    "span": "1985\u20132026",
+    "typical": 0.8999999999999995,
+    "cuts": {
+     "notable": 1.3000000000000007,
+     "rare": 1.8000000000000007,
+     "very rare": 2.5
+    },
+    "per_season": {
+     "notable": 2.475,
+     "rare": 0.975,
+     "very rare": 0.35
+    },
+    "season_best_median": 2.0
+   },
+   "water_7d": {
+    "seasons": 48,
+    "left_out": 0,
+    "span": "1978\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.4000000000000004,
+     "rare": 2.0,
+     "very rare": 2.5740000000000007
+    },
+    "per_season": {
+     "notable": 2.4166666666666665,
+     "rare": 0.9791666666666666,
+     "very rare": 0.2916666666666667
+    },
+    "season_best_median": 2.25
+   }
+  },
+  "542:CO:SNTL": {
+   "name": "Independence Pass",
+   "for": "Aspen/Snowmass (proxies)",
+   "cold_snow_3d": {
+    "seasons": 19,
+    "left_out": 27,
+    "span": "2006\u20132026",
+    "typical": 5.0,
+    "cuts": {
+     "notable": 8.0,
+     "rare": 13.0,
+     "very rare": 17.430000000000007
+    },
+    "per_season": {
+     "notable": 4.7368421052631575,
+     "rare": 1.736842105263158,
+     "very rare": 0.5263157894736842
+    },
+    "season_best_median": 17.0
+   },
+   "cold_water_3d": {
+    "seasons": 39,
+    "left_out": 7,
+    "span": "1985\u20132026",
+    "typical": 0.5,
+    "cuts": {
+     "notable": 0.7000000000000002,
+     "rare": 1.0999999999999996,
+     "very rare": 1.6
+    },
+    "per_season": {
+     "notable": 5.153846153846154,
+     "rare": 2.0256410256410255,
+     "very rare": 0.5897435897435898
+    },
+    "season_best_median": 1.5
+   },
+   "water_3d": {
+    "seasons": 46,
+    "left_out": 0,
+    "span": "1980\u20132026",
+    "typical": 0.5,
+    "cuts": {
+     "notable": 0.8000000000000007,
+     "rare": 1.100000000000001,
+     "very rare": 1.7000000000000002
+    },
+    "per_season": {
+     "notable": 4.521739130434782,
+     "rare": 1.7608695652173914,
+     "very rare": 0.5652173913043478
+    },
+    "season_best_median": 1.5
+   },
+   "cold_snow_7d": {
+    "seasons": 19,
+    "left_out": 27,
+    "span": "2006\u20132026",
+    "typical": 9.0,
+    "cuts": {
+     "notable": 14.0,
+     "rare": 18.0,
+     "very rare": 22.840000000000003
+    },
+    "per_season": {
+     "notable": 2.6842105263157894,
+     "rare": 1.2105263157894737,
+     "very rare": 0.3157894736842105
+    },
+    "season_best_median": 19.0
+   },
+   "cold_water_7d": {
+    "seasons": 39,
+    "left_out": 7,
+    "span": "1985\u20132026",
+    "typical": 1.0,
+    "cuts": {
+     "notable": 1.4000000000000017,
+     "rare": 1.9000000000000001,
+     "very rare": 2.68699999999999
+    },
+    "per_season": {
+     "notable": 2.3076923076923075,
+     "rare": 0.9230769230769231,
+     "very rare": 0.28205128205128205
+    },
+    "season_best_median": 2.0999999999999996
+   },
+   "water_7d": {
+    "seasons": 46,
+    "left_out": 0,
+    "span": "1980\u20132026",
+    "typical": 1.0999999999999996,
+    "cuts": {
+     "notable": 1.5,
+     "rare": 2.0,
+     "very rare": 2.9
+    },
+    "per_season": {
+     "notable": 2.5434782608695654,
+     "rare": 0.9782608695652174,
+     "very rare": 0.2826086956521739
+    },
+    "season_best_median": 2.2000000000000006
+   }
+  }
+ }
+}
