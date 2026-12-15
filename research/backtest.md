@@ -34,8 +34,7 @@ the Blend, late January 2024 to April 2025 for the others.
   Pooling hides gauges where the Blend holds far less than fell: Tower, 0.19" a day against 0.25", then 0.14" against
   0.20" (n=152, L1, [S]).
 - **Cannot say:** a Blend 0.50"+ day at Alta at 1 to 2 days; any forecast of 1.00"+ (at most 10 days a Blend cell); snow
-  amounts, ensembles, a brief's ranges, the Utah Snow Ensemble, RRFS, HRRR; any resort stake but Alta's; a fresh
-  day-before run.
+  amounts, any ensemble, a brief's ranges, RRFS, HRRR; any resort stake but Alta's; a fresh day-before run.
 
 ## Table 1: the Blend, observed water given the forecast [F]. Each cell: 2024–25 · 2025–26
 | Observed at | Blend said | L1 | L2 | L3 | L4 | L5 | L6 |
