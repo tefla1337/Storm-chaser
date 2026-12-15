@@ -40,6 +40,7 @@ MIN_N = 20           # PLAN.md "Counts": fewer site-days print as "too few"
 WATER_FLAG_IN = 0.25  # storm-day subgroup, water test
 SNOW_FLAG_IN = 3.0    # storm-day subgroup, stake test
 BLEND_MARGIN = dt.timedelta(hours=3)
+GATE_MIN_VERSION = 2  # gate v1 skipped hours its predicted run did not reach, so a wrong run length passed
 STAKE_REPORT_HOUR = 4  # Alta-Collins: "24 h to the early-morning report", storm totals tallied at 4 am (obs.json)
 
 # Run cycles and lengths (hours). Lengths are the longest each cycle is known to run, so the rule never
@@ -265,7 +266,8 @@ def gate_passed(root, model):
     f = root / "gate" / f"{model}.json"
     if not f.exists():
         return False
-    return bool(json.loads(f.read_text()).get("result", {}).get("pass"))
+    r = json.loads(f.read_text()).get("result", {})
+    return bool(r.get("pass")) and r.get("version", 1) >= GATE_MIN_VERSION
 
 
 # ---------------------------------------------------------------- observation series

@@ -138,7 +138,7 @@ with tempfile.TemporaryDirectory() as tmp:
         write_csv(root / "prev" / m / "CLN_2024.csv", ["time"] + [f"p{k}" for k in range(2, 8)],
                   [[x.strftime("%Y-%m-%dT%H:%M")] + [0.5] * 6 for x in hrs])
         (root / "gate").mkdir(parents=True, exist_ok=True)
-        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {"pass": m != "gem_global"}}))
+        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {"pass": m != "gem_global", "version": 2}}))
     write_csv(root / "l0_700" / "CLN_2024.csv", ["time", "t", "ws", "wd"],
               [[x.strftime("%Y-%m-%dT%H:%M"), -12.0, 30.0, 300.0] for x in hrs])
     acc, rows = 10.0, []
@@ -155,6 +155,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not bs.gate_passed(root, "gem_global") and bs.gate_passed(root, "gfs_global")
           and not bs.gate_passed(root, "no_such_model"),
           "gate: a failed or missing gate result is not a pass")
+    (root / "gate" / "v1.json").write_text(json.dumps({"result": {"pass": True}}))
+    check(not bs.gate_passed(root, "v1"), "gate: a pass from gate version 1 (skipped unreached hours) is not accepted")
     buf = io.StringIO()
     try:
         with contextlib.redirect_stderr(buf):
@@ -196,6 +198,53 @@ with tempfile.TemporaryDirectory() as tmp:
           "stake rows: 24 h to the 04 MT report, snow flag from the stake's own snow")
     q3 = (out / "q3_ratio.md").read_text()
     check("| cold |" in q3 and "| 20-40 kt |" in q3 and "| NW |" in q3, "question 3 tables by temperature, speed, direction")
+
+# --- the reconstruction gate itself (synthetic API answers, no network): passes when the stitching rule
+#     holds, fails when a run is shorter than MODELS assumes (an IFS 0.25 06z run stopping at 90 h)
+import backtest_fetch as bf  # noqa: E402
+
+
+def fake_api(model, true_len06):
+    def val(run, t):
+        return round(0.2 + 0.1 * ((run.day * 24 + run.hour + t.hour) % 9), 1)
+
+    def true_source(t, k):
+        r = bs.source_run(model, t, k)
+        while r.hour % 12 == 6 and t - r > dt.timedelta(hours=true_len06):
+            r -= dt.timedelta(hours=6)
+        return r
+
+    def get(url, params, tries=3):
+        n = len(params["latitude"].split(","))
+        if url == bf.PREV:
+            a = dt.datetime.fromisoformat(params["start_date"]).replace(tzinfo=UTC)
+            b = dt.datetime.fromisoformat(params["end_date"]).replace(tzinfo=UTC) + dt.timedelta(hours=23)
+            ts = [a + bs.H * i for i in range(int((b - a) / bs.H) + 1)]
+            h = {"time": [t.strftime("%Y-%m-%dT%H:%M") for t in ts]}
+            for k in range(2, bs.MAX_K + 1):
+                h[f"precipitation_previous_day{k}"] = [val(true_source(t, k), t) for t in ts]
+            return [{"hourly": h} for _ in range(n)]
+        run = dt.datetime.fromisoformat(params["run"]).replace(tzinfo=UTC)
+        length = true_len06 if run.hour % 12 == 6 else 360
+        ts = [run + bs.H * i for i in range(1, 24 * params["forecast_days"])]
+        h = {"time": [t.strftime("%Y-%m-%dT%H:%M") for t in ts],
+             "precipitation": [val(run, t) if t - run <= dt.timedelta(hours=length) else None for t in ts]}
+        return [{"hourly": h} for _ in range(n)]
+    return get
+
+
+sites = [{"code": "A", "lat": 40.0, "lon": -111.0}, {"code": "B", "lat": 43.0, "lon": -110.0}]
+real_get = bf.get
+for true_len, want in ((144, True), (90, False)):
+    with tempfile.TemporaryDirectory() as tmp:
+        bf.get = fake_api("ecmwf_ifs025", true_len)
+        log = []
+        bf.gate("ecmwf_ifs025", sites, pathlib.Path(tmp), log)
+        res = json.loads((pathlib.Path(tmp) / "gate" / "ecmwf_ifs025.json").read_text())["result"]
+        check(res["pass"] is want and res["version"] == bf.GATE_VERSION,
+              f"gate {'passes' if want else 'fails'} when the 06z runs are {true_len} h long "
+              f"(06z-run hours rebuilt {res['run06_matched']}/{res['run06_checked']})")
+bf.get = real_get
 
 # --- bins (cases/_template.md: warm > 0, mild 0 to -5, cool -5 to -10, cold -10 to -15, very cold < -15)
 check([bs.temp_bin(x) for x in (0.1, 0, -5, -5.1, -10, -15, -15.1)] == ["warm", "mild", "mild", "cool", "cool", "cold", "very cold"],

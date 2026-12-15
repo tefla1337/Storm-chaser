@@ -61,6 +61,8 @@ GATE_TOL_MM = 0.051   # values come rounded to 0.1 mm
 GATE_WET_MM = 0.1
 GATE_PASS = 0.95      # share of wet hours, and of hours from 06z runs, that must rebuild
 GATE_MIN_WET = 30
+GATE_VERSION = 2      # 2: a predicted run with no value at the hour counts as a mismatch (v1 skipped it)
+GATE_FETCH_DAYS = 9   # forecast_days asked of each whole run
 
 
 class RateLimited(Exception):
@@ -191,7 +193,7 @@ def clock_check(out, triplet, log):
 # ---------------------------------------------------------------- reconstruction gate
 def gate(model, sites, root, log):
     f = root / "gate" / f"{model}.json"
-    if f.exists():
+    if f.exists() and json.loads(f.read_text())["result"].get("version") == GATE_VERSION:
         return
     lat = ",".join(str(s["lat"]) for s in sites)
     lon = ",".join(str(s["lon"]) for s in sites)
@@ -213,7 +215,7 @@ def gate(model, sites, root, log):
     whole = {}
     for r in runs:
         w = get(SINGLE, {"latitude": lat, "longitude": lon, "models": model, "hourly": "precipitation",
-                         "run": r.strftime("%Y-%m-%dT%H:00"), "forecast_days": 9})
+                         "run": r.strftime("%Y-%m-%dT%H:00"), "forecast_days": GATE_FETCH_DAYS})
         if "_error" in w:
             whole[r] = None
             continue
@@ -228,19 +230,21 @@ def gate(model, sites, root, log):
         if r not in whole or whole[r] is None or v is None:
             continue
         x = whole[r].get((code, t))
-        if x is None:
-            continue
+        if x is None and t - r > dt.timedelta(days=GATE_FETCH_DAYS - 1):
+            continue  # past what was fetched of the run
+        # A predicted run with no value at t (it does not reach t, e.g. a shorter run than MODELS assumes) is
+        # a mismatch, not a skip: skipping would let a wrong run length pass the gate unseen.
         also = [o.strftime("%dT%H") for o in whole if whole[o] and o != r and whole[o].get((code, t)) is not None
                 and abs(whole[o][(code, t)] - v) <= GATE_TOL_MM]
         checks.append({"site": code, "k": k, "t": t.strftime("%Y-%m-%dT%H"), "run": r.strftime("%Y-%m-%dT%H"),
-                       "stitched": v, "whole": x, "match": abs(v - x) <= GATE_TOL_MM,
-                       "wet": max(v, x) >= GATE_WET_MM, "run06": r.hour == 6, "other_runs_matching": also})
+                       "stitched": v, "whole": x, "match": x is not None and abs(v - x) <= GATE_TOL_MM,
+                       "wet": max(v, x or 0.0) >= GATE_WET_MM, "run06": r.hour == 6, "other_runs_matching": also})
     wet = [c for c in checks if c["wet"]]
     r06 = [c for c in checks if c["run06"]]
     rate = lambda cs: (sum(c["match"] for c in cs) / len(cs)) if cs else None  # noqa: E731
     ok = (len(wet) >= GATE_MIN_WET and rate(wet) >= GATE_PASS
           and (bs.MODELS[model]["cycle"] == 12 or (r06 and rate(r06) >= GATE_PASS)))
-    res = {"model": model, "runs": [r.strftime("%Y-%m-%dT%H") for r in runs],
+    res = {"model": model, "version": GATE_VERSION, "runs": [r.strftime("%Y-%m-%dT%H") for r in runs],
            "runs_missing": [r.strftime("%Y-%m-%dT%H") for r in runs if whole.get(r) is None],
            "hours_checked": len(checks), "matched": sum(c["match"] for c in checks),
            "wet_checked": len(wet), "wet_matched": sum(c["match"] for c in wet),
