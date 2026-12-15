@@ -14,6 +14,16 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- "Who runs what" in `research/PLAN.md` approved. First jobs launched from the coordinator chat: the
+  archive probe (Opus), the 30-discussion extraction sample (Sonnet and Haiku against a Fable reference),
+  the Hours fill for Utah NW-flow index rows (Sonnet), and a one-season scouting pull of the Rendezvous
+  Bowl record. Delegated jobs work in their own folder or branch and never push to `main`; the coordinator
+  checks a sample and pushes. → `research/PLAN.md`
+- Harvest pace: start at 2 new cases a day, 1 in 5 spot-checked; Aybars expects to go faster once that
+  holds up. → ROADMAP §2
+- Rendezvous Bowl record: try the browser pull first. If it is a major problem or heavy on usage, email the
+  avalanche center instead, with the email drafted for Aybars to approve before anything is sent. →
+  `research/PLAN.md` §2
 - PR 10 (research month plan) merged at Aybars's instruction after ChatGPT's four reviews and Claude's
   final review. The two false-alert wording changes and three tests from the last round go into the
   question 4 revision after the archive probe, not into PR 10. → `TODO.md` (dated), `research/PLAN.md`

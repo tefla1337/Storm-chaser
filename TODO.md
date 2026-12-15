@@ -71,6 +71,5 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
-- Harvest cadence for the research month (Claude proposed up to 2 a day, 1 in 5 spot-checked).
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.

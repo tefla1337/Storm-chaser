@@ -157,8 +157,9 @@ answer, and lists the rule-card changes it supports.
 ## 2. Rendezvous Bowl record (1974 on)
 Jackson has no snow history for the backtest or for rarity. Pull daily new snow (and water where given)
 for Rendezvous Bowl and Raymer from the avalanche center's historical-data form with the built-in browser,
-one season window at a time, at the pace `pipeline/SCAN.md` sets for other sites. Asking the center for a
-CSV is the lighter route and is Aybars's call. Output: a CSV on the `research` branch and a Jackson section
+one season window at a time, at the pace `pipeline/SCAN.md` sets for other sites. Browser first (Aybars, Dec 15): a
+one-season scouting pull sizes the job. If it is a major problem or heavy on usage, email the center for a
+CSV instead; the email is drafted for Aybars to approve before it is sent. Output: a CSV on the `research` branch and a Jackson section
 in the `climo` lane (a pipeline change, so a PR).
 
 ## 3. Forecaster scoring in bulk
