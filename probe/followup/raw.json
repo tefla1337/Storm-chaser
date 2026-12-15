@@ -1,0 +1,392 @@
+{
+ "generated": "2026-12-15 16:56Z",
+ "A1": {},
+ "A2": {},
+ "A8": {},
+ "A3": {},
+ "A4": {},
+ "B": {},
+ "C": {},
+ "D": {},
+ "E": {},
+ "F": {},
+ "A3b": {
+  "previous-runs ecmwf_ifs025 temperature_700hPa_previous_day1 alone": {
+   "status": 400,
+   "reason": "Invalid value: Cannot initialize SurfacePressureAndHeightVariable<VariableAndPreviousDay, VariableOrSpread<ForecastPressureVariable>, ForecastHeightVariable> from invalid String value temperature_700hPa_previous_day1"
+  },
+  "previous-runs ecmwf_ifs025 700 hPa lead 0": {
+   "status": 200,
+   "reason": null,
+   "vars": {
+    "temperature_700hPa": {
+     "hours": 168,
+     "non_null": 168,
+     "first": "2026-02-01T00:00",
+     "last": "2026-02-07T23:00",
+     "sample": [
+      -0.6,
+      -0.5,
+      -0.5
+     ]
+    },
+    "wind_speed_700hPa": {
+     "hours": 168,
+     "non_null": 168,
+     "first": "2026-02-01T00:00",
+     "last": "2026-02-07T23:00",
+     "sample": [
+      19.3,
+      19.3,
+      19.8
+     ]
+    },
+    "wind_direction_700hPa": {
+     "hours": 168,
+     "non_null": 168,
+     "first": "2026-02-01T00:00",
+     "last": "2026-02-07T23:00",
+     "sample": [
+      327,
+      327,
+      328
+     ]
+    }
+   }
+  },
+  "previous-runs gfs_global 700 hPa lead 0": {
+   "status": null,
+   "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  },
+  "single-runs ecmwf_ifs run 2025-02-15T00 700 hPa": {
+   "status": 200,
+   "reason": null,
+   "vars": {
+    "temperature_700hPa": {
+     "hours": 384,
+     "non_null": 0,
+     "first": null,
+     "last": null,
+     "sample": []
+    },
+    "wind_speed_700hPa": {
+     "hours": 384,
+     "non_null": 0,
+     "first": null,
+     "last": null,
+     "sample": []
+    },
+    "wind_direction_700hPa": {
+     "hours": 384,
+     "non_null": 0,
+     "first": null,
+     "last": null,
+     "sample": []
+    }
+   },
+   "days_covered": {}
+  },
+  "single-runs gfs_global run 2026-11-20T00 700 hPa": {
+   "status": 200,
+   "reason": null,
+   "vars": {
+    "temperature_700hPa": {
+     "hours": 384,
+     "non_null": 384,
+     "first": "2026-11-20T00:00",
+     "last": "2026-12-05T23:00",
+     "sample": [
+      -4.0,
+      -4.4,
+      -4.3
+     ]
+    },
+    "wind_speed_700hPa": {
+     "hours": 384,
+     "non_null": 384,
+     "first": "2026-11-20T00:00",
+     "last": "2026-12-05T23:00",
+     "sample": [
+      42.2,
+      42.2,
+      44.6
+     ]
+    },
+    "wind_direction_700hPa": {
+     "hours": 384,
+     "non_null": 384,
+     "first": "2026-11-20T00:00",
+     "last": "2026-12-05T23:00",
+     "sample": [
+      181,
+      183,
+      189
+     ]
+    }
+   },
+   "days_covered": {
+    "temperature_700hPa": 15.96,
+    "wind_speed_700hPa": 15.96,
+    "wind_direction_700hPa": 15.96
+   }
+  }
+ },
+ "Bx": {
+  "ecmwf_ifs 2024-03-13T00:00": {
+   "status": null,
+   "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  },
+  "ecmwf_ifs 2024-03-14T00:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 240,
+    "first": "2024-03-14T01:00",
+    "last": "2024-03-24T00:00",
+    "sample": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "days_covered": 10.0
+  },
+  "ecmwf_ifs 2024-06-15T00:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 240,
+    "first": "2024-06-15T01:00",
+    "last": "2024-06-25T00:00",
+    "sample": [
+     0.1,
+     0.0,
+     0.0
+    ]
+   },
+   "days_covered": 10.0
+  },
+  "ecmwf_ifs 2024-09-15T00:00": {
+   "status": null,
+   "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  },
+  "ecmwf_ifs 2024-11-15T00:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 360,
+    "first": "2024-11-15T01:00",
+    "last": "2024-11-30T00:00",
+    "sample": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "days_covered": 15.0
+  },
+  "ecmwf_ifs 2025-02-15T06:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 144,
+    "first": "2025-02-15T07:00",
+    "last": "2025-02-21T06:00",
+    "sample": [
+     0.9,
+     0.5,
+     0.6
+    ]
+   },
+   "days_covered": 6.0
+  },
+  "ecmwf_ifs 2025-02-15T12:00": {
+   "status": null,
+   "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  },
+  "ecmwf_ifs 2025-02-15T18:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 144,
+    "first": "2025-02-15T19:00",
+    "last": "2025-02-21T18:00",
+    "sample": [
+     0.1,
+     0.1,
+     0.0
+    ]
+   },
+   "days_covered": 6.0
+  },
+  "ecmwf_ifs025 2026-04-01T00:00": {
+   "status": 400,
+   "reason": "The requested model run is not available. Model: ecmwf_ifs025, run: 2026-04-01T00:00Z"
+  },
+  "ecmwf_ifs025 2026-04-02T00:00": {
+   "status": null,
+   "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  },
+  "gfs_global 2026-04-01T00:00": {
+   "status": 400,
+   "reason": "The requested model run is not available. Model: ncep_gfs013, run: 2026-04-01T00:00Z"
+  },
+  "gfs_global 2026-04-02T00:00": {
+   "status": 200,
+   "reason": null,
+   "precipitation": {
+    "hours": 384,
+    "non_null": 383,
+    "first": "2026-04-02T01:00",
+    "last": "2026-04-17T23:00",
+    "sample": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "days_covered": 15.96
+  }
+ },
+ "E2": {
+  "cmc_gem_gdps_15km": {
+   "status": 200,
+   "reason": null,
+   "last_run_initialisation_time": 1797292800,
+   "last_run_availability_time": 1797313799,
+   "update_interval_seconds": 43200,
+   "lag_h": 5.83,
+   "init_utc": "2026-12-15 00:00Z"
+  }
+ },
+ "phases_run": [
+  "F",
+  "A3b",
+  "Bx",
+  "E2"
+ ],
+ "status_counts": {
+  "400": 3,
+  "200": 10,
+  "error": 5
+ },
+ "requests": {
+  "total": 18,
+  "http_429": 0,
+  "log": [
+   {
+    "n": 1,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs025&hourly=temperature_700hPa_previous_day1&start_date=2026-02-01&end_date=2026-02-07",
+    "status": 400,
+    "reason": "Invalid value: Cannot initialize SurfacePressureAndHeightVariable<VariableAndPreviousDay, VariableOrSpread<ForecastPressureVariable>, ForecastHeightVariable> from invalid String value temperature_700hPa_previous_day1"
+   },
+   {
+    "n": 2,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs025&hourly=temperature_700hPa,wind_speed_700hPa,wind_direction_700hPa&start_date=2026-02-01&end_date=2026-02-07",
+    "status": 200,
+    "bytes": 5771
+   },
+   {
+    "n": 3,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=gfs_global&hourly=temperature_700hPa,wind_speed_700hPa,wind_direction_700hPa&start_date=2026-02-01&end_date=2026-02-07",
+    "status": "error",
+    "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+   },
+   {
+    "n": 4,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=temperature_700hPa,wind_speed_700hPa,wind_direction_700hPa&run=2025-02-15T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 13457
+   },
+   {
+    "n": 5,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=gfs_global&hourly=temperature_700hPa,wind_speed_700hPa,wind_direction_700hPa&run=2026-11-20T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 12809
+   },
+   {
+    "n": 6,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2024-03-13T00:00&forecast_days=16",
+    "status": "error",
+    "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+   },
+   {
+    "n": 7,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2024-03-14T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9481
+   },
+   {
+    "n": 8,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2024-06-15T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9481
+   },
+   {
+    "n": 9,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2024-09-15T00:00&forecast_days=16",
+    "status": "error",
+    "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+   },
+   {
+    "n": 10,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2024-11-15T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9482
+   },
+   {
+    "n": 11,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2025-02-15T06:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9482
+   },
+   {
+    "n": 12,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2025-02-15T12:00&forecast_days=16",
+    "status": "error",
+    "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+   },
+   {
+    "n": 13,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs&hourly=precipitation&run=2025-02-15T18:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9482
+   },
+   {
+    "n": 14,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs025&hourly=precipitation&run=2026-04-01T00:00&forecast_days=16",
+    "status": 400,
+    "reason": "The requested model run is not available. Model: ecmwf_ifs025, run: 2026-04-01T00:00Z"
+   },
+   {
+    "n": 15,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=ecmwf_ifs025&hourly=precipitation&run=2026-04-02T00:00&forecast_days=16",
+    "status": "error",
+    "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+   },
+   {
+    "n": 16,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=gfs_global&hourly=precipitation&run=2026-04-01T00:00&forecast_days=16",
+    "status": 400,
+    "reason": "The requested model run is not available. Model: ncep_gfs013, run: 2026-04-01T00:00Z"
+   },
+   {
+    "n": 17,
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.577&longitude=-111.638&models=gfs_global&hourly=precipitation&run=2026-04-02T00:00&forecast_days=16",
+    "status": 200,
+    "bytes": 9481
+   },
+   {
+    "n": 18,
+    "url": "https://api.open-meteo.com/data/cmc_gem_gdps_15km/static/meta.json",
+    "status": 200,
+    "bytes": 595
+   }
+  ]
+ }
+}
