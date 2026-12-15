@@ -48,6 +48,7 @@ and is unlikely to this season. Look at Targhee only once a Jackson trip is on. 
 - Teton Pass gets temporary closures with heavy snow plus wind. `[expert: Alan Smith, 2025-12-17]`
   Closed all day Sat Mar 2 2024 along with both resorts (record SW dump). `[case:1 jackson-2024-03-01]`
   Avalanche debris closed it Dec 22 2025 in a warm AR storm. `[case:1 jackson-2025-12-24]`
+  Cold storms close it too: a probably skier-triggered slide closed it at midday on the first deep day of a cold cycle. `[case:1 jackson-2020-01-08]`
 - Upper-mountain holds don't need extreme flow: significant lift closures on Sat Dec 27 2025 with
   700 mb W–SW winds of roughly 40–50 kt during snow. Locally reported rule of thumb: the tram
   stops above ~70 mph gusts (SnowBrains report, Feb 2025). `[case:1 jackson-2025-12-27]` `[prior]`

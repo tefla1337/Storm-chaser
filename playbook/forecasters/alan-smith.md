@@ -51,10 +51,12 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2026-03-10 (Thu gusts, D-0) | 70–80 mph tram, 50+ Targhee | 69 tram, 52 Targhee by early morning; peak not found | hit so far |
 | jackson-2026-03-10 (Sat, D-1 → D-0) | 65–75 → 70–80 tram, 45–55 → 50–60 Targhee; 3–6" with the front | 75 tram, 64 Targhee; 2–6" | hit (Targhee slightly over) |
 | jackson-2026-03-10 (pattern, D-6) | Drier and windy; Mar 14–15 the only real chance, low agreement | Wind week, 2–6" Sat, then record warmth | hit |
+| jackson-2020-01-08 (storm 1, D-2, Buckrail) | 8–16" Tetons Wed–Thu; mild onset turning colder, dry powder | Rendezvous 28–32" (archive) | far low (cold orographic) |
+| jackson-2020-01-08 (storm 3, D-0, Buckrail) | 6–12" + 5–9" Mon – Tue night; break Wed PM; Fri storm denser, then high pressure | Rendezvous 15", Raymer 18"; sunny Wed AM | hit |
 
 ## More observed tendencies
 - Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases.
-  `[case:6 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2024-01-09]`
+  `[case:7 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2024-01-09, jackson-2020-01-08]`
   **Against:** `[contradicted: 1 jackson-2025-01-01]` (a weak warm wave came in above his call).
 - Calls the best ski day inside a messy pattern, days ahead, and is usually right.
   `[case:4 jackson-2025-02-01, jackson-2025-12-27, jackson-2024-12-26, jackson-2025-03-13]`

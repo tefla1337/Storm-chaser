@@ -74,8 +74,8 @@ Possible reason (untested): climatological downscaling and graupel SLR errors.  
 warm-front waves. Full AR plumes have verified near forecast.  **Status:** trusted
 **When:** flow roughly perpendicular to the range, moist, cold or mild, with the jet over or south of
 the Tetons; vs. a warm-advection wave. Not under a ridge-topping jet (next card).
-**Evidence:** `[case:8 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10, jackson-2024-01-09, jackson-2019-02-23]` `[expert: Alan Smith, 2025-02-08]`
-**Against:** `[contradicted: 1 jackson-2017-12-27]` (mild, stable, jet to the north). Mild but moist SW–W flow under a strong 700 mb jet still ran high (jackson-2019-02-23).  **Reviewed:** 2026-12-13
+**Evidence:** `[case:9 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10, jackson-2024-01-09, jackson-2019-02-23, jackson-2020-01-08]` `[expert: Alan Smith, 2025-02-08]`
+**Against:** `[contradicted: 1 jackson-2017-12-27]` (mild, stable, jet to the north). Mild but moist SW–W flow under a strong 700 mb jet still ran high (jackson-2019-02-23).  **Reviewed:** 2026-12-15
 
 ### Ridge-topping jet (mild NW–WSW flow)
 **Rule:** when Teton snow depends on a jet riding over a West Coast ridge, in mild air with warm
