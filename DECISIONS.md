@@ -14,6 +14,14 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- Review guardrail adjusted: additions are deferred by default but Claude uses judgment on ones that fit
+  the PR's intent; small fixes unless there are knock-on effects; three Claude revisions per PR; the "Ready
+  for Aybars" comment opens with why it matters to him. → `pipeline/REVIEW.md` "PR monitor"
+- PR 12 (measured NW-flow hours in the case index) merged. → `cases/INDEX.md` legend
+- Scope change approved after the archive sizing: (1) the lead-time question moves to NOAA's own Blend
+  archive, six seasons, with the HRES runs as a cross-check; (2) a daily range test from the Blend's 24 h
+  percentiles is added; (3) GEFS members are not pulled. → `research/PLAN.md`; sizing on `research-data`,
+  `noaa-sizing/`
 - PR 11 (research plan after the archive probe) merged, including removal of the partial-hit wording from
   PR 10: a window with a missing observation day is left out of both hits and false alerts. → `research/PLAN.md`
 - Keep the flow lane's daily model runs for good, starting now (a build-hold exception; nothing else

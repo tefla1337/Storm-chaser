@@ -91,7 +91,12 @@ process, advocate.
   discussions usually state it was wrong. Proposal: measure it instead, as hours of 700 hPa wind from
   290–340° at lead 0 over the phase window (the archive `fetch_case_700.py` already reads; 2021 on), added
   as its own column so it isn't mistaken for a forecast; then check whether ≥24 h vs ≤12 h splits the D-1
-  ratios. A script change, so it needs Aybars's OK. (Claude, Dec 13; result Dec 15)
+  ratios. Built and merged Dec 15 (PR 12): `NW a/b h` in the index's archive cell, 147 of 183 rows. First
+  read, 14 Utah rows with a count and a ratio: all four with 24+ NW samples ran above the D-1 call (×1.3 to
+  ×3.3); the eight under 12 scatter from ×0.7 to ×5. Too few to move the card. Still to do before any
+  duration cutoff is used (deferred on PR 12, ChatGPT): a longest-run figure, since a count does not show
+  consecutive hours, and keeping the hourly directions in `archive700.json`. The window is a fixed 30 h, so
+  it cannot tell 30 h from 48 h. (Claude, Dec 13; results Dec 15)
 
 - [build] **The 5:17 pm look often misses the 12z Utah ensemble.** `plumes` `publish-times.csv`: Dec 11 12z
   posted 23:15Z (4:15 pm MT), Dec 12 12z at 04:12Z (9:12 pm), Dec 13 12z not in by the 00:18Z capture; the

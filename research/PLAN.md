@@ -212,22 +212,33 @@ observation. Verified from returned data unless marked.
    benchmark only**: the findings page must say that this is not the ensemble envelope and may not
    transfer to it, and it supports no change to how the briefs set a range from the ensembles. The real thing is being built from now on: since
    Dec 15 the `runs-<season>` branch keeps every reduced ensemble run the `flow` lane fetches
-   (`pipeline/README.md`), for a range check against outcomes at season's end. NOAA's own archive of past
-   GEFS members is the other route and has not been checked.
+   (`pipeline/README.md`), for a range check against outcomes at season's end. NOAA's archive of past GEFS
+   members was sized and is not pulled (1.9 million requests for six seasons; `research-data`, `noaa-sizing/`).
+   **Added Dec 15 (Aybars): a daily range test from the Blend.** NOAA's archive holds the Blend's 24 h
+   water percentiles at every lead since May 2020. For six seasons, leads 1 to 7, count how often the
+   observed 24 h water at each site falls between the 10th and 90th percentile (80% if the product is
+   calibrated), by site, lead and season. Single days only (daily percentiles cannot be added into a 3-day
+   range), water only, and the percentile product is not the same as the Blend's main 6 h totals, so the
+   result speaks for the percentile product alone. The 24 h window the files carry is matched to the
+   observation day and any offset is stated.
 3. **Ratio:** observed snow and water at Alta-Collins (the `climo` cache) against lead-0 700 hPa
    temperature and wind. Rendezvous Bowl's archive has new snow only (`research-data`,
    `rendezvous-bowl/`), so Jackson's ratio rests on the live plot-water rows alone until the avalanche
    center supplies water.
-4. **Lead time (exploratory):** whole HRES runs, one model, 2024–25 and 2025–26 with March–April 2024 at
-   short leads. That is two seasons, one of them the warm outlier, so the rare tier will be a list of
-   storms, not a rate, and nothing from it alone changes a notice rule. It is built now, while the
-   Blend's archive is sized (both reviews agree, PR 11). The Blend's grid archive (six seasons, runs about 11 days long) is the way to more seasons if
-   the byte-range read is affordable; it gets its own small sizing probe before anyone commits to it.
-   Jackson's signals are tiered from a grid cell 640 to 1,060 m below the plot with no correction, as
-   the plan already says for bias in general: expect misses there that are elevation, not timing.
+4. **Lead time (moved to the Blend, Dec 15, Aybars; scope change after the sizing).** Whole runs of the
+   Blend from NOAA's own archive, six seasons (2020–21 to 2025–26), one run a day: the 07z cycle, which is
+   published about an hour later (well before the cutoff in both standard and daylight time), runs 264 h,
+   and whose 6 h totals end at 07z, midnight Mountain standard time (one hour off in daylight time, stated
+   in the findings). Main-file 6 h totals only, never mixed with the percentile files (the two disagree
+   for the same day). A 264 h run holds a 3-day window at leads 3, 5 and 7 and a 7-day window at lead 3;
+   7-day windows at leads 5 and 7 are out of reach. Two days are missing in January 2021. Six seasons
+   still leaves the rare tier as a list of storms; counts are reported with their n, and a notice rule
+   changes only through a rule card and Aybars. The whole HRES runs (two seasons) stay as a cross-check on
+   the seasons both cover. The Blend's grid has no terrain field, so grid-cell height at each site is
+   unknown from the archive itself; Jackson is the site to distrust first.
 
-**Known limits:** two seasons of forecasts for most of this, one of them the warm outlier; one model for
-question 4; the cost of the day-older stitched hours is measured for HRES in 2025–26 on only; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
+**Known limits:** two seasons of forecasts for questions 1 and 2's benchmark, one of them the warm outlier;
+one model (the Blend) for question 4, six seasons; the cost of the day-older stitched hours is measured for HRES in 2025–26 on only; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
 publication delays are unknown; rare events are too few for rates.
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the

@@ -105,26 +105,32 @@ Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Rev
   - **Sort every point first.** An **error** is something in the PR that is wrong, unsafe, contradicts
     `DECISIONS.md` or the evidence, or would make a result misleading. An **addition** is anything that makes
     the PR do more than its description says: a new table, check, test, report, caveat or question. Fix
-    errors. Do not make additions: list them under **Deferred** in the reply, one line each.
+    errors. Additions are deferred by default: list them under **Deferred** in the reply, one line each.
+    Use judgment, not a strict rule (Aybars, Dec 15): an addition that plainly serves what the PR set out to
+    do, and is small, can be made; one that opens a new question or a new piece of machinery waits.
   - **Size the fix to the effect.** Before changing anything, say in one line what the point could change for
     a ski decision, a score or a rule card, and roughly how much of the data it touches. If it touches a
     small share (rule of thumb: under a tenth of the rows or hours) and cannot change a range, a tool choice,
     a rule card or a GO/WATCH/SKIP, make the smallest change that makes the text true, usually one sentence
-    stating the limit, not new machinery.
+    stating the limit, not new machinery. Check for knock-on effects first: a small error that feeds a
+    later step (a definition other code relies on, a count that sets a threshold) gets a proper fix.
   - **A plan or procedure file may not grow by more than about 15 lines in a round.** If a fix needs more,
     cut elsewhere or defer it. A wider scope is Aybars's call: list it as "Scope change proposed", don't make it.
-  - **Two Claude revisions per PR, in total, not per day.** After the second, or as soon as a review raises
+  - **Three Claude revisions per PR, in total, not per day.** After the third, or as soon as a review raises
     no error (only additions, or uncertainties already stated), post the closing comment and stop. A later
     review that claims a new error gets one `Claude:` reply and no push.
-  - **Closing comment,** headed `## Ready for Aybars`, under 150 words: what the PR now does; what was
-    fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews still
-    disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
+  - **Closing comment,** headed `## Ready for Aybars`, under 200 words, written for him, not for the
+    reviewer. **Open with why it matters to him:** what this changes about a forecast number, a trip
+    decision, what he will see in a brief, or how far the system can be trusted, in plain words (as
+    technical as the point needs, no file names in that first paragraph). Then: what the PR now does;
+    what was fixed; anything that reverses a decision of his; the Deferred list; any error the two reviews
+    still disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
     still worth doing to `IMPROVE.md`.
 
 ## Either mode
 Never merge, approve, close or open a pull request, push to `main`, force-push, edit anyone's comment, or
 change scheduled tasks. **Aybars hears about a PR only when it needs him** (Dec 15 2026): a merge that is
 ready (the closing comment is posted, or a Mode A review is in), a blocked handoff, or an error the two
-reviews still disagree on after the second revision. Then finish with a message under 100 words for his
+reviews still disagree on after the last revision. Then finish with a message under 100 words for his
 phone: which PR, what it now does, what needs his decision. In every other case, including a round where
 you posted or pushed, finish with the single line `Nothing to do.`
