@@ -19,6 +19,8 @@ data address.
 - **Not yet shown to be the same series as the 5AM-5AM sheet the scorer reads.** Three plot-days could be
   compared (Dec 13-14 2026): Bowl Dec 14 5.0 vs 5.0; Raymer Dec 14 10.0 vs 11.0; Bowl Dec 13 0.0 vs 1.0.
   Unexplained; too few days to say why.
+- One independent match: JHMR's own Jan 30 2020 recap lists daily Rendezvous numbers for Jan 8-15 2020 that
+  equal this archive's Bowl column day for day (found while harvesting `jackson-2020-01-08`).
 - Rendezvous Bowl starts in 1975, Raymer in 1997-98. From 2000-01 on, 149 to 153 of the ~152 days between
   Nov 15 and Apr 15 have a Bowl value; earlier seasons 110 to 147; 1991-92 is nearly empty.
 - Checked against a separate scouting pull on the dates the two share (9 dates in 2023-24): identical.
