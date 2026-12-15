@@ -147,7 +147,7 @@ where they belong: memory, a site file, ROADMAP).
 - Dec 15: the scorecard's "no forecast logged" list counts only the system's own rows as coverage, so a
   blind row can't hide a storm the system never called (`pipeline/score_forecasts.py`; found by ChatGPT on
   PR 10; build-hold exception, Aybars). Regression test in `pipeline/test_snow_scoring.py`. Self-tested;
-  not yet reviewed.
+  on main without a PR (Aybars left the call to Claude), ChatGPT to verify (`TODO.md`).
 - Dec 14: data workflows no longer publish over a branch they couldn't read (`pipeline/checkout_branch.sh`,
   PR 9; ChatGPT reviewed, no blocker; one clean `obs` run on the branch). Failure paths tested locally only.
 - Dec 14: structure look (Aybars asked): review run weekly; one-home-per-fact table in CLAUDE.md; `TODO.md` cut to

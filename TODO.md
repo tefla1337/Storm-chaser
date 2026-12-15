@@ -15,7 +15,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       stalling the run.
 
 ## Dated
-- [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md` (PR open Dec 15).
+- [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md`.
       Next: the backtest probe Action (which models and variables Open-Meteo's past-forecast archive holds
       at our points). Questions 1 to 3 are reviewed and frozen; question 4 is provisional.
 - [ ] **When the archive probe is back (question 4 revision of `research/PLAN.md`, before any question 4
@@ -38,7 +38,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       UAC, Evan and Jim recaps; score NWS vs Jim/Evan on the band, ENS vs GEFS clusters, RRFS; update P4 and
       the lake-effect cards. Same run: close `live/colorado-2026-12-12` (fill WP/A-Basin/Copper from resort
       reports, Score and lessons, `verified: yes`, Index rows).
-- [ ] **~Wed Dec 16:** check the scorecard scored its first rows.
+- [ ] **Fri Dec 18 (ChatGPT's review):** the scorer's "no forecast logged" fix (`1e0a719`) went to main
+      without a PR; take any finding as a fix on main and reply on PR 10.
+- [ ] **~Wed Dec 16:** check the scorecard scored its first rows; the "no forecast logged" list should read
+      as it did before `1e0a719` (no blind rows are logged yet).
 - [ ] **Thu Dec 17:** second weekly season note: first one written by the scan (`pipeline/SCAN.md` §3 step 5); check it happened.
 - [ ] **Fri Dec 18, 9:40 am MT (scheduled):** verify `live/jackson-2026-12-16`. First real rarity test: check the
       light-snow and cold-water tiers against it and the Dec 18–23 signal.
