@@ -132,10 +132,17 @@ def test_incomplete_days():
         s = b.Store(d, "qmd", "2023-24")
         full = [["2024-02-15", "06", "AAA", str(h)] for h in b.expected_leads("qmd", "06")]
         s.add(DAY, "ok", "06", "", full)
-        s.add(dt.date(2024, 2, 16), "ok", "06", "", [r for r in full if r[3] != "48"])  # stored short, unlogged
-        s.add(dt.date(2024, 2, 17), "partial", "06", "06z has no 24 h period at f048", full[:5])
+        on = lambda date, rows: [[date, *r[1:]] for r in rows]  # the file is read back by each row's date
+        s.add(dt.date(2024, 2, 16), "ok", "06", "", on("2024-02-16", [r for r in full if r[3] != "48"]))  # short, unlogged
+        s.add(dt.date(2024, 2, 17), "partial", "06", "06z has no 24 h period at f048", on("2024-02-17", full[:5]))
         s.write()
         assert b.Store(d, "qmd", "2023-24").done() == {"2024-02-15", "2024-02-17"}
+        s = b.Store(d, "qmd", "2023-24")  # the short day is refetched and is now a gap: its old rows go
+        s.add(dt.date(2024, 2, 16), "gap", "", "06z missing; 00z missing", [])
+        s.write()
+        s = b.Store(d, "qmd", "2023-24")
+        assert "2024-02-16" not in s.rows and s.logrows["2024-02-16"]["status"] == "gap"
+        assert s.done() == {"2024-02-15", "2024-02-16", "2024-02-17"} and s.stats["run_days_stored"] == 2
 
 
 def test_lead_windows():

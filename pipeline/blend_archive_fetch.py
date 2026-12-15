@@ -351,6 +351,7 @@ class Store:
 
     def add(self, day, status, cyc, detail, rows):
         key = f"{day:%Y-%m-%d}"
+        self.rows.pop(key, None)  # a refetch replaces the day, so a day now a gap keeps no old rows
         if rows:
             self.rows[key] = rows
         self.logrows.pop(key, None)
