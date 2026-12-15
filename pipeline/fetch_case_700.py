@@ -111,6 +111,13 @@ def fetch(site, start, end, model):
     return None
 
 
+def nw_hours(directions):
+    """Hours with 700 hPa wind from 290° to 340° inclusive, and hours that had a direction at all.
+    Missing hours (None) are not counted and not guessed (Aybars, Dec 15: measure NW-flow duration)."""
+    have = [x for x in directions if x is not None]
+    return sum(1 for x in have if 290 <= x <= 340), len(have)
+
+
 def day_summary(d, day):
     """Phase window: 06 MT on the phase date to 12 MT the next day (30 h). Rows carry only a start
     date and many phases start at night ("Thu night – Fri"); a calendar day missed their cold air
@@ -126,7 +133,8 @@ def day_summary(d, day):
     if len(ok) < 24:
         return None
     a, b = ok[0], ok[-1]
-    return {"t0": round(T[a], 1), "t1": round(T[b], 1), "tmin": round(min(T[i] for i in ok), 1),
+    nw, n = nw_hours(D)
+    return {"nw_h": nw, "nw_n": n, "t0": round(T[a], 1), "t1": round(T[b], 1), "tmin": round(min(T[i] for i in ok), 1),
             "tmax": round(max(T[i] for i in ok), 1), "d0": round(D[a]), "s0": round(S[a]),
             "d1": round(D[b]), "s1": round(S[b]),
             "hourly": {"t": [T[i] for i in ok], "s": [S[i] for i in ok], "d": [D[i] for i in ok]}}
