@@ -36,50 +36,50 @@ All observed series pooled (SNOTEL stations and the Alta-Collins stake), Nov 15 
 | model | lead | clock | hours used | failed | replaced |
 |---|---|---|---|---|---|
 | IFS 0.25 | 1 | calendar day | 95904 | 19980 | 19980 |
-| IFS 0.25 | 1 | stake, 04 MT | 8997 | 2883 | 2883 |
+| IFS 0.25 | 1 | stake, 04 MT | 9000 | 2883 | 2883 |
 | IFS 0.25 | 2 | calendar day | 95664 | 19930 | 19930 |
-| IFS 0.25 | 2 | stake, 04 MT | 8973 | 2875 | 2875 |
+| IFS 0.25 | 2 | stake, 04 MT | 8976 | 2875 | 2875 |
 | IFS 0.25 | 3 | calendar day | 95424 | 19880 | 19880 |
-| IFS 0.25 | 3 | stake, 04 MT | 8949 | 2867 | 2867 |
+| IFS 0.25 | 3 | stake, 04 MT | 8952 | 2867 | 2867 |
 | IFS 0.25 | 4 | calendar day | 95184 | 19830 | 19830 |
-| IFS 0.25 | 4 | stake, 04 MT | 8925 | 2859 | 2859 |
+| IFS 0.25 | 4 | stake, 04 MT | 8928 | 2859 | 2859 |
 | IFS 0.25 | 5 | calendar day | 94944 | 0 | 0 |
-| IFS 0.25 | 5 | stake, 04 MT | 8901 | 625 | 625 |
+| IFS 0.25 | 5 | stake, 04 MT | 8904 | 625 | 625 |
 | IFS 0.25 | 6 | calendar day | 94704 | 0 | 0 |
-| IFS 0.25 | 6 | stake, 04 MT | 8877 | 623 | 0 |
+| IFS 0.25 | 6 | stake, 04 MT | 8880 | 623 | 0 |
 | GEM | 1 | calendar day | 99504 | 0 | 0 |
-| GEM | 1 | stake, 04 MT | 9381 | 0 | 0 |
+| GEM | 1 | stake, 04 MT | 9384 | 0 | 0 |
 | GEM | 2 | calendar day | 99264 | 0 | 0 |
-| GEM | 2 | stake, 04 MT | 9357 | 0 | 0 |
+| GEM | 2 | stake, 04 MT | 9360 | 0 | 0 |
 | GEM | 3 | calendar day | 99024 | 0 | 0 |
-| GEM | 3 | stake, 04 MT | 9333 | 0 | 0 |
+| GEM | 3 | stake, 04 MT | 9336 | 0 | 0 |
 | GEM | 4 | calendar day | 98256 | 0 | 0 |
-| GEM | 4 | stake, 04 MT | 9261 | 0 | 0 |
+| GEM | 4 | stake, 04 MT | 9264 | 0 | 0 |
 | GEM | 5 | calendar day | 98544 | 0 | 0 |
-| GEM | 5 | stake, 04 MT | 9285 | 0 | 0 |
+| GEM | 5 | stake, 04 MT | 9288 | 0 | 0 |
 | GEM | 6 | calendar day | 98304 | 0 | 0 |
-| GEM | 6 | stake, 04 MT | 9261 | 0 | 0 |
+| GEM | 6 | stake, 04 MT | 9264 | 0 | 0 |
 | GFS | 1 | calendar day | 99504 | 12438 | 12438 |
-| GFS | 1 | stake, 04 MT | 9357 | 2223 | 2223 |
+| GFS | 1 | stake, 04 MT | 9360 | 2223 | 2223 |
 | GFS | 2 | calendar day | 99264 | 12408 | 12408 |
-| GFS | 2 | stake, 04 MT | 9333 | 2217 | 2217 |
+| GFS | 2 | stake, 04 MT | 9336 | 2217 | 2217 |
 | GFS | 3 | calendar day | 99024 | 12378 | 12378 |
-| GFS | 3 | stake, 04 MT | 9309 | 2211 | 2211 |
+| GFS | 3 | stake, 04 MT | 9312 | 2211 | 2211 |
 | GFS | 4 | calendar day | 98784 | 12348 | 12348 |
-| GFS | 4 | stake, 04 MT | 9285 | 2205 | 2205 |
+| GFS | 4 | stake, 04 MT | 9288 | 2205 | 2205 |
 | GFS | 5 | calendar day | 98544 | 12318 | 12318 |
-| GFS | 5 | stake, 04 MT | 9261 | 2199 | 2199 |
+| GFS | 5 | stake, 04 MT | 9264 | 2199 | 2199 |
 | GFS | 6 | calendar day | 98304 | 12288 | 0 |
-| GFS | 6 | stake, 04 MT | 9261 | 2199 | 0 |
+| GFS | 6 | stake, 04 MT | 9264 | 2199 | 0 |
 | Blend | 1 | calendar day | 78864 | 0 | 0 |
-| Blend | 1 | stake, 04 MT | 7294 | 300 | 300 |
+| Blend | 1 | stake, 04 MT | 7296 | 300 | 300 |
 | Blend | 2 | calendar day | 78864 | 0 | 0 |
-| Blend | 2 | stake, 04 MT | 7294 | 298 | 298 |
+| Blend | 2 | stake, 04 MT | 7296 | 298 | 298 |
 | Blend | 3 | calendar day | 78864 | 0 | 0 |
-| Blend | 3 | stake, 04 MT | 7294 | 296 | 296 |
+| Blend | 3 | stake, 04 MT | 7296 | 296 | 296 |
 | Blend | 4 | calendar day | 78864 | 0 | 0 |
-| Blend | 4 | stake, 04 MT | 7294 | 294 | 294 |
+| Blend | 4 | stake, 04 MT | 7296 | 294 | 294 |
 | Blend | 5 | calendar day | 78864 | 0 | 0 |
-| Blend | 5 | stake, 04 MT | 7294 | 292 | 292 |
+| Blend | 5 | stake, 04 MT | 7296 | 292 | 292 |
 | Blend | 6 | calendar day | 78864 | 0 | 0 |
-| Blend | 6 | stake, 04 MT | 7294 | 290 | 0 |
+| Blend | 6 | stake, 04 MT | 7296 | 290 | 0 |
