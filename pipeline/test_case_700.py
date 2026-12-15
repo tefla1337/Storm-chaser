@@ -18,4 +18,8 @@ d = {"hourly": {"time": times, "temperature_700hPa": [-10.0] * 48, "wind_speed_7
                 "wind_direction_700hPa": dirs}}
 s = day_summary(d, dt.date(2026, 1, 10))
 assert (s["nw_h"], s["nw_n"]) == (12, 30), (s["nw_h"], s["nw_n"])   # 01-11 00–12 MT minus the gap
+# Regression (PR 12 review): a full window is 31 hourly samples over a 30 h span, both ends included
+d["hourly"]["wind_direction_700hPa"] = [300] * 48
+s = day_summary(d, dt.date(2026, 1, 10))
+assert (s["nw_h"], s["nw_n"]) == (31, 31), (s["nw_h"], s["nw_n"])
 print("ok")

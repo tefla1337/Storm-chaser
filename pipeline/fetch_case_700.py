@@ -119,7 +119,7 @@ def nw_hours(directions):
 
 
 def day_summary(d, day):
-    """Phase window: 06 MT on the phase date to 12 MT the next day (30 h). Rows carry only a start
+    """Phase window: 06 MT on the phase date to 12 MT the next day (30 h, 31 hourly samples). Rows carry only a start
     date and many phases start at night ("Thu night – Fri"); a calendar day missed their cold air
     (first run, Dec 13: utah-2022-11-28, utah-2024-12-13, utah-2026-01-02)."""
     h = d["hourly"]
