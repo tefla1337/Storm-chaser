@@ -1,14 +1,14 @@
 {
  "product": "core",
  "season": "2022-23",
- "requests": 12041,
- "bytes": 7253965533,
- "seconds": 3174,
+ "requests": 12901,
+ "bytes": 7776157766,
+ "seconds": 3402,
  "runs": [
   {
    "run": "49638461031",
    "started": "2026-12-15T20:43Z",
-   "days": 140
+   "days": 150
   }
  ],
  "grid_points": {
@@ -53,7 +53,7 @@
    "lon": -106.9408
   }
  },
- "run_days_stored": 140,
+ "run_days_stored": 150,
  "gap_days": 0,
  "fallback_days": 0,
  "partial_days": 0
