@@ -9,8 +9,10 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
 - **The build hold stays for the live pipeline.** This is offline research. A result changes the live
   system only through a rule card on the normal ladder (ROADMAP §3) or a change Aybars approves.
 - **Design before results.** For the backtest, the questions, definitions and the stress-test season below
-  are fixed in this file and reviewed by ChatGPT before anyone looks at a result. **Status Dec 15: not
-  frozen.** ChatGPT's first review (PR 10) changed the definitions; the freeze waits for its re-review.
+  are fixed in this file and reviewed by ChatGPT before anyone looks at a result. **Status Dec 15:
+  questions 1 to 3 and their definitions are frozen** (ChatGPT's re-review of PR 10 at 599dd97). **Question
+  4 is not frozen:** its cycle definition was rewritten after that re-review and waits for the next one,
+  and for the archive probe (lead windows, below).
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on a `research` data branch**, not on `main`. `main` gets scripts, this plan, one findings
   page per workstream and the rule-card changes.
@@ -46,9 +48,9 @@ brief has a measured bias and a measured range.
 3. **Ratio.** Observed snow per inch of water by 700 mb temperature and wind, where a stake reports both.
 4. **Lead time.** Of the cycles that reached a rarity tier (`pipeline/RARITY.md`), how many showed at 7, 5
    and 3 days (missed windows); and of the signals that size at 5 to 7 days, how many verified (false
-   trips). This is the Tier 1 and Tier 2 notice question.
+   alerts). This is the Tier 1 and Tier 2 notice question.
 
-**Definitions (revised Dec 15 after ChatGPT's review of PR 10; to be frozen at its re-review):**
+**Definitions (revised twice on Dec 15 after ChatGPT's reviews of PR 10; frozen except "Cycle"):**
 - **Population.** Every site-day in the ski season (Nov 15 to Apr 15, as `pipeline/RARITY.md`) that has
   both a forecast at that lead and an observation. Nothing is selected on what fell: a forecast storm that
   came in dry is a row. Sites and stations are those in `pipeline/obs.json`.
@@ -59,17 +61,37 @@ brief has a measured bias and a measured range.
   that same calendar day. A stake is a report morning and is matched to the forecast for the 24 h ending
   at that site's report time (`pipeline/obs.json` "reports"). Question 3 (ratio) uses only stakes that
   report snow and water on the same clock.
-- **Cycle (question 4).** Observed: the scorer's own rule, a run of days with at least 0.1" of water
-  summing to at least 0.5" (`find_storms` in `pipeline/score_forecasts.py`), ranked into rarity tiers by
-  the `climo` lane's method. Forecast signal: the same rule applied to one model run's daily water. A
-  signal and a cycle match when their day runs overlap by at least one day at the same site. A missed
-  window is an observed cycle of a given tier with no matching signal of at least that tier's water in
-  the run at that lead; a false trip is a signal of that size with no matching cycle of that tier.
+- **Cycle (question 4; not frozen).** Fixed windows on both sides, the `climo` lane's own event rule
+  (`events` in `pipeline/build_climo.py`): 3-day and 7-day sums of daily water, declustered (biggest window
+  first, no overlap), a window needing a value on every day. The scorer's `find_storms` is not used here:
+  it yields wet spells of any length, and the rarity tiers are cut from fixed windows, so a five-day spell
+  had no tier. The 3-day and 7-day windows are counted separately and never pooled.
+  - **Tiers.** Water only (the archive has no density or settled depth to forecast). The notable, rare
+    and very rare cuts are recomputed with that same event rule on seasons through 2024–25, per station
+    and window length; the live `climo` tables include 2025–26 and are not used.
+  - **Signal.** The same windowing applied to one model run's daily water at the site, tiered against the
+    observed cuts with no bias correction, as the scan reads it. Question 1's bias is reported beside it.
+  - **Match, one to one.** Same site, same window length, overlap of at least one day. Each signal pairs
+    with at most one cycle and each cycle with at most one signal: pairs are taken in order of most
+    overlapping days, then nearest start, and a signal or cycle once paired is out. One long signal
+    cannot claim two storms.
+  - **Missed window:** an observed cycle of a tier with no paired signal of at least that tier at that
+    lead. **False alert:** a signal of a tier with no paired cycle of at least that tier. A false alert is
+    not a wasted trip: trips actually taken and regretted are counted only from `live/` and the season
+    file, in their own line, however few.
+  - **Independent events.** The n is events, not site-days. Sites in one region whose windows overlap are
+    one event in the headline count (per-site numbers beside it). Leads 7, 5 and 3 are reported
+    separately and never added together.
+  - **Complete lead windows only.** A window counts at lead N only if the run at that lead's cutoff covers
+    every day of it (days N to N+W-1 ahead) and the observations are complete. **Not yet checked:** if
+    the Previous Runs archive stops 7 days ahead, 3-day windows are complete only out to lead 5 and 7-day
+    windows only at lead 1, and the 5-to-7-day notice question would rest on the Blend's longer archive
+    or go unanswered. The probe Action settles this before question 4 is frozen.
 - **Issue cutoff.** A lead-N forecast is the latest run a scan could have read by 6 am MT on the day N
   days before the first day of the window (run time plus the product's publication lag, set per model
   in the fetch script before any pull). Later runs don't count for that lead.
 - **Ski quality.** The archive can't score it: it has no wind hold, crust or skied grade. Question 4 is
-  therefore counted on amount tiers, with the temperature bin from question 1 and the rarity label's
+  therefore counted on water tiers, with the temperature bin from question 1 and the rarity label's
   "what kind of rare" as the only quality splits. Skied grades exist only for cases in `cases/INDEX.md`
   and are reported as a separate, small table.
 - **Fitting.** The 80% range (question 2) and every other fitted number are fitted on seasons before
@@ -77,8 +99,10 @@ brief has a measured bias and a measured range.
   rule cards already draw on it, so only numbers fitted from the archive are out-of-sample there, and
   nothing that compares against the playbook is. With Open-Meteo starting January 2024 the fit has about
   one and a half seasons; the findings page says so wherever it applies.
-- **Counts.** Every number is reported with its n. A cell with fewer than 20 site-days is printed as
-  "too few" and supports no rule-card proposal.
+- **Counts.** Every number is reported with its n. A cell with fewer than 20 site-days (question 4: 20
+  events) is printed as "too few" and supports no rule-card proposal. Expect that for question 4's rare
+  tier: by the `climo` tables a station sees about one rare 7-day and two rare 3-day water windows a
+  season, so the Open-Meteo years hold a handful per site. Those are listed storm by storm, not as rates.
 
 **Data:**
 - Past forecasts: Open-Meteo's Previous Runs API (lead 1 to 7 days, from January 2024) and Historical
