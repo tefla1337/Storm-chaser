@@ -24,3 +24,11 @@ Requests: 0 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {}; stopped early:
 
 Requests: 0 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {}; stopped early: no.
 
+## Run 2026-12-15 23:04Z (49666491364)
+
+Requests: 83 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {200: 52, 'error': 27, 400: 4}; stopped early: no.
+- gate ecmwf_ifs025: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 882/882, all 3424/3424; runs missing: {'December 2026': [], 'April 2026 (in season)': []}
+- gate gfs_global: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 1051/1051, all 3456/3456; runs missing: {'December 2026': [], 'April 2026 (in season)': []}
+- gate gem_global: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 530/530, all 2304/2304; runs missing: {'December 2026': [], 'April 2026 (in season)': ['2026-04-19T12', '2026-04-20T00', '2026-04-20T12', '2026-04-21T00']}
+- gate ncep_nbm_conus: PASS — columns passing: 2, 3, 4, 5, 6, 7; wet 372/372, all 768/768; runs missing: {'December 2026': [], 'April 2026 (in season)': []}
+

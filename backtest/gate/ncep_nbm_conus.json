@@ -1,7 +1,7 @@
 {
 "result": {
 "model": "ncep_nbm_conus",
-"version": 3,
+"version": 4,
 "source_rule": {
 "label": "Blend",
 "cycle": 1,
@@ -32,7 +32,8 @@
 "23": 264
 }
 },
-"runs": [
+"runs": {
+"December 2026": [
 "2026-12-07T00",
 "2026-12-07T03",
 "2026-12-07T06",
@@ -42,18 +43,161 @@
 "2026-12-07T18",
 "2026-12-07T21"
 ],
-"runs_missing": [],
-"hours_checked": 384,
-"matched": 384,
-"wet_checked": 111,
-"wet_matched": 111,
-"run06_checked": 48,
-"run06_matched": 48,
-"rule": "pass if >= 30 wet hours (>= 0.1 mm), >= 95% of them rebuild within 0.051 mm, and (6-hourly and hourly models) >= 95% of hours from 06z runs",
+"April 2026 (in season)": [
+"2026-04-21T00",
+"2026-04-21T03",
+"2026-04-21T06",
+"2026-04-21T09",
+"2026-04-21T12",
+"2026-04-21T15",
+"2026-04-21T18",
+"2026-04-21T21"
+]
+},
+"runs_missing": {
+"December 2026": [],
+"April 2026 (in season)": []
+},
+"hours_checked": 768,
+"matched": 768,
+"wet_checked": 372,
+"wet_matched": 372,
+"run06_checked": 96,
+"run06_matched": 96,
+"columns": {
+"2": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 37,
+"wet_matched": 37,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 6,
+"wet_matched": 6,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+},
+"3": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 36,
+"wet_matched": 36,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 2,
+"wet_matched": 2,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+},
+"4": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 32,
+"wet_matched": 32,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 10,
+"wet_matched": 10,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+},
+"5": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 57,
+"wet_matched": 57,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 53,
+"wet_matched": 53,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+},
+"6": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 60,
+"wet_matched": 60,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 9,
+"wet_matched": 9,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+},
+"7": {
+"verdict": "pass",
+"samples": {
+"April 2026 (in season)": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 39,
+"wet_matched": 39,
+"run06_checked": 8,
+"run06_matched": 8
+},
+"December 2026": {
+"checked": 64,
+"matched": 64,
+"wet_checked": 31,
+"wet_matched": 31,
+"run06_checked": 8,
+"run06_matched": 8
+}
+}
+}
+},
+"rule": "model: >= 30 wet hours (>= 0.1 mm) in the December sample, >= 95% of them rebuild within 0.051 mm, and (6-hourly and hourly models) >= 95% of its hours from 06z runs. Column previous_dayK: >= 10 wet hours over both samples, and in each sample >= 95% of its hours, wet hours and 06z-run hours rebuild",
 "pass": true
 },
 "checks": [
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T00",
@@ -74,6 +218,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T03",
@@ -94,6 +239,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T06",
@@ -114,6 +260,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T09",
@@ -134,6 +281,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T12",
@@ -154,6 +302,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T15",
@@ -172,6 +321,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T18",
@@ -190,6 +340,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 2,
 "t": "2026-12-09T21",
@@ -210,6 +361,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T00",
@@ -230,6 +382,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T03",
@@ -250,6 +403,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T06",
@@ -270,6 +424,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T09",
@@ -290,6 +445,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T12",
@@ -310,6 +466,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T15",
@@ -330,6 +487,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T18",
@@ -350,6 +508,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 3,
 "t": "2026-12-10T21",
@@ -370,6 +529,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T00",
@@ -390,6 +550,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T03",
@@ -410,6 +571,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T06",
@@ -430,6 +592,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T09",
@@ -450,6 +613,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T12",
@@ -470,6 +634,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T15",
@@ -490,6 +655,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T18",
@@ -510,6 +676,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 4,
 "t": "2026-12-11T21",
@@ -530,6 +697,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T00",
@@ -550,6 +718,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T03",
@@ -568,6 +737,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T06",
@@ -586,6 +756,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T09",
@@ -600,6 +771,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T12",
@@ -614,6 +786,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T15",
@@ -634,6 +807,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T18",
@@ -654,6 +828,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 5,
 "t": "2026-12-12T21",
@@ -674,6 +849,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T00",
@@ -694,6 +870,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T03",
@@ -713,6 +890,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T06",
@@ -732,6 +910,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T09",
@@ -752,6 +931,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T12",
@@ -772,6 +952,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T15",
@@ -792,6 +973,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T18",
@@ -812,6 +994,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 6,
 "t": "2026-12-13T21",
@@ -832,6 +1015,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T00",
@@ -852,6 +1036,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T03",
@@ -872,6 +1057,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T06",
@@ -892,6 +1078,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T09",
@@ -912,6 +1099,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T12",
@@ -932,6 +1120,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T15",
@@ -952,6 +1141,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T18",
@@ -972,6 +1162,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CABTP",
 "k": 7,
 "t": "2026-12-14T21",
@@ -992,6 +1183,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T00",
@@ -1012,6 +1204,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T03",
@@ -1032,6 +1225,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T06",
@@ -1052,6 +1246,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T09",
@@ -1072,6 +1267,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T12",
@@ -1092,6 +1288,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T15",
@@ -1112,6 +1309,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T18",
@@ -1132,6 +1330,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 2,
 "t": "2026-12-09T21",
@@ -1152,6 +1351,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T00",
@@ -1172,6 +1372,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T03",
@@ -1192,6 +1393,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T06",
@@ -1212,6 +1414,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T09",
@@ -1232,6 +1435,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T12",
@@ -1252,6 +1456,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T15",
@@ -1272,6 +1477,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T18",
@@ -1292,6 +1498,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 3,
 "t": "2026-12-10T21",
@@ -1312,6 +1519,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T00",
@@ -1332,6 +1540,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T03",
@@ -1352,6 +1561,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T06",
@@ -1372,6 +1582,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T09",
@@ -1392,6 +1603,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T12",
@@ -1412,6 +1624,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T15",
@@ -1431,6 +1644,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T18",
@@ -1450,6 +1664,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 4,
 "t": "2026-12-11T21",
@@ -1467,6 +1682,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T00",
@@ -1482,6 +1698,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T03",
@@ -1499,6 +1716,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T06",
@@ -1516,6 +1734,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T09",
@@ -1530,6 +1749,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T12",
@@ -1544,6 +1764,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T15",
@@ -1561,6 +1782,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T18",
@@ -1578,6 +1800,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 5,
 "t": "2026-12-12T21",
@@ -1598,6 +1821,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T00",
@@ -1618,6 +1842,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T03",
@@ -1635,6 +1860,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T06",
@@ -1652,6 +1878,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T09",
@@ -1672,6 +1899,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T12",
@@ -1692,6 +1920,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T15",
@@ -1712,6 +1941,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T18",
@@ -1732,6 +1962,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 6,
 "t": "2026-12-13T21",
@@ -1744,6 +1975,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T00",
@@ -1764,6 +1996,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T03",
@@ -1783,6 +2016,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T06",
@@ -1802,6 +2036,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T09",
@@ -1817,6 +2052,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T12",
@@ -1832,6 +2068,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T15",
@@ -1848,6 +2085,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T18",
@@ -1864,6 +2102,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CLN",
 "k": 7,
 "t": "2026-12-14T21",
@@ -1880,6 +2119,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T00",
@@ -1900,6 +2140,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T03",
@@ -1920,6 +2161,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T06",
@@ -1940,6 +2182,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T09",
@@ -1960,6 +2203,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T12",
@@ -1980,6 +2224,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T15",
@@ -2000,6 +2245,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T18",
@@ -2020,6 +2266,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 2,
 "t": "2026-12-09T21",
@@ -2040,6 +2287,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T00",
@@ -2060,6 +2308,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T03",
@@ -2080,6 +2329,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T06",
@@ -2100,6 +2350,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T09",
@@ -2120,6 +2371,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T12",
@@ -2140,6 +2392,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T15",
@@ -2160,6 +2413,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T18",
@@ -2180,6 +2434,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 3,
 "t": "2026-12-10T21",
@@ -2200,6 +2455,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T00",
@@ -2220,6 +2476,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T03",
@@ -2240,6 +2497,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T06",
@@ -2260,6 +2518,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T09",
@@ -2280,6 +2539,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T12",
@@ -2300,6 +2560,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T15",
@@ -2320,6 +2581,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T18",
@@ -2340,6 +2602,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 4,
 "t": "2026-12-11T21",
@@ -2360,6 +2623,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T00",
@@ -2380,6 +2644,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T03",
@@ -2398,6 +2663,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T06",
@@ -2416,6 +2682,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T09",
@@ -2433,6 +2700,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T12",
@@ -2450,6 +2718,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T15",
@@ -2470,6 +2739,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T18",
@@ -2490,6 +2760,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 5,
 "t": "2026-12-12T21",
@@ -2510,6 +2781,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T00",
@@ -2530,6 +2802,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T03",
@@ -2550,6 +2823,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T06",
@@ -2570,6 +2844,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T09",
@@ -2590,6 +2865,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T12",
@@ -2610,6 +2886,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T15",
@@ -2630,6 +2907,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T18",
@@ -2650,6 +2928,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 6,
 "t": "2026-12-13T21",
@@ -2670,6 +2949,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T00",
@@ -2690,6 +2970,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T03",
@@ -2710,6 +2991,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T06",
@@ -2730,6 +3012,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T09",
@@ -2744,6 +3027,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T12",
@@ -2758,6 +3042,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T15",
@@ -2777,6 +3062,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T18",
@@ -2796,6 +3082,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "CO070",
 "k": 7,
 "t": "2026-12-14T21",
@@ -2811,6 +3098,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T00",
@@ -2831,6 +3119,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T03",
@@ -2851,6 +3140,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T06",
@@ -2869,6 +3159,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T09",
@@ -2887,6 +3178,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T12",
@@ -2905,6 +3197,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T15",
@@ -2925,6 +3218,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T18",
@@ -2945,6 +3239,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 2,
 "t": "2026-12-09T21",
@@ -2964,6 +3259,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T00",
@@ -2976,6 +3272,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T03",
@@ -2996,6 +3293,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T06",
@@ -3016,6 +3314,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T09",
@@ -3035,6 +3334,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T12",
@@ -3054,6 +3354,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T15",
@@ -3074,6 +3375,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T18",
@@ -3094,6 +3396,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 3,
 "t": "2026-12-10T21",
@@ -3114,6 +3417,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T00",
@@ -3134,6 +3438,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T03",
@@ -3154,6 +3459,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T06",
@@ -3174,6 +3480,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T09",
@@ -3191,6 +3498,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T12",
@@ -3208,6 +3516,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T15",
@@ -3225,6 +3534,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T18",
@@ -3242,6 +3552,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 4,
 "t": "2026-12-11T21",
@@ -3256,6 +3567,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T00",
@@ -3270,6 +3582,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T03",
@@ -3285,6 +3598,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T06",
@@ -3300,6 +3614,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T09",
@@ -3320,6 +3635,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T12",
@@ -3340,6 +3656,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T15",
@@ -3360,6 +3677,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T18",
@@ -3380,6 +3698,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 5,
 "t": "2026-12-12T21",
@@ -3399,6 +3718,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T00",
@@ -3419,6 +3739,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T03",
@@ -3435,6 +3756,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T06",
@@ -3451,6 +3773,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T09",
@@ -3471,6 +3794,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T12",
@@ -3491,6 +3815,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T15",
@@ -3509,6 +3834,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T18",
@@ -3527,6 +3853,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 6,
 "t": "2026-12-13T21",
@@ -3542,6 +3869,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T00",
@@ -3559,6 +3887,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T03",
@@ -3574,6 +3903,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T06",
@@ -3589,6 +3919,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T09",
@@ -3603,6 +3934,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T12",
@@ -3617,6 +3949,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T15",
@@ -3631,6 +3964,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T18",
@@ -3645,6 +3979,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "GTFM",
 "k": 7,
 "t": "2026-12-14T21",
@@ -3657,6 +3992,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T00",
@@ -3677,6 +4013,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T03",
@@ -3697,6 +4034,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T06",
@@ -3717,6 +4055,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T09",
@@ -3735,6 +4074,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T12",
@@ -3752,6 +4092,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T15",
@@ -3771,6 +4112,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T18",
@@ -3790,6 +4132,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 2,
 "t": "2026-12-09T21",
@@ -3810,6 +4153,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T00",
@@ -3822,6 +4166,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T03",
@@ -3842,6 +4187,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T06",
@@ -3862,6 +4208,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T09",
@@ -3882,6 +4229,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T12",
@@ -3902,6 +4250,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T15",
@@ -3922,6 +4271,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T18",
@@ -3942,6 +4292,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 3,
 "t": "2026-12-10T21",
@@ -3962,6 +4313,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T00",
@@ -3982,6 +4334,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T03",
@@ -4002,6 +4355,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T06",
@@ -4022,6 +4376,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T09",
@@ -4041,6 +4396,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T12",
@@ -4060,6 +4416,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T15",
@@ -4076,6 +4433,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T18",
@@ -4092,6 +4450,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 4,
 "t": "2026-12-11T21",
@@ -4108,6 +4467,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T00",
@@ -4124,6 +4484,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T03",
@@ -4138,6 +4499,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T06",
@@ -4152,6 +4514,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T09",
@@ -4172,6 +4535,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T12",
@@ -4192,6 +4556,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T15",
@@ -4212,6 +4577,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T18",
@@ -4232,6 +4598,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 5,
 "t": "2026-12-12T21",
@@ -4251,6 +4618,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T00",
@@ -4271,6 +4639,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T03",
@@ -4287,6 +4656,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T06",
@@ -4303,6 +4673,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T09",
@@ -4323,6 +4694,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T12",
@@ -4343,6 +4715,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T15",
@@ -4362,6 +4735,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T18",
@@ -4381,6 +4755,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 6,
 "t": "2026-12-13T21",
@@ -4400,6 +4775,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T00",
@@ -4412,6 +4788,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T03",
@@ -4427,6 +4804,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T06",
@@ -4442,6 +4820,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T09",
@@ -4460,6 +4839,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T12",
@@ -4478,6 +4858,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T15",
@@ -4494,6 +4875,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T18",
@@ -4510,6 +4892,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "JHRV",
 "k": 7,
 "t": "2026-12-14T21",
@@ -4524,6 +4907,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T00",
@@ -4544,6 +4928,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T03",
@@ -4564,6 +4949,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T06",
@@ -4584,6 +4970,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T09",
@@ -4604,6 +4991,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T12",
@@ -4624,6 +5012,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T15",
@@ -4642,6 +5031,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T18",
@@ -4660,6 +5050,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 2,
 "t": "2026-12-09T21",
@@ -4680,6 +5071,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T00",
@@ -4700,6 +5092,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T03",
@@ -4720,6 +5113,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T06",
@@ -4740,6 +5134,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T09",
@@ -4760,6 +5155,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T12",
@@ -4780,6 +5176,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T15",
@@ -4800,6 +5197,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T18",
@@ -4820,6 +5218,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 3,
 "t": "2026-12-10T21",
@@ -4840,6 +5239,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T00",
@@ -4860,6 +5260,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T03",
@@ -4880,6 +5281,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T06",
@@ -4900,6 +5302,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T09",
@@ -4920,6 +5323,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T12",
@@ -4940,6 +5344,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T15",
@@ -4960,6 +5365,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T18",
@@ -4980,6 +5386,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 4,
 "t": "2026-12-11T21",
@@ -5000,6 +5407,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T00",
@@ -5020,6 +5428,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T03",
@@ -5038,6 +5447,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T06",
@@ -5056,6 +5466,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T09",
@@ -5072,6 +5483,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T12",
@@ -5088,6 +5500,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T15",
@@ -5108,6 +5521,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T18",
@@ -5128,6 +5542,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 5,
 "t": "2026-12-12T21",
@@ -5148,6 +5563,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T00",
@@ -5168,6 +5584,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T03",
@@ -5187,6 +5604,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T06",
@@ -5206,6 +5624,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T09",
@@ -5226,6 +5645,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T12",
@@ -5246,6 +5666,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T15",
@@ -5266,6 +5687,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T18",
@@ -5286,6 +5708,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 6,
 "t": "2026-12-13T21",
@@ -5306,6 +5729,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T00",
@@ -5326,6 +5750,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T03",
@@ -5346,6 +5771,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T06",
@@ -5366,6 +5792,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T09",
@@ -5386,6 +5813,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T12",
@@ -5406,6 +5834,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T15",
@@ -5425,6 +5854,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T18",
@@ -5444,6 +5874,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SCEC2",
 "k": 7,
 "t": "2026-12-14T21",
@@ -5464,6 +5895,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T00",
@@ -5484,6 +5916,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T03",
@@ -5504,6 +5937,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T06",
@@ -5524,6 +5958,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T09",
@@ -5544,6 +5979,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T12",
@@ -5564,6 +6000,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T15",
@@ -5584,6 +6021,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T18",
@@ -5604,6 +6042,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 2,
 "t": "2026-12-09T21",
@@ -5624,6 +6063,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T00",
@@ -5644,6 +6084,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T03",
@@ -5664,6 +6105,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T06",
@@ -5684,6 +6126,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T09",
@@ -5704,6 +6147,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T12",
@@ -5724,6 +6168,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T15",
@@ -5744,6 +6189,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T18",
@@ -5764,6 +6210,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 3,
 "t": "2026-12-10T21",
@@ -5784,6 +6231,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T00",
@@ -5804,6 +6252,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T03",
@@ -5824,6 +6273,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T06",
@@ -5844,6 +6294,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T09",
@@ -5864,6 +6315,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T12",
@@ -5884,6 +6336,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T15",
@@ -5904,6 +6357,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T18",
@@ -5924,6 +6378,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 4,
 "t": "2026-12-11T21",
@@ -5944,6 +6399,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T00",
@@ -5964,6 +6420,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T03",
@@ -5979,6 +6436,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T06",
@@ -5994,6 +6452,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T09",
@@ -6008,6 +6467,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T12",
@@ -6022,6 +6482,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T15",
@@ -6042,6 +6503,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T18",
@@ -6062,6 +6524,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 5,
 "t": "2026-12-12T21",
@@ -6082,6 +6545,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T00",
@@ -6094,6 +6558,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T03",
@@ -6114,6 +6579,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T06",
@@ -6134,6 +6600,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T09",
@@ -6154,6 +6621,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T12",
@@ -6174,6 +6642,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T15",
@@ -6194,6 +6663,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T18",
@@ -6214,6 +6684,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 6,
 "t": "2026-12-13T21",
@@ -6234,6 +6705,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T00",
@@ -6254,6 +6726,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T03",
@@ -6274,6 +6747,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T06",
@@ -6294,6 +6768,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T09",
@@ -6314,6 +6789,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T12",
@@ -6334,6 +6810,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T15",
@@ -6353,6 +6830,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T18",
@@ -6372,6 +6850,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "SMASS",
 "k": 7,
 "t": "2026-12-14T21",
@@ -6388,6 +6867,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T00",
@@ -6408,6 +6888,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T03",
@@ -6428,6 +6909,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T06",
@@ -6448,6 +6930,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T09",
@@ -6468,6 +6951,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T12",
@@ -6488,6 +6972,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T15",
@@ -6505,6 +6990,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T18",
@@ -6522,6 +7008,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 2,
 "t": "2026-12-09T21",
@@ -6542,6 +7029,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T00",
@@ -6562,6 +7050,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T03",
@@ -6582,6 +7071,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T06",
@@ -6602,6 +7092,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T09",
@@ -6622,6 +7113,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T12",
@@ -6642,6 +7134,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T15",
@@ -6662,6 +7155,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T18",
@@ -6682,6 +7176,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 3,
 "t": "2026-12-10T21",
@@ -6702,6 +7197,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T00",
@@ -6722,6 +7218,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T03",
@@ -6742,6 +7239,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T06",
@@ -6762,6 +7260,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T09",
@@ -6782,6 +7281,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T12",
@@ -6802,6 +7302,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T15",
@@ -6822,6 +7323,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T18",
@@ -6842,6 +7344,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 4,
 "t": "2026-12-11T21",
@@ -6857,6 +7360,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T00",
@@ -6876,6 +7380,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T03",
@@ -6895,6 +7400,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T06",
@@ -6914,6 +7420,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T09",
@@ -6934,6 +7441,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T12",
@@ -6954,6 +7462,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T15",
@@ -6974,6 +7483,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T18",
@@ -6994,6 +7504,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 5,
 "t": "2026-12-12T21",
@@ -7006,6 +7517,7 @@
 "other_runs_matching": []
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T00",
@@ -7026,6 +7538,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T03",
@@ -7046,6 +7559,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T06",
@@ -7066,6 +7580,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T09",
@@ -7086,6 +7601,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T12",
@@ -7106,6 +7622,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T15",
@@ -7126,6 +7643,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T18",
@@ -7146,6 +7664,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 6,
 "t": "2026-12-13T21",
@@ -7166,6 +7685,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T00",
@@ -7186,6 +7706,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T03",
@@ -7203,6 +7724,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T06",
@@ -7220,6 +7742,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T09",
@@ -7235,6 +7758,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T12",
@@ -7250,6 +7774,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T15",
@@ -7266,6 +7791,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T18",
@@ -7282,6 +7808,7 @@
 ]
 },
 {
+"sample": "December 2026",
 "site": "STORM",
 "k": 7,
 "t": "2026-12-14T21",
@@ -7295,6 +7822,6969 @@
 "07T00",
 "07T09",
 "07T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 1.0,
+"whole": 1.02,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 1.7,
+"whole": 1.7,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 1.0,
+"whole": 0.97,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CABTP",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.6,
+"whole": 0.6,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T12",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T12",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CLN",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "CO070",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.9,
+"whole": 0.93,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 1.0,
+"whole": 0.97,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 1.0,
+"whole": 1.02,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.7,
+"whole": 0.72,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.9,
+"whole": 0.85,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.7,
+"whole": 0.72,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.6,
+"whole": 0.6,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.8,
+"whole": 0.77,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.8,
+"whole": 0.77,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "GTFM",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.9,
+"whole": 0.88,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 1.1,
+"whole": 1.1,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 1.2,
+"whole": 1.18,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 1.2,
+"whole": 1.18,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.8,
+"whole": 0.77,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "JHRV",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.6,
+"whole": 0.55,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 1.3,
+"whole": 1.27,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T12",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 1.0,
+"whole": 1.02,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SCEC2",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.9,
+"whole": 0.85,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.9,
+"whole": 0.85,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 0.7,
+"whole": 0.72,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 0.7,
+"whole": 0.72,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "SMASS",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T00",
+"run": "2026-04-21T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T03",
+"run": "2026-04-21T03",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 2,
+"t": "2026-04-23T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T00",
+"run": "2026-04-21T00",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T09",
+"run": "2026-04-21T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T12",
+"run": "2026-04-21T12",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T15",
+"run": "2026-04-21T15",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T18",
+"run": "2026-04-21T18",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 3,
+"t": "2026-04-24T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T00",
+"run": "2026-04-21T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T12",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T15",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 4,
+"t": "2026-04-25T21",
+"run": "2026-04-21T21",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T00",
+"run": "2026-04-21T00",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09",
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T03",
+"run": "2026-04-21T03",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T06",
+"run": "2026-04-21T06",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T09",
+"run": "2026-04-21T09",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T12",
+"run": "2026-04-21T12",
+"stitched": 0.6,
+"whole": 0.63,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T15",
+"run": "2026-04-21T15",
+"stitched": 1.0,
+"whole": 0.97,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T18",
+"run": "2026-04-21T18",
+"stitched": 1.0,
+"whole": 0.97,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 5,
+"t": "2026-04-26T21",
+"run": "2026-04-21T21",
+"stitched": 0.8,
+"whole": 0.8,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T00",
+"run": "2026-04-21T00",
+"stitched": 0.7,
+"whole": 0.72,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T03",
+"run": "2026-04-21T03",
+"stitched": 0.8,
+"whole": 0.77,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T06",
+"run": "2026-04-21T06",
+"stitched": 0.8,
+"whole": 0.77,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T09",
+"run": "2026-04-21T09",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T12"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T12",
+"run": "2026-04-21T12",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T09"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T15",
+"run": "2026-04-21T15",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T18",
+"run": "2026-04-21T18",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T15"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 6,
+"t": "2026-04-27T21",
+"run": "2026-04-21T21",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T00",
+"run": "2026-04-21T00",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T03",
+"run": "2026-04-21T03",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T06",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T06",
+"run": "2026-04-21T06",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"21T03",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T09",
+"run": "2026-04-21T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T12",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T12",
+"run": "2026-04-21T12",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T09",
+"21T15",
+"21T18"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T15",
+"run": "2026-04-21T15",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T18",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T18",
+"run": "2026-04-21T18",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12",
+"21T15",
+"21T21"
+]
+},
+{
+"sample": "April 2026 (in season)",
+"site": "STORM",
+"k": 7,
+"t": "2026-04-28T21",
+"run": "2026-04-21T21",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"21T00",
+"21T03",
+"21T06",
+"21T09",
+"21T12"
 ]
 }
 ]
