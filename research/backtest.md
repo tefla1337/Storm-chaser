@@ -1,149 +1,141 @@
 # Backtest findings: bias (question 1) and snow-to-water ratio (question 3)
 
-Draft for the coordinator, Dec 15 2026: the first run of `pipeline/backtest_score.py score … --reviewed` on real data
-(scorer as merged in PR 14; output identical at main 40b47ab). Full tables: `research-data`, `backtest/results/`
-(commit 6f25aed). Nothing in the playbook has changed. Questions 2 and 4 are not in this page.
-**Reading a number.** Forecast minus observed water in inches, a **mean** over site-days (the scorer prints no median
-or spread), rounded to 0.01". "All days" = every day Nov 15 to Apr 15, mostly dry. "Wet days" = days the station got
-0.25" of water or more. L1…L5 = stitched lead, each hour forecast about 24·(N+1) h ahead: **L1 is about two days
-out; D-1 is not tested.** "·" = fewer than 20 site-days: not a finding.
+Second draft, Dec 15 2026, for review: `pipeline/backtest_score.py score … --reviewed` rerun at main 9ab6d0a (PRs 14,
+15). Tables: `research-data`, `backtest/results/` (42d7136). The playbook is unchanged. Questions 2 and 4 are not here.
+**Reading it.** Water in inches; a cell is "median [25th, 75th percentile] n"; under 20 site-days is "thin", not a
+finding. **[F]** observed water given the forecast: days picked by what the model said, pooled by region (what a brief
+needs). **[S]** by site, all days. **[W]** by site, days picked by what fell (any forecast reads low there: secondary).
+**[D]**, **[T]** by 700 hPa flow direction and temperature (seasons pooled, descriptive). **[R]** the ratio. **Lead:**
+L1 is the number about two days before each hour of the day (a 6 am scan the day before, from runs up to a day staler
+than live), L2 three days, to L6 at a week; "1 to 2 days" is L1–L2, "3 to 6 days" L3–L6. "Before 2025–26" is 2024–25 for
+the Blend, late January 2024 to April 2025 for the others.
 
 ## What this means for Aybars
-Nothing here is ready to change a number in a brief. It does say how much weight three kinds of number deserve.
-- **Alta/Snowbird, the Blend's water (the baseline the briefs adjust from).** Over a season it adds up about right
-  at both SNOTEL stations (all days within 0.04", n=152 a season). On days that turned out wet it was short: about
-  0.1" at two days out (L1: -0.06 to -0.14, n=29–42) and 0.13" to 0.39" at L3–L5, most in the held-out season; on
-  light and dry days it was a little high. Several days out the Blend is a blurred number more than a low one:
-  adding a fixed amount would help the storm days and make the false alarms worse.
-- **Raw-grid global models (IFS 0.25, GFS, GEM) at Alta/Snowbird and Steamboat are low and stay low.** IFS 0.25 is
-  worst: 0.3" to 0.7" short on wet days at Atwater and Snowbird in all three seasons at every lead (n=20–42 a
-  cell), and short over all days too. Read them for timing and trend, not amounts. GFS and GEM cannot be ranked.
-- **Jackson: nothing here measures the resort.** The only station is Phillips Bench on Teton Pass (8,170 ft; the
-  Bowl plot is 9,580 ft), where the Blend ran slightly *high* at L1 and about even at L2–L4. That is not evidence
-  that it is right for Rendezvous Bowl, nor that it runs low there.
-- **Colorado.** Steamboat's station (Tower, on Buffalo Pass, not the resort) is where every model, the Blend
-  included, is low on all days and wet days alike. Copper and both A-Basin stations: no bias over all days, and
-  too few wet days (7–19 a season) to say anything about storms.
-- **Not said by any of it:** what falls when the Blend *says* a given amount (days are picked by what fell, so part
-  of every wet-day shortfall is built in); anything about snow amounts, ensembles or a brief's ranges; anything at
-  D-1, past L5, at a resort stake, or in percent (the scorer prints no observed mean). The Alta ratio table behaves
-  as the playbook assumes (colder is fluffier) but is still marked provisional.
+- **Overall.** The Blend's water is not a low number waiting for a fixed correction: its dry days are dry and its
+  moderate days land at or under what it says. At 3 to 6 days a Blend 0.50–1.00" day reached half an inch about half the
+  time at Alta and mostly less often elsewhere. For 0.50"+ at Alta at 1 to 2 days there are too few days to say
+  anything.
+- **Alta/Snowbird, the Blend [F].** *1 to 2 days:* said under 0.10", nothing or a trace fell three days in four (75th
+  percentile 0.00–0.05", n=87–107); said 0.25–0.50", the median day gave 0.20–0.29" at the gauges and the Collins stake
+  (quartiles 0.10–0.61", n=20–25, 2024–25 only); **said 0.50" or more: 6–19 days a cell, no finding.** *3 to 6 days:*
+  the six 0.50–1.00" cells with 20 days have medians 0.45–0.78" and 25th percentiles 0.08–0.41" (n=20–22): "a storm is
+  likely", not an amount.
+- **Alta/Snowbird, raw global models, 1 to 2 days [F]** (Table 2; GFS is refused past that). IFS 0.25 is too dry to
+  quote: said 0.25–0.50", got a median 0.85" at the gauges and 0.90" at Collins (n=24, L1). GFS or GEM said 0.50–1.00":
+  Collins got 0.96–1.18" (n=21–27), the gauges 0.70–0.80" at L1 and 0.40–0.50" at L2 (n=22–26), a swing smaller than the
+  spread inside each cell. The two cannot be ranked. 2025–26: all thin.
+- **Jackson: nothing here measures the resort.** The gauges are Phillips Bench on Teton Pass (8,170 ft) and the Grand
+  Targhee SNOTEL, pooled. Blend said 0.50–1.00": a median 0.40" at L1 in both seasons (n=40, 31), 0.20–0.50" at L3–L6
+  (n=24–36) [F]. The Blend's point averages 0.23" a day against 0.17" and 0.15" at Phillips Bench (L1, n=152, [S]): a
+  pass gauge is a poor yardstick. Not evidence that the Blend runs high at Rendezvous Bowl, nor low.
+- **Colorado, five sites pooled [F].** *1 to 2 days:* a Blend 0.50–1.00" gave a median 0.60" and 0.70" at L1 (n=33, 28),
+  0.50" and 0.55" at L2 (n=31, 22): inside what it said, at the low end by L2. *3 to 6 days:* 0.28–0.40", 75th
+  percentile 0.47–0.60" (2024–25, n=22–31; 2025–26 thin): three days in four at or under the bottom of the forecast.
+  Pooling hides gauges where the Blend holds far less than fell: Tower, 0.19" a day against 0.25", then 0.14" against
+  0.20" (n=152, L1, [S]).
+- **Cannot say:** a Blend 0.50"+ day at Alta at 1 to 2 days; any forecast of 1.00"+ (at most 10 days a Blend cell); snow
+  amounts, ensembles, a brief's ranges, the Utah Snow Ensemble, RRFS, HRRR; any resort stake but Alta's; a fresh
+  day-before run.
 
-## The Blend (strict, stitched; n is the same at every lead in a row)
-| Station | Season | n all / wet | All days L1 | L3 | L5 | Wet days L1 | L2 | L3 | L4 | L5 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Atwater SNOTEL (Alta), 8,750 ft | 2024-25 | 152 / 42 | -0.01 | -0.01 | -0.03 | -0.14 | -0.22 | -0.18 | -0.22 | -0.29 |
-| Atwater | 2025-26 held out | 152 / 29 | +0.01 | -0.02 | 0.00 | -0.10 | -0.23 | -0.33 | -0.37 | -0.39 |
-| Snowbird SNOTEL, 9,170 ft | 2024-25 | 152 / 38 | +0.02 | +0.03 | +0.01 | -0.07 | -0.16 | -0.13 | -0.16 | -0.21 |
-| Snowbird | 2025-26 held out | 152 / 29 | +0.01 | -0.01 | 0.00 | -0.06 | -0.17 | -0.26 | -0.32 | -0.34 |
-| Phillips Bench SNOTEL (Teton Pass) | 2024-25 | 152 / 38 | +0.07 | +0.04 | +0.03 | +0.12 | 0.00 | -0.03 | -0.07 | -0.12 |
-| Phillips Bench | 2025-26 held out | 152 / 32 | +0.08 | +0.04 | +0.05 | +0.19 | +0.03 | 0.00 | +0.01 | -0.05 |
-| Tower SNOTEL (Steamboat), 10,610 ft | 2024-25 | 152 / 47 | -0.06 | -0.07 | -0.07 | -0.23 | -0.29 | -0.29 | -0.30 | -0.34 |
-| Tower | 2025-26 held out | 152 / 31 | -0.06 | -0.06 | -0.06 | -0.30 | -0.33 | -0.37 | -0.44 | -0.44 |
+## Table 1: the Blend, observed water given the forecast [F]. Each cell: 2024–25 · 2025–26
+| Observed at | Blend said | L1 | L2 | L3 | L4 | L5 | L6 |
+|---|---|---|---|---|---|---|---|
+| Utah, 2 gauges | 0.25–0.50 | 0.23 [0.15, 0.61] n=20 · thin (n=9) | 0.20 [0.10, 0.45] n=21 · thin (n=18) | 0.15 [0.10, 0.45] n=21 · 0.23 [0.05, 0.90] n=22 | 0.15 [0.05, 0.45] n=21 · thin (n=18) | thin (n=19) · 0.05 [0.00, 0.60] n=23 | 0.40 [0.15, 0.49] n=20 · thin (n=15) |
+| Utah, 2 gauges | 0.50–1.00 | thin (n=14) · thin (n=19) | thin (n=16) · thin (n=18) | thin (n=14) · thin (n=17) | 0.62 [0.28, 0.83] n=20 · thin (n=17) | 0.45 [0.14, 0.79] n=20 · thin (n=19) | 0.55 [0.15, 0.90] n=20 · 0.65 [0.14, 0.90] n=22 |
+| Collins stake | 0.25–0.50 | 0.25 [0.17, 0.48] n=25 · thin (n=7) | 0.29 [0.18, 0.53] n=22 · thin (n=18) | 0.24 [0.10, 0.68] n=21 · thin (n=18) | 0.24 [0.07, 0.56] n=23 · thin (n=18) | 0.46 [0.14, 0.74] n=25 · thin (n=19) | approx. |
+| Collins stake | 0.50–1.00 | thin (n=12) · thin (n=18) | thin (n=15) · thin (n=17) | thin (n=15) · 0.78 [0.41, 1.18] n=21 | thin (n=18) · thin (n=18) | thin (n=16) · 0.48 [0.08, 0.82] n=20 | approx. |
+| Jackson, 2 gauges | 0.50–1.00 | 0.40 [0.30, 0.60] n=40 · 0.40 [0.20, 0.60] n=31 | 0.40 [0.20, 0.53] n=28 · 0.50 [0.30, 0.70] n=30 | 0.30 [0.20, 0.55] n=27 · 0.50 [0.20, 0.78] n=26 | 0.20 [0.10, 0.57] n=30 · 0.50 [0.30, 0.80] n=29 | 0.30 [0.10, 0.60] n=33 · 0.40 [0.25, 0.65] n=27 | 0.35 [0.10, 0.70] n=36 · 0.40 [0.10, 0.62] n=24 |
+| Colorado, 5 sites | 0.50–1.00 | 0.60 [0.40, 1.10] n=33 · 0.70 [0.50, 1.00] n=28 | 0.50 [0.30, 0.93] n=31 · 0.55 [0.23, 0.97] n=22 | 0.40 [0.30, 0.60] n=31 · thin (n=19) | 0.30 [0.10, 0.60] n=29 · thin (n=14) | 0.28 [0.10, 0.47] n=22 · thin (n=15) | 0.35 [0.20, 0.50] n=26 · thin (n=11) |
 
-Other stations, wet days L1 to L5: Castle Peak (Aspen proxy) -0.29 to -0.36 (2024–25, n=29), -0.36 to -0.50 (2025–26,
-n=22); Berthoud Summit (Winter Park) -0.21 to -0.26 (n=30), then · (18); Grand Targhee -0.12 to -0.31 (n=36), then
-· (13). Copper, Grizzly Peak and Loveland Basin: all days within ±0.02 (n=152), wet days · (9–19). *Alta-Collins
-stake, provisional:* -0.22 to -0.36 (n=45), then -0.19 to -0.44 (n=30); all days -0.01 to -0.05 (n=152).
-**Blurred, not low (my arithmetic from two printed cells):** (all-days bias × n − wet-day bias × n wet) ÷ the other
-days is the bias on days under 0.25". Blend at Atwater: +0.03 at L1 rising to +0.08 (2024–25, n=110) and +0.09
-(2025–26, n=123) at L5. The same sum for IFS 0.25 is within about ±0.02: its shortfall is all on wet days.
+Thin cells show n only. "approx.": the scorer's approximate table, which supports no proposal. Gauges report to 0.1".
+[F] prints what fell, not the mean forecast in a bin: it shows where outcomes sit against the bin, not a bias in inches.
 
-## The four models (strict, stitched)
-Atwater; each cell is all days L1 / wet days L1 / wet days L2. The Blend starts in 2024–25; 2023–24 is January to April.
-| Season | n all / wet | IFS 0.25 | GFS | GEM | Blend |
-|---|---|---|---|---|---|
-| 2023-24 | 71–86 / 25–31 | -0.18 / -0.47 / -0.50 | -0.08 / -0.24 / -0.28 | -0.10 / -0.27 / -0.30 | – |
-| 2024-25 | 152 / 42 | -0.17 / -0.58 / -0.57 | -0.10 / -0.37 / -0.41 | -0.06 / -0.28 / -0.38 | -0.01 / -0.14 / -0.22 |
-| 2025-26 held out | 152 / 29 | -0.11 / -0.62 / -0.61 | -0.06 / -0.31 / -0.33 | -0.05 / -0.34 / -0.39 | +0.01 / -0.10 / -0.23 |
+## Table 2: three raw models at Alta, 1 to 2 days, before 2025–26 [F]
+| Observed at | Model | said 0.10–0.25, L1 | said 0.25–0.50, L1 | 0.25–0.50, L2 | said 0.50–1.00, L1 | 0.50–1.00, L2 |
+|---|---|---|---|---|---|---|
+| 2 gauges | IFS 0.25 | 0.35 [0.16, 0.59] n=38 | 0.85 [0.60, 1.17] n=24 | thin (n=17) | thin (n=6) | thin (n=10) |
+| 2 gauges | GFS | 0.23 [0.05, 0.45] n=36 | 0.38 [0.20, 0.60] n=28 | 0.60 [0.20, 0.90] n=33 | 0.80 [0.65, 1.10] n=25 | 0.40 [0.35, 0.72] n=22 |
+| 2 gauges | GEM | 0.20 [0.12, 0.42] n=27 | 0.40 [0.25, 0.75] n=29 | 0.60 [0.33, 0.97] n=23 | 0.70 [0.38, 1.04] n=26 | 0.50 [0.34, 0.91] n=24 |
+| Collins stake | IFS 0.25 | 0.64 [0.30, 1.15] n=32 | 0.90 [0.63, 1.27] n=24 | thin (n=16) | thin (n=5) | thin (n=10) |
+| Collins stake | GFS | 0.30 [0.13, 0.43] n=37 | 0.55 [0.32, 0.90] n=27 | 0.58 [0.18, 1.05] n=32 | 1.18 [0.90, 1.46] n=27 | 0.96 [0.65, 1.24] n=21 |
+| Collins stake | GEM | 0.29 [0.13, 0.48] n=30 | 0.58 [0.26, 1.09] n=30 | 0.65 [0.32, 1.24] n=29 | 0.96 [0.67, 1.20] n=22 | 1.01 [0.72, 1.21] n=21 |
 
-- **Models.** Snowbird (n=71–152 / 22–38) keeps Atwater's order and signs, 0.01" to 0.12" closer to zero. The
-  Blend-to-IFS gap on wet days at the two is 0.28" to 0.52" (L1–L5, both seasons), several times the season-to-season
-  change below. GFS against GEM is not: GFS is lower at Atwater L1 in 2024–25, GEM in 2025–26. No "better global".
-- **Phillips Bench is the exception.** Wet days at L1 and L2, 2024–25 then 2025–26 (n=38, 32): GFS +0.01, -0.03 then
-  +0.04, +0.01; Blend +0.12, 0.00 then +0.19, +0.03; GEM -0.15, -0.18 then -0.07, -0.07; IFS 0.25 -0.23 to -0.29.
-- **Lead.** IFS 0.25's wet-day shortfall barely moves from L1 to L5 (median change -0.07" over 8 stations in 2024–25,
-  -0.08" over 5 in 2025–26): a fixed terrain bias. The Blend's grows (-0.12" and -0.25"): blur. **GFS at L3–L5 is
-  left out of every statement in this page** (suspected data error, below).
+**Season totals at Collins [S], L1, mean a day.** 2024–25, observed 0.27": IFS 0.08", GFS 0.15", GEM 0.19", Blend 0.23".
+2025–26, observed 0.21": 0.08", 0.13", 0.14", 0.20" (n=152). IFS held about a third (my division), also in early 2024
+(0.11" of 0.37", n=71). **Outside Utah the raw models do not read low in [F]** (L1, before 2025–26): Colorado said
+0.50–1.00", got a median 0.60" from all three (n=21–41); Jackson's gauges, GFS 0.50" [0.30, 0.80] n=51.
 
-## The held-out season (2025–26, record warm)
-A stress test, not a clean hold-out (`research/PLAN.md`, "Fitting"); nothing was fitted, so the question is only
-whether 2024–25's biases repeat. Wet-day cells with n ≥ 20 in both seasons, SNOTEL only, GFS L3–L5 left out: 100
-cells (Atwater, Snowbird, Phillips Bench, Tower, Castle Peak). **Sign: 97 of 100 the same** (the three flips are
-Phillips Bench cells within 0.08" of zero). **Size: median change 0.07", largest 0.19".** Not carried over: the
-Blend at L3–L6 was 0.10" to 0.14" *lower* in 2025–26 (median of the five stations at each lead); L1–L2 moved 0.02"
-or less. So 2024–25 gave the direction everywhere and the size at L1–L2, and understated the Blend's L3–L5
-storm-day shortfall at Atwater and Snowbird by a quarter to a half (Atwater L3: -0.18, then -0.33).
+## 2025–26 (record warm), on its own
+The second value in Table 1. In the 35 Blend cells of [F] from 0.10" up with 20+ days in both seasons, the 2025–26
+median sits inside the earlier 25th–75th range every time: lower in 16, equal in 10, higher in 9 (my count). A weak
+test: the ranges are wide, and **32 of the 35 cells are Jackson and Colorado; Utah has 3** (30 wet days against 45 at
+Collins, [W]). Plainly: at the Jackson and Colorado gauges 2024–25 was a fair guide to 2025–26, within wide ranges; at
+Alta there is too little to tell, and [R] cannot test the warm season at all.
 
-## Flow direction and temperature (all seasons pooled, 2025–26 included: description only)
-Blend. Bins are the 24 h mean of lead-0 GFS 700 hPa: the storm that happened, not the one forecast. Utah wet-day
-cells for NW and SW are · (16, 18), so Utah uses the scorer's other flag, Alta-Collins ≥ 3" that date. L1 / L3 / L5:
-- Atwater: NW -0.25 / -0.17 / -0.25 (n=20); W -0.09 / -0.35 / -0.38 (n=27); SW +0.03 / -0.11 / -0.25 (n=21).
-- Snowbird: NW -0.04 / +0.04 / -0.04 (n=20); W +0.07 / -0.18 / -0.21 (n=27).
-- W-flow wet days: Phillips Bench +0.21 / +0.03 / -0.07 (n=46); Grand Targhee -0.14 / -0.25 / -0.31 (n=33); Tower
-  -0.28 / -0.36 / -0.41 (n=68).
-- Temperature, Atwater, all days L1–L5: cold -0.08 to -0.15 (n=36), cool -0.02 to -0.07 (n=76), mild +0.01 to +0.04
-  (n=100), warm +0.03 to +0.05 (n=87). That is mostly how often each bin is wet (15 of 36 cold days, 4 of 87 warm):
-  on wet days cool (-0.08 to -0.34, n=30) and mild (-0.03 to -0.36, n=21) look alike; cold and warm are · (15, 4).
+## Ratio at Alta-Collins by temperature [R]: median daily snow ÷ water, days with both above zero
+| 700 hPa, 24 h mean | water ≥ 0.25", before 2025–26 | stake ≥ 3", before 2025–26 | 2025–26, the two tests |
+|---|---|---|---|
+| cold, -10 to -15 °C | 16.1 [14.9, 18.0] n=27 | 16.7 [15.0, 20.0] n=33 | thin (n=4, 5) |
+| cool, -5 to -10 °C | 11.3 [8.7, 12.8] n=51 | 11.7 [9.7, 13.3] n=51 | thin (n=8, 9) |
+| mild, 0 to -5 °C | 8.1 [7.0, 10.1] n=23 | 8.3 [7.5, 10.5] n=22 | thin (n=14, 11) |
 
-## Ratio at Alta-Collins (question 3; provisional in the scorer)
-Snow ÷ water as "sum / median of days (n)". The two storm-day columns pool the seasons before 2025–26.
-| 700 hPa, 24 h mean | 2023-24 | 2024-25 | 2025-26 held out | water ≥ 0.25" | stake ≥ 3" |
-|---|---|---|---|---|---|
-| cold, -10 to -15 °C | 16.4 / 16.1 (21) | · (19) | · (8) | 16.5 / 16.1 (27) | 16.8 / 16.7 (33) |
-| cool, -5 to -10 °C | 11.1 / 11.6 (32) | 10.2 / 11.3 (33) | · (12) | 10.5 / 11.3 (51) | 10.7 / 11.7 (51) |
-| mild, 0 to -5 °C | · (19) | · (18) | · (19) | 7.9 / 8.1 (23) | 8.2 / 8.3 (22) |
-
-Temperature separates the ratio by more than the seasons differ (cool: 11.1, then 10.2). Wind speed does not: under
-20 kt the sum ratio is 11.7 (n=45) then 14.0 (n=49); at 20–40 kt, 11.0 (n=30) then 9.2 (n=24). NW flow 12.1 (n=20)
-then 15.2 (n=22); W flow 10.8 (n=21) then 9.3 (n=27). Very cold, warm and 40 kt-plus bins hold 0–6 days. **Held
-out:** every temperature and storm-day cell in 2025–26 is · (at most 19), so the warm season cannot say whether
-these ratios carry over; its one cell with n ≥ 20 (under 20 kt: 12.5, n=27) sits between the earlier two.
+Cold and cool do not overlap in their quartiles, and the gap dwarfs the season-to-season change (cool, all days: 11.6
+[10.0, 13.1] n=32, then 11.3 [8.6, 15.1] n=33). Cool and mild overlap; very cold and warm hold 0–6 days. **My
+arithmetic:** half an inch of water is about 8" of snow cold (7.5–9.0" from the quartiles), 5.7" cool (4.4–6.4"), 4"
+mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast; one stake, 04:00 to 04:00 MST.
 
 ## What cannot be concluded
-- **Two seasons** (2023–24 is 66–87 days, no Blend), one the warm outlier. Nothing here moves a status on the ladder.
-- **Picked by outcome, means only.** A forecast that is right on average still reads low on days chosen because they
-  were wet. No table picks days by what was forecast, and none gives a median, a spread or the observed mean, so a
-  few big storms may carry any wet-day mean here and this page cannot tell.
-- **Alta-Collins stake rows and all of question 3 are provisional in the scorer:** no fit, no proposal. Main (40b47ab;
-  `research-data`, `clocks/CLOCKS.md`) now records the row's hours as confirmed and says the mark can be lifted by
-  a small PR; until then this page follows the scorer.
-- **Flow and temperature tables** pool every season, bin by the observed storm and never cross direction with
-  temperature, so "cold NW flow" is not a cell. n for NW storm days is 20, the floor.
-- **Grid cells sit below the sites** (Jackson's by about 640 to 1,060 m; Alta-Collins by 115 to 640 m outside the
-  Blend; PLAN.md). **SNOTEL sits below the resorts**, on a midnight-to-midnight PST day. **Stitched leads** are not
-  one run: 22% of IFS 0.25 hours (L1–L4) and 13% of GFS hours (L1–L5) are a day staler still.
+- **Two seasons** (plus early 2024 for three models), one the warm outlier: nothing moves a status. **n overstates the
+  evidence:** days in a storm and sites in a region are correlated; 30 site-days may be a handful of storms.
+- **Grid cells sit below the sites** (Jackson's by about 640–1,060 m; Alta's by 115–640 m outside the Blend). **Jackson
+  has no observation at resort height at all.** SNOTEL sits lower than the resorts, on a PST day. **Stitched leads** are
+  not one run: 22% of IFS hours and 14% of GFS hours are a day staler still.
+- **IFS 0.25, the Canadian model and the Blend are trusted only in that the provider's archive agrees with itself.** GFS
+  past 120 h passed that check and was wrong. GEM passed on the December sample alone.
+- **[D] and [T]** pool every season, bin by the storm that happened and never cross direction with temperature ("cold NW
+  flow" is not a cell); their all-day means rest on a minority of wet days (median daily error within 0.03" of zero).
+  **[F]** pools sites that differ. Alta's 04:00 is assumed standard time after mid-March.
 
-## Suspected errors, for the coordinator
-1. **GFS past about 120 h.** At every station and season GFS steps down between L3 and L4 (Atwater 2024–25 wet days:
-   -0.47, then -0.64, n=42; Phillips Bench: -0.10, then -0.39, n=38); no other model does. Outside the scorer, I
-   summed each stitched column over the same hours in all 24 GFS site-season files: against `previous_day2`,
-   `previous_day5` holds 0.36 to 0.74 of the water, `previous_day6` 0.29 to 0.57, `previous_day7` 0.24 to 0.67; the
-   other models hold 0.70 to 1.66. L3 is touched: its replaced hours (14,589 of 108,336) come from `previous_day5`.
-   Treat GFS L3–L6 as not a result. (The `research-data` commit message gives a narrower range, from four sites.)
-2. **GEM at Grand Targhee** is wet on all days in all three seasons (+0.06 to +0.32, n=81–152) where the other
-   models are -0.08 to +0.05: one grid cell unlike its station, cause unknown, not used. **Grand Targhee SNOTEL,
-   2025–26:** n=94 of 152; the raw file has no daily water for 58 days (Dec 22 to Jan 28, three shorter gaps).
-3. Checked: no impossible values, four models present, hour counts equal `backtest/coverage.md`. The tables cannot
-   show a one-day clock slip directly; a positive wet-day bias (Phillips Bench) argues against one.
+## Suspected errors (not treated as results)
+1. **GEM at Grand Targhee.** Forecast mean 0.23–0.47" a day against 0.15–0.18" observed, three seasons, every lead
+   (n=81–152, [S]); GEM's Jackson Hole point is 0.10–0.16". GEM's Jackson rows in [F] carry it and are not used.
+2. **IFS 0.25, early 2024, L4–L6.** Its [S] forecast mean at Alta steps from 0.10–0.12" a day at L1–L3 to 0.17–0.18" at
+   L5–L6 (n=66–71), likewise at Tower, Phillips Bench and Targhee; its full seasons at Alta are flat. Outside the scorer
+   (raw columns, eight sites): in February 2024 `previous_day6` and `previous_day7` hold 1.8 and 2.2 times the water of
+   `previous_day2`, against 0.7–1.25 in later winter months. No IFS statement here uses L4–L6 before 2025–26.
+3. Grand Targhee SNOTEL: 94 of 152 days in 2025–26. Checked: counts match `backtest/coverage.md`; no impossible value.
 
-## Proposals (for Aybars and the coordinator; nothing edited)
-1. **`model-trust.md`, "Global models at any mountain site" (`prior`): supported, with a limit.** IFS 0.25, all days
-   at Atwater and Snowbird, -0.06 to -0.18 in three seasons (n=66–152 a cell) and 0.28" to 0.52" below the Blend on
-   wet days (n=29–42). Limit: Copper and the A-Basin stations within ±0.04 for every model (n=66–152; GFS at L1–L2),
-   GFS at Phillips Bench +0.01 to +0.03 at L1–L2 (n=85–152). How a backtest counts on a ladder of cases: Aybars.
-2. **"NBM in LCC" (To track): give it a verdict line,** "right over a season, short on the days that turn wet, more
-   so with lead": Atwater and Snowbird all days -0.03 to +0.04 at L1–L6 (n=152 × 2 seasons); wet days L1 -0.06 to
-   -0.14, L3–L5 -0.13 to -0.39 (n=29–42). **No bias or range adjustment is justified yet**; that needs proposal 6.
-3. **"Cold NW flow, Little Cottonwood" (`trusted`): this data cannot test it; leave it untouched and do not cite
-   this page for it.** What the pooled numbers show is mixed: on NW days with 3"+ the Blend was 0.17" to 0.25" short
-   at Atwater (n=20) and even at Snowbird's station (-0.04 to +0.04, n=20), and at L3–L5 W flow was shorter than NW
-   at both (n=27). "Blends run low" fits Alta; "NW is where they run lowest" is not shown.
-4. **"Westerly orographic storms" (`working`) and the Teton orographic card (`trusted`): untouched.** W-flow wet
-   days: the Blend was short at Tower (n=68), Grand Targhee (n=33) and, from L2, Atwater (-0.28 to -0.42, n=31); high
-   to even at Phillips Bench (n=46). Pooled seasons, so no status change either way.
-5. **Not tested:** warm SW/AR (4 warm wet days at Atwater), the Utah Snow Ensemble at 5–7 days and the range item in
-   `IMPROVE.md` (no ensemble in the archive; question 2 not run). **Ratio: no proposal** while provisional.
-6. **Before any number moves** (scorer changes, so a reviewed PR): explain or drop GFS past 120 h; print observed and
-   forecast means, a median and a spread per cell; add a table that picks days by forecast amount; cross direction
-   with temperature; lift the stake's provisional mark and rerun.
+## Proposals (nothing edited; for Aybars and the coordinator)
+1. **"Global models at any mountain site" (`prior`): supported at Alta, not shown elsewhere.** Table 2; IFS a third of
+   Collins's water, three seasons (n=71–152, [S]). Limit: Colorado, Jackson [F] (n=21–51). Add: raw IFS 0.25 is no
+   amount at Alta.
+2. **"NBM in LCC" (To track): a verdict line,** "holds most of the stake's water over a season; moderate numbers land at
+   or under what they say; 0.50"+ at 1 to 2 days untested" ([S] n=152 a season; Table 1).
+3. **Lead-time table, "4–6 days: agreement and trend matter more than any number": supported.** Table 1, L3–L6, said
+   0.50–1.00": medians 0.20–0.78", 25th percentiles 0.08–0.41" (n=20–36). **No fixed bias adjustment to the Blend is
+   justified;** one range adjustment is: at L3–L6 a daily 0.50–1.00" needs a low end near 0.1–0.3".
+4. **"Cold NW flow, Little Cottonwood" (`trusted`): cannot be tested; do not cite this page for it.** Descriptive rows
+   agree in direction at L1 and fade by L4: all NW days at Collins, Blend 0.13" a day against 0.19" (L1), 0.17" against
+   0.19" (L4), n=77 [D]; cold days 0.25" against 0.39" (L1, n=36) [T]. W flow is as short and grows (0.32" then 0.21"
+   against 0.40", n=83). Against "blends run low" in general: Table 1.
+5. **"Warm SW flow / AR" (`working`) and `decide.md`'s "Wasatch warm storms beat water forecasts": cannot be tested** (4
+   warm wet days, [T]), **and what there is cuts the other way:** over all SW-flow days the Blend held more than fell at
+   L1 (0.30" a day against 0.26" at Collins, n=78; 0.31" against 0.25" at Atwater, n=77) [D], as on mild days (0.25"
+   against 0.21", n=98) [T]. The "low ratio" half is supported [R].
+6. **Teton "Orographic forcing" (`trusted`) and "Teton orographic phases run high vs forecast": cannot be tested at the
+   resort, and not supported at the two gauges at L1.** W flow [D]: Phillips Bench, Blend 0.31" a day against 0.20"
+   (n=148), wet-day median error +0.15" [+0.03, +0.37] (n=46); Grand Targhee 0.22" against 0.21" (n=124), -0.10" [-0.18,
+   +0.07] (n=33). Needs plot water at the Bowl.
+7. **Ratio: a candidate `observed` note for `sites/alta-snowbird.md`** citing the table (cold about 16, cool about 11,
+   mild about 8, with quartiles); unchecked on 2025–26. **Not tested:** every other card. **First:** errors 1 and 2.
+
+## What differs from the first draft
+- **GFS at L3–L6** was a suspected error; it is a confirmed archive fault and refused. **"Raw global models are low and
+  stay low"** holds for IFS 0.25; for GFS and GEM (L1–L2 only now), against the stake only.
+- **"Short on wet days" was the Alta headline.** Still true in [W]: at Collins the Blend's median error on days with
+  0.25"+ was -0.25" [-0.41, -0.05] (2024–25, n=45) and -0.13" [-0.37, +0.03] (2025–26, n=30) at L1. [F] shows why that
+  is no correction: when the Blend named a moderate amount (0.25–0.50", n=20–25), the outcome landed at or under it.
+- **"2024–25 understated the Blend's L3–L5 shortfall by a quarter to a half"** was a difference of means (Atwater L3,
+  -0.18" then -0.33"). The medians are -0.26" [-0.41, +0.04] (n=42) and -0.30" [-0.54, -0.04] (n=29): withdrawn.
+- **The stake and the ratio are no longer provisional;** the ratio medians did not move. **IFS statements at L4–L6 that
+  drew on early 2024** (the "fixed terrain bias" line) are withdrawn (error 2).
