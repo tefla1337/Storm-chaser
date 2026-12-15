@@ -63,8 +63,9 @@ GATE_RUNS = {
 }
 # Version 4 adds runs inside the backtest's last season (April 2026, valid during the Apr 22-30 wet spell):
 # v3 sampled December 2026 only, and GFS's archive is wrong past 120 h in 2024-26 but right in December 2026
-# (ARCHIVE_UNTRUSTED in backtest_score), so a December-only sample could not see it. Runs a model's Single
-# Runs archive does not hold are listed as missing; the verdict then rests on the December sample.
+# (ARCHIVE_UNTRUSTED in backtest_score), so a December-only sample could not see it. Run Dec 15 (v4): the
+# April 2026 Single Runs carry the same GFS error as the stitched archive, so this sample passes it too; the
+# GFS refusal rests on NOAA's output, not on this gate. GEM's April runs are not in Single Runs (missing).
 GATE_RUNS_SEASON = {
     "ecmwf_ifs025": ["2026-04-20T00", "2026-04-20T06", "2026-04-20T12", "2026-04-20T18", "2026-04-21T00", "2026-04-21T06"],
     "gfs_global": ["2026-04-20T00", "2026-04-20T06", "2026-04-20T12", "2026-04-20T18", "2026-04-21T00", "2026-04-21T06"],

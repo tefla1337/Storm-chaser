@@ -71,7 +71,9 @@ FETCHED = ["ecmwf_ifs025", "gfs_global", "gem_global", "ncep_nbm_conus"]
 # from Open-Meteo, so an error both share passes it). GFS: against NOAA's own GFS output (sflux PRATE, nearest
 # grid point), every stitched hour more than 120 h after its run holds the 3-hourly step's water / 9, a third
 # of its share, in runs from 2024-02-26 12z to at least 2026-04-24 (December 2026 runs are right). Rounded to
-# 0.1 mm, so x3 does not rebuild it (research/gfs_longlead_check.py). Columns holding such hours are refused.
+# 0.1 mm, so x3 does not rebuild it (research/gfs_longlead_check.py). Open-Meteo's whole runs of April 2026
+# hold the same values (gate v4, April sample), which is why the gate passes GFS. Columns holding such hours
+# are refused.
 ARCHIVE_UNTRUSTED = {
     "gfs_global": {"max_h": 120, "why": "stitched hours past 120 h hold a third of the model's water "
                                        "(runs 2024-02-26 12z to at least 2026-04-24; checked against NOAA's GFS output)"},
