@@ -30,7 +30,8 @@ the Blend, late January 2024 to April 2025 for the others.
   pass gauge is a poor yardstick. Not evidence that the Blend runs high at Rendezvous Bowl, nor low.
 - **Colorado, five sites pooled [F].** *1 to 2 days:* a Blend 0.50–1.00" gave a median 0.60" and 0.70" at L1 (n=33, 28),
   0.50" and 0.55" at L2 (n=31, 22): inside what it said, at the low end by L2. *3 to 6 days:* 0.28–0.40", 75th
-  percentile 0.47–0.60" (2024–25, n=22–31; 2025–26 thin): three days in four at or under the bottom of the forecast.
+  percentile 0.47–0.60" (2024–25, n=22–31; 2025–26 thin): two days in three to three in four at or under the bottom of
+  the forecast (65–77% by lead: 20 of 31, 20 of 29, 17 of 22, 20 of 26; my count from the scorer's rows).
   Pooling hides gauges where the Blend holds far less than fell: Tower, 0.19" a day against 0.25", then 0.14" against
   0.20" (n=152, L1, [S]).
 - **Cannot say:** a Blend 0.50"+ day at Alta at 1 to 2 days; any forecast of 1.00"+ (at most 10 days a Blend cell); snow
@@ -112,7 +113,8 @@ mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast
    or under what they say; 0.50"+ at 1 to 2 days untested" ([S] n=152 a season; Table 1).
 3. **Lead-time table, "4–6 days: agreement and trend matter more than any number": supported.** Table 1, L3–L6, said
    0.50–1.00": medians 0.20–0.78", 25th percentiles 0.08–0.41" (n=20–36). **No fixed bias adjustment to the Blend is
-   justified;** one range adjustment is: at L3–L6 a daily 0.50–1.00" needs a low end near 0.1–0.3".
+   justified, and no range adjustment is proposed:** a quartile is not the low end of a brief's range (the 10th
+   percentiles of those cells are 0.00–0.10", my count), days are correlated, and a daily cell is not a trip total.
 4. **"Cold NW flow, Little Cottonwood" (`trusted`): cannot be tested; do not cite this page for it.** Descriptive rows
    agree in direction at L1 and fade by L4: all NW days at Collins, Blend 0.13" a day against 0.19" (L1), 0.17" against
    0.19" (L4), n=77 [D]; cold days 0.25" against 0.39" (L1, n=36) [T]. W flow is as short and grows (0.32" then 0.21"
