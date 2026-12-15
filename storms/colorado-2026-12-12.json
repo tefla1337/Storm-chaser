@@ -68,7 +68,9 @@
   "rrfs/2026121412/SMASS.png",
   "rrfs/2026121412/STORM.png",
   "rrfs/2026121418/SMASS.png",
-  "rrfs/2026121418/STORM.png"
+  "rrfs/2026121418/STORM.png",
+  "rrfs/2026121512/SMASS.png",
+  "rrfs/2026121512/STORM.png"
  ],
  "why": {
   "ens/2026121100/CABTP.png": "cycle",
@@ -123,7 +125,9 @@
   "rrfs/2026121412/SMASS.png": "cited",
   "rrfs/2026121412/STORM.png": "cited",
   "rrfs/2026121418/SMASS.png": "cited",
-  "rrfs/2026121418/STORM.png": "cited"
+  "rrfs/2026121418/STORM.png": "cited",
+  "rrfs/2026121512/SMASS.png": "cited",
+  "rrfs/2026121512/STORM.png": "cited"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
