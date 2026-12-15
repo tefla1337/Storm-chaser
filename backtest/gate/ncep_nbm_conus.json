@@ -1,0 +1,2975 @@
+{
+"result": {
+"model": "ncep_nbm_conus",
+"runs": [
+"2026-12-08T00",
+"2026-12-08T01",
+"2026-12-08T02",
+"2026-12-08T03",
+"2026-12-08T04",
+"2026-12-08T05",
+"2026-12-08T06",
+"2026-12-08T07",
+"2026-12-08T08",
+"2026-12-08T09",
+"2026-12-08T10",
+"2026-12-08T11"
+],
+"runs_missing": [
+"2026-12-08T01",
+"2026-12-08T02",
+"2026-12-08T04",
+"2026-12-08T05",
+"2026-12-08T07",
+"2026-12-08T08",
+"2026-12-08T10",
+"2026-12-08T11"
+],
+"hours_checked": 192,
+"matched": 192,
+"wet_checked": 67,
+"wet_matched": 67,
+"run06_checked": 48,
+"run06_matched": 48,
+"rule": "pass if >= 30 wet hours (>= 0.1 mm), >= 95% of them rebuild within 0.051 mm, and (6-hourly and hourly models) >= 95% of hours from 06z runs",
+"pass": true
+},
+"checks": [
+{
+"site": "CABTP",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CABTP",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CABTP",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "CABTP",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "CABTP",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CABTP",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CABTP",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "CABTP",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CABTP",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "CLN",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "CLN",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T09"
+]
+},
+{
+"site": "CLN",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "CLN",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00"
+]
+},
+{
+"site": "CLN",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "CLN",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "CLN",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "CLN",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "CO070",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CO070",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CO070",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.3,
+"whole": 0.25,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CO070",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CO070",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "CO070",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "CO070",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "GTFM",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.7,
+"whole": 0.68,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "GTFM",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "GTFM",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.4,
+"whole": 0.42,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "GTFM",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "GTFM",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "GTFM",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06"
+]
+},
+{
+"site": "GTFM",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03"
+]
+},
+{
+"site": "GTFM",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.5,
+"whole": 0.47,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "JHRV",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "JHRV",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.4,
+"whole": 0.38,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "JHRV",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "JHRV",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "JHRV",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.5,
+"whole": 0.5,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "JHRV",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00"
+]
+},
+{
+"site": "JHRV",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06"
+]
+},
+{
+"site": "JHRV",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03"
+]
+},
+{
+"site": "JHRV",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.3,
+"whole": 0.3,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "SCEC2",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SCEC2",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SCEC2",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.13,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SCEC2",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SCEC2",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SCEC2",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SCEC2",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "SMASS",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SMASS",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SMASS",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06"
+]
+},
+{
+"site": "SMASS",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03"
+]
+},
+{
+"site": "SMASS",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00"
+]
+},
+{
+"site": "SMASS",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SMASS",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "SMASS",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "SMASS",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 2,
+"t": "2026-12-10T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 2,
+"t": "2026-12-10T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 2,
+"t": "2026-12-10T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 2,
+"t": "2026-12-10T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 3,
+"t": "2026-12-11T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 3,
+"t": "2026-12-11T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 3,
+"t": "2026-12-11T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 3,
+"t": "2026-12-11T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 4,
+"t": "2026-12-12T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.08,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 4,
+"t": "2026-12-12T03",
+"run": "2026-12-08T03",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 4,
+"t": "2026-12-12T06",
+"run": "2026-12-08T06",
+"stitched": 0.3,
+"whole": 0.33,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03"
+]
+},
+{
+"site": "STORM",
+"k": 4,
+"t": "2026-12-12T09",
+"run": "2026-12-08T09",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 5,
+"t": "2026-12-13T00",
+"run": "2026-12-08T00",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "STORM",
+"k": 5,
+"t": "2026-12-13T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 5,
+"t": "2026-12-13T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 5,
+"t": "2026-12-13T09",
+"run": "2026-12-08T09",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T00",
+"08T03",
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 6,
+"t": "2026-12-14T00",
+"run": "2026-12-08T00",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T03",
+"08T06",
+"08T09"
+]
+},
+{
+"site": "STORM",
+"k": 6,
+"t": "2026-12-14T03",
+"run": "2026-12-08T03",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 6,
+"t": "2026-12-14T06",
+"run": "2026-12-08T06",
+"stitched": 0.0,
+"whole": 0.0,
+"match": true,
+"wet": false,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "STORM",
+"k": 6,
+"t": "2026-12-14T09",
+"run": "2026-12-08T09",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T00"
+]
+},
+{
+"site": "STORM",
+"k": 7,
+"t": "2026-12-15T00",
+"run": "2026-12-08T00",
+"stitched": 0.2,
+"whole": 0.17,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+},
+{
+"site": "STORM",
+"k": 7,
+"t": "2026-12-15T03",
+"run": "2026-12-08T03",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": [
+"08T06"
+]
+},
+{
+"site": "STORM",
+"k": 7,
+"t": "2026-12-15T06",
+"run": "2026-12-08T06",
+"stitched": 0.1,
+"whole": 0.05,
+"match": true,
+"wet": true,
+"run06": true,
+"other_runs_matching": [
+"08T03"
+]
+},
+{
+"site": "STORM",
+"k": 7,
+"t": "2026-12-15T09",
+"run": "2026-12-08T09",
+"stitched": 0.2,
+"whole": 0.22,
+"match": true,
+"wet": true,
+"run06": false,
+"other_runs_matching": []
+}
+]
+}
