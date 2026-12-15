@@ -40,6 +40,7 @@ HIST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1"
 MAX_REQ = int(os.environ.get("BT_MAX_REQ", "600"))
 GAP_S = float(os.environ.get("BT_GAP_S", "4"))
+DEADLINE = time.time() + 60 * float(os.environ.get("BT_DEADLINE_MIN", "40"))  # stop cleanly before the step's timeout
 
 # Seasons (start year): Nov 1 to Apr 30, plus May 1 so the last windows' late hours are there.
 SEASONS = [2023, 2024, 2025]
@@ -78,18 +79,21 @@ def get(url, params, tries=3):
     """GET JSON with spacing, budget and up to two retries on network errors; raises RateLimited on 429."""
     full = url + "?" + urllib.parse.urlencode(params, safe=",:")
     for i in range(tries):
-        if N["req"] >= MAX_REQ:
+        if N["req"] >= MAX_REQ or time.time() > DEADLINE:
             raise Budget()
         wait = GAP_S - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
         N["req"] += 1
         _last[0] = time.time()
+        print(f"  #{N['req']} {full[:140]}", flush=True)
         try:
             req = urllib.request.Request(full, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                body = r.read()
                 N["status"][r.status] = N["status"].get(r.status, 0) + 1
-                return json.loads(r.read())
+                print(f"     {r.status}, {len(body)} bytes, {time.time() - _last[0]:.1f} s", flush=True)
+                return json.loads(body)
         except urllib.error.HTTPError as e:
             N["status"][e.code] = N["status"].get(e.code, 0) + 1
             body = e.read()[:400].decode("utf-8", "replace")
@@ -330,7 +334,7 @@ def main():
     except RateLimited as e:
         stopped = f"HTTP 429 ({str(e)[:120]}); the next run resumes"
     except Budget:
-        stopped = f"budget of {MAX_REQ} requests reached; the next run resumes"
+        stopped = f"budget ({MAX_REQ} requests) or time limit reached; the next run resumes"
     gate_md(root)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%MZ")
     block = [f"## Run {stamp} ({os.environ.get('GITHUB_RUN_ID', 'local')})", "",

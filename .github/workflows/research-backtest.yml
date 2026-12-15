@@ -43,12 +43,14 @@ jobs:
         env:
           BT_MAX_REQ: "600"
           BT_GAP_S: "4"
-        run: python3 main/pipeline/backtest_fetch.py main/pipeline/flow.json main/pipeline/obs.json data/backtest climo/data/alta_collins_daily.csv
+          BT_DEADLINE_MIN: "42"
+        run: python3 -u main/pipeline/backtest_fetch.py main/pipeline/flow.json main/pipeline/obs.json data/backtest climo/data/alta_collins_daily.csv
 
       - name: Coverage counts (no forecast-vs-observed number)
         if: always() && steps.data.outcome == 'success'
         continue-on-error: true
         run: |
+          [ -f data/backtest/obs/snotel_daily.csv ] || { echo "no SNOTEL file yet; coverage skipped"; exit 0; }
           python3 main/pipeline/backtest_score.py coverage data/backtest data/backtest
           cat data/backtest/gate.md data/backtest/coverage.md
 
