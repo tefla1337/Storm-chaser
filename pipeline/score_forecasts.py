@@ -760,16 +760,18 @@ def main():
         w.writeheader()
         w.writerows(scored)
 
-    # Storms that fell with no forecast logged at 1+ day lead (last 30 days)
+    # Storms that fell with no system forecast logged at 1+ day lead (last 30 days). Only the system's own
+    # rows count, as in every other system tally: a blind row must not hide a storm the system never called.
     sites = sorted({s for s in site_of.values() if s})
     missed = []
     if last_day:
         since = last_day - dt.timedelta(29)
-        first_log = min((d(r["issued"]) for r in rows), default=None)
+        own = [r for r in rows if (r.get("source") or "system") == "system"]
+        first_log = min((d(r["issued"]) for r in own), default=None)
         for s in sites:
             for a, b, tot in find_storms(site_series(s, water, site_of), since, last_day):
                 covered = any(r["site"] == s and d(r["start"]) <= b and d(r["end"]) >= a
-                              and d(r["issued"]) < a for r in rows)
+                              and d(r["issued"]) < a for r in own)
                 if not covered and first_log and a > first_log:
                     missed.append((s, a, b, tot))
 

@@ -14,6 +14,12 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 10 (research month plan) after ChatGPT's four reviews: merge once Claude's final review is confirmed
+  with Aybars. The two false-alert wording changes and three tests from the last round go into the
+  question 4 revision after the archive probe, not into PR 10. → `TODO.md` (dated), `research/PLAN.md`
+- Build-hold exceptions, because the backtest depends on them: the scorer's "no forecast logged" check
+  counts system rows only; the rarity event rule's spacing is stated correctly and its tail-window
+  question filed. → `pipeline/score_forecasts.py`, `pipeline/RARITY.md`, `IMPROVE.md`
 - Claude Max for a month (to about Jan 15): spend the extra usage on one-time offline research whose results
   land in the repo, not on raising the daily running cost. The build hold stays for the live pipeline. Five
   workstreams approved: backtest of archived forecasts against what fell, the Rendezvous Bowl record, bulk

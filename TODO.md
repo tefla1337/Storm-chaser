@@ -17,7 +17,18 @@ item when it's done (CLAUDE.md, "One home per fact").
 ## Dated
 - [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md` (PR open Dec 15).
       Next: the backtest probe Action (which models and variables Open-Meteo's past-forecast archive holds
-      at our points), then the design review.
+      at our points). Questions 1 to 3 are reviewed and frozen; question 4 is provisional.
+- [ ] **When the archive probe is back (question 4 revision of `research/PLAN.md`, before any question 4
+      scoring code or result):** make the changes agreed with ChatGPT on PR 10 and approved by Aybars Dec 15.
+      (a) False alert: a signal counts as false only if observations cover every day of its window;
+      otherwise it is left out of the false-alert rate and the number left out is reported. A signal whose
+      observed days already reach the tier still pairs as a hit. (b) Grouping: repeats are grouped within
+      each lead (7, 5, 3) first, across sites in a region and overlapping windows; each lead's rate is
+      computed on its own grouped events, numerator and denominator grouped the same way. (c) Add to the
+      tests the scoring code must pass: a signal over an observation gap is excluded, not false; a partly
+      observed window that already reaches the tier is a hit; one storm signalled at two leads is one event
+      in each lead, not one in total. Then ChatGPT re-reviews question 4 before it is frozen. Delete this
+      item only when all three are in the plan.
 - [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
       cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
       (`pipeline/REVIEW.md` "PR monitor").

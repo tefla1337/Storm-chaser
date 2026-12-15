@@ -7,7 +7,8 @@ estimated mornings never scored, a missing morning waits then goes unscorable, c
 revision and nothing else does, an estimated correction invalidates and a valid one restores, history
 fills and other accumulation windows shown but never counted, provenance changes at the same value,
 per-storm final calls, the water note, NBM snow only while the issued snapshot matches, the real
-steamboat-summit mapping, and the water score unchanged by the snow columns."""
+steamboat-summit mapping, the water score unchanged by the snow columns, and a blind row never
+counting as the system's coverage in the "no forecast logged" list."""
 import contextlib
 import csv
 import datetime as dt
@@ -437,6 +438,26 @@ with tempfile.TemporaryDirectory() as tmp:  # a snow ledger written before the p
     raw = (t / "obs/scores/snow_ledger.csv").read_bytes()
     check(raw == (",".join(sf.SNOW_LEDGER) + "\r\n" + old_row.strip() + "\r\n").encode(),
           "the header upgrade keeps the file's own line endings and every row byte for byte")
+
+with tempfile.TemporaryDirectory() as tmp:  # a blind row is not the system's forecast (PR 10 review, Dec 15)
+    t = pathlib.Path(tmp)
+    early = "2026-12-01,CLN,2026-12-02,2026-12-02,0.10,0.05,0.20,1,low,system,t,,,,\n"  # logging began Dec 1
+    blind = ROW.replace(",system,", ",blind,")
+    days = {"2026-12-14": 0.0, "2026-12-15": 0.4, "2026-12-16": 0.3, "2026-12-17": 0.0}
+    T18 = dt.datetime(2026, 12, 18, 18, tzinfo=dt.timezone.utc)
+
+    def missed_list(rows):
+        setup(t, rows=rows)
+        write(t / "obs/daily/2026-12-17.json", snap("STORM", "825:CO:SNTL", days))
+        run(t, T18)
+        return card(t).split("### Storms with no forecast logged")[1]
+
+    check("STORM: 2026-12-15..2026-12-16" in missed_list(early + blind),
+          "a storm only the blind forecaster called is listed as having no forecast logged")
+    check("STORM" not in missed_list(early + ROW) and "- none" in missed_list(early + ROW),
+          "the same storm with a system row is covered")
+    check("STORM: 2026-12-15..2026-12-16" not in missed_list(blind),
+          "blind rows alone don't start the logging clock: nothing is listed before the system's first row")
 
 with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow columns
     a, b = pathlib.Path(tmp) / "a", pathlib.Path(tmp) / "b"

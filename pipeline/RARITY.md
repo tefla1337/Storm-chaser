@@ -34,7 +34,8 @@ Facts worth keeping (season context, not rules):
 ## 2. What the prototype shows
 
 Method: daily new water = day-to-day change in SNOTEL accumulated precip (clamped ≥0). Ski season
-Nov 15 – Apr 15. Rolling 3- and 7-day sums, declustered (biggest window first, no overlap). For each
+Nov 15 – Apr 15. Rolling 3- and 7-day sums, declustered (biggest window first; a window is kept only if its
+end date is at least 2W-1 days from every bigger kept one: 5 days for 3-day windows, 13 for 7-day). For each
 season: the best and third-best event. Complete seasons only, through 2025–26.
 
 **Depth vs water check (Snowbird SNOTEL, 7 days):** settled-depth gain undercounts big cycles by about

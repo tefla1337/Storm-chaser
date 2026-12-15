@@ -9,13 +9,16 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [build] **A blind row can hide a storm the system never called.** The scorecard's "no forecast logged"
-  check (`pipeline/score_forecasts.py`, the `covered` test in the missed-storms loop) accepts a row of any
-  `source`, while every other system count filters to `system`. `live/forecasts.csv` has no blind
-  rows yet (Dec 15), so nothing is hidden today; the research month adds them (`research/PLAN.md` §5). Found by ChatGPT reviewing PR 10;
-  reproduced by reading the code, not by a run. Proposal: filter that test to system rows and add a
-  regression test in `pipeline/test_snow_scoring.py` (about five lines; a scorer change, so a build-hold
-  exception for Aybars). (ChatGPT, Dec 15; filed by Claude)
+- [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
+  keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
+  windows, 13 for 7-day), so a storm that follows a bigger one closely comes back as a smaller window
+  holding only its tail (made-up days, run Dec 15: 3" on Dec 1–3 then 1.5" on Dec 4–6 gives events ending
+  Dec 3 and Dec 8, the second 0.5"). Hypothesis, not measured: such tails sit in the live tables as events
+  and pull the notable/rare cuts slightly low. `RARITY.md` and the `build_climo.py` docstring said "no
+  overlap"; both now state the rule (Dec 15). Proposal: when the backtest recomputes the cuts
+  (`research/PLAN.md`, "Tiers"), count the events that end exactly at the minimum spacing and compare the
+  cuts with and without them; change the rule only if a tier cut moves. (Claude, Dec 15; found replying to
+  ChatGPT on PR 10)
 - [accuracy] **The scorecard doesn't score the number Aybars is given.** The brief calls upper-mountain
   snow and reports what the resort reported; `score_forecasts.py` scores only water at SNOTEL (`snow_ml` is
   logged and never read; there is no snow range column). The stations are off the hill for several sites
@@ -141,6 +144,10 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 15: the scorecard's "no forecast logged" list counts only the system's own rows as coverage, so a
+  blind row can't hide a storm the system never called (`pipeline/score_forecasts.py`; found by ChatGPT on
+  PR 10; build-hold exception, Aybars). Regression test in `pipeline/test_snow_scoring.py`. Self-tested;
+  not yet reviewed.
 - Dec 14: data workflows no longer publish over a branch they couldn't read (`pipeline/checkout_branch.sh`,
   PR 9; ChatGPT reviewed, no blocker; one clean `obs` run on the branch). Failure paths tested locally only.
 - Dec 14: structure look (Aybars asked): review run weekly; one-home-per-fact table in CLAUDE.md; `TODO.md` cut to

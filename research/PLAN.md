@@ -185,10 +185,9 @@ with no playbook tests whether the playbook adds anything. It runs as a pair at 
 saves the exact inputs the blind agent was given, and a separate session forecasts from that same saved
 set minus the playbook and index, before the storm. Cold rows go to a file on the `research` branch,
 **not** to `live/forecasts.csv`, and are scored there against the same observations. No `blind-cold`
-source value is added: the scorer prints only `source` = blind and, at the "no forecast logged" check,
-counts a row of any source as coverage (`pipeline/score_forecasts.py`, the `covered` test), so a new
-source could hide a storm the system never called. That check already lets a blind row do the same
-(IMPROVE.md); fixing it is a scorer change and waits for Aybars.
+source value is added: the scorer prints only `source` = blind, so cold rows in the live log would be
+read by nothing. (The "no forecast logged" check used to count a row of any source as coverage; since
+Dec 15 it counts the system's own rows only, `pipeline/score_forecasts.py`.)
 
 ## Order
 1. Now: probe Action for workstream 1; start workstream 2 (slowest, blocks Jackson); 30-text sample for 3.

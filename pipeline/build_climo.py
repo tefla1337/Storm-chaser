@@ -11,8 +11,9 @@ Sources
   - SNOTEL daily (NRCS AWDB, public): accumulated precip, SWE, depth, mean temp for the stations in
     obs.json. Used for every target, and the only long record for Jackson and Colorado.
 
-Measures (ski season Nov 15 - Apr 15; 3- and 7-day windows, declustered: biggest window first, no
-overlap, so each storm counts once):
+Measures (ski season Nov 15 - Apr 15; 3- and 7-day windows, declustered: biggest window first, a window
+kept only if its end date is at least 2W-1 days from every bigger kept one, so each storm counts once and
+a storm close behind a bigger one does not count as a second event):
   Alta:   light snow  = new snow on days with density <= 10%      (ski quality, the headline)
           powder days = days with >= 6" new and density <= 10%
           snow, water = totals
