@@ -38,8 +38,9 @@ def qmd_idx(stamp, lead, with24=True):
 class FakeBucket:
     """Serves .idx text and dummy GRIB bytes; cycles in `missing` answer 404."""
 
-    def __init__(self, missing=(), product="core"):
+    def __init__(self, missing=(), product="core", no_grib=(), no_block=()):
         self.missing, self.product, self.calls = set(missing), product, []
+        self.no_grib, self.no_block = set(no_grib), set(no_block)  # (cycle, lead) pairs
 
     def __call__(self, req):
         url = req.full_url
@@ -52,7 +53,10 @@ class FakeBucket:
         if url.endswith(".idx"):
             if self.product == "core":
                 return core_idx(stamp, lead).encode()
-            return qmd_idx(stamp, lead, with24=(lead <= 90 or lead % 12 == 6)).encode()
+            with24 = (lead <= 90 or (lead + int(cyc)) % 12 == 0) and (cyc, lead) not in self.no_block
+            return qmd_idx(stamp, lead, with24=with24).encode()
+        if (cyc, lead) in self.no_grib:
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
         return f"{lead}|{req.get_header('Range')}".encode()
 
 
@@ -104,6 +108,36 @@ def test_cycle_choice():
     assert rows[-1][3:6] == ["162", "2024-02-21T00Z", "2024-02-22T00Z"]
 
 
+def test_incomplete_days():
+    """A 24 h block absent at an expected lead is logged as partial; a GRIB missing behind a good .idx
+    falls back; a short day stored without a log line is fetched again."""
+    grid = b.Grid(SITES)
+    assert len(b.expected_leads("qmd", "06")) == 18 and len(b.expected_leads("qmd", "00")) == 19
+    assert 96 not in b.expected_leads("qmd", "06") and 96 in b.expected_leads("qmd", "00")
+    c = b.Client(threads=2, retries=1, opener=FakeBucket(product="qmd", no_block={("06", 48)}))
+    status, cyc, note, rows = b.fetch_day(c, DAY, "qmd", grid, decoder=fake_decoder)
+    assert status == "partial" and cyc == "06" and len(rows) == 17 * 2, (status, len(rows))
+    assert note == "06z has no 24 h period at f048", note
+    c = b.Client(threads=2, retries=1, opener=FakeBucket(product="qmd", missing={"06"}))
+    status, cyc, note, rows = b.fetch_day(c, DAY, "qmd", grid, decoder=fake_decoder)
+    assert status == "fallback" and cyc == "00" and len(rows) == 19 * 2, (status, len(rows))
+    c = b.Client(threads=2, retries=1, opener=FakeBucket(no_grib={("07", 35)}))
+    status, cyc, note, rows = b.fetch_day(c, DAY, "core", grid, decoder=fake_decoder)
+    assert status == "fallback" and cyc == "01" and len(rows) == 43 * 2, (status, cyc)
+    assert note == "07z GRIB missing f035", note
+    c = b.Client(threads=2, retries=1, opener=FakeBucket(no_grib={("07", 35), ("01", 11)}))
+    status, cyc, note, rows = b.fetch_day(c, DAY, "core", grid, decoder=fake_decoder)
+    assert status == "gap" and rows == [] and note == "07z GRIB missing f035; 01z GRIB missing f011", note
+    with tempfile.TemporaryDirectory() as d:
+        s = b.Store(d, "qmd", "2023-24")
+        full = [["2024-02-15", "06", "AAA", str(h)] for h in b.expected_leads("qmd", "06")]
+        s.add(DAY, "ok", "06", "", full)
+        s.add(dt.date(2024, 2, 16), "ok", "06", "", [r for r in full if r[3] != "48"])  # stored short, unlogged
+        s.add(dt.date(2024, 2, 17), "partial", "06", "06z has no 24 h period at f048", full[:5])
+        s.write()
+        assert b.Store(d, "qmd", "2023-24").done() == {"2024-02-15", "2024-02-17"}
+
+
 def test_lead_windows():
     assert b.window_end_hour(7, 3) == 240 and b.run_holds(7, 3)
     assert b.window_end_hour(5, 7) == 288 and not b.run_holds(5, 7)
@@ -113,7 +147,8 @@ def test_lead_windows():
 def test_rerun_skips_stored():
     with tempfile.TemporaryDirectory() as d:
         s = b.Store(d, "core", "2023-24")
-        s.add(DAY, "ok", "07", "", [["2024-02-15", "07", "AAA", "11", "x", "y", "1.00", "1.00"]])
+        s.add(DAY, "ok", "07", "", [["2024-02-15", "07", "AAA", str(h), "x", "y", "1.00", "1.00"]
+                                    for h in b.expected_leads("core", "07")])
         s.add(dt.date(2024, 2, 16), "gap", "", "07z missing; 01z missing", [])
         s.write()
         s2 = b.Store(d, "core", "2023-24")

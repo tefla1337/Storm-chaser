@@ -11,12 +11,14 @@ Product `core` (lead-time question): the deterministic 6 h APCP of the 07z cycle
 the 6 h totals end on synoptic hours, at f011, f017, ..., f263 (43 windows); the core files carry no 6 h
 total at f006, f012, ... (checked in the .idx files, 2020 to 2025). If any 07z file is missing the whole
 run-day comes from the 01z cycle (logged as a fallback); if both are missing it is logged as a gap.
+A file whose .idx is there but whose GRIB is not counts as missing.
 Runs are never mixed within a run-day, and the percentile (qmd) files are never read for this product.
 
 Product `qmd` (daily range test): 24 h APCP p10/p50/p90 plus the record the .idx leaves unlabelled
 ("bare"; its GRIB header is a plain forecast, template 4.8, not a percentile or a mean) for every 24 h
 period ending at a lead of 24 to 168 h. qmd files exist only at 00/06/12/18z, so the cycle is 06z, the
-nearest earlier one with them; 00z is the fallback, logged as such.
+nearest earlier one with them; 00z is the fallback, logged as such. A run-day whose files lack the 24 h
+period at an expected lead is stored and logged as partial, naming the leads.
 
 Output (under DIR/blend/<product>/): <season>.csv, <season>-log.csv (fallbacks and gaps),
 <season>-stats.json (requests, bytes, grid points). GRIB is never written to disk.
@@ -49,6 +51,15 @@ COLUMNS = {
             "p10_mm", "p50_mm", "p90_mm", "bare_mm", "grid_km"],
 }
 LOG_COLUMNS = ["run_date", "status", "cycle_utc", "detail"]
+
+
+def expected_leads(product, cyc):
+    """Leads at which a run of this cycle should carry the product's period. core: all of them. qmd: a 24 h
+    period ends every 6 h to f090, then only at 00Z/12Z (checked in the 00z and 06z .idx files, Feb 2024)."""
+    leads = PRODUCTS[product]["leads"]
+    if product == "core":
+        return leads
+    return tuple(h for h in leads if h <= 90 or (h + int(cyc)) % 12 == 0)
 
 
 class NotFound(Exception):
@@ -197,12 +208,12 @@ def read_cycle_idx(client, day, cyc, product, leads):
     return out
 
 
-def choose_cycle(client, day, product, leads=None):
+def choose_cycle(client, day, product, leads=None, cycles=None):
     """(cycle, idx_by_lead, note). Tries the product's cycles in order; cycle None means a gap."""
     cfg = PRODUCTS[product]
     leads = leads or cfg["leads"]
     notes = []
-    for cyc in cfg["cycles"]:
+    for cyc in cycles if cycles is not None else cfg["cycles"]:
         try:
             return cyc, read_cycle_idx(client, day, cyc, product, leads), "; ".join(notes)
         except NotFound as e:
@@ -263,10 +274,13 @@ def decode(msg, run, start_h, end_h, pct, grid):
 
 
 # ---------------------------------------------------------------- one run-day
-def fetch_day(client, day, product, grid, decoder=decode):
-    """(status, cycle, detail, rows). status: ok | fallback | gap."""
+def fetch_day(client, day, product, grid, decoder=decode, cycles=None, notes=()):
+    """(status, cycle, detail, rows). status: ok | fallback | partial | gap.
+    partial: the run's .idx files lack the 24 h period at leads where it is expected (named in detail)."""
     cfg = PRODUCTS[product]
-    cyc, idx, note = choose_cycle(client, day, product)
+    cycles = cfg["cycles"] if cycles is None else cycles
+    cyc, idx, note = choose_cycle(client, day, product, cycles=cycles)
+    note = "; ".join([*notes, note] if note else notes)
     if cyc is None:
         return "gap", "", note, []
     run = dt.datetime(day.year, day.month, day.day, int(cyc))
@@ -276,11 +290,20 @@ def fetch_day(client, day, product, grid, decoder=decode):
             jobs.append((lead, name, rec))
     path = {lead: file_path(day, cyc, product, lead) for lead in cfg["leads"]}
     futs = {client.pool.submit(client.get, path[l], r["offset"], r["end"]): (l, n) for l, n, r in jobs}
-    vals = {}
+    vals, lost = {}, []
     for f in cf.as_completed(futs):  # decode in this thread only
         lead, name = futs[f]
         pct = int(name[1:]) if name.startswith("p") else None
-        vals[(lead, name)] = decoder(f.result(), run, lead - cfg["acc_h"], lead, pct, grid)
+        try:
+            msg = f.result()
+        except NotFound:  # the .idx was there but the GRIB file is not: treat the cycle as missing
+            lost.append(lead)
+            continue
+        vals[(lead, name)] = decoder(msg, run, lead - cfg["acc_h"], lead, pct, grid)
+    if lost:
+        rest = cycles[cycles.index(cyc) + 1:]
+        return fetch_day(client, day, product, grid, decoder, rest,
+                         [*([note] if note else []), f"{cyc}z GRIB missing f{min(lost):03d}"])
     rows = []
     for lead in sorted({l for l, _, _ in jobs}):
         vs = (run + dt.timedelta(hours=lead - cfg["acc_h"])).strftime("%Y-%m-%dT%HZ")
@@ -291,6 +314,10 @@ def fetch_day(client, day, product, grid, decoder=decode):
             val = ["" if vals[(lead, k)][c] is None else f"{vals[(lead, k)][c]:.2f}" for k in fields]
             rows.append([f"{day:%Y-%m-%d}", cyc, c, str(lead), vs, ve, *val, f"{grid.points[c]['km']:.2f}"])
     status = "ok" if cyc == cfg["cycles"][0] else "fallback"
+    absent = sorted(set(expected_leads(product, cyc)) - {l for l, _, _ in jobs})
+    if absent:
+        status = "partial"
+        note = "; ".join(x for x in (note, f"{cyc}z has no 24 h period at " + " ".join(f"f{h:03d}" for h in absent)) if x)
     return status, cyc, note, rows
 
 
@@ -314,13 +341,19 @@ class Store:
             "product": product, "season": season, "requests": 0, "bytes": 0, "seconds": 0, "runs": []}
 
     def done(self):
-        """Run-days already stored, or logged as a gap (both cycles missing)."""
-        return set(self.rows) | {d for d, r in self.logrows.items() if r["status"] == "gap"}
+        """Run-days logged as a gap or as partial, or stored with every expected lead. A stored day that is
+        short of expected leads and not logged (possible before the partial check existed) is fetched again."""
+        out = {d for d, r in self.logrows.items() if r["status"] in ("gap", "partial")}
+        for d, rows in self.rows.items():
+            if {int(r[3]) for r in rows} >= set(expected_leads(self.product, rows[0][1])):
+                out.add(d)
+        return out
 
     def add(self, day, status, cyc, detail, rows):
         key = f"{day:%Y-%m-%d}"
         if rows:
             self.rows[key] = rows
+        self.logrows.pop(key, None)
         if status != "ok":
             self.logrows[key] = {"run_date": key, "status": status, "cycle_utc": cyc, "detail": detail}
 
@@ -341,6 +374,7 @@ class Store:
         self.stats["run_days_stored"] = len(self.rows)
         self.stats["gap_days"] = sum(r["status"] == "gap" for r in self.logrows.values())
         self.stats["fallback_days"] = sum(r["status"] == "fallback" for r in self.logrows.values())
+        self.stats["partial_days"] = sum(r["status"] == "partial" for r in self.logrows.values())
         self.stats_path.write_text(json.dumps(self.stats, indent=1) + "\n")
         return [self.csv, self.log, self.stats_path]
 
@@ -448,21 +482,22 @@ def cmd_readme(a):
         "  totals). qmd files exist only at 00/06/12/18z, so the run is 06z (00z if 06z is missing). In the 06z",
         "  files a 24 h period ends every 6 h from f024 to f090, then every 12 h (f102 ... f162): 18 periods",
         "  with leads 24 to 168 h, each with its exact start and end.",
-        "- **`<product>/<season>-log.csv`**: run-days that used the fallback run or are gaps, with the reason.",
+        "- **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`",
+        "  (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.",
         "  Days absent from both the CSV and the log were not fetched (yet).",
         "- **`<product>/<season>-stats.json`**: requests, bytes and seconds spent, run-days stored.",
         "",
         "Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as gaps).",
         "",
-        "| product | season | run-days stored | fallback days | gap days | requests | GB |",
-        "|---|---|---|---|---|---|---|",
+        "| product | season | run-days stored | fallback days | partial days | gap days | requests | GB |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     pts = None
     for p in stats:
         s = json.loads(p.read_text())
         pts = pts or s.get("grid_points")
         lines.append(f"| {s['product']} | {s['season']} | {s.get('run_days_stored', 0)} | "
-                     f"{s.get('fallback_days', 0)} | {s.get('gap_days', 0)} | {s['requests']} | {s['bytes'] / 1e9:.1f} |")
+                     f"{s.get('fallback_days', 0)} | {s.get('partial_days', 0)} | {s.get('gap_days', 0)} | {s['requests']} | {s['bytes'] / 1e9:.1f} |")
     if pts:
         lines += ["", "Nearest grid points:", "", "| site | km from site | lat | lon |", "|---|---|---|---|"]
         lines += [f"| {c} | {v['km']} | {v['lat']} | {v['lon']} |" for c, v in pts.items()]
