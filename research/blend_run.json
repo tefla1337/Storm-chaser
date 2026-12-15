@@ -1,0 +1,6 @@
+{
+  "_note": "Run request for .github/workflows/research-blend.yml (branch research/blend-archive). A push that changes this file starts one job per product and season, at most 2 at a time. 'months' (YYYY-MM list) limits the run-days; empty = Nov 1 to Apr 30. Reruns skip run-days already stored.",
+  "products": ["core", "qmd"],
+  "seasons": ["2023-24"],
+  "months": ["2024-02"]
+}
