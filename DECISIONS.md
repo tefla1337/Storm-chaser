@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 13 (Blend archive pull for the backtest) merged; its branch stays until the pull finishes. →
+  `research-data` `blend/README.md`
 - Review guardrail adjusted: additions are deferred by default but Claude uses judgment on ones that fit
   the PR's intent; small fixes unless there are knock-on effects; three Claude revisions per PR; the "Ready
   for Aybars" comment opens with why it matters to him. → `pipeline/REVIEW.md` "PR monitor"
