@@ -139,14 +139,22 @@ brief has a measured bias and a measured range.
       Past delays are not known, which is why the margins are wide.
     - *An hour that fails* is read one more day back, from `previous_day(N+2)`: a run a day older, so the
       forecast is slightly staler than a scan would have had, never fresher. Where that column does not
-      exist (lead 6, which would need `previous_day8`), the site-day goes in a separate table headed
-      "approximate", with the number of hours involved, and supports no rule-card proposal.
+      exist (lead 6, which would need `previous_day8`), nothing is replaced: the failing hours keep their
+      `previous_day7` values and the site-day goes in a separate table headed "approximate", which
+      supports no rule-card proposal.
     - *Replaced hours are counted and their effect measured (ChatGPT, PR 11).* Every stitched table
-      reports, by model and lead, how many hours were read from `previous_day(N+2)` and out of how many.
+      reports, by model and lead, two counts out of the hours used: hours that **failed** the check, and
+      hours actually **read from `previous_day(N+2)`**. They are equal at leads 1 to 5. At lead 6 the
+      second is zero and the first is the number of hours newer than a scan could have read.
       For HRES, on the dates where whole runs also exist, the stitched lead-N daily water (replacements
       included) is set beside the same days from the whole 00z run of day S-N, the freshest run a scan
-      could have read, and the difference is reported by lead. That measures what the older inputs cost;
-      it is reported beside the strict tables and corrects nothing in them, and it is HRES only.
+      could have read. Two numbers by lead, on the same site-days: the difference between the two
+      forecasts, which is only how far they disagree; and each one's absolute error against the observed
+      water with the paired difference of those errors, which is what the older inputs cost in skill.
+      Site-days without an observation are left out of the second. Both are reported beside the strict
+      tables and correct nothing in them. It is HRES only, and from October 2025 only: stitched HRES
+      starts 2025-10-01 (probe, A2), so the comparison covers 2025–26 (the warm outlier) and autumn 2026
+      and says nothing measured about 2024–25.
     - *Not yet verified, and a gate on the fetch code:* the stitching rule was inferred from temperature
       on one day at one site for HRES and GFS only. Before any result is read, the code rebuilds a sample
       of stitched **precipitation** hours from whole runs for each model used (possible on 2026 dates,
@@ -218,7 +226,7 @@ observation. Verified from returned data unless marked.
    the plan already says for bias in general: expect misses there that are elevation, not timing.
 
 **Known limits:** two seasons of forecasts for most of this, one of them the warm outlier; one model for
-question 4; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
+question 4; the cost of the day-older stitched hours is measured for HRES in 2025–26 on only; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
 publication delays are unknown; rare events are too few for rates.
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
@@ -233,9 +241,11 @@ hour whose source run is the 06z run of day S-N is read from `previous_day(N+2)`
 GFS, in January and in April (standard and daylight time); the same hour for the Blend is kept; at lead 6
 that site-day lands in the "approximate" table and not in the strict one; the cutoff is 13:00Z on a
 January date and 12:00Z on an April date; a model whose sample of stitched precipitation hours does not
-rebuild from whole runs is refused; the replaced-hour count in each table equals the number of hours that
-failed the check, by model and lead, and is zero for the Blend; the stitched-against-whole HRES comparison
-uses only dates and leads both sources cover, and drops a day either one lacks.
+rebuild from whole runs is refused; the failed-hour and replaced-hour counts in each table are equal at
+leads 1 to 5, by model, and both zero for the Blend; at lead 6 for IFS 0.25°, HRES and GFS the replaced
+count is zero and the failed count is not; the stitched-against-whole HRES comparison
+uses only dates and leads both sources cover, drops a day either one lacks, and has no row before
+2025-10-01; its error table uses only site-days with an observation, the same ones for both forecasts.
 
 **Done when:** `research/backtest.md` answers the four questions with counts, says what it could not
 answer, and lists the rule-card changes it supports.
