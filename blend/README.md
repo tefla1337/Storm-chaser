@@ -28,6 +28,8 @@ Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as
 
 | product | season | run-days stored | fallback days | gap days | requests | GB |
 |---|---|---|---|---|---|---|
+| core | 2020-21 | 89 | 0 | 1 | 7656 | 3.7 |
+| core | 2021-22 | 80 | 0 | 0 | 6881 | 3.3 |
 | core | 2023-24 | 29 | 0 | 0 | 2494 | 1.6 |
 | qmd | 2023-24 | 29 | 0 | 0 | 2813 | 3.6 |
 
