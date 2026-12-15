@@ -65,3 +65,7 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-15,aspenhighlands,3,reported,33,82,7:25am,2026-12-15,OpenSnow snow-report (verification run),report
 2026-12-12,steamboat-summit,13,history,,,,2026-12-15,from live/colorado-2026-12-12 (patrol via Joel Dec 12),report
 2026-12-12,steamboat-mid,9,history,,,,2026-12-15,from live/colorado-2026-12-12 (Joel Dec 12),report
+2026-12-15,steamboat-summit,8,reported,38,11,5:00am,2026-12-15,Steamboat Daily Message (6 since close),report,
+2026-12-15,steamboat-mid,5.5,reported,22,11,5:00am,2026-12-15,Steamboat Daily Message (3.5 since close),report,
+2026-12-15,jacksonhole-rendezvous-bowl,2.0,reported,45,,5:00am,2026-12-15,BTAC 5AM-5AM sheet; density 10%,report,0.2
+2026-12-15,jacksonhole-raymer,2.0,reported,48,,5:00am,2026-12-15,BTAC 5AM-5AM sheet; density 10%,report,0.2

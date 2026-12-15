@@ -11,9 +11,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Wed Dec 16 (Thu fallback) Colorado: score the Tue night wave in `live/colorado-2026-12-12` (the file is
       verified for Fri–Mon; this wave and both short-range trial entries are still open): did "high west of the
       Divide, low on the Divide" hold this time (Mon night went the other way), and did the trial help or hurt?
-- [ ] Snow score: check the first brief logs `snow_lo/hi/from/to`, appends `live/reported.csv`, and reads
-      Rendezvous Bowl and Steamboat's summit stake from the pages in `SCAN.md` without an approval prompt
-      stalling the run.
 
 ## Dated
 - [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md`.

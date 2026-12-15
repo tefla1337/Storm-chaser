@@ -23,3 +23,9 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-14,CLN,2026-12-21,2026-12-22,0.40,0.15,0.90,6,low,system,one-off storm (Evan); Utah ens stale
 2026-12-14,STORM,2026-12-21,2026-12-22,0.40,0.15,0.80,7,low,system,cold Mon-Tue storm; ECMWF wetter
 2026-12-14,SMASS,2026-12-21,2026-12-22,0.45,0.15,0.90,8,low,system,cold Mon-Tue storm; ECMWF wetter
+2026-12-15,STORM,2026-12-15,2026-12-16,0.25,0.15,0.45,5,medium,system,Tue night wave (same-day issue); summit stake; RRFS 12z ~3in at 9566 ft grid; held,3,8,2026-12-16,2026-12-16,,,
+2026-12-15,SMASS,2026-12-15,2026-12-16,0.12,0.05,0.25,2,medium,system,Tue night wave (same-day issue); RRFS 12z ~2.2in + NBM 2.1in; Sam 3-5,1,4,2026-12-16,2026-12-16,,,
+2026-12-15,JHRV,2026-12-19,2026-12-22,1.30,0.80,2.10,20,low,system,warm windy Sat then cold Sun-Tue; families agree +16-18in; Alan backed off Fri-Sat,13,30,2026-12-19,2026-12-23,1.35,0.80,2.20
+2026-12-15,CLN,2026-12-21,2026-12-22,0.85,0.45,1.50,15,low,system,cold NW-flow storm grew: Utah ens 12z Dec14 ENS ~14in GEFS ~19in; lean high (LCC card),9,24,2026-12-22,2026-12-23,,,
+2026-12-15,STORM,2026-12-21,2026-12-22,0.45,0.20,0.85,8,low,system,cold Mon night-Tue storm; IFS wetter; Blend ~10in summit,4,14,2026-12-22,2026-12-23,,,
+2026-12-15,SMASS,2026-12-21,2026-12-22,0.50,0.20,0.95,9,low,system,cold Mon night-Tue storm; Blend ~14in; IFS wetter,4,15,2026-12-22,2026-12-23,,,
