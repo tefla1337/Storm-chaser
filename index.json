@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T00:18+00:00",
- "mb": 35.5,
+ "updated": "2026-12-15T08:55+00:00",
+ "mb": 38.8,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -45,6 +45,9 @@
   "ens/2026121300/SCEC2.png": "45928955f6d5d3cc",
   "ens/2026121300/SMASS.png": "86609e5e1022c4a6",
   "ens/2026121300/STORM.png": "d193d1fa4f582e69",
+  "ens/2026121412/CLN.png": "a73feb93a9e20259",
+  "ens/2026121412/GTFM.png": "37acc05d0e3b910a",
+  "ens/2026121412/JHRV.png": "47633eefe35caeef",
   "flow/ecmwf_aifs025_ensemble/2026121112.json": "08d4b92f6164045a",
   "flow/ecmwf_aifs025_ensemble/2026121212.json": "0982e1abb19374d4",
   "flow/ecmwf_aifs025_ensemble/2026121300.json": "c3034530913e7a17",
@@ -88,18 +91,22 @@
   "rrfs/2026121412/STORM.png": "8181d609862a9036",
   "rrfs/2026121418/CLN.png": "96e119b12ed25e86",
   "rrfs/2026121418/JHRV.png": "43101ecea95cf41a",
+  "rrfs/2026121418/SMASS.png": "98ebf1712a6574ec",
+  "rrfs/2026121418/STORM.png": "7f4f9649c9d5381a",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
   "text/alta/2026121212.json": "dd93e8271d38a2d7",
   "text/alta/2026121300.json": "ab6316868b80244c",
+  "text/alta/2026121412.json": "fca5e6a2a42d3801",
   "text/lake/2026121112.txt": "757aa60cc3800f51",
   "text/lake/2026121200.txt": "eb405119ef84abbb",
   "text/lake/2026121212.txt": "ccd54101f37252e5",
   "text/lake/2026121300.txt": "e28005e9322c95d0",
   "text/lake/2026121312.txt": "19688a931fb38dfa",
   "text/lake/2026121400.txt": "5624232a6e7f165c",
-  "text/lake/2026121412.txt": "af3329d2a8b5d360"
+  "text/lake/2026121412.txt": "af3329d2a8b5d360",
+  "text/lake/2026121500.txt": "9f0bb79af0e90cba"
  },
  "storms": {
   "colorado-2026-12-12": {
@@ -169,7 +176,9 @@
     "flow/ncep_gefs05/2026121306.json",
     "flow/ncep_gefs05/2026121406.json",
     "rrfs/2026121412/SMASS.png",
-    "rrfs/2026121412/STORM.png"
+    "rrfs/2026121412/STORM.png",
+    "rrfs/2026121418/SMASS.png",
+    "rrfs/2026121418/STORM.png"
    ],
    "why": {
     "ens/2026121100/CABTP.png": "cycle",
@@ -222,7 +231,9 @@
     "flow/ncep_gefs05/2026121306.json": "issued",
     "flow/ncep_gefs05/2026121406.json": "issued",
     "rrfs/2026121412/SMASS.png": "cited",
-    "rrfs/2026121412/STORM.png": "cited"
+    "rrfs/2026121412/STORM.png": "cited",
+    "rrfs/2026121418/SMASS.png": "cited",
+    "rrfs/2026121418/STORM.png": "cited"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -251,6 +262,8 @@
     "ens/2026121212/JHRV.png",
     "ens/2026121300/GTFM.png",
     "ens/2026121300/JHRV.png",
+    "ens/2026121412/GTFM.png",
+    "ens/2026121412/JHRV.png",
     "flow/ecmwf_aifs025_ensemble/2026121112.json",
     "flow/ecmwf_aifs025_ensemble/2026121212.json",
     "flow/ecmwf_aifs025_ensemble/2026121300.json",
@@ -302,6 +315,8 @@
     "ens/2026121212/JHRV.png": "cycle",
     "ens/2026121300/GTFM.png": "issued",
     "ens/2026121300/JHRV.png": "issued",
+    "ens/2026121412/GTFM.png": "cycle",
+    "ens/2026121412/JHRV.png": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121112.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121212.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121300.json": "cycle",
@@ -364,6 +379,7 @@
     "ens/2026121200/CLN.png",
     "ens/2026121212/CLN.png",
     "ens/2026121300/CLN.png",
+    "ens/2026121412/CLN.png",
     "flow/ecmwf_aifs025_ensemble/2026121112.json",
     "flow/ecmwf_aifs025_ensemble/2026121212.json",
     "flow/ecmwf_aifs025_ensemble/2026121300.json",
@@ -408,13 +424,15 @@
     "text/alta/2026121200.json",
     "text/alta/2026121212.json",
     "text/alta/2026121300.json",
+    "text/alta/2026121412.json",
     "text/lake/2026121112.txt",
     "text/lake/2026121200.txt",
     "text/lake/2026121212.txt",
     "text/lake/2026121300.txt",
     "text/lake/2026121312.txt",
     "text/lake/2026121400.txt",
-    "text/lake/2026121412.txt"
+    "text/lake/2026121412.txt",
+    "text/lake/2026121500.txt"
    ],
    "why": {
     "ens/2026121000/CLN.png": "cycle",
@@ -423,6 +441,7 @@
     "ens/2026121200/CLN.png": "cycle",
     "ens/2026121212/CLN.png": "cycle",
     "ens/2026121300/CLN.png": "issued",
+    "ens/2026121412/CLN.png": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121112.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121212.json": "cycle",
     "flow/ecmwf_aifs025_ensemble/2026121300.json": "cycle",
@@ -467,13 +486,15 @@
     "text/alta/2026121200.json": "cycle",
     "text/alta/2026121212.json": "cycle",
     "text/alta/2026121300.json": "issued",
+    "text/alta/2026121412.json": "cycle",
     "text/lake/2026121112.txt": "cycle",
     "text/lake/2026121200.txt": "cycle",
     "text/lake/2026121212.txt": "cycle",
     "text/lake/2026121300.txt": "cycle",
     "text/lake/2026121312.txt": "cycle",
     "text/lake/2026121400.txt": "cycle",
-    "text/lake/2026121412.txt": "cycle"
+    "text/lake/2026121412.txt": "cycle",
+    "text/lake/2026121500.txt": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
