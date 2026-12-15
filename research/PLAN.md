@@ -206,6 +206,17 @@ observation. Verified from returned data unless marked.
    full seasons, 2024–25 and 2025–26, plus part of early 2024) and the Blend (2024–25 on). Flow and temperature bins come from lead-0 700 hPa at
    the valid time (the same archive `cases/INDEX.md` uses), so a bin describes the storm that happened,
    not the one forecast.
+   **Added Dec 15 (Aybars): the same forecast-binned table on six seasons of the Blend** from NOAA's own
+   archive (`research-data`, `blend/core/`), because two seasons leave every Alta cell of 0.50" or more
+   too thin to read. Same fixed bin edges, one row per site-day, leads 1 to 7 from the 07z run, 2025–26 in
+   its own columns. Where both exist (2024–25 on), the Blend from NOAA is also set beside the Blend from
+   Open-Meteo, forecast against forecast, to test the provider's copy.
+   **Matching the Blend's windows to observation days (fixed before scoring).** The main files' 6 h totals
+   end at 00, 06, 12 and 18z. A SNOTEL day (midnight to midnight PST, 08z to 08z) is matched to the four
+   totals from 06z to 06z, two hours early at both ends; an Alta stake day (11z to 11z) to the four from
+   12z to 12z, one hour late. The percentile files' 24 h periods are matched the same way where a period
+   with that end exists, otherwise to the nearest one, and the offset in hours is printed beside every
+   table. No hourly totals were pulled, so the offsets are stated, not corrected.
 2. **Range:** the question was written for the spread of the ensembles the briefs use. **No ensemble
    history exists to test that.** What can be measured is the spread across the deterministic models above
    and how far past it a range must go to hold 80% of outcomes. That is kept **as a deterministic

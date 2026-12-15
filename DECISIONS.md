@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- Scope addition approved: run the backtest's forecast-binned table on the six seasons of Blend data from
+  NOAA too, since two seasons leave Alta's big-forecast cells too thin. → `research/PLAN.md` item 1
 - PR 15 (backtest scorer follow-up) merged: GFS past 120 h refused (the data provider's archive holds a
   third of its water there), medians and a forecast-binned table added, Alta stake no longer provisional. →
   `research/PLAN.md`; evidence `research/gfs_longlead_check.py`
