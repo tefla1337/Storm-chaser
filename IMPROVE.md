@@ -82,13 +82,16 @@ process, advocate.
   whether the column helps matching. Track, families and phase length stay sparse for old cases.
   (Claude, Dec 13)
 
-- [accuracy] **The LCC NW-flow card's open question is duration, and the index can't answer it.** 24 of 30
-  Utah NW-flow rows in `cases/INDEX.md` have Hours "–". The two ends of the card both turn on it:
-  utah-2022-11-28 (half a day, upper end far high) vs utah-2021-02-11 (~48 h, Alta 65" vs an NWS advisory).
-  SLC discussions usually state the expected NW-flow duration at D-1 ("36+ h", "through Wednesday"), which
-  is forecast-visible, so it isn't inference. Proposal: one pass over the Utah cases whose AFDs are already
-  in `sources_read`, filling Hours from the D-1 discussion's stated duration (labeled as forecast); then
-  check whether ≥24 h vs ≤12 h splits the D-1 ratios. If it does, add it to the card's **When**. (Claude, Dec 13)
+- [accuracy] **The LCC NW-flow card's open question is duration, and the discussions can't supply it.**
+  24 of 30 Utah NW-flow rows in `cases/INDEX.md` have Hours "–", and both ends of the card turn on it
+  (utah-2022-11-28, half a day, upper end far high; utah-2021-02-11, ~48 h, Alta 65" vs an NWS advisory).
+  Tried Dec 15: fill Hours from the duration stated in the D-1 SLC discussion. 2 of 28 rows could be filled,
+  both on an inferred start, and neither was applied; the rest give "later Monday" or "early Tuesday", more
+  than one defensible length, or nothing (`research-data`, `hours-fill/`). The earlier premise that the
+  discussions usually state it was wrong. Proposal: measure it instead, as hours of 700 hPa wind from
+  290–340° at lead 0 over the phase window (the archive `fetch_case_700.py` already reads; 2021 on), added
+  as its own column so it isn't mistaken for a forecast; then check whether ≥24 h vs ≤12 h splits the D-1
+  ratios. A script change, so it needs Aybars's OK. (Claude, Dec 13; result Dec 15)
 
 - [build] **The 5:17 pm look often misses the 12z Utah ensemble.** `plumes` `publish-times.csv`: Dec 11 12z
   posted 23:15Z (4:15 pm MT), Dec 12 12z at 04:12Z (9:12 pm), Dec 13 12z not in by the 00:18Z capture; the
