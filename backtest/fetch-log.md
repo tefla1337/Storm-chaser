@@ -8,3 +8,11 @@ Requests: 77 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {200: 44, 'error'
 - gate gem_global: PASS — wet 900/900, 06z-run hours 0/0, all 2304/2304
 - gate ncep_nbm_conus: PASS — wet 67/67, 06z-run hours 48/48, all 192/192
 
+## Run 2026-12-15 21:51Z (49648569006)
+
+Requests: 173 (cap 600, >= 4.0 s apart); HTTP 429: 0; statuses: {200: 123, 'error': 50}; stopped early: no.
+- gate ecmwf_ifs025: PASS — wet 222/222, 06z-run hours 384/384, all 1712/1712
+- gate gfs_global: PASS — wet 482/482, 06z-run hours 576/576, all 1728/1728
+- gate gem_global: PASS — wet 530/530, 06z-run hours 0/0, all 2304/2304
+- gate ncep_nbm_conus: PASS — wet 111/111, 06z-run hours 48/48, all 384/384
+
