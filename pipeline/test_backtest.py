@@ -271,4 +271,19 @@ check(bs.stake_hours(dt.date(2025, 1, 10))[0] == utc(2025, 1, 10, 12) and bs.sta
 check(bs.snotel_water({dt.date(2025, 1, 1): 5.0, dt.date(2025, 1, 2): 5.4, dt.date(2025, 1, 4): 6.0, dt.date(2025, 1, 5): 5.9})
       == {dt.date(2025, 1, 2): 0.4, dt.date(2025, 1, 5): 0.0},
       "SNOTEL water: consecutive dates only, small negative jitter to 0")
+# regression (PR 14 review): the stake day that crosses the spring clock change is 24 h back from the report
+sh = bs.stake_hours(dt.date(2025, 3, 8))
+check(len(sh) == 24 and sh[0] == utc(2025, 3, 8, 11) and sh[-1] == utc(2025, 3, 9, 10),
+      "stake window across the Mar 9 2025 clock change: 24 h ending 04 MDT")
+# regression (PR 14 review): question 3 shows both storm-day tests, and the stress season apart from the rest
+mk = lambda y, n, s, w: [{"season": y, "snow": s, "water": w, "tbin": "cold", "sbin": "<20 kt", "dbin": "NW"}] * n  # noqa: E731
+q3 = bs.q3_md(mk(2024, 20, 4.0, 0.18) + mk(2024, 20, 2.0, 0.30) + mk(2025, 20, 6.0, 0.50))
+hdr = next(l for l in q3.splitlines() if l.startswith("| bin |"))
+row = [c.strip() for c in next(l for l in q3.splitlines() if l.startswith("| cold |")).strip("|").split("|")]
+check([c.strip() for c in hdr.strip("|").split("|")][3:] == ['water >= 0.25", before 2025-26', 'stake >= 3", before 2025-26',
+                                                              'water >= 0.25", stress test', 'stake >= 3", stress test'],
+      "question 3 has a water and a stake storm-day column, each split at the stress season")
+check(row[3].startswith("6.7 sum") and row[4].startswith("22.2 sum") and row[5] == row[6] and row[5].startswith("12.0 sum")
+      and all("n=20" in c for c in row[3:]),
+      "question 3: 4\" on 0.18\" counts under the stake test only; stress-season days stay out of the pooled columns")
 print("all checks passed")

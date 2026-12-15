@@ -106,16 +106,12 @@ def snotel_hours(day, tz_hours):
 
 
 def stake_hours(day, report_hour=STAKE_REPORT_HOUR):
-    """Valid-hour labels of a stake day: the 24 h from report_hour local (Mountain clock) on `day` to the
-    report on day+1. Alta's record dates a day by when the snow fell (its Dec 11 value = the Dec 12 report)."""
-    a = dt.datetime(day.year, day.month, day.day, report_hour, tzinfo=MT).astimezone(UTC)
+    """Valid-hour labels of a stake day: the 24 h ending at report_hour local (Mountain clock) on day+1
+    (PLAN.md "Two clocks"). Counted back from the report, so the day the clocks change is still 24 h, not
+    23 or 25. Alta's record dates a day by when the snow fell (its Dec 11 value = the Dec 12 report)."""
     nd = day + dt.timedelta(days=1)
     b = dt.datetime(nd.year, nd.month, nd.day, report_hour, tzinfo=MT).astimezone(UTC)
-    out, t = [], a + H
-    while t <= b:
-        out.append(t)
-        t += H
-    return out
+    return [b - H * i for i in range(23, -1, -1)]
 
 
 def assemble(model, series, hours, first_day, lead):
@@ -193,9 +189,12 @@ def in_ski(d):
     return d.month in (12, 1, 2, 3) or (d.month == 11 and d.day >= 15) or (d.month == 4 and d.day <= 15)
 
 
+STRESS_FROM = 2025  # PLAN.md "Fitting": 2025-26 on is a stress test, kept out of anything pooled for a fit
+
+
 def season_label(y):
     lab = f"{y}-{str(y + 1)[2:]}"
-    return lab + " (stress test)" if y >= 2025 else lab
+    return lab + " (stress test)" if y >= STRESS_FROM else lab
 
 
 # ---------------------------------------------------------------- loading
@@ -449,16 +448,26 @@ def ratio_cell(rs):
 def q3_md(rows):
     out = ["# Question 3: snow-to-water ratio at Alta-Collins", "",
            "Observed snow per inch of observed water on the same stake clock, days with both > 0. \"sum\" = total "
-           "snow / total water; \"median\" = median of daily ratios. 700 hPa = lead-0 GFS over the stake's 24 h.", ""]
+           "snow / total water; \"median\" = median of daily ratios. 700 hPa = lead-0 GFS over the stake's 24 h. "
+           "Season columns are all days. The two storm-day tests (PLAN.md) are separate columns, pooled over "
+           "the seasons before 2025-26 and shown apart for the stress test. Not confirmed: that Alta's water "
+           "is dated like its snow, by the day it fell (obs.json, CLN \"water_note\"); snow and water come "
+           "from one row, so the ratio does not depend on it, but the 700 hPa bin does.", ""]
+    storm = [(f"{flag}, {span}", test, part)
+             for span, part in (("before 2025-26", lambda r: r["season"] < STRESS_FROM),
+                                ("stress test", lambda r: r["season"] >= STRESS_FROM))
+             for flag, test in (("water >= 0.25\"", lambda r: r["water"] >= WATER_FLAG_IN),
+                                ("stake >= 3\"", lambda r: r["snow"] >= SNOW_FLAG_IN))]
     seasons = sorted({r["season"] for r in rows})
     for key, title in (("tbin", "temperature"), ("sbin", "wind speed"), ("dbin", "wind direction")):
         out += [f"## By 700 hPa {title}", "",
-                "| bin | " + " | ".join(season_label(s) for s in seasons) + " | storm days (water >= 0.25\"), all seasons |",
-                "|---|" + "---|" * (len(seasons) + 1)]
+                "| bin | " + " | ".join([season_label(s) for s in seasons] + [c[0] for c in storm]) + " |",
+                "|---|" + "---|" * (len(seasons) + len(storm))]
         for b in sorted({r[key] for r in rows}):
             g = [r for r in rows if r[key] == b]
-            out.append(f"| {b} | " + " | ".join(ratio_cell([r for r in g if r["season"] == s]) for s in seasons)
-                       + f" | {ratio_cell([r for r in g if r['water'] >= WATER_FLAG_IN])} |")
+            cells = [ratio_cell([r for r in g if r["season"] == s]) for s in seasons]
+            cells += [ratio_cell([r for r in g if test(r) and part(r)]) for _, test, part in storm]
+            out.append(f"| {b} | " + " | ".join(cells) + " |")
         out.append("")
     return "\n".join(out) + "\n"
 
