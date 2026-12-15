@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 15 (backtest scorer follow-up) merged: GFS past 120 h refused (the data provider's archive holds a
+  third of its water there), medians and a forecast-binned table added, Alta stake no longer provisional. →
+  `research/PLAN.md`; evidence `research/gfs_longlead_check.py`
 - PR 14 (backtest code for bias and the snow-to-water ratio) merged; the scorer may now run on real data.
   Alta-Collins stake numbers stay provisional until Alta's water clock is confirmed. → `research/PLAN.md`
 - PR 13 (Blend archive pull for the backtest) merged; its branch stays until the pull finishes. →

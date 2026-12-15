@@ -154,7 +154,9 @@ with tempfile.TemporaryDirectory() as tmp:
         write_csv(root / "prev" / m / "CLN_2024.csv", ["time"] + [f"p{k}" for k in range(2, 8)],
                   [[x.strftime("%Y-%m-%dT%H:%M")] + [0.5] * 6 for x in hrs])
         (root / "gate").mkdir(parents=True, exist_ok=True)
-        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {"pass": m != "gem_global", "version": 3}}))
+        (root / "gate" / f"{m}.json").write_text(json.dumps({"result": {
+            "pass": m != "gem_global", "version": 4,
+            "columns": {str(k): {"verdict": "pass"} for k in range(2, 8)}}}))
     write_csv(root / "l0_700" / "CLN_2024.csv", ["time", "t", "ws", "wd"],
               [[x.strftime("%Y-%m-%dT%H:%M"), -12.0, 30.0, 300.0] for x in hrs])
     acc, rows = 10.0, []
@@ -172,7 +174,9 @@ with tempfile.TemporaryDirectory() as tmp:
           and not bs.gate_passed(root, "no_such_model"),
           "gate: a failed or missing gate result is not a pass")
     (root / "gate" / "v1.json").write_text(json.dumps({"result": {"pass": True}}))
-    check(not bs.gate_passed(root, "v1"), "gate: a pass from an older gate version is not accepted")
+    (root / "gate" / "v3.json").write_text(json.dumps({"result": {"pass": True, "version": 3}}))
+    check(not bs.gate_passed(root, "v1") and not bs.gate_columns(root, "v3"),
+          "gate: a pass from an older gate version (v3: one verdict per model) is not accepted")
     buf = io.StringIO()
     try:
         with contextlib.redirect_stderr(buf):
@@ -184,7 +188,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
     bs.main(["x", "coverage", str(root), str(out)])
     cov = (out / "coverage.md").read_text()
-    check("GEM (gate: refused)" in cov and "| IFS 0.25 | 6 | calendar day |" in cov,
+    check("GEM (gate: refused)" in cov and "| IFS 0.25 | 6 | calendar day |" in cov and "| GFS (lead refused) | 4 |" in cov
+          and "| GFS | 2 |" in cov,
           "coverage counts site-days and hours, and marks the refused model")
 
     bs.main(["x", "score", str(root), str(out), "--reviewed"])
@@ -192,14 +197,22 @@ with tempfile.TemporaryDirectory() as tmp:
     strict, approx = q1.split("## Approximate", 1)
     check("Refused by the reconstruction gate (in no table): GEM" in q1 and "| GEM |" not in q1,
           "a model whose stitched precipitation does not rebuild is refused: in no table")
-    check("| GFS | Atwater (Alta) (SNOTEL) | 6 |" not in strict and "| GFS | Atwater (Alta) (SNOTEL) | 6 |" in approx,
-          "GFS lead-6 site-days land in the approximate table, not the strict one")
+    check("| IFS 0.25 | Alta-Collins (stake) | 6 |" not in strict and "| IFS 0.25 | Alta-Collins (stake) | 6 |" in approx,
+          "IFS 0.25 lead-6 stake days land in the approximate table, not the strict one (GFS lead 6 is refused)")
     check("| Blend | Atwater (Alta) (SNOTEL) | 6 |" in strict,
           "Blend lead 6 on the SNOTEL clock stays strict (all hours pass)")
     hc = [l for l in strict.splitlines() if l.startswith("| IFS 0.25 | 3 |")]
     n_used, n_fail, n_rep = (int(x) for x in hc[0].strip("|").split("|")[2:5])
     check(n_fail == n_rep > 0, "the strict table reports failed = replaced hours for IFS 0.25 at lead 3")
-    check("too few" in strict, "cells under 20 site-days print as \"too few\"")
+    check("**thin**" in strict and "too few" not in strict and "n=13 **thin**: obs 0.30, fc 0.47, err mean" in strict,
+          "cells under 20 site-days are printed in full and marked thin")
+    check("GFS: leads 3, 4, 5, 6 refused (in no table): stitched hours past 120 h hold a third" in q1
+          and not any(l.startswith(f"| GFS | Atwater (Alta) (SNOTEL) | {n} |") for l in q1.splitlines() for n in (3, 4, 5, 6))
+          and any(l.startswith("| GFS | Atwater (Alta) (SNOTEL) | 2 |") for l in strict.splitlines()),
+          "GFS: leads 3-6 (they read previous_day5 or later) are refused and said so; leads 1-2 stay")
+    check("#### GFS, lead 1" in strict and "| Utah | calendar day | >= 1.00 |" in strict
+          and "| Utah | stake, 04 MST | < 0.10 |" in strict,
+          "the forecast-binned table is per model and lead, by region and clock, every bin listed")
 
     # 25 SNOTEL days with 0.5 mm x 24 h = 12 mm = 0.472" forecast; observed alternates 0.3 / 0.0
     r = bs.build_rows(["gfs_global"], {("gfs_global", "CLN"): bs.load_prev(root, "gfs_global", "CLN")},
@@ -268,13 +281,16 @@ check([bs.temp_bin(x) for x in (0.1, 0, -5, -5.1, -10, -15, -15.1)] == ["warm", 
 check([bs.dir_bin(x) for x in (0, 22.4, 22.5, 225, 337.6, 359)] == ["N", "N", "NE", "SW", "N", "N"], "8-point direction bins")
 check(bs.stake_hours(dt.date(2025, 1, 10))[0] == utc(2025, 1, 10, 12) and bs.stake_hours(dt.date(2025, 1, 10))[-1] == utc(2025, 1, 11, 11),
       "stake window: 04 MST to 04 MST, labelled by hour end")
+# the confirmed Alta row hours (research-data clocks/CLOCKS.md): 04:00 MST on D to 04:00 MST on D+1, standard
+# time all season, so 11Z to 11Z before, across and after the March clock change
+for d in (dt.date(2025, 3, 7), dt.date(2025, 3, 8), dt.date(2025, 3, 9), dt.date(2025, 4, 10)):
+    sh = bs.stake_hours(d)
+    check(len(sh) == 24 and sh[0] == utc(d.year, d.month, d.day, 12) and sh[-1] == utc(d.year, d.month, d.day, 11) + bs.H * 24
+          and all(b - a == bs.H for a, b in zip(sh, sh[1:])),
+          f"stake window {d}: 24 h, 04:00 MST to 04:00 MST (11Z to 11Z)")
 check(bs.snotel_water({dt.date(2025, 1, 1): 5.0, dt.date(2025, 1, 2): 5.4, dt.date(2025, 1, 4): 6.0, dt.date(2025, 1, 5): 5.9})
       == {dt.date(2025, 1, 2): 0.4, dt.date(2025, 1, 5): 0.0},
       "SNOTEL water: consecutive dates only, small negative jitter to 0")
-# regression (PR 14 review): the stake day that crosses the spring clock change is 24 h back from the report
-sh = bs.stake_hours(dt.date(2025, 3, 8))
-check(len(sh) == 24 and sh[0] == utc(2025, 3, 8, 11) and sh[-1] == utc(2025, 3, 9, 10),
-      "stake window across the Mar 9 2025 clock change: 24 h ending 04 MDT")
 # regression (PR 14 review): question 3 shows both storm-day tests, and the stress season apart from the rest
 mk = lambda y, n, s, w: [{"season": y, "snow": s, "water": w, "tbin": "cold", "sbin": "<20 kt", "dbin": "NW"}] * n  # noqa: E731
 q3 = bs.q3_md(mk(2024, 20, 4.0, 0.18) + mk(2024, 20, 2.0, 0.30) + mk(2025, 20, 6.0, 0.50))
@@ -283,17 +299,115 @@ row = [c.strip() for c in next(l for l in q3.splitlines() if l.startswith("| col
 check([c.strip() for c in hdr.strip("|").split("|")][3:] == ['water >= 0.25", before 2025-26', 'stake >= 3", before 2025-26',
                                                               'water >= 0.25", stress test', 'stake >= 3", stress test'],
       "question 3 has a water and a stake storm-day column, each split at the stress season")
-check(row[3].startswith("6.7 sum") and row[4].startswith("22.2 sum") and row[5] == row[6] and row[5].startswith("12.0 sum")
-      and all("n=20" in c for c in row[3:]),
+check(row[3].startswith("n=20: mean 6.7") and row[4].startswith("n=20: mean 22.2") and row[5] == row[6]
+      and row[5].startswith("n=20: mean 12.0") and row[4].endswith("median 22.2 [22.2, 22.2]"),
       "question 3: 4\" on 0.18\" counts under the stake test only; stress-season days stay out of the pooled columns")
-# regression (PR 14 review 2): Alta's water clock is unconfirmed, so both reports say the stake numbers are provisional
-check("Provisional" in q3 and "into no fit" in q3 and "same stake clock" not in q3 and "does not depend" not in q3,
-      "question 3 is marked provisional and no longer claims a shared clock")
-srow = lambda name, clock: {"model": "gfs_global", "site": "CLN", "series": name, "clock": clock, "day": dt.date(2025, 1, 10),  # noqa: E731
-                            "season": 2024, "lead": 1, "fc_in": 0.5, "obs_in": 0.4, "hours": 24, "failed": 0, "replaced": 0,
-                            "approximate": False, "water_flag": True, "snow_flag": True, "tbin": "cold", "dbin": "NW"}
-stake_name = bs.obs_series({"sites": []}, {}, {}, {dt.date(2025, 1, 10): (4.0, 0.3)}, {})[0]
-check("provisional" in stake_name["name"] and "Provisional" in bs.q1_md([srow(stake_name["name"], stake_name["clock"])], [])
-      and "Provisional" not in bs.q1_md([srow("X (SNOTEL)", "calendar day")], []),
-      "question 1 marks the stake rows provisional, and only when stake rows are present")
+# the provisional mark is lifted (Alta's row hours confirmed); one line states the remaining doubt
+srow = lambda name, clock: {"model": "gfs_global", "site": "CLN", "region": "Utah", "series": name, "clock": clock,  # noqa: E731
+                            "day": dt.date(2025, 1, 10), "season": 2024, "lead": 1, "fc_in": 0.5, "obs_in": 0.4, "hours": 24,
+                            "failed": 0, "replaced": 0, "approximate": False, "water_flag": True, "snow_flag": True,
+                            "tbin": "cold", "dbin": "NW"}
+stake = bs.obs_series({"sites": []}, {}, {}, {dt.date(2025, 1, 10): (4.0, 0.3)}, {})[0]
+q1s = bs.q1_md([srow(stake["name"], stake["clock"])], [])
+check("provisional" not in (q3 + q1s + stake["name"]).lower() and "into no fit" not in q3 + q1s
+      and stake["name"] == "Alta-Collins (stake)" and stake["clock"] == "stake, 04 MST",
+      "the stake rows and question 3 are no longer marked provisional")
+check(q3.count(bs.STAKE_CLOCK_DOUBT) == 1 and q1s.count(bs.STAKE_CLOCK_DOUBT) == 1 and "March clock change" in bs.STAKE_CLOCK_DOUBT
+      and bs.STAKE_CLOCK_DOUBT not in bs.q1_md([srow("X (SNOTEL)", "calendar day")], []),
+      "one line states the remaining doubt (04:00 standard time after the March change), only where stake rows are")
+
+# --- distributions: percentiles by linear interpolation, on a known list
+xs = [7.0, 1.0, 3.0, 5.0, 9.0, 2.0, 4.0, 6.0, 8.0, 10.0]   # 1..10 shuffled
+check(bs.percentile(xs, 25) == 3.25 and bs.percentile(xs, 50) == 5.5 and bs.percentile(xs, 75) == 7.75
+      and bs.percentile([4.0], 25) == 4.0 and bs.percentile([], 50) is None and bs.percentile([1.0, 2.0], 0) == 1.0,
+      "percentiles: 1..10 gives 3.25 / 5.5 / 7.75 (linear interpolation); one value is its own percentile")
+rs = [dict(srow("X (SNOTEL)", "calendar day"), fc_in=f, obs_in=o) for f, o in
+      ((0.5, 0.1), (0.2, 0.4), (1.0, 0.0), (0.3, 0.3), (0.0, 0.8))]  # errors +0.4, -0.2, +1.0, 0, -0.8
+c = bs.cell(rs)
+check(c == "n=5 **thin**: obs 0.32, fc 0.40, err mean +0.080, median +0.000 [-0.200, +0.400]",
+      f"question 1 cell: n, mean obs, mean fc, mean / median / 25th-75th percentile error, thin under 20 ({c})")
+check("**thin**" not in bs.cell(rs * 4) and bs.cell(rs * 4).startswith("n=20: ") and bs.cell([]) == "none",
+      "a cell of 20 is not thin; an empty cell says none")
+rr = [{"snow": s_, "water": w_} for s_, w_ in ((10, 1.0), (4, 0.5), (12, 1.0), (3, 0.5))]  # ratios 10, 8, 12, 6
+check(bs.ratio_cell(rr) == "n=4 **thin**: mean 9.7, median 9.0 [7.5, 10.5]",
+      f"question 3 cell: water-weighted mean, median and 25th-75th percentile of daily ratios ({bs.ratio_cell(rr)})")
+
+# --- the forecast-binned table: fixed edges, an edge value goes to the higher bin
+check([bs.fc_bin(x) for x in (0.0, 0.0999, 0.10, 0.2499, 0.25, 0.4999, 0.50, 12.7 / 25.4, 0.9999, 1.00, 25.4 / 25.4, 3.0)]
+      == ["< 0.10", "< 0.10", "0.10–0.25", "0.10–0.25", "0.25–0.50", "0.25–0.50", "0.50–1.00", "0.50–1.00",
+          "0.50–1.00", ">= 1.00", ">= 1.00", ">= 1.00"],
+      "forecast bins: 0.10, 0.25, 0.50 and 1.00 (also as 12.7 and 25.4 mm) belong to the higher bin")
+fb = "\n".join(bs.fc_binned_table(
+    [dict(srow("A (SNOTEL)", "calendar day"), site="JHRV", region="Jackson", fc_in=0.10, obs_in=0.2, season=2024),
+     dict(srow("B (SNOTEL)", "calendar day"), site="GTFM", region="Jackson", fc_in=0.12, obs_in=0.4, season=2024),
+     dict(srow("B (SNOTEL)", "calendar day"), site="GTFM", region="Jackson", fc_in=0.09, obs_in=0.9, season=2025,
+          day=dt.date(2026, 1, 10))]))
+check("| Jackson | calendar day | 0.10–0.25 | n=2 **thin**: mean 0.30, median 0.30 [0.25, 0.35] | none |" in fb
+      and "| Jackson | calendar day | < 0.10 | none | n=1 **thin**: mean 0.90, median 0.90 [0.90, 0.90] |" in fb
+      and "before 2025-26 | 2025-26 (stress test) |" in fb,
+      "forecast-binned table: sites pooled within a region, 2025-26 in its own column, observed n / mean / median / IQR")
+# two gauges under one site share one forecast: 10 days of Atwater + Snowbird are 10 site-days, still thin
+two = [dict(srow(nm, "calendar day"), day=dt.date(2025, 1, 1) + dt.timedelta(days=i), fc_in=0.3, obs_in=o)
+       for i in range(10) for nm, o in (("Atwater (Alta) (SNOTEL)", 0.2), ("Snowbird (SNOTEL)", 0.4))]
+two.append(dict(srow("Alta-Collins (stake)", "stake, 04 MST"), fc_in=0.3, obs_in=0.9))  # another clock: kept apart
+fb2 = "\n".join(bs.fc_binned_table(two))
+check(len(bs.site_days(two)) == 11
+      and "| Utah | calendar day | 0.25–0.50 | n=10 **thin**: mean 0.30, median 0.30 [0.30, 0.30] | none |" in fb2
+      and "| Utah | stake, 04 MST | 0.25–0.50 | n=1 **thin**: mean 0.90" in fb2 and "n=20" not in fb2,
+      "forecast-binned table: two gauges under one forecast are one site-day (their mean); 10 such days stay thin")
+
+# --- the GFS long-lead refusal and the per-column gate verdict
+allc = set(range(2, 8))
+check(bs.trusted_columns("gfs_global", allc) == {2, 3, 4} and bs.refused_leads("gfs_global", allc) == [3, 4, 5, 6]
+      and bs.refused_leads("ecmwf_ifs025", allc) == [] and bs.refused_leads("gem_global", allc) == [],
+      "GFS: columns past 120 h (previous_day5-7) untrusted, so leads 3-6 refused; other models keep every lead")
+check(bs.refused_leads("gem_global", allc - {6}) == [4, 5] and bs.refused_leads("ncep_nbm_conus", {2, 3}) == [2, 3, 4, 5, 6],
+      "a column that fails the gate refuses every lead that reads it")
+
+
+def fake_api_scaled(model, bad_from_h, factor, only_before=None):
+    """Like fake_api, but the stitched archive holds `factor` x the run's value at hours more than bad_from_h
+    after the run (only in stitched answers starting before only_before, if given)."""
+    base = fake_api(model, bs.MODELS[model]["length"][6])
+
+    def get(url, params, tries=3):
+        out = base(url, params, tries)
+        if url != bf.PREV or (only_before and params["start_date"] >= only_before):
+            return out
+        for d in out:
+            h = d["hourly"]
+            for k in range(2, bs.MAX_K + 1):
+                col = h[f"precipitation_previous_day{k}"]
+                for i, t in enumerate(h["time"]):
+                    tt = dt.datetime.fromisoformat(t).replace(tzinfo=UTC)
+                    if tt - bs.source_run(model, tt, k) > dt.timedelta(hours=bad_from_h):
+                        col[i] = round(col[i] * factor, 1)
+        return out
+    return get
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    bf.get = fake_api("gfs_global", 384)
+    bf.gate("gfs_global", sites, pathlib.Path(tmp), [])
+    res = json.loads((pathlib.Path(tmp) / "gate" / "gfs_global.json").read_text())
+    ks = {(c["sample"], c["k"]) for c in res["checks"]}
+    check(all((smp, k) in ks for smp in bf.GATE_SAMPLES for k in range(2, 8)) and res["result"]["pass"]
+          and all(res["result"]["columns"][str(k)]["verdict"] == "pass" for k in range(2, 8)),
+          "gate: both samples rebuild hours in every lead column previous_day2..7, and each column gets a verdict")
+    bf.gate_md(pathlib.Path(tmp))
+    gm = (pathlib.Path(tmp) / "gate.md").read_text()
+    check("| GFS | previous_day4 | pass |" in gm and gm.count("| GFS | previous_day") == 6
+          and "| GFS | previous_day5 | pass |" in gm and gm.rstrip().endswith("JSON).")
+          and "| no |" in gm.split("| GFS | previous_day5 |")[1].splitlines()[0],
+          "gate.md: one line per column; GFS previous_day5 passes the gate but is not trusted by the scorer")
+with tempfile.TemporaryDirectory() as tmp:
+    bf.get = fake_api_scaled("gfs_global", 120, 1 / 3, only_before="2026-05-01")  # the April sample only
+    bf.gate("gfs_global", sites, pathlib.Path(tmp), [])
+    cols = {int(k): v["verdict"] for k, v in json.loads((pathlib.Path(tmp) / "gate" / "gfs_global.json").read_text())
+            ["result"]["columns"].items()}
+    check(cols == {2: "pass", 3: "pass", 4: "pass", 5: "fail", 6: "fail", 7: "fail"}
+          and bs.gate_columns(pathlib.Path(tmp), "gfs_global") == {2, 3, 4},
+          "gate: an archive holding a third of the water past 120 h in one sample fails columns 5-7 only, "
+          "even when the other sample is right")
+bf.get = real_get
 print("all checks passed")

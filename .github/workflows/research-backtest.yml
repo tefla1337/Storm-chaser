@@ -1,13 +1,13 @@
 name: Research backtest fetch (questions 1 and 3)
 
-# research/PLAN.md section 1. Lives on branch research/backtest-code; runs on push there or by hand.
+# research/PLAN.md section 1. Runs on push to research/backtest-code or research/backtest-score-v2, or by hand.
 # Fetches stitched precipitation (Previous Runs API), lead-0 700 hPa, the reconstruction-gate sample and
 # SNOTEL daily water into backtest/ on the `research-data` branch, then writes coverage counts. Resumable:
 # whatever backtest/ already holds is skipped. At most 600 Open-Meteo requests per run, >= 4 s apart; stops
 # on HTTP 429. It never scores a forecast against an observation (design before results).
 on:
   push:
-    branches: [research/backtest-code]
+    branches: [research/backtest-code, research/backtest-score-v2]
     paths:
       - "pipeline/backtest_fetch.py"
       - "pipeline/backtest_score.py"

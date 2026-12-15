@@ -61,11 +61,25 @@ GATE_RUNS = {
     "gem_global": ["2026-12-05T12", "2026-12-06T00", "2026-12-06T12", "2026-12-07T00"],
     "ncep_nbm_conus": [f"2026-12-07T{h:02d}" for h in range(0, 24, 3)],
 }
+# Version 4 adds runs inside the backtest's last season (April 2026, valid during the Apr 22-30 wet spell):
+# v3 sampled December 2026 only, and GFS's archive is wrong past 120 h in 2024-26 but right in December 2026
+# (ARCHIVE_UNTRUSTED in backtest_score), so a December-only sample could not see it. Run Dec 15 (v4): the
+# April 2026 Single Runs carry the same GFS error as the stitched archive, so this sample passes it too; the
+# GFS refusal rests on NOAA's output, not on this gate. GEM's April runs are not in Single Runs (missing).
+GATE_RUNS_SEASON = {
+    "ecmwf_ifs025": ["2026-04-20T00", "2026-04-20T06", "2026-04-20T12", "2026-04-20T18", "2026-04-21T00", "2026-04-21T06"],
+    "gfs_global": ["2026-04-20T00", "2026-04-20T06", "2026-04-20T12", "2026-04-20T18", "2026-04-21T00", "2026-04-21T06"],
+    "gem_global": ["2026-04-19T12", "2026-04-20T00", "2026-04-20T12", "2026-04-21T00"],
+    "ncep_nbm_conus": [f"2026-04-21T{h:02d}" for h in range(0, 24, 3)],
+}
+GATE_SAMPLES = {"December 2026": GATE_RUNS, "April 2026 (in season)": GATE_RUNS_SEASON}
 GATE_TOL_MM = 0.051   # values come rounded to 0.1 mm
 GATE_WET_MM = 0.1
-GATE_PASS = 0.95      # share of wet hours, and of hours from 06z runs, that must rebuild
-GATE_MIN_WET = 30
-GATE_VERSION = 3      # 2: a predicted run with no value at the hour is a mismatch (v1 skipped it); 3: fresh runs, IFS 0.25 rule refitted
+GATE_PASS = 0.95      # share of wet hours, of all hours, and of hours from 06z runs, that must rebuild
+GATE_MIN_WET = 30     # wet hours over the whole model
+GATE_MIN_WET_COL = 10  # wet hours in each previous_dayK column (both samples together)
+GATE_VERSION = 4      # 2: a predicted run with no value at the hour is a mismatch (v1 skipped it); 3: fresh runs,
+                      # IFS 0.25 rule refitted; 4: a verdict per lead column, and an in-season sample
 GATE_FETCH_DAYS = 9   # forecast_days asked of each whole run
 
 
@@ -195,21 +209,20 @@ def clock_check(out, triplet, log):
 
 
 # ---------------------------------------------------------------- reconstruction gate
-def gate(model, sites, root, log):
-    f = root / "gate" / f"{model}.json"
-    if f.exists() and json.loads(f.read_text())["result"].get("version") == GATE_VERSION:
-        return
+def gate_sample(model, sites, run_list, sample, log):
+    """Stitched previous_day2..7 hours rebuilt from the whole runs in run_list. Returns (checks, runs missing),
+    or None if the previous-runs request failed."""
     lat = ",".join(str(s["lat"]) for s in sites)
     lon = ",".join(str(s["lon"]) for s in sites)
-    runs = [dt.datetime.fromisoformat(r).replace(tzinfo=bs.UTC) for r in GATE_RUNS[model]]
+    runs = [dt.datetime.fromisoformat(r).replace(tzinfo=bs.UTC) for r in run_list]
     first = min(runs) + dt.timedelta(days=2)
     last = max(runs) + dt.timedelta(days=7, hours=bs.MODELS[model]["cycle"])
     p = get(PREV, {"latitude": lat, "longitude": lon, "models": model,
                    "hourly": ",".join(f"precipitation_previous_day{k}" for k in range(2, bs.MAX_K + 1)),
                    "start_date": first.date().isoformat(), "end_date": last.date().isoformat()})
     if "_error" in p:
-        log.append(f"- gate {model}: previous-runs request failed ({p['_reason'][:120]})")
-        return
+        log.append(f"- gate {model}, {sample}: previous-runs request failed ({p['_reason'][:120]})")
+        return None
     stitched = {}
     for s, d in zip(sites, as_list(p)):
         h = d["hourly"]
@@ -228,6 +241,8 @@ def gate(model, sites, root, log):
             whole.setdefault(r, {})
             for t, v in zip(h["time"], h["precipitation"]):
                 whole[r][(s["code"], bs.parse_t(t))] = v
+        if all(v is None for v in whole.get(r, {}).values()):
+            whole[r] = None  # an archive without the run can answer with an empty series
     checks = []
     for (code, k, t), v in sorted(stitched.items()):
         r = bs.source_run(model, t, k)
@@ -240,48 +255,118 @@ def gate(model, sites, root, log):
         # a mismatch, not a skip: skipping would let a wrong run length pass the gate unseen.
         also = [o.strftime("%dT%H") for o in whole if whole[o] and o != r and whole[o].get((code, t)) is not None
                 and abs(whole[o][(code, t)] - v) <= GATE_TOL_MM]
-        checks.append({"site": code, "k": k, "t": t.strftime("%Y-%m-%dT%H"), "run": r.strftime("%Y-%m-%dT%H"),
-                       "stitched": v, "whole": x, "match": x is not None and abs(v - x) <= GATE_TOL_MM,
+        checks.append({"sample": sample, "site": code, "k": k, "t": t.strftime("%Y-%m-%dT%H"),
+                       "run": r.strftime("%Y-%m-%dT%H"), "stitched": v, "whole": x,
+                       "match": x is not None and abs(v - x) <= GATE_TOL_MM,
                        "wet": max(v, x or 0.0) >= GATE_WET_MM, "run06": r.hour == 6, "other_runs_matching": also})
-    wet = [c for c in checks if c["wet"]]
-    r06 = [c for c in checks if c["run06"]]
-    rate = lambda cs: (sum(c["match"] for c in cs) / len(cs)) if cs else None  # noqa: E731
-    ok = (len(wet) >= GATE_MIN_WET and rate(wet) >= GATE_PASS
-          and (bs.MODELS[model]["cycle"] == 12 or (r06 and rate(r06) >= GATE_PASS)))
-    res = {"model": model, "version": GATE_VERSION, "source_rule": bs.MODELS[model], "runs": [r.strftime("%Y-%m-%dT%H") for r in runs],
-           "runs_missing": [r.strftime("%Y-%m-%dT%H") for r in runs if whole.get(r) is None],
+    return checks, [r.strftime("%Y-%m-%dT%H") for r in runs if whole.get(r) is None]
+
+
+def _rate(cs):
+    return (sum(c["match"] for c in cs) / len(cs)) if cs else None
+
+
+def column_verdicts(model, checks):
+    """One verdict per previous_dayK column. A column passes if the samples together hold >= GATE_MIN_WET_COL
+    wet hours in it, and in every sample that checked any hour of it >= GATE_PASS of its hours, of its wet
+    hours and (6-hourly and hourly models) of its hours from 06z runs rebuild: a sample from a good epoch
+    cannot cover for a bad one."""
+    out = {}
+    for k in range(2, bs.MAX_K + 1):
+        ck = [c for c in checks if c["k"] == k]
+        per = {}
+        ok = True
+        for smp in sorted({c["sample"] for c in ck}):
+            cs = [c for c in ck if c["sample"] == smp]
+            wet = [c for c in cs if c["wet"]]
+            r06 = [c for c in cs if c["run06"]]
+            per[smp] = {"checked": len(cs), "matched": sum(c["match"] for c in cs),
+                        "wet_checked": len(wet), "wet_matched": sum(c["match"] for c in wet),
+                        "run06_checked": len(r06), "run06_matched": sum(c["match"] for c in r06)}
+            ok &= _rate(cs) >= GATE_PASS and (not wet or _rate(wet) >= GATE_PASS) and \
+                (bs.MODELS[model]["cycle"] == 12 or not r06 or _rate(r06) >= GATE_PASS)
+        n_wet = sum(v["wet_checked"] for v in per.values())
+        verdict = "pass" if ok and n_wet >= GATE_MIN_WET_COL else ("fail" if not ok else "too few wet hours")
+        out[k] = {"verdict": verdict, "samples": per}
+    return out
+
+
+def gate(model, sites, root, log):
+    f = root / "gate" / f"{model}.json"
+    if f.exists() and json.loads(f.read_text())["result"].get("version") == GATE_VERSION:
+        return
+    checks, missing = [], {}
+    for sample, table in GATE_SAMPLES.items():
+        got = gate_sample(model, sites, table[model], sample, log)
+        if got is None:
+            if sample == "December 2026":
+                return
+            missing[sample] = "previous-runs request failed"
+            continue
+        checks += got[0]
+        missing[sample] = got[1]
+    cols = column_verdicts(model, checks)
+    rec = [c for c in checks if c["sample"] == "December 2026"]
+    wet = [c for c in rec if c["wet"]]
+    r06 = [c for c in rec if c["run06"]]
+    ok = (len(wet) >= GATE_MIN_WET and _rate(wet) >= GATE_PASS
+          and (bs.MODELS[model]["cycle"] == 12 or (r06 and _rate(r06) >= GATE_PASS)))
+    res = {"model": model, "version": GATE_VERSION, "source_rule": bs.MODELS[model],
+           "runs": {smp: t[model] for smp, t in GATE_SAMPLES.items()}, "runs_missing": missing,
            "hours_checked": len(checks), "matched": sum(c["match"] for c in checks),
-           "wet_checked": len(wet), "wet_matched": sum(c["match"] for c in wet),
-           "run06_checked": len(r06), "run06_matched": sum(c["match"] for c in r06),
-           "rule": f"pass if >= {GATE_MIN_WET} wet hours (>= {GATE_WET_MM} mm), >= {GATE_PASS:.0%} of them rebuild "
-                   f"within {GATE_TOL_MM} mm, and (6-hourly and hourly models) >= {GATE_PASS:.0%} of hours from 06z runs",
+           "wet_checked": sum(c["wet"] for c in checks), "wet_matched": sum(c["match"] for c in checks if c["wet"]),
+           "run06_checked": sum(c["run06"] for c in checks), "run06_matched": sum(c["match"] for c in checks if c["run06"]),
+           "columns": {str(k): v for k, v in cols.items()},
+           "rule": f"model: >= {GATE_MIN_WET} wet hours (>= {GATE_WET_MM} mm) in the December sample, >= {GATE_PASS:.0%} "
+                   f"of them rebuild within {GATE_TOL_MM} mm, and (6-hourly and hourly models) >= {GATE_PASS:.0%} of its "
+                   f"hours from 06z runs. Column previous_dayK: >= {GATE_MIN_WET_COL} wet hours over both samples, and in "
+                   f"each sample >= {GATE_PASS:.0%} of its hours, wet hours and 06z-run hours rebuild",
            "pass": bool(ok)}
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({"result": res, "checks": checks}, indent=0))
-    log.append(f"- gate {model}: {'PASS' if ok else 'FAIL'} — wet {res['wet_matched']}/{res['wet_checked']}, "
-               f"06z-run hours {res['run06_matched']}/{res['run06_checked']}, all {res['matched']}/{res['hours_checked']}")
+    log.append(f"- gate {model}: {'PASS' if ok else 'FAIL'} — columns passing: "
+               f"{', '.join(k for k, v in res['columns'].items() if v['verdict'] == 'pass') or 'none'}; "
+               f"wet {res['wet_matched']}/{res['wet_checked']}, all {res['matched']}/{res['hours_checked']}; "
+               f"runs missing: {missing}")
 
 
 def gate_md(root):
     lines = ["# Reconstruction gate (forecast rebuilt from forecast; no observation used)", "",
              "Each stitched `precipitation_previous_dayK` hour (K = 2..7, 8 sites) whose source run, by the rule in "
-             "`backtest_score.source_run`, is one of the whole runs fetched is compared with that run's value.", "",
-             "| model | result | wet hours rebuilt | hours from 06z runs rebuilt | all hours rebuilt | runs | runs missing |",
-             "|---|---|---|---|---|---|---|"]
+             "`backtest_score.source_run`, is one of the whole runs fetched is compared with that run's value. Two "
+             "samples: runs of December 2026 and runs inside the backtest's last season (April 2026). Each cell: "
+             "hours rebuilt / checked, wet hours rebuilt / checked, per sample.", "",
+             "| model | column | verdict | December 2026 | April 2026 (in season) | trusted by the scorer |",
+             "|---|---|---|---|---|---|"]
+    rule = "–"
     for m in bs.FETCHED:
         f = root / "gate" / f"{m}.json"
         if not f.exists():
-            lines.append(f"| {bs.MODELS[m]['label']} | not run yet | | | | | |")
+            lines.append(f"| {bs.MODELS[m]['label']} | – | not run yet | | | |")
             continue
         r = json.loads(f.read_text())["result"]
-        verdict = ('PASS' if r['pass'] else 'FAIL') if r.get("version") == GATE_VERSION else f"stale (version {r.get('version', 1)}; refetched next run)"
-        lines.append(f"| {bs.MODELS[m]['label']} | {verdict} | {r['wet_matched']}/{r['wet_checked']} | "
-                     f"{r['run06_matched']}/{r['run06_checked']} | {r['matched']}/{r['hours_checked']} | "
-                     f"{', '.join(r['runs'])} | {', '.join(r['runs_missing']) or '–'} |")
-    lines += ["", "Rule: " + (json.loads((root / "gate" / f"{bs.FETCHED[0]}.json").read_text())["result"]["rule"]
-                              if (root / "gate" / f"{bs.FETCHED[0]}.json").exists() else "–"),
-              "A failing model is refused by the scorer (`backtest_score.gate_passed`). Mismatched hours list the other "
-              "fetched runs that would have matched (`other_runs_matching` in the JSON)."]
+        if r.get("version") != GATE_VERSION:
+            lines.append(f"| {bs.MODELS[m]['label']} | – | stale (version {r.get('version', 1)}; refetched next run) | | | |")
+            continue
+        rule = r["rule"]
+        trusted = bs.trusted_columns(m, bs.gate_columns(root, m))
+        for k, c in sorted(r["columns"].items(), key=lambda kv: int(kv[0])):
+            cells = []
+            for smp in GATE_SAMPLES:
+                v = c["samples"].get(smp)
+                cells.append(f"{v['matched']}/{v['checked']}, wet {v['wet_matched']}/{v['wet_checked']}" if v else "–")
+            lines.append(f"| {bs.MODELS[m]['label']}{'' if r['pass'] else ' (model FAIL)'} | previous_day{k} | "
+                         f"{c['verdict']} | {' | '.join(cells)} | {'yes' if int(k) in trusted else 'no'} |")
+        miss = "; ".join(f"{smp}: {', '.join(v) if isinstance(v, list) else v}" for smp, v in r["runs_missing"].items()
+                         if v)
+        if miss:
+            lines.append(f"| {bs.MODELS[m]['label']} | runs missing | {miss} | | | |")
+    lines += ["", "Rule: " + rule,
+              "A lead is scored only if both columns it reads (previous_day(N+1), and (N+2) where it exists) are "
+              "trusted: passed here and not marked untrusted in `backtest_score.ARCHIVE_UNTRUSTED` (GFS past 120 h, "
+              "checked against NOAA's own GFS output; this gate compares Open-Meteo with Open-Meteo and cannot see "
+              "an error both share). Mismatched hours list the other fetched runs that would have matched "
+              "(`other_runs_matching` in the JSON)."]
     (root / "gate.md").write_text("\n".join(lines) + "\n")
 
 
