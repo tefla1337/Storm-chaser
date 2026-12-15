@@ -340,11 +340,21 @@ check([bs.fc_bin(x) for x in (0.0, 0.0999, 0.10, 0.2499, 0.25, 0.4999, 0.50, 12.
 fb = "\n".join(bs.fc_binned_table(
     [dict(srow("A (SNOTEL)", "calendar day"), site="JHRV", region="Jackson", fc_in=0.10, obs_in=0.2, season=2024),
      dict(srow("B (SNOTEL)", "calendar day"), site="GTFM", region="Jackson", fc_in=0.12, obs_in=0.4, season=2024),
-     dict(srow("B (SNOTEL)", "calendar day"), site="GTFM", region="Jackson", fc_in=0.09, obs_in=0.9, season=2025)]))
+     dict(srow("B (SNOTEL)", "calendar day"), site="GTFM", region="Jackson", fc_in=0.09, obs_in=0.9, season=2025,
+          day=dt.date(2026, 1, 10))]))
 check("| Jackson | calendar day | 0.10–0.25 | n=2 **thin**: mean 0.30, median 0.30 [0.25, 0.35] | none |" in fb
       and "| Jackson | calendar day | < 0.10 | none | n=1 **thin**: mean 0.90, median 0.90 [0.90, 0.90] |" in fb
       and "before 2025-26 | 2025-26 (stress test) |" in fb,
       "forecast-binned table: sites pooled within a region, 2025-26 in its own column, observed n / mean / median / IQR")
+# two gauges under one site share one forecast: 10 days of Atwater + Snowbird are 10 site-days, still thin
+two = [dict(srow(nm, "calendar day"), day=dt.date(2025, 1, 1) + dt.timedelta(days=i), fc_in=0.3, obs_in=o)
+       for i in range(10) for nm, o in (("Atwater (Alta) (SNOTEL)", 0.2), ("Snowbird (SNOTEL)", 0.4))]
+two.append(dict(srow("Alta-Collins (stake)", "stake, 04 MST"), fc_in=0.3, obs_in=0.9))  # another clock: kept apart
+fb2 = "\n".join(bs.fc_binned_table(two))
+check(len(bs.site_days(two)) == 11
+      and "| Utah | calendar day | 0.25–0.50 | n=10 **thin**: mean 0.30, median 0.30 [0.30, 0.30] | none |" in fb2
+      and "| Utah | stake, 04 MST | 0.25–0.50 | n=1 **thin**: mean 0.90" in fb2 and "n=20" not in fb2,
+      "forecast-binned table: two gauges under one forecast are one site-day (their mean); 10 such days stay thin")
 
 # --- the GFS long-lead refusal and the per-column gate verdict
 allc = set(range(2, 8))

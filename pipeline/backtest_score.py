@@ -505,12 +505,23 @@ def obs_cell(rs):
             f"[{percentile(o, 25):.2f}, {percentile(o, 75):.2f}]")
 
 
+def site_days(rows):
+    """One row per (model, site, clock, day, lead). A site with two gauges on one clock (Atwater and Snowbird
+    under CLN) has one forecast, so its gauges are one site-day: observed = their mean, not two rows."""
+    groups = {}
+    for r in rows:
+        groups.setdefault((r["model"], r["site"], r["clock"], r["day"], r["lead"]), []).append(r)
+    return [dict(g[0], obs_in=statistics.fmean(x["obs_in"] for x in g),
+                 fc_in=statistics.fmean(x["fc_in"] for x in g)) for g in groups.values()]
+
+
 def fc_binned_table(rows):
     """Site-days binned by the forecast's daily water (FC_BINS, fixed in advance), per model and lead, pooled
     over sites within a region (one clock per table), 2025-26 in its own column: what fell, given the forecast."""
+    rows = site_days(rows)
     out = ["### Observed water given the forecast (binned by forecast daily water, inches)", "",
            "Days are picked by what the model said, not by what fell. Bin edges fixed before any result; an edge "
-           "value belongs to the higher bin.", ""]
+           "value belongs to the higher bin. A site with two gauges counts once a day (the gauges' mean).", ""]
     for key in sorted({(r["model"], r["lead"]) for r in rows}, key=lambda x: (MODELS[x[0]]["label"], x[1])):
         g = [r for r in rows if (r["model"], r["lead"]) == key]
         out += [f"#### {MODELS[key[0]]['label']}, lead {key[1]}", "",
