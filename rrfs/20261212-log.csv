@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2026121218,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121218,*,A,fetch,requests=236 MB=79.9
 2026121218,*,A,done,"requests=236 MB=79.9 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121218,CABTP,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,CLN,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,CO070,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,JHRV,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,SCEC2,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,SMASS,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121218,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121218,*,H,fetch,requests=6 MB=2.9
 2026121218,*,H,done,"requests=6 MB=2.9 fetches=1 leads=14,38"
