@@ -32,8 +32,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
       8. Approved Dec 16 (Aybars: "the build work is approved"), after 4 and 5, one PR each: check the two suspected
-         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below); the shared concurrency group for
-         `obs.yml` and the Aspen save (`IMPROVE.md`); the RRFS chart reader's borrowed-width check (`IMPROVE.md`).
+         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below); the RRFS chart reader's borrowed-width check (`IMPROVE.md`).
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).

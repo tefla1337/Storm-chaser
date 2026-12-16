@@ -59,13 +59,6 @@ process, advocate.
   from backslash paths; needs `PYTHONUTF8=1` too). Proposal: let `sc-harvest` commit scorecard rows and
   evidence-tag additions on its branch (not new rules or wording), so lint passes where the case is written and
   the coordinator reviews one diff; and normalise paths in the lint (one line). (Claude, Dec 16, session note)
-- [build] **A save to `obs` can be dropped by `obs.yml`'s force-push (Aspen lane, Dec 16).** `obs.yml` rebuilds
-  the branch from its own checkout and force-pushes one commit, so an Aspen save pushed while it runs is
-  lost. Self-healing for the hours (the page holds 25; the lane fetches about four times a day), but that
-  save's raw page and first-seen values go. The reverse is safe (simulated: the Aspen push is rejected,
-  retried on the new branch, and lands on top). Proposal: one shared concurrency group for the two
-  workflows, so they never overlap; it touches the live obs lane, so it needs Aybars's yes. Also confirm
-  after the next `obs.yml` run that `aspen/` was carried forward. (Claude, Dec 16)
 - [build] **Short-range fetch: two limits left by the final review of PR 26 (Dec 16).** (1) A point moved
   between the HRRR pull and the RRFS pull is not stopped: the moved-point check looks only in the label's own
   directory (`hrrr/` or `rrfs_det/`). Harmless while `research/hrrr_points.json` is untouched until both
