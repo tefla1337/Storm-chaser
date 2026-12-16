@@ -90,12 +90,6 @@ mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast
    (raw columns, eight sites): in February 2024 `previous_day6` and `previous_day7` hold 1.8 and 2.2 times the water of
    `previous_day2`, against 0.7–1.25 in later winter months. No IFS statement here uses L4–L6 before 2025–26.
 3. Grand Targhee SNOTEL: 94 of 152 days in 2025–26. Checked: counts match `backtest/coverage.md`; no impossible value.
-4. **Six-season table: two Blends in one pooled column.** [S6]: in 2020–21 and 2021–22 the Blend's mean forecast at
-   Collins fell with lead, 0.13–0.14" a day at L1 to 0.05–0.07" at L7 (observed 0.19"); the four later seasons are flat
-   (L1 0.20–0.30", L7 0.19–0.27"); Snowbird and Tower likewise. At L1 it held about 0.7 of Collins's water in those two
-   seasons, 0.8 in the next three, 0.95 in 2025–26 (my division). Outside the scorer (raw forecasts only, 2022–23 runs
-   split at Jan 18 2023): a step at Steamboat's point (6 to 8 days ahead: 0.12" a day before, 0.21" after); at Alta's
-   the fade ended before 2022–23, undated. "Before" cells at L3–L7 are no result for today's Blend; L1–L2 less so.
 
 ## Proposals from the two seasons (1, 2, 3 and 7 were applied to the playbook on Dec 15, 7d9a3cf)
 1. **"Global models at any mountain site": applied** (`working` at Alta: Table 2 and the season totals; `prior`
@@ -119,73 +113,75 @@ mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast
 7. **Ratio: a candidate `observed` note for `sites/alta-snowbird.md`** citing the table (cold about 16, cool about 11,
    mild about 8, with quartiles); unchecked on 2025–26. **Not tested:** every other card. **First:** errors 1 and 2.
 
-## Six seasons of the Blend from NOAA's archive (2020–21 to 2025–26)
-
-Dec 15 2026: `pipeline/blend_score.py score … --reviewed` at main cc3b55d; tables: `research-data`,
-`blend/score/results/q1_blend.md` (76179d3). Question 1, Blend only, no flow or temperature bins. **[F6]**, **[S6]**,
-**[W6]** are [F], [S], [W] here; "before" is the five seasons to 2024–25. **Lead:** L1 is the 07z run of the morning
-before, 7 to 13 hours fresher on average than the stitched L1 (my arithmetic). **The scorer prints no 10th percentile:
-not available.**
+## Six seasons of the Blend from NOAA's archive, split by Blend version (2020–21 to 2025–26)
+Dec 15 2026, after PR 18: `blend_score.py score … --reviewed` at main 3d5ab4a; table: `research-data`,
+`blend/score/results/q1_blend.md` (caf4618). **[F6]** is [F] in three columns by run date: **pre-patch** (before
+2022-07-19: 2020–21, 2021–22), **post-patch** (2022–23 to 2024–25: v4.0 patched, v4.1, v4.2), **2025–26** (v4.3, held
+out); **[S6]** is [S]. L1 is the 07z run (about midnight MT) the day before, L7 a week before. **Statements are [F6],
+post-patch (Table 3), unless they name another.** "80%" is a cell's 10th–90th percentile; "mine", my arithmetic.
 
 ### What this means for Aybars
-- **Alta at 1 to 2 days, the cells that were too thin (Table 3) [F6].** At the Collins stake a Blend 0.50–1.00" day gave
-  a median 0.88" and 0.90" (L1, L2; n=68, 71): three days in four reached the bottom of what it said, one in four beat
-  the top. A 1.00"+ day gave 1.42" and 1.29" (n=45, 37). The two SNOTEL gauges, same runs: 0.60" and 0.55" (n=75, 79),
-  the lower half of what it said; 1.10" for a 1.00"+ day (n=50, 38). As snow, 0.88" of water is about 10" cool, 14"
-  cold, 7" mild (my arithmetic from the ratio table).
-- **Not a fixed correction:** stake and gauges disagree; two of the five seasons are an older Blend that held less of
-  Collins's water (suspected error 4), so the pooled cells probably overstate how low today's reads; 2025–26 is thin.
-- **3 to 7 days: "before" mixes two different Blends (suspected error 4): described, not tabled, no result for
-  today's.** As printed [F6], a 0.50–1.00" day gave 0.64–0.84" at the Collins stake, 0.45–0.60" at the gauges (n=67–80),
-  0.30–0.40" at Jackson's gauges (n=94–110) and 0.20–0.30" in Colorado (n=123–181). A 1.00"+ day at Alta held to L4
-  (stake 1.28–1.30", n=31–33) and fell to 0.77" [0.29, 1.21] n=35 at L7 (gauges 0.45" [0.25, 0.90] n=33).
-- **2025–26, held out [F6].** Jackson and Colorado carry over, loosely: its median is inside the earlier 25th–75th range
-  in 34 of 35 cells from 0.10" up with 20+ days in both (Colorado's 0.50–1.00" days ran higher, Table 3); the two-season
-  [F] agreed (35 of 35, 32 of them Jackson and Colorado). **Alta: untested at 1 to 2 days; at L3–L7 it does not carry
-  over,** lower in all 9 comparable cells, under the earlier 25th percentile in 6 (0.25–0.50" at L3, stake: 0.13" n=23
-  against 0.47" [0.23, 0.81] n=77). My counts; shared days make 9 nearer 5. Warm season or version mix: either fits.
+- **Today's Blend (v5.x, since spring 2026) is newer than anything in the table.** This is how the Blend has behaved,
+  not a calibration of the number in a brief; nothing here is a correction to apply.
+- **Alta, 1 to 2 days.** Said 0.50–1.00": the Collins stake got a median 0.90", 80% of days 0.37–0.42" to 1.43–1.58"
+  (n=50, 57); the SNOTEL gauges 0.65–0.68", 80% 0.25" to 1.05–1.26" (n=52, 60). Said 1.00"+ at L1: stake 1.40", 80%
+  0.85–2.13" (n=37); gauges 1.10", three days in four under the 1.50" mean forecast (n=41). It read low against the
+  stake on 0.25–1.00" days (median minus mean forecast +0.03" to +0.23", mine), not above (-0.05"), not against the
+  gauges (0.00" to -0.40"). **Each gap, stake to gauges too, is narrower than its cell's 25th–75th** (0.29–0.81").
+- **Alta, 3 to 7 days.** Said 0.50–1.00": the stake's median held at 0.67–0.84" (gauges 0.45–0.65"; n=53–71); the low
+  end goes: 10th percentile 0.29", 0.24", 0.07", 0.00", 0.00" from L3 to L7. Said 1.00"+ at L7: stake 0.77" (n=34).
+- **Jackson (two gauges, not the resort) and Colorado.** A 0.50–1.00" day gave a median 0.50" at L1–L2 in both, nine
+  days in ten at or under 0.90" (Jackson) or 1.10–1.30" (Colorado) (n=63–127), then 0.30–0.45" at L3–L7 (n=51–99).
+- **2025–26, held out** (cells from 0.10" up). Alta, 1 to 2 days: untested (all thin, n=6–17). Alta, 3 to 7 days: lower,
+  under the post-patch median in all 9 cells with 20+ days in both, under its 25th percentile in 5 (mine; shared storms,
+  wide ranges; warm season or v4.3 both fit). Jackson and Colorado: inside the post-patch 25th–75th in 35 of 35 (mine).
 
-### Table 3: 1 to 2 days [F6]. Jackson is the pass and Targhee gauges, not the resort
-| Observed at | Blend said | L1, before 2025–26 | L1, 2025–26 | L2, before 2025–26 | L2, 2025–26 |
-|---|---|---|---|---|---|
-| Collins stake | 0.25–0.50 | 0.43 [0.28, 0.65] n=84 | thin (n=6) | 0.37 [0.20, 0.61] n=73 | thin (n=13) |
-| Collins stake | 0.50–1.00 | 0.88 [0.56, 1.19] n=68 | thin (n=17) | 0.90 [0.66, 1.34] n=71 | thin (n=15) |
-| Collins stake | 1.00 or more | 1.42 [1.05, 1.84] n=45 | thin (n=10) | 1.29 [1.01, 1.60] n=37 | thin (n=8) |
-| Utah, 2 gauges | 0.25–0.50 | 0.35 [0.20, 0.50] n=86 | thin (n=8) | 0.45 [0.20, 0.60] n=71 | thin (n=11) |
-| Utah, 2 gauges | 0.50–1.00 | 0.60 [0.45, 0.85] n=75 | thin (n=15) | 0.55 [0.35, 1.00] n=79 | thin (n=16) |
-| Utah, 2 gauges | 1.00 or more | 1.10 [0.90, 1.35] n=50 | thin (n=11) | 1.10 [0.86, 1.35] n=38 | thin (n=7) |
-| Jackson, 2 gauges | 0.50–1.00 | 0.50 [0.30, 0.70] n=139 | 0.45 [0.30, 0.70] n=28 | 0.50 [0.30, 0.70] n=113 | 0.60 [0.35, 0.90] n=27 |
-| Colorado, 5 sites | 0.50–1.00 | 0.50 [0.30, 0.78] n=186 | 0.70 [0.41, 0.97] n=26 | 0.40 [0.20, 0.70] n=180 | 0.70 [0.50, 1.00] n=23 |
+### Table 3 [F6]. Cell: mean forecast: median [25th, 75th] 10th–90th n. "No range end": under 30 days, none is printed
+| Observed at | Blend said | L1 | L2 | L3 | L4 | L5 | L6 | L7 | 2025–26, cells with 20+ days (all under 30: no range end) |
+|---|---|---|---|---|---|---|---|---|---|
+| Collins stake | 0.25–0.50 | 0.37: 0.45 [0.30, 0.68] 0.16–0.83 n=57 | 0.36: 0.39 [0.22, 0.60] 0.10–0.86 n=55 | 0.37: 0.52 [0.31, 0.85] 0.10–1.35 n=53 | 0.37: 0.38 [0.12, 0.74] 0.02–1.20 n=58 | 0.36: 0.43 [0.18, 0.79] 0.00–1.18 n=62 | 0.37: 0.35 [0.12, 0.74] 0.00–1.30 n=57 | 0.35: 0.37 [0.14, 0.86] 0.01–1.19 n=47 | L3 0.34: 0.13 [0.05, 0.70] n=23 · L7 0.40: 0.07 [0.00, 0.79] n=20; rest thin (n=6–19) |
+| Collins stake | 0.50–1.00 | 0.74: 0.90 [0.60, 1.18] 0.37–1.43 n=50 | 0.67: 0.90 [0.69, 1.32] 0.42–1.58 n=57 | 0.70: 0.83 [0.49, 1.18] 0.29–1.78 n=53 | 0.71: 0.84 [0.49, 1.15] 0.24–1.42 n=53 | 0.69: 0.72 [0.30, 1.13] 0.07–1.41 n=53 | 0.71: 0.77 [0.24, 1.19] 0.00–1.46 n=71 | 0.69: 0.67 [0.24, 1.18] 0.00–1.46 n=62 | L7 0.64: 0.43 [0.02, 0.85] n=20; rest thin (n=15–19) |
+| Collins stake | 1.00 or more | 1.45: 1.40 [1.01, 1.82] 0.85–2.13 n=37 | 1.40: 1.29 [0.99, 1.60] no range end n=29 | 1.42: 1.23 [0.98, 1.52] no range end n=28 | 1.43: 1.29 [0.92, 1.66] no range end n=28 | 1.34: 1.17 [0.78, 1.49] 0.47–1.93 n=30 | 1.38: 1.01 [0.62, 1.68] no range end n=22 | 1.29: 0.77 [0.29, 1.28] 0.03–1.89 n=34 | thin (n=3–10) |
+| Utah, 2 gauges | 0.25–0.50 | 0.37: 0.35 [0.21, 0.50] 0.15–0.80 n=58 | 0.36: 0.35 [0.20, 0.59] 0.05–0.80 n=54 | 0.36: 0.42 [0.20, 0.69] 0.10–0.91 n=50 | 0.35: 0.40 [0.15, 0.80] 0.03–1.05 n=57 | 0.35: 0.40 [0.15, 0.80] 0.00–1.19 n=57 | 0.36: 0.28 [0.10, 0.70] 0.00–1.04 n=64 | 0.38: 0.30 [0.10, 0.65] 0.00–1.05 n=61 | L3 0.35: 0.10 [0.00, 0.38] n=23 · L4 0.37: 0.20 [0.05, 0.75] n=21 · L7 0.36: 0.08 [0.00, 0.33] n=20; rest thin (n=8–19) |
+| Utah, 2 gauges | 0.50–1.00 | 0.70: 0.65 [0.45, 0.91] 0.25–1.05 n=52 | 0.68: 0.68 [0.35, 1.00] 0.25–1.26 n=60 | 0.73: 0.65 [0.40, 0.95] 0.23–1.41 n=57 | 0.72: 0.60 [0.38, 0.93] 0.19–1.21 n=59 | 0.66: 0.45 [0.19, 0.80] 0.05–1.02 n=56 | 0.67: 0.47 [0.25, 0.90] 0.05–1.25 n=70 | 0.69: 0.55 [0.32, 0.90] 0.14–1.40 n=59 | L7 0.63: 0.20 [0.00, 0.80] n=25; rest thin (n=13–19) |
+| Utah, 2 gauges | 1.00 or more | 1.50: 1.10 [0.90, 1.35] 0.35–1.75 n=41 | 1.39: 1.10 [0.90, 1.35] 0.63–1.77 n=30 | 1.43: 1.15 [0.90, 1.35] no range end n=26 | 1.41: 1.12 [0.57, 1.46] no range end n=26 | 1.38: 0.90 [0.45, 1.35] 0.31–1.72 n=33 | 1.29: 0.90 [0.38, 1.18] no range end n=23 | 1.31: 0.45 [0.24, 0.90] 0.01–1.33 n=32 | thin (n=2–11) |
+| Jackson, 2 gauges | 0.50–1.00 | 0.69: 0.50 [0.30, 0.70] 0.10–0.90 n=91 | 0.67: 0.50 [0.30, 0.70] 0.10–0.90 n=63 | 0.68: 0.40 [0.23, 0.70] 0.10–0.96 n=58 | 0.69: 0.30 [0.10, 0.60] 0.10–0.90 n=56 | 0.66: 0.30 [0.10, 0.60] 0.10–1.10 n=51 | 0.64: 0.35 [0.10, 0.70] 0.10–1.10 n=66 | 0.62: 0.30 [0.10, 0.50] 0.10–0.80 n=66 | L1 0.66: 0.45 [0.30, 0.70] n=28 · L2 0.66: 0.60 [0.35, 0.90] n=27 · L3 0.66: 0.70 [0.50, 0.90] n=23; rest thin (n=10–18) |
+| Colorado, 5 sites | 0.50–1.00 | 0.69: 0.50 [0.30, 0.88] 0.10–1.30 n=127 | 0.65: 0.50 [0.20, 0.70] 0.10–1.10 n=114 | 0.66: 0.40 [0.15, 0.65] 0.00–1.14 n=99 | 0.66: 0.45 [0.30, 0.80] 0.10–1.20 n=91 | 0.67: 0.32 [0.10, 0.70] 0.10–1.15 n=86 | 0.65: 0.30 [0.10, 0.60] 0.00–1.00 n=99 | 0.64: 0.30 [0.10, 0.60] 0.00–1.00 n=89 | L1 0.72: 0.70 [0.41, 0.97] n=26 · L2 0.64: 0.70 [0.50, 1.00] n=23 · L3 0.67: 0.65 [0.20, 0.85] n=20 · L5 0.61: 0.32 [0.18, 0.72] n=20; rest thin (n=12–14) |
 
-### Against the two-season findings above
-- **Agree:** dry days are dry (under 0.10" at Alta: 75th percentile 0.01–0.10", n=477–508); Collins's season means at L1
-  (0.23", 0.20" a day in both; [S], [S6]); Collins's wet-day shortfall at L1 (-0.23" [-0.41, +0.05] n=45, -0.19" [-0.37,
-  +0.05] n=30 [W6]; -0.25", -0.13" on the provider's copy [W]; -0.16" to -0.26" every season, n=30–61); a 0.50–1.00" day
-  at L1 at Jackson's gauges (0.40" in Table 1, 0.45–0.50" in Table 3) and in Colorado (0.60–0.70", 0.50–0.70").
-- **Disagree: "moderate numbers land at or under what they say" (the playbook's line).** Alta, said 0.25–0.50":
-  0.20–0.29" in Table 1 (n=20–25, 2024–25 alone), 0.35–0.45" in Table 3 (n=71–86): less than either cell's quartile
-  range, but the same way at both leads and both observations. Not separable: one season against five (two of an older
-  Blend), a fresher run, window offsets, copies that differ day by day (NOAA ÷ provider at Alta: quartiles 0.68–1.27).
-- **Disagree: Jackson's point against Phillips Bench.** Provider's copy: 0.23" a day against the gauge's 0.17" and 0.15"
-  (L1, n=152, [S]). NOAA's: 0.18" and 0.19" [S6], within 0.04" of the gauge in all six seasons (NOAA ÷ provider there:
-  median 0.75 at L1, 0.59 at L6). Proposal 6's Phillips Bench line belongs to the provider's copy.
+**The pre-patch column, and why not to use it.** [S6]: in its two seasons the mean forecast at Collins fell with lead,
+0.13–0.14" at L1 to 0.05–0.07" at L7 (observed 0.18–0.19", n=151); flat since. The patch rewrote those totals at 54 to
+168 h: a different Blend. Not low everywhere ([F6], pre-patch): Colorado, said 0.50–1.00" at L3–L7, got 0.10–0.30"
+(n=34–82), post-patch 0.30–0.45". **The split resolves the old suspected error 4** (two Blends in one column).
+
+### Against the two-season findings above, where they overlap
+- **Agree.** Dry days at Alta (under 0.10", L1–L2: 75th percentile 0.00–0.05" there, 0.01–0.05" here, n=262–269). Alta,
+  L3–L6, "a storm is likely, not an amount" (0.50–1.00": medians 0.45–0.78", 25th percentiles 0.08–0.41" there, n=20–22;
+  0.45–0.84", 0.19–0.49" here, n=53–71). Jackson's gauges (0.50–1.00" at L1: 0.40" there, 0.50" here, n=91).
+- **Disagree: "moderate numbers land at or under what they say"** (Alta, 0.25–0.50", L1–L2): 0.20–0.29" there (n=20–25,
+  2024–25); here 0.35" at the gauges, 0.39–0.45" at the stake (n=54–58). Inside either spread; 2024–25 is in both.
+- **Partly disagree: Colorado at L1** (0.50–1.00": 0.60", 0.70" there, n=33, 28; 0.50" here, n=127). **Disagree:
+  Phillips Bench** (L1, n=152: 0.23" in [S] against 0.17", 0.15" observed; 0.18", 0.19" in [S6]; two-season proposal 6).
 
 ### Limits
-- **Clocks:** SNOTEL is matched two hours early, the stake one hour late, uncorrected: a storm edge at the boundary
-  lands in the wrong day. **Gauge make-up:** Atwater starts 2022–23, Castle Peak 2024–25, so "Utah, 2 gauges" is
-  Snowbird alone for two seasons (less than Atwater in three of four seasons) and Aspen is Independence Pass alone for
-  four (Castle Peak got 0.12–0.13" a day against 0.06–0.08") [S6]: Utah's gauge cells can lean low, Colorado's shift up.
-- **n overstates the evidence** (days in a storm, sites in a region, stake and gauges on shared days: 45 site-days are
-  far fewer storms). **A daily cell is not a trip total;** [F6] has no mean forecast per bin: no bias in inches.
-  **Versions:** suspected error 4. **Jackson:** nothing at resort height; its two Blend copies differ, unexplained.
+- **No column is today's Blend; post-patch pools patched v4.0, v4.1 and v4.2.** Even at L1 (hours 23–53, short of the
+  patch; mine) the Blend's share of Collins's water rose (about 0.7, 0.8, 0.95 in 2025–26; [S6], mine). **The patch's
+  go-live date is from a scheduled notice. The SNOTEL day is matched two hours early, the stake day one hour late.
+  Atwater has no data before 2022–23, Castle Peak none before 2024–25. Jackson has no observation at resort height.**
+- **n overstates independent evidence:** days within a storm and sites within a region are correlated; stake and gauges
+  share days. **A daily cell is not a trip total.** Flows are pooled. Jackson, Colorado at 1.00"+: thin (n=0–14).
 
-### Proposals from the six seasons (nothing edited)
-1. **"NBM in LCC" (To track): amend its backtest sentence, promote nothing:** "at 1 to 2 days its 0.50–1.00" days landed
-   in the top half of what it said or above at the Collins stake (0.88–0.90"), the lower half at the SNOTEL gauges
-   (0.55–0.60")" `[backtest: n=68–79 a cell]`. 2025–26 is thin (n=15–17): no contradiction, no test, not a pass.
-2. **"Cold NW flow, Little Cottonwood" (`trusted`): still cannot be tested (no flow bins).** "Blends run low" is
-   supported at the stake only, not as an amount: for, Table 3's stake rows and [W6]; against, its gauge rows and
-   suspected error 4. **4–6 day row: keep its two-season tag** until the versions are split.
-3. **Cannot be tested:** the Teton cards; any card on flow, temperature, another model or an ensemble. **Range: none
-   justified.** Quartiles give a middle half (Collins, said 0.50–1.00" at L1: 0.56–1.19", n=68), not the low end of an
-   80% range; no 10th percentile is printed; a day is not a trip.
+### Proposals from the six seasons (nothing edited). Ladder: 20+ site-days, a held-out season that does not contradict
+1. **"NBM in LCC" (To track): rewrite its backtest sentence.** Keep "holds most of the stake's water over a season"
+   ([S6], L1: 0.23–0.30" a day against 0.27–0.37", n=152–153; 2025–26, 0.20" against 0.21": does not contradict). Drop
+   "moderate numbers land at or under what they say" (contradicted, above). Replace "0.50"+ untested" with the Alta 1 to
+   2 day bullet, `[backtest: n=37–60 a cell]`, "v4.0–4.2, not today's". 2025–26: too thin to tell (n=6–17).
+2. **A range reading, description only; one day, not a trip.** Stake, said 0.50–1.00": 80% of days fell between 0.37"
+   and 1.43" at L1, 0.42" and 1.58" at L2 (n=50, 57). 2025–26: too thin to tell (n=15–17); ladder condition not shown.
+3. **Lead-time table, 4–6 day row: supported; widen its tag** (n=20–36 now). Stake, said 0.50–1.00" at L4–L6: 80% from
+   0.00–0.24" up to 1.41–1.46" (n=53–71). "A likely storm" is weaker off the stake (25th percentile 0.10–0.30",
+   n=51–99). 2025–26: too thin to tell at Alta (n=15–19).
+4. **`sites/alta-snowbird.md`, candidate `observed` note: stake and SNOTEL differ.** [S6]: Collins above Snowbird SNOTEL
+   in all six seasons (0.19–0.37" a day against 0.15–0.31", n=151–153); 2025–26 does not contradict.
+5. **Cannot be tested, do not cite this page:** "Cold NW flow, Little Cottonwood" and `decide.md`'s "beats the blend"
+   (no flow bins; pooled, the stake's cells under 1.00" lean its way, its 1.00"+ cells and every gauge row do not); the
+   Teton cards (nothing at resort height); any card on flow, temperature, another model, an ensemble or snow.
