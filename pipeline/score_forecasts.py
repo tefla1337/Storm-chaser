@@ -146,11 +146,13 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
   the same run keeps the two at one issue time. A missing lead gives no row and a note, never another run.
   Blend: snapshot = the newest runs/nbm/<YYYYMMDDHHMM>.json on runs-<season> (keep_runs.py copies the flow lane's)
   whose fetch time (the file name, UTC) is at or before the label's cutoff (20:00 MT the day before, 06:00 MT the
-  day: the RRFS cutoffs; a fetch time is when the system had it, so no posting delay is added). Value = the sum
+  day: the RRFS cutoffs; a fetch time is when the system had it, so no posting delay is added). The name holds
+  minutes only, so a snapshot named in the cutoff's own minute is checked by its full `fetched` time. Value = the sum
   of that snapshot's hourly water at the site (sites.<CODE>.hourly_water; an hour's value is the hour ending at
   it, fetch_nbm.py) over the hours ending D 09Z .. D+1 08Z, i.e. SNOTEL's day; all 24 must be there. A snapshot
   with no hourly water (the lane kept none before 2026-12-13 23:57Z), a missing hour or a missing site gives no
-  row and a note; an older snapshot is never used instead. Point: Open-Meteo at the site's own coordinates
+  row and a note; an older snapshot is never used instead, and a score ledgered from an older one before this
+  one was archived is invalidated (restored if the row can be built again). Point: Open-Meteo at the site's own coordinates
   (flow.json), the coordinates RRFS and HRRR are read nearest to; the Blend's cell is not stored. No Blend snow:
   the lane keeps snow only as 24 h to 06:00 MT, not a report clock (05:00 MT, 04:00 MST).
   Missing data, in short: a member with no row for a site-day is missing for that site-day; nothing is filled in.
@@ -1278,6 +1280,15 @@ def load_hrrr(runs_dir):
     return st_
 
 
+def _fetched_after(snapshot, cut):
+    """True if the snapshot's own full `fetched` time is after cut (unreadable or absent: the file name stands)."""
+    try:
+        t = dt.datetime.fromisoformat(snapshot["fetched"].replace("Z", "+00:00"))
+        return (t if t.tzinfo else t.replace(tzinfo=UTC)) > cut
+    except Exception:
+        return False
+
+
 def blend_rows(runs_dir, sites, first_day, water_last):
     """Blend water rows for station days (header): (rows, notes), rows shaped like build_rrfs_rows'. Days from
     first_day (or the first snapshot's, if later) to water_last."""
@@ -1289,6 +1300,16 @@ def blend_rows(runs_dir, sites, first_day, water_last):
         except ValueError:
             continue
     rows, notes, cache = [], [], {}
+
+    def read(f):
+        if f not in cache:
+            try:
+                cache[f] = json.loads(f.read_text())
+                cache[f].get("sites")
+            except Exception:
+                cache[f] = None
+        return cache[f]
+
     if not snaps or not water_last:
         return rows, notes
     day = max(first_day or dt.date.min, snaps[0][0].astimezone(MT).date())
@@ -1299,14 +1320,16 @@ def blend_rows(runs_dir, sites, first_day, water_last):
             if not pick:
                 notes += [("blend", site, day, label, "no Blend snapshot fetched by the cutoff") for site in sites]
                 continue
+            # The file name drops the seconds: in the cutoff's own minute the full fetch time decides.
+            while pick and cut - pick[-1][0] < dt.timedelta(minutes=1) and _fetched_after(read(pick[-1][1]), cut):
+                pick.pop()
+            if not pick:
+                notes += [("blend", site, day, label, "no Blend snapshot fetched by the cutoff") for site in sites]
+                continue
             t, f = pick[-1]
-            if f not in cache:
-                try:
-                    cache[f] = json.loads(f.read_text()).get("sites") or {}
-                except Exception:
-                    cache[f] = None
+            read(f)
             for site in sites:
-                data = cache[f]
+                data = None if cache[f] is None else (cache[f].get("sites") or {})
                 hw = ((data or {}).get(site) or {}).get("hourly_water") or {}
                 if data is None:
                     notes.append(("blend", site, day, label, f"snapshot {f.stem}: unreadable"))
@@ -1325,9 +1348,11 @@ def blend_rows(runs_dir, sites, first_day, water_last):
     return rows, notes
 
 
-def ledger_day_rows(built, ledger_p, scored_p, water, site_of, src, main_dir, now, scorer):
+def ledger_day_rows(built, ledger_p, scored_p, water, site_of, src, main_dir, now, scorer, void=None):
     """Observe, ledger and return the latest scores of single-day rows: score_rrfs's ledger rules, for the HRRR and
-    Blend rows (sources in WATER_DAY_SOURCES against SNOTEL water, the rest against the report)."""
+    Blend rows (sources in WATER_DAY_SOURCES against SNOTEL water, the rest against the report). void = {key:
+    reason}: keys whose chosen forecast source is on hand but has no usable value, so a live score from an older
+    one is invalidated (a key merely absent from built keeps its score: observations and snapshots age out)."""
     today = now.astimezone(MT).date()
     resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
@@ -1360,6 +1385,13 @@ def ledger_day_rows(built, ledger_p, scored_p, water, site_of, src, main_dir, no
         elif live and not water_row and r["day"] <= today:
             entry = {**base, "revision": int(prev["revision"]) + 1, "obs": "", "obs_detail": "", "counted": "",
                      "reason": f"invalidated: {reason}"}
+            new.append(entry)
+            latest[key] = entry
+    for key, reason in sorted((void or {}).items()):
+        prev = latest.get(key)
+        if prev is not None and prev["obs"] not in ("", None):
+            entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
+                     "scorer": scorer, "obs": "", "obs_detail": "", "counted": "", "reason": f"invalidated: {reason}"}
             new.append(entry)
             latest[key] = entry
     for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
@@ -1420,8 +1452,10 @@ def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
     sc = obs_dir / "scores"
     scored = ledger_day_rows(built, sc / "hrrr_ledger.csv", sc / "scored_hrrr.csv", water, site_of, src, main_dir,
                              now, HRRR_SCORER)
+    # A chosen snapshot without a usable value ("snapshot <name>: ..." notes) supersedes any older one's score.
+    void = {"|".join(["blend", n[1], n[2].isoformat(), n[3]]): n[4] for n in bnotes if n[4].startswith("snapshot ")}
     bscored = ledger_day_rows(bbuilt, sc / "blend_day_ledger.csv", sc / "scored_blend_day.csv", water, site_of, src,
-                              main_dir, now, HRRR_SCORER)
+                              main_dir, now, HRRR_SCORER, void)
     return {"scored": scored, "built": built, "notes": notes, "pairs": hpairs, "store": store,
             "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes}
 

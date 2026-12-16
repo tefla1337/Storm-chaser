@@ -291,6 +291,15 @@ with tempfile.TemporaryDirectory() as tmp:
     snap(t, "202612151301", hours)                     # 06:01 MST: after the morning-of cutoff
     check({r["run"] for r in sf.blend_rows(t, ["STORM"], None, D15)[0]} == {"202612150230", "202612151200"},
           "a snapshot fetched after the cutoff is not used")
+    write(t / "runs" / "nbm" / "202612151300.json", json.dumps({"run": None, "fetched": "2026-12-15T13:00:45+00:00",
+          "sites": {"STORM": {"hourly_water": {"t0": "2026-12-14T00:00Z", "in": [0.5] * 96}}}}))
+    mo = [r for r in sf.blend_rows(t, ["STORM"], None, D15)[0] if r["label"] == "morning-of"]
+    check([r["run"] for r in mo] == ["202612151200"],
+          "a snapshot named in the cutoff's minute but fetched 45 s after it is not used; the earlier valid one is")
+    write(t / "runs" / "nbm" / "202612151300.json", json.dumps({"run": None, "fetched": "2026-12-15T13:00:00+00:00",
+          "sites": {"STORM": {"hourly_water": {"t0": "2026-12-14T00:00Z", "in": [0.5] * 96}}}}))
+    check([r["run"] for r in sf.blend_rows(t, ["STORM"], None, D15)[0] if r["label"] == "morning-of"] == ["202612151300"],
+          "a snapshot fetched exactly at the cutoff is used")
 
 
 # ------------------------------------------------------------------ 6. the system's call and the pairing
@@ -419,5 +428,45 @@ with tempfile.TemporaryDirectory() as tmp:
     run(t / "b")
     check(len(list(csv.DictReader((t / "b/obs/scores/hrrr_ledger.csv").open()))) == n1
           and len(list(csv.DictReader((t / "b/obs/scores/blend_day_ledger.csv").open()))) == n2, "a rerun adds nothing to either ledger")
+
+
+# ------------------------------------------------------------------ 8. a Blend score superseded by a later-archived snapshot
+def blend_ledger(t):
+    return [x for x in csv.DictReader((t / "obs/scores/blend_day_ledger.csv").open()) if x["key"] == KEY]
+
+
+def blend_scored(t):   # the latest scores: what the pairing reads (STORM's own pair is not co-located, so not the card)
+    return [x for x in csv.DictReader((t / "obs/scores/scored_blend_day.csv").open()) if x["key"] == KEY]
+
+
+KEY = "blend|STORM|2026-12-15|night-before"
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    setup(t)
+    good = (t / "runs/runs/nbm/202612150230.json").read_text()
+    (t / "runs/runs/nbm/202612150230.json").unlink()
+    snap(t / "runs", "202612150100", [0.0] * 33 + [0.02] * 24 + [0.01] * 24 + [0.0] * 39)
+    run(t)
+    e = blend_ledger(t)
+    check(len(e) == 1 and e[0]["run"] == "202612150100" and e[0]["obs"] == "0.4" and len(blend_scored(t)) == 1,
+          "pass 1: the newest archived snapshot by the cutoff is scored and paired")
+    snap(t / "runs", "202612150230")                   # archived later, eligible, no hourly water
+    run(t)
+    e = blend_ledger(t)
+    check(len(e) == 2 and e[1]["obs"] == "" and e[1]["reason"].startswith("invalidated: snapshot 202612150230")
+          and not blend_scored(t),
+          "pass 2: a newer eligible snapshot without hourly water invalidates the older one's score, so it cannot pair")
+    run(t)
+    check(len(blend_ledger(t)) == 2, "a rerun does not invalidate twice")
+    write(t / "runs/runs/nbm/202612150230.json", good)
+    run(t)
+    e = blend_ledger(t)
+    check(len(e) == 3 and e[2]["reason"] == "restored" and e[2]["run"] == "202612150230" and e[2]["obs"] == "0.4"
+          and len(blend_scored(t)) == 1, "pass 4: the row is restored once the chosen snapshot has the hours")
+    for f in (t / "runs/runs/nbm").glob("*.json"):
+        f.unlink()
+    run(t)
+    check(len(blend_ledger(t)) == 3 and blend_ledger(t)[-1]["obs"] == "0.4",
+          "snapshots no longer on hand: the score is kept, not invalidated")
 
 print("all checks passed")
