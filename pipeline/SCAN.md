@@ -253,15 +253,13 @@ A single band placement or large deterministic snow total is insufficient. Use t
 the call” line for material changes. An afternoon update preserves the morning issue record and adds
 no duplicate forecast row.
 
-**No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
-Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
-by eye are too rough to score. (Corrected Dec 15: measured by pixel a chart reads to about 0.02" of snow,
-and NOAA's archive has the same members' water as numbers; `IMPROVE.md`, RRFS item. Built Dec 15: `pipeline/rrfs_save.py` saves NOAA's member values and the plume's
-read-off numbers every run; nothing scores them yet.) If a text product appears, log RRFS rows in `live/forecasts.csv` with
-`source` = rrfs (Aybars, Dec 14), but only after two prerequisites: windows matched to station water
-(calendar days MT, whole days inside the 60 h), and a scorer regression test. Today any logged row
-counts as coverage in the missed-storm list (`score_forecasts.py`, `covered`), so an RRFS-only row would
-hide a storm the system never called (ChatGPT's synthetic test, Dec 14). Fix and test that first.
+**RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
+(`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean, SNOTEL day), `rrfs-model` (NOAA
+snowfall mean) and `rrfs-utah` (the plume's mean snow, verified charts only), each against the resort report,
+for a night-before and a morning-of run. Nobody logs RRFS rows in `live/forecasts.csv`. The two prerequisites
+are met there: windows matched to the observation's own clock (where they can't be, no row and a note), and a
+regression test that RRFS never counts as coverage in the missed-storm list (`test_rrfs_score.py`). Windows,
+run rule and points: `score_forecasts.py` header.
 
 At verification compare the provisional and revised choices with observed timing, reported snow,
 wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside

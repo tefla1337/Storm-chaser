@@ -30,7 +30,7 @@ process, advocate.
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as
   GRIB with an `.idx` since Aug–Sep 2026, water and snowfall as records under 1 MB (`research-data`,
   `shortrange-probe/PROBE.md`). Without a daily save there is no RRFS record to score next winter either,
-  and NOAA's retention is not known. Checked Dec 15 on the 18z run at Storm Peak (`shortrange-probe/`):
+  and NOAA's retention is not known. (Save built Dec 15; scorer rows built Dec 16, item below.) Checked Dec 15 on the 18z run at Storm Peak (`shortrange-probe/`):
   the Utah plume is NOAA's control and five members at the same grid point (water 0.13–0.49", mean 0.27"
   in both); its snow is Utah's own ratio (mean 4.4") where NOAA's files carry the model's snowfall (mean
   5.4"); and a pixel reading of the saved image returns the plume's lines to about 0.02" of snow, so the
@@ -53,6 +53,18 @@ process, advocate.
   cancelled) would mean runs never overlap, so the 14-line publish would do and `merge_rrfs` could go. Untested
   in Actions, like the rest; propose it once the lane has run there. Proposal: check the
   first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
+- [build] **RRFS rows in the scorecard: open points (branch `lane/rrfs-score`, Dec 16).** (1) The 5 h posting
+  delay is assumed (SCAN.md's Dec 14 plume times; NOAA ~3.5 h): the save's log records no posting times, so the
+  run rule's cutoffs (20:00 MT the day before, 06:00 MT the day) sit 2-4 h from a posting time to allow for it.
+  Log the hour each run's part A completes if this ever needs checking. (2) For report mornings the night-before
+  and morning-of runs are the same run (any later run starts inside the window); only station days separate
+  them. (3) No snow rows where obs.json has no fixed report time: Targhee, Copper ("about 4 to 4:30"), Snowmass
+  (window unconfirmed); and none for Alta in daylight time (04:00 MDT = 10Z is not stored). (4) Left-out Utah
+  charts: none fell in a chosen run through Dec 16 and most earlier charts are `absent` (the pictures predate the
+  save), so the verified-only bias check has nothing to say yet; read it again once a few storms have charts.
+  (5) The obs job's sparse checkout of `runs-<season>` ran locally against the real branch, not in Actions.
+  (6) Snowmass: the model terrain height of the two grid points is not stored; one HGT record from NOAA would
+  settle how each sits against the stake. Proposal: review (4) and (5) after the first week of obs runs. (Claude, Dec 16)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
   windows, 13 for 7-day), so a storm that follows a bigger one closely comes back as a smaller window
