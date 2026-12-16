@@ -1,17 +1,17 @@
 {
  "source": "hrrr",
  "label": "2025-26",
- "requests": 5881,
- "bytes": 2878721264,
- "seconds": 1381,
+ "requests": 6301,
+ "bytes": 3043604618,
+ "seconds": 1479,
  "runs": [
   {
    "run": "49849099142",
    "started": "2026-12-16T17:42Z",
-   "runs": 280
+   "runs": 300
   }
  ],
- "runs_stored": 280,
+ "runs_stored": 300,
  "gap_runs": 0,
  "partial_runs": 0,
  "unfinished_runs": 0
