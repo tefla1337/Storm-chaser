@@ -380,6 +380,101 @@ the Blend's lead 1 (its 07z run of S-1), 5 h newer; short is 17 h newer.
 **Limits known now:** the same gauges as question 1 (not resort stakes; Colorado likely pooled); no
 ensemble spread for HRRR; the RRFS ensemble the briefs read has no winter history at all.
 
+### Scorer design (fixed Dec 16 2026, before any result)
+Written from the fetch's metadata (cells, terrain heights, column names), `pipeline/obs.json` and the private
+set's header, resort list, dates and counts of blank and estimated rows; no stored forecast value was read or
+set beside an observation. Frozen once reviewed (`pipeline/REVIEW.md`, Mode C). Window names and leads: the
+fetch script's header. Population: question 1's, from 2020-12-02. Inches (APCP and ASNOW mm ÷ 25.4).
+
+**Observations and clocks.** One row per site-day and window; the three windows are never pooled.
+| Yardstick | Its 24 h ends | Answers |
+|---|---|---|
+| SNOTEL daily water, day S (question 1's gauges and data) | 08Z S+1 | (a), (b), (e) water at the gauge |
+| Collins row S, water and snow (the `climo` cache) | 11Z S+1 all year | (a), (b), (c), (e) |
+| A resort's reported snow, report morning M (private set, nine resorts) | 5 am Mountain on M: 12Z in standard time, 11Z in daylight time | snow at the resort, (e) |
+
+Alta's snow is scored once, on the Collins row; its resort-reported series (the same plot, 11Z all year) is
+printed beside it as a check on the private set, not pooled. A clock-change morning (a 23 h or 25 h report)
+is left out at the resorts. Where the end is 11Z (daylight-time resort mornings, Collins all year) *first24*
+is 23 h (f00 to f23): for (e) it is paired with long's f24 to f47 on its own line, labelled 23 h against a
+24 h report, and long's own table keeps f23 to f47. At SNOTEL first24 (20 h) is a description only. First24
+is issued 24 h before the report (5 am the morning before), short 36 h, long 48 h. **None is the night-before
+forecast** a day trip is decided on: 18z runs were not pulled and the 00z run of M holds only the last 12 h.
+
+**Cell (`points-<label>.csv`, HRRR terrain).** A SNOTEL gauge is scored at its nearest cell (0,0). A resort or
+the Collins stake is scored at the block cell whose terrain is nearest H; cells within 50 m of that best match
+count as equal and the one nearest the point wins. H is the stated height of the resort's stake in
+`pipeline/obs.json` 'reports' (the primary one where it lists several); where none is stated, the point's
+ground height in `research/hrrr_points.json`. Snowmass uses the plume point's block
+(`DECISIONS.md`, Dec 16); the rule returns the plume's own cell. RRFS is read at the same cells (same grid;
+its own terrain there differs by up to 233 m and is printed).
+| Point | H, m (source) | Cell (dj, di) | km | Terrain, m | Nearest cell, m |
+|---|---|---|---|---|---|
+| CLN-STAKE, R-ALTA | 2,945 (9,662 ft plot) | 0, 1 | 2.0 | 2,929 | 2,825 |
+| R-SNOWBIRD | 2,999 (about 9,840 ft, unconfirmed) | 0, 0 | 0.9 | 3,044 | same |
+| R-JACKSON | 2,920 (Rendezvous Bowl, 9,580 ft) | 0, -1 | 3.3 | 2,891 | 2,719 |
+| R-TARGHEE | 2,682 (Chief Joseph, 8,800 ft) | -1, 1 | 2.7 | 2,653 | 2,513 |
+| R-STEAMBOAT | 3,225 (summit stake, about 10,580 ft) | 0, 1 | 3.9 | 3,043 | 2,974 |
+| R-SNOWMASS-PLUME | 3,234 (stake, 10,610 ft) | 0, 0 | 0.04 | 3,290 | same |
+| R-WINTERPARK | 3,149 (point) | -1, 0 | 2.0 | 3,196 | 2,934 |
+| R-ABASIN | 3,696 (point) | 0, 1 | 2.0 | 3,718 | 3,431 |
+| R-COPPER | 3,434 (point) | 0, -1 | 1.8 | 3,418 | 3,332 |
+| R-HIGHLANDS | 3,222 (point) | -1, 0 | 3.0 | 3,335 | 2,937 |
+
+Every resort table is printed at the rule's cell and at the nearest cell; a statement counts only if it holds at
+both, otherwise it "depends on the cell". One forecast-only line gives the mean forecast at each of the nine.
+
+**Tables.** Water: question 1's forecast-binned cell and bins (`FC_BINS`), per gauge, never pooled, worded as
+the forecast at the gauge (`DECISIONS.md`, Dec 16). Snow: the same cell with forecast bins of under 1", 1 to
+3", 3 to 6", 6 to 12" and 12"+, plus per window: of days HRRR **said 6"+**, the share reported 6"+ (hit) and
+under 3" (bust); of days **reported 6"+**, the share HRRR said under 3" (missed; picked by what fell, so
+secondary). Columns: before 2025–26 pooled, 2025–26 held out ("Fitting"; nothing is fitted here), single
+seasons as a description. Under 20 site-days is thin (ROADMAP §3). Resorts pool by region only where
+`obs.json` states the report time (Jackson; Steamboat, Arapahoe Basin, Copper), and a pooled cell also needs
+20 distinct dates. Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock
+in their own tables: a description until the clock is confirmed there. No clock is chosen by its fit to the
+forecasts. **A bias reading** needs the cell's mean forecast outside the observed 25th to 75th percentile
+before 2025–26, and 2025–26 not thin with its median on the same side of its own mean forecast.
+**Gauge step.** The scorer prints each series' step. Where it is 0.1" (every SNOTEL: `research/backtest.md`,
+Table 8) a reading g stands for g − 0.05" (not below zero) to g + 0.10", rounding or truncating not being
+known: medians are printed as reported and marked; a mean forecast-minus-observed gap under 0.05" is "within
+the step"; in a paired table a forecast is "closer" only if closer at both ends of that interval, else a tie.
+
+**Paired comparisons** (same site-days, every member present: shares of days closer, exact two-sided binomial
+on the non-ties, each side's mean error and median absolute error; a reading needs P under 0.05 before 2025–26
+and 2025–26 not thin and on the same side of half). **(b)** HRRR long against the Blend's lead 1 (matched as
+question 1's "Matching the Blend's windows"), water, on all days and on days either says 0.10"+ or 0.50"+;
+findings only at co-located gauges (`CO_LOCATED_KM`) and Collins. **(e)** Resort and Collins snow: first24
+against long, the 24 h and 23 h pairs separately and together, on all days and days either says 3"+, with each
+one's said-6"+ hits and busts; at the gauges short against long on water, labelled the weaker test. **(d),
+(f)** RRFS at the same cells and windows beside HRRR and the Blend, days listed with n: no bins, no rates, no
+rule.
+
+**Missing.** A window needs both run totals (the fetch's rule) and a valid observation, else the site-day is
+left out of that window and counted by reason; nothing is filled with zero. A private row counts only with a
+value and `estimated` = no. Alta's Feb 13 to 18 2021 (`stakes/README.md`) is left out of its check line.
+
+**Limits known now.** No night-before window. Stake positions are unpublished at five resorts, whose H is a
+polygon centroid's height. The scored cell is up to 3.9 km from the point, and 182 m under H at Steamboat; the
+50 m tolerance is a choice (at zero, Snowbird, Steamboat, Arapahoe Basin and Highlands move a cell). Jackson's
+history is the resort's headline, which leans to the snowier of two plots (`obs.json`). The report clock is
+checked at Alta only. About a quarter of the private rows are estimated and left out. The private rows cannot
+be published: findings carry counts, and `stakes/resort_days_6in.csv` is the public check. In (b) HRRR is 5 h
+newer and at the gauge's own cell, the Blend at its grid point with a 1 to 2 h offset, and no column is v5.x.
+A run's issue time is its nominal start. Still to confirm: HRRR stayed at version 4.
+**Tests before any result is read:** the cell table is rebuilt from the points files; a January resort morning
+uses f24 to f48 and an April one f23 to f47; Collins ends at 11Z in both; a clock-change morning and a missing
+run total are left out, not scored; an estimated row is never an observation; a 0.0" reading against forecasts
+of 0.02" and 0.08" is a tie; a pair missing one member is dropped from both sides.
+
+**Open questions for Aybars (the default applies unless he says otherwise before the first result):**
+1. Steamboat's height: the summit stake he asked to have scored (default), or the mid-mountain stake the
+   history reports (about 9,080 ft; the rule then picks cell 0, -1 at 2,669 m, 2.4 km away).
+2. The five resorts with no stated report time: description only until confirmed (default), or accept 5 am
+   as he did for Copper, which lets Winter Park, Snowmass and Highlands into the Colorado pool.
+3. Jackson: score the resort's headline as it is, labelled (default), or wait for Rendezvous Bowl's own
+   record, whose clock the avalanche center has not confirmed (section 2).
+
 **Done when:** `research/backtest.md` has a short-range section with counts, or says why not.
 
 ## Order
