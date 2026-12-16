@@ -19,6 +19,8 @@ run_utc,site,part,status,detail
 2026121206,SCEC2,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121206,SMASS,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121206,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121206,*,H,fetch,requests=24 MB=8.7
+2026121206,*,H,done,"requests=24 MB=8.7 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026121212,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121212,*,A,fetch,requests=254 MB=87.6
 2026121212,*,A,done,"requests=254 MB=87.6 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
@@ -29,6 +31,10 @@ run_utc,site,part,status,detail
 2026121212,SCEC2,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121212,SMASS,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
 2026121212,STORM,B,absent,no picture on the plumes branch by 96 h after the run (none can arrive later)
+2026121212,*,H,fetch,requests=12 MB=4.9
+2026121212,*,H,done,"requests=12 MB=4.9 fetches=1 leads=1,23,24,25"
 2026121218,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121218,*,A,fetch,requests=236 MB=79.9
 2026121218,*,A,done,"requests=236 MB=79.9 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121218,*,H,fetch,requests=6 MB=2.9
+2026121218,*,H,done,"requests=6 MB=2.9 fetches=1 leads=14,38"

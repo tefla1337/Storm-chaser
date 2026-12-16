@@ -5,9 +5,13 @@ run_utc,site,part,status,detail
 2026121306,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121306,*,A,fetch,requests=326 MB=115.1
 2026121306,*,A,done,"requests=326 MB=115.1 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026121306,*,H,fetch,requests=24 MB=9.7
+2026121306,*,H,done,"requests=24 MB=9.7 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026121312,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121312,*,A,fetch,requests=254 MB=102.1
 2026121312,*,A,done,"requests=254 MB=102.1 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026121312,*,H,fetch,requests=12 MB=5.4
+2026121312,*,H,done,"requests=12 MB=5.4 fetches=1 leads=1,23,24,25"
 2026121318,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121318,*,A,fetch,requests=236 MB=91.0
 2026121318,*,A,done,"requests=236 MB=91.0 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
