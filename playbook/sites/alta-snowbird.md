@@ -41,6 +41,9 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 - Snow-to-water at Collins by 700 mb temperature, days with 0.25"+ of water: cold about 16 to 1, cool
   about 11, mild about 8 (cold and cool don't overlap; cool and mild do). Not checked on 2025–26.
   **observed** `[backtest: n=27, 51, 23, research/backtest.md]`
+- The Collins stake records more water than the Snowbird SNOTEL gauge, in each of six seasons. Check an
+  Alta forecast against the stake; against the gauge a good one looks too high.
+  **observed** `[backtest: n=151–153 a season, research/backtest.md]`
 - Dense-snow or rain risk is mostly in warm, southwest-flow storms. `[prior]` `[case:1 utah-2025-12-24]`
   In an extreme AR, rain reaches Alta-Collins (9,600 ft): 2" of snow from 1" of water on Christmas
   Eve 2025.
