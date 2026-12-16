@@ -77,4 +77,4 @@ in the obs workflow (no Claude usage) and scores each ended window against SNOTE
 against that NBM snapshot summed over the same calendar days, into the obs branch's `latest/scorecard.md`
 (range hit, width, interval score, bias, us vs NBM on matched windows, by confidence, lead and site;
 unscorable rows with reasons; storms with no forecast logged). Every score goes into the append-only
-`scores/ledger.csv`, so it outlives the 30-day snapshots. Written verifications stay for WATCH+ storms. RRFS rows (Dec 16) are built by the scorer from the RRFS save and sit in the same tables, ledgered in `scores/rrfs_ledger.csv`; rule in the script's header.
+`scores/ledger.csv`, so it outlives the 30-day snapshots. Written verifications stay for WATCH+ storms. RRFS rows (Dec 16) are built by the scorer from the RRFS save and sit in their own table and subsection (single days, not storm windows), ledgered in `scores/rrfs_ledger.csv`; rule in the script's header.

@@ -6,7 +6,8 @@ Covers: row building for rrfs, rrfs-model and rrfs-utah from a small stored-data
 gives no row; windows for the station day and the report morning at every stored hour, in standard and
 daylight time, and a day the stored hours cannot cover; the two-run rule at its boundaries; unverified and
 refused charts left out and counted; an RRFS-only storm still in the "no forecast logged" list; the Snowmass
-point rule; a rerun adds nothing to the ledger and a water score outlives its SNOTEL snapshot; and every
+point rule; a rerun adds nothing to the ledger, a water score outlives its SNOTEL snapshot and a stake that loses
+its report time keeps no scored snow row; pairing distances and labels (PR 25 review); and every
 existing output unchanged by the RRFS rows."""
 import contextlib
 import csv
@@ -93,7 +94,7 @@ def write_runs(root, rows, logs):
             w.writerows(ls)
 
 
-# Steamboat (STORM, 05:00 report): report morning Dec 15 -> 12z Dec 14 for both labels.
+# Steamboat (STORM, 05:00 report): report morning Dec 15 -> 12z Dec 14 (snow's one label, latest-covering).
 # Station day Dec 15 (08Z Dec 15 to 08Z Dec 16): night-before 18z Dec 14 (leads 14..38), morning-of 06z Dec 15 (2..26).
 R12, R00, R06 = "2026121412", "2026121418", "2026121506"
 WAT12 = {"control": {24: 0.30}, "m001": {24: 0.40}, "m002": {24: 0.50}}     # report-morning water (Utah bias check)
@@ -135,11 +136,14 @@ check(r and r["run"] == R00 and abs(r["value"] - 0.5333) < 1e-4 and r["members"]
       "rrfs night-before: 18z run the day before, mean of control + 2 members over 08Z-08Z = 0.5333")
 r = one(rows, "rrfs", "morning-of")
 check(r and r["run"] == R06 and abs(r["value"] - 0.4333) < 1e-4, "rrfs morning-of: 06z run, mean 0.4333")
-r = one(rows, "rrfs-model", "night-before")
+SNOW = sf.RRFS_SNOW_LABEL
+r = one(rows, "rrfs-model", SNOW)
 check(r and r["run"] == R12 and r["value"] == 5.0 and (r["s"], r["e"]) == (Z(2026, 12, 14, 12), Z(2026, 12, 15, 12)),
       "rrfs-model: 12z the day before, ASNOW mean 5.0 over 05:00 MST to 05:00 MST (lead 0 = 0)")
-check(one(rows, "rrfs-model", "morning-of")["run"] == R12, "rrfs-model morning-of names the same run (any later run starts inside the window)")
-r = one(rows, "rrfs-utah", "night-before")
+check(SNOW == "latest-covering" and {r["label"] for r in rows if r["source"] != "rrfs"} == {SNOW}
+      and len([r for r in rows if r["source"] == "rrfs-model"]) == 1,
+      "snow: one row per morning, labelled latest-covering (not night-before / morning-of printed twice)")
+r = one(rows, "rrfs-utah", SNOW)
 check(r and r["value"] == 4.2 and r["run"] == R12, "rrfs-utah: picture mean at lead 24 minus its own lead-0 reading (clipped offset cancels) = 4.2")
 
 # ------------------------------------------------------------------ 2. a missing member gives no row
@@ -150,7 +154,7 @@ check(one(rows, "rrfs", "night-before") is None and one(rows, "rrfs", "morning-o
 rr, ll = base_rows()
 ll = [x for x in ll if not (x[0] == R12 and x[3] == "members")]
 rows, notes, _ = build(store_of(rr, ll))
-check(one(rows, "rrfs-model", "night-before") is None and any("no members line" in n[4] for n in notes),
+check(one(rows, "rrfs-model", SNOW) is None and any("no members line" in n[4] for n in notes),
       "no members line in the log: no row (the member set is never guessed)")
 rr, ll = base_rows()
 rr = [x for x in rr if not (x["run_utc"] == R00 and x["member"] == "m001" and x["lead_h"] == 38)]
@@ -211,10 +215,33 @@ check(sf.pick_run(Z(2026, 12, 16, 13), Z(2026, 12, 17, 12), Z(2026, 12, 15, 5)) 
       "a run ending exactly at the window's end covers it; a run that posted in time but ends short gives none")
 s, e, _ = sf.report_window(dt.date(2026, 12, 15), "05:00")
 c2 = sf.rrfs_cutoffs(dt.date(2026, 12, 15))
-check(sf.pick_run(s, e, c2["night-before"]) == sf.pick_run(s, e, c2["morning-of"]) == Z(2026, 12, 14, 12),
-      "report morning at 05:00: both labels are 12z the day before")
-s, e, _ = sf.report_window(dt.date(2026, 12, 15), "04:00")
-check(sf.pick_run(s, e, c2["night-before"]) == Z(2026, 12, 14, 6), "Alta's 04:00: 06z the day before")
+check(sf.pick_run(s, e, e) == sf.pick_run(s, e, c2["night-before"]) == sf.pick_run(s, e, c2["morning-of"]) == Z(2026, 12, 14, 12),
+      "report morning at 05:00 MST: the latest covering run is 12z the day before (what both old labels named)")
+s, e, _ = sf.report_window(dt.date(2026, 12, 15), "04:00 MST")
+check(sf.pick_run(s, e, e) == Z(2026, 12, 14, 6), "Alta's 04:00 MST: 06z the day before")
+# Daylight time (PR 25 review): 05:00 MDT = 11Z, so the latest covering run is 06z the day before, not 12z.
+s, e, _ = sf.report_window(dt.date(2027, 4, 1), "05:00")
+check((s, e) == (Z(2027, 3, 31, 11), Z(2027, 4, 1, 11)) and sf.pick_run(s, e, e) == Z(2027, 3, 31, 6),
+      "daylight-time report morning at 05:00 MDT: window 11Z-11Z, run 06z the day before")
+R3106 = "2027033106"
+rr = (ensemble(R3106, "STORM", "asnow", {m: {5: 1.0, 29: 4.0} for m in MEMBERS})
+      + b_rows(R3106, "STORM", "snow_utah", {5: 0.5, 29: 2.5}))
+ll = [(R3106, "*", "A", "members", LOG_MEMBERS), (R3106, "STORM", "B", "verified", "")]
+rows, notes, _ = build(store_of(rr, ll), sites_water=(), first=dt.date(2027, 4, 1), wl=None, sl=dt.date(2027, 4, 1))
+check(one(rows, "rrfs-model", SNOW, dt.date(2027, 4, 1)) and one(rows, "rrfs-model", SNOW, dt.date(2027, 4, 1))["run"] == R3106
+      and one(rows, "rrfs-model", SNOW, dt.date(2027, 4, 1))["value"] == 3.0
+      and one(rows, "rrfs-utah", SNOW, dt.date(2027, 4, 1))["value"] == 2.0,
+      "a daylight-time morning builds both snow rows from 06z the day before (leads 5-29)")
+# Alta in daylight time: the record is in LST (Hive readme), so "04:00 MST" stays 11Z all year, a stored hour.
+s, e, why = sf.report_window(dt.date(2027, 4, 1), "04:00 MST")
+check(why is None and (s, e) == (Z(2027, 3, 31, 11), Z(2027, 4, 1, 11)) and sf.stored_hours_reason(s, e) is None
+      and sf.pick_run(s, e, e) == Z(2027, 3, 31, 6),
+      "Alta '04:00 MST' in daylight time: 11Z-11Z (05:00 MDT), stored, run 06z the day before")
+s, e, _ = sf.report_window(dt.date(2027, 3, 14), "04:00 MST")
+check(e - s == dt.timedelta(hours=24), "Alta on the spring-forward morning: still 24 h (standard time has no clock change)")
+check(json.loads((HERE / "obs.json").read_text())["reports"]["CLN"][0]["report_mt"] == "04:00 MST"
+      and not [r for r in json.loads((HERE / "obs.json").read_text())["reports"]["CABTP"] if r.get("report_mt")],
+      "obs.json: Alta's report clock is standard time all year; Winter Park has no report time (4 pm clearing, hours unstated)")
 rr, ll = base_rows()
 rr = [x for x in rr if x["run_utc"] != R00]
 rows, notes, _ = build(store_of(rr, ll))
@@ -233,7 +260,7 @@ ll += [(R1512, "*", "A", "members", LOG_MEMBERS), (R1612, "*", "A", "members", L
        (R1612, "STORM", "B", "unverified", "visible member ending 0.479 matches no NOAA member")]
 rows, notes, charts = build(store_of(rr, ll), sl=dt.date(2026, 12, 17))
 ut = [r for r in rows if r["source"] == "rrfs-utah"]
-check(len(ut) == 2 and {r["day"] for r in ut} == {dt.date(2026, 12, 15)}, "only the verified chart gives rrfs-utah rows (none invented for the others)")
+check(len(ut) == 1 and {r["day"] for r in ut} == {dt.date(2026, 12, 15)}, "only the verified chart gives an rrfs-utah row (none invented for the others)")
 st_ = {k[0]: v for k, v in charts.items()}
 check(st_[R12] == ("verified", 0.4) and st_[R1512] == ("refused", 1.0) and abs(st_[R1612][1] - 0.8) < 1e-9 and st_[R1612][0] == "unverified",
       "each chart-day keeps its status and NOAA's water mean for the same run and hours")
@@ -315,11 +342,11 @@ ll = [(R00, "*", "A", "members", LOG_MEMBERS), (R12, "*", "A", "members", LOG_ME
 smass = store_of(rr, ll)
 rows, _, _ = build(smass, clocks={"SMASS": "05:00"}, sites_water=("SMASS",), sites_snow=("SMASS",))
 check(one(rows, "rrfs", "night-before")["value"] == 0.2 and one(rows, "rrfs", "night-before")["point"] == "SMASS"
-      and one(rows, "rrfs-model", "night-before")["value"] == 2.0 and one(rows, "rrfs-utah", "night-before")["value"] == 3.0,
+      and one(rows, "rrfs-model", SNOW)["value"] == 2.0 and one(rows, "rrfs-utah", SNOW)["value"] == 3.0,
       "Snowmass default: rrfs and rrfs-model at the site point, rrfs-utah from the picture (the plume's point)")
 sf.RRFS_POINT["rrfs"] = sf.RRFS_POINT["rrfs-model"] = "plume"
 rows, _, _ = build(smass, clocks={"SMASS": "05:00"}, sites_water=("SMASS",), sites_snow=("SMASS",))
-check(one(rows, "rrfs", "night-before")["value"] == 0.6 and one(rows, "rrfs-model", "night-before")["value"] == 7.0,
+check(one(rows, "rrfs", "night-before")["value"] == 0.6 and one(rows, "rrfs-model", SNOW)["value"] == 7.0,
       "switching RRFS_POINT to the plume's point is the only change needed")
 sf.RRFS_POINT["rrfs"] = sf.RRFS_POINT["rrfs-model"] = "site"
 rows, _, _ = build(store_of(*base_rows()))
@@ -338,7 +365,7 @@ with tempfile.TemporaryDirectory() as tmp:
     x = got[("rrfs", "2026-12-15", "night-before")]
     check(x["run"] == R00 and x["forecast"] == "0.5333" and x["obs"] == "0.4" and x["window_utc"] == "2026-12-15T08Z..2026-12-16T08Z",
           "ledger row: run, window, forecast and SNOTEL water for the station day")
-    x = got[("rrfs-model", "2026-12-15", "night-before")]
+    x = got[("rrfs-model", "2026-12-15", SNOW)]
     check(x["forecast"] == "5.0" and x["obs"] == "8.0" and x["counted"] == "True", "rrfs-model scored on the summit stake's report")
     (t / "obs/daily/2026-12-17.json").unlink()
     c = run(t)
@@ -348,8 +375,25 @@ with tempfile.TemporaryDirectory() as tmp:
           + "2026-12-15,steamboat-summit,8,estimated,,,,2026-12-15,,report,\n")
     run(t)
     led2 = list(csv.DictReader((t / "obs/scores/rrfs_ledger.csv").open()))
-    check(len(led2) == len(led) + 4 and all(x["reason"].startswith("invalidated") for x in led2[len(led):]),
-          "a report corrected to an estimate invalidates the rrfs-model and rrfs-utah rows (both labels)")
+    check(len(led2) == len(led) + 2 and all(x["reason"].startswith("invalidated") for x in led2[len(led):]),
+          "a report corrected to an estimate invalidates the rrfs-model and rrfs-utah rows")
+with tempfile.TemporaryDirectory() as tmp:   # a stake that loses its report time keeps no scored snow row (PR 25 review)
+    t = pathlib.Path(tmp)
+    setup(t, reported="2026-12-15,steamboat-summit,8,reported,,,,2026-12-15,,report,\n")
+    run(t)
+    n0 = len(list(csv.DictReader((t / "obs/scores/rrfs_ledger.csv").open())))
+    write(t / "main/pipeline/obs.json", json.dumps({"sites": [], "reports": {}}))   # obs.json without the stake: no change
+    run(t)
+    check(len(list(csv.DictReader((t / "obs/scores/rrfs_ledger.csv").open()))) == n0, "a stake missing from obs.json altogether withdraws nothing")
+    write(t / "main/pipeline/obs.json", json.dumps({"sites": [], "reports": {"STORM": [{"slug": "steamboat-summit", "primary": True}]}}))
+    run(t)
+    led3 = list(csv.DictReader((t / "obs/scores/rrfs_ledger.csv").open()))
+    sc3 = list(csv.DictReader((t / "obs/scores/scored_rrfs.csv").open()))
+    check(len(led3) == n0 + 2 and all("no report time" in x["reason"] for x in led3[n0:])
+          and not [x for x in sc3 if x["source"] != "rrfs"] and [x for x in sc3 if x["source"] == "rrfs"],
+          "report_mt removed: its rrfs-model and rrfs-utah rows are invalidated, water rows kept")
+    run(t)
+    check(len(list(csv.DictReader((t / "obs/scores/rrfs_ledger.csv").open()))) == len(led3), "and a rerun adds nothing")
 
 # ------------------------------------------------------------------ 9. existing outputs unchanged
 FILES = ["latest/scorecard.md", "scores/scored.csv", "scores/scored_snow.csv", "scores/ledger.csv",
@@ -372,8 +416,15 @@ with tempfile.TemporaryDirectory() as tmp:
             added.append(line)
     check(i == len(old) and added and all(x == "" or "RRFS" in x or set(x) <= set("|-") for x in added),
           "the scorecard keeps every existing line, unchanged and in order; added lines are RRFS lines (or blank / table rules)")
-    check(any(x.startswith("| RRFS model snow mean (rrfs-model), night-before run | 1 (under 20") for x in added),
-          "RRFS rows sit in the existing snow table, with n and no statistic under 20")
+    pre = new[:new.index("### RRFS rows (built by the scorer from the RRFS save; rule in score_forecasts.py's header)")]
+    check(not [x for x in pre if "RRFS" in x], "no RRFS line in the System tables (single days kept out of storm windows)")
+    check(any(x.startswith("| RRFS, single days, co-located pairs only (not storm windows") for x in added)
+          and any(x.startswith("| RRFS model snow mean (rrfs-model), latest-covering run | 0 (0 days; under 20") for x in added)
+          and any(x.startswith("  - RRFS rrfs-model STORM: latest-covering n=1 (1 day); model point to stake: distance not measured: not co-located") for x in added),
+          "RRFS rows have their own table, pooled over co-located pairs only; a stake with no position is not co-located")
+    check(any("water rows are SNOTEL gauges, not the resort: the resort's reported snow is what a chase is judged on" in x for x in added)
+          and any("not the run on screen at 20:00 the night before" in x for x in added),
+          "the section says the water rows are gauges, and which run a snow row is and when it was on screen")
     check(not (a / "obs/scores/rrfs_ledger.csv").exists() and not (a / "obs/scores/scored_rrfs.csv").exists()
           and (b / "obs/scores/rrfs_ledger.csv").exists(),
           "without the runs checkout nothing RRFS is written")
@@ -382,5 +433,41 @@ with tempfile.TemporaryDirectory() as tmp:
     run(b)
     check((b / "obs" / FILES[0]).read_text() == (a / "obs" / FILES[0]).read_text(),
           "if the RRFS pass crashes, the scorecard is exactly the one without it")
+
+# ------------------------------------------------------------------ 10. pairing (PR 25 review)
+import blend_score  # noqa: E402
+check(sf.RRFS_CO_LOCATED_KM == blend_score.CO_LOCATED_KM and sf.RRFS_WIDER_KM == blend_score.WIDER_KM,
+      "the pairing cuts mirror blend_score.py's")
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    # Gauges east of a point at 40.0, -106.0: 0.01 deg lon ~ 0.85 km at 40 N.
+    write(t / "pipeline/obs.json", json.dumps({"sites": [
+        {"code": "AA", "stations": [{"name": "Near", "lat": 40.0, "lon": -105.98}]},
+        {"code": "BB", "stations": [{"name": "Mid", "lat": 40.0, "lon": -105.95}]},
+        {"code": "CC", "stations": [{"name": "Near", "lat": 40.0, "lon": -105.98}, {"name": "Far", "lat": 40.0, "lon": -105.80}]},
+        {"code": "CLN", "stations": [{"name": "Nopos"}]}]}))
+    write(t / "pipeline/flow.json", json.dumps({"sites": [{"code": "CLN", "name": "Alta-Collins", "lat": 40.0, "lon": -105.99},
+                                                        {"code": "AA", "name": "Somewhere", "lat": 40.0, "lon": -106.0}]}))
+    pt = ("40.0", "-106.0", "0")
+    store = {"points": {k: pt for k in ("AA", "BB", "CC", "CLN")}, "bpoints": {"CLN": pt}, "a": {}}
+    pr = sf.rrfs_pairs(store, t, ["AA", "BB", "CC", "CLN"])
+    check(pr[("rrfs", "AA")] == ("model point to Near 1.7 km: co-located", True), "a gauge 1.7 km away: co-located, distance printed")
+    check(pr[("rrfs", "BB")] == ("model point to Mid 4.3 km: mismatched; within 5 km", False), "4.3 km: mismatched; within 5 km")
+    check(pr[("rrfs", "CC")] == ("model point to Near 1.7 km, Far 17.0 km: mismatched", False),
+          "a site mean over a near and a far gauge is not co-located")
+    check(pr[("rrfs", "CLN")] == ("model point to Nopos: distance not measured: not co-located", False),
+          "a gauge with no position: distance not measured, not co-located")
+    check(pr[("rrfs-model", "AA")] == ("model point to stake: distance not measured: not co-located", False)
+          and pr[("rrfs-utah", "CLN")] == ("model point to Alta-Collins plot (flow.json) 0.9 km: co-located", True),
+          "stakes: only the Alta-Collins plot has a position (flow.json); others are not measured")
+    sc = [{"source": "rrfs", "site": site, "day": f"2026-11-{d:02d}", "label": lab, "forecast": 0.5, "obs": 0.2,
+           "err": e, "counted": True, "run": "", "window_utc": ""}
+          for site, e in (("AA", 0.3), ("BB", -1.0)) for d in range(1, 22) for lab in sf.RRFS_LABELS]
+    txt = "\n".join(sf.rrfs_notes(sc, [], [], {}, {}, pr))
+    check("| RRFS NOAA water mean (rrfs), night-before run, every station day | 21 (21 days) | 0.30 | +0.30 |" in txt,
+          "the pooled table uses co-located pairs only (the far site's -1.0 errors left out), n with distinct days")
+    check("  - RRFS rrfs AA: night-before n=21 (21 days) abs err 0.30 bias +0.30" in txt
+          and "  - RRFS rrfs BB: night-before n=21 (21 days), morning-of n=21 (21 days); model point to Mid 4.3 km" in txt,
+          "per site: a co-located site prints its statistic; a far one prints n and its distance only")
 
 print("all checks passed")

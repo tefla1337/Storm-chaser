@@ -254,9 +254,9 @@ the call” line for material changes. An afternoon update preserves the morning
 no duplicate forecast row.
 
 **RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
-(`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean, SNOTEL day), `rrfs-model` (NOAA
-snowfall mean) and `rrfs-utah` (the plume's mean snow, verified charts only), each against the resort report,
-for a night-before and a morning-of run. Nobody logs RRFS rows in `live/forecasts.csv`. The two prerequisites
+(`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean against SNOTEL water for the station
+day, a night-before and a morning-of run), and `rrfs-model` (NOAA snowfall mean) and `rrfs-utah` (the plume's mean
+snow, verified charts only) against the resort report, one run per morning. Nobody logs RRFS rows in `live/forecasts.csv`. The two prerequisites
 are met there: windows matched to the observation's own clock (where they can't be, no row and a note), and a
 regression test that RRFS never counts as coverage in the missed-storm list (`test_rrfs_score.py`). Windows,
 run rule and points: `score_forecasts.py` header.
