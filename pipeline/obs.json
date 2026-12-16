@@ -27,7 +27,7 @@
       {"slug": "arapahoebasin", "primary": true, "measures": "Mid-mountain snow stake, cleared at 5 am.", "window": "24 h to 5 am", "report_mt": "05:00", "confidence": "unconfirmed elevation"}
     ],
     "CO070": [
-      {"slug": "copper", "primary": true, "measures": "Mid-mountain snow stake, cleared about 4 to 4:30 am.", "window": "24 h to ~4:30 am", "confidence": "unconfirmed elevation"}
+      {"slug": "copper", "primary": true, "measures": "Mid-mountain snow stake, cleared about 4 to 4:30 am.", "window": "24 h to the 5 am report", "report_mt": "05:00", "confidence": "report time from Aybars (Dec 16 2026: Copper typically reports at 5 am), not confirmed at the resort; unconfirmed elevation", "notes": "The stake is cleared about 4 to 4:30 am and the report goes out about 5, so the scored 24 h window (to 05:00) ends up to an hour after the clearing; the stored RRFS hours cannot build a 04:30 end. The stake has no position in the repo, so Copper rows print with no pairing distance and stay out of pooled figures."}
     ],
     "SMASS": [
       {"slug": "snowmass", "primary": true, "measures": "Snowmass snow stake, 10,610 ft, southeast aspect.", "window": "stake clears at 4 pm; whether the morning number is 24 h to the morning or since 4 pm is unconfirmed", "confidence": "confirmed stake (aspensnowmass.com); window unconfirmed"},

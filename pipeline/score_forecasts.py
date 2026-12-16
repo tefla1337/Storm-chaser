@@ -91,7 +91,7 @@ output is what it was. The scorer builds the rows itself; nobody types them, and
       the same clock on M. report_mt is an MT wall clock ("05:00": 12Z in standard time, 11Z in daylight time),
       or a standard-time clock all year when it ends in " MST" (Alta's "04:00 MST" = 11Z all year: the
       University of Utah Alta-Collins readme times the observations in LST; obs.json's note). A stake with no
-      report_mt (Targhee unstated, Copper "about 4 to 4:30", Snowmass unconfirmed, Winter Park since Dec 16)
+      report_mt (Targhee unstated, Snowmass unconfirmed, Winter Park since Dec 16; Copper has 05:00 from Aybars, Dec 16)
       gets no row and says so. A time off the whole hour or off 06/07/08/11/12/13Z is never moved to the
       nearest stored hour.
   Which run (UTC; runs every 6 h, 60 h long; written Dec 16 before anything was scored):

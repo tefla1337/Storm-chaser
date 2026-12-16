@@ -190,7 +190,7 @@ check(not [r for r in rows if r["source"] == "rrfs-model"]
       "a 04:30 stake: no rrfs-model or rrfs-utah row, and the output says why")
 rows, notes, _ = build(store_of(*base_rows()), clocks={"STORM": None})
 check(not [r for r in rows if r["source"] != "rrfs"] and any("no report time" in n[4] for n in notes),
-      "a stake with no report time (Targhee, Copper, Snowmass): no snow rows, said so")
+      "a stake with no report time (Targhee, Snowmass; Copper-like before Dec 16): no snow rows, said so")
 
 # ------------------------------------------------------------------ 4. the two-run rule at its boundaries
 d = dt.date(2026, 12, 15)
