@@ -53,10 +53,14 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2026-03-10 (pattern, D-6) | Drier and windy; Mar 14–15 the only real chance, low agreement | Wind week, 2–6" Sat, then record warmth | hit |
 | jackson-2020-01-08 (storm 1, D-2, Buckrail) | 8–16" Tetons Wed–Thu; mild onset turning colder, dry powder | Rendezvous 28–32" (archive) | far low (cold orographic) |
 | jackson-2020-01-08 (storm 3, D-0, Buckrail) | 6–12" + 5–9" Mon – Tue night; break Wed PM; Fri storm denser, then high pressure | Rendezvous 15", Raymer 18"; sunny Wed AM | hit |
+| jackson-2021-02-02 (storm 1, D-1, Buckrail) | 6–12" Tetons Tue night – Wed | 9–18", Rendezvous 17–18" | low (front turning WNW) |
+| jackson-2021-02-02 (storm 2, D-3 → D-1, Buckrail) | 7–14" → 12–24" Tetons Thu night – Sat AM; cold, ~6%, Fri a powder day | 25–35"; Rendezvous 28", Raymer 37" | low (cold NW orographic) |
+| jackson-2021-02-02 (storm 3, D-2, Buckrail) | 10–20" Tetons Sat – Mon AM, trending stronger | 6–14"; Rendezvous 13", Raymer 7.5" | hit (lower half) |
+| jackson-2021-02-02 (placement, D-1) | NW flow: Targhee among the deepest | Targhee 43" vs Raymer 60", Rendezvous 57" (Feb 2–8) | miss |
 
 ## More observed tendencies
 - Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases.
-  `[case:7 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2024-01-09, jackson-2020-01-08]`
+  `[case:8 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2024-01-09, jackson-2020-01-08, jackson-2021-02-02]`
   **Against:** `[contradicted: 1 jackson-2025-01-01]` (a weak warm wave came in above his call).
 - Calls the best ski day inside a messy pattern, days ahead, and is usually right.
   `[case:4 jackson-2025-02-01, jackson-2025-12-27, jackson-2024-12-26, jackson-2025-03-13]`

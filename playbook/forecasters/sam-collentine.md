@@ -35,6 +35,7 @@ Primary input for Aspen (drive-range) calls and a second voice on the I-70 resor
 | jackson-2019-02-23 (back half, D-2 → D-0) | Hesitant after Tue (warming would end it); then 10–20" per day-pair | Tue–Thu 41" upper; six days 86" | low (mild but moist W–SW flow kept producing) |
 | jackson-2020-01-08 (week, D-2, Mountain Collective) | Jackson over Alta/Snowbird (weaker LCC systems); target Thu Jan 9 and Sun Jan 12 | Jackson 63" vs Snowbird 61", Alta 57" Jan 9–13; Thu deep | hit on days; destinations about even |
 | jackson-2020-01-08 (tail, D-2, Mountain Collective) | Target Tue–Wed Jan 14–15 for the tail | Wed Jan 15 bluebird powder (JHMR) | hit |
+| jackson-2021-02-02 (week, D-1, Mountain Collective) | Tetons the big winners, 2–3 ft over 5 days (Feb 3) | ~51" Rendezvous Feb 4–8 (archive); Alta 27" through Feb 5 | low on amount, hit on destination |
 
 - Wrote the Jackson posts in 2017–18. Called a mild, jet-dependent Teton storm "deep" at D-1 after
   a low-confidence D-2; it busted. `[case:1 jackson-2017-12-27]` Nailed the SW-flow AR wave and its

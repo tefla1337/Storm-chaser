@@ -14,7 +14,7 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - They forecast for public impacts (roads, valleys, warnings), not ski quality.
 - Riverton runs low on Teton snow levels in AR storms and low on cold orographic totals
   ("continental front, little moisture"), and high on range-wide totals in warm storms.
-  `[case:7 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13, jackson-2025-03-13, jackson-2020-01-08]`
+  `[case:8 jackson-2025-12-17, jackson-2025-12-24, jackson-2026-01-03, jackson-2025-02-01, jackson-2025-02-13, jackson-2025-03-13, jackson-2020-01-08, jackson-2021-02-02]`
   `[contradicted: 1 jackson-2024-03-01]` (a jet-driven SW storm where RIW's mountain and valley calls beat Alan's)
 - Its mountain range can hit in moderate NW-flow events (Dec 2025: 1–2 ft vs 18–19").
   `[case:1 jackson-2025-12-04]`
@@ -48,6 +48,9 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | jackson-2019-02-23 (D-0, Sat PM) | RIW | ~4 ft storm total western mountains, 2 ft valleys | Rendezvous 63", Raymer 62" (6 pm Sat – 5 pm Wed) | low (mild orographic); Tue update ~5.5 ft close |
 | jackson-2020-01-08 (weekend, D-3) | RIW | Upslope decreasing, "minimizing snowfall chances into the weekend" | 24–29" above 9,000 ft Fri night – Mon AM | wrong; reversed by D-2 |
 | jackson-2020-01-08 (storm 1, D-2 → D-1) | RIW | Tetons 10–15" → advisories, "as much as 2 feet" in NW mountains; discounted model SLRs | Rendezvous 28–32" (archive) | low (cold orographic); headline understated |
+| jackson-2021-02-02 (storm 1, D-0) | RIW | 6–10" mountains, locally higher with the WNW wind shift | Rendezvous 17–18" | low (upside flagged) |
+| jackson-2021-02-02 (storm 2, D-1 → D-0) | RIW | 2–6" by Fri AM → 6–12" mountains; warning upgrade overnight | ~2 ft in under 24 h both sides of the Tetons; Rendezvous 28", Raymer 37" | far low (cold NW orographic) |
+| jackson-2021-02-02 (storm 3, D-0) | RIW | Advisory; guidance overestimating vs radar and webcams | Rendezvous 13", Raymer 7.5" | hit (right to trim) |
 | jackson-2020-01-08 (weekend, D-3) | PIH | Eastern Idaho mountains 8–16" Sat, similar Mon, "a few feet" by early next week; nearly all GFS/ECMWF members | 24–29" Tetons Fri night – Mon AM, more Tue | hit |
 | jackson-2025-12-04 (D-1) | RIW | 1–2 ft mtns, 8–12" valleys | 18–19" upper mtn | hit (mtns) |
 | utah-2025-02-13 (final storm, D-1) | SLC | 4–8" (25th–75th pct); dry pattern after, high confidence | 10–13" Cottonwoods; dry into March | low on snow, hit on pattern |
