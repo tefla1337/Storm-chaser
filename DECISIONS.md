@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- The rewording of the pooled Colorado and Jackson statements goes straight to main with a self-check, no PR ("Just implement with a self check, and report back to me i dont want a new PR for this"). → `research/backtest.md`, `playbook/model-trust.md`, `IMPROVE.md`
 - PR 27 (per-gauge reading of the Blend backtest) merged, reviewed by Claude only. The Colorado note approved
   as "working at most" is withdrawn: on the well-paired gauges the evidence does not support it (most low
   misses are a zero reading against a low end smaller than the gauge can measure). The earlier pooled

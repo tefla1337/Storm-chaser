@@ -29,7 +29,7 @@ process, advocate.
   note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. **Proposal:** a gauge-step column
   in the scorer's range tables (a low miss counts only where the bound is at least what the gauge can
   resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
-  results have been seen; and reword the pooled Colorado and Jackson statements (in hand, own PR).
+  results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16.
   (Claude, Dec 15, 16)
 - [gap] **Aspen's own hourly station pages are not saved, and they hold only about 25 hours.** Aybars, Dec 16:
   `weather.aspensnowmass.com/snowmass-summary.html` and `/highlands-summary.html`. Read Dec 16: hourly rows
@@ -135,12 +135,14 @@ process, advocate.
   SNOTEL sits lower than the resorts, Dec 13's four NBM windows are shifted 6 h and excluded, skipped rows
   can hide misses. **The backtest's range test reported Dec 15 (`research/backtest.md`, question 2) and
   cannot answer this:** it tests the Blend's own percentiles, not the ensemble envelope, and counts misses,
-  not distances. What it did show: the Blend's range held at Alta; at the Colorado and Jackson gauges the
-  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days). Proposal: keep
+  not distances. What it did show: the Blend's range held at Alta; in the pooled Colorado and Jackson gauge figures the
+  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days), which per gauge is neither a
+  finding nor a clean bill at the well-paired Colorado gauges (`research/backtest.md`, "Per gauge"). Proposal: keep
   "~a quarter past each family's end" as the stopgap; settle it by scoring the ensemble runs kept on
   `runs-<season>` (from Dec 15) and the live scorecard's ranges once a slice has ~5 storms. Deferred from
-  PRs 19 and 22: per-season and per-site forecast-binned and range tables in `blend_score.py` (the
-  review's own count puts the heaviest low misses at the Copper gauge and near A-Basin); and a test of
+  PRs 19 and 22: per-season forecast-binned and range tables in `blend_score.py` (per-gauge tables exist since
+  PR 23; the earlier count that put the heaviest low misses at the Copper gauge and near A-Basin did not
+  survive them: Copper is a mismatched gauge and the Loveland Basin figure is withdrawn); and a test of
   gauge undercatch, which would look the same as a Blend that runs high: the backtest reads SNOTEL's
   precipitation gauge (`PREC`), so compare it with the same sites' snow pillow (`WTEQ`) on storm days.
   (Claude, Dec 12–13; merged Dec 15)

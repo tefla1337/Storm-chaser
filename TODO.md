@@ -34,7 +34,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
          (`resort_daily_snow.csv`); a new chat needs it attached.
       4. Per-gauge tables and their reading are merged (PRs 23, 27); the Colorado note is withdrawn
-         (`DECISIONS.md`, Dec 16). Left: reword the pooled Colorado and Jackson statements (own PR, approved);
+         (`DECISIONS.md`, Dec 16); the pooled Colorado and Jackson statements are reworded (Dec 16). Left:
          the gauge-step column (`IMPROVE.md`, definition reviewed first).
       5. Question 4 (lead time) scorer on the Blend core data.
       6. Harvest, 4 cases a day (next: Nov 27–30 2019 Utah; Feb 2021 Jackson or Dec 2021); extraction spec
