@@ -48,7 +48,7 @@ MAX_OFFSET_H = 6                  # a qmd period ending further than this from t
 RANGE_WET_IN = 0.10               # range test subset: p50 at least this
 XCHECK_SEASONS = [2024, 2025]
 XCHECK_WET_IN = 0.10
-VERSION_SPLIT = dt.date(2023, 1, 18)   # question 1: 07z runs before this date are the "older Blend" (fixed before any split result; v4.1 from the 12z run of Jan 17 2023, NWS SCN22-131)
+VERSION_SPLIT = dt.date(2022, 7, 19)   # question 1: runs before this date are the "older Blend" (fixed before any split result: the v4.0 QPF06 patch at 54-168 h, 12z run of Jul 19 2022, NWS SCN22-47)
 RANGE_ENDS_MIN_N = 30             # question 1: a forecast-binned cell prints its 10th and 90th percentile only at this many site-days
 
 
@@ -336,8 +336,8 @@ def version_group(r):
 
 def version_heads():
     last = season_name(bs.STRESS_FROM - 1)
-    return [f"older Blend (runs before {VERSION_SPLIT.isoformat()})",
-            f"current Blend (runs {VERSION_SPLIT.isoformat()} through {last})",
+    return [f"older Blend: v4.0 before its QPF06 patch (runs before {VERSION_SPLIT.isoformat()})",
+            f"current Blend: v4.0 patched, v4.1, v4.2 (runs {VERSION_SPLIT.isoformat()} through {last})",
             bs.season_label(bs.STRESS_FROM)]
 
 
@@ -364,9 +364,12 @@ def fc_binned_by_version(rows):
     out = ["### Observed water given the forecast (binned by forecast daily water, inches), by Blend version", "",
            "Days are picked by what the Blend said, not by what fell. Bin edges fixed before any result; an edge value "
            "belongs to the higher bin. A site with two gauges counts once a day (the gauges' mean). Columns go by the "
-           f"**run date** of the forecast: NBM v4.1 took effect with the 12z run of Jan 17 2023 (NWS SCN22-131), so 07z runs before {VERSION_SPLIT.isoformat()} "
-           "are kept apart from later ones (a lead-7 forecast for Jan 20 2023 issued Jan 13 is in the older column); "
-           f"{season_name(bs.STRESS_FROM)} stays held out. Each cell: n; \"fc mean\" = mean forecast water of its "
+           "**run date** of the forecast, not the day it is valid for. The split is the v4.0 QPF06 patch (12z run of "
+           "Jul 19 2022, NWS SCN22-47), which changed the 6 h totals at 54 to 168 h this table is built from: runs before "
+           f"{VERSION_SPLIT.isoformat()} (in practice 2020-21 and 2021-22) are the older Blend; later runs through "
+           f"{season_name(bs.STRESS_FROM - 1)} are v4.0 patched, v4.1 (Jan 2023) and v4.2 (May 2024) together; "
+           f"{season_name(bs.STRESS_FROM)} (v4.3) stays held out. The live Blend has been v5.0 since about 2026-04-30 "
+           "(NWS SCN26-24), so **no column describes today's Blend exactly**. Each cell: n; \"fc mean\" = mean forecast water of its "
            "site-days; observed water as mean, median [25th, 75th percentile] and 10th–90th percentile (the ends of an "
            f"80% range; printed only at {RANGE_ENDS_MIN_N} site-days or more).", ""]
     for lead in sorted({r["lead"] for r in rows}):

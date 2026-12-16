@@ -203,16 +203,20 @@ def vrow(run, lead, fc=0.6, obs=0.5, site="CLN", region="Utah", clock="calendar 
             "water_flag": False, "snow_flag": None, "approximate": False, "offset_h": -2.0}
 
 
-check(b.version_group(vrow(dt.date(2023, 1, 17), 1)) == "older" and b.version_group(vrow(dt.date(2023, 1, 17), 7)) == "older"
-      and b.version_group(vrow(dt.date(2023, 1, 13), 7)) == "older",
-      "a run of 2023-01-17 is the older Blend whatever day it is valid for (lead 1 and 7; Jan 13 run for Jan 20)")
-check(b.version_group(vrow(dt.date(2023, 1, 18), 1)) == "current" and b.version_group(vrow(dt.date(2023, 1, 18), 7)) == "current"
+check(b.VERSION_SPLIT == dt.date(2022, 7, 19), "the version split is the v4.0 QPF06 patch, 2022-07-19")
+check(b.version_group(vrow(dt.date(2022, 7, 18), 1)) == "older" and b.version_group(vrow(dt.date(2022, 7, 18), 7)) == "older"
+      and b.version_group(vrow(dt.date(2022, 4, 10), 7)) == "older",
+      "a run of 2022-07-18 is the older Blend whatever day it is valid for (lead 1 and 7; a 2021-22 run too)")
+check(b.version_group(vrow(dt.date(2022, 7, 19), 1)) == "current" and b.version_group(vrow(dt.date(2022, 7, 19), 7)) == "current"
       and b.version_group(vrow(dt.date(2025, 4, 14), 1)) == "current",
-      "a run of 2023-01-18 (and the last 2024-25 runs) is the current Blend, whatever day it is valid for")
+      "a run of 2022-07-19 (and the last 2024-25 runs) is the current Blend, whatever day it is valid for")
+check(all(b.version_group(vrow(d, L)) == "current" for d in (dt.date(2022, 11, 10), dt.date(2023, 1, 13), dt.date(2023, 1, 17),
+                                                               dt.date(2023, 1, 18), dt.date(2023, 4, 8)) for L in (1, 7)),
+      "every 2022-23 season run is current: Jan 2023 (v4.1) is no longer a boundary")
 check(b.version_group(vrow(dt.date(2025, 11, 20), 3)) == "held-out" and b.version_group(vrow(dt.date(2026, 4, 8), 7)) == "held-out",
       "a 2025-26 run goes to neither group (held out)")
 
-# core_rows carries the run date (day - lead): a forecast valid Jan 20 2023 at lead 7 was run Jan 13 (older)
+# core_rows carries the run date (day - lead): a forecast valid Jan 20 2023 at lead 7 was run Jan 13
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
     runs = [dt.date(2023, 1, 10) + dt.timedelta(days=i) for i in range(15)]
@@ -222,10 +226,10 @@ with tempfile.TemporaryDirectory() as tmp:
             "water": {dt.date(2023, 1, 20): 0.1, dt.date(2023, 1, 24): 0.1}, "snow_flag": {}}]
     cr = {(r["day"], r["lead"]): r for r in b.core_rows(core, obs)}
     r7, r1 = cr[(dt.date(2023, 1, 20), 7)], cr[(dt.date(2023, 1, 20), 1)]
-    check(r7["run_date"] == dt.date(2023, 1, 13) and b.version_group(r7) == "older"
-          and r1["run_date"] == dt.date(2023, 1, 19) and b.version_group(r1) == "current"
-          and b.version_group(cr[(dt.date(2023, 1, 24), 7)]) == "older" and b.version_group(cr[(dt.date(2023, 1, 24), 6)]) == "current",
-          "core rows: run date = day - lead; one valid day splits across versions by run date (Jan 24: lead 7 older, lead 6 current)")
+    check(r7["run_date"] == dt.date(2023, 1, 13) and r1["run_date"] == dt.date(2023, 1, 19)
+          and cr[(dt.date(2023, 1, 24), 7)]["run_date"] == dt.date(2023, 1, 17)
+          and all(b.version_group(r) == "current" for r in cr.values()),
+          "core rows: run date = day - lead; 2022-23 rows around Jan 17-18 2023 are all current (no boundary there)")
 
 
 def binned_line(rows, lead=1):
@@ -235,7 +239,7 @@ def binned_line(rows, lead=1):
 
 
 # placement: three runs in three groups, same valid-day pattern
-rs = [vrow(dt.date(2023, 1, 17), 1, obs=0.1), vrow(dt.date(2023, 1, 18), 1, obs=0.2), vrow(dt.date(2025, 12, 1), 1, obs=0.3)]
+rs = [vrow(dt.date(2022, 7, 18), 1, obs=0.1), vrow(dt.date(2022, 7, 19), 1, obs=0.2), vrow(dt.date(2025, 12, 1), 1, obs=0.3)]
 cells = [c.strip() for c in binned_line(rs)]
 check(cells[3].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.10") and cells[4].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.20")
       and cells[5].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.30"),
@@ -333,7 +337,8 @@ with tempfile.TemporaryDirectory() as tmp:
     q1 = (out / "q1_blend.md").read_text()
     q2 = (out / "q2_range.md").read_text()
     check("#### Blend, lead 7" in q1 and "| Utah | calendar day | >= 1.00 |" in q1 and "| Jackson | calendar day | < 0.10 |" in q1
-          and "| older Blend (runs before 2023-01-18) | current Blend (runs 2023-01-18 through 2024-25) | 2025-26 (stress test) |" in q1
+          and "| older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | current Blend: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |" in q1
+          and "no column describes today's Blend exactly" in q1 and "v5.0 since about 2026-04-30" in q1
           and "before 2025-26 |" not in q1,
           "question 1: forecast-binned table by lead 1-7, region and clock, split by Blend version, 2025-26 apart")
     row = next(l for l in q1.splitlines() if l.startswith("| Utah | calendar day | 0.50–1.00 |")).strip("|").split("|")
