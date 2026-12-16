@@ -53,7 +53,9 @@ process, advocate.
   can hide misses. Proposal: the backtest's range question (`research/PLAN.md`) sets how far past the
   envelope a range should go; until it reports, go ~a quarter past each family's end. Once a slice of the
   live scorecard has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit ~80%.
-  (Claude, Dec 12–13; merged Dec 15)
+  Deferred from PR 19 (Dec 15): a per-season forecast-binned table in `blend_score.py`, to show whether the
+  Collins stake's low reading on Blend 0.50–1.00" days holds season by season (the reviewer's own count says
+  it does; the scorer doesn't print it). (Claude, Dec 12–13; merged Dec 15)
 - [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? (proposal for Aybars)** One verified storm
   (`live/utah-2026-12-12`, Score and lessons): Alta 17" reported, Collins 18" / 1.07" water. RRFS mean (06z Dec 11)
   ~13" / 0.82", closest of every tool on water and on snow; Utah ensemble P50 9" / 0.50"; the ENS and GEFS

@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 19 (six-season Blend findings, split at the July 2022 patch) merged; first PR reviewed by Claude only
+  (Mode C). Its five proposals are not applied; each needs Aybars's approval. → `research/backtest.md`
 - ChatGPT's reviews are paused until further notice; Claude acts as its own independent reviewer on PRs: a
   fresh agent that has not seen the work, on a different model where possible, reproducing key numbers and
   posting on the PR; PRs are titled `[SC review] Self: …` and marked as reviewed by Claude only. Aybars
