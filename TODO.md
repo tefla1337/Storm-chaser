@@ -19,8 +19,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
-      3. **Short-range scorer:** design merged (PR 29); scorer built blind (PR 31), in its last revision round on
-         Dec 16. When ChatGPT clears it: merge, publish to `research-data` `hrrr-score/`, then the first reading
+      3. **Short-range scorer:** design merged (PR 29); scorer built blind and merged Dec 16 (PR 31; last
+         commit 80e766b not re-reviewed by ChatGPT). Next: run `score --reviewed` once, publish to `research-data` `hrrr-score/`, then the first reading
          (`sc-analyst`, Fable) under the design's rules. Snowmass at the plume point; HRRR v4 continuity is
          "most likely unchanged" (13 version numbers without notes, scorer header).
       4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
