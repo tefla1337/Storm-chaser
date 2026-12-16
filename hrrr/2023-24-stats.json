@@ -1,9 +1,9 @@
 {
  "source": "hrrr",
  "label": "2023-24",
- "requests": 3235,
- "bytes": 1560154791,
- "seconds": 860,
+ "requests": 3655,
+ "bytes": 1830114979,
+ "seconds": 977,
  "runs": [
   {
    "run": "49848325754",
@@ -13,10 +13,10 @@
   {
    "run": "49849099142",
    "started": "2026-12-16T17:11Z",
-   "runs": 140
+   "runs": 160
   }
  ],
- "runs_stored": 154,
+ "runs_stored": 174,
  "gap_runs": 0,
  "partial_runs": 0,
  "unfinished_runs": 0
