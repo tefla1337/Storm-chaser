@@ -1,14 +1,14 @@
 {
  "product": "qmd",
  "season": "2024-25",
- "requests": 6790,
- "bytes": 9519785578,
- "seconds": 2223,
+ "requests": 7760,
+ "bytes": 10623764006,
+ "seconds": 2531,
  "runs": [
   {
    "run": "49638461031",
    "started": "2026-12-16T00:14Z",
-   "days": 70
+   "days": 80
   }
  ],
  "grid_points": {
@@ -53,7 +53,7 @@
    "lon": -106.9408
   }
  },
- "run_days_stored": 70,
+ "run_days_stored": 80,
  "gap_days": 0,
  "fallback_days": 0,
  "partial_days": 0
