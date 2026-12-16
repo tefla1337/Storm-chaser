@@ -136,8 +136,8 @@ with tempfile.TemporaryDirectory() as tmp:
             off[(clock, n)] = None if m is None else m[1]
     check(off[("calendar day", 1)] == -2 and off[("calendar day", 2)] == -2 and off[("stake, 04 MST", 1)] == 1
           and off[("stake, 04 MST", 3)] == 1, "the plan's period (06Z / 12Z end) is used where it exists: offset -2 h / +1 h")
-    check(off[("calendar day", 3)] == 4 and off[("calendar day", 6)] == -8 and off[("stake, 04 MST", 6)] == -11,
-          f"otherwise the nearest period, offset recorded (SNOTEL lead 3: +4 h; lead 6: -8 h; stake lead 6: -11 h) {off}")
+    check(off[("calendar day", 3)] == 4 and off[("calendar day", 6)] is None and off[("stake, 04 MST", 6)] is None,
+          f"otherwise the nearest period within 6 h, offset recorded (SNOTEL lead 3: +4 h); lead 6 is 8 to 11 h off and is not matched {off}")
     check(off[("calendar day", 7)] is None and off[("stake, 04 MST", 7)] is None,
           "lead 7: no 24 h period ends within 12 h of the day (the files stop at 162-168 h), so no row")
     obs = [{"site": "CLN", "name": "Atwater (Alta) (SNOTEL)", "clock": "calendar day", "water": {S: 0.1}, "snow_flag": {}}]

@@ -44,7 +44,7 @@ H6 = dt.timedelta(hours=6)
 MODEL = "ncep_nbm_conus"          # rows carry the Blend's key so backtest_score's tables label them "Blend"
 SEASONS = [2020, 2021, 2022, 2023, 2024, 2025]   # 2020-21 .. 2025-26
 LEADS = range(1, 8)
-MAX_OFFSET_H = 12                 # a qmd period ending further than this from the day's end is not matched
+MAX_OFFSET_H = 6                  # a qmd period ending further than this from the day's end is not matched (at 8 to 11 h off, a quarter to half of the day is the wrong day)
 RANGE_WET_IN = 0.10               # range test subset: p50 at least this
 XCHECK_SEASONS = [2024, 2025]
 XCHECK_WET_IN = 0.10
