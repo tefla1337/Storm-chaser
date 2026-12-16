@@ -31,6 +31,13 @@ process, advocate.
   resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
   results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16.
   (Claude, Dec 15, 16)
+- [build] **A save to `obs` can be dropped by `obs.yml`'s force-push (Aspen lane, Dec 16).** `obs.yml` rebuilds
+  the branch from its own checkout and force-pushes one commit, so an Aspen save pushed while it runs is
+  lost. Self-healing for the hours (the page holds 25; the lane fetches about four times a day), but that
+  save's raw page and first-seen values go. The reverse is safe (simulated: the Aspen push is rejected,
+  retried on the new branch, and lands on top). Proposal: one shared concurrency group for the two
+  workflows, so they never overlap; it touches the live obs lane, so it needs Aybars's yes. Also confirm
+  after the next `obs.yml` run that `aspen/` was carried forward. (Claude, Dec 16)
 - [build] **Short-range fetch: two limits left by the final review of PR 26 (Dec 16).** (1) A point moved
   between the HRRR pull and the RRFS pull is not stopped: the moved-point check looks only in the label's own
   directory (`hrrr/` or `rrfs_det/`). Harmless while `research/hrrr_points.json` is untouched until both
