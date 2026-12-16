@@ -12,7 +12,8 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 | 0–2.5 days (≤60 h) | RRFS ensemble, HRRR, obs, avalanche forecasts | Timing, intensity, wind, closures; totals inside the Utah ensemble range (below). Not lake-effect placement. |
 
 The 4–6 day row is supported by the backtest: at 3 to 6 days a Blend day of 0.50–1.00" of water marked a
-likely storm, not an amount, and supports no fixed correction or range change. `[backtest: n=20–36 per cell, research/backtest.md]`
+likely storm, not an amount, and supports no fixed correction or range change; "likely" is firmest at the
+Alta stake and weaker at the Jackson and Colorado gauges. `[backtest: n=53–71 per cell at the stake, six seasons, research/backtest.md]`
 
 ## Inside 60 hours
 **Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
@@ -154,6 +155,7 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   days, not for mountain totals or wind. On Open-Meteo's raw grid both ECMWF ensembles gave Alta less
   than half the downscaled water (live/utah-2026-12-12).
 - **NBM in LCC:** said to do well there because it bias-corrects `[expert: Evan Thayer, 2025-03-15]`;
-  it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`. Backtest, two
-  seasons: it holds most of the stake's water over a season and its moderate numbers land at or under
-  what they say; 0.50"+ at 1 to 2 days is untested (too few days). `[backtest: n=152 a season, research/backtest.md]`
+  it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`. Backtest, v4.0–4.2
+  (not today's Blend): it holds most of the stake's water over a season; at 1 to 2 days a 0.50–1.00" day
+  gave the stake about 0.9" and 1.00"+ days were not low; moderate numbers land at or under what they
+  say at the gauges only. 2025–26 too thin to check. `[backtest: n=37–60 a cell, research/backtest.md]`

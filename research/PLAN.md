@@ -255,11 +255,20 @@ one model (the Blend) for question 4, six seasons; the cost of the day-older sti
 publication delays are unknown; rare events are too few for rates.
 **The Blend changed under the backtest, and the live Blend is newer than any of it** (NWS service change
 notices, found Dec 15): a patch on 2022-07-19 fixed a low bias in its 6 h totals at 54 to 168 h (SCN22-47);
-v4.1 on 2023-01-17; v4.2 on 2024-05-15; v4.3 on 2025-05-20; v5.0 in spring 2026 (NOAA MDL gives May 5),
+v4.1 on 2023-01-17; v4.2 on 2024-05-15; v4.3 on 2025-05-27 (moved from May 20); v5.0 in spring 2026 (NOAA MDL gives May 5),
 with a v5.1 reported for November 2026 (not confirmed from here). The six-season table is therefore split
 at the 2022 patch, 2025–26 (v4.3) is the closest season to today's, and **no column includes v5.x**: the
 table describes how the Blend has behaved, it is not a calibration of the Blend in the briefs. Only this
 season's live scoring tests v5.x.
+The daily range test (question 2) is grouped the same way but on the percentile product's own history, by run
+date: v4.0 is split at the May 2021 QMD fix (SCN21-27A) and the July 2022 QPF06 patch because neither notice
+says whether the percentiles changed (not at SCN21-24, Mar 29 2021, equally silent: too few days to stand alone), then v4.1 (PQPF recalibrated), v4.2 (smoothed precipitation quantile
+mapping) and 2025–26 (v4.3) held out; reasons and links in `pipeline/blend_score.py` (`QMD_VERSIONS`).
+**How the range test is read, fixed Dec 15 before any result (Aybars approved):** v4.1 and v4.2 answer, each
+on its own, and a reading counts only if both show it; 2025–26 is the check; the three v4.0 columns are
+history. **The wet-day tables (p50 at least 0.10") decide anything about how wide a range should be**: a dry
+forecast's range holds a dry day trivially, so the all-days tables are context only. Leads 1 to 5 (no
+percentile period ends within 6 h of the observation day at 6 and 7).
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;

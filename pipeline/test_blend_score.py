@@ -163,20 +163,27 @@ check(b.inside(0.0, {"p10": 0.0, "p50": 0.0, "p90": 0.0}) == "inside", "a dry da
 
 def qrow(site, name, day, lead, obs, p10, p50, p90, season=2024, region="Utah", clock="calendar day", off=-2.0):
     return {"model": b.MODEL, "site": site, "region": region, "series": name, "clock": clock, "day": day, "season": season,
+            "run_date": day - dt.timedelta(days=lead),
             "lead": lead, "obs_in": obs, "p10": p10, "p50": p50, "p90": p90, "offset_h": off, "fc_in": p50 / 25.4}
 
 
+def utah_lines(md, lead=1):
+    """The '| Utah | <lead> |' rows of a range table: [all days, p50 wet] of the first clock, as cell lists."""
+    return [[c.strip() for c in l.strip("|").split("|")] for l in md.splitlines() if l.startswith(f"| Utah | {lead} |")]
+
+
+VKEYS = [v[0] for v in b.QMD_VERSIONS]
 days = [dt.date(2025, 1, 1) + dt.timedelta(days=i) for i in range(10)]
 rows = [qrow("CLN", nm, d, 1, o, 2.54, 5.0, 12.7) for d in days for nm, o in (("Atwater (Alta) (SNOTEL)", 0.0), ("Snowbird (SNOTEL)", 0.2))]
 rows += [qrow("CLN", "Atwater (Alta) (SNOTEL)", d, 1, 0.0, 0.0, 0.0, 0.5 if i < 2 else 0.0) for i, d in enumerate(dt.date(2025, 2, 1) + dt.timedelta(days=i) for i in range(5))]
 info = {y: {"present": y in (2020, 2024), "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
 md = b.range_md(rows, info)
-line = next(l for l in md.splitlines() if l.startswith("| Utah | 1 |"))
-cells = [c.strip() for c in line.strip("|").split("|")]
-check(len(b.qmd_site_days(rows)) == 15 and cells[3] == "n=15 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 33%, p90 = 0 on 20%"
-      and cells[5] == "n=10 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%",
-      f"range test: two gauges are one site-day (their mean 0.10\" sits on p10: inside); dry-p50 days leave the wet column ({cells})")
-check(cells[2] == "-2 h: 15", "the offsets are printed beside the range table")
+allc, wetc = utah_lines(md)
+iv = 3 + VKEYS.index("v4.2")
+check(len(b.qmd_site_days(rows)) == 15 and allc[iv] == "n=15 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 33%, p90 = 0 on 20%"
+      and wetc[iv] == "n=10 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%",
+      f"range test: two gauges are one site-day (their mean 0.10\" sits on p10: inside); dry-p50 days leave the wet table ({allc}, {wetc})")
+check(allc[2] == "-2 h: 15" and wetc[2] == "-2 h: 10", "the offsets are printed beside each range table (its own site-days)")
 check("80% if calibrated" not in md and "nominally 80%" in md and "Where p10 is 0 the lower tail cannot occur" in md,
       "range test: 80% is stated as nominal, with the zero lower bound explained (inside can exceed 80% without a too-wide range)")
 check("is the test that holds on every row" not in md and "each is a ceiling, not a target" in md and "Both 10% tails are nominal" in md and "Where p90 is 0 as well" in md,
@@ -184,15 +191,82 @@ check("is the test that holds on every row" not in md and "each is a ceiling, no
 check("fewer than 10%" not in md and "hold on every row" not in md and "each strict tail has probability at most 10%" in md
       and "can exceed that by chance" in md,
       "range test: a calibrated tail is at most 10% (exactly 10% is possible), and a rate over 10% in a small cell can be chance")
-check(cells[4] == "not pulled" and "**missing (not pulled, not empty): 2021-22, 2022-23, 2023-24, 2025-26**" in md,
-      "seasons absent from the percentile files are reported (missing), and a group with none present says 'not pulled', not 'none'")
+check(allc[3 + VKEYS.index("v4.0")] == "none" and allc[3 + VKEYS.index("v4.0 fixed")] == "not pulled"
+      and allc[3 + VKEYS.index("v4.1")] == "not pulled" and allc[3 + VKEYS.index("held-out")] == "not pulled"
+      and "**missing (not pulled, not empty): 2021-22, 2022-23, 2023-24, 2025-26**" in md,
+      "a version group with its season present but no site-days says 'none'; one whose seasons are all missing says 'not pulled'")
 check(f"| Utah | 7 | none | no period within {b.MAX_OFFSET_H} h |" in md, "a lead with no matched period says so")
-rows20 = rows + [dict(r, day=r["day"] + dt.timedelta(days=60)) for r in rows]
-check("n=30: inside" in b.range_md(rows20, info) and "**thin**" not in next(l for l in b.range_md(rows20, info).splitlines() if l.startswith("| Utah | 1 |")).split("|")[4],
+rows20 = rows + [dict(r, day=r["day"] + dt.timedelta(days=60), run_date=r["run_date"] + dt.timedelta(days=60)) for r in rows]
+check("n=30: inside" in b.range_md(rows20, info) and "**thin**" not in utah_lines(b.range_md(rows20, info))[0][iv],
       "a range cell of 20 or more site-days is not thin")
 info2 = dict(info)
 info2[2024] = {"present": True, "stored": [1] * 29, "gap": [], "expected": 181}
 check("Seasons only partly pulled: 2024-25 (29 of 181 run-days)" in b.range_md(rows, info2), "a partly pulled season is named with its run-days")
+
+# ------------------------------------------------------------------ question 2: the range table by Blend version (run date)
+edges = [(dt.date(2020, 9, 28), None), (dt.date(2020, 9, 29), "v4.0"),
+         (dt.date(2021, 5, 10), "v4.0"), (dt.date(2021, 5, 11), "v4.0 fixed"),
+         (dt.date(2022, 7, 18), "v4.0 fixed"), (dt.date(2022, 7, 19), "v4.0 patched"),
+         (dt.date(2023, 1, 16), "v4.0 patched"), (dt.date(2023, 1, 17), "v4.1"),
+         (dt.date(2024, 5, 14), "v4.1"), (dt.date(2024, 5, 15), "v4.2"),
+         (dt.date(2025, 5, 26), "v4.2"), (dt.date(2025, 5, 27), "held-out"),
+         (dt.date(2026, 5, 4), "held-out"), (dt.date(2026, 5, 5), None)]
+got = [(d, b.qmd_version({"run_date": d})) for d, _ in edges]
+check(got == edges, f"a run on each side of every boundary lands in its group; none before v4.0 or from v5.0 ({got})")
+check(VKEYS == ["v4.0", "v4.0 fixed", "v4.0 patched", "v4.1", "v4.2", "held-out"] and b.V5_FROM == dt.date(2026, 5, 5),
+      "six columns: v4.0, v4.0 after the May 2021 QMD fix, v4.0 after the QPF06 patch, v4.1, v4.2, 2025-26 held out")
+# by run date, not valid date or season: valid Jan 20 2023 (season 2022-23 throughout)
+r_old = qrow("CLN", "x", dt.date(2023, 1, 20), 4, 0.0, 0, 0, 0, season=2022)   # run Jan 16: patched v4.0
+r_new = qrow("CLN", "x", dt.date(2023, 1, 20), 3, 0.0, 0, 0, 0, season=2022)   # run Jan 17: v4.1
+r_lead7 = qrow("CLN", "x", dt.date(2023, 1, 23), 7, 0.0, 0, 0, 0, season=2022)  # run Jan 16, valid after the boundary
+check(b.qmd_version(r_old) == "v4.0 patched" and b.qmd_version(r_new) == "v4.1" and b.qmd_version(r_lead7) == "v4.0 patched",
+      "same valid day, same season: the run of Jan 16 2023 is v4.0 patched, the run of Jan 17 is v4.1; a run before the boundary valid after it stays old")
+
+# end to end through qmd_rows: the rows carry their run date, and range_md files them by it
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    runs = [dt.date(2023, 1, 10) + dt.timedelta(days=i) for i in range(15)]
+    write_csv(root / "blend" / "qmd" / "2022-23.csv", QMD_HDR, qmd_csv_rows(runs, ["CLN"]))
+    qmd = b.load_product(root, "qmd")
+    obs = [{"site": "CLN", "name": "Atwater (Alta) (SNOTEL)", "clock": "calendar day", "water": {dt.date(2023, 1, 20): 0.1}, "snow_flag": {}}]
+    qr = b.qmd_rows(qmd, obs)
+    check({r["lead"]: (r["run_date"], b.qmd_version(r)) for r in qr} ==
+          {1: (dt.date(2023, 1, 19), "v4.1"), 2: (dt.date(2023, 1, 18), "v4.1"), 3: (dt.date(2023, 1, 17), "v4.1"),
+           4: (dt.date(2023, 1, 16), "v4.0 patched"), 5: (dt.date(2023, 1, 15), "v4.0 patched")},
+          "qmd rows carry run date = day - lead; one valid day splits across v4.0 patched and v4.1 by lead")
+    info3 = {y: {"present": y == 2022, "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
+    md3 = b.range_md(qr, info3)
+    a3 = {L: utah_lines(md3, L)[0] for L in (3, 4)}
+    check(a3[3][3 + VKEYS.index("v4.1")].startswith("n=1 ") and a3[3][3 + VKEYS.index("v4.0 patched")] == "none"
+          and a3[4][3 + VKEYS.index("v4.0 patched")].startswith("n=1 ") and a3[4][3 + VKEYS.index("v4.1")] == "none"
+          and a3[3][3 + VKEYS.index("v4.0")] == "not pulled",
+          f"range table: lead 3 (run Jan 17) in the v4.1 column, lead 4 (run Jan 16) in the patched v4.0 column ({a3})")
+
+# the held-out column is unchanged: exactly the rows the old season split held out
+hrows = []
+for i in range(0, 2 * 365 + 160, 3):
+    d = dt.date(2024, 11, 15) + dt.timedelta(days=i)
+    if bs.in_ski(d) and d <= dt.date(2026, 4, 15):
+        hrows += [qrow("CLN", "x", d, L, 0.1 * (i % 7), 0.0, 1.0 + L, 5.0, season=bs.season_of(d)) for L in b.LEADS]
+held_new = [r for r in hrows if b.qmd_version(r) == "held-out"]
+held_old = [r for r in hrows if r["season"] >= bs.STRESS_FROM]
+check(held_new == held_old and len(held_old) > 100 and all(b.qmd_version(r) == "v4.2" for r in hrows if r["season"] < bs.STRESS_FROM),
+      f"the held-out column is exactly the 2025-26 rows the season split held out ({len(held_old)}); 2024-25 is all v4.2")
+infoH = {y: {"present": True, "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
+lineH = utah_lines(b.range_md(hrows, infoH), 2)[0]
+check(lineH[3 + VKEYS.index("held-out")] == b.range_cell([r for r in hrows if r["lead"] == 2 and r["season"] >= bs.STRESS_FROM]),
+      "the held-out cell equals the old 2025-26 cell, computed the old way")
+
+# headers carry the version and run-date span; the text says no column is v5.x
+hdr = next(l for l in md.splitlines() if l.startswith("| region | lead | offsets |"))
+check(all(v[3] in hdr for v in b.QMD_VERSIONS)
+      and all(f"runs {v[1].isoformat()} to {(v[2] - dt.timedelta(days=1)).isoformat()}" in v[3] for v in b.QMD_VERSIONS)
+      and all(v[0].split()[0] in v[3] or v[0] == "held-out" for v in b.QMD_VERSIONS) and "v4.3" in b.QMD_VERSIONS[-1][3]
+      and "2025-26 (stress test, held out)" in b.QMD_VERSIONS[-1][3]
+      and "**No column includes v5.x**" in md and "by the run date of the forecast" in md
+      and md.count("| region | lead | offsets |") == 2 and "### all days" in md and "### p50 >= 0.10\"" in md,
+      "every column head states its version and run-date span (2025-26 labelled v4.3, held out); no v5.x; both subsets kept")
+check("before 2025-26" not in md, "the pooled 'before 2025-26' columns are gone from the range table")
 
 
 # ------------------------------------------------------------------ question 1: split by Blend version, range ends, mean forecast
@@ -331,6 +405,10 @@ with tempfile.TemporaryDirectory() as tmp:
     # 2020-21: Nov 15..Apr 15 = 152 days; the Jan 22 gap removes Jan 23 at lead 1; CLN + JHRV = 2 site-days a day
     check(c[0] == 2 * 151 and c[1] == c[2] == c[3] == 0 and c[4] == 2 * 152 and c[5] == 2 * 152 and c[6] == c[0] + c[4] and c[7] == c[5],
           f"coverage: two gauges under CLN are one site-day; the gap costs one day per site at lead 1 ({c})")
+    check("| calendar day | Utah | 1 | 152 / 152 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |" in cov
+          and "| stake, 04 MST | Utah | 1 | 152 / 152 | 0 / 0 |" in cov and "| calendar day | Utah | 7 | 0 / 0 | 0 / 0 |" in cov and all(v[3] in cov for v in b.QMD_VERSIONS)
+          and "No column includes v5.x" in cov,
+          "coverage: question 2's site-days per Blend version group by clock, region and lead (all / p50 wet), heads with spans")
     check("| calendar day | 1 | -2 h: " in cov and "| stake, 04 MST | 1 | +1 h: " in cov, "coverage lists the offsets used")
 
     b.main(["x", "score", str(root), str(out), "--reviewed"])
@@ -353,6 +431,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check(q1.count(bs.STAKE_CLOCK_DOUBT) == 1, "the stake clock doubt is stated once")
     check("## SNOTEL (calendar day)" in q2 and "## Alta-Collins stake" in q2 and "| Jackson | 1 | -2 h: " in q2
           and "2021-22, 2022-23, 2023-24, 2024-25, 2025-26" in q2, "question 2: SNOTEL and the stake separate, offsets and missing seasons shown")
+    l2 = utah_lines(q2)[0]
+    check(l2[3].startswith("n=152: inside") and l2[4:] == ["not pulled"] * 5 and "**No column includes v5.x**" in q2,
+          f"question 2 end to end: 2020-21 runs fill the first v4.0 column; groups whose seasons are missing say 'not pulled' ({l2[3][:20]})")
 
     b.main(["x", "crosscheck", str(root), str(out)])
     xc = (out / "crosscheck.md").read_text()

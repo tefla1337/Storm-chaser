@@ -71,12 +71,17 @@ process, advocate.
   verified Dec 15: Colorado Fri night 2 of 5 inside, both on an edge).
   Ensembles are underdispersive in the mountains, so an envelope isn't an 80% range. Scorecard caveats:
   SNOTEL sits lower than the resorts, Dec 13's four NBM windows are shifted 6 h and excluded, skipped rows
-  can hide misses. Proposal: the backtest's range question (`research/PLAN.md`) sets how far past the
-  envelope a range should go; until it reports, go ~a quarter past each family's end. Once a slice of the
-  live scorecard has ~5 storms, the reviewer says whether "high" earns it and whether ranges hit ~80%.
-  Deferred from PR 19 (Dec 15): a per-season forecast-binned table in `blend_score.py`, to show whether the
-  Collins stake's low reading on Blend 0.50–1.00" days holds season by season (the reviewer's own count says
-  it does; the scorer doesn't print it). (Claude, Dec 12–13; merged Dec 15)
+  can hide misses. **The backtest's range test reported Dec 15 (`research/backtest.md`, question 2) and
+  cannot answer this:** it tests the Blend's own percentiles, not the ensemble envelope, and counts misses,
+  not distances. What it did show: the Blend's range held at Alta; at the Colorado and Jackson gauges the
+  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days). Proposal: keep
+  "~a quarter past each family's end" as the stopgap; settle it by scoring the ensemble runs kept on
+  `runs-<season>` (from Dec 15) and the live scorecard's ranges once a slice has ~5 storms. Deferred from
+  PRs 19 and 22: per-season and per-site forecast-binned and range tables in `blend_score.py` (the
+  review's own count puts the heaviest low misses at the Copper gauge and near A-Basin); and a test of
+  gauge undercatch, which would look the same as a Blend that runs high: the backtest reads SNOTEL's
+  precipitation gauge (`PREC`), so compare it with the same sites' snow pillow (`WTEQ`) on storm days.
+  (Claude, Dec 12–13; merged Dec 15)
 - [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? (proposal for Aybars)** One verified storm
   (`live/utah-2026-12-12`, Score and lessons): Alta 17" reported, Collins 18" / 1.07" water. RRFS mean (06z Dec 11)
   ~13" / 0.82", closest of every tool on water and on snow; Utah ensemble P50 9" / 0.50"; the ENS and GEFS
