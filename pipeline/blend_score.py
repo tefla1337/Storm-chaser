@@ -580,7 +580,8 @@ CO_LOCATED_KM = 2.5   # pairing rule: a gauge within this great-circle distance 
                       # table in q1_blend.md and an exploratory count of lead-1 wet-day range misses for the SNOTEL
                       # gauges (Dec 15; two of its numbers are on research/backtest.md) already existed. Still unseen
                       # per gauge when it was set: the forecast-binned table, the range test at lead 2, its all-days
-                      # cells and its v4.0 columns. Hence the two neighbouring cuts below, printed on every row
+                      # cells and its v4.0 columns (for the SNOTEL gauges; the stake's tables were already
+                      # published whole). Hence the two neighbouring cuts below, printed on every row
                       # (PR 23 review, addition 1): a co-located finding states whether it holds under both.
 WIDER_KM = 5.0        # the wider neighbouring cut: mismatched gauges within it are labelled "within 5 km"
 # The narrower neighbouring cut, "same cell": the gauge lies in the grid cell of the point its forecast was read at,
@@ -781,12 +782,15 @@ PER_GAUGE_HEADER = [
     "- **The 2.5 km cut was not set blind.** It was written down on geometry, but after per-gauge figures existed: "
     "the by-series bias table in q1_blend.md and an exploratory count of lead-1 wet-day range misses for the SNOTEL "
     "gauges (Dec 15 2026; two of its numbers are on `research/backtest.md`). Still unseen per gauge when it was set: "
-    "the forecast-binned table, the range test at lead 2, its all-days cells and its v4.0 columns.",
+    "the forecast-binned table, the range test at lead 2, its all-days cells and its v4.0 columns (for the SNOTEL "
+    "gauges; the stake's tables were already published whole).",
     f"- **So a finding from the co-located gauges counts only if it is stated together with whether it holds under "
     f"the two neighbouring cuts:** same cell only (label \"co-located; same cell\": the gauge lies in the grid cell "
     f"of its forecast point, from the offsets in cells on the grid's own plane) and the wider cut that adds the "
     f"gauges within {WIDER_KM:g} km (label \"mismatched; within {WIDER_KM:g} km\"). The labels only mark the cuts; "
-    "which table a gauge is printed in still follows the 2.5 km rule.",
+    "which table a gauge is printed in still follows the 2.5 km rule. Under each cut the finding is read from that "
+    "cut's gauges by the same rule; where a cut has no gauge for the place, or adds none, say \"not testable under "
+    "that cut\", which is not \"holds\".",
     "- **The range table is read by `research/PLAN.md`'s rule** (\"How the range test is read\"): v4.1 and v4.2 "
     "each answer on their own and a reading counts only if both show it; 2025-26 is the check; the three v4.0 "
     "columns are history; the wet-day tables (p50 at least 0.10\") decide anything about how wide a range should "
@@ -989,7 +993,7 @@ def main(argv):
     crows, qrows = core_rows(core, series_list), qmd_rows(qmd, series_list)
     try:
         geo, stop = gauge_geometry(gauge_meta(root, series_list), grid_points(root), (core, qmd)), None
-    except (ValueError, KeyError) as e:   # GeometryError, or a blank / missing field: the per-gauge run stops, nothing else
+    except (ValueError, KeyError, TypeError) as e:   # GeometryError, or a blank / missing / short field: the per-gauge run stops, nothing else
         geo, stop = None, f"{type(e).__name__}: {e}"
         print(f"per-gauge tables stopped: {stop}", file=sys.stderr)
     if argv[1] == "coverage":
