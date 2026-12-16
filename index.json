@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T00:18+00:00",
- "mb": 43.2,
+ "updated": "2026-12-16T04:31+00:00",
+ "mb": 45.6,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -109,9 +109,15 @@
   "rrfs/2026121418/STORM.png": "7f4f9649c9d5381a",
   "rrfs/2026121506/CLN.png": "65021bdcd9eedef6",
   "rrfs/2026121506/JHRV.png": "f1eede6c2824bed6",
+  "rrfs/2026121512/SCEC2.png": "5acd42228375dbc5",
   "rrfs/2026121512/SMASS.png": "53c36721477e7de2",
   "rrfs/2026121512/STORM.png": "162e9db0273589a5",
+  "rrfs/2026121518/CABTP.png": "332079de80a5efab",
+  "rrfs/2026121518/CO070.png": "1d33b39bb328a481",
   "rrfs/2026121518/JHRV.png": "997c075502b92076",
+  "rrfs/2026121518/SCEC2.png": "e7a4cd1b508208e9",
+  "rrfs/2026121518/SMASS.png": "bf9d373ac3ba8cdd",
+  "rrfs/2026121518/STORM.png": "f6199ff7b35047ab",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -198,8 +204,14 @@
     "rrfs/2026121412/STORM.png",
     "rrfs/2026121418/SMASS.png",
     "rrfs/2026121418/STORM.png",
+    "rrfs/2026121512/SCEC2.png",
     "rrfs/2026121512/SMASS.png",
-    "rrfs/2026121512/STORM.png"
+    "rrfs/2026121512/STORM.png",
+    "rrfs/2026121518/CABTP.png",
+    "rrfs/2026121518/CO070.png",
+    "rrfs/2026121518/SCEC2.png",
+    "rrfs/2026121518/SMASS.png",
+    "rrfs/2026121518/STORM.png"
    ],
    "why": {
     "ens/2026121100/CABTP.png": "cycle",
@@ -255,8 +267,14 @@
     "rrfs/2026121412/STORM.png": "cited",
     "rrfs/2026121418/SMASS.png": "cited",
     "rrfs/2026121418/STORM.png": "cited",
+    "rrfs/2026121512/SCEC2.png": "cited",
     "rrfs/2026121512/SMASS.png": "cited",
-    "rrfs/2026121512/STORM.png": "cited"
+    "rrfs/2026121512/STORM.png": "cited",
+    "rrfs/2026121518/CABTP.png": "cited",
+    "rrfs/2026121518/CO070.png": "cited",
+    "rrfs/2026121518/SCEC2.png": "cited",
+    "rrfs/2026121518/SMASS.png": "cited",
+    "rrfs/2026121518/STORM.png": "cited"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
