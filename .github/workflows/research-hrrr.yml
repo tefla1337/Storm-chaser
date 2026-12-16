@@ -1,0 +1,90 @@
+name: Research short-range archive pull (HRRR, RRFS; one-off)
+
+# One-off pull of archived HRRR and RRFS deterministic forecasts at the project's gauges, the Alta-Collins stake
+# and ten resorts, for research/PLAN.md section 6. Lives only on branch research/hrrr-fetch and runs on push there;
+# research/hrrr_run.json lists the jobs (source, season, days). An empty list starts nothing heavy (the plan
+# job only). Writes hrrr/ and rrfs_det/ on the `research-data` branch with ordinary commits (other research
+# jobs share that branch; never force-pushed). Forecast numbers only: no observations, nothing scored.
+# GRIB files are never stored. Politeness: 2 matrix jobs at a time x 2 download threads = at most 4 at once.
+on:
+  push:
+    branches: [research/hrrr-fetch]
+    paths:
+      - "pipeline/hrrr_archive_fetch.py"
+      - ".github/workflows/research-hrrr.yml"
+      - "research/hrrr_run.json"
+      - "research/hrrr_points.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-hrrr
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      count: ${{ steps.m.outputs.count }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("research/hrrr_run.json"))
+          inc = [{"source": j["source"], "season": j["season"], "days": j.get("days", "")} for j in r["jobs"]]
+          print("matrix=" + json.dumps({"include": inc}))
+          print(f"count={len(inc)}")
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  fetch:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: fetch ${{ matrix.source }} ${{ matrix.season }} ${{ matrix.days }}
+    steps:
+      - name: Check out this branch (script and points)
+        uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pygrib numpy
+      - name: Tests first (a failing test stops the pull)
+        run: python3 main/pipeline/test_hrrr_archive.py
+      - name: Check out the research-data branch
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+      - name: Fetch (publishes every 20 runs; stops itself after 320 min, a rerun resumes)
+        run: |
+          git -C data config user.name "research-hrrr"
+          git -C data config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/hrrr_archive_fetch.py fetch --source ${{ matrix.source }} \
+            --season ${{ matrix.season }} --days "${{ matrix.days }}" \
+            --data data --points main/research/hrrr_points.json --threads 2 --batch-runs 20 --max-minutes 320 \
+            --run-id ${{ github.run_id }} --publish
+
+  readme:
+    needs: [plan, fetch]
+    if: always() && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - name: Check out the research-data branch
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+      - name: Rewrite hrrr/README.md and rrfs_det/README.md
+        run: |
+          git -C data config user.name "research-hrrr"
+          git -C data config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/hrrr_archive_fetch.py readme --data data --publish
