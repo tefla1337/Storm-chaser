@@ -21,7 +21,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       2. HRRR rows in the live scorecard (NOAA read directly), and a baseline beside RRFS on the same days
          (`IMPROVE.md`, RRFS item). RRFS rows are merged (PR 25). No Snowmass row is scored yet (no stated
          report time); when one is, score it at the plume point (`DECISIONS.md`, Dec 16): the scorer reads
-         the site point today.
+         the site point today. Backfill the HRRR 18z and 06z rows to Nov 26 at the seven RRFS sites, so the
+         Jan 3 trial review has them (`DECISIONS.md`, Dec 16).
       3. **Short-range scorer (next build).** The history pull is done (Dec 16, `research-data` `hrrr/`,
          `rrfs_det/`): six HRRR seasons, every day Nov 1 to Apr 30 with both runs (2020-21 from Dec 2, when
          HRRR v4 began), no gaps, nothing unfinished; RRFS this season 150 runs; RRFS retrospective 62 runs
