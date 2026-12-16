@@ -362,6 +362,13 @@ against the forecast at its own point.
 are much less reliable beyond 24 h: score day 1 against day 2 for each, same sites and days; (f) HRRR is better on
 total water and RRFS on the rain/snow line: compare their water on paired days (the RRFS side is the description
 in (d), too few days to settle it), and say plainly that the rain/snow line is not tested by a water total.
+**Which windows test which claim (Dec 16, PR 26 review; definitions in `pipeline/hrrr_archive_fetch.py`'s
+header):** (e) is tested at the resorts by *first24* (the 12z run of the day before the report morning, f00 to
+f24, wholly inside the first 24 h; f00 to f23 in daylight time) against *long* (the 12z run two days before,
+f24 to f48, wholly beyond; f23 to f47 in daylight time): the same cycle, day 1 against day 2. *Short* (00z, ending 32 to 36 h out) against *long*
+is a 12-hour difference with short straddling hour 24: a weaker test, and the only one at the gauges, where
+first24 covers 20 h (SNOTEL) or 23 h (Collins) of the 24. For (b), *long* (12z of S-1) is the window nearest
+the Blend's lead 1 (its 07z run of S-1), 5 h newer; short is 17 h newer.
 **Colorado's yardstick is the resorts' own daily snow** (six seasons, read Dec 15; the full set is private, see
 `research-data` `stakes/README.md`): HRRR's snowfall is scored against it at the resort point, busts included.
 

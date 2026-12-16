@@ -3,16 +3,22 @@
 synthetic buckets and a fake decoder for everything else. No network, no pygrib, no pytest needed.
 Run from anywhere: python3 pipeline/test_hrrr_archive.py   (exits 1 on the first failure)"""
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import math
+import os
 import pathlib
+import subprocess
 import sys
 import tempfile
+import types
 import urllib.error
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import blend_archive_fetch as bf  # noqa: E402
 import hrrr_archive_fetch as h  # noqa: E402
 from blend_archive_fetch import Client  # noqa: E402
 
@@ -131,6 +137,15 @@ def test_nearest_cells():
     best = min((h.haversine_km(40.016, -110.986, float(la), float(lo) - 360)
                 for la, lo in zip(lats.ravel()[::7], lons.ravel()[::7])))
     assert c["km"] <= best + 1e-6
+    # the 3x3 block round the nearest cell: nine cells, (0, 0) the nearest, each km from the point itself
+    blk = {(b["dj"], b["di"]): b for b in c["block"]}
+    assert len(c["block"]) == 9 and blk[(0, 0)]["j"] == c["j"] and blk[(0, 0)]["km"] == c["km"]
+    for (dj, di), b in blk.items():
+        assert (b["j"], b["i"]) == (c["j"] + dj, c["i"] + di)
+        assert abs(b["km"] - h.haversine_km(40.016, -110.986, b["lat"], b["lon"])) < 0.002, b
+        assert (dj, di) == (0, 0) or b["km"] > c["km"]
+    edge = h.nearest_cells(lats, lons, [{"code": "E", "lat": 39.0, "lon": -112.0}])["E"]
+    assert len(edge["block"]) == 4 and {(b["dj"], b["di"]) for b in edge["block"]} == {(0, 0), (0, 1), (1, 0), (1, 1)}
     g = h.Grid(POINTS)
     hd = {"Nx": lats.shape[1], "Ny": lats.shape[0], "latitudeOfFirstGridPointInDegrees": 39.0,
           "longitudeOfFirstGridPointInDegrees": 248.0}
@@ -206,17 +221,23 @@ def fake_decoder(msg, run, lead, var, grid):
     if bad or (copy == "1" and mode == "differ_bad"):
         raise ValueError("header check failed (fake)")
     if not grid.cells:
-        grid.cells = {p["code"]: {"j": 1, "i": 2, "lat": p["lat"] + 0.01, "lon": p["lon"], "km": 1.11}
+        grid.cells = {p["code"]: {"j": 1, "i": 2, "lat": p["lat"] + 0.01, "lon": p["lon"], "km": 1.11,
+                                  "block": [{"dj": dj, "di": di, "j": 1 + dj, "i": 2 + di, "lat": p["lat"] + 0.01 + 0.03 * dj,
+                                             "lon": p["lon"] + 0.03 * di, "km": 1.11 if (dj, di) == (0, 0) else 3.0}
+                                            for dj, di in h.BLOCK]}
                       for p in grid.points}
         grid.key = (3, 3, 0.0, 0.0)
     extra = 0.001 if (copy == "1" and mode == "differ_ok") else 0.0
     base = lead * (1.0 if var == "apcp" else 0.01)  # run totals that grow with lead (mm, m)
-    return {p["code"]: base + k + extra for k, p in enumerate(grid.points)}
+    off = 0.1 if var == "apcp" else 0.0001  # neighbour (dj, di) adds (3 dj + di) x 0.1 mm
+    return {p["code"]: {(dj, di): base + k + extra + off * (3 * dj + di) for dj, di in h.BLOCK}
+            for k, p in enumerate(grid.points)}
 
 
 def fake_hgt(msg, grid):
     assert msg.decode().startswith("HGT|")
-    return {p["code"]: 2600.0 + 100 * k for k, p in enumerate(grid.points)}
+    return {p["code"]: {(dj, di): 2600.0 + 100 * k + 10 * (3 * dj + di) for dj, di in h.BLOCK}
+            for k, p in enumerate(grid.points)}
 
 
 def client(bucket):
@@ -228,48 +249,54 @@ RUN0 = dt.datetime(2024, 1, 15, 0)
 
 def test_fetch_ok_and_values():
     g = h.Grid(POINTS)
-    status, detail, rows, hgt = h.fetch_run(client(FakeBucket()), "hrrr", RUN0, g, fake_decoder,
+    status, detail, rows, hgt, block = h.fetch_run(client(FakeBucket()), "hrrr", RUN0, g, fake_decoder,
                                             want_hgt=True, hgt_decoder=fake_hgt)
     assert status == "ok" and detail == "", (status, detail)
     assert len(rows) == len(h.HOURS[0]) * len(POINTS)
     r = [x for x in rows if x[1] == "B" and x[2] == "32"][0]
     assert r == ["2024011500", "B", "32", "2024-01-16T08Z", "33.00", "1320.0"], r  # 32+1 mm; (0.32+1) m -> mm
-    assert hgt["values"] == {"A": 2600.0, "B": 2700.0} and hgt["file"].endswith("wrfsfcf08.grib2")
+    assert {c: v[(0, 0)] for c, v in hgt["values"].items()} == {"A": 2600.0, "B": 2700.0}
+    assert hgt["file"].endswith("wrfsfcf08.grib2")
+    # the 3x3 block: nine rows per point and lead; (0, 0) equals the nearest-cell row, neighbours differ
+    assert len(block) == 9 * len(rows)
+    b32 = {(x[3], x[4]): x[5:] for x in block if x[1] == "B" and x[2] == "32"}
+    assert len(b32) == 9 and b32[("0", "0")] == r[4:], b32
+    assert b32[("1", "1")] == ["33.40", "1320.4"] and b32[("-1", "0")] == ["32.70", "1319.7"], b32
     rows12 = h.fetch_run(client(FakeBucket()), "hrrr", dt.datetime(2024, 1, 15, 12), h.Grid(POINTS), fake_decoder)[2]
     assert sorted({int(x[2]) for x in rows12}) == list(h.HOURS[12])
 
 
 def test_missing_file_record_grib():
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(missing={8})), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(missing={8})), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
     assert st == "partial" and "f08 file missing" in det and not [x for x in rows if x[2] == "8"]
     assert len(rows) == (len(h.HOURS[0]) - 1) * len(POINTS)
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(drop={32: ("asnow",)})), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(drop={32: ("asnow",)})), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "partial" and "f32 asnow: no ASNOW 0-32 h record" in det, det
     r32 = [x for x in rows if x[2] == "32"]
     assert r32 and all(x[5] == "" and x[4] != "" for x in r32)  # empty, never zero
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(no_grib={24})), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(no_grib={24})), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
     assert st == "partial" and "f24 apcp: GRIB file missing" in det and not [x for x in rows if x[2] == "24"]
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(missing=set(h.HOURS[0]))), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(missing=set(h.HOURS[0]))), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "gap" and rows == [] and det.count("file missing") == len(h.HOURS[0])
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(stamp="2024011412")), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(stamp="2024011412")), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "gap" and "names run 2024011412" in det
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(bad_header={(11, "apcp")})), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(bad_header={(11, "apcp")})), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "partial" and "f11 apcp: header check failed" in det
     assert all(x[4] == "" and x[5] != "" for x in rows if x[2] == "11")
 
 
 def test_duplicates():
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(dup=("apcp", "equal"))), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(dup=("apcp", "equal"))), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "ok" and "rule=identical" in det and "f08 apcp" in det, det
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(dup=("asnow", "differ_bad"))), "hrrr", RUN0,
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(dup=("asnow", "differ_bad"))), "hrrr", RUN0,
                                    h.Grid(POINTS), fake_decoder)
     assert st == "ok" and "rule=header" in det, det
-    st, det, rows, _ = h.fetch_run(client(FakeBucket(dup=("apcp", "differ_ok"))), "hrrr", RUN0, h.Grid(POINTS),
+    st, det, rows, _, _ = h.fetch_run(client(FakeBucket(dup=("apcp", "differ_ok"))), "hrrr", RUN0, h.Grid(POINTS),
                                    fake_decoder)
     assert st == "partial" and "duplicate records unresolved" in det
     assert all(x[4] == "" for x in rows), "an unresolved duplicate must leave the cell empty"
@@ -312,9 +339,42 @@ def test_windows():
         pass
 
 
+def test_first24_window():
+    """first24 = the 12z run of the day before E, f00 to f(12 + hE): from stored hours on every day of a
+    season, standard and daylight time; wholly inside the run's first 24 h; a full 24 h only at the resort
+    clock in standard time (23 h at Collins and the resort clock in daylight time, 20 h at SNOTEL)."""
+    M = dt.date(2024, 1, 15)
+    assert h.forecast_window(h.obs_end(M, "resort"), "first24") == (dt.datetime(2024, 1, 14, 12), 0, 24)
+    assert h.forecast_window(h.obs_end(dt.date(2024, 3, 20), "resort"), "first24") == (dt.datetime(2024, 3, 19, 12), 0, 23)
+    assert h.forecast_window(h.obs_end(M, "snotel"), "first24") == (dt.datetime(2024, 1, 15, 12), 0, 20)
+    assert h.forecast_window(h.obs_end(M, "collins"), "first24") == (dt.datetime(2024, 1, 15, 12), 0, 23)
+    seen = {}
+    for season in (2023, 2024):  # Nov 1 to Apr 30, both changeovers, a leap day
+        d = dt.date(season, 11, 1)
+        while d <= dt.date(season + 1, 4, 30):
+            for clock in ("snotel", "collins", "resort"):
+                e = h.obs_end(d, clock)
+                run, a, b = h.forecast_window(e, "first24")
+                assert run.hour == 12 and a == 0 and b in h.HOURS[12] and b <= 24, (d, clock, b)
+                assert run + dt.timedelta(hours=b) == e.replace(tzinfo=None)
+                seen.setdefault((clock, h.is_mdt(d)), set()).add(b)
+                s_run = h.forecast_window(e, "short")[0]
+                l_run = h.forecast_window(e, "long")[0]
+                assert run - s_run == dt.timedelta(hours=12) and s_run - l_run == dt.timedelta(hours=12)
+            d += dt.timedelta(days=1)
+    assert seen == {("snotel", False): {20}, ("snotel", True): {20}, ("collins", False): {23}, ("collins", True): {23},
+                    ("resort", False): {24}, ("resort", True): {23}}, seen
+    # inside-24 counts in the header: short 24 - hE, long 12 - hE
+    for clock, he in (("snotel", 8), ("collins", 11), ("resort", 12)):
+        _, a, b = h.forecast_window(h.obs_end(M, clock), "short")
+        assert max(0, min(b, 24) - a) == 24 - he
+        _, a, b = h.forecast_window(h.obs_end(M, clock), "long")
+        assert max(0, min(b, 24) - a) == 12 - he
+
+
 def test_window_arithmetic():
-    _, _, rows, _ = h.fetch_run(client(FakeBucket()), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
-    _, _, rows12, _ = h.fetch_run(client(FakeBucket()), "hrrr", dt.datetime(2024, 1, 14, 12), h.Grid(POINTS),
+    _, _, rows, _, _ = h.fetch_run(client(FakeBucket()), "hrrr", RUN0, h.Grid(POINTS), fake_decoder)
+    _, _, rows12, _, _ = h.fetch_run(client(FakeBucket()), "hrrr", dt.datetime(2024, 1, 14, 12), h.Grid(POINTS),
                                   fake_decoder)
     text = ",".join(h.COLUMNS) + "\n" + "\n".join(",".join(r) for r in rows + rows12) + "\n"
     T = h.load_totals(text)
@@ -351,8 +411,9 @@ def test_window_arithmetic():
 
 # ---------------------------------------------------------------- resume and files
 def args(tmp, points, days, **kw):
-    return argparse.Namespace(source="hrrr", season="2023-24", days=days, data=tmp, points=points, threads=2,
-                              batch_runs=50, max_minutes=10, run_id="t", publish=False, **kw)
+    a = dict(source="hrrr", season="2023-24", days=days, data=tmp, points=points, threads=2, batch_runs=50,
+             max_minutes=10, run_id="t", publish=False)
+    return argparse.Namespace(**{**a, **kw})
 
 
 def test_resume_and_points_file():
@@ -363,14 +424,18 @@ def test_resume_and_points_file():
         store = h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-16"), client(b1), fake_decoder, fake_hgt)
         assert len(store.rows) == 4 and len(b1.calls) > 0
         assert store.logrows["2024011500"]["status"] == "partial"
-        pf = (pathlib.Path(tmp) / "hrrr" / "points-hrrr.csv").read_text().splitlines()
-        assert pf[0].startswith("# hrrr nearest cells; grid=")
-        hdr, a = pf[1].split(","), dict(zip(pf[1].split(","), pf[2].split(",")))
-        assert hdr == h.POINT_COLUMNS
-        assert a["point"] == "A" and a["km"] == "1.110" and a["model_hgt_m"] == "2600.0"
+        pf = (pathlib.Path(tmp) / "hrrr" / "points-2023-24.csv").read_text().splitlines()
+        assert pf[0].startswith("# hrrr nearest cells and 3x3 blocks; grid=")
+        hdr = pf[1].split(",")
+        assert hdr == h.POINT_COLUMNS and len(pf) == 2 + 9 * len(POINTS)
+        prow = {(r["point"], r["dj"], r["di"]): r for r in (dict(zip(hdr, x.split(","))) for x in pf[2:])}
+        a = prow[("A", "0", "0")]
+        assert a["km"] == "1.110" and a["model_hgt_m"] == "2600.0" and a["cell_j"] == "1" and a["cell_i"] == "2"
         assert a["hgt_minus_elev_m"] == "100.0"  # 2600 model - 2500 point
-        b = dict(zip(hdr, pf[3].split(",")))
-        assert b["hgt_minus_elev_m"] == "-300.0"  # 2700 - 3000
+        assert prow[("B", "0", "0")]["hgt_minus_elev_m"] == "-300.0"  # 2700 - 3000
+        n = prow[("A", "1", "-1")]
+        assert (n["cell_j"], n["cell_i"], n["km"], n["model_hgt_m"]) == ("2", "1", "3.000", "2620.0"), n
+        assert (pathlib.Path(tmp) / "hrrr" / "2023-24-block.csv").exists()
         # rerun: nothing is fetched again, the partial run included (its gap is final)
         b2 = FakeBucket()
         store2 = h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-16"), client(b2), fake_decoder, fake_hgt)
@@ -388,6 +453,10 @@ def test_resume_and_points_file():
         T = h.load_totals((pathlib.Path(tmp) / "hrrr" / "2023-24.csv").read_text())
         assert abs(h.window_total(T, "2024011512", "B", "apcp", 20, 44) - 24.0) < 1e-9
         assert h.window_total(T, "2024011500", "B", "apcp", 8, 32) is None  # f08 was missing
+        # a resumed fetch reads the cells back from the points file, block included
+        _, cells, have, own = h.read_points_file(pathlib.Path(tmp) / "hrrr" / "points-2023-24.csv")
+        assert have and len(cells["A"]["block"]) == 9 and (cells["A"]["j"], cells["A"]["i"]) == (1, 2)
+        assert own["B"] == (43.0, -110.0, 3000.0)
         # a points file for other points stops the fetch
         pts.write_text(json.dumps({"points": POINTS[:1]}))
         try:
@@ -405,26 +474,189 @@ def test_grid_change_not_stored():
 
         def moved(msg, run, lead, var, grid):
             raise h.GridChanged("grid moved")
-        store = h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-16"), client(FakeBucket()), moved, fake_hgt)
-        assert "2024011600" not in store.rows and "2024011600" not in store.logrows
+        try:
+            h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-16"), client(FakeBucket()), moved, fake_hgt)
+            raise AssertionError("a run lost to a grid change must end the job non-zero")
+        except SystemExit as e:
+            assert "2 runs unfinished" in str(e), e
+        store = h.Store(tmp, "hrrr", "2023-24")
+        assert "2024011600" not in store.rows and store.logrows["2024011600"]["status"] == "unfinished"
+        assert "GridChanged" in store.logrows["2024011600"]["detail"]
 
 
 def test_points_file_repo():
     """research/hrrr_points.json: every backtest SNOTEL gauge, the Collins stake, ten resorts, each sourced."""
     pts = json.loads((HERE.parent / "research" / "hrrr_points.json").read_text())["points"]
     codes = [p["code"] for p in pts]
-    assert len(codes) == len(set(codes)) == 22
+    assert len(codes) == len(set(codes)) == 23
     obs = json.loads((HERE / "obs.json").read_text())
     triplets = {s["triplet"] for site in obs["sites"] for s in site["stations"]}
     assert {p["code"] for p in pts if p["kind"] == "snotel"} == triplets
     assert [p["code"] for p in pts if p["kind"] == "stake"] == ["CLN-STAKE"]
     resorts = [p for p in pts if p["kind"] == "resort"]
-    assert len(resorts) == 10 and all(p.get("point_src") and p.get("elev_src") for p in resorts)
+    assert len(resorts) == 11 and len({p["name"].split(" (")[0] for p in resorts}) == 10
+    assert all(p.get("point_src") and p.get("elev_src") for p in resorts)
+    # Snowmass at both points (DECISIONS.md, Dec 16): flow.json's site point and the Utah plume's point
+    flow = {s["code"]: s for s in json.loads((HERE / "flow.json").read_text())["sites"]}
+    plume = json.loads((HERE / "plumes.json").read_text())["rrfs_plume_points"]["SMASS"]
+    by = {p["code"]: p for p in pts}
+    assert [by["R-SNOWMASS"]["lat"], by["R-SNOWMASS"]["lon"]] == [flow["SMASS"]["lat"], flow["SMASS"]["lon"]]
+    assert [by["R-SNOWMASS-PLUME"]["lat"], by["R-SNOWMASS-PLUME"]["lon"]] == plume
     for p in resorts:
-        if not p["point_src"].startswith("pipeline/flow.json"):
+        if p["point_src"].startswith("pipeline/plumes.json"):
+            assert p["code"] == "R-SNOWMASS-PLUME"
+        elif not p["point_src"].startswith("pipeline/flow.json"):
             assert p["point_src"].startswith("OSM way") and p["summit_ft"] > p["base_ft"] and p["summit_base_src"]
     for p in pts:
         assert 38 < p["lat"] < 45 and -112 < p["lon"] < -105 and 2000 < p["elev_m"] < 4000, p
+
+
+@contextlib.contextmanager
+def no_sleep():
+    """Client retries and publish back off with time.sleep; tests do not wait."""
+    real = bf.time
+    bf.time = types.SimpleNamespace(sleep=lambda *_: None, time=real.time)
+    try:
+        yield
+    finally:
+        bf.time = real
+
+
+def test_moved_point_stops():
+    """A point whose coordinates or height change under the same code is not read at its old cell: the fetch
+    stops naming it, against this label's points file and any other label's in the same directory."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pts = pathlib.Path(tmp) / "points.json"
+        pts.write_text(json.dumps({"points": POINTS}))
+        h.cmd_fetch(args(tmp, pts, "2024-01-15"), client(FakeBucket()), fake_decoder, fake_hgt)
+        for field, val in (("lat", 43.01), ("lon", -110.02), ("elev_m", 3050)):
+            moved = [dict(p) for p in POINTS]
+            moved[1][field] = val
+            pts.write_text(json.dumps({"points": moved}))
+            for days, season in (("2024-01-16", "2023-24"), ("2023-01-16", "2022-23")):  # same label, another label
+                b = FakeBucket()
+                try:
+                    h.cmd_fetch(args(tmp, pts, days, season=season), client(b), fake_decoder, fake_hgt)
+                    raise AssertionError(f"{field} change of B not caught ({season})")
+                except SystemExit as e:
+                    assert "B in points-2023-24.csv" in str(e) and "A in" not in str(e), e
+                assert b.calls == [], "nothing may be fetched for a moved point"
+        pts.write_text(json.dumps({"points": POINTS}))  # restored: resumes
+        h.cmd_fetch(args(tmp, pts, "2024-01-16"), client(FakeBucket()), fake_decoder, fake_hgt)
+
+
+class FlakyBucket(FakeBucket):
+    """A FakeBucket whose requests for the given runs (YYYYMMDDHH) fail with a network error."""
+
+    def __init__(self, fail_runs=(), **kw):
+        super().__init__(**kw)
+        self.fail_runs = set(fail_runs)
+
+    def __call__(self, req):
+        url = req.full_url
+        name = url.rsplit("/", 1)[1]
+        stamp = url.split("hrrr.")[1][:8] + name.split(".t")[1][:2]
+        if stamp in self.fail_runs:
+            self.calls.append(url)
+            raise urllib.error.URLError("connection reset (fake)")
+        return super().__call__(req)
+
+
+def test_unfinished_runs_logged():
+    with tempfile.TemporaryDirectory() as tmp, no_sleep():
+        pts = pathlib.Path(tmp) / "points.json"
+        pts.write_text(json.dumps({"points": POINTS}))
+        summary = pathlib.Path(tmp) / "summary.md"
+        os.environ["GITHUB_STEP_SUMMARY"] = str(summary)
+        try:
+            # 2 of 8 runs lost to network errors: logged unfinished, counted, the job exits non-zero
+            bad = {"2024011600", "2024011712"}
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                try:
+                    h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-18"), client(FlakyBucket(bad)), fake_decoder,
+                                fake_hgt)
+                    raise AssertionError("runs lost to network errors must end the job non-zero")
+                except SystemExit as e:
+                    assert "2 runs unfinished" in str(e), e
+            st = h.Store(tmp, "hrrr", "2023-24")
+            assert len(st.rows) == 6 and bad.isdisjoint(st.rows)
+            assert {k for k, r in st.logrows.items() if r["status"] == "unfinished"} == bad
+            assert all("URLError" in st.logrows[k]["detail"] or "connection reset" in st.logrows[k]["detail"] for k in bad)
+            assert json.loads(st.stats_path.read_text())["unfinished_runs"] == 2
+            assert "left 2 unfinished (2 lost to errors or a stop, 0 cut by the time budget)" in summary.read_text()
+            assert not bad & st.done(), "an unfinished run is not settled"
+            # a rerun fetches exactly those two, clears them, exits 0
+            b = FakeBucket()
+            st = h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-18"), client(b), fake_decoder, fake_hgt)
+            assert {u.split("hrrr.")[1][:8] + u.rsplit("/", 1)[1].split(".t")[1][:2] for u in b.calls} == bad
+            assert len(st.rows) == 8 and not [r for r in st.logrows.values() if r["status"] == "unfinished"]
+            # the time budget: runs not reached are logged unfinished, warned about, and the job exits 0
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                st = h.cmd_fetch(args(tmp, pts, "2024-01-19/2024-01-20", max_minutes=0), client(FakeBucket()),
+                                 fake_decoder, fake_hgt)
+            unf = {k: r for k, r in st.logrows.items() if r["status"] == "unfinished"}
+            assert len(unf) == 4 and all(r["detail"].startswith("time budget") for r in unf.values())
+            assert "::warning::time budget reached: 4 runs unfinished" in out.getvalue()
+            # five failures in a row stop the job; the runs after them are logged as not reached
+            fail = {f"202401{d}{c}" for d in (21, 22, 23) for c in ("00", "12")}
+            with contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    h.cmd_fetch(args(tmp, pts, "2024-01-21/2024-01-24"), client(FlakyBucket(fail)), fake_decoder,
+                                fake_hgt)
+                    raise AssertionError("a stopped job must exit non-zero")
+                except SystemExit as e:
+                    assert "stopped after 5 runs failed in a row" in str(e), e
+            st = h.Store(tmp, "hrrr", "2023-24")
+            for k in ("2024012312", "2024012400", "2024012412"):
+                assert st.logrows[k]["status"] == "unfinished" and st.logrows[k]["detail"].startswith("not reached"), k
+        finally:
+            os.environ.pop("GITHUB_STEP_SUMMARY", None)
+
+
+def git(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+def test_parallel_seasons_publish():
+    """Two season jobs check out research-data before either publishes, then both publish (the full pull,
+    two at a time, in any order): both succeed with the repo's own publish, and nothing is shared between them."""
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    old = {k: os.environ.get(k) for k in env}
+    os.environ.update(env)
+    try:
+        with tempfile.TemporaryDirectory() as tmp, no_sleep():
+            t = pathlib.Path(tmp)
+            git(tmp, "init", "-q", "--bare", "remote.git")
+            git(tmp, "init", "-q", "seed")
+            (t / "seed" / "README.md").write_text("research data\n")
+            git(t / "seed", "add", "README.md")
+            git(t / "seed", "commit", "-q", "-m", "seed")
+            git(t / "seed", "push", "-q", str(t / "remote.git"), "HEAD:research-data")
+            for job in ("j1", "j2"):
+                git(tmp, "clone", "-q", "-b", "research-data", str(t / "remote.git"), job)
+            pts = t / "points.json"
+            pts.write_text(json.dumps({"points": POINTS}))
+            jobs = (("j1", "2022-23", "2023-01-15/2023-01-16"), ("j2", "2023-24", "2024-01-15/2024-01-16"))
+            for job, season, days in jobs:
+                a = args(str(t / job), pts, days, season=season, publish=True, batch_runs=1)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    h.cmd_fetch(a, client(FakeBucket()), fake_decoder, fake_hgt)
+            git(tmp, "clone", "-q", "-b", "research-data", str(t / "remote.git"), "check")
+            files = sorted(p.name for p in (t / "check" / "hrrr").iterdir())
+            assert files == ["2022-23-block.csv", "2022-23-log.csv", "2022-23-stats.json", "2022-23.csv",
+                             "2023-24-block.csv", "2023-24-log.csv", "2023-24-stats.json", "2023-24.csv",
+                             "points-2022-23.csv", "points-2023-24.csv"], files
+            for season in ("2022-23", "2023-24"):
+                st = h.Store(t / "check", "hrrr", season)
+                assert len(st.rows) == 4 and len(st.block) == 4
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def main():
