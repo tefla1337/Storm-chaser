@@ -9,7 +9,7 @@ Usage:
         table. Every table of `score` is also built in memory (to prove it renders) and nothing of it is written.
     hrrr_score.py score <data_dir> <out_dir> --reviewed [--resorts F1 F2 ...] [--private-out DIR]
         writes water.md, snow.md, paired.md and rrfs.md to <out_dir>; with --private-out (a folder outside this
-        repository) also rrfs_resort_days.md, the RRFS day list at the resorts, which holds private daily rows.
+        repository, <data_dir> and <out_dir>) also rrfs_resort_days.md, the RRFS day list at the resorts, which holds private daily rows.
 
 "Design before results": `score` refuses to run without --reviewed (as backtest_score.py and blend_score.py).
 `coverage` never sets a forecast beside an observation in what it writes.
@@ -121,7 +121,9 @@ SUBSETS_WATER = [("all days", None), ('either says 0.10"+', 0.10), ('either says
 SUBSETS_SNOW = [("all days", None), ('either says 3"+', 3.0)]
 MIN_BLOCKS_PRE, MIN_BLOCKS_HELD, P_MAX = 20, 10, 0.05
 ALTA_CHECK_OUT = (dt.date(2021, 2, 13), dt.date(2021, 2, 18))   # stakes/README.md; resort report mornings
-RETRO_DAYS = (dt.date(2024, 1, 9), dt.date(2024, 2, 9))        # observation days whose windows can fall in the retro runs
+# Observation days whose windows can fall in the retro runs: from the first run's date (a SNOTEL or Collins day S has
+# first24 from the 12z run of S) to two days after the last run's (a resort morning M has long from the 12z run of M-2).
+RETRO_DAYS = (hf.SOURCES["rrfs_retro"]["first_run"].date(), hf.SOURCES["rrfs_retro"]["last_day"] + 2 * DAY)
 # Private set name -> (point, obs.json site, report slug for H and the clock, region). Alta is the check line only.
 RESORTS = {
     "Alta": ("R-ALTA", "CLN", "alta", "Utah"),
@@ -591,7 +593,7 @@ def stats_on(rs, bmap):
     vb = sum(1 for x in votes.values() if x[1] > x[0])
     ea = [it["a"] - it["obs"] for it in rs]
     eb = [it["b"] - it["obs"] for it in rs]
-    return {"n": len(rs), "a": w.count("a"), "b": w.count("b"), "tie": w.count("tie"), "blocks": len(votes),
+    return {"n": len(rs), "dates": len({it["day"] for it in rs}), "a": w.count("a"), "b": w.count("b"), "tie": w.count("tie"), "blocks": len(votes),
             "va": va, "vb": vb, "p": binom_p(va, va + vb),
             "mean_a": statistics.fmean(ea) if rs else None, "mean_b": statistics.fmean(eb) if rs else None,
             "mae_a": statistics.median(abs(x) for x in ea) if rs else None,
@@ -632,7 +634,7 @@ def fmt(x, nd=2):
     return "–" if x is None else f"{x:+.{nd}f}"
 
 
-def compare_lines(res, a_name, b_name, nd=2):
+def compare_lines(res, a_name, b_name, nd=2, pooled=False):
     out = [f"| subset | span | site-days | {a_name} closer | {b_name} closer | tie | mean error {a_name} | mean error "
            f"{b_name} | median abs error {a_name} | median abs error {b_name} | blocks (non-tied votes {a_name} / "
            f"{b_name}) | P (blocks) |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -647,13 +649,38 @@ def compare_lines(res, a_name, b_name, nd=2):
             def mark(m, s=s):
                 within = s["stepped"] and m is not None and abs(m) < WITHIN_STEP_IN
                 return fmt(m, nd) + (" (within the step)" if within else "")
-            out.append(f"| {lab} | {head} | {n}{' thin' if n < MIN_N else ''} | {pct(s['a'])} | {pct(s['b'])} | "
+            thin = " thin" if n < MIN_N else (f" thin: {s['dates']} distinct dates" if pooled and s["dates"] < MIN_DATES else "")
+            out.append(f"| {lab} | {head} | {n}{thin} | {pct(s['a'])} | {pct(s['b'])} | "
                        f"{pct(s['tie'])} | {mark(s['mean_a'])} | {mark(s['mean_b'])} | {fmt(s['mae_a'], nd)} | "
                        f"{fmt(s['mae_b'], nd)} | {s['blocks']} ({s['va']} / {s['vb']}) | {s['p']:.3g} |")
     out.append("")
-    names = {"reading: a closer": f"reading: {a_name} closer", "reading: b closer": f"reading: {b_name} closer"}
-    out += [f"- {lab}: {names.get(st['reading'], st['reading'])}" for lab, st in res.items()]
+    def named(t):
+        return t.replace("reading: a closer", f"reading: {a_name} closer").replace("reading: b closer", f"reading: {b_name} closer")
+    out += [f"- {lab}: {named(st['reading'])}" for lab, st in res.items()]
     return out
+
+
+NO_CLOCK = "description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)"
+
+
+def e_verdicts(by_cell, eligible):
+    """(e) snow, one resort, pool or the stake: by_cell = [compare() result per cell], same subsets, changed in place.
+    No reading where the report clock is only assumed (Scorer design, "Tables": a description until the clock is
+    confirmed). With two cells a reading counts only if it is the same reading at both; else it depends on the cell."""
+    for lab in by_cell[0]:
+        rd = [res[lab]["reading"] for res in by_cell]
+        if not any(r.startswith("reading:") for r in rd):
+            continue
+        if not eligible:
+            new = [NO_CLOCK] * len(rd)
+        elif len(rd) == 1:
+            new = rd
+        elif rd[0] == rd[1]:
+            new = [r + " (holds at both cells)" for r in rd]
+        else:
+            new = [f"depends on the cell (rule's cell: {rd[0]}; nearest cell: {rd[1]})"] * 2
+        for res, r in zip(by_cell, new):
+            res[lab]["reading"] = r
 
 
 def pair_items(recs, a_get, b_get):
@@ -847,24 +874,29 @@ def b_comparisons(series, recs, core):
 
 
 def e_comparisons(series, recs):
-    """(e): [(title, 'snow' | 'water', items, pooled)]. Snow: first24 against long (the 24 h pair at 12Z ends; the
+    """(e): [(title, 'snow' | 'water', items, meta)], meta = {"pooled", "eligible", "group"}: a group is one resort,
+    pool or the stake (its cells follow each other); eligible is False at a resort whose report clock obs.json does
+    not state (a description only). Snow: first24 against long (the 24 h pair at 12Z ends; the
     23 h pair at 11Z ends, against long's f24-f47), per resort, pool and the stake, at each cell; items = {"24 h pair",
     "23 h pair", "together"}. Water at the gauges and the stake: short against long."""
     out = []
-    groups = [(s["name"], [s], False) for s in series if s["var"] == "asnow" and s["kind"] in ("resort", "collins")]
-    groups += [(f"Pool: {reg}", mem, True) for reg, mem in pools_of(series).items()]
-    for title, mem, pooled in groups:
+    groups = [(s["name"], [s], False, s["kind"] == "collins" or bool(s.get("stated_clock")))
+              for s in series if s["var"] == "asnow" and s["kind"] in ("resort", "collins")]
+    groups += [(f"Pool: {reg}", mem, True, True) for reg, mem in pools_of(series).items()]
+    for title, mem, pooled, eligible in groups:
         names = {m["name"] for m in mem}
         for cname, clab in series_cells(mem[0]):
             rs = [r for r in recs if r["series"] in names and r["cell"] == cname]
             p24 = pair_items([r for r in rs if r["end_h"] == 12], lambda r: r["fc"]["first24"], lambda r: r["fc"]["long"])
             p23 = pair_items([r for r in rs if r["end_h"] == 11], lambda r: r["fc"]["first24"], lambda r: r["fc"].get(LONG_23))
-            out.append((f"{title} ({clab})", "snow", {"24 h pair": p24, "23 h pair": p23, "together": p24 + p23}, pooled))
+            out.append((f"{title} ({clab})", "snow", {"24 h pair": p24, "23 h pair": p23, "together": p24 + p23},
+                        {"pooled": pooled, "eligible": eligible, "group": title}))
     for s in series:
         if s["var"] == "apcp":
             rs = [r for r in recs if r["series"] == s["name"] and r["cell"] == "scored"]
             out.append((f"{s['name']} (water, the weaker test)", "water",
-                        pair_items(rs, lambda r: r["fc"]["short"], lambda r: r["fc"]["long"]), False))
+                        pair_items(rs, lambda r: r["fc"]["short"], lambda r: r["fc"]["long"]),
+                        {"pooled": False, "eligible": True, "group": s["name"]}))
     return out
 
 
@@ -892,15 +924,25 @@ def paired_md(b_items, e_items, labels):
             "before): the 24 h pair (resort mornings in standard time, f00-f24 against f24-f48), the 23 h pair "
             "(daylight-time resort mornings and Collins all year, f00-f23 against long's f24-f47: **23 h against a 24 h "
             "report**) and both together; blocks are drawn on \"together\". At the gauges, water: short against long, "
-            "**the weaker test** (a 12-hour difference with short straddling hour 24).", ""]
-    for title, kind, items, pooled in e_items:
+            "**the weaker test** (a 12-hour difference with short straddling hour 24). A snow reading is printed only where "
+            "obs.json states the report clock (the stake, Jackson, Steamboat, Arapahoe Basin, Copper and the pools) and only "
+            "if it is the same at the rule's cell and the nearest cell; a pooled row also needs 20 distinct dates.", ""]
+    labs = ("24 h pair", "23 h pair", "together")
+    snow = [x for x in e_items if x[1] == "snow"]
+    res = {id(x): {lab: compare(x[2][lab], WET["asnow"], SUBSETS_SNOW, block_items=x[2]["together"]) for lab in labs}
+           for x in snow}
+    for g in dict.fromkeys(x[3]["group"] for x in snow):       # a verdict is read over a group's cells together
+        mem = [x for x in snow if x[3]["group"] == g]
+        for lab in labs:
+            e_verdicts([res[id(x)][lab] for x in mem], mem[0][3]["eligible"])
+    for x in e_items:
+        title, kind, items, meta = x
         out += [f"### {title}", ""]
         if kind == "snow":
-            for lab in ("24 h pair", "23 h pair", "together"):
+            for lab in labs:
                 out += [f"#### {lab}", ""]
-                out += compare_lines(compare(items[lab], WET["asnow"], SUBSETS_SNOW, block_items=items["together"]),
-                                     "first24", "long", 1) + [""]
-                out += [said_big_line(items[lab], pooled), ""]
+                out += compare_lines(res[id(x)][lab], "first24", "long", 1, meta["pooled"]) + [""]
+                out += [said_big_line(items[lab], meta["pooled"]), ""]
         else:
             out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "short", "long") + [""]
     return "\n".join(out) + "\n"
@@ -916,15 +958,16 @@ RRFS_SOURCES = [   # (file label, first run, observation-day span or None for "t
 
 
 def rrfs_days(T, span, first_run):
-    """Observation days to try for one RRFS file: the span, or from the day after its first run to two days after
-    its last run."""
+    """Observation days to try for one RRFS file: the span, or from the date of its first run (a SNOTEL or Collins
+    day S takes first24 from the 12z run of S, short from the 00z run of S) to two days after its last run (a resort
+    morning M takes long from the 12z run of M-2). A day whose window has no run is counted as missing, not listed."""
     if span:
         a, b = span
     else:
         runs = sorted({k[0] for k in T})
         if not runs:
             return []
-        a = first_run.date() + DAY
+        a = first_run.date()
         b = dt.datetime.strptime(runs[-1], "%Y%m%d%H").date() + 2 * DAY
     out, d = [], a
     while d <= b:
@@ -1052,12 +1095,17 @@ def cell_table_lines(ctab):
 
 
 # ---------------------------------------------------------------- CLI
-def check_private_out(path):
-    """The private day list may never be written inside this repository."""
+def check_private_out(path, public=()):
+    """The private day list may never be written inside this repository, nor in a public tree (`public`: the data
+    checkout and the output folder, both published to research-data)."""
     p = pathlib.Path(path).resolve()
     repo = HERE.parent.resolve()
     if p == repo or repo in p.parents:
         raise SystemExit(f"--private-out {p} is inside the repository: refused (private daily rows are never committed)")
+    for q in (pathlib.Path(x).resolve() for x in public):
+        if p == q or q in p.parents:
+            raise SystemExit(f"--private-out {p} is inside {q}, which is published: refused (private daily rows "
+                             "are never mixed with the public results)")
     return p
 
 
@@ -1168,7 +1216,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "score" and not a.reviewed:
         sys.exit("score refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
-    priv_dir = check_private_out(a.private_out) if a.private_out else None
+    priv_dir = check_private_out(a.private_out, (a.data, a.out)) if a.private_out else None
     d = load_everything(pathlib.Path(a.data), a.resorts)
     reports, priv, b, e = build_reports(d)
     out = pathlib.Path(a.out)

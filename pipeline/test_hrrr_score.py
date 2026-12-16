@@ -340,6 +340,89 @@ with tempfile.TemporaryDirectory() as tmp:
     check(refused and hs.check_private_out(tmp) == pathlib.Path(tmp).resolve(),
           "the private day list is refused inside the repository and allowed outside it")
 
+# ---------------------------------------------------------------- review round 1 (PR 31, Dec 16 2026)
+# RRFS day span: the first and last days whose windows a pull can hold.
+RET0, RET1 = hf.SOURCES["rrfs_retro"]["first_run"], hf.SOURCES["rrfs_retro"]["last_day"]
+check(hs.RETRO_DAYS == (D(2024, 1, 8), D(2024, 2, 10)), "RRFS retro days run from the first run's date to two days after the last")
+Tr = {}
+Tr.update(linear(dt.datetime(2024, 1, 8, 12), "766:UT:SNTL", (0, 0), (20, 23, 24)))
+Tr.update(linear(dt.datetime(2024, 1, 8, 12), "CLN-STAKE", (0, 0), (20, 23, 24)))
+Tr.update(linear(dt.datetime(2024, 2, 8, 12), "R-COPPER", (0, 0), (20, 23, 24, 44, 47, 48)))
+edge = [{"name": "G", "kind": "snotel", "site": "CLN", "region": "Utah", "point": "766:UT:SNTL", "var": "apcp",
+         "cells": {"scored": (0, 0)}, "obs": {D(2024, 1, 8): 0.5}, "why": {}, "corrections": {}, "step": 0.1},
+        {"name": "C", "kind": "collins", "site": "CLN", "region": "Utah", "point": "CLN-STAKE", "var": "apcp",
+         "cells": {"scored": (0, 0)}, "obs": {D(2024, 1, 8): 0.5}, "why": {}, "corrections": {}, "step": 0.01},
+        resort_series(obs={D(2024, 2, 10): 5.0})]
+er = {(r["series"], r["day"]): r for r in hs.build_records(edge, Tr, hs.rrfs_days(Tr, hs.RETRO_DAYS, RET0), first_run=RET0)}
+check(abs(er[("G", D(2024, 1, 8))]["fc"]["first24"] - 20 / 25.4) < 1e-9
+      and abs(er[("C", D(2024, 1, 8))]["fc"]["first24"] - 23 / 25.4) < 1e-9,
+      "RRFS first edge: the Jan 8 12z run's f20 and f23 are SNOTEL and Collins day Jan 8 (listed, not skipped)")
+check(abs(er[("Copper Mountain", D(2024, 2, 10))]["fc"]["long"] - 240 / 25.4) < 1e-9
+      and er[("Copper Mountain", D(2024, 2, 10))]["fc"]["first24"] is None
+      and er[("G", D(2024, 1, 8))]["why_fc"]["long"].startswith("run before"),
+      "RRFS last edge: the Feb 8 12z run's f24-f48 is resort morning Feb 10; a window with no run stays missing")
+OPS0 = hf.SOURCES["rrfs_ops"]["first_run"]
+To = linear(OPS0, "766:UT:SNTL", (0, 0), (8, 32))
+To.update(linear(OPS0 + dt.timedelta(days=3), "766:UT:SNTL", (0, 0), (8,)))
+od = hs.rrfs_days(To, None, OPS0)
+orec = hs.build_records([dict(edge[0], obs={OPS0.date(): 0.5})], To, od, first_run=OPS0)
+check(od[0] == OPS0.date() and od[-1] == OPS0.date() + dt.timedelta(days=5) and hs.rrfs_days({}, None, OPS0) == []
+      and abs(orec[0]["fc"]["short"] - 24 / 25.4) < 1e-9,
+      "RRFS operational days start on the first run's own date (its 00z run is that SNOTEL day's short) and end two days after the last run")
+
+# (e): no reading on an assumed clock; a reading only if the same at both cells; pooled paired rows need 20 dates.
+def rdg(*texts):
+    return [{"all days": {"reading": t}} for t in texts]
+DESC = "description (2025-26: under 10 non-tied blocks)"
+v = rdg("reading: a closer", DESC)
+hs.e_verdicts(v, False)
+check([x["all days"]["reading"] for x in v] == [hs.NO_CLOCK, hs.NO_CLOCK], "(e): no reading at a resort on the assumed 5 am clock")
+v = rdg("reading: a closer", "reading: b closer")
+hs.e_verdicts(v, True)
+v2 = rdg("reading: a closer", DESC)
+hs.e_verdicts(v2, True)
+check(all(x["all days"]["reading"].startswith("depends on the cell") for x in v + v2),
+      "(e): cells that disagree (opposite winners, or a reading at one only) print 'depends on the cell', no winner")
+v = rdg("reading: a closer", "reading: a closer")
+hs.e_verdicts(v, True)
+v1, v0 = rdg("reading: b closer"), rdg(DESC, DESC)
+hs.e_verdicts(v1, True)
+hs.e_verdicts(v0, False)
+check(all(x["all days"]["reading"] == "reading: a closer (holds at both cells)" for x in v)
+      and v1[0]["all days"]["reading"] == "reading: b closer" and v0[0]["all days"]["reading"] == DESC,
+      "(e): the same reading at both cells holds; one cell keeps its reading; a description is left as it is")
+eser = [dict(resort_series(name="Snowbird", point="R-SNOWBIRD"), region="Utah", stated_clock=False),
+        resort_series(cells={"scored": (0, -1), "nearest": (0, 0)})]
+em = {t: m for t, k, _, m in hs.e_comparisons(eser, []) if k == "snow"}
+check(em["Snowbird (rule's cell)"]["eligible"] is False and em["Copper Mountain (nearest cell)"]["eligible"] is True
+      and em["Pool: Colorado (rule's cell)"] == {"pooled": True, "eligible": True, "group": "Pool: Colorado"}
+      and not any(t.startswith("Pool: Utah") for t in em),
+      "(e): eligibility follows obs.json's stated clock (Snowbird no; Copper and its pool yes)")
+pit = [item(D(2022, 1, 1) + dt.timedelta(days=i % 5), 5.0, 2.0, 5.0, site=f"S{i}") for i in range(25)]
+pl = "\n".join(hs.compare_lines(hs.compare(pit, 1.0, hs.SUBSETS_SNOW), "first24", "long", 1, True))
+ul = "\n".join(hs.compare_lines(hs.compare(pit, 1.0, hs.SUBSETS_SNOW), "first24", "long", 1))
+check("| 25 thin: 5 distinct dates |" in pl and "| 25 |" in ul and "thin: 5" not in ul,
+      "a pooled paired row with 20+ site-days on under 20 distinct dates is marked thin")
+
+# The private day list is refused in the data checkout and the public output tree (separate roots from the repo).
+with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2:
+    data, pub = pathlib.Path(t1) / "research-data", pathlib.Path(t1) / "research-data" / "hrrr-score"
+    def priv_refused(x):
+        try:
+            hs.check_private_out(x, (data, pub))
+            return False
+        except SystemExit as e:
+            return "published" in str(e)
+    cli = None
+    try:
+        hs.main(["score", str(data), str(pub), "--reviewed", "--private-out", str(pub)])
+    except SystemExit as e:
+        cli = str(e)
+    check(priv_refused(pub) and priv_refused(data) and priv_refused(pub / "results" / "p") and priv_refused(data / "x")
+          and hs.check_private_out(t2, (data, pub)) == pathlib.Path(t2).resolve()
+          and cli is not None and "published" in cli and not pub.exists(),
+          "--private-out is refused in the data checkout or the output tree, before anything is read or written")
+
 # ================================================================ the CLI end to end, on a tiny synthetic data dir
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp) / "data"
