@@ -337,8 +337,11 @@ trips are decided the night before from HRRR, the RRFS ensemble and the Blend.
 - **HRRR** (`noaa-hrrr-bdp-pds`): from July 2014. 48 h forecasts on the 00/06/12/18z runs only since
   version 4 (scheduled Dec 2 2020, SCN20-46: absent on 2020-11-01, present 2021-01-15). Each hourly file
   carries run-total water (APCP) and the model's own snowfall (ASNOW) as records of 0.5 to 1.5 MB with an
-  `.idx`, so one run a day for six seasons is about 4 GB. **To confirm before scoring:** that HRRR has
-  stayed at version 4 since.
+  `.idx`. The first estimate here (one run a day, about 4 GB) was low: the fetch as built reads two runs a
+  day at 14 leads and measured about 23.5 GB of download for six seasons (PR 26; read on GitHub's runners,
+  not kept; what is stored is point values, about 145 MB). **To confirm before scoring:** that HRRR has
+  stayed at version 4 since (PR 26's review read NCEP's release notes: no change to model physics or to
+  precipitation or snowfall output; nine version numbers have no note in the package).
 - **RRFS** (`noaa-rrfs-ops-pds`): the deterministic run and the ensemble products from Aug 12 2026 (the
   pre-launch parallel), ensemble members from Sep 9 2026; operational Nov 3 2026 (SCN26-48, updated).
   The earlier prototype feed is gone. `noaa-rrfs-pds` keeps the version 1 retrospective for **Jan 8 to
