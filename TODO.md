@@ -29,7 +29,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          reviewed before any result is read: the windows (PLAN §6: first24, short, long), which of the nine
          stored cells stands for the upper mountain (`IMPROVE.md`, Aspen item's note), the resorts' own daily
          snow as the yardstick (`private/`), Snowmass at the plume point. `research/hrrr_points.json` may be
-         edited again now that both pulls have finished; a moved point needs a new code.
+         edited again now that both pulls have finished; a moved point needs a new code. **Design written Dec 16**
+         (`research/PLAN.md` §6, "Scorer design"; branch `design/shortrange-scorer`): review it, then build.
       4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
          the results have been seen).
       5. Question 4 (lead time) scorer on the Blend core data.
