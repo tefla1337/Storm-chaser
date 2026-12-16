@@ -16,7 +16,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       looked wrong".
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
-      change is a `[SC review] Self:` PR unless he says otherwise):
+      change is a `[SC review] ChatGPT:` PR, Mode B, unless he says otherwise):
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. HRRR rows in the live scorecard (NOAA read directly), and a baseline beside RRFS on the same days
          (`IMPROVE.md`, RRFS item). RRFS rows are merged (PR 25). No Snowmass row is scored yet (no stated

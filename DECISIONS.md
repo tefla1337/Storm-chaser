@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- ChatGPT's PR reviews restart; Claude's self review is no longer needed ("I'm activating our chatgpt reviewer again for PRs so self review is no longer eeded"). Claude PRs are titled `[SC review] ChatGPT: …` again and follow Mode B; supersedes the Dec 15 pause. → `CLAUDE.md` "Working with ChatGPT", `pipeline/REVIEW.md` Mode B
 - Build work moves to Claude Code; the scans stay as they are; forecast discussions stay in the Project's chats ("I'm going to I start using Claude Code now for the build work (pipeline code, tests, Actions) and keeping the scans where they are and discussions about forecasts here"). → `CLAUDE.md` "Where the work happens", `.claude/`, `PROJECT_INSTRUCTIONS.md`
 - The Aspen station-save lane may be merged on the coordinator's own check, without the full review rounds ("feel free to merge as soon as you deem its ready, i dont think this one needs a full 3 rounds of review unless you do"). Merged as PR 28 on that basis. → `pipeline/aspen_stations.py`, `.github/workflows/aspen_stations.yml`
 - PR 26 (HRRR six-season and RRFS history fetch) merged, reviewed by Claude only; the trial pull, then the full pull if the trial is clean, are approved. → `pipeline/hrrr_archive_fetch.py`, `research/PLAN.md` §6
@@ -80,10 +81,10 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
   RRFS side-by-side (the Jan–Feb 2024 retrospective and this season to date; description only). → `research/PLAN.md` §6
 - PR 19 (six-season Blend findings, split at the July 2022 patch) merged; first PR reviewed by Claude only
   (Mode C). Its five proposals are not applied; each needs Aybars's approval. → `research/backtest.md`
-- ChatGPT's reviews are paused until further notice; Claude acts as its own independent reviewer on PRs: a
+- ~~ChatGPT's reviews are paused until further notice; Claude acts as its own independent reviewer on PRs: a
   fresh agent that has not seen the work, on a different model where possible, reproducing key numbers and
   posting on the PR; PRs are titled `[SC review] Self: …` and marked as reviewed by Claude only. Aybars
-  still decides merges. → `pipeline/REVIEW.md` Mode C
+  still decides merges.~~ (superseded Dec 16: ChatGPT reviews restarted) → `pipeline/REVIEW.md` Mode C
 - PR 18 (Blend table split at the July 2022 patch, with range ends) merged. → `research/PLAN.md` "Known limits"
 - The Blend percentile pull's fix for duplicated records went to main without a PR, at Aybars's instruction
   ("skip the PR, double check your work, and implement yourself"). Checked by the coordinator: the two

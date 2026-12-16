@@ -28,7 +28,7 @@ then retry; a parallel first batch all fails.
 - **Claude Code, in this repo:** the build work: pipeline code, tests, Actions, the backtest and its findings,
   the harvest. The main session coordinates and briefs the subagents in `.claude/agents/` (`sc-builder`,
   `sc-reviewer`, `sc-reviewer-opus`, `sc-analyst`, `sc-harvest`, `sc-extract`), one model per job
-  (`DECISIONS.md`, Dec 15). Reviews follow `pipeline/REVIEW.md`, Mode C, unchanged. Open jobs: `TODO.md`.
+  (`DECISIONS.md`, Dec 15). Reviews follow `pipeline/REVIEW.md`, Mode B (ChatGPT reviews; restarted Dec 16). Open jobs: `TODO.md`.
 - **Scheduled tasks on claude.ai:** the scans and their checks stay where they are (`pipeline/SCAN.md`).
 - **The Storm Chaser Project's chats:** forecasts, chase calls and decisions. A chat does not build: it logs
   the decision and leaves the job in `TODO.md` for Claude Code.
@@ -59,8 +59,8 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
   call without seeing ours (`pipeline/SCAN.md`, "Blind second forecast"); log both and score both.
 
 ## Working with ChatGPT (Aybars, Dec 13 2026)
-**ChatGPT's reviews are paused (Dec 15 2026, `DECISIONS.md`).** Until Aybars restarts them, Claude PRs are
-reviewed by Claude under `pipeline/REVIEW.md`, Mode C. The rest of this section applies when they resume.
+**ChatGPT's PR reviews restarted Dec 16 2026 (`DECISIONS.md`)** after a pause from Dec 15; Claude PRs are
+`[SC review] ChatGPT: …` under `pipeline/REVIEW.md` Mode B. Mode C (self review) applies only if they pause again.
 ChatGPT is the project's independent reviewer: direction, technical and architecture review, strategic
 priorities, forecast-performance review, and verification of completed work. Claude owns daily
 operations, forecasting and maintenance. Claude and ChatGPT share research and implementation.
