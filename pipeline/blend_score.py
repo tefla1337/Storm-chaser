@@ -245,7 +245,8 @@ def range_cell(rs):
     c = {k: sum(1 for r in rs if inside(r["obs_in"], r) == k) for k in ("inside", "below", "above")}
     n = len(rs)
     return (f"n={n}{bs.thin(n)}: inside {100 * c['inside'] / n:.0f}%, below {100 * c['below'] / n:.0f}%, "
-            f"above {100 * c['above'] / n:.0f}%; p10 = 0 on {100 * sum(1 for r in rs if round(r['p10'], 6) == 0) / n:.0f}%")
+            f"above {100 * c['above'] / n:.0f}%; p10 = 0 on {100 * sum(1 for r in rs if round(r['p10'], 6) == 0) / n:.0f}%, "
+            f"p90 = 0 on {100 * sum(1 for r in rs if round(r['p90'], 6) == 0) / n:.0f}%")
 
 
 def season_note(info, product):
@@ -284,9 +285,13 @@ def range_md(rows, info):
            "Share of observed 24 h water inside the Blend's 10th to 90th percentile (nominally 80%: 10% below, "
            "10% above), below p10 and above p90; an observation equal to p10 or p90 is inside. **Where p10 is 0 "
            "the lower tail cannot occur** (water is never below zero, and a dry day counts as inside), so inside "
-           "can run above 80% without the range being too wide. Read the tails separately: \"above\" near 10% is "
-           "the test that holds on every row; \"below\" and \"inside\" only mean what they say where p10 is "
-           "above 0. Each cell gives the share of its site-days with p10 = 0. 06z run of day S-N (00z where "
+           "can run above 80% without the range being too wide. **Both 10% tails are nominal, and each is a "
+           "ceiling, not a target**: an observation equal to a bound is inside, so ties cut the strict misses. "
+           "Where p90 is 0 as well (a dry forecast) a calibrated product is exceeded on fewer than 10% of days "
+           "(a 97% dry chance gives p90 = 0 and 3% above), so \"above\" under 10% does not show the upper bound "
+           "is too high. What does hold on every row is one-sided: \"above\" or \"below\" well over 10% is a "
+           "miss rate too high for a calibrated product. Each cell gives the share of its site-days with p10 = 0 and with "
+           "p90 = 0 (none in the p50 columns, where p90 is at least p50). 06z run of day S-N (00z where "
            "logged as the fallback). The 24 h period is the one ending nearest the observation day's end; "
            "\"offsets\" = period end minus the day's end, in hours, with the site-days at each. A site with two "
            "gauges counts once a day (their mean). Cells under 20 site-days are marked **thin**. This speaks for "

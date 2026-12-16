@@ -168,17 +168,19 @@ def qrow(site, name, day, lead, obs, p10, p50, p90, season=2024, region="Utah", 
 
 days = [dt.date(2025, 1, 1) + dt.timedelta(days=i) for i in range(10)]
 rows = [qrow("CLN", nm, d, 1, o, 2.54, 5.0, 12.7) for d in days for nm, o in (("Atwater (Alta) (SNOTEL)", 0.0), ("Snowbird (SNOTEL)", 0.2))]
-rows += [qrow("CLN", "Atwater (Alta) (SNOTEL)", d, 1, 0.0, 0.0, 0.0, 0.5) for d in [dt.date(2025, 2, 1) + dt.timedelta(days=i) for i in range(5)]]
+rows += [qrow("CLN", "Atwater (Alta) (SNOTEL)", d, 1, 0.0, 0.0, 0.0, 0.5 if i < 2 else 0.0) for i, d in enumerate(dt.date(2025, 2, 1) + dt.timedelta(days=i) for i in range(5))]
 info = {y: {"present": y in (2020, 2024), "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
 md = b.range_md(rows, info)
 line = next(l for l in md.splitlines() if l.startswith("| Utah | 1 |"))
 cells = [c.strip() for c in line.strip("|").split("|")]
-check(len(b.qmd_site_days(rows)) == 15 and cells[3] == "n=15 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 33%"
-      and cells[5] == "n=10 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 0%",
+check(len(b.qmd_site_days(rows)) == 15 and cells[3] == "n=15 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 33%, p90 = 0 on 20%"
+      and cells[5] == "n=10 **thin**: inside 100%, below 0%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%",
       f"range test: two gauges are one site-day (their mean 0.10\" sits on p10: inside); dry-p50 days leave the wet column ({cells})")
 check(cells[2] == "-2 h: 15", "the offsets are printed beside the range table")
 check("80% if calibrated" not in md and "nominally 80%" in md and "Where p10 is 0 the lower tail cannot occur" in md,
       "range test: 80% is stated as nominal, with the zero lower bound explained (inside can exceed 80% without a too-wide range)")
+check("is the test that holds on every row" not in md and "each is a ceiling, not a target" in md and "Both 10% tails are nominal" in md and "Where p90 is 0 as well" in md,
+      "range test: neither tail is read as 'near 10% if calibrated'; a zero p90 keeps a calibrated 'above' under 10%, and its share is printed")
 check(cells[4] == "not pulled" and "**missing (not pulled, not empty): 2021-22, 2022-23, 2023-24, 2025-26**" in md,
       "seasons absent from the percentile files are reported (missing), and a group with none present says 'not pulled', not 'none'")
 check(f"| Utah | 7 | none | no period within {b.MAX_OFFSET_H} h |" in md, "a lead with no matched period says so")
