@@ -3,6 +3,8 @@
 
 Usage (run by .github/workflows/research-backtest.yml on branch research/backtest-code):
     backtest_fetch.py <flow.json> <obs.json> <backtest_dir> <alta_collins_daily.csv>
+    backtest_fetch.py extend-snotel <obs.json> <backtest_dir> <first season> <last season>
+        adds earlier SNOTEL seasons (start years, e.g. 2020 2022) to obs/snotel_daily.csv (blend_score.py)
 
 Writes into <backtest_dir> (the `backtest/` folder of the research-data branch) and skips whatever is
 already there, so a run stopped by HTTP 429 or the budget resumes on the next run:
@@ -404,7 +406,51 @@ def fetch_l0(site, y, root, log):
                for i, t in enumerate(h["time"])])
 
 
+SNOTEL_GAP_S = 10      # AWDB answered 403 to requests 4 s apart (Dec 15); a 60 s pause cleared it
+SNOTEL_403_WAIT_S = 60
+
+
+def extend_snotel(obs_cfg, root, first, last, log, tries=4):
+    """Add the seasons first..last (Oct 25 to May 2, one AWDB request per season for every station) to
+    obs/snotel_daily.csv. Rows already there are kept; a station-date already there is not replaced."""
+    global GAP_S
+    GAP_S = max(GAP_S, SNOTEL_GAP_S)
+    f = root / "obs" / "snotel_daily.csv"
+    with f.open() as fh:
+        rows = [tuple(r) for r in csv.reader(fh)][1:]
+    have = {(r[0], r[1]) for r in rows}
+    triplets = [st["triplet"] for site in obs_cfg["sites"] for st in site["stations"]]
+    for y in range(first, last + 1):
+        for i in range(tries):
+            d = get(f"{AWDB}/data", {"stationTriplets": ",".join(triplets), "elements": "PREC", "duration": "DAILY",
+                                     "periodRef": "END", "returnFlags": "false",
+                                     "beginDate": f"{y}-10-25", "endDate": f"{y + 1}-05-02"})
+            if isinstance(d, dict) and d.get("_error") == 403 and i < tries - 1:
+                print(f"  403: waiting {SNOTEL_403_WAIT_S} s", flush=True)
+                time.sleep(SNOTEL_403_WAIT_S)
+                continue
+            break
+        if not isinstance(d, list):
+            log.append(f"- SNOTEL {y}-{y + 1}: failed ({d})")
+            continue
+        new = [(st["stationTriplet"], v["date"][:10], str(fmt(v.get("value"))))
+               for st in d for e in st.get("data", []) for v in e.get("values", [])]
+        new = [r for r in new if (r[0], r[1]) not in have]
+        have |= {(r[0], r[1]) for r in new}
+        rows += new
+        log.append(f"- SNOTEL {y}-{y + 1}: {len(new)} station-days added "
+                   f"({len({r[0] for r in new})} stations)")
+    rows.sort(key=lambda r: (triplets.index(r[0]) if r[0] in triplets else 99, r[1]))
+    write_csv(f, ["triplet", "date", "prec"], rows)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "extend-snotel":
+        log = []
+        extend_snotel(json.loads(pathlib.Path(sys.argv[2]).read_text()), pathlib.Path(sys.argv[3]),
+                      int(sys.argv[4]), int(sys.argv[5]), log)
+        print("\n".join(log))
+        return
     flow = json.loads(pathlib.Path(sys.argv[1]).read_text())
     obs_cfg = json.loads(pathlib.Path(sys.argv[2]).read_text())
     root = pathlib.Path(sys.argv[3])
