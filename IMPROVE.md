@@ -170,7 +170,9 @@ process, advocate.
     in chat (`live/colorado-2026-12-12.md`, evening check). One storm, not yet verified. Proposal: on a
     Tier 3 day, read every fetched Colorado RRFS plume as one montage before naming the two candidates
     (`plume_montage.py` reads `ens/` only today, so it needs an `rrfs/` option: a small pipeline change);
-    once the daily NOAA RRFS save exists (item above), use its site numbers instead. Settle with the Jan 3 trial review. (Claude, Dec 15, session critic note)
+    once the daily NOAA RRFS save exists (item above), use its site numbers instead. Related: the scan gave
+    Divide amounts every day from Dec 12 but logged no forecast rows for SCEC2 / CABTP / CO070 until this
+    chat (their water sat near the 0.15" line in `SCAN.md` step 4), so the scorecard can't show the misses there. Settle with the Jan 3 trial review. (Claude, Dec 15, session critic note)
 
 - [build] **The score ledger has no history.** `scores/` (ledgers and frozen NBM baselines, which can't be
   rebuilt once `flow` prunes) lives only on the `obs` branch, one force-pushed commit. PR 9 (merged Dec 14)
