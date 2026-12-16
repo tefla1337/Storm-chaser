@@ -1,189 +1,189 @@
 # Question 1: the Blend from NOAA's archive (07z run, 6 h totals), six seasons
 
-Daily forecast water = the four 6 h totals ending at the synoptic hour nearest the observation day's end and the three before it (SNOTEL day: 06Z to 06Z, offset -2 h; Alta-Collins stake: 12Z to 12Z, offset +1 h). Lead N = the run of day S-N. "Blend" below is this NOAA series, not Open-Meteo's. Cells under 20 site-days are marked **thin**.
+Daily forecast water = the four 6 h totals ending at the synoptic hour nearest the observation day's end and the three before it (SNOTEL day: 06Z to 06Z, offset -2 h; Alta-Collins stake: 12Z to 12Z, offset +1 h). Lead N = the run of day S-N. "Blend" below is this NOAA series, not Open-Meteo's. Cells under 20 site-days are marked **thin**. The forecast-binned table splits the earlier seasons by Blend version (runs before / from 2022-07-19); the by-site table is per season and has no pooled row.
 
 Core seasons present: 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; **missing (not pulled, not empty): none**.
 
 Alta-Collins stake: 04:00 MST to 04:00 MST is assumed all season; not confirmed whether Alta keeps 04:00 on standard time after the March clock change (research-data clocks/CLOCKS.md).
 
-### Observed water given the forecast (binned by forecast daily water, inches)
+### Observed water given the forecast (binned by forecast daily water, inches), by Blend version
 
-Days are picked by what the model said, not by what fell. Bin edges fixed before any result; an edge value belongs to the higher bin. A site with two gauges counts once a day (the gauges' mean).
+Days are picked by what the Blend said, not by what fell. Bin edges fixed before any result; an edge value belongs to the higher bin. A site with two gauges counts once a day (the gauges' mean). Columns go by the **run date** of the forecast, not the day it is valid for. The split is the v4.0 QPF06 patch (12z run of Jul 19 2022, NWS SCN22-47), which changed the 6 h totals at 54 to 168 h this table is built from: runs before 2022-07-19 (in practice 2020-21 and 2021-22) are the older Blend; later runs through 2024-25 are v4.0 patched, v4.1 (Jan 2023) and v4.2 (May 2024) together; 2025-26 (v4.3) stays held out. **No column includes v5.x**, the Blend in operation since spring 2026 (NWS SCN26-24). Each cell: n; "fc mean" = mean forecast water of its site-days; observed water as mean, median [25th, 75th percentile] and 10th–90th percentile (the ends of an 80% range; printed only at 30 site-days or more).
 
 #### Blend, lead 1
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2600: mean 0.05, median 0.00 [0.00, 0.10] | n=560: mean 0.04, median 0.00 [0.00, 0.05] |
-| Colorado | calendar day | 0.10–0.25 | n=597: mean 0.15, median 0.10 [0.00, 0.20] | n=113: mean 0.15, median 0.10 [0.00, 0.25] |
-| Colorado | calendar day | 0.25–0.50 | n=392: mean 0.29, median 0.25 [0.10, 0.40] | n=57: mean 0.30, median 0.20 [0.10, 0.45] |
-| Colorado | calendar day | 0.50–1.00 | n=186: mean 0.59, median 0.50 [0.30, 0.78] | n=26: mean 0.69, median 0.70 [0.41, 0.97] |
-| Colorado | calendar day | >= 1.00 | n=25: mean 1.21, median 1.05 [0.80, 1.70] | n=4 **thin**: mean 1.23, median 1.10 [0.85, 1.48] |
-| Jackson | calendar day | < 0.10 | n=939: mean 0.05, median 0.00 [0.00, 0.10] | n=161: mean 0.04, median 0.00 [0.00, 0.00] |
-| Jackson | calendar day | 0.10–0.25 | n=229: mean 0.16, median 0.10 [0.00, 0.20] | n=25: mean 0.16, median 0.10 [0.10, 0.20] |
-| Jackson | calendar day | 0.25–0.50 | n=194: mean 0.28, median 0.20 [0.10, 0.40] | n=25: mean 0.21, median 0.20 [0.10, 0.30] |
-| Jackson | calendar day | 0.50–1.00 | n=139: mean 0.53, median 0.50 [0.30, 0.70] | n=28: mean 0.50, median 0.45 [0.30, 0.70] |
-| Jackson | calendar day | >= 1.00 | n=19 **thin**: mean 0.98, median 1.00 [0.80, 1.10] | n=7 **thin**: mean 1.14, median 1.00 [0.85, 1.40] |
-| Utah | calendar day | < 0.10 | n=477: mean 0.05, median 0.00 [0.00, 0.05] | n=108: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=72: mean 0.18, median 0.10 [0.00, 0.30] | n=10 **thin**: mean 0.18, median 0.18 [0.10, 0.24] |
-| Utah | calendar day | 0.25–0.50 | n=86: mean 0.38, median 0.35 [0.20, 0.50] | n=8 **thin**: mean 0.32, median 0.28 [0.08, 0.50] |
-| Utah | calendar day | 0.50–1.00 | n=75: mean 0.66, median 0.60 [0.45, 0.85] | n=15 **thin**: mean 0.56, median 0.65 [0.33, 0.90] |
-| Utah | calendar day | >= 1.00 | n=50: mean 1.14, median 1.10 [0.90, 1.35] | n=11 **thin**: mean 1.31, median 1.15 [0.93, 1.50] |
-| Utah | stake, 04 MST | < 0.10 | n=479: mean 0.03, median 0.00 [0.00, 0.01] | n=107: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=83: mean 0.26, median 0.21 [0.11, 0.35] | n=12 **thin**: mean 0.17, median 0.14 [0.05, 0.21] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=84: mean 0.47, median 0.43 [0.28, 0.65] | n=6 **thin**: mean 0.30, median 0.22 [0.10, 0.40] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=68: mean 0.90, median 0.88 [0.56, 1.19] | n=17 **thin**: mean 0.67, median 0.70 [0.40, 0.93] |
-| Utah | stake, 04 MST | >= 1.00 | n=45: mean 1.49, median 1.42 [1.05, 1.84] | n=10 **thin**: mean 1.57, median 1.58 [1.08, 2.08] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1059: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.10] | n=1541: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=560: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.05], 10th–90th [0.00, 0.10] |
+| Colorado | calendar day | 0.10–0.25 | n=246: fc mean 0.16; obs mean 0.13, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.30] | n=351: fc mean 0.16; obs mean 0.15, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=113: fc mean 0.16; obs mean 0.15, median 0.10 [0.00, 0.25], 10th–90th [0.00, 0.39] |
+| Colorado | calendar day | 0.25–0.50 | n=140: fc mean 0.36; obs mean 0.24, median 0.20 [0.10, 0.30], 10th–90th [0.00, 0.50] | n=252: fc mean 0.35; obs mean 0.32, median 0.30 [0.10, 0.45], 10th–90th [0.00, 0.60] | n=57: fc mean 0.34; obs mean 0.30, median 0.20 [0.10, 0.45], 10th–90th [0.05, 0.80] |
+| Colorado | calendar day | 0.50–1.00 | n=59: fc mean 0.69; obs mean 0.54, median 0.50 [0.23, 0.70], 10th–90th [0.18, 0.92] | n=127: fc mean 0.69; obs mean 0.61, median 0.50 [0.30, 0.88], 10th–90th [0.10, 1.30] | n=26: fc mean 0.72; obs mean 0.69, median 0.70 [0.41, 0.97], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=11 **thin**: fc mean 1.28; obs mean 1.31, median 1.20 [0.90, 1.60], 10th–90th n/a (under 30) | n=14 **thin**: fc mean 1.20; obs mean 1.14, median 1.00 [0.72, 1.57], 10th–90th n/a (under 30) | n=4 **thin**: fc mean 1.18; obs mean 1.23, median 1.10 [0.85, 1.48], 10th–90th n/a (under 30) |
+| Jackson | calendar day | < 0.10 | n=401: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.10] | n=538: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.10] | n=161: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.10] |
+| Jackson | calendar day | 0.10–0.25 | n=77: fc mean 0.17; obs mean 0.15, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.34] | n=152: fc mean 0.17; obs mean 0.16, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.39] | n=25: fc mean 0.17; obs mean 0.16, median 0.10 [0.10, 0.20], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.25–0.50 | n=74: fc mean 0.37; obs mean 0.26, median 0.20 [0.10, 0.40], 10th–90th [0.00, 0.57] | n=120: fc mean 0.37; obs mean 0.29, median 0.30 [0.10, 0.40], 10th–90th [0.10, 0.60] | n=25: fc mean 0.35; obs mean 0.21, median 0.20 [0.10, 0.30], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.50–1.00 | n=48: fc mean 0.66; obs mean 0.52, median 0.50 [0.40, 0.70], 10th–90th [0.20, 0.80] | n=91: fc mean 0.69; obs mean 0.53, median 0.50 [0.30, 0.70], 10th–90th [0.10, 0.90] | n=28: fc mean 0.66; obs mean 0.50, median 0.45 [0.30, 0.70], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=6 **thin**: fc mean 1.16; obs mean 1.12, median 1.05 [0.85, 1.10], 10th–90th n/a (under 30) | n=13 **thin**: fc mean 1.19; obs mean 0.92, median 0.90 [0.80, 1.10], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 1.29; obs mean 1.14, median 1.00 [0.85, 1.40], 10th–90th n/a (under 30) |
+| Utah | calendar day | < 0.10 | n=215: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.10] | n=262: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.05], 10th–90th [0.00, 0.15] | n=108: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=28: fc mean 0.15; obs mean 0.14, median 0.10 [0.00, 0.20], 10th–90th n/a (under 30) | n=44: fc mean 0.17; obs mean 0.20, median 0.18 [0.05, 0.36], 10th–90th [0.00, 0.44] | n=10 **thin**: fc mean 0.16; obs mean 0.18, median 0.18 [0.10, 0.24], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=28: fc mean 0.36; obs mean 0.32, median 0.25 [0.10, 0.50], 10th–90th n/a (under 30) | n=58: fc mean 0.37; obs mean 0.41, median 0.35 [0.21, 0.50], 10th–90th [0.15, 0.80] | n=8 **thin**: fc mean 0.35; obs mean 0.32, median 0.28 [0.08, 0.50], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=23: fc mean 0.75; obs mean 0.67, median 0.50 [0.45, 0.70], 10th–90th n/a (under 30) | n=52: fc mean 0.70; obs mean 0.65, median 0.65 [0.45, 0.91], 10th–90th [0.25, 1.05] | n=15 **thin**: fc mean 0.71; obs mean 0.56, median 0.65 [0.33, 0.90], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=9 **thin**: fc mean 1.33; obs mean 1.16, median 1.10 [0.60, 1.30], 10th–90th n/a (under 30) | n=41: fc mean 1.50; obs mean 1.13, median 1.10 [0.90, 1.35], 10th–90th [0.35, 1.75] | n=11 **thin**: fc mean 1.46; obs mean 1.31, median 1.15 [0.93, 1.50], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=216: fc mean 0.01; obs mean 0.03, median 0.00 [0.00, 0.02], 10th–90th [0.00, 0.11] | n=263: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.01], 10th–90th [0.00, 0.15] | n=107: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.02] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=33: fc mean 0.16; obs mean 0.27, median 0.23 [0.14, 0.36], 10th–90th [0.02, 0.51] | n=50: fc mean 0.16; obs mean 0.26, median 0.21 [0.10, 0.34], 10th–90th [0.00, 0.56] | n=12 **thin**: fc mean 0.16; obs mean 0.17, median 0.14 [0.05, 0.21], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=27: fc mean 0.37; obs mean 0.42, median 0.37 [0.21, 0.60], 10th–90th n/a (under 30) | n=57: fc mean 0.37; obs mean 0.50, median 0.45 [0.30, 0.68], 10th–90th [0.16, 0.83] | n=6 **thin**: fc mean 0.34; obs mean 0.30, median 0.22 [0.10, 0.40], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=18 **thin**: fc mean 0.73; obs mean 0.89, median 0.72 [0.53, 1.29], 10th–90th n/a (under 30) | n=50: fc mean 0.74; obs mean 0.90, median 0.90 [0.60, 1.18], 10th–90th [0.37, 1.43] | n=17 **thin**: fc mean 0.70; obs mean 0.67, median 0.70 [0.40, 0.93], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=8 **thin**: fc mean 1.30; obs mean 1.72, median 1.48 [1.17, 2.01], 10th–90th n/a (under 30) | n=37: fc mean 1.45; obs mean 1.44, median 1.40 [1.01, 1.82], 10th–90th [0.85, 2.13] | n=10 **thin**: fc mean 1.34; obs mean 1.57, median 1.58 [1.08, 2.08], 10th–90th n/a (under 30) |
 
 #### Blend, lead 2
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2675: mean 0.06, median 0.00 [0.00, 0.10] | n=577: mean 0.04, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=542: mean 0.18, median 0.10 [0.00, 0.30] | n=102: mean 0.16, median 0.10 [0.00, 0.20] |
-| Colorado | calendar day | 0.25–0.50 | n=385: mean 0.28, median 0.20 [0.10, 0.40] | n=56: mean 0.31, median 0.20 [0.10, 0.45] |
-| Colorado | calendar day | 0.50–1.00 | n=180: mean 0.51, median 0.40 [0.20, 0.70] | n=23: mean 0.74, median 0.70 [0.50, 1.00] |
-| Colorado | calendar day | >= 1.00 | n=18 **thin**: mean 1.40, median 1.20 [0.90, 1.70] | n=2 **thin**: mean 1.35, median 1.35 [1.02, 1.68] |
-| Jackson | calendar day | < 0.10 | n=1008: mean 0.05, median 0.00 [0.00, 0.10] | n=163: mean 0.04, median 0.00 [0.00, 0.00] |
-| Jackson | calendar day | 0.10–0.25 | n=204: mean 0.22, median 0.20 [0.10, 0.30] | n=27: mean 0.19, median 0.20 [0.10, 0.30] |
-| Jackson | calendar day | 0.25–0.50 | n=182: mean 0.31, median 0.30 [0.10, 0.50] | n=28: mean 0.27, median 0.20 [0.10, 0.43] |
-| Jackson | calendar day | 0.50–1.00 | n=113: mean 0.53, median 0.50 [0.30, 0.70] | n=27: mean 0.66, median 0.60 [0.35, 0.90] |
-| Jackson | calendar day | >= 1.00 | n=13 **thin**: mean 0.91, median 1.10 [0.80, 1.10] | n=1 **thin**: mean 0.80, median 0.80 [0.80, 0.80] |
-| Utah | calendar day | < 0.10 | n=508: mean 0.06, median 0.00 [0.00, 0.10] | n=105: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=64: mean 0.23, median 0.20 [0.09, 0.40] | n=13 **thin**: mean 0.13, median 0.05 [0.00, 0.20] |
-| Utah | calendar day | 0.25–0.50 | n=71: mean 0.46, median 0.45 [0.20, 0.60] | n=11 **thin**: mean 0.37, median 0.25 [0.12, 0.60] |
-| Utah | calendar day | 0.50–1.00 | n=79: mean 0.70, median 0.55 [0.35, 1.00] | n=16 **thin**: mean 0.76, median 0.78 [0.36, 0.90] |
-| Utah | calendar day | >= 1.00 | n=38: mean 1.10, median 1.10 [0.86, 1.35] | n=7 **thin**: mean 1.32, median 1.15 [0.98, 1.35] |
-| Utah | stake, 04 MST | < 0.10 | n=497: mean 0.05, median 0.00 [0.00, 0.03] | n=104: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=81: mean 0.35, median 0.30 [0.10, 0.50] | n=12 **thin**: mean 0.16, median 0.08 [0.04, 0.16] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=73: mean 0.45, median 0.37 [0.20, 0.61] | n=13 **thin**: mean 0.26, median 0.21 [0.06, 0.25] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=71: mean 1.03, median 0.90 [0.66, 1.34] | n=15 **thin**: mean 0.87, median 0.83 [0.58, 1.07] |
-| Utah | stake, 04 MST | >= 1.00 | n=37: mean 1.33, median 1.29 [1.01, 1.60] | n=8 **thin**: mean 1.59, median 1.44 [1.12, 2.25] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1113: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1562: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=577: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.10] |
+| Colorado | calendar day | 0.10–0.25 | n=161: fc mean 0.16; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=381: fc mean 0.16; obs mean 0.19, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.45] | n=102: fc mean 0.16; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] |
+| Colorado | calendar day | 0.25–0.50 | n=166: fc mean 0.35; obs mean 0.20, median 0.20 [0.05, 0.30], 10th–90th [0.00, 0.40] | n=219: fc mean 0.35; obs mean 0.33, median 0.30 [0.10, 0.47], 10th–90th [0.00, 0.72] | n=56: fc mean 0.36; obs mean 0.31, median 0.20 [0.10, 0.45], 10th–90th [0.08, 0.75] |
+| Colorado | calendar day | 0.50–1.00 | n=66: fc mean 0.67; obs mean 0.46, median 0.30 [0.20, 0.60], 10th–90th [0.10, 1.00] | n=114: fc mean 0.65; obs mean 0.55, median 0.50 [0.20, 0.70], 10th–90th [0.10, 1.10] | n=23: fc mean 0.64; obs mean 0.74, median 0.70 [0.50, 1.00], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=9 **thin**: fc mean 1.19; obs mean 1.52, median 1.50 [0.90, 2.20], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 1.15; obs mean 1.28, median 1.20 [1.00, 1.70], 10th–90th n/a (under 30) | n=2 **thin**: fc mean 1.11; obs mean 1.35, median 1.35 [1.02, 1.68], 10th–90th n/a (under 30) |
+| Jackson | calendar day | < 0.10 | n=429: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=579: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=163: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.10] |
+| Jackson | calendar day | 0.10–0.25 | n=66: fc mean 0.17; obs mean 0.21, median 0.20 [0.00, 0.30], 10th–90th [0.00, 0.45] | n=138: fc mean 0.16; obs mean 0.23, median 0.20 [0.10, 0.30], 10th–90th [0.00, 0.50] | n=27: fc mean 0.16; obs mean 0.19, median 0.20 [0.10, 0.30], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.25–0.50 | n=59: fc mean 0.36; obs mean 0.27, median 0.20 [0.10, 0.40], 10th–90th [0.00, 0.60] | n=123: fc mean 0.35; obs mean 0.33, median 0.30 [0.10, 0.50], 10th–90th [0.00, 0.70] | n=28: fc mean 0.35; obs mean 0.27, median 0.20 [0.10, 0.43], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.50–1.00 | n=50: fc mean 0.66; obs mean 0.53, median 0.50 [0.30, 0.70], 10th–90th [0.10, 0.81] | n=63: fc mean 0.67; obs mean 0.52, median 0.50 [0.30, 0.70], 10th–90th [0.10, 0.90] | n=27: fc mean 0.66; obs mean 0.66, median 0.60 [0.35, 0.90], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=2 **thin**: fc mean 1.06; obs mean 0.75, median 0.75 [0.58, 0.93], 10th–90th n/a (under 30) | n=11 **thin**: fc mean 1.09; obs mean 0.94, median 1.10 [0.85, 1.10], 10th–90th n/a (under 30) | n=1 **thin**: fc mean 1.02; obs mean 0.80, median 0.80 [0.80, 0.80], 10th–90th n/a (under 30) |
+| Utah | calendar day | < 0.10 | n=239: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=269: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.05], 10th–90th [0.00, 0.20] | n=105: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=20: fc mean 0.15; obs mean 0.18, median 0.10 [0.08, 0.23], 10th–90th n/a (under 30) | n=44: fc mean 0.16; obs mean 0.25, median 0.20 [0.09, 0.40], 10th–90th [0.00, 0.54] | n=13 **thin**: fc mean 0.17; obs mean 0.13, median 0.05 [0.00, 0.20], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=17 **thin**: fc mean 0.36; obs mean 0.63, median 0.50 [0.40, 0.70], 10th–90th n/a (under 30) | n=54: fc mean 0.36; obs mean 0.41, median 0.35 [0.20, 0.59], 10th–90th [0.05, 0.80] | n=11 **thin**: fc mean 0.36; obs mean 0.37, median 0.25 [0.12, 0.60], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=19 **thin**: fc mean 0.66; obs mean 0.63, median 0.50 [0.30, 0.70], 10th–90th n/a (under 30) | n=60: fc mean 0.68; obs mean 0.73, median 0.68 [0.35, 1.00], 10th–90th [0.25, 1.26] | n=16 **thin**: fc mean 0.75; obs mean 0.76, median 0.78 [0.36, 0.90], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=8 **thin**: fc mean 1.17; obs mean 1.05, median 1.05 [0.57, 1.23], 10th–90th n/a (under 30) | n=30: fc mean 1.39; obs mean 1.11, median 1.10 [0.90, 1.35], 10th–90th [0.63, 1.77] | n=7 **thin**: fc mean 1.31; obs mean 1.32, median 1.15 [0.98, 1.35], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=233: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.04], 10th–90th [0.00, 0.20] | n=264: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.01], 10th–90th [0.00, 0.15] | n=104: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.02] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=29: fc mean 0.17; obs mean 0.32, median 0.29 [0.08, 0.44], 10th–90th n/a (under 30) | n=52: fc mean 0.16; obs mean 0.37, median 0.32 [0.13, 0.51], 10th–90th [0.04, 0.80] | n=12 **thin**: fc mean 0.17; obs mean 0.16, median 0.08 [0.04, 0.16], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=18 **thin**: fc mean 0.37; obs mean 0.45, median 0.31 [0.18, 0.60], 10th–90th n/a (under 30) | n=55: fc mean 0.36; obs mean 0.45, median 0.39 [0.22, 0.60], 10th–90th [0.10, 0.86] | n=13 **thin**: fc mean 0.37; obs mean 0.26, median 0.21 [0.06, 0.25], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=14 **thin**: fc mean 0.65; obs mean 1.08, median 0.90 [0.56, 1.40], 10th–90th n/a (under 30) | n=57: fc mean 0.67; obs mean 1.02, median 0.90 [0.69, 1.32], 10th–90th [0.42, 1.58] | n=15 **thin**: fc mean 0.73; obs mean 0.87, median 0.83 [0.58, 1.07], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=8 **thin**: fc mean 1.11; obs mean 1.47, median 1.28 [1.09, 1.61], 10th–90th n/a (under 30) | n=29: fc mean 1.40; obs mean 1.29, median 1.29 [0.99, 1.60], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 1.12; obs mean 1.59, median 1.44 [1.12, 2.25], 10th–90th n/a (under 30) |
 
 #### Blend, lead 3
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2718: mean 0.07, median 0.00 [0.00, 0.10] | n=571: mean 0.05, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=507: mean 0.18, median 0.10 [0.00, 0.30] | n=102: mean 0.15, median 0.10 [0.00, 0.20] |
-| Colorado | calendar day | 0.25–0.50 | n=376: mean 0.29, median 0.20 [0.09, 0.40] | n=67: mean 0.34, median 0.20 [0.10, 0.50] |
-| Colorado | calendar day | 0.50–1.00 | n=181: mean 0.47, median 0.30 [0.10, 0.60] | n=20: mean 0.65, median 0.65 [0.20, 0.85] |
-| Colorado | calendar day | >= 1.00 | n=18 **thin**: mean 0.87, median 0.65 [0.50, 1.15] | none |
-| Jackson | calendar day | < 0.10 | n=1034: mean 0.06, median 0.00 [0.00, 0.10] | n=164: mean 0.05, median 0.00 [0.00, 0.10] |
-| Jackson | calendar day | 0.10–0.25 | n=194: mean 0.20, median 0.20 [0.10, 0.30] | n=39: mean 0.14, median 0.10 [0.00, 0.20] |
-| Jackson | calendar day | 0.25–0.50 | n=180: mean 0.37, median 0.30 [0.10, 0.50] | n=20: mean 0.32, median 0.30 [0.18, 0.43] |
-| Jackson | calendar day | 0.50–1.00 | n=103: mean 0.49, median 0.40 [0.30, 0.70] | n=23: mean 0.76, median 0.70 [0.50, 0.90] |
-| Jackson | calendar day | >= 1.00 | n=9 **thin**: mean 0.78, median 0.90 [0.40, 1.10] | none |
-| Utah | calendar day | < 0.10 | n=507: mean 0.07, median 0.00 [0.00, 0.10] | n=99: mean 0.02, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=83: mean 0.26, median 0.20 [0.05, 0.40] | n=11 **thin**: mean 0.24, median 0.05 [0.00, 0.28] |
-| Utah | calendar day | 0.25–0.50 | n=65: mean 0.52, median 0.45 [0.20, 0.70] | n=23: mean 0.34, median 0.10 [0.00, 0.38] |
-| Utah | calendar day | 0.50–1.00 | n=75: mean 0.68, median 0.55 [0.33, 0.93] | n=13 **thin**: mean 0.72, median 0.80 [0.65, 0.90] |
-| Utah | calendar day | >= 1.00 | n=30: mean 1.13, median 1.15 [0.90, 1.35] | n=6 **thin**: mean 1.21, median 1.10 [0.90, 1.19] |
-| Utah | stake, 04 MST | < 0.10 | n=498: mean 0.06, median 0.00 [0.00, 0.04] | n=102: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=84: mean 0.34, median 0.24 [0.10, 0.47] | n=6 **thin**: mean 0.10, median 0.07 [0.04, 0.18] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=77: mean 0.58, median 0.47 [0.23, 0.81] | n=23: mean 0.34, median 0.13 [0.05, 0.70] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=67: mean 0.92, median 0.83 [0.51, 1.23] | n=16 **thin**: mean 1.01, median 0.94 [0.44, 1.36] |
-| Utah | stake, 04 MST | >= 1.00 | n=33: mean 1.33, median 1.28 [1.01, 1.54] | n=5 **thin**: mean 1.24, median 1.18 [0.51, 1.60] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1119: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1599: fc mean 0.02; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=571: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.15] |
+| Colorado | calendar day | 0.10–0.25 | n=158: fc mean 0.16; obs mean 0.17, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=349: fc mean 0.16; obs mean 0.18, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.40] | n=102: fc mean 0.16; obs mean 0.15, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] |
+| Colorado | calendar day | 0.25–0.50 | n=151: fc mean 0.36; obs mean 0.20, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.40] | n=225: fc mean 0.35; obs mean 0.34, median 0.30 [0.10, 0.50], 10th–90th [0.00, 0.80] | n=67: fc mean 0.34; obs mean 0.34, median 0.20 [0.10, 0.50], 10th–90th [0.00, 0.90] |
+| Colorado | calendar day | 0.50–1.00 | n=82: fc mean 0.65; obs mean 0.42, median 0.30 [0.10, 0.50], 10th–90th [0.00, 0.99] | n=99: fc mean 0.66; obs mean 0.51, median 0.40 [0.15, 0.65], 10th–90th [0.00, 1.14] | n=20: fc mean 0.67; obs mean 0.65, median 0.65 [0.20, 0.85], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=5 **thin**: fc mean 1.17; obs mean 1.19, median 0.80 [0.60, 1.70], 10th–90th n/a (under 30) | n=13 **thin**: fc mean 1.14; obs mean 0.74, median 0.60 [0.40, 1.00], 10th–90th n/a (under 30) | none |
+| Jackson | calendar day | < 0.10 | n=439: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=595: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=164: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.17] |
+| Jackson | calendar day | 0.10–0.25 | n=62: fc mean 0.16; obs mean 0.20, median 0.10 [0.10, 0.30], 10th–90th [0.00, 0.40] | n=132: fc mean 0.17; obs mean 0.21, median 0.20 [0.10, 0.30], 10th–90th [0.00, 0.40] | n=39: fc mean 0.17; obs mean 0.14, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] |
+| Jackson | calendar day | 0.25–0.50 | n=59: fc mean 0.35; obs mean 0.33, median 0.30 [0.10, 0.50], 10th–90th [0.00, 0.70] | n=121: fc mean 0.35; obs mean 0.39, median 0.40 [0.10, 0.50], 10th–90th [0.00, 0.70] | n=20: fc mean 0.39; obs mean 0.32, median 0.30 [0.18, 0.43], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.50–1.00 | n=45: fc mean 0.65; obs mean 0.51, median 0.40 [0.30, 0.70], 10th–90th [0.10, 0.96] | n=58: fc mean 0.68; obs mean 0.47, median 0.40 [0.23, 0.70], 10th–90th [0.10, 0.96] | n=23: fc mean 0.66; obs mean 0.76, median 0.70 [0.50, 0.90], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=1 **thin**: fc mean 1.10; obs mean 0.40, median 0.40 [0.40, 0.40], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 1.11; obs mean 0.83, median 0.95 [0.78, 1.10], 10th–90th n/a (under 30) | none |
+| Utah | calendar day | < 0.10 | n=243: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=264: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.05], 10th–90th [0.00, 0.20] | n=99: fc mean 0.01; obs mean 0.02, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=23: fc mean 0.16; obs mean 0.26, median 0.10 [0.10, 0.40], 10th–90th n/a (under 30) | n=60: fc mean 0.17; obs mean 0.26, median 0.25 [0.05, 0.40], 10th–90th [0.00, 0.50] | n=11 **thin**: fc mean 0.16; obs mean 0.24, median 0.05 [0.00, 0.28], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=15 **thin**: fc mean 0.39; obs mean 0.68, median 0.50 [0.30, 0.95], 10th–90th n/a (under 30) | n=50: fc mean 0.36; obs mean 0.47, median 0.42 [0.20, 0.69], 10th–90th [0.10, 0.91] | n=23: fc mean 0.35; obs mean 0.34, median 0.10 [0.00, 0.38], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=18 **thin**: fc mean 0.69; obs mean 0.57, median 0.45 [0.30, 0.57], 10th–90th n/a (under 30) | n=57: fc mean 0.73; obs mean 0.72, median 0.65 [0.40, 0.95], 10th–90th [0.23, 1.41] | n=13 **thin**: fc mean 0.74; obs mean 0.72, median 0.80 [0.65, 0.90], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=4 **thin**: fc mean 1.19; obs mean 1.30, median 1.15 [0.98, 1.47], 10th–90th n/a (under 30) | n=26: fc mean 1.43; obs mean 1.10, median 1.15 [0.90, 1.35], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.27; obs mean 1.21, median 1.10 [0.90, 1.19], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=237: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.05], 10th–90th [0.00, 0.26] | n=261: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.02], 10th–90th [0.00, 0.18] | n=102: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.01] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=22: fc mean 0.17; obs mean 0.37, median 0.29 [0.14, 0.53], 10th–90th n/a (under 30) | n=62: fc mean 0.16; obs mean 0.33, median 0.23 [0.10, 0.46], 10th–90th [0.00, 0.68] | n=6 **thin**: fc mean 0.17; obs mean 0.10, median 0.07 [0.04, 0.18], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=24: fc mean 0.34; obs mean 0.48, median 0.31 [0.15, 0.57], 10th–90th n/a (under 30) | n=53: fc mean 0.37; obs mean 0.62, median 0.52 [0.31, 0.85], 10th–90th [0.10, 1.35] | n=23: fc mean 0.34; obs mean 0.34, median 0.13 [0.05, 0.70], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=14 **thin**: fc mean 0.66; obs mean 0.98, median 0.90 [0.53, 1.40], 10th–90th n/a (under 30) | n=53: fc mean 0.70; obs mean 0.91, median 0.83 [0.49, 1.18], 10th–90th [0.29, 1.78] | n=16 **thin**: fc mean 0.72; obs mean 1.01, median 0.94 [0.44, 1.36], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=5 **thin**: fc mean 1.20; obs mean 1.65, median 1.38 [1.19, 1.54], 10th–90th n/a (under 30) | n=28: fc mean 1.42; obs mean 1.27, median 1.23 [0.98, 1.52], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 1.10; obs mean 1.24, median 1.18 [0.51, 1.60], 10th–90th n/a (under 30) |
 
 #### Blend, lead 4
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2720: mean 0.07, median 0.00 [0.00, 0.10] | n=569: mean 0.05, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=512: mean 0.19, median 0.10 [0.00, 0.30] | n=102: mean 0.13, median 0.10 [0.00, 0.20] |
-| Colorado | calendar day | 0.25–0.50 | n=380: mean 0.26, median 0.15 [0.05, 0.40] | n=73: mean 0.36, median 0.20 [0.10, 0.50] |
-| Colorado | calendar day | 0.50–1.00 | n=173: mean 0.49, median 0.30 [0.20, 0.60] | n=14 **thin**: mean 0.44, median 0.40 [0.12, 0.67] |
-| Colorado | calendar day | >= 1.00 | n=15 **thin**: mean 0.57, median 0.50 [0.10, 0.75] | n=2 **thin**: mean 1.50, median 1.50 [1.25, 1.75] |
-| Jackson | calendar day | < 0.10 | n=1018: mean 0.06, median 0.00 [0.00, 0.10] | n=163: mean 0.05, median 0.00 [0.00, 0.10] |
-| Jackson | calendar day | 0.10–0.25 | n=214: mean 0.22, median 0.20 [0.10, 0.30] | n=26: mean 0.11, median 0.10 [0.00, 0.20] |
-| Jackson | calendar day | 0.25–0.50 | n=176: mean 0.34, median 0.30 [0.10, 0.50] | n=40: mean 0.36, median 0.25 [0.10, 0.53] |
-| Jackson | calendar day | 0.50–1.00 | n=101: mean 0.43, median 0.40 [0.10, 0.60] | n=17 **thin**: mean 0.68, median 0.70 [0.50, 0.90] |
-| Jackson | calendar day | >= 1.00 | n=11 **thin**: mean 0.82, median 0.90 [0.50, 1.10] | none |
-| Utah | calendar day | < 0.10 | n=501: mean 0.08, median 0.00 [0.00, 0.10] | n=98: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=79: mean 0.22, median 0.10 [0.05, 0.35] | n=15 **thin**: mean 0.37, median 0.10 [0.05, 0.60] |
-| Utah | calendar day | 0.25–0.50 | n=73: mean 0.48, median 0.40 [0.15, 0.75] | n=21: mean 0.43, median 0.20 [0.05, 0.75] |
-| Utah | calendar day | 0.50–1.00 | n=76: mean 0.66, median 0.60 [0.35, 0.91] | n=15 **thin**: mean 0.59, median 0.45 [0.25, 0.88] |
-| Utah | calendar day | >= 1.00 | n=31: mean 1.07, median 1.10 [0.53, 1.43] | n=3 **thin**: mean 1.35, median 1.05 [0.73, 1.83] |
-| Utah | stake, 04 MST | < 0.10 | n=500: mean 0.08, median 0.00 [0.00, 0.05] | n=100: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=86: mean 0.36, median 0.27 [0.07, 0.47] | n=14 **thin**: mean 0.28, median 0.05 [0.03, 0.23] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=72: mean 0.52, median 0.40 [0.17, 0.74] | n=19 **thin**: mean 0.64, median 0.25 [0.08, 0.93] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=70: mean 0.87, median 0.84 [0.44, 1.17] | n=16 **thin**: mean 0.62, median 0.54 [0.25, 0.95] |
-| Utah | stake, 04 MST | >= 1.00 | n=31: mean 1.28, median 1.30 [0.96, 1.61] | n=3 **thin**: mean 1.44, median 1.30 [0.91, 1.90] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1140: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1580: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=569: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.15] |
+| Colorado | calendar day | 0.10–0.25 | n=140: fc mean 0.16; obs mean 0.15, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=372: fc mean 0.16; obs mean 0.20, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.54] | n=102: fc mean 0.17; obs mean 0.13, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.30] |
+| Colorado | calendar day | 0.25–0.50 | n=148: fc mean 0.35; obs mean 0.23, median 0.10 [0.04, 0.30], 10th–90th [0.00, 0.60] | n=232: fc mean 0.35; obs mean 0.29, median 0.20 [0.09, 0.40], 10th–90th [0.00, 0.69] | n=73: fc mean 0.34; obs mean 0.36, median 0.20 [0.10, 0.50], 10th–90th [0.00, 0.90] |
+| Colorado | calendar day | 0.50–1.00 | n=82: fc mean 0.64; obs mean 0.40, median 0.20 [0.10, 0.40], 10th–90th [0.00, 0.90] | n=91: fc mean 0.66; obs mean 0.58, median 0.45 [0.30, 0.80], 10th–90th [0.10, 1.20] | n=14 **thin**: fc mean 0.66; obs mean 0.44, median 0.40 [0.12, 0.67], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=5 **thin**: fc mean 1.10; obs mean 0.50, median 0.00 [0.00, 0.80], 10th–90th n/a (under 30) | n=10 **thin**: fc mean 1.20; obs mean 0.60, median 0.50 [0.31, 0.67], 10th–90th n/a (under 30) | n=2 **thin**: fc mean 1.07; obs mean 1.50, median 1.50 [1.25, 1.75], 10th–90th n/a (under 30) |
+| Jackson | calendar day | < 0.10 | n=443: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=575: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=163: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Jackson | calendar day | 0.10–0.25 | n=59: fc mean 0.16; obs mean 0.21, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.52] | n=155: fc mean 0.16; obs mean 0.23, median 0.20 [0.10, 0.30], 10th–90th [0.00, 0.50] | n=26: fc mean 0.16; obs mean 0.11, median 0.10 [0.00, 0.20], 10th–90th n/a (under 30) |
+| Jackson | calendar day | 0.25–0.50 | n=57: fc mean 0.34; obs mean 0.31, median 0.20 [0.10, 0.50], 10th–90th [0.00, 0.70] | n=119: fc mean 0.34; obs mean 0.36, median 0.30 [0.10, 0.50], 10th–90th [0.00, 0.70] | n=40: fc mean 0.35; obs mean 0.36, median 0.25 [0.10, 0.53], 10th–90th [0.00, 0.70] |
+| Jackson | calendar day | 0.50–1.00 | n=45: fc mean 0.66; obs mean 0.45, median 0.40 [0.20, 0.60], 10th–90th [0.04, 0.86] | n=56: fc mean 0.69; obs mean 0.42, median 0.30 [0.10, 0.60], 10th–90th [0.10, 0.90] | n=17 **thin**: fc mean 0.68; obs mean 0.68, median 0.70 [0.50, 0.90], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=2 **thin**: fc mean 1.08; obs mean 0.40, median 0.40 [0.40, 0.40], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 1.14; obs mean 0.91, median 1.00 [0.70, 1.10], 10th–90th n/a (under 30) | none |
+| Utah | calendar day | < 0.10 | n=243: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=258: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.25] | n=98: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=22: fc mean 0.18; obs mean 0.31, median 0.25 [0.10, 0.47], 10th–90th n/a (under 30) | n=57: fc mean 0.16; obs mean 0.19, median 0.10 [0.00, 0.25], 10th–90th [0.00, 0.45] | n=15 **thin**: fc mean 0.17; obs mean 0.37, median 0.10 [0.05, 0.60], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=16 **thin**: fc mean 0.38; obs mean 0.46, median 0.40 [0.10, 0.50], 10th–90th n/a (under 30) | n=57: fc mean 0.35; obs mean 0.48, median 0.40 [0.15, 0.80], 10th–90th [0.03, 1.05] | n=21: fc mean 0.37; obs mean 0.43, median 0.20 [0.05, 0.75], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=17 **thin**: fc mean 0.63; obs mean 0.62, median 0.50 [0.30, 0.90], 10th–90th n/a (under 30) | n=59: fc mean 0.72; obs mean 0.68, median 0.60 [0.38, 0.93], 10th–90th [0.19, 1.21] | n=15 **thin**: fc mean 0.76; obs mean 0.59, median 0.45 [0.25, 0.88], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=5 **thin**: fc mean 1.09; obs mean 1.08, median 1.10 [0.50, 1.20], 10th–90th n/a (under 30) | n=26: fc mean 1.41; obs mean 1.07, median 1.12 [0.57, 1.46], 10th–90th n/a (under 30) | n=3 **thin**: fc mean 1.14; obs mean 1.35, median 1.05 [0.73, 1.83], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=241: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.06], 10th–90th [0.00, 0.27] | n=259: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.04], 10th–90th [0.00, 0.23] | n=100: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=27: fc mean 0.17; obs mean 0.41, median 0.30 [0.12, 0.49], 10th–90th n/a (under 30) | n=59: fc mean 0.17; obs mean 0.33, median 0.23 [0.03, 0.46], 10th–90th [0.00, 0.83] | n=14 **thin**: fc mean 0.18; obs mean 0.28, median 0.05 [0.03, 0.23], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=14 **thin**: fc mean 0.36; obs mean 0.57, median 0.47 [0.20, 0.60], 10th–90th n/a (under 30) | n=58: fc mean 0.37; obs mean 0.51, median 0.38 [0.12, 0.74], 10th–90th [0.02, 1.20] | n=19 **thin**: fc mean 0.38; obs mean 0.64, median 0.25 [0.08, 0.93], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=17 **thin**: fc mean 0.70; obs mean 0.92, median 0.87 [0.20, 1.18], 10th–90th n/a (under 30) | n=53: fc mean 0.71; obs mean 0.85, median 0.84 [0.49, 1.15], 10th–90th [0.24, 1.42] | n=16 **thin**: fc mean 0.74; obs mean 0.62, median 0.54 [0.25, 0.95], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=3 **thin**: fc mean 1.19; obs mean 1.37, median 1.38 [1.28, 1.46], 10th–90th n/a (under 30) | n=28: fc mean 1.43; obs mean 1.27, median 1.29 [0.92, 1.66], 10th–90th n/a (under 30) | n=3 **thin**: fc mean 1.15; obs mean 1.44, median 1.30 [0.91, 1.90], 10th–90th n/a (under 30) |
 
 #### Blend, lead 5
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2710: mean 0.08, median 0.00 [0.00, 0.10] | n=570: mean 0.06, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=553: mean 0.18, median 0.10 [0.00, 0.20] | n=107: mean 0.16, median 0.10 [0.00, 0.20] |
-| Colorado | calendar day | 0.25–0.50 | n=373: mean 0.29, median 0.20 [0.05, 0.40] | n=63: mean 0.27, median 0.15 [0.00, 0.35] |
-| Colorado | calendar day | 0.50–1.00 | n=155: mean 0.40, median 0.30 [0.10, 0.60] | n=20: mean 0.51, median 0.32 [0.18, 0.72] |
-| Colorado | calendar day | >= 1.00 | n=9 **thin**: mean 0.52, median 0.50 [0.10, 0.60] | none |
-| Jackson | calendar day | < 0.10 | n=1013: mean 0.07, median 0.00 [0.00, 0.10] | n=154: mean 0.06, median 0.00 [0.00, 0.10] |
-| Jackson | calendar day | 0.10–0.25 | n=225: mean 0.24, median 0.20 [0.10, 0.30] | n=31: mean 0.16, median 0.10 [0.00, 0.20] |
-| Jackson | calendar day | 0.25–0.50 | n=179: mean 0.30, median 0.20 [0.10, 0.50] | n=42: mean 0.25, median 0.20 [0.03, 0.38] |
-| Jackson | calendar day | 0.50–1.00 | n=94: mean 0.45, median 0.40 [0.12, 0.60] | n=18 **thin**: mean 0.67, median 0.55 [0.40, 0.80] |
-| Jackson | calendar day | >= 1.00 | n=9 **thin**: mean 0.64, median 0.70 [0.40, 0.80] | n=1 **thin**: mean 1.20, median 1.20 [1.20, 1.20] |
-| Utah | calendar day | < 0.10 | n=497: mean 0.08, median 0.00 [0.00, 0.10] | n=94: mean 0.02, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=83: mean 0.26, median 0.10 [0.03, 0.40] | n=19 **thin**: mean 0.14, median 0.05 [0.00, 0.12] |
-| Utah | calendar day | 0.25–0.50 | n=72: mean 0.53, median 0.40 [0.20, 0.80] | n=19 **thin**: mean 0.63, median 0.65 [0.08, 0.90] |
-| Utah | calendar day | 0.50–1.00 | n=73: mean 0.57, median 0.45 [0.20, 0.80] | n=15 **thin**: mean 0.57, median 0.40 [0.20, 0.73] |
-| Utah | calendar day | >= 1.00 | n=35: mean 0.94, median 0.90 [0.45, 1.35] | n=5 **thin**: mean 0.67, median 0.90 [0.25, 1.05] |
-| Utah | stake, 04 MST | < 0.10 | n=493: mean 0.09, median 0.00 [0.00, 0.07] | n=90: mean 0.01, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=86: mean 0.30, median 0.15 [0.02, 0.35] | n=22: mean 0.40, median 0.07 [0.00, 0.62] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=81: mean 0.52, median 0.43 [0.20, 0.69] | n=19 **thin**: mean 0.44, median 0.18 [0.03, 0.89] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=68: mean 0.84, median 0.81 [0.30, 1.25] | n=16 **thin**: mean 0.64, median 0.43 [0.20, 0.77] |
-| Utah | stake, 04 MST | >= 1.00 | n=31: mean 1.17, median 1.18 [0.79, 1.48] | n=5 **thin**: mean 0.82, median 0.93 [0.51, 1.28] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1134: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1576: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=570: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Colorado | calendar day | 0.10–0.25 | n=166: fc mean 0.17; obs mean 0.17, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=387: fc mean 0.17; obs mean 0.19, median 0.10 [0.00, 0.25], 10th–90th [0.00, 0.40] | n=107: fc mean 0.16; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.47] |
+| Colorado | calendar day | 0.25–0.50 | n=145: fc mean 0.35; obs mean 0.27, median 0.10 [0.05, 0.30], 10th–90th [0.00, 0.66] | n=228: fc mean 0.35; obs mean 0.31, median 0.20 [0.05, 0.50], 10th–90th [0.00, 0.70] | n=63: fc mean 0.32; obs mean 0.27, median 0.15 [0.00, 0.35], 10th–90th [0.00, 0.78] |
+| Colorado | calendar day | 0.50–1.00 | n=69: fc mean 0.66; obs mean 0.27, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.70] | n=86: fc mean 0.67; obs mean 0.51, median 0.32 [0.10, 0.70], 10th–90th [0.10, 1.15] | n=20: fc mean 0.61; obs mean 0.51, median 0.32 [0.18, 0.72], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=1 **thin**: fc mean 1.06; obs mean 0.00, median 0.00 [0.00, 0.00], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 1.15; obs mean 0.59, median 0.50 [0.25, 0.70], 10th–90th n/a (under 30) | none |
+| Jackson | calendar day | < 0.10 | n=442: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=571: fc mean 0.02; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=154: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Jackson | calendar day | 0.10–0.25 | n=65: fc mean 0.16; obs mean 0.19, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.56] | n=160: fc mean 0.17; obs mean 0.25, median 0.20 [0.10, 0.33], 10th–90th [0.00, 0.60] | n=31: fc mean 0.18; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.50] |
+| Jackson | calendar day | 0.25–0.50 | n=53: fc mean 0.38; obs mean 0.28, median 0.20 [0.00, 0.40], 10th–90th [0.00, 0.70] | n=126: fc mean 0.35; obs mean 0.31, median 0.20 [0.10, 0.50], 10th–90th [0.00, 0.65] | n=42: fc mean 0.33; obs mean 0.25, median 0.20 [0.03, 0.38], 10th–90th [0.00, 0.69] |
+| Jackson | calendar day | 0.50–1.00 | n=43: fc mean 0.68; obs mean 0.46, median 0.40 [0.20, 0.65], 10th–90th [0.10, 0.98] | n=51: fc mean 0.66; obs mean 0.44, median 0.30 [0.10, 0.60], 10th–90th [0.10, 1.10] | n=18 **thin**: fc mean 0.66; obs mean 0.67, median 0.55 [0.40, 0.80], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=3 **thin**: fc mean 1.08; obs mean 0.53, median 0.40 [0.40, 0.60], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.11; obs mean 0.70, median 0.75 [0.47, 0.88], 10th–90th n/a (under 30) | n=1 **thin**: fc mean 1.10; obs mean 1.20, median 1.20 [1.20, 1.20], 10th–90th n/a (under 30) |
+| Utah | calendar day | < 0.10 | n=244: fc mean 0.00; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=253: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.25] | n=94: fc mean 0.01; obs mean 0.02, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=25: fc mean 0.15; obs mean 0.28, median 0.10 [0.10, 0.40], 10th–90th n/a (under 30) | n=58: fc mean 0.15; obs mean 0.25, median 0.18 [0.01, 0.40], 10th–90th [0.00, 0.54] | n=19 **thin**: fc mean 0.18; obs mean 0.14, median 0.05 [0.00, 0.12], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=15 **thin**: fc mean 0.37; obs mean 0.53, median 0.40 [0.30, 0.55], 10th–90th n/a (under 30) | n=57: fc mean 0.35; obs mean 0.53, median 0.40 [0.15, 0.80], 10th–90th [0.00, 1.19] | n=19 **thin**: fc mean 0.37; obs mean 0.63, median 0.65 [0.08, 0.90], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=17 **thin**: fc mean 0.68; obs mean 0.66, median 0.50 [0.20, 1.10], 10th–90th n/a (under 30) | n=56: fc mean 0.66; obs mean 0.54, median 0.45 [0.19, 0.80], 10th–90th [0.05, 1.02] | n=15 **thin**: fc mean 0.66; obs mean 0.57, median 0.40 [0.20, 0.73], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=2 **thin**: fc mean 1.06; obs mean 1.10, median 1.10 [0.55, 1.65], 10th–90th n/a (under 30) | n=33: fc mean 1.38; obs mean 0.93, median 0.90 [0.45, 1.35], 10th–90th [0.31, 1.72] | n=5 **thin**: fc mean 1.23; obs mean 0.67, median 0.90 [0.25, 1.05], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=244: fc mean 0.01; obs mean 0.10, median 0.00 [0.00, 0.08], 10th–90th [0.00, 0.30] | n=249: fc mean 0.01; obs mean 0.09, median 0.00 [0.00, 0.06], 10th–90th [0.00, 0.28] | n=90: fc mean 0.01; obs mean 0.01, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=23: fc mean 0.15; obs mean 0.34, median 0.14 [0.01, 0.47], 10th–90th n/a (under 30) | n=63: fc mean 0.16; obs mean 0.29, median 0.16 [0.02, 0.34], 10th–90th [0.00, 0.79] | n=22: fc mean 0.17; obs mean 0.40, median 0.07 [0.00, 0.62], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=19 **thin**: fc mean 0.33; obs mean 0.39, median 0.37 [0.24, 0.54], 10th–90th n/a (under 30) | n=62: fc mean 0.36; obs mean 0.56, median 0.43 [0.18, 0.79], 10th–90th [0.00, 1.18] | n=19 **thin**: fc mean 0.33; obs mean 0.44, median 0.18 [0.03, 0.89], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=15 **thin**: fc mean 0.67; obs mean 1.14, median 1.18 [0.42, 1.48], 10th–90th n/a (under 30) | n=53: fc mean 0.69; obs mean 0.75, median 0.72 [0.30, 1.13], 10th–90th [0.07, 1.41] | n=16 **thin**: fc mean 0.75; obs mean 0.64, median 0.43 [0.20, 0.77], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=1 **thin**: fc mean 1.18; obs mean 1.19, median 1.19 [1.19, 1.19], 10th–90th n/a (under 30) | n=30: fc mean 1.34; obs mean 1.17, median 1.17 [0.78, 1.49], 10th–90th [0.47, 1.93] | n=5 **thin**: fc mean 1.19; obs mean 0.82, median 0.93 [0.51, 1.28], 10th–90th n/a (under 30) |
 
 #### Blend, lead 6
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2749: mean 0.08, median 0.00 [0.00, 0.10] | n=554: mean 0.07, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=546: mean 0.19, median 0.10 [0.00, 0.30] | n=119: mean 0.12, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.25–0.50 | n=351: mean 0.27, median 0.15 [0.05, 0.30] | n=73: mean 0.28, median 0.20 [0.05, 0.40] |
-| Colorado | calendar day | 0.50–1.00 | n=146: mean 0.37, median 0.28 [0.10, 0.50] | n=13 **thin**: mean 0.45, median 0.50 [0.20, 0.70] |
-| Colorado | calendar day | >= 1.00 | n=8 **thin**: mean 0.39, median 0.30 [0.10, 0.57] | n=1 **thin**: mean 1.30, median 1.30 [1.30, 1.30] |
-| Jackson | calendar day | < 0.10 | n=1009: mean 0.08, median 0.00 [0.00, 0.10] | n=151: mean 0.06, median 0.00 [0.00, 0.10] |
-| Jackson | calendar day | 0.10–0.25 | n=211: mean 0.23, median 0.20 [0.00, 0.30] | n=40: mean 0.19, median 0.10 [0.00, 0.23] |
-| Jackson | calendar day | 0.25–0.50 | n=190: mean 0.23, median 0.20 [0.00, 0.40] | n=42: mean 0.31, median 0.15 [0.00, 0.47] |
-| Jackson | calendar day | 0.50–1.00 | n=108: mean 0.45, median 0.35 [0.10, 0.70] | n=13 **thin**: mean 0.59, median 0.50 [0.30, 0.80] |
-| Jackson | calendar day | >= 1.00 | n=2 **thin**: mean 0.85, median 0.85 [0.77, 0.93] | none |
-| Utah | calendar day | < 0.10 | n=502: mean 0.09, median 0.00 [0.00, 0.10] | n=96: mean 0.05, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=71: mean 0.32, median 0.20 [0.00, 0.47] | n=13 **thin**: mean 0.15, median 0.10 [0.00, 0.10] |
-| Utah | calendar day | 0.25–0.50 | n=84: mean 0.41, median 0.30 [0.10, 0.66] | n=19 **thin**: mean 0.46, median 0.15 [0.05, 0.80] |
-| Utah | calendar day | 0.50–1.00 | n=80: mean 0.65, median 0.50 [0.25, 0.90] | n=19 **thin**: mean 0.48, median 0.25 [0.00, 0.65] |
-| Utah | calendar day | >= 1.00 | n=23: mean 0.87, median 0.90 [0.38, 1.18] | n=5 **thin**: mean 0.77, median 0.85 [0.80, 0.90] |
-| Utah | stake, 04 MST | < 0.10 | n=491: mean 0.10, median 0.00 [0.00, 0.06] | n=95: mean 0.07, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=87: mean 0.36, median 0.22 [0.07, 0.47] | n=18 **thin**: mean 0.24, median 0.04 [0.00, 0.23] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=80: mean 0.52, median 0.33 [0.10, 0.76] | n=15 **thin**: mean 0.31, median 0.06 [0.00, 0.22] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=79: mean 0.79, median 0.77 [0.27, 1.23] | n=19 **thin**: mean 0.66, median 0.51 [0.07, 0.88] |
-| Utah | stake, 04 MST | >= 1.00 | n=22: mean 1.10, median 1.01 [0.62, 1.68] | n=5 **thin**: mean 0.66, median 0.76 [0.25, 0.95] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1161: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1588: fc mean 0.01; obs mean 0.09, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.21] | n=554: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Colorado | calendar day | 0.10–0.25 | n=176: fc mean 0.17; obs mean 0.19, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.40] | n=370: fc mean 0.16; obs mean 0.20, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.50] | n=119: fc mean 0.16; obs mean 0.12, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] |
+| Colorado | calendar day | 0.25–0.50 | n=130: fc mean 0.35; obs mean 0.26, median 0.10 [0.01, 0.30], 10th–90th [0.00, 0.51] | n=221: fc mean 0.35; obs mean 0.28, median 0.20 [0.05, 0.40], 10th–90th [0.00, 0.70] | n=73: fc mean 0.35; obs mean 0.28, median 0.20 [0.05, 0.40], 10th–90th [0.00, 0.70] |
+| Colorado | calendar day | 0.50–1.00 | n=47: fc mean 0.68; obs mean 0.24, median 0.20 [0.08, 0.30], 10th–90th [0.00, 0.64] | n=99: fc mean 0.65; obs mean 0.44, median 0.30 [0.10, 0.60], 10th–90th [0.00, 1.00] | n=13 **thin**: fc mean 0.68; obs mean 0.45, median 0.50 [0.20, 0.70], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | n=1 **thin**: fc mean 1.00; obs mean 0.00, median 0.00 [0.00, 0.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 1.14; obs mean 0.44, median 0.30 [0.20, 0.65], 10th–90th n/a (under 30) | n=1 **thin**: fc mean 1.29; obs mean 1.30, median 1.30 [1.30, 1.30], 10th–90th n/a (under 30) |
+| Jackson | calendar day | < 0.10 | n=451: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=558: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=151: fc mean 0.02; obs mean 0.06, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Jackson | calendar day | 0.10–0.25 | n=48: fc mean 0.16; obs mean 0.19, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.60] | n=163: fc mean 0.16; obs mean 0.24, median 0.20 [0.10, 0.30], 10th–90th [0.00, 0.60] | n=40: fc mean 0.14; obs mean 0.19, median 0.10 [0.00, 0.23], 10th–90th [0.00, 0.42] |
+| Jackson | calendar day | 0.25–0.50 | n=63: fc mean 0.36; obs mean 0.20, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.58] | n=127: fc mean 0.36; obs mean 0.25, median 0.20 [0.10, 0.40], 10th–90th [0.00, 0.60] | n=42: fc mean 0.36; obs mean 0.31, median 0.15 [0.00, 0.47], 10th–90th [0.00, 0.70] |
+| Jackson | calendar day | 0.50–1.00 | n=42: fc mean 0.66; obs mean 0.41, median 0.35 [0.10, 0.60], 10th–90th [0.00, 0.80] | n=66: fc mean 0.64; obs mean 0.47, median 0.35 [0.10, 0.70], 10th–90th [0.10, 1.10] | n=13 **thin**: fc mean 0.64; obs mean 0.59, median 0.50 [0.30, 0.80], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=2 **thin**: fc mean 1.22; obs mean 0.85, median 0.85 [0.77, 0.93], 10th–90th n/a (under 30) | none | none |
+| Utah | calendar day | < 0.10 | n=244: fc mean 0.00; obs mean 0.10, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=258: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.25] | n=96: fc mean 0.01; obs mean 0.05, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=29: fc mean 0.15; obs mean 0.23, median 0.20 [0.00, 0.50], 10th–90th n/a (under 30) | n=42: fc mean 0.18; obs mean 0.38, median 0.28 [0.05, 0.45], 10th–90th [0.00, 1.09] | n=13 **thin**: fc mean 0.16; obs mean 0.15, median 0.10 [0.00, 0.10], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=20: fc mean 0.35; obs mean 0.38, median 0.30 [0.10, 0.43], 10th–90th n/a (under 30) | n=64: fc mean 0.36; obs mean 0.42, median 0.28 [0.10, 0.70], 10th–90th [0.00, 1.04] | n=19 **thin**: fc mean 0.34; obs mean 0.46, median 0.15 [0.05, 0.80], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=10 **thin**: fc mean 0.68; obs mean 0.95, median 0.60 [0.40, 1.55], 10th–90th n/a (under 30) | n=70: fc mean 0.67; obs mean 0.60, median 0.47 [0.25, 0.90], 10th–90th [0.05, 1.25] | n=19 **thin**: fc mean 0.71; obs mean 0.48, median 0.25 [0.00, 0.65], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | none | n=23: fc mean 1.29; obs mean 0.87, median 0.90 [0.38, 1.18], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 1.21; obs mean 0.77, median 0.85 [0.80, 0.90], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=244: fc mean 0.00; obs mean 0.11, median 0.00 [0.00, 0.08], 10th–90th [0.00, 0.35] | n=247: fc mean 0.01; obs mean 0.09, median 0.00 [0.00, 0.04], 10th–90th [0.00, 0.29] | n=95: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.04] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=27: fc mean 0.16; obs mean 0.36, median 0.23 [0.09, 0.48], 10th–90th n/a (under 30) | n=60: fc mean 0.16; obs mean 0.36, median 0.22 [0.07, 0.46], 10th–90th [0.00, 0.95] | n=18 **thin**: fc mean 0.17; obs mean 0.24, median 0.04 [0.00, 0.23], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=23: fc mean 0.35; obs mean 0.52, median 0.27 [0.05, 0.92], 10th–90th n/a (under 30) | n=57: fc mean 0.37; obs mean 0.51, median 0.35 [0.12, 0.74], 10th–90th [0.00, 1.30] | n=15 **thin**: fc mean 0.34; obs mean 0.31, median 0.06 [0.00, 0.22], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=8 **thin**: fc mean 0.62; obs mean 1.17, median 0.97 [0.51, 1.52], 10th–90th n/a (under 30) | n=71: fc mean 0.71; obs mean 0.75, median 0.77 [0.24, 1.19], 10th–90th [0.00, 1.46] | n=19 **thin**: fc mean 0.70; obs mean 0.66, median 0.51 [0.07, 0.88], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | none | n=22: fc mean 1.38; obs mean 1.10, median 1.01 [0.62, 1.68], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 1.16; obs mean 0.66, median 0.76 [0.25, 0.95], 10th–90th n/a (under 30) |
 
 #### Blend, lead 7
 
-| region | clock | forecast bin | before 2025-26 | 2025-26 (stress test) |
-|---|---|---|---|---|
-| Colorado | calendar day | < 0.10 | n=2735: mean 0.08, median 0.00 [0.00, 0.10] | n=555: mean 0.07, median 0.00 [0.00, 0.10] |
-| Colorado | calendar day | 0.10–0.25 | n=587: mean 0.19, median 0.10 [0.00, 0.28] | n=124: mean 0.15, median 0.10 [0.00, 0.20] |
-| Colorado | calendar day | 0.25–0.50 | n=349: mean 0.26, median 0.15 [0.00, 0.30] | n=69: mean 0.27, median 0.10 [0.00, 0.40] |
-| Colorado | calendar day | 0.50–1.00 | n=123: mean 0.36, median 0.20 [0.10, 0.50] | n=12 **thin**: mean 0.27, median 0.20 [0.00, 0.60] |
-| Colorado | calendar day | >= 1.00 | n=6 **thin**: mean 0.70, median 0.80 [0.23, 1.00] | none |
-| Jackson | calendar day | < 0.10 | n=1011: mean 0.09, median 0.00 [0.00, 0.10] | n=147: mean 0.08, median 0.00 [0.00, 0.10] |
-| Jackson | calendar day | 0.10–0.25 | n=214: mean 0.19, median 0.10 [0.00, 0.30] | n=52: mean 0.16, median 0.10 [0.00, 0.20] |
-| Jackson | calendar day | 0.25–0.50 | n=177: mean 0.26, median 0.20 [0.00, 0.40] | n=37: mean 0.30, median 0.10 [0.00, 0.40] |
-| Jackson | calendar day | 0.50–1.00 | n=110: mean 0.38, median 0.30 [0.10, 0.50] | n=10 **thin**: mean 0.66, median 0.60 [0.43, 0.78] |
-| Jackson | calendar day | >= 1.00 | n=8 **thin**: mean 0.49, median 0.40 [0.10, 0.77] | none |
-| Utah | calendar day | < 0.10 | n=502: mean 0.09, median 0.00 [0.00, 0.10] | n=90: mean 0.06, median 0.00 [0.00, 0.00] |
-| Utah | calendar day | 0.10–0.25 | n=74: mean 0.33, median 0.20 [0.05, 0.40] | n=15 **thin**: mean 0.43, median 0.10 [0.00, 0.62] |
-| Utah | calendar day | 0.25–0.50 | n=79: mean 0.44, median 0.30 [0.10, 0.68] | n=20: mean 0.23, median 0.08 [0.00, 0.33] |
-| Utah | calendar day | 0.50–1.00 | n=72: mean 0.65, median 0.47 [0.25, 0.86] | n=25: mean 0.45, median 0.20 [0.00, 0.80] |
-| Utah | calendar day | >= 1.00 | n=33: mean 0.61, median 0.45 [0.25, 0.90] | n=2 **thin**: mean 0.57, median 0.57 [0.41, 0.74] |
-| Utah | stake, 04 MST | < 0.10 | n=487: mean 0.11, median 0.00 [0.00, 0.08] | n=89: mean 0.07, median 0.00 [0.00, 0.00] |
-| Utah | stake, 04 MST | 0.10–0.25 | n=102: mean 0.35, median 0.20 [0.04, 0.40] | n=20: mean 0.24, median 0.03 [0.00, 0.10] |
-| Utah | stake, 04 MST | 0.25–0.50 | n=63: mean 0.55, median 0.35 [0.14, 0.86] | n=20: mean 0.40, median 0.07 [0.00, 0.79] |
-| Utah | stake, 04 MST | 0.50–1.00 | n=72: mean 0.73, median 0.64 [0.21, 1.18] | n=20: mean 0.57, median 0.43 [0.02, 0.85] |
-| Utah | stake, 04 MST | >= 1.00 | n=35: mean 0.83, median 0.77 [0.29, 1.21] | n=3 **thin**: mean 0.51, median 0.15 [0.12, 0.73] |
+| region | clock | forecast bin | older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |
+|---|---|---|---|---|---|
+| Colorado | calendar day | < 0.10 | n=1187: fc mean 0.01; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] | n=1548: fc mean 0.01; obs mean 0.09, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=555: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Colorado | calendar day | 0.10–0.25 | n=193: fc mean 0.16; obs mean 0.19, median 0.10 [0.00, 0.25], 10th–90th [0.00, 0.40] | n=394: fc mean 0.16; obs mean 0.18, median 0.10 [0.00, 0.29], 10th–90th [0.00, 0.40] | n=124: fc mean 0.17; obs mean 0.15, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.30] |
+| Colorado | calendar day | 0.25–0.50 | n=101: fc mean 0.36; obs mean 0.26, median 0.20 [0.05, 0.30], 10th–90th [0.00, 0.50] | n=248: fc mean 0.35; obs mean 0.26, median 0.15 [0.00, 0.35], 10th–90th [0.00, 0.70] | n=69: fc mean 0.35; obs mean 0.27, median 0.10 [0.00, 0.40], 10th–90th [0.00, 0.80] |
+| Colorado | calendar day | 0.50–1.00 | n=34: fc mean 0.65; obs mean 0.22, median 0.20 [0.00, 0.20], 10th–90th [0.00, 0.67] | n=89: fc mean 0.64; obs mean 0.42, median 0.30 [0.10, 0.60], 10th–90th [0.00, 1.00] | n=12 **thin**: fc mean 0.60; obs mean 0.27, median 0.20 [0.00, 0.60], 10th–90th n/a (under 30) |
+| Colorado | calendar day | >= 1.00 | none | n=6 **thin**: fc mean 1.19; obs mean 0.70, median 0.80 [0.23, 1.00], 10th–90th n/a (under 30) | none |
+| Jackson | calendar day | < 0.10 | n=435: fc mean 0.01; obs mean 0.09, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=576: fc mean 0.02; obs mean 0.09, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=147: fc mean 0.02; obs mean 0.08, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.20] |
+| Jackson | calendar day | 0.10–0.25 | n=59: fc mean 0.16; obs mean 0.14, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.52] | n=155: fc mean 0.17; obs mean 0.21, median 0.10 [0.00, 0.30], 10th–90th [0.00, 0.60] | n=52: fc mean 0.17; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.49] |
+| Jackson | calendar day | 0.25–0.50 | n=62: fc mean 0.37; obs mean 0.16, median 0.10 [0.00, 0.20], 10th–90th [0.00, 0.40] | n=115: fc mean 0.36; obs mean 0.31, median 0.20 [0.10, 0.50], 10th–90th [0.00, 0.80] | n=37: fc mean 0.34; obs mean 0.30, median 0.10 [0.00, 0.40], 10th–90th [0.00, 0.84] |
+| Jackson | calendar day | 0.50–1.00 | n=44: fc mean 0.69; obs mean 0.38, median 0.30 [0.10, 0.53], 10th–90th [0.00, 0.77] | n=66: fc mean 0.62; obs mean 0.38, median 0.30 [0.10, 0.50], 10th–90th [0.10, 0.80] | n=10 **thin**: fc mean 0.64; obs mean 0.66, median 0.60 [0.43, 0.78], 10th–90th n/a (under 30) |
+| Jackson | calendar day | >= 1.00 | n=6 **thin**: fc mean 1.18; obs mean 0.62, median 0.60 [0.35, 0.93], 10th–90th n/a (under 30) | n=2 **thin**: fc mean 1.13; obs mean 0.10, median 0.10 [0.10, 0.10], 10th–90th n/a (under 30) | none |
+| Utah | calendar day | < 0.10 | n=253: fc mean 0.00; obs mean 0.09, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=249: fc mean 0.01; obs mean 0.10, median 0.00 [0.00, 0.10], 10th–90th [0.00, 0.30] | n=90: fc mean 0.01; obs mean 0.06, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.05] |
+| Utah | calendar day | 0.10–0.25 | n=18 **thin**: fc mean 0.16; obs mean 0.37, median 0.25 [0.10, 0.45], 10th–90th n/a (under 30) | n=56: fc mean 0.17; obs mean 0.31, median 0.10 [0.04, 0.40], 10th–90th [0.00, 1.02] | n=15 **thin**: fc mean 0.16; obs mean 0.43, median 0.10 [0.00, 0.62], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.25–0.50 | n=18 **thin**: fc mean 0.34; obs mean 0.51, median 0.35 [0.10, 0.95], 10th–90th n/a (under 30) | n=61: fc mean 0.38; obs mean 0.43, median 0.30 [0.10, 0.65], 10th–90th [0.00, 1.05] | n=20: fc mean 0.36; obs mean 0.23, median 0.08 [0.00, 0.33], 10th–90th n/a (under 30) |
+| Utah | calendar day | 0.50–1.00 | n=13 **thin**: fc mean 0.62; obs mean 0.55, median 0.40 [0.00, 0.40], 10th–90th n/a (under 30) | n=59: fc mean 0.69; obs mean 0.67, median 0.55 [0.32, 0.90], 10th–90th [0.14, 1.40] | n=25: fc mean 0.63; obs mean 0.45, median 0.20 [0.00, 0.80], 10th–90th n/a (under 30) |
+| Utah | calendar day | >= 1.00 | n=1 **thin**: fc mean 1.32; obs mean 0.70, median 0.70 [0.70, 0.70], 10th–90th n/a (under 30) | n=32: fc mean 1.31; obs mean 0.61, median 0.45 [0.24, 0.90], 10th–90th [0.01, 1.33] | n=2 **thin**: fc mean 1.23; obs mean 0.57, median 0.57 [0.41, 0.74], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | < 0.10 | n=247: fc mean 0.00; obs mean 0.11, median 0.00 [0.00, 0.11], 10th–90th [0.00, 0.36] | n=240: fc mean 0.01; obs mean 0.11, median 0.00 [0.00, 0.04], 10th–90th [0.00, 0.36] | n=89: fc mean 0.01; obs mean 0.07, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.06] |
+| Utah | stake, 04 MST | 0.10–0.25 | n=28: fc mean 0.16; obs mean 0.43, median 0.24 [0.05, 0.52], 10th–90th n/a (under 30) | n=74: fc mean 0.17; obs mean 0.32, median 0.19 [0.02, 0.38], 10th–90th [0.00, 0.84] | n=20: fc mean 0.17; obs mean 0.24, median 0.03 [0.00, 0.10], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.25–0.50 | n=16 **thin**: fc mean 0.37; obs mean 0.60, median 0.31 [0.13, 0.80], 10th–90th n/a (under 30) | n=47: fc mean 0.35; obs mean 0.54, median 0.37 [0.14, 0.86], 10th–90th [0.01, 1.19] | n=20: fc mean 0.40; obs mean 0.40, median 0.07 [0.00, 0.79], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | 0.50–1.00 | n=10 **thin**: fc mean 0.58; obs mean 0.63, median 0.38 [0.04, 0.51], 10th–90th n/a (under 30) | n=62: fc mean 0.69; obs mean 0.75, median 0.67 [0.24, 1.18], 10th–90th [0.00, 1.46] | n=20: fc mean 0.64; obs mean 0.57, median 0.43 [0.02, 0.85], 10th–90th n/a (under 30) |
+| Utah | stake, 04 MST | >= 1.00 | n=1 **thin**: fc mean 1.20; obs mean 0.56, median 0.56 [0.56, 0.56], 10th–90th n/a (under 30) | n=34: fc mean 1.29; obs mean 0.83, median 0.77 [0.29, 1.28], 10th–90th [0.03, 1.89] | n=3 **thin**: fc mean 1.16; obs mean 0.51, median 0.15 [0.12, 0.73], 10th–90th n/a (under 30) |
 
 
 ### By site, lead and season (all days, and the two storm-day flags)
