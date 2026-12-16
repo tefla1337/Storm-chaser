@@ -33,10 +33,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
          the results have been seen).
       5. Question 4 (lead time) scorer on the Blend core data.
-      6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (next: Nov 27–30 2019 Utah;
-         then Feb 2021 Jackson or Dec 2021; candidate list is in the Dec 15 harvest notes, rebuilt from
-         `climo` if lost); 1 in 5 spot-checked. Extraction spec v2 on 30 fresh discussions (Sonnet and
-         Haiku against a Fable reference). **None run on Dec 16.**
+      6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
+         next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
+         `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
+         Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and

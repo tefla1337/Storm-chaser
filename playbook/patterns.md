@@ -80,7 +80,7 @@ in the other `[case:1 jackson-2024-01-09]`.
 ~40–50 kt W–SW during snow → significant lift closures, snow still good the next day.
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
-**Inverse:** light wind through a cold storm makes the storm days the best days `[case:1 jackson-2023-01-26]`.
+**Inverse:** light wind through a cold storm makes the storm days the best days `[case:2 jackson-2023-01-26, utah-2020-01-08]`.
 **Evidence:** `[case:14 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06, jackson-2017-02-06, jackson-2024-12-26, jackson-2025-02-01, utah-2024-01-12, utah-2025-12-05]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
 
 ## P7 — Cycle finale (Aybars's favorite target)

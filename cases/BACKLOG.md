@@ -15,7 +15,7 @@ The library leans on 2025–26, a record-warm season. Balance it.
 
 | Gap | Why it matters | Candidates |
 |---|---|---|
-| Missing seasons 2018–19 to 2021–22 (added Dec 13) | No cases from these four seasons; regimes differ by season | filed: jackson-2019-02-23, utah-2021-02-11, utah-2019-02-02, jackson-2020-01-08, jackson-2021-02-02, utah-2021-12-14. Next: a 2021–22 Jackson storm; a Colorado one from any of the four; the same Jan 2020 week in Utah (Collins ~6 ft, ~22:1) as a pair |
+| Missing seasons 2018–19 to 2021–22 (added Dec 13) | No cases from these four seasons; regimes differ by season | filed: jackson-2019-02-23, utah-2021-02-11, utah-2019-02-02, jackson-2020-01-08, jackson-2021-02-02, utah-2021-12-14, utah-2020-01-08 (the Jan 2020 Utah pair). Next: a 2021–22 Jackson storm; a Colorado one from any of the four |
 | Normal and cold seasons, Utah | Most Utah cases are 2025–26 | utah-2024-12 / 2025-01 storms |
 | Normal and cold seasons, Jackson | Same | filed: jackson-2024-01-09 (cold, nearly 4 ft; paired with utah-2024-01-12). More 2022–23 and 2023–24 storms welcome |
 | Wind busts (good totals, bad skiing) | P6 thresholds | filed: jackson-2025-03-13, jackson-2026-03-10 (wind week, little snow), utah-2017-02-06 (Utah SW wind). jackson-2017-02-06 (record AR week, valley windstorm, resort closed). Still wanted: a cold big-total Jackson storm ruined by ridge-top wind |
@@ -84,4 +84,5 @@ the three Colorado cases (one or two AFDs each). jackson-2025-12-17 (D-3 RIW) an
 - jackson-2020-01-08 (missing-seasons gap, chosen from the snow record: ~6.5 ft at Rendezvous in cold westerly flow, two bluebird days inside the cycle, Teton Pass avalanche closure; Jackson Daily Snow posts not found, OpenSnow via Sam's Mountain Collective posts and Alan via Buckrail; Dec 15 2026)
 - jackson-2021-02-02 (missing-seasons gap, from the snow-record candidate list: three storms in six days, ~5 ft at Rendezvous in cold NW flow; Alan and RIW low on both orographic storms, Alan inside on the jet storm; no day-by-day ski report found; Dec 16 2026)
 - utah-2021-12-14 (missing-seasons gap, from the snow-record candidate list: AR-fed cold front with thundersnow, then a "weak" second storm that gave Collins 20" vs ~10–12" called; 42.5" right side up, cold clear Sat finale on a thin faceted pack; Jim away for storm 1, Evan summaries only; Dec 16 2026)
+- utah-2020-01-08 (missing-seasons gap, from the snow-record candidate list; pairs with jackson-2020-01-08: a train of cold, "weak" waves gave Collins 73" at ~22:1 in a week under advisories only; NWS ×4.2 low on storm 1 and ×2.2 on Sat; best days were the light-wind storm days and a mid-cycle bluebird day, a WSW gale spoiled the clearing day; SR-210 closed to ~2 pm Sun after a slide hit a car; Jim away Jan 11–15, Evan summaries only; Dec 16 2026)
 - Seth backfill step 1 complete (Dec 11 2026): colorado-2025-03-23, colorado-2024-12-27, colorado-2024-04-27

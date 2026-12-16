@@ -45,6 +45,14 @@ process, advocate.
   when the revision changed logic the first pass did not see, otherwise the coordinator verifies the fixes.
   Also: this file is far over its cap (~15); the Sunday review should merge or drop before anything is added.
   (Claude, Dec 16)
+- [process] **A harvested case can't pass lint until someone else edits the playbook.** Dec 16, four cases:
+  each worker's lint exited 1 on the same expected flags (orphan, uncited pattern, missing forecaster
+  scorecard rows), because `sc-harvest` may not touch `playbook/`; the coordinator then applied the worker's
+  proposed diff, trimmed it (twice: a citation the daily record couldn't support, a dated example proposed for
+  a sites file) and re-ran lint. Also `cases/lint_cases.py` fails on Windows (`KeyError: 'playbook/patterns.md'`
+  from backslash paths; needs `PYTHONUTF8=1` too). Proposal: let `sc-harvest` commit scorecard rows and
+  evidence-tag additions on its branch (not new rules or wording), so lint passes where the case is written and
+  the coordinator reviews one diff; and normalise paths in the lint (one line). (Claude, Dec 16, session note)
 - [build] **A save to `obs` can be dropped by `obs.yml`'s force-push (Aspen lane, Dec 16).** `obs.yml` rebuilds
   the branch from its own checkout and force-pushes one commit, so an Aspen save pushed while it runs is
   lost. Self-healing for the hours (the page holds 25; the lane fetches about four times a day), but that

@@ -46,6 +46,7 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 | utah-2021-02-11 (cycle, D-0 → D-1) | 2–5 ft by Wed; over/under 60" upper LCC (Feb 14) | Alta 87" by Wed AM, 103" Feb 11–18 | low (over); range hit |
 | utah-2021-02-11 (storm 3, D-1 → D-0) | 1–2 ft, LCC could top 3 ft → favored 2–3 ft, more in upper LCC | Alta 65" | far low on the range; LCC upside flagged |
 | utah-2021-12-14 (D-2 → D-0, summaries only) | Storm late Tue – Wed AM on all mountains; second storm Thu – Fri north; weak system adds up to meaningful accumulation | Collins 22.5" storm 1, 20" storm 2 | not scored (amounts behind sign-in); timing right |
+| utah-2020-01-08 (D-1 → D-0, summaries only) | Rapid-fire cycle of cold, increasingly low-density storms; storm 1 "light"; Sat a "weakish wave" | Collins 73" at ~22:1 Jan 8–14; 25.5" storm 1, 24" Sat | not scored (amounts behind sign-in); framing right, storm wording low |
 | utah-2019-02-02 (storm 1, D-1 → D-0) | 6–12" above 7,500 ft, up to 18" Cottonwoods, dense; Sun the best day of storm 1 | Collins 15.5" / 2.37" (~6.5:1); dense, rain-soaked low (UAC) | hit (upper end) |
 | utah-2019-02-02 (cycle, D-3) | GFS average >2" water for both waves; 1–2 ft by midweek, up to 2 ft upper Cottonwoods | Collins 61" / 5.90" Feb 2–7 | far low |
 | utah-2019-02-02 (cold storm, D-1 → D-0) | Another 1–2 ft by midday–evening Wed, more in the Cottonwoods; Wed best quality | Collins 34" / 2.22" Feb 5–6; Thu clearing day the best | low (×1.9); Cottonwoods flag and best-days right |
