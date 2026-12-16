@@ -54,6 +54,7 @@ readers to official forecasts and road conditions.
 | utah-2025-03-17 (D-0) | Tue "a pretty good powder day"; NWS valley/bench numbers | LCC 30" / 2.05" | qualitative hit |
 | utah-2026-04-02 (D-2) | Laid out GFS 1.88" / 18", HRRR 1.33" / 11", RRFS ~1" / 10" through Apr 1; no own number | Storm 1 6–8" | RRFS/HRRR closer |
 | utah-2021-02-11 (D-2, temps) | GFS arctic surge possible but less likely than ECMWF/GEFS milder air | Cold air stayed east | hit |
+| utah-2021-12-14 (storm 2, D-1) | GFS-derived ~10" for LCC Thu – Fri (quick look; away, no post before storm 1) | Collins 20" / 1.11" | low (×2.0) |
 | utah-2021-02-11 (D-0, 6-day cycle) | "Low expectations" 2.5–5" water / 33–66" at Alta; NAEFS mean ~6" / 100"; surprised if much below | Alta 87" by Wed AM, 103" Feb 11–18; LCC 4.0–6.65" SWE | low (hedged under the NAEFS mean, which verified) |
 
 ## How to weight him

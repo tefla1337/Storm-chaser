@@ -1,7 +1,7 @@
 # Storm patterns
 
 Rule cards (format and promotion ladder in `ROADMAP.md`). Ski verdicts are for a powder chaser.
-Examples and numbers live in the cited cases. Seasons on file: 2016–17, 2017–18, 2018–19, 2020–21, 2022–23, 2023–24, 2024–25, 2025–26
+Examples and numbers live in the cited cases. Seasons on file: 2016–17, 2017–18, 2018–19, 2019–20, 2020–21, 2021–22, 2022–23, 2023–24, 2024–25, 2025–26
 (2025–26 record-warm, so treat single-season rules with care).
 
 ## P1 — Warm southwest flow / atmospheric river under a central Rockies ridge
@@ -36,7 +36,7 @@ across a whole cycle of storms getting colder.
 **Do:** raise the score. Judge the stack from the first cold snow up: a cold half can rescue a
 warm half that rained on the base. On a fresh rain crust, new snow sluffs and slides fast; read
 the avalanche forecast.
-**Evidence:** `[case:16 utah-2019-02-02, utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06, utah-2021-02-11]` `[yours]` `[prior]`
+**Evidence:** `[case:17 utah-2019-02-02, utah-2026-04-02, jackson-2025-12-24, utah-2025-12-24, utah-2026-01-02, jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, utah-2023-02-21, jackson-2025-03-13, jackson-2025-01-01, utah-2025-03-17, jackson-2024-01-09, utah-2018-02-18, utah-2017-02-06, utah-2021-02-11, utah-2021-12-14]` `[yours]` `[prior]`
 **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-15
 
 ## P4 — Weak front with post-frontal northwest flow (Wasatch)
@@ -96,7 +96,7 @@ refresh before the dry spell.
 lighter finale snow and clearer day after. Colorado finale the same day: the local option usually
 wins on cost.
 **Check:** density stack of the last storm; temps and wind for 2–3 days after.
-**Evidence:** `[case:14 utah-2019-02-02, utah-2019-11-25, utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27, colorado-2026-03-06, colorado-2025-03-13, jackson-2026-01-03]` `[yours]`
+**Evidence:** `[case:15 utah-2019-02-02, utah-2019-11-25, utah-2026-04-02, colorado-2025-02-21, colorado-2025-03-23, utah-2025-02-13, jackson-2025-12-27, utah-2025-12-24, utah-2026-01-02, jackson-2025-01-10, colorado-2024-12-27, colorado-2026-03-06, colorado-2025-03-13, jackson-2026-01-03, utah-2021-12-14]` `[yours]`
 **Against:** `[contradicted: 0]`; missed opportunity in utah-2024-01-12.  **Open:** "cool enough" and wind limits.  **Reviewed:** 2026-12-16
 
 ## P8 — Warm cycle, then a cold pattern change

@@ -21,10 +21,10 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 - NWS long-term sections state the post-storm dry pattern plainly (SLC Feb 19 2025 "high
   confidence"; BOU Mar 22 2025 "dry and progressively warmer"; RIW Jan 8 2025 ridge from Tue):
   use them as a second source for the P7 finale tell.
-  `[case:4 utah-2025-02-13, colorado-2025-03-23, jackson-2025-01-10, utah-2019-02-02]`
+  `[case:5 utah-2025-02-13, colorado-2025-03-23, jackson-2025-01-10, utah-2019-02-02, utah-2021-12-14]`
 - Salt Lake City's ensemble ranges for the Cottonwoods have been good (Christmas 2025, Jan 8 2026),
   but its headline level (advisory vs warning) and wording ("moderate") can understate a big
-  storm up high, warm or cold. `[case:5 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26, utah-2021-02-11, utah-2026-12-12]`
+  storm up high, warm or cold. `[case:6 utah-2025-12-24, utah-2026-01-02, utah-2023-02-26, utah-2021-02-11, utah-2026-12-12, utah-2021-12-14]`
 
 ## Calibration so far
 | Case | Office | Call (lead) | Observed | Verdict |
@@ -93,6 +93,9 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2019-02-02 (storm 1, D-2 → D-1) | SLC | Advisory range in the north, amounts suppressed by very low ratios; snow level 7–8 kft | 15.5" from 2.37" (~6.5:1) | hit |
 | utah-2019-02-02 (cold storm, D-5 → D-1) | SLC | "Exceptionally cold", low-density, high accumulation (Jan 31); Winter Storm Warning, long duration (Feb 4) | Collins 34" / 2.22" Feb 5–6 at 6–7% | hit (no mountain number given) |
 | utah-2019-02-02 (pattern, D-5 → D-4) | SLC | Ridging by Fri (Feb 2); dry by Thu AM (Feb 3) | Dry Thu – Sat AM | hit |
+| utah-2021-12-14 (storm 1, D-1) | SLC | Warnings all mountains; 10–18", locally higher in the Cottonwoods | Collins 22.5" / 2.14"; LCC 18–23" (UAC) | hit (upper end; Cottonwoods flag right) |
+| utah-2021-12-14 (storm 2, D-1) | SLC | Around a foot or slightly more, northern mountains; then "a major decrease in expectations", advisory | Collins 20" / 1.11" | low (×1.7); headline understated |
+| utah-2021-12-14 (pattern, D-6 → D-3) | SLC | Sat largely dry under a ridge (Dec 12); dry, cold weekend, good agreement (Dec 15) | Dry Sat – Tue | hit |
 | utah-2022-11-28 (D-0) | SLC | Lake band >80%, CAMs near-unanimous; central Wasatch upgraded to warning | Band formed, went to north/east Salt Lake Valley; Cottonwoods 14–15" | band yes, placement no; warning-level total reached anyway |
 | jackson-2026-03-10 (Thu wind, D-1) | RIW | 700 mb 50–90 kt; 40–60 mph gusts, isolated 70; 60–90% for >55 mph | Tram 69 mph by early Thu, 110 Surprise Pinnacle | hit |
 | utah-2026-04-02 (D-0) | SLC | Progressively colder storms; advisory 4–8" more through Fri AM | ~12" storm 2 | low end / slightly low |
