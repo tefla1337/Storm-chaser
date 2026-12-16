@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- At most two rounds of Claude revision per PR (was three); the reviewer is told so on the PR ("2 rounds of revision from our end MAX, make sure chat knows that by stating so in our pr reply to him"). → `pipeline/REVIEW.md` Mode B
 - ChatGPT's PR reviews restart; Claude's self review is no longer needed ("I'm activating our chatgpt reviewer again for PRs so self review is no longer eeded"). Claude PRs are titled `[SC review] ChatGPT: …` again and follow Mode B; supersedes the Dec 15 pause. → `CLAUDE.md` "Working with ChatGPT", `pipeline/REVIEW.md` Mode B
 - Build work moves to Claude Code; the scans stay as they are; forecast discussions stay in the Project's chats ("I'm going to I start using Claude Code now for the build work (pipeline code, tests, Actions) and keeping the scans where they are and discussions about forecasts here"). → `CLAUDE.md` "Where the work happens", `.claude/`, `PROJECT_INSTRUCTIONS.md`
 - The Aspen station-save lane may be merged on the coordinator's own check, without the full review rounds ("feel free to merge as soon as you deem its ready, i dont think this one needs a full 3 rounds of review unless you do"). Merged as PR 28 on that basis. → `pipeline/aspen_stations.py`, `.github/workflows/aspen_stations.yml`

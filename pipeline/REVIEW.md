@@ -116,7 +116,8 @@ Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Rev
     later step (a definition other code relies on, a count that sets a threshold) gets a proper fix.
   - **A plan or procedure file may not grow by more than about 15 lines in a round.** If a fix needs more,
     cut elsewhere or defer it. A wider scope is Aybars's call: list it as "Scope change proposed", don't make it.
-  - **Three Claude revisions per PR, in total, not per day.** After the third, or as soon as a review raises
+  - **Two Claude revisions per PR at most, in total, not per day (Aybars, Dec 16; was three).** Say so in the
+    first reply on every PR. After the second, or as soon as a review raises
     no error (only additions, or uncertainties already stated), post the closing comment and stop. A later
     review that claims a new error gets one `Claude:` reply and no push.
   - **Closing comment,** headed `## Ready for Aybars`, under 200 words, written for him, not for the
@@ -143,7 +144,7 @@ reviewed by Claude. A same-system review shares the author's blind spots, so it 
   source. It tries to break the PR's main claim before agreeing with it. No changes to files or branches.
 - **Post** one comment, `[Claude independent review] <full head SHA>`, naming the reviewing model: each
   point marked `error` or `addition`, what was reproduced and how, what could not be checked.
-- **The author side** then follows Mode B (scope, proportion, three revisions, closing comment), reading
+- **The author side** then follows Mode B (scope, proportion, two revisions, closing comment), reading
   "ChatGPT" as "the reviewer". The closing comment says the PR was reviewed by Claude only.
 - A ChatGPT comment that still arrives is weighed on its evidence, as before.
 
