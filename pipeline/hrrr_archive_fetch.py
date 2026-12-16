@@ -418,12 +418,13 @@ def decode_hgt(msg, grid):
 
 
 # ---------------------------------------------------------------- one run
-def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_decoder=decode_hgt):
+def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_decoder=decode_hgt, leads=None):
     """(status, detail, rows, hgt, block). status ok | partial | gap. rows: [run_utc, point, lead, valid, apcp,
     asnow] at the nearest cell; block: [run_utc, point, lead, dj, di, apcp, asnow] at the 3x3 cells.
     hgt: {"values": {point: {(dj, di): m}}, "file"} if want_hgt and it could be read, else None. Raises
-    GridChanged or network RuntimeError (run not stored)."""
-    leads = HOURS[run.hour]
+    GridChanged or network RuntimeError (run not stored). leads: default HOURS[run.hour]; the daily RRFS save
+    (rrfs_save.py, part H) passes its own."""
+    leads = HOURS[run.hour] if leads is None else tuple(leads)
     paths = {h: file_path(source, run, h) for h in leads}
     idx, notes, cell_gaps = {}, [], []
     futs = {client.pool.submit(client.get, paths[h] + ".idx"): h for h in leads}

@@ -2,6 +2,8 @@
 """Daily RRFS save: NOAA's RRFS control and ensemble members at our sites (part A), and the Utah "RRFS Snow
 Ensemble" plume picture read by pixel (part B). Kept on the never-pruned runs-<season> branch, under rrfs/.
 Approved Dec 15 2026 as a build-hold exception (DECISIONS.md). Nothing here scores anything.
+Part H (Dec 16 2026, approved with the build work that day): HRRR at the same points, for the scorecard's HRRR
+rows beside RRFS (section PART H below).
 
   rrfs_save.py run --out DIR --sites flow.json --plumes-cfg plumes.json [--plumes PLUMES_DIR]
                    [--from YYYY-MM-DD --to YYYY-MM-DD] [--max-minutes M] [--publish]
@@ -78,12 +80,36 @@ dropping the control, moves the mean by several pixels in any run with spread. A
 compared. Pass: every Utah row of that chart is stored `verified`. Fail, or part A has no complete data for
 the run: stored `unverified` with the reason in `note`. In a dry run the check passes trivially (all zero).
 
-ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; both parts)
+PART H, HRRR (written Dec 16 2026 before any real value was read). NOAA's HRRR (noaa-hrrr-bdp-pds,
+hrrr.YYYYMMDD/conus/hrrr.tHHz.wrfsfcfNN.grib2), read by .idx byte range with hrrr_archive_fetch.py's own
+fetch_run (record choice, duplicate rule, header checks, nearest cell; that script's header), at the same
+points as part A (<CODE> and <CODE>-plume; HRRR is on the same 3 km grid, so a point falls in the same cell).
+The same two run totals, APCP and ASNOW "0-N hour acc". Only the runs and leads the scorecard's rows can use
+(score_forecasts.py header, "HRRR rows"): the same run rule as RRFS, so the same cycles at the same windows.
+Those windows end at the stored hours above, and every one of them falls on these leads (HRRR_LEADS):
+    06z: f01 f02 f05 f24 f25 f26 f29 f30   (morning-of water, station day 08Z: f02-f26; snow for a report
+                                            clock of 06, 07, 08 or 11Z: the run starts at or before the window,
+                                            f00-f24 .. f05-f29; f30: a 05:00 MT clock on the November change
+                                            morning, a 25 h window from 11Z MDT to 12Z MST)
+    12z: f01 f23 f24 f25                   (snow, report clock 12 or 13Z: f00-f24, f01-f25; f23: a 05:00 MT
+                                            clock on the March change morning, 23 h, 12Z MST to 11Z MDT)
+    18z: f14 f38                           (night-before water, station day 08Z: f14-f38)
+No 00z run is read: the rule never picks one at these hours. 14 files a day, two records each, 0.15-1.2 MB a
+record (.idx of Dec 8-16 2026 runs). Measured: 10.1 MB for Dec 8 (all 14 leads); 10.7-16.6 MB a day on Dec 9-16
+(before f23 and f30 were added: two more files a day). So about 10-20 MB a day, against part A's ~420 MB. test_hrrr_rows.py checks these leads
+against the scorer's own run rule for every day of a season and every stored clock. Rows: part H, member
+`hrrr`, var apcp / asnow, value_in in inches; file_value in mm (APCP kg m-2 = mm, 2 decimals; ASNOW the file's m
+x 1000, 1 decimal, as hrrr_archive_fetch stores them), file_units "mm"; point_* the nearest cell. Log lines
+(part H, site *): `fetch` per attempt, `pending` / `gap` / `done` as part A, the same final age (48 h), and a
+run not yet posted while younger than that writes nothing. The 3x3 block and the terrain height are not
+stored. A missing file or record is a gap, never a zero.
+
+ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; all parts)
   run_utc     YYYYMMDDHH of the run start
   site        plume code (CLN, JHRV, ...) at the site's coordinates (flow.json). Part A also writes
               <CODE>-plume, the grid point the Utah plume is drawn for, where that differs (rrfs_plume_points
               in plumes.json; the self-check uses it). Scorers use <CODE>.
-  part        A (NOAA numbers) or B (Utah picture)
+  part        A (NOAA numbers), B (Utah picture) or H (HRRR, member `hrrr`; read like A, see PART H)
   member      A: control, m001, m002, ...   B: mean, vis1..visK (visible members, top to bottom), hidden1..
               (one row per member not visible; numbered only to keep row keys unique)
   var         apcp (water), asnow (NOAA's model snowfall), snow_utah (Utah's snow, picture only)
@@ -118,8 +144,10 @@ when part A failed, after an outage of more than 10 days, or when a dated dispat
 pictures' runs goes first on a branch that does not hold them yet: the first automatic run must finish before
 any dated backfill dispatch.
 Concurrent jobs (publish): a rebase conflict, or a rebase that leaves a unit in two states, is resolved by
-taking the published branch and folding in this job's units (a run's part A, or its part B at one site) where
-they are more final (merge_rrfs); rows of a unit are never mixed.
+taking the published branch and folding in this job's units (a run's part A or part H, or its part B at one
+site) where they are more final (merge_rrfs); rows of a unit are never mixed. Part H follows part A's rules here
+and in the look-back: a dated dispatch (--from/--to) also fetches part H for the range, and a done RRFS run
+costs nothing, so the HRRR backfill is one dispatch.
 Pictures: the 18z run's plume for each site is also kept, shrunk to a 64-colour palette PNG at full size, as
 rrfs/png/<YYYYMMDD>18/<CODE>.png (Aybars, Dec 15). Part B always reads the original from the plumes branch.
 """
@@ -139,6 +167,7 @@ import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from blend_archive_fetch import Client, Grid, NotFound, acc_hours, parse_idx  # noqa: E402
+import hrrr_archive_fetch as haf  # noqa: E402  (part H: HRRR reads, header PART H)
 
 BUCKET = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
 CLOCK_HOURS = (6, 7, 8, 11, 12, 13)
@@ -156,6 +185,8 @@ PNG_KEEP_CYCLE = 18
 COLUMNS = ["run_utc", "site", "part", "member", "var", "lead_h", "valid_utc", "value_in", "file_value",
            "file_units", "point_lat", "point_lon", "point_km", "status", "note"]
 LOG_COLUMNS = ["run_utc", "site", "part", "status", "detail"]
+HRRR_BUCKET = haf.SOURCES["hrrr"]["base"]
+HRRR_LEADS = {6: (1, 2, 5, 24, 25, 26, 29, 30), 12: (1, 23, 24, 25), 18: (14, 38)}   # header, PART H
 PARAMS = {  # var: (idx name, (discipline, category, number), units, inches per unit)
     "apcp": ("APCP", (0, 1, 8), "kg m-2", 1 / 25.4),
     "asnow": ("ASNOW", (0, 1, 29), "m", 1 / 0.0254),
@@ -801,6 +832,9 @@ class Store:
     def a_done(self, run_utc):
         return any(r["part"] == "A" and r["status"] == "done" for r in self.log(run_utc))
 
+    def h_done(self, run_utc):
+        return any(r["part"] == "H" and r["status"] == "done" for r in self.log(run_utc))
+
     def b_done(self, run_utc, code):
         return any(r["part"] == "B" and r["site"] == code and r["status"] != "absent" for r in self.log(run_utc))
 
@@ -837,9 +871,10 @@ class Store:
             "# RRFS save (generated)\n\nWritten by `.github/workflows/rrfs_save.yml` with `pipeline/rrfs_save.py` "
             "on main; the row format,\nthe window rule and the self-check tolerance are in that script's header. "
             "Never pruned.\n`<YYYYMMDD>.csv`: NOAA RRFS control and member run totals (part A) and the Utah plume "
-            "read by pixel\n(part B) for runs starting that UTC day; `<YYYYMMDD>-log.csv`: members found, gaps, "
-            "downloads, refusals.\n`png/<YYYYMMDD>18/<CODE>.png`: the 18z Utah plume, shrunk to 64 colours. "
-            "Sources: NOAA RRFS\n(noaa-rrfs-ops-pds) and the University of Utah Weather Center.\n")
+            "read by pixel\n(part B) for runs starting that UTC day, and HRRR run totals (part H, Dec 16 2026, "
+            "for the scorecard's\nHRRR rows); `<YYYYMMDD>-log.csv`: members found, gaps, downloads, refusals.\n"
+            "`png/<YYYYMMDD>18/<CODE>.png`: the 18z Utah plume, shrunk to 64 colours. Sources: NOAA RRFS\n"
+            "(noaa-rrfs-ops-pds), NOAA HRRR (noaa-hrrr-bdp-pds) and the University of Utah Weather Center.\n")
 
 
 # ================================================================ driver
@@ -905,6 +940,64 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=Fa
         store.put(ru, "A", None, list(merged.values()), logs, keep_status={"fetch"})
         return "done"
     store.put(ru, "A", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
+    return "waiting"
+
+
+def hrrr_rows(raw, run, grid):
+    """hrrr_archive_fetch.fetch_run's nearest-cell rows [run, point, lead, valid, apcp_mm, asnow_mm] -> part H
+    rows; an empty cell (a gap there) gives no row."""
+    out = []
+    for stamp, code, lead, valid, *vals in raw:
+        c = grid.cells[code]
+        for var, v in zip(haf.VARS, vals):
+            if v == "":
+                continue
+            out.append({"run_utc": stamp, "site": code, "part": "H", "member": "hrrr", "var": var, "lead_h": lead,
+                        "valid_utc": valid, "value_in": f"{float(v) / 25.4:.4f}", "file_value": v, "file_units": "mm",
+                        "point_lat": f"{c['lat']:.4f}", "point_lon": f"{c['lon']:.4f}", "point_km": f"{c['km']:.2f}",
+                        "status": "ok", "note": ""})
+    return out
+
+
+def do_part_h(store, client, grid, run, now, fetch=None, reopen=False):
+    """HRRR for one run (header PART H), with part A's final-age rule. Returns 'done' | 'waiting' | 'skipped'.
+    fetch: hrrr_archive_fetch.fetch_run, or a stand-in for tests."""
+    if run.hour not in HRRR_LEADS:
+        return "skipped"
+    ru = f"{run:%Y%m%d%H}"
+    if store.h_done(ru):
+        if not (reopen and any(r["part"] == "H" and r["status"] == "gap" for r in store.log(ru))):
+            return "skipped"
+    fetch = fetch or haf.fetch_run
+    final = (now - run).total_seconds() / 3600 >= FINAL_AGE_H
+    leads = HRRR_LEADS[run.hour]
+    codes = [p["code"] for p in grid.points]
+    old = {(r["site"], int(r["lead_h"]), r["var"]): r for r in store.rows(ru) if r["part"] == "H"}
+    need = [h for h in leads if not all((c, h, v) in old for c in codes for v in haf.VARS)]
+    req0, b0 = client.requests, client.bytes
+    status, detail, raw, _, _ = fetch(client, "hrrr", run, grid, leads=need)
+    merged = dict(old)
+    for r in hrrr_rows(raw, run, grid):   # what is already stored is kept, as in part A
+        merged.setdefault((r["site"], int(r["lead_h"]), r["var"]), r)
+    gaps = []
+    for h in leads:
+        for v in haf.VARS:
+            miss = [c for c in codes if (c, h, v) not in merged]
+            if miss:
+                gaps.append(f"f{h:02d} {v} missing" + ("" if len(miss) == len(codes) else " at " + " ".join(miss)))
+    if not merged and not final:
+        return "waiting"   # not posted yet (or nothing readable): nothing written, the next check tries again
+    logs = [("*", "fetch", f"requests={client.requests - req0} MB={(client.bytes - b0) / 1e6:.1f}"
+                           + (f"; {detail[:300]}" if detail else ""))]
+    if not gaps or final:
+        fetches = [r for r in store.log(ru) if r["part"] == "H" and r["status"] == "fetch"] + [{"detail": logs[0][2]}]
+        req = sum(int(re.search(r"requests=(\d+)", f["detail"]).group(1)) for f in fetches)
+        mb = sum(float(re.search(r"MB=([\d.]+)", f["detail"]).group(1)) for f in fetches)
+        logs += [("*", "gap", g) for g in gaps]
+        logs.append(("*", "done", f"requests={req} MB={mb:.1f} fetches={len(fetches)} leads={','.join(map(str, leads))}"))
+        store.put(ru, "H", None, list(merged.values()), logs, keep_status={"fetch"})
+        return "done"
+    store.put(ru, "H", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
     return "waiting"
 
 
@@ -977,7 +1070,7 @@ def unit_rank(part, log, n_rows):
     Part A: row count first (a unit's rows only ever grow), then done over pending. Part B: verified, then
     unverified, refused, absent (review of PR 21, round 3)."""
     st = {r["status"] for r in log}
-    if part == "A":
+    if part in ("A", "H"):
         return (n_rows, 2 if "done" in st else 1 if st else 0)
     return (max((B_RANK.get(x, 0) for x in st), default=0), n_rows)
 
@@ -1004,7 +1097,7 @@ def merge_rrfs(ours, theirs, only=None):
         trows, tlog = t._load(day)
         units = {(r["run_utc"], r["part"], r["site"] if r["part"] == "B" else "*") for r in orows + olog}
         for run_utc, part, site in sorted(units if only is None else units & set(only)):
-            sel = lambda x: x["run_utc"] == run_utc and x["part"] == part and (part == "A" or x["site"] == site)  # noqa: E731
+            sel = lambda x: x["run_utc"] == run_utc and x["part"] == part and (part != "B" or x["site"] == site)  # noqa: E731
             if (unit_rank(part, [x for x in olog if sel(x)], sum(map(sel, orows)))
                     > unit_rank(part, [x for x in tlog if sel(x)], sum(map(sel, trows)))):
                 trows = [x for x in trows if not sel(x)] + [x for x in orows if sel(x)]
@@ -1039,7 +1132,7 @@ def rrfs_consistent(root):
             if r["status"] in ("done", "pending", "verified", "unverified", "refused", "absent"):
                 states.setdefault(unit, []).append(r["status"])
         for unit, sts in states.items():
-            if unit[1] == "A" and ("done" in sts and "pending" in sts or sts.count("done") > 1):
+            if unit[1] in ("A", "H") and ("done" in sts and "pending" in sts or sts.count("done") > 1):
                 return False
             if unit[1] == "B" and len(sts) > 1:
                 return False
@@ -1095,12 +1188,22 @@ def cmd_run(a):
     start = dt.date.fromisoformat(a.start) if a.start else None
     end = dt.date.fromisoformat(a.end) if a.end else None
     store, client, grid = Store(a.out), Client(threads=a.threads, base=BUCKET), Grid(sites)
+    hclient, hgrid = Client(threads=a.threads, base=HRRR_BUCKET), haf.Grid([dict(x) for x in sites])   # part H
     store.write_readme()
     t0, since = time.time(), 0
     for run in due_runs(now, start, end):
         if time.time() - t0 > a.max_minutes * 60:
             print("::warning::time budget reached; a rerun resumes")
             break
+        if run.hour in HRRR_LEADS:
+            hb0 = hclient.bytes
+            try:
+                sth = do_part_h(store, hclient, hgrid, run, now, reopen=a.reopen_gaps)
+            except Exception as e:  # nothing stored for this run; the next check retries it
+                print(f"::warning::{run:%Y%m%d%H} part H: {e}")
+            else:
+                print(f"{run:%Y%m%d%H} part H {sth} MB={(hclient.bytes - hb0) / 1e6:.1f}", flush=True)
+                since += sth == "done"
         b0 = client.bytes
         try:
             st = do_part_a(store, client, grid, run, now, pc["rrfs_members"], reopen=a.reopen_gaps)
@@ -1128,7 +1231,8 @@ def cmd_run(a):
             gone = log_absent(store, a.plumes, run, codes, now)
             if gone:
                 print(f"{run:%Y%m%d%H} part B absent: {' '.join(gone)}", flush=True)
-    print(f"downloaded {client.bytes / 1e6:.1f} MB in {client.requests} requests")
+    print(f"downloaded {client.bytes / 1e6:.1f} MB in {client.requests} requests (RRFS); "
+          f"{hclient.bytes / 1e6:.1f} MB in {hclient.requests} requests (HRRR, part H)")
     if a.publish:
         publish(a.out, a.branch, f"RRFS save {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}", touched=store.touched)
 

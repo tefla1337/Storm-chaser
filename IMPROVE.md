@@ -129,9 +129,12 @@ process, advocate.
   every other snow pair prints "distance not measured" and stays out of the pooled RRFS figures. (5) Left-out Utah
   charts: none fell in a chosen run through Dec 16; read the bias check again once storms have charts. (6) The obs
   job's checkout of `runs-<season>` has not run in Actions. (7) Snowmass: neither grid point's model terrain height
-  is stored; a change of scored point later would leave rows scored on the old point in the ledger.
-  Deferred from PR 25's review: no baseline on the same days (the Blend, the system's own call), which "does RRFS
-  deserve its night-before weight" needs; an overnight window from hourly SNOTEL to match the 8 pm decision; a run
+  is stored; a change of scored point later would leave rows scored on the old point in the ledger. (8) HRRR rows and
+  the same-day baseline (branch `lane/hrrr-score`, Dec 16): the Blend pairs only from Dec 14 (the lane kept hourly
+  water from Dec 13 23:57Z); the system logs few single-day rows, so the four-way set stays thin; the pooled pairing
+  is CABTP and CLN water and CLN snow only (co-located); Nov 26's SNOTEL day is held only by the obs snapshot of Dec 11,
+  so the HRRR backfill must score before that snapshot ages out (~Jan 10), and its dispatch starts at `from` Nov 25 (UTC run dates: the Nov 26 night-before row uses the 18z Nov 25 run); the obs job's `runs/nbm` checkout has not
+  run in Actions. Deferred from PR 25's review: an overnight window from hourly SNOTEL to match the 8 pm decision; a run
   whose members line lists fewer members is scored as the mean of that smaller set; RRFS saved at each gauge's own
   point (`research/PLAN.md` §6), not only the site point. Proposal: review (5) and (6) after the first week of obs
   runs. (Claude, Dec 16)

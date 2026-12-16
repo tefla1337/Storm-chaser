@@ -260,7 +260,8 @@ day, a night-before and a morning-of run), and `rrfs-model` (NOAA snowfall mean)
 snow, verified charts only) against the resort report, one run per morning. Nobody logs RRFS rows in `live/forecasts.csv`. The two prerequisites
 are met there: windows matched to the observation's own clock (where they can't be, no row and a note), and a
 regression test that RRFS never counts as coverage in the missed-storm list (`test_rrfs_score.py`). Windows,
-run rule and points: `score_forecasts.py` header.
+run rule and points: `score_forecasts.py` header. HRRR rows (Dec 16) use the same runs and windows, and a pairing
+table sets RRFS beside HRRR, the Blend and our own single-day call on the same site-days (same header).
 
 At verification compare the provisional and revised choices with observed timing, reported snow,
 wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside
