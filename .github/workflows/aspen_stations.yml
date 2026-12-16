@@ -1,0 +1,56 @@
+name: Aspen station pages
+
+# Daily save of Aspen's hourly station pages (Aybars, Dec 16 2026, build-hold exception): the Snowmass and
+# Highlands summary tables on weather.aspensnowmass.com hold about 25 hours and keep no archive. Writes only
+# aspen/ on the obs branch (format: pipeline/aspen_stations.py header). Raw and unverified; nothing is scored.
+# Triggers: after every "Archive Utah plumes" run (workflow_run; the scan and cron-job.org dispatch plumes
+# several times a day), throttled so the pages are fetched at most about four times a day (skip while both
+# pages were saved under 5 h ago); two crons as a fallback (GitHub fires about one a day here); and dispatch
+# (`force` ignores the throttle). A 25-hour page means one surviving save a day loses nothing.
+on:
+  workflow_run:
+    workflows: ["Archive Utah plumes"]
+    types: [completed]
+  schedule:
+    - cron: "23 3,15 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Fetch now, ignoring the 5 h throttle"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aspen-stations
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (script)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Stops the job if obs cannot be read (pipeline/checkout_branch.sh), so nothing is published blind.
+      - name: Check out the obs branch
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs archive
+
+      # Writes only archive/aspen/; rebuilds it on the published obs and pushes without force, with retries
+      # (obs.yml force-pushes the branch from its own checkout; see pipeline/README.md for that race).
+      - name: Save
+        run: |
+          git -C archive config user.name "aspen-stations"
+          git -C archive config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/aspen_stations.py run --out archive --publish --branch obs \
+            --min-hours ${{ inputs.force && '0' || '5' }}

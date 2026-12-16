@@ -42,6 +42,7 @@ Dec 11). The sections below give the details for each rung.
     call. Ignore it until a slice has ~5 storms.
   - `climo` (weekly): `latest/climo.md`, only when something is at WATCH or higher (see Think)
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
+  - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored until the Aspen item in `IMPROVE.md` is settled).
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - Pattern discussions (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).

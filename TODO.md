@@ -13,6 +13,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       Divide, low on the Divide" hold this time (Mon night went the other way), and did the trial help or hurt?
 
 ## Dated
+- [ ] **Fri Dec 18:** Aspen station save: confirm `obs` `aspen/log.csv` shows ok saves for both pages each day since Dec 16
+      and no `gap` lines (and that `obs.yml` runs have not dropped a save for more than a day).
 - [ ] **Before any IFS statement at leads 4 to 6, or any GEM statement at Jackson, is used:** check the two
       suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
       water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
