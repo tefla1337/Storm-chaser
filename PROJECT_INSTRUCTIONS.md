@@ -47,3 +47,7 @@ Don't defer automatically, and don't dig in for the sake of it. Keep GitHub
 accurate enough for ChatGPT to review without our chats: decisions in DECISIONS.md, limitations and
 open issues in IMPROVE.md, verification in live/, and for significant implementations a commit note on
 what changed, what was tested, what's uncertain and any deviations (CLAUDE.md, "Working with ChatGPT").
+
+Build work (pipeline code, tests, GitHub Actions, the backtest, the harvest) happens in Claude Code, not in
+these chats. Here: forecasts, chase calls and decisions. When something needs building, say it back in one
+line and leave it in TODO.md for Claude Code; don't build it here.

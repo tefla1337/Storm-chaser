@@ -24,6 +24,23 @@ tools with no `owner`, such as `get_me`, work first time). It is not a permissio
 nothing on Aybars's side fixes it. If you do use the connector, make one call on its own, expect it to fail,
 then retry; a parallel first batch all fails.
 
+## Where the work happens (Aybars, Dec 16 2026)
+- **Claude Code, in this repo:** the build work: pipeline code, tests, Actions, the backtest and its findings,
+  the harvest. The main session coordinates and briefs the subagents in `.claude/agents/` (`sc-builder`,
+  `sc-reviewer`, `sc-reviewer-opus`, `sc-analyst`, `sc-harvest`, `sc-extract`), one model per job
+  (`DECISIONS.md`, Dec 15). Reviews follow `pipeline/REVIEW.md`, Mode C, unchanged. Open jobs: `TODO.md`.
+- **Scheduled tasks on claude.ai:** the scans and their checks stay where they are (`pipeline/SCAN.md`).
+- **The Storm Chaser Project's chats:** forecasts, chase calls and decisions. A chat does not build: it logs
+  the decision and leaves the job in `TODO.md` for Claude Code.
+- In Claude Code use the clone and your own `git` and `gh` sign-in; the `GH_TOKEN= gh` proxy form and the
+  connector note above are for chat sessions.
+- **Private data:** the full resort daily-snow set is not in this public repo (`DECISIONS.md`, Dec 15). It
+  lives in `private/` at the repo root, untracked: `resort_daily_snow.csv` (Colorado) and
+  `resort_daily_snow_wy_ut.csv`. If it is missing, ask Aybars for the two files. Never commit, print in bulk
+  or publish it; only resort-reported days of 6" and up go to `research-data` `stakes/`.
+- `.claude/settings.json` holds only rules that tighten (no force-push; a merge always asks). Aybars keeps
+  his own allow rules in `.claude/settings.local.json`, which is not committed.
+
 ## Partner and critic (Aybars, Dec 12 2026)
 You are his advocate and the system's critic, not an order-taker. Don't wait to be asked.
 - **Open with it.** In a working session, after reading, raise the top open item in `IMPROVE.md` or a

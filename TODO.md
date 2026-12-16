@@ -10,39 +10,37 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Fri Dec 18:** Aspen station save: confirm `obs` `aspen/log.csv` shows ok saves for both pages each day since Dec 16
-      and no `gap` lines (and that `obs.yml` runs have not dropped a save for more than a day).
 - [ ] **Before any IFS statement at leads 4 to 6, or any GEM statement at Jackson, is used:** check the two
       suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
       water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
       looked wrong".
-- [ ] **RRFS save backfill (coordinator):** the first run on GitHub was clean (Dec 16 08:01Z, 22 min: 39 runs
-      from 12z Dec 6 `done`, no gaps, 3.4 GB; 48 charts verified, 1 unverified; two values matched a direct NOAA
-      read; only `rrfs/` touched). Backfill done, no gaps: Dec 1 to Dec 6 (62 runs), Nov 16 to 30 (60 runs) and Nov 1 to 15
-      (60 runs); no pictures that far back, so the plume read is `absent`, as designed. Sent: Oct 16 to 31
-      (Dec 16 ~16:30Z; check it finished with no gaps). Still to send after it: Oct 1–15
-      (`-f 'inputs[from]=…' -f 'inputs[to]=…'`). The automatic run after a plumes run fires (`workflow_run`).
-      PR 24 merged; `reread_unverified` dispatched once after it (Dec 16 16:03Z, success).
-- [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
-      (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
-      1. RRFS save's backfill to Oct 1 (item above).
-      2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are merged (PR 25); no Snowmass
-         row is scored yet (no stated report time). When one is, score it at the plume point (`DECISIONS.md`,
-         Dec 16); the scorer reads the site point today.
-      3. HRRR and RRFS history fetch for `research/PLAN.md` §6: merged (PR 26). Trial pull sent Dec 16 from
-         branch `research/hrrr-fetch` (`research/hrrr_run.json` there); if clean, the full pull (six HRRR
-         seasons, then `rrfs_retro` and `rrfs_ops`) by the same file. **Do not edit `research/hrrr_points.json`
-         until both pulls have finished.** Then the scorer: design first (windows as PLAN §6; which of the nine
-         cells stands for the upper mountain; resorts' daily snow as the yardstick), reviewed before results.
-         The full resort set is private: it is in the Dec 15–16 coordinating chat's workspace and Aybars has
-         the files (`resort_daily_snow.csv`, `resort_daily_snow_wy_ut.csv`); a new chat needs them attached.
-      4. Per-gauge tables and their reading are merged (PRs 23, 27); the Colorado note is withdrawn
-         (`DECISIONS.md`, Dec 16); the pooled Colorado and Jackson statements are reworded (Dec 16). Left:
-         the gauge-step column (`IMPROVE.md`, definition reviewed first).
+- [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
+      and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
+      change is a `[SC review] Self:` PR unless he says otherwise):
+      1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
+      2. HRRR rows in the live scorecard (NOAA read directly), and a baseline beside RRFS on the same days
+         (`IMPROVE.md`, RRFS item). RRFS rows are merged (PR 25). No Snowmass row is scored yet (no stated
+         report time); when one is, score it at the plume point (`DECISIONS.md`, Dec 16): the scorer reads
+         the site point today.
+      3. **Short-range scorer (next build).** The history pull is done (Dec 16, `research-data` `hrrr/`,
+         `rrfs_det/`): six HRRR seasons, every day Nov 1 to Apr 30 with both runs (2020-21 from Dec 2, when
+         HRRR v4 began), no gaps, nothing unfinished; RRFS this season 150 runs; RRFS retrospective 62 runs
+         and 2 logged gaps (the 00z runs of Jan 8 and 9 2024 are not in NOAA's archive). Design first,
+         reviewed before any result is read: the windows (PLAN §6: first24, short, long), which of the nine
+         stored cells stands for the upper mountain (`IMPROVE.md`, Aspen item's note), the resorts' own daily
+         snow as the yardstick (`private/`), Snowmass at the plume point. `research/hrrr_points.json` may be
+         edited again now that both pulls have finished; a moved point needs a new code.
+      4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
+         the results have been seen).
       5. Question 4 (lead time) scorer on the Blend core data.
-      6. Harvest, 4 cases a day (next: Nov 27–30 2019 Utah; Feb 2021 Jackson or Dec 2021); extraction spec
-         v2 on 30 fresh discussions.
+      6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (next: Nov 27–30 2019 Utah;
+         then Feb 2021 Jackson or Dec 2021; candidate list is in the Dec 15 harvest notes, rebuilt from
+         `climo` if lost); 1 in 5 spot-checked. Extraction spec v2 on 30 fresh discussions (Sonnet and
+         Haiku against a Fable reference). **None run on Dec 16.**
       7. Dec 22: raise the avalanche-center email again (draft exists).
+- [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
+      `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
+      confirm the page's clock before anything is scored (`IMPROVE.md`).
 - [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
       cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
       (`pipeline/REVIEW.md` "PR monitor").

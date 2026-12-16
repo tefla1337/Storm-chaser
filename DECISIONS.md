@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- Build work moves to Claude Code; the scans stay as they are; forecast discussions stay in the Project's chats ("I'm going to I start using Claude Code now for the build work (pipeline code, tests, Actions) and keeping the scans where they are and discussions about forecasts here"). → `CLAUDE.md` "Where the work happens", `.claude/`, `PROJECT_INSTRUCTIONS.md`
 - The Aspen station-save lane may be merged on the coordinator's own check, without the full review rounds ("feel free to merge as soon as you deem its ready, i dont think this one needs a full 3 rounds of review unless you do"). Merged as PR 28 on that basis. → `pipeline/aspen_stations.py`, `.github/workflows/aspen_stations.yml`
 - PR 26 (HRRR six-season and RRFS history fetch) merged, reviewed by Claude only; the trial pull, then the full pull if the trial is clean, are approved. → `pipeline/hrrr_archive_fetch.py`, `research/PLAN.md` §6
 - Save Aspen's hourly station pages (Snowmass and Highlands summaries on `weather.aspensnowmass.com`) every day: approved as a build-hold exception ("Yes, save them"). Nothing from them is scored until the stations' positions, heights and clock are confirmed. → `IMPROVE.md` (Aspen item), the lane's PR

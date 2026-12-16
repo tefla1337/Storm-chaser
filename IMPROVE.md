@@ -31,6 +31,18 @@ process, advocate.
   resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
   results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16.
   (Claude, Dec 15, 16)
+- [process] **Review depth is the same for every PR, and second passes cost about as much as first ones.**
+  Evidence (Dec 16, six PRs): a blind reviewer used roughly 200k to 360k tokens per PR across two passes.
+  What the first passes bought: a headline finding overturned (PR 27: the Loveland Basin result was the
+  gauge's 0.1" step), a wrong outside fact (PR 25: Winter Park's report clock), five errors and a better
+  test window (PR 26). What the second passes bought: confirmation, plus one safe-side item (PR 24) and two
+  one-clause points (PR 26). Aybars chose a lighter route twice the same day (the Aspen lane on the
+  coordinator's check; the rewording with a self-check) and nothing was lost. Proposal, for
+  `pipeline/REVIEW.md` Mode C: full blind review for anything that produces a number he acts on (scorers,
+  findings) or writes beside a live lane; coordinator's check for small lanes and text; a second pass only
+  when the revision changed logic the first pass did not see, otherwise the coordinator verifies the fixes.
+  Also: this file is far over its cap (~15); the Sunday review should merge or drop before anything is added.
+  (Claude, Dec 16)
 - [build] **A save to `obs` can be dropped by `obs.yml`'s force-push (Aspen lane, Dec 16).** `obs.yml` rebuilds
   the branch from its own checkout and force-pushes one commit, so an Aspen save pushed while it runs is
   lost. Self-healing for the hours (the page holds 25; the lane fetches about four times a day), but that

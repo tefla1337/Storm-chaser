@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# Private data (full resort daily-snow set; DECISIONS.md Dec 15) and personal Claude Code settings: never committed
+private/
+.claude/settings.local.json
