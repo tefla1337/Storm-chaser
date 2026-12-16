@@ -14,6 +14,12 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- PR 23 (per-gauge tables for the Blend backtest) merged. → `research/PLAN.md` "Known limits"
+- What matters for a chase is the resort's official snowfall. Gauges are for dialling in the forecasting,
+  and have a more limited use for chase decisions even where one sits close to its forecast point, because
+  mountain snowfall varies over short distances. So: findings from gauges are worded as about the forecast
+  at the gauge, never as what a resort will report; the resort's own daily snow is the yardstick wherever
+  it exists. → `research/PLAN.md` §6, `IMPROVE.md` (scorecard and pairing items)
 - Snowmass: both points keep being saved (ours and the Utah plume's); which one is scored is decided at the
   scorecard PR, once the grid cell holding the resort is confirmed. Until then the plume's point is the
   default for anything read off the picture. → `pipeline/plumes.json` `rrfs_plume_points`
