@@ -368,7 +368,9 @@ in (d), too few days to settle it), and say plainly that the rain/snow line is n
 **Which windows test which claim (Dec 16, PR 26 review; definitions in `pipeline/hrrr_archive_fetch.py`'s
 header):** (e) is tested at the resorts by *first24* (the 12z run of the day before the report morning, f00 to
 f24, wholly inside the first 24 h; f00 to f23 in daylight time) against *long* (the 12z run two days before,
-f24 to f48, wholly beyond; f23 to f47 in daylight time): the same cycle, day 1 against day 2. *Short* (00z, ending 32 to 36 h out) against *long*
+f24 to f48, wholly beyond): the same cycle, day 1 against day 2. In daylight time first24 is 23 h, so
+compare it with the same 23 valid hours of long (f24 to f47, stored), not long's 24 h window, and say that
+both are 23 h against a 24 h report (324 of 1,087 resort mornings; final review of PR 26). *Short* (00z, ending 32 to 36 h out) against *long*
 is a 12-hour difference with short straddling hour 24: a weaker test, and the only one at the gauges, where
 first24 covers 20 h (SNOTEL) or 23 h (Collins) of the 24. For (b), *long* (12z of S-1) is the window nearest
 the Blend's lead 1 (its 07z run of S-1), 5 h newer; short is 17 h newer.

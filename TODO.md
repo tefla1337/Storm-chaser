@@ -30,10 +30,13 @@ item when it's done (CLAUDE.md, "One home per fact").
       2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are merged (PR 25); no Snowmass
          row is scored yet (no stated report time). When one is, score it at the plume point (`DECISIONS.md`,
          Dec 16); the scorer reads the site point today.
-      3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
-         day 2, water and snowfall; then its scorer, with the resorts' daily snow as Colorado's yardstick. The
-         full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
-         (`resort_daily_snow.csv`); a new chat needs it attached.
+      3. HRRR and RRFS history fetch for `research/PLAN.md` §6: merged (PR 26). Trial pull sent Dec 16 from
+         branch `research/hrrr-fetch` (`research/hrrr_run.json` there); if clean, the full pull (six HRRR
+         seasons, then `rrfs_retro` and `rrfs_ops`) by the same file. **Do not edit `research/hrrr_points.json`
+         until both pulls have finished.** Then the scorer: design first (windows as PLAN §6; which of the nine
+         cells stands for the upper mountain; resorts' daily snow as the yardstick), reviewed before results.
+         The full resort set is private: it is in the Dec 15–16 coordinating chat's workspace and Aybars has
+         the files (`resort_daily_snow.csv`, `resort_daily_snow_wy_ut.csv`); a new chat needs them attached.
       4. Per-gauge tables and their reading are merged (PRs 23, 27); the Colorado note is withdrawn
          (`DECISIONS.md`, Dec 16); the pooled Colorado and Jackson statements are reworded (Dec 16). Left:
          the gauge-step column (`IMPROVE.md`, definition reviewed first).

@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- PR 26 (HRRR six-season and RRFS history fetch) merged, reviewed by Claude only; the trial pull, then the full pull if the trial is clean, are approved. → `pipeline/hrrr_archive_fetch.py`, `research/PLAN.md` §6
 - Save Aspen's hourly station pages (Snowmass and Highlands summaries on `weather.aspensnowmass.com`) every day: approved as a build-hold exception ("Yes, save them"). Nothing from them is scored until the stations' positions, heights and clock are confirmed. → `IMPROVE.md` (Aspen item), the lane's PR
 - Snowmass is scored at the Utah plume's point (39.173, -106.953): about three-quarters up the High Alpine lift line. In general the upper mountain is what Aybars cares about at a resort, so a resort's forecast point should sit there. Both Snowmass points keep being saved. → `pipeline/plumes.json` `rrfs_plume_points`, `research/hrrr_points.json` (`R-SNOWMASS-PLUME`, PR 26); applies when Snowmass first gets a scored row and in the HRRR scorer's design
 - The rewording of the pooled Colorado and Jackson statements goes straight to main with a self-check, no PR ("Just implement with a self check, and report back to me i dont want a new PR for this"). → `research/backtest.md`, `playbook/model-trust.md`, `IMPROVE.md`

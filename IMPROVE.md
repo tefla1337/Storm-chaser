@@ -31,6 +31,13 @@ process, advocate.
   resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
   results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16.
   (Claude, Dec 15, 16)
+- [build] **Short-range fetch: two limits left by the final review of PR 26 (Dec 16).** (1) A point moved
+  between the HRRR pull and the RRFS pull is not stopped: the moved-point check looks only in the label's own
+  directory (`hrrr/` or `rrfs_det/`). Harmless while `research/hrrr_points.json` is untouched until both
+  pulls finish; proposal: check across both directories (one line). (2) The lane's README has no expected-run
+  count, so "0 unfinished" does not prove a season complete (a job that dies is red but leaves no row);
+  after the full pull, count stored run-days per season against the calendar. Also: a masked value is
+  stored empty but not logged (none in 362 real runs).
 - [gap] **Aspen's own hourly station pages are not saved, and they hold only about 25 hours.** Aybars, Dec 16:
   `weather.aspensnowmass.com/snowmass-summary.html` and `/highlands-summary.html`. Read Dec 16: hourly rows
   (Snowmass: Timberline and Mid Alt total and new snow, and a Timberline block with 1 h, 12 h and 24 h new
