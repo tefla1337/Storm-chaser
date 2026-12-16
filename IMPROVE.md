@@ -38,6 +38,7 @@ process, advocate.
   after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
   day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
   (Claude, Dec 15)
+- [build] **RRFS save: a borrowed line width is not checked against the legend (final review of PR 24, Dec 16).** A panel with no clear column takes the other panel's raw width (`read_plume`), so on a run ending in the hour snow starts the water hours read below zero, are dropped, and the chart is stored `unverified` (reviewer's cuts of two real charts: 23 px and 14 px borrowed against a 9 px legend; 10 of 56 pictures have an hour where a run ending there would meet this). Nothing wrong is stored and it is no step back. Proposal: test the borrowed width against the legend sample too (one line, plus a fixture); also watch on the first long heavy storm whether the tightened steep test leaves more water hours out of the NOAA comparison.
 - [build] **RRFS save: open points from the build (branch `lane/rrfs-save`).** (1) The workflow has not run in
   Actions yet (tesseract install, the push to `runs-<season>` beside `keep_runs.yml`); the script ran locally on 8
   real cycles. (2) Snowmass: the Utah plume is drawn for 39.173, -106.953, ~1.9 km from `flow.json`'s point and a
