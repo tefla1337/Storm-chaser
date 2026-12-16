@@ -14,7 +14,7 @@ the Blend, late January 2024 to April 2025 for the others.
 ## What this means for Aybars (two seasons, the provider's archive)
 - **Alta/Snowbird, the Blend [F].** *1 to 2 days:* said under 0.10", nothing or a trace fell three days in four (75th
   percentile 0.00–0.05", n=87–107); said 0.25–0.50", the median day gave 0.20–0.29" at the gauges and the Collins stake
-  (quartiles 0.10–0.61", n=20–25, 2024–25 only; six seasons disagree: last section); **said 0.50" or more: 6–19 days
+  (quartiles 0.10–0.61", n=20–25, 2024–25 only; six seasons: so at the gauges, slightly over at the stake, last section); **said 0.50" or more: 6–19 days
   a cell, see Table 3.** *3 to 6 days:* the six 0.50–1.00" cells with 20 days have medians 0.45–0.78" and 25th
   percentiles 0.08–0.41" (n=20–22): "a storm is likely", not an amount.
 - **Alta/Snowbird, raw global models, 1 to 2 days [F]** (Table 2; GFS is refused past that). IFS 0.25 is too dry to
@@ -126,7 +126,7 @@ post-patch (Table 3), unless they name another.** "80%" is a cell's 10th–90th 
 - **Alta, 1 to 2 days.** Said 0.50–1.00": the Collins stake got a median 0.90", 80% of days 0.37–0.42" to 1.43–1.58"
   (n=50, 57); the SNOTEL gauges 0.65–0.68", 80% 0.25" to 1.05–1.26" (n=52, 60). Said 1.00"+ at L1: stake 1.40", 80%
   0.85–2.13" (n=37); gauges 1.10", three days in four under the 1.50" mean forecast (n=41). It read low against the
-  stake on 0.25–1.00" days (median minus mean forecast +0.03" to +0.23", mine), not above (-0.05"), not against the
+  stake on 0.25–1.00" days (median minus mean forecast +0.03" to +0.23", mine), not above (-0.05" at L1, -0.11" at L2, n=29), not against the
   gauges (0.00" to -0.40"). **Each gap, stake to gauges too, is narrower than its cell's 25th–75th** (0.29–0.81").
 - **Alta, 3 to 7 days.** Said 0.50–1.00": the stake's median held at 0.67–0.84" (gauges 0.45–0.65"; n=53–71); the low
   end goes: 10th percentile 0.29", 0.24", 0.07", 0.00", 0.00" from L3 to L7. Said 1.00"+ at L7: stake 0.77" (n=34).
@@ -157,8 +157,10 @@ post-patch (Table 3), unless they name another.** "80%" is a cell's 10th–90th 
 - **Agree.** Dry days at Alta (under 0.10", L1–L2: 75th percentile 0.00–0.05" there, 0.01–0.05" here, n=262–269). Alta,
   L3–L6, "a storm is likely, not an amount" (0.50–1.00": medians 0.45–0.78", 25th percentiles 0.08–0.41" there, n=20–22;
   0.45–0.84", 0.19–0.49" here, n=53–71). Jackson's gauges (0.50–1.00" at L1: 0.40" there, 0.50" here, n=91).
-- **Disagree: "moderate numbers land at or under what they say"** (Alta, 0.25–0.50", L1–L2): 0.20–0.29" there (n=20–25,
-  2024–25); here 0.35" at the gauges, 0.39–0.45" at the stake (n=54–58). Inside either spread; 2024–25 is in both.
+- **Partly disagree: "moderate numbers land at or under what they say"** (Alta, 0.25–0.50", L1–L2: 0.20–0.29" there,
+  n=20–25, 2024–25). Here it holds at the gauges (0.35" against a 0.36–0.37" mean forecast, n=54–58); the stake is over
+  by +0.03" to +0.08" (0.39–0.45", n=55–57), inside either spread, and 2024–25 is in both. It fails at the stake one bin
+  up: 0.50–1.00" days ran +0.16" and +0.23" over the mean forecast (n=50, 57; mine).
 - **Partly disagree: Colorado at L1** (0.50–1.00": 0.60", 0.70" there, n=33, 28; 0.50" here, n=127). **Disagree:
   Phillips Bench** (L1, n=152: 0.23" in [S] against 0.17", 0.15" observed; 0.18", 0.19" in [S6]; two-season proposal 6).
 
@@ -172,13 +174,13 @@ post-patch (Table 3), unless they name another.** "80%" is a cell's 10th–90th 
 
 ### Proposals from the six seasons (nothing edited). Ladder: 20+ site-days, a held-out season that does not contradict
 1. **"NBM in LCC" (To track): rewrite its backtest sentence.** Keep "holds most of the stake's water over a season"
-   ([S6], L1: 0.23–0.30" a day against 0.27–0.37", n=152–153; 2025–26, 0.20" against 0.21": does not contradict). Drop
-   "moderate numbers land at or under what they say" (contradicted, above). Replace "0.50"+ untested" with the Alta 1 to
+   ([S6], L1: 0.23–0.30" a day against 0.27–0.37", n=152–153; 2025–26, 0.20" against 0.21": does not contradict). Narrow
+   "moderate numbers land at or under what they say" to the gauges (it holds there; not at the stake, above). Replace "0.50"+ untested" with the Alta 1 to
    2 day bullet, `[backtest: n=37–60 a cell]`, "v4.0–4.2, not today's". 2025–26: too thin to tell (n=6–17).
 2. **A range reading, description only; one day, not a trip.** Stake, said 0.50–1.00": 80% of days fell between 0.37"
    and 1.43" at L1, 0.42" and 1.58" at L2 (n=50, 57). 2025–26: too thin to tell (n=15–17); ladder condition not shown.
 3. **Lead-time table, 4–6 day row: supported; widen its tag** (n=20–36 now). Stake, said 0.50–1.00" at L4–L6: 80% from
-   0.00–0.24" up to 1.41–1.46" (n=53–71). "A likely storm" is weaker off the stake (25th percentile 0.10–0.30",
+   0.00–0.24" up to 1.41–1.46" (n=53–71). "A likely storm" is weaker in Jackson and Colorado (25th percentile 0.10–0.30",
    n=51–99). 2025–26: too thin to tell at Alta (n=15–19).
 4. **`sites/alta-snowbird.md`, candidate `observed` note: stake and SNOTEL differ.** [S6]: Collins above Snowbird SNOTEL
    in all six seasons (0.19–0.37" a day against 0.15–0.31", n=151–153); 2025–26 does not contradict.
