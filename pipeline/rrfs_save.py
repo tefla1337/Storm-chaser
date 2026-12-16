@@ -96,9 +96,11 @@ retries the gaps of a date range. Part B: a picture is read once part A is done 
 waits until 96 h (PICTURE_FINAL_H), past the plume fetch's ~72 h look-back and the plumes branch's 4 days.
 The automatic look-back (WINDOW_H, 10 days) is longer than both, so a check that lands any time in that span
 does what is due; GitHub's cron fires about once a day here, so this does not rely on a check in a narrow band.
-A run never seen within 10 days needs a dispatch with --from/--to. Part A for a run runs before its pictures
-are read in the same job, so a picture is read without part A only after part A failed or an outage of more
-than 10 days.
+A run never seen within 10 days needs a dispatch with --from/--to. A job fetches part A only for the runs in
+its range, then reads every picture on `plumes`. So a picture is read without part A (and stays `unverified`)
+when part A failed, after an outage of more than 10 days, or when a dated dispatch whose range leaves out the
+pictures' runs goes first on a branch that does not hold them yet: the first automatic run must finish before
+any dated backfill dispatch.
 Concurrent jobs (publish): a rebase conflict, or a rebase that leaves a unit in two states, is resolved by
 taking the published branch and folding in this job's units (a run's part A, or its part B at one site) where
 they are more final (merge_rrfs); rows of a unit are never mixed.
@@ -735,6 +737,7 @@ class Store:
     def __init__(self, out):
         self.root = pathlib.Path(out) / "rrfs"
         self.cache = {}
+        self.touched = set()  # units written by this process: (run_utc, part, site or "*"), for publish
 
     def _load(self, day):
         if day not in self.cache:
@@ -765,6 +768,7 @@ class Store:
     def put(self, run_utc, part, site, rows, logs, keep_status=()):
         """Replace this run's rows for the part (and site, for B) and its log lines (except those whose status
         is in keep_status), add the new log lines, write the day."""
+        self.touched.add((run_utc, part, "*" if site is None else site))
         day = run_utc[:8]
         old_rows, old_log = self._load(day)
         keep = [r for r in old_rows if not (r["run_utc"] == run_utc and r["part"] == part
@@ -917,20 +921,26 @@ def git(d, *args, check=True):
     return subprocess.run(["git", "-C", str(d), *args], check=check, capture_output=True, text=True)
 
 
-def unit_rank(part, log):
-    """How final one unit's state is: part A of a run, or part B of a run at one site. Higher wins a merge."""
+B_RANK = {"verified": 4, "unverified": 3, "refused": 2, "absent": 1}
+
+
+def unit_rank(part, log, n_rows):
+    """How complete one unit is: part A of a run, or part B of a run at one site. Higher wins a merge.
+    Part A: row count first (a unit's rows only ever grow), then done over pending. Part B: verified, then
+    unverified, refused, absent (review of PR 21, round 3)."""
     st = {r["status"] for r in log}
     if part == "A":
-        return (2 if "done" in st else 1 if st else 0, -sum(r["status"] in ("gap", "pending") for r in log))
-    return (2 if st - {"absent"} else 1 if st else 0, 0)
+        return (n_rows, 2 if "done" in st else 1 if st else 0)
+    return (max((B_RANK.get(x, 0) for x in st), default=0), n_rows)
 
 
-def merge_rrfs(ours, theirs):
+def merge_rrfs(ours, theirs, only=None):
     """Fold the rrfs/ tree `ours` into `theirs` (both directories) unit by unit, for a publish whose rebase
     conflicted: two jobs wrote the same day file. A unit is a run's part A, or a run's part B at one site; its
     rows and log lines move together, from whichever side is more final (ties keep theirs, the published one).
     Units are never mixed, so nothing is duplicated and no row is lost. Other files: ours fills what theirs
-    lacks. Returns the number of units taken from ours."""
+    lacks. only: the units this job wrote ((run_utc, part, site or "*"), Store.touched); other units in its
+    tree are a stale copy of the branch and are never folded in. Returns the number of units taken from ours."""
     ours, theirs = pathlib.Path(ours), pathlib.Path(theirs)
     taken = 0
     day_file = re.compile(r"(\d{8})(-log)?\.csv")
@@ -945,9 +955,10 @@ def merge_rrfs(ours, theirs):
         orows, olog = o._load(day)
         trows, tlog = t._load(day)
         units = {(r["run_utc"], r["part"], r["site"] if r["part"] == "B" else "*") for r in orows + olog}
-        for run_utc, part, site in sorted(units):
+        for run_utc, part, site in sorted(units if only is None else units & set(only)):
             sel = lambda x: x["run_utc"] == run_utc and x["part"] == part and (part == "A" or x["site"] == site)  # noqa: E731
-            if unit_rank(part, [x for x in olog if sel(x)]) > unit_rank(part, [x for x in tlog if sel(x)]):
+            if (unit_rank(part, [x for x in olog if sel(x)], sum(map(sel, orows)))
+                    > unit_rank(part, [x for x in tlog if sel(x)], sum(map(sel, trows)))):
                 trows = [x for x in trows if not sel(x)] + [x for x in orows if sel(x)]
                 tlog = [x for x in tlog if not sel(x)] + [x for x in olog if sel(x)]
                 taken += 1
@@ -987,7 +998,7 @@ def rrfs_consistent(root):
     return True
 
 
-def publish(out, branch, message, tries=8):
+def publish(out, branch, message, tries=8, touched=None):
     """Commit rrfs/ only and push. keep_runs.yml writes other files of the same branch, and two runs of this
     lane can overlap (a backfill dispatch beside the automatic run). If a rebase conflicts, or succeeds but
     leaves a day file inconsistent (rrfs_consistent), the published branch is taken as it is and this job's
@@ -1008,7 +1019,7 @@ def publish(out, branch, message, tries=8):
                     git(out, "rebase", "--abort", check=False)
                 if not ok or not rrfs_consistent(pathlib.Path(out) / "rrfs"):
                     git(out, "reset", "-q", "--hard", f"origin/{branch}")
-                    n = merge_rrfs(snap, pathlib.Path(out) / "rrfs")
+                    n = merge_rrfs(snap, pathlib.Path(out) / "rrfs", touched)
                     git(out, "add", "rrfs")
                     if git(out, "diff", "--cached", "--quiet", check=False).returncode == 0:
                         return False  # everything this job had was already published
@@ -1051,7 +1062,7 @@ def cmd_run(a):
         print(f"{run:%Y%m%d%H} part A {st} MB={(client.bytes - b0) / 1e6:.1f}", flush=True)
         since += st == "done"
         if a.publish and since >= a.batch:
-            publish(a.out, a.branch, f"RRFS save to {run:%Y%m%d%H}")
+            publish(a.out, a.branch, f"RRFS save to {run:%Y%m%d%H}", touched=store.touched)
             store.cache = {}  # the publish may have folded in another job's files
             since = 0
     if a.plumes:
@@ -1071,7 +1082,7 @@ def cmd_run(a):
                 print(f"{run:%Y%m%d%H} part B absent: {' '.join(gone)}", flush=True)
     print(f"downloaded {client.bytes / 1e6:.1f} MB in {client.requests} requests")
     if a.publish:
-        publish(a.out, a.branch, f"RRFS save {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}")
+        publish(a.out, a.branch, f"RRFS save {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}", touched=store.touched)
 
 
 def main(argv=None):

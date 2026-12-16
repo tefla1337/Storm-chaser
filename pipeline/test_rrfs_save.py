@@ -547,4 +547,77 @@ with tempfile.TemporaryDirectory() as t:
     # and the other order: the job with the less final unit publishes last and must not overwrite
     check(r.publish(T / "two", "runs-x", "two again") is False, "nothing new to publish")
 
+    # review round 3, error 1: a repaired run (more rows, two gap lines) must not be replaced by a stale
+    # clone's older copy (fewer rows, one gap line) that the stale job never wrote
+    sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(T / "stale"))
+    sh("git", "config", "user.name", "stale", cwd=T / "stale")
+    sh("git", "config", "user.email", "s@t", cwd=T / "stale")
+    stale = r.Store(T / "stale")
+    sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(T / "fix"))
+    sh("git", "config", "user.name", "fix", cwd=T / "fix")
+    sh("git", "config", "user.email", "f@t", cwd=T / "fix")
+    fix = r.Store(T / "fix")
+    # the branch first gets a final run with a gap (m001 not listed: only the control's rows)
+    sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(T / "base"))
+    sh("git", "config", "user.name", "base", cwd=T / "base")
+    sh("git", "config", "user.email", "b@t", cwd=T / "base")
+    base = r.Store(T / "base")
+    run4 = RUN + dt.timedelta(hours=18)  # 12z Dec 16: the same day file as the 00z and 06z runs above
+    m004 = FakeBucket(["control"])
+    r.do_part_a(base, r.Client(threads=2, base=r.BUCKET, opener=m004, retries=1), grid, run4,
+                run4 + dt.timedelta(hours=60), ["m001"], stub_decoder)
+    check(r.publish(T / "base", "runs-x", "gap run", touched=base.touched) is True, "published the run with a gap")
+    sh("git", "pull", "-q", cwd=T / "stale")  # the stale job's tree now holds that one-gap copy
+    sh("git", "pull", "-q", cwd=T / "fix")
+    fix = r.Store(T / "fix")
+    m004.members = ["control", "m001"]  # m001 posted late, still without two files
+    m004.missing = {r.file_path(run4, "m001", 60) + ".idx", r.file_path(run4, "m001", 49) + ".idx"}
+    r.do_part_a(fix, r.Client(threads=2, base=r.BUCKET, opener=m004, retries=1), grid, run4,
+                run4 + dt.timedelta(hours=70), ["m001"], stub_decoder, reopen=True)
+    ru4 = f"{run4:%Y%m%d%H}"
+    n_fixed = len(fix.rows(ru4))
+    check(n_fixed > len(base.rows(ru4)) and
+          [x["status"] for x in fix.log(ru4)].count("gap") == 2, "the reopen repaired most of the run (two gaps left)")
+    check(r.publish(T / "fix", "runs-x", "repaired", touched=fix.touched) is True, "repaired run published")
+    # the stale job writes a different run of the same day file and publishes: a conflict
+    run5 = RUN + dt.timedelta(hours=24)  # 18z Dec 16, also that day file and not on the branch yet
+    r.do_part_a(stale, r.Client(threads=2, base=r.BUCKET, opener=FakeBucket(["control", "m001"]), retries=1), grid,
+                run5, run5 + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    check(r.publish(T / "stale", "runs-x", "stale", touched=stale.touched) is True, "stale job published")
+    chk = T / "chk"
+    sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(chk))
+    cs = r.Store(chk)
+    check(len(cs.rows(ru4)) == n_fixed and [x["status"] for x in cs.log(ru4)].count("gap") == 2,
+          f"the repaired run survives a stale job's publish: {len(cs.rows(ru4))} rows vs {n_fixed}")
+    check(cs.a_done(f"{run5:%Y%m%d%H}") and r.rrfs_consistent(chk / "rrfs"), "the stale job's own run is in")
+
+# --- merge ranks without git: rows first for part A; verified over unverified for part B; only touched units
+with tempfile.TemporaryDirectory() as t:
+    T = pathlib.Path(t)
+
+    def arow(m, h, part="A", site="AAA", member=None):
+        return {"run_utc": "2026121506", "site": site, "part": part, "member": member or m, "var": "apcp",
+                "lead_h": str(h), "valid_utc": "", "value_in": "0.1", "file_value": "", "file_units": "",
+                "point_lat": "", "point_lon": "", "point_km": "", "status": "ok", "note": ""}
+    for only in (None, set()):  # rank alone, and the touched-units limit alone, each keep the published unit
+        pub, old_ = r.Store(T / f"pub{only}"), r.Store(T / f"old{only}")
+        pub.put("2026121506", "A", None, [arow(m, h) for m in ("control", "m004") for h in (1, 2, 5)],
+                [("*", "gap", "m004 f060: file missing"), ("*", "gap", "m004 f055: file missing"), ("*", "done", "")])
+        old_.put("2026121506", "A", None, [arow("control", h) for h in (1, 2, 5)],
+                 [("*", "gap", "m004: member folder not listed"), ("*", "done", "")])
+        r.merge_rrfs(T / f"old{only}" / "rrfs", T / f"pub{only}" / "rrfs", only)
+        check(len(r.Store(T / f"pub{only}").rows("2026121506")) == 6, f"published unit kept (only={only})")
+    pub, mine_ = r.Store(T / "pb"), r.Store(T / "mb")
+    pub.put("2026121506", "B", "AAA", [arow("x", 60, "B", member="mean")], [("AAA", "unverified", "part A has no data")])
+    mine_.put("2026121506", "B", "AAA", [arow("x", 60, "B", member="mean")], [("AAA", "verified", "ok")])
+    r.merge_rrfs(T / "mb" / "rrfs", T / "pb" / "rrfs", mine_.touched)
+    check([x["status"] for x in r.Store(T / "pb").log("2026121506")] == ["verified"], "verified beats unverified")
+    r.merge_rrfs(T / "pb" / "rrfs", T / "mb" / "rrfs")
+    pub2 = r.Store(T / "p2")
+    pub2.put("2026121506", "B", "AAA", [arow("x", 60, "B", member="mean")], [("AAA", "verified", "ok")])
+    old2 = r.Store(T / "o2")
+    old2.put("2026121506", "B", "AAA", [], [("AAA", "absent", "none")])
+    r.merge_rrfs(T / "o2" / "rrfs", T / "p2" / "rrfs", old2.touched)
+    check([x["status"] for x in r.Store(T / "p2").log("2026121506")] == ["verified"], "absent never beats a reading")
+
 print("rrfs_save: all checks passed")

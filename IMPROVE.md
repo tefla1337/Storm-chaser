@@ -48,7 +48,10 @@ process, advocate.
   (review of PR 21, Dec 16): scoring only `verified` Utah rows may be biased, since member ends are read 3 px
   before the chart's end and steep hours are left out of the check, so heavy-precipitation charts are the
   likeliest to be unverified; and steep-hour snow means are looser than 0.02" (the reviewer's and the lane's
-  readings differed by 0.002-0.10" on seven). Count who fails before choosing the filter. Proposal: check the
+  readings differed by 0.002-0.10" on seven). Count who fails before choosing the filter. (6) Simpler concurrency (review of PR 21,
+  round 3): one concurrency group with `queue: max` (GitHub's documented setting; up to 100 runs wait, none
+  cancelled) would mean runs never overlap, so the 14-line publish would do and `merge_rrfs` could go. Untested
+  in Actions, like the rest; propose it once the lane has run there. Proposal: check the
   first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
