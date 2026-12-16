@@ -3,18 +3,43 @@
  "jobs": [
   {
    "source": "hrrr",
+   "season": "2020-21",
+   "days": ""
+  },
+  {
+   "source": "hrrr",
+   "season": "2021-22",
+   "days": ""
+  },
+  {
+   "source": "hrrr",
+   "season": "2022-23",
+   "days": ""
+  },
+  {
+   "source": "hrrr",
    "season": "2023-24",
-   "days": "2024-01-15/2024-01-21"
+   "days": ""
+  },
+  {
+   "source": "hrrr",
+   "season": "2024-25",
+   "days": ""
+  },
+  {
+   "source": "hrrr",
+   "season": "2025-26",
+   "days": ""
   },
   {
    "source": "rrfs_retro",
    "season": "2023-24",
-   "days": "2024-01-15"
+   "days": ""
   },
   {
    "source": "rrfs_ops",
    "season": "2026-27",
-   "days": "2026-11-15"
+   "days": ""
   }
  ]
 }
