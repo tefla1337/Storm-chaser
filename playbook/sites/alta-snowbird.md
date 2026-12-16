@@ -38,6 +38,9 @@ Out-of-state destination (Tier 1–2 trips). About 8 hours' drive from Denver.
 ## Quality notes
 - Cold post-frontal snow has high snow-to-liquid ratios: small water amounts can still give
   several inches. `[expert: Evan Thayer, 2026-12-10]`
+- Snow-to-water at Collins by 700 mb temperature, days with 0.25"+ of water: cold about 16 to 1, cool
+  about 11, mild about 8 (cold and cool don't overlap; cool and mild do). Not checked on 2025–26.
+  **observed** `[backtest: n=27, 51, 23, research/backtest.md]`
 - Dense-snow or rain risk is mostly in warm, southwest-flow storms. `[prior]` `[case:1 utah-2025-12-24]`
   In an extreme AR, rain reaches Alta-Collins (9,600 ft): 2" of snow from 1" of water on Christmas
   Eve 2025.

@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- Backtest evidence on the rule ladder: tagged `[backtest: n, page]`, it can lift a rule as far as working,
+  never to trusted on its own. The four edits proposed by the first findings page are made on that basis. →
+  ROADMAP §3; `playbook/model-trust.md`, `playbook/sites/alta-snowbird.md`
 - PR 16 (backtest findings for bias and the snow-to-water ratio) merged. Proposals only; no rule card or
   brief changes until Aybars takes one. → `research/backtest.md`
 - Scope addition approved: run the backtest's forecast-binned table on the six seasons of Blend data from

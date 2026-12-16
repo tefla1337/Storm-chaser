@@ -67,6 +67,10 @@ Dated examples and numbers live in the cases, not in the playbook; a rule cites 
 - **trusted:** 4+ cases across at least 2 seasons, and against < a quarter of for.
 - When cases against reach cases for, rewrite or demote the rule.
 - One season can't make a rule trusted (2025–26 was a record-warm outlier).
+- **Backtest evidence (Aybars, Dec 15):** a result on a `research/` findings page counts with the tag
+  `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its own; it needs
+  20+ site-days in the cell it rests on and a held-out season that does not contradict it. Cases and
+  verified live logs still decide trusted.
 
 **Size limits.** About 15 lines per pattern and 4 lines per model-trust card. Any playbook file
 over about 300 lines gets a consolidation pass before new rules are added. `playbook/decide.md`
