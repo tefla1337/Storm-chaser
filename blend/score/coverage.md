@@ -137,31 +137,31 @@ The range test's columns (by run date; `QMD_VERSIONS` in `pipeline/blend_score.p
 
 ## Per-gauge tables: site-days per gauge (counts only)
 
-Each gauge alone (two gauges of one site are two rows). Pairing: within 2.5 km of the forecast grid point = co-located (`CO_LOCATED_KM`). Elevation: gauge minus the site target (m).
+Each gauge alone (two gauges of one site are two rows). Pairing: within 2.5 km of the forecast grid point = co-located (`CO_LOCATED_KM`); "same cell" and "within 5 km" mark the two neighbouring cuts. Elevation: gauge minus the site target (m).
 
-| gauge | site | km to forecast point | elevation: gauge minus site target (m) | pairing |
-|---|---|---|---|---|
-| Alta-Collins (stake) | CLN | 0.06 | +0 | co-located |
-| Loveland Basin (SNOTEL) | SCEC2 | 0.13 | -116 | co-located |
-| Berthoud Summit (SNOTEL) | CABTP | 1.36 | -5 | co-located |
-| Atwater (Alta) (SNOTEL) | CLN | 1.64 | -224 | co-located |
-| Snowbird (SNOTEL) | CLN | 1.90 | -96 | co-located |
-| Grand Targhee (SNOTEL) | GTFM | 2.44 | -162 | co-located |
-| Grizzly Peak (SNOTEL) | SCEC2 | 4.20 | -208 | mismatched |
-| Copper Mountain (SNOTEL) | CO070 | 4.56 | -33 | mismatched |
-| Phillips Bench (Teton Pass) (SNOTEL) | JHRV | 8.90 | -633 | mismatched |
-| Tower (Buffalo Pass) (SNOTEL) | STORM | 10.21 | +50 | mismatched |
-| Castle Peak (SNOTEL) | SMASS | 22.26 | +548 | mismatched |
-| Independence Pass (SNOTEL) | SMASS | 30.89 | +262 | mismatched |
+| gauge | site | km to forecast point | cells from it (x, y) | elevation: gauge minus site target (m) | pairing |
+|---|---|---|---|---|---|
+| Alta-Collins (stake) | CLN | 0.06 | +0.01, +0.02 | +54 | co-located; same cell |
+| Loveland Basin (SNOTEL) | SCEC2 | 0.13 | +0.04, +0.03 | -116 | co-located; same cell |
+| Berthoud Summit (SNOTEL) | CABTP | 1.36 | -0.15, +0.53 | -5 | co-located |
+| Atwater (Alta) (SNOTEL) | CLN | 1.64 | +0.10, +0.66 | -224 | co-located |
+| Snowbird (SNOTEL) | CLN | 1.90 | -0.74, -0.25 | -96 | co-located |
+| Grand Targhee (SNOTEL) | GTFM | 2.44 | +0.64, -0.79 | -162 | co-located |
+| Grizzly Peak (SNOTEL) | SCEC2 | 4.20 | +1.09, -1.32 | -208 | mismatched; within 5 km |
+| Copper Mountain (SNOTEL) | CO070 | 4.56 | +1.00, -1.57 | -33 | mismatched; within 5 km |
+| Phillips Bench (Teton Pass) (SNOTEL) | JHRV | 8.90 | -2.27, -2.93 | -633 | mismatched |
+| Tower (Buffalo Pass) (SNOTEL) | STORM | 10.21 | +2.51, +3.34 | +50 | mismatched |
+| Castle Peak (SNOTEL) | SMASS | 22.26 | +2.83, -8.60 | +548 | mismatched |
+| Independence Pass (SNOTEL) | SMASS | 30.89 | +11.08, -5.92 | +262 | mismatched |
 
 ### Question 1 (core): site-days by version group
 
 | gauge | pairing | lead | older | post-patch | held-out |
 |---|---|---|---|---|---|
-| Alta-Collins (stake) | co-located | 1 | 302 | 457 | 152 |
-| Alta-Collins (stake) | co-located | 2 | 302 | 457 | 152 |
-| Loveland Basin (SNOTEL) | co-located | 1 | 303 | 457 | 152 |
-| Loveland Basin (SNOTEL) | co-located | 2 | 303 | 457 | 152 |
+| Alta-Collins (stake) | co-located; same cell | 1 | 302 | 457 | 152 |
+| Alta-Collins (stake) | co-located; same cell | 2 | 302 | 457 | 152 |
+| Loveland Basin (SNOTEL) | co-located; same cell | 1 | 303 | 457 | 152 |
+| Loveland Basin (SNOTEL) | co-located; same cell | 2 | 303 | 457 | 152 |
 | Berthoud Summit (SNOTEL) | co-located | 1 | 303 | 457 | 152 |
 | Berthoud Summit (SNOTEL) | co-located | 2 | 303 | 457 | 152 |
 | Atwater (Alta) (SNOTEL) | co-located | 1 | 0 | 457 | 152 |
@@ -170,10 +170,10 @@ Each gauge alone (two gauges of one site are two rows). Pairing: within 2.5 km o
 | Snowbird (SNOTEL) | co-located | 2 | 303 | 457 | 152 |
 | Grand Targhee (SNOTEL) | co-located | 1 | 303 | 457 | 94 |
 | Grand Targhee (SNOTEL) | co-located | 2 | 303 | 457 | 94 |
-| Grizzly Peak (SNOTEL) | mismatched | 1 | 303 | 457 | 152 |
-| Grizzly Peak (SNOTEL) | mismatched | 2 | 303 | 457 | 152 |
-| Copper Mountain (SNOTEL) | mismatched | 1 | 303 | 457 | 152 |
-| Copper Mountain (SNOTEL) | mismatched | 2 | 303 | 457 | 152 |
+| Grizzly Peak (SNOTEL) | mismatched; within 5 km | 1 | 303 | 457 | 152 |
+| Grizzly Peak (SNOTEL) | mismatched; within 5 km | 2 | 303 | 457 | 152 |
+| Copper Mountain (SNOTEL) | mismatched; within 5 km | 1 | 303 | 457 | 152 |
+| Copper Mountain (SNOTEL) | mismatched; within 5 km | 2 | 303 | 457 | 152 |
 | Phillips Bench (Teton Pass) (SNOTEL) | mismatched | 1 | 303 | 457 | 152 |
 | Phillips Bench (Teton Pass) (SNOTEL) | mismatched | 2 | 303 | 457 | 152 |
 | Tower (Buffalo Pass) (SNOTEL) | mismatched | 1 | 303 | 457 | 152 |
@@ -187,10 +187,10 @@ Each gauge alone (two gauges of one site are two rows). Pairing: within 2.5 km o
 
 | gauge | pairing | lead | v4.0 | v4.0 fixed | v4.0 patched | v4.1 | v4.2 | held-out |
 |---|---|---|---|---|---|---|---|---|
-| Alta-Collins (stake) | co-located | 1 | 151 / 39 | 151 / 37 | 64 / 22 | 241 / 95 | 152 / 53 | 152 / 47 |
-| Alta-Collins (stake) | co-located | 2 | 151 / 36 | 151 / 35 | 65 / 24 | 240 / 94 | 152 / 58 | 152 / 47 |
-| Loveland Basin (SNOTEL) | co-located | 1 | 151 / 40 | 152 / 35 | 64 / 16 | 241 / 81 | 152 / 46 | 152 / 36 |
-| Loveland Basin (SNOTEL) | co-located | 2 | 151 / 38 | 152 / 33 | 65 / 17 | 240 / 72 | 152 / 43 | 152 / 36 |
+| Alta-Collins (stake) | co-located; same cell | 1 | 151 / 39 | 151 / 37 | 64 / 22 | 241 / 95 | 152 / 53 | 152 / 47 |
+| Alta-Collins (stake) | co-located; same cell | 2 | 151 / 36 | 151 / 35 | 65 / 24 | 240 / 94 | 152 / 58 | 152 / 47 |
+| Loveland Basin (SNOTEL) | co-located; same cell | 1 | 151 / 40 | 152 / 35 | 64 / 16 | 241 / 81 | 152 / 46 | 152 / 36 |
+| Loveland Basin (SNOTEL) | co-located; same cell | 2 | 151 / 38 | 152 / 33 | 65 / 17 | 240 / 72 | 152 / 43 | 152 / 36 |
 | Berthoud Summit (SNOTEL) | co-located | 1 | 151 / 38 | 152 / 35 | 64 / 16 | 241 / 92 | 152 / 51 | 152 / 38 |
 | Berthoud Summit (SNOTEL) | co-located | 2 | 151 / 37 | 152 / 33 | 65 / 18 | 240 / 80 | 152 / 49 | 152 / 39 |
 | Atwater (Alta) (SNOTEL) | co-located | 1 | 0 / 0 | 0 / 0 | 64 / 26 | 241 / 100 | 152 / 53 | 152 / 44 |
@@ -199,10 +199,10 @@ Each gauge alone (two gauges of one site are two rows). Pairing: within 2.5 km o
 | Snowbird (SNOTEL) | co-located | 2 | 151 / 35 | 152 / 36 | 65 / 23 | 240 / 97 | 152 / 52 | 152 / 46 |
 | Grand Targhee (SNOTEL) | co-located | 1 | 151 / 40 | 152 / 40 | 64 / 24 | 241 / 93 | 152 / 57 | 94 / 31 |
 | Grand Targhee (SNOTEL) | co-located | 2 | 151 / 38 | 152 / 39 | 65 / 22 | 240 / 91 | 152 / 55 | 94 / 33 |
-| Grizzly Peak (SNOTEL) | mismatched | 1 | 151 / 40 | 152 / 35 | 64 / 16 | 241 / 81 | 152 / 46 | 152 / 36 |
-| Grizzly Peak (SNOTEL) | mismatched | 2 | 151 / 38 | 152 / 33 | 65 / 17 | 240 / 72 | 152 / 43 | 152 / 36 |
-| Copper Mountain (SNOTEL) | mismatched | 1 | 151 / 42 | 152 / 37 | 64 / 19 | 241 / 78 | 152 / 46 | 152 / 30 |
-| Copper Mountain (SNOTEL) | mismatched | 2 | 151 / 43 | 152 / 35 | 65 / 22 | 240 / 73 | 152 / 44 | 152 / 27 |
+| Grizzly Peak (SNOTEL) | mismatched; within 5 km | 1 | 151 / 40 | 152 / 35 | 64 / 16 | 241 / 81 | 152 / 46 | 152 / 36 |
+| Grizzly Peak (SNOTEL) | mismatched; within 5 km | 2 | 151 / 38 | 152 / 33 | 65 / 17 | 240 / 72 | 152 / 43 | 152 / 36 |
+| Copper Mountain (SNOTEL) | mismatched; within 5 km | 1 | 151 / 42 | 152 / 37 | 64 / 19 | 241 / 78 | 152 / 46 | 152 / 30 |
+| Copper Mountain (SNOTEL) | mismatched; within 5 km | 2 | 151 / 43 | 152 / 35 | 65 / 22 | 240 / 73 | 152 / 44 | 152 / 27 |
 | Phillips Bench (Teton Pass) (SNOTEL) | mismatched | 1 | 151 / 43 | 152 / 45 | 64 / 24 | 241 / 92 | 152 / 55 | 152 / 47 |
 | Phillips Bench (Teton Pass) (SNOTEL) | mismatched | 2 | 151 / 42 | 152 / 42 | 65 / 22 | 240 / 91 | 152 / 56 | 152 / 46 |
 | Tower (Buffalo Pass) (SNOTEL) | mismatched | 1 | 151 / 51 | 152 / 41 | 64 / 28 | 241 / 106 | 152 / 68 | 152 / 49 |
