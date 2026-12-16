@@ -5,8 +5,6 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first, once Tue Dec 15's verification is in)
-- [ ] Raise with Aybars: the RRFS-mean anchor proposal for cold NW flow at Alta (`IMPROVE.md`, from the Dec 15
-      verification: we didn't lean high enough, 9–14" vs 17–18").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated

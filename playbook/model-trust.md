@@ -37,6 +37,11 @@ the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 
 ~48 h of moist, unstable NW flow gave the largest LCC outcome on file, far above NWS and the blend `[case:1 utah-2021-02-11]`.)
 On the one verified live call, three lean-high steps all stopped short and even the RRFS mean ran ~30% low `[case:1 utah-2026-12-12]`.  **Reviewed:** 2026-12-15
 
+### Long cold NW flow at Alta: lean on the RRFS mean (trial)
+**Rule:** in long cold NW flow at Alta the RRFS ensemble mean is the floor for the most likely, not the middle.  **Status:** observed (trial; Aybars adopted Dec 16 2026; reweigh after the next verified long NW-flow storm)
+**When:** ≥24 h of the card above's NW flow forecast, and the RRFS read passes the "Inside 60 hours" checks as `SCAN.md` writes them: like for like (Collins point, same valid hours) and corroborated. A high RRFS mean standing alone is still only a closer look.  **Do:** put the most likely at or above the RRFS mean and the range top past its top member; if the global families split, side with neither. Only the anchor and the upper end change; the rest of "Inside 60 hours" holds.
+**Evidence:** `[case:1 utah-2026-12-12]`  **Against:** `[contradicted: 0]`; our call there ended Sat evening and the observed total runs to Sun morning, so the size of the miss at the call's own cutoff is unknown (`IMPROVE.md`). Short fronts untested.  **Reviewed:** 2026-12-16
+
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
 percentiles; the Teton orographic rule holds here too.  **Status:** working
@@ -142,7 +147,7 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   from each, with the RRFS mean closest on water (utah-2026-12-12). Guess: GFS parameterized showers fill the
   grid box and the downscaling multiplies them up. Don't side with either family on "the calibrated tools
   agree with ENS" alone. Log the family split vs observed in `live/` whenever the plume image shows one
-  (`latest/alta.md` SKEW is only a cue to look). Proposal to anchor on the RRFS mean: `IMPROVE.md`.
+  (`latest/alta.md` SKEW is only a cue to look). Anchoring on the RRFS mean is a trial card (Wasatch, above).
 - **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
   miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.

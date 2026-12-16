@@ -192,15 +192,16 @@ process, advocate.
   gauge undercatch, which would look the same as a Blend that runs high: the backtest reads SNOTEL's
   precipitation gauge (`PREC`), so compare it with the same sites' snow pillow (`WTEQ`) on storm days.
   (Claude, Dec 12–13; merged Dec 15)
-- [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? (proposal for Aybars)** One verified storm
+- [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? Adopted as a trial Dec 16 (`DECISIONS.md`; card in
+  `model-trust.md`); the open points below decide whether it stays.** One verified storm
   (`live/utah-2026-12-12`, Score and lessons): Alta 17" reported, Collins 18" / 1.07" water. RRFS mean (06z Dec 11)
   ~13" / 0.82", closest of every tool on water and on snow; Utah ensemble P50 9" / 0.50"; the ENS and GEFS
   clusters (~8" / ~27") missed by the same amount on either side; our three lean-high steps ended at 9–14".
   The outcome sat at the RRFS top member, so the mean read as a floor, not a middle. Proposal: in the
   cold NW-flow LCC setup (card **When**) with ≥24 h of NW flow forecast, put the most likely at or above the
   RRFS mean (like for like: Collins point, same hours) and the top of the range past its top member; when the
-  global families split, don't side with either. Status stays one-storm evidence: add it to the card only after a
-  second verified storm (or the backtest) agrees. Weakness: one storm, and the RRFS has 6 members. (Claude, Dec 15,
+  global families split, don't side with either. Status stays one-storm evidence (`observed`): a
+  second verified storm (or the backtest) decides whether the card stays. Weakness: one storm, and the RRFS has 6 members. (Claude, Dec 15,
   Utah verification)
   - **Dec 16 (morning scan): a short NW-flow front beat everything again, outside this proposal's ≥24 h case.**
     Tue Dec 15 PM front: Alta reported 7" (Wed 9 am), Snowbird 5", against our 1–3" (~2"), the Blend 2.6", the
@@ -351,6 +352,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.
 - Dec 15: first two live calls verified (`live/utah-2026-12-12`, `live/colorado-2026-12-12`; Jackson Fri Dec 18).
   Session critic note, fixed: the Dec 13 process audit "corrected" Alta to ~14" by summing the automated
   Collins sensor's rolling 24 h reads; the manual plot (the scored number) had 17–18", so the audit moved the

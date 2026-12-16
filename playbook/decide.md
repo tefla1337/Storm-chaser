@@ -34,8 +34,11 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 ## 4. Which numbers to trust? (`model-trust.md`, `forecasters/`)
 - Lead time sets the tool (table at the top of `model-trust.md`).
 - Known biases: Teton orographic phases run high vs forecast; NWS Riverton is high on range-wide
-  totals in warm storms and low on Teton snow levels; Wasatch warm storms beat water forecasts
-  with low SLR; cold NW flow in LCC beats the blend.
+  totals in warm storms and low on Teton snow levels; Wasatch warm storms run low SLR (whether they
+  also beat water forecasts is unproven: the backtest had too few warm wet days to show a direction); cold
+  NW flow in LCC has often beaten the blend in cases, but the backtest could not test it, so treat it as
+  a lean, not a given (`research/backtest.md`, items 4–5). Long cold NW flow at Alta: trial lean on the
+  RRFS mean (`model-trust.md`).
 - Jet-streak front with light model precip: can run 3–4x high. Mention the upside; for Tier 3, check
   the morning report.
 - Track decides the destination at D-1 to D-3 (northern/split → Tetons; southern/AR → Wasatch).
