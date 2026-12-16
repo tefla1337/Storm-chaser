@@ -38,6 +38,21 @@ process, advocate.
   after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
   day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
   (Claude, Dec 15)
+- [build] **RRFS save: open points from the build (branch `lane/rrfs-save`).** (1) The workflow has not run in
+  Actions yet (tesseract install, the push to `runs-<season>` beside `keep_runs.yml`); the script ran locally on 8
+  real cycles. (2) Snowmass: the Utah plume is drawn for 39.173, -106.953, ~1.9 km from `flow.json`'s point and a
+  different 3 km grid cell; the save reads both (`SMASS-plume` for the check), but which point should be scored
+  is open. (3) 06z Dec 14 at Storm Peak: one plume member ends 0.015" below every NOAA member (2.4 px; the mean
+  agrees), so that chart is stored unverified; if this recurs, Utah's totals may not be NOAA's 0-60 h run
+  totals. (4) Passing charts' worst hour reached 0.012" of the 0.015" tolerance. (5) For the scorecard PR
+  (review of PR 21, Dec 16): scoring only `verified` Utah rows may be biased, since member ends are read 3 px
+  before the chart's end and steep hours are left out of the check, so heavy-precipitation charts are the
+  likeliest to be unverified; and steep-hour snow means are looser than 0.02" (the reviewer's and the lane's
+  readings differed by 0.002-0.10" on seven). Count who fails before choosing the filter. (6) Simpler concurrency (review of PR 21,
+  round 3): one concurrency group with `queue: max` (GitHub's documented setting; up to 100 runs wait, none
+  cancelled) would mean runs never overlap, so the 14-line publish would do and `merge_rrfs` could go. Untested
+  in Actions, like the rest; propose it once the lane has run there. Proposal: check the
+  first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
   windows, 13 for 7-day), so a storm that follows a bigger one closely comes back as a smaller window

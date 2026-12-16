@@ -84,7 +84,7 @@ def main():
     for product, sites in (("ens", cfg["ensemble_sites"]), ("rrfs", cfg.get("rrfs_sites", []))):
         codes = [s["code"] if isinstance(s, dict) else s for s in sites]
         pman = manifest["products"].setdefault(product, {"runs": {}})
-        until = cfg.get(f"{product}_until")  # e.g. rrfs_until: last day to fetch (trial end)
+        until = cfg.get(f"{product}_until")  # optional last Denver date to fetch; none set (RRFS indefinite, Dec 15)
         if until and now.astimezone(MT).date() > dt.date.fromisoformat(until):  # local date: covers the last 17:17 look
             if codes:
                 print(f"  {product}: past {product}_until {until}; not fetching (archive still pruned)")

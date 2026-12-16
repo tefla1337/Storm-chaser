@@ -210,8 +210,7 @@ That is about 5 images per look at most. RRFS runs post ~5 h after their start (
 Take each site's newest run from `manifest.json` `products.rrfs.latest_by_site`, not
 `latest_complete_run` (one failing site holds that back). Check that run's actual age even if the
 archive job just ran: if it is more than ~12 h old or missing, open the live page once and say so in
-data gaps. Fetching stops after `rrfs_until` (Denver date); if the trial is still on that afternoon,
-the same live check covers a missing 18z run.
+data gaps. Plume fetching has no end date (Aybars, Dec 15; `DECISIONS.md`).
 
 **More sites than plume slots** (e.g. Jackson at COMMIT plus two Colorado candidates): give the slots
 to the site with the nearest decision deadline, then to the one where a check could change the call.
@@ -257,7 +256,8 @@ no duplicate forecast row.
 **No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
 Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
 by eye are too rough to score. (Corrected Dec 15: measured by pixel a chart reads to about 0.02" of snow,
-and NOAA's archive has the same members' water as numbers; `IMPROVE.md`, RRFS item. Nothing is built yet.) If a text product appears, log RRFS rows in `live/forecasts.csv` with
+and NOAA's archive has the same members' water as numbers; `IMPROVE.md`, RRFS item. Built Dec 15: `pipeline/rrfs_save.py` saves NOAA's member values and the plume's
+read-off numbers every run; nothing scores them yet.) If a text product appears, log RRFS rows in `live/forecasts.csv` with
 `source` = rrfs (Aybars, Dec 14), but only after two prerequisites: windows matched to station water
 (calendar days MT, whole days inside the 60 h), and a scorer regression test. Today any logged row
 counts as coverage in the missed-storm list (`score_forecasts.py`, `covered`), so an RRFS-only row would
