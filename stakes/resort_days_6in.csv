@@ -1,4 +1,214 @@
 resort,date,reported_snow_in
+Alta,2020-11-09,26
+Alta,2020-11-12,6
+Alta,2020-11-14,12
+Alta,2020-12-13,12
+Alta,2020-12-18,18
+Alta,2020-12-23,12
+Alta,2021-01-05,6
+Alta,2021-01-23,16
+Alta,2021-01-30,17
+Alta,2021-02-05,14
+Alta,2021-02-12,11
+Alta,2021-02-13,19
+Alta,2021-02-15,11
+Alta,2021-02-16,31
+Alta,2021-02-17,20
+Alta,2021-02-27,11
+Alta,2021-03-12,6
+Alta,2021-03-13,7
+Alta,2021-03-21,17
+Alta,2021-03-26,9
+Alta,2021-04-07,9
+Alta,2021-04-15,10
+Alta,2021-04-16,8
+Alta,2021-10-12,13
+Alta,2021-10-19,6
+Alta,2021-10-26,7
+Alta,2021-10-27,7
+Alta,2021-11-10,8
+Alta,2021-12-10,20
+Alta,2021-12-11,8
+Alta,2021-12-15,19
+Alta,2021-12-17,13
+Alta,2021-12-18,6
+Alta,2021-12-24,9
+Alta,2021-12-27,10
+Alta,2021-12-28,8
+Alta,2021-12-31,24
+Alta,2022-01-01,7
+Alta,2022-01-06,15
+Alta,2022-02-17,6
+Alta,2022-03-06,6
+Alta,2022-03-09,15
+Alta,2022-03-10,11
+Alta,2022-03-14,11
+Alta,2022-03-21,8
+Alta,2022-03-30,6
+Alta,2022-04-12,11
+Alta,2022-10-23,18
+Alta,2022-10-24,7
+Alta,2022-10-27,7
+Alta,2022-11-03,12
+Alta,2022-11-06,9
+Alta,2022-11-09,22
+Alta,2022-11-10,13
+Alta,2022-11-29,15
+Alta,2022-12-02,12
+Alta,2022-12-05,8
+Alta,2022-12-12,17
+Alta,2022-12-13,12
+Alta,2022-12-14,17
+Alta,2022-12-15,11
+Alta,2022-12-16,11
+Alta,2022-12-22,13
+Alta,2022-12-28,12
+Alta,2022-12-29,13
+Alta,2022-12-31,7
+Alta,2023-01-01,16
+Alta,2023-01-02,13
+Alta,2023-01-04,8
+Alta,2023-01-06,10
+Alta,2023-01-07,10
+Alta,2023-01-10,14
+Alta,2023-01-11,21
+Alta,2023-01-12,6
+Alta,2023-01-15,11
+Alta,2023-01-16,11
+Alta,2023-01-17,19
+Alta,2023-01-18,7
+Alta,2023-01-25,9
+Alta,2023-01-28,12
+Alta,2023-01-29,6
+Alta,2023-02-06,11
+Alta,2023-02-07,8
+Alta,2023-02-22,19
+Alta,2023-02-23,6
+Alta,2023-02-27,7
+Alta,2023-02-28,21
+Alta,2023-03-05,19
+Alta,2023-03-06,18
+Alta,2023-03-09,9
+Alta,2023-03-11,7
+Alta,2023-03-16,12
+Alta,2023-03-21,9
+Alta,2023-03-22,7
+Alta,2023-03-23,14
+Alta,2023-03-25,26
+Alta,2023-03-27,7
+Alta,2023-03-30,15
+Alta,2023-03-31,21
+Alta,2023-04-04,29
+Alta,2023-04-05,26
+Alta,2023-10-12,9
+Alta,2023-11-24,8
+Alta,2023-12-02,16
+Alta,2023-12-03,20
+Alta,2023-12-04,11
+Alta,2023-12-08,13
+Alta,2023-12-09,17
+Alta,2024-01-06,11
+Alta,2024-01-08,9
+Alta,2024-01-10,12
+Alta,2024-01-11,14
+Alta,2024-01-12,8
+Alta,2024-01-13,9
+Alta,2024-01-14,24
+Alta,2024-01-15,19
+Alta,2024-01-18,11
+Alta,2024-01-21,6
+Alta,2024-02-02,6
+Alta,2024-02-03,10
+Alta,2024-02-04,10
+Alta,2024-02-06,9
+Alta,2024-02-07,9
+Alta,2024-02-08,18
+Alta,2024-02-09,7
+Alta,2024-02-10,8
+Alta,2024-02-11,6
+Alta,2024-02-16,10
+Alta,2024-02-17,14
+Alta,2024-02-19,6
+Alta,2024-02-20,8
+Alta,2024-02-22,9
+Alta,2024-02-27,8
+Alta,2024-03-03,12
+Alta,2024-03-13,16
+Alta,2024-03-14,6
+Alta,2024-03-24,14
+Alta,2024-03-25,15
+Alta,2024-03-26,6
+Alta,2024-03-27,8
+Alta,2024-03-29,8
+Alta,2024-03-31,8
+Alta,2024-04-01,7
+Alta,2024-04-06,8
+Alta,2024-04-07,15
+Alta,2024-04-16,8
+Alta,2024-10-30,6
+Alta,2024-11-03,7
+Alta,2024-11-06,7
+Alta,2024-11-13,7
+Alta,2024-11-16,7
+Alta,2024-11-27,14
+Alta,2024-12-14,8
+Alta,2024-12-28,15
+Alta,2024-12-29,7
+Alta,2024-12-30,8
+Alta,2025-01-02,7
+Alta,2025-01-04,6
+Alta,2025-01-05,19
+Alta,2025-01-11,6
+Alta,2025-01-12,15
+Alta,2025-01-19,7
+Alta,2025-02-02,10
+Alta,2025-02-08,19
+Alta,2025-02-09,6
+Alta,2025-02-14,9
+Alta,2025-02-15,21
+Alta,2025-02-16,6
+Alta,2025-02-17,8
+Alta,2025-02-18,9
+Alta,2025-02-21,9
+Alta,2025-03-04,18
+Alta,2025-03-06,8
+Alta,2025-03-07,18
+Alta,2025-03-14,22
+Alta,2025-03-16,10
+Alta,2025-03-18,7
+Alta,2025-03-19,22
+Alta,2025-04-01,10
+Alta,2025-04-02,12
+Alta,2025-04-04,13
+Alta,2025-04-18,11
+Alta,2025-12-01,9
+Alta,2025-12-06,14
+Alta,2025-12-28,11
+Alta,2026-01-02,13
+Alta,2026-01-05,15
+Alta,2026-01-06,11
+Alta,2026-01-08,6
+Alta,2026-01-09,15
+Alta,2026-02-12,8
+Alta,2026-02-18,18
+Alta,2026-02-19,28
+Alta,2026-02-25,8
+Alta,2026-03-03,9
+Alta,2026-03-06,17
+Alta,2026-03-07,12
+Alta,2026-04-01,6
+Alta,2026-04-02,11
+Alta,2026-04-03,13
+Alta,2026-04-17,7
+Alta,2026-11-01,7
+Alta,2026-11-02,8
+Alta,2026-11-18,19
+Alta,2026-11-20,7
+Alta,2026-11-21,7
+Alta,2026-12-05,11
+Alta,2026-12-06,10
+Alta,2026-12-12,8
+Alta,2026-12-13,9
 Arapahoe Basin,2020-11-10,6
 Arapahoe Basin,2020-11-15,6
 Arapahoe Basin,2020-11-24,7
@@ -325,6 +535,538 @@ Copper Mountain,2026-04-02,6
 Copper Mountain,2026-04-15,8
 Copper Mountain,2026-04-18,7
 Copper Mountain,2026-11-29,7
+Grand Targhee,2020-11-26,9
+Grand Targhee,2020-12-12,10
+Grand Targhee,2020-12-14,6
+Grand Targhee,2020-12-16,8
+Grand Targhee,2020-12-21,7
+Grand Targhee,2020-12-23,6
+Grand Targhee,2020-12-27,15
+Grand Targhee,2021-01-03,7
+Grand Targhee,2021-01-04,8
+Grand Targhee,2021-01-06,6
+Grand Targhee,2021-01-22,11
+Grand Targhee,2021-01-30,6
+Grand Targhee,2021-01-31,10
+Grand Targhee,2021-02-04,8
+Grand Targhee,2021-02-05,19
+Grand Targhee,2021-02-06,7
+Grand Targhee,2021-02-12,6
+Grand Targhee,2021-02-13,13
+Grand Targhee,2021-02-16,15
+Grand Targhee,2021-02-17,6
+Grand Targhee,2021-02-20,12
+Grand Targhee,2021-02-21,15
+Grand Targhee,2021-02-24,9
+Grand Targhee,2021-02-26,7
+Grand Targhee,2021-02-27,13
+Grand Targhee,2021-03-09,8
+Grand Targhee,2021-03-21,11
+Grand Targhee,2021-03-23,8
+Grand Targhee,2021-11-24,8
+Grand Targhee,2021-12-14,6
+Grand Targhee,2021-12-15,6
+Grand Targhee,2021-12-16,16
+Grand Targhee,2021-12-17,11
+Grand Targhee,2021-12-24,12
+Grand Targhee,2021-12-25,10
+Grand Targhee,2021-12-27,6
+Grand Targhee,2021-12-28,10
+Grand Targhee,2021-12-30,6
+Grand Targhee,2021-12-31,14
+Grand Targhee,2022-01-01,13
+Grand Targhee,2022-01-06,10
+Grand Targhee,2022-01-07,10
+Grand Targhee,2022-01-21,6
+Grand Targhee,2022-03-09,12
+Grand Targhee,2022-03-21,10
+Grand Targhee,2022-04-05,6
+Grand Targhee,2022-11-08,8
+Grand Targhee,2022-11-11,8
+Grand Targhee,2022-11-28,6
+Grand Targhee,2022-12-07,6
+Grand Targhee,2022-12-29,15
+Grand Targhee,2023-01-12,9
+Grand Targhee,2023-01-16,10
+Grand Targhee,2023-01-25,7
+Grand Targhee,2023-01-27,9
+Grand Targhee,2023-01-28,17
+Grand Targhee,2023-01-29,8
+Grand Targhee,2023-02-20,12
+Grand Targhee,2023-02-22,10
+Grand Targhee,2023-02-28,9
+Grand Targhee,2023-03-02,7
+Grand Targhee,2023-03-03,8
+Grand Targhee,2023-03-21,7
+Grand Targhee,2023-03-23,9
+Grand Targhee,2023-03-24,9
+Grand Targhee,2023-03-25,22
+Grand Targhee,2023-04-01,6
+Grand Targhee,2023-04-02,8
+Grand Targhee,2023-04-03,6
+Grand Targhee,2023-04-13,9
+Grand Targhee,2023-12-02,16
+Grand Targhee,2023-12-04,6
+Grand Targhee,2023-12-08,8
+Grand Targhee,2023-12-09,8
+Grand Targhee,2024-01-08,7
+Grand Targhee,2024-01-10,6
+Grand Targhee,2024-01-11,13
+Grand Targhee,2024-01-12,11
+Grand Targhee,2024-01-18,10
+Grand Targhee,2024-02-04,11
+Grand Targhee,2024-02-14,7
+Grand Targhee,2024-02-15,12
+Grand Targhee,2024-02-16,9
+Grand Targhee,2024-02-27,24
+Grand Targhee,2024-03-02,22
+Grand Targhee,2024-03-03,6
+Grand Targhee,2024-03-06,7
+Grand Targhee,2024-03-26,6
+Grand Targhee,2024-04-18,10
+Grand Targhee,2024-11-19,11
+Grand Targhee,2024-11-27,8
+Grand Targhee,2024-12-16,8
+Grand Targhee,2024-12-17,9
+Grand Targhee,2024-12-24,7
+Grand Targhee,2024-12-27,9
+Grand Targhee,2024-12-30,11
+Grand Targhee,2024-12-31,12
+Grand Targhee,2025-01-02,13
+Grand Targhee,2025-01-03,6
+Grand Targhee,2025-01-11,11
+Grand Targhee,2025-01-12,6
+Grand Targhee,2025-01-25,8
+Grand Targhee,2025-02-02,6
+Grand Targhee,2025-02-03,11
+Grand Targhee,2025-02-08,10
+Grand Targhee,2025-02-09,9
+Grand Targhee,2025-02-15,6
+Grand Targhee,2025-02-16,10
+Grand Targhee,2025-02-17,15
+Grand Targhee,2025-02-18,16
+Grand Targhee,2025-02-19,6
+Grand Targhee,2025-02-24,9
+Grand Targhee,2025-03-04,6
+Grand Targhee,2025-03-14,7
+Grand Targhee,2025-03-15,7
+Grand Targhee,2025-03-16,7
+Grand Targhee,2025-03-18,14
+Grand Targhee,2025-03-30,6
+Grand Targhee,2025-12-05,12
+Grand Targhee,2025-12-22,7
+Grand Targhee,2025-12-27,9
+Grand Targhee,2025-12-28,8
+Grand Targhee,2026-01-02,8
+Grand Targhee,2026-01-05,6
+Grand Targhee,2026-01-08,6
+Grand Targhee,2026-01-09,8
+Grand Targhee,2026-02-10,7
+Grand Targhee,2026-02-12,7
+Grand Targhee,2026-02-19,11
+Grand Targhee,2026-02-25,19
+Grand Targhee,2026-03-06,6
+Grand Targhee,2026-03-11,9
+Grand Targhee,2026-04-03,15
+Grand Targhee,2026-04-16,7
+Grand Targhee,2026-04-17,6
+Grand Targhee,2026-10-24,7
+Grand Targhee,2026-11-18,7
+Grand Targhee,2026-11-21,7
+Grand Targhee,2026-11-28,8
+Grand Targhee,2026-12-12,9
+Grand Targhee,2026-12-13,7
+Grand Targhee,2026-12-14,15
+Jackson Hole,2020-11-26,6
+Jackson Hole,2020-12-12,6
+Jackson Hole,2020-12-14,6
+Jackson Hole,2020-12-16,7
+Jackson Hole,2020-12-18,7
+Jackson Hole,2020-12-21,7
+Jackson Hole,2020-12-23,7
+Jackson Hole,2020-12-27,15
+Jackson Hole,2021-01-03,12
+Jackson Hole,2021-01-04,6
+Jackson Hole,2021-01-05,6
+Jackson Hole,2021-01-06,6
+Jackson Hole,2021-01-08,6
+Jackson Hole,2021-01-14,6
+Jackson Hole,2021-01-22,14
+Jackson Hole,2021-01-28,12
+Jackson Hole,2021-01-29,10
+Jackson Hole,2021-01-30,13
+Jackson Hole,2021-01-31,7
+Jackson Hole,2021-02-03,6
+Jackson Hole,2021-02-04,14
+Jackson Hole,2021-02-05,11
+Jackson Hole,2021-02-06,24
+Jackson Hole,2021-02-07,9
+Jackson Hole,2021-02-12,8
+Jackson Hole,2021-02-13,17
+Jackson Hole,2021-02-16,16
+Jackson Hole,2021-02-17,13
+Jackson Hole,2021-02-20,20
+Jackson Hole,2021-02-21,11
+Jackson Hole,2021-02-24,14
+Jackson Hole,2021-02-27,12
+Jackson Hole,2021-03-23,10
+Jackson Hole,2021-03-26,7
+Jackson Hole,2021-12-13,7
+Jackson Hole,2021-12-15,8
+Jackson Hole,2021-12-17,13
+Jackson Hole,2021-12-24,9
+Jackson Hole,2021-12-25,11
+Jackson Hole,2021-12-26,13
+Jackson Hole,2021-12-27,8
+Jackson Hole,2021-12-28,6
+Jackson Hole,2021-12-30,7
+Jackson Hole,2021-12-31,9
+Jackson Hole,2022-01-05,14
+Jackson Hole,2022-01-06,18
+Jackson Hole,2022-01-07,24
+Jackson Hole,2022-01-08,6
+Jackson Hole,2022-01-21,6
+Jackson Hole,2022-02-21,12
+Jackson Hole,2022-03-09,20
+Jackson Hole,2022-03-14,6
+Jackson Hole,2022-03-21,7
+Jackson Hole,2022-04-05,7
+Jackson Hole,2022-11-28,12
+Jackson Hole,2022-12-01,6
+Jackson Hole,2022-12-02,21
+Jackson Hole,2022-12-05,6
+Jackson Hole,2022-12-07,7
+Jackson Hole,2022-12-12,6
+Jackson Hole,2022-12-21,11
+Jackson Hole,2022-12-28,10
+Jackson Hole,2022-12-29,7
+Jackson Hole,2022-12-31,7
+Jackson Hole,2023-01-01,6
+Jackson Hole,2023-01-04,7
+Jackson Hole,2023-01-05,6
+Jackson Hole,2023-01-12,10
+Jackson Hole,2023-01-27,15
+Jackson Hole,2023-01-28,27
+Jackson Hole,2023-01-29,6
+Jackson Hole,2023-02-06,10
+Jackson Hole,2023-02-09,8
+Jackson Hole,2023-02-15,13
+Jackson Hole,2023-02-19,7
+Jackson Hole,2023-02-20,7
+Jackson Hole,2023-02-21,10
+Jackson Hole,2023-02-22,12
+Jackson Hole,2023-02-25,6
+Jackson Hole,2023-02-27,10
+Jackson Hole,2023-02-28,16
+Jackson Hole,2023-03-01,9
+Jackson Hole,2023-03-03,9
+Jackson Hole,2023-03-04,9
+Jackson Hole,2023-03-05,7
+Jackson Hole,2023-03-10,7
+Jackson Hole,2023-03-11,10
+Jackson Hole,2023-03-15,11
+Jackson Hole,2023-03-16,6
+Jackson Hole,2023-03-21,7
+Jackson Hole,2023-03-23,8
+Jackson Hole,2023-03-24,9
+Jackson Hole,2023-03-25,9
+Jackson Hole,2023-04-01,9
+Jackson Hole,2023-04-02,13
+Jackson Hole,2023-04-03,8
+Jackson Hole,2023-11-24,6
+Jackson Hole,2023-12-02,12
+Jackson Hole,2023-12-03,11
+Jackson Hole,2023-12-08,10
+Jackson Hole,2023-12-09,9
+Jackson Hole,2024-01-10,10
+Jackson Hole,2024-01-11,10
+Jackson Hole,2024-01-12,10
+Jackson Hole,2024-01-13,7
+Jackson Hole,2024-01-14,6
+Jackson Hole,2024-01-15,6
+Jackson Hole,2024-01-18,11
+Jackson Hole,2024-02-06,12
+Jackson Hole,2024-02-07,13
+Jackson Hole,2024-02-08,9
+Jackson Hole,2024-02-14,16
+Jackson Hole,2024-02-15,10
+Jackson Hole,2024-02-16,15
+Jackson Hole,2024-02-27,15
+Jackson Hole,2024-03-01,8
+Jackson Hole,2024-03-02,30
+Jackson Hole,2024-03-03,6
+Jackson Hole,2024-03-05,6
+Jackson Hole,2024-03-06,17
+Jackson Hole,2024-04-01,9
+Jackson Hole,2024-11-19,9
+Jackson Hole,2024-12-15,11
+Jackson Hole,2024-12-16,11
+Jackson Hole,2024-12-17,12
+Jackson Hole,2024-12-18,6
+Jackson Hole,2024-12-27,10
+Jackson Hole,2024-12-28,7
+Jackson Hole,2024-12-29,7
+Jackson Hole,2025-01-02,13
+Jackson Hole,2025-01-03,6
+Jackson Hole,2025-01-06,9
+Jackson Hole,2025-01-11,10
+Jackson Hole,2025-02-01,9
+Jackson Hole,2025-02-02,7
+Jackson Hole,2025-02-03,15
+Jackson Hole,2025-02-07,6
+Jackson Hole,2025-02-08,10
+Jackson Hole,2025-02-14,7
+Jackson Hole,2025-02-15,14
+Jackson Hole,2025-02-16,8
+Jackson Hole,2025-02-17,12
+Jackson Hole,2025-02-18,24
+Jackson Hole,2025-02-19,11
+Jackson Hole,2025-02-24,9
+Jackson Hole,2025-03-04,6
+Jackson Hole,2025-03-14,10
+Jackson Hole,2025-03-15,7
+Jackson Hole,2025-03-16,14
+Jackson Hole,2025-03-17,8
+Jackson Hole,2025-03-18,10
+Jackson Hole,2025-03-21,6
+Jackson Hole,2025-03-23,6
+Jackson Hole,2025-04-01,6
+Jackson Hole,2025-11-29,6
+Jackson Hole,2025-12-05,13
+Jackson Hole,2025-12-07,6
+Jackson Hole,2025-12-10,6
+Jackson Hole,2025-12-18,6
+Jackson Hole,2025-12-19,6
+Jackson Hole,2025-12-20,10
+Jackson Hole,2025-12-22,10
+Jackson Hole,2025-12-23,6
+Jackson Hole,2025-12-25,7
+Jackson Hole,2025-12-27,8
+Jackson Hole,2025-12-28,7
+Jackson Hole,2026-01-05,7
+Jackson Hole,2026-01-06,7
+Jackson Hole,2026-01-08,9
+Jackson Hole,2026-02-10,8
+Jackson Hole,2026-02-12,16
+Jackson Hole,2026-02-17,6
+Jackson Hole,2026-02-18,9
+Jackson Hole,2026-02-19,6
+Jackson Hole,2026-02-25,14
+Jackson Hole,2026-03-06,7
+Jackson Hole,2026-03-11,9
+Jackson Hole,2026-04-03,16
+Jackson Hole,2026-11-20,8
+Jackson Hole,2026-11-21,12
+Jackson Hole,2026-11-28,14
+Jackson Hole,2026-12-01,6
+Jackson Hole,2026-12-10,7
+Jackson Hole,2026-12-12,6
+Jackson Hole,2026-12-14,11
+Snowbird,2020-11-09,18
+Snowbird,2020-11-12,10
+Snowbird,2020-11-13,6
+Snowbird,2020-11-14,15
+Snowbird,2020-12-13,12
+Snowbird,2020-12-15,6
+Snowbird,2020-12-18,18
+Snowbird,2020-12-23,14
+Snowbird,2021-01-23,16
+Snowbird,2021-01-30,17
+Snowbird,2021-02-04,8
+Snowbird,2021-02-05,6
+Snowbird,2021-02-06,15
+Snowbird,2021-02-14,17
+Snowbird,2021-02-16,21
+Snowbird,2021-02-17,27
+Snowbird,2021-02-18,10
+Snowbird,2021-02-27,11
+Snowbird,2021-03-12,6
+Snowbird,2021-03-13,7
+Snowbird,2021-03-21,17
+Snowbird,2021-03-22,8
+Snowbird,2021-03-26,8
+Snowbird,2021-04-07,9
+Snowbird,2021-04-15,16
+Snowbird,2021-04-16,9
+Snowbird,2021-04-27,11
+Snowbird,2021-12-10,19
+Snowbird,2021-12-11,11
+Snowbird,2021-12-15,19
+Snowbird,2021-12-17,12
+Snowbird,2021-12-24,9
+Snowbird,2021-12-27,9
+Snowbird,2021-12-28,8
+Snowbird,2021-12-31,24
+Snowbird,2022-01-01,8
+Snowbird,2022-01-06,14
+Snowbird,2022-02-17,6
+Snowbird,2022-02-22,8
+Snowbird,2022-03-06,7
+Snowbird,2022-03-09,15
+Snowbird,2022-03-10,14
+Snowbird,2022-03-14,10
+Snowbird,2022-03-21,7
+Snowbird,2022-03-30,6
+Snowbird,2022-04-12,11
+Snowbird,2022-04-13,8
+Snowbird,2022-04-23,15
+Snowbird,2022-04-24,18
+Snowbird,2022-10-23,19
+Snowbird,2022-10-24,6
+Snowbird,2022-10-27,7
+Snowbird,2022-11-03,10
+Snowbird,2022-11-06,9
+Snowbird,2022-11-09,25
+Snowbird,2022-11-10,12
+Snowbird,2022-11-29,11
+Snowbird,2022-12-02,12
+Snowbird,2022-12-05,8
+Snowbird,2022-12-12,16
+Snowbird,2022-12-13,12
+Snowbird,2022-12-14,18
+Snowbird,2022-12-15,10
+Snowbird,2022-12-16,7
+Snowbird,2022-12-22,12
+Snowbird,2022-12-28,13
+Snowbird,2022-12-29,14
+Snowbird,2023-01-01,16
+Snowbird,2023-01-02,16
+Snowbird,2023-01-04,7
+Snowbird,2023-01-06,12
+Snowbird,2023-01-07,12
+Snowbird,2023-01-10,15
+Snowbird,2023-01-11,20
+Snowbird,2023-01-12,6
+Snowbird,2023-01-15,11
+Snowbird,2023-01-16,17
+Snowbird,2023-01-17,18
+Snowbird,2023-01-18,10
+Snowbird,2023-01-25,9
+Snowbird,2023-01-28,11
+Snowbird,2023-01-29,7
+Snowbird,2023-02-06,11
+Snowbird,2023-02-07,9
+Snowbird,2023-02-22,19
+Snowbird,2023-02-23,6
+Snowbird,2023-02-28,21
+Snowbird,2023-03-05,17
+Snowbird,2023-03-06,20
+Snowbird,2023-03-09,6
+Snowbird,2023-03-11,6
+Snowbird,2023-03-16,13
+Snowbird,2023-03-21,9
+Snowbird,2023-03-22,6
+Snowbird,2023-03-23,16
+Snowbird,2023-03-25,25
+Snowbird,2023-03-27,6
+Snowbird,2023-03-30,14
+Snowbird,2023-03-31,20
+Snowbird,2023-04-04,31
+Snowbird,2023-04-05,25
+Snowbird,2023-04-25,7
+Snowbird,2023-11-20,16
+Snowbird,2023-11-24,7
+Snowbird,2023-12-02,23
+Snowbird,2023-12-03,17
+Snowbird,2023-12-04,13
+Snowbird,2023-12-08,10
+Snowbird,2023-12-09,14
+Snowbird,2023-12-24,7
+Snowbird,2024-01-06,11
+Snowbird,2024-01-08,8
+Snowbird,2024-01-10,10
+Snowbird,2024-01-11,11
+Snowbird,2024-01-12,8
+Snowbird,2024-01-13,13
+Snowbird,2024-01-14,17
+Snowbird,2024-01-15,12
+Snowbird,2024-01-18,9
+Snowbird,2024-02-03,9
+Snowbird,2024-02-04,10
+Snowbird,2024-02-06,8
+Snowbird,2024-02-07,9
+Snowbird,2024-02-08,18
+Snowbird,2024-02-09,8
+Snowbird,2024-02-16,9
+Snowbird,2024-02-17,13
+Snowbird,2024-02-20,6
+Snowbird,2024-02-22,9
+Snowbird,2024-02-27,7
+Snowbird,2024-02-28,6
+Snowbird,2024-03-03,11
+Snowbird,2024-03-13,15
+Snowbird,2024-03-14,6
+Snowbird,2024-03-24,11
+Snowbird,2024-03-25,15
+Snowbird,2024-03-27,8
+Snowbird,2024-03-29,9
+Snowbird,2024-03-31,12
+Snowbird,2024-04-01,8
+Snowbird,2024-04-07,17
+Snowbird,2024-04-16,9
+Snowbird,2024-04-27,6
+Snowbird,2024-05-06,16
+Snowbird,2024-05-07,9
+Snowbird,2024-05-08,12
+Snowbird,2024-11-13,11
+Snowbird,2024-11-27,12
+Snowbird,2024-12-14,7
+Snowbird,2024-12-27,6
+Snowbird,2024-12-28,15
+Snowbird,2024-12-29,6
+Snowbird,2024-12-30,8
+Snowbird,2025-01-02,7
+Snowbird,2025-01-05,19
+Snowbird,2025-01-11,6
+Snowbird,2025-01-12,17
+Snowbird,2025-01-19,14
+Snowbird,2025-02-02,12
+Snowbird,2025-02-08,19
+Snowbird,2025-02-14,11
+Snowbird,2025-02-15,18
+Snowbird,2025-02-16,8
+Snowbird,2025-02-17,7
+Snowbird,2025-02-18,9
+Snowbird,2025-02-21,9
+Snowbird,2025-03-04,18
+Snowbird,2025-03-06,7
+Snowbird,2025-03-07,19
+Snowbird,2025-03-14,23
+Snowbird,2025-03-15,8
+Snowbird,2025-03-16,13
+Snowbird,2025-03-18,7
+Snowbird,2025-03-19,23
+Snowbird,2025-04-01,8
+Snowbird,2025-04-02,12
+Snowbird,2025-04-04,10
+Snowbird,2025-04-18,11
+Snowbird,2025-05-06,6
+Snowbird,2025-10-16,8
+Snowbird,2025-11-17,8
+Snowbird,2025-12-06,10
+Snowbird,2025-12-28,13
+Snowbird,2026-01-02,12
+Snowbird,2026-01-05,14
+Snowbird,2026-01-06,13
+Snowbird,2026-01-09,20
+Snowbird,2026-02-12,8
+Snowbird,2026-02-18,11
+Snowbird,2026-02-19,34
+Snowbird,2026-03-03,9
+Snowbird,2026-03-06,17
+Snowbird,2026-03-07,13
+Snowbird,2026-04-01,6
+Snowbird,2026-04-02,13
+Snowbird,2026-04-03,12
+Snowbird,2026-04-17,8
+Snowbird,2026-11-01,6
+Snowbird,2026-11-02,9
+Snowbird,2026-11-18,19
+Snowbird,2026-11-20,9
+Snowbird,2026-11-21,8
+Snowbird,2026-12-05,13
+Snowbird,2026-12-06,10
+Snowbird,2026-12-13,11
 Steamboat,2020-12-02,6
 Steamboat,2020-12-13,7
 Steamboat,2020-12-15,6
