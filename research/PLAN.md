@@ -260,6 +260,10 @@ with a v5.1 reported for November 2026 (not confirmed from here). The six-season
 at the 2022 patch, 2025–26 (v4.3) is the closest season to today's, and **no column includes v5.x**: the
 table describes how the Blend has behaved, it is not a calibration of the Blend in the briefs. Only this
 season's live scoring tests v5.x.
+The daily range test (question 2) is grouped the same way but on the percentile product's own history, by run
+date: v4.0 is split at the May 2021 QMD fix (SCN21-27A) and the July 2022 QPF06 patch because neither notice
+says whether the percentiles changed, then v4.1 (PQPF recalibrated), v4.2 (smoothed precipitation quantile
+mapping) and 2025–26 (v4.3) held out; reasons and links in `pipeline/blend_score.py` (`QMD_VERSIONS`).
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
