@@ -321,23 +321,23 @@ def range_md(rows, info):
 
 
 # ---------------------------------------------------------------- question 1: the forecast-binned table by Blend version
-VERSION_GROUPS = ["older", "current", "held-out"]
+VERSION_GROUPS = ["older", "post-patch", "held-out"]
 
 
 def version_group(r):
     """Which Blend a question 1 row belongs to, by the RUN date of its forecast (not the day it is valid for):
     'held-out' for a run in 2025-26 or later (the stress-test season, as before), 'older' for a run before
-    VERSION_SPLIT, 'current' for a run on or after it through 2024-25."""
+    VERSION_SPLIT, 'post-patch' for a run on or after it through 2024-25."""
     rd = r["run_date"]
     if bs.season_of(rd) >= bs.STRESS_FROM:
         return "held-out"
-    return "older" if rd < VERSION_SPLIT else "current"
+    return "older" if rd < VERSION_SPLIT else "post-patch"
 
 
 def version_heads():
     last = season_name(bs.STRESS_FROM - 1)
     return [f"older Blend: v4.0 before its QPF06 patch (runs before {VERSION_SPLIT.isoformat()})",
-            f"current Blend: v4.0 patched, v4.1, v4.2 (runs {VERSION_SPLIT.isoformat()} through {last})",
+            f"post-patch Blend through {last}: v4.0 patched, v4.1, v4.2 (runs {VERSION_SPLIT.isoformat()} through {last})",
             bs.season_label(bs.STRESS_FROM)]
 
 
@@ -368,8 +368,8 @@ def fc_binned_by_version(rows):
            "Jul 19 2022, NWS SCN22-47), which changed the 6 h totals at 54 to 168 h this table is built from: runs before "
            f"{VERSION_SPLIT.isoformat()} (in practice 2020-21 and 2021-22) are the older Blend; later runs through "
            f"{season_name(bs.STRESS_FROM - 1)} are v4.0 patched, v4.1 (Jan 2023) and v4.2 (May 2024) together; "
-           f"{season_name(bs.STRESS_FROM)} (v4.3) stays held out. The live Blend has been v5.0 since about 2026-04-30 "
-           "(NWS SCN26-24), so **no column describes today's Blend exactly**. Each cell: n; \"fc mean\" = mean forecast water of its "
+           f"{season_name(bs.STRESS_FROM)} (v4.3) stays held out. "
+           "**No column includes v5.x**, the Blend in operation since spring 2026 (NWS SCN26-24). Each cell: n; \"fc mean\" = mean forecast water of its "
            "site-days; observed water as mean, median [25th, 75th percentile] and 10th–90th percentile (the ends of an "
            f"80% range; printed only at {RANGE_ENDS_MIN_N} site-days or more).", ""]
     for lead in sorted({r["lead"] for r in rows}):

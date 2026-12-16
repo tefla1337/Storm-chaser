@@ -207,12 +207,12 @@ check(b.VERSION_SPLIT == dt.date(2022, 7, 19), "the version split is the v4.0 QP
 check(b.version_group(vrow(dt.date(2022, 7, 18), 1)) == "older" and b.version_group(vrow(dt.date(2022, 7, 18), 7)) == "older"
       and b.version_group(vrow(dt.date(2022, 4, 10), 7)) == "older",
       "a run of 2022-07-18 is the older Blend whatever day it is valid for (lead 1 and 7; a 2021-22 run too)")
-check(b.version_group(vrow(dt.date(2022, 7, 19), 1)) == "current" and b.version_group(vrow(dt.date(2022, 7, 19), 7)) == "current"
-      and b.version_group(vrow(dt.date(2025, 4, 14), 1)) == "current",
-      "a run of 2022-07-19 (and the last 2024-25 runs) is the current Blend, whatever day it is valid for")
-check(all(b.version_group(vrow(d, L)) == "current" for d in (dt.date(2022, 11, 10), dt.date(2023, 1, 13), dt.date(2023, 1, 17),
+check(b.version_group(vrow(dt.date(2022, 7, 19), 1)) == "post-patch" and b.version_group(vrow(dt.date(2022, 7, 19), 7)) == "post-patch"
+      and b.version_group(vrow(dt.date(2025, 4, 14), 1)) == "post-patch",
+      "a run of 2022-07-19 (and the last 2024-25 runs) is the post-patch Blend, whatever day it is valid for")
+check(all(b.version_group(vrow(d, L)) == "post-patch" for d in (dt.date(2022, 11, 10), dt.date(2023, 1, 13), dt.date(2023, 1, 17),
                                                                dt.date(2023, 1, 18), dt.date(2023, 4, 8)) for L in (1, 7)),
-      "every 2022-23 season run is current: Jan 2023 (v4.1) is no longer a boundary")
+      "every 2022-23 season run is post-patch: Jan 2023 (v4.1) is no longer a boundary")
 check(b.version_group(vrow(dt.date(2025, 11, 20), 3)) == "held-out" and b.version_group(vrow(dt.date(2026, 4, 8), 7)) == "held-out",
       "a 2025-26 run goes to neither group (held out)")
 
@@ -228,8 +228,8 @@ with tempfile.TemporaryDirectory() as tmp:
     r7, r1 = cr[(dt.date(2023, 1, 20), 7)], cr[(dt.date(2023, 1, 20), 1)]
     check(r7["run_date"] == dt.date(2023, 1, 13) and r1["run_date"] == dt.date(2023, 1, 19)
           and cr[(dt.date(2023, 1, 24), 7)]["run_date"] == dt.date(2023, 1, 17)
-          and all(b.version_group(r) == "current" for r in cr.values()),
-          "core rows: run date = day - lead; 2022-23 rows around Jan 17-18 2023 are all current (no boundary there)")
+          and all(b.version_group(r) == "post-patch" for r in cr.values()),
+          "core rows: run date = day - lead; 2022-23 rows around Jan 17-18 2023 are all post-patch (no boundary there)")
 
 
 def binned_line(rows, lead=1):
@@ -243,7 +243,7 @@ rs = [vrow(dt.date(2022, 7, 18), 1, obs=0.1), vrow(dt.date(2022, 7, 19), 1, obs=
 cells = [c.strip() for c in binned_line(rs)]
 check(cells[3].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.10") and cells[4].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.20")
       and cells[5].startswith("n=1 **thin**: fc mean 0.60; obs mean 0.30"),
-      f"binned table: older, current and held-out columns get their own runs ({cells})")
+      f"binned table: older, post-patch and held-out columns get their own runs ({cells})")
 
 # 10th and 90th on known lists (bs.percentile, linear between order statistics)
 start = dt.date(2021, 1, 1)
@@ -337,13 +337,14 @@ with tempfile.TemporaryDirectory() as tmp:
     q1 = (out / "q1_blend.md").read_text()
     q2 = (out / "q2_range.md").read_text()
     check("#### Blend, lead 7" in q1 and "| Utah | calendar day | >= 1.00 |" in q1 and "| Jackson | calendar day | < 0.10 |" in q1
-          and "| older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | current Blend: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |" in q1
-          and "no column describes today's Blend exactly" in q1 and "v5.0 since about 2026-04-30" in q1
+          and "| older Blend: v4.0 before its QPF06 patch (runs before 2022-07-19) | post-patch Blend through 2024-25: v4.0 patched, v4.1, v4.2 (runs 2022-07-19 through 2024-25) | 2025-26 (stress test) |" in q1
+          and "**No column includes v5.x**" in q1 and "current Blend" not in q1 and "today's Blend" not in q1
+          and "current" not in b.VERSION_GROUPS and not any("current" in h for h in b.version_heads())
           and "before 2025-26 |" not in q1,
           "question 1: forecast-binned table by lead 1-7, region and clock, split by Blend version, 2025-26 apart")
     row = next(l for l in q1.splitlines() if l.startswith("| Utah | calendar day | 0.50–1.00 |")).strip("|").split("|")
     check(len(row) == 6 and all(c.strip().startswith("n=") and "fc mean 0.50" in c and "10th–90th [" in c for c in row[3:]),
-          f"question 1 end to end: 2020-21 in the older column, 2024-25 in the current, 2025-26 held out; fc mean and 10th-90th in each ({row})")
+          f"question 1 end to end: 2020-21 in the older column, 2024-25 in the post-patch, 2025-26 held out; fc mean and 10th-90th in each ({row})")
     # odd run-days: 4 x 3.2 mm = 12.8 mm = 0.504" (0.50-1.00); even: 2 mm = 0.079" (< 0.10)
     row = next(l for l in q1.splitlines() if l.startswith("| Utah | calendar day | 0.50–1.00 |"))
     check("| none |" not in row and "| Utah | calendar day | 0.25–0.50 | none | none |" in q1, "forecast bins fill as the fixed edges say")
