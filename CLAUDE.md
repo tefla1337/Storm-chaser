@@ -42,6 +42,8 @@ You are his advocate and the system's critic, not an order-taker. Don't wait to 
   call without seeing ours (`pipeline/SCAN.md`, "Blind second forecast"); log both and score both.
 
 ## Working with ChatGPT (Aybars, Dec 13 2026)
+**ChatGPT's reviews are paused (Dec 15 2026, `DECISIONS.md`).** Until Aybars restarts them, Claude PRs are
+reviewed by Claude under `pipeline/REVIEW.md`, Mode C. The rest of this section applies when they resume.
 ChatGPT is the project's independent reviewer: direction, technical and architecture review, strategic
 priorities, forecast-performance review, and verification of completed work. Claude owns daily
 operations, forecasting and maintenance. Claude and ChatGPT share research and implementation.

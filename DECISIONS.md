@@ -14,6 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- ChatGPT's reviews are paused until further notice; Claude acts as its own independent reviewer on PRs: a
+  fresh agent that has not seen the work, on a different model where possible, reproducing key numbers and
+  posting on the PR; PRs are titled `[SC review] Self: …` and marked as reviewed by Claude only. Aybars
+  still decides merges. → `pipeline/REVIEW.md` Mode C
 - PR 18 (Blend table split at the July 2022 patch, with range ends) merged. → `research/PLAN.md` "Known limits"
 - The Blend percentile pull's fix for duplicated records went to main without a PR, at Aybars's instruction
   ("skip the PR, double check your work, and implement yourself"). Checked by the coordinator: the two

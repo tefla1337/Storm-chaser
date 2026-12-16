@@ -127,6 +127,26 @@ Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Rev
     still disagree on, each side in a line, with Claude's recommendation. Whoever merges copies Deferred items
     still worth doing to `IMPROVE.md`.
 
+## Mode C: `[SC review] Self: …` (Claude's work, Claude reviews; Aybars, Dec 15 2026)
+ChatGPT's reviews are paused until Aybars restarts them. Until then every Claude PR takes this title and is
+reviewed by Claude. A same-system review shares the author's blind spots, so it has to earn its independence:
+- **Opening one:** Mode B's Scope block, plus a line naming the author's model. The opening session starts
+  the reviewer straight away; the 8-hourly backstop reviews any Self PR whose head has no review.
+- **Reviewer:** a fresh session or agent that has not seen the chat, the author's brief or its report, on a
+  different model from the author where it can choose (Opus 5.5 for Fable's work and the reverse). It is
+  given the PR number and this file, nothing about what the author concluded. The author never reviews its
+  own PR; the reviewer never pushes, and never revises a PR it reviewed.
+- **Skip** if a comment beginning `[Claude independent review]` already names the current full head SHA.
+- **Procedure:** Mode A's reading and judging, but here the reviewer runs things: the repo's tests at the PR
+  head (by exit code); at least three of the PR's key numbers recomputed from the data with its own code,
+  not the author's scripts; every outside fact (a date, a version, what a source says) checked at the
+  source. It tries to break the PR's main claim before agreeing with it. No changes to files or branches.
+- **Post** one comment, `[Claude independent review] <full head SHA>`, naming the reviewing model: each
+  point marked `error` or `addition`, what was reproduced and how, what could not be checked.
+- **The author side** then follows Mode B (scope, proportion, three revisions, closing comment), reading
+  "ChatGPT" as "the reviewer". The closing comment says the PR was reviewed by Claude only.
+- A ChatGPT comment that still arrives is weighed on its evidence, as before.
+
 ## Either mode
 Never merge, approve, close or open a pull request, push to `main`, force-push, edit anyone's comment, or
 change scheduled tasks. **Aybars hears about a PR only when it needs him** (Dec 15 2026): a merge that is
