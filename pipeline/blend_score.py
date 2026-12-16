@@ -574,10 +574,27 @@ def version_coverage(srows):
 # The pooled tables mix gauges that sit on the Blend grid point they are scored against with gauges kilometres
 # away (IMPROVE.md, gauge pairing). These tables score each gauge alone, with its distance printed on every row.
 CO_LOCATED_KM = 2.5   # pairing rule: a gauge within this great-circle distance of the grid point its forecast was
-                      # read at is "co-located"; beyond it, or with either position unknown, "mismatched". Fixed by
-                      # the coordinator (Dec 16 2026) before any per-gauge result was scored through the reviewed
-                      # scorer: it separates the nearest gauges (0.1 to 2.4 km) from the rest (4.2 km and beyond).
-                      # The NBM grid spacing is 2.54 km, so co-located means "in or beside the gauge's own cell".
+                      # read at is "co-located"; beyond it, or with either position unknown, "mismatched". A distance
+                      # cut and nothing more. Written down Dec 15-16 2026 on geometry (it separates the gauges at 0.1 to
+                      # 2.4 km from those at 4.2 km and beyond), but NOT blind to per-gauge results: the by-series bias
+                      # table in q1_blend.md and an exploratory count of lead-1 wet-day range misses for the SNOTEL
+                      # gauges (Dec 15; two of its numbers are on research/backtest.md) already existed. Still unseen
+                      # per gauge when it was set: the forecast-binned table, the range test at lead 2, its all-days
+                      # cells and its v4.0 columns. Hence the two neighbouring cuts below, printed on every row
+                      # (PR 23 review, addition 1): a co-located finding states whether it holds under both.
+WIDER_KM = 5.0        # the wider neighbouring cut: mismatched gauges within it are labelled "within 5 km"
+# The narrower neighbouring cut, "same cell": the gauge lies in the grid cell of the point its forecast was read at,
+# i.e. that point is the gauge's nearest grid point on the grid's own plane (both offsets under half a cell). The scorer
+# has the grid points' lat/lon (stats files, 4 decimals) but not the grid's indices, so the offsets come from projecting
+# both positions with the NBM CONUS grid's Lambert conformal definition (NBM_LCC; GRIB2 grid template 3.30 of the core
+# files: tangent at 25 N, LoV 265 E, spherical earth 6,371,200 m, 2,539.703 m spacing). lattice_check confirms the
+# definition on the stored points: every pair of sites' grid points must be a whole number of cells apart (within
+# LATTICE_TOL; the 4-decimal rounding of the stored lat/lon leaves about 0.003 cell). A gauge within LATTICE_TOL of a
+# cell edge cannot be placed and is not "same cell".
+NBM_LCC = {"lat0": 25.0, "lov": -95.0, "r_m": 6371200.0, "dx_m": 2539.703}
+LATTICE_TOL = 0.01    # cells
+ALTA_COLLINS_ELEV_M = 2945.0   # the Alta-Collins plot (University of Utah, Hive record 6hdjr-stw17, Alta-Collins
+                               # 2023-24 dataset: "elevation of 2945 m"; 9,662 ft in pipeline/obs.json's report note)
 EARTH_R_KM = 6371.0   # as blend_archive_fetch.Grid, which picked the grid points
 PER_GAUGE_LEADS = (1, 2)
 STATIONS_CSV = pathlib.PurePosixPath("quicklook/stations.csv")   # on research-data: AWDB station metadata
@@ -600,25 +617,75 @@ def pairing(km):
     return "co-located" if km is not None and km <= CO_LOCATED_KM + 1e-9 else "mismatched"
 
 
+class GeometryError(ValueError):
+    """The per-gauge geometry cannot be trusted: stops the per-gauge tables only, never the pooled ones."""
+
+
+def lcc_xy(lat, lon):
+    """Position (m) on the plane of the NBM CONUS grid (Lambert conformal, NBM_LCC)."""
+    p = NBM_LCC
+    phi0 = math.radians(p["lat0"])
+    n = math.sin(phi0)
+    f = math.cos(phi0) * math.tan(math.pi / 4 + phi0 / 2) ** n / n
+    rho = p["r_m"] * f / math.tan(math.pi / 4 + math.radians(lat) / 2) ** n
+    rho0 = p["r_m"] * f / math.tan(math.pi / 4 + phi0 / 2) ** n
+    th = n * math.radians(lon - p["lov"])
+    return rho * math.sin(th), rho0 - rho * math.cos(th)
+
+
+def cell_offset(lat, lon, glat, glon):
+    """(dx, dy) of a position from a grid point, in grid cells on the grid's plane."""
+    x, y = lcc_xy(lat, lon)
+    gx, gy = lcc_xy(glat, glon)
+    return (x - gx) / NBM_LCC["dx_m"], (y - gy) / NBM_LCC["dx_m"]
+
+
+def lattice_check(gp):
+    """Raise GeometryError unless every stored grid point is a whole number of cells from the first (NBM_LCC holds)."""
+    pts = sorted(gp.items())
+    for site, g in pts[1:]:
+        for d in cell_offset(g["lat"], g["lon"], pts[0][1]["lat"], pts[0][1]["lon"]):
+            if abs(d - round(d)) > LATTICE_TOL:
+                raise GeometryError(f"grid point of {site} is {d:.3f} cells from {pts[0][0]}'s: not on the NBM_LCC grid")
+
+
+def same_cell(off):
+    """True if both offsets are under half a cell by more than LATTICE_TOL; None if the offset is unknown."""
+    if off is None:
+        return None
+    return max(abs(off[0]), abs(off[1])) < 0.5 - LATTICE_TOL
+
+
+def cut_label(km, in_cell):
+    """The row label: the pairing plus the neighbouring cut the gauge falls in."""
+    if pairing(km) == "co-located":
+        return "co-located; same cell" if in_cell else "co-located"
+    return "mismatched; within 5 km" if km is not None and km <= WIDER_KM + 1e-9 else "mismatched"
+
+
 def grid_points(root):
     """{site: {"lat", "lon", "km"}} of the grid point each site's forecast rows were read at, from every
     blend/<product>/<season>-stats.json ("grid_points", written by blend_archive_fetch.py). All files must agree;
     {} if none has it."""
     import json
-    found = {}
+    found, sets = {}, {}
     for f in sorted((root / "blend").glob("*/*-stats.json")):
         gp = json.loads(f.read_text()).get("grid_points") or {}
+        sets[f] = set(gp)
         for site, p in gp.items():
             v = (p["lat"], p["lon"], p["km"])
             if found.setdefault(site, v) != v:
-                raise ValueError(f"grid point of {site} differs between stats files ({f}): per-gauge distances undefined")
+                raise GeometryError(f"grid point of {site} differs between stats files ({f}): per-gauge distances undefined")
+    for f, have in sets.items():
+        if have != set(found):
+            raise GeometryError(f"{f} lacks the grid point of {', '.join(sorted(set(found) - have))}: not agreement")
     return {s: {"lat": v[0], "lon": v[1], "km": v[2]} for s, v in found.items()}
 
 
 def gauge_meta(root, series_list):
     """{series name: {"site", "lat", "lon", "elev_m", "target_m"}} for every observed series. SNOTEL: position from
     STATIONS_CSV, elevation from pipeline/obs.json (the scorer's own list; STATIONS_CSV's must agree). The Alta-Collins
-    stake: the CLN site point of pipeline/flow.json (Alta-Collins), its target_m as elevation. target_m: the site
+    stake: the CLN site point of pipeline/flow.json (Alta-Collins), the plot's own elevation ALTA_COLLINS_ELEV_M. target_m: the site
     target's elevation in flow.json (the grid cell's own height is unknown: the Blend archive has no terrain field).
     A gauge without a position gets lat = lon = None."""
     import json
@@ -628,34 +695,40 @@ def gauge_meta(root, series_list):
     p = root / STATIONS_CSV
     if p.exists():
         with p.open() as fh:
-            pos = {r["triplet"]: r for r in csv.DictReader(fh)}
+            for r in csv.DictReader(fh):
+                if r["triplet"] in pos:
+                    raise GeometryError(f"{STATIONS_CSV}: two rows for {r['triplet']}")
+                pos[r["triplet"]] = r
     by_name = {}
     for site in obs_cfg["sites"]:
         for st in site["stations"]:
             r = pos.get(st["triplet"])
             if r is not None and abs(float(r["elev_ft"]) - st["elev_ft"]) > 1:
-                raise ValueError(f"{st['triplet']}: elevation {r['elev_ft']} ft in {STATIONS_CSV}, {st['elev_ft']} in obs.json")
+                raise GeometryError(f"{st['triplet']}: elevation {r['elev_ft']} ft in {STATIONS_CSV}, {st['elev_ft']} in obs.json")
             by_name[f"{st['name']} (SNOTEL)"] = {
                 "site": site["code"], "lat": float(r["lat"]) if r else None, "lon": float(r["lon"]) if r else None,
                 "elev_m": st["elev_ft"] * FT, "target_m": flow.get(site["code"], {}).get("target_m")}
     cln = flow.get("CLN", {})
     by_name["Alta-Collins (stake)"] = {"site": "CLN", "lat": cln.get("lat"), "lon": cln.get("lon"),
-                                       "elev_m": cln.get("target_m"), "target_m": cln.get("target_m")}
+                                       "elev_m": ALTA_COLLINS_ELEV_M, "target_m": cln.get("target_m")}
     return {s["name"]: by_name.get(s["name"], {"site": s["site"], "lat": None, "lon": None, "elev_m": None, "target_m": None})
             for s in series_list}
 
 
 def gauge_geometry(meta, gp, products=()):
     """{series name: meta + "km" (gauge to its site's grid point, or None), "dz_m" (gauge minus site target, or
-    None), "label" (pairing)}, plus a "_notes" list: grid_km values in the forecast files that disagree with the
+    None), "label" (pairing: decides which table a gauge is in), "cell_offset" ((dx, dy) in cells, or None), "cut"
+    (the printed label: pairing plus neighbouring cut)}, plus a "_notes" list: grid_km values in the forecast files that disagree with the
     stats files' grid points."""
+    lattice_check(gp)
     geo = {}
     for name, m in meta.items():
         g = gp.get(m["site"])
-        km = (great_circle_km(m["lat"], m["lon"], g["lat"], g["lon"])
-              if g and m["lat"] is not None and m["lon"] is not None else None)
+        known = g is not None and m["lat"] is not None and m["lon"] is not None
+        km = great_circle_km(m["lat"], m["lon"], g["lat"], g["lon"]) if known else None
+        off = cell_offset(m["lat"], m["lon"], g["lat"], g["lon"]) if known else None
         dz = m["elev_m"] - m["target_m"] if m["elev_m"] is not None and m["target_m"] is not None else None
-        geo[name] = dict(m, km=km, dz_m=dz, label=pairing(km))
+        geo[name] = dict(m, km=km, dz_m=dz, label=pairing(km), cell_offset=off, cut=cut_label(km, same_cell(off)))
     notes = []
     for prod in products:
         for site, kms in sorted(prod.get("grid_km", {}).items()):
@@ -679,10 +752,12 @@ def fmt_dz(dz):
 
 
 def geometry_table(geo):
-    out = ["| gauge | site | km to forecast point | elevation: gauge minus site target (m) | pairing |", "|---|---|---|---|---|"]
+    out = ["| gauge | site | km to forecast point | cells from it (x, y) | elevation: gauge minus site target (m) | pairing |",
+           "|---|---|---|---|---|---|"]
     for n in gauge_order(geo):
         g = geo["gauges"][n]
-        out.append(f"| {n} | {g['site']} | {fmt_km(g['km'])} | {fmt_dz(g['dz_m'])} | {g['label']} |")
+        off = "unknown" if g.get("cell_offset") is None else f"{g['cell_offset'][0]:+.2f}, {g['cell_offset'][1]:+.2f}"
+        out.append(f"| {n} | {g['site']} | {fmt_km(g['km'])} | {off} | {fmt_dz(g['dz_m'])} | {g['cut']} |")
     out += [""] + [f"Grid point check: {x}." for x in geo["notes"]] + ([""] if geo["notes"] else [])
     return out
 
@@ -701,8 +776,17 @@ PER_GAUGE_HEADER = [
     "**Read this before any number below.**", "",
     f"- **Mismatched gauges are printed for completeness and are not to be used for a finding.** A gauge is "
     f"co-located when it lies within {CO_LOCATED_KM} km of the Blend grid point its forecast was read at "
-    "(`CO_LOCATED_KM` in `pipeline/blend_score.py`), mismatched beyond that or where a position is unknown. The "
-    "pooled regional tables (q1_blend.md, q2_range.md) mix both kinds.",
+    "(`CO_LOCATED_KM` in `pipeline/blend_score.py`), mismatched beyond that or where a position is unknown: a "
+    "distance cut, nothing more. The pooled regional tables (q1_blend.md, q2_range.md) mix both kinds.",
+    "- **The 2.5 km cut was not set blind.** It was written down on geometry, but after per-gauge figures existed: "
+    "the by-series bias table in q1_blend.md and an exploratory count of lead-1 wet-day range misses for the SNOTEL "
+    "gauges (Dec 15 2026; two of its numbers are on `research/backtest.md`). Still unseen per gauge when it was set: "
+    "the forecast-binned table, the range test at lead 2, its all-days cells and its v4.0 columns.",
+    f"- **So a finding from the co-located gauges counts only if it is stated together with whether it holds under "
+    f"the two neighbouring cuts:** same cell only (label \"co-located; same cell\": the gauge lies in the grid cell "
+    f"of its forecast point, from the offsets in cells on the grid's own plane) and the wider cut that adds the "
+    f"gauges within {WIDER_KM:g} km (label \"mismatched; within {WIDER_KM:g} km\"). The labels only mark the cuts; "
+    "which table a gauge is printed in still follows the 2.5 km rule.",
     "- **The range table is read by `research/PLAN.md`'s rule** (\"How the range test is read\"): v4.1 and v4.2 "
     "each answer on their own and a reading counts only if both show it; 2025-26 is the check; the three v4.0 "
     "columns are history; the wet-day tables (p50 at least 0.10\") decide anything about how wide a range should "
@@ -713,8 +797,9 @@ PER_GAUGE_HEADER = [
     f"averaged (a two-gauge site gives two rows, each against the one forecast). Leads {', '.join(map(str, PER_GAUGE_LEADS))}. "
     f"Cells under {bs.MIN_N} site-days print n and \"thin\" only.",
     "- Distance: great circle from the gauge (SNOTEL: AWDB station metadata; the Alta-Collins stake: the CLN site "
-    "point) to the grid point in the pull's stats files. Elevation: gauge minus the site target's elevation "
-    "(`pipeline/flow.json`); the grid cell's own height is unknown (no terrain field in the archive).", ""]
+    "point) to the grid point in the pull's stats files. Cells: offset on the NBM grid's Lambert conformal plane "
+    "(`NBM_LCC`), in grid cells. Elevation: gauge (the stake: the Alta-Collins plot, 2,945 m) minus the site target's "
+    "elevation (`pipeline/flow.json`); the grid cell's own height is unknown (no terrain field in the archive).", ""]
 
 
 def per_gauge_q1(crows, geo):
@@ -733,7 +818,7 @@ def per_gauge_q1(crows, geo):
                 rg = [r for r in crows if r["series"] == n and r["lead"] == lead]
                 for bn in bs.FC_BIN_LABELS:
                     rb = [r for r in rg if bs.fc_bin(r["fc_in"]) == bn]
-                    out.append(f"| {n} | {fmt_km(g['km'])} | {fmt_dz(g['dz_m'])} | {g['label']} | {bn} | " +
+                    out.append(f"| {n} | {fmt_km(g['km'])} | {fmt_dz(g['dz_m'])} | {g['cut']} | {bn} | " +
                                " | ".join(gauge_lead_cell([r for r in rb if version_group(r) == v], binned_cell)
                                           for v in VERSION_GROUPS) + " |")
             out.append("")
@@ -755,7 +840,7 @@ def per_gauge_q2(qrows, info, geo):
                 g = geo["gauges"][n]
                 for lead in PER_GAUGE_LEADS:
                     s = [r for r in qrows if r["series"] == n and r["lead"] == lead and keep(r)]
-                    out.append(f"| {n} | {fmt_km(g['km'])} | {fmt_dz(g['dz_m'])} | {g['label']} | {lead} | {offsets_line(s)} | " +
+                    out.append(f"| {n} | {fmt_km(g['km'])} | {fmt_dz(g['dz_m'])} | {g['cut']} | {lead} | {offsets_line(s)} | " +
                                " | ".join(version_cell(s, v[0], info, lambda x: gauge_lead_cell(x, range_cell))
                                           for v in QMD_VERSIONS) + " |")
             out.append("")
@@ -773,14 +858,15 @@ def gauge_coverage(crows, qrows, geo):
     group (all days). Question 2: by version group, all days / p50 wet (a forecast value; no observed value)."""
     out = ["## Per-gauge tables: site-days per gauge (counts only)", "",
            f"Each gauge alone (two gauges of one site are two rows). Pairing: within {CO_LOCATED_KM} km of the forecast "
-           "grid point = co-located (`CO_LOCATED_KM`). Elevation: gauge minus the site target (m).", ""]
+           "grid point = co-located (`CO_LOCATED_KM`); \"same cell\" and \"within 5 km\" mark the two neighbouring cuts. "
+           "Elevation: gauge minus the site target (m).", ""]
     out += geometry_table(geo)
     out += ["### Question 1 (core): site-days by version group", "",
             "| gauge | pairing | lead | " + " | ".join(VERSION_GROUPS) + " |", "|---|---|---|" + "---|" * len(VERSION_GROUPS)]
     for n in gauge_order(geo):
         for lead in PER_GAUGE_LEADS:
             g = [r for r in crows if r["series"] == n and r["lead"] == lead]
-            out.append(f"| {n} | {geo['gauges'][n]['label']} | {lead} | " +
+            out.append(f"| {n} | {geo['gauges'][n]['cut']} | {lead} | " +
                        " | ".join(str(sum(1 for r in g if version_group(r) == v)) for v in VERSION_GROUPS) + " |")
     out += ["", f"### Question 2 (percentiles): site-days by version group, all days / p50 >= {RANGE_WET_IN:.2f}\"", "",
             "| gauge | pairing | lead | " + " | ".join(v[0] for v in QMD_VERSIONS) + " |", "|---|---|---|" + "---|" * len(QMD_VERSIONS)]
@@ -791,7 +877,7 @@ def gauge_coverage(crows, qrows, geo):
             for v in QMD_VERSIONS:
                 gv = [r for r in g if qmd_version(r) == v[0]]
                 cells.append(f"{len(gv)} / {sum(1 for r in gv if is_wet(r))}")
-            out.append(f"| {n} | {geo['gauges'][n]['label']} | {lead} | " + " | ".join(cells) + " |")
+            out.append(f"| {n} | {geo['gauges'][n]['cut']} | {lead} | " + " | ".join(cells) + " |")
     out.append("")
     return out
 
@@ -901,13 +987,24 @@ def main(argv):
         return
     qmd = load_product(root, "qmd")
     crows, qrows = core_rows(core, series_list), qmd_rows(qmd, series_list)
-    geo = gauge_geometry(gauge_meta(root, series_list), grid_points(root), (core, qmd))
+    try:
+        geo, stop = gauge_geometry(gauge_meta(root, series_list), grid_points(root), (core, qmd)), None
+    except (ValueError, KeyError) as e:   # GeometryError, or a blank / missing field: the per-gauge run stops, nothing else
+        geo, stop = None, f"{type(e).__name__}: {e}"
+        print(f"per-gauge tables stopped: {stop}", file=sys.stderr)
     if argv[1] == "coverage":
-        (out / "coverage.md").write_text(coverage_md(core, qmd, crows, qrows, geo))
+        text = coverage_md(core, qmd, crows, qrows, geo)
+        if stop:
+            text += f"## Per-gauge tables: stopped\n\n{stop}\n"
+        (out / "coverage.md").write_text(text)
         return
     (out / "q1_blend.md").write_text(q1_md(crows, core["seasons"]))
     (out / "q2_range.md").write_text(range_md(qrows, qmd["seasons"]))
-    (out / "per_gauge.md").write_text(per_gauge_md(crows, qrows, qmd["seasons"], geo))
+    pg = out / "per_gauge.md"
+    if stop:
+        pg.unlink(missing_ok=True)
+    else:
+        pg.write_text(per_gauge_md(crows, qrows, qmd["seasons"], geo))
 
 
 if __name__ == "__main__":
