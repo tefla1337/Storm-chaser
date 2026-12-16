@@ -54,10 +54,11 @@ its centre is placed half a line width above its top edge, the edge being found 
 reading. The width is measured on unclipped columns of the same panel, else of the other panel, else (a dry
 chart, where the line never leaves the zero line) on the legend's sample of the same line (Dec 16: the sample is
 9 px, the plotted line 8-9 px on ten charts; 0.5 px is 0.003" on a 0-3" axis); with none, those hours are left
-out and logged `missing`. The legend sample is also used when the panel's own measured width exceeds it by more
-than a pixel: that happens when every clear column is on a steep rise (a run ending as heavy snow starts), which
-a column cuts obliquely (review of PR 24: 30-42 px measured, snow stored at -0.2 to -0.3"). Guard: an hourly mean
-read more than one pixel below zero is not stored (logged `missing`) and fails the chart's check, since an
+out and logged `missing`. The legend sample is also used when the measured width, the panel's own or the one
+borrowed from the other panel, exceeds it by more than a pixel: that happens when every clear column is on a
+steep rise (a run ending as heavy snow starts), which a column cuts obliquely (review of PR 24: 30-42 px
+measured, snow stored at -0.2 to -0.3"; borrowed widths of 23 and 14 px against a 9 px sample in its final review).
+Guard: an hourly mean read more than one pixel below zero is not stored (logged `missing`) and fails the chart's check, since an
 accumulation cannot be negative and such a reading means the line was placed wrongly; within one pixel of
 zero it is kept as read (an exact zero reads about -0.001"). A dry chart therefore goes through the same self-check as any other: its hourly
 readings (~0.005" for a line on the zero line) must match NOAA's mean within the tolerance. It cannot pass a
@@ -662,6 +663,17 @@ SAME_POINT_KM = 0.5  # the title prints 3 decimals (~0.1 km); one 3 km grid step
 MAX_POINT_KM = 5.0  # the title's grid point must be this close to the site (our sites are >10 km apart)
 
 
+def line_width(own, other, legend):
+    """(width px, note) for a panel's clipped columns: its own clear columns, else the other panel's, else its
+    legend sample. A width more than a pixel wider than the legend sample, own or borrowed, was measured on a steep
+    stretch that the column cuts obliquely (a run ending as heavy snow starts): the legend sample is used instead
+    (review of PR 24; the borrowed case from its final review, Dec 16)."""
+    width = own or other
+    if legend and (not width or width > legend + 1):
+        return legend, "line width from the legend"
+    return width, ""
+
+
 def read_plume(path, run, code, site_ll):
     """Everything part B reads from one picture, or raises Refused with the reason."""
     import numpy as np
@@ -695,20 +707,11 @@ def read_plume(path, run, code, site_ll):
         raise Refused(f"title point {title['lat']}N {title['lon']}W is {km:.1f} km from {code}")
     water = read_panel(img, a, pf, (128, 0, 0), run)
     snow = read_panel(img, a, sf, (0, 0, 255), run)
-    fills = [p["fill_px"] for p in (water, snow) if p["fill_px"]]
     out = {"title": title, "panels": {}}
-    for var, p, f in (("apcp", water, pf), ("snow_utah", snow, sf)):
+    for var, p, f, q in (("apcp", water, pf, snow), ("snow_utah", snow, sf, water)):
         # line width for clipped columns: this panel's unclipped columns, else the other panel's, else this
         # panel's legend sample; with none of them the clipped hours are left out (logged `missing`)
-        fill_px, width_note = p["fill_px"], ""
-        if fill_px and p["legend_fill_px"] and fill_px > p["legend_fill_px"] + 1:
-            # the panel's clear columns are all on a steep stretch (a run ending as heavy snow starts), which a
-            # column cuts obliquely: the legend sample is the line's true width (review of PR 24)
-            fill_px, width_note = p["legend_fill_px"], "line width from the legend"
-        elif not fill_px and fills:
-            fill_px = fills[0]
-        elif not fill_px and p["legend_fill_px"]:
-            fill_px, width_note = p["legend_fill_px"], "line width from the legend"
+        fill_px, width_note = line_width(p["fill_px"], q["fill_px"], p["legend_fill_px"])
         means = mean_rows(p, fill_px, width_note)
         res = -p["y"]["k"]  # inches per pixel: the reader's resolution on this axis
         below = sorted(h for h, v in means.items() if v[1] < -res)

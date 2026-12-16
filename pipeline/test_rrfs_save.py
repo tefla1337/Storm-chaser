@@ -38,6 +38,19 @@ for cyc in r.CYCLES:
         if (cyc + e) % 24 in r.CLOCK_HOURS:
             check(e in leads and e - 24 in leads, f"{cyc}z window ending f{e:03d} not buildable")
 check(r.stored_leads(18) == [12, 13, 14, 17, 18, 19, 36, 37, 38, 41, 42, 43, 60], "18z leads")
+
+# --- line width for clipped columns (no picture needed): own, else borrowed, else legend; a width more than a
+# pixel over the legend sample, own or borrowed, is a steep column and the legend sample replaces it. The borrowed
+# widths are the final review of PR 24's cuts of two real charts: 23 px and 14 px against a 9 px legend.
+check(r.line_width(9.0, 30.0, 9.0) == (9.0, ""), "own width within a pixel of the legend is kept")
+check(r.line_width(10.0, None, 9.0) == (10.0, ""), "own width exactly a pixel over the legend is kept")
+check(r.line_width(34.0, 9.0, 9.0) == (9.0, "line width from the legend"), "steep own width: legend")
+check(r.line_width(None, 23.0, 9.0) == (9.0, "line width from the legend"), "steep borrowed width (23 px): legend")
+check(r.line_width(None, 14.0, 9.0) == (9.0, "line width from the legend"), "steep borrowed width (14 px): legend")
+check(r.line_width(None, 8.0, 9.0) == (8.0, ""), "plausible borrowed width is kept")
+check(r.line_width(None, 23.0, None) == (23.0, ""), "no legend sample: the borrowed width is all there is")
+check(r.line_width(None, None, 9.0) == (9.0, "line width from the legend"), "dry chart: legend")
+check(r.line_width(None, None, None) == (None, ""), "no width anywhere")
 check(r.stored_leads(6) == [1, 2, 5, 6, 7, 24, 25, 26, 29, 30, 31, 48, 49, 50, 53, 54, 55, 60], "06z leads (08Z, 13Z)")
 
 # --- record selection from real .idx files (control and member layouts differ)
