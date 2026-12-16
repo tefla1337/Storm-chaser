@@ -276,8 +276,10 @@ STRESS = [y for y in SEASONS if y >= bs.STRESS_FROM]
 #   * 2021-05-11, SCN21-27A: a fix to the QMD system itself (a missing check let zero precipitation from the
 #     models be quantile-mapped into small non-zero amounts). It was raised for north-west Mexico, but the
 #     notice does not say whether CONUS percentiles changed. Unclear, so split: 2020-21 apart from 2021-22.
-#     (SCN21-24, 2021-03-29, in season, changed only the QMD deterministic QPF and the trimeans; the notice
-#     names no change to the percentiles, so it is no boundary.)
+#     (SCN21-24, 2021-03-29, in season, reweighted the QMD deterministic QPF and fixed the QMD trimean; like
+#     SCN22-47 it is silent on the percentiles. It is NOT split, as an exception and not by the rule: a column
+#     from Mar 29 to May 10 2021 would hold 13 to 17 Utah site-days a lead, under the 20 a cell needs, so
+#     the first column mixes runs before and after it (about 11% after) and the table's header says so.)
 #   * 2022-07-19, SCN22-47: the patch replaced the deterministic QPF06 at 54-168 h with v4.1's MMEBC amounts.
 #     The notice says nothing about the percentiles, either way. Unclear, so patched v4.0 is its own column.
 #   * 2023-01-17, v4.1 (SCN22-131, MDL "NBM Versions"): PQPF calibrated against observed precipitation
@@ -286,11 +288,14 @@ STRESS = [y for y in SEASONS if y >= bs.STRESS_FROM]
 #     the ECMWF ensemble, GEFS and SREF inputs. A documented change to the quantile mapping.
 #   * 2025-05-27, v4.3 (the updated v4.3 notice moved it from May 20 after a Critical Weather Day): no
 #     documented change to the precipitation percentiles. Its only season, 2025-26, is the held-out one.
-#   * v5.0 from on or about 2026-04-30 (SCN26-24, updated): no column includes it. Runs from that date are
-#     left out (no ski-season run lies there: the last one is Apr 14).
-# Notices take effect "starting with the 1200 UTC run"; the range test uses the 06z run (00z fallback), so a
-# run on an effective date is assigned to the new version, as question 1 does. In season this matters only
-# for 2023-01-17, whose percentile records already have the new layout (research-data qmd log).
+#   * v5.0 operational as of 2026-05-05 (NOAA MDL "NBM Versions"; SCN26-24, updated, had "on or about"
+#     2026-04-30 with a fallback of May 4 or later): no column includes it. Runs from May 5 are left out (no
+#     scored run is that late).
+# Notices take effect "starting with the 1200 UTC run" and the range test uses the 06z run (00z fallback),
+# which precedes it. A run on an effective date is still assigned to the new version, as question 1 does,
+# on what the archive holds and not on the clock: the only in-season case is 2023-01-17, whose 06z percentile
+# files already carry v4.1's record set (research-data qmd log; the independent review of PR 20 found the
+# archived files for the runs from 12z Jan 16 to 06z Jan 17 were written on Jan 17, after the changeover).
 # Sources (weather.gov/media/notification/...): pdf2/scn20-78nbm_v4_aaa.pdf, pdf2/scn21-24nbm_qmd_aaa.pdf,
 # pdf2/scn21-27a_v4.0_qmd_pqpf_bug_fix.pdf, pdf2/scn22-47_nbm_v4.0_qpf06_mmebc.pdf, pdf2/scn22-131_nbm_v4.1.pdf,
 # pdf2/pns22-01_nbm_v4.1.pdf, pdf_2023_24/pns23-45_nbm_v4.2.pdf, pdf_2023_24/scn24-41_nbm_v4.2.pdf,
@@ -308,8 +313,8 @@ QMD_VERSIONS = [   # (key, first run date, first run date of the next group, col
      "v4.1 (runs 2023-01-17 to 2024-05-14: 2022-23 from Jan 17, 2023-24)"),
     ("v4.2", dt.date(2024, 5, 15), dt.date(2025, 5, 27),
      "v4.2 (runs 2024-05-15 to 2025-05-26: 2024-25)"),
-    ("held-out", dt.date(2025, 5, 27), dt.date(2026, 4, 30),
-     "2025-26 (stress test, held out): v4.3 (runs 2025-05-27 to 2026-04-29)"),
+    ("held-out", dt.date(2025, 5, 27), dt.date(2026, 5, 5),
+     "2025-26 (stress test, held out): v4.3 (runs 2025-05-27 to 2026-05-04)"),
 ]
 V5_FROM = QMD_VERSIONS[-1][2]
 assert bs.season_of(QMD_VERSIONS[-1][1]) + 1 == bs.STRESS_FROM == bs.season_of(dt.date(2025, 11, 1)), \
@@ -373,8 +378,14 @@ def range_md(rows, info):
            "it is valid for, not the season); each head gives its version and run-date span. The groups were fixed "
            "from NOAA's service change notices before any result was read (reasons: `pipeline/blend_score.py`, "
            "above QMD_VERSIONS). Where a notice left unclear whether the percentiles changed (the May 2021 QMD fix, "
-           "the July 2022 QPF06 patch) the runs either side stay apart. 2025-26 (v4.3) stays held out. **No column "
-           "includes v5.x**, the Blend in operation since spring 2026.", "",
+           "the July 2022 QPF06 patch) the runs either side stay apart, with one exception: the notice of "
+           "2021-03-29 (SCN21-24) is equally silent, but the column it would open is too small to read, so the "
+           "first column mixes runs before and after it (about 11% after). 2025-26 (v4.3) stays held out. **No "
+           "column includes v5.x**, the Blend in operation since spring 2026.", "",
+           "**How to read it (fixed before any result):** v4.1 and v4.2 answer the question, each on its own, and "
+           "a reading counts only if both show it; 2025-26 is the check; the three v4.0 columns are history. "
+           "**A column is also a set of winters** (v4.0 after the patch is early season only: November 2022 to Jan 16 2023), so a "
+           "difference between columns cannot be put down to the Blend version alone.", "",
            *season_note(info, "Percentile (qmd)"), ""]
     if outside:
         out += [f"Site-days whose run falls in no version group (left out): {outside}.", ""]

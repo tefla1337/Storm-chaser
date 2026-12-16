@@ -210,10 +210,10 @@ edges = [(dt.date(2020, 9, 28), None), (dt.date(2020, 9, 29), "v4.0"),
          (dt.date(2023, 1, 16), "v4.0 patched"), (dt.date(2023, 1, 17), "v4.1"),
          (dt.date(2024, 5, 14), "v4.1"), (dt.date(2024, 5, 15), "v4.2"),
          (dt.date(2025, 5, 26), "v4.2"), (dt.date(2025, 5, 27), "held-out"),
-         (dt.date(2026, 4, 29), "held-out"), (dt.date(2026, 4, 30), None)]
+         (dt.date(2026, 5, 4), "held-out"), (dt.date(2026, 5, 5), None)]
 got = [(d, b.qmd_version({"run_date": d})) for d, _ in edges]
 check(got == edges, f"a run on each side of every boundary lands in its group; none before v4.0 or from v5.0 ({got})")
-check(VKEYS == ["v4.0", "v4.0 fixed", "v4.0 patched", "v4.1", "v4.2", "held-out"] and b.V5_FROM == dt.date(2026, 4, 30),
+check(VKEYS == ["v4.0", "v4.0 fixed", "v4.0 patched", "v4.1", "v4.2", "held-out"] and b.V5_FROM == dt.date(2026, 5, 5),
       "six columns: v4.0, v4.0 after the May 2021 QMD fix, v4.0 after the QPF06 patch, v4.1, v4.2, 2025-26 held out")
 # by run date, not valid date or season: valid Jan 20 2023 (season 2022-23 throughout)
 r_old = qrow("CLN", "x", dt.date(2023, 1, 20), 4, 0.0, 0, 0, 0, season=2022)   # run Jan 16: patched v4.0
