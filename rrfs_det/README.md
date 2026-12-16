@@ -9,5 +9,5 @@ cells (nearest = 0,0), distances and model terrain: `points-<label>.csv` here; n
 
 | file | runs stored | partial | gap | unfinished | requests | GB |
 |---|---|---|---|---|---|---|
-| ops-2026-27 | 2 | 0 | 0 | 0 | 43 | 0.01 |
-| retro-2024 | 2 | 0 | 0 | 0 | 43 | 0.02 |
+| ops-2026-27 | 150 | 0 | 0 | 0 | 3151 | 0.83 |
+| retro-2024 | 62 | 0 | 2 | 0 | 1313 | 0.50 |
