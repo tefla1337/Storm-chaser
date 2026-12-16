@@ -8,6 +8,9 @@ name: Aspen station pages
 # pages were saved under 5 h ago); two crons as a fallback (GitHub fires about one a day here); and dispatch
 # (`force` ignores the throttle). A 25-hour page means one surviving save a day loses nothing.
 on:
+  push:  # TEMPORARY: first real run from the lane branch; removed before the final commit
+    branches: [lane/aspen-stations]
+    paths: [.github/workflows/aspen_stations.yml]
   workflow_run:
     workflows: ["Archive Utah plumes"]
     types: [completed]
