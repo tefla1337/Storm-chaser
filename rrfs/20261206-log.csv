@@ -1,0 +1,7 @@
+run_utc,site,part,status,detail
+2026120612,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026120612,*,A,fetch,requests=254 MB=84.8
+2026120612,*,A,done,"requests=254 MB=84.8 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026120618,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026120618,*,A,fetch,requests=236 MB=71.2
+2026120618,*,A,done,"requests=236 MB=71.2 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
