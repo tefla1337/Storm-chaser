@@ -661,6 +661,29 @@ def compare_lines(res, a_name, b_name, nd=2, pooled=False):
 
 
 NO_CLOCK = "description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)"
+NO_PAIRING = "description (not a co-located gauge or the stake: no finding here)"
+NO_DATES = "description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)"
+
+
+def b_verdicts(res, allowed):
+    """(b), one gauge: compare() result, changed in place. A finding is allowed only at a co-located gauge and the
+    stake (Scorer design, "Paired comparisons"); elsewhere, or where the geometry is unknown, a reading becomes a
+    description and every statistic stays."""
+    if not allowed:
+        for st in res.values():
+            if st["reading"].startswith("reading:"):
+                st["reading"] = NO_PAIRING
+    return res
+
+
+def pool_dates(res):
+    """(e), one pooled comparison at one cell: compare() result, changed in place. A pooled reading also needs
+    MIN_DATES distinct dates in each span of the subset (three resorts on ten dates are 30 site-days and can be ten
+    unanimous blocks); under that it is a description. Run before e_verdicts."""
+    for st in res.values():
+        if st["reading"].startswith("reading:") and min(st["pre"]["dates"], st["held"]["dates"]) < MIN_DATES:
+            st["reading"] = NO_DATES
+    return res
 
 
 def e_verdicts(by_cell, eligible):
@@ -917,8 +940,9 @@ def paired_md(b_items, e_items, labels):
             "nearest the day (1 to 2 h offset; `blend_score.core_daily`). No column is the Blend v5.x. **Findings only at "
             "co-located gauges (`CO_LOCATED_KM`) and Collins**; the others are printed for completeness.", ""]
     for name, items in b_items:
-        out += [f"### {name}: {labels.get(name, 'pairing unknown')}", ""]
-        out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "HRRR", "Blend") + [""]
+        text, allowed = labels.get(name, ("pairing unknown: printed for completeness, not for a finding", False))
+        out += [f"### {name}: {text}", ""]
+        out += compare_lines(b_verdicts(compare(items, WET["apcp"], SUBSETS_WATER), allowed), "HRRR", "Blend") + [""]
     out += ["## (e) Day 1 against day 2", "",
             "Resorts and Collins, snow: first24 (12z run of the day before the report) against long (12z run two days "
             "before): the 24 h pair (resort mornings in standard time, f00-f24 against f24-f48), the 23 h pair "
@@ -926,7 +950,8 @@ def paired_md(b_items, e_items, labels):
             "report**) and both together; blocks are drawn on \"together\". At the gauges, water: short against long, "
             "**the weaker test** (a 12-hour difference with short straddling hour 24). A snow reading is printed only where "
             "obs.json states the report clock (the stake, Jackson, Steamboat, Arapahoe Basin, Copper and the pools) and only "
-            "if it is the same at the rule's cell and the nearest cell; a pooled row also needs 20 distinct dates.", ""]
+            "if it is the same at the rule's cell and the nearest cell; a pooled reading also needs 20 distinct dates in each "
+            "span.", ""]
     labs = ("24 h pair", "23 h pair", "together")
     snow = [x for x in e_items if x[1] == "snow"]
     res = {id(x): {lab: compare(x[2][lab], WET["asnow"], SUBSETS_SNOW, block_items=x[2]["together"]) for lab in labs}
@@ -934,6 +959,9 @@ def paired_md(b_items, e_items, labels):
     for g in dict.fromkeys(x[3]["group"] for x in snow):       # a verdict is read over a group's cells together
         mem = [x for x in snow if x[3]["group"] == g]
         for lab in labs:
+            if mem[0][3]["pooled"]:
+                for x in mem:
+                    pool_dates(res[id(x)][lab])
             e_verdicts([res[id(x)][lab] for x in mem], mem[0][3]["eligible"])
     for x in e_items:
         title, kind, items, meta = x
@@ -1110,7 +1138,8 @@ def check_private_out(path, public=()):
 
 
 def pairing_labels(root, series, core):
-    """{water series name: pairing label} from blend_score's per-gauge geometry; {} if it cannot be built."""
+    """{water series name: (pairing label, finding allowed)} from blend_score's per-gauge geometry; {} if it cannot be
+    built (paired_md then allows no finding in (b)). Allowed: the stake, and a gauge labelled co-located."""
     labels = {}
     try:
         meta = bl.gauge_meta(root, [{"name": s.get("gauge_name", s["name"]), "site": s["site"]}
@@ -1124,15 +1153,15 @@ def pairing_labels(root, series, core):
             continue
         g = geo["gauges"].get(s.get("gauge_name", s["name"]))
         if g is None:
-            labels[s["name"]] = "pairing unknown"
+            labels[s["name"]] = ("pairing unknown: printed for completeness, not for a finding", False)
             continue
         km = "distance unknown" if g["km"] is None else f"{g['km']:.2f} km to the Blend's grid point"
         if s["kind"] == "collins":
-            labels[s["name"]] = f"{g['cut']} ({km}); the stake: findings allowed"
+            labels[s["name"]] = (f"{g['cut']} ({km}); the stake: findings allowed", True)
         elif g["label"] == "co-located":
-            labels[s["name"]] = f"{g['cut']} ({km})"
+            labels[s["name"]] = (f"{g['cut']} ({km})", True)
         else:
-            labels[s["name"]] = f"{g['cut']} ({km}): printed for completeness, not for a finding"
+            labels[s["name"]] = (f"{g['cut']} ({km}): printed for completeness, not for a finding", False)
     return labels
 
 

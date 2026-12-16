@@ -404,6 +404,43 @@ ul = "\n".join(hs.compare_lines(hs.compare(pit, 1.0, hs.SUBSETS_SNOW), "first24"
 check("| 25 thin: 5 distinct dates |" in pl and "| 25 |" in ul and "thin: 5" not in ul,
       "a pooled paired row with 20+ site-days on under 20 distinct dates is marked thin")
 
+# (b): a verdict only at a co-located gauge or the stake; mismatched or unknown geometry keeps the statistics alone.
+def bvotes(season, n, day0, a=0.5, b=0.9, obs=0.5, sites=("G",), dry=True):
+    """n one-day storms two days apart from day0, member a closer at every site; between them a dry day, or
+    (dry=False) a date with no pair, which also ends the block."""
+    out = []
+    for k in range(n):
+        d = day0 + dt.timedelta(days=2 * k)
+        out += [item(d, a, b, obs, site=x) for x in sites] + ([item(d + dt.timedelta(days=1), 0.0, 0.0, 0.0, site=sites[0])] if dry else [])
+    return out
+bit = [dict(x, site="Gauge") for x in bvotes(2022, 20, D(2022, 12, 1), 0.9, 1.4, 0.9) + bvotes(2025, 10, D(2025, 12, 1), 0.9, 1.4, 0.9)]
+def b_md(labels):
+    return hs.paired_md([("Gauge", bit)], [], labels)
+ok_md, mis_md, unk_md = b_md({"Gauge": ("co-located (1.00 km)", True)}), b_md({"Gauge": ("mismatched (5.00 km)", False)}), b_md({})
+row = "| 20 (20 / 0) |"
+check(ok_md.count("reading: HRRR closer") == 3 and all(f"- {lab}: reading: HRRR closer" in ok_md for lab, _ in hs.SUBSETS_WATER),
+      "(b): a co-located gauge with 20-0 and 10-0 block votes reads 'HRRR closer' on all three subsets")
+check(all("reading:" not in m and m.count(f"{hs.NO_PAIRING}") == 3 and all(f"- {lab}: {hs.NO_PAIRING}" in m for lab, _ in hs.SUBSETS_WATER)
+          and m.count(row) == ok_md.count(row) == 2 and "| 40 (20 / 0) | 1.91e-06 |" in m for m in (mis_md, unk_md)),
+      "(b): the same votes at a mismatched gauge, or one with unknown geometry, print no verdict on any subset; statistics stay")
+
+# (e): a pooled reading needs 20 distinct dates in each span, at both cells (30 rows on 10 dates are not enough).
+def pool_md(n_held):
+    its = (bvotes(2022, 20, D(2022, 12, 1), 5.0, 2.0, 5.0, ("R1", "R2", "R3"), False)
+           + bvotes(2025, n_held, D(2025, 12, 1), 5.0, 2.0, 5.0, ("R1", "R2", "R3"), False))
+    grp = {"24 h pair": its, "23 h pair": [], "together": its}
+    e = [(f"Pool: Colorado ({c})", "snow", grp, {"pooled": True, "eligible": True, "group": "Pool: Colorado"})
+         for c in ("rule's cell", "nearest cell")]
+    return hs.paired_md([], e, {})
+p10, p19, p20 = pool_md(10), pool_md(19), pool_md(20)
+check("reading:" not in p10 and hs.NO_DATES in p10 and "| 30 thin: 10 distinct dates |" in p10 and "| 10 (10 / 0) |" in p10
+      and "reading:" not in p19
+      and "reading: first24 closer (holds at both cells)" in p20 and hs.NO_DATES not in p20,
+      "(e): a pool with 10 unanimous held blocks on 10 dates (30 rows) gets no reading; 19 dates no; 20 dates yes")
+single = hs.compare(bvotes(2022, 20, D(2022, 12, 1), 5.0, 2.0, 5.0, dry=False) + bvotes(2025, 10, D(2025, 12, 1), 5.0, 2.0, 5.0, dry=False),
+                    1.0, hs.SUBSETS_SNOW)
+check(single["all days"]["reading"] == "reading: a closer", "(e): the 20-date rule is the pool's; one resort's reading is unchanged")
+
 # The private day list is refused in the data checkout and the public output tree (separate roots from the repo).
 with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2:
     data, pub = pathlib.Path(t1) / "research-data", pathlib.Path(t1) / "research-data" / "hrrr-score"
