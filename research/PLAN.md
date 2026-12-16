@@ -337,8 +337,11 @@ trips are decided the night before from HRRR, the RRFS ensemble and the Blend.
 - **HRRR** (`noaa-hrrr-bdp-pds`): from July 2014. 48 h forecasts on the 00/06/12/18z runs only since
   version 4 (scheduled Dec 2 2020, SCN20-46: absent on 2020-11-01, present 2021-01-15). Each hourly file
   carries run-total water (APCP) and the model's own snowfall (ASNOW) as records of 0.5 to 1.5 MB with an
-  `.idx`, so one run a day for six seasons is about 4 GB. **To confirm before scoring:** that HRRR has
-  stayed at version 4 since.
+  `.idx`. The first estimate here (one run a day, about 4 GB) was low: the fetch as built reads two runs a
+  day at 14 leads and measured about 23.5 GB of download for six seasons (PR 26; read on GitHub's runners,
+  not kept; what is stored is point values, about 145 MB). **To confirm before scoring:** that HRRR has
+  stayed at version 4 since (PR 26's review read NCEP's release notes: no change to model physics or to
+  precipitation or snowfall output; nine version numbers have no note in the package).
 - **RRFS** (`noaa-rrfs-ops-pds`): the deterministic run and the ensemble products from Aug 12 2026 (the
   pre-launch parallel), ensemble members from Sep 9 2026; operational Nov 3 2026 (SCN26-48, updated).
   The earlier prototype feed is gone. `noaa-rrfs-pds` keeps the version 1 retrospective for **Jan 8 to
@@ -362,6 +365,13 @@ against the forecast at its own point.
 are much less reliable beyond 24 h: score day 1 against day 2 for each, same sites and days; (f) HRRR is better on
 total water and RRFS on the rain/snow line: compare their water on paired days (the RRFS side is the description
 in (d), too few days to settle it), and say plainly that the rain/snow line is not tested by a water total.
+**Which windows test which claim (Dec 16, PR 26 review; definitions in `pipeline/hrrr_archive_fetch.py`'s
+header):** (e) is tested at the resorts by *first24* (the 12z run of the day before the report morning, f00 to
+f24, wholly inside the first 24 h; f00 to f23 in daylight time) against *long* (the 12z run two days before,
+f24 to f48, wholly beyond; f23 to f47 in daylight time): the same cycle, day 1 against day 2. *Short* (00z, ending 32 to 36 h out) against *long*
+is a 12-hour difference with short straddling hour 24: a weaker test, and the only one at the gauges, where
+first24 covers 20 h (SNOTEL) or 23 h (Collins) of the 24. For (b), *long* (12z of S-1) is the window nearest
+the Blend's lead 1 (its 07z run of S-1), 5 h newer; short is 17 h newer.
 **Colorado's yardstick is the resorts' own daily snow** (six seasons, read Dec 15; the full set is private, see
 `research-data` `stakes/README.md`): HRRR's snowfall is scored against it at the resort point, busts included.
 

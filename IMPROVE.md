@@ -285,6 +285,15 @@ process, advocate.
     when both are positive, so Dec 13 is 7.4% despite the zero density field. In the Dec 15
     `climo` CSV no day with ≥6" snow lacked positive water. Drop the proposed powder-day
     rewrite. Check the fallback only if such a day appears. (ChatGPT, 2026-12-15)
+- [build] **Short-range pull (PR 26): left out of the first pull, from the review of Dec 16.** Each is cheap
+  to add later and none blocks the backtest. (Claude, Dec 16)
+  - Unused hours and days: 00z f24 and f48 serve no observation clock, and run-days outside a Nov 15 to
+    Apr 15 window serve no season question (the review's measures: about 15% of bytes, about 150 run-days).
+  - RRFS runs to 84 h: its 00z f56 would give RRFS a same-run day 2 (f32 to f56); not read.
+  - The gauge clocks (08Z, 11Z) get no full 24 h window inside a run's first 24 h (first24 covers 20 h and 23 h).
+    An extra 06z HRRR run would give a full 24 h with 22 h (08Z) or 19 h (11Z) inside. All 24 inside needs a
+    run starting at 08z or 11z, and those cycles run 18 h only.
+  - Where each resort measures the snow it reports is unknown, so whether a resort point sits in the stake's cell is unknown.
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
