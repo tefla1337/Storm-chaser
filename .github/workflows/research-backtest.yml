@@ -1,0 +1,68 @@
+name: Research backtest fetch (questions 1 and 3)
+
+# research/PLAN.md section 1. Runs on push to research/backtest-code or research/backtest-score-v2, or by hand.
+# Fetches stitched precipitation (Previous Runs API), lead-0 700 hPa, the reconstruction-gate sample and
+# SNOTEL daily water into backtest/ on the `research-data` branch, then writes coverage counts. Resumable:
+# whatever backtest/ already holds is skipped. At most 600 Open-Meteo requests per run, >= 4 s apart; stops
+# on HTTP 429. It never scores a forecast against an observation (design before results).
+on:
+  push:
+    branches: [research/backtest-code, research/backtest-score-v2]
+    paths:
+      - "pipeline/backtest_fetch.py"
+      - "pipeline/backtest_score.py"
+      - ".github/workflows/research-backtest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-backtest
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out this branch (scripts and site lists)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Check out the research-data branch
+        id: data
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
+
+      - name: Read the Alta-Collins cache from the climo branch (read only)
+        run: git clone -q --depth 1 --branch climo "https://github.com/${{ github.repository }}.git" climo
+
+      - name: Fetch
+        timeout-minutes: 50
+        env:
+          BT_MAX_REQ: "600"
+          BT_GAP_S: "4"
+          BT_DEADLINE_MIN: "42"
+        run: python3 -u main/pipeline/backtest_fetch.py main/pipeline/flow.json main/pipeline/obs.json data/backtest climo/data/alta_collins_daily.csv
+
+      - name: Coverage counts (no forecast-vs-observed number)
+        if: always() && steps.data.outcome == 'success'
+        continue-on-error: true
+        run: |
+          [ -f data/backtest/obs/snotel_daily.csv ] || { echo "no SNOTEL file yet; coverage skipped"; exit 0; }
+          python3 main/pipeline/backtest_score.py coverage data/backtest data/backtest
+          cat data/backtest/gate.md data/backtest/coverage.md
+
+      # Adds a commit on top of what research-data already holds (no force push: other research jobs share it).
+      - name: Publish backtest/
+        if: always() && steps.data.outcome == 'success'
+        run: |
+          cd data
+          git config user.name "research-backtest"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A backtest
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -q -m "Backtest fetch $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q "$url" HEAD:research-data || { sleep 5; git pull -q --rebase "$url" research-data && git push -q "$url" HEAD:research-data; }

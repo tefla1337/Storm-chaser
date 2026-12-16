@@ -14,6 +14,22 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 17 (Blend scoring: six-season forecast-binned table, daily range test, provider cross-check) merged;
+  the range test waits for the percentile pull to finish. → `research/PLAN.md`
+- Backtest evidence on the rule ladder: tagged `[backtest: n, page]`, it can lift a rule as far as working,
+  never to trusted on its own. The four edits proposed by the first findings page are made on that basis. →
+  ROADMAP §3; `playbook/model-trust.md`, `playbook/sites/alta-snowbird.md`
+- PR 16 (backtest findings for bias and the snow-to-water ratio) merged. Proposals only; no rule card or
+  brief changes until Aybars takes one. → `research/backtest.md`
+- Scope addition approved: run the backtest's forecast-binned table on the six seasons of Blend data from
+  NOAA too, since two seasons leave Alta's big-forecast cells too thin. → `research/PLAN.md` item 1
+- PR 15 (backtest scorer follow-up) merged: GFS past 120 h refused (the data provider's archive holds a
+  third of its water there), medians and a forecast-binned table added, Alta stake no longer provisional. →
+  `research/PLAN.md`; evidence `research/gfs_longlead_check.py`
+- PR 14 (backtest code for bias and the snow-to-water ratio) merged; the scorer may now run on real data.
+  Alta-Collins stake numbers stay provisional until Alta's water clock is confirmed. → `research/PLAN.md`
+- PR 13 (Blend archive pull for the backtest) merged; its branch stays until the pull finishes. →
+  `research-data` `blend/README.md`
 - Review guardrail adjusted: additions are deferred by default but Claude uses judgment on ones that fit
   the PR's intent; small fixes unless there are knock-on effects; three Claude revisions per PR; the "Ready
   for Aybars" comment opens with why it matters to him. → `pipeline/REVIEW.md` "PR monitor"

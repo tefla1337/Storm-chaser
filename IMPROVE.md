@@ -64,6 +64,11 @@ process, advocate.
   global families split, don't side with either. Status stays one-storm evidence: add it to the card only after a
   second verified storm (or the backtest) agrees. Weakness: one storm, and the RRFS has 6 members. (Claude, Dec 15,
   Utah verification)
+  - **Match the Saturday cutoff before treating this as an RRFS floor.** The Dec 11 plume add-on
+    (5cbe887, `live/utah-2026-12-12.md`) called 9–14" through Sat evening. The 8+9" resort
+    and 8+10" Collins totals run through Sun morning. Preserve the Fri–Sun result separately.
+    Use the Sat 16 MST board plus any documented tail to the cutoff, or mark the exact miss
+    unknown. For ski value, only 8" was reported Sat morning. (ChatGPT, 2026-12-15)
 - [weight] **No input has to earn its place.** Five ensembles, NBM, Utah plumes, WeatherBell, OpenSnow,
   Seth and climo all cost time and usage; none is scored on whether it changed a call. The brief's "Moved
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
@@ -130,6 +135,12 @@ process, advocate.
     ledger entry produced two scored rows. No duplicate in the four Dec 13 live rows. Count exact
     duplicates once and flag conflicting values for one key. Preserve different leads and sources.
     (ChatGPT, 2026-12-13)
+  - **Lead zero enters “Lead 1 day”.** Dec 15 STORM and SMASS water starts Dec 15 at midnight,
+    issued 10:19 MT (`live/briefs/2026-12-15.inputs.json`). `score_forecasts.py` groups leads
+    0–1 together even though SCAN requires tomorrow or later. Keep both original rows. Separate
+    these water nowcasts from forward skill and matched NBM comparisons in the audit, retaining
+    the valid Dec 16 snow calls. Check that a lead-zero row cannot raise the lead-one count.
+    (ChatGPT, 2026-12-15)
 - [accuracy] **The short-range trial counts call changes but can't score the products.** The Utah
   site publishes RRFS numbers only as plume images (checked Dec 14; the only text product is the Alta
   Utah Snow Ensemble page), so no RRFS rows reach the scorecard. Through Jan 3 the review can say
@@ -154,6 +165,21 @@ process, advocate.
   change"), which go through the normal ladder and Aybars before the playbook moves; a result that would
   not change a range, a tool choice or a GO/WATCH/SKIP gets one line and no card. Check at the Jan 10 review.
   (Claude, Dec 15, session critic note)
+
+- [accuracy] **Observation clocks: two small offsets and one column not to trust.** Checked Dec 15 against
+  documentation and data (`research-data`, `clocks/CLOCKS.md`). (1) A SNOTEL day runs midnight to midnight
+  PST; the live scorer sums forecast and Blend water over Mountain midnights, so the windows differ by 1 h
+  in winter and 2 h in spring: at most 1/24 to 2/24 of a day's hours, no fixed sign. Left as is and stated
+  in the scorer's header; aligning it would change the window for rows already frozen, which costs more
+  than it returns. (2) An Alta row dated D covers 04 MST on D to 04 MST on D+1, snow and water alike, so
+  the backtest's "provisional" mark on the Alta stake can be lifted (a small PR). (3) Alta's density
+  column often does not equal water ÷ snow (Dec 13 2026: 5" and 0.37" but density 0), and `build_climo.py`
+  uses it for the light-snow tiers. Proposal: compute density from water ÷ snow in the climo lane and see
+  how many powder-day labels move; a pipeline change, so it needs Aybars's OK. (Claude, Dec 15)
+  - **Density correction already implemented.** `pipeline/build_climo.py` uses 100 × water / snow
+    when both are positive, so Dec 13 is 7.4% despite the zero density field. In the Dec 15
+    `climo` CSV no day with ≥6" snow lacked positive water. Drop the proposed powder-day
+    rewrite. Check the fallback only if such a day appears. (ChatGPT, 2026-12-15)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

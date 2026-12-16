@@ -11,6 +11,9 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 | 2–3 days | Utah Snow Ensemble, NWS discussions, expert write-ups, PEAKS | COMMIT / SKIP. Phases, snow levels, density. |
 | 0–2.5 days (≤60 h) | RRFS ensemble, HRRR, obs, avalanche forecasts | Timing, intensity, wind, closures; totals inside the Utah ensemble range (below). Not lake-effect placement. |
 
+The 4–6 day row is supported by the backtest: at 3 to 6 days a Blend day of 0.50–1.00" of water marked a
+likely storm, not an amount, and supports no fixed correction or range change. `[backtest: n=20–36 per cell, research/backtest.md]`
+
 ## Inside 60 hours
 **Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
 and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
@@ -125,7 +128,9 @@ that keep getting cut and still miss warns the next one will too.
 
 ### Global models at any mountain site
 **Rule:** ~25 km global models smooth terrain and undercount orographic precipitation; prefer
-downscaled or site-calibrated products. Jackson has no Utah-style downscaled ensemble.  **Status:** prior
+downscaled or site-calibrated products. Jackson has no Utah-style downscaled ensemble.  **Status:** working at Alta, prior elsewhere
+**When:** reading water from a raw global-model grid at a mountain site.  **Do:** at Alta, raw IFS 0.25° water is not an amount (it held about a third of the stake's); use the downscaled ensemble or the Blend.
+**Evidence:** `[backtest: n=71–152 a season, 3 seasons, research/backtest.md]`  **Against:** not shown at the Colorado or Jackson gauges (n=21–51).  **Reviewed:** 2026-12-15
 
 ## To track (no verdict yet)
 - **GEFS vs ECMWF ENS at Alta in post-frontal NW flow** (Utah Snow Ensemble): the GEFS cluster ran
@@ -149,4 +154,6 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   days, not for mountain totals or wind. On Open-Meteo's raw grid both ECMWF ensembles gave Alta less
   than half the downscaled water (live/utah-2026-12-12).
 - **NBM in LCC:** said to do well there because it bias-corrects `[expert: Evan Thayer, 2025-03-15]`;
-  it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`.
+  it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`. Backtest, two
+  seasons: it holds most of the stake's water over a season and its moderate numbers land at or under
+  what they say; 0.50"+ at 1 to 2 days is untested (too few days). `[backtest: n=152 a season, research/backtest.md]`
