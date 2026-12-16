@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- Daily RRFS save approved as a build-hold exception, as a self-reviewed PR: NOAA's control and member
+  values at the RRFS sites, plus a pixel reader for the Utah plume's snow, kept on the never-pruned runs
+  branch. Scorecard rows are a later change (SCAN.md's two prerequisites first). → `IMPROVE.md`, RRFS item
 - Research month widened: an HRRR backtest (six seasons, water and snow, paired with the Blend) and a small
   RRFS side-by-side (the Jan–Feb 2024 retrospective and this season to date; description only). → `research/PLAN.md` §6
 - PR 19 (six-season Blend findings, split at the July 2022 patch) merged; first PR reviewed by Claude only
