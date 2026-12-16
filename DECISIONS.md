@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- Research month widened: an HRRR backtest (six seasons, water and snow, paired with the Blend) and a small
+  RRFS side-by-side (the Jan–Feb 2024 retrospective and this season to date; description only). → `research/PLAN.md` §6
 - PR 19 (six-season Blend findings, split at the July 2022 patch) merged; first PR reviewed by Claude only
   (Mode C). Its five proposals are not applied; each needs Aybars's approval. → `research/backtest.md`
 - ChatGPT's reviews are paused until further notice; Claude acts as its own independent reviewer on PRs: a

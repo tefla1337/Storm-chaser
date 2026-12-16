@@ -319,10 +319,41 @@ source value is added: the scorer prints only `source` = blind, so cold rows in 
 read by nothing. (The "no forecast logged" check used to count a row of any source as coverage; since
 Dec 15 it counts the system's own rows only, `pipeline/score_forecasts.py`.)
 
+## 6. Short range: an HRRR backtest and an RRFS side-by-side (added Dec 15, Aybars)
+**Why:** the Blend backtest stops a day before the snow and tests no short-range model, and Colorado day
+trips are decided the night before from HRRR, the RRFS ensemble and the Blend.
+
+**What the archives hold (probe, Dec 15; raw listings on `research-data` under `shortrange-probe/`).**
+- **HRRR** (`noaa-hrrr-bdp-pds`): from July 2014. 48 h forecasts on the 00/06/12/18z runs only since
+  version 4 (scheduled Dec 2 2020, SCN20-46: absent on 2020-11-01, present 2021-01-15). Each hourly file
+  carries run-total water (APCP) and the model's own snowfall (ASNOW) as records of 0.5 to 1.5 MB with an
+  `.idx`, so one run a day for six seasons is about 4 GB. **To confirm before scoring:** that HRRR has
+  stayed at version 4 since.
+- **RRFS** (`noaa-rrfs-ops-pds`): the deterministic run and the ensemble products from Aug 12 2026 (the
+  pre-launch parallel), ensemble members from Sep 9 2026; operational Nov 3 2026 (SCN26-48, updated).
+  The earlier prototype feed is gone. `noaa-rrfs-pds` keeps the version 1 retrospective for **Jan 8 to
+  Feb 8 2024** (32 days, four runs a day to 84 h, deterministic, APCP and ASNOW). NOAA's retention of the
+  operational archive is not known.
+
+**Questions, fixed now.** (a) HRRR, six seasons from Dec 2 2020: observed water given the forecast, as
+question 1's forecast-binned table, at the same sites, bins, observation clocks and held-out season; one
+evening run (00z) and one morning run (12z), day 1 and day 2. (b) The same days scored for the Blend at
+lead 1, so the two can be compared on paired days. (c) HRRR's snowfall against the Collins stake's snow:
+the first test of a snow forecast. (d) RRFS: the retrospective month and Oct 1 2026 to date, beside HRRR
+and the Blend on the same days. **A description only:** about a hundred days cannot fill a binned table,
+and it is never evidence for a rule card.
+
+**Limits known now:** the same gauges as question 1 (not resort stakes; Colorado likely pooled); no
+ensemble spread for HRRR; the RRFS ensemble the briefs read has no winter history at all.
+
+**Done when:** `research/backtest.md` has a short-range section with counts, or says why not.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
    (`hours-fill/RESULT.md`); the harvest candidate list (`harvest/candidates.md`).
 2. Next: the backtest's fetch and scoring code (Opus, as a PR) for
    questions 1 to 3, and question 4 once frozen; extraction spec v2 on 30 fresh texts; harvest at 2 a day.
-3. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
+3. Added Dec 15: section 6's HRRR fetch (Opus, as a PR, reusing the Blend fetch's byte-range approach), then
+   its scorer; the RRFS pull rides on the same code. After the range test and question 4's scorer.
+4. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
