@@ -245,7 +245,7 @@ def range_cell(rs):
     c = {k: sum(1 for r in rs if inside(r["obs_in"], r) == k) for k in ("inside", "below", "above")}
     n = len(rs)
     return (f"n={n}{bs.thin(n)}: inside {100 * c['inside'] / n:.0f}%, below {100 * c['below'] / n:.0f}%, "
-            f"above {100 * c['above'] / n:.0f}%")
+            f"above {100 * c['above'] / n:.0f}%; p10 = 0 on {100 * sum(1 for r in rs if round(r['p10'], 6) == 0) / n:.0f}%")
 
 
 def season_note(info, product):
@@ -281,8 +281,12 @@ def offsets_line(rs):
 def range_md(rows, info):
     rows = qmd_site_days(rows)
     out = ["# Question 2: daily range test, the Blend's 24 h percentiles (NOAA archive)", "",
-           "Share of observed 24 h water inside the Blend's 10th to 90th percentile (80% if calibrated), below "
-           "p10 and above p90; an observation equal to p10 or p90 is inside. 06z run of day S-N (00z where "
+           "Share of observed 24 h water inside the Blend's 10th to 90th percentile (nominally 80%: 10% below, "
+           "10% above), below p10 and above p90; an observation equal to p10 or p90 is inside. **Where p10 is 0 "
+           "the lower tail cannot occur** (water is never below zero, and a dry day counts as inside), so inside "
+           "can run above 80% without the range being too wide. Read the tails separately: \"above\" near 10% is "
+           "the test that holds on every row; \"below\" and \"inside\" only mean what they say where p10 is "
+           "above 0. Each cell gives the share of its site-days with p10 = 0. 06z run of day S-N (00z where "
            "logged as the fallback). The 24 h period is the one ending nearest the observation day's end; "
            "\"offsets\" = period end minus the day's end, in hours, with the site-days at each. A site with two "
            "gauges counts once a day (their mean). Cells under 20 site-days are marked **thin**. This speaks for "
