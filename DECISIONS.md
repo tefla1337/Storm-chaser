@@ -14,6 +14,11 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- PR 27 (per-gauge reading of the Blend backtest) merged, reviewed by Claude only. The Colorado note approved
+  as "working at most" is withdrawn: on the well-paired gauges the evidence does not support it (most low
+  misses are a zero reading against a low end smaller than the gauge can measure). The earlier pooled
+  Colorado and Jackson statements are to be reworded to what the well-paired gauges show, as their own
+  reviewed PR. → `research/backtest.md` "Per gauge (questions 1 and 2)"
 - PR 25 (RRFS in the live scorecard: `rrfs`, `rrfs-model`, `rrfs-utah`) merged, reviewed by Claude only. → `pipeline/score_forecasts.py`, `pipeline/SCAN.md`
 - Copper's snow report is scored on a 05:00 report time ("Copper typically reports at 5am"); not confirmed at the resort. → `pipeline/obs.json`
 - PR 24 (RRFS save reads dry charts; line width from the legend; a below-zero mean fails the chart) merged, reviewed by Claude only. → `pipeline/rrfs_save.py`
@@ -42,9 +47,9 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
   → `IMPROVE.md`, pairing item
 - Backtest proposals: applied the Alta 1–2 day reading and the gauges-only wording to "NBM in LCC", the
   wider evidence on the 4–6 day row, and the stake-versus-gauge note at Alta. The Alta range reading stays a
-  description; no rule about the Blend's percentiles. A Colorado note (day-before Blend number at the top
+  description; no rule about the Blend's percentiles. ~~A Colorado note (day-before Blend number at the top
   of what the gauges got; low end not a floor) is approved as working at most, to be written after the
-  gauge check below. → `playbook/model-trust.md`, `playbook/sites/alta-snowbird.md`
+  gauge check below.~~ (withdrawn Dec 16, below) → `playbook/model-trust.md`, `playbook/sites/alta-snowbird.md`
 - Ladder: a held-out season too thin to test does not count as "does not contradict". → `ROADMAP.md` §3
 - A quick look approved: SNOTEL gauge against snow pillow for undercatch, a per-site breakdown, and
   whether resort stake history exists for Winter Park, Copper and A-Basin. Exploratory, not findings. → `IMPROVE.md`, range item

@@ -23,8 +23,25 @@ process, advocate.
   (`blend_score.py`, small) and rest Colorado statements on the gauges within 2.4 km; read HRRR and RRFS
   at each gauge's own point from the start (`research/PLAN.md` §6); use the resort snowfall history as the
   Colorado yardstick. Re-read the Blend only if a paired Blend-against-HRRR comparison at Copper or
-  Steamboat turns out to matter. Hold the Colorado playbook note until the per-gauge tables exist.
-  (Claude, Dec 15)
+  Steamboat turns out to matter. **Dec 16 (PRs 23, 27):** the per-gauge tables exist and are read
+  (`research/backtest.md`, "Per gauge"). The Loveland Basin figure above did not survive: most low misses
+  there are a 0.0" reading against a 10th percentile under 0.10", below the gauge's 0.1" step; the Colorado
+  note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. **Proposal:** a gauge-step column
+  in the scorer's range tables (a low miss counts only where the bound is at least what the gauge can
+  resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
+  results have been seen; and reword the pooled Colorado and Jackson statements (in hand, own PR).
+  (Claude, Dec 15, 16)
+- [gap] **Aspen's own hourly station pages are not saved, and they hold only about 25 hours.** Aybars, Dec 16:
+  `weather.aspensnowmass.com/snowmass-summary.html` and `/highlands-summary.html`. Read Dec 16: hourly rows
+  (Snowmass: Timberline and Mid Alt total and new snow, and a Timberline block with 1 h, 12 h and 24 h new
+  snow, water and density, the 24 h values filled at 06:00; Highlands: Cloud 9 and N.Woods new snow and
+  water, and a 7 am new snow, water and density row). No archive, no elevations or positions, no time zone
+  stated, "raw and unverified". Why it matters: Snowmass and Highlands have no SNOTEL within 24 km of the
+  forecast point and no stated report time, so today nothing at Aspen can be scored; an hourly record at the
+  mountain would let any 24 h window be built, for water as well as snow. Proposal: a small daily save of
+  both tables to `obs` (one fetch after 07:05 MT; a build-hold exception for Aybars to approve), then source
+  the stations' positions and heights and confirm the clock before any row is scored. Each day not saved is
+  lost. (Claude, Dec 16)
 - [accuracy] **RRFS is read as pictures and never scored, though NOAA publishes its numbers.** `pipeline/SCAN.md`
   ("No RRFS rows in the scorecard") says the Utah site gives RRFS only as images, kept four days, and waits
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as

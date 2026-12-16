@@ -27,14 +27,15 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
       (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
       1. RRFS save's backfill to Oct 1 (item above).
-      2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are PR 25 (`lane/rrfs-score`; at its
-         merge Aybars picks the Snowmass point scored).
+      2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are merged (PR 25); no Snowmass
+         row is scored yet (no stated report time), so the Snowmass point choice waits for one.
       3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
          day 2, water and snowfall; then its scorer, with the resorts' daily snow as Colorado's yardstick. The
          full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
          (`resort_daily_snow.csv`); a new chat needs it attached.
-      4. Per-gauge tables in `blend_score.py` from the data already pulled; then word the Colorado note
-         (approved as working at most) from the gauges within 2.4 km of their forecast point.
+      4. Per-gauge tables and their reading are merged (PRs 23, 27); the Colorado note is withdrawn
+         (`DECISIONS.md`, Dec 16). Left: reword the pooled Colorado and Jackson statements (own PR, approved);
+         the gauge-step column (`IMPROVE.md`, definition reviewed first).
       5. Question 4 (lead time) scorer on the Blend core data.
       6. Harvest, 4 cases a day (next: Nov 27–30 2019 Utah; Feb 2021 Jackson or Dec 2021); extraction spec
          v2 on 30 fresh discussions.
