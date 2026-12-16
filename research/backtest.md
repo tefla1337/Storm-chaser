@@ -3,6 +3,13 @@
 Second draft, Dec 15 2026, for review: `pipeline/backtest_score.py score … --reviewed` rerun at main 9ab6d0a (PRs 14,
 15). Tables: `research-data`, `backtest/results/` (42d7136). Question 4 is not here; question 2 has the last section. **The six-season section
 adds six seasons of the Blend from NOAA's archive; a statement here that it changes says so.**
+**Caution added Dec 15 (exploratory quick look, `research-data` `quicklook/QUICKLOOK.md`; not a finding):** several
+gauges are scored against a Blend grid point kilometres away: Copper 4.6 km, Grizzly Peak 4.2, Phillips Bench 8.9,
+Tower 10.2, Castle Peak 22, Independence Pass 31. Only Loveland Basin, Berthoud Summit, Grand Targhee and the two Utah
+gauges sit within 2.4 km. Every Colorado and Jackson statement on this page pools both kinds, so none is any one
+resort's. Per gauge at lead 1 on wet-forecast days, the co-located Loveland Basin still fell under the Blend's 10th
+percentile on 26–36% and Berthoud Summit on 13–26% (n=36–92): distance does not explain the result away. Gauge
+against snow pillow shows no undercatch at Copper (the most misses) and some at Grand Targhee.
 **Reading it.** Water in inches; a cell is "median [25th, 75th percentile] n"; under 20 site-days is "thin", not a
 finding. **[F]** observed water given the forecast: days picked by what the model said, pooled by region (what a brief
 needs). **[S]** by site, all days. **[W]** by site, days picked by what fell (any forecast reads low there: secondary).

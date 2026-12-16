@@ -352,6 +352,11 @@ the first test of a snow forecast. (d) RRFS: the retrospective month and Oct 1 2
 and the Blend on the same days. **A description only:** about a hundred days cannot fill a binned table,
 and it is never evidence for a rule card.
 
+**Read each forecast where it is checked (added Dec 15, from the quick look on `research-data`,
+`quicklook/`):** the Blend pull read one point per site and some gauges sit 4 to 31 km from it. This pull
+reads HRRR and RRFS at every gauge's own coordinates and at the resort point, and scores each observation
+against the forecast at its own point.
+
 **Limits known now:** the same gauges as question 1 (not resort stakes; Colorado likely pooled); no
 ensemble spread for HRRR; the RRFS ensemble the briefs read has no winter history at all.
 
