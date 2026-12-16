@@ -1,9 +1,9 @@
 {
  "source": "rrfs_retro",
  "label": "retro-2024",
- "requests": 431,
- "bytes": 192665064,
- "seconds": 114,
+ "requests": 851,
+ "bytes": 347075773,
+ "seconds": 233,
  "runs": [
   {
    "run": "49848325754",
@@ -13,10 +13,10 @@
   {
    "run": "49849099142",
    "started": "2026-12-16T17:44Z",
-   "runs": 20
+   "runs": 40
   }
  ],
- "runs_stored": 20,
+ "runs_stored": 40,
  "gap_runs": 2,
  "partial_runs": 0,
  "unfinished_runs": 0
