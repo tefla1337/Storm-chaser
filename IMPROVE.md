@@ -135,8 +135,9 @@ process, advocate.
   SNOTEL sits lower than the resorts, Dec 13's four NBM windows are shifted 6 h and excluded, skipped rows
   can hide misses. **The backtest's range test reported Dec 15 (`research/backtest.md`, question 2) and
   cannot answer this:** it tests the Blend's own percentiles, not the ensemble envelope, and counts misses,
-  not distances. What it did show: the Blend's range held at Alta; at the Colorado and Jackson gauges the
-  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days). Proposal: keep
+  not distances. What it did show: the Blend's range held at Alta; in the pooled Colorado and Jackson gauge figures the
+  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days), which per gauge is neither a
+  finding nor a clean bill at the well-paired Colorado gauges (`research/backtest.md`, "Per gauge"). Proposal: keep
   "~a quarter past each family's end" as the stopgap; settle it by scoring the ensemble runs kept on
   `runs-<season>` (from Dec 15) and the live scorecard's ranges once a slice has ~5 storms. Deferred from
   PRs 19 and 22: per-season and per-site forecast-binned and range tables in `blend_score.py` (the
