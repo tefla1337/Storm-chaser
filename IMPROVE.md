@@ -41,7 +41,11 @@ process, advocate.
   mountain would let any 24 h window be built, for water as well as snow. Proposal: a small daily save of
   both tables to `obs` (one fetch after 07:05 MT; a build-hold exception for Aybars to approve), then source
   the stations' positions and heights and confirm the clock before any row is scored. Each day not saved is
-  lost. **Approved Dec 16; lane being built.** Related, for the HRRR scorer's design (before results are
+  lost. **Approved Dec 16; built Dec 16** (`obs` `aspen/`, `pipeline/README.md`). Still open before anything is
+  scored: the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods; the clock (the page's "Last
+  refreshed 09:05" matched a server Last-Modified of 16:05 UTC on Dec 16, which points to MST, but whether it
+  shifts to MDT in March is not stated); whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group
+  are what the resort's morning report uses. The table has no Snowmass Base group (Base is only a chart line). Related, for the HRRR scorer's design (before results are
   read): Aybars cares about the upper mountain, and the model's nearest cell sits 215 to 494 m below 7 of 10
   resort points; PR 26 stores the 3x3 block, so define which cell stands for the upper mountain (for
   example the one nearest the stake's height) in the design, not after. (Claude, Dec 16)
