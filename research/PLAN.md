@@ -436,19 +436,25 @@ in their own tables: a description until the clock is confirmed there. No clock 
 forecasts. **A bias reading** needs the cell's mean forecast outside the observed 25th to 75th percentile
 before 2025–26, and 2025–26 not thin with its median on the same side of its own mean forecast.
 **Gauge step.** The scorer prints each series' step. Where it is 0.1" (every SNOTEL: `research/backtest.md`,
-Table 8) a reading g stands for g − 0.05" (not below zero) to g + 0.10", rounding or truncating not being
-known: medians are printed as reported and marked; a mean forecast-minus-observed gap under 0.05" is "within
-the step"; in a paired table a forecast is "closer" only if closer at both ends of that interval, else a tie.
+Table 8) the daily value d is the difference of two stepped readings (`backtest_score.snotel_water`) and stands
+for d − 0.10" (not below zero) to d + 0.10", whether the gauge rounds or truncates: medians are printed as
+reported and marked; a mean forecast-minus-observed gap under 0.05" is "within the step"; in a paired table a
+forecast is "closer" only if closer at both ends of that interval, else a tie. A raw difference under −0.10" is
+a gauge correction, not jitter: counted per gauge and printed; the day stays zero as in question 1.
 
 **Paired comparisons** (same site-days, every member present: shares of days closer, exact two-sided binomial
-on the non-ties, each side's mean error and median absolute error; a reading needs P under 0.05 before 2025–26
-and 2025–26 not thin and on the same side of half). **(b)** HRRR long against the Blend's lead 1 (matched as
+on the non-ties, each side's mean error and median absolute error). Site-days of one storm are not independent
+(as question 4's "Independent events"), so the binomial counts storm blocks: a table's non-tied site-days on
+consecutive dates, across its sites, are one block, voting with its majority (an even split is a tie). A
+reading needs 20 non-tied blocks before 2025–26 with P under 0.05, and 10 non-tied blocks in 2025–26 on the
+same side of half; anything less is a description, site-day shares beside it. **(b)** HRRR long against the Blend's lead 1 (matched as
 question 1's "Matching the Blend's windows"), water, on all days and on days either says 0.10"+ or 0.50"+;
 findings only at co-located gauges (`CO_LOCATED_KM`) and Collins. **(e)** Resort and Collins snow: first24
 against long, the 24 h and 23 h pairs separately and together, on all days and days either says 3"+, with each
 one's said-6"+ hits and busts; at the gauges short against long on water, labelled the weaker test. **(d),
-(f)** RRFS at the same cells and windows beside HRRR and the Blend, days listed with n: no bins, no rates, no
-rule.
+(f)** RRFS at the same cells and windows, days listed with n: no bins, no rates, no rule. It sits beside HRRR
+and the Blend only for Jan 8 to Feb 8 2024, the only RRFS days those two pulls (both end Apr 30 2026) cover;
+its 2026–27 rows stand alone, marked unpaired, until matching runs are pulled.
 
 **Missing.** A window needs both run totals (the fetch's rule) and a valid observation, else the site-day is
 left out of that window and counted by reason; nothing is filled with zero. A private row counts only with a
@@ -465,7 +471,9 @@ A run's issue time is its nominal start. Still to confirm: HRRR stayed at versio
 **Tests before any result is read:** the cell table is rebuilt from the points files; a January resort morning
 uses f24 to f48 and an April one f23 to f47; Collins ends at 11Z in both; a clock-change morning and a missing
 run total are left out, not scored; an estimated row is never an observation; a 0.0" reading against forecasts
-of 0.02" and 0.08" is a tie; a pair missing one member is dropped from both sides.
+of 0.02" and 0.08" is a tie, and so is a 0.1" SNOTEL day against 0.00" and 0.08"; six non-tied site-days on two
+consecutive dates are one block and give no reading; a 2026–27 RRFS day has no HRRR or Blend beside it; a pair
+missing one member is dropped from both sides.
 
 **Open questions for Aybars (the default applies unless he says otherwise before the first result):**
 1. Steamboat's height: the summit stake he asked to have scored (default), or the mid-mountain stake the
