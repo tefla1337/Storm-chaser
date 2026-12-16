@@ -96,7 +96,7 @@ Those windows end at the stored hours above, and every one of them falls on thes
     18z: f14 f38                           (night-before water, station day 08Z: f14-f38)
 No 00z run is read: the rule never picks one at these hours. 14 files a day, two records each, 0.15-1.2 MB a
 record (.idx of Dec 8-16 2026 runs). Measured: 10.1 MB for Dec 8 (all 14 leads); 10.7-16.6 MB a day on Dec 9-16
-(before f23 and f30 were added: two more files a day). So about 10-20 MB a day, against part A's ~420 MB. test_hrrr_score.py checks these leads
+(before f23 and f30 were added: two more files a day). So about 10-20 MB a day, against part A's ~420 MB. test_hrrr_rows.py checks these leads
 against the scorer's own run rule for every day of a season and every stored clock. Rows: part H, member
 `hrrr`, var apcp / asnow, value_in in inches; file_value in mm (APCP kg m-2 = mm, 2 decimals; ASNOW the file's m
 x 1000, 1 decimal, as hrrr_archive_fetch stores them), file_units "mm"; point_* the nearest cell. Log lines

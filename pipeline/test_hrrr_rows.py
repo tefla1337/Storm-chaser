@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the HRRR rows and the same-day baseline (Dec 16 2026): the RRFS save's part H (rrfs_save.py) and
 the scorer's HRRR, Blend and pairing rules (score_forecasts.py header). No network, no pygrib, no tesseract.
-Run from anywhere: python3 pipeline/test_hrrr_score.py   (exits 1 on the first failure)
+Run from anywhere: python3 pipeline/test_hrrr_rows.py   (exits 1 on the first failure)
 
 Covers: the stored HRRR leads against the scorer's own run rule (every day of a season, every stored clock, both
 ways); part H's fetch, pending, gap, skip and not-yet-posted rules on a fake bucket, and that the research pull's
