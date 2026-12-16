@@ -269,6 +269,7 @@ on its own, and a reading counts only if both show it; 2025–26 is the check; t
 history. **The wet-day tables (p50 at least 0.10") decide anything about how wide a range should be**: a dry
 forecast's range holds a dry day trivially, so the all-days tables are context only. Leads 1 to 5 (no
 percentile period ends within 6 h of the observation day at 6 and 7).
+**Per-gauge tables exist** (`per_gauge.md` from `pipeline/blend_score.py score`, leads 1 and 2): each gauge scored alone; "co-located" = within 2.5 km of the Blend grid point its forecast was read at (`CO_LOCATED_KM`), beyond that "mismatched" and not for findings. The pooled regional figures mix both kinds. The cut is geometric but was written down after per-gauge figures existed (the by-series bias table in `q1_blend.md`; the Dec 15 exploratory lead-1 wet-day range misses, two of them on `research/backtest.md`), so it was not set blind for those cells (and the stake's own tables were already published whole); a co-located finding counts only if stated with whether it holds for the same-cell gauges alone and with the gauges within 5 km added (both marked on every row), and a cut with no gauge for the place is "not testable", not "holds".
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
