@@ -343,7 +343,8 @@ Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-da
 `hrrr-score/` (a52dbdc): `coverage.md`, `results/water.md`, `snow.md`, `paired.md`, `rrfs.md`. Rules: `research/PLAN.md` §6, "Scorer
 design", fixed before any result and not changed here; its three defaults stood (Steamboat at the summit stake's height; the five
 resorts with no stated report time are description only; Jackson is the resort's headline number).
-**Two caveats on the tool:** the scorer's last commit (80e766b, PR 31) was not re-reviewed by ChatGPT before the merge; and HRRR is
+**Two caveats on the tool:** the scorer's last commit (80e766b, PR 31) has no separate public review on that head (ChatGPT reports
+checking its two eligibility fixes by inspection before the merge, after the handoff; nothing was posted or rerun); and HRRR is
 taken as "most likely unchanged" since Dec 2 2020 (no release note changes the model or the fields scored; 13 version numbers have
 no note: scorer header). **Windows:** *first24* is the 12z run of the morning before the report (in hand about 24 h ahead), *short*
 the 00z run about 36 h ahead, *long* the 12z run 48 h ahead. **None is the night-before forecast a day trip is decided on** (18z
@@ -358,10 +359,10 @@ arithmetic or recount from the published files; everything else is the scorer's.
 - **HRRR's forecast from the morning before was closer than its forecast from two mornings before, at the Colorado resorts and at
   Jackson: a reading, and a small edge.** Over all days it passes at Jackson Hole (the headline number), Arapahoe Basin, Copper and
   the Colorado pool, at both cells (Table 9). **On days either run said 3" or more it does not pass at any one resort**, and for the
-  pool it depends on the cell. **At the Collins stake there is no difference at all** (blocks 83 to 69, P=0.29 [84 to 66, 0.17]; on
-  3"+ days 38 to 32 [36 to 35]), and day 1's mean error there is the larger (−1.1" against −0.7"). Size, Colorado pool, 3"+ days:
+  pool it depends on the cell. **At the Collins stake no winner is established** (blocks 83 to 69, P=0.29 [84 to 66, 0.17]; on
+  3"+ days 38 to 32 [36 to 35]; that is not a test that the two are equal), and day 1's mean error there is the larger (−1.1" against −0.7"). Size, Colorado pool, 3"+ days:
   day 1 closer on 56% of site-days, median miss 2.1" against 2.5" (n=568). So "better inside 24 h" holds in direction at the
-  Colorado resorts and Jackson and not at Alta; "much less reliable beyond" is not what these windows show.
+  Colorado resorts and Jackson and is not established at Alta; "much less reliable beyond" is not what these windows show.
 - **Colorado resorts, description only: HRRR's snowfall number ran high on its bigger days.** Steamboat, A-Basin and Copper pooled,
   day 1: said 6–12" (mean 8.3"), the resorts reported a median 5" [4, 8], n=160 [6" [4, 8], n=135]; said 12"+ (mean 16"), 9"
   [6.75, 12], n=44 [10", n=31]. Of days it said 6"+, the resorts reported 6"+ on 57% and under 3" on 10% (n=204) [63%, 8%, n=166];
@@ -375,14 +376,14 @@ arithmetic or recount from the published files; everything else is the scorer's.
 - **Jackson's headline number, description: said 6"+, reported 6"+ on 85%, 78%, 72%** (n=102, 130, 143) [91%, 82%, 77%], under 3"
   on 6–8% [3–8%]. 2025–26 is not thin here and does not contradict: 76%, 77%, 71% (n=21, 26, 24) [thin; 83%, n=23; 75%, n=20]. The
   headline leans to the snowier of two plots (`obs.json`); this is not Rendezvous Bowl's record. Said 12"+: 12" [9, 15], n=31.
-- **Water at the gauges: the Blend's lead 1 was closer than HRRR's two-mornings-before run at two gauges; no difference at Alta.**
+- **Water at the gauges: the Blend's lead 1 was closer than HRRR's two-mornings-before run at two gauges; no winner established at Alta.**
   Readings at Loveland Basin (all days and days either says 0.10"+) and the Grand Targhee SNOTEL (0.10"+ days). **Not** at the
   Collins stake (blocks 69 to 90, P=0.11; in 2025–26 HRRR led 10 to 7 on wet days), Atwater, Snowbird's gauge (2025–26 on the other
   side), or Berthoud Summit. Read it as "HRRR said more water than the Blend against these two gauges" (mean error on wet days
   +0.12" against +0.07" at Loveland Basin, +0.10" against +0.07" at Targhee): a gauge that misses light snow favours whichever
   forecast says less. The 2025–26 check passes by one or two blocks (8 to 9, 8 to 10, 4 to 6).
 - **RRFS: 32 days, description, never rule evidence.** In NOAA's Jan 8 to Feb 8 2024 retrospective RRFS and HRRR missed the Collins
-  stake's water by the same amount (mean absolute miss 0.19–0.22" against 0.21–0.23", the Blend 0.17–0.18"; mine), and both held
+  stake's water by similar amounts, no winner established (mean absolute miss 0.19–0.22" against 0.21–0.23", the Blend 0.17–0.18"; mine), and both held
   far less than the stake got (9.6–12.9" and 9.9–12.1" against 15.6–16.9"; mine). That retrospective is not today's RRFS, and the
   2026–27 rows have no HRRR or Blend beside them yet.
 
@@ -394,7 +395,7 @@ arithmetic or recount from the published files; everything else is the scorer's.
 | Copper Mountain | 105/72, 0.016 [104/75, 0.036] | 25/13 [26/14] | 38/28, 0.27 [33/27, 0.52] | 10/2 [9/2] | all days: reading (24 h pair and together); 3"+: description |
 | Steamboat | 83/59, 0.053 [89/58, 0.013] | 17/12 [20/11] | 41/26, 0.09 [44/28, 0.08] | 9/3 [11/2] | depends on the cell: no reading |
 | Colorado pool (the three above) | 113/70, 0.0018 [111/71, 0.0037] | 26/8 [27/10] | 54/25, 0.0015 [46/30, 0.085] | 12/1 [11/0] | all days: reading; 3"+: depends on the cell |
-| Collins stake (23 h pair only) | 83/69, 0.29 [84/66, 0.17] | 17/15 [17/16] | 38/32, 0.55 [36/35, 1] | 7/4 [7/4] | description: no difference |
+| Collins stake (23 h pair only) | 83/69, 0.29 [84/66, 0.17] | 17/15 [17/16] | 38/32, 0.55 [36/35, 1] | 7/4 [7/4] | description: no winner established |
 | Assumed clock, no reading allowed: Snowbird; Targhee; Snowmass; Winter Park; Highlands | 87/62; 98/66 [86/73]; 101/59; 105/74 [109/67]; 97/60 [93/58] | 12/11; 19/18 [19/18]; 18/14; 27/12 [23/12]; 18/14 [14/15] | 42/26; 46/34 [43/29]; 42/26; 44/26 [37/23]; 41/24 [32/24] | 9/3; 4/5 [9/5]; 7/5; 11/2 [6/5]; 5/7 [5/6] | description; same direction before, mixed in 2025–26 |
 
 The 23 h pair alone (daylight-time mornings) is a description everywhere (133–172 site-days a resort before, 22–38 in 2025–26).
@@ -422,8 +423,8 @@ Site-day shares, Colorado pool, all days: first24 closer 38%, long 30%, tie 32% 
   (n=26–31) and Tower 0.60–0.70" (n=55–81); the Collins stake 0.96", 0.89", 0.77" (n=67–76), above what was said, and about what
   was said at 1.00"+ (1.30–1.42" on a mean 1.46–1.51", n=33–47). Snowbird's SNOTEL sits under it at 1.00"+ (0.90–1.00" on
   1.42–1.56", n=40–53): the stake-above-the-gauges split of the six-season Blend section, again. Gauge undercatch is not tested.
-- **Looked for and not there.** The day-1 edge is no larger on 3"+ days (52–59% of site-days at the four reading series) than
-  among all days' non-tied site-days (55–58%, mine). No reading at any Utah series in (b). No window lost to a missing HRRR run total in six seasons (`coverage.md`).
+- **Looked for and not shown.** A larger day-1 edge on 3"+ days: day 1 was closer on 52–59% of site-days there at the four reading
+  series and on 55–58% of all days' non-tied site-days (mine). Different denominators: description, not a comparison. No reading at any Utah series in (b). No window lost to a missing HRRR run total in six seasons (`coverage.md`).
 
 ### Coverage (`hrrr-score/coverage.md`)
 896 ski days (744 before, 152 in 2025–26). Gauges: 742–744 and 152 scored a window at eight of eleven; Atwater 457 (no record
@@ -467,8 +468,8 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
 - **"It read low against the stake on 0.25–1.00" days … not against the gauges"** (six seasons, the Blend at Alta): HRRR shows the
   same split, as description. Agrees; say so there.
 - **`playbook/model-trust.md`, "Inside 60 hours", Seth Linden's two claims.** "Good inside about 24 h and much less reliable
-  beyond": direction supported for HRRR at the Colorado resorts and Jackson's headline (all days), not shown on 3"+ days, not at
-  the Collins stake, and the size is small; RRFS untested. "HRRR the better on total water, RRFS on the rain/snow line": not
+  beyond": direction supported for HRRR at the Colorado resorts and Jackson's headline (all days), not shown on 3"+ days, not established
+  at the Collins stake, and the size is small; RRFS untested. "HRRR the better on total water, RRFS on the rain/snow line": not
   testable (32 days of a retrospective; a water total says nothing about the rain/snow line). Not "holds".
 
 ### Proposals (nothing edited)
