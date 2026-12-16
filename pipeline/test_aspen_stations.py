@@ -130,6 +130,18 @@ with tempfile.TemporaryDirectory() as t:
     assert len(rows(f)) == len(sm)                                            # the stored hour is kept
     assert ("12/15", "09:00", "Timbline", "Tot Snow") in {(r["date"], r["time"], r["group"], r["column"]) for r in rows(f)}
 
+# ---- a real re-read an hour later: one new hour, the hour gone from the page is kept, nothing revised
+for page, ncols in (("snowmass", 49), ("highlands", 38)):
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t) / "aspen"
+        c1, _ = A.parse(page, fx(page))
+        c2, _ = A.parse(page, fx(page, "20261216T1706Z"))
+        assert ("12/15", "09:00") not in {c[:2] for c in c2}
+        A.merge(root, page, c1, T0)
+        n, gap = A.merge(root, page, c2, dt.datetime(2026, 12, 16, 17, 6, tzinfo=UTC))
+        assert n == {"new": ncols, "filled": 0, "changed": 0, "same": 24 * ncols} and gap == [], n
+        assert len(rows(root / f"{page}-2026-12.csv")) == 26 * ncols
+
 with tempfile.TemporaryDirectory() as t:
     root = pathlib.Path(t) / "aspen"
     holed = [c for c in sm if c[:2] != ("12/16", "02:00")]
