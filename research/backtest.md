@@ -202,10 +202,10 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
 - **Colorado and Jackson gauges, a day out: the low end failed.** Under the 10th percentile on 21–28% of wet-forecast
   days at L1 in Colorado (n=244–420) and 21% at Jackson (n=112–185), inside 63–69%, not 80%: past chance in both
   versions under both tests below. **L2 (17–26%, 15–23%) and Colorado's L3 (18–19%) pass only if days are independent;
-  counting each day once they do not.** 2025–26: Colorado agrees (26% at L1, n=183); Jackson's 14% (n=78) fits 10% and
+  counting each day once they do not pass in both versions.** 2025–26: Colorado agrees (26% at L1, n=183); Jackson's 14% (n=78) fits 10% and
   21% alike (mine). It fades with lead: 3–10% below by L5, the 10th percentile zero on 39–59% of days.
 - **How wide, then?** It counts misses, not sizes: which end failed and how often, never the inches to add. This product
-  shows no established need to widen at Alta, and needed a lower bottom at the Colorado and Jackson gauges a day or two
+  shows no established need to widen at Alta, and needed a lower bottom at the Colorado and Jackson gauges a day
   out; the top there is no finding (above 6–10% in v4.1, 11–15% in v4.2: they disagree; nor are 2025–26's two bold
   Jackson cells, one season). **Against what the project
   expects:** no sign a range must widen at both ends; Jackson's gauges missed low more than high (L1–L2: 15–23%, 9–15%).
