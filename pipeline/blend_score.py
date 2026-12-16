@@ -227,6 +227,7 @@ def qmd_rows(qmd, series_list, leads=LEADS):
                 rec, off = m
                 rows.append({"model": MODEL, "site": s["site"], "region": bs.REGION.get(s["site"], s["site"]),
                              "series": s["name"], "clock": s["clock"], "day": day, "season": bs.season_of(day),
+                             "run_date": day - dt.timedelta(days=lead),
                              "lead": lead, "obs_in": s["water"][day], "p10": rec["p10"], "p50": rec["p50"],
                              "p90": rec["p90"], "offset_h": off, "fc_in": rec["p50"] / bs.MM_PER_IN})
     return rows
@@ -263,15 +264,84 @@ def season_note(info, product):
     return out
 
 
-def group_cell(rs, seasons_wanted, info, fn):
-    """A season-group cell: 'not pulled' when none of the group's seasons is present."""
-    if not any(info[y]["present"] for y in seasons_wanted):
-        return "not pulled"
-    return fn([r for r in rs if r["season"] in seasons_wanted])
-
-
 EARLY = [y for y in SEASONS if y < bs.STRESS_FROM]
 STRESS = [y for y in SEASONS if y >= bs.STRESS_FROM]
+
+
+# ---------------------------------------------------------------- question 2: the range table by Blend version
+# The range table's columns are Blend versions of the percentile (qmd) product, by the RUN date of the forecast
+# (not the day it is valid for, not the season). Decided Dec 15 2026 from NOAA's own notices alone, before any
+# range-test result was read:
+#   * v4.0 from 2020-09-29 (SCN20-78): the qmd files and their QPF24 percentiles start with it.
+#   * 2021-05-11, SCN21-27A: a fix to the QMD system itself (a missing check let zero precipitation from the
+#     models be quantile-mapped into small non-zero amounts). It was raised for north-west Mexico, but the
+#     notice does not say whether CONUS percentiles changed. Unclear, so split: 2020-21 apart from 2021-22.
+#     (SCN21-24, 2021-03-29, in season, reweighted the QMD deterministic QPF and fixed the QMD trimean; like
+#     SCN22-47 it is silent on the percentiles. It is NOT split, as an exception and not by the rule: a column
+#     from Mar 29 to May 10 2021 would hold 13 to 17 Utah site-days a lead, under the 20 a cell needs, so
+#     the first column mixes runs before and after it (about 11% after) and the table's header says so.)
+#   * 2022-07-19, SCN22-47: the patch replaced the deterministic QPF06 at 54-168 h with v4.1's MMEBC amounts.
+#     The notice says nothing about the percentiles, either way. Unclear, so patched v4.0 is its own column.
+#   * 2023-01-17, v4.1 (SCN22-131, MDL "NBM Versions"): PQPF calibrated against observed precipitation
+#     analyses (MRMS etc.; PNS22-01). A documented change to the percentile product.
+#   * 2024-05-15, v4.2 (SCN24-41, PNS23-45): smoothing added to the quantile-mapped precipitation CDFs of
+#     the ECMWF ensemble, GEFS and SREF inputs. A documented change to the quantile mapping.
+#   * 2025-05-27, v4.3 (the updated v4.3 notice moved it from May 20 after a Critical Weather Day): no
+#     documented change to the precipitation percentiles. Its only season, 2025-26, is the held-out one.
+#   * v5.0 operational as of 2026-05-05 (NOAA MDL "NBM Versions"; SCN26-24, updated, had "on or about"
+#     2026-04-30 with a fallback of May 4 or later): no column includes it. Runs from May 5 are left out (no
+#     scored run is that late).
+# Notices take effect "starting with the 1200 UTC run" and the range test uses the 06z run (00z fallback),
+# which precedes it. A run on an effective date is still assigned to the new version, as question 1 does,
+# on what the archive holds and not on the clock: the only in-season case is 2023-01-17, whose 06z percentile
+# files already carry v4.1's record set (research-data qmd log; the independent review of PR 20 found the
+# archived files for the runs from 12z Jan 16 to 06z Jan 17 were written on Jan 17, after the changeover).
+# Sources (weather.gov/media/notification/...): pdf2/scn20-78nbm_v4_aaa.pdf, pdf2/scn21-24nbm_qmd_aaa.pdf,
+# pdf2/scn21-27a_v4.0_qmd_pqpf_bug_fix.pdf, pdf2/scn22-47_nbm_v4.0_qpf06_mmebc.pdf, pdf2/scn22-131_nbm_v4.1.pdf,
+# pdf2/pns22-01_nbm_v4.1.pdf, pdf_2023_24/pns23-45_nbm_v4.2.pdf, pdf_2023_24/scn24-41_nbm_v4.2.pdf,
+# pdf_2025/nbm_v4.3_scn_aaa.pdf, pdf_2026/scn26-24_Updated_NBM_V5.0_aac.pdf; vlab.noaa.gov/web/mdl/nbm-versions.
+# Not found: NOAA's per-record qmd change lists for v4.1/v4.2 (NOMADS "ChangesQMD" PDFs), and any notice for the
+# record-layout change of 2023-02-03.
+QMD_VERSIONS = [   # (key, first run date, first run date of the next group, column head)
+    ("v4.0", dt.date(2020, 9, 29), dt.date(2021, 5, 11),
+     "v4.0 before the QMD zero-precipitation fix (runs 2020-09-29 to 2021-05-10: 2020-21)"),
+    ("v4.0 fixed", dt.date(2021, 5, 11), dt.date(2022, 7, 19),
+     "v4.0 after the QMD fix, before the QPF06 patch (runs 2021-05-11 to 2022-07-18: 2021-22)"),
+    ("v4.0 patched", dt.date(2022, 7, 19), dt.date(2023, 1, 17),
+     "v4.0 after the QPF06 patch (runs 2022-07-19 to 2023-01-16: 2022-23 to Jan 16)"),
+    ("v4.1", dt.date(2023, 1, 17), dt.date(2024, 5, 15),
+     "v4.1 (runs 2023-01-17 to 2024-05-14: 2022-23 from Jan 17, 2023-24)"),
+    ("v4.2", dt.date(2024, 5, 15), dt.date(2025, 5, 27),
+     "v4.2 (runs 2024-05-15 to 2025-05-26: 2024-25)"),
+    ("held-out", dt.date(2025, 5, 27), dt.date(2026, 5, 5),
+     "2025-26 (stress test, held out): v4.3 (runs 2025-05-27 to 2026-05-04)"),
+]
+V5_FROM = QMD_VERSIONS[-1][2]
+assert bs.season_of(QMD_VERSIONS[-1][1]) + 1 == bs.STRESS_FROM == bs.season_of(dt.date(2025, 11, 1)), \
+    "the held-out version group must be the stress-test season"
+
+
+def qmd_version(r):
+    """The range-test version group of a row, by the run date of its forecast; None outside every group
+    (before v4.0 or from v5.0 on)."""
+    rd = r["run_date"]
+    for key, first, nxt, _ in QMD_VERSIONS:
+        if first <= rd < nxt:
+            return key
+    return None
+
+
+def version_seasons(first, nxt):
+    """Seasons (Nov 1 to Apr 30 run-days) a version's run-date span overlaps."""
+    return [y for y in SEASONS if first < dt.date(y + 1, 5, 1) and nxt > dt.date(y, 11, 1)]
+
+
+def version_cell(rs, key, info, fn):
+    """A version-group cell: 'not pulled' when none of the seasons its span overlaps is present."""
+    _, first, nxt, _ = next(v for v in QMD_VERSIONS if v[0] == key)
+    if not any(info[y]["present"] for y in version_seasons(first, nxt)):
+        return "not pulled"
+    return fn([r for r in rs if qmd_version(r) == key])
 
 
 def offsets_line(rs):
@@ -281,8 +351,13 @@ def offsets_line(rs):
     return ", ".join(f"{o:+g} h: {n}" for o, n in sorted(c.items())) or "none"
 
 
+def is_wet(r):
+    return r["p50"] >= RANGE_WET_IN * bs.MM_PER_IN - 1e-9
+
+
 def range_md(rows, info):
     rows = qmd_site_days(rows)
+    outside = sum(1 for r in rows if qmd_version(r) is None)
     out = ["# Question 2: daily range test, the Blend's 24 h percentiles (NOAA archive)", "",
            "Share of observed 24 h water inside the Blend's 10th to 90th percentile (nominally 80%: 10% below, "
            "10% above), below p10 and above p90; an observation equal to p10 or p90 is inside. **Where p10 is 0 "
@@ -294,29 +369,43 @@ def range_md(rows, info):
            "is too high. For calibrated quantiles each strict tail has probability at most 10%; an observed rate "
            "can exceed that by chance, especially in a small sample, so a tail over 10% counts against the "
            "product only when the cell is large enough to rule chance out. Each cell gives the share of its site-days with p10 = 0 and with "
-           "p90 = 0 (none in the p50 columns, where p90 is at least p50). 06z run of day S-N (00z where "
+           "p90 = 0 (none in the p50 tables, where p90 is at least p50). 06z run of day S-N (00z where "
            "logged as the fallback). The 24 h period is the one ending nearest the observation day's end; "
            "\"offsets\" = period end minus the day's end, in hours, with the site-days at each. A site with two "
            "gauges counts once a day (their mean). Cells under 20 site-days are marked **thin**. This speaks for "
            "the percentile product alone, not the ensemble envelope or the Blend's 6 h totals.", "",
+           "**Columns are Blend versions of the percentile product, by the run date of the forecast** (not the day "
+           "it is valid for, not the season); each head gives its version and run-date span. The groups were fixed "
+           "from NOAA's service change notices before any result was read (reasons: `pipeline/blend_score.py`, "
+           "above QMD_VERSIONS). Where a notice left unclear whether the percentiles changed (the May 2021 QMD fix, "
+           "the July 2022 QPF06 patch) the runs either side stay apart, with one exception: the notice of "
+           "2021-03-29 (SCN21-24) is equally silent, but the column it would open is too small to read, so the "
+           "first column mixes runs before and after it (about 11% after). 2025-26 (v4.3) stays held out. **No "
+           "column includes v5.x**, the Blend in operation since spring 2026.", "",
+           "**How to read it (fixed before any result):** v4.1 and v4.2 answer the question, each on its own, and "
+           "a reading counts only if both show it; 2025-26 is the check; the three v4.0 columns are history. "
+           "**A column is also a set of winters** (v4.0 after the patch is early season only: November 2022 to Jan 16 2023), so a "
+           "difference between columns cannot be put down to the Blend version alone.", "",
            *season_note(info, "Percentile (qmd)"), ""]
+    if outside:
+        out += [f"Site-days whose run falls in no version group (left out): {outside}.", ""]
+    heads = [v[3] for v in QMD_VERSIONS]
     for clock in sorted({r["clock"] for r in rows}) or ["calendar day"]:
-        out += [f"## {'SNOTEL (calendar day)' if clock == 'calendar day' else 'Alta-Collins stake (' + clock + ')'}", "",
-                f"| region | lead | offsets | before {season_name(bs.STRESS_FROM)}: all days | {season_name(bs.STRESS_FROM)}: all days "
-                f"| before {season_name(bs.STRESS_FROM)}: p50 >= {RANGE_WET_IN:.2f}\" | {season_name(bs.STRESS_FROM)}: p50 >= {RANGE_WET_IN:.2f}\" |",
-                "|---|---|---|---|---|---|---|"]
+        out += [f"## {'SNOTEL (calendar day)' if clock == 'calendar day' else 'Alta-Collins stake (' + clock + ')'}", ""]
         rc = [r for r in rows if r["clock"] == clock]
-        for reg in sorted({r["region"] for r in rc}):
-            for lead in LEADS:
-                g = [r for r in rc if r["region"] == reg and r["lead"] == lead]
-                wet = [r for r in g if r["p50"] >= RANGE_WET_IN * bs.MM_PER_IN - 1e-9]
-                if not g:
-                    out.append(f"| {reg} | {lead} | none | no period within {MAX_OFFSET_H} h | | | |")
-                    continue
-                out.append(f"| {reg} | {lead} | {offsets_line(g)} | {group_cell(g, EARLY, info, range_cell)} | "
-                           f"{group_cell(g, STRESS, info, range_cell)} | {group_cell(wet, EARLY, info, range_cell)} | "
-                           f"{group_cell(wet, STRESS, info, range_cell)} |")
-        out.append("")
+        for sub, keep in (("all days", lambda r: True), (f"p50 >= {RANGE_WET_IN:.2f}\"", is_wet)):
+            out += [f"### {sub}", "", "| region | lead | offsets | " + " | ".join(heads) + " |",
+                    "|---|---|---|" + "---|" * len(heads)]
+            for reg in sorted({r["region"] for r in rc}):
+                for lead in LEADS:
+                    g = [r for r in rc if r["region"] == reg and r["lead"] == lead]
+                    if not g:
+                        out.append(f"| {reg} | {lead} | none | no period within {MAX_OFFSET_H} h |" + " |" * (len(heads) - 1))
+                        continue
+                    s = [r for r in g if keep(r)]
+                    out.append(f"| {reg} | {lead} | {offsets_line(s)} | " +
+                               " | ".join(version_cell(s, v[0], info, range_cell) for v in QMD_VERSIONS) + " |")
+            out.append("")
     return "\n".join(out) + "\n"
 
 
@@ -414,8 +503,8 @@ def coverage_md(core, qmd, crows, qrows):
 
     out = ["# Blend (NOAA archive) coverage: counts only", "",
            "Site-days (one per site, clock and day; two gauges under one site count once) in the ski season "
-           "(Nov 15 to Apr 15) with a forecast at the lead and an observation. No forecast or observed value is "
-           "used here.", ""]
+           "(Nov 15 to Apr 15) with a forecast at the lead and an observation. No observed value is used here, and "
+           "no forecast value except the p50 that splits the last table's wet days.", ""]
     for name, prod, srows in (("Core 6 h totals (question 1)", core, bs.site_days(crows)),
                               ("Percentiles (question 2)", qmd, qmd_site_days(qrows))):
         info = prod["seasons"]
@@ -442,7 +531,35 @@ def coverage_md(core, qmd, crows, qrows):
             for lead in LEADS:
                 out.append(f"| {clock} | {lead} | {offsets_line([r for r in srows if r['clock'] == clock and r['lead'] == lead])} |")
         out.append("")
+    out += version_coverage(qmd_site_days(qrows))
     return "\n".join(out) + "\n"
+
+
+def version_coverage(srows):
+    """Question 2's site-days per Blend version group (QMD_VERSIONS, by run date), by clock, region and lead:
+    all days / days with p50 >= RANGE_WET_IN. Counts only: the wet split reads the forecast p50, never an
+    observed value, and nothing is compared."""
+    heads = [v[3] for v in QMD_VERSIONS]
+    out = ["## Percentiles (question 2) by Blend version: site-days, all days / p50 >= "
+           f"{RANGE_WET_IN:.2f}\"", "",
+           "The range test's columns (by run date; `QMD_VERSIONS` in `pipeline/blend_score.py`). Cell: all days / "
+           f"days whose forecast p50 is at least {RANGE_WET_IN:.2f}\" (a forecast value; no observed value is used). "
+           "No column includes v5.x.", ""]
+    outside = sum(1 for r in srows if qmd_version(r) is None)
+    if outside:
+        out += [f"Site-days in no version group: {outside}.", ""]
+    out += ["| clock | region | lead | " + " | ".join(heads) + " |", "|---|---|---|" + "---|" * len(heads)]
+    for clock in sorted({r["clock"] for r in srows}):
+        for reg in sorted({r["region"] for r in srows if r["clock"] == clock}):
+            for lead in LEADS:
+                g = [r for r in srows if r["clock"] == clock and r["region"] == reg and r["lead"] == lead]
+                cells = []
+                for v in QMD_VERSIONS:
+                    gv = [r for r in g if qmd_version(r) == v[0]]
+                    cells.append(f"{len(gv)} / {sum(1 for r in gv if is_wet(r))}")
+                out.append(f"| {clock} | {reg} | {lead} | " + " | ".join(cells) + " |")
+    out.append("")
+    return out
 
 
 # ---------------------------------------------------------------- item 3: NOAA's Blend against Open-Meteo's
