@@ -48,6 +48,8 @@ MAX_OFFSET_H = 6                  # a qmd period ending further than this from t
 RANGE_WET_IN = 0.10               # range test subset: p50 at least this
 XCHECK_SEASONS = [2024, 2025]
 XCHECK_WET_IN = 0.10
+VERSION_SPLIT = dt.date(2023, 1, 18)   # question 1: 07z runs before this date are the "older Blend" (fixed before any split result; v4.1 from the 12z run of Jan 17 2023, NWS SCN22-131)
+RANGE_ENDS_MIN_N = 30             # question 1: a forecast-binned cell prints its 10th and 90th percentile only at this many site-days
 
 
 def season_name(y):
@@ -180,7 +182,7 @@ def core_rows(core, series_list, leads=LEADS):
                 ob = s["water"][day]
                 rows.append({"model": MODEL, "site": s["site"], "region": bs.REGION.get(s["site"], s["site"]),
                              "series": s["name"], "clock": s["clock"], "day": day, "season": bs.season_of(day),
-                             "lead": lead, "fc_in": fc, "obs_in": ob, "water_flag": ob >= bs.WATER_FLAG_IN,
+                             "run_date": day - dt.timedelta(days=lead), "lead": lead, "fc_in": fc, "obs_in": ob, "water_flag": ob >= bs.WATER_FLAG_IN,
                              "snow_flag": s["snow_flag"].get(day), "approximate": False,
                              "offset_h": (matched_end(day, s["clock"]) - day_end(day, s["clock"])) / dt.timedelta(hours=1)})
     return rows
@@ -318,16 +320,81 @@ def range_md(rows, info):
     return "\n".join(out) + "\n"
 
 
+# ---------------------------------------------------------------- question 1: the forecast-binned table by Blend version
+VERSION_GROUPS = ["older", "current", "held-out"]
+
+
+def version_group(r):
+    """Which Blend a question 1 row belongs to, by the RUN date of its forecast (not the day it is valid for):
+    'held-out' for a run in 2025-26 or later (the stress-test season, as before), 'older' for a run before
+    VERSION_SPLIT, 'current' for a run on or after it through 2024-25."""
+    rd = r["run_date"]
+    if bs.season_of(rd) >= bs.STRESS_FROM:
+        return "held-out"
+    return "older" if rd < VERSION_SPLIT else "current"
+
+
+def version_heads():
+    last = season_name(bs.STRESS_FROM - 1)
+    return [f"older Blend (runs before {VERSION_SPLIT.isoformat()})",
+            f"current Blend (runs {VERSION_SPLIT.isoformat()} through {last})",
+            bs.season_label(bs.STRESS_FROM)]
+
+
+def binned_cell(rs):
+    """A forecast-binned cell: n (thin under bs.MIN_N), the mean forecast, and observed water as mean, median
+    [25th, 75th] and 10th to 90th percentile (bs.percentile throughout); the 10th and 90th only at
+    RANGE_ENDS_MIN_N site-days or more."""
+    if not rs:
+        return "none"
+    o = [x["obs_in"] for x in rs]
+    n = len(rs)
+    ends = (f"[{bs.percentile(o, 10):.2f}, {bs.percentile(o, 90):.2f}]" if n >= RANGE_ENDS_MIN_N
+            else f"n/a (under {RANGE_ENDS_MIN_N})")
+    return (f"n={n}{bs.thin(n)}: fc mean {statistics.fmean(x['fc_in'] for x in rs):.2f}; obs mean {statistics.fmean(o):.2f}, "
+            f"median {statistics.median(o):.2f} [{bs.percentile(o, 25):.2f}, {bs.percentile(o, 75):.2f}], "
+            f"10th–90th {ends}")
+
+
+def fc_binned_by_version(rows):
+    """backtest_score.fc_binned_table for the Blend alone, with its pooled column split by Blend version
+    (version_group) and each cell from binned_cell. Same bins, same site-day collapse."""
+    rows = bs.site_days(rows)
+    heads = version_heads()
+    out = ["### Observed water given the forecast (binned by forecast daily water, inches), by Blend version", "",
+           "Days are picked by what the Blend said, not by what fell. Bin edges fixed before any result; an edge value "
+           "belongs to the higher bin. A site with two gauges counts once a day (the gauges' mean). Columns go by the "
+           f"**run date** of the forecast: NBM v4.1 took effect with the 12z run of Jan 17 2023 (NWS SCN22-131), so 07z runs before {VERSION_SPLIT.isoformat()} "
+           "are kept apart from later ones (a lead-7 forecast for Jan 20 2023 issued Jan 13 is in the older column); "
+           f"{season_name(bs.STRESS_FROM)} stays held out. Each cell: n; \"fc mean\" = mean forecast water of its "
+           "site-days; observed water as mean, median [25th, 75th percentile] and 10th–90th percentile (the ends of an "
+           f"80% range; printed only at {RANGE_ENDS_MIN_N} site-days or more).", ""]
+    for lead in sorted({r["lead"] for r in rows}):
+        g = [r for r in rows if r["lead"] == lead]
+        out += [f"#### Blend, lead {lead}", "",
+                "| region | clock | forecast bin | " + " | ".join(heads) + " |", "|---|---|---|" + "---|" * len(heads)]
+        for reg, clock in sorted({(r["region"], r["clock"]) for r in g}):
+            rg = [r for r in g if r["region"] == reg and r["clock"] == clock]
+            for b in bs.FC_BIN_LABELS:
+                rb = [r for r in rg if bs.fc_bin(r["fc_in"]) == b]
+                out.append(f"| {reg} | {clock} | {b} | " +
+                           " | ".join(binned_cell([r for r in rb if version_group(r) == v]) for v in VERSION_GROUPS) + " |")
+        out.append("")
+    return out
+
+
 def q1_md(rows, info):
     out = ["# Question 1: the Blend from NOAA's archive (07z run, 6 h totals), six seasons", "",
            "Daily forecast water = the four 6 h totals ending at the synoptic hour nearest the observation day's "
            "end and the three before it (SNOTEL day: 06Z to 06Z, offset -2 h; Alta-Collins stake: 12Z to 12Z, "
            "offset +1 h). Lead N = the run of day S-N. \"Blend\" below is this NOAA series, not Open-Meteo's. "
-           "Cells under 20 site-days are marked **thin**.", "",
+           "Cells under 20 site-days are marked **thin**. The forecast-binned table splits the earlier seasons by "
+           f"Blend version (runs before / from {VERSION_SPLIT.isoformat()}); the by-site table is per season and has "
+           "no pooled row.", "",
            *season_note(info, "Core"), ""]
     if any(r["clock"].startswith("stake") for r in rows):
         out += [bs.STAKE_CLOCK_DOUBT, ""]
-    out += bs.fc_binned_table(rows) + [""]
+    out += fc_binned_by_version(rows) + [""]
     out += bs.bias_table(rows, ["model", "series", "lead", "season"], "By site, lead and season (all days, and the two storm-day flags)")
     return "\n".join(out) + "\n"
 
