@@ -179,7 +179,7 @@ check(len(b.qmd_site_days(rows)) == 15 and cells[3] == "n=15 **thin**: inside 10
 check(cells[2] == "-2 h: 15", "the offsets are printed beside the range table")
 check(cells[4] == "not pulled" and "**missing (not pulled, not empty): 2021-22, 2022-23, 2023-24, 2025-26**" in md,
       "seasons absent from the percentile files are reported (missing), and a group with none present says 'not pulled', not 'none'")
-check("| Utah | 7 | none | no period within 12 h |" in md, "a lead with no matched period says so")
+check(f"| Utah | 7 | none | no period within {b.MAX_OFFSET_H} h |" in md, "a lead with no matched period says so")
 rows20 = rows + [dict(r, day=r["day"] + dt.timedelta(days=60)) for r in rows]
 check("n=30: inside" in b.range_md(rows20, info) and "**thin**" not in next(l for l in b.range_md(rows20, info).splitlines() if l.startswith("| Utah | 1 |")).split("|")[4],
       "a range cell of 20 or more site-days is not thin")
