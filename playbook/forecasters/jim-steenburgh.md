@@ -44,6 +44,7 @@ readers to official forecasts and road conditions.
 
 | Case | Call (lead) | Observed | Verdict |
 |---|---|---|---|
+| utah-2019-11-25 (D-1) | Downscaled SREF mean ~40" / 2.4" at Alta through Fri 5 pm; mid-to-upper range plausible | Collins 53.5" / 3.64" Nov 27–29 | hit (upper range flagged; mean low) |
 | utah-2023-02-21 (D-0) | Downscaled SREF for Collins 17–26" through Wed 8 am, high confidence; pivot placement hard | 26–30" Central Wasatch by Thu AM; heaviest near the pivot (Provo mtns) | hit (top end); placement caveat right |
 | utah-2023-02-26 (D-1) | GFS-downscaled ~2" / 30" at Collins; SREF >2" / 35" | Upper Cottonwoods 34" / 2.7" by Wed AM | hit |
 | utah-2023-04-03 (D-0, one day) | 5–10" at Collins 7 am – 6 pm Mon | Part of a 57–63" LCC cycle | not scored (day window) |

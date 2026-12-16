@@ -29,6 +29,8 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 ## Calibration so far
 | Case | Office | Call (lead) | Observed | Verdict |
 |---|---|---|---|---|
+| utah-2019-11-25 (front) | SLC | Mountains 5–10", high end 14" (D-1) | Collins 10.5" | hit |
+| utah-2019-11-25 (main storm) | SLC | "1-3 feet" many mountain areas Wed – Fri night (D-1) | Collins 53.5" Nov 27–29 | low (above the top) |
 | jackson-2025-12-17 (Wed storm) | RIW | 8–14" above 8,500 ft in the Tetons/Gros Ventre/Winds, peaks 16–20" (D-1) | 5–8" JHMR, 5" Targhee | high (range-wide number vs. resort obs; Alan Smith's 2–5" was closer) |
 | jackson-2025-12-17 (Wed wind) | RIW | 700 mb winds 60–80 kt → surface gusts 50–60, 70–80 possible (D-1) | 90 mph tram top, 60 mph JH airport | ridge-top gusts above their surface-gust range, as expected for an exposed summit |
 | jackson-2025-12-24 (snow level) | RIW | "around 8,000 ft" (D-2), ~7,000 ft by Christmas sunrise (D-0) | Rain to ~9,000 ft JHMR, 9,500–10,000 ft elsewhere | low by 1,000–2,000 ft |

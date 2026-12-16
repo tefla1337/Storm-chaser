@@ -15,6 +15,7 @@ Writes the daily Utah forecast. Started Wasatch Snow Forecast in 2010.
 ## Calibration so far
 | Case | Call | Observed | Verdict |
 |---|---|---|---|
+| utah-2019-11-25 (D-1 → D-0) | 1–3 ft → 1–3+ ft Wed – Sat | Collins 53.5" Nov 27–29, ~70" storm totals | low |
 | utah-2026-12-12 (D-1 → D-0) | 0.25–0.5" water, 3–6" with pockets higher → 5–10" Cottonwoods; band skeptic | Alta 17" reported (Collins 18"), 0.85" water (his read) | far low → low (cold NW orographics); right that the band would miss LCC |
 | utah-2026-12-12 (Sun night, D-1) | 1–3" at best | LCC 4–5" | low |
 | utah-2026-04-02 (storm 1) | 5–10" denser snow by Wed mid-morning (D-1) | 6–8" | hit |
