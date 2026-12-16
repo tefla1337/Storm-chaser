@@ -14,6 +14,12 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- RRFS goes into the live scorecard: its own PR right after the daily save merges, since it reads the
+  save's output; SCAN.md's two prerequisites still apply. → `pipeline/SCAN.md` "No RRFS rows in the scorecard"
+- RRFS plume pictures are fetched indefinitely (the Jan 3 2027 end date on fetching is dropped; the
+  afternoon look's practice mode is a separate date). Numbers read from them are kept for good. Pictures:
+  a shrunk copy of the 18z run per site per day is kept (about 0.8 MB a day), all runs for logged storms
+  as now; the rest expire after four days. Revisit if the repo nears 1 GB. → `pipeline/plumes.json`
 - Daily RRFS save approved as a build-hold exception, as a self-reviewed PR: NOAA's control and member
   values at the RRFS sites, plus a pixel reader for the Utah plume's snow, kept on the never-pruned runs
   branch. Scorecard rows are a later change (SCAN.md's two prerequisites first). → `IMPROVE.md`, RRFS item
