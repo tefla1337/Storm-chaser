@@ -1,4 +1,4 @@
-# Backtest findings: bias (question 1) and snow-to-water ratio (question 3)
+# Backtest findings: bias (question 1), range (question 2) and snow-to-water ratio (question 3)
 
 Second draft, Dec 15 2026, for review: `pipeline/backtest_score.py score … --reviewed` rerun at main 9ab6d0a (PRs 14,
 15). Tables: `research-data`, `backtest/results/` (42d7136). Question 4 is not here; question 2 has the last section. **The six-season section
@@ -199,13 +199,15 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
 - **Alta: about 80% inside; the stake's misses lean high.** Stake: inside on 76–89% of wet-forecast days; above the 90th
   on 13–19% at L1–L4 (the claim: 10% at most), below the 10th on 0–8% (n=53–95). Not a finding: v4.2 alone is within
   chance; 2025–26 has 13% at L3, 6–9% elsewhere (n=45–47). SNOTEL gauges: inside 82–93%, no tail past chance (n=52–100).
-- **Colorado and Jackson gauges, 1 to 2 days: the low end failed.** Under the 10th percentile on 21–28% of wet-forecast
-  days at L1 and 17–26% at L2 in Colorado (n=231–420), 21% and 15–23% at Jackson (n=111–185): past chance in both
-  versions; inside 62–75%, not 80%. 2025–26: Colorado agrees (26%, 17%; n=183, 173); Jackson's 14%, 14% (n=78, 79)
-  fits 10% and 21% alike (mine). It fades with lead: 3–10% below by L5, the 10th percentile zero on 39–59% of days.
+- **Colorado and Jackson gauges, a day out: the low end failed.** Under the 10th percentile on 21–28% of wet-forecast
+  days at L1 in Colorado (n=244–420) and 21% at Jackson (n=112–185), inside 63–69%, not 80%: past chance in both
+  versions under both tests below. **L2 (17–26%, 15–23%) and Colorado's L3 (18–19%) pass only if days are independent;
+  counting each day once they do not.** 2025–26: Colorado agrees (26% at L1, n=183); Jackson's 14% (n=78) fits 10% and
+  21% alike (mine). It fades with lead: 3–10% below by L5, the 10th percentile zero on 39–59% of days.
 - **How wide, then?** It counts misses, not sizes: which end failed and how often, never the inches to add. This product
   shows no established need to widen at Alta, and needed a lower bottom at the Colorado and Jackson gauges a day or two
-  out; the top there is no finding (above 6–10% in v4.1, 11–15% in v4.2: they disagree). **Against what the project
+  out; the top there is no finding (above 6–10% in v4.1, 11–15% in v4.2: they disagree; nor are 2025–26's two bold
+  Jackson cells, one season). **Against what the project
   expects:** no sign a range must widen at both ends; Jackson's gauges missed low more than high (L1–L2: 15–23%, 9–15%).
 - **Reading a tail (the output's header; the chance bounds are mine).** Each 10% tail is a ceiling: ties count as inside
   and a zero 10th percentile removes the lower tail, so inside over 80% does not show a range too wide. "Inside under 80%"
@@ -216,6 +218,10 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
   (v4.0's three are history, unused). Leads 1 to 5; single days of water. Period matched within 6 h: gauges 2 h early at
   L1–L2, 4 h late at L3–L5; stake 1 h late (the output's offsets). Gauges are not resort stakes; **Jackson has nothing
   at resort height.** Days in a storm, sites in a region and the five leads share weather: n overstates the evidence.
+  **Gauges read in 0.1" steps and most low misses are days they read zero; the independent review of PR 22 recounted
+  L1 where the 10th percentile is at least 0.10" (Colorado 30%, 21%; Jackson 23%, 23%) and allowing ±0.1" (29%, 20%;
+  23%, 21%): the result stands (its counts, not the scorer's). Not tested: wind undercatch at the gauges, which
+  would look the same as a Blend that runs high.**
 ### Table 4 [Q2w]. Cell, top to bottom: v4.1, v4.2, 2025–26; each "n: inside/below/above" in %. Bold: a tail at or past chance (mine). None thin
 | Observed at (period end minus day end) | L1 | L2 | L3 | L4 | L5 |
 |---|---|---|---|---|---|
@@ -227,7 +233,7 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
 1. **`IMPROVE.md` stopgap ("a quarter past each family's end"): neither supported nor refuted; the test cannot speak to
    the ensemble envelope at all** (another product; misses, not distances). Reword the item to stop waiting on it. What
    would settle it: the ensemble runs kept on `runs-<season>` scored against outcomes, and the live scorecard's ranges.
-2. **A brief's low end at Colorado and Jackson gauges, 1 to 2 days: candidate note, `working` at most: "the Blend's 10th
+2. **A brief's low end at Colorado and Jackson gauges, a day out: candidate note, `working` at most: "the Blend's 10th
    percentile is not a floor"** (for quoted Blend percentiles; not an ensemble-built range). [Q2w] L1 below: 28%, 21%
    (Colorado, n=420, 244); 21%, 21% (Jackson, n=185, 112). 2025–26: Colorado agrees (26%, n=183); Jackson unclear (14%, n=78).
 3. **Alta: nothing to change** (stake inside 76–89%, n=53–95; 2025–26 agrees: 80–87%, n=45–47). **Do not cite this page**
