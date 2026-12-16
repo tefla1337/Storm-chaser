@@ -35,7 +35,7 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 - Lead time sets the tool (table at the top of `model-trust.md`).
 - Known biases: Teton orographic phases run high vs forecast; NWS Riverton is high on range-wide
   totals in warm storms and low on Teton snow levels; Wasatch warm storms run low SLR (whether they
-  also beat water forecasts is unproven, and the backtest's few warm days leaned the other way); cold
+  also beat water forecasts is unproven: the backtest had too few warm wet days to show a direction); cold
   NW flow in LCC has often beaten the blend in cases, but the backtest could not test it, so treat it as
   a lean, not a given (`research/backtest.md`, items 4–5). Long cold NW flow at Alta: trial lean on the
   RRFS mean (`model-trust.md`).

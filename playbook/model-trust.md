@@ -38,8 +38,9 @@ the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 
 On the one verified live call, three lean-high steps all stopped short and even the RRFS mean ran ~30% low `[case:1 utah-2026-12-12]`.  **Reviewed:** 2026-12-15
 
 ### Long cold NW flow at Alta: lean on the RRFS mean (trial)
-**Rule:** with ≥24 h of the card above's NW flow forecast, put Alta's most likely at or above the RRFS ensemble mean (like for like: Collins point, same hours) and the range top past its top member; if the global families split, side with neither. An exception to "Inside 60 hours".  **Status:** observed (trial; Aybars adopted Dec 16 2026; reweigh after the next verified long NW-flow storm)
-**Evidence:** `[case:1 utah-2026-12-12]` (called 9–14", observed 17–18")  **Against:** `[contradicted: 0]`; the call ran to Sat evening, the totals to Sun morning, so the miss may be smaller (`IMPROVE.md`). Short fronts untested.  **Reviewed:** 2026-12-16
+**Rule:** in long cold NW flow at Alta the RRFS ensemble mean is the floor for the most likely, not the middle.  **Status:** observed (trial; Aybars adopted Dec 16 2026; reweigh after the next verified long NW-flow storm)
+**When:** ≥24 h of the card above's NW flow forecast, and the RRFS read passes the "Inside 60 hours" checks as `SCAN.md` writes them: like for like (Collins point, same valid hours) and corroborated. A high RRFS mean standing alone is still only a closer look.  **Do:** put the most likely at or above the RRFS mean and the range top past its top member; if the global families split, side with neither. Only the anchor and the upper end change; the rest of "Inside 60 hours" holds.
+**Evidence:** `[case:1 utah-2026-12-12]`  **Against:** `[contradicted: 0]`; our call there ended Sat evening and the observed total runs to Sun morning, so the size of the miss at the call's own cutoff is unknown (`IMPROVE.md`). Short fronts untested.  **Reviewed:** 2026-12-16
 
 ### Westerly orographic storms (weak dynamics)
 **Rule:** when orographic lift does the work, lean above the blend and even above NWS's upper
