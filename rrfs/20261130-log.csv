@@ -19,6 +19,8 @@ run_utc,site,part,status,detail
 2026113006,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026113006,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026113006,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026113006,*,H,fetch,requests=24 MB=10.2
+2026113006,*,H,done,"requests=24 MB=10.2 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026113012,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026113012,*,A,fetch,requests=254 MB=81.8
 2026113012,*,A,done,"requests=254 MB=81.8 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"

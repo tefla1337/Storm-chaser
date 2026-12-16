@@ -43,3 +43,5 @@ run_utc,site,part,status,detail
 2026112718,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112718,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026112718,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026112718,*,H,fetch,requests=6 MB=2.7
+2026112718,*,H,done,"requests=6 MB=2.7 fetches=1 leads=14,38"
