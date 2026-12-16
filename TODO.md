@@ -16,20 +16,13 @@ item when it's done (CLAUDE.md, "One home per fact").
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a `[SC review] ChatGPT:` PR, Mode B, unless he says otherwise):
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
-      2. HRRR rows in the live scorecard (NOAA read directly), and a baseline beside RRFS on the same days
-         (`IMPROVE.md`, RRFS item). RRFS rows are merged (PR 25). No Snowmass row is scored yet (no stated
-         report time); when one is, score it at the plume point (`DECISIONS.md`, Dec 16): the scorer reads
-         the site point today. Backfill the HRRR 18z and 06z rows to Nov 26 at the seven RRFS sites, so the
-         Jan 3 trial review has them (`DECISIONS.md`, Dec 16).
-      3. **Short-range scorer (next build).** The history pull is done (Dec 16, `research-data` `hrrr/`,
-         `rrfs_det/`): six HRRR seasons, every day Nov 1 to Apr 30 with both runs (2020-21 from Dec 2, when
-         HRRR v4 began), no gaps, nothing unfinished; RRFS this season 150 runs; RRFS retrospective 62 runs
-         and 2 logged gaps (the 00z runs of Jan 8 and 9 2024 are not in NOAA's archive). Design first,
-         reviewed before any result is read: the windows (PLAN §6: first24, short, long), which of the nine
-         stored cells stands for the upper mountain (`IMPROVE.md`, Aspen item's note), the resorts' own daily
-         snow as the yardstick (`private/`), Snowmass at the plume point. `research/hrrr_points.json` may be
-         edited again now that both pulls have finished; a moved point needs a new code. **Design written Dec 16**
-         (`research/PLAN.md` §6, "Scorer design"; branch `design/shortrange-scorer`): review it, then build.
+      2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
+         run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
+         the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
+      3. **Short-range scorer:** design merged (PR 29); scorer built blind (PR 31), in its last revision round on
+         Dec 16. When ChatGPT clears it: merge, publish to `research-data` `hrrr-score/`, then the first reading
+         (`sc-analyst`, Fable) under the design's rules. Snowmass at the plume point; HRRR v4 continuity is
+         "most likely unchanged" (13 version numbers without notes, scorer header).
       4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
          the results have been seen).
       5. Question 4 (lead time) scorer on the Blend core data.
@@ -38,12 +31,12 @@ item when it's done (CLAUDE.md, "One home per fact").
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
+      8. Approved Dec 16 (Aybars: "the build work is approved"), after 4 and 5, one PR each: check the two suspected
+         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below); the shared concurrency group for
+         `obs.yml` and the Aspen save (`IMPROVE.md`); the RRFS chart reader's borrowed-width check (`IMPROVE.md`).
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).
-- [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
-      cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
-      (`pipeline/REVIEW.md` "PR monitor").
 - [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
       `b245592`; take any finding as a fix on main and reply on the PR.
 - [ ] **Fri Dec 18 (ChatGPT's review):** the scorer's "no forecast logged" fix (`1e0a719`) went to main

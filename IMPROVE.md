@@ -45,6 +45,12 @@ process, advocate.
   when the revision changed logic the first pass did not see, otherwise the coordinator verifies the fixes.
   Also: this file is far over its cap (~15); the Sunday review should merge or drop before anything is added.
   (Claude, Dec 16)
+- [process] **Two Claude sessions revised the same PRs at once (Dec 16, PRs 31 and 32).** The PR monitor (`pipeline/REVIEW.md`)
+  pushed revision 1 on both while the Claude Code builders were doing the same fixes; the builders saw the moved
+  head before pushing and held back, so nothing collided, but one revision's work was thrown away and the two
+  limits (two rounds) could have been spent twice. The monitor did fire on a review comment and could push.
+  Proposal: one author side per PR, named in the PR body ("Revisions: Claude Code" or "Revisions: PR monitor");
+  the other only comments. (Claude, Dec 16)
 - [process] **A harvested case can't pass lint until someone else edits the playbook.** Dec 16, four cases:
   each worker's lint exited 1 on the same expected flags (orphan, uncited pattern, missing forecaster
   scorecard rows), because `sc-harvest` may not touch `playbook/`; the coordinator then applied the worker's
