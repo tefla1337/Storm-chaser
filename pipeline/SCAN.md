@@ -256,7 +256,8 @@ no duplicate forecast row.
 
 **No RRFS rows in the scorecard (yet).** The Utah site publishes RRFS numbers only as images (checked
 Dec 14 2026: the only text product is the Alta Utah Snow Ensemble page), and amounts read off a chart
-are too rough to score. If a text product appears, log RRFS rows in `live/forecasts.csv` with
+by eye are too rough to score. (Corrected Dec 15: measured by pixel a chart reads to about 0.02" of snow,
+and NOAA's archive has the same members' water as numbers; `IMPROVE.md`, RRFS item. Nothing is built yet.) If a text product appears, log RRFS rows in `live/forecasts.csv` with
 `source` = rrfs (Aybars, Dec 14), but only after two prerequisites: windows matched to station water
 (calendar days MT, whole days inside the 60 h), and a scorer regression test. Today any logged row
 counts as coverage in the missed-storm list (`score_forecasts.py`, `covered`), so an RRFS-only row would

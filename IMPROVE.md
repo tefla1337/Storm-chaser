@@ -14,7 +14,11 @@ process, advocate.
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as
   GRIB with an `.idx` since Aug–Sep 2026, water and snowfall as records under 1 MB (`research-data`,
   `shortrange-probe/PROBE.md`). Without a daily save there is no RRFS record to score next winter either,
-  and NOAA's retention is not known. Proposal (a live-lane change, so a build-hold exception for Aybars):
+  and NOAA's retention is not known. Checked Dec 15 on the 18z run at Storm Peak (`shortrange-probe/`):
+  the Utah plume is NOAA's control and five members at the same grid point (water 0.13–0.49", mean 0.27"
+  in both); its snow is Utah's own ratio (mean 4.4") where NOAA's files carry the model's snowfall (mean
+  5.4"); and a pixel reading of the saved image returns the plume's lines to about 0.02" of snow, so the
+  Utah snow number the briefs quote can be scored from the picture. Proposal (a live-lane change, so a build-hold exception for Aybars):
   after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
   day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
   (Claude, Dec 15)
