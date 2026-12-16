@@ -22,7 +22,11 @@ and `cycle_utc` its hour; `lead_h` is the end of the period in hours after the r
   with leads 24 to 168 h, each with its exact start and end.
 - **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`
   (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.
-  Days absent from both the CSV and the log were not fetched (yet).
+  An `ok` line records a rule applied to the run-day: `rule=identical` when the `.idx` lists a 24 h
+  record more than once and the copies are byte-identical (06z/00z qmd files of 2023-01-17 to
+  2023-02-02), `rule=header` when they differ and only one passes the header checks. Copies that
+  differ with nothing to tell them apart make the day a gap. Days absent from both the CSV and the
+  log were not fetched (yet).
 - **`<product>/<season>-stats.json`**: requests, bytes and seconds spent, run-days stored.
 
 Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as gaps).
@@ -37,7 +41,7 @@ Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as
 | core | 2025-26 | 181 | 0 | 0 | 0 | 15567 | 9.6 |
 | qmd | 2020-21 | 180 | 1 | 0 | 1 | 17493 | 19.1 |
 | qmd | 2021-22 | 181 | 0 | 0 | 0 | 17557 | 20.2 |
-| qmd | 2022-23 | 77 | 0 | 0 | 0 | 7594 | 9.5 |
+| qmd | 2022-23 | 181 | 0 | 0 | 0 | 19212 | 25.1 |
 | qmd | 2023-24 | 182 | 0 | 0 | 0 | 17654 | 23.2 |
 | qmd | 2024-25 | 181 | 0 | 0 | 0 | 17558 | 23.2 |
 | qmd | 2025-26 | 181 | 0 | 0 | 0 | 17557 | 22.9 |
