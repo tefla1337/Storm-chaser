@@ -224,8 +224,8 @@ def step_sides(r):
 
 def step_text(rs):
     """The gauge-step part of a range cell ('' when no site-day is stepped): below and above as surely–possibly, in %
-    of the cell's n; a site-day with no interval counts as reported, and the count of stepped ones is given when
-    not all are."""
+    of the cell's n, each with its site-day counts (the rounded % cannot carry the 10% rule: 10 of 96 prints as
+    10%); a site-day with no interval counts as reported, and the count of stepped ones is given when not all are."""
     st = [r for r in rs if r.get("step_lo") is not None]
     if not st:
         return ""
@@ -240,7 +240,8 @@ def step_text(rs):
         c = [a + bool(x) for a, x in zip(c, sides)]
     pc = [f"{100 * k / n:.0f}" for k in c]
     mixed = "" if len(st) == n else f" ({len(st)} of {n} site-days; the rest as reported)"
-    return f"; 0.1\" step{mixed}: below {pc[0]}–{pc[1]}%, above {pc[2]}–{pc[3]}%"
+    return (f"; 0.1\" step{mixed}: below {pc[0]}–{pc[1]}% ({c[0]}–{c[1]} of {n}), "
+            f"above {pc[2]}–{pc[3]}% ({c[2]}–{c[3]} of {n})")
 
 
 def step_lines(rows):
@@ -263,8 +264,9 @@ def step_lines(rows):
 
 
 STEP_NOTE = ("**Gauge-step column** (`research/PLAN.md`, \"Gauge-step column\"; it can only take a reading away): where "
-             "a cell's site-days come from gauges read in 0.1\" steps (SNOTEL), `0.1\" step: below a–b%, above c–d%` "
-             "gives each tail as surely–possibly. A SNOTEL day's value d stands for d - 0.10\" (not below zero) to d + "
+             "a cell's site-days come from gauges read in 0.1\" steps (SNOTEL), `0.1\" step: below a–b% (i–j of n), above c–d% (k–l of n)` "
+             "gives each tail as surely–possibly, with the site-day counts: the 10% rule and any P are read from the "
+             "counts, not the rounded %. A SNOTEL day's value d stands for d - 0.10\" (not below zero) to d + "
              "0.10\", whether the gauge rounds or truncates; a gauge correction for 0 to no upper limit; two gauges of "
              "one site for the mean of their ends. Surely outside = the whole interval is past the bound; possibly = "
              "any of it is; equal to a bound is inside. A tail over 10% counts only if the surely share shows it, "

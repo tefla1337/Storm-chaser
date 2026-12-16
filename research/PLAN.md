@@ -287,7 +287,9 @@ because the reported columns beside it score it as 0 and the column must share t
 counted per gauge and printed with the tables, with each series' step. Two gauges of one site (the pooled table's mean): the mean of their lower
 ends to the mean of their upper ends. Surely below: the upper end under p10; possibly below: the lower end under
 p10; surely above: the lower end over p90; possibly above: the upper end over p90; a value equal to a bound is
-inside, as now (in mm, rounded as `inside`). So surely ≤ reported ≤ possibly on every tail. *What it may change
+inside, as now (in mm, rounded as `inside`). So surely ≤ reported ≤ possibly on every tail. Each tail's site-day
+counts are printed beside its rounded shares, and the 10% rule and any P are read from the counts (10 of 96 is
+over 10% and prints as 10%). *What it may change
 in a reading:* it can only take one away. A tail reading over 10% (by the rule above, and any P written beside
 it as `research/backtest.md` Table 5's) counts only if the surely share shows it by the same test; a tail read
 as within 10% counts only if the possibly share is too; otherwise the tail "depends on the gauge step", neither

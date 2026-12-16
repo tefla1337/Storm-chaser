@@ -767,14 +767,27 @@ check(nest, "on 4000 random rows: surely outside implies reported outside implie
 cell_rows = [srow(0.0, 0.05, 0.5, day=dt.date(2025, 1, i + 1)) for i in range(15)] + \
             [srow(0.0, 0.12, 0.5, day=dt.date(2025, 1, i + 16)) for i in range(5)]
 plain = [{k: v for k, v in r.items() if k not in ("step", "correction", "step_lo", "step_hi")} for r in cell_rows]
-check(b.range_cell(cell_rows) == b.range_cell(plain) + "; 0.1\" step: below 25–100%, above 0–0%"
+check(b.range_cell(cell_rows) == b.range_cell(plain) + "; 0.1\" step: below 25–100% (5–20 of 20), above 0–0% (0–0 of 20)"
       and b.range_cell(cell_rows).startswith("n=20: inside 0%, below 100%, above 0%"),
       f"a stepped cell keeps its reported shares and adds below surely–possibly (5 of 20 resolvable, all 20 possible) ({b.range_cell(cell_rows)})")
 stake_rows = [dict(r, step=0.01, step_lo=None, step_hi=None, clock="stake, 04 MST", series="Alta-Collins (stake)") for r in plain]
 check(b.range_cell(stake_rows) == b.range_cell(plain), "a cell of the stake (no interval) prints no step part")
 mixed = cell_rows[:10] + [dict(r, step_lo=None, step_hi=None) for r in cell_rows[10:]]
-check(b.range_cell(mixed).endswith("; 0.1\" step (10 of 20 site-days; the rest as reported): below 50–100%, above 0–0%"),
+check(b.range_cell(mixed).endswith("; 0.1\" step (10 of 20 site-days; the rest as reported): below 50–100% (10–20 of 20), above 0–0% (0–0 of 20)"),
       f"a cell with some site-days not stepped counts them as reported and says how many are stepped ({b.range_cell(mixed)})")
+
+# the 10% boundary: the rounded % cannot carry the rule, the counts can (PR 36 review)
+def tail_cell(n, k_poss, k_sure=0):
+    """n site-days: k_sure surely below (0.0" under a p10 of 0.25"), k_poss - k_sure possibly below only (0.1" against
+    a p10 of 0.12": the interval 0 to 0.2" straddles it), the rest inside."""
+    return ([srow(0.0, 0.25, 0.9, day=dt.date(2025, 1, 1) + dt.timedelta(days=i)) for i in range(k_sure)]
+            + [srow(0.1, 0.12, 0.9, day=dt.date(2025, 1, 1) + dt.timedelta(days=k_sure + i)) for i in range(k_poss - k_sure)]
+            + [srow(0.4, 0.12, 0.9, day=dt.date(2025, 1, 1) + dt.timedelta(days=k_poss + i)) for i in range(n - k_poss)])
+t96, t201a, t201b = (b.step_text(tail_cell(*a)) for a in ((96, 10, 9), (201, 20), (201, 21)))
+check(t96 == "; 0.1\" step: below 9–10% (9–10 of 96), above 0–0% (0–0 of 96)",
+      f"10 possible misses in 96 (10.42%, over the ceiling) print as 10% but with the count 10 of 96 ({t96})")
+check("below 0–10% (0–20 of 201)" in t201a and "below 0–10% (0–21 of 201)" in t201b and t201a != t201b,
+      f"20 and 21 of 201 fall either side of 10%, both print 10%, and the counts tell them apart ({t201a} / {t201b})")
 
 # two gauges of one site: the mean of their ends
 two = [srow(0.0, 0.12, 0.5, series="Atwater (Alta) (SNOTEL)"), srow(0.2, 0.12, 0.5, series="Snowbird (SNOTEL)")]
@@ -806,7 +819,7 @@ with tempfile.TemporaryDirectory() as tmp:
     info5 = {y: {"present": y == 2024, "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
     md5 = b.range_md(qr, info5)
     c5 = utah_lines(md5, 1)[0][3 + VKEYS.index("v4.2")]
-    check(c5 == "n=30: inside 3%, below 97%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%; 0.1\" step: below 0–100%, above 0–3%",
+    check(c5 == "n=30: inside 3%, below 97%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%; 0.1\" step: below 0–100% (0–30 of 30), above 0–3% (0–1 of 30)",
           f"pooled range table, p10 0.05\": 29 dry readings reported below, none surely; the 0.1\" day (inside) possibly below; only the correction possibly above ({c5})")
     stake_cells = [l for l in md5.split("## Alta-Collins stake")[1].splitlines() if l.startswith("| Utah | 1 |")]
     check(stake_cells and "step" not in stake_cells[0], "the stake's range table has no step part")
@@ -816,7 +829,7 @@ with tempfile.TemporaryDirectory() as tmp:
           "the range table states the column's rule, prints each series' step and the gauge-correction days per stepped gauge")
     pq5 = "\n".join(b.per_gauge_q2(qr, info5, GEO))
     a5 = [c.strip() for c in pg_line(pq5.split("### Co-located gauges, all days (context only)")[1], "Atwater (Alta) (SNOTEL)", "| 1 |").strip("|").split("|")]
-    check(b.STEP_NOTE in pq5 and a5[6 + VKEYS.index("v4.2")].endswith("; 0.1\" step: below 0–100%, above 0–3%"),
+    check(b.STEP_NOTE in pq5 and a5[6 + VKEYS.index("v4.2")].endswith("; 0.1\" step: below 0–100% (0–30 of 30), above 0–3% (0–1 of 30)"),
           f"per-gauge range table: the same step part on the gauge's own rows, and the rule above it ({a5[6 + VKEYS.index('v4.2')]})")
     thin = [r for r in qr if r["lead"] == 1 and r["clock"] == "calendar day"][:5]
     check(b.gauge_lead_cell(thin, b.range_cell) == "n=5 thin", "a thin per-gauge cell stays n and 'thin' only, stepped or not")
