@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- OpenSnow's public snowfall-history calendars (the resorts' own daily reports) are read for the Colorado
+  day-trip resorts, six seasons, for personal research; Aybars's call after seeing OpenSnow's terms. Read
+  through the page at a person's pace, numbers only, and kept off this public repo. → `IMPROVE.md`, pairing item
 - Backtest proposals: applied the Alta 1–2 day reading and the gauges-only wording to "NBM in LCC", the
   wider evidence on the 4–6 day row, and the stake-versus-gauge note at Alta. The Alta range reading stays a
   description; no rule about the Blend's percentiles. A Colorado note (day-before Blend number at the top

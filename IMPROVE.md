@@ -9,6 +9,17 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The backtest scores some gauges against a forecast point kilometres away.** Quick look, Dec 15
+  (`research-data`, `quicklook/QUICKLOOK.md`, exploratory): the Blend was read at one point per site, and
+  the gauges paired with it sit 4.6 km (Copper), 4.2 (Grizzly Peak), 8.9 (Phillips Bench), 10.2 (Tower), 22
+  (Castle Peak) and 31 km (Independence Pass) from it; only Loveland Basin, Berthoud Summit, Grand Targhee
+  and the Utah gauges are within 2.4 km. The pooled Colorado and Jackson figures on `research/backtest.md`
+  mix both. The live scorecard pairs sites and SNOTEL the same way. Per gauge, the co-located Loveland Basin
+  still misses low (26–36% of wet-forecast days at lead 1) and Berthoud less (13–26%), so the Colorado
+  result is not only distance; gauge against pillow shows no undercatch at Copper. Proposal: re-read the
+  Blend archive at each gauge's own coordinates (the code exists; an unattended pull of about the same size)
+  and rescore per gauge; read HRRR and RRFS that way from the start (`research/PLAN.md` §6); hold the
+  Colorado playbook note until then. (Claude, Dec 15)
 - [accuracy] **RRFS is read as pictures and never scored, though NOAA publishes its numbers.** `pipeline/SCAN.md`
   ("No RRFS rows in the scorecard") says the Utah site gives RRFS only as images, kept four days, and waits
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as
