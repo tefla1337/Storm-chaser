@@ -8,9 +8,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Raise with Aybars: the RRFS-mean anchor proposal for cold NW flow at Alta (`IMPROVE.md`, from the Dec 15
       verification: we didn't lean high enough, 9–14" vs 17–18").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
-- [ ] Wed Dec 16 (Thu fallback) Colorado: score the Tue night wave in `live/colorado-2026-12-12` (the file is
-      verified for Fri–Mon; this wave and both short-range trial entries are still open): did "high west of the
-      Divide, low on the Divide" hold this time (Mon night went the other way), and did the trial help or hurt?
 
 ## Dated
 - [ ] **Fri Dec 18:** Aspen station save: confirm `obs` `aspen/log.csv` shows ok saves for both pages each day since Dec 16

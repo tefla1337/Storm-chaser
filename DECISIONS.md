@@ -39,6 +39,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - The research month's next jobs and their order are approved as listed. → `TODO.md`, "Research month"
 
 ## 2026-12-15
+- Evening call revisions go into the forecast log too (via chat; rows for the Divide were logged at 19:50 MT). Small storms matter alongside the big trips: they're the weekday ski days he syncs up with. → `live/forecasts.csv`
 - PR 21 (daily RRFS save) merged; the workflow's first run on GitHub is the test. HRRR needs no daily
   save (NOAA keeps its archive since 2014): it joins the scorecard and the backtest by reading NOAA
   directly. → `pipeline/rrfs_save.py`, `research/PLAN.md` §6

@@ -177,6 +177,14 @@ process, advocate.
   global families split, don't side with either. Status stays one-storm evidence: add it to the card only after a
   second verified storm (or the backtest) agrees. Weakness: one storm, and the RRFS has 6 members. (Claude, Dec 15,
   Utah verification)
+  - **Dec 16 (morning scan): a short NW-flow front beat everything again, outside this proposal's ≥24 h case.**
+    Tue Dec 15 PM front: Alta reported 7" (Wed 9 am), Snowbird 5", against our 1–3" (~2"), the Blend 2.6", the
+    Utah ensemble ~2–3" and Evan's "3" would be lucky". NWS Salt Lake's evening discussion: orographic snow as
+    the coldest air aloft passed. That makes four LCC overshoots in NW flow this month (Dec 12–13, Mon 12/14 AM,
+    Tue 12/15 PM; all logged in briefs or `live/utah-2026-12-12`), two of them under 12 h of flow. RRFS not read
+    for Alta on Dec 15 (no plume slot), so no test of the anchor. Question for the proposal: should the card's
+    lean-high apply to short cold fronts too, not only long flow? Only one of the four is a verified `live/` call.
+    (Claude, Dec 16)
   - **Match the Saturday cutoff before treating this as an RRFS floor.** The Dec 11 plume add-on
     (5cbe887, `live/utah-2026-12-12.md`) called 9–14" through Sat evening. The 8+9" resort
     and 8+10" Collins totals run through Sun morning. Preserve the Fri–Sun result separately.
