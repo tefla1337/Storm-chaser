@@ -264,6 +264,11 @@ The daily range test (question 2) is grouped the same way but on the percentile 
 date: v4.0 is split at the May 2021 QMD fix (SCN21-27A) and the July 2022 QPF06 patch because neither notice
 says whether the percentiles changed (not at SCN21-24, Mar 29 2021, equally silent: too few days to stand alone), then v4.1 (PQPF recalibrated), v4.2 (smoothed precipitation quantile
 mapping) and 2025–26 (v4.3) held out; reasons and links in `pipeline/blend_score.py` (`QMD_VERSIONS`).
+**How the range test is read, fixed Dec 15 before any result (Aybars approved):** v4.1 and v4.2 answer, each
+on its own, and a reading counts only if both show it; 2025–26 is the check; the three v4.0 columns are
+history. **The wet-day tables (p50 at least 0.10") decide anything about how wide a range should be**: a dry
+forecast's range holds a dry day trivially, so the all-days tables are context only. Leads 1 to 5 (no
+percentile period ends within 6 h of the observation day at 6 and 7).
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
