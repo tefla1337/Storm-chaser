@@ -3,13 +3,16 @@
 Second draft, Dec 15 2026, for review: `pipeline/backtest_score.py score … --reviewed` rerun at main 9ab6d0a (PRs 14,
 15). Tables: `research-data`, `backtest/results/` (42d7136). Question 4 is not here; question 2 has the last section. **The six-season section
 adds six seasons of the Blend from NOAA's archive; a statement here that it changes says so.**
-**Caution added Dec 15 (exploratory quick look, `research-data` `quicklook/QUICKLOOK.md`; not a finding):** several
+**Caution (Dec 15; rewritten Dec 16 from the reviewed per-gauge tables: the last section, "Per gauge"):** several
 gauges are scored against a Blend grid point kilometres away: Copper 4.6 km, Grizzly Peak 4.2, Phillips Bench 8.9,
-Tower 10.2, Castle Peak 22, Independence Pass 31. Only Loveland Basin, Berthoud Summit, Grand Targhee and the two Utah
-gauges sit within 2.4 km. Every Colorado and Jackson statement on this page pools both kinds, so none is any one
-resort's. Per gauge at lead 1 on wet-forecast days, the co-located Loveland Basin still fell under the Blend's 10th
-percentile on 26–36% and Berthoud Summit on 13–26% (n=36–92): distance does not explain the result away. Gauge
-against snow pillow shows no undercatch at Copper (the most misses) and some at Grand Targhee.
+Tower 10.2, Castle Peak 22, Independence Pass 31. Only Loveland Basin, Berthoud Summit, Grand Targhee, the two Utah
+gauges and the Collins stake sit within 2.5 km (0.1 to 2.4). Every Colorado and Jackson statement above that section
+pools both kinds, so none is any one gauge's, still less a resort's. Per gauge at lead 1 on wet-forecast days (v4.1,
+v4.2, then 2025–26): Loveland Basin fell under the Blend's 10th percentile on 35%, 26% and 36% (n=81, 46, 36), past
+chance each time (my arithmetic, Table 5); Berthoud Summit on 13%, 18% and 26% (n=92, 51, 38), past chance in 2025–26
+alone. So distance does not explain the result away at Loveland Basin; at Berthoud Summit there is no finding. Gauge
+undercatch is not tested by the scorer; the exploratory quick look (`research-data` `quicklook/QUICKLOOK.md`, not a
+finding) saw no sign of it at Copper and some at Grand Targhee.
 **Reading it.** Water in inches; a cell is "median [25th, 75th percentile] n"; under 20 site-days is "thin", not a
 finding. **[F]** observed water given the forecast: days picked by what the model said, pooled by region (what a brief
 needs). **[S]** by site, all days. **[W]** by site, days picked by what fell (any forecast reads low there: secondary).
@@ -245,3 +248,48 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
    (Colorado, n=420, 244); 21%, 21% (Jackson, n=185, 112). 2025–26: Colorado agrees (26%, n=183); Jackson unclear (14%, n=78).
 3. **Alta: nothing to change** (stake inside 76–89%, n=53–95; 2025–26 agrees: 80–87%, n=45–47). **Do not cite this page**
    for an envelope, a snow or storm-total range, "Cold NW flow" (a lean within chance) or the Teton cards (gauges only).
+## Per gauge (questions 1 and 2)
+Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-data`, `blend/score/results/per_gauge.md` (da50d95).
+- **What this means for Aybars: these are gauges.** A chase is judged on the resort's official snowfall, and a gauge even one grid
+  cell from a resort is not that resort. Today's Blend (v5.x) is newer than every column. Nothing here is a resort's number.
+- **Loveland Basin gauge (A-Basin's point).** Blend said 0.25–0.50" a day out: median 0.25" (n=46); said 0.50"+: too few (n=17).
+  Under its 10th percentile (low end) on 35%, 26% of wet-forecast days, 36% in 2025–26: **no floor; Colorado's one finding.**
+- **Berthoud Summit gauge (Winter Park's point).** Said 0.25–0.50": 0.40" (n=47); said 0.50–1.00": 0.60" (n=21): mid-range, not the
+  top. Under the low end on 13% and 18%, within chance of a true 10%; 26% in 2025–26, one season. **No finding, no clean bill.**
+- **Grand Targhee gauge.** Said 0.50–1.00": 0.40" (n=46). Under the low end on 29%, 25%; 2025–26's 19% (n=31) fits 10% or 25%
+  (mine); no neighbouring cut can test it. **Alta's three.** Said 0.50–1.00": 0.90", 0.70", 0.60"; nothing past chance.
+### Table 5 (the bullets' "low end" numbers): `per_gauge.md`, wet-day range test, co-located gauges. Cell "n: inside/below/above" in %; below = under the Blend's 10th percentile. P (mine): exact binomial chance of that many low misses or more if the tail were truly 10%, days taken as independent (they are not; counts = n × the printed %). Bold: P under 1 in 40
+| Gauge (km to its forecast point; label; the site `pipeline/obs.json` pairs it with) | Lead 1: v4.1 | v4.2 | 2025–26, the check | P, low tail (mine) | Lead 2, below % (n), same order | Under the neighbouring cuts (2.5 km was not set blind) |
+|---|---|---|---|---|---|---|
+| Alta-Collins stake (0.06; same cell; Alta/Snowbird) | 95: 81/3/16 | 53: 79/8/13 | 47: 85/6/9 | high tail instead: 0.050, 0.28, 0.70 | 1, 5, 6 (94, 58, 47) | nothing past chance for the stake alone or all three; none added within 5 km: not testable there |
+| Loveland Basin (0.13; same cell; A-Basin) | 81: 62/**35**/4 | 46: 70/**26**/4 | 36: 64/**36**/0 | <0.0001, 0.0015, <0.0001; v4.2 at half the n: 0.023 | 29, 23, 25 (72, 43, 36) | same cell: holds (this gauge alone); co-located: one Colorado gauge of two (next row); within 5 km added: Table 7. Unchecked per gauge: 0.1" gauge steps, undercatch |
+| Berthoud Summit (1.36; co-located, 0.03 of a cell past its point's cell edge, mine; Winter Park) | 92: 82/13/5 | 51: 73/18/10 | 38: 71/**26**/3 | 0.21, 0.064, 0.0034; v4.2 and 2025–26 also fit Loveland Basin's rates (0.11, 0.14) | 12, 12, 15 (80, 49, 39) | not shown at 2.5 km; no same-cell gauge, none added within 5 km: not testable under either |
+| Atwater (1.64; co-located; Alta/Snowbird) | 100: 80/7/13 | 53: 85/4/11 | 44: 80/14/7 | no tail under 0.19 | 5, 6, 11 (97, 52, 46) | as the stake |
+| Snowbird (1.90; co-located; Alta/Snowbird) | 100: 87/8/5 | 53: 87/11/2 | 44: 84/9/7 | no tail under 0.19 | 9, 10, 9 (97, 52, 46) | as the stake |
+| Grand Targhee (2.44; co-located; Grand Targhee) | 93: 62/**29**/9 | 57: 60/**25**/16 | 31: 68/19/13 | <0.0001, 0.0012, 0.083; v4.2 at half the n: 0.018 | 22, 27, 18 (91, 55, 33) | 2.5 km cut only; no same-cell gauge, none added within 5 km: not testable under either |
+### Table 6 (the bullets' "said" numbers): `per_gauge.md`, observed water given the forecast, lead 1, co-located gauges, post-patch column. Cell "mean forecast: median [25th, 75th] n"; bins with 20+ days. In 2025–26 every cell from 0.25" up is thin or empty at all six (n=0–17): by the ladder, description only. Last column: `q1_blend.md`, by site, lead 1, all days (n=151–153 a season; Targhee 94 in 2025–26): the two Colorado gauges sit on opposite sides of the Blend, which the pooled tables hid
+| Gauge | Blend said 0.10–0.25 | 0.25–0.50 | 0.50–1.00 | 1.00 or more | 2025–26, said 0.10–0.25 | Season mean a day, Blend against gauge, six seasons |
+|---|---|---|---|---|---|---|
+| Alta-Collins stake | 0.16: 0.21 [0.10, 0.34] n=50 | 0.37: 0.45 [0.30, 0.68] n=57 | 0.74: 0.90 [0.60, 1.18] n=50 | 1.45: 1.40 [1.01, 1.82] n=37 | thin (n=12) | 0.13–0.30 against 0.19–0.37: Blend under in 6 of 6 |
+| Loveland Basin | 0.16: 0.10 [0.00, 0.20] n=74 | 0.34: 0.25 [0.10, 0.40] n=46 | thin (n=17) | none | 0.16: 0.10 [0.00, 0.20] n=24 | 0.08–0.10 against 0.06–0.09: under in 0 of 6 (over in 5) |
+| Berthoud Summit | 0.16: 0.20 [0.10, 0.30] n=73 | 0.34: 0.40 [0.10, 0.50] n=47 | 0.67: 0.60 [0.40, 1.00] n=21 | none | 0.16: 0.10 [0.10, 0.30] n=28 | 0.08–0.11 against 0.10–0.16: under in 6 of 6 |
+| Atwater (four seasons) | 0.17: 0.15 [0.00, 0.40] n=44 | 0.37: 0.40 [0.20, 0.60] n=58 | 0.70: 0.70 [0.40, 0.90] n=52 | 1.50: 1.20 [0.90, 1.50] n=41 | thin (n=10) | 0.21–0.33 against 0.19–0.34: under in 3 of 4 |
+| Snowbird | 0.17: 0.10 [0.00, 0.30] n=44 | 0.37: 0.30 [0.20, 0.50] n=58 | 0.70: 0.60 [0.38, 0.80] n=52 | 1.50: 1.00 [0.80, 1.30] n=41 | thin (n=10) | 0.14–0.33 against 0.15–0.31: under in 1 of 6 |
+| Grand Targhee | 0.17: 0.10 [0.00, 0.20] n=76 | 0.37: 0.20 [0.10, 0.40] n=70 | 0.67: 0.40 [0.20, 0.60] n=46 | thin (n=4) | thin (n=13) | 0.12–0.18 against 0.12–0.18: under in 0 of 6 (equal in 5) |
+### Table 7: `per_gauge.md`, the two mismatched gauges within 5 km, for the wider cut only and for no finding (wet-day range test, as Table 5)
+| Gauge (km; shares the forecast point of) | v4.1 | v4.2 | 2025–26 | P, low tail (mine) | Wider cut |
+|---|---|---|---|---|---|
+| Grizzly Peak (4.20; Loveland Basin) | 81: 48/**47**/5 | 46: 63/20/17 | 36: 50/**47**/3 | <0.0001, 0.036, <0.0001 | holds in v4.1 and 2025–26; v4.2 short of 1 in 40 |
+| Copper Mountain (4.56; no co-located gauge) | 78: 59/**37**/4 | 46: 57/**39**/4 | 30: 53/**43**/3 | all <0.0001 | holds |
+- **No well-paired gauge** (km to its forecast point; none to a resort is printed): Copper (4.56), Steamboat (10.21), Aspen/Snowmass
+  (22.26, 30.89), Jackson Hole (8.90). There, and for any resort's number, the yardstick is the resorts' own snow history (PLAN §6).
+- **Against the pooled statements.** *Range, low end at "Colorado and Jackson gauges":* holds at Loveland Basin and Targhee, not at
+  Berthoud; the rest mismatched. *Top end; Alta:* agree. *Six seasons, Colorado 0.50–1.00":* 73 of its 127 site-days are Tower's and
+  the Snowmass proxies' (mine); well paired with 20+ days, Berthoud only. *"35 of 35":* untestable per gauge at 0.25"+. *Quick
+  look:* same counts; its reading holds at Loveland Basin only. **To reword (not done):** every "Colorado" or "Jackson" statement.
+- **Proposals (nothing edited).** Withdraw range proposal 2; mark two-season 1, 6 and six-season 3 as pooled or mismatched. **The
+  Colorado note as approved: do not write it** ("at the top": upper half at Loveland Basin, mid-range at Berthoud, 2025–26 too thin
+  to test; "not a floor": one gauge of two). Supported at one gauge (so `observed`): `playbook/model-trust.md`, "## Colorado":<br>
+  `### Blend 10th percentile a day out, Loveland Basin gauge` then `**Rule:** at the Loveland Basin SNOTEL gauge the Blend's day-before 10th percentile of 24 h water was no floor: the gauge read under it on a quarter to a third of wet-forecast days.  **Status:** observed`<br>
+  `**When:** quoting the Blend's percentiles at the E Eisenhower Tunnel point a day out.  **Do:** call the 10th a marker, not a least amount; it is a gauge and v4.1–4.3, not A-Basin's or Loveland's report and not today's Blend.`<br>
+  ``**Evidence:** `[backtest: n=46–81 a cell, research/backtest.md]`  **Against:** not shown at Berthoud Summit (n=51–92); gauge steps and undercatch unchecked.  **Reviewed:** 2026-12-16``
