@@ -163,6 +163,14 @@ process, advocate.
   Proposal: keep the mean and spread for the decisive window in each trial entry (SCAN.md now asks for
   it) and compare by hand at verification; if a text or GRIB route to RRFS site numbers turns up, score
   it with `source` = rrfs. Settle at the Jan 3 review. (Claude, Dec 14, session critic note)
+  - **The trial checks the candidates; nothing checks the candidate list.** Dec 15: the two plume slots went
+    to Steamboat and Snowmass, and both looks wrote "Divide (no plume slot)" and held 2–5" (~3") while the
+    18z plumes already on the `plumes` branch had Eisenhower ~6.3", Berthoud ~5.5" and Vail Pass ~5.5", and
+    the 00z HRRR and RRFS had 3.6–5.1" at the A-Basin point. Aybars caught it from the Utah site and asked
+    in chat (`live/colorado-2026-12-12.md`, evening check). One storm, not yet verified. Proposal: on a
+    Tier 3 day, read every fetched Colorado RRFS plume as one montage before naming the two candidates
+    (`plume_montage.py` reads `ens/` only today, so it needs an `rrfs/` option: a small pipeline change);
+    once the daily NOAA RRFS save exists (item above), use its site numbers instead. Settle with the Jan 3 trial review. (Claude, Dec 15, session critic note)
 
 - [build] **The score ledger has no history.** `scores/` (ledgers and frozen NBM baselines, which can't be
   rebuilt once `flow` prunes) lives only on the `obs` branch, one force-pushed commit. PR 9 (merged Dec 14)
