@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- PR 24 (RRFS save reads dry charts; line width from the legend; a below-zero mean fails the chart) merged, reviewed by Claude only. → `pipeline/rrfs_save.py`
 - PR 23 (per-gauge tables for the Blend backtest) merged. → `research/PLAN.md` "Known limits"
 - What matters for a chase is the resort's official snowfall. Gauges are for dialling in the forecasting,
   and have a more limited use for chase decisions even where one sits close to its forecast point, because
