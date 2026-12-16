@@ -181,6 +181,9 @@ check("80% if calibrated" not in md and "nominally 80%" in md and "Where p10 is 
       "range test: 80% is stated as nominal, with the zero lower bound explained (inside can exceed 80% without a too-wide range)")
 check("is the test that holds on every row" not in md and "each is a ceiling, not a target" in md and "Both 10% tails are nominal" in md and "Where p90 is 0 as well" in md,
       "range test: neither tail is read as 'near 10% if calibrated'; a zero p90 keeps a calibrated 'above' under 10%, and its share is printed")
+check("fewer than 10%" not in md and "hold on every row" not in md and "each strict tail has probability at most 10%" in md
+      and "can exceed that by chance" in md,
+      "range test: a calibrated tail is at most 10% (exactly 10% is possible), and a rate over 10% in a small cell can be chance")
 check(cells[4] == "not pulled" and "**missing (not pulled, not empty): 2021-22, 2022-23, 2023-24, 2025-26**" in md,
       "seasons absent from the percentile files are reported (missing), and a group with none present says 'not pulled', not 'none'")
 check(f"| Utah | 7 | none | no period within {b.MAX_OFFSET_H} h |" in md, "a lead with no matched period says so")
