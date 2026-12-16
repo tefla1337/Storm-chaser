@@ -27,3 +27,22 @@ Read with plain HTTPS listings and `.idx` files from the cloud session; no data 
 
 ## Not checked
 Whether HRRR has stayed at version 4 since Dec 2020; NOAA's retention of the operational RRFS bucket; the third-party Zarr copies of RRFS; grid-point values at our sites.
+
+## The Utah "RRFS Snow Ensemble" plume against NOAA's members (Dec 15 2026)
+One run, one site: 18z Dec 15 2026, Storm Peak Lab (STORM), 60 h totals. The plume image is `plumes` branch `rrfs/2026121518/STORM.png`, titled "6 Members", grid point 40.465N -106.736W; NOAA's nearest 3 km grid point is the same coordinates.
+
+| | Water (in) | Snow (in) |
+|---|---|---|
+| NOAA control (`rrfs.…2dfld.3km.f060.conus`) | 0.13 | 2.48 (model ASNOW) |
+| NOAA m001 | 0.27 | 5.31 |
+| NOAA m002 | 0.24 | 5.08 |
+| NOAA m003 | 0.25 | 4.65 |
+| NOAA m004 | 0.49 | 9.69 |
+| NOAA m005 | 0.26 | 5.31 |
+| NOAA mean of six | 0.27 | 5.42 |
+| Utah image, by pixel: mean | 0.27 | 4.41 |
+| Utah image, by pixel: visible members | 0.50, 0.13 (others under the mean line) | 7.93, 4.10, 4.02, 3.78, 2.01 (one under the mean line) |
+
+- Water matches: the plume is NOAA's control plus members m001 to m005 at the same grid point. There is no m006.
+- Snow differs: Utah applies its own snow-to-liquid ratio (about 16:1 here); NOAA's ASNOW is the model's own snowfall (about 20:1 here). One run; not a general ratio.
+- Pixel reading: image 1984 x 1962; the top panels' axes span 497 px, so 0.006 in of water and 0.020 in of snow per pixel at these axis ranges (0 to 3 and 0 to 10). The axis ranges were typed in for this test, not read from the tick labels; a member under the mean line is not recoverable.
