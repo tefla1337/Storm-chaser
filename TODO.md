@@ -19,11 +19,11 @@ item when it's done (CLAUDE.md, "One home per fact").
       looked wrong".
 - [ ] **RRFS save backfill (coordinator):** the first run on GitHub was clean (Dec 16 08:01Z, 22 min: 39 runs
       from 12z Dec 6 `done`, no gaps, 3.4 GB; 48 charts verified, 1 unverified; two values matched a direct NOAA
-      read; only `rrfs/` touched). Backfill done, no gaps: Dec 1 to Dec 6 (62 runs) and Nov 16 to 30 (60 runs; no
-      pictures that far back, so the plume read is `absent`, as designed). Sent: Nov 1 to 15 (Dec 16 ~16Z; check
-      it finished with no gaps). Still to send, one at a time, each after the last has finished: Oct 16–31,
-      Oct 1–15 (`-f 'inputs[from]=…' -f 'inputs[to]=…'`). The automatic run after a plumes run has fired
-      (`workflow_run`, Dec 16 11:31Z, success).
+      read; only `rrfs/` touched). Backfill done, no gaps: Dec 1 to Dec 6 (62 runs), Nov 16 to 30 (60 runs) and Nov 1 to 15
+      (60 runs); no pictures that far back, so the plume read is `absent`, as designed. Sent: Oct 16 to 31
+      (Dec 16 ~16:30Z; check it finished with no gaps). Still to send after it: Oct 1–15
+      (`-f 'inputs[from]=…' -f 'inputs[to]=…'`). The automatic run after a plumes run fires (`workflow_run`).
+      PR 24 merged; `reread_unverified` dispatched once after it (Dec 16 16:03Z, success).
 - [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
       (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
       1. RRFS save's backfill to Oct 1 (item above).
