@@ -22,8 +22,9 @@
     {"code": "CO070", "name": "Vail Pass",             "for": "Copper"},
     {"code": "SMASS", "name": "Snowmass Cirque",       "for": "Aspen/Snowmass"}
   ],
-  "_rrfs_note": "RRFS ensemble plumes (60 h, 00/06/12/18z, posted ~5 h after the run). On for the short-range trial (SCAN.md) through the Jan 3 2027 review; Aybars, Dec 14. Targhee and Steamboat's lower station left out, as for the scan reads. Kept 4 days (~0.8 MB per image) so the branch the scan fetches stays small. The fetcher stops after rrfs_until; the Jan 3 review renews it by moving the date, or empties the list.",
+  "_rrfs_note": "RRFS ensemble plumes (60 h, 00/06/12/18z, posted ~5 h after the run). On since the short-range trial (SCAN.md; Aybars, Dec 14) and fetched indefinitely (Aybars, Dec 15: no end date). Targhee and Steamboat's lower station left out, as for the scan reads. Kept 4 days (~0.8 MB per image) so the branch the scan fetches stays small; pipeline/rrfs_save.py reads every run into runs-<season> and keeps a shrunk 18z picture per site there. To stop fetching, empty the list or set rrfs_until (last Denver date to fetch).",
   "rrfs_keep_days": 4,
-  "rrfs_until": "2027-01-03",
-  "rrfs_sites": ["CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS"]
+  "rrfs_sites": ["CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS"],
+  "_rrfs_plume_points_note": "Grid points the Utah RRFS plume is drawn for, where they differ from the site's coordinates in flow.json (read from the plume titles, Dec 15 2026; the other six sites are the same 3 km grid point). pipeline/rrfs_save.py also reads NOAA's values there, as site <CODE>-plume, so the picture can be checked against them.",
+  "rrfs_plume_points": {"SMASS": [39.173, -106.953]}
 }

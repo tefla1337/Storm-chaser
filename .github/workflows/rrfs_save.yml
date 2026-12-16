@@ -1,0 +1,67 @@
+name: RRFS save (NOAA members + Utah plume read)
+
+# Daily RRFS save (Aybars, Dec 15 2026, build-hold exception): NOAA's RRFS control and member run totals at the
+# RRFS sites (part A) and the Utah plume read by pixel (part B), on the never-pruned runs-<season> branch under
+# rrfs/ (format: pipeline/rrfs_save.py). Cycles post ~5 h after their start; each check takes every run that
+# started 4-48 h ago and is not done, so a late cycle or a dropped schedule is caught next time.
+# Backfill (part A only for runs whose pictures are gone): dispatch with from/to dates; a rerun resumes.
+on:
+  schedule:
+    - cron: "56 * * * *"
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "Backfill first run date, YYYY-MM-DD (blank = the scheduled 4-48 h window)"
+        required: false
+        default: ""
+      to:
+        description: "Backfill last run date, YYYY-MM-DD (blank = today)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rrfs-save
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check out main (script and site lists)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pygrib, numpy, Pillow and tesseract
+        run: |
+          pip install -q pygrib numpy pillow
+          sudo apt-get install -y -qq tesseract-ocr >/dev/null
+
+      - name: Name the season's archive branch
+        id: name
+        run: echo "branch=$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the archive branch (or start it)
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ steps.name.outputs.branch }}" keep
+
+      - name: Check out the plumes branch (read only; without it only part A runs)
+        run: git clone -q --depth 1 --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes || mkdir -p plumes
+
+      # Writes only keep/rrfs/; commits and pushes with pull --rebase and retries (keep_runs.yml writes
+      # runs/ and README.md on the same branch). Never force-pushes, never deletes.
+      - name: Save
+        run: |
+          git -C keep config user.name "rrfs-save"
+          git -C keep config user.email "actions@users.noreply.github.com"
+          python3 main/pipeline/rrfs_save.py run --out keep --sites main/pipeline/flow.json \
+            --plumes-cfg main/pipeline/plumes.json --plumes plumes \
+            --from "${{ inputs.from }}" --to "${{ inputs.to }}" \
+            --max-minutes 300 --batch 8 --branch "${{ steps.name.outputs.branch }}" --publish

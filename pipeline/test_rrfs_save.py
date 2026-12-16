@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Checks for rrfs_save.py. No network. Part A uses real .idx files and a real bucket listing (fixtures) with a
+fake bucket and a stub decoder; part B reads four real Utah plume pictures (fixtures: the originals with the
+four lower panels blanked to keep them small; the reader uses only the top two). Needs numpy, Pillow and
+tesseract. Run from anywhere: python3 pipeline/test_rrfs_save.py   (exits 1 on the first failure)
+
+Expected picture values were read independently of the reader: gridline rows and axis ranges taken by eye
+from each picture, the colour runs in the column 3 px inside the right frame located by hand (Dec 15 2026).
+"""
+import copy
+import csv
+import datetime as dt
+import pathlib
+import sys
+import tempfile
+import urllib.error
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import rrfs_save as r  # noqa: E402
+
+FIX = HERE / "fixtures" / "rrfs"
+RUN = dt.datetime(2026, 12, 15, 18)
+
+
+def check(cond, what):
+    if not cond:
+        print("FAIL:", what)
+        sys.exit(1)
+
+
+# ======================================================================= part A
+# --- stored leads cover every 24 h window ending 06/07/11/12Z inside a run
+for cyc in r.CYCLES:
+    leads = set(r.stored_leads(cyc)) | {0}
+    check(60 in leads and len(leads) - 1 <= 12, f"{cyc}z leads {sorted(leads)}")
+    for e in range(24, 61):
+        if (cyc + e) % 24 in r.CLOCK_HOURS:
+            check(e in leads and e - 24 in leads, f"{cyc}z window ending f{e:03d} not buildable")
+check(r.stored_leads(18) == [12, 13, 17, 18, 36, 37, 41, 42, 60], "18z leads")
+
+# --- record selection from real .idx files (control and member layouts differ)
+ctl = r.parse_idx((FIX / "control_2026121518_f036.idx").read_text())
+mem = r.parse_idx((FIX / "m003_2026121518_f036.idx").read_text())
+check(len(ctl) > 300 and len(mem) < 60, "fixture .idx sizes (control ~314 records, member 56)")
+sel = r.select_records(ctl, RUN, "control", 36)
+check(sel["apcp"]["ftime"] == "0-36 hour acc fcst" and sel["apcp"]["n"] == 98, "control APCP run total, not 35-36 h")
+check(sel["asnow"]["n"] == 36 and sel["apcp"]["end"] == ctl[98]["offset"] - 1, "control ASNOW record and byte range")
+sel = r.select_records(mem, RUN, "m003", 36)
+check(sel["apcp"]["extra"] == "ENS=+3" and sel["apcp"]["n"] == 26 and sel["asnow"]["n"] == 15, "member records")
+for bad, why in ((lambda: r.select_records(mem, RUN, "m002", 36), "member label"),
+                 (lambda: r.select_records(ctl, RUN, "control", 35), "wrong lead"),
+                 (lambda: r.select_records(ctl, RUN - dt.timedelta(hours=6), "control", 36), "wrong run"),
+                 (lambda: r.select_records([x for x in mem if x["var"] != "ASNOW"], RUN, "m003", 36), "no ASNOW")):
+    try:
+        bad()
+        check(False, f"select_records accepted {why}")
+    except ValueError:
+        pass
+check(r.select_records(mem, RUN, "m003", 36) and r.member_number("m003") == 3, "member number")
+
+# --- GRIB header checks
+good_ctl = {"analDate": RUN, "stepUnits": 1, "startStep": 0, "endStep": 36, "discipline": 0, "parameterCategory": 1,
+            "parameterNumber": 8, "typeOfFirstFixedSurface": "sfc", "productDefinitionTemplateNumber": 8,
+            "perturbationNumber": None}
+check(r.check_header(good_ctl, RUN, "control", 36, "apcp") == "kg m-2", "control APCP header")
+good_mem = dict(good_ctl, productDefinitionTemplateNumber=11, perturbationNumber=3, parameterNumber=29)
+check(r.check_header(good_mem, RUN, "m003", 36, "asnow") == "m", "member ASNOW header (units from the table)")
+for h, m, var, why in ((dict(good_ctl, endStep=35), "control", "apcp", "period"),
+                       (dict(good_ctl, startStep=35), "control", "apcp", "hourly total, not run total"),
+                       (dict(good_ctl, analDate=RUN - dt.timedelta(hours=6)), "control", "apcp", "run"),
+                       (dict(good_ctl, stepUnits=0), "control", "apcp", "step units"),
+                       (good_ctl, "control", "asnow", "parameter"),
+                       (dict(good_ctl, perturbationNumber=1), "control", "apcp", "control with member number"),
+                       (dict(good_mem, perturbationNumber=2), "m003", "asnow", "member number"),
+                       (dict(good_mem, productDefinitionTemplateNumber=8), "m003", "asnow", "template")):
+    try:
+        r.check_header(h, RUN, m, 36, var)
+        check(False, f"check_header accepted a wrong {why}")
+    except ValueError:
+        pass
+
+
+class FakeBucket:
+    """Serves the listing, synthetic .idx text in the real layouts, and dummy GRIB bytes. `missing` holds
+    paths (or path prefixes) that answer 404; `drop` holds (member, lead, var) records left out of the .idx."""
+
+    def __init__(self, members, missing=(), drop=(), listing=None):
+        self.members, self.missing, self.drop, self.calls = members, set(missing), set(drop), []
+        self.listing = listing
+
+    def idx(self, member, lead, stamp):
+        ens = "" if member == "control" else f"ENS=+{int(member[1:])}"
+        lines = []
+        for n, (var, ft) in enumerate((("ASNOW", f"0-{lead} hour acc fcst"), ("TMP", f"{lead} hour fcst"),
+                                       ("APCP", f"{lead - 1}-{lead} hour acc fcst"),
+                                       ("APCP", f"0-{lead} hour acc fcst")), 1):
+            if lead == 1 and ft == "0-1 hour acc fcst" and var == "APCP" and n == 3:
+                continue
+            v = {"ASNOW": "asnow", "APCP": "apcp"}.get(var)
+            if (member, lead, v) in self.drop and ft.startswith("0-"):
+                continue
+            lines.append(f"{n}:{n * 1000}:d={stamp}:{var}:surface:{ft}:{ens}")
+        return "\n".join(lines) + "\n"
+
+    def __call__(self, req):
+        url = req.full_url
+        self.calls.append(url)
+        path = url.split(".amazonaws.com/", 1)[1]
+        if path.startswith("?list-type"):
+            if self.listing is not None:
+                return self.listing.encode()
+            body = "".join(f"<Prefix>rrfsens.20261215/18/{m}/</Prefix>" for m in self.members if m != "control")
+            return f"<Prefix>rrfsens.20261215/18/</Prefix>{body}".encode()
+        if any(path == p or (p.endswith("/") and path.startswith(p)) for p in self.missing):
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        member = "control" if path.startswith("rrfs.") else path.split("/")[2]
+        lead = int(path.split(".f")[-1][:3])
+        if path.endswith(".idx"):
+            return self.idx(member, lead, path.split("/")[0].split(".")[1] + path.split("/")[1]).encode()
+        rng = req.get_header("Range")
+        var = "asnow" if rng.startswith("bytes=1000-") else "apcp"
+        return f"{member}|{lead}|{var}".encode()
+
+
+def stub_decoder(msg, run, member, lead, var, grid):
+    """Run totals that grow with lead: apcp 0.1 mm/h per member number + 1, asnow 2 mm/h (in metres)."""
+    m, h, v = msg.decode().split("|")
+    assert (m, int(h), v) == (member, lead, var), (msg, member, lead, var)
+    k = r.member_number(member) + 1
+    val = 0.1 * k * lead if var == "apcp" else 0.002 * k * lead
+    for s in grid.sites:
+        grid.points.setdefault(s["code"], {"lat": s["lat"], "lon": s["lon"], "km": 0.0, "ij": (0, 0)})
+    return {s["code"]: val for s in grid.sites}
+
+
+SITES = [{"code": "AAA", "lat": 40.0, "lon": -111.0}, {"code": "BBB", "lat": 43.0, "lon": -110.0}]
+listing = (FIX / "list_rrfsens_2026121518.xml").read_text()
+fb = FakeBucket([], listing=listing)
+cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+check(r.list_members(cl, RUN) == ["m001", "m002", "m003", "m004", "m005"], "members from the real listing")
+
+# --- a full run, then a missing member file, a missing file, a missing record; member count not assumed
+four = ["control", "m001", "m002", "m003", "m004", "m005", "m006"]
+fb = FakeBucket(four)
+cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+rows, gaps, members, complete = r.fetch_run(cl, RUN, r.Grid(SITES), stub_decoder)
+check(complete and not gaps and members == four, f"full run: {gaps}")
+check(len(rows) == 7 * 9 * 2 * 2, f"rows: 7 members x 9 leads x 2 vars x 2 sites, got {len(rows)}")
+row = [x for x in rows if x["member"] == "m002" and x["lead_h"] == "60" and x["var"] == "apcp" and x["site"] == "AAA"][0]
+check(row["value_in"] == f"{0.1 * 3 * 60 / 25.4:.4f}" and row["file_units"] == "kg m-2"
+      and row["valid_utc"] == "2026-12-18T06Z", "apcp row in inches and file units")
+row = [x for x in rows if x["member"] == "control" and x["lead_h"] == "12" and x["var"] == "asnow"][0]
+check(row["value_in"] == f"{0.002 * 12 / 0.0254:.4f}" and row["file_units"] == "m", "asnow row")
+
+fb = FakeBucket(four, missing={r.file_path(RUN, "m002", 36), r.file_path(RUN, "control", 60) + ".idx",
+                               "rrfsens.20261215/18/m004/"}, drop={("m001", 13, "asnow")})
+cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+rows, gaps, members, complete = r.fetch_run(cl, RUN, r.Grid(SITES), stub_decoder)
+check(not complete, "gaps make the run incomplete")
+check("control f060: file missing" in gaps, f"missing file logged: {gaps}")
+check(sum(g.startswith("m004 ") and "file missing" in g for g in gaps) == 9, "missing member: every file logged")
+check(any(g.startswith("m002 f036 apcp: GRIB missing") for g in gaps), "GRIB missing behind a good .idx")
+check(any(g.startswith("m001 f013") and "no ASNOW" in g for g in gaps), "missing record logged")
+check(not any(x["member"] == "m004" for x in rows), "no rows (no zeros) for a missing member")
+check(not any(x["member"] == "control" and x["lead_h"] == "60" for x in rows), "no row for a missing file")
+check(not any(x["member"] == "m001" and x["lead_h"] == "13" and x["var"] == "asnow" for x in rows)
+      and any(x["member"] == "m001" and x["lead_h"] == "13" and x["var"] == "apcp" for x in rows),
+      "a missing record costs only its own variable")
+
+# --- store, resume, waiting, final gaps
+with tempfile.TemporaryDirectory() as t:
+    store = r.Store(t)
+    fb = FakeBucket(["control", "m001", "m002"], missing={r.file_path(RUN, "m001", 42) + ".idx"})
+    cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+    grid = r.Grid(SITES)
+    check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=6), stub_decoder) == "waiting",
+          "young incomplete run waits")
+    check(not (pathlib.Path(t) / "rrfs" / "20261215.csv").exists(), "nothing written while waiting")
+    check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=13), stub_decoder) == "done",
+          "old incomplete run is stored with its gaps")
+    log = list(csv.DictReader(open(pathlib.Path(t) / "rrfs" / "20261215-log.csv")))
+    check([x["status"] for x in log].count("gap") == 1 and "m001 f042: file missing" in log[1]["detail"]
+          and log[0]["detail"].startswith("n=2 "), f"log {log}")
+    n = len(fb.calls)
+    store2 = r.Store(t)  # a fresh process reads the files back
+    check(r.do_part_a(store2, cl, grid, RUN, RUN + dt.timedelta(hours=20), stub_decoder) == "skipped"
+          and len(fb.calls) == n, "resume: a done run is not fetched again (no requests)")
+    stored = store2.rows("2026121518")
+    check(len(stored) == (3 * 9 - 1) * 2 * 2, f"stored rows {len(stored)}")
+    # cycle not posted at all
+    run2 = RUN + dt.timedelta(hours=6)
+    fb2 = FakeBucket(["control"], missing={"rrfs.20261216/00/"}, listing="")
+    cl2 = r.Client(threads=2, base=r.BUCKET, opener=fb2, retries=1)
+    check(r.do_part_a(store2, cl2, grid, run2, run2 + dt.timedelta(hours=5), stub_decoder) == "waiting", "unposted")
+    check(r.do_part_a(store2, cl2, grid, run2, run2 + dt.timedelta(hours=30), stub_decoder) == "done", "never posted")
+    check(any("cycle missing" in x["detail"] for x in store2.log("2026121600")), "missing cycle logged")
+    # due runs: scheduled window and a backfill range
+    due = r.due_runs(dt.datetime(2026, 12, 16, 3))
+    check(due[0] == dt.datetime(2026, 12, 14, 6) and due[-1] == dt.datetime(2026, 12, 15, 18), f"due {due}")
+    due = r.due_runs(dt.datetime(2026, 12, 16, 3), dt.date(2026, 10, 1), dt.date(2026, 10, 2))
+    check(len(due) == 8 and due[0] == dt.datetime(2026, 10, 1), "backfill range")
+
+    # --- window sums from stored hours
+    w = r.window_total(stored, "2026121518", "AAA", "control", "apcp", dt.datetime(2026, 12, 17, 6))
+    check(abs(w - (0.1 * 36 - 0.1 * 12) / 25.4) < 2e-4, f"window 06z Dec 17 = T(36) - T(12): {w}")
+    w = r.window_total(stored, "2026121518", "AAA", "control", "asnow", dt.datetime(2026, 12, 16, 18))
+    check(w is None, "18z window: not a stored clock hour")
+    w = r.window_total(stored, "2026121518", "AAA", "m002", "asnow", dt.datetime(2026, 12, 17, 12))
+    check(abs(w - 3 * 0.002 * 24 / 0.0254) < 2e-4, "window 12z Dec 17 = T(42) - T(18)")
+    check(r.window_total(stored, "2026121518", "AAA", "m001", "apcp", dt.datetime(2026, 12, 17, 18)) is None,
+          "window needing a missing value (m001 f042) is not built")
+    check(r.window_total(stored, "2026121518", "AAA", "control", "apcp", dt.datetime(2026, 12, 16, 6)) is None,
+          "window starting before the run")
+    zero_start = [{"run_utc": "2026121506", "site": "AAA", "part": "A", "member": "control", "var": "apcp",
+                   "lead_h": "24", "value_in": "0.4000"}]
+    check(abs(r.window_total(zero_start, "2026121506", "AAA", "control", "apcp", dt.datetime(2026, 12, 16, 6)) - 0.4)
+          < 1e-9, "window from the run start uses T(0) = 0")
+    neg = [dict(zero_start[0], lead_h="30", value_in="0.3000"), dict(zero_start[0], lead_h="6", value_in="0.3200")]
+    try:
+        r.window_total(neg, "2026121506", "AAA", "control", "apcp", dt.datetime(2026, 12, 16, 12))
+        check(False, "negative window accepted")
+    except ValueError:
+        pass
+
+# ======================================================================= part B
+LL = {"STORM": (40.455, -106.744), "JHRV": (43.595, -110.87), "CLN": (40.577, -111.638)}
+# run, code, water axis top, snow axis top, (water mean f060, water visible ends), (snow mean f060, snow ends),
+# hidden water, hidden snow. Values read independently (see the docstring).
+CASES = [
+    ("2026121518", "STORM", 3.0, 10.0, (0.275, [0.498, 0.127]), (4.406, [7.935, 4.108, 4.024, 3.789, 2.009]), 4, 1),
+    ("2026121418", "STORM", 3.0, 12.0, (0.416, [0.589, 0.329, 0.299]),
+     (6.918, [9.536, 8.020, 7.707, 6.141, 5.377, 4.696]), 3, 0),
+    ("2026121406", "JHRV", 3.0, 14.0, (0.471, [0.697, 0.550, 0.363, 0.326]),
+     (7.296, [11.126, 8.389, 7.001, 6.521, 5.592, 5.105]), 2, 0),
+    ("2026121506", "CLN", 3.0, 10.0, (0.217, []), (4.276, [5.305, 4.880, 3.831, 3.689]), 6, 2),
+]
+part_a = list(csv.DictReader(open(FIX / "partA_apcp.csv")))
+readings = {}
+for run_s, code, wtop, stop, (wm, wends), (sm, sends), hid_w, hid_s in CASES:
+    run = dt.datetime.strptime(run_s, "%Y%m%d%H")
+    rd = r.read_plume(FIX / f"{run_s}_{code}.png", run, code, LL[code])
+    readings[(run_s, code)] = rd
+    check(rd["title"]["members"] == 6 and rd["title"]["run"] == run, f"{run_s} {code} title")
+    pw, ps = rd["panels"]["apcp"], rd["panels"]["snow_utah"]
+    check(max(pw["y_labels"]) == wtop and max(ps["y_labels"]) == stop and min(ps["y_labels"]) == 0,
+          f"{run_s} {code} axis ranges read from the labels: {pw['y_labels']} {ps['y_labels']}")
+    check(pw["first_h"] == 0 and pw["last_h"] == 60 and not pw["missing"] and not ps["missing"],
+          f"{run_s} {code} time axis 0-60 h, mean found every hour")
+    for p, mean, ends, hid, top in ((pw, wm, wends, hid_w, wtop), (ps, sm, sends, hid_s, stop)):
+        px = top / 497  # one pixel on this axis
+        check(abs(p["mean"][60][1] - mean) <= px, f"{run_s} {code} mean f060 {p['mean'][60][1]:.3f} vs {mean}")
+        got = [v for _, v in p["ends"]]
+        check(len(got) == len(ends) and all(abs(g - e) <= 1.0 * px for g, e in zip(got, ends)),
+              f"{run_s} {code} visible ends {got} vs {ends}")
+        check(6 - len(got) == hid, f"{run_s} {code} hidden members {6 - len(got)} vs {hid}")
+    check(rd["panels"]["apcp"]["mean"][0][2] == "clipped", "a mean on the zero line is marked clipped")
+    ok, why = r.self_check(rd, part_a, run_s, code)
+    check(ok, f"{run_s} {code} self-check should pass against NOAA: {why}")
+    # the reading at an hour part A stored matches NOAA's mean of six to well under a pixel or two
+rows = r.plume_rows(readings[("2026121518", "STORM")], RUN, "STORM", LL["STORM"], True, "")
+hidden = [x for x in rows if x["member"] == "hidden"]
+check(len(hidden) == 5 and all(x["value_in"] == "" and x["status"] == "not_recoverable" for x in hidden),
+      "hidden members: rows with no value, not recoverable")
+check(len([x for x in rows if x["member"] == "mean"]) == 2 * 61 and all(x["status"] == "verified" for x in rows
+      if x["member"] != "hidden"), "61 hourly means per panel, verified")
+check(abs(float([x for x in rows if x["member"] == "mean" and x["var"] == "snow_utah" and x["lead_h"] == "60"][0]
+          ["value_in"]) - 4.406) < 0.03, "snow mean row")
+
+# --- self-check failing
+rd = readings[("2026121518", "STORM")]
+mine = [x for x in part_a if x["run_utc"] == "2026121518" and x["site"] == "STORM"]
+ok, why = r.self_check(rd, [x for x in mine if x["member"] != "control"], "2026121518", "STORM")
+check(not ok and "5 members" in why, f"member count differs: {why}")
+shifted = [dict(x, value_in=f"{float(x['value_in']) + (0.12 if x['member'] == 'm004' else 0):.4f}") for x in mine]
+ok, why = r.self_check(rd, shifted, "2026121518", "STORM")
+check(not ok and "mean water" in why, f"a member set that is not the picture's fails: {why}")
+ok, why = r.self_check(rd, [], "2026121518", "STORM")
+check(not ok and "no data" in why, "no part A data")
+moved = [dict(x, point_lat="40.4900") for x in mine]
+ok, why = r.self_check(rd, moved, "2026121518", "STORM")
+check(not ok and "grid point" in why, f"different grid point: {why}")
+plume = mine + [dict(x, site="STORM-plume") for x in shifted]
+ok, why = r.self_check(rd, plume, "2026121518", "STORM")
+check(not ok, "the -plume point is used when present")
+rows = r.plume_rows(rd, RUN, "STORM", LL["STORM"], False, why)
+check(all(x["status"] == "unverified" and why in x["note"] for x in rows if x["member"].startswith(("mean", "vis"))),
+      "unverified rows carry the reason")
+
+# --- refusals
+from PIL import Image  # noqa: E402
+with tempfile.TemporaryDirectory() as t:
+    im = Image.open(FIX / "2026121518_STORM.png")
+    im.crop((0, 0, im.width, 700)).save(f"{t}/top.png")
+    for path, run, code, ll, why in ((f"{t}/top.png", RUN, "STORM", LL["STORM"], "layout"),
+                                     (FIX / "2026121518_STORM.png", RUN, "CLN", LL["CLN"], "km from"),
+                                     (FIX / "2026121518_STORM.png", RUN - dt.timedelta(hours=6), "STORM",
+                                      LL["STORM"], "does not match")):
+        try:
+            r.read_plume(path, run, code, ll)
+            check(False, f"refusal expected ({why})")
+        except r.Refused as e:
+            check(why in str(e), f"refused for the wrong reason: {e}")
+    # swap the two top panels: the titles no longer match the expected layout
+    a = Image.open(FIX / "2026121518_STORM.png").convert("RGB")
+    left, right = a.crop((0, 85, 992, 680)), a.crop((992, 85, 1984, 680))
+    a.paste(right, (0, 85))
+    a.paste(left, (992, 85))
+    a.save(f"{t}/swap.png")
+    try:
+        r.read_plume(f"{t}/swap.png", RUN, "STORM", LL["STORM"])
+        check(False, "swapped panels accepted")
+    except r.Refused as e:
+        check("panel title" in str(e), f"swapped panels refused for the wrong reason: {e}")
+
+    # --- part B through the store: done once, shrunk 18z picture kept, never read back
+    store = r.Store(t)
+    store.put("2026121518", "A", None, copy.deepcopy(mine), [("*", "done", "test")])
+    plumes = pathlib.Path(t) / "plumes" / "rrfs" / "2026121518"
+    plumes.mkdir(parents=True)
+    (plumes / "STORM.png").write_bytes((FIX / "2026121518_STORM.png").read_bytes())
+    st = r.do_part_b(store, pathlib.Path(t) / "plumes", RUN, "STORM", LL["STORM"], RUN + dt.timedelta(hours=8))
+    check(st == "done" and store.log("2026121518")[-1]["status"] == "verified", f"part B via store: {st}")
+    png = pathlib.Path(t) / "rrfs" / "png" / "2026121518" / "STORM.png"
+    check(png.exists() and Image.open(png).mode == "P" and len(Image.open(png).getcolors()) <= 64
+          and Image.open(png).size == (1984, 1962), "shrunk 18z picture: 64-colour palette, full size")
+    check(r.do_part_b(store, pathlib.Path(t) / "plumes", RUN, "STORM", LL["STORM"], RUN + dt.timedelta(hours=9))
+          == "skipped", "part B not read twice")
+    check(r.do_part_b(store, pathlib.Path(t) / "plumes", RUN, "CLN", LL["CLN"], RUN) == "absent", "absent picture")
+    check(sorted(p.name for p in (pathlib.Path(t) / "rrfs").iterdir()) == ["20261215-log.csv", "20261215.csv", "png"],
+          "writes only under rrfs/")
+
+print("rrfs_save: all checks passed")

@@ -1,0 +1,925 @@
+#!/usr/bin/env python3
+"""Daily RRFS save: NOAA's RRFS control and ensemble members at our sites (part A), and the Utah "RRFS Snow
+Ensemble" plume picture read by pixel (part B). Kept on the never-pruned runs-<season> branch, under rrfs/.
+Approved Dec 15 2026 as a build-hold exception (DECISIONS.md). Nothing here scores anything.
+
+  rrfs_save.py run --out DIR --sites flow.json --plumes-cfg plumes.json [--plumes PLUMES_DIR]
+                   [--from YYYY-MM-DD --to YYYY-MM-DD] [--max-minutes M] [--publish]
+  Without --from/--to: the runs that started 4 to 48 h ago (the scheduled check; idempotent).
+  DIR is a checkout of runs-<season>. PLUMES_DIR a checkout of the `plumes` branch (part B reads its
+  rrfs/<YYYYMMDDHH>/<CODE>.png). Sites: `rrfs_sites` in plumes.json, coordinates from flow.json.
+
+WHAT IS STORED (written before any real value was read; Dec 15 2026)
+
+Part A, records. Per cycle (00/06/12/18z), for the control (rrfs.YYYYMMDD/HH/rrfs.tHHz.2dfld.3km.fNNN.conus
+.grib2) and every member folder that NOAA lists under rrfsens.YYYYMMDD/HH/ (counted and logged; not assumed
+to be five), two run-total records are read by .idx byte range: APCP "0-N hour acc" (water) and ASNOW
+"0-N hour acc" (the model's own snowfall). Why run totals: the member files carry ASNOW only as a run total
+(no hourly ASNOW in the .idx, checked Dec 15), and a 24 h total is the difference of two run totals, so one
+record per variable per stored hour does both variables the same way. Stored hours (leads): every lead
+1..60 whose valid clock hour is 06, 07, 11 or 12 UTC, plus f060 (the end of the run): 9 to 12 leads a cycle.
+Header checks before a value is used: the .idx line (run date, variable, surface, period 0-N, ENS=+n for
+member n and no ENS label for the control) and the GRIB message (analysis time = run, step units hours,
+steps 0..N, discipline/category/number 0/1/8 for APCP or 0/1/29 for ASNOW, surface, template 8 for the
+control or 11 with perturbationNumber n for member n). Units come from the GRIB2 parameter table (pygrib
+names ASNOW "unknown"): APCP kg m-2 (= mm), ASNOW m. Inches = mm / 25.4 or m / 0.0254.
+A missing cycle, member folder, file or record is a logged gap and no row; never a zero or a guess.
+
+WINDOW RULE (for a later scorer; `window_total` below). The 24 h total ending at valid time E is
+T(E) - T(E - 24 h), where T(h) is a stored run total at lead h, and T(0) = 0 by definition (an accumulation
+over no time; no record is read for it). A window is built only if 0 <= E - 24 h and E <= 60 h, and only
+from stored values of the same run, member and site; a missing value gives no window. Because the stored
+leads are the clock hours 06/07/11/12Z, every 24 h window ending at 06z, 07z, 11z or 12z that fits inside
+a run can be built. A window whose difference is negative by more than 0.005" is refused (run totals
+cannot fall).
+
+Part B, the picture. From the two top panels ("Accumulated Precipitation", "Accumulated Snow"): the mean
+line's value at every whole hour of the run, and the end-of-run value of every member line that is visible
+in the last columns of the chart. Axis ranges and the time axis are read from the image: the y tick labels
+and x tick labels are read by OCR (tesseract) next to the tick marks found in the pixels, and fitted with a
+straight line; a fit that is not straight to within 1 px, fewer than 3 readable labels, a title whose run or
+site does not match the file's path, or a layout that is not two top panels with those titles over four
+more panels (six frames) refuses the chart with a logged reason. The mean is the centre of the thick line
+(black edge, colour fill, black edge); where the line sits on the zero line it is clipped by the frame and
+its centre is placed half a line width above its top edge (width measured on unclipped columns of the same
+chart). A member line that is not visible at the end of the chart (under the mean line, or exactly on top of
+another member) is stored as `hidden`, value empty: not recoverable, never estimated. Utah's snow is its own
+snow-to-liquid ratio applied to these members; it exists only in the picture.
+
+SELF-CHECK AND TOLERANCE. The picture's mean water is compared with part A's mean of the same members
+(control + every member part A found; their count must equal the "(N Members)" in the picture's title) at
+every part A lead the picture covers, and each visible member's end-of-run water must be within tolerance of
+one of part A's members at f060. Part A's point must be the picture's (within 0.5 km). Tolerance: 2.5 pixels of that chart's own water axis (so 0.015" on a
+0-3" axis, 0.0025" on a 0-0.5" axis). Why: the line's centre is found to about 1 px (each anti-aliased edge
+can move it 0.5 px) and the data point itself sits anywhere within a pixel (0.5 px), so a reading of the
+right member set lands within ~2 px; 2.5 px leaves room for that and no more. A different member set, e.g.
+dropping the control, moves the mean by several pixels in any run with spread. At least 3 hours must be
+compared. Pass: every Utah row of that chart is stored `verified`. Fail, or part A has no complete data for
+the run: stored `unverified` with the reason in `note`. In a dry run the check passes trivially (all zero).
+
+ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; both parts)
+  run_utc     YYYYMMDDHH of the run start
+  site        plume code (CLN, JHRV, ...) at the site's coordinates (flow.json). Part A also writes
+              <CODE>-plume, the grid point the Utah plume is drawn for, where that differs (rrfs_plume_points
+              in plumes.json; the self-check uses it). Scorers use <CODE>.
+  part        A (NOAA numbers) or B (Utah picture)
+  member      A: control, m001, m002, ...   B: mean, vis1..visK (visible members, top to bottom), hidden
+  var         apcp (water), asnow (NOAA's model snowfall), snow_utah (Utah's snow, picture only)
+  lead_h      hours after the run start; A: end of the run total 0..lead_h; B: the hour read (vis/hidden: the
+              chart's last hour)
+  valid_utc   run start + lead_h, YYYY-MM-DDTHHZ
+  value_in    A: run total 0..lead_h in inches (4 decimals). B: the reading in inches (empty for hidden)
+  file_value  A: the value in the file's own units. B: the pixel row read (centre, 0.5 px steps)
+  file_units  A: kg m-2 or m. B: px
+  point_lat, point_lon  A: the nearest 3 km grid point. B: the point printed in the picture's title
+  point_km    distance of that point from the site's coordinates (flow.json)
+  status      A: ok. B: verified | unverified | not_recoverable (hidden members)
+  note        B: why unverified; "clipped" where the line sat on the zero line; tolerance used
+Log: rrfs/<YYYYMMDD>-log.csv, columns run_utc, site, part, status, detail. Part A: `members` (count and
+names), `gap` (what is missing), `done` (requests and MB downloaded). Part B: verified / unverified / refused
+with the reason, `missing` (hours where the mean line could not be found, e.g. under the legend).
+Resume: a run with a part A `done` line, or a (run, site) with a part B line, is never fetched again.
+A run that is not complete within 12 h of its start is stored with its gaps and marked done.
+Pictures: the 18z run's plume for each site is also kept, shrunk to a 64-colour palette PNG at full size, as
+rrfs/png/<YYYYMMDD>18/<CODE>.png (Aybars, Dec 15). Part B always reads the original from the plumes branch.
+"""
+import argparse
+import concurrent.futures as cf
+import csv
+import datetime as dt
+import io
+import json
+import math
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from blend_archive_fetch import Client, Grid, NotFound, acc_hours, parse_idx  # noqa: E402
+
+BUCKET = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
+CLOCK_HOURS = (6, 7, 11, 12)
+MAX_LEAD = 60
+CYCLES = (0, 6, 12, 18)
+FINAL_AGE_H = 12      # a run still incomplete this long after its start is stored with its gaps
+EARLIEST_H = 4        # runs post ~5 h after their start
+TOL_PX = 2.5
+NEG_WINDOW_IN = 0.005
+PNG_KEEP_CYCLE = 18
+COLUMNS = ["run_utc", "site", "part", "member", "var", "lead_h", "valid_utc", "value_in", "file_value",
+           "file_units", "point_lat", "point_lon", "point_km", "status", "note"]
+LOG_COLUMNS = ["run_utc", "site", "part", "status", "detail"]
+PARAMS = {  # var: (idx name, (discipline, category, number), units, inches per unit)
+    "apcp": ("APCP", (0, 1, 8), "kg m-2", 1 / 25.4),
+    "asnow": ("ASNOW", (0, 1, 29), "m", 1 / 0.0254),
+}
+
+
+# ================================================================ part A: which records
+def stored_leads(cycle_hour, max_lead=MAX_LEAD):
+    return sorted({h for h in range(1, max_lead + 1) if (cycle_hour + h) % 24 in CLOCK_HOURS} | {max_lead})
+
+
+def file_path(run, member, lead):
+    d, hh = f"{run:%Y%m%d}", f"{run:%H}"
+    if member == "control":
+        return f"rrfs.{d}/{hh}/rrfs.t{hh}z.2dfld.3km.f{lead:03d}.conus.grib2"
+    return f"rrfsens.{d}/{hh}/{member}/rrfs.t{hh}z.{member}.2dfldnomads.3km.f{lead:03d}.conus.grib2"
+
+
+def member_number(member):
+    return 0 if member == "control" else int(member[1:])
+
+
+def select_records(recs, run, member, lead, only=None):
+    """{var: record} for the run totals (both, or the one named by `only`) in one file's .idx; raises
+    ValueError naming what is wrong or missing. Checks the run date, the 0-lead period and the member label."""
+    stamp = f"{run:%Y%m%d%H}"
+    want_ens = "" if member == "control" else f"ENS=+{member_number(member)}"
+    out, problems = {}, []
+    for var, (name, _, _, _) in PARAMS.items():
+        if only and var != only:
+            continue
+        hits = [r for r in recs if r["var"] == name and r["level"] == "surface"
+                and acc_hours(r["ftime"]) == (0, lead)]
+        if not hits:
+            problems.append(f"no {name} 0-{lead} h record")
+            continue
+        if len(hits) > 1:
+            problems.append(f"{len(hits)} {name} 0-{lead} h records")
+            continue
+        r = hits[0]
+        if r["date"] != stamp:
+            problems.append(f"{name} record is for run {r['date']}, not {stamp}")
+        elif r["extra"] != want_ens:
+            problems.append(f"{name} record labelled {r['extra']!r}, wanted {want_ens!r}")
+        else:
+            out[var] = r
+    if problems:
+        raise ValueError("; ".join(problems))
+    return out
+
+
+def check_header(h, run, member, lead, var):
+    """h: dict of GRIB keys (from grib_keys). Raises ValueError if the message is not the record asked for."""
+    _, param, units, _ = PARAMS[var]
+    got = (h["analDate"], h["stepUnits"], h["startStep"], h["endStep"])
+    if got != (run, 1, 0, lead):
+        raise ValueError(f"{var} message is {got}, wanted {run} hours 0-{lead}")
+    if (h["discipline"], h["parameterCategory"], h["parameterNumber"]) != param:
+        raise ValueError(f"{var} message is parameter {(h['discipline'], h['parameterCategory'], h['parameterNumber'])}")
+    if h["typeOfFirstFixedSurface"] not in ("sfc", 1):
+        raise ValueError(f"{var} message level {h['typeOfFirstFixedSurface']}")
+    if member == "control":
+        if h["productDefinitionTemplateNumber"] != 8 or h.get("perturbationNumber") is not None:
+            raise ValueError("control message is an ensemble member")
+    elif h["productDefinitionTemplateNumber"] != 11 or h.get("perturbationNumber") != member_number(member):
+        raise ValueError(f"{member} message has template {h['productDefinitionTemplateNumber']}, "
+                         f"member {h.get('perturbationNumber')}")
+    return units
+
+
+GRIB_KEYS = ("stepUnits", "startStep", "endStep", "discipline", "parameterCategory", "parameterNumber",
+             "typeOfFirstFixedSurface", "productDefinitionTemplateNumber")
+
+
+def decode(msg, run, member, lead, var, grid):
+    """{site: value in file units} from one GRIB2 message, after the header checks."""
+    import numpy as np
+    import pygrib
+    g = pygrib.fromstring(msg)
+    h = {k: g[k] for k in GRIB_KEYS}
+    h["analDate"] = g.analDate
+    h["perturbationNumber"] = g["perturbationNumber"] if g.valid_key("perturbationNumber") else None
+    check_header(h, run, member, lead, var)
+    pts = grid.locate(g)
+    v = g.values
+    return {c: (None if np.ma.is_masked(v[p["ij"]]) else float(v[p["ij"]])) for c, p in pts.items()}
+
+
+def list_members(client, run):
+    """Member folders NOAA lists for the run, e.g. ['m001', ...]; [] if none."""
+    body = client.get(f"?list-type=2&prefix=rrfsens.{run:%Y%m%d}/{run:%H}/&delimiter=/").decode()
+    return sorted(set(re.findall(r"<Prefix>rrfsens\.\d{8}/\d{2}/(m\d{3})/</Prefix>", body)))
+
+
+def fetch_run(client, run, grid, decoder=decode):
+    """(rows, gaps, members, complete). rows are part A rows; gaps are strings; complete = no gaps."""
+    members = ["control"] + list_members(client, run)
+    leads = stored_leads(run.hour)
+    gaps, jobs = [], []
+    idx_futs = {client.pool.submit(client.get, file_path(run, m, h) + ".idx"): (m, h) for m in members for h in leads}
+    for f in cf.as_completed(idx_futs):
+        m, h = idx_futs[f]
+        try:
+            recs = parse_idx(f.result().decode())
+        except NotFound:
+            gaps.append(f"{m} f{h:03d}: file missing")
+            continue
+        for var in PARAMS:  # one variable's missing record does not cost the other
+            try:
+                jobs += [(m, h, var, r) for r in select_records(recs, run, m, h, var).values()]
+            except ValueError as e:
+                gaps.append(f"{m} f{h:03d}: {e}")
+    futs = {client.pool.submit(client.get, file_path(run, m, h), r["offset"], r["end"]): (m, h, var)
+            for m, h, var, r in jobs}
+    msgs = {}
+    for f in cf.as_completed(futs):
+        m, h, var = futs[f]
+        try:
+            msgs[(m, h, var)] = f.result()
+        except NotFound:
+            gaps.append(f"{m} f{h:03d} {var}: GRIB missing")
+    rows = []
+    for (m, h, var) in sorted(msgs):
+        try:
+            vals = decoder(msgs[(m, h, var)], run, m, h, var, grid)
+        except ValueError as e:
+            gaps.append(f"{m} f{h:03d} {var}: {e}")
+            continue
+        _, _, units, to_in = PARAMS[var]
+        for code, v in vals.items():
+            p = grid.points[code]
+            if v is None:
+                gaps.append(f"{m} f{h:03d} {var} {code}: masked")
+                continue
+            rows.append({"run_utc": f"{run:%Y%m%d%H}", "site": code, "part": "A", "member": m, "var": var,
+                         "lead_h": str(h), "valid_utc": f"{run + dt.timedelta(hours=h):%Y-%m-%dT%HZ}",
+                         "value_in": f"{v * to_in:.4f}", "file_value": f"{v:.6g}", "file_units": units,
+                         "point_lat": f"{p['lat']:.4f}", "point_lon": f"{p['lon']:.4f}", "point_km": f"{p['km']:.2f}",
+                         "status": "ok", "note": ""})
+    return rows, sorted(gaps), members, not gaps
+
+
+# ================================================================ window rule (for the scorer)
+def window_total(rows, run_utc, site, member, var, end_utc):
+    """24 h total (inches) ending at end_utc (datetime), from stored part A run totals; None if the window
+    is not inside the run or a value is missing. Raises ValueError if the difference is clearly negative."""
+    run = dt.datetime.strptime(run_utc, "%Y%m%d%H")
+    e = (end_utc - run).total_seconds() / 3600
+    s = e - 24
+    if s < 0 or e > MAX_LEAD or e != int(e):
+        return None
+    t = {int(r["lead_h"]): float(r["value_in"]) for r in rows
+         if r["part"] == "A" and r["run_utc"] == run_utc and r["site"] == site and r["member"] == member
+         and r["var"] == var}
+    t[0] = 0.0
+    if int(e) not in t or int(s) not in t:
+        return None
+    d = t[int(e)] - t[int(s)]
+    if d < -NEG_WINDOW_IN:
+        raise ValueError(f"negative 24 h total {d:.4f} for {run_utc} {site} {member} {var} ending {end_utc}")
+    return max(d, 0.0)
+
+
+# ================================================================ part B: the picture
+class Refused(Exception):
+    pass
+
+
+def ocr(img, psm, whitelist=None, scale=4):
+    """Words with boxes (in img pixels) from tesseract. img: PIL image."""
+    from PIL import Image
+    im = img.convert("L").resize((img.width * scale, img.height * scale), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    cmd = ["tesseract", "stdin", "stdout", "--psm", str(psm)]
+    if whitelist:
+        cmd += ["-c", f"tessedit_char_whitelist={whitelist}"]
+    out = subprocess.run(cmd + ["tsv"], input=b.getvalue(), capture_output=True, check=True).stdout.decode()
+    words = []
+    for line in out.splitlines()[1:]:
+        p = line.split("\t")
+        if len(p) == 12 and p[11].strip() and float(p[10]) >= 0:
+            l, t, w, h = (int(v) / scale for v in p[6:10])
+            words.append({"text": p[11].strip(), "x": l, "y": t, "w": w, "h": h, "conf": float(p[10])})
+    return words
+
+
+def ocr_text(img, psm=7, whitelist=None):
+    return " ".join(w["text"] for w in ocr(img, psm, whitelist))
+
+
+def runs_of(mask):
+    """[(start, end_inclusive)] of True runs in a 1-D boolean sequence."""
+    out, start = [], None
+    for i, v in enumerate(list(mask) + [False]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+
+def find_frames(a):
+    """Axes frames: (left, top, right, bottom) of every rectangle drawn with dark lines >= 300 px long."""
+    import numpy as np
+    dark = a.sum(axis=2) < 200
+    vert = []
+    # a plotted line drawn over a spine (e.g. the snow mean at zero) replaces its dark pixels with colour
+    spine = dark | ((a.max(axis=2) - a.min(axis=2)) > 150)
+    for x in range(a.shape[1]):
+        for y0, y1 in runs_of(spine[:, x]):
+            if y1 - y0 >= 300:
+                vert.append((x, y0, y1))
+    vert.sort(key=lambda v: (v[1], v[0]))
+    frames = []
+    for xl, t, b in vert:
+        for xr, t2, b2 in vert:
+            # the left spine runs on into the first tick marks, so its end can differ from the right's
+            if xr - xl < 300 or abs(t2 - t) > 2 or abs(b2 - b) > 8:
+                continue
+            across = [y for y in range(max(t, t2) - 2, min(b, b2) + 1) if dark[y, xl:xr + 1].mean() > 0.97]
+            if len(across) >= 2 and across[-1] - across[0] >= 300:
+                frames.append((xl, across[0], xr, across[-1]))
+                break
+    # spines can be 2 px thick: keep one frame per corner
+    out = []
+    for f in frames:
+        if not any(abs(f[0] - g[0]) <= 3 and abs(f[1] - g[1]) <= 3 for g in out):
+            out.append(f)
+    return sorted(out, key=lambda f: (f[1] // 50, f[0]))
+
+
+def ticks(a, frame, axis):
+    """Pixel positions of tick marks outside the frame's left spine (axis 'y') or bottom spine ('x')."""
+    import numpy as np
+    l, t, r, b = frame
+    dark = a.sum(axis=2) < 300
+    if axis == "y":
+        seg = dark[t - 2:b + 3, l - 4:l].all(axis=1)
+        return [t - 2 + (s + e) / 2 for s, e in runs_of(seg)]
+    seg = dark[b + 2:b + 5, l - 2:r + 3].all(axis=0)
+    return [l - 2 + (s + e) / 2 for s, e in runs_of(seg)]
+
+
+def fit_line(px, vals):
+    """Least-squares vals = a + k*px; returns (a, k, worst residual in px)."""
+    n = len(px)
+    mx, mv = sum(px) / n, sum(vals) / n
+    sxx = sum((x - mx) ** 2 for x in px)
+    k = sum((x - mx) * (v - mv) for x, v in zip(px, vals)) / sxx
+    a = mv - k * mx
+    worst = max(abs((v - a) / k - x) for x, v in zip(px, vals))
+    return a, k, worst
+
+
+MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+
+
+def read_y_axis(img, a, frame):
+    l, t, r, b = frame
+    px, vals = [], []
+    for y in ticks(a, frame, "y"):
+        # the label is the block of ink nearest the tick; the rotated axis title further left is cut off
+        y0, y1 = int(y) - 14, int(y) + 15
+        ink = (a[y0:y1, l - 90:l - 6].sum(axis=2) < 500).any(axis=0)
+        cols = [i for i, v in enumerate(ink) if v]
+        if not cols:
+            continue
+        start = cols[-1]
+        while start > 0 and ink[max(0, start - 6):start].any():
+            start -= 1
+        txt = ocr_text(img.crop((l - 90 + start - 3, y0, l - 6, y1)), 7, "0123456789.")
+        if re.fullmatch(r"\d+(\.\d+)?", txt):
+            px.append(y)
+            vals.append(float(txt))
+    if len(px) < 3:
+        raise Refused(f"y axis: {len(px)} readable tick labels")
+    a0, k, worst = fit_line(px, vals)
+    if worst > 1.0 or k >= 0:
+        raise Refused(f"y axis labels {vals} are not a straight scale (worst {worst:.1f} px)")
+    return {"a": a0, "k": k, "labels": vals}
+
+
+def read_x_axis(img, a, frame, run):
+    l, t, r, b = frame
+    px, hours = [], []
+    for x in ticks(a, frame, "x"):
+        if not (a[b + 8:b + 26, int(x) - 6:int(x) + 7].sum(axis=2) < 500).any():
+            continue  # no label under this tick (ticks every 3 h, labels every 6 h)
+        hh = ocr_text(img.crop((int(x) - 30, b + 4, int(x) + 31, b + 30)), 7, "0123456789z")
+        dd = ocr_text(img.crop((int(x) - 42, b + 25, int(x) + 43, b + 49)), 7,
+                      "0123456789-" + "".join(sorted(set("".join(MONTHS)))))
+        # labels are "HHz"; tesseract reads this font's z as 2 or 7 after some digits, so the third
+        # character only has to be there. A misread hour cannot pass the straight-line fit below.
+        m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d{1,2})-([A-Z][a-z]{2})", dd)
+        if not (m1 and m2 and m2.group(2) in MONTHS and int(m1.group(1)) < 24):
+            continue
+        cands = []
+        for y in (run.year - 1, run.year, run.year + 1):
+            try:
+                cands.append(dt.datetime(y, MONTHS[m2.group(2)], int(m2.group(1)), int(m1.group(1))))
+            except ValueError:
+                pass
+        if not cands:
+            continue
+        when = min(cands, key=lambda c: abs(c - run))
+        px.append(x)
+        hours.append((when - run).total_seconds() / 3600)
+    if len(px) < 3:
+        raise Refused(f"time axis: {len(px)} readable tick labels")
+    a0, k, worst = fit_line(px, hours)
+    if worst > 1.0 or k <= 0:
+        raise Refused(f"time axis labels (hours {hours}) are not a straight scale (worst {worst:.1f} px)")
+    return {"a": a0, "k": k, "first_h": min(hours), "last_h": max(hours)}
+
+
+def tint(a, colour):
+    """Per pixel: how far (0..1) it lies from white toward `colour`, and how far off that line it is."""
+    import numpy as np
+    w = np.array([255.0, 255.0, 255.0])
+    d = w - np.array(colour, float)
+    alpha = ((w - a) @ d) / (d @ d)
+    resid = np.linalg.norm(a - (w - alpha[..., None] * d), axis=-1)
+    return alpha, resid
+
+
+def find_legend(a, frame):
+    """(left, top, right, bottom) of the legend box drawn in the frame's upper left, or None. Its sample
+    of the mean line has the same edges and fill as the line itself, so readings inside it are dropped."""
+    l, t, r, b = frame
+    d = a.sum(axis=2) < 300
+    edges = []
+    for y in range(t + 1, min(b, t + 200)):
+        for s, e in runs_of(d[y, l:r + 1]):
+            if e - s >= 100 and s <= 15:
+                edges.append((y, l + s, l + e))
+    for i, (y1, s1, e1) in enumerate(edges):
+        for y2, s2, e2 in edges[i + 1:]:
+            if y2 - y1 >= 10 and abs(s1 - s2) <= 2 and abs(e1 - e2) <= 2 and d[y1:y2 + 1, s1].mean() > 0.9:
+                return (s1, y1, e1, y2)
+    return None
+
+
+def find_band(col_rgb, col_alpha, col_resid, top, bottom):
+    """The mean line in one pixel column: (centre row, fill top, fill bottom, clipped) or None.
+    The line is a colour fill at least 4 px thick between two dark edges. From each end of the fill, up to
+    10 px of anti-aliased blend may come before the dark edge; the edge's full dark run is the line's outer
+    boundary and the centre is midway between the outer boundaries (where the line is steep the column cuts
+    it obliquely; the midpoint still lies on the centre line of a straight stretch). At the zero line the
+    frame clips the lower edge (clipped=True; the caller places the centre)."""
+    fill = (col_alpha > 0.85) & (col_resid < 40)
+    sums = col_rgb.sum(axis=1)
+    dark = sums < 120
+    background = sums >= 540   # white or grid line
+
+    def edge(start, step, stop):
+        y, k = start, 0
+        while y != stop and not dark[y] and not background[y] and not fill[y] and k < 10:
+            y, k = y + step, k + 1
+        if y == stop or not dark[y]:
+            return None
+        while y + step != stop and dark[y + step]:
+            y += step
+        return y
+
+    best = None
+    for s, e in runs_of(fill):
+        if e - s + 1 < 4 or s <= top:
+            continue
+        clipped = e >= bottom - 2
+        ot = edge(s - 1, -1, top)
+        ob = None if clipped else edge(e + 1, 1, bottom)
+        if ot is None or (ob is None and not clipped):
+            continue
+        if best is None or e - s > best[2] - best[1]:
+            best = (None if clipped else (ot + ob) / 2, s, e, clipped)
+    return best
+
+
+def read_panel(img, a, frame, colour, run):
+    """Mean line by hour and member end values for one accumulated panel."""
+    import numpy as np
+    l, t, r, b = frame
+    y_ax, x_ax = read_y_axis(img, a, frame), read_x_axis(img, a, frame, run)
+    sub = a[:, :, :].astype(float)
+    alpha, resid = tint(sub, colour)
+    first, last = math.ceil(x_ax["first_h"]), math.floor(x_ax["last_h"])
+    found = {}
+    leg = find_legend(a, frame)
+    for h in range(first, last + 1):
+        x = int(round((h - x_ax["a"]) / x_ax["k"]))
+        x = min(max(x, l + 2), r - 2)
+        top = leg[3] if leg and leg[0] - 2 <= x <= leg[2] + 2 else t  # below the legend box only
+        band = find_band(sub[:, x], alpha[:, x], resid[:, x], top, b)
+        if band:
+            found[h] = (x, band)
+    full = [bd[2] - bd[1] + 1 for _, bd in found.values() if not bd[3]]
+    return {"y": y_ax, "x": x_ax, "found": found, "legend": leg, "fill_px": (float(np.median(full)) if full else None),
+            "alpha": alpha, "resid": resid, "first_h": first, "last_h": last}
+
+
+def value_at(y_ax, row):
+    return y_ax["a"] + y_ax["k"] * row
+
+
+def mean_rows(panel, fill_px):
+    """{hour: (row, value, note)} from a read panel; clipped columns use fill_px (None -> left out)."""
+    out, b = {}, None
+    for h, (x, (centre, s, e, clipped)) in sorted(panel["found"].items()):
+        note = ""
+        if not clipped and fill_px and e - s + 1 > 1.5 * fill_px:
+            note = "steep"   # the column cuts a steep stretch obliquely; not used by the self-check
+        if clipped:
+            if not fill_px:
+                continue
+            # the fill sits inside the edges symmetrically: centre is half the full fill below its top
+            centre = s + (fill_px - 1) / 2
+            note = "clipped"
+        out[h] = (round(centre * 2) / 2, value_at(panel["y"], round(centre * 2) / 2), note)
+    return out
+
+
+def member_ends(a, panel, frame):
+    """Visible member lines at the chart's end: list of (row, value), top to bottom, mean band excluded."""
+    l, t, r, b = frame
+    x = r - 3
+    alpha, resid = panel["alpha"][:, x], panel["resid"][:, x]
+    band = find_band(a[:, x].astype(float), alpha, resid, t, b)
+    excl = set()
+    if band:
+        _, s, e, _ = band
+        excl = set(range(s - 6, e + 7))
+    tinted = [(t < y < b) and y not in excl and alpha[y] > 0.3 and resid[y] < 45 for y in range(a.shape[0])]
+    out = []
+    for s, e in runs_of(tinted):
+        w = sum(alpha[y] for y in range(s, e + 1))
+        row = sum(y * alpha[y] for y in range(s, e + 1)) / w
+        out.append((round(row * 2) / 2, value_at(panel["y"], round(row * 2) / 2)))
+    return out
+
+
+def read_title(img, frames):
+    top = min(f[1] for f in frames)
+    txt = ocr_text(img.crop((0, 0, img.width, top - 38)), 6)
+    m = re.search(r"Initialized (\d{2})(\d{2}) UTC (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", txt)
+    n = re.search(r"\((\d+) Members?\)", txt)
+    p = re.search(r"Guidance for (\d+\.\d+)N (-?\d+\.\d+)W", txt)
+    if not (m and n and p and m.group(4) in MONTHS):
+        raise Refused(f"title not understood: {txt[:160]!r}")
+    run = dt.datetime(int(m.group(5)), MONTHS[m.group(4)], int(m.group(3)), int(m.group(1)), int(m.group(2)))
+    lon = float(p.group(2))
+    return {"run": run, "members": int(n.group(1)), "lat": float(p.group(1)), "lon": lon if lon < 0 else -lon,
+            "text": txt}
+
+
+SAME_POINT_KM = 0.5  # the title prints 3 decimals (~0.1 km); one 3 km grid step is far more than this
+MAX_POINT_KM = 5.0  # the title's grid point must be this close to the site (our sites are >10 km apart)
+
+
+def read_plume(path, run, code, site_ll):
+    """Everything part B reads from one picture, or raises Refused with the reason."""
+    import numpy as np
+    from PIL import Image
+    img = Image.open(path).convert("RGB")
+    a = np.asarray(img).astype(int)
+    frames = find_frames(a)
+    if len(frames) != 6:
+        raise Refused(f"layout: {len(frames)} panel frames, expected 6")
+    rows_y = sorted({f[1] // 50 for f in frames})
+    if len(rows_y) != 3 or any(sum(f[1] // 50 == ry for f in frames) != 2 for ry in rows_y):
+        raise Refused("layout: frames are not 3 rows of 2")
+    pf, sf = frames[0], frames[1]
+    for f, want in ((pf, "accumulated precipitation"), (sf, "accumulated snow")):
+        w3 = (f[2] - f[0]) // 5  # the centred title only; the logo and specks near it stay out
+        words = ocr_text(img.crop((f[0] + w3, f[1] - 38, f[2] - w3, f[1] - 2)), 7).lower().split()
+        got = " ".join(w for w in words if w.isalpha())  # drops specks OCR finds near the logo
+        if got != want:
+            raise Refused(f"layout: panel title {got!r}, expected {want!r}")
+    title = read_title(img, frames)
+    if title["run"] != run:
+        raise Refused(f"title run {title['run']:%Y%m%d%H} does not match the file's run {run:%Y%m%d%H}")
+    # the site code in the title is not checked by text (OCR reads CO070 as CO0/0); its grid point is
+    km = haversine(site_ll[0], site_ll[1], title["lat"], title["lon"])
+    if km > MAX_POINT_KM:
+        raise Refused(f"title point {title['lat']}N {title['lon']}W is {km:.1f} km from {code}")
+    water = read_panel(img, a, pf, (128, 0, 0), run)
+    snow = read_panel(img, a, sf, (0, 0, 255), run)
+    fills = [p["fill_px"] for p in (water, snow) if p["fill_px"]]
+    out = {"title": title, "panels": {}}
+    for var, p, f in (("apcp", water, pf), ("snow_utah", snow, sf)):
+        fill_px = p["fill_px"] or (fills[0] if fills else None)
+        out["panels"][var] = {"mean": mean_rows(p, fill_px), "ends": member_ends(a, p, f),
+                              "last_h": p["last_h"], "first_h": p["first_h"],
+                              "in_per_px": -p["y"]["k"], "y_labels": p["y"]["labels"],
+                              "missing": [h for h in range(p["first_h"], p["last_h"] + 1)
+                                          if h not in mean_rows(p, fill_px)]}
+    return out
+
+
+def self_check(reading, a_rows, run_utc, code, tol_px=TOL_PX):
+    """(verified, reason). Compares the picture's mean water and visible member ends with part A."""
+    pw = reading["panels"]["apcp"]
+    tol = tol_px * pw["in_per_px"]
+    n_title = reading["title"]["members"]
+    key = f"{code}-plume" if any(r["site"] == f"{code}-plume" for r in a_rows) else code
+    mine = [r for r in a_rows if r["run_utc"] == run_utc and r["site"] == key and r["var"] == "apcp"]
+    members = sorted({r["member"] for r in mine})
+    if not mine:
+        return False, "part A has no data for this run"
+    km = haversine(float(mine[0]["point_lat"]), float(mine[0]["point_lon"]),
+                   reading["title"]["lat"], reading["title"]["lon"])
+    if km > SAME_POINT_KM:
+        return False, (f"the picture's grid point is {km:.1f} km from part A's ({key}); "
+                       "add it to rrfs_plume_points in plumes.json")
+    if len(members) != n_title:
+        return False, f"part A has {len(members)} members, the picture {n_title}"
+    by = {(r["member"], int(r["lead_h"])): float(r["value_in"]) for r in mine}
+    compared, worst = 0, 0.0
+    for h, (_, v, _) in sorted(pw["mean"].items()):
+        vals = [by.get((m, h)) for m in members]
+        if h == 0 or "steep" in pw["mean"][h][2] or any(x is None for x in vals):
+            continue
+        d = abs(v - sum(vals) / len(vals))
+        worst = max(worst, d)
+        compared += 1
+        if d > tol:
+            return False, f"mean water at f{h:03d}: picture {v:.3f} vs NOAA {sum(vals) / len(vals):.3f} (tolerance {tol:.4f})"
+    if compared < 3:
+        return False, f"only {compared} hours comparable with part A"
+    last = pw["last_h"]
+    ends = [by.get((m, last)) for m in members]
+    if any(x is None for x in ends):
+        return False, f"part A lacks f{last:03d} for some member"
+    for _, v in pw["ends"]:
+        d = min(abs(v - x) for x in ends)
+        if d > tol:
+            return False, f"visible member ending {v:.3f} matches no NOAA member (nearest off {d:.3f})"
+    return True, f"{compared} hours, worst {worst:.4f} in, tolerance {tol:.4f} in ({tol_px} px)"
+
+
+def plume_rows(reading, run, code, site_ll, verified, reason):
+    t = reading["title"]
+    km = haversine(site_ll[0], site_ll[1], t["lat"], t["lon"])
+    base = {"run_utc": f"{run:%Y%m%d%H}", "site": code, "part": "B", "point_lat": f"{t['lat']:.3f}",
+            "point_lon": f"{t['lon']:.3f}", "point_km": f"{km:.2f}", "file_units": "px"}
+    status = "verified" if verified else "unverified"
+    rows = []
+    for var, p in reading["panels"].items():
+        def row(member, h, value, px, st, note):
+            return {**base, "member": member, "var": var, "lead_h": str(h),
+                    "valid_utc": f"{run + dt.timedelta(hours=h):%Y-%m-%dT%HZ}",
+                    "value_in": "" if value is None else f"{value:.4f}", "file_value": "" if px is None else f"{px:g}",
+                    "status": st, "note": note}
+        for h, (px, v, note) in sorted(p["mean"].items()):
+            rows.append(row("mean", h, v, px, status, "; ".join(x for x in (note, "" if verified else reason) if x)))
+        for k, (px, v) in enumerate(p["ends"], 1):
+            rows.append(row(f"vis{k}", p["last_h"], v, px, status, "" if verified else reason))
+        for _ in range(max(0, t["members"] - len(p["ends"]))):
+            rows.append(row("hidden", p["last_h"], None, None, "not_recoverable",
+                            "member line not visible at the chart's end (under the mean line or on another member)"))
+    return rows
+
+
+def haversine(la1, lo1, la2, lo2):
+    p1, p2 = math.radians(la1), math.radians(la2)
+    a = (math.sin((p2 - p1) / 2) ** 2
+         + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lo2 - lo1) / 2) ** 2)
+    return 2 * 6371.0 * math.asin(math.sqrt(a))
+
+
+def shrink_png(src, dst):
+    from PIL import Image
+    im = Image.open(src).convert("RGB").quantize(colors=64)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, optimize=True)
+
+
+# ================================================================ store
+class Store:
+    """rrfs/<YYYYMMDD>.csv and -log.csv under the archive checkout. Only rrfs/ is ever written."""
+
+    def __init__(self, out):
+        self.root = pathlib.Path(out) / "rrfs"
+        self.cache = {}
+
+    def _load(self, day):
+        if day not in self.cache:
+            rows, log = [], []
+            p, q = self.root / f"{day}.csv", self.root / f"{day}-log.csv"
+            if p.exists():
+                rows = list(csv.DictReader(io.StringIO(p.read_text())))
+            if q.exists():
+                log = list(csv.DictReader(io.StringIO(q.read_text())))
+            self.cache[day] = (rows, log)
+        return self.cache[day]
+
+    def rows(self, run_utc):
+        return [r for r in self._load(run_utc[:8])[0] if r["run_utc"] == run_utc]
+
+    def log(self, run_utc):
+        return [r for r in self._load(run_utc[:8])[1] if r["run_utc"] == run_utc]
+
+    def a_done(self, run_utc):
+        return any(r["part"] == "A" and r["status"] == "done" for r in self.log(run_utc))
+
+    def b_done(self, run_utc, code):
+        return any(r["part"] == "B" and r["site"] == code for r in self.log(run_utc))
+
+    def put(self, run_utc, part, site, rows, logs):
+        """Replace this run's rows for the part (and site, for B), append the log lines, write the day."""
+        day = run_utc[:8]
+        old_rows, old_log = self._load(day)
+        keep = [r for r in old_rows if not (r["run_utc"] == run_utc and r["part"] == part
+                                            and (site is None or r["site"] == site))]
+        keep_log = [r for r in old_log if not (r["run_utc"] == run_utc and r["part"] == part
+                                               and (site is None or r["site"] == site))]
+        new = keep + rows
+        new.sort(key=lambda r: (r["run_utc"], r["site"], r["part"], r["var"], r["member"], int(r["lead_h"])))
+        new_log = keep_log + [{"run_utc": run_utc, "site": s, "part": part, "status": st, "detail": d}
+                              for s, st, d in logs]
+        new_log.sort(key=lambda r: (r["run_utc"], r["part"], r["site"]))
+        self.cache[day] = (new, new_log)
+        self.root.mkdir(parents=True, exist_ok=True)
+        for name, cols, data in ((f"{day}.csv", COLUMNS, new), (f"{day}-log.csv", LOG_COLUMNS, new_log)):
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, cols, lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
+            (self.root / name).write_text(buf.getvalue())
+
+    def write_readme(self):
+        self.root.mkdir(parents=True, exist_ok=True)
+        (self.root / "README.md").write_text(
+            "# RRFS save (generated)\n\nWritten by `.github/workflows/rrfs_save.yml` with `pipeline/rrfs_save.py` "
+            "on main; the row format,\nthe window rule and the self-check tolerance are in that script's header. "
+            "Never pruned.\n`<YYYYMMDD>.csv`: NOAA RRFS control and member run totals (part A) and the Utah plume "
+            "read by pixel\n(part B) for runs starting that UTC day; `<YYYYMMDD>-log.csv`: members found, gaps, "
+            "downloads, refusals.\n`png/<YYYYMMDD>18/<CODE>.png`: the 18z Utah plume, shrunk to 64 colours. "
+            "Sources: NOAA RRFS\n(noaa-rrfs-ops-pds) and the University of Utah Weather Center.\n")
+
+
+# ================================================================ driver
+def due_runs(now, start=None, end=None):
+    """Run starts to consider: [start, end] days (UTC) inclusive, else 4 to 48 h before now."""
+    if start:
+        d0 = dt.datetime.combine(start, dt.time())
+        d1 = dt.datetime.combine(end or now.date(), dt.time(23))
+        lo, hi = d0, min(d1, now - dt.timedelta(hours=EARLIEST_H))
+    else:
+        lo, hi = now - dt.timedelta(hours=48), now - dt.timedelta(hours=EARLIEST_H)
+    out, r = [], dt.datetime(lo.year, lo.month, lo.day)
+    while r <= hi:
+        if r >= lo and r.hour in CYCLES:
+            out.append(r)
+        r += dt.timedelta(hours=6)
+    return out
+
+
+def do_part_a(store, client, grid, run, now, decoder=decode):
+    """Fetch one run unless done. Returns 'done' | 'waiting' | 'skipped'."""
+    ru = f"{run:%Y%m%d%H}"
+    if store.a_done(ru):
+        return "skipped"
+    age_h = (now - run).total_seconds() / 3600
+    req0, b0 = client.requests, client.bytes
+    try:
+        client.get(file_path(run, "control", stored_leads(run.hour)[0]) + ".idx")
+        posted = True
+    except NotFound:
+        posted = bool(list_members(client, run))
+    if not posted:
+        if age_h < FINAL_AGE_H:
+            return "waiting"
+        store.put(ru, "A", None, [], [("*", "gap", "cycle missing: no control .idx and no member folders"),
+                                      ("*", "done", f"requests={client.requests - req0} MB=0.0")])
+        return "done"
+    rows, gaps, members, complete = fetch_run(client, run, grid, decoder)
+    if not complete and age_h < FINAL_AGE_H:
+        return "waiting"
+    logs = [("*", "members", f"n={len(members) - 1} besides the control: {' '.join(members[1:]) or 'none'}")]
+    if len(members) == 1:
+        logs.append(("*", "gap", "no member folders listed"))
+    logs += [("*", "gap", g) for g in gaps]
+    logs.append(("*", "done", f"requests={client.requests - req0} MB={(client.bytes - b0) / 1e6:.1f} "
+                              f"leads={','.join(map(str, stored_leads(run.hour)))}"))
+    store.put(ru, "A", None, rows, logs)
+    return "done"
+
+
+def do_part_b(store, plumes_dir, run, code, site_ll, now):
+    """Read one picture unless done. Returns 'done' | 'waiting' | 'skipped' | 'absent'."""
+    ru = f"{run:%Y%m%d%H}"
+    src = pathlib.Path(plumes_dir) / "rrfs" / ru / f"{code}.png"
+    if not src.exists():
+        return "absent"
+    if store.b_done(ru, code):
+        return "skipped"
+    if not store.a_done(ru) and (now - run).total_seconds() / 3600 < FINAL_AGE_H:
+        return "waiting"   # read once part A is in (or has given up), so the self-check can run
+    try:
+        reading = read_plume(src, run, code, site_ll)
+    except Refused as e:
+        store.put(ru, "B", code, [], [(code, "refused", str(e))])
+    else:
+        ok, reason = self_check(reading, store.rows(ru), ru, code)
+        rows = plume_rows(reading, run, code, site_ll, ok, reason)
+        logs = [(code, "verified" if ok else "unverified", reason)]
+        miss = {v: p["missing"] for v, p in reading["panels"].items() if p["missing"]}
+        if miss:
+            logs.append((code, "missing", "; ".join(f"{v} mean not found at hours {m}" for v, m in miss.items())))
+        store.put(ru, "B", code, rows, logs)
+    if run.hour == PNG_KEEP_CYCLE:
+        shrink_png(src, store.root / "png" / ru / f"{code}.png")
+    return "done"
+
+
+def git(d, *args, check=True):
+    return subprocess.run(["git", "-C", str(d), *args], check=check, capture_output=True, text=True)
+
+
+def publish(out, branch, message, tries=6):
+    """Commit rrfs/ only, then pull --rebase and push, retrying (keep_runs.yml writes the same branch)."""
+    git(out, "add", "rrfs")
+    if git(out, "diff", "--cached", "--quiet", check=False).returncode == 0:
+        return False
+    git(out, "commit", "-q", "-m", message)
+    for k in range(tries):
+        pull = git(out, "pull", "-q", "--rebase", "origin", branch, check=False)
+        if pull.returncode == 0 and git(out, "push", "-q", "origin", f"HEAD:{branch}", check=False).returncode == 0:
+            return True
+        if pull.returncode != 0:
+            git(out, "rebase", "--abort", check=False)
+        time.sleep(5 * (k + 1))
+    raise RuntimeError("publish failed after retries")
+
+
+def cmd_run(a):
+    pc = json.loads(pathlib.Path(a.plumes_cfg).read_text())
+    codes = pc["rrfs_sites"]
+    by = {s["code"]: s for s in json.loads(pathlib.Path(a.sites).read_text())["sites"]}
+    missing = [c for c in codes if c not in by]
+    if missing:
+        sys.exit(f"no coordinates in {a.sites} for {missing}")
+    sites = [{"code": c, "lat": by[c]["lat"], "lon": by[c]["lon"]} for c in codes]
+    # where the Utah plume is drawn at a different grid point from the site's own, part A also reads that
+    # point (no extra download: each record is the whole grid), stored as site <CODE>-plume
+    for c, ll in pc.get("rrfs_plume_points", {}).items():
+        if c in codes:
+            sites.append({"code": f"{c}-plume", "lat": ll[0], "lon": ll[1]})
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) if not a.now else dt.datetime.strptime(a.now, "%Y%m%d%H")
+    start = dt.date.fromisoformat(a.start) if a.start else None
+    end = dt.date.fromisoformat(a.end) if a.end else None
+    store, client, grid = Store(a.out), Client(threads=a.threads, base=BUCKET), Grid(sites)
+    store.write_readme()
+    t0, since = time.time(), 0
+    for run in due_runs(now, start, end):
+        if time.time() - t0 > a.max_minutes * 60:
+            print("::warning::time budget reached; a rerun resumes")
+            break
+        b0 = client.bytes
+        try:
+            st = do_part_a(store, client, grid, run, now)
+        except Exception as e:  # nothing stored for this run; the next check retries it
+            print(f"::warning::{run:%Y%m%d%H} part A: {e}")
+            continue
+        print(f"{run:%Y%m%d%H} part A {st} MB={(client.bytes - b0) / 1e6:.1f}", flush=True)
+        since += st == "done"
+        if a.publish and since >= a.batch:
+            publish(a.out, a.branch, f"RRFS save to {run:%Y%m%d%H}")
+            since = 0
+    if a.plumes:
+        for rdir in sorted((pathlib.Path(a.plumes) / "rrfs").glob("[0-9]" * 10)):
+            run = dt.datetime.strptime(rdir.name, "%Y%m%d%H")
+            for c in codes:
+                try:
+                    st = do_part_b(store, a.plumes, run, c, (by[c]["lat"], by[c]["lon"]), now)
+                except Exception as e:
+                    print(f"::warning::{rdir.name} {c} part B: {e}")
+                    continue
+                if st != "absent":
+                    print(f"{rdir.name} {c} part B {st}", flush=True)
+    print(f"downloaded {client.bytes / 1e6:.1f} MB in {client.requests} requests")
+    if a.publish:
+        publish(a.out, a.branch, f"RRFS save {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--out", required=True)
+    r.add_argument("--sites", required=True)
+    r.add_argument("--plumes-cfg", required=True)
+    r.add_argument("--plumes", default="")
+    r.add_argument("--from", dest="start", default="")
+    r.add_argument("--to", dest="end", default="")
+    r.add_argument("--now", default="", help="YYYYMMDDHH, for tests")
+    r.add_argument("--threads", type=int, default=4)
+    r.add_argument("--batch", type=int, default=8, help="publish every this many runs (backfill)")
+    r.add_argument("--max-minutes", type=float, default=300)
+    r.add_argument("--branch", default="")
+    r.add_argument("--publish", action="store_true")
+    a = ap.parse_args(argv)
+    if a.publish and not a.branch:
+        ap.error("--publish needs --branch")
+    cmd_run(a)
+
+
+if __name__ == "__main__":
+    main()
