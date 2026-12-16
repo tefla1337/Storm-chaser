@@ -51,7 +51,11 @@ process, advocate.
   readings differed by 0.002-0.10" on seven). Count who fails before choosing the filter. (6) Simpler concurrency (review of PR 21,
   round 3): one concurrency group with `queue: max` (GitHub's documented setting; up to 100 runs wait, none
   cancelled) would mean runs never overlap, so the 14-line publish would do and `merge_rrfs` could go. Untested
-  in Actions, like the rest; propose it once the lane has run there. Proposal: check the
+  in Actions, like the rest; propose it once the lane has run there. (7) From the review of PR 24: (a) a legend that is
+  not in the upper-left corner is read as the mean line (synthetic; every picture so far has it there). Guards: a
+  chart with no legend box found is unverified, and the hourly mean of an accumulation must never fall. (b)
+  `reread_unverified` does not reach charts stored `refused`; after a reader fix those need it too. (c) For the
+  scorecard change: an exact zero is stored as about -0.0013" (hour-0 rows): floor at zero when scoring. Proposal: check the
   first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day

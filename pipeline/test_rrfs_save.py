@@ -436,6 +436,31 @@ with tempfile.TemporaryDirectory() as t:
     st.put("2026121606", "B", "CLN", [], [("CLN", "unverified", "x")])
     check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "absent", "no picture: history kept")
 
+# --- review of PR 24: a run ending as heavy snow starts. A real Alta chart (06z Dec 15) with the snow panel
+# blanked from 2 h into its rise, so the only clear columns are steep: they measure 30-42 px, not the line's 9.
+CUT = dt.datetime(2026, 12, 15, 6)
+rd = r.read_plume(FIX / "2026121506_CLN_snowcut.png", CUT, "CLN", LL["CLN"])
+ps = rd["panels"]["snow_utah"]
+check(not ps["below_zero"] and min(v for _, v, _ in ps["mean"].values()) > -10 / 497
+      and "line width from the legend" in ps["mean"][0][2], f"steep-only panel uses the legend width: {ps['mean'][0]}")
+# without a legend sample the steep width is all there is: the on-axis hours read below zero, are not stored,
+# and the chart fails
+with tempfile.TemporaryDirectory() as t:
+    from PIL import Image as _I
+    import numpy as _np
+    a = _np.asarray(_I.open(FIX / "2026121506_CLN_snowcut.png").convert("RGB")).copy()
+    f1 = r.find_frames(a.astype(int))[1]
+    leg = r.find_legend(a.astype(int), f1)
+    a[leg[1] + 1:leg[3], leg[0] + 1:leg[2]] = 255
+    _I.fromarray(a).save(f"{t}/cutnoleg.png")
+    rd2 = r.read_plume(f"{t}/cutnoleg.png", CUT, "CLN", LL["CLN"])
+    p2 = rd2["panels"]["snow_utah"]
+    check(len(p2["below_zero"]) >= 10 and not any(h in p2["mean"] for h in p2["below_zero"])
+          and all(v >= -10 / 497 for _, v, _ in p2["mean"].values()), f"below-zero hours not stored: {p2['below_zero']}")
+    ok, why = r.self_check(rd2, [dict(x, run_utc="2026121506") for x in part_a if x["run_utc"] == "2026121506"],
+                           "2026121506", "CLN")
+    check(not ok and "below zero" in why, f"a chart with a below-zero mean fails: {why}")
+
 # --- self-check failing
 rd = readings[("2026121518", "STORM")]
 mine = [x for x in part_a if x["run_utc"] == "2026121518" and x["site"] == "STORM"]

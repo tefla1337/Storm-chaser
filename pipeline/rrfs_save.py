@@ -52,7 +52,12 @@ its centre is placed half a line width above its top edge, the edge being found 
 reading. The width is measured on unclipped columns of the same panel, else of the other panel, else (a dry
 chart, where the line never leaves the zero line) on the legend's sample of the same line (Dec 16: the sample is
 9 px, the plotted line 8-9 px on ten charts; 0.5 px is 0.003" on a 0-3" axis); with none, those hours are left
-out and logged `missing`. A dry chart therefore goes through the same self-check as any other: its hourly
+out and logged `missing`. The legend sample is also used when the panel's own measured width exceeds it by more
+than a pixel: that happens when every clear column is on a steep rise (a run ending as heavy snow starts), which
+a column cuts obliquely (review of PR 24: 30-42 px measured, snow stored at -0.2 to -0.3"). Guard: an hourly mean
+read more than one pixel below zero is not stored (logged `missing`) and fails the chart's check, since an
+accumulation cannot be negative and such a reading means the line was placed wrongly; within one pixel of
+zero it is kept as read (an exact zero reads about -0.001"). A dry chart therefore goes through the same self-check as any other: its hourly
 readings (~0.005" for a line on the zero line) must match NOAA's mean within the tolerance. It cannot pass a
 wet chart: a clipped line is one whose fill reaches the frame with a dark edge above it, so it reads near zero
 and fails against any NOAA mean above ~0.02"; and a line that is not found gives no hour to compare (fewer
@@ -665,16 +670,24 @@ def read_plume(path, run, code, site_ll):
         # line width for clipped columns: this panel's unclipped columns, else the other panel's, else this
         # panel's legend sample; with none of them the clipped hours are left out (logged `missing`)
         fill_px, width_note = p["fill_px"], ""
-        if not fill_px and fills:
+        if fill_px and p["legend_fill_px"] and fill_px > p["legend_fill_px"] + 1:
+            # the panel's clear columns are all on a steep stretch (a run ending as heavy snow starts), which a
+            # column cuts obliquely: the legend sample is the line's true width (review of PR 24)
+            fill_px, width_note = p["legend_fill_px"], "line width from the legend"
+        elif not fill_px and fills:
             fill_px = fills[0]
         elif not fill_px and p["legend_fill_px"]:
             fill_px, width_note = p["legend_fill_px"], "line width from the legend"
-        out["panels"][var] = {"mean": mean_rows(p, fill_px, width_note), "ends": member_ends(a, p, f),
+        means = mean_rows(p, fill_px, width_note)
+        res = -p["y"]["k"]  # inches per pixel: the reader's resolution on this axis
+        below = sorted(h for h, v in means.items() if v[1] < -res)
+        for h in below:  # an accumulation cannot be below zero: such an hour is not stored, and fails the chart
+            del means[h]
+        out["panels"][var] = {"mean": means, "below_zero": below, "ends": member_ends(a, p, f),
                               "last_h": p["last_h"], "first_h": p["first_h"],
                               "in_per_px": -p["y"]["k"], "y_labels": p["y"]["labels"],
-                              "missing": [h for h in range(p["first_h"], p["last_h"] + 1)
-                                          if h not in mean_rows(p, fill_px)],
-                              "dry": all("clipped" in v[2] for v in mean_rows(p, fill_px).values())}
+                              "missing": [h for h in range(p["first_h"], p["last_h"] + 1) if h not in means],
+                              "dry": bool(means) and all("clipped" in v[2] for v in means.values())}
     return out
 
 
@@ -682,6 +695,9 @@ def self_check(reading, a_rows, run_utc, code, tol_px=TOL_PX):
     """(verified, reason). Compares the picture's mean water and visible member ends with part A."""
     pw = reading["panels"]["apcp"]
     tol = tol_px * pw["in_per_px"]
+    for var, p in reading["panels"].items():
+        if p.get("below_zero"):
+            return False, f"{var} mean read below zero at hours {p['below_zero']} (not stored)"
     n_title = reading["title"]["members"]
     key = f"{code}-plume" if any(r["site"] == f"{code}-plume" for r in a_rows) else code
     mine = [r for r in a_rows if r["run_utc"] == run_utc and r["part"] == "A" and r["site"] == key and r["var"] == "apcp"]
