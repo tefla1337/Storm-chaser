@@ -2,6 +2,20 @@ run_utc,site,part,status,detail
 2026120612,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026120612,*,A,fetch,requests=254 MB=84.8
 2026120612,*,A,done,"requests=254 MB=84.8 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026120612,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,JHRV,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120612,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026120618,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026120618,*,A,fetch,requests=236 MB=71.2
 2026120618,*,A,done,"requests=236 MB=71.2 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026120618,CABTP,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,CLN,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,CO070,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,JHRV,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026120618,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"

@@ -5,3 +5,30 @@ run_utc,site,part,status,detail
 2026121406,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121406,*,A,fetch,requests=326 MB=118.6
 2026121406,*,A,done,"requests=326 MB=118.6 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026121406,CABTP,B,verified,"18 hours, worst 0.0110 in, tolerance 0.0151 in (2.5 px)"
+2026121406,CLN,B,verified,"18 hours, worst 0.0048 in, tolerance 0.0151 in (2.5 px)"
+2026121406,CO070,B,verified,"18 hours, worst 0.0046 in, tolerance 0.0151 in (2.5 px)"
+2026121406,JHRV,B,verified,"18 hours, worst 0.0069 in, tolerance 0.0151 in (2.5 px)"
+2026121406,SCEC2,B,verified,"18 hours, worst 0.0077 in, tolerance 0.0151 in (2.5 px)"
+2026121406,SMASS,B,verified,"18 hours, worst 0.0068 in, tolerance 0.0151 in (2.5 px)"
+2026121406,STORM,B,unverified,visible member ending 0.479 matches no NOAA member (nearest off 0.016)
+2026121412,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026121412,*,A,fetch,requests=254 MB=96.0
+2026121412,*,A,done,"requests=254 MB=96.0 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026121412,CABTP,B,verified,"14 hours, worst 0.0059 in, tolerance 0.0151 in (2.5 px)"
+2026121412,CLN,B,verified,"14 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
+2026121412,CO070,B,verified,"14 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
+2026121412,JHRV,B,verified,"14 hours, worst 0.0090 in, tolerance 0.0151 in (2.5 px)"
+2026121412,SCEC2,B,verified,"14 hours, worst 0.0055 in, tolerance 0.0151 in (2.5 px)"
+2026121412,SMASS,B,verified,"14 hours, worst 0.0044 in, tolerance 0.0151 in (2.5 px)"
+2026121412,STORM,B,verified,"14 hours, worst 0.0081 in, tolerance 0.0151 in (2.5 px)"
+2026121418,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026121418,*,A,fetch,requests=236 MB=85.4
+2026121418,*,A,done,"requests=236 MB=85.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121418,CABTP,B,verified,"13 hours, worst 0.0084 in, tolerance 0.0151 in (2.5 px)"
+2026121418,CLN,B,verified,"13 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
+2026121418,CO070,B,verified,"13 hours, worst 0.0040 in, tolerance 0.0151 in (2.5 px)"
+2026121418,JHRV,B,verified,"13 hours, worst 0.0034 in, tolerance 0.0151 in (2.5 px)"
+2026121418,SCEC2,B,verified,"13 hours, worst 0.0065 in, tolerance 0.0151 in (2.5 px)"
+2026121418,SMASS,B,verified,"13 hours, worst 0.0052 in, tolerance 0.0151 in (2.5 px)"
+2026121418,STORM,B,verified,"13 hours, worst 0.0069 in, tolerance 0.0151 in (2.5 px)"
