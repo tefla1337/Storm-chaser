@@ -410,6 +410,9 @@ with tempfile.TemporaryDirectory() as tmp:
           and "No column includes v5.x" in cov,
           "coverage: question 2's site-days per Blend version group by clock, region and lead (all / p50 wet), heads with spans")
     check("| calendar day | 1 | -2 h: " in cov and "| stake, 04 MST | 1 | +1 h: " in cov, "coverage lists the offsets used")
+    check("## Per-gauge tables: site-days per gauge (counts only)" in cov
+          and "| Atwater (Alta) (SNOTEL) | CLN | unknown | " in cov and "| co-located |" not in cov,
+          "coverage end to end: per-gauge site-days follow; with no stats files or station metadata every gauge is unknown and mismatched")
 
     b.main(["x", "score", str(root), str(out), "--reviewed"])
     q1 = (out / "q1_blend.md").read_text()
@@ -429,6 +432,10 @@ with tempfile.TemporaryDirectory() as tmp:
     check("| Blend | Alta-Collins (stake) | 7 | 2025-26 (stress test) |" in q1 and "| Blend | Phillips Bench (Teton Pass) (SNOTEL) | 1 | 2020-21 |" in q1,
           "question 1: the plain by-site table by lead and season, the stake a separate row")
     check(q1.count(bs.STAKE_CLOCK_DOUBT) == 1, "the stake clock doubt is stated once")
+    pg = (out / "per_gauge.md").read_text()
+    check(pg.startswith("# Per-gauge tables") and "| Alta-Collins (stake) | unknown | +0 | mismatched | 1 |" in pg
+          and "per_gauge" not in q1 and "Per-gauge" not in q2,
+          "score writes the per-gauge tables to their own file (per_gauge.md); q1 and q2 files carry no per-gauge rows")
     check("## SNOTEL (calendar day)" in q2 and "## Alta-Collins stake" in q2 and "| Jackson | 1 | -2 h: " in q2
           and "2021-22, 2022-23, 2023-24, 2024-25, 2025-26" in q2, "question 2: SNOTEL and the stake separate, offsets and missing seasons shown")
     l2 = utah_lines(q2)[0]
@@ -445,6 +452,201 @@ with tempfile.TemporaryDirectory() as tmp:
     xr = [{"noaa_in": a, "om_in": c} for a, c in ((0.2, 0.0), (0.05, 0.05), (0.3, 0.3), (0.1, 0.2), (0.4, 0.2))]
     check(b.ratio_cell(xr) == "n=4 **thin** (of 5 days): median 1.50 [0.88, inf]; Open-Meteo 0: 1, NOAA 0: 0",
           "cross-check cell: days with both under 0.10\" are left out; Open-Meteo 0 gives an infinite ratio, counted")
+
+# ------------------------------------------------------------------ per-gauge tables
+import hashlib  # noqa: E402
+import random  # noqa: E402
+
+
+def synth_rows(b, bs):
+    """Deterministic synthetic rows: CLN (two gauges + stake), JHRV, SCEC2 (two gauges), runs in every version group."""
+    rnd = random.Random(20261216)
+    gauges = [("CLN", "Atwater (Alta) (SNOTEL)", "calendar day"), ("CLN", "Snowbird (SNOTEL)", "calendar day"),
+              ("CLN", "Alta-Collins (stake)", "stake, 04 MST"), ("JHRV", "Phillips Bench (Teton Pass) (SNOTEL)", "calendar day"),
+              ("SCEC2", "Grizzly Peak (SNOTEL)", "calendar day"), ("SCEC2", "Loveland Basin (SNOTEL)", "calendar day")]
+    days = [d for y in b.SEASONS for d in (dt.date(y, 11, 15) + dt.timedelta(days=i) for i in range(0, 152, 4))]
+    crows, qrows = [], []
+    for site, name, clock in gauges:
+        for d in days:
+            for lead in (1, 2, 3):
+                fc = round(rnd.choice([0.0, 0.05, 0.12, 0.3, 0.6, 1.2]) * (1 + rnd.random()), 3)
+                ob = round(max(0.0, fc + rnd.uniform(-0.4, 0.4)), 2)
+                base = {"model": b.MODEL, "site": site, "region": bs.REGION[site], "series": name, "clock": clock, "day": d,
+                        "season": bs.season_of(d), "run_date": d - dt.timedelta(days=lead), "lead": lead}
+                crows.append(dict(base, fc_in=fc, obs_in=ob, water_flag=ob >= bs.WATER_FLAG_IN, snow_flag=None,
+                                  approximate=False, offset_h=-2.0 if clock == "calendar day" else 1.0))
+                p50 = fc * 25.4
+                qrows.append(dict(base, obs_in=ob, p10=round(p50 * 0.3, 2), p50=round(p50, 2), p90=round(p50 * 2.2, 2),
+                                  offset_h=-2.0 if clock == "calendar day" else 1.0, fc_in=p50 / 25.4))
+    return crows, qrows
+
+
+# pooled output byte-identical to the scorer before the per-gauge tables (hashes taken from blend_score.py at
+# f09a45d, main, on this same synthetic input; the pooled code is unchanged)
+SC, SQ = synth_rows(b, bs)
+INFO_ALL = {y: {"present": True, "stored": [1] * 181, "gap": [], "fallback": [], "partial": [], "expected": 181} for y in b.SEASONS}
+sha = lambda t: hashlib.sha256(t.encode()).hexdigest()  # noqa: E731
+check(sha(b.q1_md(SC, INFO_ALL)) == "29a9085029ef2244fd6d0f0f8a988d1c220a9f1543ac3731be28079b5deb39c1"
+      and sha(b.range_md(SQ, INFO_ALL)) == "9347a45b08dd6f04129005b90d2dcfbd3681680a68ebdc6f77bd067b8ffbe4e6"
+      and sha(b.coverage_md({"seasons": INFO_ALL}, {"seasons": INFO_ALL}, SC, SQ)) == "eb289f0492111876fe2c10dd0781a3d604a9430190988cbcb38851d21dceae3c",
+      "pooled tables (q1, q2, coverage without per-gauge rows) are byte-identical to before on the same synthetic input")
+
+# distance from known coordinates
+check(abs(b.great_circle_km(40.0, -111.0, 41.0, -111.0) - 6371.0 * 3.141592653589793 / 180) < 1e-9
+      and b.great_circle_km(40.5, -106.7, 40.5, -106.7) == 0.0
+      and abs(b.great_circle_km(0.0, 0.0, 0.0, 1.0) - 111.19492664455873) < 1e-9,
+      "distance: one degree of latitude (or of longitude on the equator) is pi R / 180 = 111.19 km on R = 6371 km; a point to itself is 0")
+check(b.CO_LOCATED_KM == 2.5 and [b.pairing(k) for k in (0.0, 2.49, 2.5, 2.51, 4.2, None)]
+      == ["co-located", "co-located", "co-located", "mismatched", "mismatched", "mismatched"],
+      "pairing: within 2.5 km (2.5 itself included) is co-located; 2.51 km, 4.2 km or an unknown distance is mismatched")
+
+
+def geo_of(gauges):
+    """A gauge_geometry result from {name: (site, km, dz_m)}."""
+    return {"gauges": {n: {"site": s, "lat": None, "lon": None, "elev_m": None, "target_m": None, "km": km, "dz_m": dz,
+                           "label": b.pairing(km)} for n, (s, km, dz) in gauges.items()}, "notes": []}
+
+
+# geometry from the files the scorer reads: stats files' grid points, AWDB station metadata, obs.json, flow.json
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    gp = {"CLN": {"km": 0.06, "lat": 40.5765, "lon": -111.6382}, "JHRV": {"km": 1.58, "lat": 43.5854, "lon": -110.8555}}
+    for prod, season in (("core", "2024-25"), ("qmd", "2020-21")):
+        (root / "blend" / prod).mkdir(parents=True, exist_ok=True)
+        (root / "blend" / prod / f"{season}-stats.json").write_text(json.dumps({"grid_points": gp}))
+    # made-up positions: Atwater 0.02 deg north of CLN's grid point (2.22 km), Phillips Bench 0.03 deg south of JHRV's (3.34 km)
+    write_csv(root / "quicklook" / "stations.csv", ["triplet", "site", "name", "lat", "lon", "elev_ft", "begin_date"],
+              [["1308:UT:SNTL", "CLN", "Atwater", 40.5965, -111.6382, 8750.0, "x"],
+               ["689:WY:SNTL", "JHRV", "Phillips Bench", 43.5554, -110.8555, 8170.0, "x"]])
+    series = [{"site": "CLN", "name": "Atwater (Alta) (SNOTEL)"}, {"site": "CLN", "name": "Snowbird (SNOTEL)"},
+              {"site": "JHRV", "name": "Phillips Bench (Teton Pass) (SNOTEL)"}, {"site": "CLN", "name": "Alta-Collins (stake)"}]
+    flow = {s["code"]: s for s in json.loads((HERE / "flow.json").read_text())["sites"]}
+    geo = b.gauge_geometry(b.gauge_meta(root, series), b.grid_points(root),
+                           [{"grid_km": {"CLN": {0.06}, "JHRV": {1.58, 1.7}}}])
+    gg = geo["gauges"]
+    check(abs(gg["Atwater (Alta) (SNOTEL)"]["km"] - 0.02 * 3.141592653589793 / 180 * 6371.0) < 1e-6
+          and gg["Atwater (Alta) (SNOTEL)"]["label"] == "co-located"
+          and abs(gg["Phillips Bench (Teton Pass) (SNOTEL)"]["km"] - 0.03 * 3.141592653589793 / 180 * 6371.0) < 1e-6
+          and gg["Phillips Bench (Teton Pass) (SNOTEL)"]["label"] == "mismatched",
+          "geometry: gauge to grid point computed from the station metadata and the stats files' grid points (2.22 km co-located, 3.34 km mismatched)")
+    check(gg["Snowbird (SNOTEL)"]["km"] is None and gg["Snowbird (SNOTEL)"]["label"] == "mismatched"
+          and "| Snowbird (SNOTEL) | CLN | unknown |" in "\n".join(b.geometry_table(geo)),
+          "a gauge with no position has an unknown distance and is mismatched (never co-located by default)")
+    check(abs(gg["Atwater (Alta) (SNOTEL)"]["dz_m"] - (8750 * 0.3048 - flow["CLN"]["target_m"])) < 1e-9
+          and abs(gg["Phillips Bench (Teton Pass) (SNOTEL)"]["dz_m"] - (8170 * 0.3048 - flow["JHRV"]["target_m"])) < 1e-9,
+          "elevation difference: gauge (obs.json ft) minus the site target (flow.json m)")
+    stake = gg["Alta-Collins (stake)"]
+    check(abs(stake["km"] - b.great_circle_km(flow["CLN"]["lat"], flow["CLN"]["lon"], 40.5765, -111.6382)) < 1e-12
+          and stake["dz_m"] == 0 and stake["label"] == "co-located",
+          "the Alta-Collins stake sits at the CLN site point of flow.json (its own target)")
+    check(geo["notes"] == ["JHRV: grid_km in the forecast rows [1.58, 1.7] against 1.58 in the stats files"],
+          "a forecast file whose grid_km disagrees with the stats files' grid point is named")
+    (root / "blend" / "qmd" / "2021-22-stats.json").write_text(json.dumps({"grid_points": {"CLN": {"km": 0.06, "lat": 40.6, "lon": -111.6382}}}))
+    try:
+        b.grid_points(root)
+        moved = False
+    except ValueError:
+        moved = True
+    check(moved, "a grid point that differs between stats files stops the per-gauge tables (distance undefined)")
+    write_csv(root / "quicklook" / "stations.csv", ["triplet", "site", "name", "lat", "lon", "elev_ft", "begin_date"],
+              [["1308:UT:SNTL", "CLN", "Atwater", 40.5965, -111.6382, 9000.0, "x"]])
+    try:
+        b.gauge_meta(root, series)
+        bad = False
+    except ValueError:
+        bad = True
+    check(bad, "station metadata whose elevation disagrees with obs.json is refused")
+
+# a gauge's cells equal a hand count; two gauges of one site are not averaged; thin cells print no statistic
+GEO = geo_of({"Atwater (Alta) (SNOTEL)": ("CLN", 1.6, -224.0), "Snowbird (SNOTEL)": ("CLN", 1.9, -96.0),
+              "Grizzly Peak (SNOTEL)": ("SCEC2", 4.2, -208.0)})
+start = dt.date(2021, 1, 1)
+pg_c = []
+for i in range(24):   # 24 site-days, older Blend (runs Jan 2021), forecast 0.60 (bin 0.50-1.00), lead 1
+    run = start + dt.timedelta(days=i)
+    pg_c.append(dict(vrow(run, 1, fc=0.6, obs=i / 10), series="Atwater (Alta) (SNOTEL)"))
+    pg_c.append(dict(vrow(run, 1, fc=0.6, obs=0.2), series="Snowbird (SNOTEL)"))
+for i in range(5):    # 5 site-days for a mismatched gauge: thin
+    pg_c.append(dict(vrow(start + dt.timedelta(days=i), 1, fc=0.6, obs=1.0, site="SCEC2", region="Colorado"), series="Grizzly Peak (SNOTEL)"))
+o = [i / 10 for i in range(24)]
+want = (f"n=24: fc mean 0.60; obs mean {sum(o) / 24:.2f}, median {(1.1 + 1.2) / 2:.2f} [{bs.percentile(o, 25):.2f}, "
+        f"{bs.percentile(o, 75):.2f}], 10th–90th n/a (under 30)")
+
+
+def pg_line(md, gauge, rest):
+    return next(l for l in md.splitlines() if l.startswith(f"| {gauge} |") and rest in l)
+
+
+pq1 = "\n".join(b.per_gauge_q1(pg_c, GEO))
+la = [c.strip() for c in pg_line(pq1, "Atwater (Alta) (SNOTEL)", "| 0.50–1.00 |").strip("|").split("|")]
+ls = [c.strip() for c in pg_line(pq1, "Snowbird (SNOTEL)", "| 0.50–1.00 |").strip("|").split("|")]
+check(la[:5] == ["Atwater (Alta) (SNOTEL)", "1.60", "-224", "co-located", "0.50–1.00"] and la[5] == want
+      and la[6] == "none" and la[7] == "none",
+      f"per-gauge question 1: a gauge's cell equals the hand count on its own rows (mean 1.15, median 1.15), distance and label on the row ({la[5]})")
+check(ls[5].startswith("n=24: fc mean 0.60; obs mean 0.20, median 0.20") and "obs mean 0.68" not in pq1,
+      "two gauges of one site are not averaged: Snowbird keeps its own 0.20 (the pooled site-day would be their mean)")
+lg = [c.strip() for c in pg_line(pq1, "Grizzly Peak (SNOTEL)", "| 0.50–1.00 |").strip("|").split("|")]
+check(lg[3] == "mismatched" and lg[5] == "n=5 thin" and "%" not in lg[5] and "median" not in lg[5] and "mean" not in lg[5],
+      f"a thin cell (under 20) prints n and 'thin' only, no mean, median or percentage ({lg[5]})")
+check(pq1.index("### Co-located gauges, lead 1") < pq1.index("### Mismatched gauges (printed for completeness; not for any finding), lead 1")
+      and "Grizzly Peak" not in pq1.split("### Mismatched")[0] and "Atwater" not in pq1.split("### Mismatched")[1],
+      "co-located and mismatched gauges are in separate tables, mismatched ones marked not for any finding")
+check(all(f"lead {L}" in pq1 for L in (1, 2)) and "lead 3" not in pq1, "per-gauge question 1: leads 1 and 2 only")
+
+# question 2 per gauge: hand count, no two-gauge mean, thin, both subsets, version columns
+pg_q = []
+d0 = dt.date(2025, 1, 1)   # runs Dec 31 2024 on: v4.2
+for i in range(25):
+    d = d0 + dt.timedelta(days=i)
+    wet = i < 21
+    p = (2.54, 5.0, 12.7) if wet else (0.0, 0.0, 0.0)
+    pg_q.append(dict(qrow("CLN", "Atwater (Alta) (SNOTEL)", d, 1, 0.0, *p)))          # 0.0": below on wet days, inside on dry
+    pg_q.append(dict(qrow("CLN", "Snowbird (SNOTEL)", d, 1, 0.2 if i % 2 else 0.6, *p)))  # 0.2" inside, 0.6" above (wet days)
+for i in range(3):
+    pg_q.append(dict(qrow("SCEC2", "Grizzly Peak (SNOTEL)", d0 + dt.timedelta(days=i), 1, 0.3, 2.54, 5.0, 12.7, region="Colorado")))
+info_pg = {y: {"present": y in (2024,), "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
+pq2 = "\n".join(b.per_gauge_q2(pg_q, info_pg, GEO))
+co_all, co_wet = pq2.split("### Co-located gauges, all days (context only)")[1].split("### Co-located gauges, p50 >= 0.10\"")
+co_wet = co_wet.split("### Mismatched")[0]
+iv = 6 + VKEYS.index("v4.2")
+aw = [c.strip() for c in pg_line(co_wet, "Atwater (Alta) (SNOTEL)", "| 1 |").strip("|").split("|")]
+aa = [c.strip() for c in pg_line(co_all, "Atwater (Alta) (SNOTEL)", "| 1 |").strip("|").split("|")]
+sw = [c.strip() for c in pg_line(co_wet, "Snowbird (SNOTEL)", "| 1 |").strip("|").split("|")]
+snow_wet = [0.2 if i % 2 else 0.6 for i in range(21)]
+n_in = sum(1 for x in snow_wet if x <= 0.5)
+check(aw[iv] == "n=21: inside 0%, below 100%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%"
+      and aa[iv] == "n=25: inside 16%, below 84%, above 0%; p10 = 0 on 16%, p90 = 0 on 16%"
+      and aw[:6] == ["Atwater (Alta) (SNOTEL)", "1.60", "-224", "co-located", "1", "-2 h: 21"],
+      f"per-gauge range test: hand count on Atwater's own rows (wet 21/21 below; all days 4 dry insides of 25) ({aw[iv]} / {aa[iv]})")
+check(sw[iv] == f"n=21: inside {100 * n_in / 21:.0f}%, below 0%, above {100 * (21 - n_in) / 21:.0f}%; p10 = 0 on 0%, p90 = 0 on 0%",
+      f"two gauges of one site are scored apart in the range test (Snowbird's own 0.2\"/0.6\"; their mean would differ) ({sw[iv]})")
+gz = [c.strip() for c in pg_line(pq2.split("### Mismatched")[2], "Grizzly Peak (SNOTEL)", "| 1 |").strip("|").split("|")]
+check(gz[3] == "mismatched" and gz[iv] == "n=3 thin" and "%" not in gz[iv] and gz[6 + VKEYS.index("v4.1")] == "not pulled"
+      and gz[6 + VKEYS.index("v4.0")] == "not pulled",
+      f"range test per gauge: a thin cell prints n and 'thin' only; version columns keep 'not pulled' ({gz[iv]})")
+check(pq2.count("| gauge | km | elev. diff (m) | pairing | lead | offsets | " + " | ".join(v[3] for v in b.QMD_VERSIONS) + " |") == 4
+      and all(f"| {L} |" in co_wet for L in (1, 2)) and "| 3 |" not in pq2,
+      "per-gauge range test: the six version columns, both subsets, co-located and mismatched apart, leads 1 and 2")
+
+pmd = b.per_gauge_md(pg_c, pg_q, info_pg, GEO)
+head = pmd.split("## Where each gauge sits")[0]
+check("Mismatched gauges are printed for completeness and are not to be used for a finding" in head
+      and "v4.1 and v4.2" in head and "both show it" in head and "2025-26 is the check" in head
+      and "wet-day tables" in head and "One gauge is one place" in head and "correlated" in head
+      and "No column is today's Blend" in head and "research/PLAN.md" in head
+      and pmd.index(head) == 0 and "co-located" in head and "2.5 km" in head,
+      "the per-gauge header states the reading rules before any table")
+
+# coverage: site-days per gauge, counts only
+cov_pg = "\n".join(b.gauge_coverage(pg_c, pg_q, GEO))
+check("| Atwater (Alta) (SNOTEL) | co-located | 1 | 24 | 0 | 0 |" in cov_pg and "| Grizzly Peak (SNOTEL) | mismatched | 1 | 5 | 0 | 0 |" in cov_pg
+      and "| Atwater (Alta) (SNOTEL) | co-located | 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 25 / 21 | 0 / 0 |" in cov_pg
+      and "| Atwater (Alta) (SNOTEL) | co-located | 2 | 0 | 0 | 0 |" in cov_pg
+      and all(x not in cov_pg for x in ("mean", "median", "inside", "err", "%")),
+      "coverage: site-days per gauge and lead by version group (q1 all days; q2 all / wet), counts only")
+full_cov = b.coverage_md({"seasons": INFO_ALL}, {"seasons": INFO_ALL}, SC, SQ, geo_of({"Atwater (Alta) (SNOTEL)": ("CLN", 1.6, -224.0)}))
+check(sha(full_cov.split("## Per-gauge tables")[0]) == "eb289f0492111876fe2c10dd0781a3d604a9430190988cbcb38851d21dceae3c",
+      "coverage with per-gauge counts: the pooled part above them is unchanged")
 
 # ------------------------------------------------------------------ extending the SNOTEL record (no network)
 import backtest_fetch as bf  # noqa: E402
