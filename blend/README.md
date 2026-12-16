@@ -20,18 +20,27 @@ and `cycle_utc` its hour; `lead_h` is the end of the period in hours after the r
   totals). qmd files exist only at 00/06/12/18z, so the run is 06z (00z if 06z is missing). In the 06z
   files a 24 h period ends every 6 h from f024 to f090, then every 12 h (f102 ... f162): 18 periods
   with leads 24 to 168 h, each with its exact start and end.
-- **`<product>/<season>-log.csv`**: run-days that used the fallback run or are gaps, with the reason.
+- **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`
+  (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.
   Days absent from both the CSV and the log were not fetched (yet).
 - **`<product>/<season>-stats.json`**: requests, bytes and seconds spent, run-days stored.
 
 Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as gaps).
 
-| product | season | run-days stored | fallback days | gap days | requests | GB |
-|---|---|---|---|---|---|---|
-| core | 2020-21 | 89 | 0 | 1 | 7656 | 3.7 |
-| core | 2021-22 | 80 | 0 | 0 | 6881 | 3.3 |
-| core | 2023-24 | 29 | 0 | 0 | 2494 | 1.6 |
-| qmd | 2023-24 | 29 | 0 | 0 | 2813 | 3.6 |
+| product | season | run-days stored | fallback days | partial days | gap days | requests | GB |
+|---|---|---|---|---|---|---|---|
+| core | 2020-21 | 180 | 0 | 0 | 1 | 15482 | 7.2 |
+| core | 2021-22 | 181 | 0 | 0 | 0 | 15567 | 7.2 |
+| core | 2022-23 | 181 | 0 | 0 | 0 | 15567 | 9.5 |
+| core | 2023-24 | 182 | 0 | 0 | 0 | 15652 | 9.9 |
+| core | 2024-25 | 181 | 0 | 0 | 0 | 15566 | 9.5 |
+| core | 2025-26 | 181 | 0 | 0 | 0 | 15567 | 9.6 |
+| qmd | 2020-21 | 180 | 1 | 0 | 1 | 17493 | 19.1 |
+| qmd | 2021-22 | 181 | 0 | 0 | 0 | 17557 | 20.2 |
+| qmd | 2022-23 | 77 | 0 | 0 | 0 | 7594 | 9.5 |
+| qmd | 2023-24 | 182 | 0 | 0 | 0 | 17654 | 23.2 |
+| qmd | 2024-25 | 181 | 0 | 0 | 0 | 17558 | 23.2 |
+| qmd | 2025-26 | 181 | 0 | 0 | 0 | 17557 | 22.9 |
 
 Nearest grid points:
 
