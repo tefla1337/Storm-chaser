@@ -14,6 +14,11 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 18 (Blend table split at the July 2022 patch, with range ends) merged. → `research/PLAN.md` "Known limits"
+- The Blend percentile pull's fix for duplicated records went to main without a PR, at Aybars's instruction
+  ("skip the PR, double check your work, and implement yourself"). Checked by the coordinator: the two
+  copies are byte-identical on Jan 17, Jan 25 and Feb 2 2023 and single on Jan 16 and Feb 3; all pipeline
+  tests pass on main. ChatGPT may review it after the fact. → `pipeline/blend_archive_fetch.py`
 - PR 17 (Blend scoring: six-season forecast-binned table, daily range test, provider cross-check) merged;
   the range test waits for the percentile pull to finish. → `research/PLAN.md`
 - Backtest evidence on the rule ladder: tagged `[backtest: n, page]`, it can lift a rule as far as working,

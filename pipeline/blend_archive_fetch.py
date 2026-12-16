@@ -18,7 +18,10 @@ Product `qmd` (daily range test): 24 h APCP p10/p50/p90 plus the record the .idx
 ("bare"; its GRIB header is a plain forecast, template 4.8, not a percentile or a mean) for every 24 h
 period ending at a lead of 24 to 168 h. qmd files exist only at 00/06/12/18z, so the cycle is 06z, the
 nearest earlier one with them; 00z is the fallback, logged as such. A run-day whose files lack the 24 h
-period at an expected lead is stored and logged as partial, naming the leads.
+period at an expected lead is stored and logged as partial, naming the leads. A record the .idx lists more
+than once (2023-01-17 to 2023-02-02) is read in every copy: byte-identical copies are used (rule=identical),
+else the single copy that passes the header checks (rule=header), else the day is a logged gap; the rule
+and its leads are logged for the run-day.
 
 Output (under DIR/blend/<product>/): <season>.csv, <season>-log.csv (fallbacks and gaps),
 <season>-stats.json (requests, bytes, grid points). GRIB is never written to disk.
@@ -95,26 +98,33 @@ def acc_hours(ftime):
     return int(a) * mult, int(b) * mult
 
 
-def apcp_periods(recs, end_h, length_h):
-    """APCP surface records for the accumulation (end_h - length_h, end_h), keyed by `extra`."""
+def apcp_periods(recs, end_h, length_h, keep_dups=False):
+    """APCP surface records for the accumulation (end_h - length_h, end_h), keyed by `extra`.
+    A second record with the same period and label is an error unless keep_dups: then the first record
+    carries the others under "dups" and the caller must settle them (resolve_duplicates)."""
     out = {}
     for r in recs:
         if r["var"] == "APCP" and r["level"] == "surface" and acc_hours(r["ftime"]) == (end_h - length_h, end_h):
             if r["extra"] in out:
-                raise ValueError(f"duplicate APCP record {r['ftime']} {r['extra']!r}")
-            out[r["extra"]] = r
+                if not keep_dups:
+                    raise ValueError(f"duplicate APCP record {r['ftime']} {r['extra']!r}")
+                out[r["extra"]].setdefault("dups", []).append(r)
+            else:
+                out[r["extra"]] = dict(r)
     return out
 
 
 def wanted_records(product, recs, lead):
-    """{name: record} to read from one file. core: exactly one deterministic 6 h total (an error if absent).
-    qmd: p10/p50/p90/bare of the 24 h period ending at this lead, or {} if the file carries none."""
+    """{name: record} to read from one file. core: exactly one deterministic 6 h total (an error if absent,
+    and so is a duplicate). qmd: p10/p50/p90/bare of the 24 h period ending at this lead, or {} if the file
+    carries none. A qmd record listed more than once in the .idx comes with the other copies under "dups"
+    (06z/00z files of 2023-01-17 to 2023-02-02 list every 24 h field two or three times)."""
     if product == "core":
         per = apcp_periods(recs, lead, 6)
         if "" not in per:
             raise ValueError(f"no deterministic 6 h APCP ending f{lead:03d}")
         return {"apcp_6h": per[""]}
-    per = apcp_periods(recs, lead, 24)
+    per = apcp_periods(recs, lead, 24, keep_dups=True)
     if not per:
         return {}
     want = {f"p{p}": f"{p}% level" for p in PCTS}
@@ -123,6 +133,29 @@ def wanted_records(product, recs, lead):
     if missing:
         raise ValueError(f"24 h period ending f{lead:03d} lacks {missing}")
     return {k: per[lab] for k, lab in want.items()}
+
+
+class Unresolved(Exception):
+    """Copies of one .idx record that differ and that nothing in their GRIB headers tells apart."""
+
+
+def resolve_duplicates(msgs, check):
+    """(index of the copy to use, rule) for the GRIB messages of one record listed more than once.
+    Rule "identical": every copy is byte-for-byte the same, so any copy is the record; the first is used.
+    Rule "header": copies differ and exactly one passes `check` (the decoder's header checks: run, period,
+    units, template, percentile); that one is used. Otherwise raises Unresolved: no guessing."""
+    if all(m == msgs[0] for m in msgs[1:]):
+        return 0, "identical"
+    ok = []
+    for i, m in enumerate(msgs):
+        try:
+            check(m)
+            ok.append(i)
+        except ValueError:
+            pass
+    if len(ok) == 1:
+        return ok[0], "header"
+    raise Unresolved(f"{len(msgs)} copies differ and {len(ok)} pass the header checks")
 
 
 # ---------------------------------------------------------------- run-day and lead-window helpers
@@ -289,21 +322,43 @@ def fetch_day(client, day, product, grid, decoder=decode, cycles=None, notes=())
         for name, rec in wanted_records(product, idx[lead], lead).items():
             jobs.append((lead, name, rec))
     path = {lead: file_path(day, cyc, product, lead) for lead in cfg["leads"]}
-    futs = {client.pool.submit(client.get, path[l], r["offset"], r["end"]): (l, n) for l, n, r in jobs}
-    vals, lost = {}, []
-    for f in cf.as_completed(futs):  # decode in this thread only
-        lead, name = futs[f]
-        pct = int(name[1:]) if name.startswith("p") else None
+    futs = {}  # every copy of a duplicated record is read, so the copies can be compared
+    for l, n, r in jobs:
+        for k, c in enumerate([r, *r.get("dups", [])]):
+            futs[client.pool.submit(client.get, path[l], c["offset"], c["end"])] = (l, n, k)
+    msgs, lost = {}, []
+    for f in cf.as_completed(futs):
+        lead, name, k = futs[f]
         try:
-            msg = f.result()
+            msgs.setdefault((lead, name), {})[k] = f.result()
         except NotFound:  # the .idx was there but the GRIB file is not: treat the cycle as missing
             lost.append(lead)
-            continue
-        vals[(lead, name)] = decoder(msg, run, lead - cfg["acc_h"], lead, pct, grid)
     if lost:
         rest = cycles[cycles.index(cyc) + 1:]
         return fetch_day(client, day, product, grid, decoder, rest,
                          [*([note] if note else []), f"{cyc}z GRIB missing f{min(lost):03d}"])
+    vals, rules, bad = {}, {}, []
+    for lead, name, rec in sorted(jobs, key=lambda j: (j[0], j[1])):  # decode in this thread only
+        pct = int(name[1:]) if name.startswith("p") else None
+        dec = lambda m: decoder(m, run, lead - cfg["acc_h"], lead, pct, grid)  # noqa: E731
+        copies = [msgs[(lead, name)][k] for k in range(1 + len(rec.get("dups", [])))]
+        use = 0
+        if len(copies) > 1:
+            try:
+                use, rule = resolve_duplicates(copies, dec)
+            except Unresolved as e:
+                bad.append(f"f{lead:03d} {name} (records {', '.join(str(c['n']) for c in [rec, *rec['dups']])}): {e}")
+                continue
+            rules.setdefault(rule, set()).add(lead)
+        vals[(lead, name)] = dec(copies[use])
+    if bad:
+        return "gap", cyc, "; ".join(x for x in (note, f"{cyc}z unresolved duplicate 24 h records, day not stored: "
+                                                + "; ".join(bad[:3]) + (f" (+{len(bad) - 3} more)" if len(bad) > 3 else "")) if x), []
+    for rule, leads in sorted(rules.items()):
+        what = {"identical": "byte-identical copies, first used",
+                "header": "copies differ, the one passing the header checks used"}[rule]
+        span = f"f{min(leads):03d}-f{max(leads):03d}" if len(leads) > 1 else f"f{min(leads):03d}"
+        note = "; ".join(x for x in (note, f"duplicate 24 h records rule={rule} ({what}) at {len(leads)} leads {span}") if x)
     rows = []
     for lead in sorted({l for l, _, _ in jobs}):
         vs = (run + dt.timedelta(hours=lead - cfg["acc_h"])).strftime("%Y-%m-%dT%HZ")
@@ -355,7 +410,7 @@ class Store:
         if rows:
             self.rows[key] = rows
         self.logrows.pop(key, None)
-        if status != "ok":
+        if status != "ok" or detail:  # an ok day with a note (e.g. a duplicate rule applied) is logged too
             self.logrows[key] = {"run_date": key, "status": status, "cycle_utc": cyc, "detail": detail}
 
     def write(self):
@@ -485,7 +540,11 @@ def cmd_readme(a):
         "  with leads 24 to 168 h, each with its exact start and end.",
         "- **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`",
         "  (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.",
-        "  Days absent from both the CSV and the log were not fetched (yet).",
+        "  An `ok` line records a rule applied to the run-day: `rule=identical` when the `.idx` lists a 24 h",
+        "  record more than once and the copies are byte-identical (06z/00z qmd files of 2023-01-17 to",
+        "  2023-02-02), `rule=header` when they differ and only one passes the header checks. Copies that",
+        "  differ with nothing to tell them apart make the day a gap. Days absent from both the CSV and the",
+        "  log were not fetched (yet).",
         "- **`<product>/<season>-stats.json`**: requests, bytes and seconds spent, run-days stored.",
         "",
         "Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as gaps).",
