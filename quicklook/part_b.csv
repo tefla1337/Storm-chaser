@@ -1,0 +1,58 @@
+level,key,region,version,n,thin,below,inside,above,below_pct,inside_pct,above_pct
+site,CABTP,Colorado,v4.1,92,False,12,75,5,13,82,5
+site,CABTP,Colorado,v4.2,51,False,9,37,5,18,73,10
+site,CABTP,Colorado,held-out,38,False,10,27,1,26,71,3
+site,CLN,Utah,v4.1,100,False,7,83,10,7,83,10
+site,CLN,Utah,v4.2,53,False,2,47,4,4,89,8
+site,CLN,Utah,held-out,44,False,5,35,4,11,80,9
+site,CO070,Colorado,v4.1,78,False,29,46,3,37,59,4
+site,CO070,Colorado,v4.2,46,False,18,26,2,39,57,4
+site,CO070,Colorado,held-out,30,False,13,16,1,43,53,3
+site,GTFM,Jackson,v4.1,93,False,27,58,8,29,62,9
+site,GTFM,Jackson,v4.2,57,False,14,34,9,25,60,16
+site,GTFM,Jackson,held-out,31,False,6,21,4,19,68,13
+site,JHRV,Jackson,v4.1,92,False,12,69,11,13,75,12
+site,JHRV,Jackson,v4.2,55,False,10,37,8,18,67,15
+site,JHRV,Jackson,held-out,47,False,5,37,5,11,79,11
+site,SCEC2,Colorado,v4.1,81,False,31,47,3,38,58,4
+site,SCEC2,Colorado,v4.2,46,False,8,32,6,17,70,13
+site,SCEC2,Colorado,held-out,36,False,13,23,0,36,64,0
+site,SMASS,Colorado,v4.1,63,False,21,38,4,33,60,6
+site,SMASS,Colorado,v4.2,33,False,2,21,10,6,64,30
+site,SMASS,Colorado,held-out,30,False,2,17,11,7,57,37
+site,STORM,Colorado,v4.1,106,False,25,62,19,24,58,18
+site,STORM,Colorado,v4.2,68,False,14,44,10,21,65,15
+site,STORM,Colorado,held-out,49,False,9,31,9,18,63,18
+gauge,Atwater (Alta) (SNOTEL),Utah,v4.1,100,False,7,80,13,7,80,13
+gauge,Atwater (Alta) (SNOTEL),Utah,v4.2,53,False,2,45,6,4,85,11
+gauge,Atwater (Alta) (SNOTEL),Utah,held-out,44,False,6,35,3,14,80,7
+gauge,Berthoud Summit (SNOTEL),Colorado,v4.1,92,False,12,75,5,13,82,5
+gauge,Berthoud Summit (SNOTEL),Colorado,v4.2,51,False,9,37,5,18,73,10
+gauge,Berthoud Summit (SNOTEL),Colorado,held-out,38,False,10,27,1,26,71,3
+gauge,Castle Peak (SNOTEL),Colorado,v4.1,0,True,0,0,0,,,
+gauge,Castle Peak (SNOTEL),Colorado,v4.2,33,False,3,20,10,9,61,30
+gauge,Castle Peak (SNOTEL),Colorado,held-out,30,False,1,12,17,3,40,57
+gauge,Copper Mountain (SNOTEL),Colorado,v4.1,78,False,29,46,3,37,59,4
+gauge,Copper Mountain (SNOTEL),Colorado,v4.2,46,False,18,26,2,39,57,4
+gauge,Copper Mountain (SNOTEL),Colorado,held-out,30,False,13,16,1,43,53,3
+gauge,Grand Targhee (SNOTEL),Jackson,v4.1,93,False,27,58,8,29,62,9
+gauge,Grand Targhee (SNOTEL),Jackson,v4.2,57,False,14,34,9,25,60,16
+gauge,Grand Targhee (SNOTEL),Jackson,held-out,31,False,6,21,4,19,68,13
+gauge,Grizzly Peak (SNOTEL),Colorado,v4.1,81,False,38,39,4,47,48,5
+gauge,Grizzly Peak (SNOTEL),Colorado,v4.2,46,False,9,29,8,20,63,17
+gauge,Grizzly Peak (SNOTEL),Colorado,held-out,36,False,17,18,1,47,50,3
+gauge,Independence Pass (SNOTEL),Colorado,v4.1,63,False,21,38,4,33,60,6
+gauge,Independence Pass (SNOTEL),Colorado,v4.2,33,False,10,17,6,30,52,18
+gauge,Independence Pass (SNOTEL),Colorado,held-out,30,False,8,18,4,27,60,13
+gauge,Loveland Basin (SNOTEL),Colorado,v4.1,81,False,28,50,3,35,62,4
+gauge,Loveland Basin (SNOTEL),Colorado,v4.2,46,False,12,32,2,26,70,4
+gauge,Loveland Basin (SNOTEL),Colorado,held-out,36,False,13,23,0,36,64,0
+gauge,Phillips Bench (Teton Pass) (SNOTEL),Jackson,v4.1,92,False,12,69,11,13,75,12
+gauge,Phillips Bench (Teton Pass) (SNOTEL),Jackson,v4.2,55,False,10,37,8,18,67,15
+gauge,Phillips Bench (Teton Pass) (SNOTEL),Jackson,held-out,47,False,5,37,5,11,79,11
+gauge,Snowbird (SNOTEL),Utah,v4.1,100,False,8,87,5,8,87,5
+gauge,Snowbird (SNOTEL),Utah,v4.2,53,False,6,46,1,11,87,2
+gauge,Snowbird (SNOTEL),Utah,held-out,44,False,4,37,3,9,84,7
+gauge,Tower (Buffalo Pass) (SNOTEL),Colorado,v4.1,106,False,25,62,19,24,58,18
+gauge,Tower (Buffalo Pass) (SNOTEL),Colorado,v4.2,68,False,14,44,10,21,65,15
+gauge,Tower (Buffalo Pass) (SNOTEL),Colorado,held-out,49,False,9,31,9,18,63,18
