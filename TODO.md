@@ -17,16 +17,15 @@ item when it's done (CLAUDE.md, "One home per fact").
       suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
       water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
       looked wrong".
-- [ ] **When PR 21 (RRFS save) merges (coordinator):** let the first automatic run go (or dispatch it with no
-      dates; the 10-day look-back reads part A before the pictures, so no `from` is needed), wait for it to
-      finish (it also catches up 10 days, ~4 GB), then check `runs-<season>` `rrfs/*-log.csv`: every run `done`
-      or `pending`, pictures `verified` or `unverified` with a reason other than "part A has no data". Only then
-      send the Oct 1 backfill, as dispatches over separate date ranges (overlapping ranges are safe but download
-      twice). The order is required: a dated dispatch that goes first reads the recent pictures with no NOAA
-      numbers, and they stay `unverified` for good.
+- [ ] **RRFS save backfill (coordinator):** the first run on GitHub was clean (Dec 16 08:01Z, 22 min: 39 runs
+      from 12z Dec 6 `done`, no gaps, 3.4 GB; 48 charts verified, 1 unverified; two values matched a direct NOAA
+      read; only `rrfs/` touched). Backfill sent so far: Dec 1 to Dec 6 (dispatched Dec 16 09:1xZ; check it
+      finished with no gaps). Still to send, one range at a time, each after the last has finished:
+      Nov 16–30, Nov 1–15, Oct 16–31, Oct 1–15 (`-f 'inputs[from]=…' -f 'inputs[to]=…'`). Then confirm an
+      automatic run has fired after a plumes run (`event` = `workflow_run`); none had by 09:10Z Dec 16.
 - [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
       (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
-      1. RRFS save's first run checked (item above), then its Oct 1 backfill.
+      1. RRFS save's backfill to Oct 1 (item above).
       2. RRFS and HRRR rows in the live scorecard (windows matched to the station day, a scorer regression
          test, NOAA read directly for HRRR); needs Aybars on which Snowmass point is scored.
       3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
