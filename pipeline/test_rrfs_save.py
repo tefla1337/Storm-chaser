@@ -170,6 +170,58 @@ check(not any(x["member"] == "m001" and x["lead_h"] == "13" and x["var"] == "asn
       and any(x["member"] == "m001" and x["lead_h"] == "13" and x["var"] == "apcp" for x in rows),
       "a missing record costs only its own variable")
 
+# --- review round 2: a value masked at one site only; the retry must fetch that record again
+MASK = {("m001", 36, "apcp", "BBB")}
+
+
+def masking_decoder(msg, run, member, lead, var, grid):
+    out = stub_decoder(msg, run, member, lead, var, grid)
+    return {c: (None if (member, lead, var, c) in MASK else v) for c, v in out.items()}
+
+
+with tempfile.TemporaryDirectory() as t:
+    store = r.Store(t)
+    fb = FakeBucket(["control", "m001"])
+    cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
+    grid = r.Grid(SITES)
+    check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=5), ["m001"], masking_decoder) == "waiting"
+          and [x["detail"] for x in store.log("2026121518") if x["status"] == "pending"] == ["m001 f036 apcp BBB: masked"],
+          "a one-site gap is pending")
+    n = len(fb.calls)
+    check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=6), ["m001"], masking_decoder) == "waiting",
+          "still masked: still pending, not done")
+    check(sum(r.file_path(RUN, "m001", 36) in u and not u.endswith(".idx") for u in fb.calls[n:]) == 1,
+          "the record with the one-site gap is fetched again")
+    MASK.clear()
+    check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=7), ["m001"], masking_decoder) == "done",
+          "the site's value arrives on a later check")
+    rows = store.rows("2026121518")
+    keys = [(x["site"], x["member"], x["lead_h"], x["var"]) for x in rows]
+    check(len(keys) == len(set(keys)) == 2 * NL * 2 * 2 and ("BBB", "m001", "36", "apcp") in keys
+          and not any(x["status"] in ("gap", "pending") for x in store.log("2026121518")), "complete, no duplicates")
+    # the same, never unmasked: a gap line names the site once the run is final
+    MASK.add(("m001", 36, "apcp", "BBB"))
+    st2 = r.Store(f"{t}/b")
+    r.do_part_a(st2, cl, grid, RUN, RUN + dt.timedelta(hours=5), ["m001"], masking_decoder)
+    check(r.do_part_a(st2, cl, grid, RUN, RUN + dt.timedelta(hours=49), ["m001"], masking_decoder) == "done"
+          and [x["detail"] for x in st2.log("2026121518") if x["status"] == "gap"] == ["m001 f036 apcp BBB: masked"],
+          "a one-site gap stays a gap when final")
+    MASK.clear()
+    # reopen (dispatch input): a done run with a gap is retried once and comes out complete
+    check(r.do_part_a(st2, cl, grid, RUN, RUN + dt.timedelta(hours=200), ["m001"], masking_decoder) == "skipped",
+          "a done run is not retried without reopen")
+    check(r.do_part_a(st2, cl, grid, RUN, RUN + dt.timedelta(hours=200), ["m001"], masking_decoder, reopen=True)
+          == "done" and not any(x["status"] == "gap" for x in st2.log("2026121518"))
+          and len(st2.rows("2026121518")) == 2 * NL * 2 * 2, "reopen repairs the gap")
+    # first seen at 20 h, 60 h and 100 h (one missing file): 20 h waits, 60 h and 100 h store it as a gap
+    for age, want in ((20, "waiting"), (60, "done"), (100, "done")):
+        st3 = r.Store(f"{t}/age{age}")
+        fb3 = FakeBucket(["control", "m001"], missing={r.file_path(RUN, "m001", 60) + ".idx"})
+        cl3 = r.Client(threads=2, base=r.BUCKET, opener=fb3, retries=1)
+        check(r.do_part_a(st3, cl3, grid, RUN, RUN + dt.timedelta(hours=age), ["m001"], stub_decoder) == want
+              and len(st3.rows("2026121518")) == (2 * NL - 1) * 2 * 2, f"first seen at {age} h")
+        check(RUN in r.due_runs(RUN + dt.timedelta(hours=age)), f"a run {age} h old is still in the automatic look-back")
+
 # --- the reviewer's case: two member folders absent from NOAA's listing, the rest complete
 fb = FakeBucket(["control", "m001", "m002", "m005"])
 cl = r.Client(threads=2, base=r.BUCKET, opener=fb, retries=1)
@@ -194,6 +246,17 @@ with tempfile.TemporaryDirectory() as t:
     done = [x["detail"] for x in store.log("2026121518") if x["status"] == "done"][0]
     check("fetches=2" in done and len([x for x in store.log("2026121518") if x["status"] == "fetch"]) == 2,
           f"downloads summed over attempts: {done}")
+
+# --- a member that never appears: pending at 5 h and 30 h, a final gap at the first check after 48 h
+with tempfile.TemporaryDirectory() as t:
+    store = r.Store(t)
+    cl = r.Client(threads=2, base=r.BUCKET, opener=FakeBucket(["control", "m001"]), retries=1)
+    grid = r.Grid(SITES)
+    for age, want in ((5, "waiting"), (30, "waiting"), (49, "done")):
+        check(r.do_part_a(store, cl, grid, RUN, RUN + dt.timedelta(hours=age), ["m001", "m002"], stub_decoder) == want,
+              f"never-listed member at {age} h")
+    check([x["detail"] for x in store.log("2026121518") if x["status"] == "gap"] == ["m002: member folder not listed"]
+          and not any(x["member"] == "m002" for x in store.rows("2026121518")), "never-listed member: gap, no rows")
 
 # --- store, resume, waiting, final gaps
 with tempfile.TemporaryDirectory() as t:
@@ -233,7 +296,8 @@ with tempfile.TemporaryDirectory() as t:
     check(any("cycle missing" in x["detail"] for x in store2.log("2026121600")), "missing cycle logged")
     # due runs: scheduled window (4-54 h) and a backfill range
     due = r.due_runs(dt.datetime(2026, 12, 16, 3))
-    check(due[0] == dt.datetime(2026, 12, 14, 0) and due[-1] == dt.datetime(2026, 12, 15, 18), f"due {due}")
+    check(due[0] == dt.datetime(2026, 12, 6, 6) and due[-1] == dt.datetime(2026, 12, 15, 18) and len(due) == 39,
+          f"automatic look-back is 4 h to 10 days: {due[0]} .. {due[-1]}")
     due = r.due_runs(dt.datetime(2026, 12, 16, 3), dt.date(2026, 10, 1), dt.date(2026, 10, 2))
     check(len(due) == 8 and due[0] == dt.datetime(2026, 10, 1), "backfill range")
 
@@ -299,11 +363,13 @@ for run_s, code, wtop, stop, (wm, wends), (sm, sends), hid_w, hid_s in CASES:
     check(ok, f"{run_s} {code} self-check should pass against NOAA: {why}")
     # the reading at an hour part A stored matches NOAA's mean of six to well under a pixel or two
 rows = r.plume_rows(readings[("2026121518", "STORM")], RUN, "STORM", LL["STORM"], True, "")
-hidden = [x for x in rows if x["member"] == "hidden"]
+hidden = [x for x in rows if x["member"].startswith("hidden")]
 check(len(hidden) == 5 and all(x["value_in"] == "" and x["status"] == "not_recoverable" for x in hidden),
       "hidden members: rows with no value, not recoverable")
 check(len([x for x in rows if x["member"] == "mean"]) == 2 * 61 and all(x["status"] == "verified" for x in rows
-      if x["member"] != "hidden"), "61 hourly means per panel, verified")
+      if not x["member"].startswith("hidden")), "61 hourly means per panel, verified")
+check(sorted(x["member"] for x in hidden if x["var"] == "apcp") == ["hidden1", "hidden2", "hidden3", "hidden4"],
+      "hidden rows numbered, so row keys are unique")
 check(abs(float([x for x in rows if x["member"] == "mean" and x["var"] == "snow_utah" and x["lead_h"] == "60"][0]
           ["value_in"]) - 4.406) < 0.03, "snow mean row")
 
@@ -368,17 +434,34 @@ with tempfile.TemporaryDirectory() as t:
               and "not a readable picture" in lines[0]["detail"], f"{name} picture: {lines}")
         check(not (pathlib.Path(t) / name / "rrfs" / "png").exists(), f"{name} picture: no shrunk copy")
 
-    # --- a picture that never arrived gets an `absent` line once the run is 48 h old
+    # --- a picture that never arrived gets an `absent` line once none can arrive (96 h); one that arrives is read
     st = r.Store(f"{t}/absent")
     pl = pathlib.Path(t) / "absent" / "plumes"
     (pl / "rrfs" / "2026121518").mkdir(parents=True)
     (pl / "rrfs" / "2026121518" / "STORM.png").write_bytes(good)
-    check(r.log_absent(st, pl, RUN, ["STORM", "CLN"], RUN + dt.timedelta(hours=30)) == [], "not before 48 h")
-    check(r.log_absent(st, pl, RUN, ["STORM", "CLN"], RUN + dt.timedelta(hours=50)) == ["CLN"], "absent CLN only")
-    check(st.b_done("2026121518", "CLN") and "48 h after" in st.log("2026121518")[0]["detail"], "absent logged")
-    check(r.log_absent(st, pl, RUN, ["CLN"], RUN + dt.timedelta(hours=51)) == [], "absent logged once")
-    check(r.log_absent(r.Store(f"{t}/x"), pathlib.Path(t) / "noplumes", RUN, ["CLN"], RUN + dt.timedelta(hours=50))
+    st.put("2026121518", "A", None, copy.deepcopy(mine), [("*", "done", "test")])
+    check(r.log_absent(st, pl, RUN, ["STORM", "CLN"], RUN + dt.timedelta(hours=50)) == [], "not before 96 h")
+    check(r.log_absent(st, pl, RUN, ["STORM", "CLN"], RUN + dt.timedelta(hours=97)) == ["CLN"], "absent CLN only")
+    check(not st.b_done("2026121518", "CLN") and st.b_absent("2026121518", "CLN")
+          and "96 h" in st.log("2026121518")[-1]["detail"], "absent logged, and not counted as read")
+    check(r.log_absent(st, pl, RUN, ["CLN"], RUN + dt.timedelta(hours=98)) == [], "absent logged once")
+    (pl / "rrfs" / "2026121518" / "CLN.png").write_bytes(good)  # it turns up after all (e.g. a restored branch)
+    st2 = r.Store(f"{t}/absent")
+    res = r.do_part_b(st2, pl, RUN, "CLN", LL["STORM"], RUN + dt.timedelta(hours=99))
+    lines = [x for x in st2.log("2026121518") if x["part"] == "B" and x["site"] == "CLN"]
+    # (the STORM picture stands in under CLN's name, so the check has no part A for CLN: unverified, but read)
+    check(res == "done" and [x["status"] for x in lines] == ["unverified"], f"a picture after `absent` is read: {lines}")
+    check(r.log_absent(r.Store(f"{t}/x"), pathlib.Path(t) / "noplumes", RUN, ["CLN"], RUN + dt.timedelta(hours=100))
           == [], "no plumes checkout: nothing logged")
+    # a picture arriving at 50 h is read like any other
+    st3 = r.Store(f"{t}/late")
+    pl3 = pathlib.Path(t) / "late" / "plumes"
+    check(r.log_absent(st3, pl3, RUN, ["STORM"], RUN + dt.timedelta(hours=49)) == [], "nothing at 49 h")
+    (pl3 / "rrfs" / "2026121518").mkdir(parents=True)
+    (pl3 / "rrfs" / "2026121518" / "STORM.png").write_bytes(good)
+    st3.put("2026121518", "A", None, copy.deepcopy(mine), [("*", "done", "test")])
+    check(r.do_part_b(st3, pl3, RUN, "STORM", LL["STORM"], RUN + dt.timedelta(hours=50)) == "done"
+          and st3.b_done("2026121518", "STORM"), "picture arriving at 50 h is read")
 
     # --- part B through the store: done once, shrunk 18z picture kept, never read back
     store = r.Store(t)
@@ -396,5 +479,72 @@ with tempfile.TemporaryDirectory() as t:
     check(r.do_part_b(store, pathlib.Path(t) / "plumes", RUN, "CLN", LL["CLN"], RUN) == "absent", "absent picture")
     check(sorted(p.name for p in (pathlib.Path(t) / "rrfs").iterdir()) == ["20261215-log.csv", "20261215.csv", "png"],
           "writes only under rrfs/")
+
+# ======================================================================= concurrent publishes
+# Two jobs (say a backfill dispatch and the automatic run) start from the same commit of the branch and write
+# overlapping units of one day file; keep_runs.yml has committed meanwhile. Both publish.
+import subprocess  # noqa: E402
+
+
+def sh(*args, cwd=None):
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+with tempfile.TemporaryDirectory() as t:
+    T = pathlib.Path(t)
+    sh("git", "init", "-q", "--bare", "-b", "runs-x", str(T / "remote.git"))
+    seed = T / "seed"
+    sh("git", "clone", "-q", str(T / "remote.git"), str(seed))
+    for d in (seed,):
+        sh("git", "config", "user.name", "t", cwd=d)
+        sh("git", "config", "user.email", "t@t", cwd=d)
+    (seed / "runs").mkdir()
+    (seed / "runs" / "a.json").write_text("{}")
+    (seed / "README.md").write_text("keep_runs")
+    sh("git", "checkout", "-q", "-b", "runs-x", cwd=seed)
+    sh("git", "add", "-A", cwd=seed)
+    sh("git", "commit", "-q", "-m", "seed", cwd=seed)
+    sh("git", "push", "-q", "origin", "runs-x", cwd=seed)
+    jobs = {}
+    for name in ("one", "two"):
+        sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(T / name))
+        sh("git", "config", "user.name", name, cwd=T / name)
+        sh("git", "config", "user.email", f"{name}@t", cwd=T / name)
+        jobs[name] = r.Store(T / name)
+    run2 = RUN + dt.timedelta(hours=6)
+    grid = r.Grid(SITES)
+    # job one: run 18z complete (done), run 00z with a missing file (pending)
+    cl = r.Client(threads=2, base=r.BUCKET, opener=FakeBucket(["control", "m001"]), retries=1)
+    r.do_part_a(jobs["one"], cl, grid, RUN, RUN + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    fb_p = FakeBucket(["control", "m001"], missing={r.file_path(run2, "m001", 60) + ".idx"})
+    r.do_part_a(jobs["one"], r.Client(threads=2, base=r.BUCKET, opener=fb_p, retries=1), grid, run2,
+                run2 + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    run3 = run2 + dt.timedelta(hours=6)  # only job one has this run (same day file as 00z)
+    r.do_part_a(jobs["one"], cl, grid, run3, run3 + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    # job two: the same 18z run (same result) and 00z complete (done), so the 00z unit differs between the jobs
+    cl = r.Client(threads=2, base=r.BUCKET, opener=FakeBucket(["control", "m001"]), retries=1)
+    r.do_part_a(jobs["two"], cl, grid, RUN, RUN + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    r.do_part_a(jobs["two"], cl, grid, run2, run2 + dt.timedelta(hours=8), ["m001"], stub_decoder)
+    # keep_runs commits in between
+    (seed / "runs" / "b.json").write_text("{}")
+    sh("git", "add", "-A", cwd=seed)
+    sh("git", "commit", "-q", "-m", "keep_runs", cwd=seed)
+    sh("git", "push", "-q", "origin", "runs-x", cwd=seed)
+    check(r.publish(T / "two", "runs-x", "two") is True, "first publish")
+    check(r.publish(T / "one", "runs-x", "one") is True, "second publish, after a conflict, merges by unit")
+    final = T / "final"
+    sh("git", "clone", "-q", "--branch", "runs-x", str(T / "remote.git"), str(final))
+    check((final / "runs" / "a.json").exists() and (final / "runs" / "b.json").exists()
+          and (final / "README.md").read_text() == "keep_runs", "keep_runs's files are untouched")
+    check(r.rrfs_consistent(final / "rrfs"), "no duplicate rows and no unit in two states")
+    fs = r.Store(final)
+    for ru, job in (("2026121518", "two"), ("2026121600", "two"), ("2026121606", "one")):
+        check(fs.a_done(ru) and not any(x["status"] == "pending" for x in fs.log(ru)), f"{ru}: the more final unit wins")
+        check(len(fs.rows(ru)) == len(jobs[job].rows(ru)) == 2 * len(r.stored_leads(int(ru[8:]))) * 2 * 2,
+              f"{ru}: rows complete")
+    log = sh("git", "log", "--format=%s", cwd=final)
+    check(log.splitlines()[0] == "one (merged 1 units after a concurrent publish)", f"the second job merged: {log.splitlines()[:3]}")
+    # and the other order: the job with the less final unit publishes last and must not overwrite
+    check(r.publish(T / "two", "runs-x", "two again") is False, "nothing new to publish")
 
 print("rrfs_save: all checks passed")

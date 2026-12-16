@@ -2,33 +2,43 @@ name: RRFS save (NOAA members + Utah plume read)
 
 # Daily RRFS save (Aybars, Dec 15 2026, build-hold exception): NOAA's RRFS control and member run totals at the
 # RRFS sites (part A) and the Utah plume read by pixel (part B), on the never-pruned runs-<season> branch under
-# rrfs/ (format: pipeline/rrfs_save.py). Cycles post ~5 h after their start; each check takes every run that
-# started 4-54 h ago and is not done, and fetches only what is still missing, so a late cycle, member or file
-# is caught by a later check until the run is 48 h old; only then is a gap final.
-# FIRST RUN, and after any outage over 48 h: dispatch with `from` four days back, so part A is in before the
-# pictures (kept 4 days on `plumes`) are read; a picture read with no part A stays `unverified` for good.
-# Backfill (part A only for runs whose pictures are gone): dispatch with from/to dates; a rerun resumes.
-# Send backfill dispatches one at a time: a newly queued run cancels the pending one in this concurrency group
-# (the hourly schedule can cancel a queued dispatch the same way).
+# rrfs/ (format, final ages: pipeline/rrfs_save.py header).
+# Triggers: after every `plumes` run (workflow_run; plumes is dispatched several times a day by the scan and
+# cron-job.org), so new pictures are read soon after they land; the cron, which GitHub fires here about once a
+# day, as a fallback; and manual dispatch. Each automatic check takes every run that started 4 h to 10 days ago
+# and is not done (a done run costs no request) and fetches only what is still missing; gaps become final at
+# the first check after 48 h, `absent` pictures after 96 h. A plain dispatch is also fine for the first run.
+# Backfill: dispatch with from/to dates; a rerun resumes; --reopen-gaps (input) retries old gaps once.
+# Concurrency: automatic runs share one group (a newer one may replace a pending one; each is idempotent); every
+# dispatch gets a group of its own, so nothing automatic can cancel a queued backfill. Runs that overlap are
+# safe (publish folds units together on a conflict), but two backfills over the same dates download twice.
 on:
+  workflow_run:
+    workflows: ["Archive Utah plumes"]
+    types: [completed]
   schedule:
     - cron: "56 * * * *"
   workflow_dispatch:
     inputs:
       from:
-        description: "Backfill first run date, YYYY-MM-DD (blank = the scheduled 4-48 h window)"
+        description: "Backfill first run date, YYYY-MM-DD (blank = the automatic 4 h to 10 day look-back)"
         required: false
         default: ""
       to:
         description: "Backfill last run date, YYYY-MM-DD (blank = today)"
         required: false
         default: ""
+      reopen_gaps:
+        description: "Retry the part A gaps of done runs in the range once"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: rrfs-save
+  group: rrfs-save-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -57,15 +67,16 @@ jobs:
 
       # Relies on keep_runs.yml to create a new season's branch (it pushes by URL; this job pulls from origin,
       # which a freshly started branch does not have). Until the branch exists, the publish fails and the
-      # hourly run simply retries.
+      # next automatic run simply retries.
       - name: Check out the season's archive branch (created by keep_runs.yml)
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ steps.name.outputs.branch }}" keep
 
       - name: Check out the plumes branch (read only; without it only part A runs)
         run: git clone -q --depth 1 --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes || mkdir -p plumes
 
-      # Writes only keep/rrfs/; commits and pushes with pull --rebase and retries (keep_runs.yml writes
-      # runs/ and README.md on the same branch). Never force-pushes, never deletes.
+      # Writes only keep/rrfs/; commits, rebases and pushes with retries (keep_runs.yml writes runs/ and
+      # README.md on the same branch); on a conflict with another run of this lane it folds the two together
+      # unit by unit (rrfs_save.py publish). Never force-pushes, never deletes.
       - name: Save
         run: |
           git -C keep config user.name "rrfs-save"
@@ -73,4 +84,5 @@ jobs:
           python3 main/pipeline/rrfs_save.py run --out keep --sites main/pipeline/flow.json \
             --plumes-cfg main/pipeline/plumes.json --plumes plumes \
             --from "${{ inputs.from }}" --to "${{ inputs.to }}" \
-            --max-minutes 300 --batch 8 --branch "${{ steps.name.outputs.branch }}" --publish
+            --max-minutes 300 --batch 8 --branch "${{ steps.name.outputs.branch }}" --publish \
+            ${{ inputs.reopen_gaps && '--reopen-gaps' || '' }}

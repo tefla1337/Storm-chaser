@@ -5,7 +5,8 @@ Approved Dec 15 2026 as a build-hold exception (DECISIONS.md). Nothing here scor
 
   rrfs_save.py run --out DIR --sites flow.json --plumes-cfg plumes.json [--plumes PLUMES_DIR]
                    [--from YYYY-MM-DD --to YYYY-MM-DD] [--max-minutes M] [--publish]
-  Without --from/--to: the runs that started 4 to 54 h ago (the scheduled check; idempotent).
+  Without --from/--to: the runs that started 4 h to 10 days ago (the automatic check; idempotent; a done run
+  costs no request). --reopen-gaps: retry the part A gaps of done runs in the range once.
   DIR is a checkout of runs-<season>. PLUMES_DIR a checkout of the `plumes` branch (part B reads its
   rrfs/<YYYYMMDDHH>/<CODE>.png). Sites: `rrfs_sites` in plumes.json, coordinates from flow.json.
 
@@ -47,7 +48,7 @@ more panels (six frames) refuses the chart with a logged reason. The mean is the
 (black edge, colour fill, black edge); where the line sits on the zero line it is clipped by the frame and
 its centre is placed half a line width above its top edge (width measured on unclipped columns of the same
 chart). A member line that is not visible at the end of the chart (under the mean line, or exactly on top of
-another member) is stored as `hidden`, value empty: not recoverable, never estimated. Utah's snow is its own
+another member) is stored as `hidden1`, `hidden2`, ..., value empty: not recoverable, never estimated. Utah's snow is its own
 snow-to-liquid ratio applied to these members; it exists only in the picture.
 
 SELF-CHECK AND TOLERANCE. The picture's mean water is compared with part A's mean of the same members
@@ -67,7 +68,8 @@ ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; both par
               <CODE>-plume, the grid point the Utah plume is drawn for, where that differs (rrfs_plume_points
               in plumes.json; the self-check uses it). Scorers use <CODE>.
   part        A (NOAA numbers) or B (Utah picture)
-  member      A: control, m001, m002, ...   B: mean, vis1..visK (visible members, top to bottom), hidden
+  member      A: control, m001, m002, ...   B: mean, vis1..visK (visible members, top to bottom), hidden1..
+              (one row per member not visible; numbered only to keep row keys unique)
   var         apcp (water), asnow (NOAA's model snowfall), snow_utah (Utah's snow, picture only)
   lead_h      hours after the run start; A: end of the run total 0..lead_h; B: the hour read (vis/hidden: the
               chart's last hour)
@@ -83,13 +85,23 @@ Log: rrfs/<YYYYMMDD>-log.csv, columns run_utc, site, part, status, detail. Part 
 names), `fetch` (requests and MB of each attempt), `pending` (missing so far, retried), `gap` (missing
 for good), `done` (totals over all attempts). Part B: verified / unverified / refused with the reason (a
 damaged or non-PNG file is refused too), `missing` (hours where the mean line could not be found, e.g. under
-the legend), `absent` (no picture by the time the run is 48 h old).
-Resume and gaps: a run with anything missing keeps what was stored, logs `pending`, and each check fetches only
-what is still missing until the run is 48 h old (FINAL_AGE_H); then the rest becomes `gap` and a `done` line
-is written. A run with a part A `done` line, or a (run, site) with a part B line, is never fetched again.
-Part B reads a picture once part A is done (or the run is 48 h old). A picture whose run is older than the
-scheduled window when first seen (e.g. after an outage) is read with no part A and stays `unverified`: run the
-first dispatch, and any catch-up, with --from four days back so part A comes first.
+the legend), `absent` (no picture by 96 h after the run, when none can arrive any more; not final: a picture
+that does turn up is still read and replaces the line).
+Final ages (Dec 16, review round 2). Part A: a run with anything missing keeps what was stored (a record counts
+as stored only when every site has it), logs `pending`, and each check fetches only what is still missing; the
+first check at or after 48 h (FINAL_AGE_H) fetches once more and makes the rest `gap` with a `done` line. NOAA
+keeps the files for months, so a gap is final only for the automatic checks: NOAA posts complete runs ~3.5 h
+after the start, and something still missing two days later is not coming; a dispatch with --reopen-gaps
+retries the gaps of a date range. Part B: a picture is read once part A is done (or 48 h have passed); `absent`
+waits until 96 h (PICTURE_FINAL_H), past the plume fetch's ~72 h look-back and the plumes branch's 4 days.
+The automatic look-back (WINDOW_H, 10 days) is longer than both, so a check that lands any time in that span
+does what is due; GitHub's cron fires about once a day here, so this does not rely on a check in a narrow band.
+A run never seen within 10 days needs a dispatch with --from/--to. Part A for a run runs before its pictures
+are read in the same job, so a picture is read without part A only after part A failed or an outage of more
+than 10 days.
+Concurrent jobs (publish): a rebase conflict, or a rebase that leaves a unit in two states, is resolved by
+taking the published branch and folding in this job's units (a run's part A, or its part B at one site) where
+they are more final (merge_rrfs); rows of a unit are never mixed.
 Pictures: the 18z run's plume for each site is also kept, shrunk to a 64-colour palette PNG at full size, as
 rrfs/png/<YYYYMMDD>18/<CODE>.png (Aybars, Dec 15). Part B always reads the original from the plumes branch.
 """
@@ -114,8 +126,11 @@ BUCKET = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
 CLOCK_HOURS = (6, 7, 8, 11, 12, 13)
 MAX_LEAD = 60
 CYCLES = (0, 6, 12, 18)
-FINAL_AGE_H = 48      # a run with anything missing is retried until this age; then its gaps are final
-WINDOW_H = 54         # the scheduled check looks this far back, so a run is finalized once it passes 48 h
+FINAL_AGE_H = 48      # part A: a run with anything missing is retried until this age; then its gaps are final
+PICTURE_FINAL_H = 96  # part B: past this a picture can no longer arrive (the plume fetch looks back at most
+                      # ~72 h and the plumes branch keeps 4 days), so a site with none is logged `absent`
+WINDOW_H = 240        # the automatic check looks back 10 days; a done run costs nothing to pass over, and an
+                      # outage shorter than this is caught up without a dispatch
 EARLIEST_H = 4        # runs post ~5 h after their start
 TOL_PX = 2.5
 NEG_WINDOW_IN = 0.005
@@ -693,8 +708,8 @@ def plume_rows(reading, run, code, site_ll, verified, reason):
             rows.append(row("mean", h, v, px, status, "; ".join(x for x in (note, "" if verified else reason) if x)))
         for k, (px, v) in enumerate(p["ends"], 1):
             rows.append(row(f"vis{k}", p["last_h"], v, px, status, "" if verified else reason))
-        for _ in range(max(0, t["members"] - len(p["ends"]))):
-            rows.append(row("hidden", p["last_h"], None, None, "not_recoverable",
+        for k in range(1, max(0, t["members"] - len(p["ends"])) + 1):  # numbered so every row key is unique
+            rows.append(row(f"hidden{k}", p["last_h"], None, None, "not_recoverable",
                             "member line not visible at the chart's end (under the mean line or on another member)"))
     return rows
 
@@ -742,7 +757,10 @@ class Store:
         return any(r["part"] == "A" and r["status"] == "done" for r in self.log(run_utc))
 
     def b_done(self, run_utc, code):
-        return any(r["part"] == "B" and r["site"] == code for r in self.log(run_utc))
+        return any(r["part"] == "B" and r["site"] == code and r["status"] != "absent" for r in self.log(run_utc))
+
+    def b_absent(self, run_utc, code):
+        return any(r["part"] == "B" and r["site"] == code and r["status"] == "absent" for r in self.log(run_utc))
 
     def put(self, run_utc, part, site, rows, logs, keep_status=()):
         """Replace this run's rows for the part (and site, for B) and its log lines (except those whose status
@@ -780,7 +798,7 @@ class Store:
 
 # ================================================================ driver
 def due_runs(now, start=None, end=None):
-    """Run starts to consider: [start, end] days (UTC) inclusive, else 4 to 54 h before now."""
+    """Run starts to consider: [start, end] days (UTC) inclusive, else 4 h to WINDOW_H (10 days) before now."""
     if start:
         d0 = dt.datetime.combine(start, dt.time())
         d1 = dt.datetime.combine(end or now.date(), dt.time(23))
@@ -795,17 +813,23 @@ def due_runs(now, start=None, end=None):
     return out
 
 
-def do_part_a(store, client, grid, run, now, expected, decoder=decode):
+def do_part_a(store, client, grid, run, now, expected, decoder=decode, reopen=False):
     """Fetch what is still missing for one run unless it is done. Returns 'done' | 'waiting' | 'skipped'.
     While the run is younger than FINAL_AGE_H, anything missing is logged `pending` and the next check fetches
-    only that; after it, what is still missing becomes a final `gap` and the run is marked `done`."""
+    only that; a run first seen (or seen again) past that age is fetched once and what is still missing becomes
+    a final `gap`. reopen=True (dispatch input) treats a done run with gaps as open again: its gaps are retried
+    once and logged afresh; a done run without gaps is still skipped."""
     ru = f"{run:%Y%m%d%H}"
     if store.a_done(ru):
-        return "skipped"
+        if not (reopen and any(r["part"] == "A" and r["status"] == "gap" for r in store.log(ru))):
+            return "skipped"
     final = (now - run).total_seconds() / 3600 >= FINAL_AGE_H
     req0, b0 = client.requests, client.bytes
-    old = [r for r in store.rows(ru) if r["part"] == "A"]
-    have = {(r["member"], int(r["lead_h"]), r["var"]) for r in old}
+    old = {(r["site"], r["member"], int(r["lead_h"]), r["var"]): r for r in store.rows(ru) if r["part"] == "A"}
+    codes = [x["code"] for x in grid.sites]
+    # a record counts as stored only if every site has it; otherwise it is fetched again (and replaces nothing
+    # that is already stored: new rows are merged by key)
+    have = {(m, h, v) for (_, m, h, v) in old if all((c, m, h, v) in old for c in codes)}
     try:
         client.get(file_path(run, "control", stored_leads(run.hour)[0]) + ".idx")
         posted = True
@@ -818,6 +842,9 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode):
                                       ("*", "done", "requests=0 MB=0.0 fetches=0")], keep_status={"fetch"})
         return "done"
     rows, gaps, listed = fetch_run(client, run, grid, expected, decoder, have)
+    merged = dict(old)
+    for r in rows:
+        merged.setdefault((r["site"], r["member"], int(r["lead_h"]), r["var"]), r)
     extra = [m for m in listed if m not in expected]
     logs = [("*", "members", f"n={len(listed)} listed besides the control: {' '.join(listed) or 'none'}"
                              + (f"; not in rrfs_members: {' '.join(extra)}" if extra else "")),
@@ -829,9 +856,9 @@ def do_part_a(store, client, grid, run, now, expected, decoder=decode):
         logs += [("*", "gap", g) for g in gaps]
         logs.append(("*", "done", f"requests={req} MB={mb:.1f} fetches={len(fetches)} "
                                   f"leads={','.join(map(str, stored_leads(run.hour)))}"))
-        store.put(ru, "A", None, old + rows, logs, keep_status={"fetch"})
+        store.put(ru, "A", None, list(merged.values()), logs, keep_status={"fetch"})
         return "done"
-    store.put(ru, "A", None, old + rows, logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
+    store.put(ru, "A", None, list(merged.values()), logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
     return "waiting"
 
 
@@ -866,18 +893,21 @@ def do_part_b(store, plumes_dir, run, code, site_ll, now):
 
 
 def log_absent(store, plumes_dir, run, codes, now):
-    """Once a run is past FINAL_AGE_H, a site with no picture and no part B line gets an `absent` line, so
-    "no picture" can be told from "the lane did not run". Needs a plumes checkout. Returns the codes logged."""
+    """Once a run is past PICTURE_FINAL_H (no picture can arrive any more), a site with no picture and no part
+    B line gets an `absent` line, so "no picture" can be told from "the lane did not run". Needs a plumes
+    checkout. An `absent` line never stops a picture from being read (Store.b_done). Returns the codes logged."""
     ru = f"{run:%Y%m%d%H}"
     age = (now - run).total_seconds() / 3600
-    if age < FINAL_AGE_H or not (pathlib.Path(plumes_dir) / "rrfs").is_dir():
+    if age < PICTURE_FINAL_H or not (pathlib.Path(plumes_dir) / "rrfs").is_dir():
         return []
     out = []
     for c in codes:
-        if store.b_done(ru, c) or (pathlib.Path(plumes_dir) / "rrfs" / ru / f"{c}.png").exists():
+        if store.b_done(ru, c) or store.b_absent(ru, c) or (pathlib.Path(plumes_dir) / "rrfs" / ru / f"{c}.png").exists():
             continue
-        why = ("no picture on the plumes branch 48 h after the run" if age < 96 else
-               "no picture on the plumes branch (it keeps 4 days; this run is older, so it may have been pruned)")
+        why = ("no picture on the plumes branch by 96 h after the run (none can arrive later)"
+               if age < PICTURE_FINAL_H + 24 else
+               "no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, "
+               "so one may have come and gone")
         store.put(ru, "B", c, [], [(c, "absent", why)])
         out.append(c)
     return out
@@ -887,19 +917,105 @@ def git(d, *args, check=True):
     return subprocess.run(["git", "-C", str(d), *args], check=check, capture_output=True, text=True)
 
 
-def publish(out, branch, message, tries=6):
-    """Commit rrfs/ only, then pull --rebase and push, retrying (keep_runs.yml writes the same branch)."""
+def unit_rank(part, log):
+    """How final one unit's state is: part A of a run, or part B of a run at one site. Higher wins a merge."""
+    st = {r["status"] for r in log}
+    if part == "A":
+        return (2 if "done" in st else 1 if st else 0, -sum(r["status"] in ("gap", "pending") for r in log))
+    return (2 if st - {"absent"} else 1 if st else 0, 0)
+
+
+def merge_rrfs(ours, theirs):
+    """Fold the rrfs/ tree `ours` into `theirs` (both directories) unit by unit, for a publish whose rebase
+    conflicted: two jobs wrote the same day file. A unit is a run's part A, or a run's part B at one site; its
+    rows and log lines move together, from whichever side is more final (ties keep theirs, the published one).
+    Units are never mixed, so nothing is duplicated and no row is lost. Other files: ours fills what theirs
+    lacks. Returns the number of units taken from ours."""
+    ours, theirs = pathlib.Path(ours), pathlib.Path(theirs)
+    taken = 0
+    day_file = re.compile(r"(\d{8})(-log)?\.csv")
+    for src in sorted(ours.rglob("*")):
+        dst = theirs / src.relative_to(ours)
+        if src.is_file() and not day_file.fullmatch(src.name) and not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(src.read_bytes())
+    for day in sorted({day_file.fullmatch(p.name).group(1) for p in ours.glob("*.csv") if day_file.fullmatch(p.name)}):
+        o, t = Store(ours.parent), Store(theirs.parent)
+        o.root, t.root = ours, theirs
+        orows, olog = o._load(day)
+        trows, tlog = t._load(day)
+        units = {(r["run_utc"], r["part"], r["site"] if r["part"] == "B" else "*") for r in orows + olog}
+        for run_utc, part, site in sorted(units):
+            sel = lambda x: x["run_utc"] == run_utc and x["part"] == part and (part == "A" or x["site"] == site)  # noqa: E731
+            if unit_rank(part, [x for x in olog if sel(x)]) > unit_rank(part, [x for x in tlog if sel(x)]):
+                trows = [x for x in trows if not sel(x)] + [x for x in orows if sel(x)]
+                tlog = [x for x in tlog if not sel(x)] + [x for x in olog if sel(x)]
+                taken += 1
+        trows.sort(key=lambda r: (r["run_utc"], r["site"], r["part"], r["var"], r["member"], int(r["lead_h"])))
+        tlog.sort(key=lambda r: (r["run_utc"], r["part"], r["site"]))
+        t.cache[day] = (trows, tlog)
+        theirs.mkdir(parents=True, exist_ok=True)
+        for name, cols, data in ((f"{day}.csv", COLUMNS, trows), (f"{day}-log.csv", LOG_COLUMNS, tlog)):
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, cols, lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
+            (theirs / name).write_text(buf.getvalue())
+    return taken
+
+
+def rrfs_consistent(root):
+    """False if a day file holds a duplicate row key or a unit in two states (what a line-by-line git merge of
+    two jobs' edits to one unit could leave)."""
+    for p in pathlib.Path(root).glob("[0-9]" * 8 + ".csv"):
+        st = Store(pathlib.Path(root).parent)
+        st.root = pathlib.Path(root)
+        rows, log = st._load(p.stem)
+        keys = [(r["run_utc"], r["site"], r["part"], r["member"], r["var"], r["lead_h"]) for r in rows]
+        if len(keys) != len(set(keys)):
+            return False
+        states = {}
+        for r in log:
+            unit = (r["run_utc"], r["part"], r["site"] if r["part"] == "B" else "*")
+            if r["status"] in ("done", "pending", "verified", "unverified", "refused", "absent"):
+                states.setdefault(unit, []).append(r["status"])
+        for unit, sts in states.items():
+            if unit[1] == "A" and ("done" in sts and "pending" in sts or sts.count("done") > 1):
+                return False
+            if unit[1] == "B" and len(sts) > 1:
+                return False
+    return True
+
+
+def publish(out, branch, message, tries=8):
+    """Commit rrfs/ only and push. keep_runs.yml writes other files of the same branch, and two runs of this
+    lane can overlap (a backfill dispatch beside the automatic run). If a rebase conflicts, or succeeds but
+    leaves a day file inconsistent (rrfs_consistent), the published branch is taken as it is and this job's
+    units are folded in by merge_rrfs, then pushed again."""
+    import shutil
+    import tempfile
     git(out, "add", "rrfs")
     if git(out, "diff", "--cached", "--quiet", check=False).returncode == 0:
         return False
     git(out, "commit", "-q", "-m", message)
-    for k in range(tries):
-        pull = git(out, "pull", "-q", "--rebase", "origin", branch, check=False)
-        if pull.returncode == 0 and git(out, "push", "-q", "origin", f"HEAD:{branch}", check=False).returncode == 0:
-            return True
-        if pull.returncode != 0:
-            git(out, "rebase", "--abort", check=False)
-        time.sleep(5 * (k + 1))
+    with tempfile.TemporaryDirectory() as tmp:
+        snap = pathlib.Path(tmp) / "rrfs"
+        shutil.copytree(pathlib.Path(out) / "rrfs", snap)  # this job's tree, kept for a merge
+        for k in range(tries):
+            if git(out, "fetch", "-q", "origin", branch, check=False).returncode == 0:
+                ok = git(out, "rebase", "-q", f"origin/{branch}", check=False).returncode == 0
+                if not ok:
+                    git(out, "rebase", "--abort", check=False)
+                if not ok or not rrfs_consistent(pathlib.Path(out) / "rrfs"):
+                    git(out, "reset", "-q", "--hard", f"origin/{branch}")
+                    n = merge_rrfs(snap, pathlib.Path(out) / "rrfs")
+                    git(out, "add", "rrfs")
+                    if git(out, "diff", "--cached", "--quiet", check=False).returncode == 0:
+                        return False  # everything this job had was already published
+                    git(out, "commit", "-q", "-m", f"{message} (merged {n} units after a concurrent publish)")
+                if git(out, "push", "-q", "origin", f"HEAD:{branch}", check=False).returncode == 0:
+                    return True
+            time.sleep(3 * (k + 1))
     raise RuntimeError("publish failed after retries")
 
 
@@ -928,7 +1044,7 @@ def cmd_run(a):
             break
         b0 = client.bytes
         try:
-            st = do_part_a(store, client, grid, run, now, pc["rrfs_members"])
+            st = do_part_a(store, client, grid, run, now, pc["rrfs_members"], reopen=a.reopen_gaps)
         except Exception as e:  # nothing stored for this run; the next check retries it
             print(f"::warning::{run:%Y%m%d%H} part A: {e}")
             continue
@@ -936,6 +1052,7 @@ def cmd_run(a):
         since += st == "done"
         if a.publish and since >= a.batch:
             publish(a.out, a.branch, f"RRFS save to {run:%Y%m%d%H}")
+            store.cache = {}  # the publish may have folded in another job's files
             since = 0
     if a.plumes:
         for rdir in sorted((pathlib.Path(a.plumes) / "rrfs").glob("[0-9]" * 10)):
@@ -973,6 +1090,7 @@ def main(argv=None):
     r.add_argument("--max-minutes", type=float, default=300)
     r.add_argument("--branch", default="")
     r.add_argument("--publish", action="store_true")
+    r.add_argument("--reopen-gaps", action="store_true", help="retry part A gaps of done runs in the range once")
     a = ap.parse_args(argv)
     if a.publish and not a.branch:
         ap.error("--publish needs --branch")
