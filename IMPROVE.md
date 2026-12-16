@@ -29,7 +29,9 @@ process, advocate.
   note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. **Proposal:** a gauge-step column
   in the scorer's range tables (a low miss counts only where the bound is at least what the gauge can
   resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
-  results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16.
+  results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16. Deferred from PR 29:
+  §6 leaves out days a gauge's total fell by more than 0.10" (22 of 11,388 gauge-days); question 1 still scores
+  them as zero, which can favour a dry forecast. Proposal: drop them from question 1 as well, in the same change.
   (Claude, Dec 15, 16)
 - [process] **Review depth is the same for every PR, and second passes cost about as much as first ones.**
   Evidence (Dec 16, six PRs): a blind reviewer used roughly 200k to 360k tokens per PR across two passes.
