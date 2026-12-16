@@ -710,6 +710,136 @@ full_cov = b.coverage_md({"seasons": INFO_ALL}, {"seasons": INFO_ALL}, SC, SQ, g
 check(sha(full_cov.split("## Per-gauge tables")[0]) == "eb289f0492111876fe2c10dd0781a3d604a9430190988cbcb38851d21dceae3c",
       "coverage with per-gauge counts: the pooled part above them is unchanged")
 
+# ------------------------------------------------------------------ the range test's gauge-step column (PLAN.md, "Gauge-step column")
+check(b.series_step([0.0, 0.1, 0.3, 1.2]) == 0.1 and b.series_step([0.1, 0.05]) == 0.01 and b.series_step([]) is None
+      and b.STEP_IN == 0.10 and b.CORRECTION_IN == -0.10,
+      "series_step: 0.1 where every value is a whole 0.1\", finer otherwise; the step and correction threshold are hrrr_score's")
+SN = {"name": "Atwater (Alta) (SNOTEL)", "clock": "calendar day", "water": {dt.date(2025, 1, d): w for d, w in
+      ((1, 0.0), (2, 0.3), (3, 0.0), (4, 0.1))}, "corrections": {dt.date(2025, 1, 3)}}
+STK = {"name": "Alta-Collins (stake)", "clock": "stake, 04 MST", "water": {dt.date(2025, 1, 1): 0.3}}
+FINE = {"name": "Fine (SNOTEL)", "clock": "calendar day", "water": {dt.date(2025, 1, 1): 0.13}}
+f = {d: b.step_fields(SN, dt.date(2025, 1, d), 0.1) for d in (1, 2, 3, 4)}
+check((f[1]["step_lo"], f[1]["step_hi"]) == (0.0, 0.1) and abs(f[2]["step_lo"] - 0.2) < 1e-12 and abs(f[2]["step_hi"] - 0.4) < 1e-12
+      and (f[3]["step_lo"], f[3]["step_hi"], f[3]["correction"]) == (0.0, math.inf, True) and f[4]["correction"] is False,
+      "a 0.1\" SNOTEL day d stands for [max(d - 0.10, 0), d + 0.10]; a gauge-correction day for [0, no upper limit]")
+check(b.step_fields(STK, dt.date(2025, 1, 1), 0.1)["step_lo"] is None
+      and b.step_fields(FINE, dt.date(2025, 1, 1), b.series_step(FINE["water"].values()))["step_lo"] is None,
+      "no interval for the stake (read directly, not a difference of readings) or for a series not in 0.1\" steps")
+
+
+def srow(obs, p10_in, p90_in, lo=None, hi=None, corr=False, series="Atwater (Alta) (SNOTEL)", day=dt.date(2025, 1, 5), site="CLN"):
+    r = qrow(site, series, day, 1, obs, p10_in * 25.4, max(p10_in, 0.2) * 25.4, p90_in * 25.4)
+    lo = max(obs - 0.1, 0.0) if lo is None else lo
+    hi = obs + 0.1 if hi is None else hi
+    return dict(r, step=0.1, correction=corr, step_lo=lo, step_hi=hi)
+
+
+cases = [  # (obs, p10, p90, correction) -> (surely below, possibly below, surely above, possibly above), reported
+    ((0.0, 0.05, 0.5, False), (False, True, False, False), "below"),    # Loveland Basin's case: a 0.0" reading under a p10 the gauge cannot resolve
+    ((0.0, 0.12, 0.5, False), (True, True, False, False), "below"),     # 0.10" < 0.12": below whatever fell
+    ((0.0, 0.10, 0.5, False), (False, True, False, False), "below"),    # the interval's end equal to p10 is inside
+    ((0.1, 0.15, 0.5, False), (False, True, False, False), "below"),    # 0.1" stands for 0 to 0.2"
+    ((0.6, 0.1, 0.5, False), (False, False, False, True), "above"),     # lower end 0.5" equals p90: not surely above
+    ((0.7, 0.1, 0.5, False), (False, False, True, True), "above"),
+    ((0.0, 0.0, 0.05, False), (False, False, False, True), "inside"),   # a dry reading may hide up to 0.1"
+    ((0.0, 0.12, 0.5, True), (False, True, False, True), "below"),      # a correction: never surely, possibly either side
+    ((0.0, 0.0, 0.5, True), (False, False, False, True), "inside"),     # ... but never below a p10 of 0
+]
+got = []
+for (o, p10, p90, corr), want_s, rep in cases:
+    r = srow(o, p10, p90, *((0.0, math.inf) if corr else (None, None)), corr=corr)
+    got.append((b.step_sides(r), b.inside(o, r)))
+check(got == [(w, rp) for _, w, rp in cases], f"surely / possibly below and above, case by case ({got})")
+rnd = random.Random(16)
+nest = True
+for _ in range(4000):
+    o = round(rnd.choice([0, 0, 0.1, 0.2, 0.3, 0.5, 0.8, 1.4]) + 0, 1)
+    p10 = rnd.choice([0, 0, rnd.uniform(0, 0.4)])
+    p90 = p10 + rnd.uniform(0, 1.0)
+    corr = rnd.random() < 0.05
+    r = srow(o if not corr else 0.0, p10, p90, *((0.0, math.inf) if corr else (None, None)), corr=corr)
+    sb, pb, sa, pa = b.step_sides(r)
+    k = b.inside(r["obs_in"], r)
+    nest &= (not sb or k == "below") and (k != "below" or pb) and (not sa or k == "above") and (k != "above" or pa)
+check(nest, "on 4000 random rows: surely outside implies reported outside implies possibly outside, on both tails (it can only take a reading away)")
+
+# a cell: reported columns unchanged, the step part appended
+cell_rows = [srow(0.0, 0.05, 0.5, day=dt.date(2025, 1, i + 1)) for i in range(15)] + \
+            [srow(0.0, 0.12, 0.5, day=dt.date(2025, 1, i + 16)) for i in range(5)]
+plain = [{k: v for k, v in r.items() if k not in ("step", "correction", "step_lo", "step_hi")} for r in cell_rows]
+check(b.range_cell(cell_rows) == b.range_cell(plain) + "; 0.1\" step: below 25–100%, above 0–0%"
+      and b.range_cell(cell_rows).startswith("n=20: inside 0%, below 100%, above 0%"),
+      f"a stepped cell keeps its reported shares and adds below surely–possibly (5 of 20 resolvable, all 20 possible) ({b.range_cell(cell_rows)})")
+stake_rows = [dict(r, step=0.01, step_lo=None, step_hi=None, clock="stake, 04 MST", series="Alta-Collins (stake)") for r in plain]
+check(b.range_cell(stake_rows) == b.range_cell(plain), "a cell of the stake (no interval) prints no step part")
+mixed = cell_rows[:10] + [dict(r, step_lo=None, step_hi=None) for r in cell_rows[10:]]
+check(b.range_cell(mixed).endswith("; 0.1\" step (10 of 20 site-days; the rest as reported): below 50–100%, above 0–0%"),
+      f"a cell with some site-days not stepped counts them as reported and says how many are stepped ({b.range_cell(mixed)})")
+
+# two gauges of one site: the mean of their ends
+two = [srow(0.0, 0.12, 0.5, series="Atwater (Alta) (SNOTEL)"), srow(0.2, 0.12, 0.5, series="Snowbird (SNOTEL)")]
+sd = b.qmd_site_days(two)
+check(len(sd) == 1 and abs(sd[0]["obs_in"] - 0.1) < 1e-12 and abs(sd[0]["step_lo"] - 0.05) < 1e-12 and abs(sd[0]["step_hi"] - 0.2) < 1e-12
+      and b.step_sides(sd[0]) == (False, True, False, False),
+      "two gauges' site-day: interval = mean of lower ends (0, 0.1) to mean of upper ends (0.1, 0.3) = [0.05, 0.2]")
+sd2 = b.qmd_site_days([two[0], dict(two[1], step_lo=0.0, step_hi=math.inf, correction=True)])
+sd3 = b.qmd_site_days([two[0], dict(two[1], step_lo=None, step_hi=None)])
+check(math.isinf(sd2[0]["step_hi"]) and sd3[0]["step_lo"] is None and sd3[0]["step_hi"] is None,
+      "a correction at one gauge leaves the site-day with no upper limit; a gauge with no interval leaves the site-day as reported")
+
+# end to end: qmd_rows -> range_md and per_gauge_q2 print the note, each series' step and the corrections
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    runs = [dt.date(2025, 1, 1) + dt.timedelta(days=i) for i in range(40)]
+    write_csv(root / "blend" / "qmd" / "2024-25.csv", QMD_HDR, qmd_csv_rows(runs, ["CLN"], pcts=lambda s, rd, L: (1.27, 5.0, 12.7)))
+    qmd = b.load_product(root, "qmd")
+    wd = {dt.date(2025, 1, 2) + dt.timedelta(days=i): 0.1 if i == 18 else 0.0 for i in range(30)}
+    sn = {"site": "CLN", "name": "Atwater (Alta) (SNOTEL)", "clock": "calendar day", "water": wd, "snow_flag": {},
+          "corrections": {dt.date(2025, 1, 5)}}
+    stk = {"site": "CLN", "name": "Alta-Collins (stake)", "clock": "stake, 04 MST", "water": {d: 0.31 for d in wd}, "snow_flag": {}}
+    qr = b.qmd_rows(qmd, [sn, stk])
+    r1 = [r for r in qr if r["lead"] == 1]
+    check(all(r["step"] == 0.1 and r["step_lo"] == 0.0 for r in r1 if r["clock"] == "calendar day")
+          and all(r["step_lo"] is None and r["step"] == 0.01 for r in r1 if r["clock"] != "calendar day")
+          and sum(1 for r in r1 if r["correction"]) == 1,
+          "qmd_rows: SNOTEL rows carry their interval and correction flag; the stake's rows carry its step and no interval")
+    info5 = {y: {"present": y == 2024, "stored": [1] * 181, "gap": [], "expected": 181} for y in b.SEASONS}
+    md5 = b.range_md(qr, info5)
+    c5 = utah_lines(md5, 1)[0][3 + VKEYS.index("v4.2")]
+    check(c5 == "n=30: inside 3%, below 97%, above 0%; p10 = 0 on 0%, p90 = 0 on 0%; 0.1\" step: below 0–100%, above 0–3%",
+          f"pooled range table, p10 0.05\": 29 dry readings reported below, none surely; the 0.1\" day (inside) possibly below; only the correction possibly above ({c5})")
+    stake_cells = [l for l in md5.split("## Alta-Collins stake")[1].splitlines() if l.startswith("| Utah | 1 |")]
+    check(stake_cells and "step" not in stake_cells[0], "the stake's range table has no step part")
+    check(b.STEP_NOTE in md5 and "Each series' step (`series_step`): Alta-Collins (stake) 0.01\"; Atwater (Alta) (SNOTEL) 0.1\"." in md5
+          and "distinct days per stepped gauge: Atwater (Alta) (SNOTEL) 1." in md5
+          and "can only take a reading away" in b.STEP_NOTE and "rounds or truncates" in b.STEP_NOTE,
+          "the range table states the column's rule, prints each series' step and the gauge-correction days per stepped gauge")
+    pq5 = "\n".join(b.per_gauge_q2(qr, info5, GEO))
+    a5 = [c.strip() for c in pg_line(pq5.split("### Co-located gauges, all days (context only)")[1], "Atwater (Alta) (SNOTEL)", "| 1 |").strip("|").split("|")]
+    check(b.STEP_NOTE in pq5 and a5[6 + VKEYS.index("v4.2")].endswith("; 0.1\" step: below 0–100%, above 0–3%"),
+          f"per-gauge range table: the same step part on the gauge's own rows, and the rule above it ({a5[6 + VKEYS.index('v4.2')]})")
+    thin = [r for r in qr if r["lead"] == 1 and r["clock"] == "calendar day"][:5]
+    check(b.gauge_lead_cell(thin, b.range_cell) == "n=5 thin", "a thin per-gauge cell stays n and 'thin' only, stepped or not")
+
+# the gauge corrections are read from the raw readings, with hrrr_score's rule
+with tempfile.TemporaryDirectory() as tmp:
+    p = pathlib.Path(tmp) / "snotel_daily.csv"
+    write_csv(p, ["triplet", "date", "prec"], [["1308:UT:SNTL", "2025-01-01", "5.0"], ["1308:UT:SNTL", "2025-01-02", "4.8"],
+                                                ["1308:UT:SNTL", "2025-01-03", "4.7"], ["1308:UT:SNTL", "2025-01-04", "4.6"],
+                                                ["1308:UT:SNTL", "2025-01-05", ""], ["1308:UT:SNTL", "2025-01-06", "3.0"],
+                                                ["1308:UT:SNTL", "2025-01-08", "2.0"]])
+    check(b.snotel_corrections(p) == {"1308:UT:SNTL": {dt.date(2025, 1, 2)}},
+          "a fall of 0.2\" is a correction; a fall of 0.1\" is not; none across a blank reading or a missing day")
+    root = pathlib.Path(tmp)
+    write_csv(root / "backtest" / "obs" / "snotel_daily.csv", ["triplet", "date", "prec"],
+              [["1308:UT:SNTL", "2025-01-01", "5.0"], ["1308:UT:SNTL", "2025-01-02", "4.8"], ["1308:UT:SNTL", "2025-01-03", "4.9"],
+               ["766:UT:SNTL", "2025-01-01", "1.0"], ["766:UT:SNTL", "2025-01-02", "1.1"]])
+    (root / "backtest" / "obs" / "snotel_meta.json").write_text("{}")
+    lo = {s["name"]: s for s in b.load_obs(root)}
+    check(lo["Atwater (Alta) (SNOTEL)"]["corrections"] == {dt.date(2025, 1, 2)} and lo["Atwater (Alta) (SNOTEL)"]["water"][dt.date(2025, 1, 2)] == 0.0
+          and lo["Snowbird (SNOTEL)"]["corrections"] == set(),
+          "load_obs: each SNOTEL series carries its correction days (scored as 0 in the water series, unchanged)")
+
 # ------------------------------------------------------------------ extending the SNOTEL record (no network)
 import backtest_fetch as bf  # noqa: E402
 
