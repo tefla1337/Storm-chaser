@@ -373,6 +373,94 @@ check(sorted(x["member"] for x in hidden if x["var"] == "apcp") == ["hidden1", "
 check(abs(float([x for x in rows if x["member"] == "mean" and x["var"] == "snow_utah" and x["lead_h"] == "60"][0]
           ["value_in"]) - 4.406) < 0.03, "snow mean row")
 
+# --- a dry chart (06z Dec 16, Alta): the mean lies on the zero line in both panels at every hour. Values read
+# independently from the pixels: water line fill rows 612-616 under a dark edge at 609-611, legend sample 9 px,
+# so the centre is row 616, ~0.005" (one pixel 0.006"); snow fill 610-616, ~0.06" (one pixel 0.02"); one snow
+# member visible at the end, rows 603-604, ~0.27". NOAA's mean of the six at f060: 0.0033" water.
+DRY = dt.datetime(2026, 12, 16, 6)
+rd = r.read_plume(FIX / "2026121606_CLN.png", DRY, "CLN", LL["CLN"])
+pw, ps = rd["panels"]["apcp"], rd["panels"]["snow_utah"]
+check(not pw["missing"] and not ps["missing"] and pw["dry"] and ps["dry"], "dry chart: every hour read in both panels")
+check(all(0 <= v <= 0.006 + 1e-9 and "line width from the legend" in n for _, v, n in pw["mean"].values()),
+      f"dry water mean on the zero line: {pw['mean'][60]}")
+check(abs(ps["mean"][60][1] - 0.060) <= 10 / 497 and abs(ps["ends"][0][1] - 0.274) <= 10 / 497 and len(ps["ends"]) == 1
+      and pw["ends"] == [], f"dry snow mean and the one visible member: {ps['mean'][60]} {ps['ends']}")
+ok, why = r.self_check(rd, part_a, "2026121606", "CLN")
+check(ok, f"dry chart verified against NOAA's near-zero mean: {why}")
+rows = r.plume_rows(rd, DRY, "CLN", LL["CLN"], ok, why)
+check(sum(x["member"].startswith("hidden") for x in rows if x["var"] == "apcp") == 6, "all six water members hidden")
+# the same picture against a wet run's NOAA numbers must fail (STORM 18z Dec 15 relabelled as this run and point)
+wet = [dict(x, run_utc="2026121606", site="CLN", point_lat=f"{rd['title']['lat']:.4f}", point_lon=f"{rd['title']['lon']:.4f}")
+       for x in part_a if x["run_utc"] == "2026121518" and x["site"] == "STORM"]
+ok, why = r.self_check(rd, wet, "2026121606", "CLN")
+check(not ok and "mean water" in why, f"a line on the zero line cannot pass a wet run: {why}")
+with tempfile.TemporaryDirectory() as t:
+    from PIL import Image as _I
+    import numpy as _np
+    # no legend sample: the dry hours cannot be placed and stay missing (not assumed zero)
+    a = _np.asarray(_I.open(FIX / "2026121606_CLN.png").convert("RGB")).copy()
+    leg = r.find_legend(a.astype(int), r.find_frames(a.astype(int))[0])
+    a[leg[1] + 1:leg[3], leg[0] + 1:leg[2]] = 255
+    _I.fromarray(a).save(f"{t}/noleg.png")
+    nl = r.read_plume(f"{t}/noleg.png", DRY, "CLN", LL["CLN"])
+    ok, why = r.self_check(nl, part_a, "2026121606", "CLN")
+    check(len(nl["panels"]["apcp"]["missing"]) == 61 and not ok and "only 0 hours" in why,
+          f"no width anywhere: hours missing, unverified: {why}")
+    # a wet chart whose mean line has been erased: nothing to compare, so it fails
+    a = _np.asarray(_I.open(FIX / "2026121518_STORM.png").convert("RGB")).copy()
+    f0 = r.find_frames(a.astype(int))[0]
+    al, rs = r.tint(a.astype(float), (128, 0, 0))
+    sub = a[f0[1] + 50:f0[3], f0[0] + 1:f0[2]]
+    sub[(al[f0[1] + 50:f0[3], f0[0] + 1:f0[2]] > 0.3)] = 255
+    sub[sub.sum(axis=2) < 120] = 255
+    _I.fromarray(a).save(f"{t}/noline.png")
+    nw = r.read_plume(f"{t}/noline.png", RUN, "STORM", LL["STORM"])
+    ok, why = r.self_check(nw, part_a, "2026121518", "STORM")
+    check(len(nw["panels"]["apcp"]["missing"]) > 50 and not ok, f"wet chart with its mean line erased fails: {why}")
+
+    # --- re-read: a chart stored unverified is read again only with the flag, and only while its picture exists
+    st = r.Store(t)
+    st.put("2026121606", "A", None, [x for x in part_a if x["run_utc"] == "2026121606"], [("*", "done", "test")])
+    st.put("2026121606", "B", "CLN", [], [("CLN", "unverified", "only 0 hours comparable with part A")])
+    pl = pathlib.Path(t) / "plumes"
+    (pl / "rrfs" / "2026121606").mkdir(parents=True)
+    (pl / "rrfs" / "2026121606" / "CLN.png").write_bytes((FIX / "2026121606_CLN.png").read_bytes())
+    later = DRY + dt.timedelta(hours=10)
+    check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later) == "skipped", "no re-read without the flag")
+    check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "done"
+          and [x["status"] for x in st.log("2026121606") if x["part"] == "B"] == ["verified"]
+          and "dry chart" in st.log("2026121606")[-1]["detail"], "re-read stores the new reading, labelled dry")
+    check(len([x for x in st.rows("2026121606") if x["part"] == "B"]) == len(rows), "re-read replaces the unit whole")
+    check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "skipped", "a verified chart is not re-read")
+    (pl / "rrfs" / "2026121606" / "CLN.png").unlink()
+    st.put("2026121606", "B", "CLN", [], [("CLN", "unverified", "x")])
+    check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "absent", "no picture: history kept")
+
+# --- review of PR 24: a run ending as heavy snow starts. A real Alta chart (06z Dec 15) with the snow panel
+# blanked from 2 h into its rise, so the only clear columns are steep: they measure 30-42 px, not the line's 9.
+CUT = dt.datetime(2026, 12, 15, 6)
+rd = r.read_plume(FIX / "2026121506_CLN_snowcut.png", CUT, "CLN", LL["CLN"])
+ps = rd["panels"]["snow_utah"]
+check(not ps["below_zero"] and min(v for _, v, _ in ps["mean"].values()) > -10 / 497
+      and "line width from the legend" in ps["mean"][0][2], f"steep-only panel uses the legend width: {ps['mean'][0]}")
+# without a legend sample the steep width is all there is: the on-axis hours read below zero, are not stored,
+# and the chart fails
+with tempfile.TemporaryDirectory() as t:
+    from PIL import Image as _I
+    import numpy as _np
+    a = _np.asarray(_I.open(FIX / "2026121506_CLN_snowcut.png").convert("RGB")).copy()
+    f1 = r.find_frames(a.astype(int))[1]
+    leg = r.find_legend(a.astype(int), f1)
+    a[leg[1] + 1:leg[3], leg[0] + 1:leg[2]] = 255
+    _I.fromarray(a).save(f"{t}/cutnoleg.png")
+    rd2 = r.read_plume(f"{t}/cutnoleg.png", CUT, "CLN", LL["CLN"])
+    p2 = rd2["panels"]["snow_utah"]
+    check(len(p2["below_zero"]) >= 10 and not any(h in p2["mean"] for h in p2["below_zero"])
+          and all(v >= -10 / 497 for _, v, _ in p2["mean"].values()), f"below-zero hours not stored: {p2['below_zero']}")
+    ok, why = r.self_check(rd2, [dict(x, run_utc="2026121506") for x in part_a if x["run_utc"] == "2026121506"],
+                           "2026121506", "CLN")
+    check(not ok and "below zero" in why, f"a chart with a below-zero mean fails: {why}")
+
 # --- self-check failing
 rd = readings[("2026121518", "STORM")]
 mine = [x for x in part_a if x["run_utc"] == "2026121518" and x["site"] == "STORM"]

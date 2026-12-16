@@ -38,6 +38,7 @@ process, advocate.
   after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
   day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
   (Claude, Dec 15)
+- [build] **RRFS save: a borrowed line width is not checked against the legend (final review of PR 24, Dec 16).** A panel with no clear column takes the other panel's raw width (`read_plume`), so on a run ending in the hour snow starts the water hours read below zero, are dropped, and the chart is stored `unverified` (reviewer's cuts of two real charts: 23 px and 14 px borrowed against a 9 px legend; 10 of 56 pictures have an hour where a run ending there would meet this). Nothing wrong is stored and it is no step back. Proposal: test the borrowed width against the legend sample too (one line, plus a fixture); also watch on the first long heavy storm whether the tightened steep test leaves more water hours out of the NOAA comparison.
 - [build] **RRFS save: open points from the build (branch `lane/rrfs-save`).** (1) The workflow has not run in
   Actions yet (tesseract install, the push to `runs-<season>` beside `keep_runs.yml`); the script ran locally on 8
   real cycles. (2) Snowmass: the Utah plume is drawn for 39.173, -106.953, ~1.9 km from `flow.json`'s point and a
@@ -51,7 +52,11 @@ process, advocate.
   readings differed by 0.002-0.10" on seven). Count who fails before choosing the filter. (6) Simpler concurrency (review of PR 21,
   round 3): one concurrency group with `queue: max` (GitHub's documented setting; up to 100 runs wait, none
   cancelled) would mean runs never overlap, so the 14-line publish would do and `merge_rrfs` could go. Untested
-  in Actions, like the rest; propose it once the lane has run there. Proposal: check the
+  in Actions, like the rest; propose it once the lane has run there. (7) From the review of PR 24: (a) a legend that is
+  not in the upper-left corner is read as the mean line (synthetic; every picture so far has it there). Guards: a
+  chart with no legend box found is unverified, and the hourly mean of an accumulation must never fall. (b)
+  `reread_unverified` does not reach charts stored `refused`; after a reader fix those need it too. (c) For the
+  scorecard change: an exact zero is stored as about -0.0013" (hour-0 rows): floor at zero when scoring. Proposal: check the
   first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
 - [build] **RRFS rows in the scorecard: open points (branch `lane/rrfs-score`, Dec 16).** (1) The 5 h posting
   delay: the `plumes` branch's `publish-times.csv` has the Utah site's Last-Modified for 8 RRFS runs, 4.97-5.02 h
