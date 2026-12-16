@@ -1,0 +1,18 @@
+{
+ "source": "rrfs_ops",
+ "label": "ops-2026-27",
+ "requests": 43,
+ "bytes": 11398295,
+ "seconds": 9,
+ "runs": [
+  {
+   "run": "49848325754",
+   "started": "2026-12-16T16:37Z",
+   "runs": 2
+  }
+ ],
+ "runs_stored": 2,
+ "gap_runs": 0,
+ "partial_runs": 0,
+ "unfinished_runs": 0
+}
