@@ -228,8 +228,8 @@ observation. Verified from returned data unless marked.
    **Added Dec 15 (Aybars): a daily range test from the Blend.** NOAA's archive holds the Blend's 24 h
    water percentiles since May 2020, in the 00/06/12/18z runs only; the 06z run is used (out about an hour
    later, before the cutoff), with 24 h periods ending every 6 h to 90 h ahead and every 12 h after that. For six seasons, leads 1 to 7, count how often the
-   observed 24 h water at each site falls between the 10th and 90th percentile (80% if the product is
-   calibrated), by site, lead and season. Single days only (daily percentiles cannot be added into a 3-day
+   observed 24 h water at each site falls between the 10th and 90th percentile (nominally 80%; on dry days
+   both percentiles are 0, so "inside" can exceed 80% and each 10% tail is a ceiling, not a target: PR 17), by site, lead and season. Single days only (daily percentiles cannot be added into a 3-day
    range), water only, and the percentile product is not the same as the Blend's main 6 h totals, so the
    result speaks for the percentile product alone. The 24 h window the files carry is matched to the
    observation day and any offset is stated.
