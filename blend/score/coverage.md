@@ -104,7 +104,7 @@ Offsets used (period end minus the observation day's end, hours: site-days):
 
 The range test's columns (by run date; `QMD_VERSIONS` in `pipeline/blend_score.py`). Cell: all days / days whose forecast p50 is at least 0.10" (a forecast value; no observed value is used). No column includes v5.x.
 
-| clock | region | lead | v4.0 before the QMD zero-precipitation fix (runs 2020-09-29 to 2021-05-10: 2020-21) | v4.0 after the QMD fix, before the QPF06 patch (runs 2021-05-11 to 2022-07-18: 2021-22) | v4.0 after the QPF06 patch (runs 2022-07-19 to 2023-01-16: 2022-23 to Jan 16) | v4.1 (runs 2023-01-17 to 2024-05-14: 2022-23 from Jan 17, 2023-24) | v4.2 (runs 2024-05-15 to 2025-05-26: 2024-25) | 2025-26 (stress test, held out): v4.3 (runs 2025-05-27 to 2026-04-29) |
+| clock | region | lead | v4.0 before the QMD zero-precipitation fix (runs 2020-09-29 to 2021-05-10: 2020-21) | v4.0 after the QMD fix, before the QPF06 patch (runs 2021-05-11 to 2022-07-18: 2021-22) | v4.0 after the QPF06 patch (runs 2022-07-19 to 2023-01-16: 2022-23 to Jan 16) | v4.1 (runs 2023-01-17 to 2024-05-14: 2022-23 from Jan 17, 2023-24) | v4.2 (runs 2024-05-15 to 2025-05-26: 2024-25) | 2025-26 (stress test, held out): v4.3 (runs 2025-05-27 to 2026-05-04) |
 |---|---|---|---|---|---|---|---|---|
 | calendar day | Colorado | 1 | 755 / 207 | 760 / 182 | 320 / 103 | 1205 / 420 | 760 / 244 | 760 / 183 |
 | calendar day | Colorado | 2 | 755 / 208 | 760 / 174 | 325 / 106 | 1200 / 389 | 760 / 231 | 760 / 173 |
