@@ -440,12 +440,17 @@ Table 8) the daily value d is the difference of two stepped readings (`backtest_
 for d − 0.10" (not below zero) to d + 0.10", whether the gauge rounds or truncates: medians are printed as
 reported and marked; a mean forecast-minus-observed gap under 0.05" is "within the step"; in a paired table a
 forecast is "closer" only if closer at both ends of that interval, else a tie. A raw difference under −0.10" is
-a gauge correction, not jitter: counted per gauge and printed; the day stays zero as in question 1.
+a gauge correction, not jitter: what fell that day is unknown, so in this section the site-day is left out of
+every table and of both sides of every pair, counted per gauge and printed. Question 1 keeps it as zero, unchanged.
 
 **Paired comparisons** (same site-days, every member present: shares of days closer, exact two-sided binomial
 on the non-ties, each side's mean error and median absolute error). Site-days of one storm are not independent
-(as question 4's "Independent events"), so the binomial counts storm blocks: a table's non-tied site-days on
-consecutive dates, across its sites, are one block, voting with its majority (an even split is a tie). A
+(as question 4's "Independent events"), so the binomial counts storm blocks, drawn without regard to who
+was closer. Blocks are drawn once per comparison, on its all-days table, and its subsets keep them: a date is
+wet if at any of the table's sites the observation or either member's forecast is 0.10"+ of water (1"+ in a
+snow table); each run of consecutive wet dates is one block, and so is each run of consecutive dry dates; a
+date with no paired site-day ends a run. A block casts one vote, the majority of its non-tied site-days; a
+block with none, or an even split, is tied and dropped. A
 reading needs 20 non-tied blocks before 2025–26 with P under 0.05, and 10 non-tied blocks in 2025–26 on the
 same side of half; anything less is a description, site-day shares beside it. **(b)** HRRR long against the Blend's lead 1 (matched as
 question 1's "Matching the Blend's windows"), water, on all days and on days either says 0.10"+ or 0.50"+;
@@ -472,8 +477,9 @@ A run's issue time is its nominal start. Still to confirm: HRRR stayed at versio
 uses f24 to f48 and an April one f23 to f47; Collins ends at 11Z in both; a clock-change morning and a missing
 run total are left out, not scored; an estimated row is never an observation; a 0.0" reading against forecasts
 of 0.02" and 0.08" is a tie, and so is a 0.1" SNOTEL day against 0.00" and 0.08"; six non-tied site-days on two
-consecutive dates are one block and give no reading; a 2026–27 RRFS day has no HRRR or Blend beside it; a pair
-missing one member is dropped from both sides.
+consecutive wet dates are one block and give no reading; a three-day storm of win, tie, win casts one vote; a
+dry date between two storms separates them; a day the gauge fell 0.2" is in no table or pair of this section; a
+2026–27 RRFS day has no HRRR or Blend beside it; a pair missing one member is dropped from both sides.
 
 **Open questions for Aybars (the default applies unless he says otherwise before the first result):**
 1. Steamboat's height: the summit stake he asked to have scored (default), or the mid-mountain stake the
