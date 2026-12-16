@@ -139,11 +139,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check(off[("calendar day", 3)] == 4 and off[("calendar day", 6)] is None and off[("stake, 04 MST", 6)] is None,
           f"otherwise the nearest period within 6 h, offset recorded (SNOTEL lead 3: +4 h); lead 6 is 8 to 11 h off and is not matched {off}")
     check(off[("calendar day", 7)] is None and off[("stake, 04 MST", 7)] is None,
-          "lead 7: no 24 h period ends within 12 h of the day (the files stop at 162-168 h), so no row")
+          "lead 7: no 24 h period ends near the day (the files stop at 162-168 h), so no row")
     obs = [{"site": "CLN", "name": "Atwater (Alta) (SNOTEL)", "clock": "calendar day", "water": {S: 0.1}, "snow_flag": {}}]
     qr = b.qmd_rows(qmd, obs)
-    check(sorted((r["lead"], r["offset_h"]) for r in qr) == [(1, -2), (2, -2), (3, 4), (4, 4), (5, 4), (6, -8)],
-          "every range-test row carries its lead and offset")
+    check(sorted((r["lead"], r["offset_h"]) for r in qr) == [(1, -2), (2, -2), (3, 4), (4, 4), (5, 4)],
+          "every range-test row carries its lead and offset; lead 6 (8 h off) gives no row")
 
 # a run carrying 24 h periods every 6 h to 168 h: the plan's period exists at every lead to 6
 with tempfile.TemporaryDirectory() as tmp:
