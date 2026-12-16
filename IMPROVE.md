@@ -181,7 +181,8 @@ process, advocate.
   gauge undercatch, which would look the same as a Blend that runs high: the backtest reads SNOTEL's
   precipitation gauge (`PREC`), so compare it with the same sites' snow pillow (`WTEQ`) on storm days.
   (Claude, Dec 12–13; merged Dec 15)
-- [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? (proposal for Aybars)** One verified storm
+- [accuracy] **Anchor on the RRFS mean in long cold NW flow at Alta? Adopted as a trial Dec 16 (`DECISIONS.md`; card in
+  `model-trust.md`); the open points below decide whether it stays.** One verified storm
   (`live/utah-2026-12-12`, Score and lessons): Alta 17" reported, Collins 18" / 1.07" water. RRFS mean (06z Dec 11)
   ~13" / 0.82", closest of every tool on water and on snow; Utah ensemble P50 9" / 0.50"; the ENS and GEFS
   clusters (~8" / ~27") missed by the same amount on either side; our three lean-high steps ended at 9–14".

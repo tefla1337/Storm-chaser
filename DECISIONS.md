@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-16
+- Soften, don't drop, `decide.md`'s "Wasatch warm storms beat water forecasts" and "cold NW flow in LCC beats the blend": the backtest could not test either, and its few warm days pointed the other way. → `playbook/decide.md` §4
+- Trial: lean higher at Alta in long cold NW flow, anchoring on the RRFS mean; rests on one verified storm (called 9–14", got 17–18"), so it is `observed` and reweighed after the next verified long NW-flow storm. → `playbook/model-trust.md` (Wasatch), `IMPROVE.md`
 - PR 29 (short-range scorer design) merged on Aybars's instruction. Its deferred wider pull (HRRR and the Blend for 2026–27, to pair this season's RRFS days) was left to a Fable call, which he delegated: not now. The archive holds only 00z/12z runs, not the night-before forecast, and by Jan 10 it would stay a description. Instead, backfill the live scorecard's HRRR 18z/06z rows to Nov 26 (item 2); revisit a full-season pull after Apr 30 2027. → `TODO.md` research-month item 2, `research/PLAN.md` §6
 - At most two rounds of Claude revision per PR (was three); the reviewer is told so on the PR ("2 rounds of revision from our end MAX, make sure chat knows that by stating so in our pr reply to him"). → `pipeline/REVIEW.md` Mode B
 - ChatGPT's PR reviews restart; Claude's self review is no longer needed ("I'm activating our chatgpt reviewer again for PRs so self review is no longer eeded"). Claude PRs are titled `[SC review] ChatGPT: …` again and follow Mode B; supersedes the Dec 15 pause. → `CLAUDE.md` "Working with ChatGPT", `pipeline/REVIEW.md` Mode B
