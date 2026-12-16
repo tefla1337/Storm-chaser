@@ -131,6 +131,48 @@ output is what it was. The scorer builds the rows itself; nobody types them, and
   Outputs: scores/rrfs_ledger.csv (append-only, like ledger.csv: SNOTEL snapshots age out after 30 days, the
   ledger keeps the score; a snow row whose stake loses its report_mt is invalidated), scores/scored_rrfs.csv
   (latest), and the scorecard's RRFS subsection, in its own table (single days, not storm windows).
+
+HRRR rows and a same-day baseline (Dec 16 2026, build approved by Aybars that day; TODO research-month item 2).
+Written before any HRRR or Blend value was scored. Same optional 4th argument; nothing here changes an RRFS row.
+  Sources:
+    hrrr        HRRR's water (APCP) against SNOTEL water for one station day; night-before and morning-of.
+    hrrr-model  HRRR's own snowfall (ASNOW) against the resort's report for one morning; latest-covering.
+    blend       the Blend's water (the NBM lane's snapshots), for the same station days; water only.
+  HRRR: read from the RRFS save's part H (rrfs_save.py header, PART H; the same rrfs/*.csv files) and built by
+  build_rrfs_rows itself, so the windows, the run each label picks (posting rule and cutoffs included), the
+  stored-hour rule, the point (<CODE>) and the no-row rules are the RRFS rows' exactly: the HRRR row for a site,
+  day and label uses the same cycle as the RRFS row. HRRR's files are on NOAA sooner (the 18z f38 and 06z f29 files
+  1.4-1.6 h after the start: S3 Last-Modified, Dec 14-16 2026), so each HRRR run was out by the RRFS cutoff too;
+  the same run keeps the two at one issue time. A missing lead gives no row and a note, never another run.
+  Blend: snapshot = the newest runs/nbm/<YYYYMMDDHHMM>.json on runs-<season> (keep_runs.py copies the flow lane's)
+  whose fetch time (the file name, UTC) is at or before the label's cutoff (20:00 MT the day before, 06:00 MT the
+  day: the RRFS cutoffs; a fetch time is when the system had it, so no posting delay is added). Value = the sum
+  of that snapshot's hourly water at the site (sites.<CODE>.hourly_water; an hour's value is the hour ending at
+  it, fetch_nbm.py) over the hours ending D 09Z .. D+1 08Z, i.e. SNOTEL's day; all 24 must be there. A snapshot
+  with no hourly water (the lane kept none before 2026-12-13 23:57Z), a missing hour or a missing site gives no
+  row and a note; an older snapshot is never used instead. Point: Open-Meteo at the site's own coordinates
+  (flow.json), the coordinates RRFS and HRRR are read nearest to; the Blend's cell is not stored. No Blend snow:
+  the lane keeps snow only as 24 h to 06:00 MT, not a report clock (05:00 MT, 04:00 MST).
+  Missing data, in short: a member with no row for a site-day is missing for that site-day; nothing is filled in.
+  Ledgers: scores/hrrr_ledger.csv (hrrr, hrrr-model) and scores/blend_day_ledger.csv (blend), append-only, the
+  RRFS ledger's columns and rules; scores/scored_hrrr.csv and scores/scored_blend_day.csv hold the latest. None of
+  these rows is a logged forecast: they never cover a storm in the "no forecast logged" list.
+  Tables: HRRR gets its own table beside RRFS, laid out like it (co-located pairs only, HRRR's own point-to-gauge
+  distances; under RRFS_THIN rows, n only), with per-site lines.
+  Same-day pairing (the baseline: "does RRFS deserve its night-before weight"). For each set below, a site-day
+  (and label) enters only if every member of the set has a scored row for it, so a day missing one member is
+  dropped from the whole set. Every member's error is taken against one observation, the RRFS row's (the HRRR and
+  Blend rows read the same stations' same day). Pooled over the site-days whose RRFS pair is co-located, i.e. the
+  RRFS table's own population; snow on counted reports only. Sets (PAIR_SETS):
+    water, night-before:     rrfs + hrrr;  rrfs + hrrr + blend;  rrfs + hrrr + blend + system
+    water, morning-of:       rrfs + hrrr;  rrfs + hrrr + blend
+    snow, latest-covering:   rrfs-model + hrrr-model
+  system = the system's own call in live/forecasts.csv (source system) for a single station day: water_ml of the
+  latest-issued row with start = end = D and issued before D (two rows issued the same date: the later line, an
+  evening revision). Its window is the calendar day MT, 1 h off SNOTEL's day (uncorrected, as in its own table),
+  and it was issued at a brief or an evening revision, not at the 18z run's posting: night-before only. No system
+  snow member: a call for one report morning issued the day before is issued ~5 h into that morning's window
+  (05:00 to 05:00), which no run in the pairing is; issued two days ahead, there are almost no rows.
 """
 import csv
 import datetime as dt
@@ -1201,6 +1243,302 @@ def rrfs_notes(scored, built, notes, charts, store, pairs=None):
     return out
 
 
+# ---------------------------------------------------------------- HRRR rows and the same-day baseline (Dec 16 2026; header)
+HRRR_SCORER = "2026-12-16h1"
+HRRR_SOURCE = {"rrfs": "hrrr", "rrfs-model": "hrrr-model"}   # build_rrfs_rows' names -> HRRR's
+WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend")                 # scored against SNOTEL water; the rest against reports
+PAIR_SETS = (("water", "night-before", ("rrfs", "hrrr")),
+             ("water", "night-before", ("rrfs", "hrrr", "blend")),
+             ("water", "night-before", ("rrfs", "hrrr", "blend", "system")),
+             ("water", "morning-of", ("rrfs", "hrrr")),
+             ("water", "morning-of", ("rrfs", "hrrr", "blend")),
+             ("snow", RRFS_SNOW_LABEL, ("rrfs-model", "hrrr-model")))
+NAMES = {"rrfs": "RRFS water mean", "hrrr": "HRRR water", "blend": "Blend water", "system": "System call (water_ml)",
+         "rrfs-model": "RRFS model snow mean", "hrrr-model": "HRRR model snow"}
+
+
+def load_hrrr(runs_dir):
+    """The RRFS save's part H in load_rrfs's shape, one member named `hrrr`, so build_rrfs_rows can build from it."""
+    st_ = {"a": {}, "b": {}, "members": {}, "bstat": {}, "points": {}, "bpoints": {}, "runs": set()}
+    for f in sorted((pathlib.Path(runs_dir) / "rrfs").glob("*.csv")):
+        if f.name.endswith("-log.csv"):
+            continue
+        with f.open() as fh:
+            for r in csv.DictReader(fh):
+                if r["part"] != "H":
+                    continue
+                try:
+                    v = float(r["value_in"])
+                except ValueError:
+                    continue
+                st_["a"].setdefault((r["run_utc"], r["site"], "hrrr", r["var"]), {})[int(r["lead_h"])] = v
+                st_["runs"].add(r["run_utc"])
+                st_["members"][r["run_utc"]] = ["hrrr"]
+                st_["points"][r["site"]] = (r["point_lat"], r["point_lon"], r["point_km"])
+    return st_
+
+
+def blend_rows(runs_dir, sites, first_day, water_last):
+    """Blend water rows for station days (header): (rows, notes), rows shaped like build_rrfs_rows'. Days from
+    first_day (or the first snapshot's, if later) to water_last."""
+    folder = pathlib.Path(runs_dir) / "runs" / "nbm"
+    snaps = []
+    for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            snaps.append((dt.datetime.strptime(f.stem, "%Y%m%d%H%M").replace(tzinfo=UTC), f))
+        except ValueError:
+            continue
+    rows, notes, cache = [], [], {}
+    if not snaps or not water_last:
+        return rows, notes
+    day = max(first_day or dt.date.min, snaps[0][0].astimezone(MT).date())
+    while day <= water_last:
+        s, e = station_day_window(day)
+        for label, cut in rrfs_cutoffs(day).items():
+            pick = [x for x in snaps if x[0] <= cut]
+            if not pick:
+                notes += [("blend", site, day, label, "no Blend snapshot fetched by the cutoff") for site in sites]
+                continue
+            t, f = pick[-1]
+            if f not in cache:
+                try:
+                    cache[f] = json.loads(f.read_text()).get("sites") or {}
+                except Exception:
+                    cache[f] = None
+            for site in sites:
+                data = cache[f]
+                hw = ((data or {}).get(site) or {}).get("hourly_water") or {}
+                if data is None:
+                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: unreadable"))
+                    continue
+                if not hw.get("in"):
+                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: no hourly water for the site"))
+                    continue
+                t0 = dt.datetime.fromisoformat(hw["t0"].replace("Z", "+00:00"))
+                vals = [v for i, v in enumerate(hw["in"]) if s < t0 + dt.timedelta(hours=i) <= e]
+                if len(vals) != 24 or any(v is None for v in vals):
+                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: {sum(v is not None for v in vals)} of 24 hours"))
+                    continue
+                rows.append({"source": "blend", "site": site, "day": day, "label": label, "run": f.stem, "s": s, "e": e,
+                             "value": round(sum(vals), 4), "members": "", "point": site})
+        day += dt.timedelta(1)
+    return rows, notes
+
+
+def ledger_day_rows(built, ledger_p, scored_p, water, site_of, src, main_dir, now, scorer):
+    """Observe, ledger and return the latest scores of single-day rows: score_rrfs's ledger rules, for the HRRR and
+    Blend rows (sources in WATER_DAY_SOURCES against SNOTEL water, the rest against the report)."""
+    today = now.astimezone(MT).date()
+    resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
+    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    new = []
+    for r in built:
+        key = "|".join([r["source"], r["site"], r["day"].isoformat(), r["label"]])
+        water_row = r["source"] in WATER_DAY_SOURCES
+        if water_row:
+            stations = sorted(t for t, s in site_of.items() if s == r["site"])
+            obs, daily, _, reason = window_obs(stations, water, src, r["day"], r["day"])
+            detail, counted = json.dumps(daily, separators=(",", ":"), sort_keys=True), True
+        else:
+            obs, daily, prov, reason = snow_obs(resorts[r["site"]], reported, r["day"], r["day"])
+            detail, counted = json.dumps(prov, separators=(",", ":"), sort_keys=True), verified_report(prov)
+        prev = latest.get(key)
+        live = prev is not None and prev["obs"] not in ("", None)
+        base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": scorer,
+                "source": r["source"], "site": r["site"], "day": r["day"].isoformat(), "label": r["label"],
+                "run": r["run"], "window_utc": f"{r['s']:%Y-%m-%dT%HZ}..{r['e']:%Y-%m-%dT%HZ}", "point": r["point"],
+                "members": r["members"], "forecast": r["value"]}
+        if obs is not None:
+            entry = {**base, "obs": obs, "obs_detail": detail, "counted": counted}
+            same = live and all(str(prev[k]) == str(entry[k]) for k in ("run", "window_utc", "point", "members",
+                                                                       "forecast", "obs", "obs_detail", "counted"))
+            if not same:
+                entry.update(revision=0 if prev is None else int(prev["revision"]) + 1,
+                             reason="first score" if prev is None else ("restored" if not live else "forecast or observation changed"))
+                new.append(entry)
+                latest[key] = entry
+        elif live and not water_row and r["day"] <= today:
+            entry = {**base, "revision": int(prev["revision"]) + 1, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": f"invalidated: {reason}"}
+            new.append(entry)
+            latest[key] = entry
+    for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
+        if prev["source"] not in WATER_DAY_SOURCES and prev["obs"] not in ("", None) and prev["site"] in clocks \
+                and not clocks[prev["site"]]:
+            entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
+                     "scorer": scorer, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": "invalidated: no report time for this stake in obs.json (report_mt)"}
+            new.append(entry)
+            latest[key] = entry
+    if new:
+        exists = ledger_p.exists()
+        with ledger_p.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=RRFS_LEDGER)
+            if not exists:
+                w.writeheader()
+            w.writerows(new)
+    scored = []
+    for e in latest.values():
+        if e["obs"] in ("", None):
+            continue
+        fc, ob = float(e["forecast"]), float(e["obs"])
+        scored.append({**e, "forecast": fc, "obs": ob, "err": round(fc - ob, 4), "counted": str(e["counted"]) == "True"})
+    scored.sort(key=lambda x: (x["source"], x["day"], x["site"], x["label"]))
+    with scored_p.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=RRFS_LEDGER + ["err"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(scored)
+    return scored
+
+
+def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
+    """Build, observe and ledger the HRRR and Blend rows. Returns a dict, or None with neither in the save."""
+    store = load_hrrr(runs_dir)
+    today = now.astimezone(MT).date()
+    snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
+    resorts, clocks = load_resorts(main_dir)[0], report_clocks(main_dir)
+    try:
+        plume_sites = json.loads((main_dir / "pipeline" / "plumes.json").read_text()).get("rrfs_sites") or []
+    except Exception:
+        plume_sites = []
+    built, notes, hpairs, saved = [], [], {}, []
+    if store["runs"]:
+        first_day = min(rrfs_run_time(r) for r in store["runs"]).astimezone(MT).date()
+        saved = sorted({k for (_, k, _, _) in store["a"] if not k.endswith("-plume")})
+        sites_water = [s for s in saved if any(v == s for v in site_of.values())]
+        sites_snow = [s for s in saved if s in resorts]
+        b, n, _ = build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, last_day, snow_last)
+        built = [{**r, "source": HRRR_SOURCE[r["source"]]} for r in b if r["source"] in HRRR_SOURCE]
+        notes = [(HRRR_SOURCE[x[0]],) + tuple(x[1:]) for x in n if x[0] in HRRR_SOURCE]
+        hpairs = {(HRRR_SOURCE[k[0]], k[1]): v for k, v in rrfs_pairs(store, main_dir, saved).items() if k[0] in HRRR_SOURCE}
+    else:
+        first_day = None
+    sites_blend = sorted(s for s in plume_sites if any(v == s for v in site_of.values()))
+    bbuilt, bnotes = blend_rows(runs_dir, sites_blend, first_day, last_day)
+    if not built and not bbuilt:
+        return None
+    sc = obs_dir / "scores"
+    scored = ledger_day_rows(built, sc / "hrrr_ledger.csv", sc / "scored_hrrr.csv", water, site_of, src, main_dir,
+                             now, HRRR_SCORER)
+    bscored = ledger_day_rows(bbuilt, sc / "blend_day_ledger.csv", sc / "scored_blend_day.csv", water, site_of, src,
+                              main_dir, now, HRRR_SCORER)
+    return {"scored": scored, "built": built, "notes": notes, "pairs": hpairs, "store": store,
+            "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes}
+
+
+def system_day_calls(rows):
+    """{(site, day ISO, "night-before"): water_ml} from the system's single-day rows issued before the day (header)."""
+    out = {}
+    for r in rows:   # file order: a later line issued the same date (an evening revision) replaces the earlier one
+        if (r.get("source") or "system") != "system" or r["start"] != r["end"]:
+            continue
+        try:
+            day, issued, ml = d(r["start"]), d(r["issued"]), float(r["water_ml"])
+        except (ValueError, KeyError):
+            continue
+        if issued >= day or not math.isfinite(ml):
+            continue
+        k = (r["site"], day.isoformat(), "night-before")
+        if k not in out or issued >= out[k][0]:
+            out[k] = (issued, ml)
+    return {k: v[1] for k, v in out.items()}
+
+
+def paired(sets, scored_by_source, system_calls, rrfs_pairs_map):
+    """[(kind, label, sources, {source: [{"day", "err"}]})]: every member's error on the site-days (and label) all
+    members have, against the RRFS row's observation; only site-days whose RRFS pair is co-located; snow on
+    counted reports only."""
+    out = []
+    for kind, label, sources in sets:
+        base = "rrfs" if kind == "water" else "rrfs-model"
+        fc = {}
+        for srcname in sources:
+            if srcname == "system":
+                fc[srcname] = {k: v for k, v in system_calls.items() if k[2] == label}
+            else:
+                fc[srcname] = {(x["site"], x["day"], x["label"]): x["forecast"]
+                               for x in scored_by_source.get(srcname, []) if x["label"] == label
+                               and (kind == "water" or x["counted"])}
+        obs = {(x["site"], x["day"], x["label"]): x["obs"] for x in scored_by_source.get(base, [])
+               if x["label"] == label and (kind == "water" or x["counted"])
+               and (rrfs_pairs_map.get((base, x["site"])) or ("", False))[1]}
+        keys = set(obs)
+        for srcname in sources:
+            keys &= set(fc[srcname])
+        out.append((kind, label, sources, {srcname: [{"day": k[1], "err": round(fc[srcname][k] - obs[k], 4)}
+                                                     for k in sorted(keys)] for srcname in sources}))
+    return out
+
+
+def hrrr_notes(h, rrfs, rows):
+    """The HRRR and baseline subsection: HRRR's own table, per-site lines, what could not be made, the pairing."""
+    scored, pairs = h["scored"], h["pairs"]
+    out = ["", "### HRRR rows and the same-day baseline (built by the scorer; rule in score_forecasts.py's header)",
+           "HRRR rows are built exactly as the RRFS rows above (same windows, same run for each label, same points), "
+           "from HRRR's own numbers saved beside RRFS. One deterministic run, so no range; error = HRRR minus observed. "
+           "Blend water (the NBM lane's snapshot newest by the same cutoffs) is scored on the same station days. "
+           "None of these rows counts as a forecast logged. The pairing table puts the members on the same site-days "
+           "only: a day missing any member is dropped from that set; one observation per site-day; co-located RRFS "
+           f"pairs only; cells under {RRFS_THIN} rows print n only."]
+    co = [x for x in scored if (pairs.get((x["source"], x["site"])) or ("", False))[1]]
+    out += ["", "| HRRR, single days, co-located pairs only (not storm windows) | Rows (days) | Mean abs err | Bias |",
+            "|---|---|---|---|"]
+    for label in RRFS_LABELS:
+        xs = [x for x in co if x["source"] == "hrrr" and x["label"] == label]
+        for title, ys in ((f"HRRR water (hrrr), {label} run, every station day", xs),
+                          (f"HRRR water (hrrr), {label} run, wet days", [x for x in xs if max(x["obs"], x["forecast"]) >= WET_DAY])):
+            out.append("| {} | {} | {} | {} |".format(title, *rrfs_cell(ys, 2)))
+    xs = [x for x in co if x["source"] == "hrrr-model" and x["counted"]]
+    out.append("| HRRR model snow (hrrr-model), {} run | {} | {} | {} |".format(RRFS_SNOW_LABEL, *rrfs_cell(xs, 1)))
+    for srcname in ("hrrr", "hrrr-model"):
+        b = [x for x in h["built"] if x["source"] == srcname]
+        sc = [x for x in scored if x["source"] == srcname]
+        out.append(f"- HRRR {srcname}: rows built {len(b)}, scored {len(sc)} ({rrfs_days(sc)})" +
+                   ("" if srcname == "hrrr" else f" ({sum(1 for x in sc if x['counted'])} on a counted report)") + ".")
+        xs = [x for x in sc if x["counted"] or srcname == "hrrr"]
+        for site in sorted({x["site"] for x in xs}):
+            txt, isco = pairs.get((srcname, site), ("model point to its gauge or stake: distance not measured: not co-located", False))
+            parts = []
+            for label in (RRFS_LABELS if srcname == "hrrr" else (RRFS_SNOW_LABEL,)):
+                ys = [x for x in xs if x["site"] == site and x["label"] == label]
+                n, mae, bias = rrfs_cell(ys, 2 if srcname == "hrrr" else 1)
+                parts.append(f"{label} n={len(ys)} ({rrfs_days(ys)})" + (f" abs err {mae} bias {bias}" if isco and mae != "—" else ""))
+            out.append(f"  - HRRR {srcname} {site}: " + ", ".join(parts) + f"; {txt}.")
+        out += no_row_line(f"HRRR {srcname}", [x for x in h["notes"] if x[0] == srcname])
+    bs = h["bscored"]
+    out.append(f"- Blend (blend): rows built {len(h['bbuilt'])}, scored {len(bs)} ({rrfs_days(bs)}); read at the site's own "
+               "coordinates (Open-Meteo), cell not stored, so it takes the RRFS pair's co-location in the pairing.")
+    out += no_row_line("Blend blend", h["bnotes"])
+    if rrfs:
+        by = {"rrfs": [x for x in rrfs[0] if x["source"] == "rrfs"],
+              "rrfs-model": [x for x in rrfs[0] if x["source"] == "rrfs-model"],
+              "hrrr": [x for x in scored if x["source"] == "hrrr"],
+              "hrrr-model": [x for x in scored if x["source"] == "hrrr-model"], "blend": bs}
+        res = paired(PAIR_SETS, by, system_day_calls(rows), rrfs[5])
+        out += ["", "| Same site-days (co-located RRFS pairs; one observation per site-day) | Member | Rows (days) | "
+                "Mean abs err | Bias |", "|---|---|---|---|---|"]
+        for kind, label, sources, errs in res:
+            setname = f"{kind}, {label}: " + " + ".join(sources)
+            for srcname in sources:
+                out.append("| {} | {} | {} | {} | {} |".format(setname, NAMES[srcname],
+                                                             *rrfs_cell(errs[srcname], 2 if kind == "water" else 1)))
+    else:
+        out.append("- Same-day pairing: no RRFS rows this run, so no pairing.")
+    return out
+
+
+def no_row_line(name, notes):
+    kinds = {}
+    for _, _, _, _, why in notes:
+        k = why.split(": ", 1)[-1] if why.startswith(("run ", "snapshot ")) else why
+        k = k.split(" at lead ")[0].split(" at hour ")[0]
+        kinds[k] = kinds.get(k, 0) + 1
+    if not kinds:
+        return []
+    return [f"  - {name}, no row (one per site, day and run label): " +
+            "; ".join(f"{v} {k}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])[:6]) + "."]
+
+
 def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
@@ -1328,6 +1666,12 @@ def main():
             rrfs = score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
         except Exception as e:  # never takes the other scores down
             print(f"RRFS scoring failed: {e!r}")
+    hrrr = None
+    if runs_dir:
+        try:
+            hrrr = score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
+        except Exception as e:  # never takes the other scores down
+            print(f"HRRR scoring failed: {e!r}")
     out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
@@ -1393,6 +1737,8 @@ def main():
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
     if rrfs:
         out += rrfs_notes(*rrfs)
+    if hrrr:
+        out += hrrr_notes(hrrr, rrfs, rows)
     out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
     (obs_dir / "latest" / "scorecard.md").write_text("\n".join(out) + "\n")

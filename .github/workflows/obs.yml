@@ -34,15 +34,16 @@ jobs:
       - name: Check out the flow branch (NBM runs, for the baseline)
         run: git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow || mkdir -p flow
 
-      # RRFS rows (Dec 16 2026): only rrfs/*.csv from the season's never-pruned archive branch (no pictures).
-      # A failed checkout leaves the argument empty: the scorecard then has no RRFS lines this run, and the
-      # RRFS ledger in scores/ keeps what was scored before.
+      # RRFS rows (Dec 16 2026): only rrfs/*.csv from the season's never-pruned archive branch (no pictures);
+      # the same files hold HRRR (part H), and runs/nbm/*.json the Blend snapshots for the same-day baseline.
+      # A failed checkout leaves the argument empty: the scorecard then has no RRFS or HRRR lines this run, and
+      # the ledgers in scores/ keep what was scored before.
       - name: Check out the RRFS save (read only)
         id: rrfs
         run: |
           b="$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')"
           if git clone -q --depth 1 --filter=blob:none --sparse --branch "$b" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" runs \
-             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv'; then
+             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json'; then
             echo "dir=runs" >> "$GITHUB_OUTPUT"
           else
             echo "dir=" >> "$GITHUB_OUTPUT"
