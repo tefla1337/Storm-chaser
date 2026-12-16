@@ -19,6 +19,8 @@ run_utc,site,part,status,detail
 2026121006,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121006,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121006,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026121006,*,H,fetch,requests=24 MB=7.6
+2026121006,*,H,done,"requests=24 MB=7.6 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026121012,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121012,*,A,fetch,requests=254 MB=79.3
 2026121012,*,A,done,"requests=254 MB=79.3 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
@@ -29,6 +31,8 @@ run_utc,site,part,status,detail
 2026121012,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121012,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121012,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026121012,*,H,fetch,requests=12 MB=4.2
+2026121012,*,H,done,"requests=12 MB=4.2 fetches=1 leads=1,23,24,25"
 2026121018,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121018,*,A,fetch,requests=236 MB=73.4
 2026121018,*,A,done,"requests=236 MB=73.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
@@ -39,3 +43,5 @@ run_utc,site,part,status,detail
 2026121018,SCEC2,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121018,SMASS,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
 2026121018,STORM,B,absent,"no picture on the plumes branch when first checked; the run is older than the pictures' 4 days, so one may have come and gone"
+2026121018,*,H,fetch,requests=6 MB=2.6
+2026121018,*,H,done,"requests=6 MB=2.6 fetches=1 leads=14,38"
