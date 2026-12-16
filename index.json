@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T04:31+00:00",
- "mb": 45.6,
+ "updated": "2026-12-16T11:31+00:00",
+ "mb": 46.0,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -118,6 +118,7 @@
   "rrfs/2026121518/SCEC2.png": "e7a4cd1b508208e9",
   "rrfs/2026121518/SMASS.png": "bf9d373ac3ba8cdd",
   "rrfs/2026121518/STORM.png": "f6199ff7b35047ab",
+  "rrfs/2026121606/JHRV.png": "43871fcf24d74e99",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -359,7 +360,8 @@
     "rrfs/2026121406/JHRV.png",
     "rrfs/2026121418/JHRV.png",
     "rrfs/2026121506/JHRV.png",
-    "rrfs/2026121518/JHRV.png"
+    "rrfs/2026121518/JHRV.png",
+    "rrfs/2026121606/JHRV.png"
    ],
    "why": {
     "ens/2026121100/GTFM.png": "cycle",
@@ -428,7 +430,8 @@
     "rrfs/2026121406/JHRV.png": "cycle",
     "rrfs/2026121418/JHRV.png": "cycle",
     "rrfs/2026121506/JHRV.png": "cycle",
-    "rrfs/2026121518/JHRV.png": "cycle"
+    "rrfs/2026121518/JHRV.png": "cycle",
+    "rrfs/2026121606/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
