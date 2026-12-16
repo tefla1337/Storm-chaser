@@ -55,6 +55,7 @@ readers to official forecasts and road conditions.
 | utah-2026-04-02 (D-2) | Laid out GFS 1.88" / 18", HRRR 1.33" / 11", RRFS ~1" / 10" through Apr 1; no own number | Storm 1 6–8" | RRFS/HRRR closer |
 | utah-2021-02-11 (D-2, temps) | GFS arctic surge possible but less likely than ECMWF/GEFS milder air | Cold air stayed east | hit |
 | utah-2021-12-14 (storm 2, D-1) | GFS-derived ~10" for LCC Thu – Fri (quick look; away, no post before storm 1) | Collins 20" / 1.11" | low (×2.0) |
+| utah-2020-01-08 (D-1 to D-6) | Downscaled NAEFS mean just over 2" / 35" at Alta through 5 pm Jan 13; all members >1" / 20"; heavier Canadian members "not likely". Jan 10: "a powderhound's dream" through Wed (away Jan 11–15) | Collins 67" / 2.89" Jan 8–13 | low (×1.9 snow, ×1.4 water); floor right; the discounted high members were closer |
 | utah-2021-02-11 (D-0, 6-day cycle) | "Low expectations" 2.5–5" water / 33–66" at Alta; NAEFS mean ~6" / 100"; surprised if much below | Alta 87" by Wed AM, 103" Feb 11–18; LCC 4.0–6.65" SWE | low (hedged under the NAEFS mean, which verified) |
 
 ## How to weight him
