@@ -23,8 +23,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          commit 80e766b not re-reviewed by ChatGPT). Next: run `score --reviewed` once, publish to `research-data` `hrrr-score/`, then the first reading
          (`sc-analyst`, Fable) under the design's rules. Snowmass at the plume point; HRRR v4 continuity is
          "most likely unchanged" (13 version numbers without notes, scorer header).
-      4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
-         the results have been seen).
+      4. Gauge-step column: merged Dec 16 (PR 36). Next: re-run `blend_score.py score --reviewed`, publish, and
+         read the column under `research/PLAN.md`'s rule.
       5. Question 4 (lead time) scorer on the Blend core data.
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
