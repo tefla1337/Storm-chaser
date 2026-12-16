@@ -277,4 +277,14 @@ with tempfile.TemporaryDirectory() as t:
     assert [r["status"] for r in log] == ["ok", "ok"]                         # logged once despite the retry
     assert A.publish(mine, "obs", res, T0) == [] and g("rev-parse", "HEAD", cwd=mine) == g("rev-parse", "origin/obs", cwd=mine)
 
+# ---- obs.yml force-pushes obs from its own checkout, so it and this lane must share one concurrency group
+def concurrency_group(name):
+    text = (pathlib.Path(__file__).parent.parent / ".github" / "workflows" / name).read_text(encoding="utf-8")
+    lines = text.splitlines()
+    i = lines.index("concurrency:")                                            # top-level block, not a job's
+    [group] = [ln.split(":", 1)[1].strip() for ln in lines[i + 1:i + 3] if ln.strip().startswith("group:")]
+    return group
+
+assert concurrency_group("obs.yml") == concurrency_group("aspen_stations.yml") == "obs"
+
 print("aspen_stations: all tests pass")
