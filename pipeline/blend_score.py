@@ -28,6 +28,10 @@ Matching (PLAN.md, "Matching the Blend's windows to observation days", fixed bef
     period (06Z / 12Z end) exists it is always the nearest (offset -2 h SNOTEL, +1 h stake); otherwise the
     nearest other one, if within MAX_OFFSET_H. The offset (period end minus the observation day's end, hours)
     is kept on every row and printed beside every table.
+
+Gauge-step column (PLAN.md, "Gauge-step column", reviewed before it is run): every range-test cell of SNOTEL gauges
+in 0.1" steps adds below and above as surely-possibly, a day's value d standing for [max(d - 0.10, 0), d + 0.10]
+and a gauge correction for [0, inf). The reported columns are unchanged; question 1 is untouched.
 """
 import csv
 import datetime as dt
@@ -51,6 +55,8 @@ XCHECK_SEASONS = [2024, 2025]
 XCHECK_WET_IN = 0.10
 VERSION_SPLIT = dt.date(2022, 7, 19)   # question 1: runs before this date are the "older Blend" (fixed before any split result: the v4.0 QPF06 patch at 54-168 h, 12z run of Jul 19 2022, NWS SCN22-47)
 RANGE_ENDS_MIN_N = 30             # question 1: a forecast-binned cell prints its 10th and 90th percentile only at this many site-days
+STEP_IN = 0.10                    # range test's gauge-step column (research/PLAN.md, "Gauge-step column"): the SNOTEL step,
+CORRECTION_IN = -0.10             # and a raw SNOTEL difference under this is a gauge correction; both as hrrr_score.py
 
 
 def season_name(y):
@@ -156,7 +162,116 @@ def load_obs(root):
     snotel, meta = bs.load_snotel(bt)
     alta = bs.load_alta(bt) if (bt / "obs" / "alta_collins_daily.csv").exists() else {}
     obs_cfg = json.loads((HERE / "obs.json").read_text())
-    return bs.obs_series(obs_cfg, snotel, meta, alta, {})
+    series = bs.obs_series(obs_cfg, snotel, meta, alta, {})
+    corr = snotel_corrections(bt / "obs" / "snotel_daily.csv")
+    names = {f"{st['name']} (SNOTEL)": st["triplet"] for site in obs_cfg["sites"] for st in site["stations"]}
+    for s in series:
+        if s["name"] in names:
+            s["corrections"] = corr.get(names[s["name"]], set())
+    return series
+
+
+def snotel_corrections(path):
+    """{triplet: {date}}: days whose raw difference of consecutive end-of-day readings is under CORRECTION_IN (a
+    gauge correction; backtest_score.snotel_water scores it as 0). The same rule as hrrr_score.snotel_obs."""
+    acc = {}
+    with open(path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            acc.setdefault(r["triplet"], {})[dt.date.fromisoformat(r["date"])] = float(r["prec"]) if r["prec"] != "" else None
+    out = {}
+    for t, a in acc.items():
+        out[t] = {d for d, v in a.items() if v is not None and a.get(d - dt.timedelta(days=1)) is not None
+                  and round(v - a[d - dt.timedelta(days=1)], 2) < CORRECTION_IN - 1e-9}
+    return out
+
+
+# ---------------------------------------------------------------- the range test's gauge-step column
+def series_step(values):
+    """The largest of 1, 0.1, 0.01, 0.001 that every value is a whole multiple of (None for no values); as
+    hrrr_score.series_step."""
+    vals = list(values)
+    if not vals:
+        return None
+    for s in (1.0, 0.1, 0.01, 0.001):
+        if all(abs(v / s - round(v / s)) < 1e-6 for v in vals):
+            return s
+    return None
+
+
+def step_fields(s, day, step):
+    """The range-test row fields of the gauge-step column for series s on day (step = series_step of its values):
+    its step, whether the day is a gauge
+    correction, and the interval [step_lo, step_hi] (in) the water that fell lies in. The interval is None unless
+    the series is SNOTEL (a difference of two readings) in 0.1" steps: [max(d - 0.10, 0), d + 0.10], rounding or
+    truncating alike; a correction day is [0, inf) (what fell is unknown)."""
+    corr = day in s.get("corrections", ())
+    if s["clock"] != "calendar day" or step is None or abs(step - STEP_IN) > 1e-9:
+        return {"step": step, "correction": corr, "step_lo": None, "step_hi": None}
+    if corr:
+        return {"step": step, "correction": True, "step_lo": 0.0, "step_hi": math.inf}
+    d = s["water"][day]
+    return {"step": step, "correction": False, "step_lo": max(d - STEP_IN, 0.0), "step_hi": d + STEP_IN}
+
+
+def step_sides(r):
+    """(surely below, possibly below, surely above, possibly above) for a range-test row with an interval; an end
+    equal to a bound is inside, compared in mm and rounded as inside()."""
+    lo = round(r["step_lo"] * bs.MM_PER_IN, 6)
+    hi = math.inf if math.isinf(r["step_hi"]) else round(r["step_hi"] * bs.MM_PER_IN, 6)
+    p10, p90 = round(r["p10"], 6), round(r["p90"], 6)
+    return hi < p10, lo < p10, lo > p90, hi > p90
+
+
+def step_text(rs):
+    """The gauge-step part of a range cell ('' when no site-day is stepped): below and above as surely–possibly, in %
+    of the cell's n, each with its site-day counts (the rounded % cannot carry the 10% rule: 10 of 96 prints as
+    10%); a site-day with no interval counts as reported, and the count of stepped ones is given when not all are."""
+    st = [r for r in rs if r.get("step_lo") is not None]
+    if not st:
+        return ""
+    n = len(rs)
+    c = [0, 0, 0, 0]
+    for r in rs:
+        if r.get("step_lo") is None:
+            k = inside(r["obs_in"], r)
+            sides = (k == "below",) * 2 + (k == "above",) * 2
+        else:
+            sides = step_sides(r)
+        c = [a + bool(x) for a, x in zip(c, sides)]
+    pc = [f"{100 * k / n:.0f}" for k in c]
+    mixed = "" if len(st) == n else f" ({len(st)} of {n} site-days; the rest as reported)"
+    return (f"; 0.1\" step{mixed}: below {pc[0]}–{pc[1]}% ({c[0]}–{c[1]} of {n}), "
+            f"above {pc[2]}–{pc[3]}% ({c[2]}–{c[3]} of {n})")
+
+
+def step_lines(rows):
+    """Each series' step and its gauge-correction days (distinct days in these rows), printed with the range tables;
+    [] when no row carries a step (rows built without the column)."""
+    if not any("step" in r for r in rows):
+        return []
+    steps, stepped, corr = {}, set(), {}
+    for r in rows:
+        steps[r["series"]] = r.get("step")
+        if r.get("step_lo") is not None:
+            stepped.add(r["series"])
+        if r.get("correction"):
+            corr.setdefault(r["series"], set()).add(r["day"])
+    st = "; ".join(f"{n} {'none' if s is None else format(s, 'g') + chr(34)}" for n, s in sorted(steps.items()))
+    co = "; ".join(f"{n} {len(corr.get(n, ()))}" for n in sorted(stepped)) or "none"
+    return [f"Each series' step (`series_step`): {st}.", "",
+            f"Gauge corrections (raw daily fall over 0.10\"; scored as 0 in the reported columns, as 0 to no upper limit "
+            f"in the step column), distinct days per stepped gauge: {co}.", ""]
+
+
+STEP_NOTE = ("**Gauge-step column** (`research/PLAN.md`, \"Gauge-step column\"; it can only take a reading away): where "
+             "a cell's site-days come from gauges read in 0.1\" steps (SNOTEL), `0.1\" step: below a–b% (i–j of n), above c–d% (k–l of n)` "
+             "gives each tail as surely–possibly, with the site-day counts: the 10% rule and any P are read from the "
+             "counts, not the rounded %. A SNOTEL day's value d stands for d - 0.10\" (not below zero) to d + "
+             "0.10\", whether the gauge rounds or truncates; a gauge correction for 0 to no upper limit; two gauges of "
+             "one site for the mean of their ends. Surely outside = the whole interval is past the bound; possibly = "
+             "any of it is; equal to a bound is inside. A tail over 10% counts only if the surely share shows it, "
+             "within 10% only if the possibly share does; otherwise it depends on the gauge step. The stake has no "
+             "step column.")
 
 
 # ---------------------------------------------------------------- item 1: daily water from the 6 h totals
@@ -221,6 +336,7 @@ def inside(obs_in, rec):
 def qmd_rows(qmd, series_list, leads=LEADS):
     rows = []
     for s in series_list:
+        step = series_step(s["water"].values())
         for day in sorted(s["water"]):
             if not bs.in_ski(day) or s["water"][day] is None:
                 continue
@@ -233,17 +349,28 @@ def qmd_rows(qmd, series_list, leads=LEADS):
                              "series": s["name"], "clock": s["clock"], "day": day, "season": bs.season_of(day),
                              "run_date": day - dt.timedelta(days=lead),
                              "lead": lead, "obs_in": s["water"][day], "p10": rec["p10"], "p50": rec["p50"],
-                             "p90": rec["p90"], "offset_h": off, "fc_in": rec["p50"] / bs.MM_PER_IN})
+                             "p90": rec["p90"], "offset_h": off, "fc_in": rec["p50"] / bs.MM_PER_IN,
+                             **step_fields(s, day, step)})
     return rows
 
 
 def qmd_site_days(rows):
     """One row per (site, clock, day, lead): two gauges under one site share one forecast, so their observed
-    water is averaged (as backtest_score.site_days) before the range test."""
+    water is averaged (as backtest_score.site_days) before the range test. The gauge-step interval of the mean is
+    the mean of the gauges' lower ends to the mean of their upper ends; if one gauge has no interval, neither has
+    the site-day (it counts as reported)."""
     g = {}
     for r in rows:
         g.setdefault((r["site"], r["clock"], r["day"], r["lead"]), []).append(r)
-    return [dict(v[0], obs_in=statistics.fmean(x["obs_in"] for x in v)) for v in g.values()]
+    out = []
+    for v in g.values():
+        r = dict(v[0], obs_in=statistics.fmean(x["obs_in"] for x in v))
+        if "step_lo" in r:
+            ok = all(x.get("step_lo") is not None for x in v)
+            r["step_lo"] = statistics.fmean(x["step_lo"] for x in v) if ok else None
+            r["step_hi"] = statistics.fmean(x["step_hi"] for x in v) if ok else None
+        out.append(r)
+    return out
 
 
 def range_cell(rs):
@@ -253,7 +380,7 @@ def range_cell(rs):
     n = len(rs)
     return (f"n={n}{bs.thin(n)}: inside {100 * c['inside'] / n:.0f}%, below {100 * c['below'] / n:.0f}%, "
             f"above {100 * c['above'] / n:.0f}%; p10 = 0 on {100 * sum(1 for r in rs if round(r['p10'], 6) == 0) / n:.0f}%, "
-            f"p90 = 0 on {100 * sum(1 for r in rs if round(r['p90'], 6) == 0) / n:.0f}%")
+            f"p90 = 0 on {100 * sum(1 for r in rs if round(r['p90'], 6) == 0) / n:.0f}%" + step_text(rs))
 
 
 def season_note(info, product):
@@ -360,6 +487,7 @@ def is_wet(r):
 
 
 def range_md(rows, info):
+    steps = step_lines(rows)
     rows = qmd_site_days(rows)
     outside = sum(1 for r in rows if qmd_version(r) is None)
     out = ["# Question 2: daily range test, the Blend's 24 h percentiles (NOAA archive)", "",
@@ -391,6 +519,9 @@ def range_md(rows, info):
            "**A column is also a set of winters** (v4.0 after the patch is early season only: November 2022 to Jan 16 2023), so a "
            "difference between columns cannot be put down to the Blend version alone.", "",
            *season_note(info, "Percentile (qmd)"), ""]
+    if any(r.get("step_lo") is not None for r in rows):
+        out += [STEP_NOTE, ""]
+    out += steps
     if outside:
         out += [f"Site-days whose run falls in no version group (left out): {outside}.", ""]
     heads = [v[3] for v in QMD_VERSIONS]
@@ -833,6 +964,9 @@ def per_gauge_q2(qrows, info, geo):
     """Question 2's range table, one gauge at a time (no two-gauge mean), both subsets, leads PER_GAUGE_LEADS."""
     heads = [v[3] for v in QMD_VERSIONS]
     out = ["## Question 2 per gauge: daily range test (06z percentiles), by Blend version", ""]
+    if any(r.get("step_lo") is not None for r in qrows):
+        out += [STEP_NOTE, ""]
+    out += step_lines(qrows)
     for lab, title in (("co-located", "Co-located gauges"),
                        ("mismatched", "Mismatched gauges (printed for completeness; not for any finding)")):
         names = [n for n in gauge_order(geo) if geo["gauges"][n]["label"] == lab]

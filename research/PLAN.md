@@ -270,6 +270,36 @@ history. **The wet-day tables (p50 at least 0.10") decide anything about how wid
 forecast's range holds a dry day trivially, so the all-days tables are context only. Leads 1 to 5 (no
 percentile period ends within 6 h of the observation day at 6 and 7).
 **Per-gauge tables exist** (`per_gauge.md` from `pipeline/blend_score.py score`, leads 1 and 2): each gauge scored alone; "co-located" = within 2.5 km of the Blend grid point its forecast was read at (`CO_LOCATED_KM`), beyond that "mismatched" and not for findings. The pooled regional figures mix both kinds. The cut is geometric but was written down after per-gauge figures existed (the by-series bias table in `q1_blend.md`; the Dec 15 exploratory lead-1 wet-day range misses, two of them on `research/backtest.md`), so it was not set blind for those cells (and the stake's own tables were already published whole); a co-located finding counts only if stated with whether it holds for the same-cell gauges alone and with the gauges within 5 km added (both marked on every row), and a cut with no gauge for the place is "not testable", not "holds".
+**Gauge-step column (definition for review, Dec 16; written after the range results and `research/backtest.md`
+Table 8 were seen, so it is reviewed before it is run).** *What it shows:* in every range-test cell, pooled
+(`q2_range.md`) and per gauge (`per_gauge.md`), whose site-days come from gauges read in 0.1" steps, the share
+below p10 and the share above p90 as a pair "surely–possibly": the share outside whatever the true water was
+within the step, and the share that could be outside. The reported inside/below/above are unchanged beside it.
+A cell printed as thin (under 20 site-days per gauge) stays n and "thin" only. *How it is computed* (as §6's
+"Gauge step", `pipeline/hrrr_score.py`): a series is stepped where it is SNOTEL and every daily value is a whole
+0.1" (`series_step`); the stake, read directly and not a difference of readings, has no step column. A SNOTEL
+day's value d is the difference of two readings in 0.1" steps, so the water that fell lies in
+[max(d − 0.10", 0), d + 0.10"] whether the gauge rounds (each reading within 0.05") or truncates (each reading up
+to 0.1" low): the interval is the same either way, so which one a gauge does need not be known. A day whose raw
+difference is under −0.10" is a gauge correction: what fell is unknown, so it stands for 0 to no upper limit
+(never surely outside; possibly above; possibly below where p10 is above 0). It stays in the cell, unlike §6,
+because the reported columns beside it score it as 0 and the column must share their n; the corrections are
+counted per gauge and printed with the tables, with each series' step. Two gauges of one site (the pooled table's mean): the mean of their lower
+ends to the mean of their upper ends. Surely below: the upper end under p10; possibly below: the lower end under
+p10; surely above: the lower end over p90; possibly above: the upper end over p90; a value equal to a bound is
+inside, as now (in mm, rounded as `inside`). So surely ≤ reported ≤ possibly on every tail. Each tail's site-day
+counts are printed beside its rounded shares, and the 10% rule and any P are read from the counts (10 of 96 is
+over 10% and prints as 10%). *What it may change
+in a reading:* it can only take one away. A tail reading over 10% (by the rule above, and any P written beside
+it as `research/backtest.md` Table 5's) counts only if the surely share shows it by the same test; a tail read
+as within 10% counts only if the possibly share is too; otherwise the tail "depends on the gauge step", neither
+a finding nor a clean bill. Every rule above still applies (v4.1 and v4.2 each, 2025–26 the check, wet-day
+tables decide, co-located gauges with the two neighbouring cuts). *What it may not change:* the reported
+columns, n, subsets, version groups, the thin rule or the pairing cut; it never makes a reading the reported
+share does not show; the step, the interval and the treatment of corrections are not changed after its results
+are seen. Question 1's tables are untouched (corrections stay 0 there; `IMPROVE.md`'s proposal to drop them is
+separate). It replaces neither of Table 8's recounts (unresolvable days counted as inside; resolvable days only,
+p10 at least 0.10"): it bounds the rate on the cell's own site-days instead of picking a subset by the forecast.
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
