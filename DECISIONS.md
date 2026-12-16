@@ -13,6 +13,12 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-16
+- Snowmass: both points keep being saved (ours and the Utah plume's); which one is scored is decided at the
+  scorecard PR, once the grid cell holding the resort is confirmed. Until then the plume's point is the
+  default for anything read off the picture. → `pipeline/plumes.json` `rrfs_plume_points`
+- The research month's next jobs and their order are approved as listed. → `TODO.md`, "Research month"
+
 ## 2026-12-15
 - PR 21 (daily RRFS save) merged; the workflow's first run on GitHub is the test. HRRR needs no daily
   save (NOAA keeps its archive since 2014): it joins the scorecard and the backtest by reading NOAA
