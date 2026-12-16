@@ -17,6 +17,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
       water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
       looked wrong".
+- [ ] **When PR 21 (RRFS save) merges (coordinator):** dispatch `rrfs_save.yml` once with `from` four days back
+      (not a plain run), wait for it to finish, then check `runs-<season>` `rrfs/*-log.csv`: every run `done` or
+      `pending`, pictures `verified` (an `unverified` "part A has no data" means the order was wrong). Then send
+      the Oct 1 backfill as separate dispatches, one at a time.
 - [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md`.
       Next: ChatGPT's re-review of the plan revision made after the archive probe (question 4, the lead
       mapping for stitched forecasts, and what question 2 can use); then the backtest code as a PR.

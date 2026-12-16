@@ -5,19 +5,23 @@ Approved Dec 15 2026 as a build-hold exception (DECISIONS.md). Nothing here scor
 
   rrfs_save.py run --out DIR --sites flow.json --plumes-cfg plumes.json [--plumes PLUMES_DIR]
                    [--from YYYY-MM-DD --to YYYY-MM-DD] [--max-minutes M] [--publish]
-  Without --from/--to: the runs that started 4 to 48 h ago (the scheduled check; idempotent).
+  Without --from/--to: the runs that started 4 to 54 h ago (the scheduled check; idempotent).
   DIR is a checkout of runs-<season>. PLUMES_DIR a checkout of the `plumes` branch (part B reads its
   rrfs/<YYYYMMDDHH>/<CODE>.png). Sites: `rrfs_sites` in plumes.json, coordinates from flow.json.
 
 WHAT IS STORED (written before any real value was read; Dec 15 2026)
 
 Part A, records. Per cycle (00/06/12/18z), for the control (rrfs.YYYYMMDD/HH/rrfs.tHHz.2dfld.3km.fNNN.conus
-.grib2) and every member folder that NOAA lists under rrfsens.YYYYMMDD/HH/ (counted and logged; not assumed
-to be five), two run-total records are read by .idx byte range: APCP "0-N hour acc" (water) and ASNOW
+.grib2) and every member folder that NOAA lists under rrfsens.YYYYMMDD/HH/ (listed and logged; a member named in
+`rrfs_members` in plumes.json that NOAA does not list is a gap, so a change at NOAA shows as a gap until the
+config is edited; a listed member not in the config is fetched and named in the log), two run-total records are read by .idx byte range: APCP "0-N hour acc" (water) and ASNOW
 "0-N hour acc" (the model's own snowfall). Why run totals: the member files carry ASNOW only as a run total
 (no hourly ASNOW in the .idx, checked Dec 15), and a 24 h total is the difference of two run totals, so one
 record per variable per stored hour does both variables the same way. Stored hours (leads): every lead
-1..60 whose valid clock hour is 06, 07, 11 or 12 UTC, plus f060 (the end of the run): 9 to 12 leads a cycle.
+1..60 whose valid clock hour is 06, 07, 08, 11, 12 or 13 UTC, plus f060 (the end of the run): 13 to 18 leads a
+cycle. Why those hours: 07Z ends our calendar day MT (MST midnight), 08Z the SNOTEL day (midnight PST, all
+year; research-data clocks/CLOCKS.md), 11-13Z the 4-6 am MST report mornings, 06Z the MDT midnight.
+(Added Dec 16 after review: 08Z and 13Z.)
 Header checks before a value is used: the .idx line (run date, variable, surface, period 0-N, ENS=+n for
 member n and no ENS label for the control) and the GRIB message (analysis time = run, step units hours,
 steps 0..N, discipline/category/number 0/1/8 for APCP or 0/1/29 for ASNOW, surface, template 8 for the
@@ -29,8 +33,8 @@ WINDOW RULE (for a later scorer; `window_total` below). The 24 h total ending at
 T(E) - T(E - 24 h), where T(h) is a stored run total at lead h, and T(0) = 0 by definition (an accumulation
 over no time; no record is read for it). A window is built only if 0 <= E - 24 h and E <= 60 h, and only
 from stored values of the same run, member and site; a missing value gives no window. Because the stored
-leads are the clock hours 06/07/11/12Z, every 24 h window ending at 06z, 07z, 11z or 12z that fits inside
-a run can be built. A window whose difference is negative by more than 0.005" is refused (run totals
+leads are those clock hours, every 24 h window ending at 06, 07, 08, 11, 12 or 13Z that fits inside a run
+can be built. A window whose difference is negative by more than 0.005" is refused (run totals
 cannot fall).
 
 Part B, the picture. From the two top panels ("Accumulated Precipitation", "Accumulated Snow"): the mean
@@ -76,10 +80,16 @@ ROW FORMAT (rrfs/<YYYYMMDD>.csv, one file per UTC day of the run start; both par
   status      A: ok. B: verified | unverified | not_recoverable (hidden members)
   note        B: why unverified; "clipped" where the line sat on the zero line; tolerance used
 Log: rrfs/<YYYYMMDD>-log.csv, columns run_utc, site, part, status, detail. Part A: `members` (count and
-names), `gap` (what is missing), `done` (requests and MB downloaded). Part B: verified / unverified / refused
-with the reason, `missing` (hours where the mean line could not be found, e.g. under the legend).
-Resume: a run with a part A `done` line, or a (run, site) with a part B line, is never fetched again.
-A run that is not complete within 12 h of its start is stored with its gaps and marked done.
+names), `fetch` (requests and MB of each attempt), `pending` (missing so far, retried), `gap` (missing
+for good), `done` (totals over all attempts). Part B: verified / unverified / refused with the reason (a
+damaged or non-PNG file is refused too), `missing` (hours where the mean line could not be found, e.g. under
+the legend), `absent` (no picture by the time the run is 48 h old).
+Resume and gaps: a run with anything missing keeps what was stored, logs `pending`, and each check fetches only
+what is still missing until the run is 48 h old (FINAL_AGE_H); then the rest becomes `gap` and a `done` line
+is written. A run with a part A `done` line, or a (run, site) with a part B line, is never fetched again.
+Part B reads a picture once part A is done (or the run is 48 h old). A picture whose run is older than the
+scheduled window when first seen (e.g. after an outage) is read with no part A and stays `unverified`: run the
+first dispatch, and any catch-up, with --from four days back so part A comes first.
 Pictures: the 18z run's plume for each site is also kept, shrunk to a 64-colour palette PNG at full size, as
 rrfs/png/<YYYYMMDD>18/<CODE>.png (Aybars, Dec 15). Part B always reads the original from the plumes branch.
 """
@@ -101,10 +111,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from blend_archive_fetch import Client, Grid, NotFound, acc_hours, parse_idx  # noqa: E402
 
 BUCKET = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
-CLOCK_HOURS = (6, 7, 11, 12)
+CLOCK_HOURS = (6, 7, 8, 11, 12, 13)
 MAX_LEAD = 60
 CYCLES = (0, 6, 12, 18)
-FINAL_AGE_H = 12      # a run still incomplete this long after its start is stored with its gaps
+FINAL_AGE_H = 48      # a run with anything missing is retried until this age; then its gaps are final
+WINDOW_H = 54         # the scheduled check looks this far back, so a run is finalized once it passes 48 h
 EARLIEST_H = 4        # runs post ~5 h after their start
 TOL_PX = 2.5
 NEG_WINDOW_IN = 0.005
@@ -206,12 +217,17 @@ def list_members(client, run):
     return sorted(set(re.findall(r"<Prefix>rrfsens\.\d{8}/\d{2}/(m\d{3})/</Prefix>", body)))
 
 
-def fetch_run(client, run, grid, decoder=decode):
-    """(rows, gaps, members, complete). rows are part A rows; gaps are strings; complete = no gaps."""
-    members = ["control"] + list_members(client, run)
+def fetch_run(client, run, grid, expected, decoder=decode, have=frozenset()):
+    """(rows, gaps, listed). Fetches the control and every member folder NOAA lists for the run; a member in
+    `expected` (config) that is not listed is a gap. Records already stored, `have` = {(member, lead, var)},
+    are not fetched again. rows are part A rows; gaps are strings."""
+    listed = list_members(client, run)
+    gaps = [f"{m}: member folder not listed" for m in expected if m not in listed]
+    members = ["control"] + listed
     leads = stored_leads(run.hour)
-    gaps, jobs = [], []
-    idx_futs = {client.pool.submit(client.get, file_path(run, m, h) + ".idx"): (m, h) for m in members for h in leads}
+    jobs = []
+    pairs = [(m, h) for m in members for h in leads if not all((m, h, v) in have for v in PARAMS)]
+    idx_futs = {client.pool.submit(client.get, file_path(run, m, h) + ".idx"): (m, h) for m, h in pairs}
     for f in cf.as_completed(idx_futs):
         m, h = idx_futs[f]
         try:
@@ -220,6 +236,8 @@ def fetch_run(client, run, grid, decoder=decode):
             gaps.append(f"{m} f{h:03d}: file missing")
             continue
         for var in PARAMS:  # one variable's missing record does not cost the other
+            if (m, h, var) in have:
+                continue
             try:
                 jobs += [(m, h, var, r) for r in select_records(recs, run, m, h, var).values()]
             except ValueError as e:
@@ -251,7 +269,7 @@ def fetch_run(client, run, grid, decoder=decode):
                          "value_in": f"{v * to_in:.4f}", "file_value": f"{v:.6g}", "file_units": units,
                          "point_lat": f"{p['lat']:.4f}", "point_lon": f"{p['lon']:.4f}", "point_km": f"{p['km']:.2f}",
                          "status": "ok", "note": ""})
-    return rows, sorted(gaps), members, not gaps
+    return rows, sorted(gaps), listed
 
 
 # ================================================================ window rule (for the scorer)
@@ -576,7 +594,12 @@ def read_plume(path, run, code, site_ll):
     """Everything part B reads from one picture, or raises Refused with the reason."""
     import numpy as np
     from PIL import Image
-    img = Image.open(path).convert("RGB")
+    try:
+        img = Image.open(path)
+        img.load()
+        img = img.convert("RGB")
+    except (OSError, SyntaxError, ValueError) as e:  # empty, truncated, or not an image (e.g. an error page)
+        raise Refused(f"not a readable picture: {type(e).__name__}: {e}") from None
     a = np.asarray(img).astype(int)
     frames = find_frames(a)
     if len(frames) != 6:
@@ -721,14 +744,15 @@ class Store:
     def b_done(self, run_utc, code):
         return any(r["part"] == "B" and r["site"] == code for r in self.log(run_utc))
 
-    def put(self, run_utc, part, site, rows, logs):
-        """Replace this run's rows for the part (and site, for B), append the log lines, write the day."""
+    def put(self, run_utc, part, site, rows, logs, keep_status=()):
+        """Replace this run's rows for the part (and site, for B) and its log lines (except those whose status
+        is in keep_status), add the new log lines, write the day."""
         day = run_utc[:8]
         old_rows, old_log = self._load(day)
         keep = [r for r in old_rows if not (r["run_utc"] == run_utc and r["part"] == part
                                             and (site is None or r["site"] == site))]
-        keep_log = [r for r in old_log if not (r["run_utc"] == run_utc and r["part"] == part
-                                               and (site is None or r["site"] == site))]
+        keep_log = [r for r in old_log if r["status"] in keep_status or not (
+            r["run_utc"] == run_utc and r["part"] == part and (site is None or r["site"] == site))]
         new = keep + rows
         new.sort(key=lambda r: (r["run_utc"], r["site"], r["part"], r["var"], r["member"], int(r["lead_h"])))
         new_log = keep_log + [{"run_utc": run_utc, "site": s, "part": part, "status": st, "detail": d}
@@ -756,13 +780,13 @@ class Store:
 
 # ================================================================ driver
 def due_runs(now, start=None, end=None):
-    """Run starts to consider: [start, end] days (UTC) inclusive, else 4 to 48 h before now."""
+    """Run starts to consider: [start, end] days (UTC) inclusive, else 4 to 54 h before now."""
     if start:
         d0 = dt.datetime.combine(start, dt.time())
         d1 = dt.datetime.combine(end or now.date(), dt.time(23))
         lo, hi = d0, min(d1, now - dt.timedelta(hours=EARLIEST_H))
     else:
-        lo, hi = now - dt.timedelta(hours=48), now - dt.timedelta(hours=EARLIEST_H)
+        lo, hi = now - dt.timedelta(hours=WINDOW_H), now - dt.timedelta(hours=EARLIEST_H)
     out, r = [], dt.datetime(lo.year, lo.month, lo.day)
     while r <= hi:
         if r >= lo and r.hour in CYCLES:
@@ -771,35 +795,44 @@ def due_runs(now, start=None, end=None):
     return out
 
 
-def do_part_a(store, client, grid, run, now, decoder=decode):
-    """Fetch one run unless done. Returns 'done' | 'waiting' | 'skipped'."""
+def do_part_a(store, client, grid, run, now, expected, decoder=decode):
+    """Fetch what is still missing for one run unless it is done. Returns 'done' | 'waiting' | 'skipped'.
+    While the run is younger than FINAL_AGE_H, anything missing is logged `pending` and the next check fetches
+    only that; after it, what is still missing becomes a final `gap` and the run is marked `done`."""
     ru = f"{run:%Y%m%d%H}"
     if store.a_done(ru):
         return "skipped"
-    age_h = (now - run).total_seconds() / 3600
+    final = (now - run).total_seconds() / 3600 >= FINAL_AGE_H
     req0, b0 = client.requests, client.bytes
+    old = [r for r in store.rows(ru) if r["part"] == "A"]
+    have = {(r["member"], int(r["lead_h"]), r["var"]) for r in old}
     try:
         client.get(file_path(run, "control", stored_leads(run.hour)[0]) + ".idx")
         posted = True
     except NotFound:
         posted = bool(list_members(client, run))
-    if not posted:
-        if age_h < FINAL_AGE_H:
+    if not posted and not old:
+        if not final:
             return "waiting"
         store.put(ru, "A", None, [], [("*", "gap", "cycle missing: no control .idx and no member folders"),
-                                      ("*", "done", f"requests={client.requests - req0} MB=0.0")])
+                                      ("*", "done", "requests=0 MB=0.0 fetches=0")], keep_status={"fetch"})
         return "done"
-    rows, gaps, members, complete = fetch_run(client, run, grid, decoder)
-    if not complete and age_h < FINAL_AGE_H:
-        return "waiting"
-    logs = [("*", "members", f"n={len(members) - 1} besides the control: {' '.join(members[1:]) or 'none'}")]
-    if len(members) == 1:
-        logs.append(("*", "gap", "no member folders listed"))
-    logs += [("*", "gap", g) for g in gaps]
-    logs.append(("*", "done", f"requests={client.requests - req0} MB={(client.bytes - b0) / 1e6:.1f} "
-                              f"leads={','.join(map(str, stored_leads(run.hour)))}"))
-    store.put(ru, "A", None, rows, logs)
-    return "done"
+    rows, gaps, listed = fetch_run(client, run, grid, expected, decoder, have)
+    extra = [m for m in listed if m not in expected]
+    logs = [("*", "members", f"n={len(listed)} listed besides the control: {' '.join(listed) or 'none'}"
+                             + (f"; not in rrfs_members: {' '.join(extra)}" if extra else "")),
+            ("*", "fetch", f"requests={client.requests - req0} MB={(client.bytes - b0) / 1e6:.1f}")]
+    if not gaps or final:
+        fetches = [r for r in store.log(ru) if r["part"] == "A" and r["status"] == "fetch"] + [{"detail": logs[1][2]}]
+        req = sum(int(re.search(r"requests=(\d+)", f["detail"]).group(1)) for f in fetches)
+        mb = sum(float(re.search(r"MB=([\d.]+)", f["detail"]).group(1)) for f in fetches)
+        logs += [("*", "gap", g) for g in gaps]
+        logs.append(("*", "done", f"requests={req} MB={mb:.1f} fetches={len(fetches)} "
+                                  f"leads={','.join(map(str, stored_leads(run.hour)))}"))
+        store.put(ru, "A", None, old + rows, logs, keep_status={"fetch"})
+        return "done"
+    store.put(ru, "A", None, old + rows, logs + [("*", "pending", g) for g in gaps], keep_status={"fetch"})
+    return "waiting"
 
 
 def do_part_b(store, plumes_dir, run, code, site_ll, now):
@@ -825,8 +858,29 @@ def do_part_b(store, plumes_dir, run, code, site_ll, now):
             logs.append((code, "missing", "; ".join(f"{v} mean not found at hours {m}" for v, m in miss.items())))
         store.put(ru, "B", code, rows, logs)
     if run.hour == PNG_KEEP_CYCLE:
-        shrink_png(src, store.root / "png" / ru / f"{code}.png")
+        try:
+            shrink_png(src, store.root / "png" / ru / f"{code}.png")
+        except (OSError, SyntaxError, ValueError):
+            pass  # an unreadable picture is already logged as refused
     return "done"
+
+
+def log_absent(store, plumes_dir, run, codes, now):
+    """Once a run is past FINAL_AGE_H, a site with no picture and no part B line gets an `absent` line, so
+    "no picture" can be told from "the lane did not run". Needs a plumes checkout. Returns the codes logged."""
+    ru = f"{run:%Y%m%d%H}"
+    age = (now - run).total_seconds() / 3600
+    if age < FINAL_AGE_H or not (pathlib.Path(plumes_dir) / "rrfs").is_dir():
+        return []
+    out = []
+    for c in codes:
+        if store.b_done(ru, c) or (pathlib.Path(plumes_dir) / "rrfs" / ru / f"{c}.png").exists():
+            continue
+        why = ("no picture on the plumes branch 48 h after the run" if age < 96 else
+               "no picture on the plumes branch (it keeps 4 days; this run is older, so it may have been pruned)")
+        store.put(ru, "B", c, [], [(c, "absent", why)])
+        out.append(c)
+    return out
 
 
 def git(d, *args, check=True):
@@ -874,7 +928,7 @@ def cmd_run(a):
             break
         b0 = client.bytes
         try:
-            st = do_part_a(store, client, grid, run, now)
+            st = do_part_a(store, client, grid, run, now, pc["rrfs_members"])
         except Exception as e:  # nothing stored for this run; the next check retries it
             print(f"::warning::{run:%Y%m%d%H} part A: {e}")
             continue
@@ -894,6 +948,10 @@ def cmd_run(a):
                     continue
                 if st != "absent":
                     print(f"{rdir.name} {c} part B {st}", flush=True)
+        for run in due_runs(now, start, end):
+            gone = log_absent(store, a.plumes, run, codes, now)
+            if gone:
+                print(f"{run:%Y%m%d%H} part B absent: {' '.join(gone)}", flush=True)
     print(f"downloaded {client.bytes / 1e6:.1f} MB in {client.requests} requests")
     if a.publish:
         publish(a.out, a.branch, f"RRFS save {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}")
