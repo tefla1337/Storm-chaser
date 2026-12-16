@@ -9,6 +9,15 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **RRFS is read as pictures and never scored, though NOAA publishes its numbers.** `pipeline/SCAN.md`
+  ("No RRFS rows in the scorecard") says the Utah site gives RRFS only as images, kept four days, and waits
+  for a text product. NOAA's operational archive has the deterministic run and every ensemble member as
+  GRIB with an `.idx` since Aug–Sep 2026, water and snowfall as records under 1 MB (`research-data`,
+  `shortrange-probe/PROBE.md`). Without a daily save there is no RRFS record to score next winter either,
+  and NOAA's retention is not known. Proposal (a live-lane change, so a build-hold exception for Aybars):
+  after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
+  day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
+  (Claude, Dec 15)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
   windows, 13 for 7-day), so a storm that follows a bigger one closely comes back as a smaller window
