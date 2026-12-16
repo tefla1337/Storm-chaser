@@ -41,7 +41,10 @@ process, advocate.
   mountain would let any 24 h window be built, for water as well as snow. Proposal: a small daily save of
   both tables to `obs` (one fetch after 07:05 MT; a build-hold exception for Aybars to approve), then source
   the stations' positions and heights and confirm the clock before any row is scored. Each day not saved is
-  lost. (Claude, Dec 16)
+  lost. **Approved Dec 16; lane being built.** Related, for the HRRR scorer's design (before results are
+  read): Aybars cares about the upper mountain, and the model's nearest cell sits 215 to 494 m below 7 of 10
+  resort points; PR 26 stores the 3x3 block, so define which cell stands for the upper mountain (for
+  example the one nearest the stake's height) in the design, not after. (Claude, Dec 16)
 - [accuracy] **RRFS is read as pictures and never scored, though NOAA publishes its numbers.** `pipeline/SCAN.md`
   ("No RRFS rows in the scorecard") says the Utah site gives RRFS only as images, kept four days, and waits
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as

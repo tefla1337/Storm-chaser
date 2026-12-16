@@ -28,7 +28,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
       1. RRFS save's backfill to Oct 1 (item above).
       2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are merged (PR 25); no Snowmass
-         row is scored yet (no stated report time), so the Snowmass point choice waits for one.
+         row is scored yet (no stated report time). When one is, score it at the plume point (`DECISIONS.md`,
+         Dec 16); the scorer reads the site point today.
       3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
          day 2, water and snowfall; then its scorer, with the resorts' daily snow as Colorado's yardstick. The
          full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
