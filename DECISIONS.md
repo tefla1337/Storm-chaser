@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- The daily scan logs a forecast row for Winter Park, A-Basin and Copper on every day the brief gives them
+  an amount, whatever the water cutoff (they had no rows through Dec 15, so Divide misses never reached the
+  scorecard). → `pipeline/SCAN.md` Write step 4
 - RRFS goes into the live scorecard: its own PR right after the daily save merges, since it reads the
   save's output; SCAN.md's two prerequisites still apply. → `pipeline/SCAN.md` "No RRFS rows in the scorecard"
 - RRFS plume pictures are fetched indefinitely (the Jan 3 2027 end date on fetching is dropped; the
