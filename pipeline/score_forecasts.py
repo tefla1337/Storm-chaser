@@ -68,6 +68,69 @@ defined. It names no cause: a water call inside its range does not show the rati
 amount must be finite and nonnegative. A snow miss also carries a note on how the SNOTEL water call for
 the same row did, kept separate; that too is a description (different place, calendar days). Per-storm rates use only a final call issued before the
 storm's first morning that covers all of it. Stakes differ by resort, so compare a site with itself.
+
+RRFS rows (Dec 16 2026; Aybars, DECISIONS.md Dec 15). Optional 4th argument: a checkout of runs-<season> holding
+rrfs/ (pipeline/rrfs_save.py; its header has the stored row format). Without it nothing below runs and every
+output is what it was. The scorer builds the rows itself; nobody types them, and none goes in forecasts.csv.
+  Sources, each scored apart:
+    rrfs        mean over the control and every member the save's log lists for that run ("members" line) of
+                NOAA's water (apcp), against SNOTEL water for one station day.
+    rrfs-model  the same mean of the model's own snowfall (asnow), against the resort's report for one morning.
+    rrfs-utah   the Utah plume's own mean snow line (part B, member "mean", var snow_utah), same morning.
+  A missing member, lead or reading gives no row and a note, never a mean of fewer members. A row has no range
+  (the ensemble mean only); error = RRFS minus observed.
+  Points: rrfs and rrfs-model read the site's own point (<CODE>), rrfs-utah the picture's point (part B <CODE>,
+  which is the plume's; for Snowmass that is rrfs_plume_points in plumes.json). Snowmass is open until Aybars
+  decides (DECISIONS.md Dec 16): RRFS_POINT below holds the default and nothing else.
+  Windows (both ends must be stored values of the same run; the 24 h total is T(E) - T(S) of run totals):
+    station day D: SNOTEL's day is midnight to midnight PST all year, D 08Z to D+1 08Z (research-data
+      clocks/CLOCKS.md). The save stores 08Z: an exact match. The system's water rows are logged in calendar
+      days MT (07Z in winter) and that 1 h is not corrected for them (above); RRFS rows are matched to the
+      observation instead, so the two sources sit 1 h apart (2 h in daylight time) and are not on identical windows.
+    report morning M: from the stake's report time (obs.json "reports", primary entry, report_mt) on M-1 to
+      the same clock on M. report_mt is an MT wall clock ("05:00": 12Z in standard time, 11Z in daylight time),
+      or a standard-time clock all year when it ends in " MST" (Alta's "04:00 MST" = 11Z all year: the
+      University of Utah Alta-Collins readme times the observations in LST; obs.json's note). A stake with no
+      report_mt (Targhee unstated, Copper "about 4 to 4:30", Snowmass unconfirmed, Winter Park since Dec 16)
+      gets no row and says so. A time off the whole hour or off 06/07/08/11/12/13Z is never moved to the
+      nearest stored hour.
+  Which run (UTC; runs every 6 h, 60 h long; written Dec 16 before anything was scored):
+    R covers [S, E] iff R <= S and R + 60 h >= E.  posted(R) = R + 5 h.
+    Water (station day D), two labels:
+      night-before: the latest covering R with R + 5 h <= 20:00 MT on D-1.
+      morning-of:   the latest covering R with R + 5 h <= 06:00 MT on D.
+    Snow (report morning M), one label, latest-covering: the latest R <= S (no posting cutoff). Any later run
+    starts inside the window, so a night-before and a morning-of label would name this same run.
+    The 5 h: the plumes branch's publish-times.csv logs the Utah site's Last-Modified for 8 RRFS runs (Dec 14-16),
+    4.97-5.02 h after the run starts; NOAA's files ~3.5 h (rrfs_save.py header). The later one keeps all three
+    sources on the same run, one Aybars could have seen. Why 20:00 and 06:00: runs post at about 16:00 (18z), 22:00 (00z), 04:00 (06z) and 10:00 MST
+    (12z), so each cutoff sits 2-4 h from a posting time and a delay off by an hour or two does not change the
+    run. Worked out in MST: station day D (S = D 08Z, E = D+1 08Z; covering runs 00z D-1 .. 06z D):
+    night-before = 18z D-1 (posts 16:00 MST D-1), morning-of = 06z D (posts 04:00 MST D); daylight time moves
+    each posting an hour later on the clock and changes neither. Report morning M at 05:00 MST (S = M-1 12Z):
+    12z M-1, on screen from about 10:00 MST M-1. In daylight time 05:00 MDT is S = M-1 11Z, so the run is 06z
+    M-1, on screen from about 05:00 MDT M-1. Alta (04:00 MST all year, S = M-1 11Z): 06z M-1, from about
+    04:00 MST (05:00 MDT). None of these is the 20:00 look the night before.
+    The chosen run is never replaced by an older one when the save lacks it: no row, a note.
+  Unverified pictures: rrfs-utah uses only charts the save marked `verified` (its self-check against NOAA's
+  members). Charts `unverified` or `refused` are left out and counted, with NOAA's water mean on those
+  chart-days against the kept ones, so a wet-chart bias shows; `absent` (no picture) is counted apart. No value
+  is made up for an unread chart.
+  Coverage: RRFS rows are never forecast rows, so they never cover a storm in the "no forecast logged" list
+  (that list counts source "system" only; test_rrfs_score.py checks it).
+  Scored population: every station day (rrfs) and every report morning with a report (rrfs-model, rrfs-utah),
+  dry ones too, so it differs from the system's logged rows; the water table also shows wet days (either side
+  >= WET_DAY). A cell under RRFS_THIN rows prints n and no statistic (ROADMAP §3's thin line); n is printed
+  with its distinct days.
+  Pairing (PR 25 review): every site line gives the distance from the saved model point to the gauge(s) or
+  stake it is scored against, labelled with blend_score.py's cuts (RRFS_CO_LOCATED_KM, RRFS_WIDER_KM). Pooled
+  statistics use co-located pairs only; other sites print n and no statistic. Gauge positions: obs.json (AWDB);
+  stake positions: only the Alta-Collins plot (flow.json's CLN point, as blend_score.gauge_meta); every other
+  stake prints "distance not measured" and is not co-located. A site mean over two gauges is co-located only
+  if both are.
+  Outputs: scores/rrfs_ledger.csv (append-only, like ledger.csv: SNOTEL snapshots age out after 30 days, the
+  ledger keeps the score; a snow row whose stake loses its report_mt is invalidated), scores/scored_rrfs.csv
+  (latest), and the scorecard's RRFS subsection, in its own table (single days, not storm windows).
 """
 import csv
 import datetime as dt
@@ -665,9 +728,483 @@ def snow_section(scored, waiting, unscorable, windows=()):
     return out + [""]
 
 
+# ---------------------------------------------------------------- RRFS rows (Dec 16 2026; rule in the header)
+UTC = dt.timezone.utc
+PST = dt.timezone(dt.timedelta(hours=-8))   # SNOTEL's day, all year
+MST = dt.timezone(dt.timedelta(hours=-7))   # a report_mt ending in " MST" (Alta: LST all year)
+RRFS_SCORER = "2026-12-16r1"
+RRFS_SOURCES = ("rrfs", "rrfs-model", "rrfs-utah")
+RRFS_LABELS = ("night-before", "morning-of")   # water only
+RRFS_SNOW_LABEL = "latest-covering"           # snow: the latest run covering the whole report day
+RRFS_CYCLE_H = 6
+RRFS_LEAD_H = 60
+RRFS_STORED_Z = (6, 7, 8, 11, 12, 13)        # rrfs_save.CLOCK_HOURS: the only hours part A keeps (plus f060)
+RRFS_POST_H = 5
+RRFS_EVENING = dt.time(20, 0)                # MT, the day before
+RRFS_MORNING = dt.time(6, 0)                 # MT, the day itself
+RRFS_THIN = 20                               # ROADMAP §3: under 20 site-days a cell is too thin to test
+RRFS_NEG_IN = 0.005                          # rrfs_save.NEG_WINDOW_IN: run totals cannot fall
+RRFS_CO_LOCATED_KM = 2.5                     # = blend_score.CO_LOCATED_KM (its comment has the rule's history);
+RRFS_WIDER_KM = 5.0                          # = blend_score.WIDER_KM. Mirrored, not imported: test_rrfs_score.py checks
+RRFS_STAKE_AT_FLOW = ("CLN",)                # flow.json's CLN point is the Alta-Collins plot (blend_score.gauge_meta);
+                                             # no other stake's position has a source in the repo
+# Snowmass default until Aybars decides (DECISIONS.md Dec 16): which saved point each source reads.
+RRFS_POINT = {"rrfs": "site", "rrfs-model": "site", "rrfs-utah": "plume"}
+RRFS_LEDGER = ["key", "revision", "recorded_utc", "scorer", "source", "site", "day", "label", "run",
+               "window_utc", "point", "members", "forecast", "obs", "obs_detail", "counted", "reason"]
+
+
+def rrfs_run_id(t):
+    return t.astimezone(UTC).strftime("%Y%m%d%H")
+
+
+def rrfs_run_time(s):
+    return dt.datetime.strptime(s, "%Y%m%d%H").replace(tzinfo=UTC)
+
+
+def load_rrfs(runs_dir):
+    """Read rrfs/*.csv and *-log.csv from a runs-<season> checkout.
+    Returns {"a": {(run, site, member, var): {lead: inches}}, "b": {(run, site, var): {lead: inches}} (mean line),
+    "members": {run: [control, m001, ...]}, "bstat": {(run, site): (status, detail)}, "points": {site: (lat, lon, km)},
+    "runs": set of run ids with part A rows}."""
+    st_ = {"a": {}, "b": {}, "members": {}, "bstat": {}, "points": {}, "bpoints": {}, "runs": set()}
+    folder = pathlib.Path(runs_dir) / "rrfs"
+    for f in sorted(folder.glob("*-log.csv")):
+        with f.open() as fh:
+            for r in csv.DictReader(fh):
+                if r["part"] == "A" and r["status"] == "members":
+                    names = (r["detail"].split(":", 1)[1].split() if ":" in r["detail"] else [])
+                    st_["members"][r["run_utc"]] = ["control"] + names
+                elif r["part"] == "B" and r["status"] in ("verified", "unverified", "refused", "absent"):
+                    st_["bstat"][(r["run_utc"], r["site"])] = (r["status"], r["detail"])
+    for f in sorted(folder.glob("*.csv")):
+        if f.name.endswith("-log.csv"):
+            continue
+        with f.open() as fh:
+            for r in csv.DictReader(fh):
+                if r["part"] == "A":
+                    try:
+                        v = float(r["value_in"])
+                    except ValueError:
+                        continue
+                    st_["a"].setdefault((r["run_utc"], r["site"], r["member"], r["var"]), {})[int(r["lead_h"])] = v
+                    st_["runs"].add(r["run_utc"])
+                    st_["points"][r["site"]] = (r["point_lat"], r["point_lon"], r["point_km"])
+                elif r["part"] == "B" and r["member"] == "mean" and r["value_in"] != "":
+                    st_["b"].setdefault((r["run_utc"], r["site"], r["var"]), {})[int(r["lead_h"])] = float(r["value_in"])
+                    st_["bpoints"][r["site"]] = (r["point_lat"], r["point_lon"], r["point_km"])
+    return st_
+
+
+def report_clocks(main_dir):
+    """site code -> "HH:MM" (MT wall clock) of its primary stake's report, or None where obs.json has none."""
+    try:
+        cfg = json.loads((main_dir / "pipeline" / "obs.json").read_text())
+    except Exception:
+        return {}
+    return {code: next((r.get("report_mt") for r in reps if r.get("primary")), None)
+            for code, reps in (cfg.get("reports") or {}).items()}
+
+
+def station_day_window(day):
+    """SNOTEL's day D: midnight to midnight PST, in UTC."""
+    s = dt.datetime.combine(day, dt.time(0), PST).astimezone(UTC)
+    return s, s + dt.timedelta(hours=24)
+
+
+def report_window(morning, hhmm):
+    """(S, E, reason). The stake's report clock (MT wall clock, or MST all year if it ends " MST") on morning-1
+    to the same clock on morning."""
+    if not hhmm:
+        return None, None, "no report time for this stake in obs.json (report_mt)"
+    tz = MST if hhmm.endswith(" MST") else MT
+    h, m = (int(x) for x in hhmm.split()[0].split(":"))
+    e = dt.datetime.combine(morning, dt.time(h, m), tz).astimezone(UTC)
+    s = dt.datetime.combine(morning - dt.timedelta(1), dt.time(h, m), tz).astimezone(UTC)
+    return s, e, None
+
+
+def stored_hours_reason(s, e):
+    """Why part A (stored only at 06/07/08/11/12/13Z) cannot give this window exactly, or None."""
+    for t in (s, e):
+        if t.minute or t.second or t.hour not in RRFS_STORED_Z:
+            return (f"window {s:%H:%M}Z-{e:%H:%M}Z: {t:%H:%M}Z is not a stored hour (06/07/08/11/12/13Z); "
+                    "not moved to the nearest one")
+    return None
+
+
+def pick_run(s, e, cutoff):
+    """Latest run R on the 6-hourly grid with R <= s, R + 60 h >= e and R + 5 h <= cutoff; None if none."""
+    latest = min(s, cutoff - dt.timedelta(hours=RRFS_POST_H)).astimezone(UTC)
+    r = latest.replace(minute=0, second=0, microsecond=0)
+    r -= dt.timedelta(hours=r.hour % RRFS_CYCLE_H)
+    if r > latest:
+        r -= dt.timedelta(hours=RRFS_CYCLE_H)
+    return r if r + dt.timedelta(hours=RRFS_LEAD_H) >= e else None
+
+
+def rrfs_cutoffs(day):
+    """{label: posting deadline (UTC)} for an observation day."""
+    return {"night-before": dt.datetime.combine(day - dt.timedelta(1), RRFS_EVENING, MT).astimezone(UTC),
+            "morning-of": dt.datetime.combine(day, RRFS_MORNING, MT).astimezone(UTC)}
+
+
+def _leads(run, s, e):
+    rt = rrfs_run_time(run)
+    return round((s - rt).total_seconds() / 3600), round((e - rt).total_seconds() / 3600)
+
+
+def member_mean(store, run, site, var, s, e):
+    """(mean inches, n members, reason). Every member the save's log lists for the run, or nothing."""
+    names = store["members"].get(run)
+    if run not in store["runs"]:
+        return None, 0, f"run {run}: not in the save"
+    if not names:
+        return None, 0, f"run {run}: no members line in the save's log"
+    sh, eh = _leads(run, s, e)
+    vals = []
+    for m in names:
+        t = store["a"].get((run, site, m, var)) or {}
+        lo, hi = (0.0 if sh == 0 else t.get(sh)), t.get(eh)
+        if lo is None or hi is None:
+            return None, 0, f"run {run} {site}: {m} has no stored {var} at lead {sh if lo is None else eh}"
+        if hi - lo < -RRFS_NEG_IN:
+            return None, 0, f"run {run} {site}: {m} {var} falls {hi - lo:.4f} over the window"
+        vals.append(max(hi - lo, 0.0))
+    return round(sum(vals) / len(vals), 4), len(vals), None
+
+
+def utah_mean(store, run, site, s, e):
+    """(inches, status, reason) from the picture's mean snow line, verified charts only. The reading at the
+    window's start is used even at lead 0 (a line on the zero line is read half a line width up; differencing
+    two such readings cancels that)."""
+    status, detail = store["bstat"].get((run, site), (None, ""))
+    if status != "verified":
+        return None, status or "not read", f"run {run} {site}: chart {status or 'not read'}{': ' + detail if detail else ''}"
+    t = store["b"].get((run, site, "snow_utah")) or {}
+    sh, eh = _leads(run, s, e)
+    lo, hi = t.get(sh), t.get(eh)
+    if lo is None or hi is None:
+        return None, "verified", f"run {run} {site}: no mean snow reading at hour {sh if lo is None else eh}"
+    if hi - lo < -RRFS_NEG_IN:
+        return None, "verified", f"run {run} {site}: mean snow falls {hi - lo:.4f} over the window"
+    return round(max(hi - lo, 0.0), 4), "verified", None
+
+
+def point_code(source, site, store):
+    """Which saved point a source reads (RRFS_POINT). Part B has one point, the picture's; part A has <CODE>
+    and, where the picture's point differs, <CODE>-plume."""
+    if RRFS_POINT[source] == "plume" and source != "rrfs-utah" and any(k[1] == f"{site}-plume" for k in store["a"]):
+        return f"{site}-plume"
+    return site
+
+
+def build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, water_last, snow_last):
+    """Forecast rows {source, site, day, label, run, s, e, value, members, point} and notes [(source, site, day,
+    label, reason)], plus chart-days for the left-out count {(run, site, s): (status, noaa water)}."""
+    rows, notes, charts = [], [], {}
+    day = first_day
+    while day <= max(water_last or first_day, snow_last or first_day):
+        cut = rrfs_cutoffs(day)
+        if water_last and day <= water_last:
+            s, e = station_day_window(day)
+            for site in sites_water:
+                for label in RRFS_LABELS:
+                    run_t = pick_run(s, e, cut[label])
+                    why = stored_hours_reason(s, e)
+                    if run_t is None:
+                        notes.append(("rrfs", site, day, label, "no run both covers the day and had posted by the cutoff"))
+                        continue
+                    if why:
+                        notes.append(("rrfs", site, day, label, why))
+                        continue
+                    run = rrfs_run_id(run_t)
+                    pc = point_code("rrfs", site, store)
+                    v, n, why = member_mean(store, run, pc, "apcp", s, e)
+                    if v is None:
+                        notes.append(("rrfs", site, day, label, why))
+                        continue
+                    rows.append({"source": "rrfs", "site": site, "day": day, "label": label, "run": run,
+                                 "s": s, "e": e, "value": v, "members": n, "point": pc})
+        if snow_last and day <= snow_last:
+            label = RRFS_SNOW_LABEL
+            for site in sites_snow:
+                s, e, why0 = report_window(day, clocks.get(site))
+                if why0:
+                    for src in ("rrfs-model", "rrfs-utah"):
+                        notes.append((src, site, day, label, why0))
+                    continue
+                run_t = pick_run(s, e, e)   # no posting cutoff: the latest run starting at or before S
+                if run_t is None:
+                    for src in ("rrfs-model", "rrfs-utah"):
+                        notes.append((src, site, day, label, "no run covers the morning"))
+                    continue
+                run = rrfs_run_id(run_t)
+                why = stored_hours_reason(s, e)
+                pc = point_code("rrfs-model", site, store)
+                if why:
+                    notes.append(("rrfs-model", site, day, label, why))
+                else:
+                    v, n, why = member_mean(store, run, pc, "asnow", s, e)
+                    if v is None:
+                        notes.append(("rrfs-model", site, day, label, why))
+                    else:
+                        rows.append({"source": "rrfs-model", "site": site, "day": day, "label": label, "run": run,
+                                     "s": s, "e": e, "value": v, "members": n, "point": pc})
+                if s.minute or e.minute:
+                    notes.append(("rrfs-utah", site, day, label, f"window ends {e:%H:%M}Z, off the whole hour"))
+                    continue
+                v, status, why = utah_mean(store, run, site, s, e)
+                # Chart-day for the left-out count: NOAA's water mean at the picture's own point, same run and hours.
+                if (run, site, s) not in charts:
+                    wp = f"{site}-plume" if any(k[1] == f"{site}-plume" for k in store["a"]) else site
+                    w = None if stored_hours_reason(s, e) else member_mean(store, run, wp, "apcp", s, e)[0]
+                    charts[(run, site, s)] = (status if v is not None or status != "verified" else "verified-unread", w)
+                if v is None:
+                    notes.append(("rrfs-utah", site, day, label, why))
+                    continue
+                rows.append({"source": "rrfs-utah", "site": site, "day": day, "label": label, "run": run,
+                             "s": s, "e": e, "value": v, "members": "", "point": f"{site} (picture)"})
+        day += dt.timedelta(1)
+    return rows, notes, charts
+
+
+def score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
+    """Build, observe and ledger the RRFS rows. Returns (scored, built, notes, charts, store), or None with no save."""
+    store = load_rrfs(runs_dir)
+    if not store["runs"]:
+        return None   # no save to read (an empty or failed checkout): the scorecard shows no RRFS lines this run
+    first_day = min(rrfs_run_time(r) for r in store["runs"]).astimezone(MT).date()
+    today = now.astimezone(MT).date()
+    saved = {k for (_, k, _, _) in store["a"] if not k.endswith("-plume")}
+    sites_water = sorted(s for s in saved if any(v == s for v in site_of.values()))
+    resorts = load_resorts(main_dir)[0]
+    clocks = report_clocks(main_dir)
+    sites_snow = sorted(s for s in saved if s in resorts)
+    snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
+    built, notes, charts = build_rrfs_rows(store, sites_water, sites_snow, clocks, first_day, last_day, snow_last)
+    reported = load_reported(main_dir)
+    ledger_p = obs_dir / "scores" / "rrfs_ledger.csv"
+    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    new = []
+    for r in built:
+        key = "|".join([r["source"], r["site"], r["day"].isoformat(), r["label"]])
+        if r["source"] == "rrfs":
+            stations = sorted(t for t, s in site_of.items() if s == r["site"])
+            obs, daily, _, reason = window_obs(stations, water, src, r["day"], r["day"])
+            detail, counted = json.dumps(daily, separators=(",", ":"), sort_keys=True), True
+        else:
+            resort = resorts[r["site"]]
+            obs, daily, prov, reason = snow_obs(resort, reported, r["day"], r["day"])
+            detail, counted = json.dumps(prov, separators=(",", ":"), sort_keys=True), verified_report(prov)
+        prev = latest.get(key)
+        live = prev is not None and prev["obs"] not in ("", None)
+        base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": RRFS_SCORER,
+                "source": r["source"], "site": r["site"], "day": r["day"].isoformat(), "label": r["label"],
+                "run": r["run"], "window_utc": f"{r['s']:%Y-%m-%dT%HZ}..{r['e']:%Y-%m-%dT%HZ}", "point": r["point"],
+                "members": r["members"], "forecast": r["value"]}
+        if obs is not None:
+            entry = {**base, "obs": obs, "obs_detail": detail, "counted": counted}
+            same = live and all(str(prev[k]) == str(entry[k]) for k in ("run", "window_utc", "point", "members",
+                                                                       "forecast", "obs", "obs_detail", "counted"))
+            if not same:
+                entry.update(revision=0 if prev is None else int(prev["revision"]) + 1,
+                             reason="first score" if prev is None else ("restored" if not live else "forecast or observation changed"))
+                new.append(entry)
+                latest[key] = entry
+        elif live and r["source"] != "rrfs" and r["day"] <= today:
+            # A report this score rested on was corrected away (reported.csv is permanent). SNOTEL snapshots age
+            # out after 30 days, so a water score is kept when its observation is no longer on hand.
+            entry = {**base, "revision": int(prev["revision"]) + 1, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": f"invalidated: {reason}"}
+            new.append(entry)
+            latest[key] = entry
+    for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
+        if prev["source"] != "rrfs" and prev["obs"] not in ("", None) and prev["site"] in clocks \
+                and not clocks[prev["site"]]:
+            entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
+                     "scorer": RRFS_SCORER, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": "invalidated: no report time for this stake in obs.json (report_mt)"}
+            new.append(entry)
+            latest[key] = entry
+    if new:
+        exists = ledger_p.exists()
+        with ledger_p.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=RRFS_LEDGER)
+            if not exists:
+                w.writeheader()
+            w.writerows(new)
+    scored = []
+    for e in latest.values():
+        if e["obs"] in ("", None):
+            continue
+        fc, ob = float(e["forecast"]), float(e["obs"])
+        scored.append({**e, "forecast": fc, "obs": ob, "err": round(fc - ob, 4),
+                       "counted": str(e["counted"]) == "True"})
+    scored.sort(key=lambda x: (x["source"], x["day"], x["site"], x["label"]))
+    with (obs_dir / "scores" / "scored_rrfs.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=RRFS_LEDGER + ["err"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(scored)
+    return scored, built, notes, charts, store, rrfs_pairs(store, main_dir, sorted(saved))
+
+
+def rrfs_km(lat1, lon1, lat2, lon2):
+    """Great-circle km, as blend_score.great_circle_km."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(a))
+
+
+def rrfs_pairs(store, main_dir, sites):
+    """{(source, site): (text, co-located?)}: the saved model point's distance to what the rows are scored against
+    (gauges: obs.json lat/lon; stake: only those in RRFS_STAKE_AT_FLOW have a position)."""
+    def load(name):
+        try:
+            return json.loads((main_dir / "pipeline" / name).read_text())
+        except Exception:
+            return {}
+    gauges = {s["code"]: s["stations"] for s in load("obs.json").get("sites", [])}
+    flow = {s["code"]: s for s in load("flow.json").get("sites", [])}
+    out = {}
+    for site in sites:
+        for source in RRFS_SOURCES:
+            p = (store["bpoints"] if source == "rrfs-utah" else store["points"]).get(
+                site if source == "rrfs-utah" else point_code(source, site, store))
+            if source == "rrfs":
+                targets = [(g["name"], g.get("lat"), g.get("lon")) for g in gauges.get(site, [])]
+            elif site in RRFS_STAKE_AT_FLOW and site in flow:
+                targets = [(f"{flow[site]['name']} plot (flow.json)", flow[site]["lat"], flow[site]["lon"])]
+            else:
+                targets = [("stake", None, None)]
+            kms = [None if p is None or la is None else rrfs_km(float(p[0]), float(p[1]), la, lo) for _, la, lo in targets]
+            far = None if not kms or None in kms else max(kms)
+            label = ("co-located" if far is not None and far <= RRFS_CO_LOCATED_KM + 1e-9 else
+                     "mismatched; within 5 km" if far is not None and far <= RRFS_WIDER_KM + 1e-9 else
+                     "mismatched" if far is not None else "not co-located")
+            txt = ", ".join(f"{n} {k:.1f} km" if k is not None else f"{n}: distance not measured"
+                            for (n, _, _), k in zip(targets, kms))
+            out[(source, site)] = (f"model point to {txt or 'no gauge'}: {label}", label == "co-located")
+    return out
+
+
+def rrfs_days(xs):
+    n = len({x["day"] for x in xs})
+    return f"{n} day" if n == 1 else f"{n} days"
+
+
+def rrfs_cell(xs, digits):
+    """(N cell with distinct days, mean abs err cell, bias cell). Under RRFS_THIN rows: n only."""
+    n, days = len(xs), rrfs_days(xs)
+    if n < RRFS_THIN:
+        return f"{n} ({days}; under {RRFS_THIN}: no statistic)", "—", "—"
+    return (f"{n} ({days})", f"{st.mean(abs(x['err']) for x in xs):.{digits}f}",
+            f"{st.mean(x['err'] for x in xs):+.{digits}f}")
+
+
+RRFS_NAMES = {"rrfs": "RRFS NOAA water mean (rrfs)", "rrfs-model": "RRFS model snow mean (rrfs-model)",
+              "rrfs-utah": "RRFS Utah plume snow mean (rrfs-utah)"}
+
+
+def rrfs_table(scored, pairs):
+    """The RRFS table: single days, pooled over co-located pairs only."""
+    co = [x for x in scored if (pairs.get((x["source"], x["site"])) or ("", False))[1]]
+    out = ["", "| RRFS, single days, co-located pairs only (not storm windows: not comparable with the System tables) "
+           "| Rows (days) | Mean abs err | Bias |", "|---|---|---|---|"]
+    for label in RRFS_LABELS:
+        xs = [x for x in co if x["source"] == "rrfs" and x["label"] == label]
+        for title, ys in ((f"{RRFS_NAMES['rrfs']}, {label} run, every station day", xs),
+                          (f"{RRFS_NAMES['rrfs']}, {label} run, wet days", [x for x in xs if max(x["obs"], x["forecast"]) >= WET_DAY])):
+            out.append("| {} | {} | {} | {} |".format(title, *rrfs_cell(ys, 2)))
+    for srcname in ("rrfs-model", "rrfs-utah"):
+        xs = [x for x in co if x["source"] == srcname and x["counted"]]
+        out.append("| {}, {} run | {} | {} | {} |".format(RRFS_NAMES[srcname], RRFS_SNOW_LABEL, *rrfs_cell(xs, 1)))
+    return out
+
+
+def rrfs_notes(scored, built, notes, charts, store, pairs=None):
+    """The RRFS subsection: how rows are made, the table, per-site n with pairing, what could not be made, the
+    left-out charts, newest rows."""
+    pairs = pairs or {}
+    out = ["", "### RRFS rows (built by the scorer from the RRFS save; rule in score_forecasts.py's header)",
+           "RRFS rows: the ensemble mean only, so no range. The water rows are SNOTEL gauges, not the resort: the "
+           "resort's reported snow is what a chase is judged on (DECISIONS.md Dec 16). Water against SNOTEL's own day "
+           "(midnight to midnight PST, 08Z, an exact stored hour; the system's water rows are calendar days MT, 1 h "
+           "earlier, uncorrected). Water runs: night-before = latest run covering the whole day and posted (start + 5 h) "
+           "by 20:00 MT the day before; morning-of = by 06:00 MT that day. Snow against the stake's report clock "
+           "(obs.json report_mt), one run per morning (latest-covering): the latest run that starts at or before the "
+           "report time the morning before. For a 05:00 stake that is 12z the day before, on screen from about 10:00 "
+           "MST that day (in daylight time 06z, from about 05:00 MDT); for Alta (04:00 MST all year) 06z, from about "
+           "04:00 MST. It is not the run on screen at 20:00 the night before. Pairing: each site line gives the "
+           f"distance from the saved model point to its gauge(s) or stake; co-located = within {RRFS_CO_LOCATED_KM:g} "
+           f"km (blend_score.py's cuts; {RRFS_WIDER_KM:g} km the wider one). Only co-located pairs enter the table; a "
+           "far pair is not a test of RRFS. RRFS rows never count as a forecast logged in the list below. Cells under "
+           "20 rows print n only (ROADMAP §3)."]
+    out += rrfs_table(scored, pairs)
+    for srcname in RRFS_SOURCES:
+        b = [x for x in built if x["source"] == srcname]
+        sc = [x for x in scored if x["source"] == srcname]
+        out.append(f"- RRFS {srcname}: rows built {len(b)}, scored {len(sc)} ({rrfs_days(sc)})" +
+                   ("" if srcname == "rrfs" else f" ({sum(1 for x in sc if x['counted'])} on a counted report)") + ".")
+        xs = [x for x in sc if x["counted"] or srcname == "rrfs"]
+        for site in sorted({x["site"] for x in xs}):
+            txt, co = pairs.get((srcname, site), ("model point to its gauge or stake: distance not measured: not co-located", False))
+            parts = []
+            for label in (RRFS_LABELS if srcname == "rrfs" else (RRFS_SNOW_LABEL,)):
+                ys = [x for x in xs if x["site"] == site and x["label"] == label]
+                n, mae, bias = rrfs_cell(ys, 2 if srcname == "rrfs" else 1)
+                parts.append(f"{label} n={len(ys)} ({rrfs_days(ys)})" +
+                             (f" abs err {mae} bias {bias}" if co and mae != "—" else ""))
+            out.append(f"  - RRFS {srcname} {site}: " + ", ".join(parts) + f"; {txt}.")
+        kinds = {}
+        for nsrc, _, _, _, why in notes:
+            if nsrc == srcname:
+                k = why.split(": ", 1)[-1] if why.startswith("run ") else why
+                k = k.split(" at lead ")[0].split(" at hour ")[0]
+                k = k.split(":")[0] if k.startswith("chart ") else k
+                kinds[k] = kinds.get(k, 0) + 1
+        if kinds:
+            out.append(f"  - RRFS {srcname}, no row (one per site, day and run label): " +
+                       "; ".join(f"{v} {k}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])[:6]) + ".")
+    groups = {}
+    for (run, site, s), (status, w) in charts.items():
+        g = {"verified": "kept", "unverified": "left out", "refused": "left out"}.get(status, "no picture or not read")
+        groups.setdefault(g, {}).setdefault(status, []).append(w)
+    def wtxt(ws):
+        ws = [w for w in ws if w is not None]
+        return f"NOAA water mean {st.mean(ws):.2f}\" (n={len(ws)})" if ws else "NOAA water n/a"
+    line = []
+    for g in ("kept", "left out", "no picture or not read"):
+        allw = [w for v in groups.get(g, {}).values() for w in v]
+        by = ", ".join(f"{k} {len(v)}" for k, v in sorted(groups.get(g, {}).items())) or "none"
+        line.append(f"{g} {len(allw)} ({by}; {wtxt(allw)})")
+    if charts:
+        out.append("- RRFS rrfs-utah chart-days (one per run, site and window): " + "; ".join(line) +
+                   ". A wetter mean on the left-out days would mean the verified-only score leans dry.")
+    pts = store.get("points", {})
+    for site in sorted({k[:-6] for k in pts if k.endswith("-plume")}):
+        a, p = pts.get(site), pts.get(f"{site}-plume")
+        if a and p:
+            km = 2 * 6371.0 * math.asin(math.sqrt(math.sin(math.radians(float(p[0]) - float(a[0])) / 2) ** 2 +
+                                                   math.cos(math.radians(float(a[0]))) * math.cos(math.radians(float(p[0]))) *
+                                                   math.sin(math.radians(float(p[1]) - float(a[1])) / 2) ** 2))
+            out.append(f"- RRFS points at {site}: rrfs and rrfs-model read the site's grid point {a[0]}, {a[1]}; "
+                       f"rrfs-utah the picture's, whose NOAA grid point is {p[0]}, {p[1]} ({km:.1f} km apart). Which one "
+                       "is scored is Aybars's call (DECISIONS.md Dec 16).")
+    if scored:
+        out += ["", "| RRFS row (newest 12) | Day | Run | Window (UTC) | RRFS | Observed | Error | Counted | Pairing |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for x in sorted(scored, key=lambda x: (x["day"], x["source"], x["site"], x["label"]))[-12:]:
+            pair = (pairs.get((x["source"], x["site"])) or ("distance not measured",))[0].replace("model point to ", "")
+            out.append(f"| RRFS {x['source']} {x['site']} {x['label']} | {x['day']} | {x['run']} | {x['window_utc']} | "
+                       f"{x['forecast']:g} | {x['obs']:g} | {x['err']:+g} | {'yes' if x['counted'] else 'no'} | {pair} |")
+    return out
+
+
 def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+    runs_dir = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None   # RRFS rows (Dec 16)
     now = dt.datetime.now(dt.timezone.utc)
     log = main_dir / "live" / "forecasts.csv"
     rows = []
@@ -785,6 +1322,12 @@ def main():
     out = ["# Forecast scorecard (generated)", "",
            f"Updated {now:%Y-%m-%d %H:%MZ}. Snow at the resort is the primary score; water at SNOTEL is kept beside "
            "it as a second measure.", ""]
+    rrfs = None
+    if runs_dir:
+        try:
+            rrfs = score_rrfs(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
+        except Exception as e:  # never takes the other scores down
+            print(f"RRFS scoring failed: {e!r}")
     out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
@@ -848,6 +1391,8 @@ def main():
     if unscorable:
         out += ["", "### Unscorable (window over, observations incomplete)"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
+    if rrfs:
+        out += rrfs_notes(*rrfs)
     out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
     (obs_dir / "latest" / "scorecard.md").write_text("\n".join(out) + "\n")

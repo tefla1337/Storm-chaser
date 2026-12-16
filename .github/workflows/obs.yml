@@ -34,8 +34,22 @@ jobs:
       - name: Check out the flow branch (NBM runs, for the baseline)
         run: git clone --depth 1 --branch flow "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flow || mkdir -p flow
 
+      # RRFS rows (Dec 16 2026): only rrfs/*.csv from the season's never-pruned archive branch (no pictures).
+      # A failed checkout leaves the argument empty: the scorecard then has no RRFS lines this run, and the
+      # RRFS ledger in scores/ keeps what was scored before.
+      - name: Check out the RRFS save (read only)
+        id: rrfs
+        run: |
+          b="$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')"
+          if git clone -q --depth 1 --filter=blob:none --sparse --branch "$b" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" runs \
+             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv'; then
+            echo "dir=runs" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Score logged forecasts (no Claude usage)
-        run: python3 main/pipeline/score_forecasts.py main archive flow || echo "scoring failed; obs still published"
+        run: python3 main/pipeline/score_forecasts.py main archive flow "${{ steps.rrfs.outputs.dir }}" || echo "scoring failed; obs still published"
 
       - name: Publish (single commit, rolling window)
         run: |

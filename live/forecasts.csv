@@ -3,7 +3,8 @@
 # issued: brief date (MT). site: obs code (CLN JHRV GTFM STORM CABTP SCEC2 CO070 SMASS).
 # start/end: calendar days MT, inclusive, start >= issued + 1. water_*: inches of water at the site's
 # SNOTEL station(s) (ml = most likely; lo-hi = ~10th-90th percentile). snow_ml: upper-mountain inches.
-# conf: low|medium|high. source: system|blind. note: optional, no commas.
+# conf: low|medium|high. source: system|blind. note: optional, no commas. RRFS rows are built by the scorer
+# from the RRFS save, never typed here (pipeline/score_forecasts.py header).
 # Snow (rows from Dec 15 2026; earlier rows have snow_ml only and are not range-scored): snow_ml and
 # snow_lo-snow_hi (~10th-90th percentile) are inches in the resort's own report, summed over the report
 # mornings snow_from..snow_to (MT dates). A call for "Wednesday morning's report" has both = Wednesday.

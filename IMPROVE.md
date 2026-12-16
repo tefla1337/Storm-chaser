@@ -30,7 +30,7 @@ process, advocate.
   for a text product. NOAA's operational archive has the deterministic run and every ensemble member as
   GRIB with an `.idx` since Aug–Sep 2026, water and snowfall as records under 1 MB (`research-data`,
   `shortrange-probe/PROBE.md`). Without a daily save there is no RRFS record to score next winter either,
-  and NOAA's retention is not known. Checked Dec 15 on the 18z run at Storm Peak (`shortrange-probe/`):
+  and NOAA's retention is not known. (Save built Dec 15; scorer rows built Dec 16, item below.) Checked Dec 15 on the 18z run at Storm Peak (`shortrange-probe/`):
   the Utah plume is NOAA's control and five members at the same grid point (water 0.13–0.49", mean 0.27"
   in both); its snow is Utah's own ratio (mean 4.4") where NOAA's files carry the model's snowfall (mean
   5.4"); and a pixel reading of the saved image returns the plume's lines to about 0.02" of snow, so the
@@ -58,6 +58,23 @@ process, advocate.
   `reread_unverified` does not reach charts stored `refused`; after a reader fix those need it too. (c) For the
   scorecard change: an exact zero is stored as about -0.0013" (hour-0 rows): floor at zero when scoring. Proposal: check the
   first week of Actions runs and the verified/unverified counts in `rrfs/*-log.csv` before the scorecard PR. (Claude, Dec 15)
+- [build] **RRFS rows in the scorecard: open points (branch `lane/rrfs-score`, Dec 16).** (1) The 5 h posting
+  delay: the `plumes` branch's `publish-times.csv` has the Utah site's Last-Modified for 8 RRFS runs, 4.97-5.02 h
+  after the start; NOAA's files ~3.5 h. The cutoffs (20:00 MT the day before, 06:00 MT the day) sit 2-4 h from a
+  posting time. (2) No snow rows where obs.json has no fixed report time: Targhee, Copper ("about 4 to 4:30"),
+  Snowmass (window unconfirmed), Winter Park (below). Alta is built on 04:00 MST all year (the Hive readme's LST);
+  whether the patrol keeps LST after March is still research-data `clocks/CLOCKS.md` Q1. (3) Winter Park: confirm
+  its reporting hours; its cams page says the stake is cleared at 4 pm from Dec 15 2026, which also changes what its
+  "24 h" history means from that date. (4) Stakes have no position in the repo except the Alta-Collins plot, so
+  every other snow pair prints "distance not measured" and stays out of the pooled RRFS figures. (5) Left-out Utah
+  charts: none fell in a chosen run through Dec 16; read the bias check again once storms have charts. (6) The obs
+  job's checkout of `runs-<season>` has not run in Actions. (7) Snowmass: neither grid point's model terrain height
+  is stored; a change of scored point later would leave rows scored on the old point in the ledger.
+  Deferred from PR 25's review: no baseline on the same days (the Blend, the system's own call), which "does RRFS
+  deserve its night-before weight" needs; an overnight window from hourly SNOTEL to match the 8 pm decision; a run
+  whose members line lists fewer members is scored as the mean of that smaller set; RRFS saved at each gauge's own
+  point (`research/PLAN.md` §6), not only the site point. Proposal: review (5) and (6) after the first week of obs
+  runs. (Claude, Dec 16)
 - [accuracy] **Back-to-back storms may leave tail windows in the rarity tables.** The `climo` event rule
   keeps a window only if its end date is at least 2W-1 days from every bigger kept one (5 days for 3-day
   windows, 13 for 7-day), so a storm that follows a bigger one closely comes back as a smaller window

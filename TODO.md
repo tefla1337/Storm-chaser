@@ -27,8 +27,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
       (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
       1. RRFS save's backfill to Oct 1 (item above).
-      2. RRFS and HRRR rows in the live scorecard (windows matched to the station day, a scorer regression
-         test, NOAA read directly for HRRR); needs Aybars on which Snowmass point is scored.
+      2. HRRR rows in the live scorecard (NOAA read directly). RRFS rows are PR 25 (`lane/rrfs-score`; at its
+         merge Aybars picks the Snowmass point scored).
       3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
          day 2, water and snowfall; then its scorer, with the resorts' daily snow as Colorado's yardstick. The
          full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
