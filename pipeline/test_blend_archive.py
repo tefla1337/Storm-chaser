@@ -25,22 +25,31 @@ def core_idx(stamp, lead):
     ]) + "\n"
 
 
-def qmd_idx(stamp, lead, with24=True):
+DUP_BASE = 30000  # offset of the second copy of the 24 h block in a duplicated file
+
+
+def qmd_idx(stamp, lead, with24=True, dup=False):
+    """A qmd .idx; dup=True lists the whole 24 h block a second time (as the files of 2023-01-17 to 02-02 do)."""
     lines = [f"1:0:d={stamp}:APCP:surface:{lead - 6}-{lead} hour acc fcst:"]
     if with24:
         ft = f"{lead // 24 - 1}-{lead // 24} day acc fcst" if lead % 24 == 0 else f"{lead - 24}-{lead} hour acc fcst"
-        lines.append(f"2:100:d={stamp}:APCP:surface:{ft}:prob >0.254:prob fcst 255/255")
-        lines += [f"{3 + p}:{200 + 100 * p}:d={stamp}:APCP:surface:{ft}:{p}% level" for p in range(1, 100)]
-        lines.append(f"103:20000:d={stamp}:APCP:surface:{ft}:")
+        for k, base in enumerate((0, DUP_BASE) if dup else (0,)):
+            n = 2 + 102 * k
+            lines.append(f"{n}:{base + 100}:d={stamp}:APCP:surface:{ft}:prob >0.254:prob fcst 255/255")
+            lines += [f"{n + 1 + p}:{base + 200 + 100 * p}:d={stamp}:APCP:surface:{ft}:{p}% level" for p in range(1, 100)]
+            lines.append(f"{n + 101}:{base + 20000}:d={stamp}:APCP:surface:{ft}:")
     return "\n".join(lines) + "\n"
 
 
 class FakeBucket:
     """Serves .idx text and dummy GRIB bytes; cycles in `missing` answer 404."""
 
-    def __init__(self, missing=(), product="core", no_grib=(), no_block=()):
+    def __init__(self, missing=(), product="core", no_grib=(), no_block=(), dup=None):
         self.missing, self.product, self.calls = set(missing), product, []
         self.no_grib, self.no_block = set(no_grib), set(no_block)  # (cycle, lead) pairs
+        # dup (qmd): None, or how the second copy of each 24 h record compares with the first:
+        # "equal" (same bytes), "differ_id" (differs, fails the header check), "differ_none" (differs, passes)
+        self.dup = dup
 
     def __call__(self, req):
         url = req.full_url
@@ -54,17 +63,31 @@ class FakeBucket:
             if self.product == "core":
                 return core_idx(stamp, lead).encode()
             with24 = (lead <= 90 or (lead + int(cyc)) % 12 == 0) and (cyc, lead) not in self.no_block
-            return qmd_idx(stamp, lead, with24=with24).encode()
+            return qmd_idx(stamp, lead, with24=with24, dup=bool(self.dup)).encode()
         if (cyc, lead) in self.no_grib:
             raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        if self.dup:  # a message naming its record, the same bytes for both copies unless they are to differ
+            start = int(req.get_header("Range").split("=")[1].split("-")[0])
+            copy = "B" if start >= DUP_BASE and self.dup != "equal" else "A"
+            off = start % DUP_BASE
+            label = "bare" if off == 20000 else f"p{(off - 200) // 100}"
+            return f"{lead}|{label}|{copy}|{self.dup}".encode()
         return f"{lead}|{req.get_header('Range')}".encode()
 
 
 def fake_decoder(msg, run, start_h, end_h, pct, grid):
     grid.points = {s["code"]: {"km": 1.0} for s in grid.sites}
-    lead = int(msg.decode().split("|")[0])
+    parts = msg.decode().split("|")
+    lead = int(parts[0])
     assert lead == end_h
-    return {s["code"]: float(end_h) + (pct or 0) / 100 for s in grid.sites}
+    extra = 0.0
+    if len(parts) == 4:  # a message from a duplicated file: lead|label|copy|mode
+        label, copy, mode = parts[1:]
+        assert label == (f"p{pct}" if pct is not None else "bare"), (label, pct)
+        if copy == "B" and mode == "differ_id":
+            raise ValueError("percentile 0 != 50")  # what decode() raises for a copy whose header is not the record
+        extra = 0.001 if copy == "B" else 0.0
+    return {s["code"]: float(end_h) + (pct or 0) / 100 + extra for s in grid.sites}
 
 
 def test_idx_parsing():
@@ -145,6 +168,72 @@ def test_incomplete_days():
         assert s.done() == {"2024-02-15", "2024-02-16", "2024-02-17"} and s.stats["run_days_stored"] == 2
 
 
+def test_duplicate_records():
+    """A 24 h record the .idx lists more than once: identical copies are used and logged (rule=identical);
+    differing copies with exactly one passing the header checks use that one (rule=header); differing copies
+    with nothing to tell them apart make the day a logged gap. core still refuses any duplicate."""
+    recs = b.parse_idx(qmd_idx("2023011706", 48, dup=True))
+    try:
+        b.apcp_periods(recs, 48, 24)
+        raise AssertionError("a duplicate must be refused without keep_dups")
+    except ValueError as e:
+        assert "duplicate APCP record" in str(e)
+    w = b.wanted_records("qmd", recs, 48)
+    assert w["p50"]["offset"] == 5200 and [d["offset"] for d in w["p50"]["dups"]] == [DUP_BASE + 5200]
+    assert w["bare"]["n"] == 103 and [d["n"] for d in w["bare"]["dups"]] == [205]
+    assert "dups" not in b.wanted_records("qmd", b.parse_idx(qmd_idx("2024021506", 48)), 48)["p50"]
+    core_dup = core_idx("2024021507", 11) + "6:9000:d=2024021507:APCP:surface:5-11 hour acc fcst:\n"
+    try:
+        b.wanted_records("core", b.parse_idx(core_dup), 11)
+        raise AssertionError("core must refuse a duplicate")
+    except ValueError:
+        pass
+
+    def bad(m):
+        raise ValueError("no")
+    assert b.resolve_duplicates([b"x", b"x", b"x"], bad) == (0, "identical")  # identical: no header check needed
+    assert b.resolve_duplicates([b"x", b"y"], lambda m: m == b"x" or bad(m)) == (0, "header")
+    assert b.resolve_duplicates([b"x", b"y"], lambda m: m == b"y" or bad(m)) == (1, "header")
+    for chk in (lambda m: None, bad):  # both pass, or neither passes
+        try:
+            b.resolve_duplicates([b"x", b"y"], chk)
+            raise AssertionError("differing copies with no single header match must be refused")
+        except b.Unresolved:
+            pass
+
+    grid = b.Grid(SITES)
+    day = dt.date(2023, 1, 17)
+    plain = b.fetch_day(b.Client(threads=2, retries=1, opener=FakeBucket(product="qmd")), day, "qmd", grid,
+                        decoder=fake_decoder)
+    bucket = FakeBucket(product="qmd", dup="equal")
+    status, cyc, note, rows = b.fetch_day(b.Client(threads=2, retries=1, opener=bucket), day, "qmd", grid,
+                                          decoder=fake_decoder)
+    assert status == "ok" and cyc == "06" and rows == plain[3] and len(rows) == 18 * 2, (status, len(rows))
+    assert note == "duplicate 24 h records rule=identical (byte-identical copies, first used) at 18 leads f024-f162", note
+    assert sum(not u.endswith(".idx") for u in bucket.calls) == 18 * 4 * 2  # every copy is read
+    status, cyc, note, rows = b.fetch_day(b.Client(threads=2, retries=1, opener=FakeBucket(product="qmd", dup="differ_id")),
+                                          day, "qmd", grid, decoder=fake_decoder)
+    assert status == "ok" and rows == plain[3], status  # copy A, the one passing the checks
+    assert "rule=header" in note and "18 leads f024-f162" in note, note
+    status, cyc, note, rows = b.fetch_day(b.Client(threads=2, retries=1, opener=FakeBucket(product="qmd", dup="differ_none")),
+                                          day, "qmd", grid, decoder=fake_decoder)
+    assert status == "gap" and cyc == "06" and rows == [], status
+    assert note.startswith("06z unresolved duplicate 24 h records, day not stored: f024 bare (records 103, 205): "
+                           "2 copies differ and 2 pass the header checks;"), note
+    assert note.endswith("(+69 more)"), note
+    with tempfile.TemporaryDirectory() as d:  # the rule applied is in the season log, and the day counts as done
+        s = b.Store(d, "qmd", "2022-23")
+        full = [["2023-01-17", "06", "AAA", str(h)] for h in b.expected_leads("qmd", "06")]
+        s.add(day, "ok", "06", "duplicate 24 h records rule=identical (x)", full)
+        s.add(dt.date(2023, 1, 18), "gap", "06", "06z unresolved duplicate 24 h records", [])
+        s.add(dt.date(2023, 1, 19), "ok", "06", "", [["2023-01-19", *r[1:]] for r in full])
+        s.write()
+        s = b.Store(d, "qmd", "2022-23")
+        assert s.logrows["2023-01-17"]["status"] == "ok" and "rule=identical" in s.logrows["2023-01-17"]["detail"]
+        assert "2023-01-19" not in s.logrows and s.stats["gap_days"] == 1
+        assert s.done() == {"2023-01-17", "2023-01-18", "2023-01-19"}
+
+
 def test_lead_windows():
     assert b.window_end_hour(7, 3) == 240 and b.run_holds(7, 3)
     assert b.window_end_hour(5, 7) == 288 and not b.run_holds(5, 7)
@@ -179,3 +268,4 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+    print("all checks passed")
