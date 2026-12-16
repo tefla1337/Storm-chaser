@@ -357,6 +357,13 @@ and it is never evidence for a rule card.
 reads HRRR and RRFS at every gauge's own coordinates and at the resort point, and scores each observation
 against the forecast at its own point.
 
+**Two claims to test, from Seth Linden (relayed by Aybars, Dec 15; `playbook/model-trust.md`):** (e) both models
+are much less reliable beyond 24 h: score day 1 against day 2 for each, same sites and days; (f) HRRR is better on
+total water and RRFS on the rain/snow line: compare their water on paired days (the RRFS side is the description
+in (d), too few days to settle it), and say plainly that the rain/snow line is not tested by a water total.
+**Colorado's yardstick is the resorts' own daily snow** (six seasons, read Dec 15; the full set is private, see
+`research-data` `stakes/README.md`): HRRR's snowfall is scored against it at the resort point, busts included.
+
 **Limits known now:** the same gauges as question 1 (not resort stakes; Colorado likely pooled); no
 ensemble spread for HRRR; the RRFS ensemble the briefs read has no winter history at all.
 

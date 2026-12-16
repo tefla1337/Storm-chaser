@@ -24,9 +24,21 @@ item when it's done (CLAUDE.md, "One home per fact").
       send the Oct 1 backfill, as dispatches over separate date ranges (overlapping ranges are safe but download
       twice). The order is required: a dated dispatch that goes first reads the recent pictures with no NOAA
       numbers, and they stay `unverified` for good.
-- [ ] **Research month (to ~Jan 15):** workstreams, owners and gates in `research/PLAN.md`.
-      Next: ChatGPT's re-review of the plan revision made after the archive probe (question 4, the lead
-      mapping for stitched forecasts, and what question 2 can use); then the backtest code as a PR.
+- [ ] **Research month (to ~Jan 15):** workstreams and gates in `research/PLAN.md`; the next jobs, in order
+      (Dec 16 on; each code or findings change is a `[SC review] Self:` PR):
+      1. RRFS save's first run checked (item above), then its Oct 1 backfill.
+      2. RRFS and HRRR rows in the live scorecard (windows matched to the station day, a scorer regression
+         test, NOAA read directly for HRRR); needs Aybars on which Snowmass point is scored.
+      3. HRRR fetch for `research/PLAN.md` §6 (Opus): every gauge's own point and the resort point, day 1 and
+         day 2, water and snowfall; then its scorer, with the resorts' daily snow as Colorado's yardstick. The
+         full resort set is private: it is in the coordinating chat's workspace and Aybars has the file
+         (`resort_daily_snow.csv`); a new chat needs it attached.
+      4. Per-gauge tables in `blend_score.py` from the data already pulled; then word the Colorado note
+         (approved as working at most) from the gauges within 2.4 km of their forecast point.
+      5. Question 4 (lead time) scorer on the Blend core data.
+      6. Harvest, 4 cases a day (next: Nov 27–30 2019 Utah; Feb 2021 Jackson or Dec 2021); extraction spec
+         v2 on 30 fresh discussions.
+      7. Dec 22: raise the avalanche-center email again (draft exists).
 - [ ] **Next PR event:** confirm the PR monitor fired on a comment (not only on "ready for review"), stopped
       cheaply on Claude's own comment, and could push to the PR branch; if it can't push, say so to Aybars
       (`pipeline/REVIEW.md` "PR monitor").

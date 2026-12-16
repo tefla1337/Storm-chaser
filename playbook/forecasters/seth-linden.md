@@ -23,6 +23,9 @@ still paste posts that matter. Store short paraphrased notes and calls, never co
   `[case:1 colorado-2025-02-21]`
 
 ## Observed tendencies
+- On the short-range models (relayed by Aybars, Dec 15 2026): RRFS is good within 24 h and very unreliable
+  beyond, like HRRR; HRRR is better on total precipitation, RRFS on the rain/snow line.
+  `[expert: Seth Linden, 2026-12-15]` Untested here; the rule and its tests are in `playbook/model-trust.md`.
 - Says northwest flow over-delivers for the north-central mountains; on Dec 9 2026 a Trace–2"
   outlook became 2–6" at the northern ski areas. `[expert: Seth Linden, 2026-12-09]` Held Dec 14–15 2026
   (unforecast 5–6" at WP and A-Basin) `[case:1 colorado-2026-12-12]`; check against more NW-flow cases.

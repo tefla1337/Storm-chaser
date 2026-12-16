@@ -16,6 +16,9 @@ likely storm, not an amount, and supports no fixed correction or range change; "
 Alta stake and weaker at the Jackson and Colorado gauges. `[backtest: n=53–71 per cell at the stake, six seasons, research/backtest.md]`
 
 ## Inside 60 hours
+- RRFS and HRRR are good inside about 24 h and much less reliable beyond it; HRRR is the better of the two
+  on total water, RRFS on the rain/snow line. `[expert: Seth Linden, 2026-12-15]` `[prior]` (Aybars weighs
+  this moderately to heavily; day 1 against day 2 and the water comparison are tests in `research/PLAN.md` §6)
 **Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
 and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
 most likely or widens the range only on a like-for-like comparison (quantity, elevation, valid hours)

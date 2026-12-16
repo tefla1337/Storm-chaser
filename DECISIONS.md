@@ -14,6 +14,11 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 21 (daily RRFS save) merged; the workflow's first run on GitHub is the test. HRRR needs no daily
+  save (NOAA keeps its archive since 2014): it joins the scorecard and the backtest by reading NOAA
+  directly. → `pipeline/rrfs_save.py`, `research/PLAN.md` §6
+- Resort snowfall history extended to Jackson Hole, Grand Targhee, Alta and Snowbird, on the same terms
+  as the Colorado read (6"+ resort-reported days on `research-data`, the full set private). → `research-data` `stakes/`
 - OpenSnow's public snowfall-history calendars (the resorts' own daily reports) are read for the Colorado
   day-trip resorts, six seasons, for personal research; Aybars's call after seeing OpenSnow's terms. Read
   through the page at a person's pace, numbers only. The full daily set stays off this public repo; only
