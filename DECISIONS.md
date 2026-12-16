@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-15
+- PR 22 (range test, first reading) merged. Its three proposals and PR 19's five are not applied; each
+  needs Aybars's approval. → `research/backtest.md`
 - PR 20 (range test grouped by Blend version, reading rule fixed before any result) merged; the rule is in
   the plan, with the wet-day tables as the ones that decide range width. → `research/PLAN.md` "Known limits"
 - The daily scan logs a forecast row for Winter Park, A-Basin and Copper on every day the brief gives them
