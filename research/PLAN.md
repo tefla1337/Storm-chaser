@@ -253,6 +253,13 @@ observation. Verified from returned data unless marked.
 **Known limits:** two seasons of forecasts for questions 1 and 2's benchmark, one of them the warm outlier;
 one model (the Blend) for question 4, six seasons; the cost of the day-older stitched hours is measured for HRES in 2025–26 on only; no ensemble history; a grid cell is not a stake; Alta is the only stake with water; past
 publication delays are unknown; rare events are too few for rates.
+**The Blend changed under the backtest, and the live Blend is newer than any of it** (NWS service change
+notices, found Dec 15): a patch on 2022-07-19 fixed a low bias in its 6 h totals at 54 to 168 h (SCN22-47);
+v4.1 on 2023-01-17; v4.2 on 2024-05-15; v4.3 on 2025-05-20; v5.0 in spring 2026 (NOAA MDL gives May 5),
+with a v5.1 reported for November 2026 (not confirmed from here). The six-season table is therefore split
+at the 2022 patch, 2025–26 (v4.3) is the closest season to today's, and **no column includes v5.x**: the
+table describes how the Blend has behaved, it is not a calibration of the Blend in the briefs. Only this
+season's live scoring tests v5.x.
 
 **Tests the scoring code must pass before any result is read (question 4):** disjoint windows inside the
 spacing don't both count (Dec 1–3 and Dec 4–6); the Dec 7 signal above earns lead 3 and no lead-5 credit;
