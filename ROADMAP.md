@@ -59,6 +59,7 @@ cancelled soft plan. Every override gets logged in `live/` and scored like any o
 **Evidence:** tags.  **Against:** [contradicted: N] and cases.  **Reviewed:** YYYY-MM-DD
 ```
 Dated examples and numbers live in the cases, not in the playbook; a rule cites them by id.
+A change to a card's Rule, When, Do or Status bumps the forecast method version (`pipeline/SCAN.md`, "Method version").
 
 **Promotion ladder.**
 - `prior` (general meteorology) or `expert` (a named forecaster said it): plausible, untested.
@@ -139,9 +140,9 @@ lead); the scorecard grades our own calls, which only exist from Dec 12. Few of 
 
 **Steps, in order** (each waits on the one named):
 1. **Now: make the record trustworthy.** Done Dec 17: tests on every pipeline PR, and scheduled data runs
-   dispatched from outside GitHub with a freshness alarm. Open: scorecard slices for 6"+ days and by lead time,
-   with the backtest's model record shown beside our live rows (`TODO.md` B); every forecast labelled with its
-   method version, playbook and AI model (`TODO.md`); then a decision log: each GO / WATCH / SKIP, what he did,
+   dispatched from outside GitHub with a freshness alarm; every forecast row labelled with its method version and
+   writer model (`pipeline/SCAN.md`, "Method version"). Open: scorecard slices for 6"+ days and by lead time,
+   with the backtest's model record shown beside our live rows (`TODO.md` B); then a decision log: each GO / WATCH / SKIP, what he did,
    and whether it was worth it (`TODO.md` D, moved up from "later"). *Depends on:* nothing.
 2. **Before the first real Tier 1 or Tier 2 signal: rarity in the brief.** The resort-snow cycle rarity
    (`pipeline/RARITY.md` §5), given in the brief as a percentile and talked through in the context of the season

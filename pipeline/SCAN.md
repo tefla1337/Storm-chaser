@@ -398,6 +398,9 @@ and say how close the match is.
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
+   **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
+   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m1,fable-5.2/scan`: a row
+   with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
    **Expert rows (proposed Dec 17 2026, Aybars: calibrate ours against the experts; not live yet).** They
    start once the scorer change in `TODO.md` is merged: today a row without water stops the scorer. Until
    then experts' numbers stay in the brief and the `live/` file. Then: when an expert gives a number for a
@@ -465,6 +468,28 @@ confidence, and the one thing most likely to make it wrong. Log its call as a ro
 ("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours. Where they differ by more than a third on totals or on
 the call, say why in one line and tell Aybars in the brief. Score both at verification. A few runs a
 season; skip for Tier 3.
+
+## Method version
+Aybars, Dec 17 2026: every row in `live/forecasts.csv` says which method made it and who wrote it, so a change
+of method or model splits the scores instead of mixing into them. The scorer prints counted rows by both.
+- **`method`: current `m1`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
+  the commit that reaches `main` with a change to how a logged amount is made: a rule card's Rule, When or
+  Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or
+  `forecasters/`; or this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row
+  means). Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done,
+  the brief's format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code.
+  When unsure, bump: a needless bump splits a group, a missed one mixes two. The exact files behind any
+  brief are in its footer's `main` commit.
+- **`writer`: `<model>/<run>`.** Model = family and version from the model ID the run is given, without
+  `claude-`, version dotted, lower case (`claude-fable-5-2` → `fable-5.2`, `claude-opus-5-5` → `opus-5.5`);
+  `unknown` if the run isn't told, never a guess. Run, one of: `scan` (morning daily scan), `afternoon`
+  (afternoon second look), `chat` (a Storm Chaser Project chat), `blind` (the blind second forecaster, with
+  the spawned agent's model; on `source` = blind rows only, and those always say `blind`).
+- **Log** (one line per version, newest last):
+  - `m1`, from 2026-12-17: the method on `main` at `55ec73c` (the PR that added this section changed no
+    playbook file and no amount). Blank labels print as "before versioning" on rows issued before it, "unlabelled" after.
+- Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
+  copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 
 ## Cost discipline
 Text before images; each source read once; no screenshots for reading pages (use page text; the
