@@ -1,0 +1,996 @@
+{
+ "replay_id": "R30",
+ "region": "Jackson",
+ "issue": "Mar 24 (day 0) 9:30 am MT",
+ "inputs": "replay-v1",
+ "sites": [
+  {
+   "code": "JHRV",
+   "for": "Jackson Hole",
+   "resort": "jacksonhole-rendezvous-bowl",
+   "measures": "Rendezvous Bowl study plot, 9,580 ft, just outside the south gates at the bottom of the bowl",
+   "window": "24 h, 5 am to 5 am",
+   "report_mt": "05:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "689:WY:SNTL",
+     "name": "Phillips Bench (Teton Pass)",
+     "elev_ft": 8170
+    }
+   ]
+  },
+  {
+   "code": "GTFM",
+   "for": "Grand Targhee",
+   "resort": "grandtarghee",
+   "measures": "Chief Joseph Bowl plot, 8,800 ft (Alan Smith's storm lists name it; the Bridger-Teton sheet carries it as 'Chief Joseph 8,800').",
+   "window": "24 h to the morning report",
+   "report_mt": "07:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "1082:WY:SNTL",
+     "name": "Grand Targhee",
+     "elev_ft": 9260
+    }
+   ]
+  }
+ ],
+ "blend_qmd": {
+  "run": "Mar 24 (day 0) 12 am MT",
+  "periods": {
+   "JHRV": [
+    {
+     "end": "Mar 25 (day 1) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.024
+    },
+    {
+     "end": "Mar 25 (day 1) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.001
+    },
+    {
+     "end": "Mar 26 (day 2) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 26 (day 2) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.028
+    },
+    {
+     "end": "Mar 27 (day 3) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.02
+    },
+    {
+     "end": "Mar 27 (day 3) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 28 (day 4) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 28 (day 4) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 29 (day 5) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 29 (day 5) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.011
+    },
+    {
+     "end": "Mar 30 (day 6) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.048
+    },
+    {
+     "end": "Mar 30 (day 6) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.15
+    }
+   ],
+   "GTFM": [
+    {
+     "end": "Mar 25 (day 1) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.028
+    },
+    {
+     "end": "Mar 25 (day 1) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.002
+    },
+    {
+     "end": "Mar 26 (day 2) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.003
+    },
+    {
+     "end": "Mar 26 (day 2) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.042
+    },
+    {
+     "end": "Mar 27 (day 3) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.028
+    },
+    {
+     "end": "Mar 27 (day 3) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 28 (day 4) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 28 (day 4) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 29 (day 5) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 29 (day 5) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.01
+    },
+    {
+     "end": "Mar 30 (day 6) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.051
+    },
+    {
+     "end": "Mar 30 (day 6) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.167
+    }
+   ]
+  }
+ },
+ "blend_core": {
+  "JHRV": [
+   {
+    "morning": "Mar 25 (day 1)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 26 (day 2)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 27 (day 3)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 28 (day 4)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 29 (day 5)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 30 (day 6)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 31 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "GTFM": [
+   {
+    "morning": "Mar 25 (day 1)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 26 (day 2)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 27 (day 3)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 28 (day 4)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 29 (day 5)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 30 (day 6)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 31 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.01
+    ]
+   }
+  ]
+ },
+ "models": {
+  "JHRV": {
+   "IFS 0.25": [
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.004,
+     "approximate": false
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "GTFM": {
+   "IFS 0.25": [
+    {
+     "in": 0.004,
+     "approximate": false
+    },
+    {
+     "in": 0.035,
+     "approximate": false
+    },
+    {
+     "in": 0.004,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.032,
+     "approximate": false
+    },
+    {
+     "in": 0.018,
+     "approximate": false
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.017,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    {
+     "in": 0.0,
+     "approximate": false
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "hrrr": [
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 23 (day -1) 6 pm MT to Mar 24 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 25 (day 1) 6 pm MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 23 (day -1) 6 pm MT to Mar 24 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.001,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 25 (day 1) 6 pm MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 23 (day -1) 6 pm MT to Mar 24 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 25 (day 1) 6 pm MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 23 (day -1) 6 pm MT to Mar 24 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 23 (day -1) 6 pm MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 25 (day 1) 6 pm MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.013,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 26 (day 2) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.005,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 26 (day 2) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.011,
+   "snow_in": 0.02
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 26 (day 2) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 24 (day 0) 6 am MT to Mar 25 (day 1) 6 am MT",
+   "water_in": 0.002,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 24 (day 0) 6 am MT",
+   "window": "Mar 25 (day 1) 6 am MT to Mar 26 (day 2) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  }
+ ],
+ "l0_700": {
+  "JHRV": [
+   {
+    "t": "Mar 22 (day -2) 12 am MT",
+    "temp_c": 2.0,
+    "wind_kt": 31.0,
+    "dir": 287.0
+   },
+   {
+    "t": "Mar 22 (day -2) 3 am MT",
+    "temp_c": -0.2,
+    "wind_kt": 26.5,
+    "dir": 288.0
+   },
+   {
+    "t": "Mar 22 (day -2) 6 am MT",
+    "temp_c": -2.1,
+    "wind_kt": 17.6,
+    "dir": 300.0
+   },
+   {
+    "t": "Mar 22 (day -2) 9 am MT",
+    "temp_c": -2.6,
+    "wind_kt": 7.4,
+    "dir": 316.0
+   },
+   {
+    "t": "Mar 22 (day -2) 12 pm MT",
+    "temp_c": -2.1,
+    "wind_kt": 10.9,
+    "dir": 272.0
+   },
+   {
+    "t": "Mar 22 (day -2) 3 pm MT",
+    "temp_c": -1.1,
+    "wind_kt": 11.6,
+    "dir": 272.0
+   },
+   {
+    "t": "Mar 22 (day -2) 6 pm MT",
+    "temp_c": 0.8,
+    "wind_kt": 9.4,
+    "dir": 268.0
+   },
+   {
+    "t": "Mar 22 (day -2) 9 pm MT",
+    "temp_c": 1.1,
+    "wind_kt": 10.0,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 23 (day -1) 12 am MT",
+    "temp_c": 0.9,
+    "wind_kt": 12.9,
+    "dir": 251.0
+   },
+   {
+    "t": "Mar 23 (day -1) 3 am MT",
+    "temp_c": 1.2,
+    "wind_kt": 11.1,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 23 (day -1) 6 am MT",
+    "temp_c": 0.6,
+    "wind_kt": 13.3,
+    "dir": 250.0
+   },
+   {
+    "t": "Mar 23 (day -1) 9 am MT",
+    "temp_c": 0.5,
+    "wind_kt": 14.8,
+    "dir": 255.0
+   },
+   {
+    "t": "Mar 23 (day -1) 12 pm MT",
+    "temp_c": 0.6,
+    "wind_kt": 15.4,
+    "dir": 250.0
+   },
+   {
+    "t": "Mar 23 (day -1) 3 pm MT",
+    "temp_c": 1.1,
+    "wind_kt": 15.9,
+    "dir": 253.0
+   },
+   {
+    "t": "Mar 23 (day -1) 6 pm MT",
+    "temp_c": 2.0,
+    "wind_kt": 18.8,
+    "dir": 257.0
+   },
+   {
+    "t": "Mar 23 (day -1) 9 pm MT",
+    "temp_c": 2.7,
+    "wind_kt": 26.8,
+    "dir": 260.0
+   },
+   {
+    "t": "Mar 24 (day 0) 12 am MT",
+    "temp_c": 3.0,
+    "wind_kt": 27.2,
+    "dir": 257.0
+   },
+   {
+    "t": "Mar 24 (day 0) 3 am MT",
+    "temp_c": 2.7,
+    "wind_kt": 29.8,
+    "dir": 264.0
+   },
+   {
+    "t": "Mar 24 (day 0) 6 am MT",
+    "temp_c": 2.6,
+    "wind_kt": 25.5,
+    "dir": 260.0
+   },
+   {
+    "t": "Mar 24 (day 0) 9 am MT",
+    "temp_c": 2.7,
+    "wind_kt": 31.2,
+    "dir": 258.0
+   }
+  ],
+  "GTFM": [
+   {
+    "t": "Mar 22 (day -2) 12 am MT",
+    "temp_c": 1.1,
+    "wind_kt": 25.6,
+    "dir": 289.0
+   },
+   {
+    "t": "Mar 22 (day -2) 3 am MT",
+    "temp_c": -0.9,
+    "wind_kt": 26.1,
+    "dir": 288.0
+   },
+   {
+    "t": "Mar 22 (day -2) 6 am MT",
+    "temp_c": -3.0,
+    "wind_kt": 15.2,
+    "dir": 292.0
+   },
+   {
+    "t": "Mar 22 (day -2) 9 am MT",
+    "temp_c": -3.7,
+    "wind_kt": 10.9,
+    "dir": 304.0
+   },
+   {
+    "t": "Mar 22 (day -2) 12 pm MT",
+    "temp_c": -3.5,
+    "wind_kt": 11.7,
+    "dir": 260.0
+   },
+   {
+    "t": "Mar 22 (day -2) 3 pm MT",
+    "temp_c": -1.7,
+    "wind_kt": 12.4,
+    "dir": 266.0
+   },
+   {
+    "t": "Mar 22 (day -2) 6 pm MT",
+    "temp_c": 0.3,
+    "wind_kt": 9.7,
+    "dir": 258.0
+   },
+   {
+    "t": "Mar 22 (day -2) 9 pm MT",
+    "temp_c": 0.5,
+    "wind_kt": 11.1,
+    "dir": 246.0
+   },
+   {
+    "t": "Mar 23 (day -1) 12 am MT",
+    "temp_c": 0.5,
+    "wind_kt": 13.2,
+    "dir": 247.0
+   },
+   {
+    "t": "Mar 23 (day -1) 3 am MT",
+    "temp_c": 1.1,
+    "wind_kt": 11.7,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 23 (day -1) 6 am MT",
+    "temp_c": 0.3,
+    "wind_kt": 13.1,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 23 (day -1) 9 am MT",
+    "temp_c": 0.2,
+    "wind_kt": 14.1,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 23 (day -1) 12 pm MT",
+    "temp_c": 0.0,
+    "wind_kt": 15.2,
+    "dir": 240.0
+   },
+   {
+    "t": "Mar 23 (day -1) 3 pm MT",
+    "temp_c": 0.8,
+    "wind_kt": 15.3,
+    "dir": 246.0
+   },
+   {
+    "t": "Mar 23 (day -1) 6 pm MT",
+    "temp_c": 1.5,
+    "wind_kt": 17.0,
+    "dir": 247.0
+   },
+   {
+    "t": "Mar 23 (day -1) 9 pm MT",
+    "temp_c": 2.4,
+    "wind_kt": 25.1,
+    "dir": 253.0
+   },
+   {
+    "t": "Mar 24 (day 0) 12 am MT",
+    "temp_c": 3.0,
+    "wind_kt": 31.6,
+    "dir": 252.0
+   },
+   {
+    "t": "Mar 24 (day 0) 3 am MT",
+    "temp_c": 2.3,
+    "wind_kt": 29.9,
+    "dir": 258.0
+   },
+   {
+    "t": "Mar 24 (day 0) 6 am MT",
+    "temp_c": 2.0,
+    "wind_kt": 24.6,
+    "dir": 255.0
+   },
+   {
+    "t": "Mar 24 (day 0) 9 am MT",
+    "temp_c": 2.1,
+    "wind_kt": 28.2,
+    "dir": 252.0
+   }
+  ]
+ },
+ "snotel": {
+  "Phillips Bench (Teton Pass)": [
+   {
+    "date": "Mar 14 (day -10)",
+    "new_water": 0.2,
+    "swe": 20.3,
+    "depth": 67
+   },
+   {
+    "date": "Mar 15 (day -9)",
+    "new_water": 0.0,
+    "swe": 20.3,
+    "depth": 66
+   },
+   {
+    "date": "Mar 16 (day -8)",
+    "new_water": 0.2,
+    "swe": 20.4,
+    "depth": 64
+   },
+   {
+    "date": "Mar 17 (day -7)",
+    "new_water": 0.0,
+    "swe": 20.3,
+    "depth": 63
+   },
+   {
+    "date": "Mar 18 (day -6)",
+    "new_water": 0.0,
+    "swe": 20.1,
+    "depth": 61
+   },
+   {
+    "date": "Mar 19 (day -5)",
+    "new_water": 0.0,
+    "swe": 19.7,
+    "depth": 59
+   },
+   {
+    "date": "Mar 20 (day -4)",
+    "new_water": 0.0,
+    "swe": 19.4,
+    "depth": 57
+   },
+   {
+    "date": "Mar 21 (day -3)",
+    "new_water": 0.0,
+    "swe": 19.3,
+    "depth": 55
+   },
+   {
+    "date": "Mar 22 (day -2)",
+    "new_water": 0.0,
+    "swe": 19.0,
+    "depth": 54
+   },
+   {
+    "date": "Mar 23 (day -1)",
+    "new_water": 0.0,
+    "swe": 18.9,
+    "depth": 53
+   }
+  ],
+  "Grand Targhee": [
+   {
+    "date": "Mar 14 (day -10)",
+    "new_water": 0.0,
+    "swe": 34.6,
+    "depth": 90
+   },
+   {
+    "date": "Mar 15 (day -9)",
+    "new_water": 0.0,
+    "swe": 34.6,
+    "depth": 90
+   },
+   {
+    "date": "Mar 16 (day -8)",
+    "new_water": 0.1,
+    "swe": 34.7,
+    "depth": 91
+   },
+   {
+    "date": "Mar 17 (day -7)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 90
+   },
+   {
+    "date": "Mar 18 (day -6)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 88
+   },
+   {
+    "date": "Mar 19 (day -5)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 87
+   },
+   {
+    "date": "Mar 20 (day -4)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 86
+   },
+   {
+    "date": "Mar 21 (day -3)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 84
+   },
+   {
+    "date": "Mar 22 (day -2)",
+    "new_water": 0.0,
+    "swe": 34.7,
+    "depth": 84
+   },
+   {
+    "date": "Mar 23 (day -1)",
+    "new_water": 0.0,
+    "swe": 34.3,
+    "depth": 83
+   }
+  ]
+ },
+ "afd": [
+  {
+   "office": "RIW",
+   "entered": "Mar 24 (day 0) 4:36 am MT",
+   "text": "333 \nFXUS65 KRIW 241036\nAFDRIW\n\nArea Forecast Discussion\nNational Weather Service Riverton WY\n436 AM MT [day 0] Mar 24 [year]\n\n.KEY MESSAGES...\n\n- Warming continues across the Cowboy State today with highs\n  nearly 10 to 20 degrees above normal for this time of year.\n\n- Record breaking warmth, gusty winds, and dry conditions are \n  expected to occur [day 1]. This will likely lead to \n  widespread critical fire weather conditions during the \n  afternoon and evening.\n\n- A frontal passage will bring cooler temperatures for [day 2]\n  with some fire weather concerns persisting over portions of \n  southern WY.\n\n- Dry and warm conditions return for the end of the week into\n  the upcoming weekend.\n\n&&\n\n.DISCUSSION...\nIssued at 302 AM MT [day 0] Mar 24 [year]\n\nThe potent area of high pressure that brought record-breaking \ntemperatures to the state last week has been suppressed to the south \nover the past few days. As a result of this, daily high temperatures \nhave remained only 10 to 15 degrees above normal. This looks to \nchange, as the high begins to push back north out of the Desert \nSouthwest starting today. This push north will gradually usher in \nwarmer temperatures to the region. 700mb temperatures look to \nrange between 3C and 7C across much of the state. Winds also \nbegin to increase today as a disturbance starts to make its way \ninto the PACNW. This will start to gradually tighten the \npressure gradient creating breezy to gusty winds of 20 to 30 mph\nfor central and southern parts of the state. Stronger gusts \nexceeding 40 mph will be more likely along the Wind Corridor \nfrom Casper to Rock Springs. Chances of seeing gusts in excess \nof 40 mph over this area range from 60 to 80%. The increasing \nwinds should allow for warmer 700mb temperatures to mix down to\nthe surface. Currently, highs today are forecast to range from \nthe low to mid 60s west of the Divide and upper 60s to lower \n70s east of the Divide. Min RH values will keep fire weather \nconcerns marginal for the most part with elevated conditions \npossible for some lower elevation locations in central and \nsouthern WY.\n\nThe fire weather concern intensifies for [day 1] as\ntemperatures climb to near record-breaking values and winds \nstrengthen. 700mb temperatures increase as a result of the high\nto the south pushing farther north. This will create a gradient\nof 700mb temperatures over the state with the coolest values \naround 5C over northwestern WY. Temperatures warm the farther \nsouth and east you go, with central WY seeing values around 7C \nto 10C and the warmest values of 10C to 12C across portions of \nSweetwater County. These values will likely translate to near or\neven record breaking temperatures for lower elevations in \nsouthern WY and east of the Divide. The current forecast has \nhighs reaching the upper 70s and lower 80s east of the Divide. \nSouthern WY sees values reach the mid to upper 70s, while \nwestern valleys look to get into the low 70s. Probabilistic \nguidance shows central and northern basins having a 60-90% of \nseeing highs reach or exceed 80F. Southern WY has a 50-80% \nchance of seeing highs exceed 75F. Daily high temperature \nrecords and even all-time March high temperature records may \nonce again be in jeopardy. The newly set March high temperature \nrecord of 76F at Rock Springs Airport set on the 21st has the \npotential to once again be broken. Other locations across \ncentral and northern WY have a lower confidence in seeing new \nmonthly records, but daily records will certainly be on the \ntable. As mentioned earlier, winds will strengthen across the \nstate [day 1]. This is the result of a nearing disturbance \nfurther tightening the pressure gradient. 700mb winds are not \ntoo concerning in regards to high wind hazards, but with values\nof 30 to 50 knots this will enhance fire weather concerns. Wind\ngusts of 30 to 40 mph are expected to be widespread across \nlower elevations [day 1]. Periodic gusts of 50 mph or more \nwill be possible across central basins and along the Cody \nFoothills with chances ranging from 40 to 70%. Min RH values are\nforecast to decrease further, ranging from 10 to 15% across \nnearly all lower elevations. The combination of record breaking \ntemperatures, gusty winds, and low min RH values will create \nwidespread critical fire weather conditions [day 1] afternoon \nand evening. At this time, Fire Weather Watches remain in place \nwith a likely upgrade to Red Flag Warnings coming within the \nnext 24 hours.\n\nA cold front begins to move across the state [day 2] morning, \nbringing with it cooler temperatures and precipitation chances to \nthe mountains of northern WY. As the front moves south [day 2], \nit looks to stall over central WY. This may lead to warmer and \ndrier conditions lingering across southern WY during the day. So\nit is possible elevated to critical fire weather conditions may\npersist into [day 2] for southern WY if the front does stall. \nOtherwise, [day 2] will see cooler temperatures ranging from \nthe 50s to mid 60s. The timing of the front will be key in \ndetermining just how warm some locations get. As for \nprecipitation chances, portions of the northern Absarokas and \nBighorns will have the best odds. Currently, precipitation is \nlooking minimal with maybe an inch of snow possible in the \nhighest elevations of these ranges. Little to no precipitation \nis expected at this time for lower elevations with the frontal \npassage. Winds will be gusty to breezy at times [day 2] as a \nresult of the frontal passage. Many locations look to see gusts \nof 25 to 35 mph with periodic gusts in excess of 40 mph possible\nat times.\n\nThe remainder of the week into the weekend will see high pressure \nattempt to re-establish itself across the region. This would likely \nlead to another period of warm and dry conditions. As for the next \nchances for widespread precipitation across lower elevations, \nthere are some early indications of an unsettled pattern \ndeveloping for the start of April. However, at this time \nconfidence remains low with plenty of time for things to change.\n\n&&\n\n.AVIATION /12Z TAFS THROUGH 12Z [day 1]/...\nIssued at 430 AM MT [day 0] Mar 24 [year]\n\nSCT-BKN FL150-200 clouds will stream over the forecast area\nthrough 00Z. Expect clearing skies from west to east after 00Z\nas a trough moves over the area. Wind gusts of 25 to 35kt will\nbe widespread, impacting most terminals after 18Z. These winds \nwill decrease after 01Z, becoming light (11kt or less) through\n03Z. There is a 20-30% chance for strong winds to impact KRIW \naround this timeframe due to the aforementioned trough. Strong \nmidlevel winds (10kft MSL) of 50-60kt could mix down to the sfc \nin the wake of the trough. Turbulent winds will also result over\nnorthwestern portions of the state, as well as off the east \nslopes of the Wind River and Bighorn Mountains through 12Z \n[day 1]. \n\nPlease see the Aviation Weather Center and/or CWSU ZLC and ZDV for \nthe latest information on icing and turbulence forecasts.\n\n&&\n\n.FIRE WEATHER...\nIssued at 302 AM MT [day 0] Mar 24 [year]\n\nElevated fire weather conditions will be possible across\nportions of central and southern WY today. Winds will be gusting\n20 to 40 mph at times today with min RH values around 20 \npercent. Fire weather concerns worsen for [day 1] as a result \nof near record breaking warmth with widespread dry and gusty \nconditions. Winds strengthen [day 1] with gusts of 30 to 50 \nmph possible at times. Min RH values will drop to 10-15 percent \nacross nearly all lower elevations. A cold front moves through \n[day 2] morning improving conditions over central and northern \nWY. However, it may stall, possibly leading to persisting fire \nweather concerns for southern WY.\n\n&&\n\n.RIW WATCHES/WARNINGS/ADVISORIES...\nFire Weather Watch from [day 1] afternoon through [day 1] \nevening for WYZ275>277-279>283-289.\n\n&&\n\n$$\n\nDISCUSSION...Dziewaltowski\nAVIATION...LaVoie\nFIRE WEATHER...Dziewaltowski"
+  }
+ ],
+ "cases_excluded_n": 1,
+ "missing": [
+  "OpenSnow and other expert posts (Evan Thayer, Joel Gratz, Sam Collentine, Alan Smith, Jim Steenburgh's blog)",
+  "ensembles and plumes (Utah Snow Ensemble, IFS/AIFS/GEFS members)",
+  "WeatherBell",
+  "RRFS",
+  "upper-air maps and satellite",
+  "avalanche and road reports",
+  "the NWS point forecast",
+  "the Blend's own snowfall",
+  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+ ]
+}

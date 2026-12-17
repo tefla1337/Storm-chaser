@@ -1,0 +1,313 @@
+{
+ "code": "research/replay-code f5874b2 (pipeline/replay.py)",
+ "inputs": "replay-v1",
+ "seed": 20261217,
+ "packets": {
+  "R01": {
+   "md_sha256": "dfabdc47166434906ebc0d1f1bb524c227c7f3f6963b0441297175efe7f78b72",
+   "json_sha256": "cf2d0f8afb9837a913827c519a7a862f023a42b1c26f4c74b0ec1e3cba60c79f",
+   "missing": []
+  },
+  "R02": {
+   "md_sha256": "9f73726771778ca23636e2e653b1228aa625b7eb1162764674155812e7141dfa",
+   "json_sha256": "a35efbe41d83d5a04c17860c793d0026b5ff47975782a3357abbdff97557fb66",
+   "missing": []
+  },
+  "R03": {
+   "md_sha256": "ee0e5c44015566e69784ef609cd8cfd1ca8201e8430dcb4896157386793b0b4d",
+   "json_sha256": "2c81c730e1edaffcf3557944c06568393779ac6ae518bcc75089cc8e9f7bacfb",
+   "missing": []
+  },
+  "R04": {
+   "md_sha256": "ca06f6c364eeee6595d31c47205c52267d89aacd781c5704e428dccaeeb57a7a",
+   "json_sha256": "3714fb9557ff8e79782e5256aabd294aefd54825f75fd4ea5c3a692b19f5275d",
+   "missing": [
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R05": {
+   "md_sha256": "4f9d1750a6794ad44925fb30b7babf76950d619b48b364106fcb15926aa40fa3",
+   "json_sha256": "81775687aad4f4c648760fc78c37412712a8c1813d9b437f4ab06e691a4a11e5",
+   "missing": []
+  },
+  "R06": {
+   "md_sha256": "e9ae87be5462b9c7eea27450a0c42ae34a4daa9defd50bad972c2378617d1b48",
+   "json_sha256": "33365dc4afa7e6e9066cc84f5bccc61b30f3816fbc36066cc61772ce369b4a88",
+   "missing": []
+  },
+  "R07": {
+   "md_sha256": "20402615b1cea902399fe11e0f52218c0db1c512c6af016043f47bf5d0f6c782",
+   "json_sha256": "52215b3fe320fe3276e8e2a0da9e625fc2289277039179613d851b700f601839",
+   "missing": []
+  },
+  "R08": {
+   "md_sha256": "6f0b9c282a6ca747854f400ff5de30271d177b881c85da5bc64990e852f0ed9b",
+   "json_sha256": "5639f7f7dbc1c6f51228977b6bcb19c1986cda00a06d890b224a41f686b01163",
+   "missing": []
+  },
+  "R09": {
+   "md_sha256": "f95171e6aa7ab41fd435f0b5903f662926d125bb449f87ed6ca8bd66e96912aa",
+   "json_sha256": "052d6b810b5ce9d21a547f053e4dd762b431f793329ce959bdfbdcc54a9f42d5",
+   "missing": [
+    "IFS 0.25 STORM Feb 10 (day 5)",
+    "IFS 0.25 STORM Feb 11 (day 6)",
+    "IFS 0.25 CABTP Feb 10 (day 5)",
+    "IFS 0.25 CABTP Feb 11 (day 6)",
+    "IFS 0.25 SCEC2 Feb 10 (day 5)",
+    "IFS 0.25 SCEC2 Feb 11 (day 6)",
+    "IFS 0.25 CO070 Feb 10 (day 5)",
+    "IFS 0.25 CO070 Feb 11 (day 6)",
+    "IFS 0.25 SMASS Feb 10 (day 5)",
+    "IFS 0.25 SMASS Feb 11 (day 6)",
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R10": {
+   "md_sha256": "41c2769c20af2fdc0b95f408bc58cdd6db2b7bb5b34b3cfdb73271cbae2a00fa",
+   "json_sha256": "e2c335398832c3fb1a487fce4d01c33f2884eaa0a6333b0da5653902ccb63c6d",
+   "missing": []
+  },
+  "R11": {
+   "md_sha256": "ca0ffc0be5cc7dde68fdd85c9b5beaebbaf24d2460195f7ff19833c2cfb58232",
+   "json_sha256": "f256b26faa7c1b69d274259b443142dba83be3e2423149bf9f075c80c407cd89",
+   "missing": []
+  },
+  "R12": {
+   "md_sha256": "7709d4985e72456b84f56831c8ad2dde35f6362714ef261f96d31ef8bbb84975",
+   "json_sha256": "2c6c4d5988986b306cb599a17e84032c72c0dc3dd917bf04d6d610406f90518e",
+   "missing": []
+  },
+  "R13": {
+   "md_sha256": "41a884318281d38fd80a6eef0a1cbb10163bd9ef2470402728130a11223366e2",
+   "json_sha256": "a0ca1bc3311c9cf620116c9fbf4192982242db6d3c75761462e9ad6aaf481189",
+   "missing": []
+  },
+  "R14": {
+   "md_sha256": "daa874ab1463adbe8ee6c0b31416843fee443fb1689f054eed7ff17ea52f0f1d",
+   "json_sha256": "0aa51c069e629ecc9dac4ccfab89fedfae5ac220eeddff7521623f46449b1699",
+   "missing": []
+  },
+  "R15": {
+   "md_sha256": "25e87125668d59980a49079d3d4cee8c28c95cf891927b73c6c48f6ee96c2f5e",
+   "json_sha256": "5bb0f9fabeed53b711918d9772f0669b18c7e0aa2bf688126d1da8c4e511733f",
+   "missing": [
+    "IFS 0.25 STORM Feb 19 (day 5)",
+    "IFS 0.25 STORM Feb 20 (day 6)",
+    "IFS 0.25 CABTP Feb 19 (day 5)",
+    "IFS 0.25 CABTP Feb 20 (day 6)",
+    "IFS 0.25 SCEC2 Feb 19 (day 5)",
+    "IFS 0.25 SCEC2 Feb 20 (day 6)",
+    "IFS 0.25 CO070 Feb 19 (day 5)",
+    "IFS 0.25 CO070 Feb 20 (day 6)",
+    "IFS 0.25 SMASS Feb 19 (day 5)",
+    "IFS 0.25 SMASS Feb 20 (day 6)",
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R16": {
+   "md_sha256": "92134e2c767e8cba82336de1d9b767d269f514b8bc740f472bd932fe98a1cda4",
+   "json_sha256": "8ef74684e620e099deba4b5b96792f600a34dccd104f7a220e8fac22df427477",
+   "missing": [
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R17": {
+   "md_sha256": "1a20d73f36b081cc58538a21249487dbabd6e98fd15543299173df9b2982ecad",
+   "json_sha256": "f8fab7fc2e73f4238c8b56922f814b09138d370876fabe7cc91ba509e28dfce2",
+   "missing": []
+  },
+  "R18": {
+   "md_sha256": "f3ad2e60d530fd4e4ade1103f935a94e797c57d458a71971881f4ce37d574fa6",
+   "json_sha256": "f8e957f24f2ae199842215fe6e0c48d11edb826056b2a6f7b8575fd15e7fa3e8",
+   "missing": []
+  },
+  "R19": {
+   "md_sha256": "e1100bf565243fc38e108c1fc7587b86a8b7bdba5da298195e31f90ecb2856bf",
+   "json_sha256": "c39937cde20664c19b9443b7040b0cc27c0cacbb4f7407ab3849d5d52115496b",
+   "missing": [
+    "IFS 0.25 JHRV Feb 11 (day 5)",
+    "IFS 0.25 JHRV Feb 12 (day 6)",
+    "IFS 0.25 GTFM Feb 11 (day 5)",
+    "IFS 0.25 GTFM Feb 12 (day 6)"
+   ]
+  },
+  "R20": {
+   "md_sha256": "75b656d714b17adcedac3da09f082867fafc56fc0982175e34c3da9ef81c229d",
+   "json_sha256": "a9838e60c39ae8d9e44e79e7ba1281a777ff4cc856efa7dadec6f90ce1fea440",
+   "missing": []
+  },
+  "R21": {
+   "md_sha256": "5987cbd41c8bac852bd333060dc019fc296aba3cb3b841d75d8518c45d1762fa",
+   "json_sha256": "37c81d30e3fed4af662e119fbe4fe41a9322c58efa95266c4657b2a097abfcc0",
+   "missing": []
+  },
+  "R22": {
+   "md_sha256": "71941a8874a7df39392de05785646b877b7d9346546b9053059074153c8f9ea3",
+   "json_sha256": "b128e8a945f2ed3238064a116fd62bac368c96920c448af06b1e473b6090da8e",
+   "missing": []
+  },
+  "R23": {
+   "md_sha256": "f5a5ff24bb7ee46fd415826074edaca40672f038e2519335b54ee944d6f4a95f",
+   "json_sha256": "e28e85dd0fffaf6a73cfa72d396c1c1a3b42bc617e30ea9c9f4ae33132b70c55",
+   "missing": []
+  },
+  "R24": {
+   "md_sha256": "bb98847eb706848229f0b54d1119c17972651d0419da26f248f18ed15a81dabf",
+   "json_sha256": "eb4071a2f4f25d6745508f817157ed4da5a681480d2ed9ce108c81e30c3eeddc",
+   "missing": [
+    "IFS 0.25 STORM Mar 3 (day 5)",
+    "IFS 0.25 STORM Mar 4 (day 6)",
+    "IFS 0.25 CABTP Mar 3 (day 5)",
+    "IFS 0.25 CABTP Mar 4 (day 6)",
+    "IFS 0.25 SCEC2 Mar 3 (day 5)",
+    "IFS 0.25 SCEC2 Mar 4 (day 6)",
+    "IFS 0.25 CO070 Mar 3 (day 5)",
+    "IFS 0.25 CO070 Mar 4 (day 6)",
+    "IFS 0.25 SMASS Mar 3 (day 5)",
+    "IFS 0.25 SMASS Mar 4 (day 6)",
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R25": {
+   "md_sha256": "3a43e024da7ededbe6f3160de8cfa9f0c3e3fdff51970992a15684cffef8fd6c",
+   "json_sha256": "cbefd4eed5e5fa5a4ab89686e066978f2ac5d966989ef9ffbe6dcb862cea2aaa",
+   "missing": []
+  },
+  "R26": {
+   "md_sha256": "be28ce86426c9a9748ee9bcbd771fbaeaf214df0d4a3efb6fcea3d104dc38a70",
+   "json_sha256": "d8af4f0c08280d19fb2b24462fc6d83cd8875641911cdbb418391c37a5bdc159",
+   "missing": []
+  },
+  "R27": {
+   "md_sha256": "0f1ee613f3661acbb9724ab6a3fe4c111d89e5109f082e2c448a42851db68860",
+   "json_sha256": "fc36b42c160350615877c4ea8ff98027126c5cf591a98e83fc7c065417f9da70",
+   "missing": []
+  },
+  "R28": {
+   "md_sha256": "f7e5141ceea6d574c45f8b15f13728ad857ffbbaa8f42e01899aa7fb9b7c7f40",
+   "json_sha256": "f7244e80c9ab75fcd956f5e95839e53e72bc3f373dbe99d87ab885d02b8f01ac",
+   "missing": []
+  },
+  "R29": {
+   "md_sha256": "4a4d6c987ce70d79900c213b5a6d7215ada00af9d54922367c623111d4e8c286",
+   "json_sha256": "ac714bc5b455395ab0ea494d8428dc104a986a82cc1e6f6b86e1a4ebc3be621b",
+   "missing": [
+    "IFS 0.25 CLN Feb 14 (day 5)",
+    "IFS 0.25 CLN Feb 15 (day 6)"
+   ]
+  },
+  "R30": {
+   "md_sha256": "96db629f3abece0dee02421dcd99ba54cd2d8ca3a465b2f66a64c5b39a1d1a78",
+   "json_sha256": "6a38c4acea62a555a929240b5422a4209416c7dcaa437c7e808e83750dee5e44",
+   "missing": []
+  },
+  "R31": {
+   "md_sha256": "2a338191bf439a4bb6cdea369d2a7d56a23a899c0c0c52fa10535742060d75cf",
+   "json_sha256": "2e14da97654338b8da7df8f88bba14b3bc0eab6a17bd2474f8838d63722341f4",
+   "missing": []
+  },
+  "R32": {
+   "md_sha256": "7166d3da7a98d19206c4b1144500bc208c2b074a0fbc6b3505dcfa9602456031",
+   "json_sha256": "21db8495e96a89697f97795fcb73316417d962e19966ba58c749c99573dbbce2",
+   "missing": [
+    "IFS 0.25 CLN Feb 19 (day 5)",
+    "IFS 0.25 CLN Feb 20 (day 6)"
+   ]
+  },
+  "R33": {
+   "md_sha256": "f5dd708a84dc660ced76211f22a6dbb5de640ae6e01dc50f084270f76fb39903",
+   "json_sha256": "0d7debebaa8c607bb8bdba7b931199e13f57a8230df76644569ffe9bc73dfc79",
+   "missing": []
+  },
+  "R34": {
+   "md_sha256": "5dffd3cce6773fcc6825034fc272b873e698d260c56712ec5c851fff87e78161",
+   "json_sha256": "2b4fd94ac9bc3a4a4b49cf218317f08d2e3ec0f1611ef819233ae8467ce7f13d",
+   "missing": []
+  },
+  "R35": {
+   "md_sha256": "04b415b675b5b5ddf3e74ad547f20d4694372512ed591db5032de1f83ba67cde",
+   "json_sha256": "fb384ba177fe499fd9c04d1e6a8c04148e3256214f69727bcab612f77cb33e10",
+   "missing": []
+  },
+  "R36": {
+   "md_sha256": "7a6050fd58e8fd8e7273b3c0b248e98ae4437951209753ca198844c819d761cf",
+   "json_sha256": "07b5a26f4b5ed8d6233960bf5f725925f82e8d4ee1b604fa277e867299a17d7f",
+   "missing": [
+    "IFS 0.25 JHRV Mar 3 (day 5)",
+    "IFS 0.25 JHRV Mar 4 (day 6)",
+    "IFS 0.25 GTFM Mar 3 (day 5)",
+    "IFS 0.25 GTFM Mar 4 (day 6)"
+   ]
+  },
+  "R37": {
+   "md_sha256": "5f644f2020b7765d021e1843c7235d2b3957fbe7510e1aa98a6a8be2071f80a0",
+   "json_sha256": "a5c9f08340b131d24799bca1078dec733783edede21e9eb1ab5108e89efcfef1",
+   "missing": []
+  },
+  "R38": {
+   "md_sha256": "de521fe8b22edb9699ae0c3856d754642516fc6d354a72aa48ca5c04e203b9ef",
+   "json_sha256": "a79c86e9cff61d80cf2edde2ef93ff5ef615bec3670aae88023ca39c683a10eb",
+   "missing": [
+    "SNOTEL Castle Peak"
+   ]
+  },
+  "R39": {
+   "md_sha256": "bddc82b7a0d89308e94d6a43891b6c7aa850ecebf13a4d0f6b3488d2fb341d64",
+   "json_sha256": "f198ad5e9d359e6650212712fa962da62e373bdfc476be2a4686abacd9ba5869",
+   "missing": [
+    "IFS 0.25 JHRV Feb 27 (day 5)",
+    "IFS 0.25 JHRV Feb 28 (day 6)",
+    "IFS 0.25 GTFM Feb 27 (day 5)",
+    "IFS 0.25 GTFM Feb 28 (day 6)"
+   ]
+  },
+  "R40": {
+   "md_sha256": "c589ae4143d4814f60ef13aec5d0fb6f75b03a21f10bf6b0eb06f91cd20edf43",
+   "json_sha256": "851efd77348d48c601a43636f051315243f50efb30c3ee76edcf89ee198b11e3",
+   "missing": []
+  },
+  "R41": {
+   "md_sha256": "82043ef5e7ab64b06f4736b193d35808ecbd3bc746153606cf5bde4bbc263b12",
+   "json_sha256": "a7c2b2f99b128d2fd111fb9e7a4bf6c7f33fa1b83dc069c9bb9c8c8881325c52",
+   "missing": []
+  },
+  "R42": {
+   "md_sha256": "43109fabead7b8b25ec116bfeb8f8adafa2dad4ef2391cbd7d21f945c7738d00",
+   "json_sha256": "671ad87ecccd79c172207e531850245f4818379accc9106a911bbc0cfc2231dc",
+   "missing": []
+  },
+  "R43": {
+   "md_sha256": "e1d2202f9cb452215fc62e4fc19e22eb324b8b1f41edddf74629321e3590faeb",
+   "json_sha256": "7401d9cd07d5b93a57ea938ea4cb013a17905ca7f6e2ffcb9532757a0f05eeed",
+   "missing": []
+  },
+  "R44": {
+   "md_sha256": "0d5ee29caebe357476bd083c310264cda581239ff20ddc606850be69ceb5044f",
+   "json_sha256": "8eb8b47f16bc7aaae4baf3243c40b86e877411365521f4fbbf4d557314ab9dc6",
+   "missing": []
+  },
+  "R45": {
+   "md_sha256": "7d3b9b668ffbc3cc94d15b6bf55d78939e20738d550530d11120ca4549605bc5",
+   "json_sha256": "0b6ec02eff963d41391a2f4e7dd2e05347d9de553c41a1c64ba5262f9540171d",
+   "missing": []
+  },
+  "R46": {
+   "md_sha256": "a15f6fd2e231cd43eb30431aa779a2c10b388a08310f21907b1154acfbf910b5",
+   "json_sha256": "7c38be7dee599518d1939393ea50fc377e0f8bb73c93ed5dfae721c33013fd04",
+   "missing": []
+  },
+  "R47": {
+   "md_sha256": "bc26271e8272e7b4c9c5b47443ff11577de431a1f40dd1967f188c0e646ce677",
+   "json_sha256": "1b95c8e7721413ececc858750f8d786861568963214ce81ce465a90cc9e3db13",
+   "missing": []
+  },
+  "R48": {
+   "md_sha256": "d2a4851525b55dbf0452a5fd2c2ad47a04bca570d0ae72eda6d7a04f83e3033d",
+   "json_sha256": "73089cefa0c60ab87266058b612ace637cea210a6fc4fbc16df0bce0b803084e",
+   "missing": [
+    "IFS 0.25 CLN Feb 27 (day 5)",
+    "IFS 0.25 CLN Feb 28 (day 6)"
+   ]
+  }
+ }
+}

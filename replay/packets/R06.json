@@ -1,0 +1,656 @@
+{
+ "replay_id": "R06",
+ "region": "Utah",
+ "issue": "Jan 1 (day 0) 9:30 am MT",
+ "inputs": "replay-v1",
+ "sites": [
+  {
+   "code": "CLN",
+   "for": "Alta/Snowbird",
+   "resort": "alta",
+   "measures": "Collins Study Plot, 9,662 ft, mid-mountain in Collins Gulch",
+   "window": "24 h to the early-morning report",
+   "report_mt": "04:00 MST",
+   "office": "SLC",
+   "stations": [
+    {
+     "triplet": "1308:UT:SNTL",
+     "name": "Atwater (Alta)",
+     "elev_ft": 8750
+    },
+    {
+     "triplet": "766:UT:SNTL",
+     "name": "Snowbird",
+     "elev_ft": 9170
+    }
+   ]
+  }
+ ],
+ "blend_qmd": {
+  "run": "Dec 31 (day -1) 11 pm MT",
+  "periods": {
+   "CLN": [
+    {
+     "end": "Jan 2 (day 1) 5 am MT",
+     "p10": 0.755,
+     "p50": 1.318,
+     "p90": 1.97
+    },
+    {
+     "end": "Jan 2 (day 1) 5 pm MT",
+     "p10": 0.534,
+     "p50": 1.073,
+     "p90": 1.97
+    },
+    {
+     "end": "Jan 3 (day 2) 5 am MT",
+     "p10": 0.062,
+     "p50": 0.255,
+     "p90": 0.617
+    },
+    {
+     "end": "Jan 3 (day 2) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.031
+    },
+    {
+     "end": "Jan 4 (day 3) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.112,
+     "p90": 0.67
+    },
+    {
+     "end": "Jan 4 (day 3) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.278,
+     "p90": 1.068
+    },
+    {
+     "end": "Jan 5 (day 4) 5 am MT",
+     "p10": 0.112,
+     "p50": 0.659,
+     "p90": 1.437
+    },
+    {
+     "end": "Jan 5 (day 4) 5 pm MT",
+     "p10": 0.242,
+     "p50": 0.951,
+     "p90": 1.733
+    },
+    {
+     "end": "Jan 6 (day 5) 5 am MT",
+     "p10": 0.094,
+     "p50": 0.613,
+     "p90": 1.367
+    },
+    {
+     "end": "Jan 6 (day 5) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.193,
+     "p90": 0.895
+    },
+    {
+     "end": "Jan 7 (day 6) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.035,
+     "p90": 0.498
+    },
+    {
+     "end": "Jan 7 (day 6) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.002,
+     "p90": 0.499
+    }
+   ]
+  }
+ },
+ "blend_core": {
+  "CLN": [
+   {
+    "morning": "Jan 2 (day 1)",
+    "six_hourly": [
+     0.19,
+     0.31,
+     0.35,
+     0.44
+    ]
+   },
+   {
+    "morning": "Jan 3 (day 2)",
+    "six_hourly": [
+     0.22,
+     0.05,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Jan 4 (day 3)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.02,
+     0.05
+    ]
+   },
+   {
+    "morning": "Jan 5 (day 4)",
+    "six_hourly": [
+     0.03,
+     0.08,
+     0.2,
+     0.34
+    ]
+   },
+   {
+    "morning": "Jan 6 (day 5)",
+    "six_hourly": [
+     0.22,
+     0.13,
+     0.11,
+     0.12
+    ]
+   },
+   {
+    "morning": "Jan 7 (day 6)",
+    "six_hourly": [
+     0.14,
+     0.06,
+     0.05,
+     0.01
+    ]
+   },
+   {
+    "morning": "Jan 8 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.03,
+     0.12,
+     0.12
+    ]
+   }
+  ]
+ },
+ "models": {
+  "CLN": {
+   "IFS 0.25": [
+    {
+     "in": 0.626,
+     "approximate": false
+    },
+    {
+     "in": 0.064,
+     "approximate": false
+    },
+    {
+     "in": 0.162,
+     "approximate": false
+    },
+    {
+     "in": 0.353,
+     "approximate": false
+    },
+    {
+     "in": 0.346,
+     "approximate": false
+    },
+    {
+     "in": 0.129,
+     "approximate": false
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.926,
+     "approximate": false
+    },
+    {
+     "in": 0.054,
+     "approximate": false
+    },
+    {
+     "in": 0.35,
+     "approximate": false
+    },
+    {
+     "in": 0.402,
+     "approximate": false
+    },
+    {
+     "in": 0.635,
+     "approximate": false
+    },
+    {
+     "in": 0.044,
+     "approximate": false
+    }
+   ],
+   "GFS": [
+    {
+     "in": 2.098,
+     "approximate": false
+    },
+    {
+     "in": 0.087,
+     "approximate": false
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "hrrr": [
+  {
+   "point": "1308:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.009,
+   "snow_in": 0.07
+  },
+  {
+   "point": "1308:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.601,
+   "snow_in": 4.37
+  },
+  {
+   "point": "1308:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.082,
+   "snow_in": 0.75
+  },
+  {
+   "point": "766:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.007,
+   "snow_in": 0.06
+  },
+  {
+   "point": "766:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.846,
+   "snow_in": 5.24
+  },
+  {
+   "point": "766:UT:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.08,
+   "snow_in": 0.68
+  },
+  {
+   "point": "CLN-STAKE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.011,
+   "snow_in": 0.08
+  },
+  {
+   "point": "CLN-STAKE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.582,
+   "snow_in": 3.7
+  },
+  {
+   "point": "CLN-STAKE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.103,
+   "snow_in": 0.74
+  },
+  {
+   "point": "R-ALTA",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.011,
+   "snow_in": 0.08
+  },
+  {
+   "point": "R-ALTA",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.582,
+   "snow_in": 3.7
+  },
+  {
+   "point": "R-ALTA",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.103,
+   "snow_in": 0.74
+  },
+  {
+   "point": "1308:UT:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 1.009,
+   "snow_in": 7.61
+  },
+  {
+   "point": "1308:UT:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.255,
+   "snow_in": 3.28
+  },
+  {
+   "point": "766:UT:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 1.426,
+   "snow_in": 10.33
+  },
+  {
+   "point": "766:UT:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.433,
+   "snow_in": 5.01
+  },
+  {
+   "point": "CLN-STAKE",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 1.122,
+   "snow_in": 6.92
+  },
+  {
+   "point": "CLN-STAKE",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.317,
+   "snow_in": 3.65
+  },
+  {
+   "point": "R-ALTA",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 1.122,
+   "snow_in": 6.92
+  },
+  {
+   "point": "R-ALTA",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.317,
+   "snow_in": 3.65
+  }
+ ],
+ "l0_700": {
+  "CLN": [
+   {
+    "t": "Dec 30 (day -2) 12 am MT",
+    "temp_c": -0.5,
+    "wind_kt": 11.9,
+    "dir": 313.0
+   },
+   {
+    "t": "Dec 30 (day -2) 3 am MT",
+    "temp_c": 0.2,
+    "wind_kt": 12.0,
+    "dir": 288.0
+   },
+   {
+    "t": "Dec 30 (day -2) 6 am MT",
+    "temp_c": 0.8,
+    "wind_kt": 11.9,
+    "dir": 294.0
+   },
+   {
+    "t": "Dec 30 (day -2) 9 am MT",
+    "temp_c": 1.1,
+    "wind_kt": 9.0,
+    "dir": 293.0
+   },
+   {
+    "t": "Dec 30 (day -2) 12 pm MT",
+    "temp_c": 1.7,
+    "wind_kt": 8.8,
+    "dir": 286.0
+   },
+   {
+    "t": "Dec 30 (day -2) 3 pm MT",
+    "temp_c": 1.2,
+    "wind_kt": 10.6,
+    "dir": 289.0
+   },
+   {
+    "t": "Dec 30 (day -2) 6 pm MT",
+    "temp_c": 2.4,
+    "wind_kt": 11.2,
+    "dir": 300.0
+   },
+   {
+    "t": "Dec 30 (day -2) 9 pm MT",
+    "temp_c": 2.4,
+    "wind_kt": 9.3,
+    "dir": 330.0
+   },
+   {
+    "t": "Dec 31 (day -1) 12 am MT",
+    "temp_c": 2.6,
+    "wind_kt": 6.5,
+    "dir": 339.0
+   },
+   {
+    "t": "Dec 31 (day -1) 3 am MT",
+    "temp_c": 2.9,
+    "wind_kt": 4.8,
+    "dir": 300.0
+   },
+   {
+    "t": "Dec 31 (day -1) 6 am MT",
+    "temp_c": 2.6,
+    "wind_kt": 3.9,
+    "dir": 241.0
+   },
+   {
+    "t": "Dec 31 (day -1) 9 am MT",
+    "temp_c": 2.4,
+    "wind_kt": 5.1,
+    "dir": 203.0
+   },
+   {
+    "t": "Dec 31 (day -1) 12 pm MT",
+    "temp_c": 3.0,
+    "wind_kt": 5.0,
+    "dir": 208.0
+   },
+   {
+    "t": "Dec 31 (day -1) 3 pm MT",
+    "temp_c": 3.8,
+    "wind_kt": 6.8,
+    "dir": 191.0
+   },
+   {
+    "t": "Dec 31 (day -1) 6 pm MT",
+    "temp_c": 4.4,
+    "wind_kt": 9.1,
+    "dir": 200.0
+   },
+   {
+    "t": "Dec 31 (day -1) 9 pm MT",
+    "temp_c": 3.3,
+    "wind_kt": 13.9,
+    "dir": 203.0
+   },
+   {
+    "t": "Jan 1 (day 0) 12 am MT",
+    "temp_c": 2.9,
+    "wind_kt": 22.0,
+    "dir": 217.0
+   },
+   {
+    "t": "Jan 1 (day 0) 3 am MT",
+    "temp_c": 1.4,
+    "wind_kt": 21.3,
+    "dir": 217.0
+   },
+   {
+    "t": "Jan 1 (day 0) 6 am MT",
+    "temp_c": -0.9,
+    "wind_kt": 16.5,
+    "dir": 198.0
+   },
+   {
+    "t": "Jan 1 (day 0) 9 am MT",
+    "temp_c": -1.5,
+    "wind_kt": 31.1,
+    "dir": 212.0
+   }
+  ]
+ },
+ "snotel": {
+  "Atwater (Alta)": [
+   {
+    "date": "Dec 22 (day -10)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 21
+   },
+   {
+    "date": "Dec 23 (day -9)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 21
+   },
+   {
+    "date": "Dec 24 (day -8)",
+    "new_water": 0.5,
+    "swe": 6.9,
+    "depth": 20
+   },
+   {
+    "date": "Dec 25 (day -7)",
+    "new_water": 0.3,
+    "swe": 6.9,
+    "depth": 19
+   },
+   {
+    "date": "Dec 26 (day -6)",
+    "new_water": 0.3,
+    "swe": 7.1,
+    "depth": 20
+   },
+   {
+    "date": "Dec 27 (day -5)",
+    "new_water": 0.7,
+    "swe": 7.8,
+    "depth": 28
+   },
+   {
+    "date": "Dec 28 (day -4)",
+    "new_water": 0.0,
+    "swe": 7.8,
+    "depth": 26
+   },
+   {
+    "date": "Dec 29 (day -3)",
+    "new_water": 0.0,
+    "swe": 7.8,
+    "depth": 25
+   },
+   {
+    "date": "Dec 30 (day -2)",
+    "new_water": 0.1,
+    "swe": 7.9,
+    "depth": 24
+   },
+   {
+    "date": "Dec 31 (day -1)",
+    "new_water": 0.0,
+    "swe": 7.9,
+    "depth": 24
+   }
+  ],
+  "Snowbird": [
+   {
+    "date": "Dec 22 (day -10)",
+    "new_water": 0.0,
+    "swe": 5.4,
+    "depth": 19
+   },
+   {
+    "date": "Dec 23 (day -9)",
+    "new_water": 0.0,
+    "swe": 5.3,
+    "depth": 17
+   },
+   {
+    "date": "Dec 24 (day -8)",
+    "new_water": 0.8,
+    "swe": 5.5,
+    "depth": 17
+   },
+   {
+    "date": "Dec 25 (day -7)",
+    "new_water": 0.2,
+    "swe": 5.6,
+    "depth": 16
+   },
+   {
+    "date": "Dec 26 (day -6)",
+    "new_water": 0.5,
+    "swe": 5.9,
+    "depth": 18
+   },
+   {
+    "date": "Dec 27 (day -5)",
+    "new_water": 0.6,
+    "swe": 6.4,
+    "depth": 29
+   },
+   {
+    "date": "Dec 28 (day -4)",
+    "new_water": 0.0,
+    "swe": 6.4,
+    "depth": 25
+   },
+   {
+    "date": "Dec 29 (day -3)",
+    "new_water": 0.1,
+    "swe": 6.6,
+    "depth": 24
+   },
+   {
+    "date": "Dec 30 (day -2)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 24
+   },
+   {
+    "date": "Dec 31 (day -1)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 23
+   }
+  ]
+ },
+ "afd": [
+  {
+   "office": "SLC",
+   "entered": "Jan 1 (day 0) 4:19 am MT",
+   "text": "161 \nFXUS65 KSLC 011119\nAFDSLC\n\nArea Forecast Discussion\nNational Weather Service Salt Lake City UT\n419 AM MT [day 0] Jan 1 [year]\n\n.KEY MESSAGES...\n\n- The threat for freezing rain remains for portions northern \n  Utah, with the greatest confidence expected along I-80 from the \n  Salt Flats to the Nevada border. Elsewhere, scattered to \n  isolated freezing rain is expected. \n\n- High elevation snowfall will bring travel impacts to elevations\n  above 7500-8000 feet the remainder of the day and into [day 1] \n  morning.\n\n- An active weather pattern will follow this initial storm as we\n  head into early next week, bringing continued threat for high\n  elevation snowfall and travel impacts.\n\n&&\n\n.SHORT TERM (Through 00Z [day 2]/5 PM [day 1])...Current radar\nimagery depicts widespread rain and high elevation snow showers\nmoving in from the southwest early this morning. These showers,\nassociated with a warm Pacific storm, will continue to spread\nnorthward throughout the day. Freezing rain still remains a \nthreat for mainly the West Desert region between the Salt Flats \nand the Nevada border, including this stretch of I-80. This \nthreat will continue through late this morning as precipitation \nmoves in with a stout inversion in place and air temperatures \nbelow freezing across the area. The limiting factor will be \nsurface temperatures, and if this freezing rain can accumulate.\nEven if light accumulations do occur, freezing rain leads to very\ndangerous travel conditions. Thus, if traveling along I-80 south \nof SLC this morning, check road conditions before you go and \nconsider delaying travel until conditions warm this afternoon. \nElsewhere across northern and eastern Utah, some pockets of \nfreezing rain can't be ruled out early this morning for an hour or\ntwo at the onset of precipitation, especially for areas close to \nthe Great Salt Lake north of SLC and the mouths of steep canyons \n(Cottonwoods, Ogden, Weber). \n\nThe first wave of precipitation progresses northward through this\nafternoon, becoming more showery in the wake of this stratiform\nshield. While cold antecedent conditions are in place this \nmorning, warm air advection from southwesterly flow aloft will \nresult in snow levels increasing to around 9000-9500 feet across \nsouthern Utah and 7500-8500 feet across northern Utah and \nsouthwest Wyoming late this morning. A trailing shortwave trough\nis expected to eject across Utah and southwest Wyoming late \ntonight into [day 1] morning, which will reinvigorate shower\nactivity areawide and result in snow levels dropping to around\n7000 feet. This will be the main timeframe of concern for winter\ndriving conditions, especially across the Cottonwoods, Parleys,\nSardine Summit, and Logan Summit. A Winter Weather Advisory has\nbeen hoisted for most northern mountain locations as a result.\nPrecipitation is expected to taper off by early [day 1] afternoon.\n\n.LONG TERM (After 00Z [day 2]/5 PM [day 1])...A shortwave ridge \nwill build into the area by [day 1] evening, bringing a more stable\nairmass and resulting in a break in precipitation through \n[day 2]. However, a low pressure system situated upstream off the\nNorCal and Oregon coast during that time means that more weather \nwill be coming. \n\nA series of weather systems dropping in from the north will interact \nwith the low, maintaining an active pattern for Utah from [day 3] \nthrough [day 5] as various shortwaves eject through Utah. More \nspecific details of these individual waves are difficult to resolve \nat this time. However, with southwest flow remaining largely in \nplace, snow levels will generally remain high (around 7-8kft), \nresulting in valley rain and mountain snow. However, there is a fair \namount of model consensus on a splitting trough crossing the area on \n[day 5], with resulting cooler air potentially lowering snow levels \nto near 5.5-6.5kft. Otherwise, as the unsettled weather pattern \nshould prevent any strong valley inversions, temperatures are \nexpected to return to well above normal values. \n\nBehind the splitting trough, another brief lull in the weather will \nbe possible on [day 6]. Thereafter, another series of shortwave \ntroughs will arrive from the northwest which look to bring a colder \nairmass to the area with the potential for valley snow late in the \nweek. \n\n\n&&\n\n.AVIATION...KSLC...Precipitation is expected to spread from the \nsouthwest into the SLC terminal around 12z, continuing at times \nthrough the valid TAF period. Precipitation is expected to begin \nlargely in the VFR category, with increasing chances of seeing MVFR \nCIGS towards the late morning and early afternoon hours today along \nwith mountain obscurations. A low but nonzero chance (5-10%) of \nperiods of freezing rain/drizzle is noted during the morning hours, \nespecially between 12-16z. Winds are largely expected to remain out \nof the south except for a northwesterly shift for a few hours in the \nafternoon. \n\nREST OF UTAH AND SOUTHWEST WYOMING...Precipitation is expected to \ncontinue to spread from southwest into northern Utah this morning. \nWhile snow levels are expected to rise above most terminals through \nthe day, valley areas maintaining strong low-level inversions will \nsee a low end chance (5-10%) of periods of freezing rain/drizzle. \nThe exception is the northwestern valleys including KENV, where \nchances are higher (60-80%). Areas of MVFR CIGS can be expected \nespecially towards the late morning into the afternoon hours, with \nmountain obscurations. Otherwise, a general southwesterly flow is \nexpected in most areas. \n\n&&\n\n.SLC WATCHES/WARNINGS/ADVISORIES...\nUT...Winter Weather Advisory until 11 AM MT this morning for UTZ101-\n     102.\n\n     Winter Weather Advisory from 2 PM this afternoon to 11 AM MT \n     [day 1] for UTZ110.\n\n     Winter Weather Advisory from 8 AM this morning to 11 AM MT \n     [day 1] for UTZ111-112.\n\nWY...None.\n&&\n\n$$\n\nSHORT TERM...Whitlam\nLONG TERM/AVIATION...Cheng\n\nFor more information from NOAA's National Weather Service visit...\nhttp://weather.gov/saltlakecity"
+  }
+ ],
+ "cases_excluded_n": 2,
+ "missing": [
+  "OpenSnow and other expert posts (Evan Thayer, Joel Gratz, Sam Collentine, Alan Smith, Jim Steenburgh's blog)",
+  "ensembles and plumes (Utah Snow Ensemble, IFS/AIFS/GEFS members)",
+  "WeatherBell",
+  "RRFS",
+  "upper-air maps and satellite",
+  "avalanche and road reports",
+  "the NWS point forecast",
+  "the Blend's own snowfall",
+  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+ ]
+}
