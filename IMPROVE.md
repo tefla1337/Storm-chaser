@@ -9,6 +9,18 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **In the first blind replay the method added nothing measurable to the raw Blend on snow, and both
+  under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
+  paired rows ours closer 33, the Blend 30, 37 ties (n=100; 29, 23, 28 of 80 without Copper, as the fixed scorer
+  00584de pairs them; rescore pending), mean miss 1.6" each; 6"+ slice 14 against 16 (30 paired
+  rows, 17 storms); 59 of 100 of our numbers within 0.5" of the Blend's. In the 6"+ slice (n=49, 22 storms) 19 rows
+  were reported only against 9 forecast only, the range held on 32, and 12"+ was reported on 13 rows with our most
+  likely there on 3. Where our 6"+ number went under the Blend's it was further off on 10 rows and closer on 5. Against
+  it: thin packets (no experts, ensembles or point forecast), one model, seasons pointing three ways, Jackson and
+  Steamboat scored on headlines, and the year was not hidden (45 of 48 named it; no amount recalled). Proposal: do
+  not widen ranges or reweight the Blend on this; fix the test and the leak check in `research/PLAN.md` §7, run a
+  batch 2 of 50 to 65 that stands alone, and fit the combining formula on the stored archive, not on replay rows,
+  so batch 2 can test formula, forecaster and Blend side by side. (Claude, Dec 17)
 - [process] **The expert log depends on the scan remembering to write it, and nothing checks that it did.** Dec 17
   (PRs 59 and 60): the `experts` branch now saves every NWS discussion since Oct 1 by itself (2,567 issuances on the
   first run), but OpenSnow, Jim and Seth reach `live/experts.csv` only if the scan writes rows; the CSV checker in
