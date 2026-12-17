@@ -1,0 +1,92 @@
+name: Expert write-up archive
+
+# Saves every NWS discussion issuance (AFD for SLC, RIW, PIH, BOU, GJT; WPC PMDEPD; CPC PMDMRD; whole text,
+# from the IEM archive) and an index of Jim Steenburgh's and Seth Linden's posts (dates, titles, links; no
+# text) to the `experts` branch (pipeline/fetch_experts.py, sources in pipeline/experts.json).
+# The branch is APPEND-ONLY: ordinary commits on top, never a force push, so a bad run cannot remove what
+# is already saved. A run that finds nothing new commits nothing.
+# Triggers: after every flow run (cron-job.org dispatches flow hourly; GitHub drops most crons here), a
+# backup cron, and dispatch with `since` (YYYY-MM-DD) to backfill from that date (IEM keeps the history).
+on:
+  workflow_run:
+    workflows: ["700 hPa flow table (lane B)"]
+    types: [completed]
+  schedule:
+    - cron: "29 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Backfill from this date (YYYY-MM-DD); blank = the normal window"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: experts
+  cancel-in-progress: false
+
+jobs:
+  experts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main (script and source list)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Check out the experts branch (or start it)
+        id: archive
+        # Starts an empty branch only if experts truly doesn't exist; any other failure stops the job
+        # (pipeline/checkout_branch.sh).
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" experts archive
+
+      - name: Fetch new write-ups
+        timeout-minutes: 12
+        env:
+          SINCE: ${{ github.event.inputs.since }}
+        run: python3 main/pipeline/fetch_experts.py main/pipeline/experts.json archive --since "$SINCE"
+
+      # Runs even if a source failed, so what the others saved is kept (the job still shows as failed).
+      - name: Publish (append-only commit)
+        if: always() && steps.archive.outcome == 'success'
+        run: |
+          cd archive
+          cat > README.md <<'TXT'
+          # Expert write-up archive (generated, append-only)
+          Written by `.github/workflows/experts.yml` on main (`pipeline/fetch_experts.py`; sources in
+          `pipeline/experts.json`). Ordinary commits, never force-pushed: files are only added and index rows
+          only appended, so the history shows what was known when. Collected so expert calls can be scored
+          beside ours and blind replays of past storms can see what the experts had written by a given time.
+          Nothing here reads numbers out of a write-up or scores it.
+
+          - `nws/<PIL>/<YYYY-MM>/<PIL>_<YYYYMMDDHHMM>Z.txt`: every issuance, whole text, named by the WMO
+            header's issue time (UTC; a correction at the same minute adds `_CCA` etc.). AFDSLC, AFDRIW,
+            AFDPIH, AFDBOU, AFDGJT (Area Forecast Discussions), PMDEPD (WPC days 3-7), PMDMRD (CPC 6-10/8-14).
+            `nws/index.csv`: issued_utc, pil, office, kind, has_long_term, bytes, path, fetched_utc. `kind`
+            (full/update/other) and `has_long_term` are rough tags from the section headings, defined in the
+            script's header. Source: Iowa Environmental Mesonet AFOS archive. NWS text is public domain.
+          - `jim/index.csv`: Jim Steenburgh, Wasatch Weather Weenies: published_utc, updated_utc, title, url,
+            labels, fetched_utc. An edited post gets a new row. Links only: the posts are copyrighted.
+          - `seth/index.csv`: Seth Linden, Seth's Weather Report: posted_date (a date, no time), title, url,
+            fetched_utc. Links only: the posts are copyrighted.
+
+          `fetched_utc` is when this archive first saw the item; for the blogs that is the earliest time we can
+          show we had it (the post's own published time may be earlier).
+          TXT
+          git config user.name "experts-archiver"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Experts $(date -u +%Y-%m-%dT%H:%MZ)"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          # Plain push. If the branch moved meanwhile, rebase this commit on top and retry; never force.
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:experts && exit 0
+            sleep $((i * 10))
+            git pull -q --rebase "$url" experts || { git rebase --abort 2>/dev/null; true; }
+          done
+          echo "::error::could not push to experts after 4 tries"
+          exit 1

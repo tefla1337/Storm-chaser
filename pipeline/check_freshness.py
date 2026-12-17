@@ -10,7 +10,8 @@ GitHub's failed-run email):
 2. Data: each branch's newest commit written by its own job (not by a job that adds to the branch, such as
    aspen-stations on obs) must be younger than its limit. This catches a job that runs but cannot publish.
    With the scan and GitHub's crons alone, gaps of 11 h (flow) and 17 h (obs) were seen Dec 14-17, so the
-   data check alone would NOT notice a dead timer; that is what check 1 is for.
+   data check alone would NOT notice a dead timer; that is what check 1 is for. experts (Dec 17) commits only
+   when it saved something new; its limit allows a quiet day.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -20,9 +21,10 @@ from datetime import datetime, timedelta, timezone
 REPO = "tefla1337/Storm-chaser"
 # Data limits, hours since the job's own newest commit on its branch. flow and plumes are checked hourly
 # (a run that finds nothing new publishes nothing, so allow for a skipped cycle); obs runs 3 times a day,
-# longest planned gap 22:05 -> 13:05 UTC (15 h).
-LIMITS_H = {"flow": 14, "plumes": 14, "obs": 26}
-AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archiver"}
+# longest planned gap 22:05 -> 13:05 UTC (15 h). experts commits only when something new was saved; the five
+# NWS offices issue several discussions a day each, so 30 h without a commit means its fetch has stopped.
+LIMITS_H = {"flow": 14, "plumes": 14, "obs": 26, "experts": 30}
+AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archiver", "experts": "experts-archiver"}
 # Timer: workflow_dispatch runs per workflow in the last 12 h. Hourly timer: ~12; scan alone: 0-2.
 TIMER_WORKFLOWS = ("flow.yml", "plumes.yml")
 MIN_DISPATCHES, WINDOW_H = 6, 12

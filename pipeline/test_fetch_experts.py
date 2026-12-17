@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Tests for fetch_experts.py (run: python3 pipeline/test_fetch_experts.py). No network: fixtures in
+pipeline/fixtures/experts/ (real IEM products, public domain; a made-up Blogger feed and listing page)."""
+import csv, datetime as dt, json, os, re, shutil, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fetch_experts as fx
+
+FIX = os.path.join(HERE, "fixtures", "experts")
+fx.SLEEP = lambda s: None
+UTC = dt.timezone.utc
+NOW = dt.datetime(2026, 12, 17, 5, 0, tzinfo=UTC)
+CFG = json.load(open(os.path.join(HERE, "experts.json")))
+
+
+def fixture(name, mode="r"):
+    with open(os.path.join(FIX, name), mode, **({} if "b" in mode else {"encoding": "latin-1"})) as f:
+        return f.read()
+
+
+def rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+calls = []
+failing = set()
+
+
+def fake_get(url, tries=3):
+    calls.append(url)
+    if any(p in url for p in failing):
+        return None
+    if "retrieve.py" in url:
+        pil = re.search(r"pil=(\w+)", url).group(1)
+        name = f"iem_{pil}.txt"
+        return fixture(name, "rb") if os.path.exists(os.path.join(FIX, name)) else b""
+    if "blogspot" in url:
+        return fixture("blogger_feed.json", "rb")
+    if "sethsweather" in url:
+        return fixture("seth_listing.html", "rb")
+    raise AssertionError(url)
+
+
+fx.http_get = fake_get
+
+# ---- splitting and headers ----
+prods = fx.split_products(fixture("iem_AFDSLC.txt"))
+assert len(prods) == 3 and all(p.startswith("FXUS65 KSLC ") for p in prods)
+assert not any("\x01" in p or "\x03" in p for p in prods)
+w = (dt.date(2026, 12, 7), dt.date(2026, 12, 18))
+issued, office, bbb = fx.parse_header(prods[0], *w)
+assert issued == dt.datetime(2026, 12, 16, 18, 18, tzinfo=UTC) and office == "KSLC" and bbb == ""
+# the date comes from the request window: day 30 in a window spanning Nov 25 - Dec 5 is Nov 30
+p30 = "FXUS65 KSLC 300400\nAFDSLC\n"
+assert fx.parse_header(p30, dt.date(2026, 11, 25), dt.date(2026, 12, 5))[0] == dt.datetime(2026, 11, 30, 4, 0, tzinfo=UTC)
+assert fx.parse_header(p30, dt.date(2026, 12, 2), dt.date(2026, 12, 15)) is None  # no day 30 in the window (+1 day margin)
+pih = fx.split_products(fixture("iem_AFDPIH.txt"))
+assert [fx.parse_header(p, *w)[2] for p in pih] == ["", "CCA"]
+
+# ---- kind / has_long_term tags ----
+assert fx.classify(prods[0], "AFDSLC") == ("full", "y")       # fresh discussion
+assert fx.classify(prods[1], "AFDSLC") == ("update", "y")     # ".DISCUSSION, Issued <earlier>..." carried over
+riw = fx.split_products(fixture("iem_AFDRIW.txt"))[0]
+assert fx.classify(riw, "AFDRIW") == ("update", "y")          # .UPDATE section
+bou = fx.split_products(fixture("iem_AFDBOU.txt"))[0]
+assert fx.classify(bou, "AFDBOU") == ("full", "y")            # ".DISCUSSION /Through Sunday/..."
+assert fx.classify("FXUS65 KXXX 010000\nAFDXXX\n\nArea Forecast Discussion\n\n.AVIATION...\nx\n", "AFDXXX") == ("other", "n")
+assert fx.classify("FXUS65 KXXX 010000\nAFDXXX\n\nArea Forecast Discussion...UPDATED\n\n.DISCUSSION...\n", "AFDXXX")[0] == "update"
+assert fx.classify(fx.split_products(fixture("iem_PMDEPD.txt"))[0], "PMDEPD") == ("full", "")
+
+# ---- request windows ----
+ncfg = CFG["nws"]
+assert fx.nws_chunks([], "AFDSLC", NOW, None, ncfg) == [(dt.date(2026, 12, 7), dt.date(2026, 12, 18))]  # nothing saved: 10 days
+saved = [{"pil": "AFDSLC", "issued_utc": "2026-12-16T18:18Z"}, {"pil": "AFDSLC", "issued_utc": "2026-12-15T05:31Z"},
+         {"pil": "AFDRIW", "issued_utc": "2026-12-01T00:00Z"}]
+assert fx.nws_chunks(saved, "AFDSLC", NOW, None, ncfg) == [(dt.date(2026, 12, 15), dt.date(2026, 12, 18))]  # newest - 1 day
+assert fx.nws_chunks(saved, "AFDRIW", NOW, None, ncfg)[0][0] == dt.date(2026, 12, 7)  # capped at 10 days back
+back = fx.nws_chunks(saved, "AFDSLC", NOW, dt.date(2026, 10, 1), ncfg)  # --since overrides, in chunks
+assert back[0][0] == dt.date(2026, 10, 1) and back[-1][1] == dt.date(2026, 12, 18)
+assert all(e - s <= dt.timedelta(days=ncfg["chunk_days"]) for s, e in back)
+assert all(a[1] == b[0] for a, b in zip(back, back[1:]))  # contiguous, no gap
+
+# ---- a full run into a temp dir, then a rerun ----
+tmp = tempfile.mkdtemp()
+try:
+    assert fx.run(CFG, tmp, now=NOW) == 0
+    nws = rows(os.path.join(tmp, "nws", "index.csv"))
+    assert list(nws[0].keys()) == fx.NWS_COLS
+    # SLC fixture holds a repeated issuance: saved once
+    assert sum(r["pil"] == "AFDSLC" for r in nws) == 2
+    assert len(nws) == 2 + 1 + 1 + 2 + 1
+    r = next(r for r in nws if r["path"].endswith("AFDSLC_202612161818Z.txt"))
+    assert r == {"issued_utc": "2026-12-16T18:18Z", "pil": "AFDSLC", "office": "KSLC", "kind": "full",
+                 "has_long_term": "y", "bytes": str(os.path.getsize(os.path.join(tmp, r["path"]))),
+                 "path": "nws/AFDSLC/2026-12/AFDSLC_202612161818Z.txt", "fetched_utc": "2026-12-17T05:00Z"}
+    assert any(r["path"] == "nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt" for r in nws)
+    assert [r["issued_utc"] for r in nws] == sorted(r["issued_utc"] for r in nws)
+    saved_text = open(os.path.join(tmp, r["path"]), encoding="latin-1").read()
+    assert saved_text.startswith("FXUS65 KSLC 161818\nAFDSLC\n") and saved_text == prods[0]
+    # every product asked for, one request each (7 products, one chunk each)
+    assert sum("retrieve.py" in c for c in calls) == len(ncfg["pils"])
+
+    jim = rows(os.path.join(tmp, "jim", "index.csv"))
+    assert list(jim[0].keys()) == fx.JIM_COLS and len(jim) == 3
+    assert jim[-1] == {"published_utc": "2026-12-16T16:04Z", "updated_utc": "2026-12-16T23:22Z",
+                       "title": "Test post three, edited", "url": "https://wasatchweatherweenies.blogspot.com/2026/12/test-three.html",
+                       "labels": "Snow;Record Event", "fetched_utc": "2026-12-17T05:00Z"}
+    jim_url = next(c for c in calls if "blogspot" in c)
+    assert "orderby=updated" in jim_url and "updated-min=2026-12-07T00%3A00%3A00Z" in jim_url
+
+    seth = rows(os.path.join(tmp, "seth", "index.csv"))
+    assert list(seth[0].keys()) == fx.SETH_COLS
+    # the 2024 post is before the window; the dateless card and the script's link are skipped; the repeat once
+    assert [(s["posted_date"], s["url"]) for s in seth] == [
+        ("2026-12-09", "https://sethsweather.com/weather-report/test-snow-totals.-reports-below."),
+        ("2026-12-16", "https://sethsweather.com/weather-report/test-storm-likely-12-21-12-23")]
+    assert seth[1]["title"] == "Test storm likely 12/21-12/23"
+
+    # no post text anywhere in the blog indexes
+    for name in ("jim/index.csv", "seth/index.csv"):
+        assert "MUST NOT BE SAVED" not in open(os.path.join(tmp, name), encoding="utf-8").read()
+
+    # rerun: nothing rewritten, nothing duplicated
+    before = {p: open(os.path.join(tmp, p), "rb").read() for p in
+              ["nws/index.csv", "jim/index.csv", "seth/index.csv", "nws/AFDSLC/2026-12/AFDSLC_202612161818Z.txt"]}
+    assert fx.run(CFG, tmp, now=NOW + dt.timedelta(hours=1)) == 0
+    for p, b in before.items():
+        assert open(os.path.join(tmp, p), "rb").read() == b, p
+
+    # an edited Jim post gets a new row; its old row stays (append-only)
+    feed = json.loads(fixture("blogger_feed.json"))
+    feed["feed"]["entry"][1]["updated"]["$t"] = "2026-12-17T08:00:00.000-07:00"
+    fx.http_get = lambda url, tries=3: json.dumps(feed).encode() if "blogspot" in url else fake_get(url)
+    assert fx.run({"jim": CFG["jim"]}, tmp, now=NOW + dt.timedelta(hours=10)) == 0
+    jim2 = rows(os.path.join(tmp, "jim", "index.csv"))
+    assert jim2[:3] == jim and len(jim2) == 4 and jim2[3]["updated_utc"] == "2026-12-17T15:00Z"
+    fx.http_get = fake_get
+
+    # a source that fails: exit 1, the others still saved
+    tmp2 = tempfile.mkdtemp()
+    failing.add("pil=AFDRIW")
+    assert fx.run(CFG, tmp2, now=NOW) == 1
+    nws2 = rows(os.path.join(tmp2, "nws", "index.csv"))
+    assert not any(r["pil"] == "AFDRIW" for r in nws2) and any(r["pil"] == "AFDSLC" for r in nws2)
+    assert os.path.exists(os.path.join(tmp2, "jim", "index.csv"))
+    failing.clear()
+    # ... and the next run catches the missed product up
+    assert fx.run(CFG, tmp2, now=NOW + dt.timedelta(hours=1)) == 0
+    assert any(r["pil"] == "AFDRIW" for r in rows(os.path.join(tmp2, "nws", "index.csv")))
+    shutil.rmtree(tmp2)
+finally:
+    shutil.rmtree(tmp)
+
+# ---- CLI: an empty --since (the dispatch input left blank) is no backfill ----
+seen = {}
+fx.run = lambda cfg, out, since=None: seen.update(since=since, out=out) or 0
+assert fx.main([os.path.join(HERE, "experts.json"), "/tmp/x", "--since", ""]) == 0 and seen["since"] is None
+assert fx.main([os.path.join(HERE, "experts.json"), "/tmp/x", "--since", "2026-10-01"]) == 0
+assert seen["since"] == dt.date(2026, 10, 1) and seen["out"] == "/tmp/x"
+
+# ---- the workflow keeps the branch append-only: never a force push ----
+wf = open(os.path.join(HERE, "..", ".github", "workflows", "experts.yml"), encoding="utf-8").read()
+assert "--force" not in wf and "push -f" not in wf and "+HEAD" not in wf
+assert "checkout_branch.sh" in wf and "experts-archiver" in wf
+
+print("fetch_experts: all tests passed")
