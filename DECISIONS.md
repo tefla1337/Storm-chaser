@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Briefs do not cite the five night-before results that pass only under the all-seasons "pooled" reading until the scorer applies the season-by-season check itself and a rerun confirms them (Aybars agreed with Claude's recommendation). → `research/backtest.md` night-before section, proposal 1
 - Fix GitHub's skipped scheduled runs properly, whatever access it takes ("I need you to fix it"): cron-job.org now dispatches `flow` and `plumes` hourly and `obs` on its own clock, plus a twice-daily check that fails when the timer stops or a data branch goes quiet. → `pipeline/README.md` (External trigger)
 - Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
 - Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
