@@ -376,8 +376,9 @@ process, advocate.
   less" (`research/backtest.md`, "Short range"). What would justify leaning harder on that sentence (morning
   before against two mornings before), all three: (b) after the scorer's whole-inch step fix (item above, (2)),
   day 1 passes on 3"+ days by the plan's paired rule, which it does not now at any one resort (the pool at one
-  cell only), with 2025–26 populated, not thin (`ROADMAP.md` §3); (c) 2026–27, in the archive in April 2027,
-  does not contradict; (d) a check that separates accuracy from saying less: both runs on the same site-days
+  cell only), and that cell passes the season-by-season check as `ROADMAP.md` §3 now states it (no season
+  is named here); (c) a proposed safeguard beyond §3's bar, not part of it: 2026–27, in the archive in April
+  2027, does not contradict; (d) a check that separates accuracy from saying less: both runs on the same site-days
   against a fixed baseline, its rule fixed and reviewed before it is run (the said-6"+ shares cannot do it:
   each run's own 6"+ days are different storms). Tracked apart: (a) the 18z one-week test and full pull. A
   night-before window closer than the morning-before one is a different comparison; it would support its own
