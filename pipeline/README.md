@@ -57,7 +57,7 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 
 **Snow score (Dec 14):** `score_forecasts.py` scores snow against each resort's own report
 (`live/reported.csv`, appended by the scan; what each number measures: `obs.json` "reports") and keeps water at
-SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson's Rendezvous Bowl, from the
+SNOTEL as the diagnostic. Slices (6"+, 3"+, lead 1, 2–3, 4–7 inside 3"+, and 12"+ as description only; rows issued from Dec 17 only) and the first reading's rule: the script's header, "Slices" and "First reading". Where the scored stake reports its own water (Jackson's Rendezvous Bowl, from the
 avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings and shows the
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
 Each row's method version and writer (Dec 17; `SCAN.md` "Method version") ride onto both ledgers, and the snow

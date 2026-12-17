@@ -18,10 +18,11 @@ item when it's done (CLAUDE.md, "One home per fact").
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
       A. ~~`tests` workflow~~ done Dec 17: `.github/workflows/tests.yml` runs `pipeline/test_*.py` on PRs.
-      B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
-         1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
-         then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
-         read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      B. Scorecard slices and the first reading: definitions in `pipeline/score_forecasts.py`'s header ("Slices",
+         "First reading"). **Sun Jan 10 2027 (monthly playbook review):** read the slice counts only (rows,
+         independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
+         slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
+         description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of

@@ -31,6 +31,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - Backtest evidence: a season-by-season check across all seasons instead of the single 2025–26 hold-out (Aybars left the choice to Claude's recommendation); a backtest `working` rule is rechecked on the live scorecard. Approved by merging PR 45. → `ROADMAP.md` §3
 - Two review levels (full ChatGPT review for rules, definitions, scorer designs and findings; one Claude review on a different model and green tests for plumbing), runs bundled with their reading, an author checklist for findings wording, and a research gate (an item names the live decision it could change, or waits). Approved by merging PR 45. → `pipeline/REVIEW.md` "Which review a PR gets", `research/PLAN.md` "Ground rules"
 - ROADMAP §3's 'pooled cell' means all scored seasons together (six), not the two spans ("The answer to this is yes, unless you disagree"). Chosen after PR 48's results were in view; the five results that turn on it are labelled so → `ROADMAP.md` §3
+- Scorecard slices: 3"+ replaces 1"+ as the snow-day grade; a 12"+ grade is shown as description only, never graded (Aybars). → `pipeline/score_forecasts.py` header
 
 ## 2026-12-16
 - One-day out-of-state trips (Utah, Jackson) aren't worth it on most occasions: ~15–16 h of round-trip driving for one ski day ("Even for me... that's hard to justify"). Don't flag them; the Wed 12/23 one-day Alta option is closed, and Dec 21–23 stays tracked for verification only. → `ROADMAP.md` §1 (Tier 2)
