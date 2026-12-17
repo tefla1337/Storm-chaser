@@ -1,0 +1,123 @@
+FXUS02 KWBC 171949
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+249 PM EST Thu Dec 17 2026
+
+Valid 12Z Sun Dec 20 2026 - 12Z Thu Dec 24 2026
+
+
+...The deepening upper trough will move into western U.S. and will
+bring a weak/moderate AR Sunday, high winds in the Rockies/High 
+Plains, and cooler temperatures...
+
+...Widespread rain and thunderstorms tracking from the south-
+central to eastern U.S., with uncertain winter weather potential 
+on the backside...
+
+
+...Overview...
+
+Relatively flat upper-level flow on Sunday will transition more 
+amplified into next week, as a trough comes into the West early 
+next week and deepens considerably as it moves across the Rockies 
+and Plains by Wednesday-Thursday. An initial atmospheric river 
+Sunday will impact the Pacific Northwest/northern California with 
+coastal rain and potentially heavy Sierra Nevada snow. Rain chances
+become more widespread by Tuesday-Wednesday in the east-central to
+eastern U.S. as the trough taps into Gulf moisture, while there is
+very uncertain potential for wintry weather on the backside 
+generally in the central U.S./Midwest. The trough carrying a strong
+cold front ahead of it will transition temperatures from above 
+normal to below normal from the western to central U.S. as the week
+progresses.
+
+
+...Guidance/Predictability Assessment...
+
+There is good model agreement for the primary longwave trough axis
+to reach the West Coast later Sunday and continue eastward while
+deepening through the week. What is less certain is the positioning
+of shortwaves within the trough and if/how much stream separation
+occurs within it, and how those differences affect surface lows
+spinning up along the associated cold front. For the 12Z runs, the
+ECMWF, GFS, and CMC are reasonably agreeable with each other and
+the ensemble means for the timing/placement of the surface low
+moving northeast into the Midwest by midweek and sweeping the
+strong cold front eastward. Interestingly, several runs of the AIFS
+(deterministic run) have been faster than consensus by midweek,
+while the AIGFS is slower/farther west. The pattern is quite
+sensitive to small differences and how they impact the
+precipitation placement and type, so stay attuned to future
+forecasts. The WPC forecast favored a blend of the EC/GFS/CMC and
+increasing proportions of the ensemble means as the period
+progressed to smooth out individual model differences.
+
+
+...Weather/Hazards Highlights...
+
+A shortwave will allow for light to moderate snow in the Great 
+Lakes to Interior Northeast on Sunday. Additionally, south/coastal 
+Texas could see rain Sunday as southern stream energy moves 
+through. Locally heavy rain is possible, but with uncertainty in 
+how much falls onshore vs. offshore.
+
+Meanwhile on Sunday, a weak to moderate atmospheric river could 
+bring heavy rain to the Pacific Northwest. Localized flooding is 
+possible especially considering the wet short range period. The 
+Sierra Nevada can expect a quick bout of heavy snow with this 
+system as well. Precipitation will spread and pivot into the Great 
+Basin and northern and central Rockies/Plains through Monday and 
+continue eastward into Tuesday. Periods of mountain snow could 
+impact travel through higher-elevation passes, and the deepening 
+trough will gradually lower snow levels. Gusty winds are a concern 
+along the Rockies/Plains into early next week as well.
+
+As the trough continues to progress eastward, the associated 
+frontal boundary will progress across the central to eastern U.S. 
+The boundary will interact with southerly flow and Gulf moisture on
+Tuesday through Thursday, leading to widespread showers and 
+possibly severe thunderstorms across the south-central U.S. into 
+much of the East, with possible heavy rain. The most uncertain part
+of the forecast will be the potential for wintry weather on the 
+backside of the system. Snow generally looks possible in the 
+northern/central Plains to Midwest on Tuesday and Wednesday. Models
+are indicating the potential for a transition zone of mixed 
+precipitation as well. Winter weather amounts and placement are 
+likely to shift with time, so continue to monitor forecasts. Lake 
+effect snow is possible behind the low system.
+
+Well above average temperatures by 15 to 25 degrees will traverse 
+from the western and central U.S. Sunday eastward across the lower 
+48 as the week progresses. Temperatures will be more like October 
+as highs in the 50s and 60s reach the Ohio Valley to parts of the 
+Northeast. Meanwhile cooler than average temperatures are forecast 
+to filter into the West early next week, reach the Plains midweek, 
+and cool down the east-central U.S. by Thursday behind the strong 
+cold front with the upper trough.
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+$$
