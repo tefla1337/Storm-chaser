@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
+  runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
+  15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a
+  120 s socket timeout, which a slow server trickling bytes never trips. The outside timer now fires every run, so
+  this is the main way an obs run is still lost. Proposal (light-review plumbing): give each request a hard total
+  deadline (e.g. run it in a thread and give up after 90 s) and print which station it was on, so a hang becomes
+  a logged retry instead of a cancelled run. (Claude, Dec 17)
 - [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
   PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
   alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
