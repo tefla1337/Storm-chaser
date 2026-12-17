@@ -23,6 +23,8 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
+import utah_ssl
+
 ALTA_URL = "https://weather.utah.edu/text/ensgefsdslccforecast.html"
 LAKE_URL = "https://weather.utah.edu/text/LAKE_EFFECT.txt"
 UA = "storm-chaser text archiver (github.com/tefla1337/Storm-chaser); once per run"
@@ -34,7 +36,7 @@ ROWS = ["Min", "P10", "P25", "P50", "P75", "P90", "Max"]
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=60, context=utah_ssl.context()) as r:
         return r.read().decode("utf-8", "replace")
 
 
@@ -246,6 +248,7 @@ def main():
     except Exception as e:
         failed = str(e)[:120]
         print(f"Alta text: failed: {e}")
+        utah_ssl.note_failure(e, ALTA_URL)
     prune(alta_dir, ".json", now)
     history = [json.loads(f.read_text()) for f in sorted(alta_dir.glob("*.json"))]
     if history:
@@ -271,6 +274,7 @@ def main():
         print(f"Lake effect: GFS {rc}")
     except Exception as e:
         print(f"Lake effect: failed: {e}")
+        utah_ssl.note_failure(e, LAKE_URL)
     prune(lake_dir, ".txt", now)
 
 
