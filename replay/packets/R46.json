@@ -26,7 +26,7 @@
    ]
   }
  ],
- "blend_qmd": {
+ "nbm_qmd": {
   "run": "Mar 13 (day 0) 12 am MT",
   "periods": {
    "CLN": [
@@ -105,7 +105,7 @@
    ]
   }
  },
- "blend_core": {
+ "nbm_core": {
   "CLN": [
    {
     "morning": "Mar 14 (day 1)",
@@ -176,64 +176,50 @@
   "CLN": {
    "IFS 0.25": [
     {
-     "in": 0.19,
-     "approximate": false
+     "in": 0.19
     },
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GEM": [
     {
-     "in": 0.133,
-     "approximate": false
+     "in": 0.133
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.015,
-     "approximate": false
+     "in": 0.015
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GFS": [
     {
-     "in": 0.268,
-     "approximate": false
+     "in": 0.268
     },
     {
-     "in": 0.016,
-     "approximate": false
+     "in": 0.016
     },
     null,
     null,
@@ -387,6 +373,18 @@
  "l0_700": {
   "CLN": [
    {
+    "t": "Mar 10 (day -3) 6 pm MT",
+    "temp_c": -1.4,
+    "wind_kt": 23.5,
+    "dir": 202.0
+   },
+   {
+    "t": "Mar 10 (day -3) 9 pm MT",
+    "temp_c": -1.5,
+    "wind_kt": 25.3,
+    "dir": 209.0
+   },
+   {
     "t": "Mar 11 (day -2) 12 am MT",
     "temp_c": -2.1,
     "wind_kt": 25.8,
@@ -499,12 +497,6 @@
     "temp_c": -9.3,
     "wind_kt": 18.3,
     "dir": 342.0
-   },
-   {
-    "t": "Mar 13 (day 0) 9 am MT",
-    "temp_c": -10.2,
-    "wind_kt": 17.4,
-    "dir": 353.0
    }
   ]
  },
@@ -650,7 +642,7 @@
   "upper-air maps and satellite",
   "avalanche and road reports",
   "the NWS point forecast",
-  "the Blend's own snowfall",
-  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+  "the NBM's own snowfall",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
  ]
 }

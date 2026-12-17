@@ -37,7 +37,7 @@
    ]
   }
  ],
- "blend_qmd": {
+ "nbm_qmd": {
   "run": "Mar 24 (day 0) 12 am MT",
   "periods": {
    "JHRV": [
@@ -190,7 +190,7 @@
    ]
   }
  },
- "blend_core": {
+ "nbm_core": {
   "JHRV": [
    {
     "morning": "Mar 25 (day 1)",
@@ -326,64 +326,50 @@
   "JHRV": {
    "IFS 0.25": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     }
    ],
    "GEM": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GFS": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -394,64 +380,50 @@
   "GTFM": {
    "IFS 0.25": [
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.035,
-     "approximate": false
+     "in": 0.035
     },
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.032,
-     "approximate": false
+     "in": 0.032
     },
     {
-     "in": 0.018,
-     "approximate": false
+     "in": 0.018
     }
    ],
    "GEM": [
     {
-     "in": 0.017,
-     "approximate": false
+     "in": 0.017
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GFS": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -605,6 +577,18 @@
  "l0_700": {
   "JHRV": [
    {
+    "t": "Mar 21 (day -3) 6 pm MT",
+    "temp_c": 5.5,
+    "wind_kt": 35.3,
+    "dir": 256.0
+   },
+   {
+    "t": "Mar 21 (day -3) 9 pm MT",
+    "temp_c": 4.6,
+    "wind_kt": 36.7,
+    "dir": 266.0
+   },
+   {
     "t": "Mar 22 (day -2) 12 am MT",
     "temp_c": 2.0,
     "wind_kt": 31.0,
@@ -717,15 +701,21 @@
     "temp_c": 2.6,
     "wind_kt": 25.5,
     "dir": 260.0
-   },
-   {
-    "t": "Mar 24 (day 0) 9 am MT",
-    "temp_c": 2.7,
-    "wind_kt": 31.2,
-    "dir": 258.0
    }
   ],
   "GTFM": [
+   {
+    "t": "Mar 21 (day -3) 6 pm MT",
+    "temp_c": 5.5,
+    "wind_kt": 35.2,
+    "dir": 248.0
+   },
+   {
+    "t": "Mar 21 (day -3) 9 pm MT",
+    "temp_c": 4.3,
+    "wind_kt": 36.2,
+    "dir": 259.0
+   },
    {
     "t": "Mar 22 (day -2) 12 am MT",
     "temp_c": 1.1,
@@ -839,12 +829,6 @@
     "temp_c": 2.0,
     "wind_kt": 24.6,
     "dir": 255.0
-   },
-   {
-    "t": "Mar 24 (day 0) 9 am MT",
-    "temp_c": 2.1,
-    "wind_kt": 28.2,
-    "dir": 252.0
    }
   ]
  },
@@ -990,7 +974,7 @@
   "upper-air maps and satellite",
   "avalanche and road reports",
   "the NWS point forecast",
-  "the Blend's own snowfall",
-  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+  "the NBM's own snowfall",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
  ]
 }

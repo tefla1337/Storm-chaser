@@ -1,0 +1,207 @@
+replay_id,region,issue_date,site,date,reason
+R01,Utah,2024-12-31,CLN,2025-01-02,the run's snowfall periods do not start and end on the report hour
+R01,Utah,2024-12-31,CLN,2025-01-03,the run's snowfall periods do not start and end on the report hour
+R02,Utah,2025-12-27,CLN,2025-12-29,the run's snowfall periods do not start and end on the report hour
+R02,Utah,2025-12-27,CLN,2025-12-30,the run's snowfall periods do not start and end on the report hour
+R03,Jackson,2024-12-07,GTFM,2024-12-09,the run's snowfall periods do not start and end on the report hour
+R03,Jackson,2024-12-07,GTFM,2024-12-10,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,STORM,2024-03-10,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,STORM,2024-03-11,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,CABTP,2024-03-09,no confirmed report clock (obs.json has no report_mt)
+R04,Colorado,2024-03-08,CABTP,2024-03-10,no confirmed report clock (obs.json has no report_mt)
+R04,Colorado,2024-03-08,CABTP,2024-03-11,no confirmed report clock (obs.json has no report_mt)
+R04,Colorado,2024-03-08,SCEC2,2024-03-10,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,SCEC2,2024-03-11,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,CO070,2024-03-10,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,CO070,2024-03-11,the run's snowfall periods do not start and end on the report hour
+R04,Colorado,2024-03-08,SMASS,2024-03-09,no confirmed report clock (obs.json has no report_mt)
+R04,Colorado,2024-03-08,SMASS,2024-03-10,no confirmed report clock (obs.json has no report_mt)
+R04,Colorado,2024-03-08,SMASS,2024-03-11,no confirmed report clock (obs.json has no report_mt)
+R05,Jackson,2026-02-24,GTFM,2026-02-26,the run's snowfall periods do not start and end on the report hour
+R05,Jackson,2026-02-24,GTFM,2026-02-27,the run's snowfall periods do not start and end on the report hour
+R06,Utah,2026-01-01,CLN,2026-01-03,the run's snowfall periods do not start and end on the report hour
+R06,Utah,2026-01-01,CLN,2026-01-04,the run's snowfall periods do not start and end on the report hour
+R07,Jackson,2026-03-04,GTFM,2026-03-06,the run's snowfall periods do not start and end on the report hour
+R07,Jackson,2026-03-04,GTFM,2026-03-07,the run's snowfall periods do not start and end on the report hour
+R08,Jackson,2026-03-12,JHRV,2026-03-14,the run's snowfall periods do not start and end on the report hour
+R08,Jackson,2026-03-12,JHRV,2026-03-15,the run's snowfall periods do not start and end on the report hour
+R08,Jackson,2026-03-12,GTFM,2026-03-14,the run's snowfall periods do not start and end on the report hour
+R08,Jackson,2026-03-12,GTFM,2026-03-15,the run's snowfall periods do not start and end on the report hour
+R09,Colorado,2024-02-05,CABTP,2024-02-06,no confirmed report clock (obs.json has no report_mt)
+R09,Colorado,2024-02-05,CABTP,2024-02-07,no confirmed report clock (obs.json has no report_mt)
+R09,Colorado,2024-02-05,CABTP,2024-02-08,no confirmed report clock (obs.json has no report_mt)
+R09,Colorado,2024-02-05,SMASS,2024-02-06,no confirmed report clock (obs.json has no report_mt)
+R09,Colorado,2024-02-05,SMASS,2024-02-07,no confirmed report clock (obs.json has no report_mt)
+R09,Colorado,2024-02-05,SMASS,2024-02-08,no confirmed report clock (obs.json has no report_mt)
+R10,Utah,2025-01-14,CLN,2025-01-16,the run's snowfall periods do not start and end on the report hour
+R10,Utah,2025-01-14,CLN,2025-01-17,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,STORM,2026-03-12,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,STORM,2026-03-13,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,CABTP,2026-03-11,no confirmed report clock (obs.json has no report_mt)
+R11,Colorado,2026-03-10,CABTP,2026-03-12,no confirmed report clock (obs.json has no report_mt)
+R11,Colorado,2026-03-10,CABTP,2026-03-13,no confirmed report clock (obs.json has no report_mt)
+R11,Colorado,2026-03-10,SCEC2,2026-03-12,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,SCEC2,2026-03-13,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,CO070,2026-03-12,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,CO070,2026-03-13,the run's snowfall periods do not start and end on the report hour
+R11,Colorado,2026-03-10,SMASS,2026-03-11,no confirmed report clock (obs.json has no report_mt)
+R11,Colorado,2026-03-10,SMASS,2026-03-12,no confirmed report clock (obs.json has no report_mt)
+R11,Colorado,2026-03-10,SMASS,2026-03-13,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,CABTP,2025-01-31,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,CABTP,2025-02-01,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,CABTP,2025-02-02,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,SMASS,2025-01-31,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,SMASS,2025-02-01,no confirmed report clock (obs.json has no report_mt)
+R12,Colorado,2025-01-30,SMASS,2025-02-02,no confirmed report clock (obs.json has no report_mt)
+R13,Jackson,2026-02-11,GTFM,2026-02-13,the run's snowfall periods do not start and end on the report hour
+R13,Jackson,2026-02-11,GTFM,2026-02-14,the run's snowfall periods do not start and end on the report hour
+R14,Colorado,2026-02-22,CABTP,2026-02-23,no confirmed report clock (obs.json has no report_mt)
+R14,Colorado,2026-02-22,CABTP,2026-02-24,no confirmed report clock (obs.json has no report_mt)
+R14,Colorado,2026-02-22,CABTP,2026-02-25,no confirmed report clock (obs.json has no report_mt)
+R14,Colorado,2026-02-22,SMASS,2026-02-23,no confirmed report clock (obs.json has no report_mt)
+R14,Colorado,2026-02-22,SMASS,2026-02-24,no confirmed report clock (obs.json has no report_mt)
+R14,Colorado,2026-02-22,SMASS,2026-02-25,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,CABTP,2024-02-15,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,CABTP,2024-02-16,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,CABTP,2024-02-17,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,SMASS,2024-02-15,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,SMASS,2024-02-16,no confirmed report clock (obs.json has no report_mt)
+R15,Colorado,2024-02-14,SMASS,2024-02-17,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,STORM,2024-04-02,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,STORM,2024-04-03,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,CABTP,2024-04-01,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,CABTP,2024-04-02,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,CABTP,2024-04-03,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,SCEC2,2024-04-02,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,SCEC2,2024-04-03,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,CO070,2024-04-02,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,CO070,2024-04-03,the run's snowfall periods do not start and end on the report hour
+R16,Colorado,2024-03-31,SMASS,2024-04-01,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,SMASS,2024-04-02,no confirmed report clock (obs.json has no report_mt)
+R16,Colorado,2024-03-31,SMASS,2024-04-03,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,STORM,2026-03-18,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,STORM,2026-03-19,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,CABTP,2026-03-17,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,CABTP,2026-03-18,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,CABTP,2026-03-19,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,SCEC2,2026-03-18,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,SCEC2,2026-03-19,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,CO070,2026-03-18,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,CO070,2026-03-19,the run's snowfall periods do not start and end on the report hour
+R17,Colorado,2026-03-16,SMASS,2026-03-17,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,SMASS,2026-03-18,no confirmed report clock (obs.json has no report_mt)
+R17,Colorado,2026-03-16,SMASS,2026-03-19,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,CABTP,2026-01-11,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,CABTP,2026-01-12,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,CABTP,2026-01-13,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,SMASS,2026-01-11,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,SMASS,2026-01-12,no confirmed report clock (obs.json has no report_mt)
+R18,Colorado,2026-01-10,SMASS,2026-01-13,no confirmed report clock (obs.json has no report_mt)
+R19,Jackson,2024-02-06,GTFM,2024-02-08,the run's snowfall periods do not start and end on the report hour
+R19,Jackson,2024-02-06,GTFM,2024-02-09,the run's snowfall periods do not start and end on the report hour
+R20,Utah,2026-03-01,CLN,2026-03-03,the run's snowfall periods do not start and end on the report hour
+R20,Utah,2026-03-01,CLN,2026-03-04,the run's snowfall periods do not start and end on the report hour
+R21,Jackson,2025-03-20,JHRV,2025-03-22,the run's snowfall periods do not start and end on the report hour
+R21,Jackson,2025-03-20,JHRV,2025-03-23,the run's snowfall periods do not start and end on the report hour
+R21,Jackson,2025-03-20,GTFM,2025-03-22,the run's snowfall periods do not start and end on the report hour
+R21,Jackson,2025-03-20,GTFM,2025-03-23,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,STORM,2025-03-28,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,STORM,2025-03-29,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,CABTP,2025-03-27,no confirmed report clock (obs.json has no report_mt)
+R22,Colorado,2025-03-26,CABTP,2025-03-28,no confirmed report clock (obs.json has no report_mt)
+R22,Colorado,2025-03-26,CABTP,2025-03-29,no confirmed report clock (obs.json has no report_mt)
+R22,Colorado,2025-03-26,SCEC2,2025-03-28,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,SCEC2,2025-03-29,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,CO070,2025-03-28,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,CO070,2025-03-29,the run's snowfall periods do not start and end on the report hour
+R22,Colorado,2025-03-26,SMASS,2025-03-27,no confirmed report clock (obs.json has no report_mt)
+R22,Colorado,2025-03-26,SMASS,2025-03-28,no confirmed report clock (obs.json has no report_mt)
+R22,Colorado,2025-03-26,SMASS,2025-03-29,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,CABTP,2025-02-23,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,CABTP,2025-02-24,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,CABTP,2025-02-25,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,SMASS,2025-02-23,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,SMASS,2025-02-24,no confirmed report clock (obs.json has no report_mt)
+R23,Colorado,2025-02-22,SMASS,2025-02-25,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,CABTP,2024-02-28,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,CABTP,2024-02-29,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,CABTP,2024-03-01,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,SMASS,2024-02-28,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,SMASS,2024-02-29,no confirmed report clock (obs.json has no report_mt)
+R24,Colorado,2024-02-27,SMASS,2024-03-01,no confirmed report clock (obs.json has no report_mt)
+R25,Utah,2026-01-22,CLN,2026-01-24,the run's snowfall periods do not start and end on the report hour
+R25,Utah,2026-01-22,CLN,2026-01-25,the run's snowfall periods do not start and end on the report hour
+R26,Jackson,2024-12-01,GTFM,2024-12-03,the run's snowfall periods do not start and end on the report hour
+R26,Jackson,2024-12-01,GTFM,2024-12-04,the run's snowfall periods do not start and end on the report hour
+R27,Utah,2025-02-08,CLN,2025-02-10,the run's snowfall periods do not start and end on the report hour
+R27,Utah,2025-02-08,CLN,2025-02-11,the run's snowfall periods do not start and end on the report hour
+R28,Utah,2024-03-07,CLN,2024-03-09,the run's snowfall periods do not start and end on the report hour
+R28,Utah,2024-03-07,CLN,2024-03-10,the run's snowfall periods do not start and end on the report hour
+R29,Utah,2024-02-09,CLN,2024-02-11,the run's snowfall periods do not start and end on the report hour
+R29,Utah,2024-02-09,CLN,2024-02-12,the run's snowfall periods do not start and end on the report hour
+R30,Jackson,2026-03-24,JHRV,2026-03-26,the run's snowfall periods do not start and end on the report hour
+R30,Jackson,2026-03-24,JHRV,2026-03-27,the run's snowfall periods do not start and end on the report hour
+R30,Jackson,2026-03-24,GTFM,2026-03-26,the run's snowfall periods do not start and end on the report hour
+R30,Jackson,2026-03-24,GTFM,2026-03-27,the run's snowfall periods do not start and end on the report hour
+R31,Utah,2026-02-24,CLN,2026-02-26,the run's snowfall periods do not start and end on the report hour
+R31,Utah,2026-02-24,CLN,2026-02-27,the run's snowfall periods do not start and end on the report hour
+R32,Utah,2024-02-14,CLN,2024-02-16,the run's snowfall periods do not start and end on the report hour
+R32,Utah,2024-02-14,CLN,2024-02-17,the run's snowfall periods do not start and end on the report hour
+R33,Utah,2026-03-06,CLN,2026-03-08,the run's snowfall periods do not start and end on the report hour
+R33,Utah,2026-03-06,CLN,2026-03-09,the run's snowfall periods do not start and end on the report hour
+R34,Utah,2025-03-19,CLN,2025-03-21,the run's snowfall periods do not start and end on the report hour
+R34,Utah,2025-03-19,CLN,2025-03-22,the run's snowfall periods do not start and end on the report hour
+R35,Jackson,2024-03-21,JHRV,2024-03-23,the run's snowfall periods do not start and end on the report hour
+R35,Jackson,2024-03-21,JHRV,2024-03-24,the run's snowfall periods do not start and end on the report hour
+R35,Jackson,2024-03-21,GTFM,2024-03-23,the run's snowfall periods do not start and end on the report hour
+R35,Jackson,2024-03-21,GTFM,2024-03-24,the run's snowfall periods do not start and end on the report hour
+R36,Jackson,2024-02-27,GTFM,2024-02-29,the run's snowfall periods do not start and end on the report hour
+R36,Jackson,2024-02-27,GTFM,2024-03-01,the run's snowfall periods do not start and end on the report hour
+R37,Utah,2025-03-06,CLN,2025-03-08,the run's snowfall periods do not start and end on the report hour
+R37,Utah,2025-03-06,CLN,2025-03-09,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,STORM,2024-03-22,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,STORM,2024-03-23,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,CABTP,2024-03-21,no confirmed report clock (obs.json has no report_mt)
+R38,Colorado,2024-03-20,CABTP,2024-03-22,no confirmed report clock (obs.json has no report_mt)
+R38,Colorado,2024-03-20,CABTP,2024-03-23,no confirmed report clock (obs.json has no report_mt)
+R38,Colorado,2024-03-20,SCEC2,2024-03-22,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,SCEC2,2024-03-23,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,CO070,2024-03-22,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,CO070,2024-03-23,the run's snowfall periods do not start and end on the report hour
+R38,Colorado,2024-03-20,SMASS,2024-03-21,no confirmed report clock (obs.json has no report_mt)
+R38,Colorado,2024-03-20,SMASS,2024-03-22,no confirmed report clock (obs.json has no report_mt)
+R38,Colorado,2024-03-20,SMASS,2024-03-23,no confirmed report clock (obs.json has no report_mt)
+R39,Jackson,2024-02-22,GTFM,2024-02-24,the run's snowfall periods do not start and end on the report hour
+R39,Jackson,2024-02-22,GTFM,2024-02-25,the run's snowfall periods do not start and end on the report hour
+R40,Jackson,2025-03-31,JHRV,2025-04-02,the run's snowfall periods do not start and end on the report hour
+R40,Jackson,2025-03-31,JHRV,2025-04-03,the run's snowfall periods do not start and end on the report hour
+R40,Jackson,2025-03-31,GTFM,2025-04-02,the run's snowfall periods do not start and end on the report hour
+R40,Jackson,2025-03-31,GTFM,2025-04-03,the run's snowfall periods do not start and end on the report hour
+R41,Colorado,2024-12-07,CABTP,2024-12-08,no confirmed report clock (obs.json has no report_mt)
+R41,Colorado,2024-12-07,CABTP,2024-12-09,no confirmed report clock (obs.json has no report_mt)
+R41,Colorado,2024-12-07,CABTP,2024-12-10,no confirmed report clock (obs.json has no report_mt)
+R41,Colorado,2024-12-07,SMASS,2024-12-08,no confirmed report clock (obs.json has no report_mt)
+R41,Colorado,2024-12-07,SMASS,2024-12-09,no confirmed report clock (obs.json has no report_mt)
+R41,Colorado,2024-12-07,SMASS,2024-12-10,no confirmed report clock (obs.json has no report_mt)
+R42,Jackson,2026-01-08,GTFM,2026-01-10,the run's snowfall periods do not start and end on the report hour
+R42,Jackson,2026-01-08,GTFM,2026-01-11,the run's snowfall periods do not start and end on the report hour
+R43,Jackson,2025-03-02,GTFM,2025-03-04,the run's snowfall periods do not start and end on the report hour
+R43,Jackson,2025-03-02,GTFM,2025-03-05,the run's snowfall periods do not start and end on the report hour
+R44,Colorado,2025-03-03,CABTP,2025-03-04,no confirmed report clock (obs.json has no report_mt)
+R44,Colorado,2025-03-03,CABTP,2025-03-05,no confirmed report clock (obs.json has no report_mt)
+R44,Colorado,2025-03-03,CABTP,2025-03-06,no confirmed report clock (obs.json has no report_mt)
+R44,Colorado,2025-03-03,SMASS,2025-03-04,no confirmed report clock (obs.json has no report_mt)
+R44,Colorado,2025-03-03,SMASS,2025-03-05,no confirmed report clock (obs.json has no report_mt)
+R44,Colorado,2025-03-03,SMASS,2025-03-06,no confirmed report clock (obs.json has no report_mt)
+R45,Jackson,2025-01-29,GTFM,2025-01-31,the run's snowfall periods do not start and end on the report hour
+R45,Jackson,2025-01-29,GTFM,2025-02-01,the run's snowfall periods do not start and end on the report hour
+R46,Utah,2024-03-13,CLN,2024-03-15,the run's snowfall periods do not start and end on the report hour
+R46,Utah,2024-03-13,CLN,2024-03-16,the run's snowfall periods do not start and end on the report hour
+R47,Colorado,2025-12-30,CABTP,2025-12-31,no confirmed report clock (obs.json has no report_mt)
+R47,Colorado,2025-12-30,CABTP,2026-01-01,no confirmed report clock (obs.json has no report_mt)
+R47,Colorado,2025-12-30,CABTP,2026-01-02,no confirmed report clock (obs.json has no report_mt)
+R47,Colorado,2025-12-30,SMASS,2025-12-31,no confirmed report clock (obs.json has no report_mt)
+R47,Colorado,2025-12-30,SMASS,2026-01-01,no confirmed report clock (obs.json has no report_mt)
+R47,Colorado,2025-12-30,SMASS,2026-01-02,no confirmed report clock (obs.json has no report_mt)
+R48,Utah,2024-02-22,CLN,2024-02-24,the run's snowfall periods do not start and end on the report hour
+R48,Utah,2024-02-22,CLN,2024-02-25,the run's snowfall periods do not start and end on the report hour

@@ -95,7 +95,7 @@
    ]
   }
  ],
- "blend_qmd": {
+ "nbm_qmd": {
   "run": "Mar 10 (day 0) 12 am MT",
   "periods": {
    "STORM": [
@@ -470,7 +470,7 @@
    ]
   }
  },
- "blend_core": {
+ "nbm_core": {
   "STORM": [
    {
     "morning": "Mar 11 (day 1)",
@@ -801,64 +801,50 @@
   "STORM": {
    "IFS 0.25": [
     {
-     "in": 0.078,
-     "approximate": false
+     "in": 0.078
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.138,
-     "approximate": false
+     "in": 0.138
     },
     {
-     "in": 0.081,
-     "approximate": false
+     "in": 0.081
     }
    ],
    "GEM": [
     {
-     "in": 0.032,
-     "approximate": false
+     "in": 0.032
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.012,
-     "approximate": false
+     "in": 0.012
     }
    ],
    "GFS": [
     {
-     "in": 0.213,
-     "approximate": false
+     "in": 0.213
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -869,64 +855,50 @@
   "CABTP": {
    "IFS 0.25": [
     {
-     "in": 0.012,
-     "approximate": false
+     "in": 0.012
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.133,
-     "approximate": false
+     "in": 0.133
     },
     {
-     "in": 0.2,
-     "approximate": false
+     "in": 0.2
     }
    ],
    "GEM": [
     {
-     "in": 0.015,
-     "approximate": false
+     "in": 0.015
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.012,
-     "approximate": false
+     "in": 0.012
     }
    ],
    "GFS": [
     {
-     "in": 0.059,
-     "approximate": false
+     "in": 0.059
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -937,64 +909,50 @@
   "SCEC2": {
    "IFS 0.25": [
     {
-     "in": 0.017,
-     "approximate": false
+     "in": 0.017
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.13,
-     "approximate": false
+     "in": 0.13
     },
     {
-     "in": 0.144,
-     "approximate": false
+     "in": 0.144
     }
    ],
    "GEM": [
     {
-     "in": 0.012,
-     "approximate": false
+     "in": 0.012
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.015,
-     "approximate": false
+     "in": 0.015
     }
    ],
    "GFS": [
     {
-     "in": 0.024,
-     "approximate": false
+     "in": 0.024
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -1005,64 +963,50 @@
   "CO070": {
    "IFS 0.25": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.098,
-     "approximate": false
+     "in": 0.098
     },
     {
-     "in": 0.071,
-     "approximate": false
+     "in": 0.071
     }
    ],
    "GEM": [
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.027,
-     "approximate": false
+     "in": 0.027
     }
    ],
    "GFS": [
     {
-     "in": 0.008,
-     "approximate": false
+     "in": 0.008
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -1073,64 +1017,50 @@
   "SMASS": {
    "IFS 0.25": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.071,
-     "approximate": false
+     "in": 0.071
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GEM": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GFS": [
     {
-     "in": 0.004,
-     "approximate": false
+     "in": 0.004
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     null,
     null,
@@ -1564,6 +1494,18 @@
  "l0_700": {
   "STORM": [
    {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -6.2,
+    "wind_kt": 17.5,
+    "dir": 269.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -4.9,
+    "wind_kt": 21.1,
+    "dir": 278.0
+   },
+   {
     "t": "Mar 7 (day -3) 11 pm MT",
     "temp_c": -4.9,
     "wind_kt": 21.3,
@@ -1676,15 +1618,21 @@
     "temp_c": 1.2,
     "wind_kt": 30.5,
     "dir": 250.0
-   },
-   {
-    "t": "Mar 10 (day 0) 9 am MT",
-    "temp_c": 0.5,
-    "wind_kt": 26.7,
-    "dir": 247.0
    }
   ],
   "CABTP": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -4.9,
+    "wind_kt": 17.4,
+    "dir": 290.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -5.2,
+    "wind_kt": 17.4,
+    "dir": 292.0
+   },
    {
     "t": "Mar 7 (day -3) 11 pm MT",
     "temp_c": -4.9,
@@ -1798,15 +1746,21 @@
     "temp_c": 0.6,
     "wind_kt": 20.5,
     "dir": 276.0
-   },
-   {
-    "t": "Mar 10 (day 0) 9 am MT",
-    "temp_c": 0.8,
-    "wind_kt": 19.2,
-    "dir": 271.0
    }
   ],
   "SCEC2": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -4.7,
+    "wind_kt": 12.2,
+    "dir": 286.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -5.2,
+    "wind_kt": 12.1,
+    "dir": 293.0
+   },
    {
     "t": "Mar 7 (day -3) 11 pm MT",
     "temp_c": -5.5,
@@ -1920,15 +1874,21 @@
     "temp_c": 0.3,
     "wind_kt": 15.1,
     "dir": 267.0
-   },
-   {
-    "t": "Mar 10 (day 0) 9 am MT",
-    "temp_c": 0.2,
-    "wind_kt": 15.1,
-    "dir": 265.0
    }
   ],
   "CO070": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -5.0,
+    "wind_kt": 8.6,
+    "dir": 285.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -5.3,
+    "wind_kt": 7.5,
+    "dir": 285.0
+   },
    {
     "t": "Mar 7 (day -3) 11 pm MT",
     "temp_c": -5.5,
@@ -2042,15 +2002,21 @@
     "temp_c": 0.0,
     "wind_kt": 9.9,
     "dir": 255.0
-   },
-   {
-    "t": "Mar 10 (day 0) 9 am MT",
-    "temp_c": 0.0,
-    "wind_kt": 11.1,
-    "dir": 249.0
    }
   ],
   "SMASS": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -5.2,
+    "wind_kt": 5.6,
+    "dir": 297.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -4.7,
+    "wind_kt": 6.7,
+    "dir": 291.0
+   },
    {
     "t": "Mar 7 (day -3) 11 pm MT",
     "temp_c": -4.7,
@@ -2164,12 +2130,6 @@
     "temp_c": 1.2,
     "wind_kt": 12.1,
     "dir": 245.0
-   },
-   {
-    "t": "Mar 10 (day 0) 9 am MT",
-    "temp_c": 0.5,
-    "wind_kt": 16.8,
-    "dir": 236.0
    }
   ]
  },
@@ -2630,7 +2590,7 @@
   "upper-air maps and satellite",
   "avalanche and road reports",
   "the NWS point forecast",
-  "the Blend's own snowfall",
-  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+  "the NBM's own snowfall",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
  ]
 }

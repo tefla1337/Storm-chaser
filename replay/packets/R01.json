@@ -26,7 +26,7 @@
    ]
   }
  ],
- "blend_qmd": {
+ "nbm_qmd": {
   "run": "Dec 30 (day -1) 11 pm MT",
   "periods": {
    "CLN": [
@@ -105,7 +105,7 @@
    ]
   }
  },
- "blend_core": {
+ "nbm_core": {
   "CLN": [
    {
     "morning": "Jan 1 (day 1)",
@@ -176,64 +176,50 @@
   "CLN": {
    "IFS 0.25": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.109,
-     "approximate": false
+     "in": 0.109
     },
     {
-     "in": 0.024,
-     "approximate": false
+     "in": 0.024
     },
     {
-     "in": 0.181,
-     "approximate": false
+     "in": 0.181
     },
     {
-     "in": 0.28,
-     "approximate": false
+     "in": 0.28
     },
     {
-     "in": 0.027,
-     "approximate": false
+     "in": 0.027
     }
    ],
    "GEM": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.253,
-     "approximate": false
+     "in": 0.253
     },
     {
-     "in": 0.299,
-     "approximate": false
+     "in": 0.299
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     }
    ],
    "GFS": [
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.154,
-     "approximate": false
+     "in": 0.154
     },
     null,
     null,
@@ -387,124 +373,130 @@
  "l0_700": {
   "CLN": [
    {
-    "t": "Dec 29 (day -2) 12 am MT",
-    "temp_c": -2.1,
-    "wind_kt": 31.2,
-    "dir": 264.0
+    "t": "Dec 28 (day -3) 5 pm MT",
+    "temp_c": -3.0,
+    "wind_kt": 31.8,
+    "dir": 261.0
    },
    {
-    "t": "Dec 29 (day -2) 3 am MT",
-    "temp_c": -1.2,
-    "wind_kt": 24.6,
-    "dir": 250.0
+    "t": "Dec 28 (day -3) 8 pm MT",
+    "temp_c": -2.9,
+    "wind_kt": 25.2,
+    "dir": 259.0
    },
    {
-    "t": "Dec 29 (day -2) 6 am MT",
-    "temp_c": 0.0,
-    "wind_kt": 27.0,
-    "dir": 236.0
-   },
-   {
-    "t": "Dec 29 (day -2) 9 am MT",
-    "temp_c": 0.8,
-    "wind_kt": 27.5,
-    "dir": 225.0
-   },
-   {
-    "t": "Dec 29 (day -2) 12 pm MT",
-    "temp_c": 0.9,
-    "wind_kt": 32.2,
-    "dir": 215.0
-   },
-   {
-    "t": "Dec 29 (day -2) 3 pm MT",
-    "temp_c": 0.6,
-    "wind_kt": 39.1,
-    "dir": 239.0
-   },
-   {
-    "t": "Dec 29 (day -2) 6 pm MT",
+    "t": "Dec 28 (day -3) 11 pm MT",
     "temp_c": -2.0,
-    "wind_kt": 23.2,
-    "dir": 255.0
+    "wind_kt": 33.5,
+    "dir": 263.0
    },
    {
-    "t": "Dec 29 (day -2) 9 pm MT",
-    "temp_c": -5.5,
-    "wind_kt": 30.3,
-    "dir": 299.0
+    "t": "Dec 29 (day -2) 2 am MT",
+    "temp_c": -1.8,
+    "wind_kt": 25.9,
+    "dir": 251.0
    },
    {
-    "t": "Dec 30 (day -1) 12 am MT",
-    "temp_c": -7.6,
-    "wind_kt": 23.9,
-    "dir": 313.0
+    "t": "Dec 29 (day -2) 5 am MT",
+    "temp_c": -0.3,
+    "wind_kt": 26.6,
+    "dir": 238.0
    },
    {
-    "t": "Dec 30 (day -1) 3 am MT",
-    "temp_c": -9.3,
+    "t": "Dec 29 (day -2) 8 am MT",
+    "temp_c": 0.2,
+    "wind_kt": 24.8,
+    "dir": 227.0
+   },
+   {
+    "t": "Dec 29 (day -2) 11 am MT",
+    "temp_c": 0.8,
+    "wind_kt": 31.3,
+    "dir": 213.0
+   },
+   {
+    "t": "Dec 29 (day -2) 2 pm MT",
+    "temp_c": 0.8,
+    "wind_kt": 37.5,
+    "dir": 224.0
+   },
+   {
+    "t": "Dec 29 (day -2) 5 pm MT",
+    "temp_c": -2.1,
     "wind_kt": 22.3,
+    "dir": 253.0
+   },
+   {
+    "t": "Dec 29 (day -2) 8 pm MT",
+    "temp_c": -5.0,
+    "wind_kt": 35.4,
+    "dir": 289.0
+   },
+   {
+    "t": "Dec 29 (day -2) 11 pm MT",
+    "temp_c": -7.0,
+    "wind_kt": 23.5,
+    "dir": 315.0
+   },
+   {
+    "t": "Dec 30 (day -1) 2 am MT",
+    "temp_c": -8.4,
+    "wind_kt": 24.2,
+    "dir": 303.0
+   },
+   {
+    "t": "Dec 30 (day -1) 5 am MT",
+    "temp_c": -9.7,
+    "wind_kt": 24.2,
+    "dir": 308.0
+   },
+   {
+    "t": "Dec 30 (day -1) 8 am MT",
+    "temp_c": -10.3,
+    "wind_kt": 22.2,
+    "dir": 322.0
+   },
+   {
+    "t": "Dec 30 (day -1) 11 am MT",
+    "temp_c": -12.8,
+    "wind_kt": 20.8,
+    "dir": 315.0
+   },
+   {
+    "t": "Dec 30 (day -1) 2 pm MT",
+    "temp_c": -13.4,
+    "wind_kt": 15.9,
+    "dir": 304.0
+   },
+   {
+    "t": "Dec 30 (day -1) 5 pm MT",
+    "temp_c": -12.9,
+    "wind_kt": 12.0,
+    "dir": 315.0
+   },
+   {
+    "t": "Dec 30 (day -1) 8 pm MT",
+    "temp_c": -12.8,
+    "wind_kt": 4.6,
+    "dir": 334.0
+   },
+   {
+    "t": "Dec 30 (day -1) 11 pm MT",
+    "temp_c": -12.9,
+    "wind_kt": 5.9,
+    "dir": 308.0
+   },
+   {
+    "t": "Dec 31 (day 0) 2 am MT",
+    "temp_c": -12.9,
+    "wind_kt": 4.7,
     "dir": 306.0
    },
    {
-    "t": "Dec 30 (day -1) 6 am MT",
-    "temp_c": -10.2,
-    "wind_kt": 20.5,
-    "dir": 312.0
-   },
-   {
-    "t": "Dec 30 (day -1) 9 am MT",
-    "temp_c": -11.7,
-    "wind_kt": 24.7,
-    "dir": 307.0
-   },
-   {
-    "t": "Dec 30 (day -1) 12 pm MT",
-    "temp_c": -13.1,
-    "wind_kt": 20.2,
-    "dir": 310.0
-   },
-   {
-    "t": "Dec 30 (day -1) 3 pm MT",
-    "temp_c": -13.2,
-    "wind_kt": 15.6,
-    "dir": 314.0
-   },
-   {
-    "t": "Dec 30 (day -1) 6 pm MT",
-    "temp_c": -13.2,
-    "wind_kt": 9.7,
-    "dir": 317.0
-   },
-   {
-    "t": "Dec 30 (day -1) 9 pm MT",
-    "temp_c": -13.1,
-    "wind_kt": 3.6,
-    "dir": 317.0
-   },
-   {
-    "t": "Dec 31 (day 0) 12 am MT",
-    "temp_c": -12.8,
-    "wind_kt": 6.8,
-    "dir": 294.0
-   },
-   {
-    "t": "Dec 31 (day 0) 3 am MT",
+    "t": "Dec 31 (day 0) 5 am MT",
     "temp_c": -12.5,
-    "wind_kt": 5.2,
-    "dir": 311.0
-   },
-   {
-    "t": "Dec 31 (day 0) 6 am MT",
-    "temp_c": -13.1,
-    "wind_kt": 6.0,
-    "dir": 332.0
-   },
-   {
-    "t": "Dec 31 (day 0) 9 am MT",
-    "temp_c": -13.7,
-    "wind_kt": 6.0,
-    "dir": 332.0
+    "wind_kt": 5.8,
+    "dir": 297.0
    }
   ]
  },
@@ -650,7 +642,7 @@
   "upper-air maps and satellite",
   "avalanche and road reports",
   "the NWS point forecast",
-  "the Blend's own snowfall",
-  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+  "the NBM's own snowfall",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
  ]
 }

@@ -37,7 +37,7 @@
    ]
   }
  ],
- "blend_qmd": {
+ "nbm_qmd": {
   "run": "Feb 23 (day -1) 11 pm MT",
   "periods": {
    "JHRV": [
@@ -190,7 +190,7 @@
    ]
   }
  },
- "blend_core": {
+ "nbm_core": {
   "JHRV": [
    {
     "morning": "Feb 25 (day 1)",
@@ -326,64 +326,50 @@
   "JHRV": {
    "IFS 0.25": [
     {
-     "in": 0.909,
-     "approximate": false
+     "in": 0.909
     },
     {
-     "in": 0.263,
-     "approximate": false
+     "in": 0.263
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.247,
-     "approximate": false
+     "in": 0.247
     },
     {
-     "in": 0.083,
-     "approximate": false
+     "in": 0.083
     }
    ],
    "GEM": [
     {
-     "in": 1.166,
-     "approximate": false
+     "in": 1.166
     },
     {
-     "in": 0.244,
-     "approximate": false
+     "in": 0.244
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.189,
-     "approximate": false
+     "in": 0.189
     },
     {
-     "in": 0.614,
-     "approximate": false
+     "in": 0.614
     }
    ],
    "GFS": [
     {
-     "in": 1.811,
-     "approximate": false
+     "in": 1.811
     },
     {
-     "in": 0.098,
-     "approximate": false
+     "in": 0.098
     },
     null,
     null,
@@ -394,64 +380,50 @@
   "GTFM": {
    "IFS 0.25": [
     {
-     "in": 0.829,
-     "approximate": false
+     "in": 0.829
     },
     {
-     "in": 0.217,
-     "approximate": false
+     "in": 0.217
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.17,
-     "approximate": false
+     "in": 0.17
     },
     {
-     "in": 0.051,
-     "approximate": false
+     "in": 0.051
     }
    ],
    "GEM": [
     {
-     "in": 3.886,
-     "approximate": false
+     "in": 3.886
     },
     {
-     "in": 0.945,
-     "approximate": false
+     "in": 0.945
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.0,
-     "approximate": false
+     "in": 0.0
     },
     {
-     "in": 0.363,
-     "approximate": false
+     "in": 0.363
     },
     {
-     "in": 0.331,
-     "approximate": false
+     "in": 0.331
     }
    ],
    "GFS": [
     {
-     "in": 1.256,
-     "approximate": false
+     "in": 1.256
     },
     {
-     "in": 0.122,
-     "approximate": false
+     "in": 0.122
     },
     null,
     null,
@@ -605,246 +577,258 @@
  "l0_700": {
   "JHRV": [
    {
-    "t": "Feb 22 (day -2) 12 am MT",
-    "temp_c": -7.9,
-    "wind_kt": 14.5,
-    "dir": 212.0
+    "t": "Feb 21 (day -3) 5 pm MT",
+    "temp_c": -10.7,
+    "wind_kt": 12.8,
+    "dir": 238.0
    },
    {
-    "t": "Feb 22 (day -2) 3 am MT",
-    "temp_c": -7.2,
+    "t": "Feb 21 (day -3) 8 pm MT",
+    "temp_c": -9.0,
+    "wind_kt": 10.9,
+    "dir": 234.0
+   },
+   {
+    "t": "Feb 21 (day -3) 11 pm MT",
+    "temp_c": -8.2,
+    "wind_kt": 14.0,
+    "dir": 216.0
+   },
+   {
+    "t": "Feb 22 (day -2) 2 am MT",
+    "temp_c": -7.5,
+    "wind_kt": 18.1,
+    "dir": 211.0
+   },
+   {
+    "t": "Feb 22 (day -2) 5 am MT",
+    "temp_c": -7.3,
     "wind_kt": 19.0,
-    "dir": 215.0
-   },
-   {
-    "t": "Feb 22 (day -2) 6 am MT",
-    "temp_c": -7.6,
-    "wind_kt": 20.1,
     "dir": 217.0
    },
    {
-    "t": "Feb 22 (day -2) 9 am MT",
-    "temp_c": -7.3,
-    "wind_kt": 17.2,
-    "dir": 225.0
+    "t": "Feb 22 (day -2) 8 am MT",
+    "temp_c": -7.6,
+    "wind_kt": 19.0,
+    "dir": 218.0
    },
    {
-    "t": "Feb 22 (day -2) 12 pm MT",
-    "temp_c": -6.4,
-    "wind_kt": 16.6,
-    "dir": 227.0
+    "t": "Feb 22 (day -2) 11 am MT",
+    "temp_c": -7.0,
+    "wind_kt": 17.7,
+    "dir": 235.0
    },
    {
-    "t": "Feb 22 (day -2) 3 pm MT",
-    "temp_c": -5.2,
-    "wind_kt": 16.6,
+    "t": "Feb 22 (day -2) 2 pm MT",
+    "temp_c": -5.3,
+    "wind_kt": 15.0,
+    "dir": 235.0
+   },
+   {
+    "t": "Feb 22 (day -2) 5 pm MT",
+    "temp_c": -4.3,
+    "wind_kt": 17.4,
+    "dir": 232.0
+   },
+   {
+    "t": "Feb 22 (day -2) 8 pm MT",
+    "temp_c": -3.8,
+    "wind_kt": 21.0,
+    "dir": 242.0
+   },
+   {
+    "t": "Feb 22 (day -2) 11 pm MT",
+    "temp_c": -4.3,
+    "wind_kt": 21.0,
     "dir": 237.0
    },
    {
-    "t": "Feb 22 (day -2) 6 pm MT",
-    "temp_c": -4.1,
-    "wind_kt": 20.0,
-    "dir": 241.0
-   },
-   {
-    "t": "Feb 22 (day -2) 9 pm MT",
-    "temp_c": -4.0,
-    "wind_kt": 20.0,
-    "dir": 241.0
-   },
-   {
-    "t": "Feb 23 (day -1) 12 am MT",
-    "temp_c": -4.4,
-    "wind_kt": 19.7,
-    "dir": 241.0
-   },
-   {
-    "t": "Feb 23 (day -1) 3 am MT",
-    "temp_c": -4.4,
-    "wind_kt": 24.4,
-    "dir": 249.0
-   },
-   {
-    "t": "Feb 23 (day -1) 6 am MT",
-    "temp_c": -4.3,
-    "wind_kt": 23.3,
-    "dir": 254.0
-   },
-   {
-    "t": "Feb 23 (day -1) 9 am MT",
-    "temp_c": -3.8,
-    "wind_kt": 25.5,
-    "dir": 252.0
-   },
-   {
-    "t": "Feb 23 (day -1) 12 pm MT",
-    "temp_c": -3.7,
-    "wind_kt": 27.1,
-    "dir": 241.0
-   },
-   {
-    "t": "Feb 23 (day -1) 3 pm MT",
-    "temp_c": -3.2,
-    "wind_kt": 31.3,
+    "t": "Feb 23 (day -1) 2 am MT",
+    "temp_c": -4.6,
+    "wind_kt": 23.2,
     "dir": 244.0
    },
    {
-    "t": "Feb 23 (day -1) 6 pm MT",
-    "temp_c": -2.1,
-    "wind_kt": 32.9,
-    "dir": 247.0
-   },
-   {
-    "t": "Feb 23 (day -1) 9 pm MT",
-    "temp_c": -2.6,
-    "wind_kt": 34.7,
+    "t": "Feb 23 (day -1) 5 am MT",
+    "temp_c": -4.3,
+    "wind_kt": 24.1,
     "dir": 252.0
    },
    {
-    "t": "Feb 24 (day 0) 12 am MT",
-    "temp_c": -2.7,
-    "wind_kt": 36.0,
-    "dir": 256.0
+    "t": "Feb 23 (day -1) 8 am MT",
+    "temp_c": -4.0,
+    "wind_kt": 23.7,
+    "dir": 253.0
    },
    {
-    "t": "Feb 24 (day 0) 3 am MT",
+    "t": "Feb 23 (day -1) 11 am MT",
+    "temp_c": -3.8,
+    "wind_kt": 25.7,
+    "dir": 247.0
+   },
+   {
+    "t": "Feb 23 (day -1) 2 pm MT",
+    "temp_c": -3.8,
+    "wind_kt": 30.0,
+    "dir": 245.0
+   },
+   {
+    "t": "Feb 23 (day -1) 5 pm MT",
+    "temp_c": -2.6,
+    "wind_kt": 31.7,
+    "dir": 244.0
+   },
+   {
+    "t": "Feb 23 (day -1) 8 pm MT",
+    "temp_c": -2.3,
+    "wind_kt": 36.4,
+    "dir": 252.0
+   },
+   {
+    "t": "Feb 23 (day -1) 11 pm MT",
     "temp_c": -2.7,
-    "wind_kt": 33.8,
+    "wind_kt": 36.9,
     "dir": 254.0
    },
    {
-    "t": "Feb 24 (day 0) 6 am MT",
-    "temp_c": -5.5,
-    "wind_kt": 39.5,
-    "dir": 262.0
+    "t": "Feb 24 (day 0) 2 am MT",
+    "temp_c": -2.7,
+    "wind_kt": 33.1,
+    "dir": 254.0
    },
    {
-    "t": "Feb 24 (day 0) 9 am MT",
-    "temp_c": -5.3,
-    "wind_kt": 36.3,
-    "dir": 257.0
+    "t": "Feb 24 (day 0) 5 am MT",
+    "temp_c": -5.5,
+    "wind_kt": 40.1,
+    "dir": 268.0
    }
   ],
   "GTFM": [
    {
-    "t": "Feb 22 (day -2) 12 am MT",
-    "temp_c": -7.8,
-    "wind_kt": 15.2,
-    "dir": 217.0
+    "t": "Feb 21 (day -3) 5 pm MT",
+    "temp_c": -11.1,
+    "wind_kt": 14.4,
+    "dir": 234.0
    },
    {
-    "t": "Feb 22 (day -2) 3 am MT",
-    "temp_c": -7.2,
-    "wind_kt": 19.7,
-    "dir": 219.0
-   },
-   {
-    "t": "Feb 22 (day -2) 6 am MT",
-    "temp_c": -7.8,
-    "wind_kt": 20.2,
-    "dir": 220.0
-   },
-   {
-    "t": "Feb 22 (day -2) 9 am MT",
-    "temp_c": -7.6,
-    "wind_kt": 18.5,
-    "dir": 226.0
-   },
-   {
-    "t": "Feb 22 (day -2) 12 pm MT",
-    "temp_c": -6.7,
-    "wind_kt": 17.0,
-    "dir": 224.0
-   },
-   {
-    "t": "Feb 22 (day -2) 3 pm MT",
-    "temp_c": -5.8,
-    "wind_kt": 18.2,
-    "dir": 229.0
-   },
-   {
-    "t": "Feb 22 (day -2) 6 pm MT",
-    "temp_c": -4.6,
-    "wind_kt": 22.1,
+    "t": "Feb 21 (day -3) 8 pm MT",
+    "temp_c": -9.1,
+    "wind_kt": 11.8,
     "dir": 237.0
    },
    {
-    "t": "Feb 22 (day -2) 9 pm MT",
+    "t": "Feb 21 (day -3) 11 pm MT",
+    "temp_c": -8.2,
+    "wind_kt": 14.3,
+    "dir": 220.0
+   },
+   {
+    "t": "Feb 22 (day -2) 2 am MT",
+    "temp_c": -7.3,
+    "wind_kt": 19.0,
+    "dir": 215.0
+   },
+   {
+    "t": "Feb 22 (day -2) 5 am MT",
+    "temp_c": -7.6,
+    "wind_kt": 19.5,
+    "dir": 219.0
+   },
+   {
+    "t": "Feb 22 (day -2) 8 am MT",
+    "temp_c": -7.8,
+    "wind_kt": 20.0,
+    "dir": 221.0
+   },
+   {
+    "t": "Feb 22 (day -2) 11 am MT",
+    "temp_c": -7.5,
+    "wind_kt": 17.5,
+    "dir": 233.0
+   },
+   {
+    "t": "Feb 22 (day -2) 2 pm MT",
+    "temp_c": -5.9,
+    "wind_kt": 16.5,
+    "dir": 228.0
+   },
+   {
+    "t": "Feb 22 (day -2) 5 pm MT",
     "temp_c": -4.4,
-    "wind_kt": 21.7,
-    "dir": 242.0
+    "wind_kt": 19.8,
+    "dir": 228.0
    },
    {
-    "t": "Feb 23 (day -1) 12 am MT",
-    "temp_c": -5.0,
-    "wind_kt": 20.4,
-    "dir": 236.0
-   },
-   {
-    "t": "Feb 23 (day -1) 3 am MT",
-    "temp_c": -5.3,
-    "wind_kt": 24.7,
-    "dir": 246.0
-   },
-   {
-    "t": "Feb 23 (day -1) 6 am MT",
-    "temp_c": -5.0,
-    "wind_kt": 23.5,
-    "dir": 248.0
-   },
-   {
-    "t": "Feb 23 (day -1) 9 am MT",
-    "temp_c": -4.4,
-    "wind_kt": 25.5,
-    "dir": 246.0
-   },
-   {
-    "t": "Feb 23 (day -1) 12 pm MT",
-    "temp_c": -4.4,
-    "wind_kt": 26.5,
+    "t": "Feb 22 (day -2) 8 pm MT",
+    "temp_c": -4.3,
+    "wind_kt": 22.6,
     "dir": 241.0
    },
    {
-    "t": "Feb 23 (day -1) 3 pm MT",
-    "temp_c": -3.7,
-    "wind_kt": 32.1,
-    "dir": 238.0
+    "t": "Feb 22 (day -2) 11 pm MT",
+    "temp_c": -4.7,
+    "wind_kt": 21.7,
+    "dir": 235.0
    },
    {
-    "t": "Feb 23 (day -1) 6 pm MT",
-    "temp_c": -2.9,
-    "wind_kt": 33.7,
+    "t": "Feb 23 (day -1) 2 am MT",
+    "temp_c": -5.3,
+    "wind_kt": 23.5,
     "dir": 242.0
    },
    {
-    "t": "Feb 23 (day -1) 9 pm MT",
-    "temp_c": -2.9,
-    "wind_kt": 36.4,
+    "t": "Feb 23 (day -1) 5 am MT",
+    "temp_c": -5.0,
+    "wind_kt": 23.7,
+    "dir": 246.0
+   },
+   {
+    "t": "Feb 23 (day -1) 8 am MT",
+    "temp_c": -4.6,
+    "wind_kt": 23.7,
+    "dir": 246.0
+   },
+   {
+    "t": "Feb 23 (day -1) 11 am MT",
+    "temp_c": -4.4,
+    "wind_kt": 26.0,
+    "dir": 244.0
+   },
+   {
+    "t": "Feb 23 (day -1) 2 pm MT",
+    "temp_c": -4.3,
+    "wind_kt": 30.1,
+    "dir": 239.0
+   },
+   {
+    "t": "Feb 23 (day -1) 5 pm MT",
+    "temp_c": -3.3,
+    "wind_kt": 32.3,
+    "dir": 239.0
+   },
+   {
+    "t": "Feb 23 (day -1) 8 pm MT",
+    "temp_c": -2.7,
+    "wind_kt": 37.5,
     "dir": 247.0
    },
    {
-    "t": "Feb 24 (day 0) 12 am MT",
+    "t": "Feb 23 (day -1) 11 pm MT",
     "temp_c": -3.2,
-    "wind_kt": 38.3,
-    "dir": 253.0
-   },
-   {
-    "t": "Feb 24 (day 0) 3 am MT",
-    "temp_c": -3.5,
-    "wind_kt": 33.5,
-    "dir": 250.0
-   },
-   {
-    "t": "Feb 24 (day 0) 6 am MT",
-    "temp_c": -6.2,
     "wind_kt": 37.9,
-    "dir": 259.0
+    "dir": 251.0
    },
    {
-    "t": "Feb 24 (day 0) 9 am MT",
-    "temp_c": -5.9,
-    "wind_kt": 35.9,
-    "dir": 253.0
+    "t": "Feb 24 (day 0) 2 am MT",
+    "temp_c": -3.3,
+    "wind_kt": 35.1,
+    "dir": 255.0
+   },
+   {
+    "t": "Feb 24 (day 0) 5 am MT",
+    "temp_c": -6.1,
+    "wind_kt": 39.3,
+    "dir": 258.0
    }
   ]
  },
@@ -990,7 +974,7 @@
   "upper-air maps and satellite",
   "avalanche and road reports",
   "the NWS point forecast",
-  "the Blend's own snowfall",
-  "the 12z Blend run (the packet's Blend is the stored 06z qmd / 07z core run)"
+  "the NBM's own snowfall",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
  ]
 }
