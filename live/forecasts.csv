@@ -12,7 +12,11 @@
 # Plot water (only where that entry has "water": true: Jackson's Rendezvous Bowl): pw_ml and
 # pw_lo-pw_hi are inches of water at that stake for the same report mornings as the snow call: the water
 # the snow number was built from (snow = water x ratio). Scored only on rows whose snow call counts.
-issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi
+# Labels (Aybars, Dec 17 2026; definitions in pipeline/SCAN.md "Method version"): method = the forecasting
+# method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
+# two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
+# Rows before Dec 17 2026 have neither and score as "before versioning".
+issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
 2026-12-13,STORM,2026-12-14,2026-12-16,0.45,0.20,0.80,8,medium,system,Sun night tail + Tue night wave; lean ECMWF

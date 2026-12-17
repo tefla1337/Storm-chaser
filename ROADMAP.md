@@ -59,6 +59,7 @@ cancelled soft plan. Every override gets logged in `live/` and scored like any o
 **Evidence:** tags.  **Against:** [contradicted: N] and cases.  **Reviewed:** YYYY-MM-DD
 ```
 Dated examples and numbers live in the cases, not in the playbook; a rule cites them by id.
+A change to a card's Rule, When, Do or Status bumps the forecast method version (`pipeline/SCAN.md`, "Method version").
 
 **Promotion ladder.**
 - `prior` (general meteorology) or `expert` (a named forecaster said it): plausible, untested.
