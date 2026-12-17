@@ -199,14 +199,18 @@ dispatched by cron-job.org on the 8th of each month at 14:05 UTC, and on every p
 It publishes `rules/candidates.md` (for people) and `rules/candidates.json` (for the next step) to the `rules`
 data branch (one force-pushed commit, like `obs`; permanent). The 8th's run also writes the month's snapshot,
 `rules/YYYY-MM/candidates.json` and `.md`, which every later push carries forward unchanged. (2) A scheduled
-Claude Code task on the 10th at 10:40 am MT reads **that snapshot** (never the latest file) and opens **one** PR,
-`[SC review] ChatGPT: Monthly rules run YYYY-MM`, full review; the alarm reads the same snapshot. A lesson that
-arrives after the 8th shows in the latest file and waits for next month's snapshot. **Cost cap (Aybars, Dec 17:
-more automation, not at the cost of usage that doesn't help):** counting is code and costs no Claude usage. The
-snapshot's `action_needed` is true if anything passed or there is a tag error, an open lesson, a due later check
-or a first reading due (any one alone sets it); if false, the task stops without a PR. Otherwise one session a month, reading
-only the cards, cases and logs the file names, at most 8 card changes per PR (oldest queue items first; the rest
-wait a month).
+Claude Code task on the 10th at 10:40 am MT reads **that snapshot** (never the latest file); the alarm reads the
+same snapshot. A lesson that arrives after the 8th shows in the latest file and waits for next month's snapshot.
+**Cost cap (Aybars, Dec 17: more automation, not at the cost of usage that doesn't help):** counting is code and
+costs no Claude usage. The snapshot carries two separate flags, and the task acts on each on its own:
+- `action_needed` (rules work only): true if anything passed or there is a tag error, an open lesson or a due
+  later check (any one alone sets it). Then it opens **one** PR, `[SC review] ChatGPT: Monthly rules run YYYY-MM`,
+  full review, at most 8 card changes (oldest queue items first; the rest wait a month), reading only the cards,
+  cases and logs the file names. If false, no rules PR.
+- `first_reading`: `due` when the 6"+ slice is at reading size in that snapshot, `done` once any PR titled
+  `[SC review] ChatGPT: First reading: scorecard slices` exists (open or merged; the script asks GitHub), else
+  `not due`. When `due`, the task opens that findings PR (source 3), never folded into the rules PR. Both due:
+  two PRs. `done` is final, so it never repeats. If neither flag is set, the task stops with no PR.
 
 **Sources and what each can do** (read at fixed commits named in the output):
 1. *Cases and verified live logs* (`cases/`, `live/*.md` with `verified: yes`). The only source that can make a
@@ -214,7 +218,9 @@ wait a month).
 2. *Backtest cells* (`research-data` `findings/cells.csv`, written by the scorers; format below). At most `working`.
 3. *Live scorecard slices* (`obs` `latest/scorecard.md`, "Slices"). Read only under the first-reading rule in
    `score_forecasts.py`'s header (PR 51), not restated here: the 6"+ slice alone triggers it, January's run reads
-   counts only, Apr 30 2027 is the fallback, it happens once, as its own findings PR. No slice changes a card directly.
+   counts only, it happens once, as its own findings PR. The Apr 30 2027 fallback (still thin: read as a
+   description) is `TODO.md` item B's dated action, done that day by hand under the same PR title, not by the 8th's snapshot. No slice
+   changes a card directly.
 4. *Blind replay* (`research-data` `replay/`): description only until `research/PLAN.md` §7 fixes a test;
    counted and listed, never a candidate.
 
@@ -283,5 +289,7 @@ declines, or one the review shows to be wrong, gets a `DECISIONS.md` line ending
 merges on review clearance alone.
 
 **Alarm.** `check_freshness.py` fails when the `rules` branch's own newest commit is over 35 days old, or when
-after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's snapshot
-says `action_needed` (a quiet month opens no PR and raises no alarm).
+after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's snapshot says
+`action_needed`, or no `… First reading: scorecard slices` PR exists after the 12th of a month whose snapshot
+says `first_reading: due`, or after May 3 2027 (the fallback, read from the date, not a snapshot). A quiet month
+opens no PR and raises no alarm.
