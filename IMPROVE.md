@@ -355,6 +355,15 @@ process, advocate.
   definitions are reviewed before any rerun, since the results have been seen; cost the 18z pull and ask
   Aybars; check the four Collins rows against the source. (Claude, Dec 16)
 
+- [build] **NWS point page (PR 43): additions deferred from the Dec 17 review.** Evidence: the independent
+  review, https://github.com/tefla1337/Storm-chaser/pull/43#issuecomment-7793244397. (1) Jackson: the JHRV
+  point maps to RIW 39,144 at 7,822 ft; RIW's own Rendezvous Mountain point is the next cell, 38,144 at
+  9,724 ft, with 8.3 against 6.1 in of 7-day snow and −5 against 6 °F that night. An NWS-only point
+  override for JHRV would close most of the gap. (2) The "~1 h old" trigger in `playbook/method.md` step 2
+  fires on most questions while grids are re-issued every 3–6 h and a dispatch costs ~4.5 min; ~3 h would
+  rarely change an answer. (3) Step 1's `sed` prints a site without the page's two legend lines. Proposal:
+  take them together in a small PR if the page is used. (Claude, Dec 17)
+
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).

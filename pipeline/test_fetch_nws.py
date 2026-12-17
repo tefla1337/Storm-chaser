@@ -73,6 +73,13 @@ assert storm["wind_mph"] == 16                         # mean of 27.78 x3 h and 
 assert storm["wx"] and "snow" in storm["wx"]
 assert len(d["periods"]) == CFG["periods"] and d["periods"][0]["name"] == "Tonight"
 
+# hourly sky (as RIW, GJT and BOU issue it): each 3 h half is the mean of its hours, not its first hour
+g = copy.deepcopy(GRID["properties"])
+g["skyCover"]["values"] = [{"validTime": f"2026-12-17T{h:02d}:00:00+00:00/PT1H", "value": v}
+                           for h, v in zip(range(6, 12), (4, 38, 53, 64, 62, 83))]   # GTFM, Dec 17 06-12Z
+hs = next(r for r in F.reduce_site(("RIW", 37, 154), g, None, CFG, NOW)["rows"] if r["t"] == "2026-12-17T06:00Z")
+assert hs["sky"] == [32, 70], hs["sky"]                # (4+38+53)/3, (64+62+83)/3; first hours would be 4/64
+
 # a step whose 6 h QPF block is only half covered gives no amount, not a partial sum
 g = copy.deepcopy(GRID["properties"])
 for x in g["quantitativePrecipitation"]["values"]:
@@ -173,6 +180,21 @@ with tempfile.TemporaryDirectory() as t:
     F.run(dict(CFG_ALL, sites=two, nws=dict(CFG, budget_s=-1)), root, later + dt.timedelta(hours=1),
           fetch=lambda *a: hit.append(1))
     assert hit == [] and json.loads((root / "manifest.json").read_text())["nws"]["sites_missing"] == ["CLN", "XX"]
+
+# one site raising (an unknown unit, a bad duration) fails only that site; its previous data is kept, marked
+with tempfile.TemporaryDirectory() as t:
+    root = pathlib.Path(t)
+    F.run(dict(CFG_ALL, sites=two), root, NOW, fetch=fake(GRID["properties"], FC["properties"]))
+    bad = copy.deepcopy(GRID["properties"])
+    bad["temperature"]["uom"] = "wmoUnit:furlong"
+    later = NOW + dt.timedelta(hours=2)
+    F.run(dict(CFG_ALL, sites=two), root, later,
+          fetch=lambda s, *a: fake(bad if s["code"] == "XX" else GRID["properties"])(s, *a))
+    page = (root / "latest" / "nws.md").read_text()
+    assert "not refreshed this run** (error: ValueError)" in page.split("## XX")[1]
+    assert "fetched Wed 12/16 21:31 MT" in page.split("## CLN")[1].split("## XX")[0]
+    man = json.loads((root / "manifest.json").read_text())["nws"]
+    assert man["status"] == "ok" and man["sites_missing"] == ["XX"]
 
 
 # 7. fetch_site and get_json: retry on 5xx, stored cell when the point lookup fails

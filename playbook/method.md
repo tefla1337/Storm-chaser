@@ -85,9 +85,14 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
 1. `git clone -q --depth 1 -b flow https://github.com/tefla1337/Storm-chaser sc-flow`, then read the site's
    section of `sc-flow/latest/nws.md` (e.g. `sed -n '/^## CLN/,/^## /p' sc-flow/latest/nws.md`).
 2. If its fetch time is more than ~1 h old or the site is marked STALE or not refreshed, dispatch the flow
-   workflow (`GH_TOKEN= gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/dispatches -f ref=main`),
-   wait until `GH_TOKEN= gh api 'repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/runs?per_page=1' --jq '.workflow_runs[0].status'`
-   says `completed` (~3–6 min), then clone again and re-read.
+   workflow and wait for that run, not the previous one, to complete (~3–6 min):
+   ```
+   T=$(date -u -d '-10 sec' +%FT%TZ); GH_TOKEN= gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/dispatches -f ref=main
+   for i in $(seq 20); do sleep 30; GH_TOKEN= gh api 'repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/runs?event=workflow_dispatch&per_page=5' \
+     --jq "[.workflow_runs[] | select(.created_at > \"$T\" and .status == \"completed\")] | length" | grep -qv '^0$' && break; done
+   ```
+   Then `rm -rf sc-flow`, clone again and re-check the site's fetch time. If it is still old, say so and go
+   to step 3.
 3. Only then fall back to api.weather.gov directly (the cell is on the page:
    `https://api.weather.gov/gridpoints/<WFO>/<x>,<y>/forecast`). Never quote a weather.gov page without its
    issue time.

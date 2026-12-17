@@ -30,8 +30,8 @@ one re-fetch is used but flagged STALE.
 Grid values come as ISO-8601 intervals (`2026-12-16T12:00:00+00:00/PT3H`, `.../P2DT18H`) in SI units. Each
 is spread to hourly values (a level such as sky cover or temperature repeats; an amount such as QPF or snow
 is split evenly over its hours), then summarised per 6 h step aligned to 00/06/12/18 UTC (5 and 11 am/pm
-MST), which matches the offices' 6 h QPF and snow blocks. An amount is given only when every hour of the
-step is covered; otherwise "–". A failed site keeps its previous data with its own fetch time; if every
+MST), which matches the offices' 6 h QPF and snow blocks. Sky cover is the mean of each 3 h half (RIW, GJT
+and BOU issue it hourly). An amount is given only when every hour of the step is covered; otherwise "–". A failed site keeps its previous data with its own fetch time; if every
 site fails, the previous page stays in place (a site that answered with an older grid counts as answered,
 so the page is rewritten to say so).
 """
@@ -197,7 +197,10 @@ def steps(g, start, n_steps, step_h=6):
             xs = [d.get(h) for h in hrs]
             return None if any(x is None for x in xs) else round(sum(xs), 2)
 
-        sky = [lv["skyCover"].get(h) for h in hrs[::3]]       # one value per 3 h block
+        sky = []                                                # mean of each 3 h block's hours
+        for k in range(0, step_h, 3):
+            xs = [lv["skyCover"][h] for h in hrs[k:k + 3] if lv["skyCover"].get(h) is not None]
+            sky.append(sum(xs) / len(xs) if xs else None)
         temp, spd, gust = vals(lv["temperature"]), vals(lv["windSpeed"]), vals(lv["windGust"])
         pop, slev = vals(lv["probabilityOfPrecipitation"]), vals(lv["snowLevel"])
         wtxt = []
@@ -298,8 +301,8 @@ def render(cfg, sites, data, now):
         f"{now.astimezone(MT).strftime('%a %m/%d %H:%M MT')}. **Grid issued** = the office's `updateTime`; "
         f"STALE = issued more than {cfg['stale_hours']} h before our fetch. Quote it as "
         f"\"NWS grid issued <time>\".",
-        f"Steps are 6 h in Mountain Time. Sky % per 3 h (a/b). Temp lo/hi °F; wind mph mean, dir at mid-step; "
-        f"gust max; PoP max %; QPF and snow in inches over the step (– = not covered); snow level min ft. "
+        f"Steps are 6 h in Mountain Time. Sky % = mean of each 3 h half (a/b). Temp lo/hi °F; wind mph mean, "
+        f"dir at mid-step; gust max; PoP max %; QPF and snow in inches over the step (– = not covered); snow level min ft. "
         f"The first row is the step now under way.",
         "",
     ]
@@ -411,7 +414,7 @@ def run(cfg_all, root, now, fetch=fetch_site):
     sites = cfg_all["sites"]
     rdir = root / "runs" / "nws"
     prev = (newest_run(rdir) or {}).get("sites") or {}
-    data, fresh, missing, older = {}, [], [], []
+    data, fresh, missing, older, errors = {}, [], [], [], {}
     for s in sites:
         code = s["code"]
         p = prev.get(code)
@@ -419,7 +422,12 @@ def run(cfg_all, root, now, fetch=fetch_site):
             print(f"  NWS {code}: skipped, over the {cfg['budget_s']} s budget")
             d = None
         else:
-            d = fetch(s, cfg, now, (p["wfo"], p["x"], p["y"]) if p else None)
+            try:  # one bad unit or duration fails only this site
+                d = fetch(s, cfg, now, (p["wfo"], p["x"], p["y"]) if p else None)
+            except Exception as e:
+                print(f"  NWS {code}: error {type(e).__name__}: {e}")
+                errors[code] = f"error: {type(e).__name__}"
+                d = None
         if d and p and p.get("update") and d.get("update") and parse_time(d["update"]) < parse_time(p["update"]):
             print(f"  NWS {code}: API served an older grid ({d['update']} < {p['update']}); keeping the stored one")
             older.append(code)
@@ -431,7 +439,7 @@ def run(cfg_all, root, now, fetch=fetch_site):
         else:
             missing.append(code)
             if p:
-                data[code] = dict(p, carried="served an older grid" if code in older else "fetch failed")
+                data[code] = dict(p, carried="served an older grid" if code in older else errors.get(code, "fetch failed"))
     stale = [c for c, d in data.items() if age_hours(parse_time(d["fetched"]), d["update"]) > cfg["stale_hours"]]
     set_status(root, {"status": "ok" if fresh else "failed", "attempted": now.isoformat(timespec="minutes"),
                       **({"fetched": now.isoformat(timespec="minutes")} if fresh else {}),
