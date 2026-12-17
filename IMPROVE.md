@@ -354,6 +354,17 @@ process, advocate.
   snow and water with a non-zero density on Oct 11–14 2026. Proposal: fix (1) to (3) in one scorer PR whose
   definitions are reviewed before any rerun, since the results have been seen; cost the 18z pull and ask
   Aybars; check the four Collins rows against the source. (Claude, Dec 16)
+- [accuracy] **HRRR day 1 over day 2 is evidence on "Inside 60 hours", not yet something to lean on.** Added to
+  `playbook/model-trust.md` Dec 17, status unchanged; Aybars: "lets track this and see if its worth leaning on
+  more heavily" (`DECISIONS.md`). The reading holds on all days only: not on 3"+ days at any one resort, not
+  at the Collins stake, and day 1 forecasts less snow at all nine resorts, so "closer" may partly be "says
+  less" (`research/backtest.md`, "Short range"). What would justify leaning harder: (a) the 18z one-week test
+  and full pull give a night-before window that is closer than the morning-before one, same direction;
+  (b) after the scorer's whole-inch step fix (item above, (2)), day 1 still passes on 3"+ days; (c) 2026–27,
+  in the archive in April 2027, does not contradict; (d) a check that separates accuracy from saying less
+  (the said-6"+ hit and bust shares once they have a reading rule). Proposal: look again at the Jan 3 reweigh
+  of the card, after the 18z full pull is read, and in April 2027; propose `working` for the narrow sentence
+  only if (a) or (b) holds and (c) does not contradict. (Claude, Dec 17)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

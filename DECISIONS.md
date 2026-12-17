@@ -13,6 +13,11 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-17
+- Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
+- Pull HRRR 18z runs: a one-week test pull first to measure cost, then the full six-season pull if the cost is reasonable ("Agree with your rec"). → `TODO.md` research-month item 3
+- Five resort report times (Snowbird, Targhee, Winter Park, Snowmass, Highlands): confirm from the resorts' pages or a quick web search, without spending much effort; any resort with no stated time stays description only; 5 am is not accepted after the results were seen ("Agree with rec ... dont spend a ton of time or energy on this though"). → `pipeline/obs.json`, `research/PLAN.md` §6
+
 ## 2026-12-16
 - Merging a PR is Claude's once the review has cleared it ("merging is your domain, whatever the blocker is take care of it"). Claude merges and tells Aybars right away; a merge still waits when the reviews disagree on an error or when anything is his call. → `pipeline/REVIEW.md` Mode B
 - HRRR rows in the live scorecard and a baseline beside RRFS on the same days (TODO research-month item 2): build approved (a live-lane change). Built as part H of the RRFS save (same runs and windows as the RRFS rows), the Blend's water and the system's single-day call paired with RRFS on the same site-days; backfill to Nov 26 by one dispatch after merge. → `pipeline/rrfs_save.py` (PART H), `pipeline/score_forecasts.py` header

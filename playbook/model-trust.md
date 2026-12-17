@@ -19,6 +19,10 @@ Alta stake and weaker in the pooled Jackson and Colorado gauge figures (well-pai
 - RRFS and HRRR are good inside about 24 h and much less reliable beyond it; HRRR is the better of the two
   on total water, RRFS on the rain/snow line. `[expert: Seth Linden, 2026-12-15]` `[prior]` (Aybars weighs
   this moderately to heavily; day 1 against day 2 and the water comparison are tests in `research/PLAN.md` §6)
+  HRRR's morning-before snow was closer than its two-mornings-before snow at Arapahoe Basin, Copper, the Colorado
+  pool and Jackson's headline, all days; not established on 3"+ days or at the Collins stake; the edge may partly
+  be day 1 saying less. `[backtest: 163–189 non-tied blocks a series, 2025–26 agrees,
+  research/backtest.md short range]`
 **Rule:** timing (arrival, peak, end, snow-level drop, wind at peak) leans on the RRFS ensemble and HRRR,
 and can move the ski window by itself. Amounts: the Utah Snow Ensemble keeps the range; RRFS moves the
 most likely or widens the range only on a like-for-like comparison (quantity, elevation, valid hours)
