@@ -20,10 +20,11 @@ def test(f):
     return f
 
 
-def run(main=MAIN, today="2026-12-17", cells=None, scorecard=None, replay=None):
+def run(main=MAIN, today="2026-12-17", cells=None, scorecard=None, replay=None, previous=None):
     out = tempfile.mkdtemp()
     argv = ["--main", main, "--out", out, "--offline", "--today", today]
-    for flag, v in (("--cells", cells), ("--scorecard", scorecard), ("--replay-dir", replay)):
+    for flag, v in (("--cells", cells), ("--scorecard", scorecard), ("--replay-dir", replay),
+                    ("--previous", previous)):
         if v:
             argv += [flag, v]
     with contextlib.redirect_stdout(io.StringIO()):
@@ -209,6 +210,27 @@ def action_needed_flag_and_first_line():
     assert quiet("`[yours]`", jackson=True)["action_reason"] == "1 case lesson(s) in the queue"
     assert quiet("`[yours]`", todo=True)["action_reason"] == "1 due later check(s)"
     assert "open live lesson" in quiet("`[yours]`", live="utah-2026-10-01.md")["action_reason"]
+
+
+@test
+def monthly_action_needed_set_on_or_after_the_8th_then_carried_over():
+    def prev(month, needed):
+        f = os.path.join(tempfile.mkdtemp(), "candidates.json")
+        json.dump({"action_needed": needed, "monthly_month": month, "monthly_action_needed": needed}, open(f, "w"))
+        return f
+    assert run()["action_needed"] is True                                   # the repo's evidence needs action
+    # first run of a month before the 8th does not set it (keeps last month's)
+    r = run(today="2027-02-07", previous=prev("2027-01", False))
+    assert (r["monthly_month"], r["monthly_action_needed"]) == ("2027-01", False)
+    r = run(today="2027-02-07")
+    assert r["monthly_month"] is None and r["monthly_action_needed"] is None
+    # first run on/after the 8th sets it from this run (no file, last month's, or an unreadable one)
+    for p in (None, prev("2027-01", False), os.path.join(tempfile.mkdtemp(), "missing.json")):
+        r = run(today="2027-02-08", previous=p)
+        assert (r["monthly_month"], r["monthly_action_needed"]) == ("2027-02", True)
+    # a later push run in the same month carries it over, though its own action_needed differs
+    r = run(today="2027-02-20", previous=prev("2027-02", False))
+    assert r["action_needed"] is True and (r["monthly_month"], r["monthly_action_needed"]) == ("2027-02", False)
 
 
 # ---------------------------------------------------------------- tag errors, by eye

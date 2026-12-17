@@ -13,12 +13,15 @@ GitHub's failed-run email):
    data check alone would NOT notice a dead timer; that is what check 1 is for.
 3. Monthly rules run (`pipeline/REVIEW.md`, "Monthly rules run"): the `rules` branch's own newest commit (author
    rules-check) is at most 35 days old, and after the 12th of a month, from 2027-01 on, a pull request of any
-   state whose title contains `Monthly rules run YYYY-MM` for that month exists. Until 2027-01-09 (the day
+   state whose title contains `Monthly rules run YYYY-MM` for that month exists when the rules branch's
+   `rules/candidates.json` says `monthly_action_needed` for `monthly_month` = this month (set by the first run on
+   or after the 8th and carried over by later push runs, `pipeline/rules_check.py`). A quiet month needs no PR;
+   a file that is missing, unreadable or holds no decision for this month fails. Until 2027-01-09 (the day
    after the first run) a `rules` branch that does not exist yet is reported "not started", not stale.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
-import subprocess, sys, time
+import base64, json, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 REPO = "tefla1337/Storm-chaser"
@@ -78,12 +81,25 @@ def check_timer(counts, minimum=MIN_DISPATCHES):
     return lines, bad
 
 
-def check_rules_pr(titles, now):
-    """titles: PR titles (any state), or None if unreadable. Returns (lines, failing)."""
-    if (now.year, now.month) < RULES_PR_FROM or now.day <= RULES_PR_AFTER_DAY:
+def rules_pr_due(now):
+    return (now.year, now.month) >= RULES_PR_FROM and now.day > RULES_PR_AFTER_DAY
+
+
+def check_rules_pr(titles, now, candidates):
+    """titles: PR titles (any state), or None if unreadable; candidates: the rules branch's candidates.json
+    (dict), or None if missing/unreadable. Returns (lines, failing)."""
+    if not rules_pr_due(now):
         return [f"ok    rules PR: not checked before the {RULES_PR_AFTER_DAY + 1}th "
                 f"(from {RULES_PR_FROM[0]}-{RULES_PR_FROM[1]:02d})"], []
     want = f"Monthly rules run {now:%Y-%m}"
+    if not isinstance(candidates, dict):
+        return ["STOP  rules PR: could not read rules/candidates.json on the rules branch"], ["rules PR"]
+    needed = candidates.get("monthly_action_needed")
+    if candidates.get("monthly_month") != f"{now:%Y-%m}" or not isinstance(needed, bool):
+        return [f"STOP  rules PR: rules/candidates.json holds no decision for {now:%Y-%m} "
+                f"(monthly_month {candidates.get('monthly_month')}): no rules run on or after the 8th"], ["rules PR"]
+    if not needed:
+        return [f"ok    rules PR: {now:%Y-%m} quiet month, no PR needed (monthly_action_needed false)"], []
     if titles is None:
         return [f"STOP  rules PR: could not read the pull requests (looking for \"{want}\")"], ["rules PR"]
     if any(want in t for t in titles):
@@ -117,6 +133,16 @@ def pr_titles():
     return None if out is None else out.splitlines()
 
 
+def rules_candidates():
+    """The rules branch's rules/candidates.json as a dict, or None if missing or unreadable."""
+    out = gh(f"repos/{REPO}/contents/rules/candidates.json?ref=rules", ".content", tries=2)
+    try:
+        d = json.loads(base64.b64decode(out or "")) if out else None
+    except ValueError:
+        return None
+    return d if isinstance(d, dict) else None
+
+
 def own_commit_date(branch):
     """Newest commit on the branch written by the branch's own job; NOT_STARTED if a STARTS branch is absent."""
     if branch in STARTS and branch_missing(branch):
@@ -140,7 +166,7 @@ def main():
     now = datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
     d_lines, stale = check({b: own_commit_date(b) for b in LIMITS_H}, now)
-    p_lines, p_bad = check_rules_pr(pr_titles(), now)
+    p_lines, p_bad = check_rules_pr(pr_titles(), now, rules_candidates() if rules_pr_due(now) else None)
     print("\n".join(t_lines + d_lines + p_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
@@ -148,7 +174,7 @@ def main():
     if stale:
         print(f"\nData stopped updating: {', '.join(stale)}. Open that workflow's recent runs for the error.")
     if p_bad:
-        print("\nNo monthly rules run PR this month: check the scheduled Claude Code task on the 10th "
+        print("\nNo monthly rules run PR this month though the run needed action, or no readable decision: check the scheduled Claude Code task on the 10th "
               "(pipeline/REVIEW.md, \"Monthly rules run\") and the rules branch.")
     return 1 if (t_bad or stale or p_bad) else 0
 

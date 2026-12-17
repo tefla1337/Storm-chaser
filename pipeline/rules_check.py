@@ -15,7 +15,10 @@ A remote file that is not there is reported as "not there yet". It writes candid
 candidates.json (same content, for the PR task) into the output folder, naming every commit it read.
 Cost cap: candidates.json's top-level `action_needed` (and candidates.md's "Action needed:" line) is true when a
 candidate passes or there is a tag error, a case lesson in the queue, an open live lesson or a due later check;
-the monthly Claude task stops without a PR when it is false.
+the monthly Claude task stops without a PR when it is false. `monthly_action_needed` / `monthly_month` keep the
+month's decision: set from the first run on or after the 8th of a month (the run the task on the 10th reads), then
+carried over from `--previous` (the branch's existing candidates.json) by later push runs, so a later flip of
+`action_needed` does not move the alarm in `check_freshness.py`.
 
 Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 - A status is "by eye" when it names two ladder words or keeps words outside parentheses after its one ladder
@@ -47,7 +50,7 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 Usage:
   python3 pipeline/rules_check.py --main . --out /tmp/rules            (remote inputs read with `gh api`)
   python3 pipeline/rules_check.py --main . --out /tmp/rules --offline  (remote inputs absent unless given:)
-      [--scorecard FILE] [--cells FILE] [--replay-dir DIR] [--today YYYY-MM-DD]
+      [--scorecard FILE] [--cells FILE] [--replay-dir DIR] [--today YYYY-MM-DD] [--previous candidates.json]
 Exit 0 when the outputs are written (missing inputs included); 2 when a remote read fails for another
 reason than "not found" (so the workflow does not publish a half-read result); 1 on bad arguments.
 """
@@ -823,12 +826,32 @@ def run(a):
                                    "(MOVED_INPUTS); a name not on it is not counted", "months": moved},
         "tried_not_passing": tried, "declined_skipped": skipped,
     }
+    result.update(monthly(result["action_needed"], today, a.previous))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "candidates.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "candidates.md"), "w", encoding="utf-8") as f:
         f.write(render(result))
     return result
+
+
+MONTHLY_FROM_DAY = 8  # the dispatch on the 8th; the PR task reads the branch on the 10th
+
+
+def monthly(action_needed, today, previous):
+    """This month's decision for the alarm: set by the first run on/after the 8th, else carried over."""
+    prev = {}
+    if previous:
+        try:
+            with open(previous, encoding="utf-8") as f:
+                prev = json.load(f)
+        except (OSError, ValueError):
+            prev = {}
+    month = f"{today:%Y-%m}"
+    if today.day >= MONTHLY_FROM_DAY and not (prev.get("monthly_month") == month
+                                              and isinstance(prev.get("monthly_action_needed"), bool)):
+        return {"monthly_month": month, "monthly_action_needed": action_needed}
+    return {"monthly_month": prev.get("monthly_month"), "monthly_action_needed": prev.get("monthly_action_needed")}
 
 
 def ids(xs):
@@ -942,6 +965,7 @@ def cli(argv=None):
     p.add_argument("--cells", help="local research-data findings/cells.csv (with --offline)")
     p.add_argument("--replay-dir", help="local research-data replay/ folder (with --offline)")
     p.add_argument("--today", help="YYYY-MM-DD (default: today, UTC)")
+    p.add_argument("--previous", help="the rules branch's existing candidates.json (monthly fields carried over)")
     a = p.parse_args(argv)
     if not os.path.isdir(os.path.join(a.main, "playbook")):
         print(f"rules_check: {a.main} has no playbook/", file=sys.stderr)

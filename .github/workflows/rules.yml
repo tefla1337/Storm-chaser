@@ -46,9 +46,14 @@ jobs:
       - name: Rules check (reads obs and research-data through gh api)
         env:
           GH_TOKEN: ${{ github.token }}
+        # --previous: the branch's existing candidates.json, so this month's decision (monthly_action_needed,
+        # set by the first run on/after the 8th) is carried over by later push runs (check_freshness.py alarm).
         run: |
+          prev="$RUNNER_TEMP/previous-candidates.json"
+          rm -f "$prev"
+          if [ -f archive/rules/candidates.json ]; then cp archive/rules/candidates.json "$prev"; fi
           rm -rf archive/rules
-          python3 main/pipeline/rules_check.py --main main --out archive/rules
+          python3 main/pipeline/rules_check.py --main main --out archive/rules --previous "$prev"
 
       - name: Publish (single commit)
         run: |
