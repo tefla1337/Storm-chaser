@@ -13,7 +13,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
       **Gate check (`research/PLAN.md` "Research gate"), Dec 17:** items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
       `model-trust.md` wording, report times and the 18z pull set how HRRR is weighed the night before a day
-      trip; 4 and 5 can now reach the bar under the season-by-season check, `ROADMAP.md` §3; 6 feeds the Jan 10
+      trip; 4 and 5 were re-read under the season-by-season check Dec 17 (item C: nothing changes a card); 6 feeds the Jan 10
       playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
@@ -23,7 +23,9 @@ item when it's done (CLAUDE.md, "One home per fact").
          independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
          slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
          description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
-      C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
+      C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
+         review). **Next, for Aybars at the PR:** say how `ROADMAP.md` §3 counts a season in a cell of events
+         (gauge-days from 3+ blocks, or 10+ events): until then the lead-time shares stay descriptions (`IMPROVE.md`).
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
@@ -44,7 +46,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       4. ~~Gauge-step column~~ merged Dec 16 (PR 36), re-run and read Dec 17 (PR 37): the Colorado and Teton gauge
          low-end verdicts now depend on the gauge step. Open for Aybars: whether to settle it another way (the PR's proposals).
       5. ~~Question 4 (lead time) scorer~~ merged Dec 17 (PR 38), first run and reading merged Dec 17 (PR 41;
-         `research-data` `leadtime-score/`): description only; its season-by-season re-read is item C above.
+         `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
+         passes: recall fell from three days to seven; the share cells wait on §3's wording).
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
