@@ -194,7 +194,11 @@ dispatched by cron-job.org on the 8th of each month at 14:05 UTC, and on every p
 It publishes `rules/candidates.md` (for people) and `rules/candidates.json` (for the next step) to the `rules`
 data branch (one force-pushed commit, like `obs`; permanent). (2) A scheduled Claude Code task on the 10th at
 10:40 am MT reads that file at its commit and opens **one** PR, `[SC review] ChatGPT: Monthly rules run YYYY-MM`,
-full review, even when nothing passed (then it only closes queue items and says so).
+full review. **Cost cap (Aybars, Dec 17: more automation, not at the cost of usage that doesn't help):** counting
+is code and costs no Claude usage. The task first reads `candidates.json`; if nothing passed, no tag error, no
+open lesson and no due check, it stops without a PR and the file says so. Otherwise one session a month, reading
+only the cards, cases and logs the file names, at most 8 card changes per PR (oldest queue items first; the rest
+wait a month).
 
 **Sources and what each can do** (read at fixed commits named in the output):
 1. *Cases and verified live logs* (`cases/`, `live/*.md` with `verified: yes`). The only source that can make a
@@ -209,14 +213,18 @@ full review, even when nothing passed (then it only closes queue items and says 
 **Rule cards, parsed.** A card is a `##`/`###` block in `playbook/` holding `**Status:**`. Its status is the first
 ladder word (prior, expert, yours, observed, working, trusted); a card with two statuses or a qualifier that
 changes the level ("working at Alta, prior elsewhere") is listed as *by eye*, not tested. *For* = the distinct
-ids in all its `[case:N …]` tags; *against* = the ids in `[contradicted: N …]`. An id counts only if it is a file
+ids in the `[case:N …]` tags of its `**Evidence:**` field; *against* = the ids in `[contradicted: N …]` (in
+`**Against:**` or Evidence). Tags in other fields (a Note, a Do) are context, not counted; a card whose case tags
+sit only there is *by eye* until its tags move to Evidence. An id counts only if it is a file
 in `cases/<region>/` or a verified `live/` log; its season runs Jul 1 to Jun 30 by the id's date.
 
 **Ladder test (cases and live logs; ROADMAP §3 as written).** Earned level = trusted if for ≥ 4 from ≥ 2 seasons
 and 4 × against < for; else working if for ≥ 2 and against = 0; else observed if for ≥ 1; else the card's own
-prior/expert/yours. Candidates: **promote** when earned is above the stated level; **demote** when stated is
-working or trusted, earned is lower, and no passing backtest cell (below) holds it at working; **rewrite or
-demote** when against ≥ for ≥ 1. **Tag errors** (N not equal to the ids listed, an id that is no file, an id both
+prior/expert/yours. The thresholds are entry conditions: an against blocks a promotion to working but does not by itself
+demote (§3's exit is "when cases against reach cases for"). Candidates: **promote** when earned is above the
+stated level; **demote** when stated is working or trusted and for is below that level's count (2, or 4 from 2
+seasons), or trusted fails 4 × against < for, and no passing backtest cell (below) holds it at working;
+**rewrite or demote** when against ≥ for ≥ 1. **Tag errors** (N not equal to the ids listed, an id that is no file, an id both
 for and against) are fixed in the PR and are not rule changes. **Size limits** (§3): files over 300 lines,
 pattern cards over 15 lines, model-trust cards over 4 lines, `decide.md` over one page (60 lines) are listed.
 
@@ -241,6 +249,10 @@ that slice has 20+ rows and its statistic points the other way, **drop to descri
 - *Live lessons:* each item (split on `;`) of a verified log's "Lessons" line that carries neither `[filed: …]`
   nor `[no change: …]`. The PR files it (edits a card, adds an id, or adds a `cases/` lesson) and marks the item.
 - An item open over 60 days is flagged at the top of the next run.
+- *Inputs that moved the call* (Aybars, Dec 17: every input stays; what matters is when each one moved a call):
+  the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`, the
+  script's fixed list of input names; unlisted names are shown, not counted) and days when nothing moved. A
+  description beside the forecaster and model-trust cards, never a candidate.
 
 **What the PR contains.** For each candidate that passes: the card edit in §3's format with its evidence tags and
 `Reviewed:` date; the candidate's numbers (for, against, seasons; or the cell's per-season rows) in the PR body;
