@@ -1,0 +1,98 @@
+FXUS65 KBOU 171806
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1106 AM MST Thu Dec 17 2026
+
+.KEY MESSAGES... 
+
+- A weak low pressure system will move across the area this evening
+  with flurries for the mountains and gusty winds. 
+
+- Above normal temperatures for the weekend and into Monday with
+  temperatures in the upper 50s and low 60s across the plains. 
+
+- A low pressure system will move across Colorado Monday night
+  through Tuesday night. There is high confidence this system will
+  bring chilly air but there is low to medium confidence in
+  snowfall amounts across our area. 
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 1124 PM MST Wed Dec 16 2026
+
+Current satellite imagery shows clear skies across the forecast 
+area and observations depict light winds across the plains. Cold 
+observations have come out of our valley's. Walden airport's METAR 
+came in at 1F, a few negatives can be seen in Grand county along 
+with Harbison Meadow a chilly -17. South Park has observations 
+near 0F as well. 
+
+Temperatures today will be warmer than yesterday rising into the 
+upper 40s and lower 50s. Our next advertised shortwave is still on 
+track to move across northeast Colorado this afternoon into Friday 
+morning. Limited moisture and forcing is still forecasted, but we 
+are still not ruling out the possibility of a few flurries in the 
+northern mountains tonight due to NW upslope flow. No snow 
+accumulations or roadway impacts are expected. Main impacts from 
+this system appear to be winds. A cold front is staged to move 
+through the region tonight, ushering in gusty winds. The mountains 
+and foothills will see gusts around 50 mph, and the plains will see 
+around 25-35 mph. Peak gusts along the Cheyenne Ridge could also near
+50 mph. 
+
+After this trough the forecast becomes more quiet through Monday. 
+Ridging will develop over the state leading to a period of dry 
+and warmer weather. Upper 50s and lower 60s are forecasted across 
+the plains. Record highs are in the upper 60s, so no records are 
+expected to be broken at this time. 
+
+There is high confidence that a deep trough will move into Colorado 
+late Monday and into Tuesday. Ensemble and deterministic guidance is 
+overall in great agreement for much colder air to filter in, but 
+there is still a lot of spread in the guidance. Highs on Wednesday 
+may only reach the teens with lows in the single digits. There is 
+also good agreement for mountain snow, but with how far south the 
+jet stream is tracking only moderate accumulation's are expected.
+If the system were too turn into a cut off low and track further 
+north, then confidence would be greater for larger snowfall 
+amounts. The snowfall forecast for the plains is more uncertain as
+models diverge on accumulations. Majority of the members favor 
+light accumulations for the southern and central plains with 
+lighter amounts for the northern side. Regions near the Palmer 
+Divide could also see potentially higher amounts. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Friday/...
+Issued at 1106 AM MST Thu Dec 17 2026
+
+VFR conditions to prevail through the TAF period. Winds are expected 
+to start turning northerly in the next couple of hours ahead of a 
+cold front. Recent observations from Ft. Lupton and Keenesburg show 
+wind shifts from southwesterly to north/northeasterly occurring 
+within the last half hour. We currently expect the front to move 
+over KDEN sometime between 23-24Z, though the exact timing is still 
+a bit uncertain. For now, we've started the gusty (20-30kt) 
+north/northwesterly winds at 00Z in the TAF, but should the front 
+continue moving quickly, KDEN could see the onset of those stronger 
+winds an hour or two earlier. Winds will stay northerly behind the 
+front through this evening, with the gusts weakening between 03-05Z. 
+After that, winds should go light and variable around 08-09Z before 
+settling into southerly flow overnight at all three TAF sites. 
+Additionally, cloud ceilings are expected to stay above 9000 ft 
+through the TAF period.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Schnell
+AVIATION...AGS
