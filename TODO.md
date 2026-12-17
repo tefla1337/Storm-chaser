@@ -32,7 +32,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
          (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`): 18z fetch merged (PR 42), full six-season 18z pull dispatched Dec 17 (Actions
          run 49964615648); night-before window merged (PR 46); its matching-hours pull dispatched Dec 17 (Actions run
-         49974587669); first night-before reading in review (PR 48). Report times: only Targhee states one (07:00, merged PR 39); the other four stay
+         49974587669); first night-before reading merged Dec 17 (PR 48): 11 am run not shown better than the 5 am run;
+         closer than the day-before runs at the Colorado resorts and Jackson (small edge). Report times: only Targhee states one (07:00, merged PR 39); the other four stay
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
