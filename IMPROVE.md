@@ -9,6 +9,15 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **OpenSnow's snow-summary day boundaries are unknown, so `opensnow-model` rows sit on an assumed window.**
+  Dec 17 (expert-rows scorer PR): nothing in the repo says when OpenSnow's "next 5 days" starts or ends, or how its
+  per-day lines map to a resort's report mornings; the Dec 15 brief found the pages showed only 5- and 10-day totals.
+  `pipeline/SCAN.md` Write step 4 uses the simplest rule (5-day total read at the morning scan = report mornings
+  issued+1..issued+5) and marks it unconfirmed. If day 1 is today, every row is shifted a morning late. Also: the
+  page is a resort number, scored on the site's stake (Steamboat: the summit stake). Proposal: before any
+  `opensnow-model` score is quoted, confirm the boundaries from OpenSnow's own help pages or by matching two or three
+  days of per-day lines against the next mornings' reports; then fix the rule (and use per-day lines if they map
+  cleanly) in SCAN.md and note from which issue date rows follow it. (Claude, Dec 17)
 - [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
   PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
   alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
