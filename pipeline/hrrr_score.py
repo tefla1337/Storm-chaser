@@ -64,7 +64,8 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     partners are the same valid hours of first24's, short's and long's runs (EVE_SPANS). Pairs (snow; the resorts, the
     pools and the stake, at each cell, as (e)) are scored against the 24 h report only on quiet mornings: the hours
     before 18Z that eve does not cover were forecast under QUIET_IN of snow by both short's and first24's runs
-    (forecasts only, never what fell). On every morning the same pairs are a description, and eve minus each partner
+    (forecasts only, never what fell; decided once at the rule's cell and used at both cells and in the pools).
+    Meeting (e)'s block test is a description here until ROADMAP section 3's season-by-season check. On every morning the same pairs are a description, and eve minus each partner
     is printed (forecast only). No binned table: an 18 h forecast against a 24 h report would read as a low bias.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
@@ -450,6 +451,11 @@ def interval_step(s):
     return STEP_IN if s["kind"] == "snotel" and s["step"] == STEP_IN else None
 
 
+def eve_series(s):
+    """Eve is compared for snow at the resorts and the stake only (11Z or 12Z ends): no water, no SNOTEL."""
+    return s["var"] == "asnow" and s["kind"] in ("resort", "collins")
+
+
 def build_records(series, T, days, first_run=FIRST_RUN):
     """One record per (series, cell, day): the observation or its reason, and each window's forecast or reason.
     Every window is built from one run and one cell (hrrr_archive_fetch.window_total)."""
@@ -464,7 +470,7 @@ def build_records(series, T, days, first_run=FIRST_RUN):
                 elif d not in s["obs"]:
                     why_obs = s["why"].get(d, "no observation")
                 fc, why_fc = {}, {}
-                kinds = WINDOWS + ((LONG_23,) if end.hour == 11 else ()) + (EVE_KINDS + QUIET_KINDS if end.hour in (11, 12) else ())
+                kinds = WINDOWS + ((LONG_23,) if end.hour == 11 else ()) + (EVE_KINDS + QUIET_KINDS if eve_series(s) else ())
                 for k in kinds:
                     fc[k], why_fc[k] = window_value(T, end, k, s["point"], cell, s["var"], first_run)
                 recs.append({"series": s["name"], "kind": s["kind"], "site": s["site"], "region": s["region"],
@@ -979,6 +985,15 @@ def quiet(r):
     return all(x < QUIET_IN - 1e-9 for x in v)
 
 
+def quiet_mornings(recs):
+    """{(series, day): quiet(r)} decided once, at the scored (rule's) cell, and used at both cells and in the pools:
+    the two cells are then compared on the same mornings. A morning unknown there (None) is not quiet anywhere."""
+    return {(r["series"], r["day"]): quiet(r) for r in recs if r["cell"] == "scored" and "eve" in r["fc"]}
+
+
+EVE_MET = "block test met"
+EVE_PENDING = (": a description, not evidence for a rule, until the season-by-season check is run "
+               "(ROADMAP §3: at least three seasons that count)")
 NO_EVE_ALL = "description (all mornings: the report's first 6 or 7 h are in neither forecast)"
 
 
@@ -987,8 +1002,9 @@ def eve_comparisons(series, recs):
     resort, pool and the stake (the groups of (e)), at each cell, eve against each partner's same valid hours.
     agreement: eve minus the partner on every morning both exist (forecast only; clock-change mornings left out)."""
     out = []
+    qmap = quiet_mornings(recs)
     groups = [(s["name"], [s], False, s["kind"] == "collins" or bool(s.get("stated_clock")))
-              for s in series if s["var"] == "asnow" and s["kind"] in ("resort", "collins")]
+              for s in series if eve_series(s)]
     groups += [(f"Pool: {reg}", mem, True, True) for reg, mem in pools_of(series).items()]
     for title, mem, pooled, eligible in groups:
         names = {m["name"] for m in mem}
@@ -999,7 +1015,7 @@ def eve_comparisons(series, recs):
                 get_a, get_b = (lambda r: r["fc"]["eve"]), (lambda r, pk=pk: r["fc"][pk])
                 agree = [r["fc"]["eve"] - r["fc"][pk] for r in rs if r["fc"]["eve"] is not None
                          and r["fc"][pk] is not None and not (r["kind"] == "resort" and clock_change(r["day"]))]
-                out.append((f"{title} ({clab})", p, {"quiet mornings": pair_items([r for r in rs if quiet(r)], get_a, get_b),
+                out.append((f"{title} ({clab})", p, {"quiet mornings": pair_items([r for r in rs if qmap.get((r["series"], r["day"])) is True], get_a, get_b),
                                                       "all mornings": pair_items(rs, get_a, get_b)}, agree,
                             {"pooled": pooled, "eligible": eligible, "group": title}))
     return out
@@ -1018,10 +1034,12 @@ def eve_md(eve_items):
            "time, f00-f17 in daylight time and at Collins). Each partner is the same valid hours of an earlier run: "
            "first24's (12z, 6 h older), short's (00z, 18 h older), long's (12z two days before, 30 h older). The report "
            "covers 24 h; its first 6 h (7 in daylight time and at Collins) are in neither forecast. **Scored only on quiet "
-           f"mornings**: short's and first24's runs both forecast under {QUIET_IN}\" of snow over those hours (chosen from "
-           "forecasts, never from what fell); snow in them anyway still favours the larger forecast. On all mornings the "
-           "same pairs are a description. A reading follows (e)'s rules: the report clock stated, the same at both cells, "
-           "a pooled reading 20 distinct dates in each span. No binned table: an 18 h forecast against a 24 h report "
+           f"mornings**: short's run over all of those hours, and first24's run over the six from its 12Z start (it has "
+           f"no seventh hour at an 11Z end), both forecast under {QUIET_IN}\" of snow (chosen from forecasts at the rule's "
+           "cell, never from what fell; the nearest cell and the pools use the same mornings); snow in them anyway still "
+           "favours the larger forecast. On all mornings the same pairs are a description. The block test is (e)'s: the "
+           "report clock stated, the same at both cells, a pooled comparison 20 distinct dates in each span. Meeting it "
+           "is still a description here: `ROADMAP.md` §3's season-by-season check has not been run on these pairs. No binned table: an 18 h forecast against a 24 h report "
            "would read as a low bias. `research/PLAN.md` section 6, \"Night-before window\".", ""]
     labs = ("quiet mornings", "all mornings")
     res = {id(x): {lab: compare(x[2][lab], WET["asnow"], SUBSETS_SNOW) for lab in labs} for x in eve_items}
@@ -1034,6 +1052,11 @@ def eve_md(eve_items):
             for x in mem:
                 pool_dates(res[id(x)]["quiet mornings"])
         e_verdicts([res[id(x)]["quiet mornings"] for x in mem], mem[0][4]["eligible"])
+    for x in eve_items:                 # the pooled-and-2025-26 bar is (e)'s; ROADMAP §3 now asks season by season
+        for st in res[id(x)]["quiet mornings"].values():
+            if "reading:" in st["reading"]:
+                st["reading"] = (st["reading"].replace("reading: a closer", f"{EVE_MET}, eve closer")
+                                 .replace("reading: b closer", f"{EVE_MET}, {x[1]} closer") + EVE_PENDING)
     for x in eve_items:
         title, partner, items, agree, meta = x
         out += [f"### {title}: eve against {partner}'s same hours", ""]
@@ -1214,8 +1237,13 @@ def coverage_lines(recs, series, title, split=True, eve=False):
                     else:
                         x = re.sub(r"gauge correction \(.*\)", "gauge correction", x)
                         why[x] = why.get(x, 0) + 1
-                out.append(f"| {s['name']} | {cname} | {w} | {f'{pre} / {held}' if split else pre + held} | "
+                wl = f"{w} (available, not scored)" if w in EVE_KINDS + QUIET_KINDS else w
+                out.append(f"| {s['name']} | {cname} | {wl} | {f'{pre} / {held}' if split else pre + held} | "
                            + ("; ".join(f"{k}: {n}" for k, n in sorted(why.items())) or "none") + " |")
+    if eve:
+        out += ["", "Eve rows (eve, the eve-hours and the two morning spans; snow at the resorts and the stake only) count "
+                "mornings where that one forecast and the report both exist: availability, not what is scored. Eve pairs "
+                "are scored on quiet mornings only; their blocks are in the next table."]
     return out
 
 

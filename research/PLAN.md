@@ -560,10 +560,14 @@ header and leads only; the seven 18z test runs on `research-data` (PR 42) were n
   M-1, are in no member of an eve pair. No sub-daily observation is in the data: the resort reports are 24 h, the Collins
   cache is daily (the plot's 16:00 MST read is 23Z, not 18Z), and SNOTEL hourly is not pulled. So:
   1. **Scored on quiet mornings only.** Short's run (all the uncovered hours: f(hE) to f18) and first24's run (f00 to
-     f06) both forecast under 0.5" of model snow there at the scored cell (a choice, not tuned). Chosen from forecasts,
+     f06) both forecast under 0.5" of model snow there (a choice, not tuned; first24's run has six of the seven hours at
+     an 11Z end). Decided once per resort and morning at the rule's cell; the nearest cell and the pools use the same
+     mornings, and a morning with either total missing is not quiet. Chosen from forecasts,
      never from what fell. On these mornings the report stands for the eve hours, and (e)'s pair rules apply
      unchanged: closer, blocks (drawn on the quiet pairs), the reading bar, the stated clock, both cells, 20 pooled
      dates. Snow that fell in a quiet morning anyway still favours the larger forecast: a stated limit.
+     Meeting that bar is a description, not evidence for a rule, until `ROADMAP.md` §3's season-by-season check is
+     run on these pairs (the bar here still reads before 2025–26 and 2025–26, two spans).
   2. **All mornings: a description only,** the same pairs, labelled "the report's first 6 or 7 h are in neither
      forecast": where snow fell in them, the larger forecast looks closer.
   3. **Agreement, forecast only:** eve minus each partner on every morning with both: n, mean, median absolute.

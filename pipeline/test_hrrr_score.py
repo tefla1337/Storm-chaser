@@ -530,11 +530,42 @@ def eve_items(eligible=True, b_nearest=2.0):
             for c, its in (("rule's cell", votes), ("nearest cell", near))]
 em, en, ec = (hs.paired_md([], [], {}, eve_items()), hs.paired_md([], [], {}, eve_items(False)),
               hs.paired_md([], [], {}, eve_items(True, 5.0)))
-check(em.count("- all days: reading: eve closer (holds at both cells)") == 2 and em.count(f"- all days: {hs.NO_EVE_ALL}") == 2
-      and "reading:" not in en.replace("reading: eve closer", "") and hs.NO_CLOCK in en
+check(em.count(f"- all days: {hs.EVE_MET}, eve closer (holds at both cells){hs.EVE_PENDING}") == 2
+      and em.count(f"- all days: {hs.NO_EVE_ALL}") == 2 and "reading:" not in em + en + ec and "season-by-season" in em
+      and hs.EVE_MET not in en and hs.NO_CLOCK in en
       and "depends on the cell" in ec and "n=2, mean +0.0\", median absolute 1.0\"" in em
       and "## Night-before (eve)" in em and "## Night-before" not in hs.paired_md([], [], {}),
-      "eve: 20-0 and 10-0 block votes read 'eve closer' on quiet mornings only; an assumed clock or a split cell gives no reading")
+      "eve: 20-0 and 10-0 block votes meet the block test on quiet mornings only, worded as a description pending the "
+      "season-by-season check (never 'reading:'); an assumed clock or a split cell does not meet it")
+
+# The quiet mornings are decided once, at the rule's cell, and both cells are compared on them (PR 46 review): three
+# seasons where the cells alternate which one forecasts a quiet morning, and which forecast is closer.
+two = dict(resort_series(), cells={"scored": (0, -1), "nearest": (0, 0)})
+def cell_rec(cell, day, morning, eve, part, unknown=False):
+    fc = {k: part for k in hs.EVE_KINDS}
+    fc.update({"eve": eve, "short morning": None if unknown else morning, "first24 morning": morning})
+    return {"series": two["name"], "kind": "resort", "cell": cell, "day": day, "season": hs.bs.season_of(day), "obs": 5.0,
+            "fc": fc, "step": None}
+crecs, even = [], set()
+for y in (2021, 2022, 2023):
+    for k in range(20):
+        d = D(y, 12, 1) + dt.timedelta(days=2 * k)
+        ev = k % 2 == 0                       # even: quiet at the rule's cell only, eve closer there, first24 at the nearest
+        even |= {d} if ev and k else set()    # k == 0: the rule's cell has no total for short's morning (unknown)
+        crecs.append(cell_rec("scored", d, 0.1 if ev else 0.8, 5.0 if ev else 2.0, 2.0 if ev else 5.0, unknown=k == 0))
+        crecs.append(cell_rec("nearest", d, 0.8 if ev else 0.1, 2.0 if ev else 5.0, 5.0 if ev else 2.0))
+cv = {x[0]: x for x in hs.eve_comparisons([two], crecs) if x[1] == "first24" and not x[0].startswith("Pool")}
+qs, qn = (cv[f"Copper Mountain ({c})"][2]["quiet mornings"] for c in ("rule's cell", "nearest cell"))
+cmd = hs.paired_md([], [], {}, list(cv.values()))
+check({i["day"] for i in qs} == {i["day"] for i in qn} == even and len(even) == 27
+      and all(i["a"] == 5.0 for i in qs) and all(i["a"] == 2.0 for i in qn)
+      and len(cv["Copper Mountain (nearest cell)"][2]["all mornings"]) == 60 and len(cv["Copper Mountain (nearest cell)"][3]) == 60
+      and "holds at both cells" not in cmd,
+      "eve: quiet mornings are the rule's cell's at both cells (never each cell's own, which here share no morning); a "
+      "morning unknown at the rule's cell is quiet at neither; the all-morning pairs and the forecast-only line keep every morning")
+wsn = dict(resort_series(kind="collins", name="Collins water"), var="apcp")
+check("eve" not in hs.build_records([wsn], {}, [mq])[0]["fc"] and "eve" in hs.build_records([resort_series(kind="collins")], {}, [mq])[0]["fc"],
+      "eve windows are built for the snow series compared only: none on the stake's water")
 
 # Files: the season, its 18z runs and the eve leads load together; a key held twice with two values stops the scorer.
 with tempfile.TemporaryDirectory() as tmp:
@@ -622,8 +653,10 @@ with tempfile.TemporaryDirectory() as tmp:
           "the resort is scored at the rule's cell (0,-1: 6 mm of snow an hour, 144 mm = 5.67\") and at the nearest (4.72\")")
     paired = (out / "s" / "paired.md").read_text(encoding="utf-8")
     sec = paired.split("### Copper Mountain (nearest cell): eve against first24's same hours")[1].split("\n### ")[0]
-    check("| Copper Mountain | scored | eve | 6 / 0 |" in cov and "| Copper Mountain | scored | first24 morning | 6 / 0 |" in cov
-          and "| Snowbird (SNOTEL) | scored | eve |" not in cov
+    check("| Copper Mountain | scored | eve (available, not scored) | 6 / 0 |" in cov
+          and "| Copper Mountain | scored | first24 morning (available, not scored) | 6 / 0 |" in cov
+          and "| Snowbird (SNOTEL) | scored | eve" not in cov and "availability, not what is scored" in cov
+          and not [ln for ln in cov.splitlines() if "| eve" in ln and "water" in ln.lower()]
           and "| all days | before 2025-26 | 6 thin | 0% | 100% | 0% | -3.5 | -2.3 |" in sec.split("#### all mornings")[0]
           and "n=8, mean -1.2\", median absolute 1.2\"." in sec and "eve against long's same hours" in paired,
           "end to end: eve is read from the -18z file, its partners from the season and -eve files; the reports print "
