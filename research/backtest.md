@@ -474,9 +474,9 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
 
 ### Proposals (nothing edited)
 1. **`model-trust.md`, "Inside 60 hours": keep `[expert]` `[prior]`; add one "Against" clause and one backtest tag, if Aybars
-   wants it.** "HRRR's morning-before snow was closer than its two-mornings-before snow at Colorado resorts and Jackson's
-   headline, all days `[backtest: 163–189 non-tied blocks a series, 2025–26 agrees, research/backtest.md short range]`; not on
-   3"+ days, not at the Collins stake." By the ladder this could support `working` for that narrow sentence only; the
+   wants it.** "HRRR's morning-before snow was closer than its two-mornings-before snow at Arapahoe Basin, Copper, the Colorado
+   pool and Jackson's headline, all days `[backtest: 163–189 non-tied blocks a series, 2025–26 agrees, research/backtest.md
+   short range]`. The advantage isn't established on 3"+ days or at the Collins stake." By the ladder this could support `working` for that narrow sentence only; the
    "much less reliable", RRFS and total-water halves stay as they are.
 2. **No card on HRRR's snowfall number at the Colorado resorts.** It is the result most likely to matter for a day trip and it
    is a description: 2025–26 is thin in every 6"+ cell. Retest when 2026–27 is in the archive (April); until then a brief may
