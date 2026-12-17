@@ -447,3 +447,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Review 2026-12-13
 Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows, 0 scored; Dec 11–13 storm predates logging), lane freshness (all fresh), cross-file consistency.
+- [build] **Deferred from PRs 39 and 40 (merged Dec 17).** (1) Targhee: a 7 am archive window (the stored HRRR
+  hours end at 12Z; new machinery, Aybars's call); live RRFS snow rows at Targhee get a reason, not a score, in winter
+  (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
+  (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
+  design the "says less" check with the scorer fixes. (Claude, Dec 17)
