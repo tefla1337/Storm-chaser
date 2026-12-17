@@ -1,6 +1,6 @@
 # Chase rules (Aybars)
 
-Personal rules the system applies on top of the forecast. Fields marked TODO need Aybars's input.
+Personal rules the system applies on top of the forecast. Open questions for Aybars are at the bottom.
 
 ## Trip tiers
 Defined in `ROADMAP.md` §1 (the only copy of the table; `decide.md` carries the notice and bar per
@@ -107,7 +107,12 @@ All four are now filed in `cases/` (Aspen is partial). Two local day trips are f
   to be open; save the open bowls for the clear day after. (Dec 12 2026)
 - **The best days are cycle finales.** The last refresh before a forecast dry spell, on a base that recent storms already softened. Even 8–9" can be all-time. (Winter Park Feb 21 2025, A-Basin Mar 23 2025, Alta Apr 3 2026)
 
-## TODO — needs Aybars
+## Open questions for Aybars
+- [ ] Available windows: fill the table in `live/season-2026-27.md`.
+- [ ] What the Tier 1 trip needs to be for both of you (Sarah's must-haves and deal-breakers, the dog, work
+      from the road, nights, non-ski days):
+
+## Aybars's answers (Dec 2026; the rules above came from these)
 - [x] Season pass(es): Ikon / Epic / other?
       Full ikon
 - [ ] Fly or drive: is SLC / JAC flying an option, and at what lead time?
