@@ -562,11 +562,19 @@ same = [srow(f"t{i}", "STORM", 6, 8, "2026-12-20", err=-2.0, nbm_err=2.0) for i 
 check("(n=20, we're closer in 1, tied 19)" in slice_card(same), "us vs NBM: equal absolute errors are counted as tied, not as not-closer")
 check("tied" not in slice_card([srow(f"n{i}", "STORM", 6, 7, "2026-12-20", err=-1.0, nbm_err=-2.0) for i in range(20)]),
       "us vs NBM: no tie count is printed when there is none")
-check("under the stated ~80% by construction" in twenty, "the slices note says range hit in a forecast-or-reported slice runs under 80%")
+check("selection can change its range hit" in twenty and "by construction" not in twenty,
+      "the slices note says selection can change range hit, not that it must run under 80%")
 doc = sf.__doc__[sf.__doc__.index("First reading (Dec 17 2026"):sf.__doc__.index("RRFS rows (Dec 16 2026")]
-check("tested against 80%" not in doc and "Questions 1, 2, 4 and 5 are DESCRIPTIONS" in doc and "89.6%" in doc
+check("tested against 80%" not in doc and "Questions 1 to 5 are all DESCRIPTIONS" in doc and "89.6%" in doc
       and "tied and has no vote" in doc and "30+ rows with an NBM pair" in doc,
       "first-reading rule: no vote rate is tested against 80%, NBM ties cast no vote, question 3's minimum is on pairs")
+check("FINDING" not in doc and "in our favour" not in doc and "binomial" not in doc and "tilt the vote either way" in doc
+      and "scores under 80%" not in doc and "Selection can therefore change a slice's coverage" in doc,
+      "first-reading rule: question 3 is a description in both directions, and selection can change coverage (PR 51, second review)")
+# the review's example: 5" falls, two equally skilled forecasts say 6" and 3". Ours at 6" is in the 6"+ slice and closer; ours at 3" is in no 6"+ slice
+check(sf.in_amount_slice(srow("a", "STORM", 6, 5, "2026-12-20", err=1.0, nbm_err=-2.0), sf.SLICE_BIG)
+      and not sf.in_amount_slice(srow("b", "STORM", 3, 5, "2026-12-20", err=-2.0, nbm_err=1.0), sf.SLICE_BIG),
+      "selection can favour us in the NBM vote: the row we win is in the 6\"+ slice, its mirror is not")
 check(abs(0.8 ** 3 + 3 * 0.8 ** 2 * 0.2 - 0.896) < 1e-9, "three independent 80% rows give a hit majority 89.6% of the time (the header's figure)")
 
 with tempfile.TemporaryDirectory() as tmp:  # end to end: the scorecard shows the slices on the new population only

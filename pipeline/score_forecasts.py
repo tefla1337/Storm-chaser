@@ -112,7 +112,7 @@ morning a verified report; blind rows never) so that the days that matter are no
   Status column: under SLICE_THIN (20, ROADMAP §3's thin line) rows a slice prints counts only; from 20 rows it
     prints statistics marked "description"; at READING_ROWS (30) rows and READING_STORMS (30) storms it is
     marked "reading size". The 12"+ slice always prints "description only (never graded)" and counts only. No
-    status makes a result a finding: only the first reading does, under its rule.
+    status makes a result a finding, and under the first reading's rule below nothing in it does yet.
 First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed before any real slice was read.
   Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
@@ -130,24 +130,25 @@ First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed b
     pairs: 30+ rows with an NBM pair in 30+ storms holding one. About 30-40 storms put roughly ±12-15 points
     around an 80% hit rate (IMPROVE.md, Dec 17 audit).
   Finding vs description (ROADMAP §3's words; revised Dec 17 after review on PR 51, before any slice was read):
-    Questions 1, 2, 4 and 5 are DESCRIPTIONS at any count, stated with rows and storms; no test is defined for
-    them. Selection: a slice takes a row on forecast OR reported, so a call whose top of range is under the
+    Questions 1 to 5 are all DESCRIPTIONS at any count, stated with rows and storms; no test is defined for
+    them, so the first reading states no finding. Selection: a slice takes a row on forecast OR reported, so a call whose top of range is under the
     threshold is in only when the report beat it (a miss and an under-forecast by construction), and a
-    forecast-only row is an over-forecast the same way. A calibrated ~80% range therefore scores under 80% in a
-    slice, and part of the over/under split is set by membership. Clustering: rows of one storm are not
+    forecast-only row is an over-forecast the same way. Selection can therefore change a slice's coverage (it
+    drops no row when every most-likely call clears the threshold), and part of the over/under split is set by
+    membership. Clustering: rows of one storm are not
     independent, and a storm-majority vote is no fix (rows that hit 80% independently give a three-row storm a
     hit majority 89.6% of the time), so no vote rate is held against 80%. A difference between two leads is
     never stated beyond the two descriptions: no direct comparison is defined. A test that handles selection
     and clustering is a later, reviewed change, made before the rates it would read.
-    Question 3 can be a FINDING. Each storm casts one vote, the majority of its paired rows in the slice: closer
+    Question 3 is described by storm votes. Each storm casts one vote, the majority of its paired rows in the slice: closer
     than the NBM, or farther. A row whose two absolute errors are equal is tied and has no vote, so the same
     forecast as the NBM's can never count against us; a storm split evenly, or all ties, is tied and dropped.
-    Exact two-sided binomial against half on the non-tied votes. FINDING when the pairs are at the minimum, there
-    are 20+ non-tied votes and P < 0.05; anything else is a DESCRIPTION, stated with its counts. The vote tests
-    how often we are closer, not by how much (mean absolute errors are described beside it). Selection tilts it
-    against us (rows enter on our forecast, never on the NBM's), so only a result in our favour is a finding;
-    one against us is a description. A finding from one season is live evidence for a rule card's recheck
-    (ROADMAP §3), not a promotion on its own.
+    The votes are stated as counts (closer, farther, tied) with no test against half, in either direction. The
+    vote shows how often we are closer, not by how much (mean absolute errors are described beside it). Rows
+    enter on our forecast, never on the NBM's, and that can tilt the vote either way: against us in the
+    forecast-only and reported-only rows, and for us when two equally skilled forecasts straddle the threshold
+    (5" falls; we say 6" and the NBM 3", we win by an inch; swap the calls and the row is in no 6"+ slice).
+    A test for question 3 waits for the same selection-aware change as the rates.
 
 RRFS rows (Dec 16 2026; Aybars, DECISIONS.md Dec 15). Optional 4th argument: a checkout of runs-<season> holding
 rrfs/ (pipeline/rrfs_save.py; its header has the stored row format). Without it nothing below runs and every
@@ -826,7 +827,7 @@ def slice_section(sysrows):
            f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
            f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
            f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
-           f"A slice takes rows on forecast or reported, so its range hit runs under the stated ~80% by construction. "
+           f"A slice takes rows on forecast or reported, and that selection can change its range hit against the stated ~80%. "
            f"The {SLICE_HUGE:g}\"+ slice is never graded: counts and membership only."]
     if not new:
         return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
