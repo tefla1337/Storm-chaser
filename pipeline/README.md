@@ -66,8 +66,9 @@ GitHub's own schedules and the scan's dispatch: `flow` hourly at :17 UTC, `plume
 Aybars if its dispatch fails (twice running for the hourly ones). Fine-grained token (Storm-chaser only, Actions
 read/write) expires Dec 12 2027; it lives only in cron-job.org.
 **How to tell a job has stopped:** the `Data freshness check` workflow (`check_freshness.py`) fails, with
-GitHub's failed-run email, when `flow` or `plumes` has not been written for 14 h or `obs` for 26 h. Each
-cron-job.org job's History page shows every dispatch and GitHub's answer (204 = accepted).
+GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
+the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`) or 26 h
+(`obs`). Each cron-job.org job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote

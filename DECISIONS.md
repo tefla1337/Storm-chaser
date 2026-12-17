@@ -14,7 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
-- Fix GitHub's skipped scheduled runs properly, whatever access it takes ("I need you to fix it"): cron-job.org now dispatches `flow` and `plumes` hourly and `obs` on its own clock, plus a daily freshness check that fails when a data branch goes quiet. → `pipeline/README.md` (External trigger)
+- Fix GitHub's skipped scheduled runs properly, whatever access it takes ("I need you to fix it"): cron-job.org now dispatches `flow` and `plumes` hourly and `obs` on its own clock, plus a twice-daily check that fails when the timer stops or a data branch goes quiet. → `pipeline/README.md` (External trigger)
 - Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
 - Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
 - Pull HRRR 18z runs: a one-week test pull first to measure cost, then the full six-season pull if the cost is reasonable ("Agree with your rec"). → `TODO.md` research-month item 3
