@@ -403,18 +403,23 @@ and say how close the match is.
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
    **Expert rows (proposed Dec 17 2026, Aybars: calibrate ours against the experts; not live yet).** They
    start once the scorer change in `TODO.md` is merged: today a row without water stops the scorer. Until
-   then experts' numbers stay in the brief and the `live/` file. Then: when an expert gives a number for a
-   scored site's own stake and for report mornings we also called, add a row with the same `site`,
+   then experts' numbers go to the expert log (below) and stay in the brief and the `live/` file. Then: when an
+   expert gives a number for a scored site's own stake and for report mornings we also called, add a row with the same `site`,
    `snow_from`..`snow_to`, `snow_ml` and `snow_lo`–`snow_hi`, water blank, and `source` =
    `opensnow` (the Daily Snow author's stated range for that resort; author in `note`), `nws` (the point
    forecast's snow summed over the same mornings, `flow` `latest/nws.md`; grid issue time and cell height in
    `note`) or `steenburgh` (his Alta-Collins numbers; CLN only). Log it as stated: the middle of a range is
    `snow_ml` only when no most-likely is given; a zone-wide number or a different window gets no row, never
-   a converted one. One row per expert, site and window on each day they post one.
+   a converted one. One row per expert, site and window on each day they post one. The `opensnow` and
+   `steenburgh` rows are copied from that day's expert-log rows that meet this rule (the `nws` rows still come
+   from the point forecast; the discussions' numbers are zone-wide and stay in the log only).
    **Feedback.** Per forecast: when our most likely sits outside the expert's range, or differs from their
    middle by more than a third, the brief says why in one line. Per method: each expert is scored over time
    like the Blend, and the monthly playbook review updates "Calibration so far" on their
    `playbook/forecasters/` card from those scores.
+   **Expert log (`live/experts.csv`, append only; live now, unlike the scored rows above).** Every expert post
+   this run read (the effort ladder decides which; this adds no reads) gets its rows, by the rules in
+   [Expert log](#expert-log). Commit them with the brief.
 5. **Thursdays: the weekly season note** (`live/season-*.md`; ROADMAP §2 asks for it weekly and no run
    wrote it until Dec 14). From reads this scan already made: rewrite **Standing** (base and % open from
    today's snow-report pages; a cell today's page doesn't show keeps its old value and date) and **The bar
@@ -424,7 +429,8 @@ and say how close the match is.
    scan does it.
 6. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`.
+7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json` and
+   the day's `live/experts.csv` rows.
 8. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
    (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
    its bold opening sentences (Aybars gets it as a phone notification every day). The file carries the same
@@ -448,6 +454,8 @@ only when the morning brief says yes (TODO.md).
   on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
   were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
 - **Other flags:** the full look below.
+- Either look: the afternoon NWS discussions and any new expert post read get their expert-log rows
+  (`scan` = afternoon; [Expert log](#expert-log)).
 
 Full look: first dispatch `flow`, `plumes` and `obs` (as in Read), then re-read only what bears on the
 flagged window: `flow` `trend.md` and the site's `<CODE>.md`, `plumes` `latest/alta.md` (Utah),
@@ -468,6 +476,39 @@ confidence, and the one thing most likely to make it wrong. Log its call as a ro
 ("Blind second forecast") and in `live/forecasts.csv` with `source` = blind, then write ours. Where they differ by more than a third on totals or on
 the call, say why in one line and tell Aybars in the brief. Score both at verification. A few runs a
 season; skip for Tier 3.
+
+## Expert log
+What the scan keeps from each expert post it read, in `live/experts.csv` (columns: its header), so experts can be
+scored later (Aybars, Dec 17 2026). Recording is live; scoring is not (Write step 4, "Expert rows").
+- **Which posts:** every post the run read: NWS discussions, `PMDEPD`/`PMDMRD`, OpenSnow Daily Snow posts, Jim's
+  blog, Seth's (and Chris's) posts. One row per number-bearing statement about our regions (snow, water or snow
+  level for a place that is or contains a target); a post with none gets one row with the numbers blank.
+  OpenSnow's per-resort `snow-summary` numbers are OpenSnow's model, not a post: not logged here.
+- **One post, one key** (the checker's `post_key`; the only test of "same post", for this rule and the quote
+  limit): `source` plus `ref` for NWS/WPC/CPC (the archive path) and OpenSnow (the post id); `source` plus `url`
+  (the post's own permalink, not a listing or profile page) for Jim, Seth and Chris. A blank `ref` or a shared
+  stamp never makes two posts one. A post whose key is already in the file is not logged again.
+- **Log as stated, never convert.** No snow ratio applied, no zone number moved to a site, no range turned into a
+  most likely ("8-14" is lo 8, hi 14, `snow_ml` blank unless they name one). Feet to inches is the only
+  arithmetic. A zone-wide number keeps `site` blank and the zone in `stake` ("mountains", "upper Cottonwoods").
+  `site` only when they name the resort or its stake. One row per expert, stake and window: "6-12 above 8,000 ft,
+  2-4 valleys" is two rows.
+- **Wording:** "up to 6" is hi 6, lo blank; "6+" or "6 or more" is lo 6, hi blank; "a foot" or "about a foot" is
+  `snow_ml` 12; "1-2 feet" is 12-24; "Trace-2" is lo 0, hi 2 with `note` Trace; "an inch or less" is hi 1. Keep
+  their words for the window in `window_stated`; the dates are our reading of them. Probabilities and other
+  numbers go in `summary` or `confidence`.
+- **NWS, WPC and CPC numbers** come from the discussion text on the `experts` branch. `ref` is that product's
+  `path` copied whole from the branch's `nws/index.csv`, never built from a time: a corrected or amended product
+  carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`), and `issued_utc` is the same row's. Not
+  on the branch yet: dispatch `experts` and wait for the row. `url` is IEM's own permalink for that product
+  (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the
+  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes.
+- **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept
+  whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo
+  only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never
+  their full text, anywhere in the repo, briefs, `live/` files and cases included.
+- **Write** with Python's `csv` module (`csv.writer(open('live/experts.csv', 'a', newline='')).writerow([...])`),
+  never by hand. `python3 pipeline/test_experts_log.py` checks the file; run it before committing.
 
 ## Method version
 Aybars, Dec 17 2026: every row in `live/forecasts.csv` says which method made it and who wrote it, so a change
