@@ -21,6 +21,15 @@ LOCAL = re.compile(r"^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$")
 NUM = re.compile(r"^\d+(\.\d+)?$")
 LEVEL = re.compile(r"^\d+(-\d+)?$")
 NUMBERS = ("snow_lo", "snow_hi", "snow_ml", "water_lo", "water_hi")
+GOV = ("nws", "wpc", "cpc")  # public-domain products saved whole on the experts branch
+# an experts-branch path as fetch_experts.py names it; a corrected or amended product ends _CCA, _AAA, ...
+ARCHIVE = re.compile(r"^nws/([A-Z0-9]{6})/(\d{4})-(\d\d)/\1_\2\3\d{6}Z(_[A-Z]{3})?\.txt$")
+
+
+def post_key(d):
+    """The one identity of a post (SCAN.md "One post, one key"): source + ref where ref is an archive path
+    (NWS/WPC/CPC) or a post id (OpenSnow), else source + the post's permalink. Never issued_utc, never a blank ref."""
+    return (d["source"], d["ref"] if d["source"] in GOV + ("opensnow",) else d["url"])
 
 
 def problems(text):
@@ -51,10 +60,12 @@ def problems(text):
         for k in NUMBERS:
             if d[k] and not NUM.match(d[k]): bad(f"{k} {d[k]!r} is not a number of inches")
         if d["snow_level_ft"] and not LEVEL.match(d["snow_level_ft"]): bad("snow_level_ft not N or lo-hi")
-        if d["source"] == "nws" and not d["ref"].startswith("nws/"): bad("nws row without its experts-branch ref")
+        if d["source"] in GOV and not ARCHIVE.match(d["ref"]):
+            bad("ref is not an experts-branch path (copy it whole from nws/index.csv)")
+        if d["source"] == "opensnow" and not d["ref"]: bad("opensnow row without its post id in ref")
         if d["quote"]:
-            post = (d["source"], d["url"], d["ref"], d["issued_utc"])
-            if post in quotes and d["source"] not in ("nws", "wpc", "cpc"):
+            post = post_key(d)
+            if post in quotes and d["source"] not in GOV:
                 bad(f"second quote from one post (first on line {quotes[post]})")
             quotes.setdefault(post, n)
     return out
@@ -105,8 +116,33 @@ expect(HEAD + row(quote=" ".join(["w"] * 26)), "quote over 25")
 expect(HEAD + row(site="Alta"), "site")
 expect(HEAD + row(window_from="Monday"), "window_from")
 expect(HEAD + row(url=""), "no url")
-expect(HEAD + row(source="nws", ref=""), "experts-branch ref")
+expect(HEAD + row(source="nws", ref=""), "experts-branch path")
 expect(HEAD + row(quote="one") + row(quote="two"), "second quote")
+
+# review round 1 (PR 60). A corrected product keeps its suffix in ref; the IEM link's time may differ from it
+PIH = dict(source="nws", author="NWS Pocatello", region="jackson", issued_utc="2026-12-11T00:49Z",
+           url="https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=AFDPIH&e=202612110046")
+expect(HEAD + row(ref="nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt", **PIH))
+expect(HEAD + row(ref="nws/AFDPIH/2026-12/AFDPIH_202612110049Z_cca.txt", **PIH), "experts-branch path")
+expect(HEAD + row(ref="nws/AFDPIH/2026-11/AFDPIH_202612110049Z.txt", **PIH), "experts-branch path")
+# WPC and CPC rows need the archive path too
+WPC = dict(source="wpc", author="WPC", region="national")
+expect(HEAD + row(ref="nws/PMDEPD/2026-12/PMDEPD_202612161859Z.txt", **WPC))
+expect(HEAD + row(ref="", **WPC), "experts-branch path")
+expect(HEAD + row(source="cpc", author="CPC", region="national", ref="PMDMRD 2026-12-16"), "experts-branch path")
+expect(HEAD + row(ref=""), "post id")
+# one key per post. Two of Jim's posts (blank ref) are two posts: a quote from each passes
+JIM = dict(source="steenburgh", author="Jim Steenburgh", ref="")
+A, B = "https://wasatchweatherweenies.blogspot.com/2026/12/a.html", "https://wasatchweatherweenies.blogspot.com/2026/12/b.html"
+assert post_key(dict(JIM, url=A)) != post_key(dict(JIM, url=B))
+expect(HEAD + row(url=A, quote="one", **JIM) + row(url=B, quote="two", **JIM))
+expect(HEAD + row(url=A, quote="one", **JIM) + row(url=A, quote="two", **JIM), "second quote")
+# two of Seth's posts showing the same stamp are still two posts
+SETH = dict(source="linden", author="Seth Linden", region="colorado", ref="Dec 16")
+expect(HEAD + row(url="https://sethsweather.com/weather-report/a", quote="one", **SETH)
+       + row(url="https://sethsweather.com/weather-report/b", quote="two", **SETH))
+# one OpenSnow post is one post whether or not issued_utc was filled on every row
+expect(HEAD + row(quote="one") + row(quote="two", issued_utc="2026-12-17T14:45Z"), "second quote")
 
 # the real file
 real = (ROOT / "live/experts.csv").read_text()

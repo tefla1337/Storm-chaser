@@ -479,9 +479,12 @@ What the scan keeps from each expert post it read, in `live/experts.csv` (column
 scored later (Aybars, Dec 17 2026). Recording is live; scoring is not (Write step 4, "Expert rows").
 - **Which posts:** every post the run read: NWS discussions, `PMDEPD`/`PMDMRD`, OpenSnow Daily Snow posts, Jim's
   blog, Seth's (and Chris's) posts. One row per number-bearing statement about our regions (snow, water or snow
-  level for a place that is or contains a target); a post with none gets one row with the numbers blank. A post
-  already logged (same `source` and `url`, or the same `ref`) is not logged again. OpenSnow's per-resort
-  `snow-summary` numbers are OpenSnow's model, not a post: not logged here.
+  level for a place that is or contains a target); a post with none gets one row with the numbers blank.
+  OpenSnow's per-resort `snow-summary` numbers are OpenSnow's model, not a post: not logged here.
+- **One post, one key** (the checker's `post_key`; the only test of "same post", for this rule and the quote
+  limit): `source` plus `ref` for NWS/WPC/CPC (the archive path) and OpenSnow (the post id); `source` plus `url`
+  (the post's own permalink, not a listing or profile page) for Jim, Seth and Chris. A blank `ref` or a shared
+  stamp never makes two posts one. A post whose key is already in the file is not logged again.
 - **Log as stated, never convert.** No snow ratio applied, no zone number moved to a site, no range turned into a
   most likely ("8-14" is lo 8, hi 14, `snow_ml` blank unless they name one). Feet to inches is the only
   arithmetic. A zone-wide number keeps `site` blank and the zone in `stake` ("mountains", "upper Cottonwoods").
@@ -491,9 +494,12 @@ scored later (Aybars, Dec 17 2026). Recording is live; scoring is not (Write ste
   `snow_ml` 12; "1-2 feet" is 12-24; "Trace-2" is lo 0, hi 2 with `note` Trace; "an inch or less" is hi 1. Keep
   their words for the window in `window_stated`; the dates are our reading of them. Probabilities and other
   numbers go in `summary` or `confidence`.
-- **NWS numbers** come from the discussion text: the `experts` branch copy once it exists
-  (`nws/<PIL>/<YYYY-MM>/<PIL>_<YYYYMMDDHHMM>Z.txt`, the product's issue time in UTC, which is also `ref`), else IEM.
-  `url` is IEM's permalink `https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`.
+- **NWS, WPC and CPC numbers** come from the discussion text on the `experts` branch. `ref` is that product's
+  `path` copied whole from the branch's `nws/index.csv`, never built from a time: a corrected or amended product
+  carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`), and `issued_utc` is the same row's. Not
+  on the branch yet: dispatch `experts` and wait for the row. `url` is IEM's own permalink for that product
+  (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the
+  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept
   whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo
   only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never

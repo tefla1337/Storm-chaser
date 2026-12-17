@@ -6,9 +6,11 @@
 # issued_utc: the post's own stamp in UTC (2026-12-17T04:41Z); blank if no absolute stamp is shown.
 # read_utc: when the scan read it (UTC). scan: morning|afternoon.
 # source: nws|wpc|cpc|steenburgh|linden|horner|opensnow. author: the office (NWS Salt Lake City) or the person.
-# region: utah|jackson|colorado|national. url: the post itself (NWS: the IEM permalink).
-# ref: NWS/WPC/CPC: the product's path on the experts branch (nws/<PIL>/<YYYY-MM>/<PIL>_<YYYYMMDDHHMM>Z.txt);
-# OpenSnow: the post id; Seth/Chris: the post's own stamp as shown; Jim: blank (the url is the post).
+# region: utah|jackson|colorado|national. url: the post's own permalink (NWS/WPC/CPC: IEM's, taken from IEM).
+# ref: NWS/WPC/CPC: the product's path copied whole from the experts branch's nws/index.csv, correction suffix
+# included (nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt); OpenSnow: the post id; Seth/Chris: the post's own
+# stamp as shown; Jim: blank. Which rows are one post: SCAN.md "One post, one key" (ref for NWS/WPC/CPC and
+# OpenSnow, url for the rest).
 # summary: our own words, at most 300 characters. quote: optional, verbatim, at most 25 words, at most one per
 # post (copyright rule in SCAN.md). site: our obs code (CLN JHRV GTFM STORM CABTP SCEC2 CO070 SMASS) only when
 # the statement names that resort or its stake; else blank. stake: the place as the expert names it.
