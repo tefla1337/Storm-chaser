@@ -129,6 +129,88 @@ def cited_cell_that_stops_passing_is_a_demote():
     assert cand(r, "demote:model-trust#utah/card-c")
 
 
+@test
+def an_against_blocks_promotion_but_does_not_demote():
+    r = run()
+    # P7: working, for 2, against 1. Earned is observed (the against blocks working), but working's entry bar is
+    # not its exit: no demote, and no rewrite-or-demote (against 1 < for 2).
+    assert not [c for c in r["candidates"] if c.get("card") == "patterns#P7"]
+    # P10: trusted, for 4 from 2 seasons, against 1: fails 4 x against < for -> demote, to working (for >= 2)
+    d = cand(r, "demote:patterns#P10")
+    assert d and d[0]["to"] == "working" and d[0]["earned"] == "observed"
+    lad = rc.ladder(card("working", "`[case:2 utah-2019-01-10, utah-2020-01-10]` **Against:** `[contradicted: 1 utah-2021-01-10]`"), EV)[0]
+    assert (lad["earned"], lad["held"]) == ("observed", "working")
+    assert rc.ladder(card("working", "`[case:1 utah-2019-01-10]`"), EV)[0]["held"] == "observed"
+
+
+@test
+def only_evidence_field_case_tags_count():
+    fs = rc.fields("**Rule:** a `[case:1 x-2020-01-01]`  **Evidence:** b\nc **Do:** d")
+    assert [n for n, _ in fs] == ["Rule", "Evidence", "Do"] and fs[1][1].strip() == "b\nc"
+    r = run()
+    # P9: Evidence holds utah-2019-01-10; the Do field's utah-2020-01-10 is context -> for 1, no promotion
+    assert not [c for c in r["candidates"] if c.get("card") == "patterns#P9"]
+    t = [x for x in r["tried_not_passing"] if x["card"] == "patterns#P9"][0]
+    assert t["for"] == ["utah-2019-01-10"]
+    # P8: case tags only in a Note -> by eye with that reason, not a promote
+    b = [x for x in r["by_eye"] if x["card"] == "patterns#P8"][0]
+    assert "only outside **Evidence:**" in b["why"]
+    assert not [c for c in r["candidates"] + r["tried_not_passing"] if c.get("card") == "patterns#P8"]
+    # [contradicted:] counts from Against or Evidence, not from other fields
+    c = card("working", "`[case:2 utah-2019-01-10, utah-2020-01-10]` **Note:** `[contradicted: 1 utah-2021-01-10]`")
+    assert rc.ladder(c, EV)[0]["against"] == []
+    c = card("working", "`[case:2 utah-2019-01-10, utah-2020-01-10]` `[contradicted: 1 utah-2021-01-10]`")
+    assert rc.ladder(c, EV)[0]["against"] == ["utah-2021-01-10"]
+
+
+# ---------------------------------------------------------------- moved the call, cost cap
+@test
+def moved_the_call_tally_per_month():
+    r = run()
+    months = {m["month"]: m for m in r["moved_the_call"]["months"]}
+    assert set(months) == {"2026-11", "2026-12"}
+    nov, dec = months["2026-11"], months["2026-12"]
+    assert (nov["briefs"], nov["nothing_moved"], nov["inputs"]) == (1, 1, {})
+    assert dec["briefs"] == 3 and dec["no_line"] == 1 and dec["nothing_moved"] == 0
+    # one count per brief; aliases case-insensitive; "SomeoneNew" and a bare "ensemble" are not counted;
+    # the Blend on a line other than "Moved the call" is not read
+    assert dec["inputs"] == {"NBM": 2, "NWS": 1, "GEM/Canadian": 1, "Evan": 1, "OpenSnow": 1, "resort report": 1}
+    assert "2026-12 (3 brief(s)): NBM 2" in r["_md"] and "never a candidate" in r["_md"]
+    assert not [c for c in r["candidates"] + r["tried_not_passing"] if "moved" in c["key"]]
+    assert rc.moved_inputs("Utah ensemble + ENS, HRRR, NWS Riverton, Jim, Steamboat held") == \
+        ["Utah ensemble", "HRRR", "NWS", "ECMWF", "Jim"]
+    assert rc.moved_inputs("Steamboat; Samuel; Alana; Evans; Blender; TENS; SuperBlend") == []
+
+
+@test
+def action_needed_flag_and_first_line():
+    r = run()
+    assert r["action_needed"] is True and "passing candidate" in r["action_reason"]
+    assert r["_md"].splitlines()[2].startswith("Action needed: yes (")
+    def quiet(evidence, live=None, jackson=False, todo=False):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "playbook"))
+        shutil.copytree(os.path.join(MAIN, "cases", "utah"), os.path.join(d, "cases", "utah"))
+        if jackson:      # its lesson CONFIRMS patterns#P1, which a quiet P1 does not cite
+            shutil.copytree(os.path.join(MAIN, "cases", "jackson"), os.path.join(d, "cases", "jackson"))
+        open(os.path.join(d, "playbook", "patterns.md"), "w", encoding="utf-8").write(
+            f"## P1 — Quiet\n**Rule:** x.  **Status:** prior\n**Evidence:** {evidence}\n")
+        if todo:
+            shutil.copy(os.path.join(MAIN, "TODO.md"), os.path.join(d, "TODO.md"))
+        if live:
+            os.makedirs(os.path.join(d, "live"))
+            shutil.copy(os.path.join(MAIN, "live", live), os.path.join(d, "live", live))
+        return run(main=d)
+    r = quiet("`[yours]`")
+    assert r["action_needed"] is False and r["tried_not_passing"]          # a tried candidate is not action
+    assert r["_md"].splitlines()[2].startswith("Action needed: no (")
+    assert quiet("`[case:1 utah-2099-01-01]`")["action_reason"] == "1 tag error(s)"
+    assert quiet("`[case:1 utah-2019-01-10]`")["action_reason"] == "1 passing candidate(s)"
+    assert quiet("`[yours]`", jackson=True)["action_reason"] == "1 case lesson(s) in the queue"
+    assert quiet("`[yours]`", todo=True)["action_reason"] == "1 due later check(s)"
+    assert "open live lesson" in quiet("`[yours]`", live="utah-2026-10-01.md")["action_reason"]
+
+
 # ---------------------------------------------------------------- tag errors, by eye
 @test
 def tag_errors():
@@ -152,7 +234,7 @@ def by_eye_statuses():
     assert rc.status_of("**Status:** working  **Evidence:** `[case:1 a-2020-01-01]`")[1:] == ("working", None)
     assert rc.status_of("**Status:** maybe")[2] == "no ladder word in the status"
     r = run()
-    assert [x["card"] for x in r["by_eye"]] == ["model-trust#utah/card-a"]
+    assert [x["card"] for x in r["by_eye"]] == ["model-trust#utah/card-a", "patterns#P8"]
     assert not [c for c in r["candidates"] + r["tried_not_passing"] if c.get("card") == "model-trust#utah/card-a"]
 
 
@@ -338,6 +420,12 @@ def real_repo_tree_exits_0():
     r = json.load(open(os.path.join(out, "candidates.json"), encoding="utf-8"))
     # the Little Cottonwood card earns trusted (8 for, 1 against): no candidate for it
     assert not [c for c in r["candidates"] if "cold-nw-flow-little-cottonwood" in (c.get("card") or "")]
+    # "Warm SW flow / AR (Wasatch)": working, for 4, against 1 -> no demote now (an against does not demote)
+    assert not [c for c in r["candidates"] if c.get("card") == "model-trust#wasatch/warm-sw-flow-ar"]
+    # P4's case tags sit in its Note, not Evidence: by eye, not a promote
+    assert [x for x in r["by_eye"] if x["card"] == "patterns#P4" and "Evidence" in x["why"]]
+    assert not [c for c in r["candidates"] if c.get("card") == "patterns#P4"]
+    assert isinstance(r["action_needed"], bool) and r["moved_the_call"]["months"]
 
 
 if __name__ == "__main__":

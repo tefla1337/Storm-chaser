@@ -4,13 +4,18 @@
 The design, the bars and every definition live in `pipeline/REVIEW.md`, "Monthly rules run: findings to
 rules" (the bars themselves: `ROADMAP.md` §3). This script applies them as written and changes nothing in the
 repo; the PR that acts on its output is opened by a separate scheduled task. In short, it reads:
-- rule cards (`##`/`###` blocks in playbook/**/*.md holding `**Status:**`) and their `[case:N …]`,
-  `[contradicted: N …]` and `[backtest: …]` tags; cases/<region>/<id>.md and verified live/<id>.md logs;
+- rule cards (`##`/`###` blocks in playbook/**/*.md holding `**Status:**`) and their `[case:N …]` tags in the
+  `**Evidence:**` field, `[contradicted: N …]` in `**Against:**` or Evidence, and `[backtest: …]` anywhere (a field
+  runs from its `**Name:**` to the next `**X:**` or the card's end); cases/<region>/<id>.md and verified
+  live/<id>.md logs; the "Moved the call:" line of each live/briefs/YYYY-MM-DD.md (a monthly description);
 - DECISIONS.md (`rules-declined: <key> @ <fingerprint>` lines) and TODO.md (`Rules check:` lines);
 - obs `latest/scorecard.md` (its "Slices" table), research-data `findings/cells.csv` and the research-data
   `replay/` listing, through `gh api` at the branch's current commit, or local files given by flag.
 A remote file that is not there is reported as "not there yet". It writes candidates.md (for people) and
 candidates.json (same content, for the PR task) into the output folder, naming every commit it read.
+Cost cap: candidates.json's top-level `action_needed` (and candidates.md's "Action needed:" line) is true when a
+candidate passes or there is a tag error, a case lesson in the queue, an open live lesson or a due later check;
+the monthly Claude task stops without a PR when it is false.
 
 Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 - A status is "by eye" when it names two ladder words or keeps words outside parentheses after its one ladder
@@ -26,6 +31,16 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
   recheck is listed as due and the direction is read by eye in the PR.
 - Live lesson items are split on `;` outside brackets and parentheses, so `[filed: a; b]` stays whole. Only
   live lessons have an age (end of storm_window); case lessons have none and are never flagged as old.
+- Ladder exits: an against blocks promotion to working but does not demote. A card keeps ("held") trusted while
+  it meets trusted's bar, else working while for >= 2, else observed while for >= 1, else its own level; a
+  demote goes to that level (or working when a passing cell holds it).
+- A card whose `[case:]` tags all sit outside Evidence is by eye. Tag errors are read from counted tags only.
+- Moved the call: one count per brief per input on the list (MOVED_INPUTS; NWS includes the office names
+  Riverton/RIW, Grand Junction/GJT, Boulder/BOU, Pocatello/PIH; forecasters also by surname). "Nothing moved"
+  = the line starts with nothing/none/no change/held. A line naming no listed input is counted as such; its
+  text stays in candidates.json (names are not extracted).
+- An "open lesson" for the cost cap = a case lesson in the queue or an open live lesson; unresolved anchors and
+  file targets do not count.
 - Backticked lesson targets without `#` (`forecasters/alan-smith`, `sites/jackson`) point at a file, not a
   card: listed separately, not as unresolved anchors.
 
@@ -166,6 +181,28 @@ class Evidence:
 TAG_RE = re.compile(r"\[(case|contradicted|backtest):([^\]]*)\]")
 
 
+FIELD_RE = re.compile(r"\*\*([^*\n]+?):\*\*")
+
+
+def fields(body):
+    """[(name, text)] for each `**Name:**` field; a field runs to the next `**X:**` marker or the card's end."""
+    ms = list(FIELD_RE.finditer(body))
+    return [(m.group(1).strip(), body[m.end():ms[k + 1].start() if k + 1 < len(ms) else len(body)])
+            for k, m in enumerate(ms)]
+
+
+def counted_tags(body):
+    """The tags the ladder counts: `[case:]` from the Evidence field, `[contradicted:]` from Against or Evidence,
+    `[backtest:]` anywhere. Also returns how many `[case:]` tags sit outside Evidence (context, not counted)."""
+    ev = "\n".join(t for n, t in fields(body) if n.lower() == "evidence")
+    ag = "\n".join(t for n, t in fields(body) if n.lower() == "against")
+    tags = [t for t in parse_tags(ev) if t["kind"] == "case"]
+    tags += [t for t in parse_tags(ev + "\n" + ag) if t["kind"] == "contradicted"]
+    tags += [t for t in parse_tags(body) if t["kind"] == "backtest"]
+    outside = sum(1 for t in parse_tags(body) if t["kind"] == "case") - sum(1 for t in tags if t["kind"] == "case")
+    return tags, outside
+
+
 def parse_tags(body):
     tags = []
     for m in TAG_RE.finditer(body):
@@ -228,6 +265,9 @@ def parse_cards(main):
                 if "**Status:**" not in body:
                     continue
                 raw, stated, by_eye = status_of(body)
+                tags, outside = counted_tags(body)
+                if not by_eye and outside and not [t for t in tags if t["kind"] == "case"]:
+                    by_eye = "case tags only outside **Evidence:** (not counted until they move there)"
                 pm = re.match(r"^(P\d+)\b", b["heading"])
                 anchor = pm.group(1) if (rel == "patterns" and pm) else b["heading"]
                 ks = slug(b["heading"]) if not b["section"] else f"{slug(b['section'])}/{slug(b['heading'])}"
@@ -236,7 +276,8 @@ def parse_cards(main):
                     "section": b["section"], "name": b["heading"] + (f" ({b['section']})" if b["section"] else ""),
                     "key": f"{rel}#{anchor if pm and rel == 'patterns' else ks}",
                     "status_text": raw, "stated": stated, "by_eye": by_eye, "body": body,
-                    "body_lines": sum(1 for x in b["body"] if x.strip()), "tags": parse_tags(body)})
+                    "body_lines": sum(1 for x in b["body"] if x.strip()), "tags": tags,
+                    "uncounted_case_tags": outside})
     return cards
 
 
@@ -253,7 +294,7 @@ def own_level(card):
 def ladder(card, ev):
     """Counts and earned level (REVIEW.md, ladder test). Also returns the card's tag errors."""
     errors, for_ids, against_ids = [], [], []
-    for t in card["tags"]:
+    for t in counted_tags(card["body"])[0]:
         if t["kind"] == "backtest":
             continue
         if t["n"] is None:
@@ -279,7 +320,16 @@ def ladder(card, ev):
         earned = "observed"
     else:
         earned = own_level(card)
-    return {"for": for_ids, "against": against_ids, "seasons": seasons, "earned": earned,
+    # The thresholds are entry conditions: an against blocks a promotion to working but does not by itself
+    # demote. `held` is the highest level the card keeps: trusted while it meets trusted's bar, working while
+    # for >= 2, observed while for >= 1.
+    if earned == "trusted":
+        held = "trusted"
+    elif nf >= 2:
+        held = "working"
+    else:
+        held = earned
+    return {"for": for_ids, "against": against_ids, "seasons": seasons, "earned": earned, "held": held,
             "fingerprint": f"for{nf}-against{na}-seasons{len(seasons)}"}, errors
 
 
@@ -501,6 +551,78 @@ def size_limits(main, cards):
     return out
 
 
+# ---------------------------------------------------------------- inputs that moved the call
+# The fixed list (REVIEW.md, "Inputs that moved the call"): input -> case-insensitive aliases, matched as words.
+# A name not in this list is not counted; the brief's line is kept in candidates.json for reading by eye.
+MOVED_INPUTS = [
+    ("NBM", [r"NBM", r"Blend", r"National Blend"]),
+    ("Utah ensemble", [r"Utah ensemble", r"plumes?"]),
+    ("RRFS", [r"RRFS"]),
+    ("HRRR", [r"HRRR"]),
+    ("NWS", [r"NWS", r"National Weather Service", r"Riverton", r"RIW", r"Grand Junction", r"GJT", r"Boulder",
+             r"BOU", r"Pocatello", r"PIH"]),
+    ("ECMWF", [r"ECMWF", r"ENS", r"IFS"]),
+    ("GEFS/GFS", [r"GEFS", r"GFS"]),
+    ("GEM/Canadian", [r"GEM", r"Canadian"]),
+    ("Evan", [r"Evan", r"Thayer"]),
+    ("Jim", [r"Jim", r"Steenburgh"]),
+    ("Joel", [r"Joel", r"Gratz"]),
+    ("Sam", [r"Sam", r"Collentine"]),
+    ("Seth", [r"Seth", r"Linden"]),
+    ("Alan", [r"Alan"]),
+    ("OpenSnow", [r"OpenSnow"]),
+    ("WeatherBell", [r"WeatherBell"]),
+    ("SNOTEL", [r"SNOTEL"]),
+    ("resort report", [r"resort reports?", r"snow reports?"]),
+]
+MOVED_RE = {name: re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(al) + r")(?![A-Za-z0-9])", re.I)
+            for name, al in MOVED_INPUTS}
+NOTHING_MOVED_RE = re.compile(r"^\W*(nothing|none|no change|held)\b", re.I)
+
+
+def moved_inputs(text):
+    """Listed inputs a "Moved the call" line names, in list order."""
+    return [name for name, _ in MOVED_INPUTS if MOVED_RE[name].search(text)]
+
+
+def moved_the_call(main):
+    """Per calendar month: briefs naming each listed input, days nothing moved, briefs without the line."""
+    bdir = os.path.join(main, "live", "briefs")
+    months = {}
+    for f in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+        m = re.fullmatch(r"(\d{4}-\d{2})-\d{2}\.md", f)
+        if not m:
+            continue
+        mo = months.setdefault(m.group(1), {"month": m.group(1), "briefs": 0, "inputs": {}, "nothing_moved": 0,
+                                            "no_line": 0, "no_listed_input": 0, "days": []})
+        mo["briefs"] += 1
+        line = None
+        for x in open(os.path.join(bdir, f), encoding="utf-8"):
+            x = re.sub(r"^[\s>*_-]*", "", x.rstrip("\n")).replace("**", "")
+            if x.startswith("Moved the call:"):
+                line = x[len("Moved the call:"):].strip()
+                break
+        day = {"date": f[:-3], "line": line}
+        if line is None:
+            mo["no_line"] += 1
+            day["state"] = "no line"
+        elif NOTHING_MOVED_RE.match(line):
+            mo["nothing_moved"] += 1
+            day["state"] = "nothing moved"
+            day["inputs"] = []
+        else:
+            day["inputs"] = moved_inputs(line)
+            for name in day["inputs"]:
+                mo["inputs"][name] = mo["inputs"].get(name, 0) + 1
+            day["state"] = "moved" if day["inputs"] else "no listed input named"
+            if not day["inputs"]:
+                mo["no_listed_input"] += 1
+        mo["days"].append(day)
+    for mo in months.values():
+        mo["inputs"] = {n: mo["inputs"][n] for n, _ in MOVED_INPUTS if n in mo["inputs"]}
+    return [months[k] for k in sorted(months)]
+
+
 # ---------------------------------------------------------------- remote reads
 def gh(args, raw=False):
     cmd = ["gh", "api"] + (["-H", "Accept: application/vnd.github.raw"] if raw else []) + args
@@ -590,8 +712,8 @@ def run(a):
                 "earned": lad["earned"], "for": lad["for"], "against": lad["against"], "seasons": lad["seasons"],
                 "fingerprint": lad["fingerprint"]}
         cell_pass = [t["cell"] for t in bts if t["cell"] and cell_results.get(t["cell"], (False,))[0]]
-        held = RANK[lad["earned"]] < RANK["working"] and cell_pass
-        floor = max(RANK[lad["earned"]], RANK["working"] if cell_pass else 0)
+        held = RANK[lad["held"]] < RANK["working"] and cell_pass
+        floor = max(RANK[lad["held"]], RANK["working"] if cell_pass else 0)
         nf, na = len(lad["for"]), len(lad["against"])
         if RANK[lad["earned"]] > RANK[c["stated"]]:
             passing.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=lad["earned"]))
@@ -599,7 +721,7 @@ def run(a):
             nxt = [l for l in ("observed", "working", "trusted") if RANK[l] > RANK[c["stated"]]][0]
             tried.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=nxt, lacks=lacks(nxt, lad)))
         if c["stated"] in ("working", "trusted") and floor < RANK[c["stated"]]:
-            to = "working" if cell_pass else lad["earned"]
+            to = "working" if cell_pass else lad["held"]
             passing.append(dict(base, kind="demote", key=f"demote:{c['key']}", to=to,
                                 note="passing cell(s) hold it at working: " + ", ".join(cell_pass) if cell_pass else ""))
         if na >= nf >= 1:
@@ -609,8 +731,8 @@ def run(a):
             if not t["cell"] or cells is None or t["cell"] not in cell_results:
                 continue
             ok, why, det = cell_results[t["cell"]]
-            if not ok and c["stated"] in ("working", "trusted") and RANK[lad["earned"]] < RANK["working"]:
-                passing.append(dict(base, kind="demote", key=f"demote-cell:{c['key']}#{t['cell']}", to=lad["earned"],
+            if not ok and c["stated"] in ("working", "trusted") and RANK[lad["held"]] < RANK["working"]:
+                passing.append(dict(base, kind="demote", key=f"demote-cell:{c['key']}#{t['cell']}", to=lad["held"],
                                     fingerprint=fingerprint_cell(cells[t["cell"]]), note=f"cited cell {t['cell']}: {why}"))
         if held and c["stated"] == "working":
             for t in bts:
@@ -668,8 +790,19 @@ def run(a):
     checks = later_checks(a.main, ev, cards, today)
     sizes = size_limits(a.main, cards)
     first_due = [s for s in (slices or []) if s["status"] == "reading size"]
+    moved = moved_the_call(a.main)
+
+    # cost cap: the monthly Claude task stops without a PR when this is false
+    open_live = [x for x in lessons if x["open"]]
+    due = [x for x in checks if x["due"]]
+    why = [f"{n} {what}" for n, what in ((len(kept), "passing candidate(s)"), (len(tag_errors), "tag error(s)"),
+                                         (len(queue), "case lesson(s) in the queue"),
+                                         (len(open_live), "open live lesson(s)"), (len(due), "due later check(s)")) if n]
 
     result = {
+        "action_needed": bool(why),
+        "action_reason": "; ".join(why) if why else
+        "no passing candidate, no tag error, no open lesson and no due later check",
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "today": today.isoformat(),
         "read": srcs, "spec": "pipeline/REVIEW.md, Monthly rules run: findings to rules",
         "top": {"lessons_open_over_60_days": [x for x in lessons if x["over_60"]],
@@ -686,6 +819,8 @@ def run(a):
                    "rows": slices or [], "first_reading_due": [s["slice"] for s in first_due]},
         "replay": {"listing": "not there yet" if replay is None else "read", "count": len(replay or []),
                    "entries": replay or [], "note": "description only until research/PLAN.md §7 fixes a test"},
+        "moved_the_call": {"note": "description only, never a candidate; inputs from the script's fixed list "
+                                   "(MOVED_INPUTS); a name not on it is not counted", "months": moved},
         "tried_not_passing": tried, "declined_skipped": skipped,
     }
     os.makedirs(a.out, exist_ok=True)
@@ -702,6 +837,7 @@ def ids(xs):
 
 def render(r):
     o = ["# Rules check: candidates", "",
+         f"Action needed: {'yes' if r['action_needed'] else 'no'} ({r['action_reason']}).", "",
          f"Generated {r['generated']} (today {r['today']}) by `pipeline/rules_check.py`; rules and definitions: "
          f"`{r['spec']}`. Nothing here changes a card; the monthly PR does, on Aybars's yes.", "", "Read at:"]
     o += [f"- {k}: {v}" for k, v in r["read"].items()]
@@ -775,6 +911,16 @@ def render(r):
     rp = r["replay"]
     o += ["", "## Replay (`research-data` `replay/`, description only)"]
     o.append("Not there yet." if rp["listing"] != "read" else f"{rp['count']} entries: " + (", ".join(rp["entries"]) or "none") + ". Never a candidate.")
+    o += ["", "## Inputs that moved the call (`live/briefs/`, description only, never a candidate)"]
+    if not r["moved_the_call"]["months"]:
+        o.append("No briefs yet.")
+    for mo in r["moved_the_call"]["months"]:
+        named = ", ".join(f"{n} {k}" for n, k in mo["inputs"].items()) or "none"
+        o.append(f"- {mo['month']} ({mo['briefs']} brief(s)): {named}. Nothing moved: {mo['nothing_moved']} day(s)"
+                 + (f"; no listed input named: {mo['no_listed_input']}" if mo["no_listed_input"] else "")
+                 + (f"; no \"Moved the call\" line: {mo['no_line']}" if mo["no_line"] else "") + ".")
+    o.append("Counts are briefs naming the input on their \"Moved the call\" line (fixed list in the script; other "
+             "names are not counted).")
     o += ["", "## Tried, not passing"]
     for t in r["tried_not_passing"]:
         what = f"\"{t['heading']}\"" if t.get("heading") else f"cell `{t.get('cell')}`"
