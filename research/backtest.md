@@ -433,7 +433,7 @@ checking its two eligibility fixes by inspection before the merge, after the han
 taken as "most likely unchanged" since Dec 2 2020 (no release note changes the model or the fields scored; 13 version numbers have
 no note: scorer header). **Windows:** *first24* is the 12z run of the morning before the report (in hand about 24 h ahead), *short*
 the 00z run about 36 h ahead, *long* the 12z run 48 h ahead. **None is the night-before forecast a day trip is decided on** (18z
-runs were not pulled). "Before" is 2020–21 to 2024–25; 2025–26 is held out. Snow is HRRR's own snowfall field at one model cell,
+runs were not pulled for this first run; they were on Dec 17, and the night-before reading is this section's last subsection). "Before" is 2020–21 to 2024–25; 2025–26 is held out. Snow is HRRR's own snowfall field at one model cell,
 up to 3.9 km from the resort's point; every resort statement is given at the rule's cell, then [the nearest cell]. "Mine": my
 arithmetic or recount from the published files; everything else is the scorer's.
 
@@ -575,6 +575,174 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
    results are now seen (Winter Park and Snowmass would read "day 1 closer", Targhee at one cell only), so accepting the clock
    today would be choosing it with the answer in view.
 6. Check the Collins rows of Oct 11–14 2026 ("What looked wrong", 2).
+
+### Night-before: the 11 am (18z) run against the same hours of earlier runs (PLAN §6, "Night-before window"; first run, Dec 17 2026)
+`pipeline/hrrr_score.py` at main 6e7e5b6: `coverage`, then `score --reviewed` with the private resort set. Output: `research-data`
+`hrrr-score/` (b5f76ea): the last section of `results/paired.md`, and `coverage.md`. The window, its partners and the quiet-morning
+rule were fixed in `research/PLAN.md` at 0de9f33 (PR 46) and are not changed here; the bar is `ROADMAP.md` §3's at 3bbc5a4 (PR 45).
+The 18z pull began at 03:27Z on Dec 17 and the definition merged at 04:17Z; the plan states the stored
+values were not opened, which this page cannot check. **Eve** is the 18z run of the day before the report morning (11 am MST, noon MDT), from its start to
+the 5 am report: 18 h (17 h in daylight time and at Collins). Each partner is the same valid hours of an older run: *first24's*
+(5 am the same day, 6 h older), *short's* (5 pm the day before that, 18 h older), *long's* (5 am the day before, 30 h older).
+The report covers 24 h and its first 6 or 7 h are in neither forecast, so pairs are scored only on **quiet mornings** (both older
+runs forecast under 0.5" there). **Whose numbers:** block votes, P, site-day shares, errors and the forecast-only differences are
+the scorer's; everything by season, every six-season total and every "passes" is **mine**: a recount outside the scorer
+(`hrrr-score/eve-season-recount/`, 9d54242: the script and its output), built on the scorer's own pairs, blocks and "closer".
+The scorer still prints the retired two-span bar (before 2025–26, then 2025–26); where that bar and §3 disagree, both are given.
+
+#### What this means for Aybars
+- **Changes nothing today. On the question asked, the answer is "can't tell yet".** Whether the 11 am run is closer to
+  resort-reported snow than the 5 am run of the same day, over the same hours: **no winner is established anywhere**
+  *(description)*. Six seasons, quiet mornings, block votes eve / first24: Colorado pool 116/124, P=0.65 (n=1,993 site-days)
+  [112/120, 0.65]; on days either says 3"+, 48/44, P=0.76 (n=238) [45/40, 0.67, n=205]; Jackson 106/107 [106/108] and 37/29
+  [29/34]; Collins stake 108/98 [100/98] and 43/33 [39/32]. In none of the 12 cells where a finding is allowed (Table E1), nor
+  at the five assumed-clock resorts, is the pooled test met at either cell, and the seasons split (Colorado pool, all days:
+  eve ahead in three seasons, first24 in three). That is not a test that the two runs are equal: on 3"+ days eve's median miss
+  is the smaller in 11 of the 12 series-cells (Colorado pool 1.68" against 2.04" [1.75", 1.93"]; mine) and the votes do not follow it.
+- **Against the run 30 h older the 11 am run was closer at Jackson and the Colorado resorts, and against the run 18 h older
+  at Copper and in the Colorado pool, not at Jackson: it reaches §3's bar in 7 of the other 24 cells under either reading of
+  the bar, and in 5 more under the reading Aybars chose on Dec 17 with these results in view (all six seasons together)** *(finding by my recount; Table E2)*. Against the run
+  30 h older: Jackson, Arapahoe Basin, Copper and the Colorado pool over all days, and Jackson on 3"+ days (53/27, P=0.005, n=93
+  [50/25, 0.005, n=89]; no season the other way). Against the run 18 h older: Copper and the Colorado pool over all days. The
+  edge is small: Colorado pool against long, all days, eve closer on 31% of site-days, long on 22%, tie 47% (n=1,993); on 3"+
+  days 61% against 39%, median miss 1.47" against 2.42" (n=269).
+- **At the Collins stake nothing is established against any of the three runs** *(description)*: nearest to it is long over
+  all days, 116/90, P=0.08 [113/86, 0.065], n=693; on 3"+ days 50/39 [45/35], n=96 [90].
+- **"Closer" cannot be separated from "says less".** Eve forecast less snow than every older run in all 66 printed comparisons
+  (mean −0.1" to −0.4" over every morning, scorer). On quiet 3"+ days in the Colorado pool: eve 4.43", long 5.40", reported
+  3.65" (n=269; mine) [4.17", 5.12", 3.89", n=236]. Where HRRR's number runs high, the run that says less lands closer for that
+  reason alone. Against that reading: at the Collins stake, where HRRR runs low, eve's mean error is the worse (−1.60" against
+  −0.55" on 3"+ days, long) and the votes still lean to eve (50/39, not established). Neither settles it.
+- **The test covers about a third of the big mornings.** Of mornings that reported 6"+, the quiet ones are 16 of 42 at
+  Arapahoe Basin, 20 of 56 at Copper, 34 of 115 at Steamboat, 45 of 177 at Jackson and 63 of 192 at the Collins stake (mine).
+  A morning whose storm was forecast to be under way between 5 and 11 am the day before, about two-thirds of the 6"+ mornings,
+  is in no scored pair. What is scored is light days and storms forecast to start after 11 am.
+
+#### Table E1: eve against each older run, quiet mornings, six seasons together (mine). Cell: non-tied block votes eve / partner, exact two-sided P, site-days; rule's cell [nearest cell]. Bold: pooled test met at both cells (20+ site-days, 20+ non-tied blocks, P under 0.05)
+| Series | first24 (6 h older) | short (18 h older) | long (30 h older) |
+|---|---|---|---|
+| **All days** | | | |
+| Collins stake | 108/98, 0.53, n=693 [100/98, 0.94] | 109/92, 0.26 [114/94, 0.19] | 116/90, 0.081 [113/86, 0.065] |
+| Jackson Hole, headline | 106/107, 1.00, n=595 [106/108, 0.95] | 121/100, 0.18 [122/92, 0.047]: depends on the cell | **131/86, 0.003 [128/89, 0.010]** |
+| Steamboat | 101/107, 0.73, n=645 [103/102, 1.00] | 113/94, 0.21 [110/96, 0.36] | **136/80, <0.001 [126/91, 0.021]** |
+| Arapahoe Basin | 124/120, 0.85, n=664 [122/114, 0.65] | **148/104, 0.007 [139/107, 0.048]** | **145/106, 0.016 [142/96, 0.003]** |
+| Copper Mountain | 111/105, 0.73, n=684 [101/112, 0.49] | **137/86, <0.001 [135/87, 0.002]** | **147/82, <0.001 [142/83, <0.001]** |
+| Colorado pool (the three above) | 116/124, 0.65, n=1,993 [112/120, 0.65] | **141/102, 0.015 [140/101, 0.014]** | **160/91, <0.001 [147/98, 0.002]** |
+| **Either says 3"+** | | | |
+| Collins stake | 43/33, 0.30, n=80 [39/32, 0.48, n=75] | 45/35, 0.31, n=89 [44/35, 0.37, n=85] | 50/39, 0.29, n=96 [45/35, 0.31, n=90] |
+| Jackson Hole, headline | 37/29, 0.39, n=75 [29/34, 0.61, n=68] | 45/30, 0.10, n=83 [41/28, 0.15, n=75] | **53/27, 0.005, n=93 [50/25, 0.005, n=89]** |
+| Steamboat | 38/39, 1.00, n=96 [36/36, 1.00, n=86] | 48/35, 0.19, n=103 [42/30, 0.20, n=90] | **61/28, <0.001, n=110 [53/32, 0.029, n=97]** |
+| Arapahoe Basin | 36/33, 0.81, n=78 [33/23, 0.23, n=63] | 42/31, 0.24, n=86 [40/22, 0.030, n=69]: depends on the cell | 40/31, 0.34, n=85 [36/25, 0.20, n=70] |
+| Copper Mountain | 27/25, 0.89, n=64 [26/21, 0.56, n=56] | 28/28, 1.00, n=66 [28/24, 0.68, n=64] | 33/25, 0.36, n=74 [29/26, 0.79, n=69] |
+| Colorado pool | 48/44, 0.76, n=238 [45/40, 0.67, n=205] | **61/40, 0.046, n=255 [60/31, 0.003, n=223]** | **72/32, <0.001, n=269 [57/33, 0.015, n=236]** |
+
+Cells tried: 36 where a finding is allowed (six series, three partners, two cuts; the scorer's "Pool: Jackson" is Jackson Hole
+again and is counted once) and 30 at the five assumed-clock resorts. Pooled test met at both cells: 12 of the 36, none against
+first24. At the assumed-clock resorts, description only: none against first24; against long, Snowbird, Snowmass and Winter Park
+over all days and Targhee on 3"+ days would pass; against short, Snowmass over all days.
+
+#### Table E2: the season-by-season check on the 12 bold cells (mine). Votes eve / partner by season, 2020–21 to 2025–26, rule's cell [nearest]; every season counts (10+ site-days from 3+ blocks; the smallest is 10 site-days, Steamboat 3"+ in 2025–26 at the nearest cell). "Scorer's bar": what `paired.md` prints from the two-span rule
+| Cell | Seasons, rule's cell | [nearest cell] | The other way | §3 | Scorer's bar |
+|---|---|---|---|---|---|
+| Jackson, long, all days | 19/18, 22/8, 24/12, 20/16, 22/16, 24/16 | 18/18, 23/9, 22/12, 21/18, 22/15, 22/17 | 0 [0] | passes | met at both cells |
+| Jackson, long, 3"+ | 6/5, 11/5, 8/3, 8/4, 9/3, 11/7 | 8/4, 9/3, 8/3, 6/4, 9/3, 10/8 | 0 [0] | passes | met at both cells |
+| Arapahoe Basin, long, all days | 20/15, 25/21, 32/17, 14/18, 29/17, 25/18 | 20/13, 25/18, 26/18, 18/13, 29/18, 24/16 | 1 [0] | passes | met at both cells |
+| Copper, long, all days | 23/9, 26/12, 25/16, 19/15, 25/15, 29/15 | 21/10, 28/9, 25/16, 18/14, 22/19, 28/15 | 0 [0] | passes | met at both cells |
+| Colorado pool, long, all days | 22/15, 27/19, 31/14, 24/16, 26/12, 30/15 | 17/14, 28/16, 28/18, 21/16, 25/19, 28/15 | 0 [0] | passes | met at both cells |
+| Copper, short, all days | 15/13, 31/9, 25/17, 20/11, 22/17, 24/19 | 15/15, 28/11, 23/17, 20/11, 23/17, 26/16 | 0 [0] | passes | met at both cells |
+| Colorado pool, short, all days | 19/15, 30/14, 26/19, 17/18, 25/17, 24/19 | 16/18, 31/13, 26/19, 18/17, 24/19, 25/15 | 1 [1] | passes | met at both cells |
+| Steamboat, long, all days | 25/13, 21/15, 23/15, 20/17, 24/11, 23/9 | 20/17, 20/16, 24/17, 18/19, 21/13, 23/9 | 0 [1] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before 2025–26: 103/82, P=0.14) |
+| Steamboat, long, 3"+ | 9/7, 10/3, 14/6, 8/4, 13/4, 7/4 | 6/6, 9/4, 12/6, 7/6, 12/7, 7/3 | 0 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before: 46/29, P=0.064) |
+| Arapahoe Basin, short, all days | 21/16, 29/18, 29/16, 15/16, 29/19, 25/19 | 19/18, 27/17, 28/15, 15/17, 27/21, 23/19 | 1 [1] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before: 116/88, P=0.058) |
+| Colorado pool, short, 3"+ | 7/8, 13/5, 16/5, 7/7, 10/10, 8/5 | 6/3, 13/5, 15/4, 6/6, 11/9, 9/4 | 1 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | not met (rule's cell, before: 53/35, P=0.069; 2025–26 holds 16–18 dates) |
+| Colorado pool, long, 3"+ | 13/4, 9/6, 13/7, 12/4, 15/5, 10/6 | 8/3, 8/4, 11/8, 9/4, 12/8, 9/6 | 0 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | not met (2025–26 holds 16–19 distinct dates, under the pool's 20) |
+
+#### What reaches the bar, and how §3 was read
+- **My reading of §3, written while the first results were being read, not before them** (§3 itself was fixed earlier):
+  "the pooled cell meets the page's own test" is taken as the six seasons together meeting the plan's block test without its
+  2025–26 half (20+ non-tied blocks, P under 0.05), since §3 replaced that hold-out; a pool also needs 20 distinct dates; a
+  season counts with 10+ site-days from 3+ blocks; "the other way" is a counting season whose votes favour the other side (an
+  even split is neither); six seasons count everywhere, so at most one may. The plan's own conditions stay: report clock
+  stated (or the stake), and the same result at both cells.
+- **Seven cells pass under either reading** (Table E2's first seven rows: the scorer's two-span test is met too). **Five pass
+  only because "pooled" means all six seasons together** (the last five rows): three miss the scorer's bar by a before-2025–26 P of
+  0.058 to 0.14 at one cell, two because 2025–26 alone holds under 20 distinct dates. Aybars chose that reading on Dec 17
+  (`DECISIONS.md`; `ROADMAP.md` §3 now says so), after these results were in view: they pass under the chosen reading, and
+  the choice was not made blind to them. The scorer still prints the two-span bar (`IMPROVE.md`, deferred from PR 46).
+- **Nothing passes against first24**, the only comparison that answers Aybars's question, and nothing passes at the Collins stake.
+- **All mornings against first24, description only by the plan** (the report's first 6 or 7 h are in neither forecast): over all days the votes
+  lean to first24 in 10 of 12 series-cells and none is past chance before 2025–26 (Colorado pool, all days, 74/88, P=0.31
+  [69/92, 0.083], n=2,061; Jackson 71/87 [76/84], n=682; Collins 69/70 [65/67], n=743). One 2025–26 cell is, on 13 blocks:
+  Collins, 3"+ days, rule's cell, 2/10, P=0.039 (n=20) [2/8, 0.11, n=19 thin]. Snow in the uncovered hours favours the larger
+  forecast, which is first24's, so this is the direction the mismatch alone would give.
+
+#### Counts (`hrrr-score/coverage.md`; the 6"+ column above is mine)
+- **The pull is complete:** all twelve 18z and eve-lead gap logs are empty, and no eve row was lost to a missing run total.
+  Eve and a report both exist on 743 mornings before 2025–26 and 152 in it at the Collins stake, 603–735 and 127–151 at the resorts.
+- **Quiet-morning pairs of all pairs (eve, first24's same hours and a report):** Collins 693 of 895; Jackson 595 of 822;
+  Steamboat 645 of 838; Arapahoe Basin 664 of 817; Copper 684 of 844; Colorado pool 1,993 of 2,499; Snowbird 659 of 846;
+  Targhee 542 of 748; Snowmass 673 of 843; Winter Park 750 of 886; Highlands 609 of 760.
+- **Quiet-morning storm blocks a comparison, before 2025–26 / in it (three partners, both cells):** Collins 242–251 / 37–41;
+  Jackson 239–242 / 49–50; Steamboat 241–251 / 47–51; Arapahoe Basin 286–296 / 55–62; Copper 270–279 / 56–64; Colorado pool
+  279–286 / 57–64; Snowbird 232–233 / 31–33; Targhee 230–234 / 45–52; Snowmass 256–259 / 43–47; Winter Park 271–276 / 52–53;
+  Highlands 241–247 / 34–39. About half are dry runs, which cast a vote only when the forecasts differ on a dry day.
+
+#### Limits
+- **One model cell against a resort's whole-inch report.** Over all days 43–63% of quiet site-days are ties (mine) and most of
+  the rest are fractions of an inch against a reported zero or one; the 3"+ cut is the storm-day answer, and there only
+  Jackson against long passes at a single resort under both readings.
+- **Quiet mornings are chosen from two of the partners' own forecasts** (short's and first24's, never eve's or long's, never
+  what fell). Snow that fell in those hours anyway is in the report and in no forecast: it favours whichever run says more,
+  which on average is not eve.
+- **Eve is the only member read from a run's first hours** (f00 on; the partners start at f06, f18 and f30). If HRRR builds
+  snowfall slowly in its first hour or two, eve says less for that reason: not checked here, and a forecast-only check could.
+- **Series share storms.** Arapahoe Basin, Copper, Steamboat and their pool are not four confirmations, and the same quiet
+  mornings sit under all three partners. Blocks handle days within a storm, not resorts within one.
+- **A consistency check on seasons already read, not an unseen test** (§3). No unseen test of these pairs exists yet: the
+  live scorecard (`obs`, `latest/scorecard.md`) scores HRRR's night-before water against SNOTEL and its snow from the
+  latest-covering run (12z; 06z in daylight time and at Alta), neither of them the matched 18z snow pairs read here. That is
+  context; direct validation needs fresh matched pairs.
+- Resort findings rest on the private daily-snow set, which a reviewer cannot rerun; the Collins rows can be rerun by anyone.
+
+#### What looked wrong (none changes a count above)
+1. The scorer's eve section judges by the two-span bar that §3 replaced (known: `IMPROVE.md`). Its "block test met" lines are
+   that bar's; five cells differ from §3 as read here (Table E2).
+2. "Pool: Jackson" is one resort, printed twice with two verdicts on 3"+ days against long: "met" as Jackson Hole,
+   "under 20 distinct dates" as the pool (2025–26 has 19 site-days there). The same pairs; counted once here.
+3. Eve under every partner in all 66 forecast-only lines is one-sided enough to need a cause (the first-hours limit above).
+
+#### Against the page's earlier statements (listed for rewording, none applied but the pointer in this section's opening)
+- **"None is the night-before forecast a day trip is decided on (18z runs were not pulled)"** (opening, Limits, proposal 3):
+  pulled and read. Reword to: the night-before run is scored against older runs over its own hours, on quiet mornings only;
+  it has no binned table, so nothing yet says what its snowfall number is worth at a resort.
+- **"HRRR's forecast from the morning before was closer than its forecast from two mornings before … a small edge"**: the eve
+  pairs agree in direction for runs 18 and 30 h apart and add a limit: for runs 6 h apart, inside the last day, no gain is
+  established. "Newer is closer" is shown across a day or more, not across a morning.
+- **"On days either run said 3" or more it does not pass at any one resort"** (first24 against long, 24 h windows): eve
+  against long on 3"+ quiet days passes at Jackson (and at Steamboat under the reading chosen Dec 17 with these results in view). Different hours, a 30 h gap, quiet
+  mornings only: it does not overturn that sentence, and the earlier one still stands for whole 24 h windows.
+- **"At the Collins stake no winner is established"**: the same here, against all three runs.
+- **`playbook/model-trust.md`, "Inside 60 hours"** (Seth Linden, "much less reliable beyond 24 h"): direction supported again
+  for a 30 h gap at Jackson and the Colorado resorts; nothing here bears on "much", on RRFS, or on the rain/snow line.
+- **`IMPROVE.md`, "a night-before window closer than the morning-before one … would support its own sentence"**: not shown.
+
+#### Proposals (nothing edited)
+1. **No rule card and no change to a brief.** A brief may not say the 11 am HRRR beats the 5 am one. On quiet mornings, over
+   all days and by a small margin, it may say the 11 am run was closer than the run 18 h older at Copper and in the Colorado
+   pool, and than the run 30 h older at Jackson, Arapahoe Basin, Copper and in the Colorado pool. On 3"+ days only Jackson
+   against the run 30 h older clears both readings of the bar. Jackson against the run 18 h older is not established
+   (121/100, P=0.18 [122/92, 0.047], n=595).
+2. **Settled Dec 17:** "pooled" in §3 means all six seasons together (`DECISIONS.md`). The five cells that turn on it pass
+   under that reading, chosen with these results in view, and are labelled so; building the check into the scorer stays in `IMPROVE.md`.
+3. **A says-less control that covers eve,** with the first-hours check: eve's f00–f06 against first24's f06–f12, forecast
+   only. It extends the control already proposed for day 1 against day 2 (`IMPROVE.md`), rule fixed before it is run.
+4. **Score the eve hours directly** with an hourly observation (SNOTEL hourly, or the Collins hourly record), so the two-thirds
+   of 6"+ mornings now left out can be scored. The decision it could change: whether a Colorado day-trip call is worth
+   holding for the 11 am run. Cost not measured.
+5. Print Jackson once (drop the one-resort pool from the eve and (e) sections).
+6. Read the live scorecard's HRRR rows at the monthly playbook review as context only (night-before water at SNOTEL, snow
+   from the 12z or 06z run: not these pairs). The direct test is fresh matched 18z pairs: April 2027 adds 2026–27 to the archive.
+
 
 ## Lead time: the Blend's 3-day and 7-day totals against the rarity tiers (question 4; first run, Dec 16 2026)
 `pipeline/leadtime_score.py` at main 7fa058f: `coverage`, then `score --reviewed`. Output: `research-data` `leadtime-score/`

@@ -9,6 +9,23 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **The expert log depends on the scan remembering to write it, and nothing checks that it did.** Dec 17
+  (PRs 59 and 60): the `experts` branch now saves every NWS discussion since Oct 1 by itself (2,567 issuances on the
+  first run), but OpenSnow, Jim and Seth reach `live/experts.csv` only if the scan writes rows; the CSV checker in
+  PR 60 catches bad rows, not missing ones. Full copies of paid and social posts are not kept (Aybars left it to
+  Claude, Dec 17: summary, numbers, one short quote and the link are enough to score against; a job on his PC would
+  add a dependency on the machine that is already a weak point). Proposal: once PR 60 merges, the weekly review
+  counts days where `jim/index.csv` or `seth/index.csv` has a new post but `experts.csv` has no row for it, and
+  lists them; revisit full copies only if blind replays show they need the experts' reasoning, not just their
+  numbers. (Claude, Dec 17)
+- [process] **The roadmap now has an order; the backlog doesn't, and it is over its cap.** Dec 17 (PR 50, roadmap
+  and roadblocks thread): `ROADMAP.md` §6 sets the order of work, but this list holds 33 open items against a cap
+  of ~15, so the weekly review can't triage it and old items hide new ones. Also deferred from PR 50's independent
+  review (Sonnet, additions): the rarity labels reuse the climo cuts on a different population (6"+ resort cycles
+  vs SNOTEL/Collins events), so "rare" may not mean the same in both; expert rows should go live on a marker in
+  the scorer, not on "once merged"; his travel windows are asked for in several places. Proposal: at the Sunday
+  review, merge or drop down to 15, tag each survivor with the §6 step it serves, and drop what serves none.
+  (Claude, Dec 17)
 - [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says.** Dec 16
   (PR for the two archive faults): against ECMWF open data, run Dec 10 2025 00z, `previous_day7` summed over the eight
   sites, 6-h windows ending Dec 17 06z to Dec 18 00z: one matched the rule's run (16.3 against 16.0 mm), one the run a
@@ -239,9 +256,10 @@ process, advocate.
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
   run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 
-- [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
-  for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
-  (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
+- [weight] **The start-of-chat read is tiered from Dec 17** (`DECISIONS.md`; was the whole playbook). Rough
+  size by file bytes: ~38k tokens before for a Utah question, ~10k for the core, ~22k for a full storm call (core plus method, chase rules, patterns, model trust and the region file; review fix, Dec 17).
+  Watch for: a call that missed a rule because its file wasn't read. The monthly review checks for one and
+  re-measures. (Claude, Dec 12; updated Dec 17)
 - [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
   column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
   case-text word bins were one bin off in 12 of 37 rows, so matching uses the archive. Limits: (1) the
@@ -472,4 +490,4 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
 - [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
   (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
   2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any
-  rerun is read. (Claude, Dec 17)
+  rerun is read, with §3's pooled cell as all scored seasons together (`DECISIONS.md`, Dec 17). (Claude, Dec 17)
