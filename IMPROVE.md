@@ -483,7 +483,9 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
   outright more than half the time at 3, 5 and 7 days; not Alta, where 2024–25 points the other way); counted by
   10+ events, none. PR 41 deferred the check for this reason. Also open: the sign of a share (the re-read took the
-  side of one half the section's sentence names), and the per-season counts are a recount outside the scorers.
+  side of one half the section's sentence names), how §3's six-season pool meets the range test's version-by-version
+  rule (raised in review; both readings are on the page, eight cells uncounted by season under the second), and the
+  per-season counts are a recount outside the scorers.
   Proposal: Aybars picks the form at the PR, knowing both results (recommended: gauge-days and blocks, with a floor
   of 5 events a season, a new number to be reviewed before it is applied); then print per-season counts from
   `blend_score.py` and `leadtime_score.py` in one small PR, with the short-range scorer's item below. (Claude, Dec 17)

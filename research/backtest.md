@@ -934,46 +934,64 @@ and before any per-season count below existed: by its own words a consistency ch
 6e7e5b6 on `research-data` 60a4298, grouped by season in a scratch script that is not in the repo. Pooled, it gives the
 same counts as Table 9 (five gauges, lead 1), Table 4's lead-1 gauge-step counts, and the cells of Tables Q4-1 and Q4-2 (all events, and the bracketed counts I compared).
 The published outputs hold no per-season rows, so a reviewer cannot rerun this from a committed file (proposal 3).
+**Pooled cells (revised Dec 17 after review).** §3 was tightened after this section was first written (1032ba9: the
+pooled cell is all scored seasons together, not split into spans). The readings re-read here pooled lead time through
+2024–25 and the range test by Blend version; those counts are now labelled so, and the six-season pool sits beside
+each, added from the published columns of `q4_leadtime.md`, `q2_range.md` and `per_gauge.md` (`research-data`
+9d54242; the stake's counts read back from its rounded percentages), which a reviewer can redo. Nothing labelled a
+finding changed; two Utah lead-time cells that already failed turn out to sit at exactly half.
 
 ### What this means for Aybars
 - **The gauges' low end (item 4's headline): still neither a finding nor a clean bill** *(description)*. At Loveland
   Basin, Berthoud Summit and Grand Targhee the pooled test fails at the surely count before any season is looked at
-  (Table 9), and each season shows the same spread: surely under the 10th percentile on 0–6 days, possibly on 14–30,
+  (Table 9), and on all scored seasons together (surely 9, 8 and 19 of 238, 254 and 285: not past chance; possibly 138, 102
+  and 112: over a tenth; mine), and each season shows the same spread: surely under the 10th percentile on 0–6 days, possibly on 14–30,
   of 31–61 wet-forecast days a season (Table S1). The season check cannot rescue a cell whose pooled test is not met.
 - **One thing reaches the bar, and it is narrow: at the Collins stake the Blend's 10th percentile was rarely
   undercut a day or two out** *(finding, as counted; `[backtest]` at most `working`, no card uses it)*. Stake water
   under the 10th percentile on 3 of 95 and 4 of 53 wet-forecast days at lead 1 (v4.1, v4.2) and on 2 of 54, 2 of 63,
   4 of 53 and 3 of 47 in the four seasons that count (17–22 storm blocks each); at lead 2 on 1 of 94 and 3 of 58, and
-  0 of 55, 1 of 63, 3 of 58, 3 of 47. **What it does not show:** that the true rate is under 10% (a count, not a
+  0 of 55, 1 of 63, 3 of 58, 3 of 47. All six seasons together: 12 of 293 and 7 of 294, so it holds on §3's pool too. **What it does not show:** that the true rate is under 10% (a count, not a
   test: 4 of 53 fits a higher rate too); anything about today's Blend (v5.x is in no column); anything about a
   brief's range, which is built from ensembles; snow; any other place. The same cells at leads 3 to 5 pass by the
   letter and say little: the 10th percentile is zero on 41–72% of those days (mine), where a low miss cannot happen.
 - **The stake's high side stays a description, and the newest season leans against it.** Above the 90th percentile
-  at lead 2 on 17 of 94 and 11 of 58 (P 0.012 and 0.027, mine: v4.2 is short of 1 in 40, so the pooled test is not
-  met); by season 13 of 55, 11 of 63, 11 of 58, then 3 of 47 in 2025–26.
+  at lead 2 on 17 of 94 and 11 of 58 (P 0.012 and 0.027, mine: v4.2 is short of 1 in 40, so the page's version test is
+  not met); by season 13 of 55, 11 of 63, 11 of 58, then 3 of 47 in 2025–26. Counted as one six-season pool (52 of
+  294) it is past chance, and then fails on the seasons: 2025–26 points the other way. A description either way.
 - **Lead time, Alta: the "Blend undershoots notable cycles" picture does not hold up season by season**
-  *(description)*. Pooled, 18–21 of 33–34 notable cycles at the Collins stake and Snowbird were missed outright at
-  3, 5 and 7 days. By season at three days: 7 of 12, 4 of 9, 0 of 5, 1 of 4; at five: 7 of 12, 5 of 9, 1 of 5, 2 of
+  *(description)*. Pooled through 2024–25, 18–21 of 33–34 notable cycles at the Collins stake and Snowbird were missed
+  outright at 3, 5 and 7 days; with 2025–26 added, 19 of 38, 22 of 37 and 24 of 38, so at three days the six-season
+  pool is exactly half and "over half" is not met even before the seasons. By season at three days: 7 of 12, 4 of 9, 0 of 5, 1 of 4; at five: 7 of 12, 5 of 9, 1 of 5, 2 of
   4; at seven: 7 of 12, 6 of 9, 0 of 5, 3 of 4. In 2024–25 the Blend showed four of the five in full at five and
   seven days. The pooled figure leaned on the two seasons before the July 2022 patch (0 of 7–8 shown), which cannot count.
 - **Lead time, the Teton and Colorado gauges: more than half of notable cycles were missed outright at 3, 5 and 7
   days in every season that counts, if a season is counted by gauge-days and storm blocks** *(description until §3
   says how an event cell is counted; proposal 1)*. Tetons, three days: 5 of 8, 5 of 7, 5 of 7, 4 of 6; Colorado: 7 of
   10, 6 of 12, 6 of 9, 4 of 7 (Table S3). §3 counts a season by site-days; these cells count events, and §3 does not
-  say how to convert. Counted by gauge-days from 3+ blocks, 16 of the 23 cells with 20 events pass; counted by 10+
+  say how to convert. Counted by gauge-days from 3+ blocks, 16 of the 23 cells with 20 events through 2024–25 pass
+  (each also on the six-season pool: 20+ events, same side, Table S3); counted by 10+
   events a season, none does (at most two seasons reach 10). **Tier 1 and 2 notice is about Jackson and Alta: Jackson
   Hole has no well-paired gauge, the Grand Targhee gauge alone does not pass at five days (2 of 5 missed in 2022–23),
   and Alta does not pass at all.**
 - **Recall fell from three days to seven in each season** *(finding, under either way of counting a season; no
   card follows from it)*. Gauge-cycles shown at three days and not at seven, against the reverse: 10 and 2, 19 and
-  1, 5 and 4, 6 and 0 in the four seasons (n=50, 59, 50, 33 gauge-cycles; 17–30 events a season); pooled 51 and 13
-  of 227. It is the raw Blend's tier, not the scan's. Three days against five does not pass (2024–25: 3 and 5).
+  1, 5 and 4, 6 and 0 in the four seasons (n=50, 59, 50, 33 gauge-cycles; 17–30 events a season); pooled 57 and 13
+  of 260 on six seasons (51 and 13 of 227 through 2024–25, the lead-time section's figure). It is the raw Blend's tier, not the scan's. Three days against five does not pass (2024–25: 3 and 5).
 
 ### How the bar was applied (stated here because §3 leaves these open; none was chosen after trying another)
 - **Seasons that can count: 2022–23 to 2025–26.** 2020–21 and 2021–22 are before the July 2022 patch, and this
   page shows for no cell here that the patch left it unchanged (the range test's v4.0 columns are "history"; the
   lead-time section shows the older Blend at 0 of 7–8 Utah notable events). So at most four seasons count, and with
   three or four counting none may point the other way.
+- **The pooled cell (revised after review).** Lead time: the six-season pool is `q4_leadtime.md`'s headline column
+  plus its 2025–26 column; the 20-event gate and the side of half are checked on that pool. Range: the page's own
+  test is by version (v4.1 and v4.2 each), which a single six-season pool cannot hold as written. A range cell is
+  called passing here only if the version test is met **and** the six-season count is on the same side (possibly at
+  most a tenth). Read instead as one six-season count (exact binomial at the surely count, 1 in 40, for "over";
+  possibly at most a tenth for "within"; the v4.0 columns the range section calls history then weigh in), more
+  cells meet the pooled step: they are listed under Table S2, none is claimed, and which reading §3 means is for
+  Aybars (proposal 1).
 - **Storm blocks (`research/PLAN.md` §6)** are drawn on each cell's all-days table: a date is wet if the observation
   or the forecast median is 0.10"+ at any of the cell's gauges; a run of consecutive wet dates is one block. §6 words
   this for a paired table; reading "either member's forecast" as the one forecast here is mine. Nothing rides on it
@@ -991,7 +1009,7 @@ The published outputs hold no per-season rows, so a reviewer cannot rerun this f
   both shown: the gauge-days of its events with 3+ blocks (a run of consecutive window dates), or 10+ events.
 
 ### Table S1: range test by season, lead 1, wet-forecast days (mine). Cell: surely–possibly outside, of n (storm blocks); one number where the series has no step
-| Series | Tail | 2022–23 | 2023–24 | 2024–25 | 2025–26 | Pooled test (v4.1, v4.2) |
+| Series | Tail | 2022–23 | 2023–24 | 2024–25 | 2025–26 | The page's version test (v4.1, v4.2; not §3's six-season pool) |
 |---|---|---|---|---|---|---|
 | Collins stake | low | 2 of 54 (22) | 2 of 63 (21) | 4 of 53 (19) | 3 of 47 (17) | within 10%: met (3 of 95, 4 of 53). **Passes** |
 | Collins stake | high | 8 of 54 | 11 of 63 | 7 of 53 | 4 of 47 | over 10%: not met (15 of 95, P 0.050; 7 of 53, P 0.28). Within: not met |
@@ -1009,24 +1027,33 @@ The published outputs hold no per-season rows, so a reviewer cannot rerun this f
 High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3, 0–3, 2–7, 0–1; 1–5, 1–6, 2–10, 1–1;
 4–14, 1–4, 6–12, 1–5 (same n): neither test met pooled.
 
-### Table S2: every range cell whose pooled test is met (all "within 10%"; no "over 10%" test is met anywhere). Possibly count of n (the stake: its count); seasons 2022–23 to 2025–26 (mine)
-| Cell | v4.1, v4.2 | By season | Days with a zero 10th percentile (v4.1, v4.2) | Verdict |
-|---|---|---|---|---|
-| Collins stake, low, L1 | 3 of 95, 4 of 53 | 2 of 54, 2 of 63, 4 of 53, 3 of 47 | 21 of 95, 10 of 53 | **passes** |
-| Collins stake, low, L2 | 1 of 94, 3 of 58 | 0 of 55, 1 of 63, 3 of 58, 3 of 47 | 29 of 94, 18 of 58 | **passes** |
-| Collins stake, low, L3 | 1 of 91, 2 of 62 | 0 of 51, 1 of 61, 2 of 62, 3 of 46 | 37 of 91, 31 of 62 | passes by the letter; about half the days cannot miss low |
-| Collins stake, low, L4 | 1 of 89, 1 of 55 | 0 of 51, 1 of 59, 1 of 55, 3 of 45 | 48 of 89, 31 of 55 | as L3 |
-| Collins stake, low, L5 | 0 of 86, 0 of 56 | 0 of 50, 0 of 56, 0 of 56, 2 of 45 | 62 of 86, 38 of 56 | as L3; over two thirds of the days cannot miss low |
-| Utah gauges pooled, low, L3 | 6 of 91, 5 of 62 | 2 of 51, 4 of 61, 5 of 62, **6 of 46** | 37 of 91, 31 of 62 | fails: 2025–26 the other way |
-| Utah gauges pooled, low, L4 | 1 of 89, 2 of 55 | 0 of 51, 1 of 59, 2 of 55, **8 of 45** | 48 of 89, 31 of 55 | fails: 2025–26 the other way |
-| Utah gauges pooled, low, L5 | 2 of 86, 1 of 56 | 1 of 50, 2 of 56, 1 of 56, 3 of 45 | 62 of 86, 38 of 56 | passes by the letter; as the stake's L5 |
-| Atwater, low, L2 | 9 of 97, 4 of 52 | 3 of 60, **7 of 60**, 4 of 52, **9 of 46** | not counted | fails: two seasons the other way |
-| Loveland Basin, high, L2 | 7 of 72, 4 of 43 | 4 of 42, 3 of 47, 4 of 43, 1 of 36 | not counted | passes by the letter, at the margin: not used (below) |
+### Table S2: every range cell whose version test (v4.1 and v4.2 each) is met (all "within 10%"; no "over 10%" version test is met anywhere). Possibly count of n (the stake: its count); seasons 2022–23 to 2025–26 (mine); six-season pool from the published columns (mine)
+| Cell | v4.1, v4.2 | All six seasons | By season | Days with a zero 10th percentile (v4.1, v4.2) | Verdict |
+|---|---|---|---|---|---|
+| Collins stake, low, L1 | 3 of 95, 4 of 53 | 12 of 293 | 2 of 54, 2 of 63, 4 of 53, 3 of 47 | 21 of 95, 10 of 53 | **passes** |
+| Collins stake, low, L2 | 1 of 94, 3 of 58 | 7 of 294 | 0 of 55, 1 of 63, 3 of 58, 3 of 47 | 29 of 94, 18 of 58 | **passes** |
+| Collins stake, low, L3 | 1 of 91, 2 of 62 | 6 of 284 | 0 of 51, 1 of 61, 2 of 62, 3 of 46 | 37 of 91, 31 of 62 | passes by the letter; about half the days cannot miss low |
+| Collins stake, low, L4 | 1 of 89, 1 of 55 | 5 of 268 | 0 of 51, 1 of 59, 1 of 55, 3 of 45 | 48 of 89, 31 of 55 | as L3 |
+| Collins stake, low, L5 | 0 of 86, 0 of 56 | 2 of 251 | 0 of 50, 0 of 56, 0 of 56, 2 of 45 | 62 of 86, 38 of 56 | as L3; over two thirds of the days cannot miss low |
+| Utah gauges pooled, low, L3 | 6 of 91, 5 of 62 | 20 of 284 | 2 of 51, 4 of 61, 5 of 62, **6 of 46** | 37 of 91, 31 of 62 | fails: 2025–26 the other way |
+| Utah gauges pooled, low, L4 | 1 of 89, 2 of 55 | 14 of 268 | 0 of 51, 1 of 59, 2 of 55, **8 of 45** | 48 of 89, 31 of 55 | fails: 2025–26 the other way |
+| Utah gauges pooled, low, L5 | 2 of 86, 1 of 56 | 8 of 251 | 1 of 50, 2 of 56, 1 of 56, 3 of 45 | 62 of 86, 38 of 56 | passes by the letter; as the stake's L5 |
+| Atwater, low, L2 | 9 of 97, 4 of 52 | **23 of 218** (four columns; over a tenth) | 3 of 60, **7 of 60**, 4 of 52, **9 of 46** | not counted | fails: two seasons the other way |
+| Loveland Basin, high, L2 | 7 of 72, 4 of 43 | 16 of 222 (five columns) | 4 of 42, 3 of 47, 4 of 43, 1 of 36 | not counted | passes by the letter, at the margin: not used (below) |
 
 - **Cells tried: 84 cell-tails, two readings each.** Pooled (`q2_range.md`): the stake, the Utah gauges, Jackson and
   Colorado at leads 1 to 5, low and high (40). Per gauge (`per_gauge.md`): the 11 SNOTEL gauges at leads 1 and 2, low
   and high (44; the stake's own rows are the pooled stake rows). The mismatched gauges are included for the count
-  only. **"Over 10%": pooled test met in 0 of 84. "Within 10%": met in the 10 of Table S2; 7 pass the seasons.**
+  only. **"Over 10%": version test met in 0 of 84. "Within 10%": met in the 10 of Table S2; 7 pass the seasons**, and
+  all 7 are within a tenth on the six-season pool too.
+- **Read as one six-season count instead (mine, same published columns; not the page's test):** "within 10%" is
+  met in 13 of 84: 9 of Table S2's ten (not Atwater, 23 of 218) and the high tails at Loveland Basin L1 (18 of 238)
+  and, at L2, Berthoud Summit (23 of 238), Grizzly Peak (21 of 222) and Copper (20 of 244). "Over 10%" is met in 9:
+  the stake's high tail at leads 1 to 5 (46 of 293, 52 of 294, 53 of 284, 43 of 268, 38 of 251) and, on mismatched
+  gauges, the high tails at Tower (48 of 343, 46 of 342) and Castle Peak (19 of 63, 17 of 55). On the seasons printed
+  here the stake's high tail fails at leads 1 and 2 (2025–26: 4 and 3 of 47), Loveland Basin's at L1 fails (2024–25:
+  possibly 7 of 46), and Castle Peak has two seasons. **The other eight (the stake's high tail at leads 3 to 5, Tower
+  ×2, the three L2 high tails) have no season count here: not checked, and no claim is made for them.**
 - **The Loveland Basin pass is not a finding to use.** It clears the pooled test by a day (7 of 72 and 4 of 43
   against a tenth), fails with 2022–23 cut to its v4.1 runs (4 of 25), and holds under the same-cell cut only: at
   Berthoud Summit the pooled test is not met (6 of 80, 5 of 49), nor at Grizzly Peak (7 of 72, 6 of 43) or Copper
@@ -1034,48 +1061,57 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 - **Closest "over 10%" cell:** the stake's high tail at lead 2 (17 of 94, P 0.012; 11 of 58, P 0.027) and lead 3 (16
   of 91, P 0.018; 11 of 62, P 0.042): v4.2 misses 1 in 40 both times, and 2025–26 has 3 of 47 and 6 of 46.
 
-### Table S3: lead time by season, the 23 cells with 20 events. Recall: events missed outright of events; alerts: events hit in full of events. Seasons 2022–23, 2023–24, 2024–25, 2025–26 (mine; "nc": the season does not count by gauge-days and blocks)
-| Cell | Pooled, runs to 2024–25 (the page's cell) | By season | Gauge-days and blocks | 10+ events |
-|---|---|---|---|---|
-| Recall, notable, Utah, L3 / L5 / L7 | 18 of 34 / 20 of 33 / 21 of 34 | 7 of 12, 4 of 9, 0 of 5, 1 of 4 / 7 of 12, 5 of 9, 1 of 5, 2 of 4 (tie) / 7 of 12, 6 of 9, 0 of 5, 3 of 4 | fails / fails / fails (2024–25 the other way at each; 2023–24 and 2025–26 too at L3) | one season counts |
-| Recall, notable, Tetons, L3 / L5 / L7 | 20 of 33 / 20 of 32 / 25 of 33 | 5 of 8, 5 of 7, 5 of 7, 4 of 6 / 5 of 8, 5 of 7, 4 of 7, 4 of 6 / 8 of 8, 6 of 7, 5 of 7, 4 of 6 | passes ×3 | none counts |
-| Recall, notable, Colorado, L3 / L5 / L7 | 25 of 46 / 29 of 46 / 32 of 46 | 7 of 10, 6 of 12 (tie), 6 of 9, 4 of 7 / 9 of 10, 8 of 12, 6 of 9, 5 of 7 / 8 of 10, 11 of 12, 6 of 9, 7 of 7 | passes ×3 (L3 with a tie) | two seasons count |
-| Recall, rare, Colorado, L3 / L5 / L7 | 19 of 24 / 21 of 24 / 23 of 24 | 5 of 5, 6 of 8, 4 of 4, 3 of 3 / 5 of 5, 8 of 8, 3 of 4, 3 of 3 / 5 of 5, 8 of 8, 4 of 4, 3 of 3 | passes ×3 | none counts |
-| Recall, 7-day, notable, Colorado, L3 | 19 of 24 | 5 of 5, 7 of 8, 3 of 4, 2 of 2 (nc) | passes on three seasons (17 events) | none counts |
-| Alerts, notable, Utah, L3 / L5 / L6 / L7 | 12 of 20 / 13 of 22 / 14 of 25 / 8 of 22 | 4 of 7, 3 of 5, 5 of 6, 2 of 7 / 4 of 6, 5 of 9, 4 of 6, 2 of 4 (tie) / 4 of 5, 5 of 11, 5 of 7, 1 of 5 / 1 of 5, 3 of 8, 3 of 5, 1 of 4 | fails (2025–26) / passes on a tie / fails (2023–24, 2025–26) / fails (2024–25) | at most one counts |
-| Alerts, notable, Tetons, L3 | 8 of 20 | 3 of 6 (tie), 2 of 4 (tie), 2 of 3, 2 of 2 (nc) | fails (2024–25 the other way) | none counts |
-| Alerts, notable, Colorado, L3 / L5 / L6 / L7 | 9 of 34 / 6 of 33 / 6 of 35 / 8 of 33 | 1 of 5, 2 of 7, 2 of 5, 1 of 4 / 0 of 6, 2 of 7, 2 of 7, 1 of 6 / 1 of 5, 2 of 7, 1 of 7, 1 of 4 / 1 of 5, 3 of 8, 1 of 5, 0 of 4 | passes ×4 | none counts |
-| Alerts, 7-day, notable, Colorado, L3 | 3 of 22 | 0 of 4, 0 of 3, 1 of 4, 0 of 1 (nc) | passes on three seasons (11 events) | none counts |
+### Table S3: lead time by season, the 23 cells with 20 events through 2024–25. Recall: events missed outright of events; alerts: events hit in full of events. Seasons 2022–23, 2023–24, 2024–25, 2025–26 (mine; "nc": the season does not count by gauge-days and blocks)
+| Cell | Pooled, runs to 2024–25 (the page's cell) | All six seasons (with 2025–26; §3's pool) | By season | Gauge-days and blocks | 10+ events |
+|---|---|---|---|---|---|
+| Recall, notable, Utah, L3 / L5 / L7 | 18 of 34 / 20 of 33 / 21 of 34 | **19 of 38 (exactly half: not met)** / 22 of 37 / 24 of 38 | 7 of 12, 4 of 9, 0 of 5, 1 of 4 / 7 of 12, 5 of 9, 1 of 5, 2 of 4 (tie) / 7 of 12, 6 of 9, 0 of 5, 3 of 4 | fails / fails / fails (2024–25 the other way at each; 2023–24 and 2025–26 too at L3) | one season counts |
+| Recall, notable, Tetons, L3 / L5 / L7 | 20 of 33 / 20 of 32 / 25 of 33 | 24 of 39 / 24 of 38 / 29 of 39 | 5 of 8, 5 of 7, 5 of 7, 4 of 6 / 5 of 8, 5 of 7, 4 of 7, 4 of 6 / 8 of 8, 6 of 7, 5 of 7, 4 of 6 | passes ×3 | none counts |
+| Recall, notable, Colorado, L3 / L5 / L7 | 25 of 46 / 29 of 46 / 32 of 46 | 29 of 53 / 34 of 53 / 39 of 53 | 7 of 10, 6 of 12 (tie), 6 of 9, 4 of 7 / 9 of 10, 8 of 12, 6 of 9, 5 of 7 / 8 of 10, 11 of 12, 6 of 9, 7 of 7 | passes ×3 (L3 with a tie) | two seasons count |
+| Recall, rare, Colorado, L3 / L5 / L7 | 19 of 24 / 21 of 24 / 23 of 24 | 22 of 27 / 24 of 27 / 26 of 27 | 5 of 5, 6 of 8, 4 of 4, 3 of 3 / 5 of 5, 8 of 8, 3 of 4, 3 of 3 / 5 of 5, 8 of 8, 4 of 4, 3 of 3 | passes ×3 | none counts |
+| Recall, 7-day, notable, Colorado, L3 | 19 of 24 | 21 of 26 | 5 of 5, 7 of 8, 3 of 4, 2 of 2 (nc) | passes on three seasons (17 events) | none counts |
+| Alerts, notable, Utah, L3 / L5 / L6 / L7 | 12 of 20 / 13 of 22 / 14 of 25 / 8 of 22 | 14 of 27 / 15 of 26 / **15 of 30 (exactly half: not met)** / 9 of 26 | 4 of 7, 3 of 5, 5 of 6, 2 of 7 / 4 of 6, 5 of 9, 4 of 6, 2 of 4 (tie) / 4 of 5, 5 of 11, 5 of 7, 1 of 5 / 1 of 5, 3 of 8, 3 of 5, 1 of 4 | fails (2025–26) / passes on a tie / fails (2023–24, 2025–26) / fails (2024–25) | at most one counts |
+| Alerts, notable, Tetons, L3 | 8 of 20 | 10 of 22 | 3 of 6 (tie), 2 of 4 (tie), 2 of 3, 2 of 2 (nc) | fails (2024–25 the other way) | none counts |
+| Alerts, notable, Colorado, L3 / L5 / L6 / L7 | 9 of 34 / 6 of 33 / 6 of 35 / 8 of 33 | 10 of 38 / 7 of 39 / 7 of 39 / 8 of 37 | 1 of 5, 2 of 7, 2 of 5, 1 of 4 / 0 of 6, 2 of 7, 2 of 7, 1 of 6 / 1 of 5, 2 of 7, 1 of 7, 1 of 4 / 1 of 5, 3 of 8, 1 of 5, 0 of 4 | passes ×4 | none counts |
+| Alerts, 7-day, notable, Colorado, L3 | 3 of 22 | 3 of 23 | 0 of 4, 0 of 3, 1 of 4, 0 of 1 (nc) | passes on three seasons (11 events) | none counts |
 
 - **Cells tried: the scorer's 81** (recall and alerts, 3-day and 7-day windows, three tiers, each lead, three
-  regions). 58 have under 20 events pooled and fail at the first step, every very rare cell and all rare cells but
-  Colorado's recall among them. Of the 23 above, **16 pass counted by gauge-days and blocks, 0 counted by 10+
-  events.** Without edge events the verdicts are the same (Colorado recall at L3 then has two ties). A counted
+  regions). 58 have under 20 events through 2024–25 and fail at the first step, every very rare cell and all rare
+  cells but Colorado's recall among them. Of the 23 above, **16 pass counted by gauge-days and blocks, 0 counted by
+  10+ events.** **On the six-season pool** (the published headline and 2025–26 columns added): each of the 16 has 20+
+  events and stays on its side of half, with and without edge events; the two cells at exactly half (Utah recall at
+  L3, Utah alerts at L6) had already failed on the seasons; and one more cell reaches 20 events (alerts, notable,
+  Tetons, L6: 7 of 22 hit in full; 5 of 18 before), which **has no season count here: not checked, no claim.**
+  Without edge events the verdicts are the same (Colorado recall at L3 then has two ties). A counted
   season here holds 3 to 12 events (15 to 126 gauge-days).
 - **The well-paired gauges alone (mine, the scorer's grouping on those gauges), by gauge-days and blocks.**
-  Loveland Basin and Berthoud Summit, recall, notable: missed 16, 19, 20 of 26 pooled at L3, L5, L7; by season 4 of
+  Loveland Basin and Berthoud Summit, recall, notable: missed 16, 19, 20 of 26 pooled through 2024–25 at L3, L5, L7
+  (18, 21, 23 of 29 on six seasons); by season 4 of
   4, 3 of 6 (tie), 4 of 7, 2 of 3; 4 of 4, 4 of 6, 5 of 7, 2 of 3; 4 of 4, 5 of 6, 5 of 7, 3 of 3: passes at each.
-  Grand Targhee alone: 16, 13, 17 of 23 pooled; by season 4 of 5, 4 of 5, 4 of 6, 2 of 3 (nc: 9 gauge-days) at L3;
+  Grand Targhee alone: 16, 13, 17 of 23 pooled through 2024–25 (18, 15, 19 of 26 on six seasons); by season 4 of 5, 4 of 5, 4 of 6, 2 of 3 (nc: 9 gauge-days) at L3;
   2 of 5, 3 of 5, 3 of 6 (tie), 2 of 3 (nc) at L5; 5 of 5, 4 of 5, 4 of 6, 2 of 3 (nc) at L7: passes at L3 and L7
-  on three seasons, fails at L5 (2022–23 the other way). Colorado's alerts on the two well-paired gauges: 7 of 22
+  on three seasons, fails at L5 (2022–23 the other way). Colorado's alerts on the two well-paired gauges (pooled
+  through 2024–25 only; their 2025–26 counts are not in my output, so the six-season pool is not checked): 7 of 22
   hit at L3 with two seasons counting (fails), 5 of 26 at L5 with three (0 of 6, 1 of 6, 2 of 7: passes), under 20
   events at L6 and L7. Colorado's rare recall and 7-day cells on those two gauges: under 20 events (11, 13, 9).
   **So the Colorado alert result is the six-gauge pool's, where a split comes easier, not the well-paired gauges'.**
-- **Recall fell from three days to seven** (the lead-time section's sign test on gauge-cycles: 51 and 13 of 227,
-  P under 0.0001 with gauge-cycles as independent). By season: 10 and 2 (n=50), 19 and 1 (n=59), 5 and 4 (n=50), 6
+- **Recall fell from three days to seven** (the lead-time section's sign test on gauge-cycles: 51 and 13 of 227
+  through 2024–25; 57 and 13 of 260 on six seasons; P under 0.0001 either way, with gauge-cycles as independent). By season: 10 and 2 (n=50), 19 and 1 (n=59), 5 and 4 (n=50), 6
   and 0 (n=33); each season counts either way (99–177 gauge-days, 10–17 blocks; 17–30 events). **Passes.** By
   event instead, not the page's statistic (an event leans the way most of its gauge-cycles do, mine): 9 and 2, 11
-  and 1, 2 and 2, 5 and 0; pooled to 2024–25, 32 and 9 (P 0.0004). **Three against five** (28 and 12, P 0.017): 6
+  and 1, 2 and 2, 5 and 0; pooled to 2024–25, 32 and 9 (P 0.0004); six seasons, 37 and 9. **Three against five**
+  (28 and 12, P 0.017, through 2024–25; 33 and 17, P 0.033, six seasons): 6
   and 2, 9 and 1, 3 and 5, 5 and 5: fails, 2024–25 the other way.
-- **Utah's alerts against Colorado's, and Utah's alert rate falling at seven days:** not met pooled (lead-time
-  section: P 0.39 counting splits; P 0.22), so no season check applies.
+- **Utah's alerts against Colorado's, and Utah's alert rate falling at seven days:** not met pooled through 2024–25
+  (lead-time section: P 0.39 counting splits; P 0.22); not recomputed on six seasons, so no season check is run and
+  no claim is made.
 
 ### Limits of this re-read
 - **A consistency check, not new evidence.** The same days and events as the two readings; the per-season counts
   are small (a lead-time season is 3 to 12 events) and §3 asks only for a sign. Seasons share nothing but the
   gauges; days within a season share storms.
-- **Two things §3 does not settle, both stated above rather than chosen quietly:** how a cell of events is counted
-  as site-days, and what "the other way" is for a share (I took the side of one half the section's own sentence names).
+- **Three things §3 does not settle, all stated above rather than chosen quietly:** how a cell of events is counted
+  as site-days; what "the other way" is for a share (I took the side of one half the section's own sentence names);
+  and how its six-season pool meets a range test that is defined version by version.
 - **The "within 10%" test is a count.** It has no chance bound, and a zero 10th percentile makes a low miss
   impossible: at the stake that is 19–31% of wet-forecast days at leads 1 and 2 (mine, Table S2).
 - **Not rerun by anyone else.** The recount reproduces the pooled tables, but the per-season rows exist only in my
@@ -1084,7 +1120,7 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 
 ### Against the page's earlier statements
 - **"Over half were missed outright at every lead in every region (53–76%)"** (lead-time section): true of the
-  pooled cells; at Utah it does not survive the seasons (above). Reworded there to say so.
+  cells pooled through 2024–25 (with 2025–26 added, Utah at three days is exactly half, 19 of 38); at Utah it does not survive the seasons (above). Reworded there to say so.
 - **Lead-time proposal 2** (a Blend 3-day total under a tier cut is no reason to hold back a WATCH): for Alta the
   seasons since the patch do not support wording it as "most cycles" (12 of 30 notable events missed outright at
   three days in 2022–23 to 2025–26, 13 shown in full, 5 split; mine). It still agrees with `ROADMAP.md` §3's
@@ -1103,6 +1139,9 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
    six seasons of 3-day cycles almost none could). My recommendation is (a) with one addition, a floor of 5 events
    a season: §3 already takes three blocks as enough for a sign, but a sign from three events is weak.
    That floor is new, has not been applied here, and would be applied only after he and the reviewer agree.
+   **Also for him (raised in review):** for the range test, whether §3's pooled step is the page's version test with
+   the six-season count beside it (used here) or one six-season count; the second meets the pooled step in more cells
+   (under Table S2), eight of them not yet counted by season.
 2. **No rule card, tag or notice change now.** If (a) is adopted: the lead-time section's proposal 2 could carry
    `[backtest: 28–38 events, 4 seasons, research/backtest.md]` for the Teton and Colorado gauges only, worded as
    about the raw Blend at gauges; not for Alta. The stake's low-end finding fits no card today; if a brief ever
