@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
-"""Blind replay of the forecaster (research/PLAN.md section 7): picker, packet builder, the Blend baseline and the
-scorer. Standard library, plus pygrib/numpy for `asnow` only.
+"""Blind replay of the forecaster (research/PLAN.md section 7, final text of research/replay-design fd64e0d): eligible
+list, picker, packet builder, the NBM baseline and the scorer. Standard library, plus pygrib/numpy for `baseline`.
 
-  pick    --rd RD --main MAIN --out DIR            picks.csv, strata_shares.csv (main pick reads no observation;
-                                                   the surprise set reads the public stakes file only)
-  packet  --rd RD --main MAIN --out DIR [--cache C] packets/<id>.md + .json, manifest.json (needs picks.csv in DIR)
-  asnow   --rd RD --main MAIN --out DIR            baseline.csv: the Blend's own snow and qmd water for the rows
-  cases   --main MAIN --picks picks.csv --replay-id R01 --out DIR   a copy of cases/ for one replay, minus its
-                                                   excluded cases (their ids carry years, so no packet lists them)
-  score   --rows R --picks P --baseline B --snotel S --resort F [--resort F2] --main MAIN
-          --private OUT_PRIVATE --public OUT_PUBLIC --summary OUT_MD
+  eligible --rd RD --out DIR                      eligible.csv, eligible_counts.csv (commit these BEFORE `pick`)
+  pick     --rd RD --main MAIN --out DIR          picks.csv, strata_shares.csv, drawn from DIR/eligible.csv only
+                                                  (main pick reads no observation; the surprise set reads the public
+                                                  stakes file only)
+  packet   --rd RD --main MAIN --out DIR [--cache C]  packets/<id>.md + .json, manifest.json (needs DIR/picks.csv)
+  baseline --rd RD --main MAIN --out DIR [--cache C]  baseline.csv, baseline_left_out.csv: NBM snow and water
+  cases    --main MAIN --picks picks.csv --replay-id R01 --out DIR   a copy of cases/ for one replay, minus its
+                                                  excluded cases (their ids carry years, so no packet lists them)
+  score    --rows R --picks P --baseline B --snotel S --resort F [--resort F2] --main MAIN
+           --private OUT_PRIVATE --public OUT_PUBLIC --summary OUT_MD [--shares strata_shares.csv]
 RD = a checkout of the research-data branch (blend/, backtest/, hrrr/, stakes/); MAIN = a checkout of this repo.
 
 UNIT (PLAN §7): a replay = one region and one issue day D, issued as at 09:30 MT on D. Per site two rows: lead 1 =
 report morning D+1; lead 2 = report mornings D+2 and D+3 summed. Water rows: SNOTEL calendar days D+1, and D+2..D+3.
 
-ELIGIBLE ISSUE DAY (the rule named here; nothing else filters): D in Dec 1 .. Mar 31 of 2023-24, 2024-25, 2025-26,
-and (a) the stored Blend qmd run of D (06z, or the 00z fallback blend_archive_fetch logged) has the 24 h p50 for the
-three periods ending 12Z on D+1, D+2, D+3 at every site of the region; (b) the stored Blend core run of D exists;
-(c) IFS 0.25 and GEM daily water at leads 1 and 2 (the mornings D+1, D+2) rebuild with backtest_score.assemble at
-every site of the region. (c) puts 2023-24's first eligible days in late January / early February (the stitched
-archive starts 2024-01-19 GEM, 2024-02-03 IFS; backtest_fetch.PREV_FROM).
+ELIGIBLE ISSUE DAY (PLAN §7 "Picking cases"; nothing else filters): D in Dec 1 .. Mar 31 of 2023-24, 2024-25,
+2025-26 where (a) the stored NBM qmd run of D is the 06z run (blend_archive_fetch's 00z fallback does not count) and
+has the 24 h p50 for the three periods ending 12Z on D+1, D+2, D+3 at every site of the region (the stratifier);
+(b) IFS 0.25 and GEM daily water at leads 1-3 (the mornings D+1..D+3 the rows score) and GFS at leads 1-2 (the only
+GFS leads the backtest trusts) rebuild with backtest_score.assemble at every site of the region. A missing HRRR run,
+NWS discussion, SNOTEL series or NBM core run does NOT exclude a day (the packet names it). (b) puts 2023-24's first
+eligible days in early February (stitched IFS 0.25 starts 2024-02-03). `eligible` writes the list with its count per
+region and season; it is committed on replay-data in its own commit before `pick` runs, and `pick` draws from that
+file only (it refuses to run without it).
 
-STRATUM (PLAN §7, read at issue, never the outcome): x = the Blend's p50 water summed over those three periods, in
+STRATUM (PLAN §7, read at issue, never the outcome): x = the NBM's p50 water summed over those three periods, in
 inches, at the region's "largest site", read here as the site with the LARGEST x in the region (PLAN does not say
 which site; one value per region-day, so a storm at any site of the region counts). dry x < 0.10, light 0.10 <= x
 < 0.50, storm x >= 0.50.
@@ -33,47 +38,60 @@ day per season (2023-24, 2024-25, 2025-26 in that order), then the rest in shuff
 it is at least MIN_GAP (5) days from every day already taken in the region. Surprise set (separate, never pooled):
 eligible days with x < 0.50 and a report of 6"+ in research-data stakes/resort_days_6in.csv at one of the region's
 resorts (SURPRISE_RESORTS) on a report morning D+1..D+3; 4 per region, one per season first, the same spacing
-against both sets. Replay ids R01.. are given in a shuffled order across both sets, so an id says nothing about
-date, region or set. Shares: each stratum's share of all eligible issue days, per region and season and pooled
-(strata_shares.csv), for reweighting.
+against both sets. Replay ids R01..R48 are given by a seeded shuffle across both sets together, so an id says
+nothing about date, region or set. No packet carries stratum or set. Shares: each stratum's share of all eligible
+issue days, per region and season and pooled (strata_shares.csv), for the reweighted description.
 
-PACKET (PLAN §7 "What the forecaster gets"): no year anywhere; dates are "Dec 14 (day 0)". Inputs, all stored or
-public, none valid after issue from an observation:
-  Blend   qmd p10/p50/p90 24 h water and core 6 h deterministic water, from the STORED runs of D (qmd 06z, core 07z,
-          or their logged 00z/01z fallbacks): the newest runs the research archive holds before issue. NOTE: these are
-          ~9.5 h older than the 12z run a live 09:30 brief could read (a deviation from "last run before issue").
+PACKET (PLAN §7 "What the forecaster gets"): no year anywhere; dates are "Dec 14 (day 0)". NOTHING PUBLISHED AFTER
+09:30 MT ON D GOES IN; an input whose publication time is unknown and not covered by §1's issue-cutoff check is left
+out and named. Inputs:
+  NBM     qmd p10/p50/p90 24 h water and core 6 h deterministic water, from the STORED runs of D (qmd 06z, core 07z):
+          the newest runs the research archive holds before issue. Publication: each NOAA bucket file's
+          Last-Modified time (an upper bound on when it was readable there) must be before 09:30 MT on D, else the
+          cell is left out. These runs are ~9.5 h older than the 12z run a live brief could read (named as missing).
   IFS 0.25, GEM daily water per ski morning (24 h to 12Z = 5 am MST) at leads 1..6, GFS at leads 1..2 only
-          (backtest_score refuses GFS 3+); "~" = an hour came from a newer run than the 06 MT cutoff allows.
-  HRRR    00z and 12z runs of D at the region's SNOTEL points and resort points (research-data hrrr/), window totals.
-  700 hPa lead-0 GFS analysis (backtest l0_700) at the sites, from 00 MT on day -2 to the last hour before issue.
+          (backtest_score refuses GFS 3+), read under §1's issue-cutoff check counted from D (backtest_score.assemble
+          with issue day D: every hour's source run started by 00z on D, published hours before 06:00 MT). A cell
+          holding any hour the check could not replace ("approximate" in the backtest) is LEFT OUT, not shown.
+  HRRR    00z and 12z runs of D at the region's SNOTEL points and resort points (research-data hrrr/), window totals;
+          a run is shown only if every bucket file it uses has a Last-Modified before 09:30 MT on D (the 12z run is
+          not covered by §1's check, so this is its only publication evidence; no time = left out).
+  700 hPa lead-0 GFS (backtest l0_700, the weather that happened) at the sites, every 3 h from 00Z on day -2 to
+          12Z on D only (5 am MST / 6 am MDT): no later hour goes in.
   SNOTEL  daily new water (accumulated-precip difference), SWE and depth through day -1 (AWDB DAILY, periodRef
           END: the value at the end of the date, about midnight before day 0's morning).
   NWS AFD the region's offices' area forecast discussion entered last before 09:30 MT on D (IEM AFOS), with years,
           weekdays and MST/MDT replaced (scrub_afd). Offices from the NWS grid each site falls in (flow branch
           latest/nws.md, fetch_nws.py): CLN SLC; JHRV, GTFM RIW; STORM, SMASS GJT; CABTP, SCEC2, CO070 BOU.
-  cases   the packet lists the case ids of the region whose dates fall within 14 days of D: they are not given
-          (`cases` builds the copy); `in_sample` = that list is not empty.
-Missing in every packet (named): MISSING_ALWAYS.
+  cases   the packet says how many case files of the region within 14 days of D its cases copy leaves out (the ids
+          carry years; `cases` builds the copy); `in_sample` = that list is not empty.
+Packet text names the National Blend "NBM (National Blend of Models)", never "the Blend". Missing in every packet
+(named): MISSING_ALWAYS.
 
-BASELINE (`asnow`, PLAN §7 "Baseline, the raw Blend"): the same runs the packet holds. Snow: the core run's own
-24 h ASNOW (deterministic record, plus its 10/50/90% levels) for the period ending 12Z on each report morning
-M = D+1..D+3 (one record per morning: "L-24 - L hour acc"). Report morning M at a resort = the 24 h ending at its
-report_mt (obs.json); the NBM period is the 24 h ending 12Z on M (05:00 MST): offset_h = report end - 12Z, i.e.
-Alta 04:00 MST -1 h, 05:00 MST 0, 05:00 MDT -1 h, Targhee 07:00 +2 h (+1 MDT); sites with no report_mt (Winter
-Park, Snowmass) are mapped as 05:00 and marked clock=assumed. Water: qmd p10/p50/p90 for the same mornings (context)
-and, for the water rows, per SNOTEL day S (08Z S to 08Z S+1) the qmd period ending 06Z S+1 (-2 h) where the run has
-it (leads to f090), else the one ending 12Z S+1 (+4 h). A multi-period sum of p10s (p90s) is not the p10 (p90) of the
-sum: the Blend's range for a lead-2 row is wider than its true 80% range (stated in the summary).
+BASELINE (`baseline`, PLAN §7 "Baseline, the raw Blend"): ONE fixed run for every site, the 06z NBM run of D.
+  Snow: the 06z core run's deterministic ASNOW (template 4.8, no percentile) over the same report morning M = the
+    24 h ending at the stake's report clock (obs.json "reports" primary entry, report_mt). The run has 1 h periods
+    to f036 and 6 h periods ending 00/06/12/18Z; a morning is tiled with them, and a snow row is KEPT ONLY where
+    periods start and end exactly on the report hour (e.g. 05:00 MST = 12Z all three mornings; Alta 04:00 MST = 11Z
+    morning D+1 only, from the hourly periods). Rows left out, by reason (baseline_left_out.csv): "no confirmed
+    report clock" (no report_mt in obs.json: Winter Park, Snowmass), "periods do not start and end on the report
+    hour", "record missing in the 06z run". No snow range: summed percentiles are not a percentile.
+  Water: qmd of the stored 06z run, per SNOTEL day S (08Z S .. 08Z S+1) the period ending 06Z S+1 (-2 h, §1's
+    matched period) where the run has one (to f090), else the nearest, ending 12Z S+1 (+4 h). p50 for every day;
+    p10-p90 as the NBM's water range on single days only. The lead-2 row's NBM water = the two days' p50s added
+    (a point value, not a two-day median), with no range beside it.
 
 SCORE: the live rules (score_forecasts.py): snow against the resort's own report on reported mornings only (any
 morning missing or not "reported" makes the row unscorable), counted only with explicit snow_lo..snow_hi; hit =
 lo <= obs <= hi; water against the mean of the site's SNOTEL stations (a day missing at any station: unscorable).
 Slices, lead slices, independent storms and statuses: PR 51's (score_forecasts.py "Slices"), imported when that
-code is present, else the mirror below (test_replay.py checks they agree when both exist). Votes: each storm casts
-one vote, the majority of its rows (an even split is tied and dropped); a row under 1" both ways votes with its own
-replay. Exact two-sided binomial on non-tied votes: hit against 0.8, over/under and closer-than-Blend against 0.5.
-FINDING = slice at reading size (30 rows, 30 storms), 20+ non-tied votes, P < 0.05 AND ROADMAP §3's
-season-by-season check passes; anything else is a description.
+code is present, else the mirror below of scorecard/slices bbbe98b: 6"+, 3"+ (the storm morning), and 12"+ as a
+description only (rows, storms, membership). NO SIGNIFICANCE TEST on this batch (PLAN §7): every number is a
+description. "Closer than the NBM" = absolute error of our ml against the NBM's on paired rows, counted per storm
+(storms where most rows were closer / not / split) as a description. Primary sample = all replays; the same tables
+without recognized and in_sample replays are a sensitivity table that decides nothing. Leak check columns in the
+rows file: `recognized` (the leak-check session named the year) and `leak_guess_within_20pct` (its D+1..D+3 snow
+guess at the stratifier's site within 20%: a description column only).
 """
 import argparse
 import csv
@@ -119,11 +137,14 @@ ISSUE_HM = (9, 30)
 MISSING_ALWAYS = ["OpenSnow and other expert posts (Evan Thayer, Joel Gratz, Sam Collentine, Alan Smith, Jim "
                   "Steenburgh's blog)", "ensembles and plumes (Utah Snow Ensemble, IFS/AIFS/GEFS members)",
                   "WeatherBell", "RRFS", "upper-air maps and satellite", "avalanche and road reports",
-                  "the NWS point forecast", "the Blend's own snowfall", "the 12z Blend run (the packet's Blend is "
-                  "the stored 06z qmd / 07z core run)"]
+                  "the NWS point forecast", "the NBM's own snowfall", "the 12z NBM run (the packet's NBM is the "
+                  "stored 06z qmd / 07z core run)"]
 INPUTS_VERSION = "replay-v1"
 IFS, GEM, GFS = "ecmwf_ifs025", "gem_global", "gfs_global"
-MODEL_LEADS = {IFS: range(1, 7), GEM: range(1, 7), GFS: range(1, 3)}
+MODEL_LEADS = {IFS: range(1, 7), GEM: range(1, 7), GFS: range(1, 3)}   # shown in a packet
+ELIG_LEADS = {IFS: (1, 2, 3), GEM: (1, 2, 3), GFS: (1, 2)}                # must be stored for a day to be eligible
+QMD_CYCLE = "06"                                                           # the one NBM run of D (eligibility, baseline)
+NBM_NAME = "NBM (National Blend of Models)"
 FLOW_SITES = None  # filled from flow.json when needed
 
 
@@ -228,9 +249,9 @@ def model_morning(model, series, day, lead):
 
 
 # ---------------------------------------------------------------- picking
-def eligibility(qmd, core, models, days_by_season=None):
-    """[{region, day, season, x_in, site_max, stratum}] for eligible days, and {reason: count} for the rest.
-    Reads Blend and model forecasts only: never an observation."""
+def eligibility(qmd, models, days_by_season=None):
+    """[{region, day, season, x_in, site_max, stratum}] for eligible days, and {(region, reason): count} for the rest.
+    Reads NBM and model forecasts only: never an observation. Rule: the module header, "ELIGIBLE ISSUE DAY"."""
     elig, why = [], {}
     days_by_season = days_by_season or {s: season_days(s) for s in SEASONS}
     for region, sites in REGIONS.items():
@@ -242,16 +263,14 @@ def eligibility(qmd, core, models, days_by_season=None):
                     vals = [qmd_morning(q, day, s, k) for k in (1, 2, 3)]
                     xs[s] = None if any(v is None for v in vals) else sum(v[1] for v in vals) / MM
                 reason = None
-                if q is None:
-                    reason = "no stored Blend qmd run"
+                if q is None or q["cycle"] != QMD_CYCLE:
+                    reason = f"no stored {QMD_CYCLE}z NBM qmd run"
                 elif any(v is None for v in xs.values()):
-                    reason = "Blend qmd p50 missing for a morning"
-                elif day not in core:
-                    reason = "no stored Blend core run"
+                    reason = "NBM qmd p50 missing for a morning"
                 else:
-                    for m in (IFS, GEM):
-                        if any(model_morning(m, models[m][s], day, lead) is None for s in sites for lead in (1, 2)):
-                            reason = f"{bs.MODELS[m]['label']} lead 1-2 missing"
+                    for m, leads in ELIG_LEADS.items():
+                        if any(model_morning(m, models[m][s], day, lead) is None for s in sites for lead in leads):
+                            reason = f"{bs.MODELS[m]['label']} lead {leads[0]}-{leads[-1]} missing"
                             break
                 if reason:
                     why[(region, reason)] = why.get((region, reason), 0) + 1
@@ -261,6 +280,36 @@ def eligibility(qmd, core, models, days_by_season=None):
                 elig.append({"region": region, "day": day, "season": season, "x_in": round(x, 3), "site_max": smax,
                              "stratum": stratum_of(x)})
     return elig, why
+
+
+ELIG_COLS = ["region", "issue_date", "season", "stratum", "blend_p50_in", "blend_site"]
+
+
+def eligible_rows(elig):
+    return [[e["region"], e["day"].isoformat(), e["season"], e["stratum"], f"{e['x_in']:.3f}", e["site_max"]]
+            for e in elig]
+
+
+def eligible_counts(elig, why=None):
+    """Rows (region, season, eligible days, days in Dec 1 .. Mar 31) for every region and season and the totals."""
+    rows = []
+    for region in [*REGIONS, "all"]:
+        for season in [*SEASONS, "all"]:
+            k = sum(1 for e in elig if region in ("all", e["region"]) and season in ("all", e["season"]))
+            n = (len(REGIONS) if region == "all" else 1) * (sum(len(season_days(x)) for x in SEASONS) if season == "all"
+                                                            else len(season_days(season)))
+            rows.append([region, season, k, n])
+    return rows
+
+
+def read_eligible(path):
+    """The committed eligible list, as `eligibility` returns it (x_in as written, 3 decimals)."""
+    out = []
+    with open(path) as fh:
+        for r in csv.DictReader(fh):
+            out.append({"region": r["region"], "day": dt.date.fromisoformat(r["issue_date"]), "season": r["season"],
+                        "x_in": float(r["blend_p50_in"]), "site_max": r["blend_site"], "stratum": r["stratum"]})
+    return out
 
 
 def stratum_of(x):
@@ -374,32 +423,46 @@ PICK_COLS = ["replay_id", "set", "region", "issue_date", "season", "stratum", "b
              "qmd_cycle", "core_cycle", "in_sample", "cases_excluded", "trigger"]
 
 
+def cmd_eligible(a):
+    rd, out = pathlib.Path(a.rd), pathlib.Path(a.out)
+    models = load_models(rd / "backtest", [s for ss in REGIONS.values() for s in ss])
+    elig, why = eligibility(load_blend(rd, "qmd"), models)
+    write_csv(out / "eligible.csv", ELIG_COLS, eligible_rows(elig))
+    write_csv(out / "eligible_counts.csv", ["region", "season", "eligible_days", "calendar_days"], eligible_counts(elig))
+    print(f"eligible region-days: {len(elig)}")
+    for (region, reason), k in sorted(why.items()):
+        print(f"  not eligible: {region}: {reason}: {k}")
+    return elig
+
+
+def assign_ids(allp, seed=SEED):
+    """Replay ids R01.. by a seeded shuffle of both sets together: an id says nothing about set, region or date."""
+    order = list(range(len(allp)))
+    random.Random(f"{seed}:ids").shuffle(order)
+    return [(f"R{n:02d}", allp[i]) for n, i in enumerate(order, 1)]
+
+
 def cmd_pick(a):
-    rd = pathlib.Path(a.rd)
+    rd, out = pathlib.Path(a.rd), pathlib.Path(a.out)
+    ef = out / "eligible.csv"
+    if not ef.exists():
+        raise SystemExit(f"refused: {ef} is missing. Run `eligible` and commit its output before the draw.")
+    elig = read_eligible(ef)
     qmd, core = load_blend(rd, "qmd"), load_blend(rd, "core")
-    models = load_models(rd / "backtest", [s for ss in REGIONS.values() for s in ss], (IFS, GEM))
-    elig, why = eligibility(qmd, core, models)
     main, short = pick_main(elig)
     surprise = pick_surprise(elig, main, load_stakes(rd / "stakes" / "resort_days_6in.csv"))
-    allp = main + surprise
-    order = list(range(len(allp)))
-    random.Random(f"{SEED}:ids").shuffle(order)
     spans = case_spans(a.main)
     rows = []
-    for n, i in enumerate(order, 1):
-        e = allp[i]
+    for rid, e in assign_ids(main + surprise):
         near = cases_near(spans, e["region"], e["day"])
-        rows.append([f"R{n:02d}", e["set"], e["region"], e["day"].isoformat(), e["season"], e["stratum"],
-                     f"{e['x_in']:.2f}", e["site_max"], qmd[e["day"]]["cycle"], core[e["day"]]["cycle"],
+        rows.append([rid, e["set"], e["region"], e["day"].isoformat(), e["season"], e["stratum"],
+                     f"{e['x_in']:.2f}", e["site_max"], qmd[e["day"]]["cycle"], core.get(e["day"], {}).get("cycle", ""),
                      "yes" if near else "no", ";".join(near), e.get("trigger", "")])
     rows.sort(key=lambda r: r[0])
-    out = pathlib.Path(a.out)
     write_csv(out / "picks.csv", PICK_COLS, rows)
     write_csv(out / "strata_shares.csv", ["region", "season", "stratum", "eligible_days", "all_eligible_days", "share"],
               shares(elig))
-    print(f"eligible region-days: {len(elig)}; main {len(main)}, surprise {len(surprise)}")
-    for (region, reason), k in sorted(why.items()):
-        print(f"  not eligible: {region}: {reason}: {k}")
+    print(f"eligible region-days: {len(elig)} (from {ef}); main {len(main)}, surprise {len(surprise)}")
     for s in short:
         print(f"  SHORT: {s}")
     return rows
@@ -570,6 +633,73 @@ def region_sites(obs_cfg, region):
     return out
 
 
+def L0_LAST(day):
+    """The last lead-0 700 hPa hour a packet may show: 12Z on D (PLAN §7)."""
+    return z(day, 12)
+
+
+def published_by(t, cut):
+    """True only if a publication time is known and not after `cut`."""
+    return t is not None and t <= cut
+
+
+def bucket_path(kind, day, cyc, lead):
+    """(base URL, path) of the NOAA bucket file behind a packet input."""
+    if kind in ("qmd", "core"):
+        return "https://noaa-nbm-grib2-pds.s3.amazonaws.com", (
+            f"blend.{day:%Y%m%d}/{cyc}/{kind}/blend.t{cyc}z.{kind}.f{lead:03d}.co.grib2")
+    if kind == "hrrr":
+        return "https://noaa-hrrr-bdp-pds.s3.amazonaws.com", f"hrrr.{day:%Y%m%d}/conus/hrrr.t{cyc}z.wrfsfcf{lead:02d}.grib2"
+    raise ValueError(kind)
+
+
+class PubTimes:
+    """Last-Modified of NOAA bucket files (HEAD requests), cached in <cache>/lastmod.json. None = not known."""
+
+    def __init__(self, cache=None, head=None):
+        self.path = pathlib.Path(cache) / "lastmod.json" if cache else None
+        self.known = json.loads(self.path.read_text()) if self.path and self.path.exists() else {}
+        self.head = head or self._head
+
+    @staticmethod
+    def _head(url):
+        for k in range(4):
+            try:
+                req = urllib.request.Request(url, method="HEAD")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    return resp.headers.get("Last-Modified")
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 404):
+                    return None
+            except (urllib.error.URLError, TimeoutError, OSError):
+                pass
+            time.sleep(2 ** k)
+        return None
+
+    def prefetch(self, keys, threads=16):
+        import concurrent.futures as cf
+        todo = [k for k in keys if "/".join(bucket_path(*k)) not in self.known]
+        with cf.ThreadPoolExecutor(threads) as ex:
+            for k, v in zip(todo, ex.map(lambda k: self.head("/".join(bucket_path(*k))), todo)):
+                self.known["/".join(bucket_path(*k))] = v
+        self.save()
+
+    def save(self):
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.known, indent=0, sort_keys=True))
+
+    def __call__(self, kind, day, cyc, lead):
+        url = "/".join(bucket_path(kind, day, cyc, lead))
+        if url not in self.known:
+            self.known[url] = self.head(url)
+        v = self.known[url]
+        if not v:
+            return None
+        import email.utils
+        return email.utils.parsedate_to_datetime(v).astimezone(UTC)
+
+
 def build_packet(pick, ctx):
     """(markdown, json-able dict) for one pick. ctx holds loaded data and fetch hooks."""
     day, region, rid = pick["day"], pick["region"], pick["replay_id"]
@@ -603,13 +733,16 @@ def build_packet(pick, ctx):
         md.append(f"{rid},day 0,{c},day 2,day 3,,,,,,replay,,,,day 2,day 3")
     md += ["```"]
 
-    # Blend qmd
+    # NBM qmd
+    cut = issue_utc(day)
+    pub = ctx["pub"]
     q = ctx["qmd"].get(day)
     cyc = q["cycle"] if q else None
-    md += ["", f"## National Blend (NBM) 24 h water percentiles, run {T(run_start(day, cyc)) if q else '—'}", ""]
+    md += ["", f"## {NBM_NAME}: 24 h water percentiles, run {T(run_start(day, cyc)) if q else '—'}", ""]
     bl = {}
+    late = set()
     if not q:
-        missing.append("Blend qmd run")
+        missing.append("NBM qmd run")
     else:
         md.append("| Site | 24 h ending | p10 | p50 | p90 |")
         md.append("|---|---|---|---|---|")
@@ -619,18 +752,23 @@ def build_packet(pick, ctx):
                 for end in (z(day + (k - 1) * D1, 0) + D1, z(day + k * D1, 12)):
                     if end <= r0:
                         continue
-                    v = q["vals"].get((c, qmd_lead(r0, end)))
-                    if v and None not in v:
-                        md.append(f"| {c} | {T(end)} | {v[0] / MM:.2f} | {v[1] / MM:.2f} | {v[2] / MM:.2f} |")
-                        bl.setdefault(c, []).append({"end": T(end), "p10": round(v[0] / MM, 3),
-                                                     "p50": round(v[1] / MM, 3), "p90": round(v[2] / MM, 3)})
-    pj["blend_qmd"] = {"run": T(run_start(day, cyc)) if q else None, "periods": bl}
+                    lead = qmd_lead(r0, end)
+                    v = q["vals"].get((c, lead))
+                    if not v or None in v:
+                        continue
+                    if not published_by(pub("qmd", day, cyc, lead), cut):
+                        late.add(f"NBM qmd {T(end)} period (bucket file not shown published before issue)")
+                        continue
+                    md.append(f"| {c} | {T(end)} | {v[0] / MM:.2f} | {v[1] / MM:.2f} | {v[2] / MM:.2f} |")
+                    bl.setdefault(c, []).append({"end": T(end), "p10": round(v[0] / MM, 3),
+                                                 "p50": round(v[1] / MM, 3), "p90": round(v[2] / MM, 3)})
+    pj["nbm_qmd"] = {"run": T(run_start(day, cyc)) if q else None, "periods": bl}
 
     co = ctx["core"].get(day)
-    md += ["", "## National Blend 6 h water (deterministic), by report morning (24 h to 5 am MST)", ""]
+    md += ["", "## NBM 6 h water (deterministic), by report morning (24 h to 5 am MST)", ""]
     cj = {}
     if not co:
-        missing.append("Blend core run")
+        missing.append("NBM core run")
     else:
         r0 = run_start(day, co["cycle"])
         md[-2] += f", run {T(r0)}"
@@ -638,17 +776,26 @@ def build_packet(pick, ctx):
         for c in codes:
             for k in range(1, 8):
                 ends = [z(day + (k - 1) * D1, 18), z(day + k * D1, 0), z(day + k * D1, 6), z(day + k * D1, 12)]
-                vals = [co["vals"].get((c, qmd_lead(r0, e))) for e in ends]
+                vals = []
+                for e in ends:
+                    lead = qmd_lead(r0, e)
+                    v = co["vals"].get((c, lead))
+                    if v is not None and not published_by(pub("core", day, co["cycle"], lead), cut):
+                        late.add(f"NBM core 6 h period ending {T(e)} (bucket file not shown published before issue)")
+                        v = None
+                    vals.append(v)
                 tot = None if None in vals else sum(vals) / MM
                 md.append(f"| {c} | {L(day + k * D1)} | " + " | ".join(fmt(None if v is None else v / MM) for v in vals)
                           + f" | {fmt(tot)} |")
                 cj.setdefault(c, []).append({"morning": L(day + k * D1), "six_hourly": [None if v is None else round(v / MM, 3) for v in vals]})
-    pj["blend_core"] = cj
+    pj["nbm_core"] = cj
+    missing += sorted(late)
 
     # global models
     md += ["", "## Global models: water per report morning (24 h to 5 am MST), at the site's grid point", "",
-           "Stitched from Open-Meteo's archive as the backtest does; `~` = some hours came from a run newer than "
-           "06:00 MT on day 0 allows (approximate); `refused` = lead not trusted in the archive.", "",
+           "Stitched from Open-Meteo's archive as the backtest does, read under its issue cutoff counted from day 0 "
+           "(every hour from a run started by 5 pm MT on day -1). `cutoff` = an hour could only come from a newer "
+           "run: left out. `refused` = lead not trusted in the archive.", "",
            "| Site | Model | " + " | ".join(L(day + k * D1) for k in range(1, 7)) + " |",
            "|---|---|" + "---|" * 6]
     mj = {}
@@ -661,14 +808,14 @@ def build_packet(pick, ctx):
                     mj.setdefault(c, {}).setdefault(bs.MODELS[m]["label"], []).append(None)
                     continue
                 r = model_morning(m, ctx["models"][m][c], day, k)
-                if r is None:
-                    cells.append("—")
-                    missing.append(f"{bs.MODELS[m]['label']} {c} {L(day + k * D1)}")
+                if r is None or r["approximate"]:
+                    cells.append("—" if r is None else "cutoff")
+                    missing.append(f"{bs.MODELS[m]['label']} {c} {L(day + k * D1)}"
+                                   + ("" if r is None else " (newer than the issue cutoff: left out)"))
                     mj.setdefault(c, {}).setdefault(bs.MODELS[m]["label"], []).append(None)
                 else:
-                    cells.append(("~" if r["approximate"] else "") + f"{r['mm'] / MM:.2f}")
-                    mj.setdefault(c, {}).setdefault(bs.MODELS[m]["label"], []).append(
-                        {"in": round(r["mm"] / MM, 3), "approximate": r["approximate"]})
+                    cells.append(f"{r['mm'] / MM:.2f}")
+                    mj.setdefault(c, {}).setdefault(bs.MODELS[m]["label"], []).append({"in": round(r["mm"] / MM, 3)})
             md.append(f"| {c} | {bs.MODELS[m]['label']} | " + " | ".join(cells) + " |")
     pj["models"] = mj
 
@@ -676,12 +823,16 @@ def build_packet(pick, ctx):
     season = season_of(day)
     hr = ctx["hrrr"](season, day)
     points = [t["triplet"] for s in sites for t in s["stations"]] + HRRR_RESORT_POINTS[region]
-    md += ["", "## HRRR runs of day 0: water and model snow (10:1-free, the model's own) at points", "",
+    md += ["", "## HRRR runs of day 0: water and model snow (the model's own) at points", "",
            "| Point | Run | Window | Water | Model snow (in) |", "|---|---|---|---|---|"]
     hj = []
     for cy in (0, 12):
         run = z(day, cy)
         key = f"{day:%Y%m%d}{cy:02d}"
+        files = sorted({b_ for _, b_ in HRRR_WINDOWS[cy]} | {a_ for a_, _ in HRRR_WINDOWS[cy] if a_})
+        if not all(published_by(pub("hrrr", day, f"{cy:02d}", lead), cut) for lead in files):
+            missing.append(f"HRRR {cy:02d}z run of day 0 (not shown published before issue)")
+            continue
         got = False
         for p in points:
             tot = hr.get((key, p))
@@ -700,17 +851,16 @@ def build_packet(pick, ctx):
             missing.append(f"HRRR {cy:02d}z run of day 0 (not stored)")
     pj["hrrr"] = hj
 
-    # 700 hPa analysis before issue
-    md += ["", "## 700 hPa at the sites (GFS lead-0 analysis, every 3 h, up to issue)", "",
+    # 700 hPa lead 0 (the weather that happened): up to 12Z on D only
+    md += ["", "## 700 hPa at the sites (GFS lead-0 analysis, every 3 h, up to 12Z on day 0)", "",
            "| Site | Time | Temp °C | Wind kt | Dir ° |", "|---|---|---|---|---|"]
-    start = dt.datetime(day.year, day.month, day.day, tzinfo=MT).astimezone(UTC) - 2 * D1
-    cut = issue_utc(day)
+    start = z(day - 2 * D1, 0)
     lj = {}
     for c in codes:
         l0 = ctx["l0"](c)
         t = start
         n = 0
-        while t <= cut:
+        while t <= L0_LAST(day):
             v = l0.get(t)
             if v and None not in v:
                 md.append(f"| {c} | {T(t)} | {v[0]:.1f} | {v[1]:.0f} | {v[2]:.0f} |")
@@ -764,7 +914,8 @@ def build_packet(pick, ctx):
 
 
 def check_packet(md, pj, day):
-    """Refuses a packet showing the year: the issue season's years, any ISO date, or a year-like string."""
+    """Refuses a packet showing the year (the issue season's years, any ISO date, a year-like string), saying "Blend"
+    in its own text, or naming a set or stratum."""
     js = json.dumps(pj)
     bad = []
     y0 = day.year
@@ -779,6 +930,11 @@ def check_packet(md, pj, day):
     for s in (md, js):
         if leaks(s):
             bad.append("year-like: " + ",".join(sorted(set(leaks(s)))))
+    own = re.sub(r"```.*?```", "", md, flags=re.S)          # our own text: the rows template and AFDs removed
+    if "Blend" in own.replace(NBM_NAME, ""):
+        bad.append('"Blend" in packet text (say NBM)')
+    if set(pj) & {"set", "stratum", "trigger", "blend_p50_in"} or re.search(r"(?i)\b(surprise|stratum|strata)\b", own):
+        bad.append("set or stratum shown")
     return sorted(set(bad))
 
 
@@ -821,14 +977,25 @@ def cmd_packet(a):
            "refused": refused, "hrrr": hrrr, "l0": l0f,
            "snotel": lambda trip, day: snotel_before(trip, day, cache=a.cache),
            "afd": lambda off, day: last_afd(off, day, cache=a.cache)}
+    pub = PubTimes(a.cache)
+    keys = set()
+    for p in picks:
+        d = p["day"]
+        for kind, store in (("qmd", ctx["qmd"]), ("core", ctx["core"])):
+            if d in store:
+                keys |= {(kind, d, store[d]["cycle"], lead) for (_, lead) in store[d]["vals"]}
+        keys |= {("hrrr", d, f"{cy:02d}", lead) for cy, ws in HRRR_WINDOWS.items() for w in ws for lead in w if lead}
+    pub.prefetch(sorted(keys))
+    ctx["pub"] = pub
     pdir = out / "packets"
     pdir.mkdir(parents=True, exist_ok=True)
-    manifest = {"inputs": INPUTS_VERSION, "seed": SEED, "packets": {}}
+    manifest = {"code": f"research/replay-code {a.code or '?'} (pipeline/replay.py)", "inputs": INPUTS_VERSION,
+                "seed": SEED, "packets": {}}
     for p in picks:
         md, pj = build_packet(p, ctx)
         bad = check_packet(md, pj, p["day"])
         if bad:
-            raise SystemExit(f"{p['replay_id']}: packet shows the year ({bad}); not written")
+            raise SystemExit(f"{p['replay_id']}: packet refused ({bad}); not written")
         (pdir / f"{p['replay_id']}.md").write_text(md)
         (pdir / f"{p['replay_id']}.json").write_text(json.dumps(pj, indent=1, ensure_ascii=False) + "\n")
         manifest["packets"][p["replay_id"]] = {
@@ -855,141 +1022,198 @@ def cmd_cases(a):
     print(f"cases copied to {dst}, {len(ex)} excluded")
 
 
-# ---------------------------------------------------------------- cmd: asnow (Blend baseline)
-BASE_COLS = ["replay_id", "region", "issue_date", "site", "kind", "date", "nbm_run", "lead_h", "valid_start_utc",
-             "valid_end_utc", "offset_h", "clock", "asnow_in", "asnow_p10_in", "asnow_p50_in", "asnow_p90_in",
-             "qmd_p10_in", "qmd_p50_in", "qmd_p90_in"]
+# ---------------------------------------------------------------- cmd: baseline (NBM snow and water)
+BASE_COLS = ["replay_id", "region", "issue_date", "site", "kind", "date", "nbm_run", "periods", "valid_start_utc",
+             "valid_end_utc", "offset_h", "asnow_in", "qmd_p10_in", "qmd_p50_in", "qmd_p90_in"]
+LEFT_COLS = ["replay_id", "region", "issue_date", "site", "date", "reason"]
+NO_CLOCK = "no confirmed report clock (obs.json has no report_mt)"
+OFF_HOUR = "the run's snowfall periods do not start and end on the report hour"
+NO_RECORD = "ASNOW record missing in the 06z run"
+HOURLY_TO = 36      # the 06z core run's 1 h ASNOW periods end at f001..f036 (.idx, checked Jan 2025)
+SIX_EVERY = 6       # its 6 h ASNOW periods end every 6 h from the run (00/06/12/18Z for a 06z run)
 
 
 def report_end_utc(report_mt, m):
-    """(UTC end of report morning M, clock). report_mt 'HH:MM' (Mountain local) or 'HH:MM MST' (standard all year);
-    a site with none is mapped as 05:00 local and marked 'assumed'."""
-    clock = "stated"
+    """UTC end of report morning M at a stake, or None when obs.json states no report clock. report_mt 'HH:MM'
+    (Mountain local) or 'HH:MM MST' (standard time all year)."""
     if not report_mt:
-        report_mt, clock = "05:00", "assumed"
+        return None
     hh, mm = (int(x) for x in report_mt.split()[0].split(":"))
     tz = dt.timezone(dt.timedelta(hours=-7)) if report_mt.endswith("MST") else MT
-    return dt.datetime(m.year, m.month, m.day, hh, mm, tzinfo=tz).astimezone(UTC), clock
+    return dt.datetime(m.year, m.month, m.day, hh, mm, tzinfo=tz).astimezone(UTC)
 
 
-def asnow_records(recs, lead):
-    """{name: record} for the 24 h ASNOW ending at `lead`: 'bare' (ftime 'A-B hour acc fcst', no label: the
-    deterministic record, template 4.8) and p10/p50/p90 (ftime 'A-B hour acc@(fcst,dt=24 hour),...', label 'N% level').
-    Probability records ('prob >x') are skipped. Raises if the bare record is absent or any wanted one is listed twice."""
-    out = {}
-    for r in recs:
-        if r["var"] != "ASNOW" or r["level"] != "surface":
-            continue
-        m = re.match(r"(\d+)-(\d+) hour acc", r["ftime"])
-        if not m or (int(m.group(1)), int(m.group(2))) != (lead - 24, lead):
-            continue
-        name = None
-        if r["ftime"].endswith("hour acc fcst") and r["extra"] == "":
-            name = "bare"
-        elif "acc@" in r["ftime"]:
-            lv = re.fullmatch(r"(\d+)% level", r["extra"])
-            if lv and int(lv.group(1)) in (10, 50, 90):
-                name = f"p{lv.group(1)}"
-        if name is None:
-            continue
-        if name in out:
-            raise ValueError(f"ASNOW {name} ending f{lead:03d} listed twice")
-        out[name] = r
-    if "bare" not in out:
-        raise ValueError(f"no deterministic 24 h ASNOW ending f{lead:03d}")
+def run_periods(hourly_to=HOURLY_TO, six=SIX_EVERY, last=264):
+    """{(start lead, end lead)} of the deterministic ASNOW periods a 06z core run holds."""
+    return {(h - 1, h) for h in range(1, hourly_to + 1)} | {(h - six, h) for h in range(six, last + 1, six)}
+
+
+def tile(a, b, periods):
+    """The run's periods that exactly cover leads a..b (6 h ones where they fit, 1 h otherwise), or None when the
+    window's start or end does not fall on a period boundary the run can reach."""
+    if a < 0 or b <= a:
+        return None
+    out, t = [], a
+    while t < b:
+        if t + 6 <= b and (t, t + 6) in periods:
+            out.append((t, t + 6))
+            t += 6
+        elif (t, t + 1) in periods:
+            out.append((t, t + 1))
+            t += 1
+        else:
+            return None
     return out
 
 
-def decode_asnow(msg, run, lead, pct, grid):
+def snow_window(day, cyc, report_mt, m):
+    """(periods, reason) for report morning M of a stake from the run `cyc`z of D. reason None = kept."""
+    end = report_end_utc(report_mt, m)
+    if end is None:
+        return None, NO_CLOCK
+    r0 = run_start(day, cyc)
+    if end.minute or (end - r0).total_seconds() % 3600:
+        return None, OFF_HOUR
+    b = int((end - r0).total_seconds() // 3600)
+    ps = tile(b - 24, b, run_periods())
+    return (ps, None) if ps else (None, OFF_HOUR)
+
+
+def asnow_record(recs, a, b):
+    """The deterministic ASNOW record for leads a-b in a core file's .idx (ftime 'a-b hour acc fcst', no label;
+    percentile and probability records skipped), or None. Raises if it is listed twice."""
+    got = [r for r in recs if r["var"] == "ASNOW" and r["level"] == "surface" and r["extra"] == ""
+           and r["ftime"] == f"{a}-{b} hour acc fcst"]
+    if len(got) > 1:
+        raise ValueError(f"ASNOW {a}-{b} h listed twice")
+    return got[0] if got else None
+
+
+def decode_asnow(msg, run, a, b, grid):
     import numpy as np
     import pygrib
     g = pygrib.fromstring(msg)
     got = (g.analDate, g["stepUnits"], g["startStep"], g["endStep"])
-    if got != (run, 1, lead - 24, lead):
-        raise ValueError(f"message is {got}, wanted {run} {lead - 24}-{lead} h")
+    if got != (run, 1, a, b):
+        raise ValueError(f"message is {got}, wanted {run} {a}-{b} h")
     # GRIB2 0/1/29 is "total snowfall" in metres (WMO table 4.2); pygrib's tables print its units as "unknown"
     if (g["discipline"], g["parameterCategory"], g["parameterNumber"]) != (0, 1, 29):
         raise ValueError(f"parameter {g['discipline']}/{g['parameterCategory']}/{g['parameterNumber']} is not 0/1/29")
-    if pct is not None and int(g["percentileValue"]) != pct:
-        raise ValueError(f"percentile {g['percentileValue']} != {pct}")
-    if pct is None and g["productDefinitionTemplateNumber"] != 8:
-        raise ValueError("expected a plain forecast (template 4.8)")
+    if g["productDefinitionTemplateNumber"] != 8:
+        raise ValueError("expected a plain accumulated forecast (template 4.8)")
     pts = grid.locate(g)
     v = g.values
     return {c: (None if np.ma.is_masked(v[p["ij"]]) else float(v[p["ij"]])) for c, p in pts.items()}
 
 
-def cmd_asnow(a):
+def water_rows(pick, q, site):
+    """NBM water rows for SNOTEL days D+1..D+3 from the stored 06z qmd run: [(date, lead, offset_h, (p10, p50, p90))]."""
+    day = pick["day"]
+    out = []
+    for k in (1, 2, 3):
+        s_ = day + k * D1
+        lead, off = snotel_day_lead(q["cycle"], day, s_)
+        out.append((s_, lead, off, q["vals"].get((site, lead))))
+    return out
+
+
+def cmd_baseline(a):
     import blend_archive_fetch as baf
     rd, out = pathlib.Path(a.rd), pathlib.Path(a.out)
     picks = read_picks(out / "picks.csv")
     obs_cfg = json.loads((pathlib.Path(a.main) / "pipeline" / "obs.json").read_text())
     flow_sites = json.loads((pathlib.Path(a.main) / "pipeline" / "flow.json").read_text())["sites"]
-    qmd, core = load_blend(rd, "qmd"), load_blend(rd, "core")
+    qmd = load_blend(rd, "qmd")
     client, grid = baf.Client(threads=4), baf.Grid(flow_sites)
-    rows = []
+    rows, left = [], []
     for p in picks:
-        day = p["day"]
-        cyc = core[day]["cycle"]
+        day, cyc = p["day"], QMD_CYCLE
         run = dt.datetime(day.year, day.month, day.day, int(cyc))
-        snow = {}
-        for k in (1, 2, 3):
-            lead = 24 * k + 12 - int(cyc)
-            path = baf.file_path(day, cyc, "core", lead)
-            recs = asnow_records(baf.parse_idx(client.get(path + ".idx").decode()), lead)
-            for name, r in recs.items():
-                vals = decode_asnow(client.get(path, r["offset"], r["end"]), run, lead,
-                                    None if name == "bare" else int(name[1:]), grid)
-                snow[(k, name)] = vals
-            snow[(k, "lead")] = lead
         q = qmd[day]
-        r0 = run_start(day, q["cycle"])
+        if q["cycle"] != QMD_CYCLE:
+            raise SystemExit(f"{p['replay_id']}: stored qmd run is {q['cycle']}z, not {QMD_CYCLE}z")
+        plan = {}
         for site in REGIONS[p["region"]]:
             prim = next(r for r in obs_cfg["reports"][site] if r.get("primary"))
             for k in (1, 2, 3):
                 m = day + k * D1
-                end, clock = report_end_utc(prim.get("report_mt"), m)
-                nb_end = z(m, 12)
-                qv = qmd_morning(q, day, site, k) or (None, None, None)
-                sv = [snow.get((k, n), {}).get(site) for n in ("bare", "p10", "p50", "p90")]
-                rows.append([p["replay_id"], p["region"], p["issue_date"], site, "morning", m.isoformat(),
-                             f"{day:%Y%m%d}{cyc}z core", snow[(k, "lead")], (nb_end - 24 * H).strftime("%Y-%m-%dT%HZ"),
-                             nb_end.strftime("%Y-%m-%dT%HZ"), int((end - nb_end).total_seconds() // 3600), clock,
-                             *["" if v is None else f"{v * 39.3701:.2f}" for v in sv],
-                             *["" if v is None else f"{v / MM:.3f}" for v in qv]])
-                lead, off = snotel_day_lead(q["cycle"], day, m)
-                qv = q["vals"].get((site, lead)) or (None, None, None)
+                ps, why = snow_window(day, cyc, prim.get("report_mt"), m)
+                if why:
+                    left.append([p["replay_id"], p["region"], p["issue_date"], site, m.isoformat(), why])
+                else:
+                    plan[(site, m)] = ps
+        idx, vals = {}, {}
+        for pa, pb in sorted({x for ps in plan.values() for x in ps}):
+            path = baf.file_path(day, cyc, "core", pb)
+            if pb not in idx:
+                try:
+                    idx[pb] = baf.parse_idx(client.get(path + ".idx").decode())
+                except baf.NotFound:
+                    idx[pb] = []
+            rec = asnow_record(idx[pb], pa, pb)
+            if rec is not None:
+                vals[(pa, pb)] = decode_asnow(client.get(path, rec["offset"], rec["end"]), run, pa, pb, grid)
+        r0 = run_start(day, cyc)
+        for (site, m), ps in sorted(plan.items()):
+            got = [vals.get(x, {}).get(site) for x in ps]
+            if None in got:
+                left.append([p["replay_id"], p["region"], p["issue_date"], site, m.isoformat(), NO_RECORD])
+                continue
+            rows.append([p["replay_id"], p["region"], p["issue_date"], site, "snow_morning", m.isoformat(),
+                         f"{day:%Y%m%d}{cyc}z core", "+".join(f"f{x:03d}-f{y:03d}" for x, y in ps),
+                         (r0 + ps[0][0] * H).strftime("%Y-%m-%dT%HZ"), (r0 + ps[-1][1] * H).strftime("%Y-%m-%dT%HZ"),
+                         0, f"{sum(got) * 39.3701:.2f}", "", "", ""])
+        for site in REGIONS[p["region"]]:
+            for s_, lead, off, v in water_rows(p, q, site):
                 e = r0 + lead * H
-                rows.append([p["replay_id"], p["region"], p["issue_date"], site, "snotel_day", m.isoformat(),
-                             f"{day:%Y%m%d}{q['cycle']}z qmd", lead, (e - 24 * H).strftime("%Y-%m-%dT%HZ"),
-                             e.strftime("%Y-%m-%dT%HZ"), off, "snotel", "", "", "", "",
-                             *["" if v is None else f"{v / MM:.3f}" for v in qv]])
-        print(f"{p['replay_id']}: ASNOW {day} {cyc}z done ({client.requests} requests, {client.bytes / 1e6:.0f} MB)", flush=True)
+                v = v if v and None not in v else (None, None, None)
+                rows.append([p["replay_id"], p["region"], p["issue_date"], site, "snotel_day", s_.isoformat(),
+                             f"{day:%Y%m%d}{q['cycle']}z qmd", f"f{lead - 24:03d}-f{lead:03d}",
+                             (e - 24 * H).strftime("%Y-%m-%dT%HZ"), e.strftime("%Y-%m-%dT%HZ"), off, "",
+                             *["" if x is None else f"{x / MM:.3f}" for x in v]])
+        print(f"{p['replay_id']}: {day} {cyc}z: {sum(1 for r in rows if r[0] == p['replay_id'] and r[4] == 'snow_morning')} "
+              f"snow rows ({client.requests} requests, {client.bytes / 1e6:.0f} MB)", flush=True)
+    rows.sort(key=lambda r: (r[0], r[4], r[3], r[5]))
     write_csv(out / "baseline.csv", BASE_COLS, rows)
+    write_csv(out / "baseline_left_out.csv", LEFT_COLS, left)
+    kept = sum(1 for r in rows if r[4] == "snow_morning")
+    print(f"NBM snow rows kept {kept}; left out {len(left)}:")
+    for why in sorted({x[-1] for x in left}):
+        print(f"  {why}: {sum(1 for x in left if x[-1] == why)}")
 
 
 # ---------------------------------------------------------------- scoring
-# ---- RESORT RECORD MAPPING: adjust to the real header of private/resort_daily_snow*.csv ----
-# The reader takes one row per resort per report morning. Keys are what the scorer needs; values are the
-# column names in the file. "status" may be None: then a row with a number counts as reported and a blank as missing.
+# ======== RESORT RECORD MAPPING: SET BEFORE SCORING (the real files are private and were not seen) ========
+# The reader takes one row per resort per report morning. Keys are what the scorer needs; values are the column names
+# in each file. "status" may be None: then a row with a number counts as reported and a blank as missing.
+# RESORT_COLUMNS_BY_FILE holds the two real private files (Colorado and WY/UT); a None anywhere in an entry makes
+# `score` refuse that file until the mapping is set. Any other file name (the test fixture) uses RESORT_COLUMNS.
 RESORT_COLUMNS = {"resort": "resort", "date": "date", "snow": "snow_in", "status": "status"}
+RESORT_COLUMNS_BY_FILE = {
+    "resort_daily_snow.csv": {"resort": None, "date": None, "snow": None, "status": None},        # Colorado: SET ME
+    "resort_daily_snow_wy_ut.csv": {"resort": None, "date": None, "snow": None, "status": None},  # WY/UT: SET ME
+}
 RESORT_STATUS_OK = {"reported"}        # status values that count as a verified report (anything else: unscorable)
-# The name each site's scored stake has in the resort record (obs.json "reports" primary entry).
+# The name each site's scored stake has in the resort record (obs.json "reports" primary entry): SET/CHECK ME.
 RESORT_NAME = {"CLN": "Alta", "JHRV": "Jackson Hole Rendezvous Bowl", "GTFM": "Grand Targhee",
                "STORM": "Steamboat Summit", "CABTP": "Winter Park", "SCEC2": "Arapahoe Basin",
                "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
-# ---- end of mapping ----
+# ======== end of mapping ========
+LEAK_YEAR_COL = "recognized"                  # leak check: the session named the year (yes/no)
+LEAK_GUESS_COL = "leak_guess_within_20pct"    # leak check: its D+1..D+3 snow guess within 20% (description only)
 
 try:  # PR 51's definitions, when merged (score_forecasts.py "Slices")
-    from score_forecasts import (SLICE_BIG, SLICE_WET, SLICE_LEADS, SLICE_THIN, READING_ROWS, READING_STORMS,  # noqa: E402
-                                 SLICE_REGION, lead_slice)
+    from score_forecasts import (SLICE_BIG, SLICE_WET, SLICE_HUGE, SLICE_LEADS, SLICE_THIN, READING_ROWS,  # noqa: E402
+                                 READING_STORMS, SLICE_REGION, lead_slice)
     SLICES_FROM = "score_forecasts.py"
-except ImportError:  # mirror of PR 51 (scorecard/slices, 4e57acd); test_replay.py compares when both exist
-    SLICE_BIG, SLICE_WET = 6.0, 1.0
+except ImportError:  # mirror of PR 51 at scorecard/slices bbbe98b; test_replay.py compares when both exist
+    SLICE_BIG = 6.0                     # the 6"+ slice (ROADMAP §1 Tier 3 bar)
+    SLICE_WET = 3.0                     # the 3"+ slice, and a storm morning (was 1")
+    SLICE_HUGE = 12.0                   # the 12"+ slice: description only, never graded
     SLICE_LEADS = (("lead 1", 1, 1), ("lead 2-3", 2, 3), ("lead 4-7", 4, 7))
     SLICE_THIN, READING_ROWS, READING_STORMS = 20, 30, 30
     SLICE_REGION = dict(bs.REGION)
-    SLICES_FROM = "mirror of PR 51"
+    SLICES_FROM = "mirror of PR 51 (scorecard/slices bbbe98b)"
 
     def lead_slice(lead):
         for name, a_, b_ in SLICE_LEADS:
@@ -1004,8 +1228,8 @@ def in_amount_slice(x, t):
 
 
 def storm_ids(rows):
-    """PR 51 storm_ids: per region, runs of consecutive report mornings holding a 1"+ row; rows under 1" both ways
-    get none. Keys: x['key']."""
+    """PR 51 storm_ids: per region, runs of consecutive report mornings holding a 3"+ (SLICE_WET) row; rows under it
+    both ways get none. Keys: x['key']."""
     wet = {}
     for x in rows:
         if in_amount_slice(x, SLICE_WET):
@@ -1020,16 +1244,9 @@ def storm_ids(rows):
             for x in rows if in_amount_slice(x, SLICE_WET)}
 
 
-def binom_p(k, n, p):
-    """Exact two-sided binomial P (sum of outcomes no more likely than k)."""
-    if n == 0:
-        return None
-    pr = [math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(n + 1)]
-    return min(1.0, sum(x for x in pr if x <= pr[k] * (1 + 1e-9)))
-
-
-def votes(xs, unit, test):
-    """(yes, no) storm-majority votes: test(x) -> True/False/None (None: no vote from that row)."""
+def per_storm(xs, unit, test):
+    """Description only, no test (PLAN §7): (storms where most rows say yes, most say no, split) and (rows yes, no).
+    test(x) -> True/False/None (None: the row says nothing)."""
     by = {}
     for x in xs:
         v = test(x)
@@ -1037,13 +1254,16 @@ def votes(xs, unit, test):
             by.setdefault(unit[x["key"]], []).append(v)
     yes = sum(1 for vs in by.values() if sum(vs) * 2 > len(vs))
     no = sum(1 for vs in by.values() if sum(vs) * 2 < len(vs))
-    return yes, no
+    rows_yes = sum(sum(vs) for vs in by.values())
+    rows_n = sum(len(vs) for vs in by.values())
+    return (yes, no, len(by) - yes - no), (rows_yes, rows_n - rows_yes)
 
 
 def status(n, storms):
     if n < SLICE_THIN:
         return "thin: counts only"
-    return "reading size" if n >= READING_ROWS and storms >= READING_STORMS else "description"
+    return "reading size (still a description in this batch)" if n >= READING_ROWS and storms >= READING_STORMS \
+        else "description"
 
 
 def resolve_day(v, day0):
@@ -1060,16 +1280,25 @@ def nnum(x):
     return v if math.isfinite(v) and v >= 0 else None
 
 
+def resort_columns(path):
+    cols = RESORT_COLUMNS_BY_FILE.get(pathlib.Path(path).name, RESORT_COLUMNS)
+    if any(cols.get(k) is None for k in ("resort", "date", "snow")) or "status" not in cols:
+        raise SystemExit(f"refused: set RESORT_COLUMNS_BY_FILE[{pathlib.Path(path).name!r}] in replay.py to the "
+                         "file's real header before scoring")
+    return cols
+
+
 def read_resort(paths, cols=None, ok=None):
-    cols, ok = cols or RESORT_COLUMNS, ok or RESORT_STATUS_OK
+    ok = ok or RESORT_STATUS_OK
     out = {}
     for p in paths:
+        c = cols or resort_columns(p)
         with open(p) as fh:
             for r in csv.DictReader(fh):
-                st = r.get(cols["status"], "").strip().lower() if cols.get("status") else None
-                v = nnum(r.get(cols["snow"]))
+                st = r.get(c["status"], "").strip().lower() if c.get("status") else None
+                v = nnum(r.get(c["snow"]))
                 good = v is not None and (st is None or st in ok)
-                out[(r[cols["resort"]].strip(), dt.date.fromisoformat(r[cols["date"]].strip()))] = v if good else None
+                out[(r[c["resort"]].strip(), dt.date.fromisoformat(r[c["date"]].strip()))] = v if good else None
     return out
 
 
@@ -1082,25 +1311,37 @@ def snotel_new_water(path):
     return {t: bs.snotel_water(a) for t, a in acc.items()}
 
 
+def yesno(v):
+    return (v or "").strip().lower() == "yes"
+
+
 def score_rows(rows, picks, base, resort, water, obs_cfg):
-    """Scores replay rows. Returns the per-row dicts (exact numbers: private)."""
+    """Scores replay rows. Returns (per-row dicts (exact numbers: private), NBM single-day water ranges beside
+    SNOTEL for D+1..D+3 (private))."""
     pk = {p["replay_id"]: p for p in picks}
     stations = {s["code"]: [t["triplet"] for t in s["stations"]] for s in obs_cfg["sites"]}
-    bmorn = {(b["replay_id"], b["site"], b["date"]): b for b in base if b["kind"] == "morning"}
+    bmorn = {(b["replay_id"], b["site"], b["date"]): b for b in base if b["kind"] == "snow_morning"}
     bday = {(b["replay_id"], b["site"], b["date"]): b for b in base if b["kind"] == "snotel_day"}
+
+    def obs_day(site, dd):
+        v = [water.get(t, {}).get(dd) for t in stations[site]]
+        return None if None in v else sum(v) / len(v)
+
     out = []
     for i, r in enumerate(rows):
         p = pk[r["replay_id"]]
         d0 = p["day"]
         x = {"key": i, "replay_id": r["replay_id"], "site": r["site"], "set": p["set"], "season": p["season"],
-             "stratum": p["stratum"], "region": p["region"], "recognized": (r.get("recognized") or "").lower() == "yes",
-             "in_sample": (r.get("in_sample") or p["in_sample"]).lower() == "yes", "method": r.get("method", ""),
+             "stratum": p["stratum"], "region": p["region"], "recognized": yesno(r.get(LEAK_YEAR_COL)),
+             "leak_guess": (r.get(LEAK_GUESS_COL) or "").strip().lower(),
+             "in_sample": yesno(r.get("in_sample") or p["in_sample"]), "method": r.get("method", ""),
              "snow_ml": nnum(r.get("snow_ml")), "snow_lo": nnum(r.get("snow_lo")), "snow_hi": nnum(r.get("snow_hi")),
              "reason": ""}
         x["snow_from"], x["snow_to"] = resolve_day(r["snow_from"], d0), resolve_day(r["snow_to"], d0)
         x["start"], x["end"] = resolve_day(r["start"], d0), resolve_day(r["end"], d0)
         x["lead"] = (x["snow_from"] - d0).days
         mornings = [x["snow_from"] + n * D1 for n in range((x["snow_to"] - x["snow_from"]).days + 1)]
+        x["single_morning"] = len(mornings) == 1
         obs = [resort.get((RESORT_NAME[r["site"]], m)) for m in mornings]
         ranged = None not in (x["snow_ml"], x["snow_lo"], x["snow_hi"]) and x["snow_lo"] <= x["snow_hi"]
         x["counted"] = ranged and None not in obs
@@ -1110,34 +1351,41 @@ def score_rows(rows, picks, base, resort, water, obs_cfg):
             x["reason"] = "a morning not reported"
         x["obs_snow"] = sum(obs) if x["counted"] else None
         bs_ = [bmorn.get((r["replay_id"], r["site"], m.isoformat())) for m in mornings]
-        x["blend_snow"] = None if None in bs_ or any(b["asnow_in"] == "" for b in bs_) else sum(float(b["asnow_in"]) for b in bs_)
-        bp = None if None in bs_ or any(b["asnow_p10_in"] == "" or b["asnow_p90_in"] == "" for b in bs_) else (
-            sum(float(b["asnow_p10_in"]) for b in bs_), sum(float(b["asnow_p90_in"]) for b in bs_))
+        x["blend_snow"] = None if None in bs_ else sum(float(b["asnow_in"]) for b in bs_)
         if x["counted"]:
             o = x["obs_snow"]
             x["hit"] = x["snow_lo"] <= o <= x["snow_hi"]
             x["err"] = x["snow_ml"] - o
             x["blend_err"] = None if x["blend_snow"] is None else x["blend_snow"] - o
             x["closer"] = None if x["blend_err"] is None or abs(x["err"]) == abs(x["blend_err"]) else abs(x["err"]) < abs(x["blend_err"])
-            x["blend_hit"] = None if bp is None else bp[0] <= o <= bp[1]
-        # water
+        # water: lead-2 = the two p50s added, no NBM range; a single day gets the NBM's p10-p90 beside ours
         wml, wlo, whi = nnum(r.get("water_ml")), nnum(r.get("water_lo")), nnum(r.get("water_hi"))
         days = [x["start"] + n * D1 for n in range((x["end"] - x["start"]).days + 1)]
-        per = [[water.get(t, {}).get(dd) for t in stations[r["site"]]] for dd in days]
-        x["obs_water"] = None if any(None in v for v in per) else sum(sum(v) / len(v) for v in per)
+        per = [obs_day(r["site"], dd) for dd in days]
+        x["obs_water"] = None if None in per else sum(per)
         bw = [bday.get((r["replay_id"], r["site"], dd.isoformat())) for dd in days]
-        bwv = None if None in bw or any(b["qmd_p50_in"] == "" for b in bw) else [
-            tuple(float(b[k]) for k in ("qmd_p10_in", "qmd_p50_in", "qmd_p90_in")) for b in bw]
-        x["blend_water"] = None if bwv is None else sum(v[1] for v in bwv)
+        x["blend_water"] = None if None in bw or any(b["qmd_p50_in"] == "" for b in bw) else sum(float(b["qmd_p50_in"]) for b in bw)
+        brange = (float(bw[0]["qmd_p10_in"]), float(bw[0]["qmd_p90_in"])) if (
+            len(days) == 1 and bw[0] and bw[0]["qmd_p10_in"] != "" and bw[0]["qmd_p90_in"] != "") else None
         x["water_counted"] = None not in (wml, wlo, whi, x["obs_water"]) and wlo <= whi
         if x["water_counted"]:
             ow = x["obs_water"]
             x["water_hit"] = wlo <= ow <= whi
             x["water_err"] = wml - ow
-            x["blend_water_hit"] = None if bwv is None else sum(v[0] for v in bwv) <= ow <= sum(v[2] for v in bwv)
-            x["blend_water_err"] = None if bwv is None else x["blend_water"] - ow
+            x["blend_water_hit"] = None if brange is None else brange[0] <= ow <= brange[1]
+            x["blend_water_err"] = None if x["blend_water"] is None else x["blend_water"] - ow
         out.append(x)
-    return out
+    days_out = []
+    for (rid, site, date), b in sorted(bday.items()):
+        if rid not in pk or b["qmd_p10_in"] == "" or b["qmd_p90_in"] == "":
+            continue
+        dd = dt.date.fromisoformat(date)
+        ow = obs_day(site, dd)
+        if ow is None:
+            continue
+        days_out.append({"replay_id": rid, "site": site, "set": pk[rid]["set"], "day": (dd - pk[rid]["day"]).days,
+                         "hit": float(b["qmd_p10_in"]) <= ow <= float(b["qmd_p90_in"])})
+    return out, days_out
 
 
 def membership(x, t):
@@ -1146,10 +1394,10 @@ def membership(x, t):
     return "both" if f and o else "forecast_only" if f else "reported_only" if o else ""
 
 
-PUBLIC_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "recognized", "in_sample", "counted",
-               "unscorable_reason", "snow_hit", "slice_6in", "slice_1in", "membership_6in", "membership_1in",
-               "lead_slice", "closer_than_blend", "blend_snow_hit", "obs_snow_if_6in_plus", "water_hit",
-               "blend_water_hit"]
+PUBLIC_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "recognized", "leak_guess_within_20pct",
+               "in_sample", "counted", "unscorable_reason", "snow_hit", "slice_6in", "slice_3in", "slice_12in",
+               "membership_6in", "membership_3in", "membership_12in", "lead_slice", "closer_than_nbm",
+               "obs_snow_single_morning_6in_plus", "water_hit", "nbm_water_hit_single_day"]
 PRIVATE_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "snow_from", "snow_to", "snow_ml", "snow_lo",
                 "snow_hi", "obs_snow", "blend_snow", "err", "blend_err", "hit", "closer", "start", "end",
                 "obs_water", "blend_water", "water_err", "blend_water_err", "water_hit", "blend_water_hit", "reason"]
@@ -1159,16 +1407,20 @@ def yn(v):
     return "" if v is None else ("yes" if v else "no")
 
 
+def public_obs(x):
+    """The observed amount a public row may carry: a single report morning of 6"+ (public in stakes/), never a sum."""
+    return f"{x['obs_snow']:g}" if x["counted"] and x["single_morning"] and x["obs_snow"] >= SLICE_BIG else ""
+
+
 def public_row(x):
     c = x["counted"]
     return [x["replay_id"], x["site"], x["lead"], x["set"], x["stratum"], x["season"], yn(x["recognized"]),
-            yn(x["in_sample"]), yn(c), x["reason"], yn(x.get("hit")) if c else "",
-            yn(in_amount_slice(x, SLICE_BIG)) if c else "", yn(in_amount_slice(x, SLICE_WET)) if c else "",
-            membership(x, SLICE_BIG) if c else "", membership(x, SLICE_WET) if c else "",
+            x["leak_guess"], yn(x["in_sample"]), yn(c), x["reason"], yn(x.get("hit")) if c else "",
+            *[yn(in_amount_slice(x, t)) if c else "" for t in (SLICE_BIG, SLICE_WET, SLICE_HUGE)],
+            *[membership(x, t) if c else "" for t in (SLICE_BIG, SLICE_WET, SLICE_HUGE)],
             (lead_slice(x["lead"]) or "") if c else "",
             ("tie" if x.get("closer") is None and x.get("blend_err") is not None else yn(x.get("closer"))) if c else "",
-            yn(x.get("blend_hit")) if c else "",
-            f"{x['obs_snow']:g}" if c and x["obs_snow"] >= SLICE_BIG else "",
+            public_obs(x),
             yn(x.get("water_hit")) if x["water_counted"] else "", yn(x.get("blend_water_hit")) if x["water_counted"] else ""]
 
 
@@ -1186,33 +1438,16 @@ def inside_repo(path):
     return p.is_relative_to(HERE.parent)
 
 
-def season_check(xs, unit, test, null):
-    """ROADMAP §3 per season: (lines, passes). A season counts with 10+ rows from 3+ storm blocks; the check passes
-    when 3+ seasons count and none points the other way (at most one when 5+ count)."""
-    lines, counting, against = [], 0, 0
-    for s in SEASONS:
-        ys = [x for x in xs if x["season"] == s]
-        blocks = len({unit[x["key"]] for x in ys})
-        tv = [test(x) for x in ys if test(x) is not None]
-        share = sum(tv) / len(tv) if tv else None
-        counts = len(ys) >= 10 and blocks >= 3
-        counting += counts
-        lines.append(f"{s}: {len(ys)} rows, {blocks} blocks, share {fmt(share)}" + (" (counts)" if counts else ""))
-        yield_dir = None if share is None else (share > null) - (share < null)
-        lines[-1] += "" if yield_dir is None else f", direction {['under', 'at', 'over'][yield_dir + 1]} {null:g}"
-        if counts:
-            pooled = [test(x) for x in xs if test(x) is not None]
-            pd_ = (sum(pooled) / len(pooled) > null) - (sum(pooled) / len(pooled) < null) if pooled else 0
-            if yield_dir is not None and pd_ and yield_dir == -pd_:
-                against += 1
-    ok = counting >= 3 and against <= (1 if counting >= 5 else 0)
-    return lines, ok
-
-
-def slice_block(title, xs, unit):
-    """One summary block for a slice: counts, status, statistics from SLICE_THIN rows, votes and their tests."""
+def slice_block(title, xs, unit, graded=True):
+    """One summary block for a slice: counts and status; from SLICE_THIN rows, statistics as a description; the 12"+
+    slice (graded=False) gets rows, storms and membership only. No test: PLAN §7."""
     n = len(xs)
     k = len({unit[x["key"]] for x in xs})
+    if not graded:
+        ms = [membership(x, SLICE_HUGE) for x in xs]
+        return [f"### {title}", f"Rows {n}, independent storms/replays {k}, status: description only (never graded). "
+                f"Membership: both {ms.count('both')}, forecast only {ms.count('forecast_only')}, reported only "
+                f"{ms.count('reported_only')}."]
     st_ = status(n, k)
     out = [f"### {title}", f"Rows {n}, independent storms/replays {k}, status: {st_}."]
     if n < SLICE_THIN:
@@ -1220,30 +1455,17 @@ def slice_block(title, xs, unit):
     hits = sum(x["hit"] for x in xs)
     out.append(f"- Range hit {hits}/{n} = {100 * hits / n:.0f}% (stated ~80%); bias {sum(x['err'] for x in xs) / n:+.1f}\"; "
                f"mean abs err {sum(abs(x['err']) for x in xs) / n:.1f}\".")
-    bh = [x for x in xs if x.get("blend_hit") is not None]
-    if bh:
-        out.append(f"- Blend snow p10-p90 (summed percentiles, wider than its true range on 2-morning rows) hit "
-                   f"{sum(x['blend_hit'] for x in bh)}/{len(bh)}.")
-    for t in (SLICE_BIG, SLICE_WET):
+    for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
         ms = [membership(x, t) for x in xs]
         out.append(f"- {t:g}\"+ membership: both {ms.count('both')}, forecast only {ms.count('forecast_only')}, "
                    f"reported only {ms.count('reported_only')}.")
-    tests = [("hit against 80%", lambda x: x["hit"], 0.8),
-             ("over against under", lambda x: None if x["err"] == 0 else x["err"] > 0, 0.5),
-             ("closer than the Blend", lambda x: x.get("closer"), 0.5)]
-    for name, f, p0 in tests:
-        y, no = votes(xs, unit, f)
-        pv = binom_p(y, y + no, p0)
-        finding = (st_ == "reading size" and y + no >= 20 and pv is not None and pv < 0.05)
-        lines, sc = season_check(xs, unit, f, p0)
-        verdict = "FINDING" if finding and sc else "description"
-        out.append(f"- Votes, {name}: {y} yes / {no} no (non-tied {y + no}), exact binomial P = {fmt(pv, 3)} → {verdict}"
-                   + ("" if not finding or sc else " (season-by-season check fails)") + ".")
-        out.append("  - season by season: " + "; ".join(lines) + (" → passes" if sc else " → does not pass"))
-    if any(x.get("blend_err") is not None for x in xs):
-        pr = [x for x in xs if x.get("blend_err") is not None]
-        out.append(f"- Paired with the Blend ({len(pr)} rows): our mean abs err {sum(abs(x['err']) for x in pr) / len(pr):.1f}\" "
-                   f"vs Blend {sum(abs(x['blend_err']) for x in pr) / len(pr):.1f}\".")
+    (y, no, split), (ry, rn) = per_storm(xs, unit, lambda x: x.get("closer"))
+    pr = [x for x in xs if x.get("blend_err") is not None]
+    if pr:
+        out.append(f"- Closer than the NBM (paired rows {len(pr)}; ties say nothing): storms where most rows were closer "
+                   f"{y}, not {no}, split {split}; rows closer {ry}, not {rn}. Our mean abs err "
+                   f"{sum(abs(x['err']) for x in pr) / len(pr):.1f}\" vs NBM {sum(abs(x['blend_err']) for x in pr) / len(pr):.1f}\". "
+                   "A description: no test is run on this batch.")
     return out
 
 
@@ -1262,41 +1484,54 @@ def reweighted(xs, shares_rows):
             + ")")
 
 
-def summary_md(scored, shares_rows):
+def summary_md(scored, shares_rows, days=()):
     out = ["# Replay scores (summary; aggregates only)", "",
-           f"Slices and statuses: {SLICES_FROM}. Votes: storm majority (PR 51); rows under 1\" both ways vote with "
-           "their replay. A FINDING needs reading size, 20+ non-tied votes, P < 0.05 and ROADMAP §3's season-by-season "
-           "check; everything else is a description.", ""]
+           f"Slices and statuses: {SLICES_FROM}. No significance test is run on this batch (research/PLAN.md §7): every "
+           "number below is a description. Primary sample: all replays. The tables without recognized and in_sample "
+           "replays are a sensitivity table, which decides nothing. NBM water days are 06Z to 06Z against SNOTEL's "
+           "08Z to 08Z (2 h early; +4 h on day 3, ending 12Z, where the run has no 06Z end).", ""]
     for setname in ("main", "surprise"):
         xs = [x for x in scored if x["set"] == setname and x["counted"]]
         out += [f"## {'Main set' if setname == 'main' else 'Surprise set (picked on the outcome; never pooled)'}", "",
-                f"Counted snow rows {len(xs)}; unscorable {sum(1 for x in scored if x['set'] == setname and not x['counted'])}."]
+                f"Counted snow rows {len(xs)}; unscorable {sum(1 for x in scored if x['set'] == setname and not x['counted'])}. "
+                f"Leak check: replays whose year was named {len({x['replay_id'] for x in xs if x['recognized']})}; "
+                f"replays whose snow guess was within 20% (description only) "
+                f"{len({x['replay_id'] for x in xs if x['leak_guess'] == 'yes'})}."]
         if not xs:
             continue
-        for label, ys in (("all replays", xs),
-                          ("without recognized and in_sample", [x for x in xs if not x["recognized"] and not x["in_sample"]])):
+        for label, ys in (("Primary: all replays", xs),
+                          ("Sensitivity (decides nothing): without recognized and in_sample replays",
+                           [x for x in xs if not x["recognized"] and not x["in_sample"]])):
             unit = storm_ids(ys)
             unit.update({x["key"]: ("replay", x["replay_id"]) for x in ys if x["key"] not in unit})
             out += ["", f"### {label}"]
             wet = [x for x in ys if in_amount_slice(x, SLICE_WET)]
-            blocks = [("all rows", ys), (f"{SLICE_BIG:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_BIG)]),
-                      (f"{SLICE_WET:g}\"+ slice", wet)]
-            blocks += [(f"{SLICE_WET:g}\"+ {name}", [x for x in wet if lead_slice(x["lead"]) == name]) for name, _, _ in SLICE_LEADS]
+            blocks = [("all rows", ys, True), (f"{SLICE_BIG:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_BIG)], True),
+                      (f"{SLICE_HUGE:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_HUGE)], False),
+                      (f"{SLICE_WET:g}\"+ slice", wet, True)]
+            blocks += [(f"{SLICE_WET:g}\"+ {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+                       for name, _, _ in SLICE_LEADS]
             if setname == "main":
-                blocks += [(f"stratum {s}", [x for x in ys if x["stratum"] == s]) for s, _ in STRATA]
+                blocks += [(f"stratum {s}", [x for x in ys if x["stratum"] == s], True) for s, _ in STRATA]
             for s in SEASONS:
-                blocks.append((f"season {s}", [x for x in ys if x["season"] == s]))
-            for title, zs in blocks:
-                out += [""] + slice_block(title, zs, unit)
+                blocks.append((f"season {s}", [x for x in ys if x["season"] == s], True))
+            for title, zs, graded in blocks:
+                out += [""] + slice_block(title, zs, unit, graded)
             if setname == "main":
-                out += ["", f"- Range hit reweighted to the strata's share of all eligible issue days: {reweighted(ys, shares_rows)}."]
+                out += ["", f"- Range hit reweighted to the strata's share of all eligible issue days (a description): "
+                            f"{reweighted(ys, shares_rows)}."]
         ws = [x for x in scored if x["set"] == setname and x["water_counted"]]
         if ws:
-            bw = [x for x in ws if x.get("blend_water_hit") is not None]
+            bw = [x for x in ws if x.get("blend_water_err") is not None]
             out += ["", "### Water (SNOTEL)",
                     f"- Our range hit {sum(x['water_hit'] for x in ws)}/{len(ws)}; bias {sum(x['water_err'] for x in ws) / len(ws):+.2f}\"."
-                    + (f" Blend qmd p10-p90 hit {sum(x['blend_water_hit'] for x in bw)}/{len(bw)}; Blend p50 bias "
-                       f"{sum(x['blend_water_err'] for x in bw) / len(bw):+.2f}\"." if bw else "")]
+                    + (f" NBM p50 (lead-2 rows: the two days' p50s added) bias "
+                       f"{sum(x['blend_water_err'] for x in bw) / len(bw):+.2f}\" on {len(bw)} rows." if bw else "")]
+            ds = [d for d in days if d["set"] == setname]
+            for k in (1, 2, 3):
+                dk = [d for d in ds if d["day"] == k]
+                if dk:
+                    out.append(f"- NBM qmd p10-p90 on day {k} alone, beside that day's SNOTEL: hit {sum(d['hit'] for d in dk)}/{len(dk)}.")
     return "\n".join(out) + "\n"
 
 
@@ -1312,23 +1547,28 @@ def cmd_score(a):
     picks = read_picks(a.picks)
     rows = [r for r in read_dicts(a.rows) if not r["replay_id"].startswith("#")]
     obs_cfg = json.loads((pathlib.Path(a.main) / "pipeline" / "obs.json").read_text())
-    scored = score_rows(rows, picks, read_dicts(a.baseline), read_resort(a.resort), snotel_new_water(a.snotel), obs_cfg)
+    scored, days = score_rows(rows, picks, read_dicts(a.baseline), read_resort(a.resort), snotel_new_water(a.snotel),
+                              obs_cfg)
     write_csv(a.private, PRIVATE_COLS, [private_row(x) for x in scored])
     write_csv(a.public, PUBLIC_COLS, [public_row(x) for x in scored])
     shares_rows = read_dicts(a.shares) if a.shares else []
-    pathlib.Path(a.summary).write_text(summary_md(scored, shares_rows))
+    pathlib.Path(a.summary).write_text(summary_md(scored, shares_rows, days))
     print(f"scored {len(scored)} rows; private {a.private}; public {a.public}; summary {a.summary}")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("pick", "packet", "asnow"):
+    e = sub.add_parser("eligible")
+    e.add_argument("--rd", required=True)
+    e.add_argument("--out", required=True)
+    for name in ("pick", "packet", "baseline"):
         s = sub.add_parser(name)
         s.add_argument("--rd", required=True)
         s.add_argument("--main", required=True)
         s.add_argument("--out", required=True)
         s.add_argument("--cache")
+        s.add_argument("--code", help="short SHA of the replay.py commit, recorded in manifest.json")
     c = sub.add_parser("cases")
     c.add_argument("--main", required=True)
     c.add_argument("--picks", required=True)
@@ -1340,7 +1580,8 @@ def main(argv=None):
     s.add_argument("--resort", action="append", required=True)
     s.add_argument("--shares")
     a = ap.parse_args(argv)
-    {"pick": cmd_pick, "packet": cmd_packet, "asnow": cmd_asnow, "cases": cmd_cases, "score": cmd_score}[a.cmd](a)
+    {"eligible": cmd_eligible, "pick": cmd_pick, "packet": cmd_packet, "baseline": cmd_baseline, "cases": cmd_cases,
+     "score": cmd_score}[a.cmd](a)
 
 
 if __name__ == "__main__":
