@@ -10,7 +10,7 @@ Make good chase decisions with enough lead time, in this order of importance:
 |---|---|---|---|---|
 | **Tier 1** | The one longer trip of the season with Sarah (and the dog) | Jackson (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
 | **Tier 2** | Solo ski-bum trips, ~3 nights (longer if it's really good), cheapest decent lodging; 1–2 per season. No one-day out-of-state trips on most occasions (~15–16 h of driving for one ski day; Aybars, Dec 16) | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
-| **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything | 0–2 days |
+| **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything. Scored as worth the drive at 6"+ reported (Aybars, Dec 17) | 0–2 days |
 
 Taos is parked. Jackson means JHMR: Grand Targhee stays in the data but is looked at only once a
 Jackson trip is planned (Aybars, Dec 12). "Destinations" are places; "tiers" are trip types. The core product is a
@@ -67,11 +67,14 @@ Dated examples and numbers live in the cases, not in the playbook; a rule cites 
 - **trusted:** 4+ cases across at least 2 seasons, and against < a quarter of for.
 - When cases against reach cases for, rewrite or demote the rule.
 - One season can't make a rule trusted (2025–26 was a record-warm outlier).
-- **Backtest evidence (Aybars, Dec 15):** a result on a `research/` findings page counts with the tag
-  `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its own; it needs
-  20+ site-days in the cell it rests on and a held-out season that does not contradict it. A held-out
-  season too thin to test (under 20 site-days in that cell) does not meet this: the result stays a
-  description and changes no rule (Aybars, Dec 15). Cases and verified live logs still decide trusted.
+- **Backtest evidence (Aybars, Dec 15; hold-out changed Dec 17):** a result on a `research/` findings page
+  counts with the tag `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its
+  own. It needs 20+ site-days in the cell it rests on, pooled, and must hold with **each season held out in
+  turn**: in every season with 10+ site-days in that cell it points the same way, and there are at least
+  three such seasons (one odd season, like 2025–26, neither makes nor vetoes it). Fewer than three: a
+  description, no rule change. A `working` rule from the backtest is rechecked on the live scorecard once its
+  cell has 20 rows; if the live rows point the other way, it drops back. Cases and verified live logs still
+  decide trusted. Results read before Dec 17 are re-read under this bar as written, not re-tuned.
 
 **Size limits.** About 15 lines per pattern and 4 lines per model-trust card. Any playbook file
 over about 300 lines gets a consolidation pass before new rules are added. `playbook/decide.md`

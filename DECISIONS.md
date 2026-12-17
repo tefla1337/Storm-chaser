@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Every forecast amount the brief gives is logged and scored, whatever the GO/WATCH/SKIP; snow amounts stay the first thing graded; a Colorado day counts as worth the drive at 6"+ reported. Approved by merging PR 45. → `pipeline/SCAN.md` Write step 4, `ROADMAP.md` §1
+- Backtest hold-out: each season held out in turn instead of 2025–26 alone (Aybars left the choice to Claude's recommendation); a backtest `working` rule is rechecked on the live scorecard. Approved by merging PR 45. → `ROADMAP.md` §3
 - Two review tiers (full ChatGPT review for rules, definitions, scorer designs and findings; one Claude review on a different model and green tests for plumbing), runs bundled with their reading, an author checklist for findings wording, and a research gate (an item names the live decision it could change, or waits). Approved by merging PR 45. → `pipeline/REVIEW.md` "Which review a PR gets", `TODO.md` research month
 
 ## 2026-12-16

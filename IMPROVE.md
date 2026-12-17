@@ -9,27 +9,22 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [accuracy] **We can't yet tell whether our calls are good, and most of the research month can't change that
-  before April.** Audit, Dec 17 (scorecard on `obs` 02:17Z; `live/`; `research/backtest.md`). What works: calls
-  go into `live/forecasts.csv` before the storm, append-only, timestamped by git, with the brief's inputs saved
-  (`live/briefs/*.inputs.json`); the scorer is public and reruns in Actions; it compares us with the Blend.
-  What doesn't: (1) **the core product is unscored.** ROADMAP §1 says it is GO/WATCH/SKIP with a best day at
-  the tier's lead; the scorecard scores amounts, and today only at lead 1 (5 counted snow rows, all one
-  Colorado night, Dec 16). GO/WATCH/SKIP lives in brief prose. (2) **Slow and clustered.** 5 rows from one
-  storm are about one independent result; a range hit rate is worth reading at roughly 30–40 storms (±12–15
-  points around 80%), which at this pace is likely late January to February (my estimate, not measured); a
-  per-site or per-confidence cell will not reach 20 this season. (3) **Truth is soft.** Resort reports are
-  read off OpenSnow by the same scan that makes the call; whole inches; Steamboat's two stakes said 9 and 5
-  the same morning; five resorts have no stated report time; SNOTEL is co-located at 2 of 7 sites and steps
-  0.1". (4) **The backtest's bar can't be met before April:** ROADMAP §3 needs 20+ site-days in the
-  held-out 2025–26 cell, and that season is under 20 in nearly every storm cell, so readings stop at
-  "description". The Dec 16 work did change two things (two `decide.md` lines softened, a Colorado note
-  withdrawn), both by showing a claim was untested. (5) **Resort-snow findings can't be reproduced by the
-  reviewer:** the history is in `private/`. (6) **No loop back:** a rule change names no check that it
-  helped. (7) **No test runs on PRs.** Proposals: `TODO.md` A–C now; a spot-check of 1 in 10
-  `reported.csv` rows against the resort's own page; each rule card change names the scorecard slice and
-  date it will be rechecked; the NWS lane, once built, scored as a third column beside us and the Blend
-  (a benchmark first, an input second); questions below. (Claude, Dec 17)
+- [accuracy] **The scorecard is the right core; it needs every forecast logged, slices for the days that
+  matter, and a fixed first reading.** Audit, Dec 17, revised after Aybars's answers (scorecard on `obs`
+  02:17Z; `live/`; `research/backtest.md`). What works: calls go into `live/forecasts.csv` before the storm,
+  append-only, timestamped by git, with the brief's inputs saved; resort reports carry reported vs estimated
+  and the report time; the scorer is public, reruns in Actions and compares us with the Blend. Snow amounts
+  at the resort are what drive his decisions, so they stay the first thing graded. Gaps: (1) **Not every
+  forecast was logged** (the scan logged only ≥ 0.15" or WATCH): fixed in `pipeline/SCAN.md` by PR 45.
+  (2) **Slow and clustered:** 5 counted rows so far, one Colorado night, about one independent result; a
+  range hit rate is worth reading at roughly 30–40 storms (±12–15 points around 80%), likely late January to
+  February (estimate). (3) **No slice for the days he'd drive for:** add "forecast or reported 6"+" and lead
+  (1, 2–3, 4–7 days) slices. (4) **Truth gaps are narrow:** five resorts' report times are unconfirmed (PR 39),
+  and reports are typed in by the scan; a 1-in-10 spot-check against the resort's page is cheap. (5)
+  **Backtest bar unmeetable before April** with 2025–26 as the only hold-out: changed to each season held
+  out in turn (`ROADMAP.md` §3, PR 45). (6) **No loop back:** each rule card change should name the scorecard
+  slice and date it is rechecked. (7) **No test runs on PRs.** (8) Resort-snow findings use `private/`, so the
+  reviewer can't rerun them; state that on each such PR. (Claude, Dec 17)
 - [accuracy] **The backtest scores some gauges against a forecast point kilometres away.** Quick look, Dec 15
   (`research-data`, `quicklook/QUICKLOOK.md`, exploratory): the Blend was read at one point per site, and
   the gauges paired with it sit 4.6 km (Copper), 4.2 (Grizzly Peak), 8.9 (Phillips Bench), 10.2 (Tower), 22
@@ -379,11 +374,6 @@ process, advocate.
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
-- (Dec 17) **What counts as a day worth the drive, per tier?** E.g. Tier 3: the resort reported 6"+ the
-  morning you'd ski; Tier 2: a top-3 Alta or Jackson cycle of the season by reported 3-day total. The
-  decision log (`TODO.md` B) is scored against it, so it must be fixed before any row is read.
-- (Dec 17) **Backtest hold-out:** keep 2025–26 as the only held-out season (nothing passes before April), or
-  hold out each season in turn (results can pass sooner; a looser bar)? Must be decided before new results.
 
 ## Done
 - Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.
