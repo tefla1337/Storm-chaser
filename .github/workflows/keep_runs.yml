@@ -3,6 +3,8 @@ name: Keep model runs (season archive of flow/runs)
 # The flow branch keeps 7 days of reduced runs and nobody else archives ensemble forecasts for our points
 # (archive probe, Dec 15 2026). This copies them to runs-<season>, which is never pruned, so ranges can be
 # checked against outcomes later. It only reads the flow branch; it cannot change the flow lane.
+# Since Dec 17 2026 it also keeps the Utah Snow Ensemble's Alta text runs (plumes text/alta/, 7 days there) under
+# utah/alta/, append-only (pipeline/keep_runs.py). It reads plumes and cannot change it.
 on:
   workflow_run:
     workflows: ["700 hPa flow table (lane B)"]
@@ -38,8 +40,15 @@ jobs:
       - name: Check out the archive branch (or start it)
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ steps.name.outputs.branch }}" keep
 
+      # Only text/alta/ (~14 KB a run), never the pictures. A failed read leaves the folder empty: the text copy
+      # is skipped this run (plumes keeps 7 days, so the next run catches up) and the flow copy goes on.
+      - name: Check out the Utah text runs from plumes (read only)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes \
+            && git -C plumes sparse-checkout set --no-cone '/text/alta/*.json' || { rm -rf plumes; mkdir -p plumes; }
+
       - name: Copy run files (never deletes)
-        run: python3 main/pipeline/keep_runs.py flow keep
+        run: python3 main/pipeline/keep_runs.py flow keep plumes
 
       # Adds a commit on top; no force push, so a bad run cannot remove what is already kept.
       - name: Publish
@@ -52,6 +61,10 @@ jobs:
           the 10th/50th/90th percentile water and the 700 hPa flow summary for IFS ENS, AIFS ENS, GEFS,
           AI GEFS and WeatherNext 2, and the National Blend by site (`runs/nbm/`). File format:
           `pipeline/fetch_flow.py` and `pipeline/fetch_nbm.py`. Source: Open-Meteo (CC BY 4.0) and NOAA.
+          `utah/alta/<run>.json`: the University of Utah Snow Ensemble's numbers for Alta-Collins, every run that
+          has been on the `plumes` branch since this copy began (Dec 2026; plumes keeps 7 days), first copy kept, never
+          replaced (`pipeline/keep_runs.py`; format `pipeline/fetch_utah_text.py`). Source: University of Utah
+          Weather Center (weather.utah.edu).
           Kept so stated ranges can be checked against what fell; nothing else archives these.
           TXT
           git config user.name "keep-runs"

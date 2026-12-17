@@ -328,6 +328,67 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
   and it was issued at a brief or an evening revision, not at the 18z run's posting: night-before only. No system
   snow member: a call for one report morning issued the day before is issued ~5 h into that morning's window
   (05:00 to 05:00), which no run in the pairing is; issued two days ahead, there are almost no rows.
+
+Utah Snow Ensemble rows (Dec 17 2026; Aybars: score the University of Utah Snow Ensemble plumes, Alta first). Written
+before any of these rows was built or scored on real data. Same optional 4th argument (runs-<season>); without
+utah/alta/ there nothing below runs and every other output is what it was. The scorer builds the rows; nobody types
+them, none goes in forecasts.csv, and none is a logged forecast (they never cover a storm in "no forecast logged").
+  Source "utah-ens", printed "model: Utah Snow Ensemble". The ensemble's own numbers for Alta: the University of
+    Utah's text page (fetch_utah_text.py: 82 members, 51 ECMWF + 31 GEFS, downscaled to its 800 m grid point nearest
+    Alta-Collins), kept per run on runs-<season> utah/alta/<YYYYMMDDHH>.json by keep_runs.py (append-only: the first
+    copy of a run is kept, never replaced). Table snow_total: cumulative snow since the run started, inches, at the
+    ensemble's own snow-to-liquid ratio, every 6 h (00/06/12/18Z), as the page's pooled percentiles over all 82
+    members (Min, P10, P25, P50, P75, P90, Max; how the page interpolates them is not stated). Only Alta: the other
+    eight plume sites exist only as pictures, which show the two families' means and 6-hourly 5th/25th/50th/75th/
+    95th percentiles, not these statistics.
+  Site and stake: CLN, scored against the same report as the system's Alta rows: obs.json "reports" primary entry
+    (alta, the Collins study plot), read by snow_obs for that one morning; counted only when the morning is kind
+    "reported" on window "report" (verified_report), as every other snow row.
+  Most likely and range: most likely = the median (P50); range = P10 to P90, an 80% range like the brief's lo-hi, so
+    ~80% should hit and the interval score uses ALPHA. The 24 h amount for a window [S, E] is each statistic's
+    cumulative value at E minus its value at S (at S = the run's start, 0). That is the difference of cumulative
+    percentiles, not the percentile of each member's 24 h amount: exact only when S is the run's start, otherwise an
+    approximation (members wet before S need not be the ones wet after). Every member's total only grows, so each
+    difference is >= 0 up to rounding. A row whose differences are not in order (P10 <= P50 <= P90), or fall below
+    zero, or miss a value at S or E, is not built: a note, never a repaired value.
+  Window (the 24 h boundary): the stake's report window, from its report time (obs.json report_mt) on M-1 to the same
+    clock on M (report_window, the RRFS rows' own function). The ensemble is stored every 6 h only, so each end is
+    moved to the nearest stored step (00/06/12/18Z) if that is at most UTAH_MAX_SHIFT_H (2 h) away; otherwise no row.
+    Alta's report time is 04:00 MST all year (11Z), so the ensemble's window is 12Z M-1 to 12Z M (05:00 MST to
+    05:00 MST, 06:00 MDT in daylight time): it starts and ends 1 h after the stake's, all season. Not corrected
+    (the 6 h steps hold no hourly split); the 1 h is printed with the table.
+  Which run (UTC; the ensemble runs at 00z and 12z and its text covers 240 h). A row's issue time is the morning
+    scan's clock, UTAH_ISSUE (10:00 MT), on the issue date M - L, for lead L = 1..7 (the PR 51 leads; nothing else
+    is built). The run for (M, L) is the latest R on the 12 h grid with R + UTAH_POST_H (16 h) <= 10:00 MT on M - L:
+    always the 00z run of UTC date M - L (in MST 00z + 16 h = 09:00, in MDT 10:00; the 12z of the day before is older,
+    and the 12z of M - L posts that evening). So 12z runs are kept but never scored here. Lead is then exactly the
+    system's lead (report morning's MT date minus the issue date). Lead 1: the 00z run of M - 1, posted about 04:00-
+    09:25 MST that morning, from 1 h before to 4.4 h after the window began at 05:00 MST (the system's lead-1 brief
+    is ~6 h in).
+    The 16 h: the plumes branch's publish-times.csv logs the Utah site's Last-Modified for the ensemble pictures,
+    11.0-16.4 h after the run start for 00z (7 runs) and 11.0-16.2 h for 12z (6 runs), Dec 9-17 2026; the text page's own
+    posting time is not logged (it is fetched in the same job and assumed to post with the pictures). A run posted
+    after 16 h still counts in MST (the 10:00 brief is 17 h after 00z); in daylight time (from Mar 8 2027) a 00z run
+    posted 16-17 h after its start was on screen only after 10:00 MDT. If the chosen run is not in the archive (the
+    page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
+  NBM beside it: the snapshot rule of the system's rows, at the same issue time. Snapshot = the newest runs/nbm/
+    <YYYYMMDDHHMM>.json on runs-<season> fetched at or before 10:00 MT on M - L and on that MT date (else no pair: an
+    older snapshot would be a longer lead), in the cutoff's own minute decided by its full `fetched` time
+    (_fetched_after). Value = that snapshot's ski-morning snow for M (sites.CLN.days, morning M: 24 h to 06:00 MT,
+    at the Blend's own ratio and grid-cell height), the same NBM snow the system's rows are compared with. Its 24 h
+    ends 2 h after the stake's in MST (1 h in MDT): approximate, as on the system's rows. The pair is "closer" on
+    absolute error; ties have no winner (snow_stats).
+  Grades (PR 51's slices, the same functions): in_amount_slice on the median (as snow_ml) or the report, at 6"+, 3"+
+    and 12"+ (12"+ description only, never graded); lead slices 1, 2-3, 4-7 inside 3"+; independent storms by
+    storm_ids over these rows; status by SLICE_THIN, READING_ROWS and READING_STORMS. One row per morning and lead, so
+    a morning appears once at each lead it has a run for: a pooled slice is "available rows of leads 1-7", each row
+    once, not equal weight per lead. Population: every report morning with a counted report and a built row, dry
+    ones too (not the system's logged rows, and not limited to SLICE_FROM, which is about the system's logging
+    rule); only the slices print statistics, so dry rows that hit by default set no rate. No reading question is
+    defined for these rows: every line is a description, never a finding, whatever its status.
+  Ledger: scores/utah_ens_ledger.csv, append-only with the RRFS ledger's revision rules (a changed forecast, NBM or
+    report appends a revision; a report corrected away, or the stake's report_mt withdrawn, appends an
+    invalidation); scores/scored_utah_ens.csv holds the latest.
 """
 import csv
 import datetime as dt
@@ -883,12 +944,12 @@ def storm_ids(rows):
             for x in rows if in_amount_slice(x, SLICE_WET)}
 
 
-def snow_stats(xs):
+def snow_stats(xs, closer="we're closer"):
     """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
     paired = [x for x in xs if x["nbm_err"] is not None]
     tied = sum(1 for x in paired if abs(x['err']) == abs(x['nbm_err']))   # equal errors: neither is closer
     nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
-          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
+          f"(n={len(paired)}, {closer} in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
           + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
     return [pct(len(xs), sum(1 for x in xs if x["hit"])), f"{st.mean(x['width'] for x in xs):.1f}",
             f"{st.mean(x['iscore'] for x in xs):.1f}", f"{st.mean(abs(x['err']) for x in xs):.1f}",
@@ -1897,6 +1958,299 @@ def hrrr_notes(h, rrfs, rows):
     return out
 
 
+# ---------------------------------------------------------------- Utah Snow Ensemble rows (Dec 17 2026; header)
+UTAH_SCORER = "2026-12-17u1"
+UTAH_SOURCE = "utah-ens"
+UTAH_NAME = "model: Utah Snow Ensemble"
+UTAH_SITES = {"alta": "CLN"}                  # utah/<name>/ on runs-<season> -> site code (keep_runs.TEXT_SITES)
+UTAH_STATS = ("P10", "P50", "P90")            # range low, most likely, range high
+UTAH_CYCLE_H = 12                             # 00z and 12z runs
+UTAH_POST_H = 16                              # deemed posting delay after the run start (header, "Which run")
+UTAH_ISSUE = dt.time(10, 0)                   # MT on the issue date: the morning scan's clock
+UTAH_LEADS = tuple(range(1, 8))               # the PR 51 lead slices' days; nothing else is built
+UTAH_STEP_H = 6                               # the text table's step (00/06/12/18Z)
+UTAH_MAX_SHIFT_H = 2                          # an end is moved to the nearest stored step only this far
+UTAH_LEDGER = ["key", "revision", "recorded_utc", "scorer", "source", "site", "day", "lead", "run", "window_utc",
+               "shift_h", "forecast", "lo", "hi", "nbm", "nbm_snapshot", "obs", "obs_detail", "counted", "reason"]
+
+
+def load_utah(runs_dir):
+    """{site: {run id: {"t": [UTC times], "P10"|"P50"|"P90": [inches or None], "point": str}}} from
+    utah/<name>/*.json (snow_total). A file that is not a whole run is skipped and counted under "bad"."""
+    out, bad = {}, 0
+    for name, site in UTAH_SITES.items():
+        for f in sorted((pathlib.Path(runs_dir) / "utah" / name).glob("*.json")):
+            try:
+                j = json.loads(f.read_text())
+                t = j["tables"]["snow_total"]
+                times = [dt.datetime.strptime(x, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC) for x in t["times"]]
+                rec = {"t": times, "point": j.get("point") or ""}
+                for k in UTAH_STATS:
+                    v = t["rows"][k]
+                    if len(v) != len(times):
+                        raise ValueError("row length")
+                    rec[k] = [None if x is None else float(x) for x in v]
+                if j["run"] != f.stem:
+                    raise ValueError("run name")
+                rrfs_run_time(j["run"])
+            except Exception:
+                bad += 1
+                continue
+            out.setdefault(site, {})[f.stem] = rec
+    return out, bad
+
+
+def utah_issue(morning, lead):
+    """The issue instant (UTC) of a lead-L row for report morning M: UTAH_ISSUE MT on M - L."""
+    return dt.datetime.combine(morning - dt.timedelta(lead), UTAH_ISSUE, MT).astimezone(UTC)
+
+
+def utah_run_for(issue):
+    """Latest run R on the 12 h grid with R + UTAH_POST_H <= issue (header: always 00z of the issue date)."""
+    latest = issue - dt.timedelta(hours=UTAH_POST_H)
+    r = latest.replace(minute=0, second=0, microsecond=0)
+    r -= dt.timedelta(hours=r.hour % UTAH_CYCLE_H)
+    return r
+
+
+def utah_window(morning, hhmm):
+    """(S, E, shift hours of E, reason): the stake's report window with each end moved to the nearest stored step."""
+    s, e, why = report_window(morning, hhmm)
+    if why:
+        return None, None, None, why
+    out = []
+    for t in (s, e):
+        base = t.replace(minute=0, second=0, microsecond=0)
+        steps = [base - dt.timedelta(hours=base.hour % UTAH_STEP_H) + dt.timedelta(hours=k * UTAH_STEP_H)
+                 for k in (0, 1)]
+        best = min(steps, key=lambda x: abs((x - t).total_seconds()))
+        if abs((best - t).total_seconds()) > UTAH_MAX_SHIFT_H * 3600:
+            return None, None, None, (f"report time {hhmm}: {t:%H:%M}Z is more than {UTAH_MAX_SHIFT_H} h from a stored "
+                                      "6 h step; not moved")
+        out.append(best)
+    return out[0], out[1], round((out[1] - e).total_seconds() / 3600, 2), None
+
+
+def utah_value(rec, run_t, s, e):
+    """({"P10", "P50", "P90"}: inches over [s, e], reason): differences of the cumulative statistics (header)."""
+    if s < run_t:
+        return None, "window starts before the run"
+    idx = {t: i for i, t in enumerate(rec["t"])}
+    if e not in idx or (s != run_t and s not in idx):
+        return None, f"no stored step at {(e if e not in idx else s):%Y-%m-%dT%HZ}"
+    out = {}
+    for k in UTAH_STATS:
+        a = 0.0 if s == run_t else rec[k][idx[s]]
+        b = rec[k][idx[e]]
+        if a is None or b is None:
+            return None, f"no {k} at {(s if a is None else e):%Y-%m-%dT%HZ}"
+        out[k] = round(b - a, 1)
+    if min(out.values()) < 0:
+        return None, "a statistic falls over the window"
+    if not out["P10"] <= out["P50"] <= out["P90"]:
+        return None, "percentile differences out of order"
+    return out, None
+
+
+def utah_nbm(snaps, read, site, morning, issue):
+    """(snow inches, snapshot stem, reason): the newest Blend snapshot fetched by the issue instant, on its MT date."""
+    pick = [x for x in snaps if x[0] <= issue and x[0].astimezone(MT).date() == issue.astimezone(MT).date()]
+    while pick and issue - pick[-1][0] < dt.timedelta(minutes=1) and _fetched_after(read(pick[-1][1]) or {}, issue):
+        pick.pop()
+    if not pick:
+        return None, None, "no Blend snapshot fetched on the issue date by the issue time"
+    f = pick[-1][1]
+    data = read(f)
+    days = (((data or {}).get("sites") or {}).get(site) or {}).get("days") or []
+    v = next((x.get("snow_in") for x in days if x.get("morning") == morning.isoformat()), None)
+    v = num(v)
+    if v is None:
+        return None, f.stem, f"snapshot {f.stem}: no snow for morning {morning}"
+    return v, f.stem, None
+
+
+def build_utah_rows(store, runs_dir, clocks, snow_last):
+    """(rows, notes): one row per site, report morning and lead (header). notes: (site, morning, lead, reason)."""
+    folder = pathlib.Path(runs_dir) / "runs" / "nbm"
+    snaps = []
+    for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            snaps.append((dt.datetime.strptime(f.stem, "%Y%m%d%H%M").replace(tzinfo=UTC), f))
+        except ValueError:
+            continue
+    cache = {}
+
+    def read(f):
+        if f not in cache:
+            try:
+                cache[f] = json.loads(f.read_text())
+            except Exception:
+                cache[f] = None
+        return cache[f]
+
+    rows, notes = [], []
+    for site, runs in sorted(store.items()):
+        if not runs or not snow_last:
+            continue
+        first_run = min(runs)
+        first = rrfs_run_time(first_run).astimezone(MT).date() + dt.timedelta(1)
+        day = first
+        while day <= snow_last:
+            s, e, shift, why = utah_window(day, clocks.get(site))
+            for lead in UTAH_LEADS:
+                if why:
+                    notes.append((site, day, lead, why))
+                    continue
+                issue = utah_issue(day, lead)
+                run_t = utah_run_for(issue)
+                run = rrfs_run_id(run_t)
+                if run not in runs:
+                    notes.append((site, day, lead, f"run {run}: " + ("before the archive's first run" if run < first_run
+                                                                     else "not archived")))
+                    continue
+                v, why2 = utah_value(runs[run], run_t, s, e)
+                if v is None:
+                    notes.append((site, day, lead, f"run {run}: {why2}"))
+                    continue
+                nb, stem, _ = utah_nbm(snaps, read, site, day, issue)
+                rows.append({"site": site, "day": day, "lead": lead, "run": run, "s": s, "e": e, "shift": shift,
+                             "lo": v["P10"], "ml": v["P50"], "hi": v["P90"], "nbm": nb, "nbm_snapshot": stem or "",
+                             "point": runs[run]["point"]})
+            day += dt.timedelta(1)
+    return rows, notes
+
+
+def score_utah(runs_dir, main_dir, obs_dir, now):
+    """Build, observe and ledger the Utah Snow Ensemble rows. Returns a dict, or None with no utah/ runs."""
+    store, bad = load_utah(runs_dir)
+    if not any(store.values()):
+        return None
+    today = now.astimezone(MT).date()
+    snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
+    resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
+    store = {s: r for s, r in store.items() if s in resorts}
+    built, notes = build_utah_rows(store, runs_dir, clocks, snow_last)
+    ledger_p = obs_dir / "scores" / "utah_ens_ledger.csv"
+    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    new, waiting = [], 0
+    for r in built:
+        key = "|".join([UTAH_SOURCE, r["site"], r["day"].isoformat(), f"lead {r['lead']}"])
+        obs, _, prov, reason = snow_obs(resorts[r["site"]], reported, r["day"], r["day"])
+        prev = latest.get(key)
+        live = prev is not None and prev["obs"] not in ("", None)
+        base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": UTAH_SCORER,
+                "source": UTAH_SOURCE, "site": r["site"], "day": r["day"].isoformat(), "lead": r["lead"],
+                "run": r["run"], "window_utc": f"{r['s']:%Y-%m-%dT%HZ}..{r['e']:%Y-%m-%dT%HZ}", "shift_h": r["shift"],
+                "forecast": r["ml"], "lo": r["lo"], "hi": r["hi"], "nbm": "" if r["nbm"] is None else r["nbm"],
+                "nbm_snapshot": r["nbm_snapshot"]}
+        if obs is not None:
+            entry = {**base, "obs": obs, "obs_detail": json.dumps(prov, separators=(",", ":"), sort_keys=True),
+                     "counted": verified_report(prov)}
+            same = live and all(str(prev[k]) == str(entry[k]) for k in ("run", "window_utc", "shift_h", "forecast", "lo",
+                                                                       "hi", "nbm", "nbm_snapshot", "obs", "obs_detail",
+                                                                       "counted"))
+            if not same:
+                entry.update(revision=0 if prev is None else int(prev["revision"]) + 1,
+                             reason="first score" if prev is None else ("restored" if not live else "forecast, NBM or report changed"))
+                new.append(entry)
+                latest[key] = entry
+        elif live and r["day"] <= today:
+            entry = {**base, "revision": int(prev["revision"]) + 1, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": f"invalidated: {reason}"}
+            new.append(entry)
+            latest[key] = entry
+        else:
+            waiting += 1
+    for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
+        if prev["obs"] not in ("", None) and prev["site"] in clocks and not clocks[prev["site"]]:
+            entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
+                     "scorer": UTAH_SCORER, "obs": "", "obs_detail": "", "counted": "",
+                     "reason": "invalidated: no report time for this stake in obs.json (report_mt)"}
+            new.append(entry)
+            latest[key] = entry
+    if new:
+        exists = ledger_p.exists()
+        with ledger_p.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=UTAH_LEDGER)
+            if not exists:
+                w.writeheader()
+            w.writerows(new)
+    scored = []
+    for e in latest.values():
+        if e["obs"] in ("", None):
+            continue
+        ml, lo, hi, o = float(e["forecast"]), float(e["lo"]), float(e["hi"]), float(e["obs"])
+        nb = num(e["nbm"])
+        day = d(e["day"])
+        scored.append({**e, "snow_ml": ml, "lo": lo, "hi": hi, "obs_snow": o, "snow_from": day, "snow_to": day,
+                       "lead": int(e["lead"]), "counted": str(e["counted"]) == "True", "hit": lo <= o <= hi,
+                       "err": round(ml - o, 1), "width": round(hi - lo, 1), "iscore": round(interval_score(lo, hi, o), 1),
+                       "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1)})
+    scored.sort(key=lambda x: (x["site"], x["day"], x["lead"]))
+    with (obs_dir / "scores" / "scored_utah_ens.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=UTAH_LEDGER + ["hit", "err", "width", "iscore", "nbm_err"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(scored)
+    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting,
+            "runs": {s: len(r) for s, r in store.items()}}
+
+
+def utah_section(u):
+    """The scorecard's Utah Snow Ensemble subsection: PR 51's slices on the counted rows (header)."""
+    xs_all = [x for x in u["scored"] if x["counted"]]
+    shift = sorted({float(x["shift_h"]) for x in u["scored"]})
+    out = ["", f"### {UTAH_NAME} at Alta, beside the NBM (definitions: `pipeline/score_forecasts.py` header, "
+               "\"Utah Snow Ensemble rows\")",
+           "The University of Utah's 82-member ensemble, its own numbers for its grid point nearest Alta-Collins: most "
+           "likely = the median (P50), range = P10-P90, each as the change in the cumulative percentile over the "
+           "window (approximate). Scored against Alta's report (the Collins plot) for one morning, at each lead 1-7 "
+           "from the 00z run of the issue date (issue 10:00 MT). The ensemble's 24 h is 12Z to 12Z: "
+           + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet")
+           + " from the stake's 04:00 MST window, uncorrected. NBM: the Blend snapshot fetched by 10:00 MT that day, "
+           "its 24 h to 06:00 MT (approx.). Model rows, not our forecasts: a description, never a finding. "
+           f"A slice under {SLICE_THIN} rows prints counts only; the {SLICE_HUGE:g}\"+ slice is never graded."]
+    by_lead = {L: sum(1 for x in xs_all if x["lead"] == L) for L in UTAH_LEADS}
+    out.append(f"Rows counted: {len(xs_all)} (by lead 1-7: " + ", ".join(str(by_lead[L]) for L in UTAH_LEADS) + "); "
+               f"scored but not counted (not a verified report): {sum(1 for x in u['scored'] if not x['counted'])}; "
+               f"built, no report on file: {u['waiting']}; runs kept: "
+               + ", ".join(f"{s} {n}" for s, n in sorted(u["runs"].items()))
+               + (f"; unreadable run files: {u['bad']}" if u["bad"] else "") + ".")
+    kinds = {}
+    for _, _, _, why in u["notes"]:
+        k = why.split(": ", 1)[-1] if why.startswith("run ") else why
+        kinds[k] = kinds.get(k, 0) + 1
+    if kinds:
+        out.append("No row (one per morning and lead): " + "; ".join(f"{v} {k}" for k, v in
+                                                                    sorted(kinds.items(), key=lambda kv: -kv[1])) + ".")
+    if not xs_all:
+        return out + ["", "No counted rows yet."]
+    storms = storm_ids(xs_all)
+    wet = [x for x in xs_all if in_amount_slice(x, SLICE_WET)]
+    slices = [(f"{UTAH_NAME}: median or reported {SLICE_BIG:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_BIG)], True),
+              (f"{UTAH_NAME}: median or reported {SLICE_HUGE:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_HUGE)], False),
+              (f"{UTAH_NAME}: median or reported {SLICE_WET:g}\"+", wet, True)]
+    slices += [(f"{UTAH_NAME} {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+               for name, _, _ in SLICE_LEADS]
+    out += ["", "| Slice | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for title, xs, graded in slices:
+        k = len({storms[x["key"]] for x in xs})
+        if not graded:
+            status, cells = "description only (never graded)", ["—"] * 6
+        elif len(xs) < SLICE_THIN:
+            status, cells = "thin: counts only", ["—"] * 6
+        else:
+            status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
+            cells = snow_stats(xs, "the ensemble is closer")
+        out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
+    for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
+        xs = [x for x in xs_all if in_amount_slice(x, t)]
+        ml = [x for x in xs if x["snow_ml"] >= t]
+        both = sum(1 for x in ml if x["obs_snow"] >= t)
+        out.append(f"- {t:g}\"+ slice membership: both {both}, median only {len(ml) - both}, reported only {len(xs) - len(ml)}.")
+    return out
+
+
 def no_row_line(name, notes):
     kinds = {}
     for _, _, _, _, why in notes:
@@ -2043,7 +2397,15 @@ def main():
             hrrr = score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
         except Exception as e:  # never takes the other scores down
             print(f"HRRR scoring failed: {e!r}")
+    utah = None
+    if runs_dir:
+        try:
+            utah = score_utah(runs_dir, main_dir, obs_dir, now)
+        except Exception as e:  # never takes the other scores down
+            print(f"Utah Snow Ensemble scoring failed: {e!r}")
     snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    if utah:   # beside the system's slices, inside the snow section (before its trailing blank line)
+        snow = snow[:-1] + utah_section(utah) + snow[-1:]
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "

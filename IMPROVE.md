@@ -9,6 +9,15 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** Dec 17 (Utah ensemble scoring PR): which run
+  counts for a lead assumes the Alta text page posts with the pictures (pictures: 11.0-16.4 h after the run, 13 runs);
+  its own posting time is not logged, and in daylight time (from Mar 8) a 00z posted after 16 h was not on screen by
+  the 10:00 MDT brief. The 24 h is also differences of cumulative percentiles, not each member's 24 h, and those
+  come out of order (not P10 <= P50 <= P90) on 3 of the 16 rows the Dec 11-17 runs could build (a count
+  from a dry build, no report read): such rows are dropped, a forecast-side selection that may lean to storm onsets.
+  Proposal: log the text page's Last-Modified in `publish-times.csv` (one line in `fetch_utah_text.py`); before any
+  slice is read, the reviewer decides whether out-of-order rows stay dropped or keep the median with no range.
+  (Claude, Dec 17)
 - [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
   PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
   alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
