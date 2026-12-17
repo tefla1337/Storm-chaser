@@ -1113,7 +1113,7 @@ def crosscheck_md(rows, refused):
 # ---------------------------------------------------------------- the live scorecard's slices on the backtest ("beside")
 # Definitions: pipeline/score_forecasts.py header, "Backtest beside the live card" (fixed Dec 17 2026, before any run).
 # Membership, storms and lead slices are score_forecasts' own functions, fed the water times BESIDE_SLR.
-BESIDE_SLR = 12.0                 # inches of snow per inch of water, for slice membership only (6" = 0.50" water)
+BESIDE_SLR = 12.0                 # snow per water, for slice membership only (3" = 0.25", 6" = 0.50", 12" = 1.00" water)
 BESIDE_LEADS = range(0, 7)        # blend_score leads 0-6 = the scorecard's leads 1-7 (morning minus run date)
 STAKES_CSV = pathlib.PurePosixPath("stakes/resort_days_6in.csv")   # research-data: resort-reported 6"+ days only
 STAKE_SITE = {                    # resort in STAKES_CSV -> the live site whose scored stake it is (obs.json "reports", primary)
@@ -1151,11 +1151,17 @@ def water_slice_rows(site_days):
     return out
 
 
-def slice_status(n, k):
-    """The live slices' status rule (score_forecasts.slice_section) on n rows and k storms."""
+UNGRADED = "description only (never graded)"   # the 12"+ slice's status, as on the live card
+
+
+def slice_status(n, k, graded=True):
+    """The live slices' status rule (score_forecasts.slice_section) on n rows and k storms. An ungraded slice
+    (12"+) is never "reading size": from SLICE_THIN rows its statistics print, labelled UNGRADED."""
     import score_forecasts as sf
     if n < sf.SLICE_THIN:
         return "thin: counts only"
+    if not graded:
+        return UNGRADED
     return "reading size" if n >= sf.READING_ROWS and k >= sf.READING_STORMS else "description"
 
 
@@ -1167,14 +1173,15 @@ def membership(xs, t):
 
 
 def beside_slices(rows):
-    """[(title, rows)] of the live slices on backtest rows: 6"+ and 1"+ (leads 1-7), then the lead slices inside 1"+."""
+    """[(title, rows, threshold, graded)] of the live slices on backtest rows: 6"+, 12"+ (ungraded) and 3"+
+    (leads 1-7), then the lead slices inside 3"+."""
     import score_forecasts as sf
-    big = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_BIG)]
     wet = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_WET)]
-    return ([(f"{sf.SLICE_BIG:g}\"+ at {BESIDE_SLR:g}:1 ({sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water), leads 1-7", big),
-             (f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1 ({sf.SLICE_WET / BESIDE_SLR:.3f}\"+ water), leads 1-7", wet)]
-            + [(f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1: {name}", [x for x in wet if sf.lead_slice(x["lead"]) == name])
-               for name, _, _ in sf.SLICE_LEADS])
+    amount = [(f"{t:g}\"+ at {BESIDE_SLR:g}:1 ({t / BESIDE_SLR:.2f}\"+ water), leads 1-7",
+               [x for x in rows if sf.in_amount_slice(x, t)], t, t != sf.SLICE_HUGE)
+              for t in (sf.SLICE_BIG, sf.SLICE_HUGE, sf.SLICE_WET)]
+    return amount + [(f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1: {name}", [x for x in wet if sf.lead_slice(x["lead"]) == name],
+                      sf.SLICE_WET, True) for name, _, _ in sf.SLICE_LEADS]
 
 
 def season_hits(xs):
@@ -1198,9 +1205,9 @@ def water_table(rows, source):
            "Mean abs err of p50 (in) | Bias, p50 minus observed (in) | Range hit by season |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     slices = beside_slices(rows)
-    for title, xs in slices:
+    for title, xs, _, graded in slices:
         k = len({storms[x["key"]] for x in xs})
-        status = slice_status(len(xs), k)
+        status = slice_status(len(xs), k, graded)
         if status.startswith("thin"):
             cells = ["—"] * 6
         else:
@@ -1209,7 +1216,7 @@ def water_table(rows, source):
                      f"{statistics.fmean(x['err'] for x in xs):+.2f}", season_hits(xs)]
         out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
     out.append("")
-    for (title, xs), t in zip(slices[:2], (sf.SLICE_BIG, sf.SLICE_WET)):
+    for title, xs, t, _ in slices[:3]:
         both, fc, rep = membership(xs, t)
         out.append(f"- {title}: both {both}, Blend only {fc}, observed only {rep}.")
     return out + [""]
@@ -1268,30 +1275,35 @@ def resort_rows(qmd, stakes):
 
 
 def snow_member_table(rows, source, reported_only):
-    """Tables (c) and (d): 6"+ membership pooled over leads 1-7 and per lead slice."""
+    """Tables (c) and (d): 6"+ membership pooled over leads 1-7 and per lead slice, then 12"+ (ungraded) pooled.
+    A slice's water bar is its snow bar at BESIDE_SLR (6" = 0.50", 12" = 1.00")."""
     import score_forecasts as sf
     if not rows:
         return [f"No rows for {source}.", ""]
     storms = sf.storm_ids(rows)
     big = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_BIG)]
-    groups = [(f"{sf.SLICE_BIG:g}\"+, leads 1-7", big)] + [
-        (f"{sf.SLICE_BIG:g}\"+, {name}", [x for x in big if sf.lead_slice(x["lead"]) == name]) for name, _, _ in sf.SLICE_LEADS]
-    if reported_only:
-        out = [f"| Slice ({source}) | Reported {sf.SLICE_BIG:g}\"+ mornings × leads | Independent storms (runs of 6\"+ mornings) | Status | "
-               f"Blend p50 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water (both) | Blend p90 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ (range reached it) | Neither |",
+    groups = [(f"{sf.SLICE_BIG:g}\"+, leads 1-7", big, sf.SLICE_BIG, True)] + [
+        (f"{sf.SLICE_BIG:g}\"+, {name}", [x for x in big if sf.lead_slice(x["lead"]) == name], sf.SLICE_BIG, True)
+        for name, _, _ in sf.SLICE_LEADS] + [
+        (f"{sf.SLICE_HUGE:g}\"+, leads 1-7", [x for x in rows if sf.in_amount_slice(x, sf.SLICE_HUGE)], sf.SLICE_HUGE, False)]
+    bars = f"{sf.SLICE_BIG / BESIDE_SLR:.2f}\" water for {sf.SLICE_BIG:g}\"+, {sf.SLICE_HUGE / BESIDE_SLR:.2f}\" for {sf.SLICE_HUGE:g}\"+"
+    if reported_only:   # reported side only: a 12"+ group is the reported 12"+ mornings, never a Blend-only 12" call
+        groups = [(title, [x for x in xs if x["obs_snow"] >= t], t, graded) for title, xs, t, graded in groups]
+        out = [f"| Slice ({source}) | Reported mornings × leads | Independent storms (runs of 6\"+ mornings) | Status | "
+               f"Blend p50 at the slice's water bar (both; {bars}) | Blend p90 at it (range reached it) | Neither |",
                "|---|---|---|---|---|---|---|"]
-        for title, xs in groups:
+        for title, xs, t, graded in groups:
             k = len({storms[x["key"]] for x in xs})
-            p50 = sum(1 for x in xs if x["snow_ml"] >= sf.SLICE_BIG)
-            p90 = sum(1 for x in xs if x["snow_hi"] >= sf.SLICE_BIG)
-            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k)} | {p50} | {p90} | {len(xs) - p90} |")
+            p50 = sum(1 for x in xs if x["snow_ml"] >= t)
+            p90 = sum(1 for x in xs if x["snow_hi"] >= t)
+            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k, graded)} | {p50} | {p90} | {len(xs) - p90} |")
     else:
-        out = [f"| Slice ({source}) | Rows | Independent storms | Status | Both | Blend only (p50 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water) | "
-               f"Stake only ({sf.SLICE_BIG:g}\"+ snow) |", "|---|---|---|---|---|---|---|"]
-        for title, xs in groups:
+        out = [f"| Slice ({source}) | Rows | Independent storms | Status | Both | Blend only (p50 at the slice's water bar; {bars}) | "
+               "Stake only (the slice's snow) |", "|---|---|---|---|---|---|---|"]
+        for title, xs, t, graded in groups:
             k = len({storms[x["key"]] for x in xs})
-            both, fc, rep = membership(xs, sf.SLICE_BIG)
-            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k)} | {both} | {fc} | {rep} |")
+            both, fc, rep = membership(xs, t)
+            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k, graded)} | {both} | {fc} | {rep} |")
     return out + [""]
 
 
@@ -1307,7 +1319,8 @@ def beside_md(qmd, series_list, geo, alta, stakes):
            "**live: our forecasts**, the obs branch's `latest/scorecard.md`, \"Slices\". Definitions: `pipeline/score_forecasts.py` "
            "header, \"Backtest beside the live card\". Written by `pipeline/blend_score.py beside`. Nothing here is a finding "
            f"(ROADMAP §3). Status: under {sf.SLICE_THIN} rows counts only; reading size at {sf.READING_ROWS}+ rows and "
-           f"{sf.READING_STORMS}+ independent storms, as on the live card. Leads are the live card's (report morning minus "
+           f"{sf.READING_STORMS}+ independent storms, as on the live card; the {sf.SLICE_HUGE:g}\"+ slice is never graded: from "
+           f"{sf.SLICE_THIN} rows its statistics print, labelled \"{UNGRADED}\", never reading size. Leads are the live card's (report morning minus "
            f"run date); slices use water at {BESIDE_SLR:g}:1, statistics stay in water inches.", ""]
     out += season_note(qmd["seasons"], "Percentile (qmd)") + [""]
     stake = qmd_site_days([r for r in qrows if r["series"] == "Alta-Collins (stake)"])
@@ -1323,7 +1336,7 @@ def beside_md(qmd, series_list, geo, alta, stakes):
         out += water_table(water_slice_rows(qmd_site_days(keep)), f"{src}; co-located gauges")
         out += [f"- Gauges left out as mismatched (over {CO_LOCATED_KM:g} km from the grid point, or position unknown): "
                 f"{', '.join(left) or 'none'}; {len(snotel) - len(keep)} gauge-day-lead rows.", ""]
-    out += ["## (c) Alta-Collins stake, snow: 6\"+ membership (the live \"6\"+ slice membership\" line)", ""]
+    out += ["## (c) Alta-Collins stake, snow: 6\"+ and 12\"+ membership (the live \"slice membership\" lines)", ""]
     out += snow_member_table(collins_snow_rows(qrows, alta), f"{src}; Collins snow", reported_only=False)
     rows, why = resort_rows(qmd, stakes)
     out += ["## (d) Resort-reported 6\"+ mornings at the scored stakes (reported side only: misses, never false alarms)", ""]
