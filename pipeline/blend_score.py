@@ -1121,6 +1121,7 @@ STAKE_SITE = {                    # resort in STAKES_CSV -> the live site whose 
     "Jackson Hole": "JHRV", "Steamboat": "STORM", "Winter Park": "CABTP"}
 STAKE_ELSEWHERE = {"Alta": "table (c), from the Collins plot's full record",
                    "Snowbird": "no live site's scored stake", "Aspen Highlands": "no live site's scored stake"}
+POOL = "available rows of leads 1-7"   # a pooled slice's label: every row that exists at the requested leads, each counted once
 RESORT_CLOCK = "stake, resort 5 am MST"   # day S = morning - 1; day_end 11Z, so the matched period ends 12Z on the morning
 
 
@@ -1147,7 +1148,7 @@ def water_slice_rows(site_days):
         out.append({"key": (r["site"], r["clock"], r["day"], r["lead"]), "site": r["site"], "season": r["season"],
                     "snow_ml": as_snow(ml), "obs_snow": as_snow(o), "snow_from": m, "snow_to": m,
                     "lead": live_lead(r["lead"]), "hit": inside(o, r) == "inside", "width": hi - lo,
-                    "iscore": sf.interval_score(lo, hi, o), "err": ml - o})
+                    "iscore": sf.interval_score(lo, hi, o), "err": ml - o, "offset_h": r.get("offset_h")})
     return out
 
 
@@ -1172,12 +1173,32 @@ def membership(xs, t):
     return both, len(fc) - both, len(xs) - len(fc)
 
 
+def lead_counts_line(title, xs):
+    """A pooled slice's rows at each requested lead, zeros included, and how many of the requested leads it holds.
+    A lead has no row where no Blend period ends within MAX_OFFSET_H of the window, or the amount bar leaves none."""
+    asked = [live_lead(n) for n in BESIDE_LEADS]
+    c = {n: sum(1 for x in xs if x["lead"] == n) for n in asked}
+    gone = [str(n) for n in asked if not c[n]]
+    return (f"- Rows by lead, {title}: " + ", ".join(f"lead {n}: {c[n]}" for n in asked)
+            + f". Represented: {len(asked) - len(gone)} of the {len(asked)} requested leads"
+            + (f" (no row at lead {', '.join(gone)})" if gone else "") + ".")
+
+
+def lead_offsets_line(rows):
+    """The matched period's end minus the observation window's end, per requested lead, over every row of a table
+    (before the amount slices)."""
+    cells = [f"lead {live_lead(n)}: " + offsets_line([x for x in rows if x["lead"] == live_lead(n) and x.get("offset_h") is not None])
+             for n in BESIDE_LEADS]
+    return ("- Matched period end minus the window's end, by lead (every row of this table, before the amount slices): "
+            + "; ".join(cells) + ". Where the offset differs between leads, a comparison of leads also compares different hours.")
+
+
 def beside_slices(rows):
     """[(title, rows, threshold, graded)] of the live slices on backtest rows: 6"+, 12"+ (ungraded) and 3"+
-    (leads 1-7), then the lead slices inside 3"+."""
+    (the available rows of leads 1-7), then the lead slices inside 3"+."""
     import score_forecasts as sf
     wet = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_WET)]
-    amount = [(f"{t:g}\"+ at {BESIDE_SLR:g}:1 ({t / BESIDE_SLR:.2f}\"+ water), leads 1-7",
+    amount = [(f"{t:g}\"+ at {BESIDE_SLR:g}:1 ({t / BESIDE_SLR:.2f}\"+ water), {POOL}",
                [x for x in rows if sf.in_amount_slice(x, t)], t, t != sf.SLICE_HUGE)
               for t in (sf.SLICE_BIG, sf.SLICE_HUGE, sf.SLICE_WET)]
     return amount + [(f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1: {name}", [x for x in wet if sf.lead_slice(x["lead"]) == name],
@@ -1219,6 +1240,7 @@ def water_table(rows, source):
     for title, xs, t, _ in slices[:3]:
         both, fc, rep = membership(xs, t)
         out.append(f"- {title}: both {both}, Blend only {fc}, observed only {rep}.")
+    out += [lead_counts_line(title, xs) for title, xs, _, _ in slices[:3]] + [lead_offsets_line(rows)]
     return out + [""]
 
 
@@ -1231,7 +1253,8 @@ def collins_snow_rows(qrows, alta):
         m = r["day"] + dt.timedelta(days=1)
         out.append({"key": ("CLN", r["day"], r["lead"]), "site": "CLN", "season": r["season"],
                     "snow_ml": as_snow(r["p50"] / bs.MM_PER_IN), "snow_hi": as_snow(r["p90"] / bs.MM_PER_IN),
-                    "obs_snow": float(alta[r["day"]][0]), "snow_from": m, "snow_to": m, "lead": live_lead(r["lead"])})
+                    "obs_snow": float(alta[r["day"]][0]), "snow_from": m, "snow_to": m, "lead": live_lead(r["lead"]),
+                    "offset_h": r.get("offset_h")})
     return out
 
 
@@ -1267,7 +1290,7 @@ def resort_rows(qmd, stakes):
             got += 1
             rows.append({"key": (resort, m, lead), "site": site, "season": bs.season_of(day),
                          "snow_ml": as_snow(p[0]["p50"] / bs.MM_PER_IN), "snow_hi": as_snow(p[0]["p90"] / bs.MM_PER_IN),
-                         "obs_snow": snow, "snow_from": m, "snow_to": m, "lead": live_lead(lead)})
+                         "obs_snow": snow, "snow_from": m, "snow_to": m, "lead": live_lead(lead), "offset_h": p[1]})
         if not got:
             k = "no Blend run at any lead (outside the archive's seasons, or a gap)"
             why[k] = why.get(k, 0) + 1
@@ -1275,17 +1298,17 @@ def resort_rows(qmd, stakes):
 
 
 def snow_member_table(rows, source, reported_only):
-    """Tables (c) and (d): 6"+ membership pooled over leads 1-7 and per lead slice, then 12"+ (ungraded) pooled.
+    """Tables (c) and (d): 6"+ membership pooled over the available rows of leads 1-7 and per lead slice, then 12"+ (ungraded) pooled.
     A slice's water bar is its snow bar at BESIDE_SLR (6" = 0.50", 12" = 1.00")."""
     import score_forecasts as sf
     if not rows:
         return [f"No rows for {source}.", ""]
     storms = sf.storm_ids(rows)
     big = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_BIG)]
-    groups = [(f"{sf.SLICE_BIG:g}\"+, leads 1-7", big, sf.SLICE_BIG, True)] + [
+    groups = [(f"{sf.SLICE_BIG:g}\"+, {POOL}", big, sf.SLICE_BIG, True)] + [
         (f"{sf.SLICE_BIG:g}\"+, {name}", [x for x in big if sf.lead_slice(x["lead"]) == name], sf.SLICE_BIG, True)
         for name, _, _ in sf.SLICE_LEADS] + [
-        (f"{sf.SLICE_HUGE:g}\"+, leads 1-7", [x for x in rows if sf.in_amount_slice(x, sf.SLICE_HUGE)], sf.SLICE_HUGE, False)]
+        (f"{sf.SLICE_HUGE:g}\"+, {POOL}", [x for x in rows if sf.in_amount_slice(x, sf.SLICE_HUGE)], sf.SLICE_HUGE, False)]
     bars = f"{sf.SLICE_BIG / BESIDE_SLR:.2f}\" water for {sf.SLICE_BIG:g}\"+, {sf.SLICE_HUGE / BESIDE_SLR:.2f}\" for {sf.SLICE_HUGE:g}\"+"
     if reported_only:   # reported side only: a 12"+ group is the reported 12"+ mornings, never a Blend-only 12" call
         groups = [(title, [x for x in xs if x["obs_snow"] >= t], t, graded) for title, xs, t, graded in groups]
@@ -1304,7 +1327,8 @@ def snow_member_table(rows, source, reported_only):
             k = len({storms[x["key"]] for x in xs})
             both, fc, rep = membership(xs, t)
             out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k, graded)} | {both} | {fc} | {rep} |")
-    return out + [""]
+    pooled = [groups[0], groups[-1]]
+    return out + [""] + [lead_counts_line(title, xs) for title, xs, _, _ in pooled] + [lead_offsets_line(rows), ""]
 
 
 def beside_md(qmd, series_list, geo, alta, stakes):
@@ -1321,7 +1345,11 @@ def beside_md(qmd, series_list, geo, alta, stakes):
            f"(ROADMAP §3). Status: under {sf.SLICE_THIN} rows counts only; reading size at {sf.READING_ROWS}+ rows and "
            f"{sf.READING_STORMS}+ independent storms, as on the live card; the {sf.SLICE_HUGE:g}\"+ slice is never graded: from "
            f"{sf.SLICE_THIN} rows its statistics print, labelled \"{UNGRADED}\", never reading size. Leads are the live card's (report morning minus "
-           f"run date); slices use water at {BESIDE_SLR:g}:1, statistics stay in water inches.", ""]
+           f"run date); slices use water at {BESIDE_SLR:g}:1, statistics stay in water inches. **Leads 1-7 are requested, not "
+           f"guaranteed**: a pooled row (\"{POOL}\") holds every row that exists, each counted once, so leads do not weigh "
+           f"equally and a lead with no Blend period ending within {MAX_OFFSET_H} h of the window has no row at all. Under each "
+           "table, \"Rows by lead\" gives the count at every requested lead (zeros included) and the matched period's offset "
+           "from the window's end at each lead; a lead slice's name is the leads asked for, not the leads present.", ""]
     out += season_note(qmd["seasons"], "Percentile (qmd)") + [""]
     stake = qmd_site_days([r for r in qrows if r["series"] == "Alta-Collins (stake)"])
     out += ["## (a) Alta-Collins stake, water", ""] + water_table(water_slice_rows(stake), f"{src}; Collins water")

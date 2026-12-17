@@ -153,8 +153,14 @@ range on the same kinds of days", never as one population.
     about 1 am MT that day). So the backtest's lead = blend_score's lead + 1: lead 1 is the run of the window's
     first day (about 5 h before an Alta or resort window starts, where the brief issues about 5 h after with the
     12z run: the backtest's run is about 6 h staler at every lead). Leads 1-7 only (blend_score's 0-6); its lead
-    7 (here 8) is in no slice. The 6"+, 12"+ and 3"+ backtest slices pool leads 1-7 with equal weight, unlike the live
-    mix; the lead slices show each.
+    7 (here 8) is in no slice. Leads 1-7 are REQUESTED, not guaranteed: a lead has no row where no Blend period ends
+    within blend_score.MAX_OFFSET_H of the window (the published range test has none at blend_score lead 6, here 7:
+    research-data blend/score/results/q2_range.md), and the amount bars leave different counts at each lead. So the
+    6"+, 12"+ and 3"+ pooled slices are "available rows of leads 1-7", each row counted once: not equal weight per
+    lead, and not the live mix. beside.md prints the rows at every requested lead (zeros included) and the matched
+    period's offset from the window's end at each lead: the offset changes between leads (SNOTEL: -2 h at
+    blend_score leads 1-2, +4 h at 3-5 in that file), so a lead comparison also compares different hours. A lead
+    slice's name is the leads asked for, not the leads present.
   Amounts: the archive holds the Blend's water, not its snow. So a water amount enters a slice at BESIDE_SLR (12)
     inches of snow per inch of water: 6" is 0.50" of water (the backtest's top forecast-bin edge,
     backtest_score.FC_BINS), 3" is 0.25" (0.3"+ at a single gauge read in 0.1" steps), 12" is 1.00". 12 is a

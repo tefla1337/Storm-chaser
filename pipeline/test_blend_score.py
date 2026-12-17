@@ -938,22 +938,22 @@ dry = wrow(0, "CLN", D0 + dt.timedelta(days=1), 0, 0.0, 0.0, 0.0, 0.0)
 light = wrow(0, "CLN", D0 + dt.timedelta(days=3), 1, 0.24, 0.0, 0.24, 0.5)
 jh = wrow(0, "JHRV", D0, 2, 0.25, 0.0, 0.1, 0.3)
 t = b.water_table(big + [dry, light, jh], "SRC")
-check("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 (SRC) |" not in "\n".join(t) and any(l.startswith("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 | 20 | 20 | description | 100% | 0.60 |") for l in t)
-      and any(l.startswith("| 12\"+ at 12:1 (1.00\"+ water), leads 1-7 | 0 | 0 | thin: counts only | — |") for l in t)
-      and any(l.startswith("| 3\"+ at 12:1 (0.25\"+ water), leads 1-7 | 21 | 21 | description |") for l in t)
+check("| 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7 (SRC) |" not in "\n".join(t) and any(l.startswith("| 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7 | 20 | 20 | description | 100% | 0.60 |") for l in t)
+      and any(l.startswith("| 12\"+ at 12:1 (1.00\"+ water), available rows of leads 1-7 | 0 | 0 | thin: counts only | — |") for l in t)
+      and any(l.startswith("| 3\"+ at 12:1 (0.25\"+ water), available rows of leads 1-7 | 21 | 21 | description |") for l in t)
       and any(l.startswith("| 3\"+ at 12:1: lead 1 | 20 | 20 | description |") for l in t)
       and any(l.startswith("| 3\"+ at 12:1: lead 2-3 | 1 | 1 | thin: counts only | — |") for l in t)
       and "| Slice (SRC) |" in t[0],
       "beside water table: the live slices (6\"+, 12\"+, 3\"+, lead slices inside 3\"+), storms per region, dry and 0.24\" rows in none, thin prints counts only")
-check(any("2024-25: 100% (n=20)" in l for l in t) and "- 6\"+ at 12:1 (0.50\"+ water), leads 1-7: both 20, Blend only 0, observed only 0." in t
-      and "- 12\"+ at 12:1 (1.00\"+ water), leads 1-7: both 0, Blend only 0, observed only 0." in t
-      and "- 3\"+ at 12:1 (0.25\"+ water), leads 1-7: both 20, Blend only 0, observed only 1." in t,
+check(any("2024-25: 100% (n=20)" in l for l in t) and "- 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7: both 20, Blend only 0, observed only 0." in t
+      and "- 12\"+ at 12:1 (1.00\"+ water), available rows of leads 1-7: both 0, Blend only 0, observed only 0." in t
+      and "- 3\"+ at 12:1 (0.25\"+ water), available rows of leads 1-7: both 20, Blend only 0, observed only 1." in t,
       "beside water table: range hit by season, and the 6\"+, 12\"+ and 3\"+ membership lines")
 # 30 rows of 1.00"+ water in 30 storms: the 12"+ slice computes the same columns but stays an ungraded description
 huge = [wrow(i, "CLN", D0 + dt.timedelta(days=2 * i), 0, 1.1 if i else 1.0, 0.5, 1.0, 1.5) for i in range(30)]
 t12 = b.water_table(huge, "SRC")
-check(any(l.startswith("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 | 30 | 30 | reading size | 100% |") for l in t12)
-      and any(l.startswith("| 12\"+ at 12:1 (1.00\"+ water), leads 1-7 | 30 | 30 | description only (never graded) | 100% | 1.00 |") for l in t12)
+check(any(l.startswith("| 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7 | 30 | 30 | reading size | 100% |") for l in t12)
+      and any(l.startswith("| 12\"+ at 12:1 (1.00\"+ water), available rows of leads 1-7 | 30 | 30 | description only (never graded) | 100% | 1.00 |") for l in t12)
       and not any(l.startswith("| 12\"+") and "reading size" in l for l in t12),
       "beside water table: 12\"+ at 30 rows in 30 storms prints its statistics labelled description only, never reading size")
 check("2024-25: thin (n=3)" in b.season_hits(big[:3]), "beside: a season under 20 rows prints its n only")
@@ -966,15 +966,15 @@ cs = b.collins_snow_rows(qr, {D0: (8.0, 0.6)})
 check(len(cs) == 2 and cs[0]["obs_snow"] == 8.0 and cs[0]["snow_ml"] == b.as_snow(0.55) and cs[1]["lead"] == 2,
       "beside (c): Collins rows only, the stake's own snow as the reported side, the Blend p50 at 12:1 as the forecast side")
 ct = "\n".join(b.snow_member_table(cs, "SRC", reported_only=False))
-check("| 6\"+, leads 1-7 | 2 | 1 | thin: counts only | 1 | 0 | 1 |" in ct and "| 6\"+, lead 1 | 1 | 1 | thin: counts only | 1 | 0 | 0 |" in ct
-      and "| 12\"+, leads 1-7 | 0 | 0 | thin: counts only | 0 | 0 | 0 |" in ct,
+check("| 6\"+, available rows of leads 1-7 | 2 | 1 | thin: counts only | 1 | 0 | 1 |" in ct and "| 6\"+, lead 1 | 1 | 1 | thin: counts only | 1 | 0 | 0 |" in ct
+      and "| 12\"+, available rows of leads 1-7 | 0 | 0 | thin: counts only | 0 | 0 | 0 |" in ct,
       "beside (c): both / Blend only / stake only, pooled and per lead slice, counts printed even when thin")
 qr12 = [{"series": "Alta-Collins (stake)", "lead": 0, "day": D0, "season": 2024, "p50": 1.00 * 25.4, "p90": 1.5 * 25.4},
         {"series": "Alta-Collins (stake)", "lead": 1, "day": D0, "season": 2024, "p50": 0.99 * 25.4, "p90": 1.5 * 25.4},
         {"series": "Alta-Collins (stake)", "lead": 0, "day": D0 + dt.timedelta(days=5), "season": 2024, "p50": 1.2 * 25.4, "p90": 2.0 * 25.4}]
 ct12 = "\n".join(b.snow_member_table(b.collins_snow_rows(qr12, {D0: (12.0, 1.0), D0 + dt.timedelta(days=5): (11.9, 0.9)}),
                                      "SRC", reported_only=False))
-check("| 12\"+, leads 1-7 | 3 | 2 | thin: counts only | 1 | 1 | 1 |" in ct12,
+check("| 12\"+, available rows of leads 1-7 | 3 | 2 | thin: counts only | 1 | 1 | 1 |" in ct12,
       "beside (c): 12\"+ membership at 1.00\" water and 12\" snow (12\" reported on a 0.99\" p50 is stake only, 1.2\" on 11.9\" is Blend only)")
 
 M = dt.date(2025, 1, 21)
@@ -992,19 +992,19 @@ check(why == {"Snowbird: no live site's scored stake": 1, "Alta: table (c), from
 check(set(b.STAKE_SITE.values()) == {s for s in sf.SLICE_REGION if s != "CLN"},
       "beside (d): every scored site but Alta has its resort in the stakes file")
 rt = "\n".join(b.snow_member_table(rr, "SRC", reported_only=True))
-check("| 6\"+, leads 1-7 | 7 | 1 | thin: counts only | 0 | 7 | 0 |" in rt and "| 6\"+, lead 4-7 | 4 | 1 |" in rt
-      and "| 12\"+, leads 1-7 | 0 | 0 | thin: counts only | 0 | 0 | 0 |" in rt,
+check("| 6\"+, available rows of leads 1-7 | 7 | 1 | thin: counts only | 0 | 7 | 0 |" in rt and "| 6\"+, lead 4-7 | 4 | 1 |" in rt
+      and "| 12\"+, available rows of leads 1-7 | 0 | 0 | thin: counts only | 0 | 0 | 0 |" in rt,
       "beside (d): reported 6\"+ mornings x leads; p50 0.50\"+ (both), p90 0.50\"+ (range reached it), neither")
 r12 = [{"key": (n, l), "site": "STORM", "season": 2024, "snow_ml": b.as_snow(ml), "snow_hi": b.as_snow(hi), "obs_snow": obs,
         "snow_from": M, "snow_to": M, "lead": l} for n, (obs, ml, hi, l) in enumerate(
             ((12.0, 1.00, 1.00, 1), (12.0, 0.99, 1.00, 2), (12.0, 0.5, 0.99, 3), (11.9, 1.2, 2.0, 1)))]
 rt12 = "\n".join(b.snow_member_table(r12, "SRC", reported_only=True))
-check("| 12\"+, leads 1-7 | 3 | 1 | thin: counts only | 1 | 2 | 1 |" in rt12,
+check("| 12\"+, available rows of leads 1-7 | 3 | 1 | thin: counts only | 1 | 2 | 1 |" in rt12,
       "beside (d): reported 12\"+ mornings only (a 1.2\" p50 on an 11.9\" morning is left out); p50 and p90 against 1.00\" water")
 r30 = [{"key": n, "site": "STORM", "season": 2024, "snow_ml": 13.0, "snow_hi": 20.0, "obs_snow": 13.0,
         "snow_from": M + dt.timedelta(days=2 * n), "snow_to": M + dt.timedelta(days=2 * n), "lead": 1} for n in range(30)]
-check(all(f"| 12\"+, leads 1-7 | 30 | 30 | description only (never graded) |" in "\n".join(b.snow_member_table(r30, "SRC", reported_only=ro))
-          and f"| 6\"+, leads 1-7 | 30 | 30 | reading size |" in "\n".join(b.snow_member_table(r30, "SRC", reported_only=ro)) for ro in (False, True)),
+check(all(f"| 12\"+, available rows of leads 1-7 | 30 | 30 | description only (never graded) |" in "\n".join(b.snow_member_table(r30, "SRC", reported_only=ro))
+          and f"| 6\"+, available rows of leads 1-7 | 30 | 30 | reading size |" in "\n".join(b.snow_member_table(r30, "SRC", reported_only=ro)) for ro in (False, True)),
       "beside (c) and (d): the 12\"+ row is never reading size, even at 30 rows in 30 storms")
 
 # end to end: refused without --reviewed; a tiny data folder; every table labelled by source
@@ -1041,13 +1041,51 @@ with tempfile.TemporaryDirectory() as tmp:
           and md.count(f"| Slice ({src};") == 3 and "**No row is v5.x**" in md and "live: our forecasts" in md,
           "beside end to end: four tables, each labelled by source, the live partner named, no v5.x")
     check("Gauges left out as mismatched" in md and "Atwater (Alta) (SNOTEL)" in md and "No rows for " in md
-          and "Snowbird: no live site's scored stake: 1" in md and "| 6\"+, leads 1-7 | 7 | 1 |" in md,
+          and "Snowbird: no live site's scored stake: 1" in md and "| 6\"+, available rows of leads 1-7 | 7 | 1 |" in md,
           "beside end to end: with no gauge positions every gauge is mismatched and left out (named); the resort morning is scored at 7 leads")
-    check("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 |" in md.split("## (b)")[0], "beside end to end: the Collins water table is drawn")
+    check("| 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7 |" in md.split("## (b)")[0], "beside end to end: the Collins water table is drawn")
     md2 = b.beside_md(b.load_product(root, "qmd"), b.load_obs(root), geo_of({"Atwater (Alta) (SNOTEL)": ("CLN", 0.5, 0.0)}), {}, [])
     sec = md2.split("## (b)")[1].split("## (c)")[0]
-    check(f"| Slice ({src}; co-located gauges) |" in sec and "| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 |" in sec
+    check(f"| Slice ({src}; co-located gauges) |" in sec and "| 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7 |" in sec
           and "Atwater" not in sec.split("Gauges left out")[1],
           "beside (b): a co-located gauge is scored and not listed as left out")
+
+# beside: leads 1-7 are requested, not guaranteed (ChatGPT review of PR 56, Dec 17 2026). A lead with no period within
+# MAX_OFFSET_H has no row: the pool is the available rows, and each table prints the rows and the offset at every lead.
+check(b.POOL == "available rows of leads 1-7"
+      and b.lead_counts_line("T", [{"lead": 1}, {"lead": 1}, {"lead": 3}])
+      == "- Rows by lead, T: lead 1: 2, lead 2: 0, lead 3: 1, lead 4: 0, lead 5: 0, lead 6: 0, lead 7: 0. "
+         "Represented: 2 of the 7 requested leads (no row at lead 2, 4, 5, 6, 7)."
+      and b.lead_counts_line("T", [{"lead": n} for n in range(1, 8)]).endswith("lead 7: 1. Represented: 7 of the 7 requested leads."),
+      "beside: rows by lead print every requested lead, zeros included, and requested against represented leads")
+qgap = {"data": {("STORM", M - dt.timedelta(days=1 + n)): {
+    (utc(2025, 1, 21, 21) if n == 6 else utc(2025, 1, 21, 16) if n >= 2 else utc(2025, 1, 21, 12)):
+        {"p10": 0.0, "p50": 0.6 * 25.4, "p90": 0.9 * 25.4}} for n in range(7)}}
+rg, _ = b.resort_rows(qgap, [("Steamboat", M, 9.0)])
+gt = "\n".join(b.snow_member_table(rg, "SRC", reported_only=True))
+check(sorted(x["lead"] for x in rg) == [1, 2, 3, 4, 5, 6] and [x["offset_h"] for x in sorted(rg, key=lambda x: x["lead"])] == [1, 1, 5, 5, 5, 5]
+      and "| 6\"+, available rows of leads 1-7 | 6 | 1 |" in gt and "| 6\"+, lead 4-7 | 3 | 1 |" in gt
+      and "- Rows by lead, 6\"+, available rows of leads 1-7: lead 1: 1, lead 2: 1, lead 3: 1, lead 4: 1, lead 5: 1, lead 6: 1, lead 7: 0. "
+          "Represented: 6 of the 7 requested leads (no row at lead 7)." in gt
+      and "- Rows by lead, 12\"+, available rows of leads 1-7: " + ", ".join(f"lead {n}: 0" for n in range(1, 8))
+          + ". Represented: 0 of the 7 requested leads (no row at lead 1, 2, 3, 4, 5, 6, 7)." in gt,
+      "beside (d): a lead whose only period ends 10 h off has no row; the pool is 6 rows of 6 leads and lead 7 prints 0")
+check("by lead (every row of this table, before the amount slices): lead 1: +1 h: 1; lead 2: +1 h: 1; lead 3: +5 h: 1; lead 4: +5 h: 1; "
+      "lead 5: +5 h: 1; lead 6: +5 h: 1; lead 7: none. Where the offset differs between leads" in gt,
+      "beside (d): the matched period's offset from the window's end is printed at every requested lead")
+wg = [dict(wrow(0, "CLN", D0 + dt.timedelta(days=2 * i), 0 if i % 2 else 2, 0.6, 0.3, 0.6, 0.9), offset_h=-2.0 if i % 2 else 4.0) for i in range(4)]
+wt = b.water_table(wg, "SRC")
+check("- Rows by lead, 6\"+ at 12:1 (0.50\"+ water), available rows of leads 1-7: lead 1: 2, lead 2: 0, lead 3: 2, lead 4: 0, lead 5: 0, "
+      "lead 6: 0, lead 7: 0. Represented: 2 of the 7 requested leads (no row at lead 2, 4, 5, 6, 7)." in wt
+      and sum(1 for l in wt if l.startswith("- Rows by lead, ")) == 3
+      and any("lead 1: -2 h: 2; lead 2: none; lead 3: +4 h: 2; lead 4: none" in l for l in wt),
+      "beside water table: rows by lead for each pooled slice and the offsets by lead (-2 h at one lead, +4 h at another)")
+ctg = "\n".join(b.snow_member_table(cs, "SRC", reported_only=False))
+check("- Rows by lead, 6\"+, available rows of leads 1-7: lead 1: 1, lead 2: 1, lead 3: 0," in ctg and "(no row at lead 3, 4, 5, 6, 7)" in ctg,
+      "beside (c): rows by lead under the Collins snow table")
+check("**Leads 1-7 are requested, not guaranteed**" in md and md.count("- Rows by lead, ") >= 5 and md.count("- Matched period end minus the window's end, by lead") >= 3
+      and "equal weight" not in md and "leads 1-7 with equal weight" not in open(sf.__file__).read()
+      and "REQUESTED, not guaranteed" in open(sf.__file__).read(),
+      "beside end to end: the page says leads are requested not guaranteed, prints rows and offsets by lead under each table; no equal-weight claim")
 
 print("all checks passed")
