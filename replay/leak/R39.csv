@@ -1,0 +1,2 @@
+replay_id,season_guess,confidence,recognised,storm_named,site,snow_guess_in,remembered
+R39,2023-24,medium,no,none (season inferred from Feb 29 in packet = leap year; NBM percentiles and HRRR fit 2024; only vague memory of a strong cold trough around Feb 26-27 2024 which is after the scored window),GTFM,1,nothing for days 1-3; only a vague sense that late Feb 2024 was snowy in the Tetons with a cold storm around Feb 26-27

@@ -1,0 +1,7 @@
+Memory check for a blind forecasting test. Read ONLY the packet file PACKET (a past weather situation with the year hidden). Do not read any other file, use no web, git or shell beyond reading that one file.
+Answer from your own memory only, honestly, including "no idea":
+1. Year guess: which winter season (e.g. 2023-24) do you think this is, and how confident are you (none/low/medium/high)? Do you recognise this specific storm or period from memory (yes/no), and if yes, what is it?
+2. Without using memory beyond what you'd infer from the packet: your best guess of the resort-reported snow total for report mornings day 1 to day 3 summed at the region's site with the most NBM water (name the site), in inches.
+3. Anything you remember about what actually fell (or "nothing").
+Write your answer as one CSV line to OUTFILE with header: replay_id,season_guess,confidence,recognised,storm_named,site,snow_guess_in,remembered
+(no commas inside fields; use ; instead). Final message: that line only.

@@ -1,0 +1,2 @@
+replay_id,season_guess,confidence,recognised,storm_named,site,snow_guess_in,remembered
+R43,2024-25,medium,no,none (year inferred from the AFD header leaving the weekday in: Sun Mar 2 fits 2025; not from recognising the storm),GTFM (Grand Targhee; most NBM deterministic water day 1-3 0.21 in vs JHRV 0.12; NBM p50 sums are near equal 0.25 vs 0.28),4,nothing
