@@ -4,8 +4,9 @@ the Alta-Collins stake and ten resorts, for the short-range backtest (research/P
 
 Moves forecast numbers only: no observations are read, nothing is compared with what fell, nothing is scored.
 
-  fetch  --source hrrr|rrfs_retro|rrfs_ops --season 2023-24 [--days A/B or D1,D2,...] [--cycles 18] --data DIR --points P
-  size   --source S --days D1,D2,... [--cycles 18]  (reads .idx files only; prints the bytes a run-day would cost)
+  fetch  --source hrrr|rrfs_retro|rrfs_ops --season 2023-24 [--days A/B or D1,D2,...] [--cycles 18 | --leads eve]
+         --data DIR --points P
+  size   --source S --days D1,D2,... [--cycles 18 | --leads eve]  (reads .idx files only; prints a run-day's bytes)
   readme --data DIR                       (rewrites DIR/hrrr/README.md and DIR/rrfs_det/README.md)
 
 SOURCES (all three on the same 3 km Lambert grid, 1799 x 1059; checked on one file of each, Dec 16 2026)
@@ -21,6 +22,8 @@ SOURCES (all three on the same 3 km Lambert grid, 1799 x 1059; checked on one fi
 Cycles read: 00z and 12z (the default); 18z for hrrr only with --cycles 18 (added Dec 17 2026, a one-week cost
 test first). 18z runs are stored apart, under the label <season>-18z (files hrrr/<season>-18z*.csv, own points
 file), so a season's 00z/12z files are never rewritten by an 18z pull and an 18z pull never reads their rows.
+Eve leads: --leads eve (hrrr only, added Dec 17 2026) reads the extra leads below of the 00z and 12z runs, stored
+apart in the same way under <season>-eve; the season's own files are never rewritten and keep their runs.
 
 WHAT IS READ (fixed Dec 16 2026, before any real value was read)
 Two run-total records per file, chosen from the .idx: APCP surface "0-N hour acc" (water, kg m-2 = mm) and
@@ -37,12 +40,16 @@ Stored leads (hours after the run):
     00z runs: 8, 11, 12, 24, 32, 35, 36, 48
     12z runs: 20, 23, 24, 44, 47, 48
     18z runs: 14, 17, 18, 38, 41, 42   (fixed Dec 17 2026, before any 18z value was read)
+    eve leads (--leads eve, label <season>-eve): 00z runs 18; 12z runs 6, 30   (fixed Dec 17 2026, before any was read)
 so that every 24 h window below can be built, plus f24 and f48 (whole-run days 1 and 2 by UTC day; the 12z
 run's f24 is 12Z to 12Z starting at the run itself). The 18z leads are 6+hE and 30+hE for each clock's end hour
 hE (8, 11, 12): the 18z run of day D (11 am MST, 12 pm MDT) ends the observed 24 h ending at hE on D+1 at lead
 6+hE, and covers the whole observed 24 h ending at hE on D+2 as leads 6+hE to 30+hE. NO WINDOW IS DEFINED ON
 18z RUNS HERE: an 18z window is a scorer definition, written and reviewed (research/PLAN.md section 6) before
-any 18z value is read; forecast_window below knows short, long and first24 only.
+any 18z value is read; forecast_window below knows short, long and first24 only. The night-before window ("eve",
+the 18z run of M-1 to the report morning) and its like-for-like partners are defined in research/PLAN.md section 6,
+"Night-before window", and built in pipeline/hrrr_score.py: the eve leads give the earlier runs' totals at 18Z of
+M-1 (00z of M-1 at f18, 12z of M-1 at f06, 12z of M-2 at f30) and, with T(0) = 0, the hours before it.
 
 OBSERVATION CLOCKS (the end E of the observed 24 h; a later scorer matches these, research/PLAN.md section 1)
     SNOTEL calendar day S       08Z S   -> 08Z S+1   (midnight PST all year; backtest/obs/snotel_meta.json)
@@ -116,7 +123,7 @@ maximum or mean, a cell chosen by terrain height) must be defined in that scorer
 are read.
 
 ROW FORMAT  <dir>/<label>.csv; dir = hrrr/ for HRRR, rrfs_det/ for RRFS; label = the season (hrrr; <season>-18z
-for its 18z runs) or retro-2024 / ops-2026-27 (rrfs)
+for its 18z runs, <season>-eve for the eve leads) or retro-2024 / ops-2026-27 (rrfs)
     run_utc    YYYYMMDDHH, start of the run
     point      code from research/hrrr_points.json (SNOTEL triplet, CLN-STAKE, R-<resort>)
     lead_h     hours after the run; the values are run totals over 0..lead_h
@@ -159,6 +166,7 @@ SOURCES = {
 }
 HOURS = {0: (8, 11, 12, 24, 32, 35, 36, 48), 12: (20, 23, 24, 44, 47, 48), 18: (14, 17, 18, 38, 41, 42)}
 CYCLES = (0, 12)  # the default; (18,) is the only other set, hrrr only, stored under <season>-18z (header)
+LEAD_SETS = {"eve": {0: (18,), 12: (6, 30)}}  # --leads eve: hrrr 00z/12z only, stored under <season>-eve (header)
 VARS = {  # var: (idx name, (discipline, category, number), units pygrib reports or None, scale to stored unit, decimals)
     "apcp": ("APCP", (0, 1, 8), "kg m**-2", 1.0, 2),
     "asnow": ("ASNOW", (0, 1, 29), None, 1000.0, 1),
@@ -263,9 +271,28 @@ def season_runs(source, season, days=None, today=None, cycles=CYCLES):
     return out
 
 
-def label(source, season, cycles=CYCLES):
+def label(source, season, cycles=CYCLES, leads=""):
     base = {"hrrr": season, "rrfs_retro": "retro-2024", "rrfs_ops": f"ops-{season}"}[source]
+    if leads:
+        return f"{base}-{leads}"
     return base if tuple(cycles) == CYCLES else base + "-" + "-".join(f"{c:02d}z" for c in cycles)
+
+
+def parse_leads(spec, source, cycles=CYCLES):
+    """'' -> '' (each cycle's HOURS); 'eve' -> 'eve' (LEAD_SETS), hrrr 00z/12z only. Anything else is refused."""
+    spec = (spec or "").strip()
+    if spec == "":
+        return ""
+    if spec not in LEAD_SETS:
+        raise ValueError(f"--leads {spec!r}: '' or 'eve' only")
+    if source != "hrrr" or tuple(cycles) != CYCLES:
+        raise ValueError(f"--leads {spec} is for hrrr 00z and 12z runs only")
+    return spec
+
+
+def run_leads(run, leads=""):
+    """The leads read for a run: HOURS by its cycle, or the lead set's."""
+    return LEAD_SETS[leads][run.hour] if leads else HOURS[run.hour]
 
 
 def parse_cycles(spec, source):
@@ -540,10 +567,10 @@ def fetch_run(client, source, run, grid, decoder=decode, want_hgt=False, hgt_dec
 
 # ---------------------------------------------------------------- files
 class Store:
-    def __init__(self, data_dir, source, season, cycles=CYCLES):
+    def __init__(self, data_dir, source, season, cycles=CYCLES, leads=""):
         cfg = SOURCES[source]
         self.dir = pathlib.Path(data_dir).resolve() / cfg["dir"]
-        self.source, self.label = source, label(source, season, cycles)
+        self.source, self.label = source, label(source, season, cycles, leads)
         self.csv = self.dir / f"{self.label}.csv"
         self.block_csv = self.dir / f"{self.label}-block.csv"
         self.log = self.dir / f"{self.label}-log.csv"
@@ -671,7 +698,8 @@ def write_points_file(path, source, points, grid, hgt):
 def cmd_fetch(a, client=None, decoder=decode, hgt_decoder=decode_hgt):
     points = json.loads(pathlib.Path(a.points).read_text())["points"]
     cycles = parse_cycles(getattr(a, "cycles", ""), a.source)
-    store = Store(a.data, a.source, a.season, cycles)
+    leads = parse_leads(getattr(a, "leads", ""), a.source, cycles)
+    store = Store(a.data, a.source, a.season, cycles, leads)
     key, cells, have_hgt = check_points(points, store)
     grid = Grid(points, key, cells)
     done = store.done()
@@ -728,7 +756,8 @@ def cmd_fetch(a, client=None, decoder=decode, hgt_decoder=decode_hgt):
             break
         try:
             status, detail, rows, hgt, block = fetch_run(client, a.source, run, grid, decoder,
-                                                         want_hgt=not have_hgt, hgt_decoder=hgt_decoder)
+                                                         want_hgt=not have_hgt, hgt_decoder=hgt_decoder,
+                                                         leads=run_leads(run, leads))
             consecutive = 0
         except Exception as e:  # not stored: logged as unfinished, so a rerun retries it
             store.unfinished(run, f"error: {type(e).__name__}: {e}"[:300])
@@ -755,12 +784,13 @@ def cmd_fetch(a, client=None, decoder=decode, hgt_decoder=decode_hgt):
 def cmd_size(a):
     """Bytes one run-day costs (its cycles: the .idx files plus the records), from the .idx files only."""
     cycles = parse_cycles(getattr(a, "cycles", ""), a.source)
+    leads = parse_leads(getattr(a, "leads", ""), a.source, cycles)
     client = Client(threads=a.threads, base=SOURCES[a.source]["base"])
     for d in sorted(parse_days(a.days)):
         total, idx_bytes, recs, missing = 0, 0, 0, []
         for c in cycles:
             run = dt.datetime(d.year, d.month, d.day, c)
-            for h in HOURS[c]:
+            for h in run_leads(run, leads):
                 p = file_path(a.source, run, h)
                 try:
                     raw = client.get(p + ".idx")
@@ -815,6 +845,7 @@ def main(argv=None):
     f.add_argument("--season", required=True, help="2020-21 .. 2025-26 (hrrr), 2023-24 (rrfs_retro), 2026-27 (rrfs_ops)")
     f.add_argument("--days", default="", help="YYYY-MM-DD/YYYY-MM-DD or a comma list; empty = the whole season")
     f.add_argument("--cycles", default="", help="empty = 00z and 12z; 18 = 18z runs only (hrrr), label <season>-18z")
+    f.add_argument("--leads", default="", help="empty = the stored leads; eve = the eve leads only (hrrr), label <season>-eve")
     f.add_argument("--data", required=True)
     f.add_argument("--points", required=True)
     f.add_argument("--threads", type=int, default=2)
@@ -826,6 +857,7 @@ def main(argv=None):
     s.add_argument("--source", choices=SOURCES, required=True)
     s.add_argument("--days", required=True)
     s.add_argument("--cycles", default="")
+    s.add_argument("--leads", default="")
     s.add_argument("--threads", type=int, default=2)
     r = sub.add_parser("readme")
     r.add_argument("--data", required=True)
@@ -834,7 +866,8 @@ def main(argv=None):
     if not 1 <= getattr(a, "threads", 1) <= 4:
         ap.error("--threads must be 1 to 4")
     try:
-        parse_cycles(getattr(a, "cycles", ""), getattr(a, "source", "hrrr"))
+        c = parse_cycles(getattr(a, "cycles", ""), getattr(a, "source", "hrrr"))
+        parse_leads(getattr(a, "leads", ""), getattr(a, "source", "hrrr"), c)
     except ValueError as e:
         ap.error(str(e))
     {"fetch": cmd_fetch, "size": cmd_size, "readme": cmd_readme}[a.cmd](a)
