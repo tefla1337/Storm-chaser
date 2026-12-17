@@ -30,7 +30,8 @@ Dec 11). The sections below give the details for each rung.
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
-    snow carries the NBM's own snow ratio), `manifest.json` (`flow_status` and `nbm`: each model's run,
+    snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
+    72 h table, text periods), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
