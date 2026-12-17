@@ -1,6 +1,6 @@
 # Short range, snow: HRRR's snowfall (ASNOW) against the Collins stake and the resorts' own reports
 
-Forecasts at a gauge or a resort cell, worded as the forecast there (`DECISIONS.md`, Dec 16): what fell, given what HRRR said. Windows and clocks: `pipeline/hrrr_archive_fetch.py` header; rules: `research/PLAN.md` section 6, "Scorer design". Each window is its own table; the three are never pooled. **None is the night-before forecast** a day trip is decided on (18z runs were not pulled; the 00z run of the report morning holds only its last 12 h).
+Forecasts at a gauge or a resort cell, worded as the forecast there (`DECISIONS.md`, Dec 16): what fell, given what HRRR said. Windows and clocks: `pipeline/hrrr_archive_fetch.py` header; rules: `research/PLAN.md` section 6, "Scorer design". Each window is its own table; the three are never pooled. **None is the night-before forecast** a day trip is decided on: that is eve (the 18z run), in `paired.md` only, against the same hours of these runs.
 
 Columns: before 2025-26 pooled, 2025-26 held out (nothing is fitted here), single seasons as a description. Under 20 site-days is **thin** (ROADMAP §3). Each cell: `blend_score.binned_cell` (n, mean forecast, observed mean, median [25th, 75th], 10th-90th at 30+). A bias reading needs the cell's mean forecast outside the observed 25th-75th before 2025-26, and 2025-26 not thin with its median on the same side of its own mean forecast.
 
@@ -8,7 +8,7 @@ Gauge step: where a series reads in 0.1" steps (every SNOTEL) a daily value d st
 
 HRRR is version 4 throughout (from Dec 2 2020); no NCEP release note changes its physics or the fields scored; not confirmed for 13 version numbers with no note (`pipeline/hrrr_score.py` header).
 
-Resorts: the private set's report mornings (a value and `estimated` = no only; findings carry counts). Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock: **a description until the clock is confirmed there**. A clock-change morning is left out. Jackson is the resort's headline, which leans to the snowier of two plots. Every resort table is printed at the rule's cell and at the nearest cell; a statement counts only if it holds at both, else it "depends on the cell". Alta's resort series is a check on the private set (same plot, Collins clock; Feb 13-18 2021 left out), never pooled. Pools: by region, resorts whose report time `pipeline/obs.json` states; a pooled cell also needs 20 distinct dates.
+Resorts: the private set's report mornings (a value and `estimated` = no only; findings carry counts). Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock: **a description until the clock is confirmed there**. Targhee's resort states 7 am, which no stored window ends on: its 5 am tables stop two hours early and stay a description. A clock-change morning is left out. Jackson is the resort's headline, which leans to the snowier of two plots. Every resort table is printed at the rule's cell and at the nearest cell; a statement counts only if it holds at both, else it "depends on the cell". Alta's resort series is a check on the private set (same plot, Collins clock; Feb 13-18 2021 left out), never pooled. Pools: by region, resorts whose report time `pipeline/obs.json` states as 5 am; a pooled cell also needs 20 distinct dates.
 
 Steps:
 
@@ -256,7 +256,7 @@ Bias readings at both cells:
 
 ## Snowbird
 
-Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.
+No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is assumed, a description only.
 
 ### first24: 12z run of the day before the end, f00 to the end; 24 h in standard time, 23 h in daylight time (rule's cell)
 
@@ -478,7 +478,7 @@ Bias readings at both cells:
 
 ## Grand Targhee
 
-Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.
+No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is assumed, a description only.
 
 ### first24: 12z run of the day before the end, f00 to the end; 24 h in standard time, 23 h in daylight time (rule's cell)
 
@@ -784,7 +784,7 @@ Bias readings at both cells:
 
 ## Aspen Snowmass
 
-Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.
+No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is assumed, a description only.
 
 ### first24: 12z run of the day before the end, f00 to the end; 24 h in standard time, 23 h in daylight time (rule's cell)
 
@@ -854,7 +854,7 @@ The rule's cell is the nearest cell here.
 
 ## Winter Park
 
-Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.
+No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is assumed, a description only.
 
 ### first24: 12z run of the day before the end, f00 to the end; 24 h in standard time, 23 h in daylight time (rule's cell)
 
@@ -1312,7 +1312,7 @@ Bias readings at both cells:
 
 ## Aspen Highlands
 
-Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.
+No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is assumed, a description only.
 
 ### first24: 12z run of the day before the end, f00 to the end; 24 h in standard time, 23 h in daylight time (rule's cell)
 

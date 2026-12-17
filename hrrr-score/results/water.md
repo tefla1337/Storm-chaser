@@ -1,6 +1,6 @@
 # Short range, water: HRRR at the gauges (SNOTEL) and the Alta-Collins stake
 
-Forecasts at a gauge or a resort cell, worded as the forecast there (`DECISIONS.md`, Dec 16): what fell, given what HRRR said. Windows and clocks: `pipeline/hrrr_archive_fetch.py` header; rules: `research/PLAN.md` section 6, "Scorer design". Each window is its own table; the three are never pooled. **None is the night-before forecast** a day trip is decided on (18z runs were not pulled; the 00z run of the report morning holds only its last 12 h).
+Forecasts at a gauge or a resort cell, worded as the forecast there (`DECISIONS.md`, Dec 16): what fell, given what HRRR said. Windows and clocks: `pipeline/hrrr_archive_fetch.py` header; rules: `research/PLAN.md` section 6, "Scorer design". Each window is its own table; the three are never pooled. **None is the night-before forecast** a day trip is decided on: that is eve (the 18z run), in `paired.md` only, against the same hours of these runs.
 
 Columns: before 2025-26 pooled, 2025-26 held out (nothing is fitted here), single seasons as a description. Under 20 site-days is **thin** (ROADMAP §3). Each cell: `blend_score.binned_cell` (n, mean forecast, observed mean, median [25th, 75th], 10th-90th at 30+). A bias reading needs the cell's mean forecast outside the observed 25th-75th before 2025-26, and 2025-26 not thin with its median on the same side of its own mean forecast.
 

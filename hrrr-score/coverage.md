@@ -111,10 +111,22 @@ RRFS terrain at the same cells:
 | Alta-Collins (stake) snow | scored | short | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Alta-Collins (stake) snow | scored | long | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Alta-Collins (stake) snow | scored | long f24-f47 | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | scored | eve (available, not scored) | 743 / 152 | no observation: 1 |
+| Alta-Collins (stake) snow | scored | first24 eve-hours (available, not scored) | 743 / 152 | no observation: 1 |
+| Alta-Collins (stake) snow | scored | short eve-hours (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | scored | long eve-hours (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | scored | short morning (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | scored | first24 morning (available, not scored) | 743 / 152 | no observation: 1 |
 | Alta-Collins (stake) snow | nearest | first24 | 743 / 152 | no observation: 1 |
 | Alta-Collins (stake) snow | nearest | short | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Alta-Collins (stake) snow | nearest | long | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Alta-Collins (stake) snow | nearest | long f24-f47 | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | nearest | eve (available, not scored) | 743 / 152 | no observation: 1 |
+| Alta-Collins (stake) snow | nearest | first24 eve-hours (available, not scored) | 743 / 152 | no observation: 1 |
+| Alta-Collins (stake) snow | nearest | short eve-hours (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | nearest | long eve-hours (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | nearest | short morning (available, not scored) | 742 / 152 | no observation: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Alta-Collins (stake) snow | nearest | first24 morning (available, not scored) | 743 / 152 | no observation: 1 |
 | Alta | scored | first24 | 727 / 151 | Alta Feb 13-18 2021 (stakes/README.md): 6; estimated: 11; run before the first HRRR v4 run (not pulled): 1 |
 | Alta | scored | short | 726 / 151 | Alta Feb 13-18 2021 (stakes/README.md): 6; estimated: 11; run before the first HRRR v4 run (not pulled): 2 |
 | Alta | scored | long | 726 / 151 | Alta Feb 13-18 2021 (stakes/README.md): 6; estimated: 11; run before the first HRRR v4 run (not pulled): 2 |
@@ -123,66 +135,164 @@ RRFS terrain at the same cells:
 | Snowbird | scored | short | 712 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 2 |
 | Snowbird | scored | long | 712 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 2 |
 | Snowbird | scored | long f24-f47 | 170 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; window not defined at this clock: 639 |
+| Snowbird | scored | eve (available, not scored) | 713 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 1 |
+| Snowbird | scored | first24 eve-hours (available, not scored) | 713 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 1 |
+| Snowbird | scored | short eve-hours (available, not scored) | 712 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 2 |
+| Snowbird | scored | long eve-hours (available, not scored) | 712 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 2 |
+| Snowbird | scored | short morning (available, not scored) | 712 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 2 |
+| Snowbird | scored | first24 morning (available, not scored) | 713 / 133 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 8; run before the first HRRR v4 run (not pulled): 1 |
 | Jackson Hole | scored | first24 | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
 | Jackson Hole | scored | short | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
 | Jackson Hole | scored | long | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
 | Jackson Hole | scored | long f24-f47 | 154 / 35 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; window not defined at this clock: 634 |
+| Jackson Hole | scored | eve (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
+| Jackson Hole | scored | first24 eve-hours (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
+| Jackson Hole | scored | short eve-hours (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | scored | long eve-hours (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | scored | short morning (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | scored | first24 morning (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
 | Jackson Hole | nearest | first24 | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
 | Jackson Hole | nearest | short | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
 | Jackson Hole | nearest | long | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
 | Jackson Hole | nearest | long f24-f47 | 154 / 35 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; window not defined at this clock: 634 |
+| Jackson Hole | nearest | eve (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
+| Jackson Hole | nearest | first24 eve-hours (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
+| Jackson Hole | nearest | short eve-hours (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | nearest | long eve-hours (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | nearest | short morning (available, not scored) | 681 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 2 |
+| Jackson Hole | nearest | first24 morning (available, not scored) | 682 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 50; no value: 17; run before the first HRRR v4 run (not pulled): 1 |
 | Grand Targhee | scored | first24 | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
 | Grand Targhee | scored | short | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
 | Grand Targhee | scored | long | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
 | Grand Targhee | scored | long f24-f47 | 133 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; window not defined at this clock: 578 |
+| Grand Targhee | scored | eve (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
+| Grand Targhee | scored | first24 eve-hours (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
+| Grand Targhee | scored | short eve-hours (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | scored | long eve-hours (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | scored | short morning (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | scored | first24 morning (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
 | Grand Targhee | nearest | first24 | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
 | Grand Targhee | nearest | short | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
 | Grand Targhee | nearest | long | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
 | Grand Targhee | nearest | long f24-f47 | 133 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; window not defined at this clock: 578 |
+| Grand Targhee | nearest | eve (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
+| Grand Targhee | nearest | first24 eve-hours (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
+| Grand Targhee | nearest | short eve-hours (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | nearest | long eve-hours (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | nearest | short morning (available, not scored) | 602 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 2 |
+| Grand Targhee | nearest | first24 morning (available, not scored) | 603 / 145 | clock-change morning (23 h or 25 h): 6; estimated: 128; no value: 13; run before the first HRRR v4 run (not pulled): 1 |
 | Steamboat | scored | first24 | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
 | Steamboat | scored | short | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
 | Steamboat | scored | long | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
 | Steamboat | scored | long f24-f47 | 162 / 28 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; window not defined at this clock: 649 |
+| Steamboat | scored | eve (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
+| Steamboat | scored | first24 eve-hours (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
+| Steamboat | scored | short eve-hours (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | scored | long eve-hours (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | scored | short morning (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | scored | first24 morning (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
 | Steamboat | nearest | first24 | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
 | Steamboat | nearest | short | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
 | Steamboat | nearest | long | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
 | Steamboat | nearest | long f24-f47 | 162 / 28 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; window not defined at this clock: 649 |
+| Steamboat | nearest | eve (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
+| Steamboat | nearest | first24 eve-hours (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
+| Steamboat | nearest | short eve-hours (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | nearest | long eve-hours (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | nearest | short morning (available, not scored) | 700 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 2 |
+| Steamboat | nearest | first24 morning (available, not scored) | 701 / 137 | clock-change morning (23 h or 25 h): 6; estimated: 39; no value: 12; run before the first HRRR v4 run (not pulled): 1 |
 | Aspen Snowmass | scored | first24 | 703 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 1 |
 | Aspen Snowmass | scored | short | 702 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 2 |
 | Aspen Snowmass | scored | long | 702 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 2 |
 | Aspen Snowmass | scored | long f24-f47 | 168 / 29 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; window not defined at this clock: 647 |
+| Aspen Snowmass | scored | eve (available, not scored) | 703 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 1 |
+| Aspen Snowmass | scored | first24 eve-hours (available, not scored) | 703 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 1 |
+| Aspen Snowmass | scored | short eve-hours (available, not scored) | 702 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 2 |
+| Aspen Snowmass | scored | long eve-hours (available, not scored) | 702 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 2 |
+| Aspen Snowmass | scored | short morning (available, not scored) | 702 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 2 |
+| Aspen Snowmass | scored | first24 morning (available, not scored) | 703 / 140 | clock-change morning (23 h or 25 h): 6; estimated: 35; no value: 11; run before the first HRRR v4 run (not pulled): 1 |
 | Winter Park | scored | first24 | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Winter Park | scored | short | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
 | Winter Park | scored | long | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
 | Winter Park | scored | long f24-f47 | 172 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; window not defined at this clock: 677 |
+| Winter Park | scored | eve (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Winter Park | scored | first24 eve-hours (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Winter Park | scored | short eve-hours (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | scored | long eve-hours (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | scored | short morning (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | scored | first24 morning (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Winter Park | nearest | first24 | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Winter Park | nearest | short | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
 | Winter Park | nearest | long | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
 | Winter Park | nearest | long f24-f47 | 172 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; window not defined at this clock: 677 |
+| Winter Park | nearest | eve (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Winter Park | nearest | first24 eve-hours (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
+| Winter Park | nearest | short eve-hours (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | nearest | long eve-hours (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | nearest | short morning (available, not scored) | 734 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 2 |
+| Winter Park | nearest | first24 morning (available, not scored) | 735 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 2; no value: 1; run before the first HRRR v4 run (not pulled): 1 |
 | Arapahoe Basin | scored | first24 | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
 | Arapahoe Basin | scored | short | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
 | Arapahoe Basin | scored | long | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
 | Arapahoe Basin | scored | long f24-f47 | 150 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; window not defined at this clock: 630 |
+| Arapahoe Basin | scored | eve (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
+| Arapahoe Basin | scored | first24 eve-hours (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
+| Arapahoe Basin | scored | short eve-hours (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | scored | long eve-hours (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | scored | short morning (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | scored | first24 morning (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
 | Arapahoe Basin | nearest | first24 | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
 | Arapahoe Basin | nearest | short | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
 | Arapahoe Basin | nearest | long | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
 | Arapahoe Basin | nearest | long f24-f47 | 150 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; window not defined at this clock: 630 |
+| Arapahoe Basin | nearest | eve (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
+| Arapahoe Basin | nearest | first24 eve-hours (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
+| Arapahoe Basin | nearest | short eve-hours (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | nearest | long eve-hours (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | nearest | short morning (available, not scored) | 666 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 2 |
+| Arapahoe Basin | nearest | first24 morning (available, not scored) | 667 / 150 | clock-change morning (23 h or 25 h): 6; estimated: 63; no value: 9; run before the first HRRR v4 run (not pulled): 1 |
 | Copper Mountain | scored | first24 | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
 | Copper Mountain | scored | short | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
 | Copper Mountain | scored | long | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
 | Copper Mountain | scored | long f24-f47 | 169 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; window not defined at this clock: 637 |
+| Copper Mountain | scored | eve (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
+| Copper Mountain | scored | first24 eve-hours (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
+| Copper Mountain | scored | short eve-hours (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | scored | long eve-hours (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | scored | short morning (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | scored | first24 morning (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
 | Copper Mountain | nearest | first24 | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
 | Copper Mountain | nearest | short | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
 | Copper Mountain | nearest | long | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
 | Copper Mountain | nearest | long f24-f47 | 169 / 38 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; window not defined at this clock: 637 |
+| Copper Mountain | nearest | eve (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
+| Copper Mountain | nearest | first24 eve-hours (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
+| Copper Mountain | nearest | short eve-hours (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | nearest | long eve-hours (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | nearest | short morning (available, not scored) | 692 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37; run before the first HRRR v4 run (not pulled): 1 |
+| Copper Mountain | nearest | first24 morning (available, not scored) | 693 / 151 | clock-change morning (23 h or 25 h): 6; estimated: 9; no value: 37 |
 | Aspen Highlands | scored | first24 | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | scored | short | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | scored | long | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | scored | long f24-f47 | 142 / 22 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40; window not defined at this clock: 596 |
+| Aspen Highlands | scored | eve (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | scored | first24 eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | scored | short eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | scored | long eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | scored | short morning (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | scored | first24 morning (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | nearest | first24 | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | nearest | short | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | nearest | long | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
 | Aspen Highlands | nearest | long f24-f47 | 142 / 22 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40; window not defined at this clock: 596 |
+| Aspen Highlands | nearest | eve (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | nearest | first24 eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | nearest | short eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | nearest | long eve-hours (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | nearest | short morning (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+| Aspen Highlands | nearest | first24 morning (available, not scored) | 633 / 127 | clock-change morning (23 h or 25 h): 6; estimated: 90; no value: 40 |
+
+Eve rows (eve, the eve-hours and the two morning spans; snow at the resorts and the stake only) count mornings where that one forecast and the report both exist: availability, not what is scored. Eve pairs are scored on quiet mornings only; their blocks are in the next table.
 
 ## Storm blocks per comparison (all-days pairs; before 2025-26 / 2025-26)
 
@@ -234,6 +344,138 @@ RRFS terrain at the same cells:
 | (e) Castle Peak (SNOTEL) (water, the weaker test) | 304 pairs; 57 / 53 blocks |
 | (e) Independence Pass (SNOTEL) (water, the weaker test) | 895 pairs; 290 / 73 blocks |
 | (e) Alta-Collins (stake) water (water, the weaker test) | 894 pairs; 229 / 38 blocks |
+| eve against first24, Alta-Collins (stake) snow (rule's cell), quiet mornings | 693 pairs; 247 / 40 blocks |
+| eve against first24, Alta-Collins (stake) snow (rule's cell), all mornings | 895 pairs; 225 / 41 blocks |
+| eve against short, Alta-Collins (stake) snow (rule's cell), quiet mornings | 693 pairs; 246 / 37 blocks |
+| eve against short, Alta-Collins (stake) snow (rule's cell), all mornings | 894 pairs; 223 / 37 blocks |
+| eve against long, Alta-Collins (stake) snow (rule's cell), quiet mornings | 693 pairs; 242 / 41 blocks |
+| eve against long, Alta-Collins (stake) snow (rule's cell), all mornings | 894 pairs; 215 / 42 blocks |
+| eve against first24, Alta-Collins (stake) snow (nearest cell), quiet mornings | 693 pairs; 250 / 40 blocks |
+| eve against first24, Alta-Collins (stake) snow (nearest cell), all mornings | 895 pairs; 229 / 41 blocks |
+| eve against short, Alta-Collins (stake) snow (nearest cell), quiet mornings | 693 pairs; 251 / 37 blocks |
+| eve against short, Alta-Collins (stake) snow (nearest cell), all mornings | 894 pairs; 229 / 37 blocks |
+| eve against long, Alta-Collins (stake) snow (nearest cell), quiet mornings | 693 pairs; 247 / 39 blocks |
+| eve against long, Alta-Collins (stake) snow (nearest cell), all mornings | 894 pairs; 223 / 40 blocks |
+| eve against first24, Snowbird (rule's cell), quiet mornings | 659 pairs; 233 / 33 blocks |
+| eve against first24, Snowbird (rule's cell), all mornings | 846 pairs; 209 / 34 blocks |
+| eve against short, Snowbird (rule's cell), quiet mornings | 659 pairs; 232 / 31 blocks |
+| eve against short, Snowbird (rule's cell), all mornings | 845 pairs; 211 / 32 blocks |
+| eve against long, Snowbird (rule's cell), quiet mornings | 659 pairs; 232 / 33 blocks |
+| eve against long, Snowbird (rule's cell), all mornings | 845 pairs; 205 / 32 blocks |
+| eve against first24, Jackson Hole (rule's cell), quiet mornings | 595 pairs; 241 / 49 blocks |
+| eve against first24, Jackson Hole (rule's cell), all mornings | 822 pairs; 222 / 39 blocks |
+| eve against short, Jackson Hole (rule's cell), quiet mornings | 595 pairs; 242 / 50 blocks |
+| eve against short, Jackson Hole (rule's cell), all mornings | 821 pairs; 222 / 40 blocks |
+| eve against long, Jackson Hole (rule's cell), quiet mornings | 595 pairs; 239 / 50 blocks |
+| eve against long, Jackson Hole (rule's cell), all mornings | 821 pairs; 218 / 40 blocks |
+| eve against first24, Jackson Hole (nearest cell), quiet mornings | 595 pairs; 241 / 49 blocks |
+| eve against first24, Jackson Hole (nearest cell), all mornings | 822 pairs; 224 / 40 blocks |
+| eve against short, Jackson Hole (nearest cell), quiet mornings | 595 pairs; 242 / 49 blocks |
+| eve against short, Jackson Hole (nearest cell), all mornings | 821 pairs; 224 / 40 blocks |
+| eve against long, Jackson Hole (nearest cell), quiet mornings | 595 pairs; 240 / 50 blocks |
+| eve against long, Jackson Hole (nearest cell), all mornings | 821 pairs; 220 / 40 blocks |
+| eve against first24, Grand Targhee (rule's cell), quiet mornings | 542 pairs; 233 / 48 blocks |
+| eve against first24, Grand Targhee (rule's cell), all mornings | 748 pairs; 231 / 43 blocks |
+| eve against short, Grand Targhee (rule's cell), quiet mornings | 542 pairs; 233 / 46 blocks |
+| eve against short, Grand Targhee (rule's cell), all mornings | 747 pairs; 223 / 43 blocks |
+| eve against long, Grand Targhee (rule's cell), quiet mornings | 542 pairs; 233 / 52 blocks |
+| eve against long, Grand Targhee (rule's cell), all mornings | 747 pairs; 220 / 46 blocks |
+| eve against first24, Grand Targhee (nearest cell), quiet mornings | 542 pairs; 233 / 45 blocks |
+| eve against first24, Grand Targhee (nearest cell), all mornings | 748 pairs; 229 / 43 blocks |
+| eve against short, Grand Targhee (nearest cell), quiet mornings | 542 pairs; 230 / 46 blocks |
+| eve against short, Grand Targhee (nearest cell), all mornings | 747 pairs; 220 / 43 blocks |
+| eve against long, Grand Targhee (nearest cell), quiet mornings | 542 pairs; 234 / 52 blocks |
+| eve against long, Grand Targhee (nearest cell), all mornings | 747 pairs; 220 / 47 blocks |
+| eve against first24, Steamboat (rule's cell), quiet mornings | 645 pairs; 246 / 49 blocks |
+| eve against first24, Steamboat (rule's cell), all mornings | 838 pairs; 225 / 46 blocks |
+| eve against short, Steamboat (rule's cell), quiet mornings | 645 pairs; 247 / 51 blocks |
+| eve against short, Steamboat (rule's cell), all mornings | 837 pairs; 221 / 50 blocks |
+| eve against long, Steamboat (rule's cell), quiet mornings | 645 pairs; 251 / 50 blocks |
+| eve against long, Steamboat (rule's cell), all mornings | 837 pairs; 217 / 46 blocks |
+| eve against first24, Steamboat (nearest cell), quiet mornings | 645 pairs; 241 / 47 blocks |
+| eve against first24, Steamboat (nearest cell), all mornings | 838 pairs; 221 / 44 blocks |
+| eve against short, Steamboat (nearest cell), quiet mornings | 645 pairs; 245 / 51 blocks |
+| eve against short, Steamboat (nearest cell), all mornings | 837 pairs; 223 / 48 blocks |
+| eve against long, Steamboat (nearest cell), quiet mornings | 645 pairs; 249 / 50 blocks |
+| eve against long, Steamboat (nearest cell), all mornings | 837 pairs; 219 / 46 blocks |
+| eve against first24, Aspen Snowmass (rule's cell), quiet mornings | 673 pairs; 256 / 43 blocks |
+| eve against first24, Aspen Snowmass (rule's cell), all mornings | 843 pairs; 239 / 42 blocks |
+| eve against short, Aspen Snowmass (rule's cell), quiet mornings | 673 pairs; 259 / 47 blocks |
+| eve against short, Aspen Snowmass (rule's cell), all mornings | 842 pairs; 241 / 45 blocks |
+| eve against long, Aspen Snowmass (rule's cell), quiet mornings | 673 pairs; 258 / 46 blocks |
+| eve against long, Aspen Snowmass (rule's cell), all mornings | 842 pairs; 235 / 45 blocks |
+| eve against first24, Winter Park (rule's cell), quiet mornings | 750 pairs; 274 / 52 blocks |
+| eve against first24, Winter Park (rule's cell), all mornings | 886 pairs; 261 / 52 blocks |
+| eve against short, Winter Park (rule's cell), quiet mornings | 750 pairs; 271 / 53 blocks |
+| eve against short, Winter Park (rule's cell), all mornings | 885 pairs; 251 / 54 blocks |
+| eve against long, Winter Park (rule's cell), quiet mornings | 750 pairs; 276 / 52 blocks |
+| eve against long, Winter Park (rule's cell), all mornings | 885 pairs; 257 / 52 blocks |
+| eve against first24, Winter Park (nearest cell), quiet mornings | 750 pairs; 276 / 52 blocks |
+| eve against first24, Winter Park (nearest cell), all mornings | 886 pairs; 264 / 52 blocks |
+| eve against short, Winter Park (nearest cell), quiet mornings | 750 pairs; 272 / 53 blocks |
+| eve against short, Winter Park (nearest cell), all mornings | 885 pairs; 254 / 54 blocks |
+| eve against long, Winter Park (nearest cell), quiet mornings | 750 pairs; 275 / 52 blocks |
+| eve against long, Winter Park (nearest cell), all mornings | 885 pairs; 260 / 52 blocks |
+| eve against first24, Arapahoe Basin (rule's cell), quiet mornings | 664 pairs; 289 / 57 blocks |
+| eve against first24, Arapahoe Basin (rule's cell), all mornings | 817 pairs; 282 / 56 blocks |
+| eve against short, Arapahoe Basin (rule's cell), quiet mornings | 664 pairs; 291 / 62 blocks |
+| eve against short, Arapahoe Basin (rule's cell), all mornings | 816 pairs; 280 / 60 blocks |
+| eve against long, Arapahoe Basin (rule's cell), quiet mornings | 664 pairs; 296 / 60 blocks |
+| eve against long, Arapahoe Basin (rule's cell), all mornings | 816 pairs; 280 / 56 blocks |
+| eve against first24, Arapahoe Basin (nearest cell), quiet mornings | 664 pairs; 286 / 55 blocks |
+| eve against first24, Arapahoe Basin (nearest cell), all mornings | 817 pairs; 283 / 54 blocks |
+| eve against short, Arapahoe Basin (nearest cell), quiet mornings | 664 pairs; 290 / 60 blocks |
+| eve against short, Arapahoe Basin (nearest cell), all mornings | 816 pairs; 283 / 58 blocks |
+| eve against long, Arapahoe Basin (nearest cell), quiet mornings | 664 pairs; 294 / 58 blocks |
+| eve against long, Arapahoe Basin (nearest cell), all mornings | 816 pairs; 284 / 56 blocks |
+| eve against first24, Copper Mountain (rule's cell), quiet mornings | 684 pairs; 271 / 58 blocks |
+| eve against first24, Copper Mountain (rule's cell), all mornings | 844 pairs; 263 / 56 blocks |
+| eve against short, Copper Mountain (rule's cell), quiet mornings | 684 pairs; 272 / 63 blocks |
+| eve against short, Copper Mountain (rule's cell), all mornings | 843 pairs; 261 / 60 blocks |
+| eve against long, Copper Mountain (rule's cell), quiet mornings | 684 pairs; 279 / 64 blocks |
+| eve against long, Copper Mountain (rule's cell), all mornings | 843 pairs; 267 / 60 blocks |
+| eve against first24, Copper Mountain (nearest cell), quiet mornings | 684 pairs; 270 / 56 blocks |
+| eve against first24, Copper Mountain (nearest cell), all mornings | 844 pairs; 261 / 54 blocks |
+| eve against short, Copper Mountain (nearest cell), quiet mornings | 684 pairs; 272 / 62 blocks |
+| eve against short, Copper Mountain (nearest cell), all mornings | 843 pairs; 263 / 60 blocks |
+| eve against long, Copper Mountain (nearest cell), quiet mornings | 684 pairs; 275 / 63 blocks |
+| eve against long, Copper Mountain (nearest cell), all mornings | 843 pairs; 265 / 60 blocks |
+| eve against first24, Aspen Highlands (rule's cell), quiet mornings | 609 pairs; 242 / 35 blocks |
+| eve against first24, Aspen Highlands (rule's cell), all mornings | 760 pairs; 231 / 35 blocks |
+| eve against short, Aspen Highlands (rule's cell), quiet mornings | 609 pairs; 242 / 39 blocks |
+| eve against short, Aspen Highlands (rule's cell), all mornings | 760 pairs; 229 / 38 blocks |
+| eve against long, Aspen Highlands (rule's cell), quiet mornings | 609 pairs; 247 / 38 blocks |
+| eve against long, Aspen Highlands (rule's cell), all mornings | 760 pairs; 230 / 40 blocks |
+| eve against first24, Aspen Highlands (nearest cell), quiet mornings | 609 pairs; 241 / 34 blocks |
+| eve against first24, Aspen Highlands (nearest cell), all mornings | 760 pairs; 235 / 35 blocks |
+| eve against short, Aspen Highlands (nearest cell), quiet mornings | 609 pairs; 244 / 36 blocks |
+| eve against short, Aspen Highlands (nearest cell), all mornings | 760 pairs; 236 / 34 blocks |
+| eve against long, Aspen Highlands (nearest cell), quiet mornings | 609 pairs; 245 / 35 blocks |
+| eve against long, Aspen Highlands (nearest cell), all mornings | 760 pairs; 234 / 36 blocks |
+| eve against first24, Pool: Jackson (rule's cell), quiet mornings | 595 pairs; 241 / 49 blocks |
+| eve against first24, Pool: Jackson (rule's cell), all mornings | 822 pairs; 222 / 39 blocks |
+| eve against short, Pool: Jackson (rule's cell), quiet mornings | 595 pairs; 242 / 50 blocks |
+| eve against short, Pool: Jackson (rule's cell), all mornings | 821 pairs; 222 / 40 blocks |
+| eve against long, Pool: Jackson (rule's cell), quiet mornings | 595 pairs; 239 / 50 blocks |
+| eve against long, Pool: Jackson (rule's cell), all mornings | 821 pairs; 218 / 40 blocks |
+| eve against first24, Pool: Jackson (nearest cell), quiet mornings | 595 pairs; 241 / 49 blocks |
+| eve against first24, Pool: Jackson (nearest cell), all mornings | 822 pairs; 224 / 40 blocks |
+| eve against short, Pool: Jackson (nearest cell), quiet mornings | 595 pairs; 242 / 49 blocks |
+| eve against short, Pool: Jackson (nearest cell), all mornings | 821 pairs; 224 / 40 blocks |
+| eve against long, Pool: Jackson (nearest cell), quiet mornings | 595 pairs; 240 / 50 blocks |
+| eve against long, Pool: Jackson (nearest cell), all mornings | 821 pairs; 220 / 40 blocks |
+| eve against first24, Pool: Colorado (rule's cell), quiet mornings | 1993 pairs; 286 / 61 blocks |
+| eve against first24, Pool: Colorado (rule's cell), all mornings | 2499 pairs; 241 / 52 blocks |
+| eve against short, Pool: Colorado (rule's cell), quiet mornings | 1993 pairs; 281 / 61 blocks |
+| eve against short, Pool: Colorado (rule's cell), all mornings | 2496 pairs; 237 / 52 blocks |
+| eve against long, Pool: Colorado (rule's cell), quiet mornings | 1993 pairs; 283 / 64 blocks |
+| eve against long, Pool: Colorado (rule's cell), all mornings | 2496 pairs; 234 / 52 blocks |
+| eve against first24, Pool: Colorado (nearest cell), quiet mornings | 1993 pairs; 279 / 57 blocks |
+| eve against first24, Pool: Colorado (nearest cell), all mornings | 2499 pairs; 238 / 48 blocks |
+| eve against short, Pool: Colorado (nearest cell), quiet mornings | 1993 pairs; 280 / 61 blocks |
+| eve against short, Pool: Colorado (nearest cell), all mornings | 2496 pairs; 234 / 52 blocks |
+| eve against long, Pool: Colorado (nearest cell), quiet mornings | 1993 pairs; 284 / 61 blocks |
+| eve against long, Pool: Colorado (nearest cell), all mornings | 2496 pairs; 240 / 50 blocks |
 
 ## RRFS: RRFS v1 retrospective, Jan 8 to Feb 8 2024 (beside HRRR and the Blend)
 
@@ -467,7 +709,7 @@ RRFS terrain at the same cells:
 
 | file | characters |
 |---|---|
-| paired.md | 101,396 |
+| paired.md | 234,062 |
 | rrfs.md | 108,327 |
-| snow.md | 336,806 |
-| water.md | 183,466 |
+| snow.md | 337,121 |
+| water.md | 183,465 |
