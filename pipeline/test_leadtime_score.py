@@ -122,8 +122,11 @@ rec, al, ex = lt.score_series(ser(obs_days(d(12, 1), d(12, 31), gaps={d(12, 26)}
 check(not al and ex == {("alert", 5, "observation gap"): 1},
       "a signal over an observation gap is left out and counted, not a false alert")
 rec, al, ex = lt.score_series(ser(obs_days(d(12, 1), d(12, 31), {d(12, 25): 2.5}, gaps={d(12, 26)})), core, 3, CUT)
-check(not al and ex == {("alert", 5, "observation gap"): 1},
+check(not al and ex == {("alert", 5, "observation gap"): 1, ("recall", 3, lt.GAP_PAIR): 1},
       "a partly observed window already past the rare cut is left out too, not a hit")
+check(sorted(r["lead"] for r in rec) == [5, 7] and all(r["sig_tier"] is None for r in rec),
+      "the complete Dec 23-25 cycle paired with that gap signal is left out of lead 3 (counted): no recall credit, "
+      "not a miss; at leads 5 and 7, where no signal pairs, it is still a miss")
 
 # ---------------------------------------------------------------- cumulative thresholds
 core = new_core()

@@ -27,7 +27,8 @@ What it does, all fixed in PLAN.md before any result:
     a signal counts if its tier is at least T and is a hit if its paired cycle's is, else a false alert.
   * Recall: an observed cycle with first day S, lead N: only the run of day S-N, which must cover every day of the
     cycle (else left out of that lead, counted by reason). False alerts: a signal's lead is its first day minus its
-    run date; it is scored only if the observations cover every day of its window (else left out, counted).
+    run date; it is scored only if the observations cover every day of its window (else left out, counted), and it
+    earns no recall credit either: a cycle paired with such a signal is left out of that lead, counted by reason.
   * Pairing, within one run: every event above the floor on both sides, one to one, most overlapping days first,
     then nearest start.
   * Grouping: within each lead, threshold and window length, members in one region whose windows overlap
@@ -56,6 +57,7 @@ WINDOWS = (3, 7)
 RECALL_LEADS = {3: (3, 5, 7), 7: (3,)}      # PLAN.md: a 264 h run holds a 3-day window at 3, 5, 7 and a 7-day at 3
 ALERT_LEADS = {3: (3, 5, 6, 7), 7: (3,)}    # signal leads (first day minus run date), each reported on its own
 THRESHOLDS = ("notable", "rare", "very rare")
+GAP_PAIR = "paired signal over an observation gap"   # PLAN.md "Missed window": such a signal is no hit and no false alert
 LIST_FROM = "rare"               # rare and very rare are listed storm by storm
 MIN_EVENTS = 20                  # PLAN.md "Counts": under 20 events a cell is "too few"
 MAX_RUN_LEAD = 11                # a 07z 264 h run reaches day R+10 at most (f263 ends 06Z R+11)
@@ -178,7 +180,9 @@ def score_series(s, core, W, cut):
     """Recall rows, alert rows and exclusion counts for one series and window length.
     recall row: {series, site, region, W, lead, run_date, first, end, value, tier, edge, sig_value, sig_tier}
     alert row:  {series, site, region, W, lead, run_date, first, end, value, tier, edge, obs_value, cyc_tier}
-    excluded: {("recall", lead, reason) | ("alert", lead, "observation gap"): count}, notable-or-bigger only."""
+    excluded: {("recall", lead, reason) | ("alert", lead, "observation gap"): count}, notable-or-bigger only.
+    A cycle whose paired notable-or-bigger signal lies over an observation gap is left out of that lead (GAP_PAIR):
+    neither shown nor missed."""
     cycles = kept_events(s["daily"], W)
     for c in cycles:
         c["tier"] = bc.tier(c["value"], cut)
@@ -195,6 +199,9 @@ def score_series(s, core, W, cut):
             runs[rd] = (rdaily, sig, near, {i: near[j] for i, j in pair(sig, near).items()})
         return runs[rd]
 
+    def observed(x):
+        return all(x["first"] + k * D1 in s["daily"] for k in range(W))
+
     recall, alerts, excl = [], [], {}
     for c in cycles:
         if not at_least(c["tier"], THRESHOLDS[0]):
@@ -208,6 +215,10 @@ def score_series(s, core, W, cut):
                 k = ("recall", n, "run does not cover the window")
             else:
                 hit = [sig[i] for i, cc in pairs.items() if cc is c]
+                if hit and at_least(hit[0]["tier"], THRESHOLDS[0]) and not observed(hit[0]):
+                    k = ("recall", n, GAP_PAIR)        # no credit from a signal that cannot itself be scored
+                    excl[k] = excl.get(k, 0) + 1
+                    continue
                 recall.append(dict(base, lead=n, run_date=rd, first=c["first"], end=c["end"], value=c["value"],
                                    tier=c["tier"], edge=c["edge"], sig_value=hit[0]["value"] if hit else None,
                                    sig_tier=hit[0]["tier"] if hit else None))
@@ -219,7 +230,7 @@ def score_series(s, core, W, cut):
             lead = (x["first"] - rd).days
             if lead not in ALERT_LEADS[W] or not at_least(x["tier"], THRESHOLDS[0]):
                 continue
-            if any(x["first"] + k * D1 not in s["daily"] for k in range(W)):
+            if not observed(x):
                 key = ("alert", lead, "observation gap")
                 excl[key] = excl.get(key, 0) + 1
                 continue
