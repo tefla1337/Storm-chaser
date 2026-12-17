@@ -142,9 +142,10 @@ lead); the scorecard grades our own calls, which only exist from Dec 12. Few of 
    actually fire; scorecard slices for 6"+ days and by lead time, with the backtest's model record shown beside
    our live rows; every forecast labelled with its method version (playbook and AI model). Then a decision log:
    each GO / WATCH / SKIP, what he did, and whether it was worth it. *Depends on:* nothing.
-2. **Before the first real Tier 1 or Tier 2 signal: the trip policy.** The sliding bar, a bed held that cancels
-   free, his available windows, what the Tier 1 trip needs for both travellers (`playbook/chase-rules.md`), and
-   the resort-snow cycle rarity it is measured in (`pipeline/RARITY.md` §5). *Depends on:* his numbers and
+2. **Before the first real Tier 1 or Tier 2 signal: rarity in the brief.** The resort-snow cycle rarity
+   (`pipeline/RARITY.md` §5), given in the brief as a percentile and talked through in the context of the season
+   and where we are in it, with a casual word on when to hold a refundable bed (`pipeline/SCAN.md`); his
+   available windows and what the Tier 1 trip needs for both travellers (`playbook/chase-rules.md`). No fixed bar. *Depends on:* his numbers and
    windows; the rarity table needs the private resort history, run locally.
 3. **Experts beside us.** Log the experts' numbers in the forecast log and score them like the Blend; the brief
    says why when we differ a lot; forecaster cards are updated at the monthly review. *Depends on:* step 1's

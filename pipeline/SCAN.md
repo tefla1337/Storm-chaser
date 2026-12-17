@@ -371,6 +371,13 @@ and say how close the match is.
    - **Tier 1–2 items: give my own call before any question** (Aybars, Dec 13): "In your shoes: I'd
      go / I'd save the trip", with the reason, including what spending one of the season's few
      trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
+   - **How rare, in conversation (Aybars, Dec 17; no fixed percentile bar):** for a storm worth talking about,
+     give the cycle's rarity at the resort (its percentile, `pipeline/RARITY.md` §5; until that table exists, the
+     climo tier) and think it through in words: what it means in this season so far (snowpack, what's already
+     fallen, how many trips are left) and where we are in the season (early: plenty of chances left; late: fewer).
+   - **Refundable bookings, casually:** when a Tier 1 or Tier 2 trip is in play, say whether now is a sensible
+     time to hold a bed that cancels free, knowing how he travels (`chase-rules.md`: lodging, dog-friendly for
+     Tier 1), and what the cancellation deadline would force. A suggestion, not a rule.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.

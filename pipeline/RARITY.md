@@ -83,7 +83,8 @@ Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-
 4. **The bar itself:** with 2–3 chases a season and ~80% of season-bests still to come in
    mid-December, an early-season Tier 1 GO should need roughly a 90th-percentile cycle. The bar
    falls as the season runs out (the limited-choices rule in `chase-rules.md`). Tune with Aybars.
-   (Dec 17: the bar's home is now `chase-rules.md`, "Sliding bar", in the percentiles of section 5.)
+   (Dec 17: no fixed percentile bar. The brief gives the percentile from section 5 and talks it through in the
+   context of the season and where we are in it; `pipeline/SCAN.md`, Write step 1.)
 
 ## 4. Still open
 - Jackson inches: BTAC Rendezvous Bowl (1974–). The archive form refused a scripted POST (Dec 11);

@@ -78,7 +78,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
       then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
 - [ ] **After the Dec 17 proposal merges:** Aybars pastes `PROJECT_INSTRUCTIONS.md` into the Project (tiered
-      start-of-chat read), confirms the sliding-bar numbers and fills the windows (`playbook/chase-rules.md` TODO).
+      start-of-chat read) and fills the windows (`live/season-2026-27.md`).
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
