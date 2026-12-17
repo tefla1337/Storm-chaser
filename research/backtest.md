@@ -12,7 +12,8 @@ pools both kinds, so none is any one gauge's, still less a resort's. Per gauge a
 v4.2, then 2025–26), Loveland Basin fell under the Blend's 10th percentile on 35%, 26% and 36% (n=81, 46, 36) and
 Berthoud Summit on 13%, 18% and 26% (n=92, 51, 38). Neither is a finding: the gauges read in 0.1" steps and most of
 those misses are 0.0" readings on days when the 10th percentile was under 0.10" (a recount outside the scorer, Table
-8). So the pooled low-end result is not established at either well-paired Colorado gauge. Gauge undercatch is not
+8). The scorer's own gauge-step column (Dec 16, Table 9) says the same: both depend on the gauge step (surely under on
+0–8%, possibly on 31–65%). So the pooled low-end result is not established at either well-paired Colorado gauge. Gauge undercatch is not
 tested by the scorer; the exploratory quick look (`research-data` `quicklook/QUICKLOOK.md`, not a finding) saw no sign
 of it at Copper and some at Grand Targhee.
 **Reading it.** Water in inches; a cell is "median [25th, 75th percentile] n"; under 20 site-days is "thin", not a
@@ -217,6 +218,16 @@ post-patch (Table 3), unless they name another.** "80%" is a cell's 10th–90th 
 Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `research-data`, `blend/score/results/q2_range.md`
 (96a3ccf). L1 is the 06z run of the day before; a wet day has a forecast median of 0.10" or more. **Read as fixed beforehand
 (`research/PLAN.md`): v4.1 and v4.2 each answer, a reading counts only if both show it; 2025–26 (v4.3) is the check.**
+**Rerun Dec 16 at main cff0a64 with the gauge-step column (`research-data` aaa5716; every reported cell unchanged). Each
+range verdict below now says whether it survives the column, by the rule fixed before the run (`research/PLAN.md`,
+"Gauge-step column"). A pair "surely–possibly" is the share outside whatever the true water was within the gauge's 0.1"
+step, and the share that could be outside: bounds, not estimates. A tail over 10% counts only at its surely share, a
+clean tail only at its possibly share; otherwise it "depends on the gauge step": neither a finding nor a clean bill.
+"The same test" for a tail over 10% is this page's chance test on the printed counts (exact binomial, 1 in 40, days as
+independent; mine); "within 10%" is read from the possibly count itself, as the rule says. In short: no gauge tail over
+10% survives and no stepped gauge gets a clean bill: at the Alta gauges, pooled, no statistically significant excess is
+detected even at the possibly share, but whether their tails stay within 10% depends on the gauge step (reworded Dec 17
+after review; was "clean bill"); the stake has no column and stands as it was.**
 ### What this means for Aybars ([Q2w]: the wet-day table, which decides width; v4.1 and v4.2 unless marked; "mine": my arithmetic)
 - **The test.** The Blend gives each day's water a 10th and a 90th percentile: its claim that 80% of such days land
   between them. This counts how often they did. **Today's Blend (v5.x) is newer than every column, and this is the
@@ -224,35 +235,50 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
 - **Alta: about 80% inside; the stake's misses lean high.** Stake: inside on 76–89% of wet-forecast days; above the 90th
   on 13–19% at L1–L4 (the claim: 10% at most), below the 10th on 0–8% (n=53–95). Not a finding: v4.2 alone is within
   chance; 2025–26 has 13% at L3, 6–9% elsewhere (n=45–47). SNOTEL gauges: inside 82–93%, no tail past chance (n=52–100).
-- **Colorado and Jackson gauges, pooled, a day out: the pool's low end failed. This does not carry to the well-paired
-  gauges ("Per gauge"): neither a finding nor a clean bill at the two in Colorado, where most low misses are 0.0"
-  readings under a low end the gauge cannot resolve; Grand Targhee passes with limits and the step check weakens it;
-  Jackson Hole has no well-paired gauge.** Under the 10th percentile on 21–28% of wet-forecast
+  **Gauge-step column:** the stake has none (read to 0.01"). The pooled gauges: no statistically significant excess detected, the
+  possibly shares (v4.1, v4.2: below 1–17%, above 9–16%) being past chance in no cell of v4.1, v4.2 or 2025–26 (nearest: 15 of 91
+  above at L3, P 0.036; 9 of 44 below at L1 in 2025–26, P 0.028; mine). That is "not shown over 10%", not "shown
+  within 10%", and not a clean bill: the possibly count is over a tenth of n in 13 of the 20 v4.1 and v4.2 cells
+  (mine), so whether those tails stay within 10% depends on the gauge step.
+- **Colorado and Jackson gauges, pooled, a day out: the pool's low end failed as counted, and under the gauge-step
+  column that depends on the gauge step: neither a finding nor a clean bill (reworded Dec 16; was "the pool's low end
+  failed"). It carries to no well-paired gauge either ("Per gauge"): the two in Colorado and Grand Targhee each depend
+  on the gauge step (Table 9); Jackson Hole has no well-paired gauge.** Under the 10th percentile on 21–28% of wet-forecast
   days at L1 in Colorado (n=244–420) and 21% at Jackson (n=112–185), inside 63–69%, not 80%: past chance in both
   versions under both tests below. **L2 (17–26%, 15–23%) and Colorado's L3 (18–19%) pass only if days are independent;
   counting each day once they do not pass in both versions.** 2025–26: Colorado agrees (26% at L1, n=183); Jackson's 14% (n=78) fits 10% and
   21% alike (mine). It fades with lead: 3–10% below by L5, the 10th percentile zero on 39–59% of days.
+  **Gauge-step column, L1 (v4.1, v4.2):** surely under the 10th percentile on 17 of 420 and 8 of 244 site-days in
+  Colorado (4%, 3%) and 11 of 185 and 5 of 112 at Jackson (6%, 4%); possibly on 50%, 36% and 41%, 38%. The surely share
+  shows no tail over 10%; the possibly share shows none within it. The same at L2 and Colorado's L3 (surely 2–4%) and
+  in 2025–26 (Colorado, 7 of 183). The fade with lead shows in all three counts; "3–10% by L5" itself depends on the
+  step (possibly 12–23%).
 - **How wide, then?** It counts misses, not sizes: which end failed and how often, never the inches to add. This product
-  shows no established need to widen at Alta; the pooled Colorado and Jackson figures needed a lower bottom a day
-  out, which is not established at the well-paired Colorado gauges ("Per gauge"); the top there is no finding
-  (above 6–10% in v4.1, 11–15% in v4.2: they disagree; nor are 2025–26's two bold
-  Jackson cells, one season). **Against what the project
-  expects:** no sign a range must widen at both ends; Jackson's pooled gauges missed low more than high (L1–L2: 15–23%, 9–15%).
+  shows no established need to widen at Alta; the pooled Colorado and Jackson figures, as counted, needed a lower bottom
+  a day out, which depends on the gauge step and is established at no well-paired gauge ("Per gauge"); the top there is
+  no finding (above 6–10% in v4.1, 11–15% in v4.2: they disagree; nor are 2025–26's two bold
+  Jackson cells, one season), and with the step no clean bill either (L1–L2: surely above 4–9%, possibly 15–24%).
+  **Against what the project
+  expects:** no sign a range must widen at both ends; Jackson's pooled gauges missed low more than high (L1–L2: 15–23%,
+  9–15%). Both depend on the gauge step: surely low 3–6%, surely high 4–7%, so which end missed more is not resolved.
 - **Reading a tail (the output's header; the chance bounds are mine).** Each 10% tail is a ceiling: ties count as inside
   and a zero 10th percentile removes the lower tail, so inside over 80% does not show a range too wide. "Inside under 80%"
   says a tail ran over 10% in that sample: not which end, how much water, or beyond chance. Exact binomial, a tail truly
   at 10% shows this in under 1 cell in 40: 20% at n=50, 17% at n=100, 15% at n=200, 13% at n=400. Days are correlated, so
-  real bounds are wider: counting each day once (bounds at n/5, n/2: 17–20%), only L1 at both pooled gauge groups stays past in both.
+  real bounds are wider: counting each day once (bounds at n/5, n/2: 17–20%), only L1 at both pooled gauge groups stays past in both
+  (as counted; at its surely share no pooled gauge cell is past chance at any lead, days independent or not).
 - **Limits.** Percentile product only; **no column is today's Blend**; a column is a set of winters as well as a version
   (v4.0's three are history, unused). Leads 1 to 5; single days of water. Period matched within 6 h: gauges 2 h early at
   L1–L2, 4 h late at L3–L5; stake 1 h late (the output's offsets). Gauges are not resort stakes; **Jackson has nothing
   at resort height.** Days in a storm, sites in a region and the five leads share weather: n overstates the evidence.
   **Gauges read in 0.1" steps and most low misses are days they read zero; the independent review of PR 22 recounted
   L1 where the 10th percentile is at least 0.10" (Colorado 30%, 21%; Jackson 23%, 23%) and allowing ±0.1" (29%, 20%;
-  23%, 21%): the result stands for the pools (its counts, not the scorer's); it carries to no one gauge: the same
+  23%, 21%): by those counts the result stood for the pools (its counts, not the scorer's; its ±0.1" figure weights
+  the interval, an estimate on those days, where the scorer's column is a bound on all of them and the fixed rule reads
+  the bound: by it the pools' low end depends on the gauge step, above); it carries to no one gauge: the same
   check gauge by gauge is in "Per gauge", Table 8. Not tested: wind undercatch at the gauges, which
   would look the same as a Blend that runs high.**
-### Table 4 [Q2w]. Cell, top to bottom: v4.1, v4.2, 2025–26; each "n: inside/below/above" in %. Bold: a tail at or past chance (mine). None thin. "Pooled": well-paired and mismatched gauges together ("Per gauge")
+### Table 4 [Q2w]. Cell, top to bottom: v4.1, v4.2, 2025–26; each "n: inside/below/above" in %. Bold: a tail at or past chance (mine). None thin. "Pooled": well-paired and mismatched gauges together ("Per gauge"). Bold marks the reported share: no bold gauge cell is past chance at its surely share (`q2_range.md`); the stake row has no step column
 | Observed at (period end minus day end) | L1 | L2 | L3 | L4 | L5 |
 |---|---|---|---|---|---|
 | Collins stake (+1 h) | 95: 81/3/16<br>53: 79/8/13<br>47: 85/6/9 | 94: 81/1/**18**<br>58: 76/5/19<br>47: 87/6/6 | 91: 81/1/**18**<br>62: 79/3/18<br>46: 80/7/13 | 89: 84/1/15<br>55: 85/2/13<br>45: 84/7/9 | 86: 86/0/14<br>56: 89/0/11<br>45: 87/4/9 |
@@ -264,15 +290,19 @@ Dec 15 2026: `blend_score.py score … --reviewed` at main d413b2d; output: `res
    the ensemble envelope at all** (another product; misses, not distances). Reword the item to stop waiting on it. What
    would settle it: the ensemble runs kept on `runs-<season>` scored against outcomes, and the live scorecard's ranges.
 2. **Withdrawn Dec 16: the well-paired gauges do not support it ("Per gauge"); Aybars withdrew the Colorado note
-   (`DECISIONS.md`), and the Jackson half rested on a pool with a mismatched gauge.** As proposed, from the pooled
+   (`DECISIONS.md`), and the Jackson half rested on a pool with a mismatched gauge. The gauge-step column agrees: both
+   pools' low end depends on the gauge step.** As proposed, from the pooled
    gauges: a brief's low end at Colorado and Jackson gauges, a day out: candidate note, `working` at
    most: "the Blend's 10th percentile is not a floor" (for quoted Blend percentiles; not an ensemble-built range).
    [Q2w] L1 below: 28%, 21%
    (Colorado, n=420, 244); 21%, 21% (Jackson, n=185, 112). 2025–26: Colorado agrees (26%, n=183); Jackson unclear (14%, n=78).
-3. **Alta: nothing to change** (stake inside 76–89%, n=53–95; 2025–26 agrees: 80–87%, n=45–47). **Do not cite this page**
+3. **Alta: nothing to change** (stake inside 76–89%, n=53–95; 2025–26 agrees: 80–87%, n=45–47; the pooled gauges
+   show no statistically significant excess under the gauge-step column; whether their tails stay within 10% depends
+   on the gauge step, so no finding and no clean bill). **Do not cite this page**
    for an envelope, a snow or storm-total range, "Cold NW flow" (a lean within chance) or the Teton cards (gauges only).
 ## Per gauge (questions 1 and 2)
 Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-data`, `blend/score/results/per_gauge.md` (da50d95).
+Rerun Dec 16 at main cff0a64 with the gauge-step column (aaa5716; reported cells unchanged): Table 9, read by the rule in the range section's opening.
 - **What this means for Aybars: these are gauges.** A chase is judged on the resort's official snowfall, and a gauge even one grid
   cell from a resort is not that resort. Today's Blend (v5.x) is newer than every column. Nothing here is a resort's number. **The
   low misses at the two Colorado gauges are mostly a little snow forecast and none measured at the gauge, not a storm coming in far
@@ -281,21 +311,29 @@ Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-da
   0.25–0.50" a day out: median 0.25" (n=46); 0.50"+: too few (n=17). Under the low end (10th percentile) on 35%, 26% and, in
   2025–26, 36% of wet-forecast days: passes the range rule as counted. But 20, 8 and 8 of those 28, 12 and 13 misses lie under a low
   end its 0.1" steps cannot resolve; the days it can resolve number 14, 8 and 11; and under the 5 km cut v4.2 does not pass.
+  Scorer's gauge-step column: surely under on 3 of 81, 2 of 46 and 3 of 36, possibly on 53, 18 and 22: depends on the gauge step.
 - **Berthoud Summit gauge (Winter Park's point): no finding.** Said 0.25–0.50": 0.40" (n=47); said 0.50–1.00": 0.60" (n=21):
-  mid-range, not the top. Under the low end on 13%, 18% and 26%: neither version passes. What separates the two gauges is zero
+  mid-range, not the top. Under the low end on 13%, 18% and 26%: neither version passes. Gauge-step column: surely 0 of 92,
+  2 of 51, 2 of 38; possibly 38, 16, 18: not shown over 10%, not shown within it (depends on the gauge step). What separates the two gauges is zero
   readings: Loveland Basin read 0.0" on 26%, 24%, 31% of wet-forecast days, Berthoud on 12%, 14%, 16%.
-- **Grand Targhee gauge: passes the range rule, with limits.** Said 0.50–1.00": 0.40" (n=46). Under the low end on 29%, 25%;
-  2025–26's 19% (n=31) does not contradict. Limits: the 2.5 km cut alone, not testable under either neighbouring cut; one gauge, not
-  Jackson Hole; the step check weakens it (Table 8). **Alta's three:** 0.90", 0.70", 0.60" on 0.50–1.00"; no tail past chance.
+- **Grand Targhee gauge: passed the range rule as counted; under the gauge-step column it depends on the gauge step (reworded
+  Dec 16; was "passes the range rule, with limits").** Said 0.50–1.00": 0.40" (n=46). Under the low end on 29%, 25%;
+  2025–26's 19% (n=31) does not contradict. Surely under on 9 of 93 and 4 of 57 (10%, 7%; P 0.59, 0.83, mine), possibly on 40 and
+  23 (43%, 40%). Limits as before: the 2.5 km cut alone, not testable under either neighbouring cut; one gauge, not Jackson Hole.
+  **Alta's three:** 0.90", 0.70", 0.60" on 0.50–1.00"; no tail past chance as counted. The stake has no step column and stands.
+  At lead 1 Atwater's high tail and Snowbird's low tail depend on the gauge step (possibly past chance in both versions); at Atwater's
+  low and Snowbird's high no statistically significant excess is detected in v4.1 and v4.2 (2025–26: Atwater's is past chance,
+  possibly 11 of 44), but the possibly counts are over a tenth of n (12 of 100, 8 of 53; 12 of 100, 6 of 53), so whether they
+  stay within 10% depends on the gauge step too (Table 9).
 ### Table 5 (the bullets' "low end" numbers): `per_gauge.md`, wet-day range test, co-located gauges. Cell "n: inside/below/above" in %; below = under the Blend's 10th percentile. P (mine): exact binomial chance of that many low misses or more if the tail were truly 10%, days taken as independent (they are not; counts = n × the printed %). Bold: P under 1 in 40
 | Gauge (km to its forecast point; label; the site `pipeline/obs.json` pairs it with) | Lead 1: v4.1 | v4.2 | 2025–26, the check | P, low tail (mine) | Lead 2, below % (n), same order | Range rule, then the three cuts (2.5 km was not set blind) |
 |---|---|---|---|---|---|---|
 | Alta-Collins stake (0.06; same cell; Alta/Snowbird) | 95: 81/3/16 | 53: 79/8/13 | 47: 85/6/9 | high tail instead: 0.050, 0.28, 0.70 | 1, 5, 6 (94, 58, 47) | nothing past chance. Same cell (the stake alone) and 2.5 km (all three): the same; none added within 5 km: not testable there |
-| Loveland Basin (0.13; same cell; A-Basin) | 81: 62/**35**/4 | 46: 70/**26**/4 | 36: 64/**36**/0 | <0.0001, 0.0015, <0.0001; v4.2 at half the n: 0.023 | 29, 23, 25 (72, 43, 36) | passes on this count. Same cell: this gauge alone. 2.5 km: one Colorado gauge of two (next row). 5 km: **does not hold**, v4.2 fails at Grizzly Peak (Table 7). Withdrawn on the step check (Table 8) |
+| Loveland Basin (0.13; same cell; A-Basin) | 81: 62/**35**/4 | 46: 70/**26**/4 | 36: 64/**36**/0 | <0.0001, 0.0015, <0.0001; v4.2 at half the n: 0.023 | 29, 23, 25 (72, 43, 36) | passes on this count. Same cell: this gauge alone. 2.5 km: one Colorado gauge of two (next row). 5 km: **does not hold**, v4.2 fails at Grizzly Peak (Table 7). Withdrawn on the step check (Table 8). Gauge-step column: depends on the gauge step under all three cuts (Table 9) |
 | Berthoud Summit (1.36; co-located, 0.03 of a cell past its point's cell edge, mine; Winter Park) | 92: 82/13/5 | 51: 73/18/10 | 38: 71/**26**/3 | 0.21, 0.064, 0.0034; v4.2 and 2025–26 also fit Loveland Basin's rates (0.11, 0.14) | 12, 12, 15 (80, 49, 39) | does not pass (neither version past chance). No same-cell gauge, none added within 5 km: not testable under either. Suspected error, unused by the rule: in 2021–22 (a v4.0 history column) its daily water follows Loveland Basin's of the day before at 0.55, against 0.06–0.29 in the other five seasons (recount, both codes): a one-day timing slip in part of the record |
-| Atwater (1.64; co-located; Alta/Snowbird) | 100: 80/7/13 | 53: 85/4/11 | 44: 80/14/7 | no tail under 0.19 | 5, 6, 11 (97, 52, 46) | as the stake |
-| Snowbird (1.90; co-located; Alta/Snowbird) | 100: 87/8/5 | 53: 87/11/2 | 44: 84/9/7 | no tail under 0.19 | 9, 10, 9 (97, 52, 46) | as the stake |
-| Grand Targhee (2.44; co-located; Grand Targhee) | 93: 62/**29**/9 | 57: 60/**25**/16 | 31: 68/19/13 | <0.0001, 0.0012, 0.083; v4.2 at half the n: 0.018 | 22, 27, 18 (91, 55, 33) | passes (both versions; 2025–26 does not contradict). 2.5 km cut only; no same-cell gauge, none added within 5 km: not testable under either |
+| Atwater (1.64; co-located; Alta/Snowbird) | 100: 80/7/13 | 53: 85/4/11 | 44: 80/14/7 | no tail under 0.19 | 5, 6, 11 (97, 52, 46) | as the stake, as counted. Gauge-step column: the high tail depends on the gauge step; the low tail: no statistically significant excess detected in v4.1 and v4.2 (2025–26 is past chance), within 10% depends on the gauge step (Table 9) |
+| Snowbird (1.90; co-located; Alta/Snowbird) | 100: 87/8/5 | 53: 87/11/2 | 44: 84/9/7 | no tail under 0.19 | 9, 10, 9 (97, 52, 46) | as the stake, as counted. Gauge-step column: the low tail depends on the gauge step; the high tail: no statistically significant excess detected, within 10% depends on the gauge step (Table 9) |
+| Grand Targhee (2.44; co-located; Grand Targhee) | 93: 62/**29**/9 | 57: 60/**25**/16 | 31: 68/19/13 | <0.0001, 0.0012, 0.083; v4.2 at half the n: 0.018 | 22, 27, 18 (91, 55, 33) | passed as counted (both versions; 2025–26 does not contradict). Gauge-step column: **depends on the gauge step** (Table 9). 2.5 km cut only; no same-cell gauge, none added within 5 km: not testable under either |
 ### Table 6 (the bullets' "said" numbers): `per_gauge.md`, observed water given the forecast, lead 1, co-located gauges, post-patch column. Cell "mean forecast: median [25th, 75th] n"; bins with 20+ days. In 2025–26 every cell from 0.25" up is thin or empty at all six (n=0–17): by the ladder, description only. Last column: `q1_blend.md`, by site, lead 1, all days, its "err mean" (n=151–153 a season; Targhee 94 in 2025–26): the two Colorado gauges sit on opposite sides of the Blend, which the pooled tables hid
 | Gauge | Blend said 0.10–0.25 | 0.25–0.50 | 0.50–1.00 | 1.00 or more | 2025–26, said 0.10–0.25 | Blend minus gauge, mean a day, each of six seasons |
 |---|---|---|---|---|---|---|
@@ -321,10 +359,26 @@ Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-da
   (the two gauges summed, mine, grouped after the fact: 10 of 32, 10 of 26, 10 of 23): no finding, and the low end not cleared
   either. Targhee: 15%, 18% the first way (short of 1 in 40); 39%, 30% on 33+ days the second. What is left in Colorado is a
   difference in zero readings; with Table 6's last column it fits light days Loveland Basin's gauge misses, or a wet Blend there.
+### Table 9: the scorer's gauge-step column (`per_gauge.md`, aaa5716), lead 1, wet-forecast days. Cell: surely–possibly outside, of n; v4.1, v4.2, 2025–26. P (mine) as Table 5, on these counts. It replaces neither recount in Table 8 (`research/PLAN.md`): it bounds each rate on the cell's own days. The stake has no column
+| Gauge | Under the 10th percentile | Over the 90th | Verdict by the fixed rule, with the cuts |
+|---|---|---|---|
+| Loveland Basin | 3–53 of 81, 2–18 of 46, 3–22 of 36 | 1–5, 2–7, 0–1 | low tail (35%, 26% as counted): surely 4%, 4% (P 0.99, 0.95): **depends on the gauge step**. Same cell: this gauge, the same. 2.5 km: so does Berthoud. 5 km: so do Grizzly Peak (6–55 of 81, 2–20 of 46, 2–23 of 36) and Copper (4–47 of 78, 2–23 of 46, 1–17 of 30) |
+| Berthoud Summit | 0–38 of 92, 2–16 of 51, 2–18 of 38 | 2–10, 2–10, 1–1 | low tail (no reading before): not over 10% at the surely share, not within it at the possibly share (41%, 31%): **depends on the gauge step**. No same-cell gauge, none added within 5 km: not testable under either |
+| Atwater | 2–12 of 100, 1–8 of 53, 1–11 of 44 | 11–21, 4–11, 3–4 | "no tail past chance": the high tail **depends on the gauge step** (possibly 21 of 100, 11 of 53; P 0.0008, 0.015). The low tail: no statistically significant excess detected in either version (P 0.30, 0.16; 2025–26 is past chance: 11 of 44, P 0.003), but possibly 12 of 100 and 8 of 53 are over a tenth, so within 10% depends on the gauge step |
+| Snowbird | 3–19 of 100, 2–14 of 53, 2–9 of 44 | 3–12, 1–6, 3–4 | "no tail past chance": the low tail **depends on the gauge step** (possibly 19 of 100, 14 of 53; P 0.005, 0.0005). The high tail: no statistically significant excess detected (P 0.30, 0.44; 2025–26: 4 of 44), but possibly 12 of 100 and 6 of 53 are over a tenth, so within 10% depends on the gauge step |
+| Grand Targhee | 9–40 of 93, 4–23 of 57, 3–14 of 31 | 4–14, 6–12, 1–5 | low tail (29%, 25% as counted; "passes"): surely 10%, 7% (9 of 93 is under a tenth; P 0.59, 0.83): **depends on the gauge step**. 2.5 km cut only: not testable under the other two |
+- **Reading Table 9.** No tail over 10% survives at any gauge within 5 km, and no Colorado or Targhee low end is cleared: at
+  Loveland Basin, Berthoud Summit and Grand Targhee it is neither a finding nor a clean bill. The surely counts match Table 8's "short by 0.10" or
+  more" (3, 2, 3; 0, 2, 2; 9, 5, 3) but for one Targhee day in v4.2 (most likely short by exactly 0.10", a tie, which counts as
+  inside; not checked). **Against reading it as a
+  clean bill:** the bounds are worst cases, not equally likely: a day is "possibly inside" if 0.1" more water than the gauge
+  showed would reach the low end, and Table 8's Targhee recount on resolvable days (14 of 36, 10 of 33) still stands beside it.
+  **Against reading it as a finding:** by the rule set before the run, a reading counts only at the surely share, and that is
+  0–10% here. One gauge is one place; none is a resort; days share storms.
 - **No well-paired gauge** (km to its forecast point; none to a resort is printed): Copper (4.56), Steamboat (10.21), Aspen/Snowmass
   (22.26, 30.89), Jackson Hole (8.90). There, and for any resort's number, the yardstick is the resorts' own snow history (PLAN §6).
 - **Against the pooled statements.** *Range, low end at "Colorado and Jackson gauges":* at no co-located Colorado gauge once the
-  step is allowed for; at Targhee, with limits; the rest is mismatched. Its "the result stands" is the PR 22 review's step check of
+  step is allowed for; at Targhee as counted, where it now depends on the gauge step too (Table 9); the rest is mismatched. Its "the result stands" is the PR 22 review's step check of
   the pool, never run per gauge or on co-located gauges alone (at most 32, recount, of its 132 v4.1 site-days): it carries to no
   gauge. *Top end; Alta:* agree. *Colorado 0.50–1.00":* 73 of 127 site-days are Tower's and the Snowmass proxies'. *"35 of 35":* per
   gauge, testable only at 0.10–0.25", where both Colorado gauges land inside (Table 6). *Quick look:* same counts.
@@ -336,7 +390,16 @@ Dec 16 2026: `blend_score.py score … --reviewed` at main f90f80c; `research-da
 - **Proposals.** (1) **The evidence does not support the Colorado note Aybars approved as "working at most"** at either well-paired
   gauge. No card; Aybars withdrew the approval Dec 16 (`DECISIONS.md`). (2) **A gauge-step column in the scorer's range tables,** per gauge and
   for co-located gauges: a low miss counts only where the gauge can resolve the 10th percentile. It would test the pooled
-  statement. Its results have been seen and Table 8's two treatments differ, so its definition needs review first. Not built.
+  statement. Its results have been seen and Table 8's two treatments differ, so its definition needs review first. Built with a
+  different definition (bounds on every day, not a subset: PR 36) and run Dec 16: Table 9 and the range section. **For Aybars,
+  nothing applied:** (3) **No card and no playbook change follows.** After the column this page supports no statement, either
+  way, about the low end of the Blend's range at any Colorado or Teton gauge; the pooled Alta gauges and the stake are as before. Wording
+  that still leans on it: `IMPROVE.md`'s range item ("the day-before low end failed") should add "as counted; depends on the
+  gauge step". (4) **The gauges cannot settle a wet-day tail by this rule:** the ±0.10" interval is wider than the typical low
+  end tested (median 10th percentile 0.05–0.07" on wet days at L1–L2 in Colorado and at Jackson, the PR 22 review's count), so
+  the bounds sit far apart (surely 0–11%, possibly 3–65% across the co-located cells at lead 1). What could: the resorts' own snow history
+  (PLAN §6), a gauge read finer than 0.1", or a weighted treatment of the step (as PR 22's review used), written and reviewed
+  before it is run. His call whether any is worth building.
 
 ## Short range: HRRR at the gauges, the Collins stake and the resorts (PLAN §6; first run, Dec 16 2026)
 `pipeline/hrrr_score.py` at main 8595dad: `coverage`, then `score --reviewed` with the private resort set. Output: `research-data`
