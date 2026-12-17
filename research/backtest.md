@@ -939,13 +939,17 @@ pooled cell is all scored seasons together, not split into spans). The readings 
 2024–25 and the range test by Blend version; those counts are now labelled so, and the six-season pool sits beside
 each, added from the published columns of `q4_leadtime.md`, `q2_range.md` and `per_gauge.md` (`research-data`
 9d54242; the stake's counts read back from its rounded percentages), which a reviewer can redo. Nothing labelled a
-finding changed; two Utah lead-time cells that already failed turn out to sit at exactly half.
+finding changed; two Utah lead-time cells that already failed turn out to sit at exactly half. **Thin spans (second
+review):** `per_gauge.md` prints a column under 20 days as "thin" with no counts. At Loveland Basin, Berthoud Summit
+and Grizzly Peak (leads 1, 2) and Copper (lead 1) that is the v4.0 span to Jan 16 2023 (16–19 days), so their
+six-season n includes it. Its count is the four season counts less the v4.1, v4.2 and 2025–26 columns where this
+section prints season counts (Loveland Basin L1 and L2 high, Berthoud Summit L1); elsewhere it is unknown and marked so.
 
 ### What this means for Aybars
 - **The gauges' low end (item 4's headline): still neither a finding nor a clean bill** *(description)*. At Loveland
   Basin, Berthoud Summit and Grand Targhee the pooled test fails at the surely count before any season is looked at
-  (Table 9), and on all scored seasons together (surely 9, 8 and 19 of 238, 254 and 285: not past chance; possibly 138, 102
-  and 112: over a tenth; mine), and each season shows the same spread: surely under the 10th percentile on 0–6 days, possibly on 14–30,
+  (Table 9), and on all scored seasons together (surely 10, 9 and 19 of 254, 270 and 285: not past chance; possibly 145, 109
+  and 112: over a tenth; mine, thin span included), and each season shows the same spread: surely under the 10th percentile on 0–6 days, possibly on 14–30,
   of 31–61 wet-forecast days a season (Table S1). The season check cannot rescue a cell whose pooled test is not met.
 - **One thing reaches the bar, and it is narrow: at the Collins stake the Blend's 10th percentile was rarely
   undercut a day or two out** *(finding, as counted; `[backtest]` at most `working`, no card uses it)*. Stake water
@@ -1039,7 +1043,7 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 | Utah gauges pooled, low, L4 | 1 of 89, 2 of 55 | 14 of 268 | 0 of 51, 1 of 59, 2 of 55, **8 of 45** | 48 of 89, 31 of 55 | fails: 2025–26 the other way |
 | Utah gauges pooled, low, L5 | 2 of 86, 1 of 56 | 8 of 251 | 1 of 50, 2 of 56, 1 of 56, 3 of 45 | 62 of 86, 38 of 56 | passes by the letter; as the stake's L5 |
 | Atwater, low, L2 | 9 of 97, 4 of 52 | **23 of 218** (four columns; over a tenth) | 3 of 60, **7 of 60**, 4 of 52, **9 of 46** | not counted | fails: two seasons the other way |
-| Loveland Basin, high, L2 | 7 of 72, 4 of 43 | 16 of 222 (five columns) | 4 of 42, 3 of 47, 4 of 43, 1 of 36 | not counted | passes by the letter, at the margin: not used (below) |
+| Loveland Basin, high, L2 | 7 of 72, 4 of 43 | 16 of 239 (thin span: 0 of 17) | 4 of 42, 3 of 47, 4 of 43, 1 of 36 | not counted | passes by the letter, at the margin: not used (below) |
 
 - **Cells tried: 84 cell-tails, two readings each.** Pooled (`q2_range.md`): the stake, the Utah gauges, Jackson and
   Colorado at leads 1 to 5, low and high (40). Per gauge (`per_gauge.md`): the 11 SNOTEL gauges at leads 1 and 2, low
@@ -1047,13 +1051,15 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
   only. **"Over 10%": version test met in 0 of 84. "Within 10%": met in the 10 of Table S2; 7 pass the seasons**, and
   all 7 are within a tenth on the six-season pool too.
 - **Read as one six-season count instead (mine, same published columns; not the page's test):** "within 10%" is
-  met in 13 of 84: 9 of Table S2's ten (not Atwater, 23 of 218) and the high tails at Loveland Basin L1 (18 of 238)
-  and, at L2, Berthoud Summit (23 of 238), Grizzly Peak (21 of 222) and Copper (20 of 244). "Over 10%" is met in 9:
+  met in 11 of 84 for certain: 9 of Table S2's ten (not Atwater, 23 of 218), the high tails at Loveland Basin L1 (19
+  of 254) and Copper L2 (20 of 244); **3 more are unresolved**: the high tails at Berthoud Summit L2 (23 of 256
+  before the thin span's count), Grizzly Peak L2 (21 of 239) and Copper L1 (25 of 252), met only if that span adds
+  at most 2, 2 and 0. So 11 to 14 of 84; the exact tally is open until a recount. "Over 10%" is met in 9 either way:
   the stake's high tail at leads 1 to 5 (46 of 293, 52 of 294, 53 of 284, 43 of 268, 38 of 251) and, on mismatched
   gauges, the high tails at Tower (48 of 343, 46 of 342) and Castle Peak (19 of 63, 17 of 55). On the seasons printed
   here the stake's high tail fails at leads 1 and 2 (2025–26: 4 and 3 of 47), Loveland Basin's at L1 fails (2024–25:
-  possibly 7 of 46), and Castle Peak has two seasons. **The other eight (the stake's high tail at leads 3 to 5, Tower
-  ×2, the three L2 high tails) have no season count here: not checked, and no claim is made for them.**
+  possibly 7 of 46), and Castle Peak has two seasons. **The other six met cells (the stake's high tail at leads 3 to 5,
+  Tower ×2, Copper L2 high) and the three unresolved tails have no season count here: not checked, no claim.**
 - **The Loveland Basin pass is not a finding to use.** It clears the pooled test by a day (7 of 72 and 4 of 43
   against a tenth), fails with 2022–23 cut to its v4.1 runs (4 of 25), and holds under the same-cell cut only: at
   Berthoud Summit the pooled test is not met (6 of 80, 5 of 49), nor at Grizzly Peak (7 of 72, 6 of 43) or Copper
@@ -1141,7 +1147,7 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
    That floor is new, has not been applied here, and would be applied only after he and the reviewer agree.
    **Also for him (raised in review):** for the range test, whether §3's pooled step is the page's version test with
    the six-season count beside it (used here) or one six-season count; the second meets the pooled step in more cells
-   (under Table S2), eight of them not yet counted by season.
+   (under Table S2), nine of them not yet counted by season, three of those unresolved until the thin spans are recounted.
 2. **No rule card, tag or notice change now.** If (a) is adopted: the lead-time section's proposal 2 could carry
    `[backtest: 28–38 events, 4 seasons, research/backtest.md]` for the Teton and Colorado gauges only, worded as
    about the raw Blend at gauges; not for Alta. The stake's low-end finding fits no card today; if a brief ever
