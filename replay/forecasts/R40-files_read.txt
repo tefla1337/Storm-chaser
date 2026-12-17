@@ -1,0 +1,9 @@
+/home/user/forecaster_brief.txt
+R40.md
+playbook/method.md
+playbook/decide.md
+playbook/sites/jackson.md
+playbook/model-trust.md
+playbook/patterns.md
+playbook/chase-rules.md
+cases/INDEX.md

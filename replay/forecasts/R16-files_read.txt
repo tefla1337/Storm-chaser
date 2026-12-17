@@ -1,0 +1,11 @@
+/home/user/forecaster_brief.txt
+R16.md
+playbook/method.md
+playbook/decide.md
+playbook/sites/colorado-local.md
+playbook/model-trust.md
+playbook/patterns.md
+playbook/chase-rules.md
+cases/INDEX.md
+cases/colorado/colorado-2026-03-06.md
+cases/colorado/colorado-2024-04-27.md

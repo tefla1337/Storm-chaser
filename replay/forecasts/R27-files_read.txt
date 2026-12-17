@@ -1,0 +1,9 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R27/R27.md
+/home/user/replay-sandbox/R27/playbook/method.md
+/home/user/replay-sandbox/R27/playbook/decide.md
+/home/user/replay-sandbox/R27/playbook/sites/alta-snowbird.md
+/home/user/replay-sandbox/R27/playbook/model-trust.md
+/home/user/replay-sandbox/R27/playbook/patterns.md
+/home/user/replay-sandbox/R27/playbook/chase-rules.md
+/home/user/replay-sandbox/R27/cases/INDEX.md

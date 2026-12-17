@@ -1,0 +1,3 @@
+replay_id,issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to
+R06,day 0,CLN,day 1,day 1,0.8,0.35,1.5,9,medium,replay,warm SW flow then trailing shortwave overnight; Blend 1.3 and HRRR 1.1 water at stake at SLR about 8; dense; water range spans gauge-day ambiguity,5,14,day 1,day 1
+R06,day 0,CLN,day 2,day 3,0.35,0.1,0.9,4,low,replay,cooler showers taper by early afternoon day 1 then ridge; HRRR 0.3 water 3.6 in; upside if trough lags or next SW wave arrives early day 3,1,9,day 2,day 3

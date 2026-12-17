@@ -1,0 +1,15 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R05/R05.md
+/home/user/replay-sandbox/R05/R05.json
+/home/user/replay-sandbox/R05/playbook/method.md
+/home/user/replay-sandbox/R05/playbook/decide.md
+/home/user/replay-sandbox/R05/playbook/model-trust.md
+/home/user/replay-sandbox/R05/playbook/patterns.md
+/home/user/replay-sandbox/R05/playbook/chase-rules.md
+/home/user/replay-sandbox/R05/playbook/sites/jackson.md
+/home/user/replay-sandbox/R05/cases/INDEX.md
+/home/user/replay-sandbox/R05/playbook/sources.md
+/home/user/replay-sandbox/R05/playbook/sites/alta-snowbird.md
+/home/user/replay-sandbox/R05/cases/HOW-TO-HARVEST.md
+/home/user/replay-sandbox/R05/cases/_template.md
+/home/user/replay-sandbox/R05/cases/BACKLOG.md

@@ -1,0 +1,3 @@
+replay_id,issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to
+R02,day 0,CLN,day 1,day 1,0.3,0.1,0.6,5,medium,replay,light first wave then moisture-starved cold graze tonight; HRRR trending down and NWS says low side; high SLR late; upside only if NW-flow or lake showers linger,2,10,day 1,day 1
+R02,day 0,CLN,day 2,day 3,0,0,0.1,0,high,replay,ridge builds and dries fast behind the cold front; only leftover flurries early day 1,0,2,day 2,day 3

@@ -1,0 +1,15 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R15/R15.md
+/home/user/replay-sandbox/R15/R15.json
+/home/user/replay-sandbox/R15/playbook/method.md
+/home/user/replay-sandbox/R15/playbook/decide.md
+/home/user/replay-sandbox/R15/playbook/model-trust.md
+/home/user/replay-sandbox/R15/playbook/patterns.md
+/home/user/replay-sandbox/R15/playbook/chase-rules.md
+/home/user/replay-sandbox/R15/playbook/sites/colorado-local.md
+/home/user/replay-sandbox/R15/cases/INDEX.md
+/home/user/replay-sandbox/R15/cases/colorado/colorado-2025-03-13.md
+/home/user/replay-sandbox/R15/cases/colorado/colorado-2025-02-21.md
+/home/user/replay-sandbox/R15/cases/colorado/colorado-2025-03-23.md
+/home/user/replay-sandbox/R15/cases/colorado/colorado-2026-03-06.md
+/home/user/replay-sandbox/R15/cases/colorado/colorado-2026-02-18.md

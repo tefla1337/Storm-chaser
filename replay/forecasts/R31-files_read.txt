@@ -1,0 +1,12 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R31/R31.md
+/home/user/replay-sandbox/R31/R31.json
+/home/user/replay-sandbox/R31/playbook/method.md
+/home/user/replay-sandbox/R31/playbook/decide.md
+/home/user/replay-sandbox/R31/playbook/model-trust.md
+/home/user/replay-sandbox/R31/playbook/patterns.md
+/home/user/replay-sandbox/R31/playbook/chase-rules.md
+/home/user/replay-sandbox/R31/playbook/sites/alta-snowbird.md
+/home/user/replay-sandbox/R31/cases/INDEX.md
+/home/user/replay-sandbox/R31/cases/utah/utah-2025-12-24.md
+/home/user/replay-sandbox/R31/cases/utah/utah-2017-02-06.md

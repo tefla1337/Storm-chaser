@@ -1,0 +1,9 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R43/R43.md
+/home/user/replay-sandbox/R43/playbook/method.md
+/home/user/replay-sandbox/R43/playbook/decide.md
+/home/user/replay-sandbox/R43/playbook/sites/jackson.md
+/home/user/replay-sandbox/R43/playbook/model-trust.md
+/home/user/replay-sandbox/R43/playbook/patterns.md
+/home/user/replay-sandbox/R43/playbook/chase-rules.md
+/home/user/replay-sandbox/R43/cases/INDEX.md

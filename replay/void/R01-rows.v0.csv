@@ -1,0 +1,3 @@
+replay_id,issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to
+R01,day 0,CLN,day 1,day 1,0.00,0.00,0.05,0.0,high,replay,dry under transient high; every model 0 through 5 am day 1,0.0,0.5,day 1,day 1
+R01,day 0,CLN,day 2,day 3,0.60,0.20,1.10,8.0,medium,replay,grazing warm-advection W flow then NW tail; Blend 0.57 and HRRR 0.6 agree; SLR ~11-12; most falls by day 2 report; stake wetter than gauges,3.0,14.0,day 2,day 3

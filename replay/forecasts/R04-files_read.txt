@@ -1,0 +1,10 @@
+/home/user/forecaster_brief.txt
+/home/user/replay-sandbox/R04/R04.md
+/home/user/replay-sandbox/R04/R04.json
+/home/user/replay-sandbox/R04/playbook/method.md
+/home/user/replay-sandbox/R04/playbook/decide.md
+/home/user/replay-sandbox/R04/playbook/sites/colorado-local.md
+/home/user/replay-sandbox/R04/playbook/model-trust.md
+/home/user/replay-sandbox/R04/playbook/patterns.md
+/home/user/replay-sandbox/R04/playbook/chase-rules.md
+/home/user/replay-sandbox/R04/cases/INDEX.md
