@@ -452,3 +452,6 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
   (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
   design the "says less" check with the scorer fixes. (Claude, Dec 17)
+- [accuracy] **Deferred from PR 41 (lead-time reading, merged Dec 17).** One older "reads low" line in the backtest
+  page legend still overstates (the reading shows the big cycles carried about half their water at 3 days, picked by
+  what fell, not a bias); reword it with item C's re-read. (Claude, Dec 17)
