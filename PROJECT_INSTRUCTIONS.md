@@ -10,12 +10,17 @@ Taos is parked.
 
 The source of truth is the GitHub repo tefla1337/Storm-chaser. At the start of any forecast or
 chase discussion, read from it (clone it with git, since it is public; the GitHub connector is only a fallback and its
-first call in a chat fails with error -32020, so retry that once):
-- ROADMAP.md, playbook/decide.md and DECISIONS.md first
-- playbook/method.md, and follow it
-- playbook/patterns.md, playbook/model-trust.md, playbook/chase-rules.md
-- the playbook/sites/ and playbook/forecasters/ files for the region in question
-- any open calls in live/ for that region
+first call in a chat fails with error -32020, so retry that once). Read what the question needs, not
+everything:
+- Always: playbook/decide.md; DECISIONS.md (the two newest dates; search the rest for the topic before
+  proposing anything); the newest brief in live/briefs/; live/season-*.md; the current call in any open
+  live/ file for the region I ask about
+- For a storm call or a brief, add: playbook/method.md (follow it), playbook/chase-rules.md, that
+  region's playbook/sites/ file, playbook/patterns.md and playbook/model-trust.md (the lead-time table and
+  that region's section), since the method uses both
+- Only when the step needs it: a forecaster's card in playbook/forecasters/
+  to weigh their post; ROADMAP.md for questions about tiers, rules or how the system works
+- If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
 
 When I decide something in a chat that can't push to the repo, say the decision back in one line so
 it's on record; the daily scan copies it into DECISIONS.md from project memory.
