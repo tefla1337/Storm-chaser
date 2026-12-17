@@ -7,6 +7,8 @@ Usage:
     blend_score.py coverage   <data_dir> <out_dir>            counts only (no forecast-vs-observed number)
     blend_score.py crosscheck <data_dir> <out_dir>            NOAA's Blend against Open-Meteo's (forecast vs forecast)
     blend_score.py score      <data_dir> <out_dir> --reviewed the question 1 and question 2 tables, pooled and per gauge
+    blend_score.py beside     <data_dir> <out_dir> --reviewed beside.md: the live scorecard's slices on the Blend
+                                                          (definitions: score_forecasts.py header, "Backtest beside")
 
 "Design before results": `score` refuses to run without --reviewed, as backtest_score.py does. `coverage` and
 `crosscheck` never set a forecast beside an observation.
@@ -16,6 +18,7 @@ Usage:
     blend/qmd/<season>.csv,  <season>-log.csv   06z run, 24 h totals p10/p50/p90/bare (mm)
     backtest/obs/...                            SNOTEL and Alta-Collins (as backtest_score.py reads them)
     backtest/prev/ncep_nbm_conus/, backtest/gate/  Open-Meteo's stitched Blend (crosscheck only)
+    stakes/resort_days_6in.csv                  resort-reported 6"+ days (beside only)
 
 Matching (PLAN.md, "Matching the Blend's windows to observation days", fixed before scoring):
   * Lead N for observation day S = the run of day S-N (07z core, 06z qmd; the logged fallback run of that day
@@ -1107,12 +1110,248 @@ def crosscheck_md(rows, refused):
 
 
 # ---------------------------------------------------------------- CLI
+# ---------------------------------------------------------------- the live scorecard's slices on the backtest ("beside")
+# Definitions: pipeline/score_forecasts.py header, "Backtest beside the live card" (fixed Dec 17 2026, before any run).
+# Membership, storms and lead slices are score_forecasts' own functions, fed the water times BESIDE_SLR.
+BESIDE_SLR = 12.0                 # inches of snow per inch of water, for slice membership only (6" = 0.50" water)
+BESIDE_LEADS = range(0, 7)        # blend_score leads 0-6 = the scorecard's leads 1-7 (morning minus run date)
+STAKES_CSV = pathlib.PurePosixPath("stakes/resort_days_6in.csv")   # research-data: resort-reported 6"+ days only
+STAKE_SITE = {                    # resort in STAKES_CSV -> the live site whose scored stake it is (obs.json "reports", primary)
+    "Arapahoe Basin": "SCEC2", "Aspen Snowmass": "SMASS", "Copper Mountain": "CO070", "Grand Targhee": "GTFM",
+    "Jackson Hole": "JHRV", "Steamboat": "STORM", "Winter Park": "CABTP"}
+STAKE_ELSEWHERE = {"Alta": "table (c), from the Collins plot's full record",
+                   "Snowbird": "no live site's scored stake", "Aspen Highlands": "no live site's scored stake"}
+RESORT_CLOCK = "stake, resort 5 am MST"   # day S = morning - 1; day_end 11Z, so the matched period ends 12Z on the morning
+
+
+def live_lead(blend_lead):
+    """The scorecard's lead (report morning minus issue date) of a blend_score lead (day S minus run date)."""
+    return blend_lead + 1
+
+
+def as_snow(water_in):
+    """Water (in) on the slice scale: snow at BESIDE_SLR (rounded so 0.50" is exactly 6.0)."""
+    return round(water_in * BESIDE_SLR, 6)
+
+
+def water_slice_rows(site_days):
+    """qmd site-day rows (one observed water per site, clock, day, lead) -> rows in the shape of the live slices
+    (key, site, snow_ml, obs_snow, snow_from, snow_to, lead) plus the water statistics, in water inches."""
+    import score_forecasts as sf
+    out = []
+    for r in site_days:
+        if r["lead"] not in BESIDE_LEADS:
+            continue
+        lo, ml, hi, o = r["p10"] / bs.MM_PER_IN, r["p50"] / bs.MM_PER_IN, r["p90"] / bs.MM_PER_IN, r["obs_in"]
+        m = r["day"] + dt.timedelta(days=1)
+        out.append({"key": (r["site"], r["clock"], r["day"], r["lead"]), "site": r["site"], "season": r["season"],
+                    "snow_ml": as_snow(ml), "obs_snow": as_snow(o), "snow_from": m, "snow_to": m,
+                    "lead": live_lead(r["lead"]), "hit": inside(o, r) == "inside", "width": hi - lo,
+                    "iscore": sf.interval_score(lo, hi, o), "err": ml - o})
+    return out
+
+
+def slice_status(n, k):
+    """The live slices' status rule (score_forecasts.slice_section) on n rows and k storms."""
+    import score_forecasts as sf
+    if n < sf.SLICE_THIN:
+        return "thin: counts only"
+    return "reading size" if n >= sf.READING_ROWS and k >= sf.READING_STORMS else "description"
+
+
+def membership(xs, t):
+    """(both, forecast only, reported only) of a slice's rows at t on the slice scale."""
+    fc = [x for x in xs if x["snow_ml"] >= t]
+    both = sum(1 for x in fc if x["obs_snow"] >= t)
+    return both, len(fc) - both, len(xs) - len(fc)
+
+
+def beside_slices(rows):
+    """[(title, rows)] of the live slices on backtest rows: 6"+ and 1"+ (leads 1-7), then the lead slices inside 1"+."""
+    import score_forecasts as sf
+    big = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_BIG)]
+    wet = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_WET)]
+    return ([(f"{sf.SLICE_BIG:g}\"+ at {BESIDE_SLR:g}:1 ({sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water), leads 1-7", big),
+             (f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1 ({sf.SLICE_WET / BESIDE_SLR:.3f}\"+ water), leads 1-7", wet)]
+            + [(f"{sf.SLICE_WET:g}\"+ at {BESIDE_SLR:g}:1: {name}", [x for x in wet if sf.lead_slice(x["lead"]) == name])
+               for name, _, _ in sf.SLICE_LEADS])
+
+
+def season_hits(xs):
+    """Range hit by season (the morning's obs day); a season under SLICE_THIN rows prints its n only."""
+    import score_forecasts as sf
+    cells = []
+    for y in sorted({x["season"] for x in xs}):
+        g = [x for x in xs if x["season"] == y]
+        cells.append(f"{season_name(y)}: " + (f"thin (n={len(g)})" if len(g) < sf.SLICE_THIN
+                                               else f"{sf.pct(len(g), sum(1 for x in g if x['hit']))} (n={len(g)})"))
+    return " · ".join(cells) or "—"
+
+
+def water_table(rows, source):
+    """A live-shaped slice table on water rows (tables (a) and (b))."""
+    import score_forecasts as sf
+    if not rows:
+        return [f"No rows for {source}.", ""]
+    storms = sf.storm_ids(rows)
+    out = [f"| Slice ({source}) | Rows | Independent storms | Status | Range hit (p10–p90) | Mean width (in) | Interval score | "
+           "Mean abs err of p50 (in) | Bias, p50 minus observed (in) | Range hit by season |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    slices = beside_slices(rows)
+    for title, xs in slices:
+        k = len({storms[x["key"]] for x in xs})
+        status = slice_status(len(xs), k)
+        if status.startswith("thin"):
+            cells = ["—"] * 6
+        else:
+            cells = [sf.pct(len(xs), sum(1 for x in xs if x["hit"])), f"{statistics.fmean(x['width'] for x in xs):.2f}",
+                     f"{statistics.fmean(x['iscore'] for x in xs):.2f}", f"{statistics.fmean(abs(x['err']) for x in xs):.2f}",
+                     f"{statistics.fmean(x['err'] for x in xs):+.2f}", season_hits(xs)]
+        out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
+    out.append("")
+    for (title, xs), t in zip(slices[:2], (sf.SLICE_BIG, sf.SLICE_WET)):
+        both, fc, rep = membership(xs, t)
+        out.append(f"- {title}: both {both}, Blend only {fc}, observed only {rep}.")
+    return out + [""]
+
+
+def collins_snow_rows(qrows, alta):
+    """Alta-Collins stake rows with the stake's own snow as the reported side and the Blend's p50 as the forecast."""
+    out = []
+    for r in qrows:
+        if r["series"] != "Alta-Collins (stake)" or r["lead"] not in BESIDE_LEADS or r["day"] not in alta:
+            continue
+        m = r["day"] + dt.timedelta(days=1)
+        out.append({"key": ("CLN", r["day"], r["lead"]), "site": "CLN", "season": r["season"],
+                    "snow_ml": as_snow(r["p50"] / bs.MM_PER_IN), "snow_hi": as_snow(r["p90"] / bs.MM_PER_IN),
+                    "obs_snow": float(alta[r["day"]][0]), "snow_from": m, "snow_to": m, "lead": live_lead(r["lead"])})
+    return out
+
+
+def load_stakes(root):
+    """[(resort, report morning, snow in)] from STAKES_CSV; [] if absent."""
+    p = root / STAKES_CSV
+    if not p.exists():
+        return []
+    with p.open() as fh:
+        return [(r["resort"], dt.date.fromisoformat(r["date"]), float(r["reported_snow_in"])) for r in csv.DictReader(fh)]
+
+
+def resort_rows(qmd, stakes):
+    """(rows, counts): one row per scored-stake resort 6"+ morning and lead with a Blend period; counts of
+    mornings left out by reason."""
+    rows, why = [], {}
+    for resort, m, snow in stakes:
+        site = STAKE_SITE.get(resort)
+        if site is None:
+            k = f"{resort}: {STAKE_ELSEWHERE.get(resort, 'not a scored stake')}"
+            why[k] = why.get(k, 0) + 1
+            continue
+        day = m - dt.timedelta(days=1)
+        if not bs.in_ski(day):
+            k = "outside the ski season (Nov 15 to Apr 15)"
+            why[k] = why.get(k, 0) + 1
+            continue
+        got = 0
+        for lead in BESIDE_LEADS:
+            p = qmd_period(qmd, site, day, RESORT_CLOCK, lead)
+            if p is None:
+                continue
+            got += 1
+            rows.append({"key": (resort, m, lead), "site": site, "season": bs.season_of(day),
+                         "snow_ml": as_snow(p[0]["p50"] / bs.MM_PER_IN), "snow_hi": as_snow(p[0]["p90"] / bs.MM_PER_IN),
+                         "obs_snow": snow, "snow_from": m, "snow_to": m, "lead": live_lead(lead)})
+        if not got:
+            k = "no Blend run at any lead (outside the archive's seasons, or a gap)"
+            why[k] = why.get(k, 0) + 1
+    return rows, why
+
+
+def snow_member_table(rows, source, reported_only):
+    """Tables (c) and (d): 6"+ membership pooled over leads 1-7 and per lead slice."""
+    import score_forecasts as sf
+    if not rows:
+        return [f"No rows for {source}.", ""]
+    storms = sf.storm_ids(rows)
+    big = [x for x in rows if sf.in_amount_slice(x, sf.SLICE_BIG)]
+    groups = [(f"{sf.SLICE_BIG:g}\"+, leads 1-7", big)] + [
+        (f"{sf.SLICE_BIG:g}\"+, {name}", [x for x in big if sf.lead_slice(x["lead"]) == name]) for name, _, _ in sf.SLICE_LEADS]
+    if reported_only:
+        out = [f"| Slice ({source}) | Reported {sf.SLICE_BIG:g}\"+ mornings × leads | Independent storms (runs of 6\"+ mornings) | Status | "
+               f"Blend p50 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water (both) | Blend p90 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ (range reached it) | Neither |",
+               "|---|---|---|---|---|---|---|"]
+        for title, xs in groups:
+            k = len({storms[x["key"]] for x in xs})
+            p50 = sum(1 for x in xs if x["snow_ml"] >= sf.SLICE_BIG)
+            p90 = sum(1 for x in xs if x["snow_hi"] >= sf.SLICE_BIG)
+            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k)} | {p50} | {p90} | {len(xs) - p90} |")
+    else:
+        out = [f"| Slice ({source}) | Rows | Independent storms | Status | Both | Blend only (p50 {sf.SLICE_BIG / BESIDE_SLR:.2f}\"+ water) | "
+               f"Stake only ({sf.SLICE_BIG:g}\"+ snow) |", "|---|---|---|---|---|---|---|"]
+        for title, xs in groups:
+            k = len({storms[x["key"]] for x in xs})
+            both, fc, rep = membership(xs, sf.SLICE_BIG)
+            out.append(f"| {title} | {len(xs)} | {k} | {slice_status(len(xs), k)} | {both} | {fc} | {rep} |")
+    return out + [""]
+
+
+def beside_md(qmd, series_list, geo, alta, stakes):
+    """research-data blend/score/results/beside.md: the live scorecard's slices on the backtest."""
+    import score_forecasts as sf
+    qrows = qmd_rows(qmd, series_list, leads=BESIDE_LEADS)
+    first, last = season_name(SEASONS[0]), season_name(SEASONS[-1])
+    src = f"backtest: the Blend (model only, not our call), seasons {first} to {last}"
+    out = ["# Backtest beside the live card: the scorecard's slices on the Blend's six seasons", "",
+           f"**Source: {src}.** NOAA's archive, the 06z run's 24 h water p10 / p50 / p90 (`blend/qmd/`); Blend v4.0 to v4.3. "
+           "**No row is v5.x**, the Blend the briefs read now, and **no row is our brief.** The live partner is "
+           "**live: our forecasts**, the obs branch's `latest/scorecard.md`, \"Slices\". Definitions: `pipeline/score_forecasts.py` "
+           "header, \"Backtest beside the live card\". Written by `pipeline/blend_score.py beside`. Nothing here is a finding "
+           f"(ROADMAP §3). Status: under {sf.SLICE_THIN} rows counts only; reading size at {sf.READING_ROWS}+ rows and "
+           f"{sf.READING_STORMS}+ independent storms, as on the live card. Leads are the live card's (report morning minus "
+           f"run date); slices use water at {BESIDE_SLR:g}:1, statistics stay in water inches.", ""]
+    out += season_note(qmd["seasons"], "Percentile (qmd)") + [""]
+    stake = qmd_site_days([r for r in qrows if r["series"] == "Alta-Collins (stake)"])
+    out += ["## (a) Alta-Collins stake, water", ""] + water_table(water_slice_rows(stake), f"{src}; Collins water")
+    out += ["## (b) SNOTEL gauges co-located with their Blend grid point, water", ""]
+    if geo is None:
+        out += ["Stopped: the gauge geometry could not be built, so no gauge can be called co-located.", ""]
+    else:
+        g = geo["gauges"]
+        snotel = [r for r in qrows if r["series"] != "Alta-Collins (stake)"]
+        keep = [r for r in snotel if g.get(r["series"], {}).get("label") == "co-located"]
+        left = sorted({r["series"] for r in snotel} - {r["series"] for r in keep})
+        out += water_table(water_slice_rows(qmd_site_days(keep)), f"{src}; co-located gauges")
+        out += [f"- Gauges left out as mismatched (over {CO_LOCATED_KM:g} km from the grid point, or position unknown): "
+                f"{', '.join(left) or 'none'}; {len(snotel) - len(keep)} gauge-day-lead rows.", ""]
+    out += ["## (c) Alta-Collins stake, snow: 6\"+ membership (the live \"6\"+ slice membership\" line)", ""]
+    out += snow_member_table(collins_snow_rows(qrows, alta), f"{src}; Collins snow", reported_only=False)
+    rows, why = resort_rows(qmd, stakes)
+    out += ["## (d) Resort-reported 6\"+ mornings at the scored stakes (reported side only: misses, never false alarms)", ""]
+    out += snow_member_table(rows, f"{src}; stakes/ 6\"+ days", reported_only=True)
+    out += [f"- Mornings left out: {'; '.join(f'{k}: {v}' for k, v in sorted(why.items())) or 'none'}."]
+    out += ["- The file lists only 6\"+ days: a day absent from it may be under 6\", unreported or an estimate, so "
+            "\"Blend only\" cannot be counted here.", ""]
+    return "\n".join(out) + "\n"
+
+
 def main(argv):
-    if len(argv) < 4 or argv[1] not in ("coverage", "score", "crosscheck"):
+    if len(argv) < 4 or argv[1] not in ("coverage", "score", "crosscheck", "beside"):
         sys.exit(__doc__)
     root, out = pathlib.Path(argv[2]), pathlib.Path(argv[3])
-    if argv[1] == "score" and "--reviewed" not in argv:
-        sys.exit("score refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
+    if argv[1] in ("score", "beside") and "--reviewed" not in argv:
+        sys.exit(f"{argv[1]} refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
+    if argv[1] == "beside":
+        qmd, series_list = load_product(root, "qmd"), load_obs(root)
+        try:
+            geo = gauge_geometry(gauge_meta(root, series_list), grid_points(root), (qmd,))
+        except (ValueError, KeyError, TypeError) as e:
+            geo = None
+            print(f"beside: gauge table stopped: {type(e).__name__}: {e}", file=sys.stderr)
+        bt = root / "backtest"
+        alta = bs.load_alta(bt) if (bt / "obs" / "alta_collins_daily.csv").exists() else {}
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "beside.md").write_text(beside_md(qmd, series_list, geo, alta, load_stakes(root)))
+        return
     core = load_product(root, "core")
     series_list = load_obs(root)
     out.mkdir(parents=True, exist_ok=True)

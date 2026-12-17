@@ -883,4 +883,131 @@ with tempfile.TemporaryDirectory() as tmp:
                           ["766:UT:SNTL", "2023-10-25", "3.8"]],
           "SNOTEL extension: 10 s spacing, a 403 waits 60 s and retries, rows merged in date order, a blank stays blank")
 
+# ------------------------------------------------------------------ beside: the live scorecard's slices on the backtest
+# (definitions: score_forecasts.py header, "Backtest beside the live card"; fixtures only)
+import score_forecasts as sf  # noqa: E402
+
+check(b.BESIDE_LEADS == range(0, 7) and [sf.lead_slice(b.live_lead(n)) for n in range(8)]
+      == ["lead 1", "lead 2-3", "lead 2-3", "lead 4-7", "lead 4-7", "lead 4-7", "lead 4-7", None],
+      "beside: lead = report morning minus run date = blend lead + 1; blend 0 is live lead 1, blend 6 is 7, blend 7 (live 8) in no slice")
+check(b.BESIDE_SLR == 12.0 and b.as_snow(12.7 / 25.4) == 6.0 and sf.in_amount_slice({"snow_ml": b.as_snow(0.50), "obs_snow": 0.0}, sf.SLICE_BIG)
+      and not sf.in_amount_slice({"snow_ml": b.as_snow(0.49), "obs_snow": b.as_snow(0.49)}, sf.SLICE_BIG)
+      and sf.in_amount_slice({"snow_ml": b.as_snow(0.09), "obs_snow": 0.0}, sf.SLICE_WET)
+      and not sf.in_amount_slice({"snow_ml": b.as_snow(0.08), "obs_snow": b.as_snow(0.08)}, sf.SLICE_WET),
+      "beside: water enters the slices at 12:1 (0.50\" water is the 6\" slice, 0.49\" is not; 0.09\" is in the 1\" slice, 0.08\" is not)")
+
+
+def sday(site, day, lead, obs, p10, p50, p90, clock="calendar day"):
+    """A qmd site-day row (percentiles in mm, observed in inches)."""
+    return {"site": site, "clock": clock, "day": day, "lead": lead, "obs_in": obs, "season": bs.season_of(day),
+            "p10": p10 * 25.4, "p50": p50 * 25.4, "p90": p90 * 25.4}
+
+
+D0 = dt.date(2025, 1, 10)
+wr = b.water_slice_rows([sday("CLN", D0, 0, 0.20, 0.20, 0.40, 0.80), sday("CLN", D0, 1, 0.80, 0.20, 0.40, 0.80),
+                         sday("CLN", D0, 2, 1.00, 0.20, 0.40, 0.80), sday("CLN", D0, 7, 0.5, 0.1, 0.2, 0.3),
+                         sday("CLN", D0, 3, 0.10, 0.20, 0.40, 0.80)])
+check([x["lead"] for x in wr] == [1, 2, 3, 4] and all(x["snow_from"] == x["snow_to"] == D0 + dt.timedelta(days=1) for x in wr),
+      "beside: an observation day S is filed under morning S+1; blend lead 7 is left out")
+check([x["hit"] for x in wr] == [True, True, False, False] and abs(wr[0]["width"] - 0.60) < 1e-9
+      and abs(wr[2]["iscore"] - (0.60 + 10 * 0.20)) < 1e-9 and abs(wr[0]["err"] - 0.20) < 1e-9 and abs(wr[2]["err"] + 0.60) < 1e-9,
+      "beside: range hit is p10 <= observed <= p90 (both ends in), width p90 - p10, interval score as the live card's, error p50 minus observed")
+check(b.membership([{"snow_ml": 6.0, "obs_snow": 7.0}, {"snow_ml": 6.0, "obs_snow": 1.0}, {"snow_ml": 2.0, "obs_snow": 6.0}], 6.0) == (1, 1, 1),
+      "beside: membership both / forecast only / reported only")
+check([b.slice_status(n, k) for n, k in ((19, 19), (20, 1), (30, 29), (30, 30))]
+      == ["thin: counts only", "description", "description", "reading size"],
+      "beside: the live status rule (thin under 20 rows; reading size at 30 rows and 30 storms)")
+
+
+def wrow(i, site, day, lead, obs, p10, p50, p90):
+    return b.water_slice_rows([sday(site, day, lead, obs, p10, p50, p90)])[0]
+
+
+# 20 lead-0 rows at CLN on 20 days two apart (20 storms), all 0.50"+ water; one dry row; one JHRV row on a CLN day
+big = [wrow(i, "CLN", D0 + dt.timedelta(days=2 * i), 0, 0.6, 0.3, 0.6, 0.9) for i in range(20)]
+dry = wrow(0, "CLN", D0 + dt.timedelta(days=1), 0, 0.0, 0.0, 0.0, 0.0)
+jh = wrow(0, "JHRV", D0, 2, 0.2, 0.0, 0.1, 0.3)
+t = b.water_table(big + [dry, jh], "SRC")
+check("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 (SRC) |" not in "\n".join(t) and any(l.startswith("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 | 20 | 20 | description | 100% | 0.60 |") for l in t)
+      and any(l.startswith("| 1\"+ at 12:1 (0.083\"+ water), leads 1-7 | 21 | 21 | description |") for l in t)
+      and any(l.startswith("| 1\"+ at 12:1: lead 1 | 20 | 20 | description |") for l in t)
+      and any(l.startswith("| 1\"+ at 12:1: lead 2-3 | 1 | 1 | thin: counts only | — |") for l in t)
+      and "| Slice (SRC) |" in t[0],
+      "beside water table: the live slices (6\"+, 1\"+, lead slices inside 1\"+), storms per region, a dry row in none, thin prints counts only")
+check(any("2024-25: 100% (n=20)" in l for l in t) and "- 6\"+ at 12:1 (0.50\"+ water), leads 1-7: both 20, Blend only 0, observed only 0." in t,
+      "beside water table: range hit by season, and the membership line")
+check("2024-25: thin (n=3)" in b.season_hits(big[:3]), "beside: a season under 20 rows prints its n only")
+
+# (c) Collins snow and (d) resort mornings
+qr = [{"series": "Alta-Collins (stake)", "lead": 0, "day": D0, "season": 2024, "p50": 0.55 * 25.4, "p90": 1.0 * 25.4},
+      {"series": "Alta-Collins (stake)", "lead": 1, "day": D0, "season": 2024, "p50": 0.10 * 25.4, "p90": 0.3 * 25.4},
+      {"series": "Atwater (Alta) (SNOTEL)", "lead": 0, "day": D0, "season": 2024, "p50": 9.0, "p90": 9.0}]
+cs = b.collins_snow_rows(qr, {D0: (8.0, 0.6)})
+check(len(cs) == 2 and cs[0]["obs_snow"] == 8.0 and cs[0]["snow_ml"] == b.as_snow(0.55) and cs[1]["lead"] == 2,
+      "beside (c): Collins rows only, the stake's own snow as the reported side, the Blend p50 at 12:1 as the forecast side")
+ct = "\n".join(b.snow_member_table(cs, "SRC", reported_only=False))
+check("| 6\"+, leads 1-7 | 2 | 1 | thin: counts only | 1 | 0 | 1 |" in ct and "| 6\"+, lead 1 | 1 | 1 | thin: counts only | 1 | 0 | 0 |" in ct,
+      "beside (c): both / Blend only / stake only, pooled and per lead slice, counts printed even when thin")
+
+M = dt.date(2025, 1, 21)
+qmd = {"data": {("STORM", M - dt.timedelta(days=1 + n)): {
+    utc(2025, 1, 21, 6): {"p10": 0.0, "p50": 25.4, "p90": 25.4},      # ends 06Z on the morning: not the matched period
+    utc(2025, 1, 21, 12): {"p10": 0.0, "p50": 0.2 * 25.4, "p90": 0.6 * 25.4}} for n in range(7)}}
+rr, why = b.resort_rows(qmd, [("Steamboat", M, 9.0), ("Snowbird", M, 12.0), ("Alta", M, 10.0),
+                              ("Steamboat", dt.date(2025, 5, 2), 7.0), ("Winter Park", M, 6.0)])
+check(len(rr) == 7 and all(x["site"] == "STORM" and x["snow_ml"] == b.as_snow(0.2) and x["snow_hi"] == b.as_snow(0.6) for x in rr)
+      and sorted(x["lead"] for x in rr) == list(range(1, 8)),
+      "beside (d): a resort morning M takes the Blend period ending 12Z on M (not 06Z), at leads 1-7")
+check(why == {"Snowbird: no live site's scored stake": 1, "Alta: table (c), from the Collins plot's full record": 1,
+              "outside the ski season (Nov 15 to Apr 15)": 1, "no Blend run at any lead (outside the archive's seasons, or a gap)": 1},
+      f"beside (d): Snowbird and Alta left out with their reasons, out-of-season and no-run mornings counted ({why})")
+check(set(b.STAKE_SITE.values()) == {s for s in sf.SLICE_REGION if s != "CLN"},
+      "beside (d): every scored site but Alta has its resort in the stakes file")
+rt = "\n".join(b.snow_member_table(rr, "SRC", reported_only=True))
+check("| 6\"+, leads 1-7 | 7 | 1 | thin: counts only | 0 | 7 | 0 |" in rt and "| 6\"+, lead 4-7 | 4 | 1 |" in rt,
+      "beside (d): reported 6\"+ mornings x leads; p50 0.50\"+ (both), p90 0.50\"+ (range reached it), neither")
+
+# end to end: refused without --reviewed; a tiny data folder; every table labelled by source
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp) / "rd"
+    runs = [dt.date(2024, 11, 1) + dt.timedelta(days=i) for i in range(181)]
+    write_csv(root / "blend" / "qmd" / "2024-25.csv", QMD_HDR,
+              qmd_csv_rows(runs, ["CLN", "STORM"], lambda s, rd, l: (2.0, 13.0, 30.0), leads=range(24, 169, 6)))
+    obs_rows, acc, d = [], 10.0, dt.date(2024, 10, 25)
+    while d <= dt.date(2025, 5, 1):
+        acc += 0.3 if d.day % 2 else 0.0
+        obs_rows.append(["1308:UT:SNTL", d.isoformat(), round(acc, 1)])
+        d += dt.timedelta(days=1)
+    write_csv(root / "backtest" / "obs" / "snotel_daily.csv", ["triplet", "date", "prec"], obs_rows)
+    (root / "backtest" / "obs" / "snotel_meta.json").write_text(json.dumps({"1308:UT:SNTL": -8}))
+    write_csv(root / "backtest" / "obs" / "alta_collins_daily.csv", ["date", "new_snow", "new_water", "density"],
+              [[(dt.date(2024, 11, 1) + dt.timedelta(days=i)).isoformat(), 7 if i % 3 else 0, 0.5 if i % 3 else 0.0, 7.0] for i in range(181)])
+    write_csv(root / "stakes" / "resort_days_6in.csv", ["resort", "date", "reported_snow_in"],
+              [["Steamboat", "2025-01-21", 9], ["Snowbird", "2025-01-21", 12]])
+    out = pathlib.Path(tmp) / "out"
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            b.main(["x", "beside", str(root), str(out)])
+        refused = False
+    except SystemExit as e:
+        refused = "refused" in str(e)
+    check(refused and not (out / "beside.md").exists(), "beside refuses to run without --reviewed and writes nothing")
+    with contextlib.redirect_stderr(io.StringIO()):
+        b.main(["x", "beside", str(root), str(out), "--reviewed"])
+    md = (out / "beside.md").read_text()
+    src = "backtest: the Blend (model only, not our call), seasons 2020-21 to 2025-26"
+    check(all(h in md for h in ("## (a) Alta-Collins stake, water", "## (b) SNOTEL gauges co-located", "## (c) Alta-Collins stake, snow",
+                                "## (d) Resort-reported 6\"+ mornings"))
+          and md.count(f"| Slice ({src};") == 3 and "**No row is v5.x**" in md and "live: our forecasts" in md,
+          "beside end to end: four tables, each labelled by source, the live partner named, no v5.x")
+    check("Gauges left out as mismatched" in md and "Atwater (Alta) (SNOTEL)" in md and "No rows for " in md
+          and "Snowbird: no live site's scored stake: 1" in md and "| 6\"+, leads 1-7 | 7 | 1 |" in md,
+          "beside end to end: with no gauge positions every gauge is mismatched and left out (named); the resort morning is scored at 7 leads")
+    check("| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 |" in md.split("## (b)")[0], "beside end to end: the Collins water table is drawn")
+    md2 = b.beside_md(b.load_product(root, "qmd"), b.load_obs(root), geo_of({"Atwater (Alta) (SNOTEL)": ("CLN", 0.5, 0.0)}), {}, [])
+    sec = md2.split("## (b)")[1].split("## (c)")[0]
+    check(f"| Slice ({src}; co-located gauges) |" in sec and "| 6\"+ at 12:1 (0.50\"+ water), leads 1-7 |" in sec
+          and "Atwater" not in sec.split("Gauges left out")[1],
+          "beside (b): a co-located gauge is scored and not listed as left out")
+
 print("all checks passed")

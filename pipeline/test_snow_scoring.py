@@ -546,5 +546,9 @@ with tempfile.TemporaryDirectory() as tmp:  # end to end: the scorecard shows th
           and "1 such rows" in c and "| Snow 1\"+: lead 1 | 0 | 0 |" in c and "| Snow 1\"+: lead 2-3 | 1 | 1 |" in c
           and "Snow: lead 1 morning" not in c,
           "end to end: the Dec 16 row is in the all-rows table, not the slices; the old lead rows are gone")
+    check("### Backtest beside the live card" in c and sf.BESIDE_PATH in c and "**live: our forecasts**" in c
+          and "**backtest: the Blend (model only, not our call)**" in c
+          and c.index("### Backtest beside the live card") > c.index("### Slices"),
+          "the scorecard links the backtest beside the live slices, each side labelled by source")
 
 print("all checks passed")
