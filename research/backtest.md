@@ -120,7 +120,9 @@ mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast
    Nov 20 2024: 0.99–1.10). Feb 26 12z is also the first run of the GFS long-lead fault (`ARCHIVE_UNTRUSTED`). The
    reconstruction gate could not see it: its samples are 2026 runs. `backtest_score.ARCHIVE_DROP` now drops those
    hours: 24 site-days a site at L4–L6 (valid Feb 8 to Mar 4 2024), nothing else. The early-2024 IFS L4–L6 cells stand
-   until the tables are re-run; no statement here used them.
+   until the tables are re-run; no statement here used them. Not settled: in one 2025–26 run (Dec 10 2025 00z,
+   `previous_day7`, eight sites summed) one 6-h window matched the run the stitching rule names, one a run a day older
+   and two no run fetched, so which run feeds a stitched hour in 2025–26 is not confirmed by ECMWF's output (`IMPROVE.md`).
 3. Grand Targhee SNOTEL: 94 of 152 days in 2025–26. Checked: counts match `backtest/coverage.md`; no impossible value.
 
 ## Proposals from the two seasons (1, 2, 3 and 7 were applied to the playbook on Dec 15, 7d9a3cf)
