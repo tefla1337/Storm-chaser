@@ -10,7 +10,8 @@ GitHub's failed-run email):
 2. Data: each branch's newest commit written by its own job (not by a job that adds to the branch, such as
    aspen-stations on obs) must be younger than its limit. This catches a job that runs but cannot publish.
    With the scan and GitHub's crons alone, gaps of 11 h (flow) and 17 h (obs) were seen Dec 14-17, so the
-   data check alone would NOT notice a dead timer; that is what check 1 is for.
+   data check alone would NOT notice a dead timer; that is what check 1 is for. experts (Dec 17) commits only
+   when it saved something new; its limit allows a quiet day.
 3. Monthly rules run (`pipeline/REVIEW.md`, "Monthly rules run"): the `rules` branch's own newest commit (author
    rules-check) is at most 35 days old, and after the 12th of a month, from 2027-01 on, a pull request of any
    state whose title contains `Monthly rules run YYYY-MM` for that month exists when the rules branch's
@@ -27,9 +28,11 @@ from datetime import datetime, timedelta, timezone
 REPO = "tefla1337/Storm-chaser"
 # Data limits, hours since the job's own newest commit on its branch. flow and plumes are checked hourly
 # (a run that finds nothing new publishes nothing, so allow for a skipped cycle); obs runs 3 times a day,
-# longest planned gap 22:05 -> 13:05 UTC (15 h).
-LIMITS_H = {"flow": 14, "plumes": 14, "obs": 26, "rules": 35 * 24}
-AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archiver", "rules": "rules-check"}
+# longest planned gap 22:05 -> 13:05 UTC (15 h). experts commits only when something new was saved; the five
+# NWS offices issue several discussions a day each, so 30 h without a commit means its fetch has stopped.
+LIMITS_H = {"flow": 14, "plumes": 14, "obs": 26, "experts": 30, "rules": 35 * 24}
+AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archiver", "experts": "experts-archiver",
+           "rules": "rules-check"}
 # A branch that does not exist yet is "not started" (not stale) until this time (first rules run: Jan 8 2027).
 NOT_STARTED = "not started"
 STARTS = {"rules": datetime(2027, 1, 9, tzinfo=timezone.utc)}

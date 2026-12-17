@@ -24,7 +24,12 @@ assert stale == ["obs"] and any("could not read" in l for l in lines)
 assert check(dict(fresh, obs=now - timedelta(hours=15)), now)[1] == []
 
 # a branch missing from the readings is stale too
-assert check({"flow": now}, now)[1] == ["plumes", "obs", "rules"]
+assert check({"flow": now}, now)[1] == ["plumes", "obs", "experts", "rules"]
+
+# experts: a quiet day of NWS discussions passes, 30 h without a new save fails; its author is its own job
+assert check(dict(fresh, experts=now - timedelta(hours=24)), now)[1] == []
+assert check(dict(fresh, experts=now - timedelta(hours=30, minutes=1)), now)[1] == ["experts"]
+assert AUTHORS["experts"] == "experts-archiver"
 
 # timer: hourly dispatch passes; the scan's 2 a day alone, or an unreadable count, fails
 assert check_timer({"flow.yml": 12, "plumes.yml": 11})[1] == []

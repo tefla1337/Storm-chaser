@@ -9,6 +9,15 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **The expert log depends on the scan remembering to write it, and nothing checks that it did.** Dec 17
+  (PRs 59 and 60): the `experts` branch now saves every NWS discussion since Oct 1 by itself (2,567 issuances on the
+  first run), but OpenSnow, Jim and Seth reach `live/experts.csv` only if the scan writes rows; the CSV checker in
+  PR 60 catches bad rows, not missing ones. Full copies of paid and social posts are not kept (Aybars left it to
+  Claude, Dec 17: summary, numbers, one short quote and the link are enough to score against; a job on his PC would
+  add a dependency on the machine that is already a weak point). Proposal: once PR 60 merges, the weekly review
+  counts days where `jim/index.csv` or `seth/index.csv` has a new post but `experts.csv` has no row for it, and
+  lists them; revisit full copies only if blind replays show they need the experts' reasoning, not just their
+  numbers. (Claude, Dec 17)
 - [process] **The roadmap now has an order; the backlog doesn't, and it is over its cap.** Dec 17 (PR 50, roadmap
   and roadblocks thread): `ROADMAP.md` §6 sets the order of work, but this list holds 33 open items against a cap
   of ~15, so the weekly review can't triage it and old items hide new ones. Also deferred from PR 50's independent
