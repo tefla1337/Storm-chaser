@@ -601,7 +601,7 @@ The scorer still prints the retired two-span bar (before 2025–26, then 2025–
   is the smaller in 11 of the 12 series-cells (Colorado pool 1.68" against 2.04" [1.75", 1.93"]; mine) and the votes do not follow it.
 - **Against the run 30 h older the 11 am run was closer at Jackson and the Colorado resorts, and against the run 18 h older
   at Copper and in the Colorado pool, not at Jackson: it reaches §3's bar in 7 of the other 24 cells under either reading of
-  the bar, and in 5 more under one** *(finding by my recount; Table E2)*. Against the run
+  the bar, and in 5 more under the reading Aybars chose on Dec 17 with these results in view (all six seasons together)** *(finding by my recount; Table E2)*. Against the run
   30 h older: Jackson, Arapahoe Basin, Copper and the Colorado pool over all days, and Jackson on 3"+ days (53/27, P=0.005, n=93
   [50/25, 0.005, n=89]; no season the other way). Against the run 18 h older: Copper and the Colorado pool over all days. The
   edge is small: Colorado pool against long, all days, eve closer on 31% of site-days, long on 22%, tie 47% (n=1,993); on 3"+
@@ -651,11 +651,11 @@ over all days and Targhee on 3"+ days would pass; against short, Snowmass over a
 | Colorado pool, long, all days | 22/15, 27/19, 31/14, 24/16, 26/12, 30/15 | 17/14, 28/16, 28/18, 21/16, 25/19, 28/15 | 0 [0] | passes | met at both cells |
 | Copper, short, all days | 15/13, 31/9, 25/17, 20/11, 22/17, 24/19 | 15/15, 28/11, 23/17, 20/11, 23/17, 26/16 | 0 [0] | passes | met at both cells |
 | Colorado pool, short, all days | 19/15, 30/14, 26/19, 17/18, 25/17, 24/19 | 16/18, 31/13, 26/19, 18/17, 24/19, 25/15 | 1 [1] | passes | met at both cells |
-| Steamboat, long, all days | 25/13, 21/15, 23/15, 20/17, 24/11, 23/9 | 20/17, 20/16, 24/17, 18/19, 21/13, 23/9 | 0 [1] | passes | depends on the cell (nearest, before 2025–26: 103/82, P=0.14) |
-| Steamboat, long, 3"+ | 9/7, 10/3, 14/6, 8/4, 13/4, 7/4 | 6/6, 9/4, 12/6, 7/6, 12/7, 7/3 | 0 [0] | passes | depends on the cell (nearest, before: 46/29, P=0.064) |
-| Arapahoe Basin, short, all days | 21/16, 29/18, 29/16, 15/16, 29/19, 25/19 | 19/18, 27/17, 28/15, 15/17, 27/21, 23/19 | 1 [1] | passes | depends on the cell (nearest, before: 116/88, P=0.058) |
-| Colorado pool, short, 3"+ | 7/8, 13/5, 16/5, 7/7, 10/10, 8/5 | 6/3, 13/5, 15/4, 6/6, 11/9, 9/4 | 1 [0] | passes | not met (rule's cell, before: 53/35, P=0.069; 2025–26 holds 16–18 dates) |
-| Colorado pool, long, 3"+ | 13/4, 9/6, 13/7, 12/4, 15/5, 10/6 | 8/3, 8/4, 11/8, 9/4, 12/8, 9/6 | 0 [0] | passes | not met (2025–26 holds 16–19 distinct dates, under the pool's 20) |
+| Steamboat, long, all days | 25/13, 21/15, 23/15, 20/17, 24/11, 23/9 | 20/17, 20/16, 24/17, 18/19, 21/13, 23/9 | 0 [1] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before 2025–26: 103/82, P=0.14) |
+| Steamboat, long, 3"+ | 9/7, 10/3, 14/6, 8/4, 13/4, 7/4 | 6/6, 9/4, 12/6, 7/6, 12/7, 7/3 | 0 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before: 46/29, P=0.064) |
+| Arapahoe Basin, short, all days | 21/16, 29/18, 29/16, 15/16, 29/19, 25/19 | 19/18, 27/17, 28/15, 15/17, 27/21, 23/19 | 1 [1] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | depends on the cell (nearest, before: 116/88, P=0.058) |
+| Colorado pool, short, 3"+ | 7/8, 13/5, 16/5, 7/7, 10/10, 8/5 | 6/3, 13/5, 15/4, 6/6, 11/9, 9/4 | 1 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | not met (rule's cell, before: 53/35, P=0.069; 2025–26 holds 16–18 dates) |
+| Colorado pool, long, 3"+ | 13/4, 9/6, 13/7, 12/4, 15/5, 10/6 | 8/3, 8/4, 11/8, 9/4, 12/8, 9/6 | 0 [0] | passes under the chosen reading (all six seasons; chosen Dec 17 with these results in view) | not met (2025–26 holds 16–19 distinct dates, under the pool's 20) |
 
 #### What reaches the bar, and how §3 was read
 - **My reading of §3, written while the first results were being read, not before them** (§3 itself was fixed earlier):
@@ -665,9 +665,10 @@ over all days and Targhee on 3"+ days would pass; against short, Snowmass over a
   even split is neither); six seasons count everywhere, so at most one may. The plan's own conditions stay: report clock
   stated (or the stake), and the same result at both cells.
 - **Seven cells pass under either reading** (Table E2's first seven rows: the scorer's two-span test is met too). **Five pass
-  only if "pooled" means all six seasons together** (the last five rows): three miss the scorer's bar by a before-2025–26 P of
-  0.058 to 0.14 at one cell, two because 2025–26 alone holds under 20 distinct dates. Which reading stands is a call for the
-  review and Aybars, and it should be made in the scorer, not here (`IMPROVE.md`, deferred from PR 46).
+  only because "pooled" means all six seasons together** (the last five rows): three miss the scorer's bar by a before-2025–26 P of
+  0.058 to 0.14 at one cell, two because 2025–26 alone holds under 20 distinct dates. Aybars chose that reading on Dec 17
+  (`DECISIONS.md`; `ROADMAP.md` §3 now says so), after these results were in view: they pass under the chosen reading, and
+  the choice was not made blind to them. The scorer still prints the two-span bar (`IMPROVE.md`, deferred from PR 46).
 - **Nothing passes against first24**, the only comparison that answers Aybars's question, and nothing passes at the Collins stake.
 - **All mornings against first24, description only by the plan** (the report's first 6 or 7 h are in neither forecast): over all days the votes
   lean to first24 in 10 of 12 series-cells and none is past chance before 2025–26 (Colorado pool, all days, 74/88, P=0.31
@@ -718,7 +719,7 @@ over all days and Targhee on 3"+ days would pass; against short, Snowmass over a
   pairs agree in direction for runs 18 and 30 h apart and add a limit: for runs 6 h apart, inside the last day, no gain is
   established. "Newer is closer" is shown across a day or more, not across a morning.
 - **"On days either run said 3" or more it does not pass at any one resort"** (first24 against long, 24 h windows): eve
-  against long on 3"+ quiet days passes at Jackson (and at Steamboat under one reading). Different hours, a 30 h gap, quiet
+  against long on 3"+ quiet days passes at Jackson (and at Steamboat under the reading chosen Dec 17 with these results in view). Different hours, a 30 h gap, quiet
   mornings only: it does not overturn that sentence, and the earlier one still stands for whole 24 h windows.
 - **"At the Collins stake no winner is established"**: the same here, against all three runs.
 - **`playbook/model-trust.md`, "Inside 60 hours"** (Seth Linden, "much less reliable beyond 24 h"): direction supported again
@@ -731,8 +732,8 @@ over all days and Targhee on 3"+ days would pass; against short, Snowmass over a
    pool, and than the run 30 h older at Jackson, Arapahoe Basin, Copper and in the Colorado pool. On 3"+ days only Jackson
    against the run 30 h older clears both readings of the bar. Jackson against the run 18 h older is not established
    (121/100, P=0.18 [122/92, 0.047], n=595).
-2. **Settle what "pooled" means in §3 when the season check is built into the scorer** (already in `IMPROVE.md`): five cells
-   here turn on it. Until then count the seven.
+2. **Settled Dec 17:** "pooled" in §3 means all six seasons together (`DECISIONS.md`). The five cells that turn on it pass
+   under that reading, chosen with these results in view, and are labelled so; building the check into the scorer stays in `IMPROVE.md`.
 3. **A says-less control that covers eve,** with the first-hours check: eve's f00–f06 against first24's f06–f12, forecast
    only. It extends the control already proposed for day 1 against day 2 (`IMPROVE.md`), rule fixed before it is run.
 4. **Score the eve hours directly** with an hourly observation (SNOTEL hourly, or the Collins hourly record), so the two-thirds
