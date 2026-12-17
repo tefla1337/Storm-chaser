@@ -16,6 +16,7 @@ Usage:
 
 <data_dir> is a checkout of the research-data branch:
     hrrr/<season>.csv, <season>-block.csv, points-<season>.csv   (pipeline/hrrr_archive_fetch.py; 2020-21..2025-26)
+    hrrr/<season>-18z*.csv, <season>-eve*.csv                      (18z runs; the eve leads of the 00z/12z runs)
     rrfs_det/retro-2024*.csv, ops-2026-27*.csv, points-*.csv
     backtest/obs/snotel_daily.csv, alta_collins_daily.csv        (question 1's gauges; the climo lane's Collins cache)
     blend/core/<season>.csv, *-stats.json                          (the Blend's lead 1 for (b); blend_score.py)
@@ -57,6 +58,13 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     wet dates and of consecutive dry dates, a date with no paired site-day ends a run; a block votes the majority of
     its non-tied site-days (none or an even split: tied, dropped). Reading: >= 20 non-tied blocks before 2025-26 with
     P < 0.05, and >= 10 in 2025-26 on the same side of half; else a description.
+  Night-before (eve; PLAN section 6, "Night-before window", fixed Dec 17 2026 before any 18z value was read): at an
+    11Z or 12Z end (resort mornings, Collins) eve = the 18z run of M-1 from its start to the end, f00-f(6+hE); its
+    partners are the same valid hours of first24's, short's and long's runs (EVE_SPANS). Pairs (snow; the resorts, the
+    pools and the stake, at each cell, as (e)) are scored against the 24 h report only on quiet mornings: the hours
+    before 18Z that eve does not cover were forecast under QUIET_IN of snow by both short's and first24's runs
+    (forecasts only, never what fell). On every morning the same pairs are a description, and eve minus each partner
+    is printed (forecast only). No binned table: an 18 h forecast against a 24 h report would read as a low bias.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
     estimated, gauge correction, Alta Feb 13-18 2021 on the check line), then the forecast's (run before the first
@@ -107,6 +115,10 @@ POP_FROM = dt.date(2020, 12, 2)            # the first HRRR v4 run (12z); earlie
 FIRST_RUN = hf.SOURCES["hrrr"]["first_run"]
 WINDOWS = ("first24", "short", "long")
 LONG_23 = "long f24-f47"                   # (e)'s partner of a 23 h first24
+EVE_PARTNERS = ("first24", "short", "long")
+EVE_KINDS = ("eve",) + tuple(f"{p} eve-hours" for p in EVE_PARTNERS)
+QUIET_KINDS = ("short morning", "first24 morning")   # the hours before 18Z of M-1 that eve does not cover
+QUIET_IN = 0.5                             # a quiet morning: both runs under half an inch of model snow (a choice)
 CELL_TOL_M = 50.0
 MIN_N = bs.MIN_N                           # under 20 site-days is thin
 MIN_DATES = 20                             # a pooled resort cell also needs 20 distinct dates
@@ -228,20 +240,42 @@ def load_totals(root, sub, labels, extra_cells):
     """T for hrrr_archive_fetch.window_total, keyed (run, 'point@dj,di', lead): the nearest cell from <label>.csv,
     other cells (extra_cells: {point: {(dj, di)}}) from <label>-block.csv. A missing file loads nothing."""
     T = {}
+
+    def put(k, v, f):
+        if T.setdefault(k, v) != v:
+            raise ValueError(f"{f}: {k} differs from another file")
     for lab in labels:
         f = root / sub / f"{lab}.csv"
         if f.exists():
             with f.open(newline="") as fh:
                 for r in csv.DictReader(fh):
-                    T[(r["run_utc"], pkey(r["point"], (0, 0)), int(r["lead_h"]))] = {"apcp": r["apcp_mm"], "asnow": r["asnow_mm"]}
+                    put((r["run_utc"], pkey(r["point"], (0, 0)), int(r["lead_h"])), {"apcp": r["apcp_mm"], "asnow": r["asnow_mm"]}, f)
         fb = root / sub / f"{lab}-block.csv"
         if extra_cells and fb.exists():
             with fb.open(newline="") as fh:
                 for r in csv.DictReader(fh):
                     c = (int(r["dj"]), int(r["di"]))
                     if c != (0, 0) and c in extra_cells.get(r["point"], ()):
-                        T[(r["run_utc"], pkey(r["point"], c), int(r["lead_h"]))] = {"apcp": r["apcp_mm"], "asnow": r["asnow_mm"]}
+                        put((r["run_utc"], pkey(r["point"], c), int(r["lead_h"])), {"apcp": r["apcp_mm"], "asnow": r["asnow_mm"]}, fb)
     return T
+
+
+def eve_span(end, kind):
+    """(run datetime UTC naive, start lead, end lead) of eve, a partner's eve hours or a quiet-morning span for an
+    observed 24 h ending at 11Z or 12Z (PLAN section 6, "Night-before window"). M = the end's date; eve starts at 18Z
+    of M-1."""
+    he = end.hour
+    if he not in (11, 12) or end.minute:
+        raise ValueError(f"no eve window ends at {end:%H:%MZ}")
+    m1 = end.date() - DAY
+    at = lambda d, h: dt.datetime(d.year, d.month, d.day, h)  # noqa: E731
+    spans = {"eve": (at(m1, 18), 0, 6 + he),
+             "first24 eve-hours": (at(m1, 12), 6, 12 + he),
+             "short eve-hours": (at(m1, 0), 18, 24 + he),
+             "long eve-hours": (at(m1 - DAY, 12), 30, 36 + he),
+             "short morning": (at(m1, 0), he, 18),
+             "first24 morning": (at(m1, 12), 0, 6)}
+    return spans[kind]
 
 
 def window_value(T, end, kind, point, cell, var, first_run=FIRST_RUN):
@@ -249,6 +283,8 @@ def window_value(T, end, kind, point, cell, var, first_run=FIRST_RUN):
     if kind == LONG_23:
         run, _, _ = hf.forecast_window(end, "long")
         a, b = 24, 47
+    elif kind in EVE_KINDS + QUIET_KINDS:
+        run, a, b = eve_span(end, kind)
     else:
         run, a, b = hf.forecast_window(end, kind)
     if run < first_run:
@@ -419,7 +455,7 @@ def build_records(series, T, days, first_run=FIRST_RUN):
                 elif d not in s["obs"]:
                     why_obs = s["why"].get(d, "no observation")
                 fc, why_fc = {}, {}
-                kinds = WINDOWS + ((LONG_23,) if end.hour == 11 else ())
+                kinds = WINDOWS + ((LONG_23,) if end.hour == 11 else ()) + (EVE_KINDS + QUIET_KINDS if end.hour in (11, 12) else ())
                 for k in kinds:
                     fc[k], why_fc[k] = window_value(T, end, k, s["point"], cell, s["var"], first_run)
                 recs.append({"series": s["name"], "kind": s["kind"], "site": s["site"], "region": s["region"],
@@ -743,8 +779,8 @@ HEAD_NOTES = [
     "Forecasts at a gauge or a resort cell, worded as the forecast there (`DECISIONS.md`, Dec 16): what fell, given "
     "what HRRR said. Windows and clocks: `pipeline/hrrr_archive_fetch.py` header; rules: `research/PLAN.md` section "
     "6, \"Scorer design\". Each window is its own table; the three are never pooled. **None is the night-before "
-    "forecast** a day trip is decided on (18z runs were not pulled; the 00z run of the report morning holds only "
-    "its last 12 h).",
+    "forecast** a day trip is decided on: that is eve (the 18z run), in `paired.md` only, against the same hours of "
+    "these runs.",
     "Columns: before 2025-26 pooled, 2025-26 held out (nothing is fitted here), single seasons as a description. Under "
     "20 site-days is **thin** (ROADMAP §3). Each cell: `blend_score.binned_cell` (n, mean forecast, observed mean, "
     "median [25th, 75th], 10th-90th at 30+). A bias reading needs the cell's mean forecast outside the observed "
@@ -923,7 +959,81 @@ def e_comparisons(series, recs):
     return out
 
 
-def paired_md(b_items, e_items, labels):
+def quiet(r):
+    """A quiet morning (PLAN section 6, "Night-before window"): short's and first24's runs both forecast under QUIET_IN
+    of snow over the hours before 18Z of M-1 that eve does not cover. None if either is missing; never from what fell."""
+    v = [r["fc"].get(k) for k in QUIET_KINDS]
+    if any(x is None for x in v):
+        return None
+    return all(x < QUIET_IN - 1e-9 for x in v)
+
+
+NO_EVE_ALL = "description (all mornings: the report's first 6 or 7 h are in neither forecast)"
+
+
+def eve_comparisons(series, recs):
+    """Night-before: [(title, partner, {"quiet mornings": items, "all mornings": items}, agreement, meta)], snow, per
+    resort, pool and the stake (the groups of (e)), at each cell, eve against each partner's same valid hours.
+    agreement: eve minus the partner on every morning both exist (forecast only; clock-change mornings left out)."""
+    out = []
+    groups = [(s["name"], [s], False, s["kind"] == "collins" or bool(s.get("stated_clock")))
+              for s in series if s["var"] == "asnow" and s["kind"] in ("resort", "collins")]
+    groups += [(f"Pool: {reg}", mem, True, True) for reg, mem in pools_of(series).items()]
+    for title, mem, pooled, eligible in groups:
+        names = {m["name"] for m in mem}
+        for cname, clab in series_cells(mem[0]):
+            rs = [r for r in recs if r["series"] in names and r["cell"] == cname and "eve" in r["fc"]]
+            for p in EVE_PARTNERS:
+                pk = f"{p} eve-hours"
+                get_a, get_b = (lambda r: r["fc"]["eve"]), (lambda r, pk=pk: r["fc"][pk])
+                agree = [r["fc"]["eve"] - r["fc"][pk] for r in rs if r["fc"]["eve"] is not None
+                         and r["fc"][pk] is not None and not (r["kind"] == "resort" and clock_change(r["day"]))]
+                out.append((f"{title} ({clab})", p, {"quiet mornings": pair_items([r for r in rs if quiet(r)], get_a, get_b),
+                                                      "all mornings": pair_items(rs, get_a, get_b)}, agree,
+                            {"pooled": pooled, "eligible": eligible, "group": title}))
+    return out
+
+
+def agreement_line(diffs):
+    if not diffs:
+        return "Eve minus the partner on the same hours (forecast only): no mornings with both."
+    return (f"Eve minus the partner on the same hours (forecast only, every morning with both): n={len(diffs)}, "
+            f"mean {statistics.fmean(diffs):+.1f}\", median absolute {statistics.median(abs(x) for x in diffs):.1f}\".")
+
+
+def eve_md(eve_items):
+    out = ["## Night-before (eve) against the same hours of earlier runs, snow", "",
+           "Eve: the 18z run of the day before the report morning, from its start (18Z) to the report (f00-f18 in standard "
+           "time, f00-f17 in daylight time and at Collins). Each partner is the same valid hours of an earlier run: "
+           "first24's (12z, 6 h older), short's (00z, 18 h older), long's (12z two days before, 30 h older). The report "
+           "covers 24 h; its first 6 h (7 in daylight time and at Collins) are in neither forecast. **Scored only on quiet "
+           f"mornings**: short's and first24's runs both forecast under {QUIET_IN}\" of snow over those hours (chosen from "
+           "forecasts, never from what fell); snow in them anyway still favours the larger forecast. On all mornings the "
+           "same pairs are a description. A reading follows (e)'s rules: the report clock stated, the same at both cells, "
+           "a pooled reading 20 distinct dates in each span. No binned table: an 18 h forecast against a 24 h report "
+           "would read as a low bias. `research/PLAN.md` section 6, \"Night-before window\".", ""]
+    labs = ("quiet mornings", "all mornings")
+    res = {id(x): {lab: compare(x[2][lab], WET["asnow"], SUBSETS_SNOW) for lab in labs} for x in eve_items}
+    for x in eve_items:
+        for st in res[id(x)]["all mornings"].values():
+            st["reading"] = NO_EVE_ALL
+    for key in dict.fromkeys((x[4]["group"], x[1]) for x in eve_items):
+        mem = [x for x in eve_items if (x[4]["group"], x[1]) == key]
+        if mem[0][4]["pooled"]:
+            for x in mem:
+                pool_dates(res[id(x)]["quiet mornings"])
+        e_verdicts([res[id(x)]["quiet mornings"] for x in mem], mem[0][4]["eligible"])
+    for x in eve_items:
+        title, partner, items, agree, meta = x
+        out += [f"### {title}: eve against {partner}'s same hours", ""]
+        for lab in labs:
+            out += [f"#### {lab}", ""]
+            out += compare_lines(res[id(x)][lab], "eve", partner, 1, meta["pooled"]) + [""]
+        out += [agreement_line(agree), ""]
+    return out
+
+
+def paired_md(b_items, e_items, labels, eve_items=()):
     out = ["# Short range, paired comparisons", "",
            "Same site-days, every member present (a pair missing one member is dropped from both sides). Shares of "
            "site-days closer (at a 0.1\" gauge a forecast is closer only if closer at both ends of the reading's step, "
@@ -973,6 +1083,8 @@ def paired_md(b_items, e_items, labels):
                 out += [said_big_line(items[lab], meta["pooled"]), ""]
         else:
             out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "short", "long") + [""]
+    if eve_items:
+        out += eve_md(eve_items)
     return "\n".join(out) + "\n"
 
 
@@ -1067,7 +1179,7 @@ def terrain_lines(ctab_r):
 
 
 # ---------------------------------------------------------------- coverage (counts only)
-def coverage_lines(recs, series, title, split=True):
+def coverage_lines(recs, series, title, split=True, eve=False):
     """Site-days scored (before 2025-26 / 2025-26, or in all with split=False) and out by first reason, per series,
     cell and window. Uses only whether each value exists."""
     head = "scored: before 2025-26 / 2025-26" if split else "scored"
@@ -1076,8 +1188,8 @@ def coverage_lines(recs, series, title, split=True):
     for s in series:
         for cname, _ in series_cells(s):
             rs = [r for r in recs if r["series"] == s["name"] and r["cell"] == cname]
-            for w in WINDOWS + (LONG_23,):
-                if w == LONG_23 and not any(LONG_23 in r["fc"] for r in rs):
+            for w in WINDOWS + (LONG_23,) + (EVE_KINDS + QUIET_KINDS if eve else ()):
+                if w not in WINDOWS and not any(w in r["fc"] for r in rs):
                     continue
                 pre = held = 0
                 why = {}
@@ -1096,7 +1208,7 @@ def coverage_lines(recs, series, title, split=True):
     return out
 
 
-def block_count_lines(b_items, e_items):
+def block_count_lines(b_items, e_items, eve_items=()):
     """Blocks per comparison (all-days pairs), before 2025-26 / 2025-26: counts of runs only (who was closer is not used)."""
     def cnt(items, thr):
         bmap = blocks(items, thr)
@@ -1112,6 +1224,9 @@ def block_count_lines(b_items, e_items):
                        f"{cnt(items['together'], WET['asnow'])} |")
         else:
             out.append(f"| (e) {title} | {cnt(items, WET['apcp'])} |")
+    for title, partner, items, _, _ in eve_items:
+        for lab, its in items.items():
+            out.append(f"| eve against {partner}, {title}, {lab} | {cnt(its, WET['asnow'])} |")
     return out
 
 
@@ -1174,7 +1289,7 @@ def load_everything(root, resort_paths):
               for lab, *_ in RRFS_SOURCES if (root / "rrfs_det" / f"points-{lab}.csv").exists()}
     cells = {r["point"]: {"scored": r["cell"], "nearest": (0, 0)} for r in ctab}
     extra = {p: {c["scored"]} for p, c in cells.items() if c["scored"] != (0, 0)}
-    T = load_totals(root, "hrrr", [season_name(y) for y in HRRR_SEASONS], extra)
+    T = load_totals(root, "hrrr", [season_name(y) + x for y in HRRR_SEASONS for x in ("", "-18z", "-eve")], extra)
     obs = root / "backtest" / "obs"
     snotel = snotel_obs(obs / "snotel_daily.csv")
     collins = collins_obs(obs / "alta_collins_daily.csv") if (obs / "alta_collins_daily.csv").exists() else None
@@ -1198,6 +1313,7 @@ def build_reports(d):
     series, recs = d["series"], d["recs"]
     b = b_comparisons(series, recs, d["core"])
     e = e_comparisons(series, recs)
+    v = eve_comparisons(series, recs)
     rrows = rrfs_rows(d["rrecs"], recs, d["core"], series)
     public = [r for r in rrows if r["kind"] in ("snotel", "collins")]
     private = [r for r in rrows if r["kind"] not in ("snotel", "collins")]
@@ -1207,12 +1323,12 @@ def build_reports(d):
         rr += ("\n## Resorts: days listed (counts; the day list holds private daily rows and is written only with "
                "--private-out, outside the repository)\n\n" + "\n".join(rrfs_counts_lines(private)) + "\n")
     reports = {"water.md": water_md(series, recs), "snow.md": snow_md(series, recs),
-               "paired.md": paired_md(b, e, d["labels"]), "rrfs.md": rr}
+               "paired.md": paired_md(b, e, d["labels"], v), "rrfs.md": rr}
     priv = rrfs_list_md(private, "# PRIVATE: RRFS at the resorts, day by day (never publish or commit)", terrain) if private else None
-    return reports, priv, b, e
+    return reports, priv, b, e, v
 
 
-def coverage_md(d, b, e, reports):
+def coverage_md(d, b, e, reports, v=()):
     out = ["# Short-range scorer coverage (counts only)", "",
            "Site-days of the population (ski days Nov 15 to Apr 15 from 2020-12-02; resorts by report morning) scored per "
            "series, cell and window, and those left out by their first reason (order: clock-change morning, the "
@@ -1224,8 +1340,8 @@ def coverage_md(d, b, e, reports):
     if d["ctab_r"]:
         out += ["RRFS terrain at the same cells:", "", *terrain_lines(d["ctab_r"]), ""]
     out += ["## Steps and gauge corrections", "", *steps_lines(d["series"]), ""]
-    out += coverage_lines(d["recs"], d["series"], "HRRR, six seasons") + [""]
-    out += block_count_lines(b, e) + [""]
+    out += coverage_lines(d["recs"], d["series"], "HRRR, six seasons", eve=True) + [""]
+    out += block_count_lines(b, e, v) + [""]
     for _, _, _, head in RRFS_SOURCES:
         out += coverage_lines([r for r in d["rrecs"] if r["period"] == head], d["series"], f"RRFS: {head}", split=False) + [""]
     out += ["## Tables built in memory (not written by `coverage`)", "", "| file | characters |", "|---|---|"]
@@ -1247,11 +1363,11 @@ def main(argv=None):
         sys.exit("score refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
     priv_dir = check_private_out(a.private_out, (a.data, a.out)) if a.private_out else None
     d = load_everything(pathlib.Path(a.data), a.resorts)
-    reports, priv, b, e = build_reports(d)
+    reports, priv, b, e, v = build_reports(d)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.cmd == "coverage":
-        text = coverage_md(d, b, e, reports)
+        text = coverage_md(d, b, e, reports, v)
         (out / "coverage.md").write_text(text, encoding="utf-8")
         return text
     for name, text in reports.items():

@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-17
+- Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
+
 ## 2026-12-16
 - Merging a PR is Claude's once the review has cleared it ("merging is your domain, whatever the blocker is take care of it"). Claude merges and tells Aybars right away; a merge still waits when the reviews disagree on an error or when anything is his call. → `pipeline/REVIEW.md` Mode B
 - HRRR rows in the live scorecard and a baseline beside RRFS on the same days (TODO research-month item 2): build approved (a live-lane change). Built as part H of the RRFS save (same runs and windows as the RRFS rows), the Blend's water and the system's single-day call paired with RRFS on the same site-days; backfill to Nov 26 by one dispatch after merge. → `pipeline/rrfs_save.py` (PART H), `pipeline/score_forecasts.py` header

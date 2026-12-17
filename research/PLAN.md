@@ -448,7 +448,7 @@ is left out at the resorts. Where the end is 11Z (daylight-time resort mornings,
 is 23 h (f00 to f23): for (e) it is paired with long's f24 to f47 on its own line, labelled 23 h against a
 24 h report, and long's own table keeps f23 to f47. At SNOTEL first24 (20 h) is a description only. First24
 is issued 24 h before the report (5 am the morning before), short 36 h, long 48 h. **None is the night-before
-forecast** a day trip is decided on: 18z runs were not pulled and the 00z run of M holds only the last 12 h.
+forecast** a day trip is decided on: that is *eve*, below.
 
 **Cell (`points-<label>.csv`, HRRR terrain).** A SNOTEL gauge is scored at its nearest cell (0,0). A resort or
 the Collins stake is scored at the block cell whose terrain is nearest H; cells within 50 m of that best match
@@ -514,7 +514,7 @@ its 2026–27 rows stand alone, marked unpaired, until matching runs are pulled.
 left out of that window and counted by reason; nothing is filled with zero. A private row counts only with a
 value and `estimated` = no. Alta's Feb 13 to 18 2021 (`stakes/README.md`) is left out of its check line.
 
-**Limits known now.** No night-before window. Stake positions are unpublished at five resorts, whose H is a
+**Limits known now.** Stake positions are unpublished at five resorts, whose H is a
 polygon centroid's height. The scored cell is up to 3.9 km from the point, and 182 m under H at Steamboat; the
 50 m tolerance is a choice (at zero, Snowbird, Steamboat, Arapahoe Basin and Highlands move a cell). Jackson's
 history is the resort's headline, which leans to the snowier of two plots (`obs.json`). The report clock is
@@ -537,6 +537,30 @@ dry date between two storms separates them; a day the gauge fell 0.2" is in no t
    as he did for Copper, which lets Winter Park, Snowmass and Highlands into the Colorado pool.
 3. Jackson: score the resort's headline as it is, labelled (default), or wait for Rendezvous Bowl's own
    record, whose clock the avalanche center has not confirmed (section 2).
+
+### Night-before window (fixed Dec 17 2026, before any 18z value or eve lead was read)
+Aybars chose it ("Def A", `DECISIONS.md`): the evening run's forecast for the coming night. Written from the fetch's
+header and leads only; the seven 18z test runs on `research-data` (PR 42) were not opened.
+- **Eve** = the 18z run of M-1 (11 am MST, noon MDT), from its start to the report's end: f00 to f(6+hE), 18 h in
+  standard time, 17 h in daylight time and at Collins (11Z). Defined at the resorts and Collins only; not at SNOTEL
+  (08Z: 14 h of 24).
+- **Like for like:** each partner is the same valid hours (18Z M-1 to the end) of an earlier stored run: first24's
+  (12z M-1) f06 to f(12+hE), 6 h older; short's (00z M-1) f18 to f(24+hE), 18 h older; long's (12z M-2) f30 to
+  f(36+hE), 30 h older. The extra stored leads (12z f06 and f30, 00z f18) are the fetch's `--leads eve`.
+- **The mismatch.** The report covers 24 h; its first 6 h (7 in daylight time and at Collins), from its start to 18Z on
+  M-1, are in no member of an eve pair. No sub-daily observation is in the data: the resort reports are 24 h, the Collins
+  cache is daily (the plot's 16:00 MST read is 23Z, not 18Z), and SNOTEL hourly is not pulled. So:
+  1. **Scored on quiet mornings only.** Short's run (all the uncovered hours: f(hE) to f18) and first24's run (f00 to
+     f06) both forecast under 0.5" of model snow there at the scored cell (a choice, not tuned). Chosen from forecasts,
+     never from what fell. On these mornings the report stands for the eve hours, and (e)'s pair rules apply
+     unchanged: closer, blocks (drawn on the quiet pairs), the reading bar, the stated clock, both cells, 20 pooled
+     dates. Snow that fell in a quiet morning anyway still favours the larger forecast: a stated limit.
+  2. **All mornings: a description only,** the same pairs, labelled "the report's first 6 or 7 h are in neither
+     forecast": where snow fell in them, the larger forecast looks closer.
+  3. **Agreement, forecast only:** eve minus each partner on every morning with both: n, mean, median absolute.
+  No binned table: an 18 h forecast against a 24 h report would read as a low bias. Rejected: filling the 6 h from
+  another run (eve's score would carry that run's error). Snow at the resorts, pools and Collins only, as (e); no
+  water pairs. Built in `pipeline/hrrr_score.py`.
 
 **Done when:** `research/backtest.md` has a short-range section with counts, or says why not.
 
