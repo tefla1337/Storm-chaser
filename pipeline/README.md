@@ -27,6 +27,7 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 | **Pipeline tests** | `.github/workflows/tests.yml` runs every `pipeline/test_*.py` from the repo root on each PR and push to main touching `pipeline/**` (or the workflow), and on dispatch; installs pygrib, numpy, Pillow, tesseract; runs all files and names the ones that failed. | Built Dec 17 (`TODO.md` A). No network or secrets. |
 | **Monthly rules run, part 1: rules check** | `.github/workflows/rules.yml` runs `rules_check.py` (tests first) on dispatch (cron-job.org on the 8th at 14:05 UTC, once that job is added), a fallback cron `5 14 8 * *`, and every push to main touching `live/`, `cases/`, `playbook/`, `DECISIONS.md` or `TODO.md`; reads main plus obs `latest/scorecard.md` and research-data `findings/cells.csv` and `replay/` by `gh api`. Writes `rules/candidates.md` and `rules/candidates.json` (latest) and, once a month from the first run on or after the 8th, the snapshot `rules/YYYY-MM/` that the task and the alarm read, to the `rules` branch (one force-pushed commit, author `rules-check`). | Built Dec 17 (PR 58's design). Design, bars and part 2 (the PR task on the 10th): `REVIEW.md`, "Monthly rules run". Tests: `test_rules_check.py`. Changes no card. |
 | Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth's Weather Report: Claude in Chrome when Colorado has a storm (signed in). Chris Horner: not automated | Run after ~9:30 am MT so posts are out. |
+| **Expert log** | The daily scan and the afternoon look append rows to `live/experts.csv` for every expert post they read (NWS and WPC/CPC discussions, OpenSnow, Jim, Seth): our summary, the numbers as stated, the link; NWS text itself is saved whole on the `experts` branch. Rules: `SCAN.md`, "Expert log". | Dec 17 2026. Recorded, not scored: expert rows in the scorer await Aybars (`TODO.md`). Checked by `test_experts_log.py`. |
 
 ## Works, with caveats
 | What | Caveat |
@@ -60,6 +61,8 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson's Rendezvous Bowl, from the
 avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings and shows the
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
+Each row's method version and writer (Dec 17; `SCAN.md` "Method version") ride onto both ledgers, and the snow
+section counts rows by each. Tests: `python3 pipeline/test_forecast_labels.py`.
 
 **External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
 of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of

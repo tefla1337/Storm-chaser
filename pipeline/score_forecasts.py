@@ -50,6 +50,17 @@ record, else every station mapped to the site; a day missing at any of them make
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
 
+Method and writer (Aybars, Dec 17 2026; definitions and the version log: pipeline/SCAN.md "Method version").
+Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forecasting method version) and
+`writer` (<model>/<run>, run one of WRITER_RUNS; blind only on source blind). The scorer copies both onto the
+water and snow ledgers (appended columns, blank on older rows) and the scored files, and the snow section
+prints counted rows by method version (system rows) and by writer (system and blind). A blank label prints as
+"before versioning" on a row issued before M1_START and "unlabelled" from it; one that breaks the format as
+"<value> (malformed)". A pw_* field that is not a number (labels shifted left by missing empty pw commas) is
+named at the top of the snow section, so the slip can't pass as blank labels. Statistics print from VERSION_THIN
+rows a group; under that, counts only. A group is a description, never a finding: versions also differ in
+season stage and storms.
+
 Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
 entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
 Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
@@ -180,6 +191,7 @@ import csv
 import datetime as dt
 import json
 import math
+import re
 import pathlib
 import statistics as st
 import sys
@@ -195,10 +207,13 @@ FIELDS = ["issued", "site", "start", "end", "water_ml", "water_lo", "water_hi", 
 SNOW_FIELDS = ["snow_lo", "snow_hi", "snow_from", "snow_to"]
 SNOW_LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "resort", "snow_from", "snow_to",
                "window", "source", "obs_snow", "daily", "provenance", "nbm_snow", "nbm_snapshot", "reason",
-               "obs_pw", "pw_daily"]   # plot water (Dec 14 2026): appended at the end, blank on older rows
+               "obs_pw", "pw_daily",   # plot water (Dec 14 2026): appended at the end, blank on older rows
+               "method", "writer"]     # forecast labels (Dec 17 2026): appended at the end, blank on older rows
 SNOW_GRACE = 3       # days after the last report morning before a missing report makes a row unscorable
 LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "start", "end", "source",
-          "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason"]
+          "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason",
+          "method", "writer"]   # forecast labels (Dec 17 2026): appended at the end, blank on older rows
+VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (header, "Method and writer")
 
 
 def d(s):
@@ -590,7 +605,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
                 "issued": r["issued"], "site": r["site"], "resort": resort,
                 "snow_from": first.isoformat(), "snow_to": last.isoformat(), "window": how,
-                "source": r.get("source") or "system"}
+                "source": r.get("source") or "system", **labels(r)}
         daily_s = json.dumps(daily, separators=(",", ":"), sort_keys=True)
         prov_s = json.dumps(prov, separators=(",", ":"), sort_keys=True)
         pw, pw_daily = plot_water(resort, reported, first, last) if obs is not None and resort in water_ok else (None, {})
@@ -665,7 +680,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "verified", "counted",
                      "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
                      "nbm_err", "water", "other", "pw_ml", "pw_lo", "pw_hi", "obs_pw", "obs_density", "obs_ratio",
-                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"]
+                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS
     with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -750,6 +765,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
             out.append(f"| {title} | {len(xs)} | {pct(len(xs), sum(1 for x in xs if x['pw_hit']))} | "
                        f"{st.mean(x['pw_width'] for x in xs):.2f} | {st.mean(abs(x['pw_err']) for x in xs):.2f} | "
                        f"{st.mean(x['pw_err'] for x in xs):+.2f} | {rt} |")
+    out += version_lines(scored)
     if scored:
         out += ["", "### Latest snow scores (newest 10)",
                 "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | Plot water: ours → fell | SNOTEL water, same row |",
@@ -770,6 +786,71 @@ def snow_section(scored, waiting, unscorable, windows=()):
         out += ["", "### Snow unscorable"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
     return out + [""]
+
+
+# ---------------------------------------------------------------- method and writer (Dec 17 2026; header)
+METHOD_RE = re.compile(r"m[1-9][0-9]*")
+WRITER_RUNS = ("scan", "afternoon", "chat", "blind")   # = pipeline/SCAN.md "Method version"
+WRITER_RE = re.compile(r"(?:[a-z]+-[0-9]+(?:\.[0-9]+)*|unknown)/(" + "|".join(WRITER_RUNS) + ")")
+VERSION_THIN = 20   # ROADMAP §3's thin line: under it a group prints its count only
+BEFORE = "before versioning"
+M1_START = "2026-12-17"   # SCAN.md "Method version" log: a blank label from this issue date on is a slip, not history
+UNLABELLED = "unlabelled"
+PW = ("pw_ml", "pw_lo", "pw_hi")
+
+
+def labels(r):
+    """The row's method and writer as logged (blank on rows before Dec 17 2026, and on short rows)."""
+    return {k: (r.get(k) or "").strip() for k in VERSION_FIELDS}
+
+
+def label_text(r, k):
+    """How a label prints: blank -> before versioning (issued before M1_START) or unlabelled (from it); off the
+    format -> "<value> (malformed)". A writer whose run is blind must be on a source-blind row and the other way round."""
+    v = labels(r)[k]
+    if not v:
+        return UNLABELLED if (r.get("issued") or "").strip() >= M1_START else BEFORE
+    m = (METHOD_RE if k == "method" else WRITER_RE).fullmatch(v)
+    ok = m is not None and (k == "method" or (m.group(1) == "blind") == ((r.get("source") or "system") == "blind"))
+    return v if ok else f"{v} (malformed)"
+
+
+def shifted_lines(rows):
+    """Logged rows with a pw_* field that is not a number: most likely the labels shifted left because the three
+    empty pw commas were left out. Named on the scorecard; the row is otherwise scored as it parses."""
+    bad = [r for r in rows if any((r.get(k) or "").strip() and num(r.get(k)) is None for k in PW)]
+    if not bad:
+        return []
+    return ["", f"**Log check: {len(bad)} row(s) in `live/forecasts.csv` have a pw field that is not a number "
+            "(labels shifted by missing empty pw commas?); their labels are not read until the row is fixed:** "
+            + "; ".join(f"{r.get('issued')} {r.get('site')} ({', '.join(k for k in PW if (r.get(k) or '').strip())})"
+                        for r in bad) + "."]
+
+
+def version_lines(scored):
+    """Counted snow rows by method version (system rows) and by writer (system and blind)."""
+    counted = [x for x in scored if x["counted"]]
+    if not counted:
+        return []
+    out = ["", "### By method version and writer",
+           "Counted rows grouped by the labels they were logged with (`pipeline/SCAN.md` \"Method version\"). "
+           f"Blank labels: \"{BEFORE}\" before {M1_START}, \"{UNLABELLED}\" from it. "
+           f"Under {VERSION_THIN} rows a group shows its count only. A description, not a finding: versions also "
+           "differ in season stage and storms."]
+    for k, title, xs in (("method", "By method version (system rows)",
+                          [x for x in counted if (x.get("source") or "system") == "system"]),
+                         ("writer", "By writer (system and blind rows)", counted)):
+        groups = {}
+        for x in xs:
+            groups.setdefault(label_text(x, k), []).append(x)
+        cells = []
+        for name in sorted(groups, key=lambda g: (g != BEFORE, g)):
+            g = groups[name]
+            stats = (f", range hit {pct(len(g), sum(1 for x in g if x['hit']))}, bias {st.mean(x['err'] for x in g):+.1f}"
+                     if len(g) >= VERSION_THIN else "")
+            cells.append(f"{name} {len(g)}{stats}")
+        out.append(f"- {title}: " + ("; ".join(cells) or "none") + ".")
+    return out
 
 
 # ---------------------------------------------------------------- RRFS rows (Dec 16 2026; rule in the header)
@@ -1594,6 +1675,7 @@ def main():
     frozen = {k: (v if isinstance(v, dict) else {"value": v, "method": "legacy", "snapshot": None})
               for k, v in frozen.items()}
     ledger_p = obs_dir / "scores" / "ledger.csv"
+    upgrade_header(ledger_p, LEDGER)
     ledger = read_ledger(ledger_p)
     latest = {}
     for e in ledger:
@@ -1620,7 +1702,7 @@ def main():
                                 or prev["stations"] != " ".join(stations)):
             entry = {"key": key, "revision": 0 if prev is None else int(prev["revision"]) + 1,
                      "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
-                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")},
+                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")}, **labels(r),
                      "obs_water": obs, "stations": " ".join(stations),
                      "daily": json.dumps(daily, separators=(",", ":"), sort_keys=True),
                      "snapshots": f"{snaps[0]}..{snaps[-1]}" if snaps else "",
@@ -1667,7 +1749,7 @@ def main():
         print(f"snow scoring failed: {e!r}")
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
-                     "nbm_err", "obs_depth_gain"]
+                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -1706,7 +1788,8 @@ def main():
             hrrr = score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
         except Exception as e:  # never takes the other scores down
             print(f"HRRR scoring failed: {e!r}")
-    out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "
