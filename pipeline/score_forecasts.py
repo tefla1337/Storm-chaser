@@ -43,8 +43,8 @@ Outputs (into the obs archive, so they ride the obs branch)
                                   windows only), bias, by confidence, lead and site; unscorable rows with
                                   the reason; storms that fell with no forecast logged
 
-Scored population: only rows the brief logs (SCAN rule: most likely water >= 0.15" or the site at WATCH;
-from Dec 16 2026 the three home mountains, CABTP SCEC2 CO070, whenever the brief gives them an amount).
+Scored population: only rows the brief logs (SCAN rule: from Dec 17 2026 every site amount the brief gives;
+before that, most likely water >= 0.15" or the site at WATCH, plus from Dec 16 the three home mountains).
 Every metric is conditional on that rule (audit F-09). Station set: the stations named in the issue
 record, else every station mapped to the site; a day missing at any of them makes the row unscorable,
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
@@ -1711,9 +1711,9 @@ def main():
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
-           "Scored population: only the rows the brief logs (most likely water ≥ 0.15\" or the site at WATCH; "
-           "Winter Park, A-Basin and Copper whenever the brief gives them an amount, from Dec 16 2026), so "
-           "every number here is conditional on that rule; storms outside it show only in the last list.",
+           "Scored population: only the rows the brief logs (from Dec 17 2026 every site amount the brief gives; "
+           "before that, most likely water ≥ 0.15\" or the site at WATCH, plus Winter Park, A-Basin and Copper "
+           "from Dec 16), so every number here is conditional on that rule; storms outside it show only in the last list.",
            "Range = our low-high, logged as ~P10-P90, so ~80% should hit. Width = hi - lo. Interval score = width "
            f"plus {2 / ALPHA:.0f}× the distance outside the range (lower is better). Error = forecast minus observed "
            "(positive = too wet). NBM comparisons require the recorded issue snapshot and complete hourly water "

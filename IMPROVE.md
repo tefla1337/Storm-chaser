@@ -15,6 +15,21 @@ process, advocate.
   day older (5.6 against 5.4), two no run (1.9 and 20.1 against 0.2–6.1 and 0.0–32.6 from the five runs tried). One run, four windows;
   the reconstruction gate (2026 runs) passed. Proposal: check two or three more 2025–26 runs with the same scratch method
   before any IFS 0.25 lead-time statement for 2025–26 is read as one run's skill. (Claude, Dec 16 2026)
+- [accuracy] **The scorecard is the right core; it needs every forecast logged, slices for the days that
+  matter, and a fixed first reading.** Audit, Dec 17, revised after Aybars's answers and the PR 45 review.
+  What works: calls go into `live/forecasts.csv` before the report morning they score (some only hours before,
+  e.g. evening issues), append-only, timestamped by git, with the brief's inputs saved; resort reports carry
+  reported vs estimated and the report time; the scorer is public, reruns in Actions and compares us with the
+  Blend. Snow amounts at the resort drive his decisions, so they stay the first thing graded. Gaps: (1) not every
+  forecast was logged (only ≥ 0.15" or WATCH): changed in `pipeline/SCAN.md`, PR 45; (2) the counted rows so far
+  come from one Colorado night, about one independent result (scorecard); a range hit rate is worth reading at
+  roughly 30–40 storms (±12–15 points around 80%), timing unknown; (3) no slice for the days he'd drive for
+  (`TODO.md` B); (4) truth gaps: Winter Park and Snowmass, already among the counted rows, and three other
+  resorts have unconfirmed report windows (PR 39); reports are typed in by the scan, so a 1-in-10 spot-check
+  is cheap; (5) the single 2025–26 hold-out left most storm-size cells (0.25"+ water) unable to pass before
+  April: replaced by a season-by-season check (`ROADMAP.md` §3, PR 45); (6) a rule card change names no later
+  check: each should name its scorecard slice and recheck date; (7) no workflow runs `pipeline/test_*.py` on
+  PRs; (8) resort-snow findings use `private/`, so the reviewer can't rerun them: say so on each such PR. (Claude, Dec 17)
 - [accuracy] **The backtest scores some gauges against a forecast point kilometres away.** Quick look, Dec 15
   (`research-data`, `quicklook/QUICKLOOK.md`, exploratory): the Blend was read at one point per site, and
   the gauges paired with it sit 4.6 km (Copper), 4.2 (Grizzly Peak), 8.9 (Phillips Bench), 10.2 (Tower), 22
@@ -185,7 +200,7 @@ process, advocate.
   can hide misses. **The backtest's range test reported Dec 15 (`research/backtest.md`, question 2) and
   cannot answer this:** it tests the Blend's own percentiles, not the ensemble envelope, and counts misses,
   not distances. What it did show: the Blend's range held at Alta; in the pooled Colorado and Jackson gauge figures the
-  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days), which per gauge is neither a
+  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days, as counted; it depends on the gauge step, PR 37), which per gauge is neither a
   finding nor a clean bill at the well-paired Colorado gauges (`research/backtest.md`, "Per gauge"). Proposal: keep
   "~a quarter past each family's end" as the stopgap; settle it by scoring the ensemble runs kept on
   `runs-<season>` (from Dec 15) and the live scorecard's ranges once a slice has ~5 storms. Deferred from
@@ -349,6 +364,42 @@ process, advocate.
     An extra 06z HRRR run would give a full 24 h with 22 h (08Z) or 19 h (11Z) inside. All 24 inside needs a
     run starting at 08z or 11z, and those cycles run 18 h only.
   - Where each resort measures the snow it reports is unknown, so whether a resort point sits in the stake's cell is unknown.
+- [accuracy] **Short-range scorer, first run (Dec 16): four things the reading had to work around.** Evidence:
+  `research/backtest.md`, "Short range" (`research-data` `hrrr-score/`, a52dbdc). (1) The bias rule prints
+  "forecast high" in 68 lowest-bin cells where the observed quartiles are both zero and the observed mean is
+  above the forecast: the rule's letter, not a bias. (2) The pair rule allows for the 0.1" gauge step but not
+  for the resorts' whole-inch reports, so the "all days" day-1 reading leans on days with almost no snow; on
+  3"+ days it does not pass. (3) The said-6"+ hit and bust shares, the numbers closest to a day-trip
+  decision, have no reading rule, only a thin mark. (4) No window is the night-before forecast (18z runs not
+  pulled), so the question section 6 was added for is still unanswered. Also: the Collins cache has zero
+  snow and water with a non-zero density on Oct 11–14 2026. Proposal: fix (1) to (3) in one scorer PR whose
+  definitions are reviewed before any rerun, since the results have been seen; cost the 18z pull and ask
+  Aybars; check the four Collins rows against the source. (Claude, Dec 16)
+- [accuracy] **HRRR day 1 over day 2 is evidence on "Inside 60 hours", not yet something to lean on.** Added to
+  `playbook/model-trust.md` Dec 17, status unchanged; Aybars: "lets track this and see if its worth leaning on
+  more heavily" (`DECISIONS.md`). The reading holds on all days only: not on 3"+ days at any one resort, not
+  at the Collins stake, and day 1 forecasts less snow at all nine resorts, so "closer" may partly be "says
+  less" (`research/backtest.md`, "Short range"). What would justify leaning harder on that sentence (morning
+  before against two mornings before), all three: (b) after the scorer's whole-inch step fix (item above, (2)),
+  day 1 passes on 3"+ days by the plan's paired rule, which it does not now at any one resort (the pool at one
+  cell only), and that cell passes the season-by-season check as `ROADMAP.md` §3 now states it (no season
+  is named here); (c) a proposed safeguard beyond §3's bar, not part of it: 2026–27, in the archive in April
+  2027, does not contradict; (d) a check that separates accuracy from saying less: both runs on the same site-days
+  against a fixed baseline, its rule fixed and reviewed before it is run (the said-6"+ shares cannot do it:
+  each run's own 6"+ days are different storms). Tracked apart: (a) the 18z one-week test and full pull. A
+  night-before window closer than the morning-before one is a different comparison; it would support its own
+  sentence, not this one. Collins stays "not established" whatever the pool does. Proposal: look again at the
+  Jan 3 reweigh of the card, after the 18z full pull is read, and in April 2027; propose `working` for the
+  narrow sentence only if (b), (c) and (d) all hold. (Claude, Dec 17)
+
+- [build] **NWS point page (PR 43): additions deferred from the Dec 17 review.** Evidence: the independent
+  review, https://github.com/tefla1337/Storm-chaser/pull/43#issuecomment-7793244397. (1) Jackson: the JHRV
+  point maps to RIW 39,144 at 7,822 ft; RIW's own Rendezvous Mountain point is the next cell, 38,144 at
+  9,724 ft, with 8.3 against 6.1 in of 7-day snow and −5 against 6 °F that night. An NWS-only point
+  override for JHRV would close most of the gap. (2) The "~1 h old" trigger in `playbook/method.md` step 2
+  fires on most questions while grids are re-issued every 3–6 h and a dispatch costs ~4.5 min; ~3 h would
+  rarely change an answer. (3) Step 1's `sed` prints a site without the page's two legend lines. Proposal:
+  take them together in a small PR if the page is used. (Claude, Dec 17)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
@@ -402,3 +453,11 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Review 2026-12-13
 Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows, 0 scored; Dec 11–13 storm predates logging), lane freshness (all fresh), cross-file consistency.
+- [build] **Deferred from PRs 39 and 40 (merged Dec 17).** (1) Targhee: a 7 am archive window (the stored HRRR
+  hours end at 12Z; new machinery, Aybars's call); live RRFS snow rows at Targhee get a reason, not a score, in winter
+  (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
+  (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
+  design the "says less" check with the scorer fixes. (Claude, Dec 17)
+- [accuracy] **Deferred from PR 41 (lead-time reading, merged Dec 17).** One older "reads low" line in the backtest
+  page legend still overstates (the reading shows the big cycles carried about half their water at 3 days, picked by
+  what fell, not a bias); reword it with item C's re-read. (Claude, Dec 17)

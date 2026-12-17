@@ -2,7 +2,7 @@ name: Research short-range archive pull (HRRR, RRFS; one-off)
 
 # One-off pull of archived HRRR and RRFS deterministic forecasts at the project's gauges, the Alta-Collins stake
 # and ten resorts, for research/PLAN.md section 6. Lives only on branch research/hrrr-fetch and runs on push there;
-# research/hrrr_run.json lists the jobs (source, season, days). An empty list starts nothing heavy (the plan
+# research/hrrr_run.json lists the jobs (source, season, days, cycles). An empty list starts nothing heavy (the plan
 # job only). Writes hrrr/ and rrfs_det/ on the `research-data` branch with ordinary commits (other research
 # jobs share that branch; never force-pushed). Forecast numbers only: no observations, nothing scored.
 # GRIB files are never stored. Politeness: 2 matrix jobs at a time x 2 download threads = at most 4 at once.
@@ -35,7 +35,8 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           r = json.load(open("research/hrrr_run.json"))
-          inc = [{"source": j["source"], "season": j["season"], "days": j.get("days", "")} for j in r["jobs"]]
+          inc = [{"source": j["source"], "season": j["season"], "days": j.get("days", ""), "cycles": j.get("cycles", "")}
+                 for j in r["jobs"]]
           print("matrix=" + json.dumps({"include": inc}))
           print(f"count={len(inc)}")
           PY
@@ -50,7 +51,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: fetch ${{ matrix.source }} ${{ matrix.season }} ${{ matrix.days }}
+    name: fetch ${{ matrix.source }} ${{ matrix.season }} ${{ matrix.days }} ${{ matrix.cycles }}
     steps:
       - name: Check out this branch (script and points)
         uses: actions/checkout@v5
@@ -69,7 +70,7 @@ jobs:
           git -C data config user.name "research-hrrr"
           git -C data config user.email "actions@users.noreply.github.com"
           python3 main/pipeline/hrrr_archive_fetch.py fetch --source ${{ matrix.source }} \
-            --season ${{ matrix.season }} --days "${{ matrix.days }}" \
+            --season ${{ matrix.season }} --days "${{ matrix.days }}" --cycles "${{ matrix.cycles }}" \
             --data data --points main/research/hrrr_points.json --threads 2 --batch-runs 20 --max-minutes 320 \
             --run-id ${{ github.run_id }} --publish
 

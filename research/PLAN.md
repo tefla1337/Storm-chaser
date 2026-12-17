@@ -16,6 +16,10 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
   question 4 is rewritten for it here; it is frozen when ChatGPT has re-reviewed this revision. The probe
   also changes what questions 1 and 2 can use (lead mapping, no archived ensembles): those two edits are
   marked **changed after the probe** and are part of the same re-review.
+- **Research gate (Aybars, Dec 17).** An item runs only if it names the live decision it could change (a
+  GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and when
+  that decision next comes up; otherwise it waits. Truth-data fixes (what the scorecard is scored against)
+  pass by default. `TODO.md` records which items passed.
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on the `research-data` branch** (git can't hold a branch named `research` beside
   `research/...` branches), not on `main`. `main` gets scripts, this plan, one findings
@@ -118,6 +122,25 @@ brief has a measured bias and a measured range.
     answers which question"). It uses whole runs of ECMWF HRES, which are 15 days long from September
     2024 (10 days from March to June 2024), so a 3-day window is complete at leads 3, 5 and 7 and a 7-day
     window at lead 7 in the 15-day runs, and at lead 3 only in the 10-day runs.
+  - **Scoring rules for question 4 (written Dec 16 before any result, with `pipeline/leadtime_score.py`; for
+    review before `score` runs; they fill what the bullets above leave open).** *Daily water:* the climo lane's
+    own daily rules on both history and cycles (`snotel_daily`, `alta_daily`), floor 0.2" (its water floor).
+    *Cuts:* the seasons through 2024–25 its 90%-coverage rule admits; under 8 such seasons a station has no tier
+    and is left out (its own rule; Atwater and Castle Peak). SNOTEL history before 2020–21 is added to
+    `research-data` with `backtest_fetch.py extend-snotel` before `score` runs. *Tiers are cumulative:* at each
+    threshold a cycle counts if it reached at least that tier and is shown if its paired signal did; a signal
+    is false if its paired cycle did not. *Pairing* takes every event above the floor on both sides (common ones
+    too) and every signal of the run. A notable-or-bigger signal over an observation gap is scored on neither side
+    (the rule above): it is out of the false-alert count, and a cycle paired with it is left out of that lead,
+    counted by reason, not shown and not missed, at each threshold the signal reaches. Above the signal's tier the
+    cycle stays a miss: the signal could not have shown it whatever the missing day held (PR 38 review).
+    *Leads:* missed windows at 3, 5 and 7 (3-day) and 3 (7-day); false alerts at signal leads 3, 5, 6 and 7
+    (3-day) and 3 (7-day), each on its own. *A grouped event* is shown (or false) at every member, at none, or
+    split: three counts, never folded into one. *Columns* by run date: runs 2020–21 to 2024–25 pooled (the
+    headline), split beside it at the July 2022 QPF06 patch (it changed the 6 h totals at 54 to 168 h, these
+    leads), and 2025–26 held out; the version columns are context, too few to read alone. *Edge:* flagged on
+    cycles and on signals; "without" drops edge cycles from missed windows and edge signals from false alerts.
+    Question 1's bias is not recomputed here: `q1_blend.md` is printed beside it.
 - **Issue cutoff (changed after the probe, and again after ChatGPT's review of PR 11).** The rule stays:
   a lead-N forecast is what a scan could have read by 6 am Mountain time on the day N days before the
   first day S of the window. That is 13:00Z in standard time and 12:00Z in daylight time (from the second
@@ -460,9 +483,14 @@ the forecast at the gauge (`DECISIONS.md`, Dec 16). Snow: the same cell with for
 under 3" (bust); of days **reported 6"+**, the share HRRR said under 3" (missed; picked by what fell, so
 secondary). Columns: before 2025–26 pooled, 2025–26 held out ("Fitting"; nothing is fitted here), single
 seasons as a description. Under 20 site-days is thin (ROADMAP §3). Resorts pool by region only where
-`obs.json` states the report time (Jackson; Steamboat, Arapahoe Basin, Copper), and a pooled cell also needs
-20 distinct dates. Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock
-in their own tables: a description until the clock is confirmed there. No clock is chosen by its fit to the
+`obs.json` states the report time as 5 am, the clock scored here (Jackson; Steamboat, Arapahoe Basin, Copper),
+and a pooled cell also needs 20 distinct dates. Targhee's resort states 7:00 am ("24 hour totals are updated
+every morning at 7:00am", grandtarghee.com/the-mountain/cams-conditions/mountain-report, read Dec 17 2026):
+`obs.json` carries 07:00 for the live scorer, but no stored window ends at 7 am, so here Targhee stays on the
+5 am clock in its own table, unpooled, a description (its window stops two hours early). Snowbird, Winter Park,
+Snowmass and Highlands stay on the assumed 5 am clock in their own tables, a description until a time is stated
+(Dec 17 search found none; Snowmass and Highlands stake pages say the 24 h total runs "from 4 PM",
+aspensnowmass.com, which is not a report time). No clock is chosen by its fit to the
 forecasts. **A bias reading** needs the cell's mean forecast outside the observed 25th to 75th percentile
 before 2025–26, and 2025–26 not thin with its median on the same side of its own mean forecast.
 **Gauge step.** The scorer prints each series' step. Where it is 0.1" (every SNOTEL: `research/backtest.md`,

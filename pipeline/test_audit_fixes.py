@@ -114,6 +114,7 @@ with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
     (root / "latest").mkdir()
     (root / "latest" / "nbm.md").write_text("old NBM page\n")
+    (root / "latest" / "nws.md").write_text("old NWS page\n")
     init = dt.datetime(2026, 12, 13, 12, tzinfo=dt.timezone.utc)
     stored = {m["id"]: None for m in CFG["models"]}
 
@@ -146,6 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
     saved = json.loads((root / "runs" / IFS / "2026121312.json").read_text())
     check(saved.get("missing") == ["JHRV"], "F-06 a run with one failed site is stored with missing = JHRV")
     check((root / "latest" / "nbm.md").read_text() == "old NBM page\n", "F-06 the flow step leaves nbm.md alone")
+    check((root / "latest" / "nws.md").exists() and (root / "latest" / "nws.md").read_text() == "old NWS page\n", "F-06 the flow step leaves nws.md alone")
     page = (root / "latest" / "JHRV.md").read_text()
     check("No IFS or AIFS data for this site" in page, "F-06 the JHRV page says its ECMWF data is missing")
     check("No data for this site in the latest IFS, AIFS run" in (root / "latest" / "trend.md").read_text(),

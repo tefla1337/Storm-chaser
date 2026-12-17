@@ -300,11 +300,15 @@ check({k: (hs.stated_height(OBS_CFG, k) or (None,))[0] for k in
 pools = hs.pools_of([dict(resort_series(name=n), region=r, stated_clock=st) for n, r, st in
                      (("Jackson Hole", "Jackson", True), ("Grand Targhee", "Jackson", False), ("Steamboat", "Colorado", True),
                       ("Winter Park", "Colorado", False))])
-stated = {v[0]: any("report_mt" in r for reps in OBS_CFG["reports"].values() for r in reps if r["slug"] == v[2])
-          for v in hs.RESORTS.values()}
+stated = {v[0]: hs.clock_stated(OBS_CFG, v[2]) for v in hs.RESORTS.values()}
 check({k: [m["name"] for m in v] for k, v in pools.items()} == {"Jackson": ["Jackson Hole"], "Colorado": ["Steamboat"]}
       and {p for p, x in stated.items() if x and p != "R-ALTA"} == {"R-JACKSON", "R-STEAMBOAT", "R-ABASIN", "R-COPPER"},
       "resorts pool only where obs.json states the report time (Jackson; Steamboat, Arapahoe Basin, Copper)")
+clock_cfg = lambda t: {"reports": {"X": [{"slug": "x", "primary": True, **({"report_mt": t} if t else {})}]}}
+check(hs.clock_stated(clock_cfg("05:00"), "x") and not hs.clock_stated(clock_cfg("07:00"), "x")
+      and not hs.clock_stated(clock_cfg(None), "x")
+      and next(r for r in OBS_CFG["reports"]["GTFM"] if r["primary"])["report_mt"] == "07:00" and not stated["R-TARGHEE"],
+      "a report time stated at another hour (Targhee, 07:00) keeps the resort out of readings and pools; 05:00 qualifies")
 
 check(hs.series_step([0.1, 0.2, 0.0, 1.3]) == 0.1 and hs.series_step([1.0, 2.0]) == 1.0
       and hs.series_step([0.25, 0.1]) == 0.01 and hs.series_step([]) is None, "each series' step is detected and printed")
