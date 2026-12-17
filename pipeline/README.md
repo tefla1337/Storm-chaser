@@ -60,6 +60,8 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson's Rendezvous Bowl, from the
 avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings and shows the
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
+Each row's method version and writer (Dec 17; `SCAN.md` "Method version") ride onto both ledgers, and the snow
+section counts rows by each. Tests: `python3 pipeline/test_forecast_labels.py`.
 
 **External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
 of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of
