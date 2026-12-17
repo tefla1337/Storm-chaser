@@ -1,0 +1,122 @@
+FXUS65 KSLC 131734
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1034 AM MST Fri Nov 13 2026
+
+.KEY MESSAGES, Issued 552 AM MST Fri Nov 13 2026...
+
+
+- After a relatively dry Friday, multiple storms will impact the
+  region over the next 7 days. 
+
+- Accumulating mountain snow will begin tonight, heaviest across
+  the southern mountains. A winter weather advisory has been
+  issued for the southern mountains beginning late this evening
+  and continuing through Saturday morning. 
+
+- Additional storms will impact the Beehive State Tuesday into
+  Wednesday and potentially Thursday into the weekend. 
+
+&&
+
+.DISCUSSION, Issued 1059 PM MST Thu Nov 12 2026...
+A high-amplitude ridge has shifted east of Utah 
+into Colorado this evening while upstream, a couple of storm
+systems are noted on water vapor satellite imagery. One is a
+closed low off the SoCal coast, while a second, larger, closed 
+low is approaching the PacNW. The southern low will be coming 
+onshore near the Cal/Baja coast by midday Friday. This system will
+gradually weaken as it becomes absorbed into the southerlies that
+will strengthen ahead of the second storm, which will continue to
+make its way onto the PacNW coast on Friday. The two storms will
+eventually phase into a negatively tilted trough which will then
+cross Utah Friday night through Saturday.
+
+Given the increased southerly flow, some moisture will spread
+north into Utah on Friday ahead of the southern stream storm. As 
+such, expect isolated to scattered showers to develop Friday 
+afternoon into Friday evening. This will take place under a
+relatively mild airmass, with snow levels remaining mostly above 
+8500 ft during this timeframe. Precipitation will then become more
+widespread Friday night through Saturday morning ahead of and 
+with a relatively fast-moving cold front. Snow levels will 
+quickly fall to around 6-7 kft by around midday Saturday. 
+However, precipitation will mostly wind down by late morning or 
+midday Saturday behind the cold front, with the exception of the 
+mountains, particularly those areas favored in northwesterly flow,
+which will maintain brief orographics into the afternoon. 
+Additionally, with warm temperatures over the GSL, expect some 
+showers to continue developing of the lake into the central 
+Wasatch Front and adjacent mountains as well.
+
+Most valleys are expected to see storm total precipitation 
+amounts between 0.4-0.7 inches near the I-15 corridor and less 
+elsewhere. Meanwhile, mountains are expected to see 0.6-1.2 inches
+with locally higher amounts in the upper Cottonwoods and near 
+Brian Head. Snow amounts remain generally in the 4-8 inch range, 
+mainly above 7500 feet, with higher amounts possible in the upper 
+Cottonwoods, Tushars, and near Brian Head. 
+
+A transient ridge will cross the area late Saturday through
+Monday, bringing a break in the weather. However, the pattern
+remains progressive, with the next storm system looking to impact
+the area during the Monday night through Tuesday night timeframe.
+This will be another relatively fast-moving system which will also
+bring widespread precipitation to the area. However, it looks like
+this could be a colder system, which will result in lower snow 
+levels, potentially down to at least 5000 feet. 
+
+After a brief break Wednesday into Wednesday night, yet another 
+storm system could impact the area by Thursday morning. There is
+good agreement in the large-scale pattern regarding the existence
+of this late week storm, but with uncertainties in the timing and
+evolution. Latest global deterministics are leaning towards this 
+storm being a broad closed low which will slowly move through the 
+region through the weekend, bringing an extended period of 
+precipitation to the forecast area.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Southerly winds and gusts are expected to persist until a 
+cold frontal passage around 14-16Z Saturday. Some scattered rain 
+showers will develop through Friday afternoon, with rain becoming 
+more widespread Friday evening on through the overnight. Showers 
+then gradually taper off through the day Saturday. VFR conditions 
+will largely prevail, though periods of heavier rain will result in 
+around a 30-50% chance of occasional MVFR CIGS/VIS.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A broad system will push 
+through the region into Saturday. Winds at most area terminals will 
+favor a southerly direction with modest gusts, though more sheltered 
+terminals may become light and variable overnight. A quick moving 
+cold front will then push through terminals near sunrise Saturday 
+morning. Scattered rain showers will develop through the day Friday, 
+and rain will become more widespread overnight into Saturday ahead 
+of the cold front. VFR conditions will generally prevail, though 
+around a 20-50% chance of MVFR CIGS/VIS will be possible at times of 
+heavier rain. At terminals such as EVW where a mix of snow and rain 
+is likely, MVFR conditions are more likely to prevail, with around a 
+20-30% chance of IFR, especially if snow becomes more dominant.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 7 PM this evening to 11 AM MST 
+     Saturday for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

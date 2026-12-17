@@ -1,0 +1,121 @@
+FXUS02 KWBC 160621
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+121 AM EST Wed Dec 16 2026
+
+Valid 12Z Sat Dec 19 2026 - 12Z Wed Dec 23 2026
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance depicts a progressive upper pattern 
+characterized by the initial trough over eastern U.S. progressing 
+offshore by this weekend, while a series of shortwaves moves 
+through the Northeast. Most models show agreement with the 
+departure of the eastern U.S. trough, but the GFS seems to lag 
+behind over the Southeast compared to CMC, ECMWF, and AI guidance. 
+Towards early next week, models show good agreement of a deeper 
+Pacific trough moving into the West Coast. The CMC showed a 
+slightly faster solution compared to the GFS and ECMWF, where the 
+trough pushes further inland. Eventually, the GFS seems to become 
+the slower solution by Tuesday into Wednesday as the trough pushes 
+further into central U.S.. Farther south, there are some 
+differences with the timing and amplitude of the shortwave 
+progression towards the Southeast. The WPC forecast was based on a 
+multi-model blend, with less emphasis on the GFS at the start of 
+the period, then gradually shifting heavier weight to the ensemble 
+means towards Days 5-7. 
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+The upper trough and associated frontal system over eastern U.S. will
+continue to progress offshore by Saturday. Some lingering unsettled
+weather across the Upper Midwest, Great Lakes, and Northeast may 
+persist through the weekend as shortwaves progresses across the 
+region. Cold air behind the system may support lake-effect snow 
+showers in favored Snowbelt locations. 
+
+An active Pacific flow regime will maintain periods of rain and
+high elevation snow across the Northwest. The embedded shortwaves
+within the approaching upper trough will support periods of 
+enhanced moisture transport, which will spread precipitation across
+portions of the Great Basin and northern and central 
+Rockies/Plains. Periods of mountain snow could impact travel 
+through higher- elevation passes. Period of gusty winds may develop
+behind the frontal passages along the Rockies/Plains into early 
+next week. By early next week, the broader Pacific trough will 
+bring renewed moisture and cyclonic flow across the Northwest, 
+California, and interior West. This will support additional round 
+of showers and high elevation snow on Monday, which will move into
+central U.S. on Tuesday. 
+
+As the trough continues to progress eastward, the associated 
+frontal boundary will progress towards eastern U.S. The boundary 
+will interact with southerly flow and Gulf moisture on Tuesday, 
+leading to widespread showers and possible thunderstorms across 
+central/southern Plains into much of the East. Areas north of the 
+boundary may see a rain/snow mix or high- elevation snow across the
+Upper Midwest into the Great Lakes.
+
+Across the southern Plains and Southeast, the trailing frontal
+boundary from the previous system, will support scattered showers 
+and embedded thunderstorms across portions of the southern Plains 
+and Gulf Coast. Another shortwave trough progressing east across 
+the southern Plains into the Southeast will reinforce periods of 
+unsettled weather into early next week.
+
+
+
+Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

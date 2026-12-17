@@ -1,0 +1,121 @@
+FXUS65 KGJT 011804
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1104 AM MST Tue Dec 1 2026
+
+.KEY MESSAGES...
+
+- Mostly dry and mild conditions continue through Tuesday.
+
+- Mountain snow and valley rain chances return Wednesday morning
+  through Thursday afternoon, favoring areas south of the I-70
+  corridor. The southwest San Juan mountains are favored for
+  better snowfall accumulations where 5 to 10 inches are
+  expected and a Winter Weather Advisory has been issued.
+
+- Unsettled weather will remain through the weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 1102 AM MST Tue Dec 1 2026
+
+MOUNTAIN SNOW AND VALLEY RAIN WEDNESDAY AND THURSDAY:
+
+Following another cloudy, yet uneventful day today, Wednesday 
+holds the next round of weather for the region with a deep 
+trough pushing across the far southwestern CONUS. Strong flow 
+around the trough will stream highly anomalous moisture up 
+through Arizona and New Mexico with PWAT's up to 300% of normal 
+according to ensembles. This moisture gets hung up on the 
+southern slopes of the San Juans for the most part, so the 
+highest impacts will be seen in those locations with much milder
+QPF to the north. Tight height contours around the low will 
+strengthen the southwesterly winds, further supporting 
+orographically driven precipitation on the southern slopes of 
+the San Juans. This combination of potent moisture and favorable
+orographics will likely push snowfall rates over the mountains 
+to one inch an hour or more at its peak, resulting in very 
+difficult travel conditions throughout much of Wednesday. Per 
+the NBM, the highest snow rates over the San Juans will occur 
+between sunrise through noon Wednesday. The one inhibiting 
+factor in storm total accumulations will be the progressive 
+nature of the system as it is expected to arrive and depart in 
+just over 24 hours (with most precipitation falling between 
+sunrise Wednesday through sunrise Thursday). As such, totals 
+have consistently settled above advisory criteria on the 
+southern slopes of the San Juans, with the expected range 
+landing between 6 and 10 inches above 9000 feet. Though moisture
+will be less sufficient further north, the central Colorado 
+mountains are still tracking to see measurable snow around 2-4 
+inches with the strongest snow rates placed more during 
+Wednesday afternoon. Snow levels begin on the lower end around 
+7000 feet before warmer Pacific air pushes levels up to about 
+8500 feet by mid- day. So while some snow is expected to fall on
+the lower slopes between these elevations, a transition from 
+snow to rain will lead to any minimal accumulation generally 
+melting off. Lower down in valleys, primarily south of I-70, 
+rain will dominate with total liquid precipitation maxing out at
+0.3-0.4 inches in some locations near the CO-NM border where 
+moisture is the strongest.
+
+Thursday morning, moisture wrapping around the low could 
+prolong snow on the northern slopes of the San Juans. NBM one-
+hour accumulations don't suggest an uptick in snowfall rates 
+themselves, but additional accumulations of 1-2 inches in this 
+area prior to morning commutes are possible. The low will have 
+tracked well to our east by Thursday afternoon, effectively 
+ending precipitation regionwide.
+
+RINSE AND REPEAT:
+
+A brief lull in active weather arrives Thursday afternoon 
+through Friday morning underneath a transient ridge before 
+another low swings through the western CONUS late Friday and 
+into the weekend. Despite some differing guidance on the 
+strength of the low, ensembles are relatively in step with each 
+other in regards to its track. Barring significant changes in 
+the forecast, this system looks to arrive with more favorable 
+forcing spanning a larger swath of the region. This pairs with 
+above normal moisture to spread precipitation across a majority
+of the region. Given the likelihood for southwesterly flow to 
+dominate with this system though, the San Juans are on track to 
+be favored once again, but early indicators are that impactful 
+snowfall could span most, if not all of our mountain ranges.
+
+Model guidance diverges beyond this system. Even so, there is 
+evidence that we could see a rinse and repeat of more storm 
+systems transiting the region next week. When storms do hit and 
+how much precipitation they bring is highly uncertain still, but
+it's worth acknowledging that the pattern looks to remain 
+active for the foreseeable future.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1024 AM MST Tue Dec 1 2026
+
+Broken skies are present over the region but skies are beginning
+to clear. Winds will generally be light and terrain driven,
+although gusts to around 25 knots will be possible at KTEX this
+afternoon. VFR conditions will persist through 12z Wednesday.
+Our next system begins to move in Wednesday morning bringing an
+increase in clouds with valley rain and mountain snow showers. 
+This will lower cigs and visibility especially in showers.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory from 5 AM Wednesday to 11 AM MST 
+     Thursday for COZ019.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...BW
+AVIATION...TGJT

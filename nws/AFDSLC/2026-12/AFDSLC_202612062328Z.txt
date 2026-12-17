@@ -1,0 +1,101 @@
+FXUS65 KSLC 062328
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+428 PM MST Sun Dec 6 2026
+
+.KEY MESSAGES, Issued 1145 AM MST Sun Dec 6 2026...
+
+
+- Dry conditions will build into the region today, with another
+  dry cold front reinforcing the cold airmass Monday into early
+  Tuesday.
+
+- Northern valley inversions will begin to strengthen Tuesday,
+  potentially limiting any warm-up for valley locations that 
+  remain inverted through Friday.
+
+- A cold front will shift into northern Utah Friday, before
+  stalling across the southern half of Utah. North of the front,
+  much colder temperatures and light precipitation will occur,
+  especially across northern Utah.
+
+- Around 20% of ensemble members bring another storm through Utah
+  over the weekend. The remainder shift upper level ridging into
+  the region, bringing another period of dry conditions.
+
+&&
+
+.DISCUSSION, Issued 1145 AM MST Sun Dec 6 2026...
+The main upper level low continues to eject across
+the central Plains late this morning. A remnant, nearly cut-off
+circulation remains near the 4-Corners area, while another cut-off
+upper level low is centered near the central California coast.
+Meanwhile an upper level ridge is currently centered near the
+Nevada/Idaho/Oregon border region. 
+
+Upper level ridging will be short-lived across the CWA as a
+shortwave trough embedded in the northern stream digs across Utah
+Monday into early Tuesday. While this system will be dry, it will
+reinforce the cold air across the CWA, with 700mb temperatures
+falling back to around -11C or so by Tuesday morning across
+northern Utah. 
+
+Broad upper level ridging will build into Utah in the wake of this
+system Wednesday...which will likely begin the process of
+strengthening valley inversions under mid-level warm air
+advection. This will again be relatively short-lived however, as a
+strong Pacific trough shifts into the Pacific Northwest Thursday. 
+
+The leading edge of this longwave trough will bring a cold front
+into northern Utah Friday, with 700mb temperatures falling to as
+cold as -13C or so by Friday afternoon. Moisture is quite limited
+across the bulk of ensemble guidance with this storm, with
+an ensemble mean of around 0.10-0.20" of precipitation for the
+Wasatch Mountains mainly from the Cottonwoods north and the
+western Uinta Mountains. 
+
+Some hope for additional precipitation has started to emerge in
+the guidance as a trailing wave on the backside of this upper
+level trough may dig into Utah, bringing additional precipitation
+Saturday into Sunday. This solution is represented by roughly 20%
+of the ensemble members from the 12Z runs, nearly evenly split
+among the major ensemble systems. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...Winds are expected to remain light and follow a diurnally 
+normal pattern, if not go variable at times. Skies anticipated to 
+remain mostly clear to clear. There is around a 10-30% chance of fog 
+developing overnight into early Monday morning. If it does, 
+potential for periods of IFR or lower CIGS/VIS will increase. Any 
+fog would likely clear up in the hours after sunrise.
+
+REST OF UTAH AND SOUTHWEST WYOMING...At most area terminals, winds 
+will remain fairly light (less than 10 kts). Directions will tend to 
+follow a diurnally normal pattern with periods of light variability, 
+though southern terminals will favor a bit more northerly direction. 
+Skies will generally remain mostly clear to clear. Sheltered 
+northern terminals (and EVW) will continue to see likely fog and 
+IFR/LIFR conditions overnight into Monday morning. At terminals 
+further south along the Wasatch Front, there is closer to a 10-30% 
+chance of periods of fog development overnight.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

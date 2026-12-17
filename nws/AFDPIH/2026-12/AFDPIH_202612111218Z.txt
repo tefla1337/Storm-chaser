@@ -1,0 +1,94 @@
+FXUS65 KPIH 111218
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+518 AM MST Fri Dec 11 2026
+
+.KEY MESSAGES...
+
+- Strong cold front passing through the region this morning
+  bringing snow showers and gusty winds with some impacts 
+  expected.
+
+- Wind Advisory from 3 to 11 AM Friday for gusts to 45 mph in 
+  parts of the eastern Magic Valley, South Hills, and Snake 
+  River Plain.
+
+- Another system moves through the region on Sunday, favoring
+  high elevation snow for the eastern and southern portions of
+  the region.
+
+&&
+
+.DISCUSSION...
+Issued at 245 AM MST Fri Dec 11 2026
+
+A strong cold front is beginning to move through our area and 
+will arrive in the eastern portions of the CWA around sunrise. 
+The front will bring a line of gusty winds, snow showers, and 
+decreasing temperatures. Snow showers are ongoing across the 
+Central Mountains. A WIND ADVISORY is in effect from 3am to 11am
+this morning, focused across the eastern Magic Valley, South 
+Hills, and Snake Plain. Wind gusts are expected to reach up to 
+45 mph. Winds will remain breezy through the day as well but 
+won't be quite as strong compared to the morning. A line of snow
+showers is expected to accompany the front as well, which may 
+reduce visibilty as it passes. Snow amounts have stayed 
+consistent from previous forecasts favoring the higher 
+elevations where around 2 to 5 inches for Galena Summit and the 
+Stanley area is expected, and generally around 2-4 for the 
+Eastern Highlands. Snow totals for the eastern Magic Valley and 
+Snake Plain will remain under an inch, but once again visibility
+reduction will be the greatest impact rather than snow amount 
+for this area. Window of greatest impact should be from around 4
+AM to 8 AM for I84, I86, and I15. Snow showers will be moving 
+into the Eastern Highlands beyond 8am and will persist through 
+early afternoon, decreasing in coverage heading into the 
+evening.
+
+Lingering snow showers are possible for high elevations on
+Saturday, but amounts will remain light. Should begin to see any
+remaining showery activity diminish by Saturday evening. 
+Temperatures will be cooler heading into the weekend, with highs
+expected to reach the upper 20s to low 30s. Sunday has trended
+to be the coolest day, with highs struggling to get out the 20s
+for most. On that note, another system will be following right 
+on the heels of our current one, with current timing looking to 
+be Sunday night into Monday. This wave looks to favor the high 
+elevations once again, with a focus on the Eastern Highlands. 
+Our pattern will remain active until mid week. On Wednesday, 
+good support for a ridge to pass through the region giving 
+eastern Idaho a break from the active pattern. Models vary 
+beyond this timeframe, but a continuation of an active pattern 
+is possible.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SATURDAY/...
+Issued at 517 AM MST Fri Dec 11 2026
+
+Minimal changes made to previous forecast, mainly to improve 
+the VIS and CIG forecast at KDIJ between 14z and 18z based on 
+latest model guidance. Have included MVFR VIS and CIGs during 
+this timeframe with a PROB30 for IFR VIS in -SN. Have also 
+introduced the next round of snow showers at KDIJ beginning 
+12/08z. The only other terminal with IFR conditions forecast is 
+KBYI, with a TEMPO from 12z to 15z. Otherwise, have maintained 
+VFR VIS elsewhere with MVFR CIGs in PROB30s at KPIH and KIDA 
+during periods most likely for snow accumulation. Wind forecast 
+is for gusts reaching 35 to 40 kts at KPIH, KIDA, and KBYI 
+during the first part of today with up to 25 kt gusts at KDIJ 
+and much lighter winds at KSUN.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 11 AM MST this morning for IDZ051>057.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/Cropp
+AVIATION...Cropp

@@ -1,0 +1,116 @@
+FXUS65 KBOU 160652
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1152 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES... 
+
+- Snow and blowing snow in the mountains through early this
+  morning and decreasing this afternoon, with impacts to mountain
+  travel. 
+
+- Windy in the mountains, foothills, and eastern plains into 
+  today. High Wind Warning for Eastern Elbert and Lincoln counties
+  with patchy blowing dust. 
+
+- Lower elevations expected to remain largely dry, but a few
+  flurries and a 10-20% chance for a tenth or two of snow for the
+  far eastern plains through the morning. 
+
+- Above normal temperatures for the weekend in the upper 50s and
+  low 60s. 
+
+&&
+
+.DISCUSSION /Through Tuesday/...
+Issued at 1134 PM MST Tue Dec 15 2026
+
+It has been a busy night across the mountains this evening. Current 
+radar shows snow showers along the Continental Divide into Boulder, 
+Gilpin, Clear Creek, and Summit counties. A few hours ago, two snow 
+squall warnings were issued in Jackson and Grand County where 
+visibilities dropped and gusty winds 25-30 mph were observed on 
+METARs. This snow squall potential should be limited for the rest of 
+the night. Based on observations, the cold front currently appears 
+to be draped somewhere near Breckenridge up to the NE near Estes 
+Park. The front will push into the plains over the next few hours 
+bringing gusty NW winds 30-45 mph. These winds continue into the 
+day with sustained speeds at 25-35 mph with peak gusts at 40-55 
+mph. The strongest winds will be along the Cheyenne Ridge and east
+of the Palmer Divide, Lincoln and Washington counties. Recent 
+guidance bumped up wind gust potential mainly for Lincoln county, 
+so a High Wind Warning was issued from 5am-2pm. Main impacts will 
+be from patchy blowing dust with locally reduced visibilities. 
+Patchy blowing dust could also be seen in other areas of the 
+plains. For the higher terrain, peak gusts for the Front Range 
+will be around 70 mph mainly this morning. Expect blowing snow, 
+reduced visibilities, and hazardous travel conditions through the 
+morning. Current humidity values in the plains are forecasted to 
+stay above criteria for a red flag warning even with the dry cold 
+front moving through. Though the I-25 corridor and Denver Metro is
+expected to creep closer to 20-25%, so elevated fire weather 
+conditions may be a concern through the late afternoon until these
+gusty winds start lightening up. 
+
+Fairly zonal NW flow briefly setups early Thursday morning before 
+another shortwave moves over Northern Colorado Thursday night and 
+Friday morning. Based on forecast soundings, moisture for this 
+system appears quite limited so impacts will be minimal. Increased 
+winds for the mountains, Cheyenne Ridge, and our far E/SE plains 
+seem like the biggest highlights. With NW flow aloft our Northern 
+mountains will see upslope flow, so there is a chance (10-20%) we 
+see light orographic snowfall in the area of the Continental Divide.
+Temperatures will also warm up for Thursday and Friday reaching 
+upper 40s and lower 50s in the plains. 
+
+Above average temperatures, 10-15, are likely for this weekend as
+ridging takes hold of our area starting Friday night. High 
+temperatures for the plains in the upper 50s and lower 60s start 
+Saturday and continue through Monday. A more active pattern 
+returns Monday night, but this is where the forecast becomes much 
+more uncertain. While deterministic and ensemble guidance diverge 
+sharply on the exact details of a deepening trough, the high 
+percentage of ensemble members showing measurable snow should at 
+least make this our next legitimate shot at area-wide snowfall 
+Tuesday into Wednesday. Guidance is also in pretty good agreement 
+for potentially our coldest air of the season to filter in. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Thursday/...
+Issued at 1123 PM MST Tue Dec 15 2026
+
+There is quite a bit of uncertainty regarding winds with this TAF 
+period. Current observations show the initial push of a cold front 
+moving in from the west-northwest, with breezy winds behind it gusting
+up to 40KT. A snowband also appears to be moving in with this 
+westerly surge, although the main impact would likely be 
+ceilings briefly lowering to about 4,000-6,000ft AGL. While there
+will be some patchy low clouds around through the late morning, 
+it seems unlikely ceilings will drop any lower than 6,000-7,000ft 
+AGL unless another round of snow was able to reach the ground. The
+breezy WNW winds will continue for a few more hours before a more
+northerly push of winds arrives at ~10Z. We expect gusts to pick 
+up again with this second push of winds, with gusts as high as 
+50KT possible around mid morning (14Z-17Z). High-res guidance has 
+suggested an anticyclonic circulation setting up over Denver, as 
+is often the case on days with strong N/NW flow. If this 
+circulation were to develop, KBJC and KAPA could become sheltered 
+from the gusty winds, while a sharp gradient/boundary sets up just
+west of KDEN. Winds should begin to decrease at around 21Z 
+Wednesday afternoon, turning light and variable for a few hours 
+after 00Z. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+High Wind Warning from 5 AM to 2 PM MST Wednesday for COZ046-047.
+
+&&
+
+$$
+
+DISCUSSION...Schnell
+AVIATION...AA

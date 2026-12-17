@@ -1,0 +1,110 @@
+FXUS65 KPIH 190913
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+213 AM MST Thu Nov 19 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory for portions of the central Idaho
+  mountains continues through 11 PM tonight.
+
+- Light to moderate precipitation, both rain and snow,
+  redevelops today and continues through at least Friday
+  afternoon. 
+
+- Saturday, Sunday, and Tuesday are expected to be mostly dry 
+  and the best travel days for the Thanksgiving holiday. 
+
+&&
+
+.DISCUSSION...
+Issued at 135 AM MST Thu Nov 19 2026
+
+Today through Sat night...The closed low that has ejected
+shortwaves into the Pacific Northwest for the past three days
+will itself have moved onshore by this afternoon. As it gets
+closer, southerly wind and abundant moisture will push into
+Idaho from the south, so best chances of precpitation will be in
+the southern portions of the forecast area. The southerly flow
+does keep afternoon temperatures about the same or warmer than
+Wednesday, so morning snow and some higher elevation snow will
+change over to rainfall, while the snow stays consistent above
+6000ft elevation in the south and 5500ft elevation in the north.
+The highest snowfall accumulations will be in the Wood River
+Valley basin and Big Lost River highlands. The Winter Weather
+Advisory continues in effect in this location, as the snow has
+already started and solid snowfall is likely during the day.
+There will be a slackening of precipitation accumulation for any
+location for about 12 hours, then another surge of moisture
+moves through on Fri. This time the focus of precipitation will
+be eastern areas, especially the southeast highlands. Strong
+tapering off occurs everywhere Fri night with Sat being light
+precipitation at best. Sat night is also fairly dry across the
+forecast area; this makes it the best day for travel this
+Thanksgiving holiday. 
+
+The southerly flow that keeps temperatures mild today shifts to
+a colder but weaker northwesterly flow, so temperatures will
+cool on Fri, with very few locations reaching 40 degrees. On
+Sat, the clearing skies allow a larger area to reach the low
+40s. Cloud cover keeps lows in the teens to low 30s tonight;
+reduced cloud cover, especially in the central Idaho mountains,
+will allow temperatures to cool.
+
+Wind this morning will be strong but below Wind Advisory
+criteria in the southern hills and the southern side of the 
+Magic Valley. However, they will be decreasing and not expected
+to be as windy for the rest of the short term. Expect breezy
+condtions again Fri afternoon, with light wind on Sat.
+
+Sun through Wed...After the brief upper level ridge on Sat, a
+faster moving open wave approaches the west coast. There may not
+be much precipitation that day, which makes it also a good
+travel day, unless you are headed west into OR or WA. For Mon,
+most clusters have a low amplitude trough zipping through
+southern Idaho. Temperatures will struggle to get above freezing
+on Mon, which would mean more snow, although the weakness of
+this trough means likely not very much. For Tue, all but 10
+percent of the clusters have an upper level ridge just to the
+west that favors fair weather, but no warm up in temperature.
+This ridge may or not break down on Wed. A way-out forecast for
+Thanksgiving Day indicates upper level ridging the current most
+likely expectation, which could allow for a sunny day and quiet
+conditions for the holiday itself. Wed trough appears to be
+affecting the front range of the Colorado Rockies by that time.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z FRIDAY/...
+Issued at 1042 PM MST Wed Nov 18 2026
+
+Radar returns continue to work their way up the Snake River Plain, 
+through BYI and PIH towards IDA, though actual precipitation making 
+it to the ground has been limited here. In SUN, we have snow 
+falling, reducing VIS and CIGs to IFR conditions and little 
+improvement is expected there throughout the night and Thursday 
+morning. By the afternoon, a short break is expected at SUN, so 
+there looks to be a short window of improved conditions before the 
+next round of snow moves into the area. Showers are in the forecast 
+on and off throughout Thursday at the rest of our terminals with 
+switches between rain and snow, though rain is expected in the 
+afternoon as we briefly warm above freezing. Uncertainty still lies 
+in our downsloping winds being enough to dry us out or if 
+precipitation will overcome it. In the mid morning to early 
+afternoon, snow showers become more likely around DIJ, but more 
+sustained snowfall should arrive after 00Z Friday there.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 PM MST this evening for 
+IDZ073>075.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...AMM

@@ -1,0 +1,106 @@
+FXUS02 KWBC 121927
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+227 PM EST Thu Nov 12 2026
+
+Valid 12Z Sun Nov 15 2026 - 12Z Thu Nov 19 2026
+
+...Overview...
+
+An amplified upper level flow pattern will be in place next week.
+Multiple rounds of troughing will move through the West, allowing
+for rain and mountain snow, which could eventually spread into the
+central U.S. by midweek. Chilly weather is expected for the East
+underneath initial upper troughing and a lingering Canadian surface
+high early in the week, moderating after that. Meanwhile warmer
+than average temperatures are likely for the north-central U.S. as
+an upper ridge sets up ahead of the western troughs. A southern
+stream shortwave/low is forecast to undercut the ridge and bring
+rain and scattered thunderstorms across the southern Plains Sunday
+and the Gulf Coast as it moves east.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance is generally agreeable with the pattern described 
+above through much of the period. This includes the trough exiting 
+from the East, the southern tier shortwave, and the first trough 
+diving across the West Coast early week and pivoting/lifting 
+through the Four Corners states into the northern Plains midweek, 
+pushing upper ridging eastward. Then models agree in principle that
+an upper low should dive south from the northeast Pacific and set 
+up just west of the Pacific Northwest midweek, with an accompanying
+surface low/frontal system. There are more model differences with 
+the exact placement/timing and strength of the low by Wednesday-
+Thursday. The 12Z ECMWF, CMC, and AIGFS are a little stronger and 
+south of the shallower GFS. 
+
+The WPC forecast used a blend of the dynamical/AI models early in 
+the period. Increased the proportion of ensemble means as the 
+period progressed as model spread increased especially in the 
+Pacific/West Coast by the end of the period. 
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of moderate to occasionally heavy precipitation 
+are forecast for the West as frontal boundaries and moisture plumes
+affect the region. One relatively strong front will bring a round 
+of precipitation to the West Coast on Sunday, including lowering 
+snow levels for mountain snow in the Cascades/Sierra Nevada. 
+Moisture from this system reaches the Great Basin and then the 
+Rockies on Monday and Tuesday, spreading lower elevation rain and 
+higher elevation snow there. While the details are uncertain, some 
+rain and snow may reach the northern Plains by midweek with rain 
+farther south. The Pacific Northwest can expect persistent 
+precipitation into early next week as another upper low sets up 
+just to its west, which will push into California by Tuesday and 
+especially Wednesday.
+
+A low pressure/frontal system traversing the southern tier of the 
+nation to the south of a broad east-central to eastern U.S. surface
+high will result in the development of moderate to locally heavy 
+rainfall in eastern Texas and Louisiana Sunday. Some rain is 
+forecast to spread across the Gulf Coast and Florida as the week 
+progresses, but the heaviest rainfall appears to stay offshore.
+
+Cooler than average high temperatures will be the norm across 
+California into the central Great Basin underneath upper troughing 
+next week. The broad surface high centered in the Ohio Valley and 
+vicinity early next week will bring chilly temperatures to the 
+South and East. Highs in the 50s in portions of Texas are more 
+typical of January, and frost/freeze hazards will be a concern for 
+portions of the Southeast and Mid-Atlantic Sunday morning. 
+Meanwhile the north-central U.S. is the primary region that can 
+expect above normal conditions during the period under the upper 
+ridge, with widespread highs in the 50s. The warmer than average 
+temperatures should gradually spread east and south later next 
+week.
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

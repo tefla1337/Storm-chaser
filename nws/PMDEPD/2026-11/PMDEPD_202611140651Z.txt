@@ -1,0 +1,112 @@
+FXUS02 KWBC 140651
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+151 AM EST Sat Nov 14 2026
+
+Valid 12Z Tue Nov 17 2026 - 12Z Sat Nov 21 2026
+
+
+...Overview...
+
+An amplified upper level flow pattern will be in place next week 
+with troughing over the East initially and multiple rounds of 
+troughing over the West. This brings widespread rain and mountain 
+snow, which could eventually spread into the central U.S. by mid to
+late week. In between, warmer than average temperatures are likely
+for the north-central U.S. as an upper ridge sets up ahead of the 
+western troughs, spreading eastward late week. A southern stream 
+shortwave moving slowly through the Southeast may keep rain and 
+scattered thunderstorms in the forecast for the Gulf Coast states 
+and Florida early in the week.
+
+
+...Guidance/Predictability Assessment...
+
+Guidance continues to show good agreement the first half of the 
+week with a departing trough in the East, and an initial trough 
+pivoting/lifting through the Four Corners states into the northern 
+Plains by midweek. A general model compromise worked well through 
+midweek.
+
+After Wednesday, guidance still struggles with details, placement,
+and timing of an upper low as it enters the West late Wednesday or
+Thursday. GFS is slower with the low as it moves into California, 
+but then eventually catches up by the end of the period as the wave
+lifts into the Central U.S.. Towards the end of the period, ECMWF 
+becomes an outlier wanting to maintain some connection with this 
+system and another upper low/trough off the West Coast next 
+Saturday, while the other guidance is more separated with distinct 
+ridging in between. ECENS mean generally follows suit with the 
+ECMWF. Trended towards a heavier blend of the ensemble means with 
+the EC-AIFS late period.
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of moderate to locally heavy precipitation are 
+forecast for the West as frontal boundaries and moisture plumes 
+affect the region. One relatively strong front will be moving 
+through the West on Tuesday, spreading lower elevation rain and 
+higher elevation snow across the Great Basin and Rockies. While the
+details are uncertain, some rain and snow may reach the northern 
+Plains by midweek with rain farther south. The Pacific Northwest 
+can expect persistent precipitation into early next week as another
+upper low drops down the coast, pushing into California by 
+midweek. This brings more widespread rain and mountain snows across
+the West, including heavy snow potential in the Sierra Nevada with
+the upper low overhead. Heavy rain potential is increasing across
+especially California on Wednesday, where WPC has a Marginal Risk
+on the Excessive Rainfall Outlook. Rain chances could get renewed 
+in the central U.S. ahead of the trough with snow possible on the 
+north and west side of a surface low later in the week as well.
+
+A low pressure/frontal system traversing the Gulf to the south of 
+a broad east-central to eastern U.S. surface high will result in 
+rainfall spreading across the Gulf Coast and Florida early next 
+week, with the heaviest rainfall mostly offshore. Rain is forecast 
+to linger into at least the east coast of Florida for midweek and 
+beyond.
+
+Cooler than average high temperatures will remain across 
+California into the central Great Basin underneath upper troughing 
+next week. The broad surface high centered in the Ohio Valley and 
+vicinity early next week will bring chilly temperatures to the 
+South and East. Highs in the 50s in portions of Texas are more 
+typical of January, and frost/freeze hazards could be a concern for
+portions of the Southeast and Mid-Atlantic for the early part of 
+next week. Meanwhile the north-central U.S. can expect above normal
+conditions during the period under the upper ridge, with 
+widespread highs in the 50s. The warmer than average temperatures 
+should gradually spread east and south later next week, moderating 
+conditions across the East.
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+$$

@@ -1,0 +1,51 @@
+FXUS65 KPIH 060937
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+237 AM MST Sun Dec 6 2026
+
+.KEY MESSAGES...
+
+- Patchy morning fog and low stratus in the Snake River Plain
+  today.
+ 
+- Dry conditions tomorrow through Tuesday.  
+
+- Colder temperatures persist through the first part of next
+  week
+
+&&
+
+.DISCUSSION...
+Issued at 224 AM MST Sun Dec 6 2026
+
+Not expecting significant impacts through the next week.
+Expecting mainly dry and seasonably cool conditions through
+Tuesday. May see a return to mainly mountain snow showers
+Wednesday and Thursday with some warming and above normal
+temperatures expected with low elevation highs back into the 
+40s. Models indicate strong winds Friday with a cold frontal 
+passage and much colder conditions Friday into Sunday. 
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z MONDAY/...
+Issued at 918 PM MST Sat Dec 5 2026
+
+Models show skies clearing overnight but no strong indications 
+of low stratus or fog developing. If any were to develop, looks 
+like it would be isolated and temporary. Winds should remain 
+light through Sunday.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...13

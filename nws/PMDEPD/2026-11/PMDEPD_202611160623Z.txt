@@ -1,0 +1,118 @@
+FXUS02 KWBC 160623
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+123 AM EST Mon Nov 16 2026
+
+Valid 12Z Thu Nov 19 2026 - 12Z Mon Nov 23 2026
+
+...Heavy rain and heavy mountain snow likely in California into 
+Thursday...
+
+
+...Overview...
+
+The upper level flow pattern across the CONUS during the upcoming 
+medium range period will remain amplified with mean troughing over 
+the West and an upper ridge shifting across the East. By Thursday, 
+an upper low and associated atmospheric river will be bringing 
+widespread heavy rain and snow to especially California, spreading 
+across the West and eventually the Central U.S. with time. 
+Additionally, a weak cutoff upper low over the Southeast will 
+provide support for showers and thunderstorms initially across 
+Florida, but possible up the East Coast with very uncertain coastal
+low development. Another upper trough moves into the West late 
+next weekend, with another round of rain and mountain snows.
+
+
+...Guidance/Predictability Assessment...
+
+Model agreement is good with the timing of a shortwave into the 
+Upper Midwest on Thursday and also the upper low moving into 
+California. By the weekend, there remains some timing differences 
+as this trough opens up over the West and Plains, but better 
+agreement than in past model runs. The next trough enters the West 
+Coast by next weekend, with increasing uncertainty into early next 
+week with the evolution and eastward track of shortwave energy. The
+ECMWF seemed an outlier with wanting to lift energy more northward
+through the Northwest, rather than eastward into the north-central
+U.S. like the better consensus at this time. Ensemble means 
+generally support their deterministic counterparts, increasing 
+uncertainty. WPC preferred a blend towards the non-ECMWF consensus.
+
+
+Models the past few cycles have trended towards a possible 
+leftover weak upper low lingering over Florida. As energy from the 
+West moves eastward and eventually picks up this low, it looks to 
+spin up a surface low off the Southeast coast. There is 
+considerable uncertainty in the strength and track of this surface 
+low and 00z guidance tonight seems to be trending closer to the 
+coast, increasing the threat for coastal impacts along the 
+Southeast coast. There are still at least a couple pieces of 
+guidance well offshore, including the 00z ECMWF. The WPC forecast 
+trends slightly closer to the coast tonight, compared to 
+continuity.
+
+
+...Weather/Hazards Highlights...
+
+The initial shortwave lifting into the north-central U.S. on 
+Thursday may spread some light precipitation across parts of the 
+Great Lakes. The most impactful system during the period will be an
+atmospheric river to bring moderate to heavy rainfall for coastal 
+and portions of interior California beginning at the end of the 
+short range period and continuing into Thursday. Heavy snow is also
+likely in the mountains, especially the Sierra, parts of Utah, and
+the San Juans. Lesser amounts of rain and snow are forecast to 
+spread across the rest of the Intermountain West, and then 
+precipitation should move out into the Plains late week. Snow is 
+possible on the north and west side of the surface low/frontal 
+system, and the northern/central High Plains may need to monitor 
+this snow potential. High winds are also expected behind the 
+frontal system across the Plains Friday- Saturday. Another trough 
+into the West next weekend may bring another round of rain and 
+mountain snows to California beginning Saturday. 
+
+Rain is forecast to continue into the medium range period for the 
+east coast of Florida with a lingering trough and potential wave of
+low pressure nearby. Localized flooding is possible especially in 
+urban areas. Surface low development off the Southeast coast may 
+track close enough to bring at least rounds of rainfall, but 
+possibly also coastal wind and flooding concerns as well. This is 
+all entirely dependent on how close to the coast the low tracks, 
+and while there seems to be a trend towards a closer pass, there 
+remains a fair amount of guidance still well offshore.
+
+Cooler than average high temperatures will remain across 
+California into the central Great Basin underneath upper troughing.
+Meanwhile, warmer than average temperatures should overspread the 
+eastern half of the country, with the warmest anomalies located 
+over the Upper Midwest and Great Lakes. 
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+$$

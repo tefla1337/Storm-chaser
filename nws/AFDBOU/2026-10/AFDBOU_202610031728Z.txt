@@ -1,0 +1,81 @@
+FXUS65 KBOU 031728
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1128 AM MDT Sat Oct 3 2026
+
+.KEY MESSAGES...
+
+- Dry and unseasonably warm weather returns for the majority of
+  the week ahead. Record/near record warmth next Monday.
+
+- A few showers expected Tuesday as a weak disturbance moves 
+  across. 
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1121 PM MDT Fri Oct 2 2026
+
+Tonight's temperatures will dip into the lower 50s for the plains 
+with mid 20s to upper 30s in the mountains and valleys. There is 
+also the chance for some patchy fog/low clouds Saturday morning 
+mainly from Limon southward. Saturday will be warm and dry as the 
+ridge builds overhead. It will be breezy in the plains, 20-30 kts, 
+as a weak cold front pushes through during the day. Due to these 
+gusty and dry conditions, elevated fire weather conditions are 
+expected for a few hours in the afternoon near the Cheyenne Ridge 
+area with the passage of the front. Sunday will see a slight drop in 
+temperatures due to the passage of the front, but still above normal 
+in the upper 70s and low 80s is likely for most of the urban 
+corridor and plains. An isolated shower/storm in the high county 
+can't be ruled out.
+
+Monday temperatures heat up again to near record for Denver. Current 
+forecasted temperature is 86 and that would put us just one degree 
+shy from the daily record set in 2024 at 87 degrees. Elsewhere, we 
+should reach the mid/upper 80s with Greeley nearing 90 degrees. A 
+weak disturbance in the ridge is still on track to push across the 
+state Tuesday. We currently have a 20-30% for an isolated shower or 
+weak storm across the high country. With a focus on the Central 
+Mountains, such as Clear Creek and Summit Counties. Ensemble 
+guidance is in great agreement for PWATs in the plains to be fairly 
+low (0.3-0.5), but with some forcing from the shortwave we may see a 
+few showers attempt to make it into the Palmer Divide area. 
+
+Wednesday through Friday deterministic and ensemble guidance 
+maintain great agreement for a upper level ridging pattern to 
+settle in. This means our temperatures should stay above normal in
+the low/mid 80s through the end of next week with dry weather. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Sunday/...
+Issued at 1122 AM MDT Sat Oct 3 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Winds have shifted to the north and speeds with steadily
+increase over the coming hours, favoring a NNE direction with
+gusts approaching or slightly exceeding 20 kts at times at KDEN. 
+Expect a transition towards more NE- erly flow (040-050) by around
+21Z this afternoon, with the strongest gusts expected in the mid 
+to late afternoon period, potentially nearing 25 kts. 
+
+Expect relatively quick weakening and veering towards SE flow
+between 00-02Z, before southerly drainage becomes more established
+overnight. Said drainage will be light initially, but speeds are
+expected to increase between 10-14Z, climbing to 11-15 kts for
+KDEN.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Schnell
+AVIATION...BRQ

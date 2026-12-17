@@ -1,0 +1,101 @@
+FXUS02 KWBC 210800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Sat Nov 21 2026
+
+Valid 12Z Tue Nov 24 2026 - 12Z Sat Nov 28 2026
+
+
+...Dynamic system to bring heavy rainfall and strong winds to the
+East Coast, while potentially producing wintry weather over 
+portions of the interior mid-to-late next week...
+
+...Wet Pattern for Northern California/Pacific Northwest...
+
+
+...Overview...
+
+The medium range period starts off on Tuesday with troughing in the
+Northeast, a disturbance over the Plains and diffluence over the
+West Coast. The Northeast system kicks out into the Canadian
+Maritime/Western Atlantic by Wednesday, while the Central U.S.
+shortwave goes on to amplify as it propagates into the
+Midwest/Great Lakes through late next week. This amplified trough
+will be responsible for spawning a surface low pressure system that
+brings impacts to the East Coast through Thanksgiving day.
+Meanwhile, the diffluent pattern in the West will yield moderate to
+heavy precipitation across the Pacific Northwest next week. Once
+the energy associated with the aforementioned system moves into the
+Plains late next week the overall pattern will amplify leading to a
+pronounced ridge in the West and a trough over the Central U.S..
+
+
+...Guidance/Predictability Assessment...
+
+Models are fairly agreeable through day 4 regarding the overall
+synoptic pattern across the CONUS. The strength of the amplifying
+Central U.S. trough becomes the main aspect of uncertainty over 
+the CONUS based on a cluster analysis of the available ensemble 
+guidance. How deep the trough gets will determine how impactful the
+East Coast storm becomes mid-to-late next week. The Euro suite,
+AIGEFS and AIGFS cluster well together throughout the period,
+therefore they're favored in the blend through day 5. The ensemble
+means are required to mitigate the very dispersed deterministic
+models beyond day 5.
+
+
+...Weather/Hazards Highlights...
+
+An approaching East Pac. low pressure system is expected to bring
+heavy rain and strong winds from northern California up through the
+Pacific Northwest Coast on Tuesday and Wednesday before the threat
+shifts north to just the Pac NW coast through the rest of the week.
+
+A frontal wave draped across Florida on Tuesday will begin to lift
+northward as the upstream pattern amplifies mid-week.
+
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

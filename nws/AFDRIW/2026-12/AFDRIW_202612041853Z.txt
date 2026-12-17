@@ -1,0 +1,146 @@
+FXUS65 KRIW 041853
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1153 AM MST Fri Dec 4 2026
+
+.KEY MESSAGES...
+
+- Snow is beginning across western Wyoming early this morning as
+  an impactful weather system approaches. This snow will spread
+  east this morning making it east of the Continental Divide late
+  this morning.
+
+- The weather system will slowly push east with accumulating
+  snow across the area through Sunday morning. Highest amounts
+  will be focused across central portions of the area.
+
+- Winter Storm Warnings and Winter Weather Advisories have been
+  issued for portions of the area for snow and wind.
+
+- The coldest temperatures of the season are on the way next
+  week behind this weather system with lows in the single digits
+  for most locations Sunday night through Wednesday night.
+
+&&
+
+.DISCUSSION...
+Issued at 217 AM MST Fri Dec 4 2026
+
+The large weekend weather system has begun impacting the area this 
+morning. It will bring a good amount of moisture to the area with 
+PWAT's up to half an inch initially. This system is expected to 
+track along the Utah, Wyoming, Colorado border as it pushes eastward 
+slowly today through Sunday. This track would favor central portions 
+of the area for the highest snowfall totals as precipitation should 
+be mostly snow based on the temperatures associated with this 
+weather system. There should be a period of a rain/snow mix Friday 
+afternoon into Friday evening for the lowest elevations from 
+Riverton to Casper before it changes over to all snow for good 
+Friday night. Total snow amounts have increased again for this event 
+with this evening's update. Due to this the Advisories for the Wind 
+River Basin have been upgraded to Warnings, the Watches for eastern 
+zones have been upgraded to Warnings and Advisories have been added 
+to the Cody Foothills, Washakie County in the Bighorn Basin, and 
+Johnson County. 
+
+The NBM has been steadily increasing snow amounts as this event 
+nears, which makes sense as Hi-res models have noticeably higher 
+snowfall totals for much of the area. It is hard to ignore these 
+models and their higher snowfall amounts. Looking at the weather 
+parameters as this system moves through it appears more favorable 
+for upslope favorable locations from the Wind River Basin to Casper. 
+Model guidance has also trended toward a longer duration event by 
+about 6 hours for central and eastern portions of the area as the 
+low gets slightly delayed in its shift southeast. Some thought on 
+more possible highlight changes are as follows: The southern Johnson 
+County zone may need to be upgraded to a Warning and if amounts 
+increase slightly for northern Johnson County as some of the Hi-res 
+models are showing then this zone may need to be upgraded as well 
+due to the intensity of the wind Saturday night. There are also 
+indications that snow amounts could be substantially higher for the 
+Upper Green River Basin and Foothills zones, so an upgrade to a 
+Warning may be needed there as well. For now there remains enough 
+uncertainty in these areas to stick with Advisories for now. Overall 
+the official forecast is actually near the lower end of the range of 
+snowfall amounts with the 50th percentile noticeably higher for 
+central portions of the area. In short, this means the forecast is 
+most likely lower than what the actual snow totals will be for many 
+of locations that are favored for the higher snow totals.
+
+This weather system will bring cold air with it as it moves through 
+the area, which will be enhanced by snowpack. This will lead to the 
+coldest temperatures of the season For most of the area next week. 
+Low temperatures will drop into the single digits for most beginning 
+Sunday night with highs well below freezing. The warmest locations 
+should be Cody and Buffalo where some downsloping wind will warm 
+things a bit. Behind this weather system general troughing will 
+occur as another system drops south early in the week. This weather 
+system looks like it will move quickly and stay west of the area as 
+it heads south, with little to no impacts to the area. By mid-week 
+some warming should occur as a transient ridge sets up. Another 
+quick moving weather system should push through around Wednesday, 
+but the strength and location of this low are not clear yet. Beyond 
+that another transient ridge late week before a general troughing 
+pattern emerges for next weekend and possibly beyond.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1153 AM MST Fri Dec 4 2026
+
+A winter storm moving in will lead to extended periods of MVFR to 
+IFR conditions at terminals through the period. Snow will continue 
+wrapping into the area cyclonically as the low passes across 
+southern Wyoming through Saturday. Impacts will be seen at all 
+terminals, though most persistently at KLND and KRIW. The heaviest 
+snow in this period will be tonight across central Wyoming. Other 
+terminals will see breaks at times back to high MVFR or even VFR 
+conditions, though lower ceilings are expected to keep conditions 
+much of the time in MVFR even when snow is not falling. Wind will 
+generally be east to northeasterly, strongest at KRKS with gusts 
+over 20 knots after sunset. Mountain obscurations are expected 
+through the period.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 8 AM MST Saturday for WYZ001-002-
+012.
+
+Winter Weather Advisory until 5 AM MST Sunday for WYZ003.
+
+Winter Weather Advisory from 5 PM this afternoon to 5 AM MST 
+Sunday for WYZ005-006-008-009.
+
+Winter Weather Advisory until 5 AM MST Sunday for WYZ007.
+
+Winter Weather Advisory from 5 AM Saturday to 8 AM MST Sunday 
+for WYZ010.
+
+Winter Weather Advisory from 5 PM this afternoon to 8 AM MST 
+Sunday for WYZ011.
+
+Winter Weather Advisory until 2 AM MST Sunday for WYZ014.
+
+Winter Storm Warning until 2 AM MST Sunday for WYZ015.
+
+Winter Storm Warning until 5 AM MST Sunday for WYZ016>018.
+
+Winter Storm Warning until 8 AM MST Sunday for WYZ019-020-022.
+
+Winter Storm Warning until 5 PM MST Saturday for WYZ024.
+
+Winter Weather Advisory until 11 AM MST Saturday for 
+WYZ025>027.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...Myers

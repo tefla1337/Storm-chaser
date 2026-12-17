@@ -1,0 +1,82 @@
+FXUS65 KSLC 141121
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+420 AM MST Mon Dec 14 2026
+
+.KEY MESSAGES, Issued 1033 PM MST Sun Dec 13 2026...
+
+
+  
+- Light snowfall tonight with minor accumulations possible with
+  the best chances in Cache Valley.
+
+- Another cold front will graze northern Utah Tuesday evening
+  bringing a quick burst of snow to northern Utah around the
+  evening commute.
+
+
+&&
+
+.DISCUSSION, Issued 1033 PM MST Sun Dec 13 2026...
+Light snow has pushed into northern Utah, but so far
+it has been too light to accumulate, even though surface
+temperatures are plenty cold. Most of this activity will continue
+overnight, but guidance has backed off on multi-inch 
+accumulations. A few tenths is the most likely outcome with
+potentially over 1" in Cache Valley. Light snow will gradually
+diminish during the day tomorrow as the wave responsible for it
+slides further south and east.
+ 
+A shortwave ridge will build into the area Monday night into
+Tuesday bringing highs in most valley locations back above
+freezing (30s and low 40s). This will be short-lived as another
+cold front pushes through on Tuesday night. The current timing
+with the most recent guidance has this front moving through
+northern Utah in time for the evening commute. Guidance has a
+pretty tight spread on snow totals with this front with the
+25th-50th percentile between 0.5-1.0" for KSLC. The high end
+members are only 2-3" so the ceiling with this front is pretty
+low, but it will usher in some reinforcing cold air pushing
+temperatures down ~5 degrees on Wednesday compared to Tuesday.
+
+Another grazing shortwave moves by to the north on Thursday with
+almost no CAN or EC members bringing any moisture, and the few
+GEFS members aren't anything substantial. Zonal flow will setup
+late in the week and into the weekend with a gradual warming
+trend. This is all ahead of a trough by early next week that could
+be the coldest air of the season along with more snow. Right now
+median H7 temps with this airmass are -17C.
+
+
+&&
+
+.AVIATION...
+
+KSLC...OVC to BKN VFR CIGS around 3-6 kft largely persist through 
+the TAF period. There is around a 10% chance of a light snow shower 
+through Monday morning. South to southwest winds are expected to 
+continue, though there is a 20-30% chance of a period of northerly 
+to variable winds early to mid afternoon.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A grazing system will bring a 
+10-30% chance of light snow showers to far northern terminals 
+through late Monday morning. This system will also maintain OVC to 
+BKN CIGS around 2-6 kft. At southern terminals, system is expected 
+to at most bring a period of SCT to BKN VFR CIGS Monday afternoon
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,93 @@
+FXUS65 KPIH 022342
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+442 PM MST Wed Dec 2 2026
+
+.KEY MESSAGES...
+
+- Lingering low clouds to persist into the evening. Warmer and 
+  dry conditions expected tonight and Thursday.
+
+- Next round of precipitation arrives Thursday night with more
+  rain and snow. Snow levels will likely reach valley floors
+  Friday night into Saturday.  
+
+- Dry and cool Sunday into next week.
+
+&&
+
+.DISCUSSION...
+Issued at 121 PM MST Wed Dec 2 2026
+
+Current satellite shows low cloud cover over much of eastern Idaho. 
+Precipitation has come to an end, but residual moisture and light 
+winds will contribute to persistent low cloud cover over the Snake 
+River plain and southeast portions of the CWA. Expecting slow but 
+gradual erosion of the cloud deck as we progress into the evening. 
+As the system progresses eastward, drier and mild conditions are 
+expected across the region for the rest of the day into Thursday 
+morning, providing a brief break in the active weather.
+
+Another potent upper level low will move inland Thursday morning, 
+leading to widespread precipitation beginning Thursday night. Snow 
+levels at precipitation onset are elevated, likely greater than 
+6,000 ft. A cold front is slated to move through the region Friday, 
+lowering snow levels to valley floors by Friday evening. Snow 
+showers will linger going into Saturday morning, but the system 
+eventually clears out by Saturday evening.
+
+Uncertainty exists regarding amounts, especially in the southern 
+portion of the region where QPF is expected to be maximized.  At 
+this range snow amounts favor greater than 6 inches for higher 
+elevations and 1 to 2 inches for valley floors. A Winter Weather 
+Advisory may be needed if trends support a snowier solution. For the 
+central mountains, current NBM 48 hour guidance suggests 1-3 inches 
+for valley locations, and 4 to 8 inches for higher locations 
+including Galena Summit. Heaviest precipitation looks to fall in the 
+Thursday night into Friday time window. Complexities start to come 
+into play for valley locations. Deterministic guidance is all over 
+the place with amounts, so sticking with probabilistic guidance at 
+this range, which is painting around 1 to 2 inches for the Snake 
+Plain. As the system departs Saturday, winds aloft shift NW, so will 
+need to watch for upsloping and the chance for convergence bands in 
+the southern portion of the area. However, confidence remains low on 
+this outcome.
+
+Later into the weekend and early next week, temperatures are 
+expected to return to seasonal averages. The pattern will remain dry 
+through at least the middle of next week, giving eastern Idaho a 
+break from quite an active pattern
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z FRIDAY/...
+Issued at 431 PM MST Wed Dec 2 2026
+
+Weak high pressure ridging is over southeast Idaho bringing 
+light winds and sinking air behind a very moist exiting system. 
+As a result there is low CIGS/VIS developing across all sites 
+except SUN. Expect IFR conditions most of the evening for all 
+sites except SUN, where dry northerly flow should prevail. 
+Models do show winds increasing slightly by mid to late tomorrow
+morning ahead of an approaching system. Also, models show upper
+level clouds moving in as well by late morning ahead of this
+system. The stronger winds and upper level clouds should bring 
+better conditions by mid morning. Models show all sites becoming
+VFR by late tomorrow morning into early tomorrow afternoon. 
+However, these VFR conditions will be short-lived. The next 
+system hits SUN by early tomorrow evening bringing back MVFR/IFR
+conditions.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/McKaughan
+AVIATION...TW

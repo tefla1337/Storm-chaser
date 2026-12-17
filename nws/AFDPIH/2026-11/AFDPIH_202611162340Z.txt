@@ -1,0 +1,113 @@
+FXUS65 KPIH 162340
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+440 PM MST Mon Nov 16 2026
+
+.KEY MESSAGES...
+
+- Rain and snow spreads across central and eastern Idaho tonight
+  through Wednesday morning
+
+- Snow levels start above 7000ft and drop to lowest valleys
+  floors by tomorrow, with impactful snow above 6000-7000ft
+
+- Colder and unsettled weather persists throughout the rest of
+  the week
+
+&&
+
+.DISCUSSION...
+Issued at 1115 AM MST Mon Nov 16 2026
+
+Rain and snow will spread across central and eastern Idaho in
+the next 24-30 hours, and exit our area Wednesday morning.
+Progression initially will be a bit slow, with the bulk of
+moisture falling over the central mountains south into northwest
+Utah and Nevada before sunrise...although some light
+precipitation may push to near I-15. By sunset Tuesday, the main
+band of precipitation will extend from near Malta through Monida
+Pass and east from there. An area of lingering precipitation
+will extend back across the central mountains, especially along
+and northeast of US 93. By Wednesday morning, it will confined
+to generally the eastern highlands. Current trends limit
+portions of the Magic Valley, Wood River Valley, and
+Challis/Pahsimeroi Valleys to around 0.10" or less. For most of
+rest of the Magic Valley, most of the Snake Plain, and remaining
+lower valleys...the latest forecast is in the 0.10-0.33" range. 
+For areas north and east of Idaho Falls, look for up to 0.50"
+down low. For our mountain ranges, the latest forecast has
+trended (like other area) to 0.30-0.65". We are looking for
+locally higher amounts around Pomerelle, the eastern highlands,
+and from Banner Summit north and west. In terms of snow, the
+forecast remains very tricky...especially for lower valleys and
+it is the usual race between colder air moving in and
+precipitation end. Right now, our warmer and lower valleys have
+little to no accumulation. This makes sense as we do have warm
+ground temperatures, and that "battle". We would not be
+surprised to at least a mix or wet snow falling and melting
+where accumulations are lowest. We will need to watch, at least
+in the Snake Plain, for higher accumulations toward Rexburg and
+St. Anthony where we may see 1-3". For the mountains, we are
+looking at 2-6" as a general forecast, with 6-8" above 8000ft
+(and mostly above 9000ft) across the Bear River Range, eastern
+highlands, central mountains, and around Pomerelle. This will be
+a wetter snow, so any wind really won't create additional
+impacts. Where we will see impacts (heavier snowfall rates
+leading to slick roads), we have issued WINTER WEATHER
+ADVISORIES. This includes areas above 7000ft in the Sawtooths,
+Pioneers, Boulders (this evening through tomorrow morning), and
+in the southeast corner in the Bear River Range (tomorrow
+afternoon and night). We also issued an advisory for the Island
+Park area and the Big Holes. There will likely some travel
+impacts across Island Park and higher passes for both areas.
+That advisory is for tomorrow afternoon and night. There is
+still some room for error as we have been mentioning for a few
+days. Some of the new higher resolution models and AI versions
+are cranking out an additional 0.20-0.5" in general with even
+more in some spots. 
+
+We should a short break later Wednesday, but we quickly return
+to occasional rounds of precipitation through early next week.
+Temperatures are expected to remain on the cool/cold side, so
+the potential for lower elevation snow is coming up. For a lack
+of a better term to use, trying to produce any definitive rain 
+or snow amounts beyond Wednesday is futile. With split flow and
+any track of stronger areas of low pressure, that is to be
+expected.  
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 440 PM MST Mon Nov 16 2026
+
+Slow moving system is working its way toward eastward over the next 
+36 hours. CIGS remain VFR but shift to MVFR with localized IFR 
+overnight as SHRA arrives from west to east. KSUN the first to turn 
+lower as early as 03-09Z, with KBYI, KPIH and KIDA shifting lower by 
+12-15Z Tuesday morning. Downslope southerly winds could hold off the 
+RA at PIH slightly longer until the frontal boundary passes through, 
+give or take a couple hours in either direction. Behind the cold 
+front, SUN transitions to SN/SHSN, with VIS and CIGS lowering to IFR 
+at that time.  Colder air is slower to work through the Snake Plain, 
+so anticipate a potential switch to RASN or SN at KPIH and KIDA 
+after 19Z, if the precipitation does not outrun the colder air. KDIJ 
+appears to be shadowed until after the frontal boundary arrives, so 
+maintaining VCSH until the boundary pushes by likely after 20Z with 
+conditions lowering to IFR for ceilings, visibility and snowfall.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 AM Tuesday to 5 AM MST 
+Wednesday for IDZ060-064-066.
+Winter Weather Advisory from 8 PM this evening to 11 AM MST 
+Tuesday for IDZ072>074.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...VLP

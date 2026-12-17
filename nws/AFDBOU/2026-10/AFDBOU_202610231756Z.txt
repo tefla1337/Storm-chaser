@@ -1,0 +1,125 @@
+FXUS65 KBOU 231756
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1156 AM MDT Fri Oct 23 2026
+
+.KEY MESSAGES...
+
+- Warm, dry, and breezy on Friday.
+
+- Cooler weather returns this weekend with chances for rain. An
+  overall drying trend emerging for most of the Denver metro and
+  I-25 corridor.
+
+- A cool start to next week, but a warming and drying trend likely
+  by mid-week.
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1125 PM MDT Thu Oct 22 2026
+
+A deep plume of moisture extends from south central Colorado into
+western New Mexico at the time of this AFD, and significant
+rainfall totals have been reported across much of southwest and
+southern Colorado over the past 24 hours. In our forecast area,
+there's been some scattered showers across the mountains and over
+the eastern plains (mainly Lincoln and Washington counties),
+though precipitation amounts have been very light so far. Guidance
+does attempt to push some of that more organized precipitation
+into our forecast area overnight, but the terrain blocking and
+downslope off the Front Range will likely prevent any meaningful
+rainfall from falling. The NAM is the only real exception to this
+but doesn't appear to be a very realistic scenario. A few light 
+showers will continue at times overnight with mostly cloudy skies 
+across the forecast area.
+
+Friday will likely end up as the warmest (and breeziest) day of
+the week, as the primary shortwave associated with the trough to 
+our west will lift off to the northwest. The flow aloft should 
+shift to a southwesterly direction, finally shunting the deeper 
+moisture plume off to the east of the state and advecting in the 
+much drier airmass currently over Arizona. There would still be
+just enough moisture aloft to support a couple virga showers in 
+our forecast area, but most of the day will feature partly cloudy 
+skies. Mid-level temperatures will still be warm and the weak 
+subsidence and downslope should promote highs in the mid 70s to 
+mid 80s across most of the lower elevations. A broad lee trough 
+extending from Denver through eastern Wyoming will keep winds a 
+bit lighter for the northern I-25 corridor, while most of the 
+Denver metro and eastern plains see some gusts of 30-40 mph during
+the afternoon hours. While we will see a drying trend, relative 
+humidity values should remain high enough to avoid any critical 
+fire weather conditions during the afternoon hours.
+
+Saturday will feature quite the change from this period of warmer
+weather. A cold front still looks likely to arrive just after
+sunrise on Saturday morning, with steady northeast surface winds
+expected through the day. As mentioned in numerous forecast
+discussions prior to this one, a cutoff low is expected to develop
+over the desert southwest (near the CA/AZ border) and lift into
+southeast Utah by late Saturday night. We'll see another period of
+moisture advection into the area with stronger south-southwest
+flow redeveloping during the day, leading to an increase in cloud
+cover and chances for showers by late Saturday afternoon. Guidance
+continues to hint at a near-surface dry layer that would prevent
+significant precipitation across most of the mountains and
+adjacent plains, with better chances for rain across far eastern
+Colorado in the better warm air advection/isentropic lift Saturday
+evening/night.
+
+There is a bit more uncertainty for Sunday, as guidance begins to
+split into two scenarios. Most of the extended range CAMs and
+regional models keep moisture/stratus across the forecast area,
+while some deterministic guidance (ECMWF) advects a drier airmass
+back into the region. Those drier solutions are much warmer with
+highs back in the 60s... while the moist/stratus solutions would
+keep highs closer to 50F. The current forecast is a bit of a
+compromise with a slight preference towards the cooler solutions
+at this time. The upper low is expected to shear out as it lifts
+through our forecast area Sunday night, but this could provide
+another period of weak ascent... and guidance generally attempts
+to produce some light rain and snow showers over the region Sunday
+night into Monday morning.
+
+Monday will be cool but generally dry in the wake of the trough, 
+with light flow aloft. The flow should turn southwesterly and 
+begin to strengthen by Tuesday or Wednesday ahead of the next 
+western CONUS trough. That approaching trough could lead to 
+another period of cooler/unsettled weather across the state by 
+late next week or next weekend... but that falls outside our 
+current forecast period.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Saturday/...
+Issued at 1144 AM MDT Fri Oct 23 2026
+
+Gusty south/southwesterly winds are present at all three TAF sites
+early this afternoon. Winds are expected to increase a bit 
+further for the mid afternoon, with gusts around 30 to 35kts. 
+Winds will start to weaken around 00Z, but we could still see a 
+few lighter gusts (around 20kts) stick around DEN until 02Z. 
+Models are struggling a bit with the winds late this evening and 
+early overnight. We could see light drainage winds, but we could 
+also see light and variable winds ahead of the approaching system.
+A cold front will move through the TAF sites around 15Z, bringing
+stronger northeast winds and lower ceilings. CIGs are forecast to
+drop to 6000ft or below at DEN by 17Z tomorrow. Right now, we do 
+expect APA and BJC to remain VFR through the morning, but ceilings
+will lower as we go through the morning and into tomorrow 
+afternoon.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...AP

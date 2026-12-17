@@ -1,0 +1,104 @@
+FXUS65 KGJT 010537
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1037 PM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Mostly dry and mild conditions continue through Tuesday.
+
+- Mountain snow and valley rain chances return Wednesday morning
+  through Thursday afternoon, favoring areas south of the I-70
+  corridor. The southwest San Juan mountains are favored for
+  better snowfall accumulations where 5 to 10 inches are
+  expected and a Winter Weather Advisory has been issued.
+
+- Unsettled weather will remain through the weekend and into
+  early next week, but most details remain uncertain at this
+  time.
+
+&&
+
+.DISCUSSION...
+Issued at 1037 PM MST Mon Nov 30 2026
+
+MOSTLY DRY AND MILD THROUGH TUESDAY:
+
+A weak shortwave is currently moving through the region, which
+will bring a chance of light snow showers primarily over the 
+Park Range overnight. Little to no accumulation is expected. Mid
+and high level clouds will continue to stream into the region 
+and remain overhead for Tuesday. Flow will shift southwesterly 
+ahead of a strong trough over Southern California. Despite the 
+cloud cover, southwesterly flow will warm temperatures to 5-10 
+degrees above seasonal normals.
+
+ACTIVE PATTERN FOR WEDNESDAY AND BEYOND:
+
+The deep trough moves inland over Southern California as a 
+closed low develops. Deterministic guidance are in good 
+agreement that the best moisture and forcing will remain south 
+of the forecast area. As the closed low moves across Arizona, 
+southwesterly flow ahead of it will favor upslope and snow 
+developing across the southwest San Juans Wednesday morning into
+the afternoon. The best QG forcing remains to our south across
+Arizona and New Mexico as this system tracks eastward with the
+low opening up and lifting northeast Wednesday evening into
+Thursday morning with lee side cyclogenesis over southeast
+Colorado by Thursday morning. This system is fairly progressive
+with conditions improving by late Thursday morning and precip
+coming to an end by Thursday afternoon with dry northerly flow
+behind it. Due to the warm Pacific nature of this system, rain 
+is expected for lower elevations primarily south of I-70 with
+snowfall accumulations favoring the southwest San Juan 
+mountains. Models have been more consistent on timing, track and
+amounts over the last several runs so decided to issue a Winter
+Weather Advisory for the southwest San Juan mountains for 5 to 
+10 inches of snow expected with locally higher amounts from 5 am
+Wednesday through 11 am Thursday. Lesser amounts are expected 
+for the rest of the mountain areas with the central Colorado 
+mountains seeing 2 to 5 inches possible. Amounts did come up 
+slightly for the northwest San Juans as well due to the 
+northerly orographics Wednesday night into Thursday morning as 
+the low passes overhead but felt less confident in advisory 
+criteria being reached here which will allow for later shifts to
+reassess. Regardless, travel will be impacted over the mountain
+passes due to snow especially over the San Juans but also as 
+far north as Vail Pass through Thursday morning.
+
+Dry northerly flow develops Thursday afternoon in the wake of 
+the departing low as shortwave ridging begins to build in. 
+Beyond Thursday, an active pattern persists as another system 
+moves in from the northwest on Friday. This system is expected 
+to be colder with less Pacific influence and would bring our 
+next chance for snow but exact details remain uncertain. Model 
+guidance begins to diverge past this weekend but the pattern is 
+expected to remain unsettled.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z WEDNESDAY/...
+Issued at 1037 PM MST Mon Nov 30 2026
+
+Broken mid and high level clouds will continue to stream into 
+the region. Some clearing is expected Tuesday afternoon. Winds 
+may gust to 15-20 kt Tuesday afternoon in some mountain valleys 
+such as KTEX. Despite the cloud cover, VFR conditions are 
+expected to persist throughout the TAF period.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory from 5 AM Wednesday to 11 AM MST 
+     Thursday for COZ019.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...MDA/RJ
+AVIATION...TGJT

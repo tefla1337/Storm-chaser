@@ -1,0 +1,140 @@
+FXUS65 KSLC 072056
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+256 PM MDT Wed Oct 7 2026
+
+.KEY MESSAGES..
+
+- A strong Pacific storm system will combine with deep tropical
+  moisture from now Hurricane Rachel to bring the threat of
+  widespread heavy rain to much of Utah as early as late Saturday
+  through at least Tuesday night.
+
+- The current track from the National Hurricane Center brings the
+  center of Post-Tropical Depression Rachel to the Utah-Arizona
+  border near St. George by 5 AM PST Monday, with the cone of
+  uncertainty including much of southern Utah. The main impacts
+  for Utah will be very heavy rainfall.
+
+- Current guidance suggests much of Utah will see between 1 to 2
+  inches of rain, with locally higher amounts in excess of 3
+  inches especially across southern Utah. This amount of rain will
+  increase the potential for flash flooding in prone areas such 
+  as recent burn scars and slot canyons.
+
+- There is a slight risk for excessive rainfall (level 2/4)
+  between Sunday 12Z and Monday 12Z, with the remainder of Utah in
+  a marginal risk (level 1/4). The excessive rainfall outlooks are
+  only issued through day 5, so expect additional periods of
+  marginal and/or slight risk beyond 12Z Monday as the forecast
+  progresses that far.
+
+&&
+
+.DISCUSSION, Issued 121 PM MDT Wed Oct 7 2026...
+Upper level ridging will continue to shift into Utah
+this afternoon. Meanwhile Hurricane Rachel continues to shift
+west across the eastern Pacific well offshore southern Baja 
+California. The current National Hurricane Center track brings the
+circulation of Post-Tropical Depression Rachel near St. George by
+5 AM PST Monday, with the cone of uncertainty for this track over
+much of southern Utah. Note this would be a Post-Tropical
+Depression, not a tropical storm or a hurricane. Thus, the wind
+potential is much more limited. 
+
+First, let's talk about what this means for the forecast. Looking
+at the 00Z and 12Z runs of the ensemble suite, confidence is high
+that tropical moisture from Rachel will combine with a Pacific 
+trough crossing into the West to bring a period of moderate to 
+heavy rain to much of Utah, beginning as early as Saturday 
+evening and continuing through at least Tuesday morning as the
+trough slowly crosses the West. Between the 07Z and 13Z cycles of
+the NBM, the 25th percentile of precipitation increased 
+substantially, signaling that the majority of the remaining "dry" 
+ensemble members are also shifting to represent the majority 
+solution.
+
+There is also a subset of ensemble members that indicate a shallow
+front will combine with polar and sub-tropical jet coupling to
+bring a period of heavy rain to more northern locations, somewhere
+between southern Idaho and northern Utah Sunday night into Monday
+morning. Now, even with modeling advances in 2026, the location of
+a mesoscale banding feature such as this will be a low confidence
+forecast this far out, but it is something that should be 
+monitored. 
+
+Right now, the 25th to 75th percentile forecast precipitation
+range would bring a general 1 to 2 inches of rain throughout much
+of Utah and Uinta County, WY by Tuesday morning. Locally, some 
+locations such as southwestern Utah and northern Utah may see in 
+excess of 3 inches. More about the impacts on area rivers, 
+streams, etc will be in the hydrology section.
+
+There is more spread on how quickly this upper level trough ejects
+into the Rockies, with most of the guidance favoring a slower 
+system and thus moderate to heavy rain continuing beyond 
+Tuesday...with a subset of these members ingesting additional 
+tropical moisture from TD Twenty-E into eastern Utah. We will need
+to watch this, as well, given the area will likely already be 
+quite saturated from the tropical moisture associated with Rachel.
+
+&&
+
+.HYDROLOGY...With widespread precipitation of 1 to 2 inches,
+locally in excess of 3 inches between late Saturday and Tuesday
+morning, expect all area waterways including streams, rivers,
+normally dry washes, creeks, and slot canyons to have rising, 
+fast flows by Sunday. Current forecasts do not bring any rivers to
+flood stage, but this will be monitored as the fine details of
+heavy rain bands become more confident. Those with interests near
+rivers, streams, creeks and recent burn scars should closely
+monitor the forecast over the next several days. Those with
+outdoor plans Sunday onward that include any travel near waterways
+across Utah should consider alternate plans. 
+
+
+&&
+
+.AVIATION, Issued 121 PM MDT Wed Oct 7 2026...
+
+KSLC...The SLC terminal will see VFR conditions through the evening 
+with some scattered clouds. Northwest winds are expected to shift 
+back to the south between 03Z and 05Z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see VFR 
+conditions through the evening. Cumulus clouds will continue to 
+develop over the higher terrain through the evening, with a few 
+showers and thunderstorms. Any storms that develop could produce 
+gusty and erratic thunderstorm winds, lightning, and brief 
+mountain obscurations. Away from thunderstorms, winds will be 
+light and terrain driven. 
+
+&&
+
+.FIRE WEATHER, Issued 126 PM MDT Wed Oct 7 2026...
+After a dry and warm period, a Pacific system
+will combine with landfalling now Hurricane Rachel to bring a 
+period of widespread moderate to heavy rainfall as early as 
+Saturday evening, continuing into at least Tuesday morning. Some 
+areas above 10,000 feet will see light snow accumulations, 
+particularly Monday night into Tuesday morning. Additional 
+precipitation may occur Tuesday into Wednesday...and potentially 
+into the late week period depending on the speed of this Pacific 
+system and the integration of additional tropical moisture from a 
+second tropical system. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+Kruse/Traphagan
+
+For more information from NOAA's National Weather Service 
+visit... http://weather.gov/saltlakecity

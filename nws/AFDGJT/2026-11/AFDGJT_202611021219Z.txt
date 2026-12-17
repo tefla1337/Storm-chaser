@@ -1,0 +1,121 @@
+FXUS65 KGJT 021219
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+519 AM MST Mon Nov 2 2026
+
+.KEY MESSAGES...
+
+- Several rivers across SW Colorado are forecast to crest
+  overnight Sunday into Monday.
+
+- The San Juan River at Pagosa Springs is forecast to reach
+  major flood stage which has prompted the continuation of the
+  Particularly Dangerous Situation Flood Warning for that area. 
+
+- A cold frontal passage will occur overnight Sunday into
+  Monday, driving mountain snowfall at and above pass level.
+  Morning commutes could be slick and slushy. 
+
+- Widespread precipitation chances diminish Monday morning, 
+  with drier conditions expected Tuesday.
+
+&&
+
+.DISCUSSION...
+Issued at 927 PM MST Sun Nov 1 2026
+
+SUNDAY INTO MONDAY:
+
+A cold front pushing across eastern Utah and western Colorado 
+tonight will usher in a cooler air mass, holding temperatures below 
+the seasonal averages to kick off the workweek. 
+
+Widespread precipitation will continue across the region overnight 
+before tapering off from southwest to northeast Monday afternoon and 
+evening. An additional 0.5-1" of rainfall remains possible across 
+the higher terrain of the San Juans and adjacent valley basin 
+through early Monday. With snow levels dropping behind the front, 
+snow across the high passes will lead to slick and slushy travel 
+during the Monday morning commute. In the northern Divide mountains, 
+ensemble and deterministic guidance consistently depict 4 to 8 
+inches of accumulation above 9000 ft. through Monday evening; 
+consequently, the Winter Weather Advisory has been expanded 
+northward to account for these localized travel impacts. 
+
+Hydrologic impacts will peak during the overnight hours into Monday 
+morning as area rivers approach crest levels. While precipitation 
+chances diminish late Monday, rivers will remain near or above 
+bankfull well after the rain ceases. Please refer to the hydrology 
+section below for specific river stage and crest forecast 
+information. 
+
+THE REST OF THE WEEK:
+
+Drier conditions return Tuesday and temperatures will also continue 
+to hover below normal for the better half of the work week. A quick 
+moving clipper system has the potential to bring some light showers 
+to the region mid to late next week, although models don't have the 
+best grasp on this as of yet, so details remain vague.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 425 AM MST Mon Nov 2 2026
+
+Scattered to widespread light showers continue across the 
+region with associated MVFR to IFR conditions. As colder air 
+moves into the region through the day, the showers will change 
+over to snow above 8000 ft. Look for shower to move east of the 
+divide after 00Z. Winds will be west to northwest at most TAF 
+sites with gusts 25-35 kts in the mountains through the 
+afternoon, calming to light drainage winds after 00Z. Mountain
+TAF sites will continue to see conditions below ILS breakpoints
+until the showers move out of the area. 
+
+&&
+
+.HYDROLOGY...
+Issued at 927 PM MST Sun Nov 1 2026
+
+Deep atmospheric moisture associated with the ongoing atmospheric 
+river will begin to taper from southwest to northeast Monday 
+morning. However, substantial hydrologic concerns will persist well 
+after precipitation rates diminish. 
+
+Widespread, excessive runoff over already saturated terrain will 
+drive rapid rises across drainage networks, with several rivers 
+throughout southwest Colorado forecast to crest overnight Sunday 
+into Monday. The primary point of concern remains the San Juan River 
+at Pagosa Springs, where guidance continues to indicate a 
+potentially historic crest. Given the high confidence in widespread 
+inundation and severe impacts, this remains a Particularly Dangerous 
+Situation (PDS). 
+
+Multiple other basins across the region will likely experience 
+moderate to major flood stages as runoff routes through the system. 
+Because peak crests are projected to occur during the overnight 
+hours, exercise extreme caution as water across roadways is
+difficult, if not impossible, to detect at night. The Flood 
+Watch remains in effect through Monday morning to account for 
+both flood risks and ongoing river flooding.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory until midnight MST tonight for COZ004.
+     Winter Weather Advisory until 6 PM MST this evening for COZ009-
+     010-012-013.
+     Winter Storm Warning until noon MST today for COZ018-019.
+     Flood Watch until 11 AM MST this morning for COZ019-021>023.
+UT...Flood Watch until 11 AM MST this morning for UTZ022-028-029.
+
+&&
+
+$$
+
+DISCUSSION...BS
+AVIATION...DB
+HYDROLOGY...BS

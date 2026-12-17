@@ -1,0 +1,101 @@
+FXUS65 KSLC 280013
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+513 PM MST Fri Nov 27 2026
+
+.KEY MESSAGES, Issued 951 AM MST Fri Nov 27 2026...
+
+
+- Dry and mild conditions will persist for much of today, with
+  highs around 5-10F above seasonal normals. 
+
+- A weak storm system will move across northern Utah and southwest
+  Wyoming late tonight into Saturday, bringing generally light
+  valley rain and mountain snow.
+
+- Dry conditions will return temporarily on Sunday before another
+  weak system grazes northern Utah on Monday. A more potent system
+  may impact primarily southern Utah for the latter half of the
+  upcoming week. 
+
+&&
+
+.DISCUSSION, Issued 951 AM MST Fri Nov 27 2026...
+The center of a Pacific ridge has shifted southward
+toward northern Mexico this morning, bringing a westerly flow
+aloft to Utah and southwest Wyoming today. The flow will continue
+to increase today as a Pacific Northwest system moves over the top
+of this feature. With improved mixing, temperatures will be a bit
+warmer than yesterday, with maxes averaging 5-10F above seasonal
+normals.
+
+The weakening trough is expected to track across northern Utah and
+southwest Wyoming tonight into Saturday morning. Precipitation
+(valley rain, snow above 6-7kft) will initially be focused near
+the Utah/Idaho border, shifting south overnight into early
+Saturday. Accumulations will be light, no more than a few inches
+for the mountains, but this may cause some brief travel
+difficulties overnight. Most precipitation will be done Saturday
+morning, with a few showers expected to linger over the northern
+mountains into the afternoon hours. 
+
+High pressure will make its way back over the area for Sunday,
+bringing a day of dry conditions and temperatures on the mild
+side. This is expected to quickly shift east, however, as a rather
+weak trough grazes northern Utah for Monday, most likely bringing
+just a few showers near the Utah/Idaho border. Guidance continues
+to indicate the potential for a broad closed low to move across
+the Desert Southwest for the latter half of the upcoming week,
+bringing the potential for cooler temperatures and some more
+substantial precipitation, at least for southern Utah. 
+
+
+&&
+
+.AVIATION...
+
+
+KSLC... VFR conditions will prevail for the remainder of Friday 
+through Saturday morning with CIGS falling below 10kft. Winds are 
+currently northwesterlies, but will start shifting to become 
+southeasterlies around 2-3Z. Wind gusts are also expected to 
+increase once the winds become northwesterly with gusts topping out 
+around 25kts Saturday afternoon. A cold front will begin to cross 
+over the terminal around 12Z Saturday accompanied by rain showers 
+and CIGS below 5kft resulting in a 30% chance of MVFR conditions 
+through 15Z. The first chance of rain showers will begin around 7z 
+Saturday, but the greatest chance of precipitation wont occur until 
+the front passes over the terminal around 12-15z. Showers will then 
+quickly taper off after 15Z with the rest of Saturday afternoon and 
+evening remaining mostly cloudy with gusty northwesterly winds.
+
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions prevail for all 
+regional terminals through this evening. Expect increasing low-to-
+mid level clouds throughout tonight into tomorrow, particularly 
+across the northern portion of the airspace. Rain & high elevation 
+showers are expected to develop across northern Utah overnight ahead 
+of a cold front early/mid Saturday morning, bringing VIS/CIG 
+reductions to MVFR at times. No significant weather is expected from 
+this system for southern Utah terminals. Most terminals will see 
+southerly winds through the day today, with a switch to gusty 
+northerly winds behind the frontal passage Saturday morning. Gusts 
+will be particularly strong, around 30-45 kts, across southwest 
+Wyoming and eastern Utah.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,131 @@
+FXUS65 KSLC 141848
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1247 PM MDT Wed Oct 14 2026
+
+.KEY MESSAGES, Issued 1042 PM MDT Tue Oct 13 2026...
+
+
+- Valley rain and mountain snow will persist across the eastern
+  half of Utah today as a low pressure system slowly progresses
+  through the region. Drier air will spread into western Utah in
+  the wake of this low.  
+
+- Colder air behind this system will bring freezing temperatures
+  across some outlying valleys of western Utah Thursday morning.
+
+- Dry conditions are expected Thursday through early next week
+  with a gradual warming trend as high pressure builds off the
+  Pacific coast. A more active pattern may return by the middle of
+  next week.
+
+&&
+
+.DISCUSSION, Issued 1042 PM MDT Tue Oct 13 2026...
+A Pacific Northwest low is centered over northwest
+Arizona this evening. A moist and unstable northerly flow remains
+in place over Utah and southwest Wyoming under the influence of
+this system, though associated valley rain and mountain snow has
+become increasingly spotty. Along with the precipitation, the
+system has also brought quite unseasonably cold temperatures, with
+maxes today having run 15-20F below seasonal normals. With some
+pockets of clearing in this airmass, some outlying valleys over
+western Utah will see lows near or below freezing, which could
+bring some impacts to agricultural activity. Going Freeze Warning
+covers this threat well. The threat of freezing lows will continue
+through at least Thursday morning.
+
+The low is on track to trek across Arizona during the morning
+before sliding northeast into Colorado Wednesday afternoon,
+noticeably slower than what guidance was indicating yesterday,
+another example of models struggling with closed lows. Thus, the
+threat of showers will continue tomorrow, focused primarily over
+eastern Utah. The position of the low could also bring some
+locally gusty winds. Currently, the north/northeasterly flow is
+creating a pressure gradient modestly favorable for gap winds over
+prone areas of Washington county. However, associated cold
+advection is unimpressive, limiting the threat. By Wednesday
+night/Thursday morning, the position of the low will bring a more
+uncommon east to northeast flow over much of the area, which would
+bring some canyon winds to prone areas of the Wasatch Front. As is
+the case with the Washington county wind threat, the associated
+cold advection over northern Utah and southwest Wyoming is modest
+at best, keeping the chance of downslope winds low. 
+
+Beginning Thursday, high pressure will start to build off the
+California coast, interacting with another low near Baja
+California to produce a weak Rex Block pattern, bringing drier air
+and a slow warming trend. The block is expected to be dislodged by
+Saturday as a trough moves across the US/Canada border. The
+impacts will be minimal for Utah and southwest Wyoming, however,
+with dry conditions continuing with temperatures moving back to
+near seasonal normals. 
+
+The loss of the Pacific ridge again opens up the storm track for
+the potential of a more active pattern across the West beginning
+early next week. Despite this, there remains noticeable spread as
+to when a storm system might impact the area, with chances
+increasing beginning Tuesday. Given the level of uncertainty,
+details on any particular system remain dim at this time. 
+
+
+
+
+
+&&
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will continue at the KSLC terminal through the 
+TAF period. Northwest winds will remain in place across the terminal 
+into the overnight hours before switching to southeasterly flow 
+around 9Z tomorrow. Low-level clouds with base around 5000 ft will 
+continue throughout this afternoon until 0Z. There is still a chance 
+of some showers this afternoon before those chances 
+completely diminish this evening into the overnight hours.  
+
+REST OF UTAH AND SOUTHWEST WYOMING.... VFR conditions will continue 
+at most sites throughout the TAF period. light northwesterly flow 
+but also variable at times is expected across the majority of 
+terminals through the overnight hours. Local pockets of IFR/LIFR 
+conditions within can be expected fog and low ceiling at the KEW 
+terminal. Low-level clouds with base between 2000-5000 ft will 
+continue throughout this afternoon until 0Z. There is still a chance 
+of some showers this afternoon before those chances completely 
+diminish this evening into the overnight hours across northern 
+terminals. 
+
+&&
+
+.FIRE WEATHER, Issued 1228 PM MDT Wed Oct 14 2026...
+Low pressure continues to meander across
+southeastern UT resulting in one more day of widespread rainfall
+and high elevation snowfall for areas east of I-15. High pressure
+builds in Thursday, bringing a drying and slight warming trend to
+all of Utah into and through the weekend. Mixing will remain
+limited given weak winds, inversion development, and October sun
+angle through the next few days. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 9 PM MDT this evening for UTZ112.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman/Traphagan
+AVIATION...Tekoe
+FIRE WEATHER...Worster
+HYDROLOGY...
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

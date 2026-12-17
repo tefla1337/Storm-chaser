@@ -1,0 +1,103 @@
+FXUS02 KWBC 140612
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+112 AM EST Mon Dec 14 2026
+
+Valid 12Z Thu Dec 17 2026 - 12Z Mon Dec 21 2026
+
+
+...Guidance/Predictability Assessment...
+
+Latest models continues to depict a complex mid-level flow pattern
+with generally better agreement concerning the evolution of trough
+that will move towards the Great Lakes/Ohio Valley and eventually
+into the Northeast. Model uncertainty increases concerning the
+southeast progression of the trough into central U.S. by late 
+week. The ensemble means maintain relatively good agreement on a
+wetter-than-normal solution across much of the West, leading to
+greater confidence to the continuation of unsettled condition in 
+this region. Across central and eastern U.S., notable differences 
+remain among the deterministic and AI models regarding the timing,
+amplitude and progression of this trough through the weekend. The 
+GFS and Canadian have generally exhibited slower eastward 
+progression, although it seems the latest GFS is trending to a 
+faster solution. Additionally, it seems the GFS suggests the 
+potential for a stronger surface low along the East Coast, while 
+the ensemble means maintains a more conservative forecast. With 
+the uncertainty, the WPC forecast was based on a multi-model blend 
+for late week, but quickly transitions to the AI guidance and 
+ensemble means towards the weekend. 
+
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+An increasingly amplified upper trough over the northeastern
+Pacific will support persistent onshore flow and enhance moisture
+transport into the Northwest. Shortwave troughs will continue to
+maintain coastal and low-elevation rain and high elevation snow
+across the Northwest and portions of northern California. Another
+period of enhance atmospheric river activity is expected to also 
+fuel unsettled weather late this week into the weekend, although 
+uncertainty remains around this feature. The approach of a deeper
+upper trough will spread precipitation eastward into the northern 
+Rockies/Plains by late week into the weekend. Higher elevations 
+will be favored for snow, while lower-elevation may see rain or a 
+rain/snow mix. 
+
+Farther east, the initial shortwave progressing through the central
+and eastern U.S. may support scattered rain/snow across the 
+Midwest and Ohio Valley/Mid-Atlantic through late week. Some light 
+lake- effect snow showers may persist downwind of the Great Lakes 
+as colder air filters across the relatively warmer lake waters. 
+Meanwhile, increasing southerly flow ahead of the troughs will 
+bring Gulf moisture into portions of the southern Plains into the 
+Southeast, supporting showers and some embedded thunderstorms 
+through the weekend.
+
+
+
+Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

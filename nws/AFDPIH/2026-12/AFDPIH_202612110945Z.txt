@@ -1,0 +1,112 @@
+FXUS65 KPIH 110945
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+245 AM MST Fri Dec 11 2026
+
+.KEY MESSAGES...
+
+- Strong cold front passing through the region this morning
+  bringing snow showers and gusty winds with some impacts 
+  expected.
+
+- Wind Advisory from 3 to 11 AM Friday for gusts to 45 mph in 
+  parts of the eastern Magic Valley, South Hills, and Snake 
+  River Plain.
+
+- Another system moves through the region on Sunday, favoring
+  high elevation snow for the eastern and southern portions of
+  the region.
+
+&&
+
+.DISCUSSION...
+Issued at 245 AM MST Fri Dec 11 2026
+
+A strong cold front is beginning to move through our area and 
+will arrive in the eastern portions of the CWA around sunrise. 
+The front will bring a line of gusty winds, snow showers, and 
+decreasing temperatures. Snow showers are ongoing across the 
+Central Mountains. A WIND ADVISORY is in effect from 3am to 11am
+this morning, focused across the eastern Magic Valley, South 
+Hills, and Snake Plain. Wind gusts are expected to reach up to 
+45 mph. Winds will remain breezy through the day as well but 
+won't be quite as strong compared to the morning. A line of snow
+showers is expected to accompany the front as well, which may 
+reduce visibilty as it passes. Snow amounts have stayed 
+consistent from previous forecasts favoring the higher 
+elevations where around 2 to 5 inches for Galena Summit and the 
+Stanley area is expected, and generally around 2-4 for the 
+Eastern Highlands. Snow totals for the eastern Magic Valley and 
+Snake Plain will remain under an inch, but once again visibility
+reduction will be the greatest impact rather than snow amount 
+for this area. Window of greatest impact should be from around 4
+AM to 8 AM for I84, I86, and I15. Snow showers will be moving 
+into the Eastern Highlands beyond 8am and will persist through 
+early afternoon, decreasing in coverage heading into the 
+evening.
+
+Lingering snow showers are possible for high elevations on
+Saturday, but amounts will remain light. Should begin to see any
+remaining showery activity diminish by Saturday evening. 
+Temperatures will be cooler heading into the weekend, with highs
+expected to reach the upper 20s to low 30s. Sunday has trended
+to be the coolest day, with highs struggling to get out the 20s
+for most. On that note, another system will be following right 
+on the heels of our current one, with current timing looking to 
+be Sunday night into Monday. This wave looks to favor the high 
+elevations once again, with a focus on the Eastern Highlands. 
+Our pattern will remain active until mid week. On Wednesday, 
+good support for a ridge to pass through the region giving 
+eastern Idaho a break from the active pattern. Models vary 
+beyond this timeframe, but a continuation of an active pattern 
+is possible.
+
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SATURDAY/...
+Issued at 945 PM MST Thu Dec 10 2026
+
+Surface cold front still expected to bring wind and a brief
+period of SHSN. Most affected airdrome is KDIJ where the onset
+of SHSN has been moved up but the intense SHSN reducing VSBY and
+CIG to very low IFR has been reduced to a short time from 
+11/15Z to 11/18Z. There are many more hours of IFR with 1SM in
+VSBY under marginal VFR CIGs, starting just before airport
+operations open at 11/13Z. The IFR hangs on until the early
+afternoon, around 11/20Z. Wind is only moderate here with
+15G25KT as the strongest expected. 
+
+KBYI and KSUN now appear to have 3 to 4 hours of IFR with VSBY 
+lowering to around 2SM, 11/09Z-11/12Z at KSUN and 11/11Z-15Z at
+KBYI with CIGs also at IFR conditions for some of the time. KSUN
+does not have much of an issue with wind, save for a wind shift
+in the early morning just before airport operations start at
+around 11/12Z. KBYI will get a solid strong wind of 20G35KT 
+after frontal passage with some afternoon mixing down of wind, 
+starting around 11/16Z.
+
+KPIH and KIDA escape an IFR threat, at least as of this time,
+with plenty of marginal VFR developing around 11/12Z-13Z.
+Strongest wind expected in this region, with G35KT-G40KT
+expected. 
+
+Most airdromes, save KDIJ as mentioned above, do have VFR re-
+developing during the afternoon. KSUN actually has VFR returning
+by 11/12Z, although VCSH could threaten things, but certainly
+clear by 11/17Z. KBYI is done with the marginal VFR and IFR
+threats by 11/16Z, and KIDA and KPIH by 11/18Z.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 11 AM MST this morning for IDZ051>057.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/Cropp
+AVIATION...Messick

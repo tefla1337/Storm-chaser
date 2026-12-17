@@ -1,0 +1,104 @@
+FXUS65 KSLC 020037
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+536 PM MST Tue Dec 1 2026
+
+.KEY MESSAGES, Issued 1240 PM MST Tue Dec 1 2026...
+
+
+- Areas of valley rain and high elevation snow will spread across
+  western Utah on Tuesday ahead of an approaching storm system. 
+  The system will track across the Desert Southwest Wednesday into
+  Thursday, shifting the focus of precipitation to southern Utah.
+  Areas of heavy rain are possible across southwest Utah late 
+  Tuesday into Wednesday, where there is a Marginal (level 1 of 4)
+  Risk for Excessive Rainfall.
+
+- A colder system is expected to impact the region Friday into
+  Saturday, bringing widespread valley rain and potentially 
+  significant mountain snow to all Utah mountains.
+
+&&
+
+.DISCUSSION, Issued 1240 PM MST Tue Dec 1 2026...
+A strong atmospheric river made landfall across 
+southern California this morning as an associated upper-level low
+moves inland. A plume of deep Pacific moisture producing 
+widespread precipitation currently extends into southern Nevada 
+early this afternoon. This wide swath of precipitation will
+gradually extend further into western Utah through the late
+afternoon. The upper- level low is expected to close off into a 
+cutoff low and become more compact as it shifts into Arizona 
+overnight into Wednesday morning -- this will cut off the main 
+atmospheric river tap into the region, with precipitation becoming
+more confined to the areas with most favorable dynamics around 
+the low. Precipitation along a modest frontal boundary will first
+move into southwest Utah overnight, with southerly flow allowing
+for orographic enhancement on favored terrain such as the Pine
+Valley Mountains and Boulder Mountain. Precipitation will continue
+to spread northward across central and portions of northern Utah 
+through the remainder of the day, with drier air working into 
+southwest Utah by Wednesday afternoon.
+
+Precipitation quickly tapers off across the region overnight
+Wednesday as the low exits the region. From today into Wednesday
+night, heaviest precipitation is currently favored across
+southwest Utah, particularly the high terrain favored under
+southerly flow. The Pine Valley Mountains are currently forecast
+to receive 1-2", with all other mountain locations across southern
+Utah likely seeing 0.5-1". For southern Utah valleys and central
+and northern mountains, 0.1-0.5" is expected. Snow levels around
+7000-8000 feet will mitigate flood impacts overall, but rises on
+rivers, creeks, and streams are still likely, with potential for
+minor flooding of urban and poor drainage areas.
+
+Dry and mild conditions return for a brief period on Thursday as
+transient ridging moves across the region. Another system follows
+quickly on its tail Friday into Saturday. A shortwave trough
+originating from the Gulf of Alaska is expected to move into the 
+PacNW on Thursday before digging into the Great Basin on Friday. 
+This system will bring widespread precipitation to all of Utah and
+southwest Wyoming between Friday into Saturday. A much cooler 
+airmass will move in with this storm as well, allowing snow levels
+to begin around 7000-7500 feet before dropping to around 5500 
+feet by Saturday morning. As such, more significant snowfall is 
+shaping up for all Utah mountains, with potential to see light 
+accumulations across benches and high elevation valleys as well. 
+
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions are expected to prevail through the valid TAF 
+period. CIGS are expected to fall below 7kft at times tomorrow 
+afternoon, especially as showers develop over the area during the 
+second half of the afternoon, bringing mountain obscurations. Winds 
+are expected to prevail out of the south after 02z this evening, 
+with northerly or light and variable winds until then. Winds will 
+then switch to northerly late tomorrow after 17-18z as a weak 
+frontal boundary passes through northern Utah.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist 
+across most sites with the exception of KSGU and KCDC, which will 
+see periods of MVFR CIGs develop between 08-14z as precipitation 
+increases across southern Utah. Areas of mountain obscurations are 
+forecast late tonight through tomorrow across much of the area. 
+Southerly winds this evening will transition to light diurnal winds 
+tonight, more variable near precipitation. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

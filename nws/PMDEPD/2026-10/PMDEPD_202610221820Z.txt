@@ -1,0 +1,142 @@
+FXUS02 KWBC 221820
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+220 PM EDT Thu Oct 22 2026
+
+Valid 12Z Sun Oct 25 2026 - 12Z Thu Oct 29 2026
+
+
+...Heavy rainfall likely for the Western High Plains and the 
+Florida East Coast through Monday...
+
+
+...Overview...
+
+The active weather pattern that will be in place across the 
+central and southern Rockies Saturday will reach the western High 
+Plains on Sunday with numerous showers and storms ahead of a 
+southern stream trough. This should weaken going into early next 
+week as the trough deamplifies and a modest upper ridge develops 
+from the Deep South to the Ohio Valley. A closed upper low crosses 
+the Pacific Northwest Monday and then crosses the northern tier 
+while likely evolving into a northern stream trough. More of a 
+quasi-zonal flow pattern is expected by the end of the forecast 
+period Thursday with no major weather systems currently expected 
+for the middle to end of the work week.
+
+
+...Guidance/Predictability Assessment...
+
+Latest guidance continues to be in reasonable agreement with at 
+least the forecast for the first half of the period (Sunday- 
+Tuesday). Recent runs of the GFS continue to be slightly 
+slower/more West with the upper low placement into the Northwest, 
+while the CMC and UKMET are slightly faster. The ECMWF, EC-AIFS, 
+and ECENS continue to be a good middle ground and the WPC 
+preference. However, ensembles are still quite spread with 
+placement as well so hard to throw out any one piece of guidance at
+this point. Evolution downstream is uncertain too, with GFS and 
+ECMWF suggesting a sharper shortwave through the Upper Midwest and 
+Great Lakes than other guidance. The next system out of the Gulf of
+Alaska early to mid next week behind this first low is extremely 
+uncertain as well, with GFS and ECMWF guidance cutting off a low 
+over the northeast Pacific and a weaker shortwave through western 
+Canada, while the EC-AIFS and CMC show another closed low dropping 
+into the Northwest. WPC trended heavily towards the ensemble mean 
+guidance for late period. This approach generally was consistent 
+with the National Blend of Models and WPC continuity as well.
+
+
+...Weather/Hazards Highlights...
+
+The main thing making weather headlines will be the likelihood of 
+heavy rainfall and thunderstorms from the Texas Panhandle to 
+Nebraska on Sunday, with divergent flow aloft ahead of an incoming 
+shortwave trough. The potential exists for 1-2 inch rainfall totals
+with isolated higher amounts, and some instances of flooding are 
+possible where multiple rounds of convection develop. The Sunday 
+ERO continues to highlight a slight risk from far eastern New 
+Mexico to southwest Kansas. The rainfall intensity should abate 
+some going into early next week, with light to moderate rainfall 
+stretching from western Texas to the Upper Midwest. 
+
+Elsewhere across the country, strong onshore flow to the north of 
+a frontal boundary across central and southern Florida will support
+the development of moderate to heavy showers that will likely 
+affect the East Coast counties, with some areas getting a few 
+inches of rain by Tuesday morning and could be enough to produce 
+some instances of flooding. Out West, some light snow will be 
+possible for the higher elevations of the northern Rockies as the 
+closed low/trough from the Pacific Northwest moves inland early 
+next week.
+
+Warm temperature anomalies will be most evident from the southern 
+Plains to the Upper Midwest and Great Lakes region through Monday 
+with highs running 5 to 15 degrees above normal. Some modest cool 
+anomalies can be expected across the Rockies and northwestern 
+Plains with readings up to 10 degrees below normal. Going forward 
+through mid-week, temperatures should be near to slightly above 
+normal for the central and eastern U.S., and near normal for the 
+West, with no extreme or record setting temperatures expected.
+
+Santorelli/Hamrick
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

@@ -1,0 +1,56 @@
+FXUS65 KPIH 230930
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+230 AM MST Mon Nov 23 2026
+
+.KEY MESSAGES...
+
+- Light snow for some today. No significant accumulations
+
+- Precipitation arrives later this week.
+
+- Seasonable temperatures for the week.
+
+&&
+
+.DISCUSSION...
+Issued at 228 AM MST Mon Nov 23 2026
+
+Active week ahead but not particularly impactful. We have a 
+shortwave trough passing through the region today. We may see 
+some pockets of light snow, mainly across the mountains and 
+highlands. Amounts look light and not much more than a dusting. 
+Our next system arrives Thursday into Friday. However, this is a
+northwest flow system and the central mountains tend to shadow 
+much of the east Idaho in these situations. So most of the snow 
+will fall north of Ketchum and across the eastern highlands. 
+Snow levels with this system will likely be above 6500 feet and 
+amounts look light with a couple inches possible. Potentially we
+could see better chances for widespread precipitation later in 
+the weekend into early next week as a low pressure system moves 
+into the Pacific Northwest with rain/snow possible for the 
+valleys. Temperatures are expected to be relatively seasonable 
+this week.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 228 AM MST Mon Nov 23 2026
+
+Lower mainly vfr ceilings are likely today at most sites. Some 
+light snow could reduce ceilings to MVFR at SUN this morning and
+potentially at DIJ for much of the day. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...13
+AVIATION...13

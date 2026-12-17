@@ -1,0 +1,109 @@
+FXUS65 KBOU 150606
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1106 PM MST Mon Dec 14 2026
+
+.KEY MESSAGES... 
+
+- Periods of light snow/flurries in the mountains
+  through Wednesday, with blowing snow possible impacting 
+  mountain travel Tuesday night.
+
+- Windy in the mountains, foothills, and eastern plains Tuesday 
+  night into Wednesday.
+
+- Lower elevations expected to remain largely dry.
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1103 PM MST Mon Dec 14 2026
+
+Weak ridging in the northwest flow aloft will move across the 
+area on Tuesday. This will usher in warmer air with temperatures 
+10-15F warmer than Monday. Water vapor and IR satellite imagery 
+show clouds/moisture being wrung out over the northern Colorado 
+mountains and upstream in Wyoming and Idaho. Cross sections 
+indicate this moisture will linger through most of Tuesday 
+morning, leading to continued cloudy skies for the north central 
+mountains with periods of light snow or flurries. Up to 2 
+additional inches of snow are possible for the northern mountains,
+but most locations should only see a skiff or less. 
+
+It doesn't take long for snow to return to the northern mountains
+as the next shortwave trough embedded in the northwest flow aloft
+moves across the region tonight. Snow moves into the 
+northern mountains just after sunset. This will be a quick moving 
+system with limited moisture. Snowfall amounts Tuesday night for 
+the northern mountains are expected to be up to 4 inches with 
+locally more in the orographically favored locations. For areas 
+east of the mountains, downslope flow will greatly limit the 
+chance of snow. A little light snow or flurries will be possible 
+after midnight over the eastern plains, away from the downslope 
+flow. Windy conditions are expected with this system Tuesday night
+and Wednesday. Flow aloft becomes nearly straight northerly 
+behind the shortwave trough, so not an ideal for mountain wave 
+development and high winds. For the Front Range, some models show 
+the winds turning anti-cyclonic (north to northeasterly) on 
+Wednesday. This would favor upslope-forced snow, but the airmass 
+will be dry. Temperatures will cool Wednesday behind this system 
+with highs in the upper 30s to mid 40s across northeast Colorado. 
+Cross sections show it dries out quickly over the mountains with 
+snow ending by sunrise Wednesday morning. 
+
+Dry and mild conditions prevail for Thursday ahead of the next 
+shortwave trough embedded in the northwest flow. This system will 
+track across the area Thursday night. It will be similar to the 
+Tuesday night system, but slightly weaker with less moisture. 
+We'll see a round of light snow for the mountains Thursday night 
+with dry conditions returning Friday. Breezy to windy conditions 
+will be possible Thursday night and Friday with winds likely 
+decreasing Friday afternoon. There will be very little to no cool 
+down behind this system with highs expected to reach the upper 40s
+to lower 50s over northeast Colorado.  
+
+Strong zonal flow will prevail  for the weekend and next Monday, 
+generally along the U.S./Canada border. Slight ridging will be 
+over the western half of the country this weekend before the next 
+Pacific system moves onshore early next week. For Colorado, dry 
+conditions and above normal temperatures are expected for the 
+weekend and next Monday. Highs could top 60F degrees Sunday and 
+Monday along the I-25 corridor and across the eastern plains. The 
+next chance for widespread snow across the area will be next 
+Tuesday as an upper level trough tracks southeast across the area.
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Wednesday/...
+Issued at 1103 PM MST Mon Dec 14 2026
+
+Current observations show clear skies and SSW drainage winds at 
+KDEN, while KBJC and KAPA are more light and variable. We expect 
+SSW/SW drainage winds at 10-14KT to continue through mid morning at 
+KDEN, with KAPA experiencing lighter southerly winds or becoming 
+variable a times. Scattered low/mid level clouds may develop at 
+around 08Z, although ceilings should generally stay above 
+5,000-7,000ft AGL. Winds will turn WNW/NW by early Tuesday 
+afternoon with light speeds expected at KDEN and KAPA, while KBJC 
+experiences occasional gusts in the 20-25KT range due to 
+downsloping enhancement.
+
+A cold front will move through the terminals at around 06Z Tuesday 
+night, bringing a push of breezy northerly winds with gusts up to 
+30KT. Ceilings may briefly lower to 3,000-4,000ft AGL, particularly 
+if a light snowband develops behind the front.
+
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...AA

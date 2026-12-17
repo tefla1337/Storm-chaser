@@ -1,0 +1,106 @@
+FXUS02 KWBC 131815
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+115 PM EST Sun Dec 13 2026
+
+Valid 12Z Wed Dec 16 2026 - 12Z Sun Dec 20 2026
+
+
+...Guidance/Predictability Assessment...
+
+Latest guidance today continues to show somewhat good agreement on
+a complex mid-level flow pattern over the U.S., but with 
+considerable uncertainty in the late period forecast evolution 
+across the Eastern U.S..
+
+To start the period Wednesday, troughing shifting off the East 
+COast shows good agreement, as does the next shortwave into the 
+central-eastern U.S.. The last few runs of the GFS remain a bit 
+more aggressive with this second system suggesting a closed low 
+over the Midwest on Thursday, with consensus for more of an 
+elongated trough. A general model compromise seemed to work as a 
+good starting point for this part of the forecast.
+
+The next system will enter the Northwest early in the period, but 
+uncertainty on its evolution grows significantly by late week and 
+especially next weekend. Timing and placement of this system become
+a real issue into the Tennessee Valley/Southeast. Recent runs of 
+the GFS and CMC were on the slow side, though the new 12z GFS did 
+speed up, but the CMC slowed down further. Meanwhile, AI guidance 
+and the ECMWF are quite a bit faster, suggesting the trough clears 
+the coast and then some by next Sunday. New 12z guidance today 
+introduces some question on phasing as well between this system and
+a system to the north. 12z GFS again is an outlier here showing 
+quite a bit of phasing and a very strong surface low along the East
+Coast next weekend. Despite the run to run variability and 
+uncertainty, there does seem to be a general trend the past few 
+runs with most of the guidance for a faster trough progression. The
+WPC forecast, compared to the overnight forecast, is also faster. 
+With the uncertainty, the WPC forecast was based more heavily on 
+the ensemble means to mitigate the uncertainty. 
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+The departure of a front off the East Coast should allow cooler 
+and generally drier conditions to develop initially along the East 
+Coast, with some showers across the Midwest/Ohio Valley associated 
+with the next shortwave across the central-eastern U.S.. Favorable 
+cold flow over the warmer Great Lakes waters will allow for some 
+light lake effect snows downwind of the lower Great Lakes into mid 
+week. 
+
+The West will remain generally unsettled and wet with periods of 
+low-elevation and coastal rain and high elevation snows into late 
+week. An additional trough and atmospheric river look to reach the 
+region by next weekend with increasing onshore flow and enhanced 
+moisture transport, potentially resulting in more widespread 
+precipitation. As the initial system progresses into the Central 
+U.S., later in the week increasing southwesterly flow ahead of the 
+western trough could support renewed showers and embedded 
+thunderstorms across portions of the Gulf Coast region, but with 
+significant uncertainty in coverage and amounts with the highly 
+variable upper flow pattern.
+
+Santorelli
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

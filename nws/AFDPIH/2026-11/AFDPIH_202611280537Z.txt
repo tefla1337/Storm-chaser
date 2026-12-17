@@ -1,0 +1,119 @@
+FXUS65 KPIH 280537
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1037 PM MST Fri Nov 27 2026
+
+.KEY MESSAGES...
+
+- Strong winds with gusts up to or around 50 mph will accompany
+  a cold front sweeping across eastern Idaho late tonight into
+  early Saturday morning, prompting a Wind Advisory for the
+  Eastern Magic Valley, Shoshone Lava Beds, and Lower Snake
+  River Plain.
+
+- Rain and high-elevation mountain snow will peak tonight into 
+  Saturday morning, bringing around 6 inches of snow to Galena 
+  Summit and 2 to 4 inches to eastern mountain passes.
+
+- Unsettled conditions return late Sunday into next week, with 
+  snow at higher elevations.
+
+&&
+
+.DISCUSSION...
+Issued at 134 PM MST Fri Nov 27 2026
+
+Satellite imagery shows fast moving shortwave reaching the 
+Oregon coast this afternoon. Radar imagery already picking up 
+precipitation spreading across the central mountains and eastern
+highlands. Snow levels remain high until frontal boundary 
+pushes through overnight, with QPF amounts orographically 
+helped. Heaviest precipitation is expected to fall during the 
+evening and overnight for the central mountains, shifting to the
+eastern highlands for the latter half of the night into early 
+Saturday. Believe that there is too much orographic influence 
+from the high-res RRFS runs into the QPF forecasts, with NBM 
+means have increased slightly with the latest cycle. Overall 
+snow totals still look similar to previous forecasts, and 
+slightly warmer temperatures and snow levels may be feeding into
+that. Galena Summit still remains the pass of concern with 
+total accumulation associated with the event right around 6". 
+That said, the NBM does give roughly a 55-65% chance to exceed 
+that. And, with the slightly warmer temperatures and snow 
+levels, the expectation remains that snow amounts rapidly 
+decrease down to valley floors. Further east, the difference is 
+even more dramatic. Forecast amounts remain 2-4" over each of 
+the passes east of I-15, including Targee, Raynolds, Pine Creek 
+and Emmigrant. Those heading over Teton Pass (RIW forecast area)
+should be aware of potential travel impacts, however, with 
+higher amounts forecast at that elevation. Will continue to hold
+on snow-related headlines. The other impact is the wind 
+associated with the frontal boundary as it dives southeast 
+through the region overnight. Wind values have also increased 
+slightly with this morning's model runs, with NBM now painting 
+some potential for gusts to exceed 50 mph. Thus have added the 
+Shoshone Lava Beds and the Lower Snake River Plain zones to the 
+WIND ADVISORY. Northwest winds are less favorable for stronger 
+winds, so the advisory drops off by mid morning as the flow 
+changes. 
+
+The remainder of the forecast remains largely unchanged. A break
+is expected late in the day Saturday through Sunday, then the
+next feature works into East Idaho beginning late Sunday. Liquid
+QPF amounts with the next system are lighter than tonight's
+feature, but also favor better chances for the Snake River
+Plain. Snow levels range from 6000-6500 ft elevation, and most
+of the accumulations look to fall across the central mountains,
+about 2-5". The next system for Tuesday into Wednesday is still
+looking like a split flow pattern with the main low digging well
+south of Idaho. If the split remains, most of the precipitation
+associated should remain focused to the southern portions of
+East Idaho. Progressive pattern then continues with passage of
+another quick system late in the week.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SUNDAY/...
+Issued at 1021 PM MST Fri Nov 27 2026
+
+Approaching front has already brought KSUN down to low IFR for
+CIG and KIDA to IFR for CIG. In the next 2-3 hours the same
+should be happening to KPIH (IFR) while not quite as poor at
+KBYI (marginal VFR). KDIJ in same boat in about an hour of TAF
+issuance, with IFR for both CIG and VSBY. SHSN very likely at
+KDIJ, especially at the coldest part of the day, which will
+bring very low IFR for VSBY quite easily. 
+
+Clearing will also develop during this period from west to east.
+Starting with a wind shift to the NW, KSUN should clear
+significantly just as the airport operations start up. KBYI
+should also remarkably improve to at least marginal VFR about 
+the same time. KIDA and KPIH should be mainly problem free by
+28/15Z, as precipitation ends and VSBY and CIG go VFR. KDIJ
+should also clear around that time, again due to precipitation
+ending. 
+
+The other problem is wind. KBYI has the strongest wind with 
+easily getting to 30G45KT starting around 28/11Z tonight, 
+staying that strong until around 28/17Z with wind at 20G35KT. 
+KIDA and KPIH peak at 25G35KT starting at 28/08Z and continuing 
+until 28/15Z. KSUN will have some brief gustiness overnight once
+the wind shift to NW, around 28/11Z, and finally KDIJ only 
+expects 15G25KT overnight. Wind direction will be veering all
+day, with S or SW to W to NW to N for the valley airports, some
+eventually turning to S by Sat evening.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory from 2 AM to 8 AM MST Saturday for IDZ051-
+054>057.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...Messick

@@ -1,0 +1,97 @@
+FXUS65 KBOU 042134
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+234 PM MST Wed Nov 4 2026
+
+.KEY MESSAGES...
+
+- Precipitation will form across Park County and southern Summit
+  and Jefferson Counties late this afternoon through tonight with
+  snow falling mainly above 7,500 feet. Snowfall amounts of 2-8" 
+  expected with isolated higher amounts possible.
+  
+- The highest snowfall amounts and worst road conditions are 
+  expected for western Park County, possibly extending into 
+  northern Park County.
+
+- Pleasant temperatures and dry conditions are expected Thursday
+  through early next week. 
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 210 PM MST Wed Nov 4 2026
+
+Water vapor imagery shows a cutoff shortwave trough just south of
+Grand Junction this afternoon. This trough has plenty of
+instability associated with it since there are numerous 
+thunderstorms across western Colorado and eastern Utah. Meanwhile,
+there has been plenty of sunshine across our forecast area as the
+high cloud cover previously anticipated never fully developed. 
+Some weak instability has developed over and near South Park with 
+the SPC mesoanalysis page showing 250 j/kg of surface CAPE and mid
+level lapse rates peaking at 8.5 C/km. As the forcing from PVA 
+ahead of the trough moves closer to Park County, showers and 
+perhaps a couple of storms will form late this afternoon. Compared
+to model run yesterday, this system will track a bit further 
+south. As a result, the vast majority of the precipitation will 
+stay south of I-70 with minimal amounts, perhaps a trace to 2" of 
+snow, forecast near the Eisenhower Tunnel. Conditions still look 
+prime for moderate to briefly heavy snow in western and southern 
+Park County with forecast amounts between 2-8" with higher amounts
+in the Mosquito Range. The Winter Weather Advisory is in effect 
+for those areas but it is important to note that there are areas 
+in the advisory, the I-70 corridor and northward, that will see 
+little to no impacts from this system. Some showers may extend 
+onto the Palmer Divide but the area of precipitation on the plains
+will be very minimal. PoPs and QPF were decreased across the 
+southwestern Denver metro and anything north of I-70. 
+
+There will be brief ridging that moves over Colorado on Thursday
+which will lead to dry conditions and seasonal temperatures. 
+
+By Friday, a weak trough with a northerly jet behind it will bring
+some weak forcing to the mountains of our forecast area. There may
+be some light snow with amounts staying under 2" in the mountains
+and no snow below that. 
+
+If you like temperatures in the 60s or low 70s with sunny skies
+and light winds, you will enjoy Saturday through the middle of
+next week if you live at lower elevations. The bad news is there
+is almost no chance for mountain snowfall Saturday through
+Wednesday and that will hurt the already limited snowpack in the
+mountains. It's not until the 3rd week of November when models are
+indicating potential for more widespread precipitation across
+Colorado. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Thursday/...
+Issued at 1037 AM MST Wed Nov 4 2026
+
+VFR conditions expected through the TAF period. Winds are
+currently light (<7 kts) and gradually transitioning to a
+northeasterly component, with northeasterly winds remaining in
+place through the late afternoon/evening period. CAMs still hint
+at a low chance (10-20%) of light rain showers at or around APA
+this evening with the system that is moving through, so have kept
+the PROB30 in the TAF. 
+
+Overnight, drainage flow will be a bit more westerly (240-260
+versus 200-230 degrees) and should remain under 8 kts. Quiet day
+expected tomorrow, with light and variable winds in the morning,
+transitioning to an easterly wind by the afternoon. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 2 AM MST Thursday for COZ034-037.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...MAI

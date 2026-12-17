@@ -1,0 +1,116 @@
+FXUS65 KPIH 211150
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+450 AM MST Sat Nov 21 2026
+
+.KEY MESSAGES...
+
+- All Winter Weather Advisories and Winter Storm Warnings
+  currently in effect will expire at 500 AM today.
+
+- A break in the weather today for all but the Idaho-Wyoming
+  border region, where snowfall and rainfall should decrease in
+  intensity. 
+
+- Snow restarts tonight in the central Idaho mountains and upper
+  Snake River highlands, spreads everywhere on Sunday.
+
+- Thanksgiving day filled with a chance of rain and snow for
+  locations below 7000ft elevation, all snow likely above that 
+  elevation.
+
+&&
+
+.DISCUSSION...
+Issued at 115 AM MST Sat Nov 21 2026
+
+Today through Mon night...An upper level trough that moved 
+through the UT- ID border region is gone, but a large closed low
+moving through southern Canada will dominate this morning with 
+northwesterly flow creating upslope conditions in the entire 
+length of the eastern highlands, from the MT border to the UT 
+border. As this low continues its progression eastward, 
+precipitation will end from south to north in this part of the 
+forecast area. The western two thirds of the forecast area will 
+experience sunny to mostly sunny skies and dry conditions
+today. Dry conditions should continue for many locations, but
+the next trough on the west coast will start pushing moisture
+into central and eastern Idaho late tonight; mostly in the
+central Idaho mountains and again in the upper Snake River
+highlands. Thus the upper Snake River highlands will be an area
+that will see little let up in rain and snow, although it should
+be less intense during the overnight hours. 
+
+For Sun and Sun night, it continues to be mostly a central 
+Idaho mountains issue and upper Snake River highlands issue
+until late Sun night, when moisture spreads in everywhere. The
+upper level trough moving through generating this weather is
+slow to leave and the westerly flow in its wake continues the
+precipitation through Mon, although by Mon night it finally
+ends in the west and decreases in the east, even with an upper
+level moderate amplitude ridge sets up with its axis to the west
+of the forecast area. 
+
+Temperatures stay cool in the northwest flow with little warming
+due to the cold air advection with only clearer skies to aid
+things. More warming develops for Sun with a shift to southerly
+and southwesterly flow, in spite of increasing cloud cover and
+precipitation in the north. Temperatures should be mild
+overnight on Sun night with all the cloud cover. 
+
+Breezy wind limited to the Snake River plain and eastern Magic
+Valley today, but the upcoming lows do not come with a lot of
+upper level support and wind will not be a major factor with
+these storms.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SUNDAY/...
+Issued at 436 AM MST Sat Nov 21 2026
+
+Weather amongst the 5 airdromes is so crazily different will
+take each airport by itself, although in general improving
+conditions at all airdromes.
+
+KSUN: Shift to NWly flow has helped, along with the low
+continuing to move farther east and away from the central Idaho
+mountains. There is a shift back to Sly wind that could bring
+back some stratus and marginal VFR due to CIGs. But even that
+should be finished by 21/19Z due to insolation.
+
+KBYI: No issues here, with some possible marginal VFR due to
+CIGs for a couple of hours this morning, but nothing that
+requires an alternate. Wind down the runway until this evening.
+
+KPIH: Problems with IFR conditions due to CIG until 21/19Z, then
+marginal VFR for CIGs continues until 22/00Z this evening. Gust
+wind until mid-day.
+
+KIDA: Low IFR for CIG and VSBY expected to continue to be a 
+threat into the early afternoon. Temperatures keep precipitation
+as SHSN. Marginal VFR for CIG continues the rest of the TAF
+valid time. Gusty wind through the early afternoon as well.
+
+KDIJ: Actually not as bad as KIDA, but temperatures will keep
+precipitation as SHSN, which keeps going until 22/05Z. Worst
+shower activity appears to be in the mid-afternoon with VSBY
+down to low IFR. In fact IFR conditions, mainly for VSBY, but
+also at times for CIG continue to be a threat through 21/23Z. 
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST early this morning for 
+IDZ058-059-062-063-065-066.
+Winter Storm Warning until 5 AM MST early this morning for 
+IDZ060-064.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...Messick

@@ -1,0 +1,86 @@
+FXUS65 KSLC 060548
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1048 PM MST Sat Dec 5 2026
+
+.KEY MESSAGES...
+
+- A dry pattern will shift into the region, with temperatures
+  initially near to slightly below normal gradually warming closer
+  to normal Wednesday into Thursday.
+
+- The next shot at measurable precipitation will be Friday with 
+  the highest probability of precipitation across northern Utah.
+
+&&
+
+.DISCUSSION...The upper low continues to exit east into WY/CO, and
+precipitation trends over Utah have decreased as a result. Expect
+most precipitation to taper off across the area by late tonight. 
+A vort lobe is currently noted on satellite imagery carving back 
+into northern Utah along the western periphery of the low. This 
+will mainly serve to maintain cool temperatures over area. 
+Additionally, the flow will trend more easterly tonight into 
+Saturday. However, with a weak surface pressure gradient and H7 
+cross-barrier flow only maxing out around 20-25kt, not expecting 
+more than somewhat enhanced canyon winds along the Wasatch Front. 
+The other concern for tonight will be valley fog. While areas of 
+stratus are expected to remain in place, patchy clearing is still 
+expected, and given small dewpoint depressions and moist surfaces,
+any areas that trend clearer for a few hours will have a chance 
+of seeing fog. 
+
+While the pattern remains progressive through the end of next
+week, most storms are currently expected to largely graze northern
+Utah and unlikely to produce significant precipitation. The next
+storm Monday night continues to trend more towards an eastern
+split over the Rockies, clipping eastern Utah on its way there.
+Most models area not very enthusiastic on any measurable
+precipitation with this storm but can not rule out some light 
+snow or flurries across northeast Utah. The next potential 
+precipitation producer will arrive on Friday. This trough is also
+expected to graze northern Utah, therefore limiting any 
+precipitation to primarily northern Utah, although cluster 
+analysis of global ensembles shows 10% of members (mostly 
+encompassing GEFS members) with a more amplified solution. 
+
+&&
+
+.AVIATION...
+KSLC...Snow has subsided at the terminal with dry conditions 
+remaining through the remainder of the period, but CIGs will be slow 
+to increase with VFR mixed with MVFR conditions and mountain 
+obscuration holding on through the night. Some FG could develop ~14Z 
+and persist through ~18Z tomorrow that could lead to a small window 
+of IFR/LIFR conditions with reduced VIS. Otherwise, the winds will 
+transition to light southerly for the overnight period before 
+becoming northerly later in the day with skies clearing.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Snow has subsided across most 
+of the airspace with dry conditions remaining through the remainder 
+of the period, but CIGs will be slow to increase across the northern 
+half of the airspace with VFR mixed with MVFR conditions and 
+mountain obscuration holding on through the night. Some northern 
+terminals could see FG develop with LIFR/IFR conditions overnight 
+and persist through ~18Z. Otherwise, winds will be light and 
+variable for most terminals. Southern terminals will remain dry with 
+VFR conditions throughout the entire period.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Sunday for UTZ112-113.
+
+WY...None.
+
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,86 @@
+FXUS65 KPIH 221751
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1051 AM MST Sun Nov 22 2026
+
+.KEY MESSAGES...
+
+- Cold and cloudy with light precipitation through Tuesday
+  night.
+
+- Still about a 30 percent chance of precipitation Thanksgiving
+  Day. Breezy but not windy conditions expected.
+
+- Thanksgiving weekend has similar chance of precipitation for
+  Saturday, Saturday night, and Sunday.
+
+&&
+
+.DISCUSSION...
+Issued at 1256 AM MST Sun Nov 22 2026
+
+Today through Tue night...A shortwave ejecting from the eastern
+Pacific upper level low will push the ridging from yesterday
+will into eastern MT and spread some light precipitation across
+the central Idaho mountains and the northern half of the
+forecast area mainly. A second, weaker, shortwave arrives at the
+end of Sun night and lasts through Mon, with even lighter 
+precipitation. Mon night transitions to a stronger upper level
+ridge, pumped up by a deepening upper level low off the OR-WA
+coast. The produces a dry and clear-sky Tue. This upper level
+ridge just starts to break down a little on late Tue night,
+bringing light precipitation--maybe--to the western portion of 
+the central Idaho mountains. 
+
+A shift to warmer southwesterly flow should warm temperatures a
+little, mainly to the southern half of the forecast area where
+the skies will be clearer. Incoming cloud cover on Sun night
+will not help temperatures from being even colder than Sat night.
+Widespread cloud cover and the colder start on Mon should mean 
+a slight drop in afternoon highs, then the colder Mon afternoon
+leads to the coldest night of the period. The clear skies of Tue
+leads to a slight warming of the afternoon highs from Mon.
+
+No significant wind expected during this near term period.
+
+Wed through Sat...The deeper south to southwest flow will bring
+in a warmer and potentially wetter air mass. The best chance for
+precipitation from this event is Thanksgiving Day, when that
+upper level ridge is broken down solidly by a second shortwave.
+At least, digital output from guidance says this. However, the
+clusters indicate strong 500mb ridging dominates, with, maybe
+some overrunning, but no troughing. A brief upper level ridge
+leaves Fri dry, then it breaks down with the most solid trough
+of the clusters moving in for the weekend. Air flow is mostly
+zonal, though, so not a major impact to the temperatures, which
+have warmed up to maybe above normal by Sat. High degree of
+uncertainty for this entire extended period. The only trend that
+looks solid is warmer temperatures with the dearth of a
+northerly component to prevailing wind and steering flow.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z MONDAY/...
+Issued at 1032 AM MST Sun Nov 22 2026
+
+Main impact today is some light snow showers as first wave
+slides through Idaho with some occasional MVFR ceilings mainly
+expected at SUN and DIJ. Expect a break tonight then another
+wave likely causing more snow Monday morning and have after 12Z
+in SUN and DIJ with MVFR to IFR ceilings and vicinity the other
+three sites with MVFR ceilings as well after 12Z. Winds expected
+to be light through Monday morning.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...GK

@@ -1,0 +1,106 @@
+FXUS65 KPIH 010603
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1103 PM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Scattered Showers Today, Overnight Lull: An upper-level 
+  trough brings widespread clouds and scattered valley rain and 
+  mountain snow today (snow levels 6,500–7,000 feet), tapering 
+  to an overnight lull outside of lingering light showers in the
+  Central Mountains and South Hills.
+
+- Light Southern Moisture Brush Tuesday: The northern edge of a
+  Southern California low will clip the Snake Plain and Eastern
+  Highlands starting Tuesday morning, bringing light 
+  precipitation of only a few hundredths of an inch before dry 
+  weather returns Wednesday and Thursday.
+
+- Widespread Weekend Rain & Mountain Snow (Friday–Sunday): A 
+  second Pacific low tracking into Northern California and 
+  across the Great Basin will bring widespread precipitation 
+  regionwide late Friday through the weekend. Mild temperatures 
+  will keep snow levels near 6,000 feet, favoring valley rain 
+  (with brief overnight/early morning rain-snow mixes possible) 
+  and mountain snow.
+
+- Seasonably Mild Week Ahead: Daytime highs and overnight lows 
+  will hold at or slightly above normal levels throughout the 
+  upcoming week and into next weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 247 PM MST Mon Nov 30 2026
+
+An upper-level trough moving across eastern Idaho today
+continues to produce widespread cloud cover along with scattered
+rain and snow chances. Mild valley temperatures continue to
+support rainfall across lower elevations, with snow levels
+holding around 6,500 to 7,000 feet for much of the area. High-
+resolution convective-allowing models (CAMs) indicate a lull in
+activity overnight across most of eastern Idaho, though low-end
+precipitation chances will linger across the Central Mountains
+and South Hills. 
+
+Heading into Tuesday, a potent upper-level low will move into 
+Southern California, pushing the northern edge of its associated
+moisture shield across the northern Great Basin. This setup 
+will reintroduce precipitation chances as early as Tuesday 
+morning across southern and eastern portions of the forecast 
+area—specifically the Snake Plain and Eastern Highlands. 
+However, deep moisture remains displaced to our south, keeping 
+total QPF low at just a few hundredths of an inch at best.
+
+Generally dry conditions will return across eastern Idaho for
+Wednesday and Thursday. As the Southern California upper low
+shifts eastward toward the Four Corners, southwesterly flow
+aloft will be cut off, keeping organized moisture suppressed
+well to our south. The synoptic pattern recharges late in the
+workweek as another Pacific low moves into the California
+coast—this time targeting Northern California—before pushing
+inland across the Northern Great Basin late Friday into
+Saturday. This system will bring widespread precipitation
+chances regionwide from Friday into the weekend as the low
+slowly tracks across Utah and eventually into Colorado by
+Sunday. Consistent with recent systems, mild thermal profiles
+accompanying this low will favor valley rain and mountain snow,
+with snow levels generally hovering around 6,000 feet. Brief
+periods of a rain/snow mix remain possible in lower valleys
+during overnight and early morning hours. Overall, temperatures
+through the entire 7-day period are projected to run at or
+slightly above seasonal averages.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z WEDNESDAY/...
+Issued at 1026 PM MST Mon Nov 30 2026
+
+Current satellite displays widespread mid level clouds moving 
+into the region from the southwest. Mostly VFR conditions are 
+expected until the first wave of precipitation moves into the 
+area early tomorrow morning. Instances of MVFR conditions 
+possible at KBYI/KSUN with this wave. A break mid day but expect
+CIGs to lower through the day. Confidence has increased for a 
+more widespread round of precipitation Tuesday evening into 
+early Wednesday morning. Low CIGs and VSBY will result in 
+MVFR to IFR conditions beginning around 02/00Z for most sites. 
+Winds expected to remain overall light through the period.
+
+
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...Bramblett/GK

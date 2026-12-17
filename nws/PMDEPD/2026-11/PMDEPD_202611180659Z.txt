@@ -1,0 +1,108 @@
+FXUS02 KWBC 180659
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+159 AM EST Wed Nov 18 2026
+
+Valid 12Z Sat Nov 21 2026 - 12Z Wed Nov 25 2026
+
+
+...Heavy rainfall/flooding threat with coastal low this weekend 
+over the coastal Southeast U.S....
+
+
+...Overview...
+
+The upper level flow pattern across the CONUS during the upcoming 
+medium range period will remain amplified and active with a series 
+of troughs through the West, bringing periods of moderate to 
+locally heavy rainfall and mountain snow through the period, 
+eventually reaching the Central U.S. as well. Elsewhere, coastal 
+low development will likely spread wrapping enhanced winds/rains 
+up/off the East Coast this weekend as the low moves north, but 
+there remains considerable low track uncertainty beyond the 
+weekend.
+
+...Guidance/Predictability Assessment...
+
+Models show good agreement on the large scale pattern the first 
+half of the period with a trough shifting from the Central U.S. 
+into the Midwest and Great Lakes, and another trough entering the 
+West early next week. There are some differences in details of 
+timing and evolution of the trough over the Great Lakes, but 
+generally a blend of the deterministic solutions works pretty well.
+Another trough moves towards the West Coast around Tuesday into 
+Wednesday and there is some notable variability with the strength 
+of a shortwave that moves through the West again next Wednesday, as
+well as additional southern stream short wave energy across the 
+Gulf Coast at the same time. WPC progs leaned more on the ensemble 
+means to help smooth out the differences.
+
+The developing surface low off the western Atlantic coast 
+continues to gradually show better agreement, but the track remains
+quite uncertain. Some of the guidance brings the low right up the 
+East Coast, while the ECMWF continues to pull it more offshore. The
+ensemble means were nicely in the middle of the spread and was 
+preferred for the surface low positioning. The NBM also seemed to 
+represent this preference as well.
+
+
+...Weather/Hazards Highlights...
+
+The initial Central U.S. to Great Lakes upper trough will spread 
+precipitation from the Midwest to the Great Lakes next weekend, 
+with some snow on the northern portion of the precipitation shield.
+The next couple of troughs in the West Coast this weekend and 
+early next week will keep California west/unsettled. More impactful
+rainfall may be possible with the second trough next Tuesday, with
+heavy rainfall potential across northern California and snow in 
+the Sierra.
+
+Rain is forecast to continue into the medium range period for the 
+coastal Southeast U.S. with a lingering shortwave and deepening 
+low pressure system nearby. There is potential that this low could 
+track close enough to bring rainfall up the East Coast, along with 
+coastal wind and flooding concerns. This is all entirely dependent 
+on how close to the coast the low tracks, with flooding impacts 
+uncertain past the weekend for the Mid-Atlantic and possible 
+coastal Northeast.
+
+Cooler than average high temperatures will remain across the West,
+gradually spreading into the Central U.S. with time. Meanwhile, 
+warmer than average temperatures should overspread the eastern half
+of the country this weekend, with the warmest anomalies located 
+over the Upper Midwest and Great Lakes as highs rise into the 60s. 
+Temperatures should return back towards normal following frontal 
+passage early to mid next week.
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+$$

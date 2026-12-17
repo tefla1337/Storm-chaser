@@ -1,0 +1,93 @@
+FXUS02 KWBC 142000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Mon Dec 14 2026
+
+Valid 12Z Thu Dec 17 2026 - 12Z Mon Dec 21 2026
+
+
+...Guidance/Predictability Assessment...
+
+The latest models are in reasonably good agreement regarding the
+active pattern across the CONUS and northern Mexico during the
+medium range period. Some small scale differences on the timing of
+the second trough that moves into the Central U.S. this weekend.
+The ECAIFS and AIGEFS is favored in the blend through the end of 
+the period. The NBM is generally underdone QPF wise across the 
+CONUS so Ai guidance is used to increase amounts throughout the 
+period.
+
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+An increasingly amplified upper trough over the northeastern
+Pacific will support persistent onshore flow and enhance moisture
+transport into the Northwest. Shortwave troughs will continue to
+maintain coastal and low-elevation rain and high elevation snow
+across the Northwest and portions of northern California. Another
+period of enhance atmospheric river activity is expected to also 
+fuel unsettled weather late this week into the weekend, although 
+uncertainty remains around this feature. The approach of a deeper
+upper trough will spread precipitation eastward into the northern 
+Rockies/Plains by late week into the weekend. Higher elevations 
+will be favored for snow, while lower-elevation may see rain or a 
+rain/snow mix. 
+
+Farther east, the initial shortwave progressing through the central
+and eastern U.S. may support scattered rain/snow across the 
+Midwest and Ohio Valley/Mid-Atlantic through late week. Some light 
+lake- effect snow showers may persist downwind of the Great Lakes 
+as colder air filters across the relatively warmer lake waters. 
+Meanwhile, increasing southerly flow ahead of the troughs will 
+bring Gulf moisture into portions of the southern Plains into the 
+Southeast, supporting showers and some embedded thunderstorms 
+through the weekend.
+
+
+Kebede/Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

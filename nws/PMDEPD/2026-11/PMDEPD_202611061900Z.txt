@@ -1,0 +1,139 @@
+FXUS02 KWBC 061900
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+200 PM EST Fri Nov 6 2026
+
+Valid 12Z Mon Nov 09 2026 - 12Z Fri Nov 13 2026
+
+
+...Overview...
+
+
+A deep Pacific trough, southwesterly flow, and moisture transport 
+will bring multiple rounds of precipitation and gusty winds to the 
+West Coast and Pacific Northwest. Farther south, a southern- 
+stream trough will bring showers and thunderstorms across portions 
+of Texas into the Gulf Coast. Farther east, lingering cyclonic flow
+and associated frontal boundaries should maintain opportunities 
+for precipitation across portions of the Southeast and eastern 
+seaboard, particularly as the southern- stream trough progresses 
+toward the Atlantic coast. Across the northern tier, periodic 
+shortwave disturbances rotating through the mean trough will 
+support light showers, with a chance for mixed precipitation, 
+across the Great Lakes and into the Northeast. 
+
+
+...Guidance/Predictability Assessment...
+
+Non-deterministic GFS models are in good agreement regarding the 
+synoptic pattern across the CONUS domain early-to-mid-week. There's
+uncertainty around the southern stream but reasonable clustering of
+the Euro suite with the ensembles to mitigate that in the blend.
+A general model blend consisting of the non GFS deterministic
+guidance was used in the days 3-4 blends. Ensemble means were
+introduced to the blend on day 5 and continued along with Ai models
+through the end of the period.
+
+
+...Weather/Hazards Highlights...
+
+Persistent deep troughing over northeastern Pacific should maintain
+an active storm track into the Pacific Northwest and portions of
+the West Coast. Periodic surface lows and frontal systems moving
+inland will support episodes of rain, locally gust winds, and
+possible mountain snow at higher elevations. A potentially
+significant plume of Pacific moisture, with a long-fetch connection
+to extratropical system In-Fa over the western Pacific, may 
+approach the West Coast early next week, with another moisture 
+surge possible later in the week. This pattern favors enhances 
+precipitation along coastal areas and windward terrain, with the 
+potential for locally heavier rainfall and accumulating snow. As 
+the frontal boundaries moves farther inland, Intermountain 
+West/Northern Rockies may experience some isolated showers. 
+
+Farther east, shortwave energy translating across southern Canada
+may drop into the northern tier, bringing chances for showers
+across the Northern Plains into the Great Lakes and Northeast.
+Cooler air behind passing disturbances may support lake-effect
+showers downwind of the Great Lakes. Towards mid-week, lingering
+troughing and frontal boundaries will bring chances for showers and
+thunderstorms across portions of Ohio Valley into the Mid- 
+Atlantic. 
+
+The southern-stream trough will bring showers and thunderstorms
+across the southern Plains, particularly Texas and portions of
+western Gulf Coast early next week. Moisture transport ahead of the
+disturbance, combined with upper-level divergence and forcing, 
+will support locally heavy rainfall. WPC Excessive Rainfall Outlook
+introduces a Marginal Risk for portions of southern Texas for 
+Monday. The system should gradually track eastward, shifting the 
+primary rainfall towards the Gulf Coast/Southeast. 
+
+
+
+Kebede/Oudit
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

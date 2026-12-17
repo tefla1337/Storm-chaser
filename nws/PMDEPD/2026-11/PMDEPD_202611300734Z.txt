@@ -1,0 +1,111 @@
+FXUS02 KWBC 300734
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+234 AM EST Mon Nov 30 2026
+
+Valid 12Z Thu Dec 03 2026 - 12Z Mon Dec 07 2026
+
+
+...Overview...
+
+The medium range period late this week into early next week will
+feature a progressive and amplified pattern with several systems
+traversing the lower 48. The first system of note will be an upper
+trough supporting a surface low moving across the central U.S.
+Thursday and bringing heavy rain and severe thunderstorms to the
+Lower Mississippi Valley. This low pressure/frontal system is
+forecast to spread wet weather to the East on Friday. Meanwhile the
+next upper trough will bring widespread precipitation to the West
+for late week, and then track across the central and eastern U.S.
+over the weekend. Yet another trough is forecast to bring another
+round of precipitation to the West Coast Sunday.
+
+
+...Guidance/Predictability Assessment...
+
+Trough and surface low #1 moving through the central U.S. Thursday
+and lifting northeast continues to show good model consensus. 
+Trough #2 has shown much more model spread over the past several 
+days with its timing moving into the West late this week. 
+Fortunately, 00Z model guidance is finally narrowing down on the 
+track/timing of the trough, with the 00Z GFS trending faster and 
+the 00Z CMC slower, both toward a middle ground solution that 
+agrees well with the ECMWF too. Will note that the AIGFS and AIFS 
+have a slightly faster track than these dynamical models. But 
+overall, model consensus is much improved in the 00Z guidance with 
+this feature. Spread is more at typical levels as it tracks east 
+into early next week. Then, models agree on the large scale for 
+trough #3 to spill into the eastern Pacific/West Coast around 
+Sunday and eastward Monday.
+
+The WPC forecast favored a multi-model blend of the dynamical and 
+AI models at the start of the period, with increasing proportions 
+of ensemble means as the period progressed to smooth out lingering 
+individual model differences.
+
+
+...Weather/Hazards Highlights...
+
+An upper trough will support ample Gulf moisture and instability 
+streaming into the south-central U.S. in the vicinity of a surface 
+low/frontal system on Thursday. Heavy rain rates could cause 
+localized flash flooding in the Lower Mississippi Valley despite 
+the antecedent dry conditions, while severe weather is also 
+possible per the Storm Prediction Center. More modest rain is 
+forecast is the central Plains and Middle Mississippi Valley, while
+some snow is possible in the central Rockies and perhaps mixing in
+across the central High Plains. As the low moves east, it will 
+spread precipitation across the eastern third of the U.S. on 
+Friday. This will mostly be in the form of rain aside from 
+potential snow in the Interior Northeast. Rain may become heavy 
+with isolated flooding concerns in the Tennessee/Lower Ohio Valleys
+to Appalachians. 
+
+Meanwhile another round of precipitation is forecast to affect the
+West late this week with another upper trough. Despite continued 
+model spread in the details, the general forecast is for lower 
+elevation rain and higher elevation snow to enter the West Coast 
+Thursday and expand across the Intermountain West Friday-Saturday. 
+Rain chances may get renewed in the south-central U.S. Saturday and
+in the east-central and eastern U.S. Sunday as this system 
+progresses east. Yet another upper trough could bring additional 
+precipitation to the West into Sunday-Monday.
+
+The series of upper troughs in the West will yield near to below 
+average temperatures there, but warmer than average temperatures 
+are likely at times in the central to eastern U.S. during the 
+period. Highs in the 70s are forecast for much of the southern tier
+(80s in Florida) while 50s and 60s reach as far north as the Ohio 
+Valley and Great Lakes. The low temperatures will be more typical 
+of late September and highs like mid to late October. A cold front 
+will gradually cool temperatures from west to east late week, but 
+slightly warmer than average temperatures could persist in the 
+eastern third of the U.S. into early next week
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

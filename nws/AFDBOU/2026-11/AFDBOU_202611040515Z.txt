@@ -1,0 +1,89 @@
+FXUS65 KBOU 040515
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1015 PM MST Tue Nov 3 2026
+
+.KEY MESSAGES...
+
+- Precipitation will form across the mountains and foothills to
+  the south of I-70 Wednesday afternoon through Wednesday night.
+  Snow amounts will be between 2-7" with the highest values and
+  worst road conditions in western Park County. 
+
+- Pleasant temperatures and dry conditions are expected Thursday
+  through early next week. 
+
+&&
+
+.DISCUSSION /Through Tuesday/...
+Issued at 204 PM MST Tue Nov 3 2026
+
+Water vapor imagery shows relatively dry, zonal flow over Colorado 
+between a departing trough over the Midwest and another trough over 
+California. As a result, conditions will be dry today with breezy 
+conditions across the plains. 
+
+The aforementioned California trough will move over Colorado 
+Wednesday afternoon. This is a weak, compact system that will 
+provide generally weak lift over a small portion of our forecast 
+area. The main area that will likely (up to 80% chance) see 
+precipitation with this system is the I-70 corridor mountains, 
+southern foothills, and Palmer Divide. Despite the forcing being 
+weak, there will be decent instability in the higher terrain 
+especially in Park County considering the morning sunshine will
+create steep low level lapse rates. Showers and potentially a 
+couple of thunderstorms will develop in the afternoon in this 
+area. By the evening, the showers will turn into more stratiform 
+precipitation and will spread out slightly. Model guidance is 
+starting to spread out a bit for this system as a few higher end 
+solutions have recently come in. Those seemingly indicate the 
+potential this system could have to produce impactful snow 
+especially along Highway 285 in Park County and some areas in the 
+far southwestern foothills. The forecast currently calls for 
+roughly 2-7" of snow mainly in Park County and adjacent areas 
+above 7,500 feet. If there is an increasing trend in the 
+precipitation amounts for this system, a Winter Weather Advisory 
+may be needed due to poor travel conditions Wednesday night. 
+However, there is uncertainty with the exact track of this system 
+and if it were to go farther south, rain and snow amounts could be
+much lower. If the system tracks farther north, precipitation 
+could expand further northward in the mountains but the 
+precipitation across the plains will still be very limited. 
+
+On Thursday, a ridge aloft will move over Colorado which will dry
+conditions out. It will stay relatively cool with highs in the 50s
+across the plains. 
+
+A very weak shortwave trough will move just to the north of
+Colorado late Friday into Saturday. There is very limited moisture
+with this system and only a slight chance (20%) that any
+precipitation occurs in the mountains. 
+
+A broad ridge aloft will expand over the Intermountain West Sunday
+through early next week. This will lead to an extended period of
+dry, mild, and pleasant conditions. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Thursday/...
+Issued at 1011 PM MST Tue Nov 3 2026
+
+Winds will become light drainage by 08z. By 15z winds will become
+light and variable and then become easterly by 18z. Winds will
+then become more ENE by 23z. VFR conditions will be in place most
+of the period. The only exception would by at APA where ceilings
+may drop down to 6000 ft by 23z along with a 10-20% chc of -shra.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...RPK

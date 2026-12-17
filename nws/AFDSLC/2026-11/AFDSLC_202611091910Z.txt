@@ -1,0 +1,68 @@
+FXUS65 KSLC 091910
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1210 PM MST Mon Nov 9 2026
+
+.KEY MESSAGES...
+
+- Dry and mild conditions will persist areawide through a 
+  majority of the week, with the next chance for precipitation 
+  arriving this weekend.
+
+&&
+
+.DISCUSSION...Broad high pressure resides over the southwestern US
+today, resulting in warm and dry conditions with forecast high
+temperatures around 5-10 degrees above normal. Tomorrow, a dry
+shortwave trough grazing over the top of the ridge will bring a
+few degrees of cooling and morning cloud cover, though the overall
+air mass is so dry that no precipitation is expected. This wave
+could potentially be strong enough to promote mixing out of valley
+haze along the Wasatch Front, or at least ventilate the boundary
+layer to erode some of the haze. High pressure will quickly
+rebuild with warm and dry conditions lasting through at least
+Friday.
+
+Model have trended a bit earlier with the upcoming pattern change,
+now with precipitation chances returning on Saturday across much
+of the state. Forecast confidence remains low with uncertainties
+in both a longwave trough developing over the PacNW and a closed
+low over Baja California. Ensembles now suggest an initial trough
+sweeps through the region on Saturday, followed by a more 
+amplified longwave trough strengthening over the west coast late 
+Sunday/Monday. While details are still unclear, it appears
+mountain snow and valley rain may return as early as Saturday,
+with higher chances for a western US trough and widespread cooler,
+wetter weather by early next week.
+
+&&
+
+.AVIATION...
+
+KSLC...Minimal operational concerns are forecast for the KSLC 
+terminal through the valid TAF period. VFR conditions will prevail 
+under light diurnally driven winds, with periods of light and 
+variable flow possible through the next 24 hours.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across the entirety of the forecast area through the valid TAF 
+period under increasing high level cloud cover. Winds will remain 
+light and terrain driven across the area, with light and variable 
+flow expected on the low-lying terrain west of the I-15 corridor.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

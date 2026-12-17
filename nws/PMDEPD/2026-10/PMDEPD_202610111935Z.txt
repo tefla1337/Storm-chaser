@@ -1,0 +1,114 @@
+FXUS02 KWBC 111935
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+335 PM EDT Sun Oct 11 2026
+
+Valid 12Z Wed Oct 14 2026 - 12Z Sun Oct 18 2026
+
+...Heavy rainfall threat for the south-central U.S. Wednesday and
+Thursday...
+
+...Record heat for the Mid-South and Southeast through Thursday...
+
+
+...Overview...
+
+An upper low lingering over the Intermountain West as the medium 
+range period begins midweek will allow for moisture from ex-Simon 
+to stream northward, bringing an expansive area of rain and 
+thunderstorms across the central U.S. Wednesday and lingering in 
+the south-central U.S. Thursday. The energy from this trough will 
+combine with strong northern stream energy to establish deep 
+troughing in the eastern half of the U.S. late week and gradually 
+shifting eastward next weekend. Before then, strong upper ridging 
+over the south-central to southeastern U.S. early in the period 
+should allow for much above normal to record-setting warm 
+temperatures broadly on Wednesday and gradually lessening Thursday-
+Friday.
+ 
+
+...Guidance/Predictability Assessment...
+
+Model guidance begins in fairly good agreement with an upper low 
+over the Four Corners on Wednesday, with upper ridging in place 
+over the Southeast, and a few weak shortwaves sliding through the 
+northern tier. Then after some model waffling over the past couple 
+days, it seems guidance has stabilized in showing energy from the 
+Four Corners upper low lifting to join northern stream energy 
+diving southeast from western Canada. Then this trough will deepen 
+across the Great Lakes. There are some typical model differences 
+with the timing and depth of the trough. 00/06Z GFS runs were on 
+the slow side, along with many GEFS members, but have tracked 
+faster at 12Z. AIFS and CMC have seemed to be a good middle ground 
+while ECMWF runs are on the fast side. Meanwhile there should be 
+some energy lingering behind in the Southwest/northwestern Mexico 
+for a weak upper low there from day to day, splitting broad eastern
+Pacific ridging that extends north through the Intermountain West 
+atop that upper low. The WPC forecast was based on a multi-model 
+blend, favoring a middle ground solution with increasing ensemble 
+means through the period to about half means by Day 6-7. 
+
+
+...Weather/Hazards Highlights...
+
+The low aloft over the West will continue to bring snow to the 
+Central Rockies Wednesday and perhaps into Thursday. Ahead of this 
+upper low, a Plains lee low pressure system plus moisture from what
+is leftover from Simon streaming northward will aid in producing a
+widespread area of rain in the central U.S. Wednesday and 
+Thursday. Thunderstorms and heavy rain/flooding potential are 
+likely in the Southern/Central Plains to Lower/Middle Mississippi 
+Valley ahead of a cold front, and WPC Slight Risk areas are in 
+place for the Wednesday and Thursday Excessive Rainfall Outlooks. 
+Farther north, areas of rain are forecast to stretch from the 
+north-central U.S. Wednesday-Thursday and into the Northeast 
+Friday. The pattern will be favorable for lake effect/enhanced rain
+and possibly snow across the Great Lakes to Interior Northeast 
+through Friday-Saturday. Gusty winds are possible especially behind
+the surface low track through the north-central U.S. and Great 
+Lakes. Showers and storms could accompany the front as it pushes 
+through Florida late week as well.
+
+Ahead of the front, temperatures in the Lower Mississippi Valley, 
+Mid-South, and the Southeast will be well above normal and likely 
+set new daily high temperature records (upper 80s to the mid 90s). 
+Low temperatures may only fall into the 70s Wednesday morning, with
+the combination yielding widespread Moderate HeatRisk and perhaps 
+reaching Major over south Texas Wednesday. The scope of record 
+temperatures will gradually lessen into Thursday and continue to 
+moderate late week. Meanwhile, the upper trough in the West will 
+bring broadly below average temperatures there for midweek. 
+Canadian high pressure is forecast to gradually track across the 
+country behind the cold front late week into the weekend, cooling 
+temperatures and providing potentially fairly broad frost/freeze 
+threats. Meanwhile, the West Coast could see above normal 
+temperatures, including some highs in the 90s for parts of coastal 
+California again by late week.
+
+
+Tate/Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

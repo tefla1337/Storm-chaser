@@ -1,0 +1,100 @@
+FXUS65 KSLC 251841
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1141 AM MST Wed Nov 25 2026
+
+.KEY MESSAGES, Issued 924 AM MST Wed Nov 25 2026...
+
+
+- Utah and southwest Wyoming will see dry conditions with
+  temperatures near seasonal normals both today and Thanksgiving
+  Day.
+
+- More mild temperatures will move into the area for Friday, with
+  high temperatures running 5-10F above seasonal normals as
+  conditions stay dry. 
+  
+- A weak weather system brushing by northern Utah Friday night
+  through early Saturday will bring light valley rain and mountain
+  snow mainly north of I-80. Temperatures will return to near
+  seasonal normals for Saturday afternoon.
+
+- More mild conditions will return for early next week with the
+  potential for a more active pattern to set up for the latter
+  half of the upcoming week.
+
+&&
+
+.DISCUSSION, Issued 924 AM MST Wed Nov 25 2026...
+High pressure is centered near the Utah/Colorado
+border this morning with a weak trough moving onshore along the
+California coast. Earlier patchy fog has dissipated, with dry and
+seasonable conditions anticipated throughout the day. High clouds
+currently streaming across the area are expected to exit this
+evening into the overnight hours, and this clearly will allow for
+another opportunity for patchy fog in prone locations such as the
+Cache Valley and in the vicinity of the Great Salt Lake. 
+
+The California trough is expected to move southeast, keeping it
+well south of the area tonight into Thanksgiving Day. Thus, high
+pressure will continue to prevail, resulting in another dry and
+seasonable day tomorrow. With flow staying light, valley
+inversions will persist, resulting in some reduction in air
+quality. Flow aloft is on track to increase for Friday, allowing 
+valley inversions to mix out and temperatures to trend upward, 
+running 5-10F above seasonal normals.
+
+Guidance is in good agreement that a weak Pacific northwest trough
+will move into northern portions of the area late Friday into
+Saturday, bringing generally light valley rain and mountain snow,
+primarily for areas north of I-80, as well as bringing
+temperatures back to near normal for this time of year. High
+pressure will then briefly build for Sunday before yet another
+weak storm system moves across northern Utah for Monday. 
+
+Looking into the long term, it looks like we continue to avoid the
+development of a strong blocking ridge off the Pacific coast, and
+this will allow periodic storm systems to impact the area
+throughout next week. Noticeable spread continues to exist in the
+guidance about the details of these systems, but current solutions
+are leaning toward more impactful storms for the area for the
+latter half of the upcoming week. 
+
+
+&&
+
+.AVIATION...
+KSLC... High clouds and some lingering valley haze may impact 
+visibility near the terminal through the remainder of this afternoon. 
+Tonight, patchy fog/mist near the Great Salt Lake may spread towards 
+the terminal starting around 8Z, bringing reductions in visibility 
+into the MVFR-IFR category at times through 15z. There is a 30% 
+chance of LIFR conditions. Otherwise, VFR conditions and light winds 
+can be expected through the rest of the valid TAF period. The wind 
+shift to the north for Thursday is expected to be delayed around 21z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...High clouds and calm winds will 
+remain dominant through the remainder of today. Tonight, patchy fog 
+will continue through around 15z across portions of northern Utah, 
+especially in the Cache Valley and near the Great Salt Lake, 
+bringing some reductions into the MVFR-IFR categories with pockets 
+of LIFR. Otherwise, VFR conditions and light winds can be expected 
+after this time and elsewhere, with high clouds increasing through 
+late Thursday afternoon. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

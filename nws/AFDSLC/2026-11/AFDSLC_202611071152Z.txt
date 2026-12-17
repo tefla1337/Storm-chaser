@@ -1,0 +1,76 @@
+FXUS65 KSLC 071152
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+452 AM MST Sat Nov 7 2026
+
+.KEY MESSAGES, Issued 854 PM MST Fri Nov 6 2026...
+
+
+- Breezy winds will remain in place across far southwestern Utah
+  around the Pine Valley Mountains, with peak winds expected to
+  gust between 30-40 mph through Saturday morning.
+
+- A stretch of dry and increasingly mild weather is anticipated
+  over the weekend, with dry conditions expected to continue for a
+  majority of this upcoming week.
+  
+
+&&
+
+.DISCUSSION, Issued 854 PM MST Fri Nov 6 2026...
+An upper-level cutoff low digging southward into
+Arizona this evening will continue to bring gusty northerly winds
+to portions of southwestern Utah tonight. Main area of concern is 
+around the Pine Valley mountains and through Black Ridge Canyon, 
+where gusts 30-40 mph are expected through early Saturday morning.
+Otherwise, quiescent conditions remain in place across the
+remainder of the region.
+
+Longwave ridging is expected to strengthen in the wake of this 
+exiting low this weekend into next week, allowing dry conditions 
+to continue with a gradual warming trend. As we're heading into
+the cool season, this persistent ridging resulting in warming 
+temperatures aloft will be favorable for strengthening valley
+inversions, leading to some developing haze into next week.
+Ensembles still support a weak shortwave to graze northern Utah
+late Tuesday, though little impact is expected to the area outside
+of slight cooling mid-week and potential to mix out some of the
+haze building up across inverted valleys. Behind this wave,
+ridging redevelops across the west, amplifying in response to a
+deepening longwave trough off the west coast. 
+
+Long-range guidance does indicate a shift in the pattern by late
+next week as the aforementioned trough moves inland, favoring a
+cooler and wetter pattern across the west into next weekend.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will prevail at the KSLC terminal through the 
+TAF period. Diurnal wind shifts are expected, with northwesterly 
+winds developing around 19z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Some low stratus and/or fog is 
+currently being observed via satellite near the KPVU and KHCR 
+terminals, with an AMD for these terminals coming shortly for MVFR 
+vsbys. Otherwise, VFR conditions will prevail through the TAF period 
+across the airspace. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

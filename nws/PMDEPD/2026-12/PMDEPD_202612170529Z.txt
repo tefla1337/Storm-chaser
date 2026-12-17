@@ -1,0 +1,119 @@
+FXUS02 KWBC 170529
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1229 AM EST Thu Dec 17 2026
+
+Valid 12Z Sun Dec 20 2026 - 12Z Thu Dec 24 2026
+
+..The deepening upper trough will move into western U.S. and will bring
+a weak/moderate AR, high winds in the Rockies/High Plains, and 
+cooler temperatures...
+
+...Widespread rain could be heavy in the Southeast by Wednesday,
+with uncertain winter weather potential on the backside...
+
+
+...Overview...
+
+A deepening upper trough progressing from eastern Pacific into
+western and central U.S. will bring unsettled weather through the 
+region through early next week. A weak/moderate atmospheric river 
+will contribute to additional rainfall before colder air arrives. 
+By midweek, the system will move closer into eastern U.S., bringing
+widespread showers and thunderstorms across the central/southern 
+Plains into much of the east. Possible snow may develop north and
+west of the system as below normal temperatures filters in behind.
+
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance seems to have a good handle with
+deepening Pacific trough pushing towards the West by early next 
+week and the potential for a weak atmospheric river bringing 
+anomalous moisture into the region. The models also capture the
+southern stream shortwave trough progressing into the southern
+Plains. There are some model differences in timing with some of
+there features, whereas the CMC shows a somewhat faster progression
+of the western trough compared to the ECMWF and GFS. Models also
+seem so show some uncertainty with the positioning of the frontal
+boundary associated with the trough towards midweek, which brought
+some uncertainty in precipitation placement and type. 
+Therefore,the WPC forecast was based on a blend of the dynamical 
+and AI guidance through the period, while incorporating the 
+ensemble means by mid period to mitigate smaller scale 
+differences.
+
+
+
+
+...Weather/Hazards Highlights...
+
+The Northeast should initially experience a relative progressive 
+pattern as the preceding eastern U.S. trough moves offshore and 
+shortwave disturbances continue through the Great Lakes into
+Northeast. This will support some lingering rain and snow across 
+through Sunday, with possible lake-effect snow along favored 
+areas.. Increasing southerly flow ahead of the approaching central
+U.S. system should gradually transport moisture into the Mid- 
+Atlantic/Northeast region by midweek, leading to possible organized
+convection. Strong winds may also become a concerns as the surface
+low progresses toward the Great Lakes. Interior portions of the 
+Northeast and higher elevations of the Appalachian could experience
+a transition to snow as colder air advances behind the system. 
+
+An active pattern will continue across the Northwest as a series 
+of frontal systems and potential atmospheric river moisture will 
+support addition precipitation across the Northwest into northern 
+California. Heavy rainfall, mountain snow, and localized lower- 
+elevation snow chances will be possible into early next week that 
+may impact travel, especially along mountain passes. The deepening 
+upper trough will continue progressing inland by Monday bringing 
+increasing cyclonic flow and enhanced moisture into the Rockies. 
+Precipitation should favor scattered showers and high- elevation 
+snow. The system will also support strong gusty winds across the 
+Rockies and High Plains into early next week. Behind the system, 
+colder temperatures will become established across the region, 
+supporting below-normal temperature by midweek. 
+
+Farther south, the southern stream shortwave trough may support 
+period of scatted showered across portions of Texas and southern 
+Plains into early next week. Meanwhile, the deepening trough will 
+continue to progress into central U.S. Increasing southerly flow 
+ahead of the trough will promote strengthening Gulf moisture 
+transport across much of central and eastern U.S. The approaching 
+cold front should provide a focus for showers and embedded 
+thunderstorms, with precipitation potentially becoming widespread.
+The potential of a secondary surface low developing across central
+Plains may support snow across the northern and western side of 
+the developing system as colder air filters behind the system. 
+
+
+Oudit/Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

@@ -1,0 +1,77 @@
+FXUS65 KSLC 050417
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+917 PM MST Wed Nov 4 2026
+
+.KEY MESSAGES...
+
+- Dry conditions will prevail through early next week, with only a
+  very low chance of precipitation from a grazing shortwave late
+  Thursday into Friday.
+
+- Temperatures will stay below seasonal normals through the first
+  half of the week, with building high pressure bringing more mild
+  conditions beginning Sunday. 
+
+&&
+
+.DISCUSSION...Weak ridging has moved into Utah and southwest
+Wyoming this evening as the storm system that moved through
+earlier currently spinning over Colorado. With the influence of
+that storm system, temperatures have stayed on the cool side, with
+maxes averaging 5-10F below seasonal normals. 
+
+High clouds will be on the increase tomorrow as weak shortwave
+energy from the southern branch of a splitting Pacific Northwest
+storm system tracks across the area through early Friday. Guidance
+is overall trending even weaker with this feature, with any
+potential for showers with this wave quickly dwindling. Its
+presence will act to limit warming over the area, however, with
+persistence being the name of the game through Friday.
+
+Behind that weak wave, strong ridging off the Pacific coast will
+continue to build through at least early next week. This will
+bring a steady warming trend over the weekend, resulting in
+temperatures up to 5F above seasonal normals by Sunday, with the
+potential for mild temperatures to continue for much of the
+upcoming week. Compared to yesterday, guidance seems to be
+trending toward solutions that favor the persistence of that
+blocking ridge for much of the upcoming week. A minority of
+solutions, however, including several GFS members, break down the
+ridge by midweek, allowing for a more active pattern to develop
+once again. Therefore, confidence in the forecast as day seven
+approaches remains low. 
+
+&&
+
+.AVIATION, Issued 457 PM MST Wed Nov 4 2026...
+
+KSLC...VFR conditions will persist for the KSLC terminal through the 
+period. Dry conditions will continue with mid level clouds breaking 
+overnight. More mid level clouds move into the area during the day 
+tomorrow. Winds will remain light and diurnally driven with light 
+northerly winds transitioning to light southerlies overnight.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist for 
+the entire airspace through the period. Mid level clouds, thickest 
+across the central airspace, will gradually break overnight with dry 
+conditions continuing. Winds will be light and diurnally driven with 
+more mid level clouds moving into the airspace during the day 
+tomorrow.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

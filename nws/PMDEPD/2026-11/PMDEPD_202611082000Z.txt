@@ -1,0 +1,144 @@
+FXUS02 KWBC 082000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Sun Nov 8 2026
+
+Valid 12Z Wed Nov 11 2026 - 12Z Sun Nov 15 2026
+
+
+...Overview...
+
+The upper level pattern across the nation will trend more amplified
+going into the second half of the week and into next weekend. A
+building upper level ridge will be in place from the southern
+Plains to central Canada, with above normal temperatures associated
+with it. Multiple shortwaves and cold fronts brushing past the
+Pacific Northwest coastline will result in multiple days of
+unsettled conditions, including some potential atmospheric river
+events. The eastern U.S. will also have a low pressure system by
+the end of the week as the upper trough intensifies across the East
+Coast states, bringing a cold rain and potential inland snow for
+the interior Northeast.
+
+
+...Guidance/Predictability Assessment...
+
+Models are in good agreement regarding an amplifying pattern into
+an omega block over the CONUS beginning Wednesday. The amplitude 
+of the coastal troughs are the main aspects of uncertainty with 
+the mid-level pattern. The deterministic Euro, Euro ensemble mean 
+and at least one of the Ai models (ECAIFS days 3 and 4; AIGFS 
+5,6,7) were favored in the blend throughout the medium range 
+period. The GEFS is introduced into the blend on day 5 and the
+means are gradually increased through the end of the period.
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of rainfall are becoming more likely for western
+Washington and Oregon as a large scale trough develops over the
+northeast Pacific, with multiple shortwaves and frontal boundaries
+tracking towards British Columbia and bringing periods of rainfall
+through Friday. A more organized storm system is likely to affect
+more of the West Coast going into Saturday and into Sunday, with
+heavier rainfall and high mountain snow reaching farther south into
+northern California. A weaker southern stream trough may bring
+lighter rainfall across portions of the Southwest and into southern
+Texas Friday into Saturday.
+
+An amplifying upper trough over the Great Lakes and Midwest will
+lead to the development of a surface low across the Mid-Atlantic
+region by Thursday, and this should develop further as it exits the
+East Coast by Friday with the potential for a nor'easter to develop
+as the low tracks offshore. There is still uncertainty in the track
+and expected impacts, but precipitation prospects have increased
+over the past 24 hours with rain east of the Appalachians, and
+early season snow possible for the higher terrain across the
+interior Northeast and into Pennsylvania. Some lake effect rain and
+snow showers are also likely in the wake of this storm system.
+
+Temperatures will initially be mild across most of the country for
+the middle of the week, but this changes going into Thursday and
+even more so by Friday for areas east of the Mississippi River as
+the upper trough takes hold and leads to below average temperatures
+from the Southeast U.S. to the Mid-Atlantic region. Highs should be
+5-15 degrees below normal before a gradual moderation trend ensues
+next weekend. The opposite will hold true across the central and
+northern Plains with above average temperatures expected most days
+with the upper level ridge in place. Highs could be 10-20 degrees
+above mid-November averages.
+
+Kebede/Hamrick
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

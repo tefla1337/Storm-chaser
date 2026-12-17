@@ -1,0 +1,62 @@
+FXUS65 KPIH 081723
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1023 AM MST Sun Nov 8 2026
+
+.KEY MESSAGES...
+
+- Upper-level ridge will remain in control of our weather 
+  pattern through late week, supporting a prolonged period of 
+  dry and tranquil conditions.
+ 
+- Daytime temperatures will run 5 to 10 degrees above seasonal
+  averages throughout the week, pushing lower-elevation highs 
+  toward 60°F.
+
+- Differences remain amongst model solutions regarding the
+  upper-level pattern come late week, but there is increasing 
+  confidence in mostly dry conditions through early weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 124 AM MST Sun Nov 8 2026
+
+Daytime temperatures will run several degrees warmer than 
+yesterday's, reaching around 5 to 10 degrees above climatological 
+norms. These above normal temperatures will persist throughout the 
+entirety of the week, with many low-elevation areas reaching 60 
+degrees for much of the period. A couple of weak shortwaves are 
+still expected to work through today and late Monday/early Tuesday. 
+With precipitation largely remaining north of our CWA, the main 
+impacts will be breezy winds and a few degree loss on our daytime 
+temps Tuesday. 500mb ensemble clusters still suggest differences 
+amongst models regarding the upper-level pattern come late 
+week/weekend. The National Blend now holds off introducing any PoPs 
+until Friday afternoon, with chances increasing areawide through 
+next Monday.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z MONDAY/...
+Issued at 1023 AM MST Sun Nov 8 2026
+
+VFR conditions continue today with another round of mid and upper 
+level clouds expected to come through the area later this 
+evening/tonight thanks to a weak shortwave feature. Winds will be 
+just a bit stronger this afternoon than the last few days, but 
+overall remaining light, around 10 to 15kts.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Cropp
+AVIATION...AMM

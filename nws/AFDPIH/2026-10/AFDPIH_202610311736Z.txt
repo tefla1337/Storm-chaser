@@ -1,0 +1,107 @@
+FXUS65 KPIH 311736
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1136 AM MDT Sat Oct 31 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory starts 6 PM MDT today and goes 
+  through 5 PM MST Sunday. Snow above 7000ft elevation.
+
+- Moderate to heavy rain redevelops starting late tonight,
+  continues into Sunday night.
+
+- Cooling trend to high temperatures starting today, with
+  warming returning to western areas Monday, other areas
+  Tuesday.
+
+&&
+
+.DISCUSSION...
+Issued at 200 AM MDT Sat Oct 31 2026
+
+Today through Mon night...First round of showers is currently
+moving through the eastern half of the forecast area at this
+time. Light precipitation will continue on and off today and
+this evening. The trend compared to yesterday is that it will be
+lighter amounts for the evening hours tonight, with moderate
+amounts of rainfall/snowfall in the central Idaho mountains. At
+this time, expecting 3 to 5 inches of snow on Galena Summit,
+with heaviest amounts of snowfall on the mountain ranges on the
+east side of the Wood River Valley. Winter Weather Advisory
+still appears to be valid and will continue. Rain amounts appear
+to be up slightly, with storm totals at Pocatello near an inch
+for the Fri night through Mon morning period. Peak rainfall
+accumulation occurs in the Snake River plain Sun afternoon and
+Sun evening. 
+
+By Mon morning only the highlands bordering WY will still be
+receiving precipitation. Mon night will be a transition to dry
+conditions, save for the likely high humidity that will bring a
+threat of fog, including dense fog, to the Tue morning commute. 
+
+Temperatures will cool compared to Fri, and cool some more from
+today to Sun. This is mainly due to airmass displacement. Clouds
+will have cleared enough in the central Idaho mountains for a
+warming trend to develop starting Mon, but the Snake River plain
+and eastern highlands will have to wait election day.
+
+Southern Idaho's relative postion in relation to the low's
+center means not a lot of wind with this storm. However, there
+area some windy conditions after the low shifts eastward in the
+southwest quadrant of the forecast area. 
+
+Tue through Fri...An upper level ridge keeps conditions calm and
+sunny on Election Day, but the breakdown of this upper level
+ridge is in question. There are four different clusters of
+solutions in this medium range period. It is about a 60-40 split
+that the ridge will remain on Wed, then flatter, zonal flow or
+weak troughing developing Thu. Zonal flow makes timing of
+shortwave energy more difficult, so there is quite a bit of
+uncertainty in the forecast starting Thu.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SUNDAY/...
+Issued at 1136 AM MDT Sat Oct 31 2026
+
+East Idaho under the influence of wet low pressure system. Radar
+shows rain showers moving through the region. Precipitation
+timing for terminal forecasts heavily based on current radar
+trends mixed with high-res model blend favoring the HRRR. CIGS
+transition lower toward MVFR with occasional IFR overnight, then
+to IFR around/after sunrise as rain becomes more widespread.
+Other than an occasional shower induced gust 10-15kts, winds are
+expected to remain light. SUN winds should remain terrain driven
+as normal, but there is some question as to how much influence
+the precipitation will have. There is some guidance suggestion
+that the winds at SUN could turn south and remain south until
+surface frontal passage mid-day Sunday, at which time winds
+should become west or northwest. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 200 AM MDT Sat Oct 31 2026
+
+A low moving through the great basin, to Idaho's south, will
+bring rain and high elevation snow, with most of the wind on the
+southern side of the low. Expect low temperatures through
+Mon, high humidity through at least Tue, and some possible wind
+in the southern Sawtooth NF on Sun.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 6 PM this evening to 5 PM MDT 
+Sunday for IDZ073-074.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...DMH
+FIRE WEATHER...Messick

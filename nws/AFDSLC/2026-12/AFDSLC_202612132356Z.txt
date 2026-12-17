@@ -1,0 +1,125 @@
+FXUS65 KSLC 132356
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+456 PM MST Sun Dec 13 2026
+
+.KEY MESSAGES, Issued 1237 PM MST Sun Dec 13 2026...
+
+  
+- A weak storm system will bring a layer of overrunning warm air
+  across northern Utah, helping to bring a period of prolonged
+  light snowfall for both mountain and valley locations. In
+  general, 1-3 inches of snowfall can be expected for valley areas
+  north of Ogden through Monday morning.
+
+- The pattern looks to remain active through the upcoming week,
+  with another grazing system expected to track across northern
+  Utah Tuesday night into Wednesday morning, followed by another
+  from Thursday afternoon into Friday.
+
+- There is generally moderate to high confidence of another
+  deeper, cold storm system moving into the region late next
+  weekend/ early next week.
+
+&&
+
+.DISCUSSION, Issued 1237 PM MST Sun Dec 13 2026...
+With largely clear skies in place across the
+forecast area this morning, satellite imagery reveals a nice
+coating of fresh snowfall across the northern and central Wasatch
+Front and the mountainous terrain throughout northern Utah.
+Following quickly in the heels of our most recent storm system,
+however, an influx of upper level cloud cover is already noted
+across northern Utah and southwest Wyoming as our next weak system
+moves into the region. While warmer temperatures will push into
+the region with this weak wave of energy, the cold air that's
+already in place will act as a wedge to lift that warmer air,
+condensing any moisture into snowfall. With temperatures cold
+enough at the surface, snowfall will be heavily favored for a
+portion of northern Utah.
+
+The aforementioned overrunning warm air will help to allow light
+snowfall to begin spreading into northern Utah this evening,
+persisting through the overnight hours and into a portion of
+Monday morning. While a bulk of the precipitation is expected to
+fall through the overnight hours, there is some uncertainty on how
+long it will linger through the morning. On average, 1-3 inches of
+snowfall can be expected in the Cache Valley and I-15/I-84
+corridor north of Brigham City. That said, with the uncertainty in
+the precipitation duration, a prolonged snowfall event that
+extends into the late morning hours (around a 15-25% chance) 
+would favor snowfall totals in the 2-4 inch range in the Cache 
+Valley and bring at least minor impacts to the morning commute.
+Current REFS model output supports the average offset time of
+precipitation in the Cache around 5-6am. However, there is around a
+one-in-four chance of precipitation lingering through 7-8am, and 
+a one-in-ten chance of the precipitation lingering through around
+10am. Again, impacts become more substantial if precipitation
+lingers into the commuting hours. For the area mountain passes
+along US-89 and I-84, as well as the high points along I-15 near
+the UT/ID border, similar impacts can be anticipated if
+precipitation lingers for a longer duration.
+
+The far northern Utah valleys will not be the only areas to see
+snowfall, as this overrunning air mass will extend into at least a
+portion of the Wasatch Front and the northern mountains. Up to 1-2
+inches of snow can be anticipated for the northern Wasatch Front
+through Ogden/ Farmington, with amounts decreasing to around
+0.1-0.5 southward through northern Utah County. Again, very little
+impacts are expected for the morning commute in these areas. For
+the mountains, modest orographic enhancement of snowfall is
+expected in the Bear River mountains, with 4-8 inches expected in
+this area (25th to 75th percentile). Amounts decrease as you
+extend farther south into the central Wasatch, with around 2-5
+inches favored (with locally 4-8 inches in the Cottonwoods).
+
+The introduction of the warmer air will support temperatures above
+freezing for the majority of valley areas across Utah on Monday
+after the precipitation clears. This warming trend will continue
+into Wednesday before another system looks to progress through
+northern Utah, introducing another cold front which will favor
+temperatures cold enough to snow in the far northern valley areas,
+as well as the mountains. This system looks to be relatively 
+quick hitting from Tuesday afternoon into early Wednesday morning,
+bringing minor mountain and valley snowfall. The pattern remains 
+active thereafter as yet another grazing system lines up across 
+northern Utah. A brief period of dry and relatively stable 
+conditions looks to follow in the wake of this active week, with 
+strong potential for a deeper, colder storm system to arrive in 
+the eastern Great Basin region late Sunday/ Monday.
+
+ 
+
+
+&&
+
+.AVIATION...
+KSLC...CIGs are expected to lower to or below 6000 feet AGL by 03-
+04z, then persist through much of the following 24 hours. There is a 
+40 percent chance of periods of IFR conditions overnight in snow, 
+most likely between 06Z and 12Z. Southerly winds are expected 
+through the valid TAF period. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Across northern Utah and 
+Southwest Wyoming, CIGS are expected to lower early this evening 
+with mountain obscurations and IFR conditions in snow becoming more 
+likely later this evening and overnight especially for areas closer 
+to the Idaho border. VFR conditions will continue across the 
+southern half of the airspace.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,80 @@
+FXUS65 KPIH 300505
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1005 PM MST Sun Nov 29 2026
+
+.KEY MESSAGES...
+
+- Another warm system arrives tonight into Monday, bringing
+  valley rain and high-elevation mountain snow above 5,500-6,500
+  feet. Minor travel impacts are expected for mountain passes. 
+
+- Unsettled pattern continues with periodic chances for precipitation
+  into next weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 1235 PM MST Sun Nov 29 2026
+
+Satellite imagery shows next shortwave trough reaching the 
+coast this afternoon, with moisture spreading inland ahead of 
+it. Widespread precipitation spreads across the central 
+mountains and Magic Valley overnight, and into the rest of East 
+Idaho during the day Monday. The forecast has changed only 
+slightly from previous runs. Liquid QPF values across the 
+western half of the central mountains are still 0.25-0.50", 
+increasing to around 1" across the spine of the Sawtooths. The 
+rest of the central mountains remain shadowed in the west-
+southwest flow, so there is a rapid drop off to less than 0.10 
+into the Lost River regions and further east. The 0.25" amounts 
+leak south in the Magic Valley, but the rest of the Snake Plain 
+is generally less than 0.10". The southern and eastern highlands
+are generally 0.10-0.25" liquid for this event. Translating 
+that to snow amounts, the forecast remains similar to previous 
+forecasts. Galena Summit remains the pass of concern, and the 
+forecast holds around 6" for the top of the pass, dropping down 
+to 1-3" for Stanley Basin and Wood River valley, and 1-3" for 
+higher elevations of the southern and eastern highlands. A few 
+of the colder locations in the Snake Plain could see a dusting 
+through Monday night. No headlines are anticipated with this 
+system. 
+
+The next system drives through right on the heels of this one, 
+but it comes through as a split with most of the dynamics and 
+moisture staying south of the state. Most of the precipitation 
+Tuesday into Tuesday night look to be confined to the 
+south/southeast portions of the forecast area, and staying 
+light. There is further potential for additional higher 
+elevation snows as additional features are forecast to arrive 
+for the weekend.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 1005 PM MST Sun Nov 29 2026
+
+This next system is on our doorstep at the moment and will be 
+bringing changes to our terminals sooner rather than later. While 
+all are currently at VFR conditions, expect that to change 
+overnight, dropping to MVFR for all and then more likely IFR (if not 
+LIFR) CIGs and VIS where precipitation changes over to snow. This 
+change over is most likely at SUN, DIJ, and IDA. However, 
+temperatures have already dropped to 31 deg/F here at PIH, so 
+perhaps some -RASN is the more likely precipitation type. 
+Precipitation will come to an end in the second half of the day, but 
+it will take longer for CIGs to come back up. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...AMM

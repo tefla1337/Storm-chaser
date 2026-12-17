@@ -1,0 +1,156 @@
+FXUS65 KRIW 300050
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+550 PM MST Sun Nov 29 2026
+
+.KEY MESSAGES...
+
+- Cool and mostly dry tonight. Isolated to widely scattered snow
+  showers across northwestern portions of the area tonight.
+
+- A weak system pushes through overnight into Monday with minor
+  accumulations west of the Divide (3 to 6 inches in higher 
+  elevations, minor in lower valleys). Gusty winds for the wind 
+  corridor and more seasonable temperatures into Tuesday as well
+  for entire CWA.
+ 
+- Dry and slight warming trend through the rest of the work week
+  and into the weekend with another weak system for western and
+  northern mountains Friday and into the weekend.
+
+&&
+
+.UPDATE...
+Issued at 1200 PM MST Sun Nov 29 2026
+
+IR shows increasing mid and upper level clouds spilling in from
+the northwest with the next weak system for overnight into much
+of Monday. WV continues to show the northwest oriented PFJ
+pushing across the northern Rockies and CWA, with moderate jet
+max of up to 90-100kts. This will push this weak system through
+quick and progressive with the bulk of the energy to the north.
+Not much in terms of impacts but western mountains are looking
+at up to 3-6 inches in the higher elevations of the Tetons and 
+southwest Yellowstone (60-70%). Other higher terrain of the Gros
+Ventres, Wyomings, and wester Winds to see 2 to 4 inches at best
+(30-40%) and lower valleys less than half an inch come Monday
+morning (mainly for Jackson Hole/Star Valley). Otherwise, most
+will remain dry and a slight warming trend into the rest of the
+work week. The main upper level low skirt well south as the PFJ
+retreats northward pinning the CWA in between the activity.
+Longer term model solutions pin the next system to dip south
+come Friday and into the weekend with western mountains to see
+the brunt of it once again with the west to northwest flow
+aloft.
+
+&&
+
+.DISCUSSION...
+Issued at 203 AM MST Sun Nov 29 2026
+
+Winter has finally arrived here at the humble Riverton weather 
+abode. We got our first inch of snow this season. This is tied 
+for the second latest in station history (2012 was the latest on
+December 24th). Casper was also tied for the second latest. An 
+interesting fact, the three latest occurrences at Casper were 
+the past three seasons (The latest was November 30, 2024 and the
+other second place finish was November 28th last year). 
+However, it seems we will return to our previous pattern much of
+next week, more common for a strong El Nino year (sorry, I 
+can't type tildes in our program).
+
+Flat ridging will build across the area today, bringing dry 
+conditions other than a couple of isolated showers across the 
+far northwest. There are two concerns today. The first will be 
+whether or not the fog monster will crawl out of its lair to 
+feed on the moisture from yesterday's snow. There is some patchy
+fog out there right now, but nothing widespread and nothing 
+dense yet. The potential is there though. We will issue some 
+Dense Fog Advisories if we need to. The other concern is for 
+some gusty to strong wind. Flat ridging and west to southwest 
+flow is favorable for this. This will be mainly from Muddy Gap 
+through Casper. High wind is not expected with 700 millibar 
+winds only topping out at 35 knots. However, many locations in 
+this vicinity have a greater than 1 in 2 chance of wind gusts 
+past 40 mph. Blowing snow is not expected though, given that the
+snow was of the wet, heavy variety. Temperatures will be cool 
+as well, especially in areas with fresh snow cover.
+
+Two systems will then have lighter impacts on portions of the area 
+Monday and Tuesday. The first will be an approaching Pacific 
+shortwave trough that will move into western Wyoming late Sunday 
+night into Monday. It will be weakening as it approaches and most of 
+the forcing remains to the west. As for snowfall amounts, only 
+elevations above 10000 feet in the western mountains have a greater 
+than 1 out of 2 chance of 3 inches or more. The only areas with a 
+greater than 1 in 2 chance of 6 inches or more are southwest 
+Yellowstone and the Tetons above 11000 feet where impacts would be 
+limited. So, no highlights are expected at this time. The gusty to 
+strong wind also continues in the favored southwest flow areas
+with the shortwave passing. Wind could be a bit stronger with 
+700 millibar wind as strong as 40 knots, but the chance of wind 
+gusts over 55 mph in the lower elevations remains less than 1 
+out of 4, so wind highlights are not expected. The second 
+system, arriving on Tuesday, will be a weak shortwave with a 
+bit more moisture from a low moving onshore in California. There
+will be even less impact from this one. The chance of 3 inches 
+of snow or more is less than 2 out of 5 everywhere. A gusty wind
+will continue in the same areas as well, but again, the chance 
+of high wind remains very low (less than a 1 out of 6 chance). 
+Temperatures should moderate east of the Divide through this 
+period, as temperatures rise above normal and the snow gradually
+melts off.
+
+Following this, ridging builds over the area and should bring a
+period of quiet weather from Thursday through Friday with 
+temperatures averaging above normal once again. The next system 
+may approach for next weekend and bring some snow to western 
+Wyoming. but details this far out are obviously hard to pin 
+down.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z TUESDAY/...
+Issued at 354 PM MST Sun Nov 29 2026
+
+West of the Divide...KBPI/KJAC/KPNA/KRKS Terminals.
+
+VFR conditions begin the period, with increasing clouds and light 
+winds. Snow begins to move in between 10z and 13z, first impacting 
+KJAC. MVFR conditions are expected, with IFR being possible with 
+heavier snow showers. By Monday afternoon, some slight instability 
+should increase the chance for relatively heavier snow showers, 
+which could bring worsening flight categories if they move over a 
+terminal. 
+
+Chances for snow are less at KBPI and KPNA, so have kept PROB30 
+groups for now, though KPNA would have the better chances due to 
+favored upslope.
+
+East of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals.
+
+VFR conditions prevail through the period. Hints of overnight fog 
+are low, so have not included any in the TAFs. KCPR keeps stronger 
+winds overnight, increasing further early Monday morning by 15z. 
+Clouds will be increasing, especially for sites further west, 
+associated with a weather system moving through. However, 
+precipitation chances remain along and west of the Continental 
+Divide.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on icing and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+UPDATE...
+DISCUSSION...Hattings
+AVIATION...Wittmann

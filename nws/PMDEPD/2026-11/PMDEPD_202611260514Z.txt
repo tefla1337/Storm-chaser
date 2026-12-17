@@ -1,0 +1,139 @@
+FXUS02 KWBC 260514
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1214 AM EST Thu Nov 26 2026
+
+Valid 12Z Sun Nov 29 2026 - 12Z Thu Dec 03 2026
+
+...High winds and coastal flooding continue in the East this 
+weekend...
+
+...Wet and unsettled pattern continues through the holiday weekend
+and into next week for the West Coast...
+
+...Overview...
+
+The upper trough associated with this week's Thanksgiving East 
+Coast storm will be over the Canadian Maritime on Sunday. Gusty 
+winds and coastal flooding will begin to wane across the Northeast
+and Mid-Atlantic on Sunday. A trough propagating through the
+Central U.S. could bring heavy rain to parts of the Southeast and 
+Midwest on Sunday. A sequence of East Pacific disturbances will 
+bring rounds of heavy precipitation to the West Coast through early
+next week.
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance starts off in good agreement on the
+overall synoptic pattern across the CONUS at the start of the
+period, though there's some spread on the depth and speed of the 
+departing East Coast storm. There's a notable amount of model 
+variance in the depth and speed of the approaching trough in the 
+East Pacific early next week. The amplitude of the Western U.S. 
+disturbance becomes one of the main areas of uncertainty in the 
+ensemble guidance on day 7, based on a cluster analysis.
+
+
+...Weather/Hazards Highlights...
+
+The Thanksgiving storm responsible for a wide range of impacts in 
+the East this week will move farther into the Canadian Maritime 
+and eventually the Western Atlantic this weekend. In the meantime, 
+wind gusts and coastal flooding will continue to be an important 
+concern for much of the Northeast/New England and the Mid-Atlantic.
+Additional power outages and travel impacts are possible, before 
+the pressure gradient weakens on Sunday and conditions improve.
+
+Shortwave energy moving through the Northwest should produce some 
+high elevation snowfall in the Northern Rockies before dropping 
+into the Plains late Saturday and spawning a mid-latitude cyclone 
+over the Mississippi Valley. This system could bring scattered rain
+showers and thunderstorms to portions of the Lower/Mississippi 
+Valley and Southeast on Sunday.
+
+A low pressure system will bring a preliminary round of 
+precipitation to the West Coast on Sunday, that may produce
+excessive rainfall along portions northern California coast. Snow 
+levels will likely drop on the backside of the upper level trough 
+before another deeper system arrives early-to-middle of next week.
+Guidance has trended wetter with this system, and indices like the
+EFI and WSSI-P continue to signal a heavy rainfall event up and 
+down the California Coast on Tuesday, as well as a heavy snowfall 
+potential for the Sierra Tuesday night. This system shifts into the
+Southwest where some scattered to isolated heavy rainfall/high
+elevation snow may develop across the Four Corners region.
+
+Temperatures across the CONUS should hover around to a bit above 
+average starting Sunday.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

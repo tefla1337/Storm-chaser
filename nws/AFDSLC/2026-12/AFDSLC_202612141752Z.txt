@@ -1,0 +1,123 @@
+FXUS65 KSLC 141752
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1052 AM MST Mon Dec 14 2026
+
+.KEY MESSAGES...
+  
+- Two rounds of very light snow this morning and tomorrow evening
+  are unlikely to accumulate sufficiently to cause travel impacts,
+  though tomorrow's round does coincide with the evening commute
+  and roads remain cold so anything that falls will stick.
+
+- Tomorrow's grazing cold front will bring breezy winds of 30-50
+  MPH east of I-15 from the Utah/Idaho border to as far south as
+  Castle Country. 
+
+- Warming trend into the weekend, then another colder period moves
+  in early next week with a statewide chance of light to moderate
+  precipitation leading into the Christmas holiday. 
+
+&&
+
+.DISCUSSION...
+
+Satellite imagery this morning shows northwest flow aloft over our
+area on the downstream side of a ridge centered over the Pacific
+Northwest, with high clouds streaming in from a former atmospheric
+river (which was long since dried out as it moves inland). 
+Veering winds in the lower levels on this morning's KSLC sounding 
+reveals warm air advection underway, which together with the
+moisture aloft has resulted in light mountain snow and valley
+flurries. Surface temperatures remain below freezing for nearly 
+all areas north of I-70, with road temperatures also near
+freezing. Today's event has largely underperformed from a 
+precipitation perspective, and was already expected to be minor. 
+Cams show almost no road accumulations today, with only the high 
+elevations such as Logan Summit and the upper Cottonwoods having a
+bit of snow on the road shoulder. There is still a low chance for
+a quick dusting from I-84 along the UT/ID border to the Cache 
+Valley, but that is unlikely at this point.
+
+Attention turns to the next ripple in northwest flow aloft, with
+is expected to clip northern Utah and southwest Wyoming tomorrow
+afternoon/evening. This system has trended a touch stronger with
+the 12Z cycles today, but that is offset by meager moisture. The
+timing does coincide with the evening commute, so we will continue
+to monitor future model cycles for anything of note - currently
+the highest likelihood (still below 50% chance) of impactful snow
+would be confined to the Cache Valley. High-res models are 
+currently very pessimistic for precipitation potential, e.g. the 
+latest HRRR shows a convective band dissipating to a whimper over 
+the Wasatch by the time it reaches the latitude of the Salt Lake 
+Valley. 
+
+One aspect of tomorrow's trough which does have high confidence 
+is gusty winds of 30-50 MPH for most areas east of I-15 from the 
+Utah/Idaho border southward to the Wasatch Plateau. High peaks 
+will see winds of 50+ MPH easily, while gusts over southwest 
+Wyoming along the I-80 corridor and south will gust to 50 MPH at 
+times Tuesday. Eastern valleys from the western Uinta Basin to 
+Castle Country will see gusts over 30 MPH in the late afternoon 
+through Tuesday night. Lastly, this system will bring a 
+reinforcing shot of colder air (-10 to -15 at 700MB), which will 
+bring a couple isolated areas of Code Blue conditions Wednesday 
+and Thursday mornings, especially to the northern Wasatch Front. 
+
+The ridge axis finally moves overhead of the Great Basin later
+Wednesday, followed by yet another grazing trough Thursday. Models
+have differences in how far south the upper-level energy will 
+extend, perhaps a similar track to Tuesday's trough and perhaps 
+keeping all the action to our north over Idaho. That said, even 
+the southern solution will pack very little in terms of 
+precipitation chances. Significant warming will move into the 
+region after Thursday and into the weekend - depending on the 
+degree of valley mixing, we could see valley temperatures nearing 
+or exceeding 50 degrees. 
+
+Attention then turns to a more potent trough and attendant cold
+front pushing through the western US some time early next week. 
+Ensembles very with the timing of the trough passage (as early as
+Monday or as late as Wednesday), and vary in the depth of the
+trough. That said, there is fairly good agreement at this long of
+a lead time that we will have a stout cold front with several
+hours of snow to valley floors, followed by several cold days. The
+fact that this coincides with a peak travel season leading up to
+Christmas is worth monitoring. Another aspect that ensembles are
+in good agreement is that the moisture stream will quickly shut
+off after the trough passage, with dry conditions likely for
+Christmas itself. 
+
+&&
+
+.AVIATION, Issued 420 AM MST Mon Dec 14 2026...
+
+
+KSLC...OVC to BKN VFR CIGS around 3-6 kft largely persist through 
+the TAF period. There is around a 10% chance of a light snow shower 
+through Monday morning. South to southwest winds are expected to 
+continue, though there is a 20-30% chance of a period of northerly 
+to variable winds early to mid afternoon.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A grazing system will bring a 
+10-30% chance of light snow showers to far northern terminals 
+through late Monday morning. This system will also maintain OVC to 
+BKN CIGS around 2-6 kft. At southern terminals, system is expected 
+to at most bring a period of SCT to BKN VFR CIGS Monday afternoon
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Van Cleave
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

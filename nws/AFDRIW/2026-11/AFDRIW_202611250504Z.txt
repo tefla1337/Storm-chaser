@@ -1,0 +1,172 @@
+FXUS65 KRIW 250504
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1004 PM MST Tue Nov 24 2026
+
+.KEY MESSAGES...
+
+- Fog and reduced visibilities are again possible (70% chance) 
+  later tonight into Wednesday morning for Jackson Hole, 
+  Yellowstone, and the Bighorn Basin.
+
+- Dry conditions with mostly clear skies Wednesday into
+  Thanksgiving Day with slightly above normal temperatures for 
+  late November.
+
+- A weather system will move into the area Friday, bringing snow
+  to western Wyoming through Saturday. Snow is also possible
+  (60% chance) east of the Continental Divide on Saturday.
+
+&&
+
+.UPDATE...
+Issued at 103 PM MST Tue Nov 24 2026
+
+The discussion section below remains valid, with current model 
+runs continuing to show the patterns discussed.
+
+Regarding fog, persistence is a hard forecast to beat, and with
+a lack of low-level mixing this afternoon and continued surface
+high pressure overnight, it seems likely (70% chance) that 
+areas that were foggy this morning will again have at least some
+fog tomorrow (Wed) morning, so have added explicit mention of 
+this into the forecast. May need another round of Dense Fog 
+Advisories this evening into the overnight if confidence in 
+dense fog increases any further.
+
+Temperatures are still forecast to be above normal for the 
+second half of the work week, but valleys and basins may not see
+the full effect of the increasing heights and mid-atmosphere 
+warming given the strong surface inversions in place. Have not 
+explicitly cooled overnight temperatures for valleys and basins,
+but consensus model guidance has been a few degrees too warm on
+these in recent days, especially for those right next to 
+streams and rivers, so it's not unreasonable to expect 
+temperatures to underperform for both lows and highs in these 
+stable early winter patterns. One wildcard that remains is a 
+lack of snowcover for many basins, as this would nearly "seal 
+the deal" of colder than expected temperatures. For now, have 
+added this note and let consensus numerical guidance ride.
+
+Friday into Saturday continues to look like an active period,
+with snow possible for many areas across Wyoming, so those
+planning travel after Thanksgiving will want to continue 
+to keep an eye on the latest forecasts, as these mesoscale 
+banded snow events are finicky, and will shift in location 
+dependent on precisely where the frontal feature stalls. 
+Currently, central Wyoming does look to be under the snow band,
+and this would bring widespread light snow and slick roads Friday
+night into Saturday. But again, these bands shift slightly 
+every 6 hours as new model data comes in, so keep a close eye 
+on the latest forecasts in the day and hours before traveling.
+
+&&
+
+.DISCUSSION...
+Issued at 119 AM MST Tue Nov 24 2026
+
+One of my favorite game shows when I was growing up was Family 
+Feud. And for the weather late this Monday night, the question 
+is, name something associated with Thanksgiving. And, in this 
+case, it is feasting (don't know if it is the number one answer,
+we will pass to the other team). In this case, the fog monster 
+has come out to feast on the low level moisture in portions of 
+the area, mainly the Bighorn Basin as well as portions of 
+Johnson and Natrona Counties. We do have a Dense Fog Advisory 
+out through 5 am or 11 am depending on location. The fog should 
+dissipate in Casper late tonight or tomorrow morning as a 
+southwest wind increases, but may linger for longer in other 
+locations. We will leave the Advisory as is for now, and will 
+re-evaluate around expiration time (5 am).
+
+Otherwise, things look fairly uneventful for the next two and a
+half days or so. Ridging will build over the area through 
+Wednesday and bring largely quiet weather, although there could 
+be some patchy fog each night. With rising thicknesses and 700 
+millibar temperatures, temperatures will once again return to 
+above normal levels, starting today for some but becoming more 
+widespread Wednesday and especially on Thursday when many 
+locations could be 10 to 15 degrees above normal. So, a good day
+to throw the football around waiting for the turkey to be 
+ready. Only one other concern today will be some gusty wind. A 
+passing jet streak will force some 30 knot wind at 700 millibars
+to the surface, impacting the Wind Corridor from Muddy Gap to 
+Casper. High wind is not expected, though, with the only area 
+with a 1 in 2 chance of wind gusts over 40 mph on the south side
+of Casper and the higher elevations where impacts are few.
+
+The weather then begins to turn more active Thanksgiving night as 
+the next Pacific weather system begins to approach the area. There 
+will be two pieces of it. The first impacts the area from late 
+Thursday night into Friday. This piece be the less impactful of 
+the two. This piece will mainly impact the western mountains and
+bring light to locally moderate snow. Amounts do not look heavy
+through this time frame. Only the mountains have a greater than
+1 in 2 chance of over 3 inches of snow through Friday afternoon,
+with less than a 1 in 10 chance of over 6 inches of snow. Except
+for the mountains, areas east of the Divide should remain dry 
+and mild with many locations into the 50s for high temperatures 
+with downsloping flow.
+
+The second, and potentially more impactful piece of the system 
+moves in Friday night. However, notice the most important word 
+in the previous sentence, potentially (got to love modifiers). 
+And the X factor, and it is a big one, will be position of the 
+polar jet and the associated cold frontal boundary with it, as 
+it will have an large impact on the position, amount, intensity 
+and type of precipitation. Otherwise, everything is in perfect 
+agreement (note sarcasm). Some ensemble members as well as some
+deterministic models, like the GFS, keep the best jet forcing 
+and cold front to the north. This would keep the area warmer and
+most of the precipitation over Montana, resulting in more of a 
+glancing blow. Other ensemble members, along with the 
+deterministic ECMWF model, bring the jet into Wyoming and drag 
+the front through the area. This would bring much cooler air and
+more precipitation that could, large emphasis on the word 
+could, bring the first measurable snow to the lower elevations 
+of central Wyoming Saturday or Saturday night. One example of 
+the difference is the 700 millibar temperatures. At 5 pm on 
+Saturday, comparing the GFS to the ECMWF model, there is a
+9 to 13 degree Celsius difference between the models. Near 
+Riverton, the GFS has plus 2 Celsius, which would put snow 
+levels around 9000 to 9500 feet. The ECMWF model has a 
+temperature of minus 10C, which would put snow levels 1500 feet
+underground. So, uncertainty with the details remains very 
+high. The NBM takes a middle ground, with a greater than 1 in 2 
+chance of an inch or more above 6000 feet. In western Wyoming, 
+many of the mountains have at least a 1 in 2 chance of 6 inches 
+of snow or more in this time period. The greater than 1 in 2 
+chance of a foot or more of snow is largely limited to above 
+pass level though. So, we may need some highlights for this 
+timeframe but I would lean more toward advisories at this time. 
+A lot can change though, this is still several days out.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z THURSDAY/...
+Issued at 959 PM MST Tue Nov 24 2026
+
+Patchy fog is possible at KJAC and KWRL, clearing by 18-20Z 
+Wednesday. Additionally, southwesterly flow at KCPR may gust 20 
+knots from 18Z through 20Z Wednesday. Otherwise, VFR conditions 
+and light winds expected at all terminals throughout the 
+forecast period. High clouds move west to east throughout 
+Wednesday afternoon but generally stay at or above 15k ft AGL.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+UPDATE...VandenBoogart
+DISCUSSION...Hattings
+AVIATION...Straub/Lindblom

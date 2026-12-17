@@ -1,0 +1,98 @@
+FXUS02 KWBC 110524
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1224 AM EST Fri Dec 11 2026
+
+Valid 12Z Mon Dec 14 2026 - 12Z Fri Dec 18 2026
+
+
+...Heavy rainfall/flooding threat across the Southeast Monday
+through Tuesday, with gusty winds along the East Coast...
+
+
+...Guidance/Predictability Assessment...
+
+
+The latest model guidance continues to show agreement with the
+broad upper trough over central U.S. gradually moving eastward by
+midweek. Some model solutions also show decent agreement of an 
+area of low pressure tracking from the central/southern Plains 
+towards the eastern U.S. towards late week, which will bring 
+another round of rainfall across much of eastern U.S. Model 
+uncertainty grows with the shortwaves ejecting across the Northwest
+with some of the typical timing and amplitude differences. 
+Additionally, by midweek, the ECMWF solution seems to progress 
+eastward faster for the initial eastern U.S. trough, while the GFS 
+and CMC shows a slower solution.By late week, another Pacific 
+trough is expected to push into western U.S. but models continue to
+show uncertainty. ECMWF shows a closed low ejecting across the 
+Southwest by Friday. The WPC forecast utilized a multi-model blend
+of the deterministic models through midweek, with greater weight 
+on the ensemble means towards late week. 
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+A broad upper trough extending across central U.S. will continue
+progressing into eastern U.S. by midweek. A developing area of low
+pressure and associated frontal boundary should support continued
+moisture transport from the Gulf into portions of the Mississippi
+Valley, Tennessee Valley, Mid-Atlantic and Southeast on Monday. 
+Strengthening southerly flow will also support low-level moisture,
+leading to periods of widespread showers and thunderstorms along 
+the boundary. Locally heavy rainfall could develop over areas where
+persistent moisture transport and repeated round of convection 
+will occur, especially across portions of the East Coast and 
+Florida. Farther north of the system, colder temperatures will 
+support a transition to snow or a rain/snow mixture across portions
+of the Midwest, Great Lakes, and interior Northeast. As the trough
+and frontal system continues to progress eastward, the primary 
+precipitation focus will shift to the Northeast, while increasing 
+Atlantic moisture maintains lingering rain/snow along the frontal 
+boundary through Tuesday. The embedded thunderstorms could also 
+produce locally gusty winds along the East Coast through Tuesday. 
+
+Behind the primary system, another trough will dig southeastward 
+toward the West Coast and gradually into the Plains by midweek.
+Increasing onshore flow and strengthening moisture transport could
+being another period of rain and high elevation snow across the 
+Northwest and northern California. As the system continues to push
+eastward, gusty winds and some scattered wintry mix can 
+potentially spreading inland across the Northern Rockies/Plains 
+through Tuesday. By Wednesday into late week, the system will 
+progress into the Upper Midwest, Great Lakes, and Ohio/Tennessee 
+Valley. 
+
+
+Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+$$

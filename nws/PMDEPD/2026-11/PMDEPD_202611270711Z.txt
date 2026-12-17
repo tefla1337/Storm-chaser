@@ -1,0 +1,120 @@
+FXUS02 KWBC 270711
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+211 AM EST Fri Nov 27 2026
+
+Valid 12Z Mon Nov 30 2026 - 12Z Fri Dec 04 2026
+
+
+...Heavy rain and mountain snow likely for southern California on 
+Tuesday...
+
+
+...Overview...
+
+A low pressure/frontal system could spread some rain and snow to 
+the Northeast on Monday before exiting into Canada, while the front
+lingering across Florida should bring showers and storms there 
+Monday-Tuesday. Some precipitation is forecast across the West 
+Monday, but a low pressure system carrying an atmospheric river 
+will support increasing precipitation by Tuesday, including heavy 
+rain and flooding potential in Southern California to the 
+Southwest, while snow is likely in the Sierra Nevada. The 
+supporting upper low is forecast to move east and bring 
+precipitation into the Four Corners states midweek and into the 
+Mississippi Valley and vicinity Thursday.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance is in good agreement Monday-Tuesday regarding a 
+trough and surface low moving out of the Northeast, a subtle trough
+moving quickly through the central U.S., and a deeper upper 
+trough/low approaching the West. For the latter, recent model 
+timing seems reasonably agreeable as it moves into California late 
+Tuesday into Wednesday, increasing confidence in the impactful AR. 
+The GFS becomes on the slower side of the envelope later Wednesday 
+into Thursday as that upper low moves through the Southwest/south-
+central Plains. Even the AIGFS was slightly faster, so preferred a 
+faster solution than the 00Z and earlier GFS runs.
+
+Upstream, the pattern becomes considerably more uncertain as upper
+troughing tracks east through the Pacific. Some models (namely the
+AIFS and the CMC) and ensemble members indicate a deep shortwave 
+moving into the Pacific Northwest around Thursday, which continues 
+diving southeast and strengthening across the West by next Friday. 
+Meanwhile, other models like the ECMWF, GFS, and AIGFS depict 
+ridging in the West (aside from perhaps a weak Northwest 
+shortwave), as the bulk of the energy is held back well west in the
+Pacific. Ensemble means are admittedly somewhat flat, but 
+especially with the 00Z means coming in, they do show troughing 
+across the West by Friday, more like the AIFS/CMC has shown.
+
+The WPC forecast favored a multi-model blend of the dynamical/AI 
+guidance early in the period. Quickly ramped up the proportion of 
+ensemble means to over half by Days 6-7 given the increasing model 
+spread.
+
+
+...Weather/Hazards Highlights...
+
+As the workweek begins, precipitation is forecast across the 
+Northeast with a low pressure system moving out of the region. Snow
+is possible, especially in higher elevations, but should remain 
+light. Meanwhile the lingering front farther south across Florida 
+could spark some showers and thunderstorms Monday and Tuesday. Weak
+systems behind this one could spread light precipitation to the 
+Midwest/Great Lakes Tuesday and Wednesday.
+
+A weak upper trough and frontal system moving across the West will
+lead to modest precipitation in the West Coast and Intermountain 
+West on Monday. By Tuesday, a stronger trough will tap into deeper 
+Pacific moisture and bring heavier rain potential into Southern 
+California, including flooding concerns. There is also potential 
+for heavy snow in the Sierra Nevada, especially southern portions. 
+Rain and higher elevation snow should spread across the central 
+Great Basin and Southwest Tuesday and Wednesday. Then Gulf moisture
+streaming into the eastern side of the upper trough will allow 
+rain to develop in the southern/central Plains late Wednesday and 
+across the Mississippi Valley Thursday, continuing toward the East 
+by next Friday. Rain amounts and timing will have to be refined 
+with time. Upstream, the pattern is more uncertain, but the Pacific
+Northwest at least could see some precipitation into late week.
+
+Temperature-wise, above normal temperatures in the Northeast 
+Monday will moderate by Tuesday behind a cold front. Meanwhile 
+above average temperatures should set up in broad upper ridging 
+ahead of the upper trough that moves into the West Coast. These 
+relatively warm temperatures are forecast to spread from the 
+Intermountain West early week, into the central U.S. midweek, and 
+across the eastern U.S. by late week. Temperatures should be near 
+to slightly cooler than average in the West, spreading eastward 
+under the upper trough. 
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

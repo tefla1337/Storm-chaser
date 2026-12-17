@@ -1,0 +1,107 @@
+FXUS65 KSLC 301144
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+444 AM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- A weak storm system will bring valley rain and mountain snow
+  showers today across portions of northern Utah and southwest
+  Wyoming, mainly north of I-80.
+
+- Another round of valley rain and mountain snow will spread
+  across the area Tuesday, as a storm system moves through the
+  Desert Southwest. This precipitation will be heaviest across
+  southern Utah where it will linger through Wednesday. Areas of
+  heavy rain are possible across southwest Utah Tuesday, where
+  there is a Marginal (level 1 of 4) Risk for Excessive Rainfall.
+ 
+- An active pattern is expected to remain in place through the
+  upcoming weekend, and although considerable uncertainty remains
+  about the details of specific systems, southern Utah looks to 
+  be favored.
+
+&&
+
+.DISCUSSION, Issued 1002 PM MST Sun Nov 29 2026...
+Utah and southwest Wyoming remain under a relatively tranquil 
+zonal flow this evening, though high and mid level clouds continue
+to stream across the area ahead of two storm systems, one moving 
+onshore over the Pacific Northwest, and a larger one sitting off 
+the California coast. The airmass over the area remains on the 
+mild side, with maxes having run 5-10F above seasonal normals. 
+
+The Pacific Northwest storm system is expected to track northeast
+tonight into tomorrow, staying well away from the area. However,
+shortwave energy splitting off from the main system is expected to
+graze northern portions of the area during the day Monday.
+Associated valley rain and mountain snow (snow levels near 7,000
+feet as temperatures remain mild) will be primarily focused over 
+areas closer to the Utah/Idaho border, with light accumulations at
+best.
+
+The larger Pacific storm system starts to make its way onshore
+during the day Tuesday, with southerly flow over the area drawing
+some initial moisture and shortwave energy on the front edge of 
+the system northward, bringing the potential for precipitation 
+into portions of western Utah. Guidance had previously been 
+consistent in showing southwest Utah having the best potential for
+precipitation on this front edge. However, seeing some guidance, 
+most notably the RRFS as well as the latest EC, trending northward
+with the area of best divergence. Thus, POPs are trending upward 
+for portions of west central and northern Utah. This is the type 
+of scenario where small errors in the placement of the greatest 
+instability can cause relatively large changes in the forecast for
+some area, so something to watch closely.
+
+The main trough is then expected to cross the Desert Southwest
+slowly Wednesday into Thursday. Best moisture and instability with
+the main feature should stay in Arizona and New Mexico, but the
+low should bring some valley rain/mountain snow to the state,
+primarily focused over southern Utah. Given the warm nature of
+this system, snow levels will stay on the high side. 
+
+In the long range, seeing a high potential for the active pattern
+to continue for the upcoming weekend and into early next week with
+guidance showing a steady stream of troughs crossing the area. As
+one would expect, considerable uncertainty continues to exist this
+far out with the timing, strength, and other details of any
+individual system. 
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions with prevail today through much of tonight.
+Passing rain showers this morning may lower CIGS into the 5-6 kft
+range at times. South winds will prevail through mid-afternoon
+with a switch to northwest during the 20-22Z timeframe. However,
+passing showers may result in erratic wind directions at times.
+Late tonight the chance for rain showers will return, with CIGS
+falling near or below 6 kft toward sunrise Tuesday.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail
+through the valid TAF period at most sites, although temporary
+MVFR conditions are possible this morning at KLGU and KEVW owing
+to passing showers. General winds will increase from the south to
+southwest during the daylight hours. Toward the end of the TAF
+period showers will increase across the area, which may reduce
+conditions into the low-end VFR range at times across northern
+sites.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Seaman
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

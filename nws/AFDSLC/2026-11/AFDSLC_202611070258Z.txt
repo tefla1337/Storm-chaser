@@ -1,0 +1,91 @@
+FXUS65 KSLC 070258
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+758 PM MST Fri Nov 6 2026
+
+.KEY MESSAGES, Issued 157 PM MST Fri Nov 6 2026...
+
+
+
+- Breezy winds will remain in place across far southwestern Utah
+  around the Pine Valley Mountains, with peak winds expected to
+  gust between 30-40 mph through Saturday morning.
+
+- A stretch of dry and increasingly mild weather is anticipated
+  over the weekend, with the dry conditions expected to continue
+  for much of the upcoming week. 
+
+&&
+
+.DISCUSSION, Issued 157 PM MST Fri Nov 6 2026...
+A trough and its associated area of low pressure
+will continue to depart the forecast area through the next 12
+hours, bringing increasingly stable conditions across Utah and
+southwest Wyoming. With high pressure building in from the north
+and low pressure departing to the south, an increased surface
+pressure gradient across southern Utah will help to drive stronger
+winds through terrain features (particularly in southwestern
+Utah). These breezy winds, specifically around the Pine Valley
+Mountains, will continue through the remainder of the evening and
+overnight hours, gradually tapering off through Saturday morning
+as the aforementioned area of low pressure continues its track
+south.
+
+High pressure will spread across the area throughout the day on
+Saturday, bringing dry and stable conditions areawide. With
+warming temperatures overhead, anticipate a gradual warming trend
+through the weekend alongside largely clear skies. As we're
+getting further into the cool season, warming temperatures
+overhead begin to raise concern for persistent valley inversions.
+As such, would anticipate at least a little bit of valley haze
+along the Wasatch Front by the end of the weekend or the beginning
+of next week as this area of high pressure looks to remain in
+place through at least Monday. 
+
+Models indicate potential for a chunk of northern stream energy to
+graze by northern Utah/ southern ID on Tuesday, introducing a
+cooler airmass that will help to bring potential for valley
+inversions to break or, at the very least, weaken. This is going
+to be the most noteworthy impact of this weak shortwave as
+moisture is severely lacking. If the trough helps to break the 
+inversion, then whatever urban haze has accumulated will have a 
+chance to dissipate. However, if this wave comes in weaker and/ or
+tracks farther north, then we'll likely continue to see the
+accumulation of valley pollutants from now through the end of next
+week as high pressure looks to quickly reestablish over the region
+from mid-week forward. 
+
+Models do indicate strong potential for the pattern to shift/
+break down as we head into late next week/ next weekend. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...The SLC terminal will see VFR conditions through the night 
+with mostly clear skies. Prevailing southerly winds are expected to 
+shift to the northwest between 17Z and 19Z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...The airspace will see VFR 
+conditions through the night with mostly clear skies and generally 
+light and terrain driven winds. There is a 10-20 percent chance of 
+isolated patches of fog in prone areas, including the vicinity of 
+Logan airport, overnight. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

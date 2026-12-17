@@ -1,0 +1,84 @@
+FXUS65 KGJT 202358
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+458 PM MST Fri Nov 20 2026
+
+.KEY MESSAGES...
+
+- Measurable snowfall is expected today into Saturday for the
+  Colorado mountains, with some high valleys also seeing light 
+  accumulations.
+
+- Temperatures will trend downward for the weekend, with most
+  desert valleys seeing their first freezing temperatures of the
+  year.
+
+- Fast moving storms are possible through much of Thanksgiving
+  week. Stay tuned for updates to timing and impacts as they
+  become available.
+
+&&
+
+.DISCUSSION...
+Issued at 1106 AM MST Fri Nov 20 2026
+
+Models are in fair agreement with satellite imagery, but seem to be 
+struggling with the mesoscale features like the low vortex tracking 
+to the northeast across Wyoming.  This low is dragging the cold 
+front, currently over the Park Range extending to the southwest to 
+Grand Mesa and the Uncompahgre Plateau, to the east across eastern 
+Utah and Western Colorado. This Front is driving wind gust over 40 
+mph and a band of showers ahead of it with rain below about 9,000 
+feet. Though these showers were heavier earlier this morning, they 
+are now mostly light showers with brief periods of moderate rain and 
+snow as drier air moves in to the region. Look for this boundary to 
+push on through the region though the afternoon with gusty southwest 
+winds ahead of the front shifting to the northwest and dropping off 
+behind the front.
+
+As this system moves on out of the region, look for generally mild 
+weather with temperatures running near normal. The models are 
+struggling in this transition period between summer and winter, and 
+can't seem to agree on much. They don't see any deep low pressure 
+systems dropping south as we had for the last month or so that 
+brought the heavy rains and flooding across the region, but more an 
+extended period of unsettled weather with fast moving disturbances 
+moving through every few days. The first of these will move through 
+early next week with a second system in the mid-week time frame and 
+a third  later in the week into the weekend. Currently there is no 
+significant moisture with any of these systems and we don't 
+anticipate any weather headlines,  but there is little confidence in 
+the forecast at this time, so stay tuned for updates as we go into 
+next week. If you plan to travel through the mountains over 
+Thanksgiving, be prepared for possible periods of icy or snowy roads 
+over the higher mountain passes. Plan to leave early to allow extra 
+travel time so you can arrive at your destination safely.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SUNDAY/...
+Issued at 445 PM MST Fri Nov 20 2026
+
+The coverage of rain and snow showers is decreasing, however 
+multiple TAF sites will continue to be impacted. Impacts from 
+showers are most likely at KRIL through 02Z, at KASE and KEGE 
+through the night, and KTEX, KGUC, and KMTJ through the morning.
+Ceilings below ILS breakpoints and drops to MVFR or IFR 
+conditions are possible. VFR conditions are expected to persist 
+at all other TAF sites. Winds will become light overnight.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...DB
+AVIATION...TGJT

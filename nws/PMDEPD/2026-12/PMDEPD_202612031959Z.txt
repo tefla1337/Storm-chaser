@@ -1,0 +1,130 @@
+FXUS02 KWBC 031959
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+259 PM EST Thu Dec 3 2026
+
+Valid 12Z Sun Dec 06 2026 - 12Z Thu Dec 10 2026
+
+...Heavy rain is forecast across the Tennessee Valley/Southern
+Appalachians Saturday, while snow could linger in the central 
+Plains on the backside of the low...
+
+...Overview...
+
+As the medium range period begins Sunday, a surface low pressure
+system will be tracking across the Mid-Mississippi Valley. Heavy
+rain and potential flooding concerns are possible with
+thunderstorms in the southeastern U.S. ahead of the system, while
+snow could continue across the central Rockies/Plains into Sunday.
+This system will quickly push east late Sunday into Monday,
+spreading precipitation to the Eastern Seaboard, including wintry
+weather in the Interior Northeast. Another upper trough is forecast
+to come into the West early next week and move more slowly east
+into midweek, but limited moisture should keep precipitation totals
+light with that system.
+
+
+...Guidance/Predictability Assessment...
+
+Latest model guidence remains in good agreement early in the
+period, particularly with the evolution and eastward progression of
+the low pressure system into the Great Lakes region by Monday.
+Corresponding frontal progression also is pretty consistent among
+the latest solutions. This agreement support relatively high
+confidence in the general evolution of the system and the placement
+of the precipiation, particularly along the northern edge of the
+precipiation shield and across the interior Northeast. 
+
+Meanwhile, model spread grows for the series of shortwaves 
+developing across western U.S., which will contribute to a broad 
+upper-level trough. There is reasonable agreement regarding the 
+overall evolution of the trough, wiht a positiviely tilted 
+configeration extending from north- central U.S. southwestward 
+around Tuesday. However, considerable differences remain among the 
+determinsitic solutions concerning the timing, amplitude, and 
+placement of individula shortwaves, whcih will impact the timing 
+and magnitude of precipiation across the Southwest/south-central 
+Plains. Farther north, there is another signal for additional 
+northern stream energy to dig southeastward from the Pacific 
+Northwest into north-central U.S. This energy may interact with the
+southern- stream trough, promoting some degree of phasing as the 
+broader trough progresses eastward toward central U.S. around 
+Wednesday into Thursday, but the timing and extent of this 
+interaction remains uncertain. The WPC forecast favored a multi-
+model blend and AI guidence, with heavier weight on the ensamble
+means towards late period to smooth out any smaller scale 
+difference.
+
+
+
+...Weather/Hazards Highlights...
+
+Precipitation is likely across parts of the central and eastern 
+U.S. on Sunday as a surface low tracks from the Mid-Mississippi 
+Valley into the Lower Great Lakes region by early Monday. The warm 
+sector east of the cold front will feature ample moisture and 
+instability, bringing thunderstorms to portions of the Southeast, 
+Tennessee Valley, and southern Appalachians on Sunday. Flooding 
+concerns and severe weather are possible with this thunderstorm 
+activity. Meanwhile on the northern/western side of the surface low
+track, the upper low will support snow that may linger across the 
+central Plains on Sunday. Areas on the northern side of the 
+precipitation shield could see snow mix in across the Midwest, and 
+the Interior Northeast could see some mixed precipitation and/or 
+accumulating snow Sunday into Monday. Precipitation should exit the
+Eastern Seaboard late Monday for drier conditions into Tuesday.
+
+The next upper trough settling in the West does not appear to have
+much moisture associated with it initially. There is a nonzero 
+chance of light rain showers in coastal areas of California Sunday-
+Monday, and the Four Corners states may end up with light 
+precipitation as well. The details are still nebulous at this 
+point, but at least there is some confidence that precipitation 
+will not be very heavy. As the trough pivots slowly eastward, it 
+could tap into Gulf moisture and bring another round of rain to the
+south-central to southeastern U.S. potentially beginning Tuesday 
+but likely increasing in coverage/amounts by Wednesday. Elsewhere, 
+a series of weak fronts coming toward the Pacific Northwest could 
+allow for rounds of precipitation there. Light amounts are forecast
+early next week, but totals could increase by Tuesday and beyond. 
+
+Much above normal temperatures are forecast into Sunday across the
+eastern half of the lower 48. Highs in the 70s are expected for 
+much of the southern tier (80s in Florida) while 50s and 60s reach 
+as far north as the Ohio Valley and Great Lakes. Warmer than 
+average temperatures by around 15 to 25 degrees will focus in the 
+East on Monday. Meanwhile cold fronts and cool high pressure will 
+press eastward from the West into the central U.S. early next week,
+and reaching the East by Tuesday for moderating temperatures. The 
+north-central U.S. can expect milder than average temperatures 
+though, with highs in the 30s and 40s.
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

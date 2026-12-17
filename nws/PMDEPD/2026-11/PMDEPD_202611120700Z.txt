@@ -1,0 +1,102 @@
+FXUS02 KWBC 120700
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+200 AM EST Thu Nov 12 2026
+
+Valid 12Z Sun Nov 15 2026 - 12Z Thu Nov 19 2026
+
+...Overview...
+
+An amplified upper level flow pattern will be in place for this 
+weekend and into the first half of next week, with an upper ridge
+axis extending northward to the Upper Midwest and then the Great
+Lakes by next Thursday. It remains cold across much of the East
+with the Canadian surface high in place, with some lingering lake
+effect rain/snow into Sunday and early Monday. There will be 
+multiple rounds of rain and mountain snow for the West Coast, with
+some light to moderate precipitation moving into the Intermountain
+West during the workweek. A southern stream trough/low 
+undercutting the ridge will be bringing rain and scattered 
+thunderstorms across the southern Plains to the Gulf Coast.
+
+
+...Guidance/Predictability Assessment...
+
+Good overall agreement exists in the 00Z model guidance suite, with
+a deterministic model compromise working well for fronts and
+pressures on Sunday. This also remains the case going into Monday,
+although differences start appearing with the next storm system
+approaching the West Coast, with the UKMET straying the most from
+the consensus with the main low well to the north of the ensemble
+means. Recent runs of the GFS have backed off on the coastal low
+near the East Coast that it was showing previously, and it is now
+in better agreement with the consensus. By the end of the forecast
+period Thursday, the CMC is more progressive with the front and
+surface low across the northern Plains and farther south with the
+low near California, and there is still excellent agreement with
+the surface high over the East Coast region. The ensemble means
+were increased to about 40% by this time.
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of moderate to occasionally heavy precipitation 
+are forecast for the West as multiple frontal boundaries and 
+moisture plumes affect the region. After the first round affects 
+the Four Corner states on Saturday with valley rain and mountain 
+snow, a second and stronger front heralds the arrival of colder 
+conditions with lowering snow levels across the Sierra and northern
+California ranges, with moderate accumulations likely Sunday into 
+Monday. Moisture from this system reaches the Great Basin and then 
+the Rockies on Monday and Tuesday, spreading precipitation there. A
+third system is then expected to reach the California coast by the
+middle of the week with another round of rain and mountain snow as
+the Pacific jet stream remains active.
+
+A low pressure/frontal system traversing the southern tier of the
+nation to the south of a broad east-central to eastern U.S. 
+surface high will result in the development of moderate to locally
+heavy rainfall. This will mainly affect the southern half of Texas
+and extending eastward to include the Gulf Coast region over the 
+weekend into the Southeast including Florida for the beginning of 
+the workweek. It appears likely the the majority of heaviest
+rainfall will be offshore where the best forcing will be.
+
+Temperatures more typical of early December will continue to be in
+place across much of the eastern U.S. for Sunday in the wake of 
+the strong cold front, with highs running about 5-10 degrees below 
+average from the Southeast to the Mid- Atlantic. There should be a 
+slow moderating trend toward midweek. Renewed upper troughing in 
+the West will lead to cooler temperatures there as well. Meanwhile 
+the north-central U.S. is the primary region that can expect above 
+normal conditions during the period under the upper ridge, with 
+widespread highs in the 50s to low 60s.
+
+Hamrick
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

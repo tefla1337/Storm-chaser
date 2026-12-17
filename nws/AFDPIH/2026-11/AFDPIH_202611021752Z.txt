@@ -1,0 +1,109 @@
+FXUS65 KPIH 021752
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1052 AM MST Mon Nov 2 2026
+
+.KEY MESSAGES...
+
+- After record-breaking rainfall, high pressure returns with
+  clearing skies during the afternoon. Dry conditions expected
+  until possibly this weekend.
+
+- Northerly airflow behind storm will bring chilly overnight
+  lows starting tonight.
+
+&&
+
+.DISCUSSION...
+Issued at 134 AM MST Mon Nov 2 2026
+
+Today through Wed night...The bulk of precipitation ends prior 
+to forecast start at 0500 MST this morning. Some lingering 
+showers over the highlands bordering WY should end during the 
+afternoon. Clouds will clear for tonight and the main risk 
+tonight will be BR/FG and stratus clouds. 
+
+Temperatures today will struggle into the upper 40s at lower
+elevations. The cool end to the afternoon means chilly
+temperatures under nearly clear skies: Teens in the alpine
+basins, mid-20s to low 30s for the Snake River plain/eastern
+Magic Valley, 20s for the highlands. The abundant sunshine will
+put both highs and lows on a warming trend for Tue. Cloud cover
+on Wed/Wed night will cool highs and level off overnight lows.
+The cloud cover comes from a low moving through UT.
+
+
+Windy conditions this morning in the post-frontal zone will
+subside during the afternoon as the upper level support for
+strong wind diminishes. 
+
+Thu through Sun...Building upper level high pushes storm track
+farther north and away from southern ID. The ridge axis staying
+to the west will mean northwest air flow and a re-supply of cold
+air that will keep temperatures from warming too strongly, or
+even leveling off until Sun. On Sun, a low off the west coast
+shifts wind to more southerly and temperatures will warm more
+strongly.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z TUESDAY/...
+Issued at 1052 AM MST Mon Nov 2 2026
+
+Precipitation has shifted east into Wyoming, leaving widespread
+MVFR and localized IFR/LIFR ceilings across eastern Idaho 
+terminals late this morning. The site of greatest immediate 
+concern remains KSUN. Despite morning expectations of downvalley
+drainage keeping low moisture away, a stratus deck advected 
+northward up the Wood River Valley, producing periods of VLIFR 
+ceilings and visibility. Satellite and surface observations show
+some marginal erosion late this morning; however, the onset of 
+diurnal upvalley (southerly) flow this afternoon may draw the 
+moisture field back over the terminal. Confidence is extremely 
+low regarding whether ceilings remain VFR or lock back into 
+VLIFR/LIFR through early evening. 
+
+For the Snake Plain and eastern highland terminals (KBYI, KPIH,
+KIDA, and KDIJ), diurnal heating and shallow boundary layer 
+mixing should promote gradual lifting and scattering to VFR by 
+early to mid- afternoon (around 20Z-22Z). 
+
+The primary challenge then shifts to overnight redevelopment. 
+With abundant boundary layer moisture from recent rainfall, 
+decoupling winds, and clearing skies aloft, high-res guidance 
+and model soundings strongly favor fog and low stratus 
+development tonight. The greatest potential resides along the 
+southern and eastern periphery of the Snake River Plain and into
+the Teton Valley. Introduced prevailing MVFR visibilities with 
+VCFG mentions after 06Z-09Z for KBYI, KPIH, KIDA, and KDIJ, with
+localized IFR/LIFR restrictions possible towards daybreak. KSUN
+was cautiously kept VFR overnight, banking on nocturnal 
+downvalley northerly flow to keep the moisture pushed southward.
+
+&&
+
+.FIRE WEATHER...
+Issued at 134 AM MST Mon Nov 2 2026
+
+Cold temperatures and high humidity will continue through at
+least Tue. High pressure will allow more significant lowering of
+humidity on Tue afternoon/Wed. Conditions should become dry 
+after today with no precipitation expected until possibly late
+in the upcoming weekend. Stratus and fog will be affecting areas
+both tonight and Tue night. Gusty wind today in the Southern
+Idaho Dispatch area will decrease during the afternoon.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...DMH
+FIRE WEATHER...Messick

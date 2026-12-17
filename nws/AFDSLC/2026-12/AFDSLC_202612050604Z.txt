@@ -1,0 +1,102 @@
+FXUS65 KSLC 050604
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1104 PM MST Fri Dec 4 2026
+
+.KEY MESSAGES...
+
+- Widespread light to moderate snow will fill in across northern
+  and portions of central Utah tonight into Saturday morning and 
+  persist through the day with valley totals of 1-3" possible.
+
+- A shortwave trough Monday night could bring some light snow to 
+  the area with minimal accumulations, otherwise the next 
+  substantial storm holds off until at least the end of next week.
+
+&&
+
+.DISCUSSION...Water vapor satellite imagery shows the upper low
+currently centered over west-central Utah. A dry slot is noted
+across southeast through east-central Utah while a band of
+wraparound moisture and precipitation aided by a TROWAL feature
+extends along the northern and western periphery of the low.
+Steady precipitation continues along this band, with some higher
+intensities leading to falling snow levels. Areas in the Cache 
+Valley have seen a transition to snow, along with portions of the 
+I-84 corridor, but thus far, road accumulations seem limited at 
+this time. However, it is noted that the heavier precpitation
+along this band is situated slightly farther south into Utah than
+models previously indicated, so precipitation has overperformed,
+and as such, snow accumulations are worth watching tonight to see
+if any additional winter weather highlights are necessary.
+
+Overnight, as the low continues to track east, expect the 
+northwestern quadrant of Utah to fill in more with precpitation. 
+Additionally, as colder air continues to advect in, snow levels 
+will eventually fall to the valley floors at most locations by 
+late tonight or early Saturday morning. Then, periods of snow or
+at times, a rain/snow mix, will continue across northern and 
+portions of central Utah through Saturday before winding down 
+during the evening hours. Accumulations on the valley floors are
+still expected to remain on the light side, generally less than 3
+inches, though some higher bench areas could see locally up to 5
+inches. Owing to generally warm antecedent road temperatures, 
+snow accumulations on valley roadways may continue to be limited 
+except during periods of heavier rates when quick slush-ups will
+be possible. Mountains will continue to add to the 6-12+ inches
+already reported, although with variable and relatively light
+flow, orographic enhancement will be limited to a brief period
+Saturday afternoon when the flow will be more west to
+northwesterly.
+
+As the low exits the area Saturday night, a trailing vort lobe
+will swing across western Utah. While this feature is not expected
+to bring much in the way of additional precipitation, it will at
+the very least maintain a cool airmass in place. The next storm
+system is expected to split over or near Utah Monday night. At
+this time, any precipitation is expected to be very light, but the
+airmass should be cold enough to support valley snow. Otherwise,
+the next storm system after that will not arrive until Friday.
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions persist over the KSLC terminal through around 
+13Z, with around a 30-40% chance that MVFR to IFR conditions begin 
+to settle into the terminal beforehand due to lowering CIGs and 
+light snow showers. Snowfall is expected to become more persistent 
+around 13-14Z, with a 50-60% chance of winds becoming west to 
+northwest thereafter. As snowfall becomes more persistent, IFR 
+conditions will prevail largely due to lower CIGs. Periods of 
+variable flow can be expected during the day tomorrow as passing 
+snow showers bring potential for weak outflows. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Increasing coverage of valley 
+snow will be the primary concern through the overnight hours across 
+the northern half of Utah and southwest Wyoming, bringing 
+predominant CIGs to around 2-3 kft AGL or less. As such, widespread 
+MVFR to IFR conditions are anticipated across far northern Utah 
+through the early morning hours, with conditions worsening along the 
+Wasatch Front from about 09Z through 15Z. Thereafter, persistent 
+light snowfall looks to become more showery in nature. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Sunday for UTZ108>113-117.
+
+     Winter Weather Advisory until 5 AM MST Saturday for UTZ125.
+
+WY...Winter Weather Advisory until 5 AM MST Sunday for WYZ021.
+
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

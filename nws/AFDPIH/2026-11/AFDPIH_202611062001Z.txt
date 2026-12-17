@@ -1,0 +1,67 @@
+FXUS65 KPIH 062001
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+101 PM MST Fri Nov 6 2026
+
+.KEY MESSAGES...
+
+- Building Weekend Ridge: Upper-level ridge will become
+  established across the Intermountain West into early next 
+  week, supporting a prolonged period of dry and tranquil 
+  conditions.
+ 
+- Warmer Temperatures Coming: Temperatures will run near normal
+  again today before climbing 5 to 10 degrees above seasonal 
+  averages Sunday into early next week, pushing lower- elevation
+  highs toward 60°F.
+
+- Forecast Uncertainty Late Next Week: Model solutions currently
+  differ regarding the upper-level pattern during the latter 
+  half of next week.
+
+&&
+
+.DISCUSSION...
+Issued at 101 PM MST Fri Nov 6 2026
+
+Satellite imagery shows broad ridge folded over across Idaho early 
+this afternoon. Pockets of low clouds continue across the northern 
+portions of the Snake Plain, and into the Divide and Island Park 
+areas, while high cloud is trying to stream in from the northwest. 
+The ridge will continue to build, and the incoming upper moisture is 
+expected to have little impact with dry conditions forecast across 
+the region. Models feature a couple of weak shortwave features that 
+help to flatten the ridge slightly, but recent runs have pulled any 
+potential moisture further north, reducing the chance for showers to 
+near zero. Temperatures throughout much of the week remain above 
+normal. By next weekend, we are still seeing potential for the ridge 
+to break down as moisture and energy work inland around a deep low 
+off the Pacific coast. Ensemble means and the NBM continue to 
+introduce precipitation as early as Friday, but clusters still show 
+quite a bit of variability. Confidence remains low for now. 
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1038 AM MST Fri Nov 6 2026
+
+At this time, low clouds and patchy fog have moved out of our 
+TAF sites and VFR conditions are expected for the rest of today.
+Winds will remain light and variable today and overnight. 
+Another round of SCT clouds will pass through tonight bringing 
+an increase in mid and upper level clouds, but no precipitation 
+is forecast for our area with these passing through.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...AMM

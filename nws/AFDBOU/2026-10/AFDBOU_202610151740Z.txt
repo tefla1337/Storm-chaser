@@ -1,0 +1,99 @@
+FXUS65 KBOU 151740
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1140 AM MDT Thu Oct 15 2026
+
+.KEY MESSAGES...
+
+- First freeze of the season expected over most of the plains
+  tonight. 
+
+- Chilly but dry/sunny weather Friday, with another freeze north
+  and east of the Denver metro area Friday night. 
+
+- Mainly dry and warmer for the weekend through the middle of next
+  week. 
+
+- Next storm system will arrive late next week with an increasing
+  chance of showers and mountain snow.
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1103 AM MDT Thu Oct 15 2026
+
+Clouds were starting to break up, and clearing will continue 
+through the rest of the day. Cold/dry advection will continue 
+through tonight, leading to the season's first freeze across most 
+if not all of the plains and I-25 Corridor. That's despite a light
+breeze that will remain over the eastern plains. We expect 
+overnight lows to be mostly in the mid to upper 20s across the 
+plains, with upper 20s and lower 30s along the I-25 Corridor 
+(warmest over the western Denver suburbs). 
+
+Despite a return to full sunshine on Friday, temperatures will
+remain quite chilly and several degrees below normal. High
+temperatures will stick mostly in the mid to upper 50s over the
+plains. It will be cold again Friday night, with another freeze
+and mid to upper 20s over the low lying areas of the plains, but
+some warming along the downslope areas of the I-25 Corridor. 
+
+This weekend will turn warm again as a ridge of high pressure
+builds across the Central Rockies Saturday, and then warm
+southwest flow occurs on the back side of the ridge Sunday. Highs
+should mostly reach the 70s across the plains. In the mountains, 
+we can't rule out a weak shower or two Sunday afternoon as a touch
+of mid level moisture returns. 
+
+Southwest flow strengthens through the middle of next week as a
+deep trough of low pressure moves down the Pacific Coast. That
+keeps us in a warmer than normal pattern, but a chance of showers
+will return mostly for the high country.  
+
+We are watching the arrival of the next storm system for the
+latter portions of the week, when the West Coast trough pushes
+east across the Rockies. Ensemble systems overall keep the 
+highest probabilities (50-70%) of 1" or more of liquid equivalent 
+from the northern mountains into southeast Wyoming and the 
+Nebraska Panhandle, and remain relatively light over the I-25 
+Corridor and plains. However, there are a few outliers that bear 
+watching as the trough does have an opportunity to become 
+negatively tilted. It's just that for now the majority of the 
+ensembles support the storm track and heavier precipitation swath 
+staying just staying just to our north. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Friday/...
+Issued at 1139 AM MDT Thu Oct 15 2026
+
+Showers/drizzle impacted most of the TAF sites this morning with 
+gusty winds, especially for KDEN and KAPA as the push of dry cold
+air moves through. Ceilings have already started to improve this 
+morning and will continue as the day progresses. Gusty northerly 
+winds generally 17-28kts should continue through the late 
+afternoon before lightening up this evening. Tonight, all the 
+sites will turn light and variable for a few hours, or potentially
+all of the night (KBJC). Model guidance depicts KDEN and KAPA 
+going NE for a few hours in the overnight as a secondary push of 
+NE winds up to ~14kts moves in before returning to light and 
+variable in the early morning. Winds continue to be light on 
+Friday, but some model disagreement continues into Friday 
+afternoon. KDEN and KAPA look to favor more of a E/SE direction 
+while KBJC will be a light SE. A more favorable day is expected 
+for Friday as VFR and dry conditions prevail. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Freeze Warning from midnight tonight to 9 AM MDT Friday for 
+COZ038>051.
+
+&&
+
+$$
+
+DISCUSSION...20
+AVIATION...Schnell

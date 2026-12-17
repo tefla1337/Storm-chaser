@@ -1,0 +1,79 @@
+FXUS65 KPIH 161804
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1104 AM MST Mon Nov 16 2026
+
+.KEY MESSAGES...
+
+- First snow in a while for the Snake River plain arrives
+  Tuesday afternoon.
+
+- Light to moderate snow in the mountains; Winter Weather
+  Advisories may be needed starting tonight for the west,
+  Tuesday for the southern and eastern highlands.
+
+- Moderate to heavy rain precedes the changeover to snow, most
+  locations exceeding 0.40 of an inch Tuesday-Tuesday Night.
+
+&&
+
+.DISCUSSION...
+Issued at 1256 AM MST Mon Nov 16 2026
+
+Sat img shows high amplitude trough nearing the west coast, with
+a baroclinic cloud leaf already over southern Idaho. Thus,
+should get plenty of moisture in the warm sector starting likely
+by this afternoon in the mountains and highlands and later for
+the lower elevations as the pattern shifts eastward. As the cold
+front approaches, precipitation continues and the colder air
+does, by Tue afternoon, produce snow as low as Snake River plain
+elevations. The Advisory level accumulations are still fairly
+high in elevation at this time; Stanley at 6200ft elevation
+receives 4 inches, while Hailey likely to only get a trace at
+5500ft elevation. Heavier amounts but still at high elevation in
+the southern highlands, while the eastern highlands barely get
+to Advisory level. In the Snake River plain, from Pocatello
+northward 1 to 3 inches of snow with highest amounts on the
+north end well north of even St Anthony, with most at 1 to 2.5
+inches of snow accumulation. Any valley locations west or south
+of Pocatello Airport will likely see rain only.
+
+Moderate to windy conditions arrive in the cold sector, so it
+holds off until Tue afternoon/Tue evening before gusts to 30 mph
+develop. By Late Tue night possibly a small area from Idaho 
+Falls eastward could see Wind Advisory.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z TUESDAY/...
+Issued at 1104 AM MST Mon Nov 16 2026
+
+Slow moving system is working its way toward East Idaho
+terminals today. CIGS remain VFR but shift to MVFR with
+localized IFR overnight as SHRA arrives west to east. SUN the
+first to turn lower as early as 03-09Z, with BYI, PIH and IDA
+shifting lower by 12-15Z Tuesday morning. Downslope southerly
+winds could hold off the RA at PIH slightly longer, until the
+frontal boundary passes through, give or take a couple hours in
+either direction. Behind the front, SUN transitions to SN/SHSN,
+with VIS and CIGS lowering to IFR at that time. Colder air is
+slower to work through the Snake Plain, so anticipate a
+potential switch to RASN or SN at PIH and IDA after 18Z, if the
+precipitation does not outrun the colder air. DIJ appears to be
+shadowed until after the frontal boundary arrives, so
+maintaining VCSH until confidence improves, likely after 18Z. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 AM Tuesday to 5 AM MST 
+Wednesday for IDZ064-066.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...DMH

@@ -1,0 +1,104 @@
+FXUS02 KWBC 121957
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+257 PM EST Sat Dec 12 2026
+
+Valid 12Z Tue Dec 15 2026 - 12Z Sat Dec 19 2026
+
+
+...Heavy rainfall/flooding threat across the Florida for 
+Tuesday...
+
+
+...Guidance/Predictability Assessment...
+
+There's a notable discrepancy between the global guidance and their
+Ai counterparts with regards to the mid-level pattern over the
+Central and Eastern U.S. next week. The 00z AIFS and 06z AIGFS
+depict a split flow pattern persisting from the Central U.S. mid-
+week through the Northeast later in the week. Meanwhile, the 
+00z/06z deterministic guidance depict a mostly phased longwave
+trough propagating through the Eastern half of the country.
+
+There are timing differences with the mid-level disturbances that
+swing through the Northwest. A general model blend consisting of
+the deterministic Euro, GFS and their respective Ai models were
+sufficient for the day 3 blend. However, by day 4 the blend
+is made up of only the ECAIFS and AIGFS due to their capturing of
+the split flow pattern in the Mississippi Valley. The day 3 blend
+is repeated on day 5 with the inclusion of the 00z deterministic
+Canadian. The GFS and Canadian are replaced with the AiGEFS on day
+6 to resolve the lack of southern stream energy in the
+deterministic models. By day 7, the ECAIFS, AIGFS and Canadian are
+used since they're the only models to depict a disturbance over the
+Central/Southern Plains.
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+A series of Pacific shortwaves will maintain the potential for 
+periods of high elevation snow and low-elevation and coastal rain 
+across the Northwest into northern California. The trough will 
+support deep onshore moisture transport as it progresses inland,
+allowing for precipitation to spread into northern Rockies and
+Plains through Wednesday. Additionally, the system will bring 
+strong gusty winds across the Rockies into the Plains through 
+Wednesday.
+
+The mean trough affecting the central and eastern U.S. will shift 
+towards the Appalachian, Great Lakes and Northeast by Wednesday.
+Lingering precipitation may continue across portions of the
+Northeast, Mid-Atlantic, and the Southeast as the surface low 
+departs offshore and the trailing front pushes across Florida. 
+Organized convection may lead to excessive rainfall risks across 
+portions of Florida through Tuesday. Behind the system, colder air
+will filter into portions of the Great Lakes and Northeast, which 
+can support scattered lake- effect snow showers downwind of the 
+Great Lakes. As ridging builds across central U.S., embedded 
+shortwaves will maintain unsettled conditions across portions of 
+the northern Plains, Mississippi Valley, and Great Lakes through 
+Thursday, with chances for high elevation snow across the Northern 
+Tier. Southerly flow ahead of the next disturbance will bring Gulf 
+moisture northward, supporting showers and embedded thunderstorms 
+across portions of the southern Plain, Southeast, and Ohio Valley 
+through late week. 
+
+
+Kebede/Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

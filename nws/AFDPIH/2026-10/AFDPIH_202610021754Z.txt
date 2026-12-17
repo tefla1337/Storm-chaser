@@ -1,0 +1,81 @@
+FXUS65 KPIH 021754
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1154 AM MDT Fri Oct 2 2026
+
+.KEY MESSAGES...
+
+- Prolonged Quiet Weather Period: High pressure and dry air will
+  keep eastern Idaho completely dry with minimal cloud cover
+  through the upcoming weekend and into early October.
+
+- Unseasonable Late-Week Warmth: An amplifying Great Basin ridge
+  will boost lower-elevation temperatures into the upper 70s and
+  lower 80s through the weekend.
+
+- No Fall-Like Weather in Sight: High confidence exists for 
+  above-normal temperatures and suppressed precipitation 
+  extending through the first full week of October.
+
+&&
+
+.DISCUSSION...
+Issued at 150 AM MDT Fri Oct 2 2026
+
+High pressure will remain in control of our weather pattern well 
+into next week, resulting in a prolonged period of warm and dry 
+conditions. Ensembles indicate a weak shortwave passing to our north 
+may flatten the ridge a bit early next week, but impacts look to be 
+minimal with little to no precipitation and only a very minor 
+cooldown. Temperatures will run above climatological norms through 
+at least late next week and likely beyond. As the ridge amplifies 
+over the region, peak warmth will occur during the weekend 
+timeframe. Daytime temperatures on Sunday will run around 10 degrees 
+above normal with valley locations warming into the low to
+mid-80s.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1153 AM MDT Fri Oct 2 2026
+
+Seeing some high level clouds across the area today but these
+will be of little impact. It's just a change from the mainly
+clear skies of the past few days but VFR will remain through the
+period once again regardless. Winds remain light into Saturday 
+as high pressure builds over the region through the weekend. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 150 AM MDT Fri Oct 2 2026
+
+High pressure will remain in control of our weather pattern well 
+into next week, resulting in a prolonged period of warm and dry 
+conditions. Ensembles indicate a weak shortwave passing to our north 
+may flatten the ridge a bit early next week, but impacts look to be 
+minimal with little to no precipitation and only a minor cooldown. 
+Temperatures will run above climatological norms through at least 
+late next week and likely beyond. As the ridge amplifies over the 
+region, peak warmth will occur during the weekend timeframe. Daytime 
+temperatures on Sunday will run around 10 degrees above normal with 
+valley locations warming into the low to mid-80s. Minimum humidity 
+is forecast to drop below 15 percent in localized areas
+beginning today with widespread 15 to 20 percent min RH values 
+on Sunday. Winds will generally remain light outside of 
+occasional breezy afternoon wind gusts.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Cropp
+AVIATION...McKaughan
+FIRE WEATHER...Cropp

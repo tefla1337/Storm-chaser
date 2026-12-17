@@ -1,0 +1,92 @@
+FXUS65 KRIW 190359
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+959 PM MDT Sun Oct 18 2026
+
+.KEY MESSAGES...
+
+- A weak weather system to the south brings increased clouds
+  across southern Wyoming this evening, with a very low chance
+  (less than 10%) of any light rain showers.
+
+- Mostly clear skies with temperatures near seasonal normals
+  overnight and into the day Monday.
+
+- Another weak weather system moves across western Wyoming on
+  Tuesday, with scattered showers, mainly in the mountains. Any
+  precipitation accumulations will be minimal.
+
+&&
+
+.UPDATE...
+Issued at 1234 PM MDT Sun Oct 18 2026
+
+The forecast remains largely unchanged with this update. Mostly 
+sunny conditions continue today, with highs slightly above normal. A 
+few virga showers remain possible (10%) around Sweetwater County 
+through late today, associated with a little mid-level moisture, 
+evident by the clouds on satellite.
+
+&&
+
+.DISCUSSION...
+Issued at 220 AM MDT Sun Oct 18 2026
+
+Ridging begins to flatten today as the next coastal trough 
+begins to dive southward along the West Coast. Light north to 
+northeast winds behind yesterday's weak front and the decrease 
+in the ridge will keep temperatures much closer to normal today,
+with highs mainly in the upper 50s to mid 60s. A weakening 
+trough tucked in ahead of the larger west coast trough will 
+move into western Colorado this afternoon, spreading a few more 
+clouds into southern WY. There may be just enough moisture to 
+spark a shower or two, but surface humidity remains 
+particularly dry still, so likely will only see a few virga 
+showers this evening across Sweetwater County.
+
+Monday will see an increase in moisture, but with little to no
+upper level support, not expecting anything more than a few
+clouds across SW WY during the afternoon.
+
+Tuesday with the trough stalling off the California Coast,
+southwest flow aloft will continue to bring some more Pacific 
+moisture into western WY. There may be enough diffluence aloft
+for a few showers for the western mountain ranges during the 
+afternoon, but wringing any moisture out of these will be a hard
+task.
+
+The coastal trough finally ejects northeast into the Rockies by
+Thursday. Still varying differences in model solutions regarding
+where it finally goes, but in any case, there will be some
+precipitation Thursday into Friday, mainly for areas west of the
+Divide.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 955 PM MDT Sun Oct 18 2026
+
+VFR conditions prevail over the next 24 hours, with light winds
+overnight and into the day Monday. High clouds currently streaming
+over southern Wyoming are producing a few virga (evaporating) 
+showers south of RKS, but precipitation is unlikely to reach 
+the ground, and these will dissipate over the next few hours.
+
+On Monday evening, models continue to show scattered mid-level 
+clouds developing over western Wyoming (including over JAC) 
+ahead of Tuesday's incoming weather system.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+UPDATE...Wittmann
+DISCUSSION...Straub
+AVIATION...VandenBoogart

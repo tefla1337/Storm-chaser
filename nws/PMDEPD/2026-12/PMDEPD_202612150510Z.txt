@@ -1,0 +1,104 @@
+FXUS02 KWBC 150510
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1210 AM EST Tue Dec 15 2026
+
+Valid 12Z Fri Dec 18 2026 - 12Z Tue Dec 22 2026
+
+
+...Guidance/Predictability Assessment...
+
+The latest models have improved with the timing of the upper
+trough/low as it moves into central U.S. at the beginning of the
+period. The model also show good agreement towards the late period,
+when another upper trough moves towards the West Coast. There is
+some timing differences for this features, as CMC seems to be the
+faster solution compared to the GFS and ECMWF. There is some model
+uncertainty with timing and amplitude, as the trough moves into the
+the Southeast/Ohio Valley, as the GFS seems be the slower solution
+through the weekend. These differences brought some uncertainty on
+the placement of precipitation across the Southeast/southern 
+Plains. Therefore, WPC forecast was based on a multi-model blend of
+the deterministic and AI guidance, with less influence from the 
+GFS after Saturday, and a gradual increase of the ensemble means 
+towards the late portion of the period. 
+
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+Persistent upper troughing over northeastern Pacific will maintain
+a generally progressive but unsettled pattern across the Northwest
+and northern California. Strong southwesterly flow will support 
+repeatedly transport of moisture inland, leading to widespread rain
+and high- elevation snow. The possibility of renewed atmospheric 
+river activity by the weekend will also help spread precipitation 
+into the northern Rockies/Plains as the trough progresses 
+eastward. Period of gusty winds may develop behind the frontal 
+passages along the Northwest into Rockies/Plains through the 
+weekend. Additional shortwave disturbances will support periods of 
+some rain/snow mix across portions of the Northern Plains into the 
+Upper Midwest and Great Lakes through the weekend into early next 
+week.
+
+The trough over central Plains will continue to progress eastward 
+into eastern U.S. by the weekend pushing the frontal boundary into 
+the Southwest. Southerly low-level flow should gradually strengthen
+ahead of the trough, allowing Gulf moisture to return northward. 
+This will support scattered showers and some potential embedded 
+thunderstorms across the southern Plains into the Southeast, with
+the greatest potential over portions of the Gulf Coast. As the
+trough continues to depart offshore, increasing southerly flow and
+moisture transport could support lingering precipitation across 
+the East Coast through Sunday into Monday. 
+
+
+
+Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

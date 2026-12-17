@@ -1,0 +1,108 @@
+FXUS02 KWBC 090744
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+244 AM EST Wed Dec 9 2026
+
+Valid 12Z Sat Dec 12 2026 - 12Z Wed Dec 16 2026
+
+
+...Emerging Heavy Rainfall/Flooding Threat with some embedded
+Severe Weather and backside Wintry Potential to expand across the 
+East-Central to Eastern U.S. this weekend into early next week...
+
+
+...Guidance/Predictability Assessment...
+
+Guidance solutions remain well clustered with the overall flow 
+evolution for this weekend into early next week, bolstering 
+forecast confidence in an active wet/stormy pattern, but offer 
+some continued uncertainty in the timing and strength of 
+individual weather focusing systems. Accordingly, favor a 
+blend of best clustered guidance of the latest GFS/ECMWF/Canadian 
+models and GEFS/ECMWF ensemble means in an effort to mitigate 
+variance as consistent with predictability to maintain good product
+and threat messaging continuity.
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+A continued wet series of northeast Pacific systems will focus 
+deepened moisture into the Pacific Northwest this weekend and early
+next week to fuel coastal/lower elevation rains and terrain/mountain
+snows. Wintry precipitation/enhanced winds will also work over the
+north-central Intermountain West/Rockies/Plains as systems advance.
+
+Downstream, amplifying upper troughing will support lead 
+low/frontal system development whose progression across the central
+U.S. this weekend will focus and induce deepening return Gulf 
+moisture inflow. An axis of enhanced rains will emerge from the 
+south-central Plains northeastward through the Midwest/Great Lakes
+into early next week. Ample shortwave energy on the base of the 
+mean upper trough will meanwhile foster warm air advection and 
+deeper moisture inflow/instability with organized surface low 
+pressure response up through the Gulf Coast region to support an 
+emerging heavy rainfall/runoff episode later weekend through early 
+next week. Subsequent low/frontal translations will act to spread 
+widespread activity over the east-central to eastern U.S. as 
+further fueled by additional of moist Atlantic inflow.
+
+On the northwest/colder onset side of the storm, an axis of plowable
+snow and rain/snow mix will be possible across parts of the Mid- 
+Mississippi and Ohio Valleys then to the Great Lakes/Interior 
+Northeast. While details are less clear, guidance trends will need
+to be monitored given implications for multiple impactful hazards.
+
+
+Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

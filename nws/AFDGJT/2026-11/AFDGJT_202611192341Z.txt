@@ -1,0 +1,111 @@
+FXUS65 KGJT 192341
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+441 PM MST Thu Nov 19 2026
+
+.KEY MESSAGES...
+
+- Measurable snowfall is expected Thursday night into Saturday
+  for the mountains, with some high valleys also seeing light
+  accumulations.
+
+- Temperatures will trend downward for the weekend, with most
+  desert valleys seeing their first freezing temperatures of the
+  year.
+
+- Fast moving storms are possible through much of Thanksgiving
+  week. Stay tuned for updates to timing and impacts as they
+  become available.
+
+&&
+
+.DISCUSSION...
+Issued at 948 AM MST Thu Nov 19 2026
+
+TODAY & FRIDAY'S PRECIPITATION CHANCES:
+
+An upstream cyclone continues moving onshore into the Pacific 
+Northwest today, with its associated moisture streaming into the 
+Intermountain West this afternoon on strong southerly flow aloft. 
+This moisture plume will reach our western CWA by late afternoon as 
+the nose of the jet pushes into the region, aligning along an axis 
+from southeast Utah to the northern mountains by Thursday nightfall. 
+Current high-resolution guidance indicates weak instability 
+accompanying this system, which will likely result in streaky, 
+banded precipitation. Due to this convective nature, confidence 
+remains low regarding widespread or prolonged impacts.  
+
+That said, there remains a roughly 70% probability of 4 to 6 inches 
+of snow across the higher elevations of the Elk, West Elk, Flat 
+Tops, and Park ranges. The eastern Uintas will see a slightly higher 
+ceiling, with a ~70% chance of 4 to 8 inches due to a longer 
+duration of snowfall compared to surrounding areas. Across the open 
+travel corridors, expected accumulations are lower, and hazardous 
+travel impacts remain uncertain. Meanwhile, persistent moist 
+southerly flow across the southern mountains will keep light 
+flurries lingering over the highest peaks, though the deepest 
+moisture will exit the region before the main axis of instability 
+shifts east Friday afternoon.
+
+Wind will be an additional concern during this forecast period. As 
+the jet noses into the region, gusty winds will develop today and 
+persist into Friday, with gusts reaching up to 45 mph in spots, 
+particularly across higher elevations. Combined with falling or 
+fresh snow, these gusts could produce localized areas of blowing 
+snow and reduced visibility.  
+
+SATURDAY + BEYOND: 
+
+By Saturday, a trailing lobe of energy will rotate through the Great 
+Basin toward the Four Corners. Although deep moisture will be 
+largely scoured out by this point, dynamic forcing and increasing 
+snow ratios could still trigger a brief burst of heavier snowfall 
+rates over the southern mountains. Because this wave will be 
+relatively fast-moving, accumulations over the southern mountains 
+should generally remain around 3 to 6 inches. Temperatures will also 
+trend colder behind this system this weekend, bringing single-digit 
+lows to higher elevations.  
+
+Unsettled weather will return to the region during Thanksgiving 
+week, though specific timing and track details remain uncertain. 
+Even so, a series of disturbances propagating through the area will 
+likely bring minor travel impacts to the mountains. Continue to 
+monitor the latest forecasts as model consensus improves on the 
+timing of these waves. Daily highs and lows will also trend roughly 
+5 degrees below seasonal normals.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SATURDAY/...
+Issued at 441 PM MST Thu Nov 19 2026
+
+Showers and lower ceilings are moving into eastern portions of
+Utah as moisture increases ahead of the next weather system.
+Precipitation reaching the valley and TAF locations will
+increase in coverage through the evening with some areas mixing
+with and changing to snow. This will create area of MVFR to IFR
+conditions through the mid to late morning hours of Friday. The
+precipitation is expected to become more isolated to scattered
+in nature through the day tomorrow with hit or miss showers over
+the area. If a shower were to hit MVFR conditions could be
+temporarily met but confidence is low attm so trends late in the
+forecast is for improvement. Otherwise gusty winds will be
+setting up as this system pushes a cold front through the area.
+Gusts of 35 to 45 mph will be possible at most TAF sites
+overnight into mid-day Friday. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...Winter Weather Advisory until 5 PM MST Friday for UTZ023.
+
+&&
+
+$$
+
+DISCUSSION...BS
+AVIATION...TGJT

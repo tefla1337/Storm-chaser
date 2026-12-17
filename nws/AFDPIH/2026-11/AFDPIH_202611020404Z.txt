@@ -1,0 +1,117 @@
+FXUS65 KPIH 020404
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+904 PM MST Sun Nov 1 2026
+
+.KEY MESSAGES...
+
+- Precipitation & Mountain Snow Tapering Tonight: Light-to- 
+  moderate rain will diminish areawide around midnight, while 
+  accumulating snow above 7,000 feet near Sun Valley winds down 
+  by early evening, allowing the high-elevation Winter Weather 
+  Advisory to expire on schedule.
+
+- Overnight Patchy Fog Risk (Upper Snake Plain): Abundant 
+  boundary-layer moisture combined with lighter winds will 
+  support patchy fog and low stratus development across the 
+  Snake Plain tonight, focused particularly in the Upper Snake. 
+  Breezy winds in the Magic Valley should keep widespread fog at
+  bay.
+
+- Chilly Monday with West-to-East Clearing: Fall-like 
+  temperatures will linger on Monday, holding afternoon highs in
+  the 40s to lower 50s as clouds steadily break from west to 
+  east.
+
+- Predominantly Quiet Workweek & Eventual Warm-Up: Aside from 
+  weak, passing upper-level impulses that may spark low-end 
+  precipitation chances over mountain terrain, the upcoming week
+  looks mostly dry, with ensemble guidance trending toward 
+  above-normal temperatures by next weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 117 PM MST Sun Nov 1 2026
+
+A dreary Sunday continues across eastern Idaho, with afternoon 
+satellite imagery showing a broad cloud shield streaming 
+northward across the Great Basin. Regional radar shows light-to-
+moderate rainfall persisting across the area, though high- 
+resolution convective-allowing models (CAMs) indicate 
+precipitation will steadily wind down around midnight. For the 
+higher terrain around Sun Valley, a Winter Weather Advisory 
+remains in effect for elevations above 7,000 feet, but CAMs 
+indicate snowfall will taper off by early this evening as 
+dynamic lift weakens and moisture pushes further east. 
+
+The primary operational concern overnight will shift to low 
+stratus and fog development given abundant low-level moisture 
+over saturated soils. Surface winds are forecast to remain 
+elevated across the Magic Valley, which should promote enough 
+mixing to keep fog largely at bay there. However, lighter winds 
+across the Snake Plain—especially the Upper Snake—will allow the
+boundary layer to decouple and promote patchy fog development. 
+Patchy fog has been introduced into the forecast grids to 
+address this impact through early Monday morning.
+
+Cool, fall-like conditions will linger to start the workweek. As
+the departing disturbance pulls eastward, cloud cover will
+gradually clear from west to east throughout the daytime hours
+on Monday. Persistent cool advection and early morning cloud
+cover will suppress diurnal heating, keeping daytime highs
+capped in the 40s to lower 50s across the region. Not much
+variation from one day to the next through the upcoming workweek
+as far as temps are concerned. No major, high-impact storm
+systems are on the horizon once today's precipitation clears
+out. Operational models depict a series of weak, transitory
+upper-level impulses tracking across the northern tier, which
+may spark low-end PoPs occasionally across the higher terrain,
+but lower-elevation valleys look predominantly dry. Medium-range
+ensembles continue to trend toward building heights and above-
+normal temperatures late in the period and into the start of
+next week. Given typical model spread at days 6 and 7, this
+warming trend will be monitored in subsequent cycles as guidance
+converges.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 903 PM MST Sun Nov 1 2026
+
+Rain is starting to pull away from the TAF sites. Low clouds 
+will create a mix of IFR/MVFR ceilings overnight into tomorrow 
+morning. Think winds will stay strong enough that fog will most 
+likely not be an issue, but with as much rain that has fallen it
+is about a 20% possibility.
+
+
+&&
+
+.FIRE WEATHER...
+Issued at 147 AM MDT Sun Nov 1 2026
+
+Humidity remains high with a low moving through during the
+evening hours today. Moderate to locally heavy rain is likely.
+Wind is fairly weak save for the southern Sawtooth NF. A shift
+to northerly air flow late tonight keeps temperatures cool, 
+especially once skies fully clear for Tue/Tue night. Wed through
+Fri continue unsettled, with weak impulses moving through a
+westerly flow that could trigger light showers and bring windy
+conditions. By Saturday, upper level ridging develops over Idaho
+as a more substantial low approaches the west coast.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...13
+FIRE WEATHER...Messick

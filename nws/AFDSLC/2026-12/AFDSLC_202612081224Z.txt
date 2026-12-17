@@ -1,0 +1,108 @@
+FXUS65 KSLC 081224
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+524 AM MST Tue Dec 8 2026
+
+.KEY MESSAGES, Issued 1043 PM MST Mon Dec 7 2026...
+
+
+- Dense fog persists for portions of southwest Wyoming and
+  northeastern Utah where dense fog advisories are in effect
+  through 11am Tuesday.
+
+- Gusty northerly gap winds will develop across southwestern Utah
+  tonight behind a dry cold front.
+
+- Next substantial storm is possible on Friday with another cold
+  airmass moving into the region.
+
+&&
+
+.DISCUSSION, Issued 1043 PM MST Mon Dec 7 2026...
+A dry cold front is currently moving through from
+north to south. It is helping to usher in a stratus deck across
+northern Utah. This cloud deck in addition to some light northerly
+winds should actually help prevent temperatures from getting as
+cold as they would with clear skies and calm winds. However, fog
+continues to be stubborn across southwestern Utah and the Bear
+River Valley where dense fog advisories remain in effect through
+11am. There is also some patchy fog across Cache Valley that isn't
+quite as dense with VIS down to 2 miles at KLGU. 
+
+As this front moves through there is ~20% chance of some snow
+showers to develop south of the GSL. The members that do have
+these very isolated snow showers only develop them across the
+Tooele valley late tonight into early tomorrow morning. Once this
+front moves through southern Utah northerly gap winds will
+increase. Guidance has mean gusts between 30-50 mph with the
+highest gusts around the Pine Valley mountains. 
+
+We maintain northwest flow aloft for the next several days as
+ridging builds off the California coast. This will keep cooler air
+in place along with the potential from some grazing shortwaves.
+One of these waves grazes northeastern Utah on Wednesday.
+Currently there is only ~20% chance of precipitation from this
+wave across far northeastern Utah and southwest Wyoming. The
+cooling and stronger winds aloft will help to limit strong
+inversions from developing. Warming aloft begins Wednesday night
+as winds become more westerly/southwesterly and persists through
+mid day on Friday. This period could see some inversion conditions
+strengthen, but this looks to be short-lived as a robust trough
+arrives on Friday.
+
+This Friday trough is well represented amongst the ensemble
+members, but only about 50% of the members have appreciable
+moisture for northern Utah/SW Wyoming while the other members are
+on the drier side. The trend has been towards a wetter solution
+with a frontogenic band that could bring valley and mountain snow
+to the area. H7 temperatures will dip to -15C which could pair
+with lingering moisture to keep snow ongoing across the terrain
+that does well in northwest flow. 
+
+We stay positioned on the eastern periphery of the west coast
+trough which will keep the door open for continental airmasses to
+bring reinforcing cold air and low density snowfall to the area.
+Details remain uncertain, but the pattern is setting up for
+relatively active weather to persist.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Low stratus around 3000-4000ft AGL will persist through the 
+morning, likely dissipating after 20-22z (70% chance). If this cloud 
+deck doesn't end up clearing out (30% chance), CIGs could last 
+through Tuesday night, potentially dipping into high-end MVFR. Winds 
+are expected to remain northerly through the day, transitioning to 
+light out of the southeast after ~00-02z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...The main area of uncertainty in 
+the forecast is low stratus currently across much of northern and 
+central Utah. If this stratus is able to clear out this afternoon 
+(higher chances in lower elevations and further south), conditions 
+should remain VFR. However, in locations where this deck does not 
+clear out (most likely at KLGU, KHCR, and KEVW...~30% chance), CIGs 
+could dip back down into MVFR-IFR by 00-02z. Expect largely light 
+winds except at KSGU where occasional gusts to 20kts out of the 
+northeast are possible between ~20-04z.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Dense Fog Advisory until 11 AM MST this morning for UTZ109.
+
+WY...Dense Fog Advisory until 11 AM MST this morning for WYZ021.
+
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

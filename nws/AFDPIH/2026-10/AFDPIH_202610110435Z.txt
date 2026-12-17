@@ -1,0 +1,142 @@
+FXUS65 KPIH 110435
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1035 PM MDT Sat Oct 10 2026
+
+.KEY MESSAGES...
+
+- Flood Watch in Effect: A Flood Watch remains active across 
+  much of eastern Idaho for a multi-day rainfall event. 
+  Widespread totals of 1.0 to 2.0 inches are expected across the
+  Magic Valley, Snake Plain, and eastern highlands, with 
+  localized amounts up to 3.0 inches possible. NBM guidance 
+  shows 70% to 100% probabilities for rainfall exceeding 1.0 
+  inch in the aforementioned areas. Probabilities for exceeding 
+  2.0 inches range from 20% to 50%, peaking at 60% to 80% around
+  Island Park.
+
+- Sharp Weekend Cooldown: Temperatures today are already 15 to 
+  20 degrees cooler than 24 hours ago. Another 10 to 15-degree 
+  drop is expected for Sunday, capping highs in the upper 40s to
+  upper 50s.
+
+- Lingering Cool & Wet Pattern: Precipitation and well-below- 
+  normal temperatures will persist into the middle of next week 
+  as an upper low slowly crosses the Intermountain West.
+
+&&
+
+.DISCUSSION...
+Issued at 149 PM MDT Sat Oct 10 2026
+
+Afternoon satellite imagery shows cloud cover increasing across
+eastern Idaho as an upper-level trough continues to dig into 
+the Pacific Northwest. Well to our south, tropical moisture 
+associated with Tropical Storm Rachel is surging northward into 
+California and the southern Great Basin. We could see just 
+enough breaks in cloud cover this afternoon to yield marginal 
+instability, supporting an isolated thunderstorm threat later 
+today, though the vast majority of precipitation is expected to 
+fall as showers. A Flood Watch became effective earlier this 
+afternoon and continues across much of eastern Idaho. The bulk 
+of the precipitation will overspread the area during the 
+overnight hours and continue throughout the day tomorrow. 
+Temperatures today are already 15 to 20 degrees cooler than 24 
+hours ago.
+
+Rainfall will peak on Sunday as tropical moisture interacts 
+with the incoming trough. Forecast precipitation amounts remain 
+largely on track, with a broad swath of 1.0 to 2.0 inches 
+expected across the Magic Valley, the Snake Plain, and into the 
+eastern highlands. National Blend of Models (NBM) probabilities 
+remain high, showing a 70% to 100% chance of exceeding 1.0 inch 
+in these areas. Probabilities for exceeding 2.0 inches are 
+generally coming in lower around 20% to 50%, though they peak at
+60% to 80% around Island Park. Before all is said and done, 
+localized totals could certainly climb above 2.0 to 3.0 inches, 
+especially across the eastern highlands and higher terrain where
+orographic lift will be maximized. Meanwhile, totals across the
+central mountains are currently running in the 0.33 to 0.66 
+inch range, though there is still a bit that can change.
+
+In addition to the heavy rain, temperatures will drop another 
+10 to 15 degrees as we move into Sunday. Daytime highs tomorrow 
+will only top out in the upper 40s to upper 50s across the 
+region. Despite the cold surface temperatures, snow levels will 
+remain high enough to limit any frozen precipitation strictly to
+the highest terrain and mountain peaks.
+
+Precipitation chances will linger into the early part of the
+workweek as the low will be slow to depart the area. Models keep
+the low moving slowly across the Intermountain West until
+Wednesday or Thursday. This will result in temperatures staying
+well below seasonal norms, with highs mainly in the 50s until
+perhaps Thursday. By Thursday, ridging slowly builds over the
+area, finally replacing the persistent troughiness over the
+Pacific Northwest and allowing conditions to moderate.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z MONDAY/...
+Issued at 1019 PM MDT Sat Oct 10 2026
+
+There are still some weak rain showers that will move over IDA 
+and DIJ in the next couple of hours. Otherwise, expect mostly 
+VCSH for all sites overnight until the next strong wave of 
+moisture moves into our area from the south. Models have pushed 
+this wave of moisture off until 11 to 12z for PIH, BYI, and DIJ
+and around 14Z for IDA. SUN looks to be on the western edge of 
+the precipitation with precipitation more likely in the 
+afternoon now. BYI has the precipitation for now early in the 
+morning but is barely in the precipitation band now. 
+Precipitation could hold off until the afternoon for BYI. CIGS 
+will likely become MVFR in the morning with the wave of moisture 
+and continue all day Sunday with the potential for VIS to drop 
+that low as well. Brief IFR conditions are possible with heavier
+showers on station as well, especially for DIJ, IDA, and PIH. 
+DIJ looks to have heavier showers late in the morning and then 
+again in the early evening. PIH and IDA look to have heavier 
+showers in the mid to late afternoon likely continuing into the 
+early evening. Have put in PROB30 groups for most likely times 
+for heavier showers at each TAF location. Thunderstorms are not
+that likely, less than 5%. So have left out any mention of 
+thunderstorms for now.
+
+&&
+
+.FIRE WEATHER...
+Issued at 149 PM MDT Sat Oct 10 2026
+
+The shift to a more fall pattern has begun across East Idaho.
+Showers and thunderstorms will become more widespread through
+the evening and overnight. Sunday and Sunday night are still
+expected to be the main event with respect to precipitation
+totals across the entirety of the region, with most of the
+rainfall across the Snake Plain and Eastern Highlands. Forecast
+probabilities still support 1.0-2.0" in these areas with locally
+higher amounts. Temperatures will continue to drop into Sunday,
+with potential for light accumulating snow above 7500 ft Sunday
+night, and light snowfall but no accumulation at mid-slopes or
+below. The precipitation will linger into midweek as the low is
+slow to exit the region, though precipitation will decrease in
+intensity and coverage after Monday. High pressure is still
+expected to rebuild late in the week into the weekend, with a
+slow warming trend. &&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Flood Watch through Monday afternoon for IDZ051>067-073-075.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Flood Watch through Monday afternoon for IDZ051>067-073-075.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...TW
+FIRE WEATHER...DMH

@@ -1,0 +1,136 @@
+FXUS02 KWBC 020740
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+240 AM EST Wed Dec 2 2026
+
+Valid 12Z Sat Dec 05 2026 - 12Z Wed Dec 09 2026
+
+
+...Heavy snow possible in the central Rockies with some snow
+spreading into the central High Plains this weekend...
+
+...Heavy rain is forecast across the south-central to southeastern
+U.S. this weekend...
+
+...Overview...
+
+Over the weekend, an upper low will track across the Four Corners 
+states to central Plains and spin up a surface low pressure system.
+Heavy rain is possible ahead of the system across the Lower 
+Mississippi Valley Saturday into the Southeast Sunday. The cold 
+air on the backside of the low will support the potential for heavy
+snow in the central Rockies, and even some accumulating snow 
+possible in the central High Plains. This system should bring some 
+precipitation to the Eastern Seaboard Sunday into Monday, including
+wintry weather in the Interior Northeast. Another upper trough is 
+forecast to come into the West early next week and move more slowly
+east into midweek, but limited moisture should keep precipitation 
+totals light with that system.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance begins in good agreement with the weekend upper low
+spawning surface cyclogenesis in the south-central Plains Saturday
+into Sunday. After continued spread in the 12Z runs (the ECMWF on 
+the southern side of the envelope), the recent 00Z models have 
+converged better on the track and timing of the surface low moving 
+across the Ohio Valley and Northeast Sunday into Monday, due to 
+better agreement with northern stream energy aloft phasing in. 
+There is some question of how much energy may get left behind in 
+the central U.S., strung out as the broader system moves east. The 
+00Z ECMWF ends up keeping shortwave energy in the central U.S. 
+through Monday, which is uncertain, and the upstream troughing 
+could play a role.
+
+Speaking of the upstream troughing, there is at least reasonable 
+large scale agreement for an upper trough and embedded low to drop 
+south across the West Coast Sunday into Monday. Models generally 
+show this low setting up somewhere around Southern California, 
+while possibly connecting troughing is positively tilted into the 
+north-central U.S. into Tuesday-Wednesday. This feature is forecast
+to move more slowly eastward than recent systems have traversed 
+the country. While there are questions about how far this upper low
+may be pulled west, shortwaves within the trough that could affect
+its position, etc., model spread and confidence are about typical 
+for the late medium range period. 
+
+The WPC forecast preferred a multi-model blend of the dynamical 
+and AI models early in the period, with increasing proportions of 
+the ensemble means to about half into the late period to mitigate 
+individual model variations.
+
+
+...Weather/Hazards Highlights...
+
+The Lower Great Lakes to Northeast may see some lingering 
+precipitation Saturday behind an exiting low, with some upslope 
+precipitation possible in the Appalachians as well. Then 
+precipitation is likely with a low pressure system traversing the 
+Rockies to the Eastern Seaboard over the weekend into Monday. The 
+warm sector east of the cold front will feature ample moisture and 
+instability, bringing thunderstorms to portions of the 
+southern/central Plains and Lower/Middle Mississippi Valley on 
+Saturday, and pushing east into the Southeast, Tennessee Valley, 
+and southern Appalachians on Sunday. Flooding concerns are possible
+with this activity. Meanwhile on the northern/western side of the 
+low track, the upper low will support snow across the Intermountain
+West, with potentially heavy amounts on Saturday across the 
+central Rockies/San Juans. Some accumulating snow could even spread
+across parts of the central High Plains, including the Colorado 
+Front Range and Palmer Divide, over the weekend. Areas on the 
+northern side of the precipitation shield could see snow mix in 
+across the Midwest, but the Interior Northeast could see snow 
+accumulating Sunday into Monday with a nonzero chance of mixed 
+precipitation in some areas as well. Precipitation should exit the 
+Eastern Seaboard Monday for drier conditions into Tuesday.
+
+The next upper trough settling in the West does not appear to have
+much moisture associated with it. Coastal areas of California 
+could see some light rain showers Sunday-Monday, and the Four 
+Corners states may end up with light precipitation as well. The 
+details are still nebulous at this point, but at least there is 
+some confidence that precipitation will not be very heavy. The 
+Pacific Northwest may also see rounds of precipitation with 
+weak/dying fronts coming toward the region, but amounts generally 
+look to stay pretty light until they may increase on Tuesday. 
+
+Much above normal temperatures are forecast this weekend across 
+the eastern half of the lower 48. Highs in the 70s are forecast for
+much of the southern tier (80s in Florida) while 50s and 60s reach
+as far north as the Ohio Valley and Great Lakes. The low 
+temperatures will be more typical of late September and highs like 
+mid to late October. Cooler than normal temperatures behind cold 
+fronts will press eastward from the West into the central U.S. 
+early next week, limiting above average temperatures to the East on
+Monday, and moderating in the East as well for Tuesday-Wednesday. 
+The north-central U.S. can expect milder than average temperatures 
+though, with highs in the 30s and 40s.
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

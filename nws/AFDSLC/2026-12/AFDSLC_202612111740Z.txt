@@ -1,0 +1,136 @@
+FXUS65 KSLC 111740
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1040 AM MST Fri Dec 11 2026
+
+.KEY MESSAGES...
+
+- A cold front will sweep across Utah and southwest Wyoming today,
+  bringing the coldest air of the season so far. Daytime highs
+  Saturday and Sunday will be near or below freezing for all areas
+  except the lower southern Utah valleys. 
+ 
+- There is high confidence that lake effect snowfall will develop
+  late Friday through Saturday. Confidence remains low in the
+  precise placement of the band, but it is most likely to impact
+  areas south and southeast of the Great Salt Lake, with a high
+  chance of locally significant totals for areas under any band
+  that develops. 
+ 
+- A weak storm system may bring some light precipitation to far
+  northern Utah and southwest Wyoming Sunday into early Monday
+  with drier conditions expected to develop thereafter.
+
+
+&&
+
+.DISCUSSION...The southern edge of a cold Pacific Northwest storm
+system is nosing into northwest Utah this morning, with its
+associated boundary near a KELY-KEVW line. The main storm system
+will continue to graze northern portions of the area for the
+remainder of today into tonight, with the front moving rapidly
+south, reaching southern Utah this evening. For most locations,
+the most noticeable impact will be on temperatures, as the front
+will be bring the coldest air the region has seen so far this
+season. Maxes will average about 10F below seasonal normals for
+both Saturday and Sunday, and this means highs will stay near or
+below freeze for all but the lower valleys of southern Utah, with
+outlying valleys seeing lows in the upper single digits to lower
+teens. Those with outdoor plans this weekend will need to keep
+this in mind and dress appropriately for the weather.
+
+While there is high confidence in the temperature forecast, there
+is much lower confidence in the specifics of the precipitation
+forecast. For the initial push of precip with the front, primarily
+this afternoon for northern Utah, instability along and directly
+behind the front will be decreasing with the front quickly
+outrunning its upper level support. Thus, while snow levels will
+be below northern Utah valley floors initially, associated
+accumulations will be spotty. 
+
+The big wild card with this scenario are impacts from a lake 
+effect band. Given the large temperature difference between this 
+airmass and the lake temperature as well as the lingering 
+instability from the trough, confidence continues to increase in 
+the development of a lake effect band overnight and into Saturday 
+morning. Predicting where precisely the band will develop is, as
+it tends to be, a lot trickier. Surface flow looks to initially be
+approximately zonal, favoring southern Davis county, with more of
+a northerly component developing overnight, which would
+increasingly favor western Salt Lake county. Some guidance
+indicates the southern Utah valley could get into the mix as well,
+with a lake band developing off Utah Lake. Therefore, while
+accumulations for most locations across northern Utah will be
+relatively light, those specific locations that find themselves
+under a lake effect band are likely to see significant totals with
+locations just away from the band seeing much less. With cold 
+road temperatures, this would cause travel impacts for those 
+isolated areas. While we are not issuing any winter weather
+headlines with this package, as for the majority of the area
+totals and impacts will be below criteria, those who are planning
+travel Friday night into Saturday morning, particularly in
+southern Davis and western Salt Lake counties as well as the
+Cottonwoods, should be aware of the potential for difficult 
+travel.
+
+A trailing shortwave rippling on the back edge of the larger
+system is expected to move across northern Utah during the day
+Saturday, bringing some additional accumulations, primarily for
+higher terrain locations favored in northwest flow. A few showers
+may linger into Saturday evening before the trough exits the area.
+Dry conditions are then expected for the majority of the area on
+Sunday. However, guidance continues to indicate a bit of a warm
+advection regime developing over far northern Utah during the day
+Sunday, which could provide some additional accumulations,
+primarily for areas near the Utah/Idaho border. Thereafter,
+building high pressure centered off the northern Mexican coast
+will bring dry conditions with a warming trend to start the week.
+The Pacific ridge being positioned that far south, however, opens
+up the potential for additional storm systems to impact the West
+during the remainder of the upcoming week. Most guidance
+indicates these systems being relatively weak with little in the
+way of impact for Utah and southwest Wyoming, but confidence in
+the details of the forecast for next week remain relatively low at
+this time. 
+
+&&
+
+.AVIATION, Issued 420 AM MST Fri Dec 11 2026...
+
+KSLC...Cold front to bring a period of gusty northwest winds ~15 to 
+18Z. Associated snow showers will trail the front by an hour or two, 
+bringing periods of MVFR to IFR conditions. Snow will diminish in 
+coverage later Friday afternoon, but models support the development 
+of a lake effect band or lake enhanced showers. The most likely 
+period such a band would pivot near the terminal currently is not 
+until after around 09Z Saturday. If this band is focused, heavier 
+snow will be more likely to bring IFR conditions or lower.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A strong cold front will 
+advance through northern area terminals Friday mid morning into the 
+afternoon, and southern terminals later afternoon. At northern 
+terminals especially, this is generally to bring a shift to gusty 
+northwesterly winds. At northern terminals, snow showers will likely 
+also lag the front by a couple hours, bringing potential MVFR to IFR 
+conditions. Southern terminals are favored to remain VFR. Models 
+support lake enhanced to a more focused band of lake effect snow 
+then developing Friday night and shifting in areas generally 
+southeast of the Great Salt Lake, though certainty of placement and 
+intensity of such a feature is low.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

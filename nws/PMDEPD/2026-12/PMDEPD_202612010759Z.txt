@@ -1,0 +1,126 @@
+FXUS02 KWBC 010759
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+259 AM EST Tue Dec 1 2026
+
+Valid 12Z Fri Dec 04 2026 - 12Z Tue Dec 08 2026
+
+
+...Heavy snow possible in higher elevations of the Intermountain
+West Friday-Saturday...
+
+
+...Overview...
+
+The medium range period late this week into early next week will
+feature a progressive and amplified pattern with several systems
+traversing the lower 48. The first system of note will be an upper
+trough supporting a surface low quickly tracking from the Mid-
+Mississippi Valley Friday into the Lower Great Lakes/Northeast
+early Saturday, spreading precipitation across the East. Meanwhile
+the next upper trough will bring widespread precipitation to the
+West for late week, with heavy snow possible in higher elevations.
+Expect this system to spread another round of rain to the central
+and eastern U.S. over the weekend into Monday. Yet another trough
+may yield another round of (lighter) precipitation in California on
+Sunday and the Four Corners states Monday.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance is reasonably agreeable with the first upper trough
+and surface low in the Middle Mississippi Valley at the start of 
+the period Friday moving quickly into the Northeast by Saturday. 
+Several ECMWF runs favor a possible triple point low near Cape Cod.
+
+Meanwhile models have shown better agreement over the past day for
+the upper low traversing the Intermountain West Friday-Saturday 
+and reaching the south-central Plains Sunday while forcing surface 
+cyclogenesis. The surface low looks to move northeast and reach the
+Lower Great Lakes or so by 12Z Monday, though with typical spread 
+in the placement/timing. The primary recent outlier seemed to be 
+the 18Z GFS, which showed northern stream energy diving south from 
+Canada to deepen the low into the 970s unlike consensus, but the 
+00Z run looked more reasonable. 
+
+Then the next upper low should reach California by Sunday and 
+pivot eastward into the workweek, while potentially multiple rounds
+of northern stream energy move into the Northwest as well. The 
+northern/southern stream interactions and the individual shortwaves
+within the broader trough are uncertain and could affect the 
+trough's orientation and timing. These details will affect sensible
+weather details but will need additional time to get ironed out.
+
+The WPC forecast used a multi-model dynamical/AI blend early in 
+the forecast period. As the period progressed, incorporated more 
+ensemble means into the forecast to mitigate the increasing spread 
+in the details until better agreement emerges.
+
+
+...Weather/Hazards Highlights...
+
+An upper trough will support a surface low sweeping surface fronts
+across the eastern third of the U.S. on Friday, yielding 
+widespread precipitation there. This will mostly be in the form of 
+rain aside from potential wintry weather in the Interior Northeast.
+Localized heavy rain may occur in the southern Appalachians and 
+vicinity.
+
+Meanwhile another round of precipitation is forecast to affect the
+West late this week with another upper trough. Precipitation 
+totals are forecast to stay relatively light in California, while 
+higher available moisture reaches the Intermountain West under an 
+upper low. Thus moderate to heavy snow is likely for portions of 
+Nevada, Utah, and Colorado higher elevations Friday into Saturday. 
+Light snow could reach the central High Plains with this system as 
+well. The upper trough and emerging surface low will bring another 
+round of moderate to possibly heavy rain in the south-central U.S. 
+Saturday and Southeast on Sunday, with more modest totals farther 
+north across the central Plains/Mid-Mississippi Valley into the 
+Ohio Valley, and then the East Coast late Sunday into Monday.
+
+The next upper trough moving through the West early next week 
+could bring another round of precipitation. Model spread is greater
+with the details of that system, and thus the sensible weather 
+like precipitation coverage and amounts. The current forecast 
+brings some QPF into southern California Sunday and the Four 
+Corners states on Monday.
+
+The series of upper troughs in the West will yield near to below 
+average temperatures there, but warmer than average temperatures 
+are likely for the central to eastern U.S. into late week. Highs in
+the 70s are forecast for much of the southern tier (80s in 
+Florida) while 50s and 60s reach as far north as the Ohio Valley 
+and Great Lakes. The low temperatures will be more typical of late 
+September and highs like mid to late October. A cold front will 
+gradually cool temperatures from west to east over the weekend into
+early next week, limiting warmer than average temperatures to the 
+East Monday and moderating by Tuesday.
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

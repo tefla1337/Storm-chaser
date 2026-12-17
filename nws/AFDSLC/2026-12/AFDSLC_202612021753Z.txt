@@ -1,0 +1,102 @@
+FXUS65 KSLC 021753
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1053 AM MST Wed Dec 2 2026
+
+.KEY MESSAGES, Issued 437 AM MST Wed Dec 2 2026...
+
+
+- A low pressure system will continue to bring mountain snow and
+  low elevation rain across central and southern Utah today. 
+
+- A colder system is expected to impact the region Friday into
+  Saturday, bringing widespread valley rain and potentially
+  significant mountain snow to all Utah mountains. Snow levels may
+  fall to the valley floors along the Wasatch Front by Saturday. 
+
+&&
+
+.DISCUSSION, Issued 1053 PM MST Tue Dec 1 2026...
+
+Satellite imagery late this evening reveals a low closing off 
+over southern California, with moisture associated with a 
+landfalling atmospheric river streaming northward into Utah. This 
+moisture, coupled with upper-level diffluence, has produced 
+showers this evening across primarily western Utah, though high-
+res guidance continues to struggle with the coverage and intensity
+of this precipitation. This guidance still suggests increasing 
+coverage through the overnight hours across primarily southern 
+Utah, though these recent trends suggest precipitation totals may 
+fall on the lower end of the forecast envelope. With any heavier 
+rain, this could result in locally high flows on area creeks and 
+streams, though thankfully this flood threat will be limited given
+snow levels as low as 7500ft.
+
+As the aforementioned low shifts eastward into Arizona by morning,
+this will act to cut off the main plume of moisture, with
+precipitation becoming more spotty through the day across the
+state. Additionally, as flow weakens, expect less orographic
+enhancement over the southern mountains during the day Wednesday.
+While most precipitation will end by Wednesday evening, a weak
+vort max passing through northern/central Utah may produce a few
+light showers early Thursday morning. Otherwise, Thursday will be
+predominately dry as a shortwave ridge moves through the region.
+
+Our attention then turns to the next storm system arriving Friday,
+with southwesterly flow picking up ahead of said system late
+Thursday night. A closed low entering the PacNW will shift 
+southward, crossing the Great Basin early Friday and crossing Utah
+between Friday and late Saturday. This system will likely be
+colder than the first, with confidence increasing in its track
+across Utah. While mid-level dynamics and deep column moisture are
+favorable for widespread precipitation statewide, the lack of a 
+very defined front at this time suggests relatively steady 
+precipitation on Friday and Saturday without any one period of 
+heavier precipitation...except for areas in the southern mountains
+that may see a period of stronger orographic enhancement within 
+southwesterly flow ahead of the main system. One other area of
+uncertainty is any banding that develops northwest of the low
+center, which could result in heavier precipitation across
+portions of northern Utah assuming the track of the system does 
+not change significantly. Currently, with forecast snow levels 
+dipping below 5000ft, it will be worth monitoring snow 
+accumulations across higher elevation valleys such as the Wasatch 
+Back and Sanpete Valley, coupled with widespread mountain 
+snowfall. High spread still remains in precipitation amounts given
+the aforementioned areas of uncertainty.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions are expected to prevail through the valid TAF 
+period. CIGS will likely fall below 7kft later this afternoon, then 
+remain below 6kft with a 30% chance of MVFR CIGS this evening 
+through tonight, resulting in mountain obscurations.
+Northwest winds are expected to become established between 18-
+19z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across most sites through this afternoon, with a 30% chance of MVFR 
+CIGs this afternoon for PVU, HCR and CDC with periodic showers. 
+Extensive low CIGS in the MVFR to low-end VFR range will be possible 
+tonight. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Verzella
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

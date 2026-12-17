@@ -1,0 +1,106 @@
+FXUS02 KWBC 211913
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+213 PM EST Sat Nov 21 2026
+
+Valid 12Z Tue Nov 24 2026 - 12Z Sat Nov 28 2026
+
+
+...Holiday East Coastal Storm with Heavy Rain/Flooding, Strong 
+Winds/Surf and Appalachians/Interior Northeast Wintry Weather...
+
+...Northern California/Pacific Northwest Wet Holiday Pattern...
+
+
+...Guidance/Predictability Assessment...
+
+Guidance seems fairly agreeable for early next week with the 
+overall synoptic pattern over much of our nation. While later 
+period guidance differences have improved marginally from the 
+Pacific into the West, forecast spread grows rapidly by midweek for
+strength aspects of upper troughs from the Southwest through the 
+central to eastern U.S.. Recent runs of the GFS have been 
+especially varied from cycle to cycle. Overall though, prefer not 
+to rely on any individual solution and instead favor a composite of
+best clustered guidance of the GEFS/ECMWF ensemble means and 
+machine learning AIGEFS/AIGFS/ECAIFS. This solution plan tends to 
+mitigate differences consistent with individual predictability and 
+best maintain WPC product continuity. Despite uncertainties on 
+details and focus including with the latest 12 UTC guidance cycle,
+forecast signals still overall support well organized holiday
+period systems for threat messaging on a very busy travel period.
+
+...Weather/Hazards Highlights.
+
+Strong moist flow around deepened East Pacific low pressure 
+systems will fuel multiple periods with heavy rains and strong 
+winds from mainly northern California through the Pacific Northwest
+over the extended holiday period. WPC Excessive Rainfall Outlook
+(ERO) Marginal Risk areas are in place for Day 4/Tuesday. Heavy 
+snow will be confined to high elevations due to the amount of warm 
+air with these systems. Upper ridging downstream should also favor
+a slow eastward spread of a warming trend with mainly benign 
+weather for the north-central Intermountain West/Rockies/High 
+Plains. However, lead high pressure cooling surge through the 
+southern Plains offers frost/freeze concerns Tuesday-Thanksgiving.
+
+A frontal wave draped over Florida Tuesday will begin to organize 
+as an upstream trough approaches. A mid-latitude cyclone will form 
+midweek amidst the amplifying upstream trough. The low will deepen 
+and track up along the East Coast through Thanksgiving and into 
+next weekend to spread wrapping enhanced rains inland fueled by 
+emerging Atlantic moisture inflow. WPC Marginal Risk EROs are
+in place for Day 4/Tuesday into Wednesday over coastal 
+Florida/Georgia and for Day5/Wednesday up into the Carolinas. 
+Strong coastal winds may lead to beach erosion, rip currents and 
+coastal flooding. Cold air damming on the backside of the low will
+meanwhile support some Appalachians to the interior Northeast 
+wintry weather.
+
+Kebede/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

@@ -1,0 +1,94 @@
+FXUS65 KPIH 260441
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+941 PM MST Wed Nov 25 2026
+
+.KEY MESSAGES...
+
+- Quiet weather into Thursday. 
+
+- A more unsettled pattern arrives beginning Thursday night through 
+  Saturday, with another chance late Sunday into Monday
+
+- Temperatures remain seasonal this week and increase to slightly 
+  above average this weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 148 PM MST Wed Nov 25 2026
+
+Current satellite shows progressing mid to high level clouds 
+associated with southwesterly flow aloft leading to persisting dry 
+conditions. The flow turns more zonal this evening, a brief decrease 
+in coverage in cloud cover overnight is expected. On Thursday, our 
+attention shifts to the Pacific coast as another atmospheric river 
+begins to move inland. Persistent ridging off the southwest US coast 
+will steer the flow into a more northwesterly component Thursday 
+night into Friday morning. This will lead to increasing chances for 
+snow for both the central mountains, particularly around the Stanley 
+area. and the eastern highlands. Snow levels will remain above 
+6000ft. The NBM highlights mean QPF amounts on Friday that are 
+around 0.25 to 0.5 inches, with greater than an inch of QPF possible 
+in the higher peaks. Galena Summit will begin to experience minor 
+impacts starting Friday evening.
+
+The primary shortwave in the flow will pass through the region 
+Friday night, increasing winds and influencing where the bulk of the 
+precipitation will fall. QPF values through Friday night into 
+Saturday early afternoon are in the 0.5 to 0.75 inch range, while 
+higher elevations are projected at over an inch of QPF. Due to the 
+NW orientation of the flow, shadowing will occur for much of the 
+Snake River plain. 72 hour QPF values are generally less than 0.1 
+inch but increase closer to the southeast highlands where upslope 
+flow will favor slightly higher totals around 0.25 inches. By 
+Saturday morning, precipitation chances will be diminishing for the 
+Central mountains while remaining for the eastern highlands until 
+around mid day. Snow totals around Galena Summit are ranging from 3 
+to 7 inches. Current guidance suggests a greater than 90 percent 
+chance of 3 or more inches of snow, with a less than 20 percent 
+chance of 7 or more inches. Passes in the eastern highlands should 
+top out in the 1 to 3 inch range.
+
+A lull in precipitation is expected late Saturday and much of 
+Sunday. Our break from active weather will be brief. Ensembles are 
+in agreement that another trough of low pressure will move into the 
+region from the west late Sunday night into Monday morning. There is 
+still some spread in depth and magnitude, resulting in some 
+uncertainty for the potential for more widespread precipitation. The 
+pattern following looks to remain active as ensembles display daily 
+precipitation chances for much of next week.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z FRIDAY/...
+Issued at 940 PM MST Wed Nov 25 2026
+
+No major changes to TAFs with the 06Z issuance. VFR conditions 
+continue throughout tonight and the bulk of Thanksgiving Day. One 
+round of mid and upper level clouds will come through during the 
+late morning, but no impacts to conditions or precipitation is 
+expected. Another SCT to BKN round of low and mid level clouds 
+arrives Thursday night, though at this point is appears all of the 
+precipitation with these clouds will be caught up in the mountains 
+instead of making it to our terminals. The potential will be highest 
+around SUN, so have kept VCSH in the forecast. The potential is 
+increasing Friday night at DIJ, though confidence is still low 
+enough to leave it out of the forecast at this point. Winds stay
+light and variable through most of the next 24 hours, but will 
+increase slightly at PIH tomorrow evening as winds begin to 
+downslope around 10 to 15 kts. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/DMH
+AVIATION...AMM

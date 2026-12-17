@@ -1,0 +1,102 @@
+FXUS65 KSLC 121750
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1050 AM MST Sat Dec 12 2026
+
+.KEY MESSAGES...
+
+- The coldest air of the season so far will remain over Utah and
+  southwest Wyoming this weekend, with high temperatures near or
+  below freezing for all areas except the southern Utah valleys. 
+ 
+- Lake effect snowfall will continue through the day before
+  tapering off tonight, with areas south and southeast of the
+  Great Salt Lake continuing to be favored. Accumulations will be
+  generally light, but could result in some travel difficulties. 
+ 
+- The next storm system will bring additional snow to far northern
+  Utah and southwest Wyoming late Sunday into Monday, with another
+  grazing system following for Tuesday. Drier conditions are then
+  expected to develop thereafter.
+
+&&
+
+.DISCUSSION...While the majority of the Pacific Northwest trough
+that brought a strong cold front through Utah and southwest
+Wyoming has moved east of the area this morning, one last trailing
+wave has started to make its way into northern Utah. Lake effect
+snow continues southeast of the Great Salt Lake, as it has since
+last night, but seeing a few more showers fill in over the Cache
+Valley and Bear River range. The main impact of this wave will be
+to enhance going lake effect snow later this afternoon and to give
+a more northerly component to the flow aloft, shifting the focus
+of the band to areas south of the lake, such as the western Salt
+Lake Valley and Tooele. As this trailing wave exits, snow is
+expected to taper off during the evening. 
+
+The front brought a quite unseasonably cold airmass into the area,
+and temperatures today are expected to stay near or below freezing
+across all but far southern Utah. With a bit of clearing overnight
+behind the exiting wave, overnight lows will be cold across Utah
+and southwest Wyoming, with almost all valleys in the teens and 
+some outlying valleys in the single digits. This would meet Code 
+Blue criteria for the Wasatch Front, indicating an enhanced risk 
+to unsheltered populations and others without access to adequate 
+heating. 
+
+As a ridge builds off the California coast, another weak wave is
+expected to move over the top of this ridge and into northern Utah
+late Sunday into Monday, bringing additional snow accumulations in
+a primarily warm to neutral advection regime, primarily focused
+over far northern Utah and southwest Wyoming. Latest guidance has
+trended a bit slower and less weak with this feature, with better
+jet support moving over the area. Still, associated accumulations
+look light at best. The ridge is then expected to flatten and 
+slip southward as another storm system moves onshore along the 
+Pacific Northwest coast late Monday, grazing northern Utah late 
+Tuesday into early Wednesday, bringing another quick shot of 
+precip focused near the Utah/Idaho border. After that, drier
+conditions are then expected to prevail with increasing influence
+from the Pacific ridge. 
+
+&&
+
+.AVIATION...
+
+KSLC...Predominant VFR conditions are expected to prevail over the 
+KSLC terminal through around 22Z before area snow showers increase 
+in coverage. Between 22Z and 01Z, intermittent MVFR to IFR 
+conditions can be expected as CIGs and VIS drop. There is around a 
+30-40% chance that MVFR to IFR conditions prevail throughout this 
+period. After 01Z, snow showers are expected to clear, with local 
+topography remaining shrouded in cloud cover through much of the 
+overnight hours. Light south winds persist until around 19Z before 
+favoring a northwest flow throughout the day.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Much of the rest of Utah 
+outside of the Wasatch Front, southern half of the Wasatch Back, and 
+southwest Wyoming will remain largely VFR through the forecast 
+period. For the areas noted, anticipate lake effect snow showers 
+throughout the day, with the primary band existing between KOGD and 
+KSLC until around 22Z. Thereafter, this band (or focus for area snow 
+showers) is anticipated to shift south into KSLC, KSVR, and KHCR, 
+bringing MVFR to IFR conditions through around 02-03Z. Conditions 
+largely clear overnight, with potential fog development (30% chance) 
+at KEVW through Sunday morning.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan	
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

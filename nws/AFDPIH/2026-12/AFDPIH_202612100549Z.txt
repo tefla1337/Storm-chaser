@@ -1,0 +1,87 @@
+FXUS65 KPIH 100549
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1049 PM MST Wed Dec 9 2026
+
+.KEY MESSAGES...
+
+- Warming temperatures today and tomorrow as light mountain snow
+  continues. 
+
+- Friday system brings another round of showers and mountain
+  snow along with gusty winds. 
+
+- Active pattern continues into next week.
+
+&&
+
+.DISCUSSION...
+Issued at 1254 PM MST Wed Dec 9 2026
+
+Northwest flow aloft today and tomorrow will allow for light snow 
+showers in parts of the Central Mountains and Eastern Highlands. 
+Impacts are expected to be minimal with any accumulation remaining 
+very light in the mountains. Highs today are warming just a bit, 
+ranging from the mid 30s in the upper Snake River Plain to low to 
+mid 40s in the lower Snake River Plain. Expect highs on Thursday to 
+be about 5 degrees warmer everywhere, meaning we will be pushing 
+towards 50 degrees around the Burley area. Winds stay a bit breezy 
+across the desert this afternoon with gusts around 25 mph. Gusts 
+begin to increase on Thursday afternoon ahead of an approaching cold 
+front. This front passes through the area Thursday night into Friday 
+morning with CAMs showing a decent line of precipitation, though 
+they don't go out quite far enough to capture the whole thing. Wind 
+gusts just ahead of and behind the front will range from 30 to 40 
+mph across much of the area. At this point, the NBM is showing 
+widespread 45 to 65 percent chance of wind gusts on Friday over 45 
+mph, so we may need to issue a Wind Advisory for parts of the Snake 
+River Plain and eastern Magic Valley for Friday, but we will 
+continue to evaluate the latest data and likely make that decision 
+tomorrow. 
+
+As far as precipitation with this system goes, total QPF in the 
+Central Mountains will range from about 0.25 to 0.40" and 0.15 to 
+0.30" in the Eastern Highlands. This may be a bit on the light side 
+in the Eastern Highlands at this point as the NBM QMD QPF shows 
+closer to 0.30 to 0.50" for the Highlands. Most of this will 
+translate to mountain snow again, but there is the potential for 
+areas like Stanley, Island Park, and Driggs to see 1 to 3 inches of 
+snow. This will likely change a bit in the next 24 hours, but not 
+planning to issue any winter alerts with this system at this time. 
+Precipitation will be much lighter throughout the eastern Magic 
+Valley and Snake River Plain, less than a tenth of an inch. 
+Temperatures drop back into the mid 30s for most on Friday and stay 
+in the 30s with Sunday looking to be the coolest day. 
+
+The active pattern continues with rain and snow showers Sunday PM 
+through Monday and this system will target the South Hills and 
+Eastern Highlands a bit more than the Central Mountains. And with 
+temperatures already on the cooler side by the time this system 
+arrives, expect a bit more snow with this one. We should get a short 
+break in the activity by the middle of next week.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z FRIDAY/...
+Issued at 1049 PM MST Wed Dec 9 2026
+
+MVFR CIGs are present at KIDA and KDIJ, which are expected to 
+remain through late morning. Will eventually see VFR conditions 
+at all TAF sites through the afternoon and evening. Winds will 
+increase for KBYI and KPIH this evening ahead of the next 
+system. KSUN will begin to see lowering CIGs towards the end of 
+the period.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AMM
+AVIATION...Bramblett/Messick

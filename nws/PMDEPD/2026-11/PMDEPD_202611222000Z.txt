@@ -1,0 +1,157 @@
+FXUS02 KWBC 222000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Sun Nov 22 2026
+
+Valid 12Z Wed Nov 25 2026 - 12Z Sun Nov 29 2026
+
+
+...Thanksgiving holiday storm remains on track to bring heavy 
+rain, strong winds and high surf to the East Coast, with some 
+wintry weather potential from the Central Appalachians up through 
+the interior Northeast...
+
+...Wet pattern continues through holiday weekend for West Coast...
+
+
+...Overview...
+
+The Thanksgiving East Coast storm remains the most prominent and
+most complex system to handle for the Day 3-7 period, with a 
+coastal track remaining the favored scenario. Meanwhile, the 
+Pacific Northwest into northern California remains relatively 
+active with Pacific fronts regularly pushing onshore.
+
+
+...Guidance/Predictability Assessment...
+
+For the Thanksgiving East Coast storm, model consensus has
+generally been trending toward a cyclone tracking closer to the 
+East Coast, together with a closer interaction with the cold upper-
+level low forecast to dip into the Great Lakes to the Midwest/Ohio
+Valley. The GFS has been taking the cyclone on the western-most 
+track to bring the center as far inland as Pennsylvania while the 
+00Z CMC backed off from the robust coastal storm scenario to offer 
+the eastern-most solution with the least interaction between the 
+coastal low and the Midwest upper-low. The GEFS mean, in contrast 
+with the GFS, keeps the cyclone on a coastal track, which is in 
+agreement with the EC mean, while the 00Z CMC mean tracks the
+cyclone closer to the East Coast than the deterministic CMC. The 
+12Z CMC reverted to the robust coastal storm scenario, whereas the 
+12Z ECMWF has slowed down the forward motion of the cyclone along 
+with a more inland track given closer interaction with the Midwest 
+upper-low. Taking everything into consideration still favors a 
+coastal cyclone track.
+
+For the West Coast, model guidance is in agreement with regularly 
+bringing Pacific systems onshore through the medium-range period, 
+with the most active weather moving across the Pacific Northwest to
+begin the Thanksgiving holiday. The next system appears to reach 
+the West Coast by this coming weekend but with uncertainty on the 
+depth of the upper-level trough. The latest (12Z run) from the 
+ECMWF and CMC appear to support a deeper and more negatively- 
+tilted trough or closed low to reach the West Coast during the 
+weekend.
+
+
+...Weather/Hazards Highlights...
+
+A strong and expansive surface high pressure system sliding across
+the Northeast into the Canadian Maritimes Wednesday into Thursday 
+will set the stage for a low pressure system to form near the 
+coast of the Florida Peninsula on Wednesday before intensifying 
+rapidly and tracking up the East Coast on Thanksgiving Day. The 
+combination a long fetch of tight pressure gradient between the 
+surface high and the intensifying cyclone will have important 
+implications on the strength of the easterly flow impacting the 
+Mid-Atlantic coast, possibly gusting well over 50 mph near the 
+coast. Above normal sea-surface temperatures off the Mid-Atlantic 
+coast in conjunction with vigorous dynamics associated with rapid 
+cyclogenesis could force convection to form offshore and drive 
+bursts of heavy rain and embedded thunderstorms inland later on 
+Thanksgiving Day and through the night as suggested by models. 
+Coastal flooding issues, beach erosion, and dangerously rough seas 
+appear likely, especially from the Mid-Atlantic up into the New 
+England coast.
+
+Depending on how closely the cold upper-low will eventually
+interact with the coastal cyclone, some minor to moderately 
+impactful snowfall may develop over portions of the central 
+Appalachians, upstate New York and interior New England just in
+time for the Thanksgiving holiday. Some wet snow could also fall
+over the Midwest to the lower Great Lakes from later Wednesday 
+to Friday morning closer to the upper low. Windy conditions with 
+mixed rain/snow showers could linger into Saturday for northern New 
+England before the cyclone weakens and exits the region.
+
+An active pattern continues across the Northwest as a series of 
+low pressure systems lash the coastline later this week. A marginal
+risk (at least 5% chance) of excessive rainfall is anticipated 
+from northern California to the Olympic Peninsula of Washington on 
+Wednesday and Thursday. Snow is expected for the highest elevations
+of the Cascades down to the northern California Sierra. Southerly 
+winds are expected to strengthen up the West Coast on Thanksgiving 
+Day and again toward the latter half of the weekend with the back- 
+to-back Pacific systems edging toward the West Coast. Winds could 
+be locally enhanced by terrain effects near the Coastal Ranges of 
+northern California.
+
+Expect relatively quiet conditions across the mid-section of the 
+country although a good portion of the southern Plains could see 
+the first frost/freeze of the season beginning Wednesday morning 
+and into the mornings during the Thanksgiving holiday. A broad 
+trough appears to develop over the eastern U.S. by the weekend 
+which may support some form of coastal low pressure development.
+
+
+Kong
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

@@ -1,0 +1,121 @@
+FXUS65 KSLC 110044
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+544 PM MST Thu Dec 10 2026
+
+.KEY MESSAGES, Issued 148 PM MST Thu Dec 10 2026...
+
+
+- Confidence continues to increase regarding an impactful winter 
+system Friday-Saturday across northern Utah.
+
+- Valley snowfall is expected Friday afternoon, potentially 
+impacting the Friday evening commute.
+
+- A lake effect snow band is expected to develop off the Great Salt 
+Lake Friday evening, with Davis county seeing impacts first. This 
+band will shift south to Salt Lake County overnight potentially 
+yielding impactful snowfall accumulations. 
+
+- Another storm is expected Sunday, though some uncertainty 
+surrounding moisture quality has led to some model spread at this 
+time. 
+
+
+&&
+
+.DISCUSSION, Issued 148 PM MST Thu Dec 10 2026...
+ Currently, a large mid-level trough remains 
+situated across much of the eastern CONUS with flow across the
+Great Basin slowly becoming westerly as a trough nudges into the
+Pacific NW. This will serve to tighten the pressure gradient
+notably this afternoon, with gusty winds out of the southwest
+beginning to develop this afternoon and continually increasing
+through the evening tonight.
+
+Ahead of the trough, 700mb temperatures will begin to cool 
+substantially through Friday morning into the afternoon hours. Just 
+before noon on Friday, guidance indicates 700mb temperatures ranging 
+from -7C to -9C, placing snow levels just above or below nearly all 
+valley floors across northern UT ahead of an approaching cold front. 
+Guidance has tapered off regarding the snow squall threat compared 
+to yesterday, partially owing to displacement of favorable upper jet 
+dynamics as the front approaches the Wasatch Front. As such, 
+frontolysis is expected to occur shortly after traversing the Great 
+Salt Lake, with a weaker band of snow showers approaching. Some 
+areas may still see heavier snowfall rates, though it appears less 
+potent compared to prior forecast cycles. 
+
+Following the passage of the cold front, northwest flow will stream 
+into northern Utah with a convergence zone setting up over the Great 
+Salt Lake into the Wasatch Front. Confidence regarding this band 
+setting up over Salt Lake county has increased, though southern 
+portions of Davis county will see the lake effect band develop 
+first before it shifts south. A brief lull for a few hours is 
+expected in the post- frontal environment, with the band likely 
+developing in the mid- to-late evening hours. Hi-res guidance has 
+been consistently modeling a lake effect snow band that looks to 
+persist into Saturday afternoon/early evening, with some hefty 
+totals materializing along this feature. However, high uncertainty
+remains regarding the location of this feature, where/if it will 
+move, and how long it will remain in one place. This is a 
+difficult forecast as, for example, one location may see snowfall 
+90th percentile snowfall totals in Salt Lake county and 10th 
+percentile snowfall totals in Davis county. These locations will 
+be ironed out in future forecast once more hi-res data comes in. 
+Currently, snowfall totals for Salt Lake county ranges from 3-6" 
+with east benches potentially seeing amounts as high as 8-10". 
+
+Advisory level accumulations are possible across our northern 
+mountains, though primarily the Cottonwoods as most of the snowfall 
+accumulations look to develop as a result of the lake effect band 
+versus synoptically driven. Current amounts across the Cottonwoods 
+look to range from 5-9" with locally higher amounts in excess of 12" 
+across the Upper Cottonwoods. 
+
+Another system looks to impact northern UT and southwest WY on 
+Sunday, though moisture quality is forecast to remain weaker 
+yielding less snowfall accumulations. There is a 30-40% chance of 
+reaching and perhaps exceeding advisory criteria in the Cottonwoods 
+and Bear River Mountains, and will be worth watching in future 
+forecasts. 
+
+
+&&
+
+.AVIATION...
+KSLC...Southerly winds will persist into Friday morning before a 
+cold front brings gusty northwest winds after 16-17z. Precipitation 
+will lag behind the front by 1-2 hours, and may begin as rain, but 
+is expected to quickly transition to snow. VFR conditions will 
+prevail until dropping to MVFR to IFR after 17-18z Friday. The snow 
+will largely taper off after 00z, with conditions improving to VFR 
+but CIGS likely remaining below 7kft. There is a potential for lake-
+effect snow showers to develop Friday evening, with a less than 20% 
+chance of impacting the SLC terminal. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Expect a cold front to bring 
+gusty northwest winds to the far northern terminals including KLGU 
+around 14-15Z Friday, crossing the Wasatch Front and southwest 
+Wyoming between 15-19Z. This front will have a band of snow that 
+will lag the cold front by 1-2 hours and which will bring 1-3 hours 
+of IFR conditions before become more showery. With the front 
+weakening over central Utah, southern Utah terminals will maintain 
+VFR conditions throughout the TAF period.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Worster
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

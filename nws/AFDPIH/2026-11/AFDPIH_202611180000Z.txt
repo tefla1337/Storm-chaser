@@ -1,0 +1,124 @@
+FXUS65 KPIH 180000
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+500 PM MST Tue Nov 17 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory in portions of the central Idaho
+  mountains until 1100 AM today.
+
+- Winter Weather Advisory through 500 AM Wednesday for the upper
+  Snake River highlands, the Big Hole Mountains, and the Bear
+  River Range. 
+
+- Much colder temperatures tonight with blustery wind tonight, 
+  then turning colder Friday.
+
+&&
+
+.UPDATE...
+Issued at 908 AM MST Tue Nov 17 2026
+
+We are having to take a pretty big swing toward accumulating
+snow under the heavier bands of precipitation this morning. We
+are seeing snow sticking especially on elevated surfaces across
+the Snake Plain, Magic Valley and lower mountain valleys. This
+trend will transition north and east as precipitation shifts
+that direction this morning. Right now, we generally have pushed
+the forecast toward 1" or less at lowest elevations...although
+we are seeing spots locally already at or above 1" down low. The
+Blend of Models is really struggling to grasp the forecast
+especially with snow levels. The Blend/WPC precipitation
+forecast is also a bit low, so we did boost the liquid numbers 
+0.05-0.15" depending on location as well. We should eventually 
+shift toward snow falling at all locations by this evening, with
+the likelihood that snow will begin to melt in some valleys as 
+precipitation tapers off...even if we still see snow falling. We
+will need to evaluate the WINTER WEATHER ADVISORIES in the next
+couple of hours. Snow is tapering off quickly in the central
+mountains, so that particular headline should end at 11 AM. We
+will need to see if there needs to be any adjustments, mainly in
+terms of areas covered farther east.
+
+&&
+
+.DISCUSSION...
+Issued at 1247 AM MST Tue Nov 17 2026
+
+Today through Thu night...Slowly moving trough still has that
+same cloud leaf sitting over southern Idaho. Precipitation has
+been slow to progress eastward. This will keep temperatures mild
+in eastern Idaho until the west side of the cloud leaf pushes
+to the east, which likely may not be until late tonight, at 
+least on the east side of the forecast area. Expect the heaviest
+rainfall this morning in the west, and in the afternoon in the
+east. Precipitation ends in the west early this evening, then
+late tonight in the east. There should be a 12 to 18 hour break
+in precipitation, then the next shortwave digs farther south and
+entrains some subtropical moisture. However, not much gets
+beyond the Sierra Nevada, at least by Thu, but it gets much
+wetter for Thu night. Thus this could actually produce more snow
+because it arrives at night. 
+
+Fri through Mon...Extensive cloud cover finally has
+an effect on afternoon highs by Fri with temperatures staying
+below 40 deg F. Sat/Sat Night appears to be a brief break before
+another shortwave trough arrives at the west coast. This keeps
+Sun and Mon wet, but slightly warmer as wind mostly has a west
+to southwest component, with some locations exceeding the 40 deg
+F threshold. 
+
+Wind will be blustery tonight, as long as the trough actually
+passes to the east. Fri night/Sat should also be windy with the
+trough approach.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z THURSDAY/...
+Issued at 442 PM MST Tue Nov 17 2026
+
+Main aviation impact this evening is lowered ceilings and 
+visibility due to light snow, as precipitation behind the cold 
+front works through eastern Idaho. IFR to LIFR conditions are
+expected to continue for PIH, IDA and BYI through 03 to 06Z. 
+Best snow chances will be at PIH and IDA with visibility in the 
+1 to 3 mile range until snow stops by 3 to 6Z. Models vary on 
+lifting VFR conditions. The NBM model has VFR conditions by 5 
+to 8z for these three sites: PIH, IDA and BYI. The GFS model 
+holds on the IFR conditions overnight with breezy winds before 
+rising to MVFR conditions by early morning and continuing MVFR 
+CIGS into late morning, as winds gradually drop off. Winds 
+remain breezy gusts of 20 to 30 mph overnight, especially for 
+IDA and, to lesser degree, PIH. The GFS shows VFR conditions for
+these three sites by late morning to early afternoon along with
+overall light winds.
+
+DIJ looks to have snow showers with IFR/LIFR along with breezy 
+conditions until 15 to 18z tomorrow morning. Then, DIJ gradually
+becomes VFR by mid afternoon tomorrow as winds begin to drop 
+off. 
+
+SUN will have MVFR conditions until the 04 to 9z when 
+northerly, drier downslope winds kick in. Expect normal light 
+diurnal afternoon winds for SUN. Some moisture could move up the
+valley with southerly winds but is not that likely. Upper level
+clouds start dropping ahead of the next system, which will drop
+SUN to MVFR/IFR conditions by late tomorrow night/tomorrow 
+early morning.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST Wednesday for IDZ060-
+064-066.
+
+&&
+
+$$
+
+UPDATE...Keyes
+DISCUSSION...Messick
+AVIATION...TW

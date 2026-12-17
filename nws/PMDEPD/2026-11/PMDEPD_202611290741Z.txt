@@ -1,0 +1,115 @@
+FXUS02 KWBC 290741
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+241 AM EST Sun Nov 29 2026
+
+Valid 12Z Wed Dec 02 2026 - 12Z Sun Dec 06 2026
+
+
+...Overview...
+
+An upper low is forecast to move through the Southwest on 
+Wednesday, bringing heavy rain and some flooding concerns 
+particularly to Arizona and western New Mexico, and snow potential 
+for the central/southern Rockies. The upper low and associated 
+surface low will continue to push east and gradually lift while 
+spreading widespread rain to the central U.S. Thursday, with heavy 
+rain and severe weather possible in the Lower Mississippi Valley. 
+On Friday the precipitation is forecast to spread into the eastern 
+third of the lower 48. Upstream, another more uncertain upper 
+trough could come into the West late week into next weekend and 
+bring precipitation.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance remains in good agreement with the first system of 
+note, the upper low tracking from the Desert Southwest Wednesday 
+into the south-central Plains Thursday. Recent 00Z models are 
+showing a better consensus on the timing of the trough lifting 
+northeast as the surface low tracks across the Mid-Mississippi and 
+Ohio Valley Friday into the Northeast Saturday, with just some 
+minor spread now. A multi-model dynamical/AI blend was able to be 
+used for this feature.
+
+The next system, an upper trough coming from the Pacific into the 
+West late week, still shows some model spread, but at least models 
+have been converging somewhat. The GFS remains on the farther west 
+side to settle an upper low well offshore in the Pacific by early 
+Friday compared to other guidance, while moving a shortwave through
+the Northwest. Other models are generally more phased with one 
+upper trough/low steadily moving into the West late Friday into 
+Saturday and reaching the High Plains Sunday. CMC runs have been on
+the faster side, but the 00Z CMC did slow down some and fits 
+reasonably with the AIFS/AIGFS, while the ECMWF is a little slower.
+Overall, consensus is increasing for the timing of this trough, 
+but certainly not ideal yet. The forecast preference is for a blend
+of the AI guidance with the EC and CMC and increasingly the 
+ensemble means.
+
+Upstream, additional Pacific troughing is forecast to move toward 
+the West next weekend, with some timing spread. Since the AI 
+guidance moves the previous system east more quickly, this trough 
+also seems quicker in the AIs than other models, especially 
+compared to the farthest west EC. Generally preferred the ensemble 
+means for now while awaiting better agreement. 
+
+
+...Weather/Hazards Highlights...
+
+A deep upper trough will bring a low pressure/frontal system 
+accompanied by ample moisture across the Southwest midweek. Heavy 
+rain and scattered flash flooding are possible particularly across 
+Arizona and western New Mexico, while modest snow is likely in the 
+higher elevations of the southern/central Rockies and San Juans. 
+Then Gulf moisture streaming into the eastern side of the upper 
+trough will allow rain to develop in the southern/central Plains 
+late Wednesday and across the Mississippi Valley Thursday, 
+continuing toward the East by Friday. Currently expect some locally
+heavy rain and severe weather in the Lower Mississippi Valley 
+Thursday and possibly into the Southern Appalachians Friday, with 
+modest amounts farther north. While most of the precipitation will 
+be rain, some snow could mix in on the northern side of the 
+precipitation shield, first in the central High Plains Wednesday 
+night-Thursday and then possibly in the Northeast by Friday- 
+Saturday. Precipitation amount, type, and timing will have to be 
+refined with time. Upstream, the details of the pattern are more 
+uncertain, but the West will likely see another round of 
+precipitation late week into next weekend.
+
+Warmer than average temperatures are forecast across the central 
+U.S. Wednesday in broad upper ridging ahead of the upper trough 
+that moves into the Southwest. These relatively warm temperatures 
+are forecast to push farther east as the week progresses, ahead of 
+the cooling upper trough and surface cold front moving from the 
+western to central U.S. later week. The Ohio Valley and Great Lakes
+can expect highs in the 50s and 60s for the latter half of the 
+week, more typical of mid to late October. 
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

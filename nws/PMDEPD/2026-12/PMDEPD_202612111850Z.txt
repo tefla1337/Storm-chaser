@@ -1,0 +1,93 @@
+FXUS02 KWBC 111850
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+150 PM EST Fri Dec 11 2026
+
+Valid 12Z Mon Dec 14 2026 - 12Z Fri Dec 18 2026
+
+
+...Heavy rainfall/flooding threat across the Southeast Monday
+through Tuesday, with gusty winds along the East Coast...
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance continues to show good agreement on
+the general trough pattern evolution over the Central and Eastern
+U.S. next week. There are some timing and intensity discrepancies
+noted in the deterministic CMC and UKMET so they were excluded from
+the composite blend beyond day 3. Deterministic 00z Euro and 06z 
+GFS along with their respective Ai models were favored through day 
+5. The 00z Euro mean, 06z GEFS and 06z AIGEFS clustered well on
+days 6 and 7 so were utilized in the blend on those days. They were
+also favored due to large timing differences in the deterministic
+guidance, particularly with the northern stream.
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+A broad upper trough extending across central U.S. will continue
+progressing into eastern U.S. by midweek. A developing area of low
+pressure and associated frontal boundary should support continued
+moisture transport from the Gulf into portions of the Mississippi
+Valley, Tennessee Valley, Mid-Atlantic and Southeast on Monday. 
+Strengthening southerly flow will also support low-level moisture,
+leading to periods of widespread showers and thunderstorms along 
+the boundary. Locally heavy rainfall could develop over areas where
+persistent moisture transport and repeated round of convection 
+will occur, especially across portions of the East Coast and 
+Florida. Farther north of the system, colder temperatures will 
+support a transition to snow or a rain/snow mixture across portions
+of the Midwest, Great Lakes, and interior Northeast. As the trough
+and frontal system continues to progress eastward, the primary 
+precipitation focus will shift to the Northeast, while increasing 
+Atlantic moisture maintains lingering rain/snow along the frontal 
+boundary through Tuesday. The embedded thunderstorms could also 
+produce locally gusty winds along the East Coast through Tuesday. 
+
+Behind the primary system, another trough will dig southeastward 
+toward the West Coast and gradually into the Plains by midweek.
+Increasing onshore flow and strengthening moisture transport could
+being another period of rain and high elevation snow across the 
+Northwest and northern California. As the system continues to push
+eastward, gusty winds and some scattered wintry mix can 
+potentially spreading inland across the Northern Rockies/Plains 
+through Tuesday. By Wednesday into late week, the system will 
+progress into the Upper Midwest, Great Lakes, and Ohio/Tennessee 
+Valley. 
+
+
+Kebede/Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+$$

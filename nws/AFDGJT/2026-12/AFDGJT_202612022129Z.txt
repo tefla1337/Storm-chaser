@@ -1,0 +1,86 @@
+FXUS65 KGJT 022129
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+229 PM MST Wed Dec 2 2026
+
+.KEY MESSAGES...
+
+- Mountain snow and valley rain will continue through Thursday
+  morning, favoring the central Colorado high terrain Wednesday
+  evening and night. Winter Weather Advisories are in effect 
+  for portions of the central and southern Colorado mountains. 
+
+- An active, unsettled pattern continues this weekend into the
+  coming week but uncertainty remains.
+
+&&
+
+.DISCUSSION...
+Issued at 140 PM MST Wed Dec 2 2026
+
+VALLEY RAIN AND MOUNTAIN SNOW THROUGH THURSDAY MORNING:
+
+A passing weather system is bringing valley rain and mountain
+snow to much of eastern Utah and western Colorado. This morning
+the synoptic setup was favorable for snowfall in the southern
+Colorado mountains, but by this evening the central Colorado
+mountains will see the heaviest snowfall. Snowfall rates are 
+forecast to increase in the central mountains after 5PM MST, 
+and peak during the overnight hours. A Winter Weather Advisory 
+has been issued for a portion of the Central Colorado mountains 
+above 9000 feet from 5 PM this evening through early Thursday 
+morning for 3 to 7 inches of snow, with locally higher amounts 
+possible. A Winter Weather Advisory remains in effect for the 
+southern San Juan Mountains through Thursday morning. Hazardous 
+and slick conditions are possible, especially over mountain 
+passes, so be sure to use caution when traveling. By late 
+Thursday morning impacts from this system will primarily be east
+of the Continental Divide and a transient ridge will allow for 
+dry weather Thursday afternoon and evening. 
+
+ANOTHER ROUND OF RAIN AND SNOW EXPECTED FRIDAY AND SATURDAY: 
+
+Another weather system is expected to move through our area
+later this week, with the current forecast showing valley rain
+and mountain snow possible Friday through Sunday, with Friday
+and Saturday looking to have the greatest impacts. Ensemble 
+guidance shows a small decrease in the forecast snow amounts  
+with recent runs in the southern Colorado mountains, and has 
+increased and decreased between runs across the other high 
+terrain areas of our CWA, but has been very consistent on the 
+timing of this system. So, confidence on snow totals is low, but
+confidence on timing is increasing. This system is expected to 
+significantly cool temperatures on Saturday, which could 
+potentially allow for lower snow levels and some valleys areas 
+to see snow. 
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z THURSDAY/...
+Issued at 1048 AM MST Wed Dec 2 2026
+
+Low ceilings with light rain and snow showers will impact KTEX 
+and KDRO through the TAF period, with all high elevation 
+terminals and most lower elevation terminals seeing at least 30 
+percent probabilities of rain or snow showers. KASE, KEGE, and 
+KRIL will see ceilings below ILS breakpoints through the TAF
+period. Other terminals will also approach breakpoints after 
+00z.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory from 5 PM this afternoon to 5 AM MST 
+     Thursday for COZ010.
+     Winter Weather Advisory until 11 AM MST Thursday for COZ019.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...GF
+AVIATION...DB

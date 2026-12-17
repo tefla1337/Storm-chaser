@@ -1,0 +1,89 @@
+FXUS65 KSLC 230135
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+634 PM MST Sun Nov 22 2026
+
+.KEY MESSAGES, Issued 1142 AM MST Sun Nov 22 2026...
+
+
+- A weak weather system will bring a chance of snow showers across
+  higher terrain on Monday, with little accumulation. 
+
+- Low chances for fog development will return Tuesday morning
+  across prone areas such as the Cache Valley, depending on if low
+  clouds can fully clear out Monday night.
+
+- Another weak system is forecast to cross the region on
+  Thanksgiving. This will bring a small chance for valley rain and
+  mountain snow to northern Utah, while southern Utah remains
+  largely dry.
+ 
+&&
+
+.DISCUSSION, Issued 1142 AM MST Sun Nov 22 2026...
+Mid- to upper-level clouds are in place this morning
+across much of Utah and southwest Wyoming with largely stable
+conditions and temperatures reaching just a few degrees below 
+normal. As a fast-moving trough sweeps across the Great Basin 
+tonight, modest moisture will gradually begin to infiltrate the 
+lower levels, resulting in low precipitation chances on Monday 
+primarily across higher terrain. Given weak dynamics and very 
+limited moisture, rainfall/liquid equivalent will largely remain 
+below 0.10" (90% chance).
+
+An even drier air mass will move into the region following this
+storm system, with a ridge crossing the state Tuesday into 
+Wednesday. Depending on how quickly low-level clouds are scoured 
+out Monday night, fog-prone areas such as the Cache Valley could 
+see patchy fog development by Tuesday morning given stable 
+conditions, light winds, and potentially clearing skies. 
+Otherwise, expect quiet weather through at least mid-week.
+
+Model guidance continues to trend drier with a weak trough moving
+through late Wednesday into Thursday, but this thankfully means
+little to no impactful weather for holiday travel and enough
+mixing to ward off valley inversion development. Heading into 
+this weekend, however, chances for precipitation will begin to 
+increase. Forecast confidence is still low, as ultimately
+precipitation chances will depend on the trajectory of moisture 
+from a landfalling atmospheric river in Oregon late this week. 
+Currently, ensemble guidance appears to favor a more southwesterly
+trajectory which would result in moisture landing a bit too far 
+north, but the deterministic GFS has a more zonal orientation, 
+drawing moisture into northern Utah this weekend.
+
+
+&&
+
+.AVIATION...
+
+KSLC...Forecasted operational concerns remain low for the KSLC 
+terminal through the overnight period, with light northerly winds 
+becoming light out of the south around 03Z. Increasing low- to mid-
+level cloud cover is expected through the evening, with CIGs 
+expected around 7-8kft AGL.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across the forecast area through the overnight period with generally 
+light and terrain driven flows anticipated at all terminals. 
+Increasing low- to mid-level cloud cover will spread across Utah 
+through the remainder of the evening hours. CIGs are expected to be 
+around 7-8kft AGL at the lowest, potentially obscuring the highest 
+terrain features.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

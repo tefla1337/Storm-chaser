@@ -1,0 +1,133 @@
+FXUS02 KWBC 240800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Tue Nov 24 2026
+
+Valid 12Z Fri Nov 27 2026 - 12Z Tue Dec 01 2026
+
+...High winds and coastal flooding continue across the East into
+this weekend...
+
+...Wet and unsettled pattern continues through the holiday weekend
+for the West Coast...
+
+...Overview...
+
+The Thanksgiving East Coast storm will lift into the Canadian 
+Maritime on Friday, while spreading wintry precipitation into the 
+Great Lakes and interior Northeast. Strong winds and coastal 
+flooding impacts are expected to linger into the weekend. A
+southern stream trough may phase with a northern stream clipper 
+system and produce rain across the Eastern third of the country 
+early next week, followed by lake effect snow on the backside. An
+upper ridge will promote above average temperatures in the West and
+Central U.S.. While upstream troughing in the East Pacific 
+generates multiple rounds of presipitation for the West Coast
+through this weekend.
+
+
+...Guidance/Predictability Assessment...
+
+Models are in good agreement regarding the Western U.S./East Pac
+pattern as well as the southern stream trough on day 3. The 
+Eastern U.S. system is fairly predictable on day 3, but has some
+timing discrepancies with the 12z guidance. There's some spread
+with the Central U.S. trough that develops due to phasing that
+occurs between the northern and southern stream systems this
+weekend. The timing of an approaching East Pacific system is highly
+uncertain.
+
+The deterministic Euro and Ai models clustered well together for
+most of the medium range period, therefore were favored in the
+days 3-7 blends. ECENS and GEFS means are incorporated into the
+blend later in the period.
+
+
+...Weather/Hazards Highlights...
+
+The Thanksgiving storm responsible for heavy rain, strong winds,
+coastal flooding along the East Coast will move into the Northeast
+on Friday. The heavy rain threat should diminish by Friday 
+morning, while a tight pressure gradient continues to generate 
+gusty winds across the Northeast, Mid-Atlantic and the Western 
+Atlantic. Gusts of 50+ mph are still forecast along the coast with
+45+ mph gusts inland to the I-95 corridor and Central 
+Appalachians. Power outages and tree damage are possible. Coastal 
+flooding, beach erosion and high surf are still expected along the 
+immediate coast through Saturday. Snow showers develop over the 
+Lower Great Lakes interior Northeast and Central Appalachians as 
+the storm system propagates into the Canadian Maritime on Friday 
+into Saturday. Conditions in the East improve by Sunday.
+
+Shortwave energy propagating through the Pacific Northwest will
+generate rainfall and high elevation mountain snow for much of the
+West Coast through the weekend. This same disturbance will generate
+strong winds over the Front Range and Northern High Plains from
+Thanksgiving through Saturday. This will be followed by
+cyclogenesis and strong moist southerly flow extending from the 
+Southeast into the Great Lakes on Sunday. Rain showers are possible
+for the Southeast and Midwest, followed by lake effect snow for 
+parts of the Great Lakes on Monday. Temperatures will be below- to-
+well below average across the Southeast and into the 
+Central/Southern Appalachians through Saturday before moderating.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

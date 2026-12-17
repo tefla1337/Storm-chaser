@@ -1,0 +1,135 @@
+FXUS65 KSLC 191213
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+513 AM MST Thu Nov 19 2026
+
+.KEY MESSAGES, Issued 1025 PM MST Wed Nov 18 2026...
+
+ 
+- A longer duration storm will come through the area in pieces
+  from early Thursday morning through Saturday morning bringing
+  widespread accumulating snow to the mountains with the highest 
+  snow totals across the northern mountains.
+
+- Valley snow will be possible mainly Friday evening into 
+  Saturday morning.
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings.
+ 
+&&
+
+.DISCUSSION, Issued 1025 PM MST Wed Nov 18 2026...
+The shortwave ridge that was over Utah earlier today
+has shifted east of the area with Utah now under an increasing
+southwesterly flow aloft. This is ahead of an upstream storm
+system currently centered near the PacNW through the central Cal
+coast. Moisture from a landfalling atmospheric river is currently
+impinging on the central Sierra Nevada, with clouds increasing 
+over Utah ahead of it. The atmospheric river will shift south 
+later tonight into Thursday, allowing some decaying moisture
+(modest amounts) to make it into Utah.
+
+The storm system is currently in the form of a broad closed low,
+and as it moves inland, it will start opening up into a trough
+which crosses Utah in pieces. Precipitation is expected to fill 
+in over northwest Utah overnight aided by some upper diffluence, 
+then increase into the rest of northern Utah as well as southwest 
+Utah by Thursday afternoon ahead of a vort lobe approaching the 
+area. This more widespread precipitation will then shift east 
+through the forecast area through Thursday night. Owing to the 
+warmer airmass ahead of the trough axis as well as enhanced 
+southwest flow promoting mixing, snow levels will mostly remain 
+off the valley floors, between 5-6.5 kft Thursday and Thursday 
+night. Additionally, the southwest will favor upslope areas 
+including the southern Utah mountains and the northern Wasatch 
+Front/Mountains for precipitation during this time.
+
+There may be a bit of a lull in precipitation during part of the 
+day Friday as the vort lobe exits the area and before the trailing
+wave and mean trough axis comes through Friday evening. This 
+second round of precipitation will spread cooler air into the area
+with snow levels falling down to or near the valley floors. 
+Precipitation will favor northern Utah with this wave, with the 
+flow transitioning to northwest. As such, the central Wasatch 
+Front/Mountains through the central Utah mountains and adjacent 
+I-15 corridor will be favored from Friday evening through Saturday
+morning. 
+
+Owing to the relative long duration of this storm, snow amounts
+could become significant in the mountains. The 01z NBM has come 
+in a bit more aggressive with precipitation and snow amounts, 
+especially across the northern mountains. Even at the 25th 
+percentile, snow amounts exceed 20 inches locally along the 
+Wasatch and Bear River range, while 75th percentile amounts reach 
+30 inches locally. Otherwise, a general 1-2 feet seems like a good
+forecast at this time for the northern mountains. The southern
+Utah mountains are expected to see 4-10 inches with locally higher
+amounts near Brian Head. These amounts are lower owing to the
+shorter duration of precipitation across the south. Most lower 
+valleys will see minor amounts, generally up to 1 inch with 
+locally up to 3 inches on the benches. 
+
+A shortwave ridge will build into the area on Saturday afternoon,
+bringing a brief break in the weather. On Sunday, a weakening 
+trough is expected to graze northern Utah but produce minimal 
+impacts. A fast-moving trough still looks to cross the area during
+the Monday timeframe. While cluster analysis of global ensembles 
+show varying degrees of amplification of this trough, 
+deterministics currently do bring precipitation to at least 
+portions of northern and central Utah on Monday. A bit more model 
+spread is noted heading into the middle of next week. However, 
+there is at least good agreement that the pattern will remain 
+rather progressive through the week.
+
+
+&&
+
+.AVIATION...
+
+KSLC...A storm system is beginning to move into the area, with 
+southerly winds expected to continue across the terminal with gusts 
+around 20-25 kts developing late this morning. VFR CIGS will 
+gradually lower this morning and persist through most of the period. 
+Shower activity will also increase late morning into the afternoon. 
+Snow levels will lower, allowing snow to mix in overnight, or 
+prevail especially in higher rate periods. When it does, MVFR to IFR 
+CIGS/VIS will start to become more likely.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A storm system is beginning to 
+move into the region. VFR conditions, with CIGS around 10 kft will 
+gradually lower this morning through most of the TAF period. Shower 
+activity will increase by late morning, becoming more persistent 
+through the afternoon and into the evening. Snow levels above 6 kft 
+will drop to around 5 kft late evening through the overnight, 
+allowing higher elevation terminals or those where rates are strong 
+to see snow mix in or become dominant. At those locations, MVFR to 
+IFR CIGS/VIS will become more likely. At most area terminals, a 
+southerly wind component will prevail, with some gusts during the 
+daytime hours especially at more exposed terminals.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 11 AM this morning to 5 AM MST 
+     Saturday for UTZ108.
+
+     Winter Weather Advisory from 11 AM this morning to 11 AM MST 
+     Saturday for UTZ110>112.
+
+     Winter Weather Advisory from 11 AM this morning to 5 PM MST 
+     Friday for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

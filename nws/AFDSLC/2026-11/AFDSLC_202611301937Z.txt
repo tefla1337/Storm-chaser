@@ -1,0 +1,116 @@
+FXUS65 KSLC 301937
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1237 PM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Valley rain and mountain snow will spread across the area
+  Tuesday, as a storm system moves through the Desert Southwest.
+  This precipitation will be heaviest across southern Utah where
+  it will linger through Wednesday. Areas of heavy rain are
+  possible across southwest Utah late Tuesday into Wednesday, 
+  where there is a Marginal (level 1 of 4) Risk for Excessive 
+  Rainfall.
+ 
+- An active pattern is expected to remain in place through the
+  upcoming weekend, and although considerable uncertainty remains
+  about the details of specific systems, southern Utah looks to 
+  be favored.
+
+&&
+
+.DISCUSSION...A weakening shortwave trough will continue to 
+ripple through northern Utah through this afternoon. Spotty
+showers across northern Utah are expected to wind down fairly 
+quickly by early this evening as this trough exits the area. 
+Meanwhile, upstream, the next storm system is noted off the West
+Coast, with the closed low centered near 35N 135W, and which will
+bring the next round of weather to the area.
+
+This next storm system will be associated with an atmospheric
+river which will make landfall over SoCal tonight. While the bulk
+of the precipitation tomorrow will remain over SoCal and into
+Nevada, diffluent flow ahead of this storm will allow showers to 
+develop over northern and western Utah. By tomorrow night, the
+upper low will track eastward towards Arizona, and remnants of 
+the atmospheric river will spread into far southern Utah, bringing
+the potential for heavier precipitation. Because the low center
+will remain south of Utah, the flow along the northern periphery
+of the low will turn more easterly on Wednesday, limiting the
+spread of deeper moisture northward. As a result, on Wednesday,
+precipitation will focus primarily across southern and central
+Utah. The heaviest precipitation is expected across the southwest
+Utah mountains. Latest NBM 25th-75th percentile QPF ranges from
+0.6-1.15 inches there, although the REFS has between 1-2 inches
+(with a 90th percentile value of around 3.5 inches in the Pine
+Valleys). Valleys are forecast to see significantly less, with
+0.1-0.6 inches in the NBM and 0.1-0.35 inches in the REFS.
+Overall, latest models have trended lower with QPF. Still, given
+the moisture potential with an atmospheric river, cannot rule out
+the potential for flooding. There is currently a Marginal Risk of
+Excessive Rainfall across southwest Utah Tuesday morning into 
+Wednesday morning. 
+
+Given that temperatures will remain fairly mild with this storm 
+(H7 temperatures down to around -3C), snow levels will be on the 
+high side. They may reach as low as 7kft, but generally should 
+remain in the 7.5-8kft range. This will be high enough to limit 
+snow amounts and impacts in the mountains, but at the same time, 
+low enough to moderate the flood risk at higher elevation sites. 
+May see localized 5-9 inches of snow accumulation, mainly near 
+Brian Head. Since widespread significant accumulations are not
+expected, have opted to not issue any winter weather highlights
+for this storm.
+
+Precipitation will wind down Wednesday night as a shortwave ridge
+shifts over the area. However, the pattern remains progressive
+with another storm expected for the end of the week into the
+weekend. While global models all indicate a storm of some sort
+during this timeframe, there remains some model spread regarding
+the timing and evolution. It does looks like it will be
+potentially colder, which could bring snow levels down to or near
+the valley floors.
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions generally prevail through the TAF period, 
+outside of periodic terrain obscuration from CIGS <6kft given shower 
+activity through the early afternoon. Otherwise, persistent mid-to-
+high level cloud cover continues overnight, with gradually 
+decreasing CIGS to below 6kft expected Tuesday morning. There is low-
+end potential for rain showers to impact the terminal early Tuesday 
+morning, but better chances (~30-40% chance) are anticipated after 
+21z Tuesday. Southerly winds prevail through the TAF period, with 
+gusts increasing above 20kts after 18z Tuesday.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions generally 
+prevail for most regional terminals through this evening, outside of 
+MVFR/IFR conditions for brief periods under snow showers at KEVW. 
+Otherwise, expect gradually increasing cloud cover and decreasing 
+CIGS across the airspace ahead of an incoming weather system. Rain 
+showers will begin to overspread northern Utah generally north of 
+KOGD and portions of southwest Utah on Tuesday morning. More 
+widespread precipitation capable of producing MVFR conditions mainly 
+across southwest Utah moves in late Tuesday afternoon. Southerly 
+winds prevail for most terminals through the period, with gusts in 
+excess of 20kts expected to develop across much of southwest Utah 
+and into southwest Wyoming late Tuesday morning.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,112 @@
+FXUS02 KWBC 172000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+400 PM EDT Sat Oct 17 2026
+
+Valid 12Z Tue Oct 20 2026 - 12Z Sat Oct 24 2026
+
+
+...Potent Nor'easter to bring maritime and East Coastal impacts...
+
+...Southern California/Southwest/Rockies Heavy Precipitation...
+
+
+...Overview...
+
+A developing Nor'easter is expected to bring wind, rain and 
+coastal flooding impacts to the East Coast into mid-later next
+week. A cutoff low will bring excessive rainfall concerns from 
+Southern California to the Four Corners states mid-later next week.
+
+
+...Guidance/Predictability Assessment...
+
+There's is good signal for closed mid-level lows to develop along 
+the East and West Coasts, while a ridge amplifies in between over 
+the Central U.S.. Models continue to teeter back and forth with the
+positioning of the East Coast low. WPC progs offer a deepening low
+with position slightly on the westward side of the broad envelope 
+of guidance solutions given upper flow amplitude. This solution is 
+close to the ECMWF and ECMWF/Canadian ensemble means.
+
+Guidance clustering has improved to a degree with the development 
+and evolution of the east Pacific to West/Southwest onward main 
+system, bolstering forecast guidance, but local details remain 
+less certain. A composite guidance blend now seems more reasonable.
+
+
+...Weather/Hazards Highlights...
+
+A slow moving Nor'easter offers a protracted threat for strong 
+winds, potentially heavy rain and coastal flooding/stormy maritime
+conditions from the coastal Mid-Atlantic to along/off the 
+Northeast. The mid-latitude cyclone responsible for these hazards 
+is forecast to intensify off the Carolinas this weekend before 
+drifting back toward the mainland early next week. Persistent 
+onshore flow should generate strong winds with gusts exceeding 40 
+kts possible along the immediate coastline. Beach erosion is also 
+likely from the aforementioned strong onshore flow. This developing
+storm also offers potential subtropical transition to monitor next
+week as per NHC. Overall, please refer to WPC's Key Messages on 
+our website for more information: www.wpc.ncep.noaa.gov.
+
+A shortwave passing south of the Gulf of Alaska is forecast to 
+dig/amplify into a cut-off low over the eastern Pacific just off 
+the West Coast midweek. The depth and speed of this system will 
+determine how much moisture it can pull into the region. The latest
+trends suggest an increasing likelihood for anomalous moisture to 
+be pulled into the West. This moisture will then interact with a 
+frontal system and produce scattered to isolated thunderstorms 
+over portions of the Four Corners. Heavy rainfall may occur as well
+with some Extreme Forecast Index shift of tail signals showing up 
+across Southern California through the Southwest. Some high 
+elevation snowfall is also likely for the Sierra through parts of 
+the Intermountain West to the Rockies with slow progression. System
+emergence through the Rockies into the Plains will favor the spread
+of the rainfall shield and emerging Plains convection late period. 
+
+Another shortwave diving south through British Columbia will send a
+cold front into the Northwest mid-to-late next week. This system
+could generate high elevation snow for portions of the Northern
+Rockies/Intermountain West late next week.
+
+
+Kebede/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

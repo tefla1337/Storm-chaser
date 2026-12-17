@@ -1,0 +1,107 @@
+FXUS65 KPIH 132347
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+447 PM MST Sun Dec 13 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory in effect for the Eastern Highlands
+  until noon Monday as another system moves through the area. 
+
+- Another round of light mountain snow Tuesday before a break in
+  the active pattern come mid-week. 
+
+- Warming trend through the second half of next week.
+
+&&
+
+.DISCUSSION...
+Issued at 1212 PM MST Sun Dec 13 2026
+
+Light snow is falling across parts of the Eastern Highlands already 
+today as seen on both radar and area cameras. This wave of moisture 
+is being brought in by northwest flow aloft and will heavily focus 
+on the Eastern Highlands for precipitation and snow accumulation. 
+The WINTER WEATHER ADVISORY will continue until noon on Monday with 
+snow totals below pass level ranging from 3 to 7 inches. The NBM is 
+showing about a 50 percent chance of snow accumulation greater than 
+6 inches in Island Park between now and noon on Monday and about a 
+30 percent chance of at least 4 inches of snow in Driggs. Heading 
+into the Snake River Plain, there is a 10 to 20 percent chance of an 
+inch of snow for Pocatello and Idaho Falls, but that does increase 
+to a 30 to 40 percent chance around Rexburg, which continues to 
+increase the farther north you go. Snow totals in the Central 
+Mountains are expected to stay on the lighter side, generally 
+ranging from 1 to 3 inches. Much of the valley locations in the 
+South Hills and Southeastern Highlands will see 1 to 3 inches of 
+snow, including areas like McCammon, Malad, and Soda Springs. The 
+NBM does show a 20 to 40 percent chance for over 3 inches of snow in 
+these spots, so there is some potential for snow to overachieve a 
+bit here. The bulk of all of this snow will fall this evening and 
+overnight, so expect to wake up to some snow on the ground with only 
+light snow after 5 AM Monday morning. 
+
+Winds remain breezy through this evening with gusts in the Snake 
+River Plain of 25 to 35 mph with a few gusts to near 40 mph out 
+across the desert. They will diminish later this evening and 
+especially after midnight, but expect some periods this 
+evening/early tonight of blowing snow reducing visibility and making 
+travel difficult at times, even outside of the ADVISORY area. By 
+Monday afternoon, we will be much drier and temperatures warm into 
+the upper 30s to near 40 in the lower Snake River Plain and eastern 
+Magic Valley. Tuesday will be nearly a repeat ahead of our next 
+system. A trough drops into Idaho on Tuesday and this will bring 
+another round of rain and snow with another 2 to 5 inches of snow 
+expected for parts of the Central Mountains and Eastern Highlands. 
+This will drop our highs a few degrees for Wednesday, but we begin 
+to warm again quickly after, returning to the upper 30s to mid 40s 
+by next weekend.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z TUESDAY/...
+Issued at 427 PM MST Sun Dec 13 2026
+
+Upper level ridge axis lies to the west and this means some very
+weak impulses are riding down its east side through the region.
+The mean NNWly flow does mean some enhanced precipitation,
+mainly at KDIJ, but alos KPIH and to a lesser extent KIDA and
+KBYI. Only KSUN is in a downslope condition and thus not much in
+the way of SHSN, only perhaps some marginal VFR due to CIG.
+Marginal VFR for CIGs should be the rule nearly everywhere. KSUN
+and KBYI should escape IFR threat due to CIG, but KBYI will be
+at risk depending on SHSN impact on VSBY, at least until 14/09Z.
+For KIDA and KPIH, a PROB30 type of IFR risk due to VSBY during
+the evening, then BR an issue around 14/12Z. There is also an
+IFR CIG risk with these SHSN. IFR conditions will be a threat
+until the afternoon. 
+
+KDIJ will have the biggest problems, as it is the farthest
+northeast and thus closest to the shortwave impulses moving
+through this flow. Through 14/03Z VSBY should stay below 1SM,
+and VSBY right at 1SM as late as 14/14Z. IFR conditions due to
+VSBY linger into Mon afternoon. It appears that CIG stays
+marginal VFR throughout. 
+
+Wind is very much sheltered at KDIJ and KSUN. G25KT and G30KT
+appear to continue in this regime until slackening during the
+overnight hours. However, not expecting it to be as breezy on
+Mon afternoon.
+
+On the whole, a difficult forecast only because conditions do
+not seem to change much from marginal VFR, but it's hard to see
+just when conditions will go IFR. Except for KSUN.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until noon MST Monday for IDZ063>066.
+
+&&
+
+$$
+
+DISCUSSION...AMM
+AVIATION...Messick

@@ -1,0 +1,127 @@
+FXUS65 KPIH 181950
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1250 PM MST Wed Nov 18 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory for Sun Valley Region: Favorable 
+  south-southwesterly upslope flow ahead of an incoming Pacific 
+  low will bring 3 to 6 inches of snow—with 6 to 10+ inches 
+  above 6,500 feet—around Sun Valley, while downsloping limits 
+  lower-elevation precipitation to a few hundredths of an inch 
+  of rain or a rain/snow mix through Thursday afternoon.
+
+- Regionwide Snow & Colder Air Friday: Colder air filtering in 
+  Thursday night will transition precipitation to snow across 
+  all elevations on Friday as highs drop into the 30s. 
+  Preliminary accumulation estimates point to 1 to 2 inches 
+  across the Snake Plain and Magic Valley and 3 to 6 inches in 
+  the Eastern Highlands.
+
+- Lingering Weekend Mountain Snow: Most moisture cuts off early
+  Saturday, though light snow showers remain possible around 
+  Island Park, along the Montana Divide, and in the Central 
+  Mountains through the weekend with highs holding in the 30s.
+
+- Active Thanksgiving Holiday Week Pattern: Below-normal
+  temperatures, cloud cover, and low-end precipitation chances
+  continue early next week before a developing Gulf of Alaska
+  low potentially sends another surge of Pacific moisture toward
+  the Pacific Northwest around Thanksgiving.
+
+&&
+
+.DISCUSSION...
+Issued at 1245 PM MST Wed Nov 18 2026
+
+Eastern Idaho is enjoying a pleasant, albeit chilly, late-fall 
+day as the region resides between weather systems, offering a 
+brief reprieve from cloud cover and precipitation. Clouds and 
+moisture will return tonight into Thursday as a potent upper- 
+level low moves out of the northern Pacific and approaches the 
+northern California and Oregon coasts. Moisture will overspread 
+eastern Idaho overnight and persist through Thursday.
+
+South-southwesterly flow aloft will generate favorable upslope 
+enhancement around the Sun Valley region, prompting a Winter 
+Weather Advisory for those zones. Snowfall totals of 3 to 6 
+inches appear likely there, with 6 to 10+ inches expected above 
+roughly 6,500 feet. Across the remainder of eastern Idaho — 
+including lower-elevation valleys — QPF looks considerably 
+lighter at only a few hundredths of an inch. Downsloping flow 
+across the Snake Plain will suppress precipitation potential and
+keep temperatures elevated through Thursday afternoon, delaying
+appreciable valley precipitation until late Thursday into 
+Friday. Thursday daytime highs will be held to the 30s across 
+the Central Mountains and Eastern Highlands, while lower 
+elevations reach the low-to-mid 40s, keeping any lower-elevation
+precipitation on Thursday as rain or a rain/snow mix.
+
+Conditions shift Thursday night into Friday as colder air 
+pushes into the region, transitioning snow levels to valley 
+floors and making snow the dominant precipitation type area-wide
+on Friday. Daytime highs will fall into the 30s on Friday and 
+remain there through the weekend and into the early part of next
+week. Consistent with a persistent dry bias seen in recent 
+events, National Blend of Models (NBM) QPF appears too low and 
+has been nudged upward across much of the forecast area. While 
+exact Friday snowfall totals remain somewhat in flux, 
+accumulating snow appears likely regionwide. Based on current 
+guidance, 1 to 2 inches looks reasonable for the Snake Plain and
+Magic Valley, with 3 to 6 inches forecast across the Eastern 
+Highlands.
+
+The bulk of the moisture shield will cut off early Saturday
+morning as the main system exits. However, lingering moisture
+and unstable cyclonic flow will keep light snow showers possible
+around Island Park, along the Montana Divide, and into the
+Central Mountains over the weekend. Daytime temperatures will
+stay cold, holding in the 30s through Sunday. The upper-level
+pattern remains active throughout Thanksgiving week, though the
+first part of next week features no strong moisture intrusions.
+Even without a major storm system early in the week, expect
+persistent cloud cover, below-normal temperatures, and
+intermittent low-end precipitation chances. Pacific moisture
+begins to recharge closer to the Thanksgiving holiday as a low
+develops across the southern Gulf of Alaska and directs another
+moisture surge toward the Pacific Northwest. This evolution
+could set up an active weather period around the holiday, though
+at a week out, forecasters will continue to monitor model trends
+closely in the days ahead.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z THURSDAY/...
+Issued at 1026 AM MST Wed Nov 18 2026
+
+The next round of precipitation moves in late this afternoon and
+continues into Thursday. There is enough potential for
+precipitation at BYI and SUN to include at least PROB30 or
+predominant showers at both TAF sites overnight and the first
+part of Thursday morning. We included VCSH for PIH as downslope
+winds should widespread precipitation to form, but still enough
+potential in and around the airport to leave that mention in
+place. For later tomorrow morning, stronger southeast winds 
+should downslope all TAF sites except SUN. At that point we are
+going with VCSH. For SUN, even though it is upslope flow into
+the valley...it does look like widespread snow would be
+switching to showers. We did keep lower ceilings but drop back
+to VCSH for the rest of the day. In fact, once we see clouds and
+precipitation move in, we do have MVFR/potential IFR conditions
+in the TAFs for all sites.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 PM this evening to 11 PM MST 
+Thursday for IDZ073>075.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...Keyes

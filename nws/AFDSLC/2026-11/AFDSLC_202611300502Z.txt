@@ -1,0 +1,107 @@
+FXUS65 KSLC 300502
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1002 PM MST Sun Nov 29 2026
+
+.KEY MESSAGES...
+
+- A weak storm system will graze northern Utah and southwest
+  Wyoming during the day Monday, bringing light valley rain and
+  mountain snow, primarily to areas north of I-80.
+
+- Moisture and instability from an approaching Pacific storm 
+  system will bring valley rain and mountain snow during the day 
+  Tuesday, but uncertainty remains as to how far north this 
+  moisture will get. The main storm system will move across the 
+  Desert Southwest Wednesday into Thursday, bringing additional 
+  precipitation primarily focused over southern Utah. 
+
+- An active pattern is expected to remain in place through the
+  upcoming weekend, though considerable uncertainty remains about
+  the details of specific systems. 
+
+&&
+
+.DISCUSSION...Utah and southwest Wyoming remain under a relatively
+tranquil zonal flow this evening, though high and mid level clouds
+continue to stream across the area ahead of two storm systems, one
+moving onshore over the Pacific Northwest, and a larger one
+sitting off the California coast. The airmass over the area
+remains on the mild side, with maxes having run 5-10F above
+seasonal normals. 
+
+The Pacific Northwest storm system is expected to track northeast
+tonight into tomorrow, staying well away from the area. However,
+shortwave energy splitting off from the main system is expected to
+graze northern portions of the area during the day Monday.
+Associated valley rain and mountain snow (snow levels near 7,000
+feet as temperatures remain mild) will be primarily focused over 
+areas closer to the Utah/Idaho border, with light accumulations at
+best.
+
+The larger Pacific storm system starts to make its way onshore
+during the day Tuesday, with southerly flow over the area drawing
+some initial moisture and shortwave energy on the front edge of 
+the system northward, bringing the potential for precipitation 
+into portions of western Utah. Guidance had previously been 
+consistent in showing southwest Utah having the best potential for
+precipitation on this front edge. However, seeing some guidance, 
+most notably the RRFS as well as the latest EC, trending northward
+with the area of best divergence. Thus, POPs are trending upward 
+for portions of west central and northern Utah. This is the type 
+of scenario where small errors in the placement of the greatest 
+instability can cause relatively large changes in the forecast for
+some area, so something to watch closely.
+
+The main trough is then expected to cross the Desert Southwest
+slowly Wednesday into Thursday. Best moisture and instability with
+the main feature should stay in Arizona and New Mexico, but the
+low should bring some valley rain/mountain snow to the state,
+primarily focused over southern Utah. Given the warm nature of
+this system, snow levels will stay on the high side. 
+
+In the long range, seeing a high potential for the active pattern
+to continue for the upcoming weekend and into early next week with
+guidance showing a steady stream of troughs crossing the area. As
+one would expect, considerable uncertainty continues to exist this
+far out with the timing, strength, and other details of any
+individual system. 
+
+&&
+
+.AVIATION, Issued 643 PM MST Sun Nov 29 2026...
+
+KSLC...VFR conditions prevail at the terminal through the TAF 
+period. South winds will remain in place over the terminal through 
+the overnight period and into the early afternoon tomorrow, with a 
+period of light northerly winds anticipated after 22Z. While dry 
+conditions are expected to prevail, there is around a 20% chance for 
+light rain showers over the terminal from around 15-21Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across a majority of TAF sites through the valid TAF period, with 
+increasing south to southwesterly winds expected during the daylight 
+hours tomorrow. The exception here will be for terminals near the 
+Great Salt Lake, which are anticipated to experience a light lake 
+breeze during the mid-afternoon. Areas of rain showers are expected 
+for areas east and north of about KOGD, with high elevation snow 
+showers expected in the mountains. There is around a 30% chance for 
+light snow showers dropping VIS into the IFR category at KEVW late 
+Monday morning through the mid-afternoon.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,71 @@
+FXUS65 KBOU 060540
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1040 PM MST Thu Nov 5 2026
+
+.KEY MESSAGES...
+ 
+- Very light mountain snow possible on Friday in the high country with
+  snow amounts less than 1". 
+
+- Pleasant temperatures and dry conditions are expected Saturday
+  through late next week. 
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 216 PM MST Thu Nov 5 2026
+
+There is a ridge over Colorado with very light flow within it. The
+subsidence has created a pleasant day with temperatures in the
+upper 50s to low 60s across the plains with plenty of sunshine. 
+
+The current water vapor imagery shows an elongated trough
+extending from northwest Montana to California. Models had 
+recently been showing this trough producing enough lift to 
+generate snow showers over the mountains tomorrow afternoon and 
+evening. However, the latest model runs split this trough with a 
+piece staying over North Dakota and another piece moving to 
+Arizona tomorrow. In the middle, over Colorado, there will be 
+minimal lift and limited moisture. The question is now, will there
+be any snow showers at all? Compared to the question of, how much
+snow will fall? The forecast was edited to show a 20-30% chance 
+of snow shows in the mountains tomorrow with other locations 
+remaining dry. Snow amounts will be less than 1" and most 
+locations won't see any accumulation at all. 
+
+The Intermountain West will see a ridge develop over the region on
+Saturday that will stick around in some form through next work
+week. The ensemble data shows almost no chance for precipitation
+in our CWA until the weekend of November 14-15. There will be very
+pleasant temperatures with highs slowly warming from the low 60s
+to close to 70 later in the week across the plains. With light 
+winds, no critical fire weather conditions are expected so there 
+will be no impactful weather. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Saturday/...
+Issued at 1040 PM MST Thu Nov 5 2026
+
+No aviation concerns, with only BKN high clouds above 12,000-15,000
+ft AGL at the Denver area TAF sites. Light and fairly normal 
+diurnal wind patterns will persist with speeds generally 10 kts or
+less. At KDEN, this means S-SW winds will prevail through about 
+16Z, then becoming light and variable 16Z-19Z. Winds then 
+attempt to turn light N-NE (60-70% chance) 19Z-00Z. Then expect a
+return to light SE-S winds by 03Z Saturday.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...20

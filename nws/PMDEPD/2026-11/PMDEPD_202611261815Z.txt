@@ -1,0 +1,144 @@
+FXUS02 KWBC 261815
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+115 PM EST Thu Nov 26 2026
+
+Valid 12Z Sun Nov 29 2026 - 12Z Thu Dec 03 2026
+
+
+...Wet and unsettled pattern continues into next week for the West
+Coast...
+
+...Overview...
+
+A trough moving from the Central U.S. into the East Sunday into 
+Monday will bring rounds of rain, and high elevation snow, from the
+Midwest to the East. The pattern out West will remain active with 
+a couple of East Pacific disturbances bringing the threat for heavy
+rainfall and mountain snow to especially California but also into 
+the Southwest through early next week.
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance remains in good agreement for the large 
+scale pattern across the CONUS. Minor timing uncertainties linger 
+for shortwaves moving from the Central U.S. to the East Sunday- 
+Monday and again Tuesday-Wednesday.
+
+Out West, one system will move inland late Sunday into early 
+Monday in the Pacific Northwest with differences in timing of the 
+QPF and surface low. The ECMWF and EC-AIFS were notably faster than
+the rest of the guidance/WPC Continuity. WPC preferred the 
+slightly slower progression at this point which had more support 
+from the consensus. 
+
+Behind this, an upper low approaches California around Tuesday 
+next week bringing a modest Atmospheric River to much of the state.
+There are some differences in timing and north-south placement of 
+the upper low, which has implications for QPF amounts across 
+California. The 06z GFS had been farthest north with the upper low,
+but the new 12z run today came in farther south and more in line 
+with the better consensus. The WPC forecast as a result is slightly
+south of the previous forecast, bringing a bit higher rainfall 
+amounts into California this cycle as well. 
+
+
+...Weather/Hazards Highlights...
+
+Shortwave energy through the Plains and into the East Sunday and 
+Monday will push a cold front and surface cyclone ahead of it. 
+Widespread but generally moderate intensity rain will accompany 
+this system from the Midwest into the East, with some snow possible
+in the higher elevations of the Appalachians and the interior 
+Northeast. Northern stream systems behind this will support some 
+light rain and snow across the northern Plains to Great Lakes.
+
+A low pressure system will bring a preliminary round of 
+precipitation to the West Coast on Sunday, that may produce heavy 
+to excessive rainfall along portions of the northern California 
+coast with lesser amounts inland towards the northern Intermountain
+West. Snow levels will likely drop on the backside of the upper 
+level trough before another deeper system arrives early next week. 
+Latest guidance continues to signal an Atmospheric River and heavy 
+rainfall for much of the California Coast on Tuesday, as well as 
+heavy snowfall potential for the Sierra. This system shifts into 
+the Southwest where some scattered to isolated heavy rainfall/high 
+elevation snow may develop across the Four Corners region on 
+Wednesday. As the trough progresses east, rainfall chances will 
+increase across the south-central U.S. by Thursday. An additional 
+shortwave into the Pacific Northwest at the end of the period could
+bring another round of rain and mountain snow.
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

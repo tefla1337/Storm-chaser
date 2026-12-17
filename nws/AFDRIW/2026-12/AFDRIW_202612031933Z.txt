@@ -1,0 +1,135 @@
+FXUS65 KRIW 031933
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1233 PM MST Thu Dec 3 2026
+
+.KEY MESSAGES...
+
+- Low clouds plague far western Wyoming this morning, with some
+  improvement this afternoon before the next weather system 
+  moves in Thursday night. 
+
+- An impactful weather system will impact the Cowboy State from
+  Thursday night through Saturday night. There will be widespread
+  snow across the area.
+
+- Winter Storm Watches and Winter Weather Advisories have been
+  issued for portions of the area for late this week into this 
+  weekend.
+
+- The coldest temperatures of the season are on the way next week
+  behind this weather system with lows in the single digits for
+  most locations through Wednesday night.
+
+&&
+
+.DISCUSSION...
+Issued at 108 AM MST Thu Dec 3 2026
+
+Another day of somewhat warm temperatures for Thursday as a low 
+pressure system in the Four Corner Region pushes east into the 
+Plains with little to no impacts for the Cowboy State. There is a 
+large area of low clouds that spans an area from Nevada through 
+eastern Idaho into far western Wyoming. These low clouds will hang 
+around through Thursday afternoon at a minimum, with some rises in 
+ceiling heights Thursday afternoon. This will be short-lived 
+improvement, if it occurs at all, due to the next weather system 
+moving in from the west Thursday night. 
+
+This weather system will bring a good amount of moisture to the area 
+with PWAT's up to half an inch initially. This system is expected to 
+track along the Utah, Wyoming, Colorado border as it pushes eastward 
+slowly from Friday through Sunday. This track would favor central 
+portions of the area for the highest snowfall totals as 
+precipitation should be mostly snow based on the temperatures 
+associated with this weather system. There should be a period of a 
+rain/snow mix Friday afternoon into Friday evening for the lowest 
+elevations from Riverton to Casper before it changes over to all 
+snow for good Friday night. Total snow amounts have increased for 
+this event with this evening's update, but model guidance has been 
+flip flopping between lower and then higher amounts over and over 
+again. As a result, there is decreased confidence in the actual snow 
+amounts that will fall. Still, even the lower end amounts appear to 
+be Advisory level for central portions of the area. For now went 
+ahead with Advisories for zones where snow will begin before Friday 
+evening and Winter Storm Watches for the Salt River and Wyoming 
+Range as well as the Lander Foothills where enhanced upslope should 
+result in higher snow amounts. Other areas that will most likely end 
+up with Advisories are the Owl Creek Mountains, Thermopolis, Green 
+Mountains and Rattlesnake Range, Natrona County, and a Watch may be 
+needed for Casper Mountain. These areas snow will begin slightly 
+later either Friday evening or Friday night. The Upper Green River 
+Basin is marginal for snow amounts, but wind will be gusty Friday 
+evening into Friday night leading to patchy blowing snow, so felt an 
+Advisory was needed there. 
+
+This weather system will bring cold air with it as it moves through 
+the area, which will be enhanced by snowpack. This will lead to the 
+coldest temperatures of the season For most of the area next week. 
+Low temperatures will drop into the single digits for most beginning 
+Sunday night with highs well below freezing. The warmest locations 
+should be Cody and Buffalo where some downsloping wind will warm 
+things a bit. Behind this weather system general troughing will 
+occur as another system drops south early in the week. This weather 
+system looks like it will move quickly and stay west of the area as 
+it heads south, with little to no impacts to the area. By mid-week 
+some warming should occur as a transient ridge sets up. Another 
+quick moving weather system should push through around Wednesday, 
+but the strength and location of this low are not clear yet. Beyond 
+that another transient ridge late week before a general troughing 
+pattern emerges for next weekend and possibly beyond.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z FRIDAY/...
+Issued at 1233 PM MST Thu Dec 3 2026
+
+West of the Divide...KBPI/KJAC/KPNA/KRKS Terminals.
+
+MVFR ceilings continue across KJAC early this afternoon. Confidence 
+is decreasing that this will lift, so an amendment may be needed to 
+keep the lower clouds there through the afternoon. KRKS is also 
+seeing similar MVFR ceilings, though confidence is higher that it 
+will lift around 23Z. A system will approach tonight bringing snow 
+impacts to all terminals beginning after around 09Z. This will keep 
+IFR conditions at terminals through Friday morning. Wind will remain 
+fairly light through the period. Mountain obscurations are 
+expected through the period, especially as the snow moves in.
+
+East of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals.
+
+Terminals remain VFR through the evening, with mainly clear to 
+scattered skies. A system will approach tonight, bringing snow 
+impacts to terminals toward the end of the period. Confidence is 
+highest for KLND and KRIW to see IFR conditions after around 16Z, 
+with lower confidence at KCPR. 
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 3 AM Friday to midnight MST 
+Saturday night for WYZ014-015.
+
+Winter Weather Advisory from 11 AM Friday to 5 AM MST Sunday 
+for WYZ016-017.
+
+Winter Storm Watch from Friday afternoon through late Saturday 
+night for WYZ018.
+
+Winter Storm Watch from 11 PM MST this evening through 
+Saturday evening for WYZ024.
+
+Winter Weather Advisory from 11 PM this evening to 5 PM MST 
+Saturday for WYZ025>027.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...Myers

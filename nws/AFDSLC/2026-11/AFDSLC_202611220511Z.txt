@@ -1,0 +1,89 @@
+FXUS65 KSLC 220511
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1011 PM MST Sat Nov 21 2026
+
+.KEY MESSAGES...
+
+
+- A cool and stable airmass will settle across the region through
+  the weekend.
+
+- A weak weather system will bring a chance of snow showers mainly
+  to northern Utah Monday, with little accumulation. 
+
+- Another weak system is forecast to cross the region on
+  Thanksgiving. This will bring a small chance for valley rain and
+  mountain snow to northern Utah, while southern Utah remains
+  largely dry.
+ 
+&&
+
+.DISCUSSION...Cool and stable conditions have built into the
+region today as we find ourselves under the influence of a weak
+upper level ridge in the wake of a cold trough. Brief clearing
+that occurred across the region earlier this evening is now
+deteriorating as upper-level moisture tied to an approaching
+shortwave trough filters into the eastern Great Basin region.
+While we'll be under the influence of weak surface high pressure
+on Sunday, middle and high-level cloud cover will remain draped
+across the forecast area, helping to keep surface temperatures
+cooler. 
+
+A weakening trough moving in from the eastern Pacific will phase
+into Utah late sunday through Monday, though a majority of model
+solutions show a lack of moisture and strong dynamics that would
+support significant snowfall across Utah. As such, would
+anticipate light snowfall across the northern Utah mountains and
+lee side valley areas on Sunday night through Monday, with minor
+accumulations at best. It's worth noting that there remains a
+small cohort of models that favor much more robust dynamics that
+would favor higher intensity precipitation, not only for northern
+Utah but also for a portion of central and southern Utah. Even
+then, total SWE associated with these more robust solutions favors
+only around 0.1" or less in the terrain... with around a 10%
+chance or less of occurrence.
+
+Ensembles are in good agreement on building a stout ridge over the
+region from late Monday through at least Wednesday before any
+chance of weakening. Upstream energy over the eastern Pacific
+region may act to supply a series of weak impulses through the
+large scale ridge that should (hopefully) act to limit the
+potential for persistent valley inversions... but that's about it.
+Would anticipate any energy moving through the broad ridge to
+serve up light snowfall in the high terrain, but not much else.
+The next big storm cycle will have to wait until we see a
+breakdown of this ridge.
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will persist for the KSLC terminal through the 
+period. Dry conditions will continue with mid level clouds 
+remaining. Winds will gradually transition to light southerly flow 
+this evening and persist overnight and through much of the day 
+tomorrow.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist for 
+the entire airspace through the period. Dry conditions will continue 
+with mid level clouds increasing. Winds will be light and diurnally 
+driven.
+
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,88 @@
+FXUS02 KWBC 201800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+100 PM EST Fri Nov 20 2026
+
+Valid 12Z Mon Nov 23 2026 - 12Z Fri Nov 27 2026
+
+
+...Coastal lows with stormy weather for the Northeast into Monday 
+and then up the East Coast over the Thanksgiving holiday period...
+
+...Wet Pattern for Northern California/Pacific Northwest...
+
+
+...Guidance/Predictability Assessment...
+
+Guidance overall offers a reasonably similar larger scale pattern 
+evolution for next week, but forecast spread with embedded system 
+and stream interactions remains less than stellar into mid- later 
+next week. Favor a broad guidance composite early-mid next week 
+before relying on the still compatible ensemble means mid- later 
+next week. These composite plans seem to provide a solid forecast 
+basis for consistent threat messaging and good product continuity.
+
+
+...Overview and Weather/Hazards Highlights...
+
+Complex and deeply moist coastal lows impacting Florida/Coastal 
+Southeast and the Western Atlantic will impact New England into 
+Monday with stormy enhanced/swirling wind and rain threats.
+
+Well upstream, several deepened East Pacific systems will bring 
+multiple rounds of widespread enhanced precipitation and gusty 
+winds to the West/Northwest next week with more limited activity 
+inland through the Rockies. This will include enhanced local winds
+and heavy mountain snows. The multi-stream fed upper trough then 
+ejects over the Plains to the East through the Thanksgiving holiday
+period to foster cyclo/frontogenesis. Emerging Gulf and Atlantic 
+lead moisture return and East Coastal low genesis will likely offer
+widespread impacts to the Eastern third of the country, but timing
+and details are not clearly set yet. Threats include stormy heavy 
+rain/runoff issues as well as some wintry weather potential from 
+the lee of the Great Lakes to the Appalachians and portions of the 
+interior/northern Northeast with broad post-system cold air onset.
+
+
+
+Kebede/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

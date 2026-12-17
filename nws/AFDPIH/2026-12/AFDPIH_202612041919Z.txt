@@ -1,0 +1,128 @@
+FXUS65 KPIH 041919
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1219 PM MST Fri Dec 4 2026
+
+.KEY MESSAGES...
+
+- Rain will change to snow although across the southeast corner
+  it is not likely until close to sunrise, if not later
+
+- Greater uncertainty in snow amounts across the Snake Plain, 
+  Magic Valley, and highlands south and east to due warmer air 
+  and placement of snowband(s)
+
+- All warnings and advisories still in effect although we may 
+  see changes later this evening based on current trends
+
+&&
+
+.DISCUSSION...
+Issued at 1135 AM MST Fri Dec 4 2026
+
+The forecast continues to change, including some more "drastic
+changes" along the 15/84/86 corridor south and east into the
+highlands. The heavier band of precipitation continues basically
+from the eastern highlands southwest across the Upper Snake
+Plain through the Shoshone Lava Beds. This has shifted upslope
+conditions a bit longer potentially along the Montana border and
+across the central mountains. Meanwhile, south of there...the
+dry slot is much more pronounced across southern Idaho. We have
+seen precipitation become more showery or even end for a
+while.This has also pushed a corridor of warmer across the Snake
+Plain and a good chunk of the Albion Mountains across the
+southeast highlands. Within that corridor of warmer air, snow
+levels are expected to now rise closer to 6500-7000ft...and
+that may be about 500ft or so TOO LOW. 
+
+For this evening through tomorrow, the dry slot and corridor of
+warmer air are really creating some more drastic changes in rain
+and snow amounts. Snow across the central mountains and along
+the Montana border will dwindle this evening. We expect current
+WINTER WEATHER ADVISORY headlines to remain in place, although
+trends show that snow across Island Park could be lower. Once 
+you move away from these areas, confidence quickly drops in 
+several areas. We will start with the area we are most confident
+for seeing higher precipitation amounts and snowfall is the 
+Magic Valley and South Hills/Albion Mountains. Right now, there 
+is very tight, strong gradient between air cold enough for all 
+snow and all rain. That should shift enough eastward this 
+evening to continue a more rapid change to snow at all 
+elevations. Amounts actually are going up a bit here due to 
+where the main band(s) of snow set up as the low swings across 
+Nevada and Utah and eventually into Wyoming. Totals of 2-6" with
+up to 9" on bench areas are still forecast. Where the changes 
+are occurring include higher elevations of the South Hills and 
+Albion Mountains where 1-2ft of snow are expected. Across the
+Lava Beds, less than 1" is still expected. Moving into the Upper
+Snake Plain (Idaho Falls, Rexburg, etc.) and Big Holes/Teton
+Valley, we continue to see trends where little to potentially 
+no snow may accumulate and only an inch or two is possible on 
+the benches. The area of biggest "lack of certainty: is the 
+Lower Snake Plain and southeast highlands. Precipitation will 
+slowly fill back in from the south, but the warm air will be 
+slower to erode. Looking at the RRFS, HRRR, and GFS snow levels 
+remain above valley floors (especially across the LSP) until 
+sunrise if not until mid morning. There is also some rather 
+stark differences in where the main band of snow sets up from 
+around Coldwater through Pocatello and Blackfoot. Several 
+forecasts show the band extending from north of Blackfoot back 
+through to Coldwater along the interstates and benches. The 
+trend is slowly shift that south and east during the day. Other 
+models keep the northern extent between Pocatello and Fort Hall,
+or even farther west to in between American Falls and 
+Coldwater. The current forecast follows along the 2nd forecast 
+idea, with 1-4" including benches from Ft. Hall south and west. 
+Lower elevations of the southeast highlands currently hold at 
+1-4" as well, with higher elevations at 10-15". We will likely
+see this change AGAIN in the next few hours as we are at a point
+where the hourly/higher resolution models will offer a better
+idea of what might happen. Despite all of these changes, we will
+NOT change any of winter headlines at the moment. That may
+easily change this evening. 
+
+Much colder temperatures begin Saturday, with highs in the 20s 
+and 30s Saturday through Tuesday. Some weak upper level systems 
+will begin pushing through eastern Idaho again off and on
+starting Monday. Chances of snow return, but it appears to not 
+be of high impact.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1055 AM MST Fri Dec 4 2026
+
+Somewhat of a complicated forecast, as warming induces a phase
+change for precipitation at some airports. There is also a slow
+down in the precipitation accumulation in the afternoon for the
+western airports and the evening for the eastern airdromes. KSUN
+will see precipitation end overnight, sometime around 05/06Z
+even in the mountains it should be over. Until then at least
+occasional IFR during the heavier precipitation times, such as
+right at issuance time and then again after the break, depending
+on the timing. Marginal VFR continues for many locations due
+mainly to CIG, with some BR also bringing VSBY down. The most
+prolonged conditions are in the southern airports, KBYI and
+KPIH, and to a lesser extent KIDA. All airports except for KSUN,
+have precipitation continuing into Sat morning. This time of
+year, it means marginal VFR and potential IFR.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM this afternoon to 5 PM MST 
+Saturday for IDZ053.
+Winter Weather Advisory from 5 PM this afternoon to 11 PM MST 
+Saturday for IDZ054.
+Winter Storm Warning until 11 PM MST Saturday for IDZ055>063.
+Winter Weather Advisory until 11 PM MST this evening for 
+IDZ066>074.
+
+&&
+
+$$
+
+DISCUSSION...GK/Keyes
+AVIATION...Messick

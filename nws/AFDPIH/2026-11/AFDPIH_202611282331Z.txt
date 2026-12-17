@@ -1,0 +1,82 @@
+FXUS65 KPIH 282331
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+431 PM MST Sat Nov 28 2026
+
+.KEY MESSAGES...
+
+- Dry conditions are forecast through Sunday.
+
+- Another warm system arrives Sunday night into Monday, bringing
+  valley rain and high-elevation mountain snow above 6,500 
+  feet. Minor travel impacts are expected for mountain passes. 
+
+- Unsettled pattern continues with periodic chances for precipitation
+  into next weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 1253 PM MST Sat Nov 28 2026
+
+A vigorous shortwave trough that impacted eastern Idaho 
+overnight has shifted southeast out of the region early today. 
+Conditions will continue to improve throughout the afternoon as 
+cloud cover diminishes and winds subside, ushering in dry 
+weather through Sunday. The next shortwave approaches from the 
+west-southwest late Sunday evening, introducing precipitation to
+the central mountains before spreading across the remainder of 
+eastern Idaho overnight into Monday morning. Precipitation 
+remains focused over the higher terrain of the central mountains
+and northeast corner, with NBM means supporting over 1.00 inch 
+of liquid QPF along the spine of the Sawtooths through Monday 
+night, and 0.50 to 0.75 inches along the higher elevations 
+adjacent to the Wyoming border. Because this remains a warm 
+system, snow levels will hold around or above 6,500 feet for 
+most locations. Current forecast snowfall accumulations mirror 
+the previous system, with roughly 6 inches near the top of 
+Galena Summit and 1 to 3 inches across eastern highland passes 
+including Targhee, Emigrant, and Pine Creek. Across the Snake 
+River Plain, QPF will be variable—highest across southern 
+portions (up to 0.20 inches) with little to no measurable 
+precipitation toward the Continental Divide. Gusty winds are 
+anticipated again with Monday's frontal passage, though weaker 
+mid-level flow reduces the likelihood of advisory-level gusts.
+
+Following a brief break, a split-flow trough moves through the
+Intermountain West beginning Tuesday night. The stronger
+southern low is projected to dig south toward the U.S.–Mexico
+border, taking the bulk of available moisture with it and
+limiting precipitation potential mainly to the southern
+highlands. Additional shortwave disturbances are expected by
+Friday, with early indications of a potentially stronger system
+arriving late next weekend.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z MONDAY/...
+Issued at 421 PM MST Sat Nov 28 2026
+
+Wind has calmed down and predominant, unlimited, CIGs will 
+continue until late this evening. From 29/08Z and 29/11Z,
+cirriform CIGs develop and continue at least through Sun
+morning for all 5 airdromes. The only thing to be wary of is
+late evening and morning stratus. KDIJ, KPIH, and KSUN all have
+a threat of marginal VFR during this period, and KIDA a threat
+of IFR. TEMPO groups have been added for that time period. KSUN
+and KBYI both go back to unlimited CIG, then the next cirriform
+shield from the next storm arrives in KSUN after 30/00Z. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...Messick

@@ -1,0 +1,131 @@
+FXUS65 KGJT 110524
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1124 PM MDT Sat Oct 10 2026
+
+.KEY MESSAGES...
+
+- Deep moisture continues through the weekend as remnants of
+  tropical system Rachel move through the region, especially
+  overnight and through Sunday. Rainfall totals of 2-3 inches
+  are possible over the eastern Utah mountains and 1-2 inches
+  across the San Juans with locally higher possible. Moderate 
+  to heavy rainfall rates are possible and smaller drainages and
+  arroyos will be susceptible to excess runoff. Burn scars will
+  also be under threat of debris flows.
+
+- Strong thunderstorms are possible Sunday afternoon with gusty
+  outflow winds the main threat. A few more organized storms
+  could contain some hail and bring a flash flood threat with
+  locally heavier rainfall rates, especially if training occurs.
+
+- Expect strong winds 30 to 40 mph with gusts 40 to 50 mph
+  Sunday with higher gusts over the higher terrain, especially 
+  over southeast Utah and portions of southwest Colorado where a
+  Wind Advisory is in effect.
+ 
+- Another pattern change is possible by the middle of next week
+  with an early season winter storm. Snow accumulation is
+  possible above 10,000 ft with snow possible down to 8,000 ft.
+  Forecast confidence is low at this time.
+
+&&
+
+.DISCUSSION...
+Issued at 1120 PM MDT Sat Oct 10 2026
+
+The cutoff low off the Southern California Coast is picking up the 
+remnants of Rachel as it ejects to the northeast in the 
+southwesterly flow driven by the ridging over texas and the trough 
+digging into the Great Basin. The showers and thunderstorms this 
+afternoon have stratified out to light rain across eastern Utah and 
+Western Colorado. Satellite imagery shows jet winds aloft running 80 
+to 100 kts at H250, more in line with the Euro model. The 00Z 
+soundings showed deep moisture across northern Arizona extending to 
+the northeast into Western Colorado. Models are in good agreement 
+with the Pacific Northwest low continuing to descend south through 
+the Great Basin Monday night before ejecting to the northeast across 
+the region Tuesday into Wednesday. This pattern brings continued 
+rain across much of the region tomorrow into Monday. Guidance is 
+keeping the heaviest precipitation over the Uintas and Tavaputs at 
+two to three inches and one to two inches over the terrain to the 
+south and east with the lower valleys only seeing another quarter 
+inch or so. The most significant weather will be the stronger winds 
+across the region tomorrow afternoon and evening across the south 
+with winds continuing through the overnight in the northern areas. A 
+wind advisory is in effect for the Four Corners area and in the Moab 
+area for winds 25 to 35 mph gusting to 50 mph. Elsewhere, look for 
+windy conditions gusting to 35-40 mph in the lower valleys and 40-50 
+mph over the higher terrain. Though these winds will taper off in 
+the late evening down south, they will pick up across the northern 
+areas through the evening before tapering off in the overnight. 
+There is uncertainty as to whether the skies will clear out in the 
+morning to allow heating for stronger thunderstorms through the day, 
+or remain cloudy to limit the stronger thunderstorms. With the 
+strong flow aloft, any convection will be capable of mix the upper 
+level winds down to the surface producing locally strong winds in 
+excess of 60 mph. 
+
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z MONDAY/...
+Issued at 552 PM MDT Sat Oct 10 2026
+
+A widespread precipitation event is expect overnight as 
+tropical moisture moves in on strengthening Southwest winds 
+aloft. Impacts to several TAF sites are expected in the form of 
+lowered visibility and clouds due to the precipitation dropping 
+flight conditions down to MVFR/IFR at times. The arrival of the 
+strong winds aloft will bring areas of LLWS which will 
+transition to gusts of 35 to 50 mph through the morning and 
+afternoon hours tomorrow. Thunderstorms will become more likely 
+tomorrow afternoon with strong gusty winds the main threat with 
+storms which could gust in excess of 55 mph.
+
+&&
+
+.HYDROLOGY...
+Issued at 1152 AM MDT Sat Oct 10 2026
+
+A strong low pressure system off the Pacific Coast will begin 
+to draw in tropical moisture associated with Tropical Storm 
+Rachel this weekend. This strong southerly fetch will draw 
+anomalously high moisture content across the Desert Southwest 
+and into eastern Utah and western Colorado. The chance for 
+widespread precipitation increases this evening into Sunday. 
+Total precipitation forecasts range from 1 to 3 inches across 
+high terrain, with highest amounts favoring the Uintas, Tavaputs
+and the Southwest San Juan mountains.
+
+Stronger thunderstorms are also possible Sunday afternoon, 
+increasing the threat for flash flooding across vulnerable 
+terrain. While confidence in location and rainfall rates remain 
+low at this time, the potential for rapidly rising rivers, 
+streams, normally dry arroyos and slot canyons are possible 
+Sunday through Monday.
+
+Please follow the evolving forecast, especially if your plans 
+including recreating or commuting across eastern Utah and 
+western Colorado Sunday onward. Also, keep in mind weather 
+potential above your location and upstream, particularly for 
+those who reside below sensitive terrain like recent burn scars.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Wind Advisory from 9 AM Sunday to midnight MDT Sunday night 
+     for COZ020-021.
+UT...Wind Advisory from 9 AM Sunday to midnight MDT Sunday night 
+     for UTZ022-027-029.
+
+&&
+
+$$
+
+DISCUSSION...DB/TGJT
+AVIATION...TGJT
+HYDROLOGY...ERW

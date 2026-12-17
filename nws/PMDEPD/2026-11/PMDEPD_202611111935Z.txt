@@ -1,0 +1,109 @@
+FXUS02 KWBC 111935
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+235 PM EST Wed Nov 11 2026
+
+Valid 12Z Sat Nov 14 2026 - 12Z Wed Nov 18 2026
+
+...Overview...
+
+An amplified upper level flow pattern will be in place for this 
+weekend and into the first half of next week, with large scale 
+troughs encompassing both the West and the East. Colder weather and
+lake effect precipitation are forecast in the East, while multiple
+rounds of rain and mountain snow are expected in the West Coast, 
+with some precipitation moving into the Intermountain West during 
+the workweek. Between these troughs, a relatively warm upper ridge 
+will be in place in the central U.S., aside from a southern stream 
+trough/low undercutting the ridge and bringing rain and 
+thunderstorms across the south-central Plains to Southeast.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance is generally agreeable with the pattern described 
+above through much of the period. The older 00Z GFS eventually 
+seemed to be an outlier in the East, lingering troughing in the 
+Upper Great Lakes into Tuesday unlike consensus, developing a 
+nor'easter surface low in the western Atlantic, but newer GFS runs 
+have trended more toward the bulk of guidance. In the West though, 
+even the new 12Z GFS appears to dig the upper trough in the Eastern
+Pacific/West Coast farther south than most other guidance by 
+Tuesday, which leads it to be slower to progress through the 
+Southwest by midweek. Preferred the larger EC/CMC/AIFS/AIGFS 
+cluster with the ensemble means instead.
+
+The WPC forecast used a deterministic AI/dynamical model blend 
+favoring the ECMWF early in the period. Eliminated the GFS and 
+increased the proportion of ensemble means as the forecast 
+progressed. 
+
+
+...Weather/Hazards Highlights...
+
+A low pressure system exiting the New England coast will leave 
+behind a colder airmass as a strong Canadian surface high starts 
+building into the region this weekend. There should still be some 
+ongoing lake effect rain/snow showers for locations downwind of the
+Great Lakes, although any accumulations are expected to be minor. 
+Upslope snow is also likely across the central Appalachians through
+Saturday before tapering off by Sunday.
+
+Multiple rounds of moderate to occasionally heavy precipitation 
+are forecast for the West as multiple frontal boundaries and 
+moisture plumes affect the region. The first round will affect the 
+Four Corner states on Saturday with valley rain and mountain snow. 
+Then a second and stronger front heralds the arrival of colder 
+conditions with lowering snow levels across the Sierra and northern
+California ranges, with moderate accumulations likely Sunday into 
+Monday. Moisture from this system reaches the Great Basin and then 
+the Rockies on Monday and Tuesday, spreading precipitation there, 
+while yet another wet system approaches the West Coast.
+
+A low pressure/frontal system traversing the southern stream to 
+the south of a broad east-central to eastern U.S. surface high will
+allow for moderate to locally heavy rainfall. This tracks from the
+south-central Plains to Lower Mississippi Valley over the weekend 
+into the Southeast including Florida for the beginning of the 
+workweek.
+
+Cold air advection behind the strong cold front across the eastern
+U.S. will result in highs running about 5-15 degrees below average
+for Saturday from the Southeast U.S. to the Mid-Atlantic and 
+central Appalachians. The first widespread frost and freeze of the 
+season is expected for much of the Southeast as lows become chilly.
+Temperatures are also forecast to decrease across the southern 
+tier early next week, making it feel more like December. There 
+should be a slow moderating trend toward midweek. Renewed upper 
+troughing in the West will lead to cooler temperatures there as 
+well. Meanwhile the north-central U.S. is the primary region that 
+can expect above normal conditions during the period under the 
+upper ridge, with widespread highs in the 50s.
+
+
+Tate/Hamrick
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

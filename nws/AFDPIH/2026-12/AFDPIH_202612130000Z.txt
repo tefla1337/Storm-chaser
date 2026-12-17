@@ -1,0 +1,91 @@
+FXUS65 KPIH 130000
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+500 PM MST Sat Dec 12 2026
+
+.KEY MESSAGES...
+
+- Light snow showers continue in the mountains today.
+
+- Winter Weather Advisory in effect for the Eastern Highlands
+  from noon Sunday to noon Monday as another system moves
+  through the area. 
+
+- Active pattern continues through Tuesday before ridge of high
+  pressure arrives on Wednesday.
+
+&&
+
+.DISCUSSION...
+Issued at 1255 PM MST Sat Dec 12 2026
+
+It's chilly, breezy, and a little snowy for some of us still today 
+as a trough over East Idaho moves out of the area. Most of the light 
+snow showers are confined to our mountains in the South Hills, 
+Central Mountains, and Eastern Highlands and additional 
+accumulations will remain under an inch. Expect highs today to range 
+from mid 20s to low 30s in the Snake River Plain.
+
+Another system is heading our way for Sunday into Monday as we 
+return to northwest flow aloft. This system will mainly impact the 
+Eastern Highlands where a Winter Weather Advisory has been issued 
+from noon on Sunday to noon on Monday. During that 24 hour period, 
+snow totals below 6500 are expected to range from 3 to 7 inches with 
+7 to 10 inches above 6500 feet. The NBM shows a 50 to 60 percent 
+chance of greater than 7 inches at Island Park and a 10 to 20 
+percent chance of greater than 6 inches at Driggs. With wind gusts 
+of 20 to 25 mph and falling snow, travel impacts are expected during 
+this 24 hour timeframe. Farther south into the Southeastern 
+Highlands, snow totals will generally range from 2 to 4 inches at a 
+below pass level. 
+
+Outside of the Eastern Highlands, wind gusts in the Snake River 
+Plain on Sunday afternoon will increase to 25 to 35 mph with a few 
+gusts to 40 mph expected out across the desert. As for snow, totals 
+in the Snake River Plain will be light, with the NBM showing a 20 to 
+40 percent chance of more than a half inch of snow for Pocatello and 
+Idaho Falls and only a 10 to 20 percent chance of over an inch. Snow 
+accumulation in the Central Mountains will be around 1 to 3 inches.
+
+By Tuesday morning, another trough is beginning to work into our 
+area and will bring a mix of rain and snow with it and strong wind 
+gusts. It's a little too early to get into specifics for this 
+system, but overall snow totals with this one look to range from 2 
+to 4 inches for our mid and higher elevation towns. On Wednesday, we 
+get a brief break in the activity as a ridge of high pressure moves 
+overhead.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z MONDAY/...
+Issued at 448 PM MST Sat Dec 12 2026
+
+Through about 13/11Z, expect solid VFR conditions with some CIGs
+possible. Another weak trough will bring southerly wind and some
+advection fog and stratus in the early morning hours. By mid-day
+SHSN will be developing and producing marginal VFR CIGs at KPIH,
+KIDA, and KDIJ. KBYI develops CIGs later in the afternoon as it
+is the farthest from the trough. IFR is possible by 13/16Z at
+KDIJ, closest to the trough center.
+
+Wind will be a significant factor as well. The gustier wind of
+earlier today will resume first at KBYI, then KIDA, and finally
+in the late morning at KPIH. G25KT and G30KT should be peak
+wind. KDIJ and KSUN have more sheltered wind, with KSUN mostly 
+downslope/down valley and KDIJ variable becoming southerly up to
+10KT. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from noon Sunday to noon MST Monday 
+for IDZ063>066.
+
+&&
+
+$$
+
+DISCUSSION...AMM
+AVIATION...Messick

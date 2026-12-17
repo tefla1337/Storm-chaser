@@ -1,0 +1,104 @@
+FXUS65 KGJT 130440
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+940 PM MST Sat Dec 12 2026
+
+.KEY MESSAGES...
+
+- Isolated snow showers will continue to taper off through the
+  night.
+
+- Temperatures will be 5-15 degrees below normal Sunday morning
+  before rebounding to near-normal through the midweek. Many 
+  areas will see their coldest lows of the season so far 
+  tonight.
+
+- Light snow showers are expected to linger along the Northern
+  Divide through midweek.
+
+&&
+
+.DISCUSSION...
+Issued at 926 PM MST Sat Dec 12 2026
+
+SNOW LEAVES THEN RETURNS LATE SUNDAY:
+
+Despite a very weak tap of moisture present over the region, 
+snow showers have persisted across the northeastern CWA early 
+tonight with some places nearing an additional inch of 
+accumulation since the mid-afternoon. At some point, we'll see 
+these showers creep southwards as an embedded shortwave swings 
+through the West Slope. This feature will move quickly, so snow
+accumulations south of I-70 should be minimal, if any at all. 
+Once the shortwave is past, look for precipitation to shut off 
+as even drier conditions settle in (PWAT's are tracking to fall 
+below the 10th percentile for this time of year).
+
+A lull in weather situates itself throughout the late morning 
+and early afternoon Sunday as a result, but ensembles are 
+indicating a pool of moisture descends through the north-
+northwesterly flow, arriving at the CWA late Sunday. The bulk of
+this moisture, as has often been the case lately, stays to our 
+north. However, what moisture does skirt our CWA will stoke 
+another round of orographically-driven showers over the Park
+Range. Measurable snow may be present before the sun sets 
+Sunday. Without another frontal boundary or additional upper- 
+level support to bolster activity though, this storm should be 
+on the milder side. Models did underperform with this most
+recent storm, but even after nudging up QPF and snow ratios, it
+appears most locations will struggle to hit 3 inches of total
+snow accumulation. We'll continue to keep an eye on this system
+over the next few forecast cycles though.
+
+WARMING TREND WITH LIGHT MOUNTAIN SNOW MID-WEEK:
+
+Sunday morning will exhibit the coldest temperatures of the week
+ahead for most of the region. This precedes a gradual warming 
+up back to near-normal through the mid-week period and likely 
+tipping into above-normal territory by the weekend. Cloud cover 
+will play a key role in just how warm overnight lows are, 
+particularly Monday morning, which currently looks to sit with 
+broken to overcast skies for most of the CWA.
+
+Models diverge significantly beginning around late Tuesday, but
+there is an evident signal of another wave making its way to 
+the Intermountain West shortly after the previously mentioned 
+storm. Ensembles are very pessimistic in regards to moisture 
+though with our region falling well below normal. There does 
+appear to be decent forcing associated with this wave, which 
+could lend its hand to a bump up in accumulations, but as 
+guidance stands right now, this system looks to produce little 
+more than a few inches.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z MONDAY/...
+Issued at 421 PM MST Sat Dec 12 2026
+
+Off-and-on snow showers are passing through HDN and RIL (and 
+they may reach ASE or EGE later this evening as well), causing 
+vis to drop to MVFR. Showers are isolated and impacts due to 
+precipitation are expected to generally be sporadic. However, 
+cigs are expected to lower for most high elevation terminals 
+through the night regardless of if showers pass through or not,
+with ASE, EGE, and RIL likely falling below ILS breakpoints. 
+MTJ, GUC, and HDN may as well, but confidence is lower at these 
+terminals. Once clouds and showers clear out, look for VFR 
+conditions to persist region-wide. Meanwhile, gusts of 15-22 
+kts are ongoing at DRO and may persist for the next few hours.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...BW
+AVIATION...TGJT

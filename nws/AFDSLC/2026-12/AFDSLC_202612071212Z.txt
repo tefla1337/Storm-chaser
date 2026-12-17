@@ -1,0 +1,85 @@
+FXUS65 KSLC 071212
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+512 AM MST Mon Dec 7 2026
+
+.KEY MESSAGES, Issued 1052 PM MST Sun Dec 6 2026...
+
+
+
+- Cold and dry with patchy fog across northern Utah and SW Wyoming
+  tonight with reinforcing cold air arriving with a dry cold front
+  Monday night.
+
+- Relatively dry this week with the next chance for widespread
+  moisture coming Friday and into the weekend.
+
+
+&&
+
+.DISCUSSION, Issued 1052 PM MST Sun Dec 6 2026...
+The coldest night of the season is developing across
+the region. Temperatures are already below freezing for most
+locations with dense fog already in place for portions of
+southwest Wyoming, Bear River Valley, and Cache Valley. Fog is
+also possible across other valley locations, such as the Salt Lake
+Valley. This fog will persist through the morning before burning
+off around noon or in the afternoon tomorrow.
+
+Reinforcing cold air arrives Monday night as a shortwave brings a
+mostly dry cold front through the area. ~20% of members have very
+light precipitation accompanying it which would come in the form
+of snow as temperatures aloft cool back down close to -10C.
+Northwest flow will continue through midweek with temperatures
+remaining below normal through at least midweek.
+
+A short-lived ridge starts to build in from the southwest late
+Wednesday and through Thursday that could lead to some noticeable
+haze starting to develop along with more chances for patchy
+fog. Southwest flow will start to increase Thursday evening ahead
+of an approaching trough. ~80% of members bring some amount of
+precipitation to northern Utah/SW Wyoming with this trough. 700 mb
+temperatures with this range from -14 to -16C (25th-75th
+percentile) which would certainly be cold enough for an all snow
+event once the cold air arrives, but pre-frontal 700 mb
+temperatures will get close to 0C so there could be a short window
+of higher snow levels before the colder air filters in aloft.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Winds will remain largely out of the southeast through the 
+morning, becoming light and variable at times before northwest flow 
+prevails after ~18-19z. VFR conditions will prevail, with occasional 
+FEW-SCT stratus around 2000ft AGL.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Areas of dense fog early this 
+morning will likely persist through roughly 17-19z, primarily at 
+KLGU and KEVW. Dense fog may reach the vicinity of KOGD but is 
+unlikely to reach the terminal. While low stratus will likely clear 
+up this afternoon, it could hang on through the day, with the 
+highest chances near KLGU/KEVW. Fog and low stratus may return later 
+this evening, however this will depend on whether we see enough of 
+an increase in northerly winds tonight which would inhibit dense fog 
+formation.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...Dense Fog Advisory until 11 AM MST this morning for WYZ021.
+
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

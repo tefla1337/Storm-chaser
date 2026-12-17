@@ -1,0 +1,107 @@
+FXUS65 KSLC 041811
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1111 AM MST Fri Dec 4 2026
+
+.KEY MESSAGES, Issued 1049 PM MST Thu Dec 3 2026...
+
+
+- A winter storm will impact all of Utah tonight into Friday
+  morning and across central and northern Utah Friday evening 
+  through Saturday.
+
+- The period of heaviest mountain snow is likely to occur tonight
+  into Friday before lighter snowfall rates develop on Friday
+  night into Saturday as snow levels fall to valley floors.
+
+&&
+
+.DISCUSSION, Issued 1049 PM MST Thu Dec 3 2026...
+An upper low currently centered over western Oregon
+will continue so shift southeastward overnight before centering
+itself over Utah Friday night. As this storm approaches, 
+increasing southwesterly flow ahead of it, along with deep cloud 
+cover will maintain mild surface temperatures overnight. 
+Precipitation has already begun moving into western Utah under 
+increasing diffluent flow aloft, and will become more widespread 
+overnight into Friday morning. Owing to the aforementioned mild 
+airmass, snow levels will remain on the high side during this 
+timeframe, generally above 7 kft. Additionally, due to the 
+southwesterly winds, precipitation will be more favorable along 
+southwesterly facing aspects. 
+
+As the low center approaches the area, many areas are expected to
+start to see somewhat of a break in precipitation late Friday 
+morning into early Friday afternoon. By late afternoon, moisture 
+wrapping around the low in a TROWAL feature will bring renewed 
+precipitation to mainly northern and central Utah that will 
+persist into Saturday. At the same time, cooler H7 temperatures 
+will lead to a gradual lowering of snow levels. Expect snow levels
+to reach most valley floors by late Friday night or early 
+Saturday morning. However, precipitation during this time is 
+generally expected to remain relatively light with very weak 
+orographic forcing. As such, snowfall rates are not expected to be
+very significant. This, combined with warm antecedent soil 
+temperatures, will help limit valley snow accumulations to 
+generally less than 3 inches on most valley floors. Mountains are
+still expected to see significant accumulations, especially the 
+northern Utah mountains which could see between 8-16 inches with 
+locally higher amounts. Lesser amounts (around 5-9 inches) are 
+expected in the southern mountains, since duration of
+precipitationwill be shorter. Winter Weather Advisories are in 
+place for all mountain zones along with higher valleys such as the
+Wasatch Back, Bear River Valley, and Uinta County, WY. The higher
+valleys are expected to see between 2 to 6 inches. 
+
+The upper low will exit the area Saturday night with the bulk the
+precipitation winding down. However, a trailing vort max rotating
+around the low may maintain a few showers into Sunday morning, but
+at the very least will help keep a cool airmass in place for 
+Sunday. This will be followed by the next storm system, which is
+expected to split hard near Utah late Monday into Tuesday. 
+Depending on how close this gets to Utah, some snow could be in
+store for the area, but amounts should not be very significant 
+due to the splitting nature of the storm. The pattern then looks 
+to remain progressive, with another storm grazing northern Utah on
+Wednesday. 
+
+
+&&
+
+.AVIATION... KSLC...VFR conditions will prevail over the KSLC 
+terminal through the remainder of the afternoon, with CIGs hovering 
+around 6kft AGL. CIGs and VIS may drop into the MVFR category with 
+the strongest rain showers today, and possibly to IFR tomorrow 
+morning as precipitation transitions to snow. South winds, gusty at 
+times this afternoon, will prevail through much of the period, 
+shifting to westerly to northwesterly winds with the snow showers 
+tomorrow morning.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Precipitation in the form of 
+rain has become quite expansive across the northern two-thirds of 
+Utah and southwest Wyoming, periodically lowering Cigs and Vis to 
+MVFR. Snow will likely periodically lower conditions into the MVFR 
+to IFR categories at all terminals except SGU by early morning. In 
+general, south winds will prevail through much of the period.
+
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Sunday for UTZ108>113-117.
+
+     Winter Weather Advisory until 5 AM MST Saturday for UTZ125.
+
+WY...Winter Weather Advisory until 5 AM MST Sunday for WYZ021.
+
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Verzella
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

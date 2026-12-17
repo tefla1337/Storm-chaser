@@ -1,0 +1,109 @@
+FXUS65 KSLC 300143
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+643 PM MST Sun Nov 29 2026
+
+.KEY MESSAGES, Issued 1234 PM MST Sun Nov 29 2026...
+
+
+- Ridging remains in place across the Great Basin yielding calm and 
+dry conditions through the remainder of today. 
+
+- A weak mid-level shortwave trough will clip northern UT and 
+southwest WY Monday afternoon, bringing light valley rainfall and 
+light high elevation snowfall to northern Utah and southwest 
+Wyoming. Gusty winds will develop across the CWA as well. 
+
+- Another system looks to impact the region Tuesday 
+morning/afternoon quickly following the departure of the weaker 
+system, though guidance appears to keep it further south, limiting 
+QPF accumulations CWA-wide, and most notably across northern Utah. 
+
+- The southern stream looks to remain active with multiple systems 
+impacting the western U.S. through the week and into the weekend, 
+though appears to be trending south with the majority of these 
+systems. This would limit impacts across the CWA, though most 
+notably across northern Utah. 
+
+&&
+
+.DISCUSSION, Issued 1234 PM MST Sun Nov 29 2026...
+ Currently, a mid-level ridge continues to sit atop 
+the Great Basin bringing calm and dry conditions to much of UT and 
+southwest WY. Winds will gradually increase through the afternoon as 
+a mid-level trough off the coast of OR/WA progresses east and 
+tightens the pressure gradient across the Great Basin. 
+
+On Monday, the aforementioned mid-level trough will weaken notably 
+as it ejects NE. While this occurs, a lobe of vorticity is forecast 
+to become displaced from the mean flow and drift south with time, 
+eventually forming into another weak open wave. This feature is 
+forecast to progress east across southern ID/northern UT in the 
+afternoon hours, with just enough ascent and moisture in place to 
+bring light valley rainfall and light high elevation snowfall to 
+northern UT and southwest WY. 
+
+This system will quickly exit the region as a larger, more potent 
+mid-level trough begins to move into the Desert Southwest. This 
+trough, while expected to bring widespread precipitation to the 
+entire forecast area given rather impressive widespread diffluence, 
+overall ascent remains weak as the trough struggles to become 
+neutrally/negatively tilted as it approaches the forecast area. Some 
+instances of moderate to heavy rainfall may occur across southern UT 
+where locally stronger ascent may be realized, with precipitation 
+expected to largely remain light and persistent further north across 
+the remainder of the forecast area. Additionally, with the 
+positively tilted nature of this trough and extreme southern extent, 
+700mb temperatures are expected to range from -2C to -4C, keeping 
+snow levels high across much of the forecast area. 
+
+Following the departure of this system on Thursday, transient 
+ridging looks to build back in across the forecast area with a short-
+lived lull lasting into Friday morning. The pattern looks to remain 
+active, with the southern stream featuring multiple systems this 
+week, into the weekend, and perhaps into next week as well. However, 
+forecast uncertainty continues to remain in place regarding southern 
+extent of these systems. However, there is higher confidence with 
+this forecast regarding the southern track remaining favored over 
+the next week, with nearly 70% of all ensembles supporting this 
+pattern. This would suggest wetter conditions across southern UT, 
+while northern UT and southwest WY may be left somewhat drier. 
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions prevail at the terminal through the TAF 
+period. South winds will remain in place over the terminal through 
+the overnight period and into the early afternoon tomorrow, with a 
+period of light northerly winds anticipated after 22Z. While dry 
+conditions are expected to prevail, there is around a 20% chance for 
+light rain showers over the terminal from around 15-21Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across a majority of TAF sites through the valid TAF period, with 
+increasing south to southwesterly winds expected during the daylight 
+hours tomorrow. The exception here will be for terminals near the 
+Great Salt Lake, which are anticipated to experience a light lake 
+breeze during the mid-afternoon. Areas of rain showers are expected 
+for areas east and north of about KOGD, with high elevation snow 
+showers expected in the mountains. There is around a 30% chance for 
+light snow showers dropping VIS into the IFR category at KEVW late 
+Monday morning through the mid-afternoon.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Worster
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

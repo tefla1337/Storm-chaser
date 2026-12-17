@@ -1,0 +1,120 @@
+FXUS65 KPIH 061935
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+135 PM MDT Tue Oct 6 2026
+
+.KEY MESSAGES...
+
+- Quiet & Unseasonably Warm Through Friday: Afternoon satellite
+  imagery remains clear, with abnormally warm October 
+  temperatures and zero precipitation chances continuing through
+  the end of the workweek.
+
+- Breezy & Cooler Saturday Shift: A tightening pressure 
+  gradient ahead of an approaching Pacific low will boost winds 
+  on Saturday while lowering temperatures, though readings will 
+  remain slightly above normal until late afternoon rain 
+  arrives.
+
+- Cutoff Low Evolution (Sunday–Early Next Week): Models are 
+  trending toward a cutoff low over central California and 
+  Nevada Sunday into Monday. This setup will tap into moist 
+  southerly flow, bringing persistent rain and mountain snow 
+  across eastern Idaho.
+
+- Drastic Fall Cooldown & Snow Potential: High confidence 
+  remains in a major shift to cool, wet weather. High-elevation 
+  snow is likely, with a non-zero potential for snowflakes 
+  reaching the Snake Plain and Magic Valley floor depending on 
+  exact low placement.
+
+&&
+
+.DISCUSSION...
+Issued at 128 PM MDT Tue Oct 6 2026
+
+Afternoon satellite imagery shows virtually no cloud cover 
+across eastern Idaho as quiet and abnormally warm October 
+weather continues. A stable synoptic regime will maintain this 
+pattern through the end of the workweek, with only subtle day- 
+to-day temperature fluctuations and no appreciable chances for 
+precipitation. Highs will run well above seasonal climatological
+norms, accompanied by light winds and clear overnight skies.
+
+Weather conditions begin to transition drastically on Saturday 
+as a potent upper-level trough approaches the Intermountain 
+West. Surface winds will pick up noticeably during the day as 
+the regional pressure gradient tightens. Increased cloud cover 
+and wind mixing will initiate a cooling trend, though daytime 
+maximum temperatures will still manage to hold a few degrees 
+above seasonal averages across most valleys. Cloud cover and 
+precipitation probabilities will increase rapidly during the 
+second half of Saturday, spreading from southwest to northeast.
+
+A major airmass change overspreads eastern Idaho for the second
+half of the weekend into early next week, dropping temperatures
+well below seasonal normals. Operational models and have trended
+toward consolidating a cutoff low over central California and
+Nevada Sunday into Monday but various ensembles still have
+slightly different opinions on where the low eventually goes.
+Assuming the former solutions pans out, this synoptic evolution
+would lock a moist southerly to southwesterly flow over eastern
+Idaho, maintaining persistent precipitation chances through
+early next week. While a cutoff low trajectory can result in
+slightly milder thermal profiles compared to a deep open trough,
+it significantly increases QPF potential and duration. High-
+elevation snowfall is looking increasingly likely, and depending
+on how dynamically cold air is pulled into the low's
+circulation, snow could potentially mix down to the valley
+floors of the Snake Plain and Magic Valley. While minor
+uncertainty remains regarding the exact track and timing of the
+low, confidence is very high in a prolonged transition to a
+cool, wet autumn pattern. Below-normal temperatures and periodic
+rain/snow showers will persist into next week. Forecast updates
+will refine snow levels and QPF totals as guidance converges
+over the coming days.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1121 AM MDT Tue Oct 6 2026
+
+No aviation impacts expected through Wednesday morning. Mainly
+clear skies with light winds mainly under 10 knots. Will have
+the diurnal wind shifts at SUN through the period. AFternoon
+winds at the other sites approaching 10 knots after 18Z.
+
+&&
+
+.FIRE WEATHER...
+Issued at 128 PM MDT Tue Oct 6 2026
+
+Trend through Friday remains very hot with dry conditions with 
+minimum humidity in the 15 to 25 percent range with several 
+locations dropping below 15 percent and highs in the 70s and 80s for 
+the most part.  Generally 15 to 20 degrees above normal for the high 
+temperatures. No precipitation is expected through Friday with 
+winds increasing and gusts Friday in the 20 to 35 mph range. 
+The big pattern chance will begin to take shape Saturday with 
+widespread rain moving into the region main Saturday night. 
+There is at least a 50 percent chance or greater of wetting 
+rains all locations Saturday evening through Monday evening. 
+Will start to see cooling temperatures Saturday with much 
+cooler conditions Sunday and Monday with the extensive 
+precipiation expected.  Highs likely down to the 40s mountains 
+and 50s to lower 60s valleys.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...GK
+FIRE WEATHER...GK

@@ -1,0 +1,105 @@
+FXUS65 KPIH 010018
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+518 PM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Scattered Showers Today, Overnight Lull: An upper-level 
+  trough brings widespread clouds and scattered valley rain and 
+  mountain snow today (snow levels 6,500–7,000 feet), tapering 
+  to an overnight lull outside of lingering light showers in the
+  Central Mountains and South Hills.
+
+- Light Southern Moisture Brush Tuesday: The northern edge of a
+  Southern California low will clip the Snake Plain and Eastern
+  Highlands starting Tuesday morning, bringing light 
+  precipitation of only a few hundredths of an inch before dry 
+  weather returns Wednesday and Thursday.
+
+- Widespread Weekend Rain & Mountain Snow (Friday–Sunday): A 
+  second Pacific low tracking into Northern California and 
+  across the Great Basin will bring widespread precipitation 
+  regionwide late Friday through the weekend. Mild temperatures 
+  will keep snow levels near 6,000 feet, favoring valley rain 
+  (with brief overnight/early morning rain-snow mixes possible) 
+  and mountain snow.
+
+- Seasonably Mild Week Ahead: Daytime highs and overnight lows 
+  will hold at or slightly above normal levels throughout the 
+  upcoming week and into next weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 247 PM MST Mon Nov 30 2026
+
+An upper-level trough moving across eastern Idaho today
+continues to produce widespread cloud cover along with scattered
+rain and snow chances. Mild valley temperatures continue to
+support rainfall across lower elevations, with snow levels
+holding around 6,500 to 7,000 feet for much of the area. High-
+resolution convective-allowing models (CAMs) indicate a lull in
+activity overnight across most of eastern Idaho, though low-end
+precipitation chances will linger across the Central Mountains
+and South Hills. 
+
+Heading into Tuesday, a potent upper-level low will move into 
+Southern California, pushing the northern edge of its associated
+moisture shield across the northern Great Basin. This setup 
+will reintroduce precipitation chances as early as Tuesday 
+morning across southern and eastern portions of the forecast 
+area—specifically the Snake Plain and Eastern Highlands. 
+However, deep moisture remains displaced to our south, keeping 
+total QPF low at just a few hundredths of an inch at best.
+
+Generally dry conditions will return across eastern Idaho for
+Wednesday and Thursday. As the Southern California upper low
+shifts eastward toward the Four Corners, southwesterly flow
+aloft will be cut off, keeping organized moisture suppressed
+well to our south. The synoptic pattern recharges late in the
+workweek as another Pacific low moves into the California
+coast—this time targeting Northern California—before pushing
+inland across the Northern Great Basin late Friday into
+Saturday. This system will bring widespread precipitation
+chances regionwide from Friday into the weekend as the low
+slowly tracks across Utah and eventually into Colorado by
+Sunday. Consistent with recent systems, mild thermal profiles
+accompanying this low will favor valley rain and mountain snow,
+with snow levels generally hovering around 6,000 feet. Brief
+periods of a rain/snow mix remain possible in lower valleys
+during overnight and early morning hours. Overall, temperatures
+through the entire 7-day period are projected to run at or
+slightly above seasonal averages.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 518 PM MST Mon Nov 30 2026
+
+VFR conditions are mostly expected to prevail through the rest 
+of the evening and overnight. Guidance is suggesting less than 10
+percent chance of FG for KIDA, and to a lesser extent for KDIJ
+due to cloud cover. By tomorrow morning, the next system will 
+be moving in from the southwest. Precipitation chances will 
+increase through the day, particularly at KBYI/KPIH/KIDA. Kept 
+VCSH at KSUN/KDIJ to account for remaining uncertainty on how 
+far northwest the precipitation will progress, as some high 
+resolution models place the precipitation further northwest. 
+With heavier showers particularly in the afternoon, brief 
+instances of MVFR CIGs and VSBY are possible. Winds expected to 
+remain overall light through the period. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...Bramblett/TW

@@ -1,0 +1,107 @@
+FXUS65 KSLC 201742
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1042 AM MST Fri Nov 20 2026
+
+.KEY MESSAGES...
+
+- A Pacific Northwest storm system will continue to bring periods
+  of precipitation to northern Utah through this evening,
+  particularly for areas near the Utah/Idaho border. This will
+  bring travel difficulties across the mountains of northern Utah
+  as well as the Wasatch Back. Snow levels are expected to drop 
+  to around 4,500 feet by this evening.
+
+- There is a high chance of temperatures near or below freezing
+  for portions of lower Washington county as well as the Virgin
+  River corridor near Zion National Park Saturday morning. Near
+  freezing temperatures are also anticipated Sunday morning.
+
+- Dry conditions are expected over the weekend, with an active
+  pattern continuing into next week as a weaker system impacts
+  Utah and southwest Wyoming Monday.
+ 
+&&
+
+.DISCUSSION...A broad but weakening Pacific Northwest storm system
+continues to track across Utah and southwest Wyoming this morning.
+Precipitation is focused over the area of best cold pool
+instability over northern Utah, with snow levels near 5,000 feet.
+Precipitation will continue during the day and into the
+evening, though coverage will steadily decrease during that time.
+By this evening, remaining precipitation should be primarily
+focused from Ogden northward, with some light precipitation
+continuing near the Utah/Idaho border through early Saturday
+morning. By late evening, snow levels are expected to drop to all
+northern Utah valley floors, though precipitation will likely have
+ended over much of the Wasatch Front by that time, limiting the
+potential for accumulating snow. Have cancelled the Winter Weather
+Advisory for the southern mountains as precipitation has ended
+there, but have kept remaining headlines as is for now.
+
+Behind the exiting trough, high pressure is expected to be the
+dominant feature over Utah and southwest Wyoming this weekend.
+With things clearing quickly over southern Utah, temperatures will
+drop noticeably tonight in an unseasonably cold airmass. This will
+bring a high chance of below freezing temperatures to areas in the
+Virgin River corridor near Zion National Park, with a good chance
+of freezing to near freezing temperatures for portions of lower
+Washington county as well Saturday morning. Temperatures are 
+expected to creep up a bit Sunday morning, but lows could stay
+near freezing for those areas. Overall, looking at maxes 5-10F
+below seasonal normals Saturday and near normal to up to 5F below
+seasonal normals on Sunday.
+
+The ridge is expected to track east of the area by late in the
+weekend, with a relatively active pattern continuing for the West
+for the upcoming week. There is high confidence in a storm system
+impacting the area on Monday. This will be weaker than the last
+few systems but is likely to bring accumulating snow to the
+mountains. There is still significant model spread on some
+details, however, such as which areas might see the best
+accumulations. Another system is then expected to follow later in
+the upcoming week, though details for that system are even
+murkier. 
+
+&&
+
+.AVIATION...
+
+KSLC...After 19z, rain showers will continue to diminish in 
+coverage, likely ending by 00z. With heavier showers, rain could 
+briefing transition to snow with MVFR VIS, though this chance is 
+only around a 15% chance through the afternoon. Otherwise, VFR 
+conditions will prevail with CIGs fluctuating between 5000-8000ft 
+AGL. West-northwest winds will persist through the afternoon and 
+evening, gradually transitioning to light and southeasterly between 
+03-06z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...While the southern two-thirds 
+of Utah will remain dry today, expect scattered showers to persist 
+north of KOGD-KEVW through roughly 03-06z, resulting in occasional 
+MVFR conditions at valley sites with snow above 4500-5000ft ASL. 
+Isolated showers may reach as far south as KPVU this afternoon as as 
+far south as KSVR before 03z. MVFR-VFR CIGs will persist through the 
+overnight hours across northern Utah (IFR-MVFR in southwest WY). 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Saturday for UTZ108.
+
+     Winter Storm Warning until 11 AM MST Saturday for UTZ110-111.
+
+     Winter Weather Advisory until 11 AM MST Saturday for UTZ112.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

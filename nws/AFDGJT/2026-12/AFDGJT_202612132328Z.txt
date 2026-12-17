@@ -1,0 +1,81 @@
+FXUS65 KGJT 132328
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+428 PM MST Sun Dec 13 2026
+
+.KEY MESSAGES...
+
+- Temperatures will be 5-15 degrees below normal on Sunday 
+  before rebounding to near-normal through the midweek.
+
+- Snow showers are expected Sunday night and again late Tuesday
+  into Wednesday.
+
+&&
+
+.DISCUSSION...
+Issued at 949 AM MST Sun Dec 13 2026
+
+SNOW RETURNS SUNDAY NIGHT:
+
+There is a brief lull in showers today as one system exits and the 
+next approaches from the northwest. It is rather chilly and highs 
+will run 5 to 15 degrees below normal today. A jet will spread 
+moisture into the region this afternoon and evening. As a result 
+snow showers develop across the northeast half of the area. The most 
+widespread coverage and peak rates will be from midnight to sunrise 
+with showers gradually diminishing late morning. This cold air mass 
+supports very high snow to liquid ratios. The northern mountains are 
+favored for this event and could receive up to 4 inches with lesser 
+amounts elsewhere. Models have been too low with QPF for the 
+northern mountains lately, so it is possible to see locally higher 
+amounts there. 
+
+
+WARMING TREND WITH SNOW MID-WEEK:
+
+There will be a gradual warming up back to near-normal through the 
+mid-week period and likely tipping into above-normal territory by 
+the weekend. Cloud cover will play a key role in just how warm 
+overnight lows are, particularly Monday morning, which currently 
+looks to sit with broken to overcast skies for most of the CWA.
+
+Models are beginning to agree that the next shortwave drops down in 
+the northwest flow late Tuesday into Wednesday. There does appear to 
+be decent forcing associated with this wave, but the moisture is 
+rather limited. This system looks to favor the northern and central 
+mountains once again.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z TUESDAY/...
+Issued at 423 PM MST Sun Dec 13 2026
+
+Dense cloud cover is moving in from the north this afternoon,
+and active weather is expected to arrive tonight for portions of
+the region. HDN and RIL are the most likely to see heavier
+snowfall with vis potentially dropping to LIFR at times. We 
+have included PROB30's for snowfall at ASE, EGE, and TEX, as 
+well as VCSH at MTJ, GUC, and VEL due to the possibility of 
+isolated showers passing near or over those terminals. As this 
+system passes through, cigs are likely to near or drop below ILS
+breakpoints for all aforementioned terminals (except VEL). 
+Confidence is low at this time for when cigs will begin to 
+improve, though most terminals should expect some marginal 
+improvement before the end of the TAF period.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...TGJT
+AVIATION...TGJT

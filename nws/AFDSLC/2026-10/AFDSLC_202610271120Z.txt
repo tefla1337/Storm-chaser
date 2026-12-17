@@ -1,0 +1,115 @@
+FXUS65 KSLC 271120
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+520 AM MDT Tue Oct 27 2026
+
+.KEY MESSAGES, Issued 1024 PM MDT Mon Oct 26 2026...
+
+
+- A couple of weak systems brushing northern Utah through mid-week
+  will keep temperatures seasonably cool, with some showers across
+  the north tonight and again Tuesday night.
+
+- Two storm systems bring wetter weather back to the region Friday
+  into the weekend, with widespread precipitation through this
+  period resulting in an increased risk for flash flooding.
+
+- Colder air moving in late Saturday into early Monday will 
+  result in lowering snow levels, allowing for accumulating 
+  snowfall generally above 8500 feet.
+
+&&
+
+.DISCUSSION, Issued 1024 PM MDT Mon Oct 26 2026...
+A cold front is marching through northern Utah this
+evening, associated with a shortwave trough grazing the area. 
+This front is not expected to push much farther south than the 
+central Wasatch Front before weakening later tonight. Showers with
+isolated embedded thunderstorms are accompanying this front. 
+Given the fast-moving nature of the parent trough, expect 
+precipitation to be short-lived, tapering off for the most part 
+shortly after midnight. Expect generally light amounts of 
+precipitation with a few tenths of an inch at best of snow in the 
+higher elevations of northern Utah. 
+
+After a brief period of zonal flow tonight, the flow will turn
+more southwesterly again for Tuesday as the next shortwave trough
+swings towards the Great Basin. This trough will eject across
+northern Utah Tuesday night, gradually weakening as it does so.
+This is expected to bring another quick round of light valley rain
+and mountain snow to northern Utah and southwest Wyoming Tuesday 
+night.
+
+Attention will then turn to the weekend storm system which could
+bring more widespread precipitation to the area. During the second
+half of the week, a closed low will slowly move into the PacNW.
+Ahead of it, Utah will see a return to a southwesterly flow aloft.
+On Friday, a weak shortwave disturbance rotating around the low 
+is progged to lift across Utah, bringing an initial round of 
+precipitation to the area. Unsettled weather will then continue 
+into Saturday as the upstream low slowly nudges inland. By Sunday,
+a southern stream trough associated with more abundant moisture 
+will phase with this low, bringing more significant precipitation 
+to the desert southwest. However, latest model runs are trending a
+bit farther south with this southern stream system, suggesting 
+the bulk of the heavier precipitation may remain over Arizona. 
+While fairly widespread precipitation can still be expected over 
+Utah on Sunday, there remains quite a bit of uncertainty regarding
+precipitation amounts. For example, the latest NBM 25th through 
+75th percentile amounts between 12z Sunday and 12z Monday range 
+from around 0.55 to 2.2 inches in the southern mountains and from 
+around 0.4 to 1.8 inches in the southwestern valleys. If the 
+higher amounts verify, there will be an increased potential for 
+flash flooding.
+
+Cooler air arriving with the storm system on Sunday will bring
+lowering snow levels to the area. By the tail end of the
+precipitation, H7 temperatures are progged to fall to near -7C
+across northern Utah and around -2C across southern Utah.
+Accumulating mountain snow will be likely, with amounts mirroring
+the uncertainty in the QPF. However, a general 3-6 inches with
+locally higher amounts in the upper Cottonwoods, high Uintas, and
+near Brian Head seem reasonable at this time. Precipitation is 
+expected to wind down by Monday afternoon. However, both the 
+latest deterministic GFS and EC bring a trailing vort lobe into 
+Utah which is expected to be accompanied by a cool but drier 
+continental airmass through the early part of next week.
+
+
+&&
+
+.AVIATION...
+
+KSLC...Light west to VRB winds shift southerly after sunrise with 
+generally mid to upper VFR cloud cover. Winds are favored to shift 
+back northwest around 20-22Z. Another grazing system will advance a 
+cold front towards the terminal late Tuesday evening into the 
+overnight hours. This will bring an increase to VFR cloud cover and 
+modest (~20-40%) chances of showers between ~04-07Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...For southern terminals, clear 
+to mostly clear skies and light diurnal to at times variable winds 
+persist. For northern terminals, winds through the day Tuesday will 
+tend to follow a diurnally normal pattern, with some mid to upper 
+level VFR cloud cover filtering through overnight. Late Tuesday 
+evening into the overnight hours a modest cold frontal boundary will 
+advance into northern Utah and southwest Wyoming. This will bring an 
+increase to cloud cover, as well as around a 20-50% chance of 
+showers between around 02-09Z Wednesday.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

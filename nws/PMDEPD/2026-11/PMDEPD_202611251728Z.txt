@@ -1,0 +1,139 @@
+FXUS02 KWBC 251728
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1228 PM EST Wed Nov 25 2026
+
+Valid 12Z Sat Nov 28 2026 - 12Z Wed Dec 02 2026
+
+...High winds and coastal flooding continue in the East this 
+weekend...
+
+...Wet and unsettled pattern continues through the holiday weekend
+and into next week for the West Coast...
+
+...Overview...
+
+The upper trough associated with this week's Thanksgiving East 
+Coast storm will be over the Northeast/New England by the start of 
+day 3 (Saturday). Gusty winds and coastal flooding will remain a 
+concern in the Northeast/Mid-Atlantic before conditions begin to 
+improve on Sunday. A long-wave trough propagating through south-
+central Canada and a shortwave moving through the Northern Rockies 
+on Saturday will eventually generate strong northwesterly flow 
+into the Northern High Plains and Front Range through Sunday. A 
+sequence of East Pacific disturbances will bring rounds of heavy 
+precipitation to the West Coast through early next week.
+
+
+...Guidance/Predictability Assessment...
+
+The latest guidance continues to have a good handle on the
+departure of the eastern U.S. system and the progression of the
+northern-stream disturbance through the weekend. Confidence
+decreases into early next week, particularly across the West Coast,
+where differences with the evolution of the Pacific trough could
+significantly influence precipitation totals and associated 
+impacts. The WPC forecast favors a composite approach incorporating
+AI guidance, GFS/CMC/ECMWF, and the ensemble means, with less 
+weight on the GFS towards next week due to timing differences of 
+the Pacific low/trough. 
+
+
+...Weather/Hazards Highlights...
+
+The Thanksgiving storm responsible for a wide range of impacts in 
+the East this week will move farther into the Canadian Maritime 
+and eventually the Western Atlantic this weekend. In the meantime, 
+wind gusts and coastal flooding will continue to be an important 
+concern for much of the Northeast/New England and the Mid-Atlantic.
+Additional power outages and travel impacts are possible, before 
+the pressure gradient weakens on Sunday and conditions improve.
+
+Shortwave energy moving through the Northwest should produce some 
+high elevation snowfall in the Northern Rockies before dropping 
+into the Plains late Saturday and spawning a mid-latitude cyclone 
+over the Mississippi Valley. This system could bring scattered rain
+showers and thunderstorms to portions of the Lower/Mississippi 
+Valley and Southeast on Sunday.
+
+A low pressure system will bring a preliminary round of 
+precipitation to the West Coast on Sunday, that may produce
+excessive rainfall along portions northern California coast. Snow 
+levels will likely drop on the backside of the upper level trough 
+before another deeper system arrives early next week. Guidance has 
+trended wetter with this system, and indices like the EFI and 
+WSSI-P have begun to signal a heavy rainfall event up and down the 
+California Coast on Tuesday, as well as a heavy snowfall event for 
+the Sierra.
+
+Temperatures across the CONUS should hover around to a bit above 
+average starting Sunday.
+
+
+Oudit/Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

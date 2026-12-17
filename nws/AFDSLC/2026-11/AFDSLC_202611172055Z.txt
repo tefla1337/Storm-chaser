@@ -1,0 +1,135 @@
+FXUS65 KSLC 172055
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+155 PM MST Tue Nov 17 2026
+
+.KEY MESSAGES, Issued 1031 AM MST Tue Nov 17 2026...
+
+
+- There is a marginal risk for excessive rainfall (level 1 of 4)
+  across southern Utah today, as a strong cold front sweeps 
+  through the region.
+ 
+- Winter Weather Advisories are in effect for the Wasatch, western
+  Uinta, and southern mountains where 4 to 10 inches of snow is
+  expected through tonight with locally higher amounts. A Winter
+  Weather Advisory is also in effect for the Wasatch Back, where 1
+  to 4 inches of snow is expected. This system also has the
+  potential to bring accumulating snow to some northern Utah
+  valleys, including the Wasatch Front, this evening. 
+
+- Another storm system will bring significant mountain snow
+  Thursday into Friday, with snow levels falling near to below
+  5000 feet by Friday. Another 6 to 12 inches of mountain snow,
+  with locally higher amounts near 2 feet for the upper
+  Cottonwoods and near Brian Head can be expected.
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings.
+ 
+&&
+
+.DISCUSSION, Issued 1031 AM MST Tue Nov 17 2026...
+A broad Pacific trough is currently over the Great
+Basin, with its associated front edge cold front currently over
+western Utah. This is resulting in an area of rain (snow above
+7000 feet) across western Utah that has been steadily translating
+east with the movement of the trough. This initial band will move
+into eastern Utah this afternoon, with southern Utah 
+precipitation tending to taper off late this afternoon/early this 
+evening. 
+
+With the arrival of the main trough, cold pool instability will
+bring another round of precipitation, heavy at times, will
+develop. primarily focused over northern portions of the area.
+Snow levels will drop rapidly with this round of precipitation to
+as low as 4000 feet. Overall, temperatures with the trough over
+Nevada have been running very much on the cold side of guidance,
+so have tweaked snow levels down for the early evening. With this
+in mind, accumulating snow is looking increasingly likely for some
+northern Utah valleys, including the Wasatch Front, though given
+warm antecedent temperatures, valley floor accumulations will be
+generally light mainly limited to grassy surfaces, with more 
+widespread accumulations for bench locations. 
+
+Snow accumulations will be significant for both the mountains of
+southern and northern Utah, and have gone ahead and expanded the
+going Winter Weather Advisory to the Western Uintas given
+anticipated accumulations and impacts. Across northern Utah, the
+expected snow could bring some minor travel impacts for the latter
+half of the Tuesday evening commute in the valleys, with impacts
+more likely for higher passes such as Parleys Summit. 
+
+As the Pacific trough exits, high pressure is expected to quickly
+move in for Wednesday morning, with the clearing allowing
+temperatures to drop. It should be noted that SLC airport has not
+yet gone below freezing this fall, and if anticipated freezing
+temperatures tonight hold off until after midnight, it will be the
+latest first fall freeze on record for the site (previous record
+is 11/17 set in both 2021 and 2016). Dry conditions are then
+expected to prevail for most of Wednesday, with southerly winds 
+increasing.
+
+The break in the action will be short lived, however, with a
+somewhat colder system anticipated to move across the area 
+Thursday into Friday bringing the potential for significant snow
+to the mountains once again, particularly in the Upper Cottonwoods
+and areas near Brian Head, with light valley snow accumulations
+looking increasingly likely as well. Another brief return of high
+pressure is then expected over the weekend. However, with the lack
+of a blocking ridge developing off the Pacific coast, another
+storm system is expected to move through the area early next week,
+with additional systems potentially following thereafter.
+
+
+&&
+
+.AVIATION...
+
+KSLC...South winds, varying on occasion between SSW/SSE, will 
+persist through 23z before becoming NW following a cold front. 
+Additionally, MVFR to occasionally IFR CIGs will persist through the 
+07-09z timeframe. Stready light to moderate rainfall will continue 
+through 02z with snow beginning to mix in around 02-03z. From 03-
+05z, there is high confidence regarding moderate snowfall rates as a 
+lake effect snow band is forecast to develop. Placement remains 
+somewhat uncertain, thus keeping it as a TEMPO for the time being. 
+If this solution does occur, heavier rates will taper off after 05z 
+with -SN following, with VFR conditions expected to develop around 
+09z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING... A potent system is forecast to 
+impact all area terminals today into tomorrow morning bringing 
+widespread MVFR to IFR CIGs and vsbys, as well as light to moderate 
+rainfall to lower elevation / southern sites and -RASN to SN for 
+northern UT sites. Additionally, gusts to around 20-30kts are 
+expected at the majority of the sites over the next few hours. There 
+exists potential for KOGD to see a strong lake effect snow band from 
+as early as 04z through 06-07z, which may result in IFR CIGs and 
+vsbys on top of moderate to heavy snowfall rates. Placement of this 
+band precedes any addition of a prevailing group, though a TEMPO 
+will be needed soon. Around 09z, most sites will begin to improve to 
+VFR, with KLGU, KHCR, and perhaps KEVW lagging behind for up to two 
+hours. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 11 AM MST Wednesday for UTZ108-
+     110>112.
+
+     Winter Weather Advisory until 11 PM MST this evening for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

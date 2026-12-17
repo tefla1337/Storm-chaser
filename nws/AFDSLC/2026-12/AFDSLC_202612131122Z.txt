@@ -1,0 +1,97 @@
+FXUS65 KSLC 131122
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+422 AM MST Sun Dec 13 2026
+
+.KEY MESSAGES, Issued 1016 PM MST Sat Dec 12 2026...
+
+
+- The coldest air of the season so far will remain over Utah and
+  southwest Wyoming this weekend, with high temperatures near or
+  below freezing for all areas except the southern Utah valleys. 
+  
+- The next storm system will bring additional snow to far northern
+  Utah and southwest Wyoming late Sunday into Monday, with another
+  grazing system following for Tuesday. Drier conditions are then
+  expected to develop thereafter.
+
+&&
+
+.DISCUSSION, Issued 1016 PM MST Sat Dec 12 2026...
+An upper trough continues to carve into southern
+Utah late this evening while upstream, an upper ridge is building
+into the PacNW. As the trough continues to slide southeast 
+overnight, a more stable airmass will move into Utah with the
+current northerly flow turning more anticyclonic. This 
+stabilizing trend will bring the lingering showers to a gradual 
+end shortly after midnight tonight. Until then, expect a few 
+showers to continue primarily over the northern Utah mountains as 
+well as south of the GSL (impacting the eastern Tooele Valley, far
+western Salt Lake Valley, and portions of Utah County. As skies
+continue to clear, temperatures will be cold tonight, with 
+overnight mins in most lower valleys in the teens to lower 20s.
+
+Sunday through Sunday night, a shortwave trough will follow the 
+north-northwesterly flow aloft along the leading edge of the 
+ridge and drop south across Montana into western Wyoming and 
+western Colorado. While this trough will remain east of Utah, 
+moist warm advection is expected, which will bring another round 
+of snow to portions of northern Utah, mainly Sunday evening into 
+Monday. At this time, general consensus has generally sub-advisory
+snow accumulations in both the mountains and valleys, with the 
+greatest snow rates occurring Sunday night. Temperatures will 
+remain on the cold side on Sunday, with afternoon highs near 
+freezing in most valleys except far southern Utah. By Monday, 
+however, the airmass will modify under the warm advection to see 
+max temperatures in the valleys bump up 4-8 degrees to values
+closer to climatological normals.
+
+The large-scale pattern looks to remain progressive through the
+coming week, with the next trough arriving on Tuesday. Models are
+in good agreement with this trough nicking northern/eastern Utah 
+Tuesday afternoon and evening. This will push a cold front into 
+the area, producing a quick round of snow in the northeastern 
+third of Utah along with southwest Wyoming. Global models than 
+bring another similar-looking trough into the area Thursday 
+through Thursday night, although there has been a lack of run to 
+run consistency for this forecast period, so have little 
+confidence on this solution at this time.
+
+
+&&
+
+.AVIATION...
+
+KSLC...A chance of lake effect snow showers and associated lowered 
+conds persists until after daybreak Sunday. Clouds will scatter and 
+lift some through the day, but any recovery will be brief as another 
+grazing system approaches. Light snow will then become increasingly 
+likely late Sunday evening into the overnight with this system. 
+Winds are favored to remain south to southeast, though precipitation 
+may lead to periods of variability.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A 20-30% chance of lake 
+enhanced snow showers will remain south to southeast of the Great 
+Salt Lake through mid morning Sunday. Clouds at northern terminals 
+will lift some, but quickly fill back in as another system pushes 
+in. This system will result in increasing chances of snow showers 
+and lowered conds later Sunday evening into the overnight hours. At 
+southern terminals, VFR conds and mostly clear skies prevail, and 
+the grazing nature of the system should generally preclude impacts.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

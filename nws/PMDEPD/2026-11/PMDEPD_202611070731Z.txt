@@ -1,0 +1,153 @@
+FXUS02 KWBC 070731
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+231 AM EST Sat Nov 7 2026
+
+Valid 12Z Tue Nov 10 2026 - 12Z Sat Nov 14 2026
+
+
+...Overview...
+
+
+An active Pacific storm track will continue as deep troughing over
+northeastern Pacific persist. Multiple disturbance and associated 
+atmospheric river moisture plumes will bring enhances precipitation 
+across the Pacific Northwest and California through next week. 
+Periods of heavy rainfall, mountain snow, and gusty coastal winds 
+will be possible. Farther south and east, a southern-stream trough 
+will support showers and thunderstorms across the Southern Plains 
+into the Gulf Coast/Southeast through mid to late week. Across the 
+northern tier, shortwave energy rotating through the broader 
+cyclonic flow will support isolated showers across the Northern 
+Plains into the Great Lakes and Northeast. Some rain and mixed 
+precipitation will be possible across colder interior locations, 
+with lake-enhanced precipitation downwind of Great Lakes. 
+
+
+
+...Guidance/Predictability Assessment...
+
+The latest models show decent agreement with the northeastern 
+Pacific trough bringing a overall wet pattern across the West.,
+although uncertainty remains concerning the timing, orientation 
+and magnitude of individual moisture plumes. Models also do a 
+decent job with capturing the eastern U.S. trough, but the GFS 
+seems to remain an outlier for the embedded shortwave features 
+early in the period. Additionally, the deterministic models show 
+uncertainty with the progression of the southern- stream across the
+southern Plains. The ensemble guidance depicts increasing 
+precipitation potential across the southern Plains and portions of
+the Lower Mississippi Valley. Given the reasonable agreement of 
+the large-scale features and the ensemble means smoothing some of 
+the small-scale differences, the forecast favored a multi-model 
+blend through midweek with less weight on the GFS, while utilizing 
+the ensemble means towards the weekend. 
+
+
+
+...Weather/Hazards Highlights...
+
+A prolonged period of unsettled weather is expected across the
+Pacific Northwest as successive Pacific disturbances and
+atmospheric river moisture plume approach the region.
+Southwesterly winds will transport moisture towards the Pacific 
+Northwest coast bringing enhanced precipitation by midweek. 
+Towards late week into the weekend, another surge of moisture will 
+be possible, bringing chances for rain further inland into 
+Intermountain West and California. Higher elevations will remain 
+susceptible to mountain snow as cooler air accompanies individual 
+frontal passages. Additionally, strong gusty winds may develop 
+along the coast, as periodic surface lows develop and move towards 
+the Pacific Northwest and northern California. By late week the 
+broader Pacific trough will progress inland. Increasing moisture 
+and forcing will support showers and thunderstorms chances across 
+the Southwest/Four Corners. 
+
+The southern-stream trough ejected from the base of the broader
+northeastern Pacific trough will support additional showers and
+thunderstorms across portions of the Southern Plains into the Gulf
+Coast/Southeast through midweek. Across the Mid-Atlantic/Ohio 
+Valley, lingering frontal boundaries and shortwave disturbances 
+may support scattered showers from mid to late week. 
+
+Farther north, periodic shortwave troughs moving along the northern
+periphery of the upper ridge may produce isolated showers across
+portions of the northern tier. Furthermore, lingering cyclonic flow
+and the shortwave troughs will support scattered rain showers and
+potentially some mixed precipitations across the Great Lakes and 
+Northeast. Cooler air accompanying passing disturbances may also
+support lake-effect showers downwind of the Great Lakes. As the
+upper trough pushes farther east through the weekend, precipitation
+chances should begin to decrease across the Great Lakes into 
+Northeast. 
+
+
+
+Oudit
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

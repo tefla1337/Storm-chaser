@@ -1,0 +1,84 @@
+FXUS65 KSLC 212356
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+456 PM MST Sat Nov 21 2026
+
+.KEY MESSAGES, Issued 1142 AM MST Sat Nov 21 2026...
+
+
+- A cool and stable airmass will settle across the region through
+  the weekend.
+
+- A weak weather system will bring a chance of snow showers mainly
+  to northern Utah Monday, with little if any accumulation. 
+
+- Another weak system is forecast to cross the region on
+  Thanksgiving. This will bring a small chance for valley rain and
+  mountain snow to northern Utah, while southern Utah remains
+  largely dry.
+ 
+&&
+
+.DISCUSSION, Issued 1142 AM MST Sat Nov 21 2026...
+Shortwave ridging building into the Great Basin will
+bring large scale subsidence across the forecast area through the
+remainder of the day. Lingering show showers continue to wane late
+this morning, and will end by early afternoon as this upstream
+ridge continues to build east. As such, aLlowed the remaining 
+winter wx headlines to expire as scheduled. With temperatures. A
+cool and increasingly stable airmass settling in across the
+forecast area will keep daytime temperatures several degrees below
+normal for the latter portion of November. Temperatures tonight
+will trend a few degrees warmer across southern Utah, and will
+remain above freezing across lower Washington County, thus no
+additional freeze products are anticipated.
+
+The upstream shortwave ridge will move east on Sunday allowing
+southwesterly flow to overspread the forecast area in advance of
+an approaching shortwave trough. The resultant warming trend will
+push daytime temperatures back near climo Sunday. This
+progressive, moisture starved trough quickly translate across the
+region Monday, bringing a chance for mainly mountain showers with
+minimal accumulation. 
+
+Longwave ridging is forecast to build across the region for the
+middle to latter portion of the week. A splitting shortwave trough
+fighting its way through this mean ridge position is forecast to 
+translate through the Great Basin region late Wednesday into 
+early Thanksgiving Day. Given the splitting nature of this wave, 
+forcing/moisture will remain limited, and like the early week 
+system, the chance for precipitation is low (20-30%) and largely 
+confined to northern Utah.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will persist for the KSLC terminal through the 
+period. Dry conditions will continue with mid level clouds 
+remaining. Winds will gradually transition to light southerly flow 
+this evening and persist overnight and through much of the day 
+tomorrow.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist for 
+the entire airspace through the period. Dry conditions will continue 
+with mid level clouds increasing. Winds will be light and diurnally 
+driven.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

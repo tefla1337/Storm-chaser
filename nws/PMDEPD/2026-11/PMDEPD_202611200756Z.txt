@@ -1,0 +1,106 @@
+FXUS02 KWBC 200756
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+256 AM EST Fri Nov 20 2026
+
+Valid 12Z Mon Nov 23 2026 - 12Z Fri Nov 27 2026
+
+
+...Wet Pattern again for Northern California/Pacific Northwest...
+
+...Coastal low pressure system could bring unsettled weather to 
+the East heading into Thanksgiving...
+
+
+...Overview...
+
+The mid-level pattern begins with the base of a deep low dragging
+across the Great Lakes and Northeast early next week. This should
+eventually phase with the coastal system that impacted Florida and
+the Southeast Coast this week. Meanwhile, a shortwave trough 
+ejects out over the Plains and amplifies over the Midwest. This
+disturbance may produce an East Coast low pressure system that
+brings impacts to the Eastern third of the country late next week.
+A deep East Pacific trough brings another round of precipitation
+and gusty winds to the West Coast between Monday and Wednesday.
+
+
+...Guidance/Predictability Assessment...
+
+Models are fairly agreeable on the presence/movement of a transient
+trough as it propagates through southeast Canada and the Northeast.
+The deterministic Canadian deviates from model consensus on day 3
+so it isn't included in the blend. The deterministic GFS and GEFS
+split from the Euro suite and AIGFS/AIGEFS when depicting the 
+evolution of a trough that ejects out into the Plains on day 4. The
+GFS is notably slower than the Euro suite in the handling of the
+amplifying trough over the eastern half of the country mid-to-late
+week. Thus, the Euro suite, along with the AIGFS/AIGEFS were
+favored in the blend throughout the medium range period.
+
+
+...Weather/Hazards Highlights...
+
+A departing system will produce some lingering rain showers over 
+New England on Monday, while winds continue into Tuesday.
+Meanwhile, some light snow showers may develop along a stalled 
+front over the Northern/Central Plains.
+
+A coastal low is currently forecast to develop right off of the
+Southeast Coast by the middle of the week and bring another round
+of rain showers and gusty winds to the East Coast through
+Thanksgiving. A shallow, yet efficient, pool of cold air may work 
+its way into the Appalachians and interior Northeast to aid in
+producing some minor wintry precipitation over those areas on 
+Wednesday and Thursday. This aspect of the forecast is still 
+uncertain based on the timing spread, but should come into better 
+focus in the coming days.
+
+Elsewhere, a deep Eastern Pacific low pressure system will likely
+bring heavy rainfall and strong winds to the West Coast on Tuesday
+and Wednesday, while the aforementioned system moves onshore. Snow
+levels will likely be too high at the outset to cause serious 
+impacts to any of the passes in the West, but the highest 
+elevations will probably get hit with heavy snow once the upper
+trough moves overhead.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

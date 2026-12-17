@@ -1,0 +1,108 @@
+FXUS65 KSLC 231148
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+548 AM MDT Fri Oct 23 2026
+
+.KEY MESSAGES, Issued 1040 PM MDT Thu Oct 22 2026...
+
+
+- Heavy rain has mostly ended over southern Utah, but Areal Flood
+  Warnings remain in effect for areas that continue to have
+  elevated flows. 
+
+- Precipitation will continue to become increasingly focused over
+  northern portions of the area tonight into Friday morning. This
+  will bring accumulating snow to the higher terrain, with
+  accumulations of 1 to 4 inches likely above 9000 feet. There is
+  a chance of locally higher amounts for favored locations.
+
+- Cool and somewhat unsettled conditions will continue this
+  weekend, with the best chance of precipitation over southern
+  Utah. A more active pattern is expected to persist into the
+  upcoming week. 
+
+&&
+
+.DISCUSSION, Issued 1040 PM MDT Thu Oct 22 2026...
+An unusually moisture rich southerly flow persists
+over Utah and southwest Wyoming this evening ahead of a splitting
+Pacific low centered over the Great Basin. The northern portion of
+this split is nosing into western Utah and will move northeast
+across the area through Friday morning. Earlier rain, heavy at
+times, was focused over central and southern Utah, where the best
+jet support was located. However, the movement of the northern
+branch of the trough is moving the best instability over northern
+Utah and southwest Wyoming, which will be the focus of
+precipitation during the overnight hours. While there will be some
+embedded heavier rates, the precipitation will overall be more
+stratiform in nature, leading to less of a risk of flooding. With
+the risk of rain primarily leaving central and southern Utah
+tonight, have canceled the going Flood Watch. Areal Flood Warnings
+remain in effect for areas that continue to see higher flows. 
+
+Most precipitation will end across the area Friday morning, with
+some lingering moisture and instability over northern portions of
+the area, particularly near the Utah/Idaho border, keeping a
+threat of showers in the forecast through the afternoon. Highs,
+which have been on the mild side all week, will tend to run 5-10F
+across the area, with the greatest departure from normal over
+southern Utah. 
+
+As the northern branch of the splitting low exits into Montana and
+beyond, the southern branch of the trough is expected to slowly
+track across the Desert Southwest over the weekend. This will keep
+things relatively cool with continued unsettled weather. Scattered
+showers will primarily be focused over southeast Utah on Saturday,
+with the threat spreading into the higher terrain of northern Utah
+by Sunday with the low expected to make a northeastward jog.
+
+By Monday, high temperatures are expected to return to near
+seasonal normals as weak ridging moves overhead, most likely bring
+a dry day to the area. However, with no blocking ridge along the
+Pacific coast, the storm track will remain open for much of the
+upcoming week, most likely resulting in a wetter than normal
+period for Utah and southwest Wyoming. There is still considerable
+ensemble spread with regard to the potential timing, track, and
+strength of any individual systems, however, so while confidence
+is high in an active pattern continuing, confidence remains low on
+the potential impacts for the area. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...After a quiet morning, another round of scattered showers and 
+isolated thunderstorms will develop after 20z, continuing 
+intermittently until 06z this evening. Breezy southerly winds this 
+morning will gradually decrease, with high uncertainty in wind 
+direction after 20z. Outside of any shower outflow, which may 
+briefly change wind direction, winds will likely remain southerly 
+through the afternoon, switching to northwesterly sometime after 00-
+02z. VFR conditions will prevail.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Showers will continue to 
+decrease in coverage across northern UT through the morning, with 
+another round developing after 16z in far NW-UT and arriving into 
+the Wasatch Front after 20z. Southwesterly flow statewide will 
+gradually decrease through the afternoon, with sites slowly 
+transitioning to light out of the northwest during the evening and 
+overnight hours. VFR conditions will prevail for most sites, with 
+occasional MVFR CIGs/VIS under heavier rain showers.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,117 @@
+FXUS65 KBOU 162352
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+452 PM MST Wed Dec 16 2026
+
+.KEY MESSAGES... 
+
+- A weak low pressure system will move across the area Thursday
+  evening with flurries for the mountains and gusty winds. 
+
+- Above normal temperatures for the weekend and into Monday with
+  temperatures in the upper 50s and low 60s across the plains. 
+
+- A low pressure system will move across Colorado Monday night
+  through Tuesday night. There is high confidence this system will
+  bring chilly air but there is low to medium confidence in
+  snowfall amounts across our area. 
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 207 PM MST Wed Dec 16 2026
+
+Water vapor imagery shows a shortwave trough over Kansas and 
+Oklahoma and the impacts from this departing system are beginning
+to weaken. There are still strong winds across the eastern plains
+of Colorado with a few spots in Lincoln County still reporting
+around 50 mph gusts with most locations across the plains seeing 
+gusts in the 40-50 mph range. With the pressure gradient 
+decreasing and the subsidence on the backside of the departing 
+system decreasing, the winds are expected to weaken this afternoon 
+and the High Wind Warning has expired on time. Otherwise, the 
+subsident flow will lead to dry conditions for the rest of today 
+and tonight. 
+
+Another shortwave trough will move from the Pacific Northwest across 
+northeast Colorado on Thursday. This trough will have very limited 
+moisture associated with it and limited forcing as well. There will 
+be a cold front that will move through northern Colorado Thursday 
+evening. It's possible a few flurries fall in the northern mountains 
+Thursday evening and PoPs were increased from near 0 to around 10-
+20%. A few flakes may also fall across the far northeastern plains. 
+No snow accumulation or roadway impacts are expected from these snow 
+showers. Winds will be gusty in the mountains and foothills ahead of 
+and behind the front with gusts around 50 mph. The plains will not 
+be as gusty as gusts will reach 35 mph mainly Thursday night. 
+
+Friday through Monday will see ridging develop and strengthen over 
+Colorado. This will lead to a long period of dry weather with 
+warming temperatures. Highs across the plains will reach the 60s on 
+Sunday and Monday. Record highs are in the upper 60s each day so, at 
+this time, no records are expected but highs may come close. 
+
+There will be a broad trough that moves through Colorado late on 
+Monday and into Tuesday. There is high confidence that this trough 
+will bring a chilly airmass. It's possible that highs across the 
+plains stay in the teens next Wednesday with lows reaching the 
+single digits or even slightly below 0. There is medium confidence 
+that the mountains will see moderate snow accumulations from this 
+event. The I-70 corridor mountains will see higher snow amounts 
+than the far northern Colorado mountains. This system will likely 
+bring snow to the plains but there is low confidence in the 
+snowfall amounts. Right now, the majority of ensemble members show
+a light snow event with the Palmer Divide potentially seeing 
+moderate amounts. If this system were to strengthen beyond what 
+models currently have and become more cut-off, there is a chance 
+higher amounts could occur. In addition, if the system tracks 
+farther north, higher snowfall amounts would occur. On the other 
+hand, model guidance shows the cold air moving quickly across 
+eastern Colorado and may push the temperature gradient farther to 
+the south of our forecast area and therefore would push the entire
+system to the south. That would lead to lower snowfall amounts 
+for the plains of our forecast area and climatology would favor a 
+more southerly track during late December. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Friday/...
+Issued at 432 PM MST Wed Dec 16 2026
+
+VFR conditions expected through the TAF period. 
+
+Current NE winds at KDEN are expected to start to move clockwise
+towards the SE within the next hour. KAPA has already seen the SE
+transition, and KBJC is currently light and variable. 
+
+Both KDEN/KAPA should see southerly winds settle in by the early
+evening (around 2Z), with a slight uptick in wind speeds 
+(8-10kts) sticking around for the overnight hours. KBJC, is a 
+little more uncertain as guidance has gusty (25-35kt) westerly 
+winds just west of the airfield through around 9Z tonight, with 
+generally light and variable winds portrayed across the airfield. 
+While confidence is low, there is certainly a non zero chance a 
+few westerly gusts make their way across the field through late 
+tonight. The best timing would be between roughly 3Z-6Z, though 
+confidence is too low to include in the TAF at this time. 
+
+For Thursday, a few hours of light and variable winds are likely
+beginning by 15Z-17Z at KDEN/KAPA. Northerly winds are then
+expected by 20Z-21Z, increasing to ~9-12kts for the afternoon. A
+cold front is then anticipated to bring gusty (25-35kt) NW to N 
+winds between 2Z-3Z, with clouds lowering to around 9,000' AGL by 
+late Thursday night. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Danielson
+AVIATION...9

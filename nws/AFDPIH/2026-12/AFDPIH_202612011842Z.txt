@@ -1,0 +1,89 @@
+FXUS65 KPIH 011842
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1142 AM MST Tue Dec 1 2026
+
+.KEY MESSAGES...
+
+- Light to moderate rain and snow increases tonight through 
+  Wednesday morning
+
+- Next round of precipitation arrives Friday
+
+- Expect rain and snow through most of the upcoming weekend
+
+&&
+
+.DISCUSSION...
+Issued at 1104 AM MST Tue Dec 1 2026
+
+Split flow will continue to shift east across the western U.S.
+through tomorrow evening. The bulk of this storm and moisture
+remains to our south, and the cause for the very heavy rain and
+extreme impact event across portions of California. The low will
+stay to our south, but enough moisture will lift north across
+eastern Idaho tonight and Wednesday morning to produce a decent
+band of rain and snow. There are some subtleties in placing 
+where the band, but it appears the main idea is from the eastern
+highlands back into the Snake Plain. Some of the higher 
+resolution models are pulling it back farther south and west 
+into the Magic Valley, with some bleedover into the adjacent 
+bench areas on both sides of the Plain. Using the WPC 
+precipitation forecast along with some adjustments due to 
+terrain influence, the latest forecast has a band of 0.20-0.40" 
+of moisture with upslope pushing 0.50-0.60" across higher 
+terrain around Island Park and into Yellowstone. Otherwise, we 
+are expecting anywhere from a Trace up to 0.20". Snow levels are
+going to be tricky within the heavier band of precipitation. 
+Outside of the main band, snow levels will be as high as 
+6000-7000ft. Under the band, we pushed snow levels down about 
+1000ft to 5000-6500ft. The concern is that the Blend of Models 
+is driving snow levels in that area down to below 5000ft, which 
+means we COULD see snow across the Snake Plain especially across
+the Arco Desert. Right now, we are keeping any appreciable 
+accumulations under 3" except for higher elevations around 
+Island Park, where they are pushing 4-5". It is going to be a 
+very fine line under the heavier band between a cold rain, a 
+mix, and potentially 1-3" of very wet snow...which could impact 
+morning road conditions. Rain and snow will quickly taper off 
+during the afternoon. 
+
+Dry conditions are expected Wednesday night through early
+Friday. Just like this storm, we expect the one coming through
+for Friday and the weekend to split. With the main low currently
+depicted to drop south of the state (just how far south is the
+$64,000 question), it looks like the bulk of the precipitation
+outside of the central mountains. Stay tuned. 
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1029 AM MST Tue Dec 1 2026
+
+VFR conditions expected to hold through the early afternoon, but
+moisture and thicker cloud cover is beginning to increase as
+deeper moisture arrives from the south-southwest. Initial bands
+of precipitation timed out with hi-res model guidance, showing
+arrival at or just after 00z for most ports. Some of the
+embedded showers could be efficient enough to drop vis/cigs
+enough into MVFR temporarily...at least initially...thus the
+inclusion of some tempo groups. Temps should be warm enough to
+support rain only across the eastern Idaho ports, but as the
+moisture pivots and colder air filters in Wednesday morning, we
+may see a quick transition over to snow, particularly for DIJ
+and IDA. Have included at least some mention of -SN for these
+locations. Winds are generally expected to be light throughout.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...TAX

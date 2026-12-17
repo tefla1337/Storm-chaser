@@ -1,0 +1,90 @@
+FXUS65 KPIH 270548
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1048 PM MST Thu Nov 26 2026
+
+.KEY MESSAGES...
+
+- Light snow at higher elevations tonight into early Friday
+
+- Stronger surge of moisture arrives Friday night into early
+  Saturday. Minor travel impacts possible over Galena Summit
+  with around 6" of snow at the pass.
+
+- Unsettled conditions continue late Sunday into next week, with
+  snow at higher elevations.
+
+&&
+
+.DISCUSSION...
+Issued at 118 PM MST Thu Nov 26 2026
+
+East Idaho is under the influence of a shortwave passing to the
+north. Nose of moisture rides the shortwave into the central
+mountains this afternoon, then spreads east to the Divide and
+eastern highlands overnight. Warm nose raises snow levels,
+keeping accumulating snow above 6500 ft. Initial round of
+moisture is light. Second shortwave brings stronger surge of
+moisture late Friday through Saturday morning, with continued
+warm snow levels. West to northwest flow favors orographic
+precipitation mainly across the central mountains and eastern
+highlands, but we could see light precipitation across the rest
+of the forecast area late Friday night. Have nudged QPF amounts
+upwards slightly especially where higher confidence in
+orographic influence exists, and low-end probability amounts have 
+increased. This has resulted in a slight 1bump in snow totals, 
+especially across higher elevations above pass level.
+Total accumulations still ranging right around 6" for Galena
+Summit through Saturday morning. Further east, portions of the
+Big Holes and the higher elevations bordering Yellowstone
+ranging 6-10". This is still borderline for travel impacts, so
+will continue to hold off on headlines. Cold front and shortwave
+axis pass through early Saturday, pushing precipitation east of
+the region through the day. East Idaho under the influence of
+progressive ridge shifting across the region through Sunday. The
+next system arrives Sunday night through Monday for another
+round of higher elevation snow. Following rather quickly, models
+still favor development of split flow with the main low shifting
+inland well south of Idaho. Ensemble clusters agree on the
+development of the split, but are slightly off on depth and
+timing. NBM carries higher PoPs Tuesday into Tuesday night as
+the split develops, then pulls the precipitation south Wednesday
+and beyond. Despite the high chances, QPF amounts remain light
+at this time.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SATURDAY/...
+Issued at 1037 PM MST Thu Nov 26 2026
+
+A weak upper level trough will be moving through the mean upper
+level WNWly flow. For most of tonight, the precipitation will
+only appear in the central Idaho mountains and the upper Snake
+River highlands. With KSUN south of the pass, it will be in a
+precipitation shadow for a while, and for KDIJ the precipitation
+will be VCSH until the lower layers moisten up. There is
+something of a break late tonight, then in the late morning the
+SHRA strengthen and wind gets gusty everywhere. This is when
+marginal VFR due mainly to CIGs develops at KSUN, KIDA, and 
+KPIH. KBYI is far enough south to miss this amount of
+cloudiness. KDIJ develops in the early afternoon due to it being
+east-most and farthest from the trough. KDIJ is where IFR is
+possible due to VSBY; must watch the temperatures there for SHRA
+versus SHSN. As the trough passes, there will be a wind shift,
+gut only KSUN with its 30 hour TAF catches it, shortly after
+28/06Z for that airport, and hours later for the other
+airdromes. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...Messick

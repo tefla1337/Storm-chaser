@@ -1,0 +1,77 @@
+FXUS65 KPIH 221940
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1240 PM MST Sun Nov 22 2026
+
+.KEY MESSAGES...
+
+- Cold and cloudy with light precipitation through Tuesday
+  night.
+
+- Still about a 30 percent chance of precipitation Thanksgiving
+  Day mainly over higher elevations. Breezy but not windy 
+  conditions expected.
+
+- Thanksgiving weekend has similar chance of precipitation for
+  Saturday, Saturday night, and Sunday.
+
+&&
+
+.DISCUSSION...
+Issued at 1240 PM MST Sun Nov 22 2026
+
+Radar imagery showing light returns across more of East Idaho 
+than expected, but surface observations indicating amounts so 
+far have generally been flurries or trace amounts. Higher 
+returns still on track to impact the central mountains 
+especially overnight with second surge of showers into the 
+region. Accumulations remain light, with up to 3" of 
+accumulation through Monday across the higher elevations of the 
+Sawtooths and ranges surrounding the Wood River region. 
+Elsewhere, flurries are the general expectation, though a few 
+locations could see a light dusting even down to valley floors 
+especially overnight. This shortwave feature shifts through the 
+region during the day Monday, allowing a ridge of high pressure 
+to cross the region through Tuesday for dry and continued chilly
+conditions. 
+
+Models have shifted on the details regarding the next set of
+systems arriving for the Thanksgiving holiday. The GFS is still
+indicating an open semi-split trough that loses its moisture as
+it reaches Idaho Wednesday, and the ECMWF is now following the
+same idea. Both models introduce zonal flow for Thanksgiving
+day, which transitions into a moist northwesterly flow by
+Friday. Ensemble means support a continued chance for light
+mountain snow each period Thanksgiving day through the weekend.
+A mix of valley rain/snow or snow will be possible at times as
+well. At this time precipitation amounts do not look impactful,
+but the mountain snow could produce travel inconveniences at
+times, especially if the scenarios lean toward higher-end
+probabilities for any particular day. 
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z MONDAY/...
+Issued at 1032 AM MST Sun Nov 22 2026
+
+Main impact today is some light snow showers as first wave
+slides through Idaho with some occasional MVFR ceilings mainly
+expected at SUN and DIJ. Expect a break tonight then another
+wave likely causing more snow Monday morning and have after 12Z
+in SUN and DIJ with MVFR to IFR ceilings and vicinity the other
+three sites with MVFR ceilings as well after 12Z. Winds expected
+to be light through Monday morning.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...GK

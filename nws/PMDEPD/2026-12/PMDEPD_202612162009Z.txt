@@ -1,0 +1,124 @@
+FXUS02 KWBC 162009
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+309 PM EST Wed Dec 16 2026
+
+Valid 12Z Sat Dec 19 2026 - 12Z Wed Dec 23 2026
+
+...Upper trough moving through the western U.S. will bring in a
+weak/moderate AR, high winds in the Rockies/High Plains, and 
+cooler temperatures...
+
+...Widespread rain could be heavy in the Southeast by Wednesday,
+with uncertain winter weather potential on the backside...
+
+
+...Overview...
+
+Relatively flat upper-level flow this weekend will transition more
+amplified into next week, as a trough comes into the West early
+next week and deepens considerably as it moves across the Rockies
+and Plains into midweek, bringing precipitation with and ahead of
+it. Rain chances become more widespread by Tuesday-Wednesday in the
+east-central to eastern U.S. as the trough taps into Gulf moisture,
+while there is very uncertain potential for snow on the backside.
+The trough carrying a strong cold front ahead of it will transition
+temperatures from above normal to below normal from the western to
+central U.S. early-mid next week.
+
+
+...Guidance/Predictability Assessment...
+
+The relatively flat flow this weekend does have a few embedded 
+shortwaves: a southern stream one moving quickly through the TN 
+Valley/Southeast on Saturday, another southern stream one moving 
+through Mexico and merging with the mean flow likely in Texas 
+Sunday, and a northern stream one across the Great Lakes. There is 
+some model convergence in the 12Z runs with the Southeast 
+shortwave, as the GFS trended faster and the ECMWF trended slower.
+
+Then there is good model agreement for the primary longwave trough
+axis to reach the West Coast later Sunday and continue eastward 
+while deepening through the week. What is less certain is the 
+positioning of shortwaves within the trough and if/how much stream 
+separation occurs within it, and how those differences affect 
+surface lows spinning up along the associated cold front. Overall 
+the model differences are not too large, and are generally carrying
+a phased deep trough (less stream separation), especially now that
+the 12Z GFS is more phased than its previous runs. This also means
+the 12Z GFS is weaker and thus more like consensus with a 
+secondary surface low spinning up somewhere near the south-central 
+Plains by Wednesday. But even the smaller scale differences will 
+affect precipitation placement and types, making potential central 
+U.S. snow rather uncertain. The AIFS and its ensemble have been
+persistent with a snowy central U.S. system, more so than other
+models, so continue to monitor how the forecast evolves.
+
+Thus the WPC forecast was based on a blend of the dynamical and AI
+guidance through the period, with some ensemble mean inclusion by 
+the latter period to minimize individual model differences.
+
+
+...Weather/Hazards Highlights...
+
+A weekend shortwave will allow for light to moderate rain and snow
+across the Upper Midwest to Great Lakes region this weekend, with 
+lake enhancement likely in favored areas. Meanwhile, south/coastal 
+Texas could see rain this weekend as southern stream energy moves 
+through, but with uncertainty in how much falls onshore vs. 
+offshore.
+
+On the larger scale, an atmospheric river of weak to moderate 
+strength will impact the Pacific Northwest on Saturday and 
+spreading into northern California on Sunday. Localized flooding is
+possible especially considering the wet short range period. 
+Precipitation potential will continue across the Great Basin and 
+northern and central Rockies/Plains. Periods of mountain snow could
+impact travel through higher-elevation passes, and the deepening
+trough will gradually lower snow levels. Periods of gusty winds 
+may develop along the Rockies/Plains into early next week as well.
+
+As the trough continues to progress eastward, the associated 
+frontal boundary will progress towards eastern U.S. The boundary 
+will interact with southerly flow and Gulf moisture on Tuesday and
+Wednesday, leading to widespread showers and possible 
+thunderstorms across central/southern Plains into much of the East,
+with possible heavy rain. The most uncertain part of the forecast
+will be the potential for snow on the backside of the system,
+potentially across the central U.S. to Midwest. 
+
+Well above average temperatures will traverse from the western and
+central U.S. this weekend across the central to eastern U.S. next 
+week. Temperatures will be more like October as highs in the 50s 
+reach South Dakota to the Great Lakes region. Meanwhile cooler than
+average temperatures are forecast to filter into the West early 
+next week and reach the High Plains midweek behind the strong cold 
+front with the upper trough.
+
+
+Tate/Oudit
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

@@ -1,0 +1,83 @@
+FXUS02 KWBC 041643
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1143 AM EST Fri Dec 4 2026
+
+Valid 12Z Mon Dec 07 2026 - 12Z Fri Dec 11 2026
+
+...Northwest and South/Southeast/East U.S. Storm Threats...
+
+
+...Pattern Overview and Guidance/Predictability Assessment...
+
+Latest model guidance continues to improve in regards to the
+progressive and active pattern, with multiple shortwave
+disturbances translating through the northern Pacific and
+subsequently interacting with downstream troughing across the
+central and eastern U.S. The models also continues to support
+active weather across the Pacific Northwest and the
+South/Southeast. Uncertainty arises regarding the timing, 
+amplitude and evolution of individual disturbances. As the 
+shortwave energy progresses inland, increasing precipitation 
+coverage and enhanced winds are possible farther into interior 
+Northwest, with additional uncertainty surrounding the evolution of
+downstream frontal systems and associated terrain- enhanced 
+snowfall. There also seems to be a signal for a coastal low 
+developing and tracking along the Southeast and East Coast later 
+next week but uncertainty remains regarding this feature. The WPC 
+forecast favored a multi- model blend of deterministic and AI 
+guidance, while incorporating the ensemble means towards midweek. 
+
+...Weather/Hazards Highlights...
+
+Multiple dynamic Pacific systems will focus deepest moisture into
+the Pacific Northwest next week in a heavy precipitation pattern.
+additional precipitation and enhanced winds should also spread 
+broadly inland across the Northwest U.S. later next week with 
+downstream system translation to include enhanced terrain snows
+with frontal/low system approach and cooling/unsettling passage.
+
+Meanwhile, a leading upper trough and surface system and widespread
+enhanced precipitation and winds will swing through a cooling  
+Northeast/East early next week. Additional and ample upper trough 
+energies will progress across the nation toward the South and East
+mid-later next week. This seems likely to lead to subsequent 
+organized system development and enhanced moisture inflow/rainfall 
+potential emergence over the South/Southeast midweek and possible 
+East Coastal storm threats to monitor for later next week that 
+offers some cold air wintry potential wrapped back from the Great 
+Lakes and Appalachians into the Interior Northeast.
+
+
+Oudit/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+$$

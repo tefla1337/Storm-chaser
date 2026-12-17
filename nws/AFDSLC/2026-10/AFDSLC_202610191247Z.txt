@@ -1,0 +1,116 @@
+FXUS65 KSLC 191247
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+647 AM MDT Mon Oct 19 2026
+
+.KEY MESSAGES, Issued 1034 PM MDT Sun Oct 18 2026...
+
+
+- Isolated showers and thunderstorms are possible each afternoon
+  through Tuesday.
+
+- Widespread precipitation returns late Wednesday across southern
+  Utah, with coverage expanding northward through Friday. Many
+  areas will see precipitation accumulations between 0.5-1.5"
+  through this period, with locally up to 2.0-2.5".
+
+- The late week storm will also bring modest snowfall to the high
+  terrain across northern Utah on Friday, with 3-6" possible
+  mainly above 9000 feet.
+
+&&
+
+.DISCUSSION, Issued 1034 PM MDT Sun Oct 18 2026...
+Remnants of a weakening storm system across Arizona
+late this evening will lift across Arizona on Monday before
+crossing the Four Corners area Monday night. Precipitation from
+earlier today associated with pieces of this weakening system has
+largely moved out of the area, leaving behind some patchy stratus
+that is expected to linger across southern and central Utah
+overnight. On Monday, expect mainly isolated showers and 
+thunderstorms as lingering moisture interacts with some weak 
+instability. Most of these showers will remain confined over/near 
+the spine of Utah.
+
+Tuesday into Wednesday, expect a southwesterly flow to 
+progressively increase over Utah as a closed low slowly slides 
+down the California coast. This southwesterly flow will maintain 
+temperatures generally above climatological normals across the 
+area. Showers start to increase on Tuesday owing to upper 
+diffluence and increasing instability. Wednesday may see a bit of 
+a lull in precipitation until around midafternoon before 
+precipitation increases again from the south. As the storm system 
+moves inland on Thursday and across Utah on Friday, expect more 
+widespread precipitation to develop during this time. Eastern 
+Utah, especially, looks to catch the western edge of a moisture 
+plume originating near what is currently Hurricane Trudy. As 
+such, many areas are expected to see beneficial amounts of 
+precipitation, although some of the heavier showers and 
+thunderstorms could bring a threat of flash flooding, especially 
+in prone areas of southern and central Utah. The NBM continues to 
+indicate a broad area of 0.5 to over 1 inch of QPF in the valleys 
+and 1 to over 2 inches of QPF over the mountains for the Wednesday
+through Friday timeframe. 
+
+With cooler air arriving with the low late Thursday into Friday, 
+snow levels will lower, bringing accumulating snow to the 
+mountains. Latest deterministic GFS and EC bring H7 temperatures
+down as cold as -3 to -5C over northern Utah. Snow levels could
+potentially briefly reach 6.5kft, though most accumulations will 
+likely remain above 8kft. Around 3-6 inches still look like a good
+possibility over the higher ridgelines of the northern Utah 
+mountains (less over the central and southern mountains, given 
+that precipitation looks to largely favor northern Utah on 
+Friday).
+
+Beyond Friday, model spread increases. In particular, there 
+remains uncertainty regarding how much troughiness will linger 
+for Saturday, as it will have implications for additional 
+precipitation. The latest deterministic GFS and EC, however, have 
+both trended with the drier solution on Saturday. 
+
+
+
+&&
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will be maintained through the TAF period 
+under cloud cover with ceilings around 8-10kft AGL throughout much 
+of the day. Light southerly winds will become light and out of the 
+north around 22Z, however, there is around a 20% chance that winds 
+do not shift and south flow is maintained through the day.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected 
+across the forecast area, with increased cloud cover across much of 
+the area. Isolated to widely scattered rain showers are anticipated 
+throughout the day from about Millard County southward through the 
+late morning, expanding into portions of northern Utah late this 
+afternoon. Winds are expected to stay light and terrain driven for 
+many terminals across Utah and southwest Wyoming.
+
+&&
+
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Webber
+FIRE WEATHER...Gfecron
+HYDROLOGY...
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

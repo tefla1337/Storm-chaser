@@ -1,0 +1,111 @@
+FXUS02 KWBC 141943
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+243 PM EST Sat Nov 14 2026
+
+Valid 12Z Tue Nov 17 2026 - 12Z Sat Nov 21 2026
+
+...Rounds of precipitation in the West could include heavy rain and
+heavy mountain snow...
+
+
+...Overview...
+
+An amplified upper level flow pattern will be in place next week,
+as upper ridging tracks from the central to eastern U.S. while two
+rounds of troughing move through the West into the Plains.
+Widespread rain and mountain snow are likely across the West under
+the troughing, with some rain chances in the central U.S. ahead of
+it, increasing in scope and magnitude by late week. Additionally, a
+shortwave moving across Florida and easterly flow at the surface
+will provide support for showers and thunderstorms at least along
+Florida's east coast. Temperatures are forecast to warm to above
+normal in the eastern half of the U.S. under the ridge.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance is in good agreement as a first trough atop the West
+Coast states Tuesday lifts through the Intermountain West and
+north-central U.S. Wednesday-Thursday, while a downstream ridge
+displaces a southern stream shortwave and East Coast troughing as
+it tracks east. Model agreement remains reasonable through Thursday
+with the next upper/surface low moving into the West, but there is
+increasing spread in the timing of the upper low opening into a
+trough and moving eastward for Friday-Saturday. Recent 12Z guidance
+has mostly shown a faster trend in its movement compared to the
+past couple of model cycles. One exception is that the 12Z ECMWF
+remains on the slower side, but since even the EC-based AIFS is
+faster, prefer to lean toward this faster trend. Yet another upper
+low drops through the northeast Pacific by next Saturday. The WPC
+forecast favored a multi-model dynamical/AI blend early in the
+period, with increasing proportions of ensemble means and AI
+guidance as the forecast progressed and spread increased.
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of moderate to locally heavy precipitation are 
+forecast for the West as frontal boundaries and moisture plumes 
+affect the region. One relatively strong front will be moving 
+through the Intermountain West and Southwest on Tuesday, spreading 
+lower elevation rain and higher elevation snow across the region. 
+Light to moderate rain and snow could impact the northern Plains by
+midweek with rain farther south. Meanwhile, an upper/surface low 
+dropping through the northeast Pacific will carry an atmospheric 
+river into northern California Tuesday night and Wednesday, which 
+could lead to localized flooding. Widespread rain and mountain 
+snows are forecast to traverse the West Wednesday through Friday, 
+with potentially heavy snow amounts in the Sierra Nevada and east 
+into portions of Utah and the San Juans. Rain chances could get 
+renewed in the central U.S. ahead of the trough, with snow possible
+on the north and west side of a surface low later in the week as 
+well. The northern/central High Plains may need to monitor this 
+snow potential.
+
+A low pressure/frontal system traversing the Gulf to the south of 
+a broad east-central to eastern U.S. surface high will result in 
+rainfall spreading across Florida on Tuesday. Rain is forecast to 
+linger into at least the east coast of Florida (where the best 
+convergence is) for midweek and beyond. Localized flooding is 
+possible especially in urban areas. North of Florida, the East 
+Coast looks to stay dry.
+
+Cooler than average high temperatures will remain across 
+California into the central Great Basin underneath upper troughing 
+next week. The broad surface high centered in the Ohio Valley and 
+vicinity into Tuesday should cause chilly temperatures to linger in
+the South. Meanwhile the north-central U.S. can expect above 
+normal conditions Tuesday-Wednesday under the upper ridge, with 
+widespread highs in the 50s. The warmer than average temperatures 
+should gradually spread east and south later next week, moderating 
+conditions across the East for highs in the 60s as far north as the
+Ohio Valley and Mid-Atlantic.
+
+
+Tate/Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

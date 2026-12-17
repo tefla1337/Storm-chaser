@@ -1,0 +1,63 @@
+FXUS65 KPIH 300948
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+248 AM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Rain and snow today. Snow levels above 6 thousand feet by noon
+  perhaps starting near valley floors in the early morning. Some
+  travel impacts crossing mountain passes. 
+
+- Mainly dry Tuesday with rain and snow southeast Tuesday night.
+
+- Chances of precipitation Friday through Sunday.  
+
+&&
+
+.DISCUSSION...
+Issued at 233 AM MST Mon Nov 30 2026
+
+Upper level system pushing through eastern Idaho today with
+widespread rain and snow. Snow levels beginning near valley
+floors before 7 am quickly rising to around 6 thousand to 6500
+feet through the morning into early afternoon. Heaviest snow in
+the Sawtooths with up to 6 inches at pass level and generally 1
+to 3 inches below 6500 feet. Lighter snow in the eastern
+mountains. Snake River Plain and Magic Valley will see rain as
+well as mountain valleys by late morning. Drying overnight and
+dry conditions Tuesday with more rain and snow Tuesday night in
+the Snake River Plain and southern and eastern mountains. Dry
+conditions expected Wednesday and Thursday with a chance of rain
+and snow Friday through the weekend. No major storms expected
+with temperatures well above normal through next weekend.  
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 1005 PM MST Sun Nov 29 2026
+
+This next system is on our doorstep at the moment and will be 
+bringing changes to our terminals sooner rather than later. While 
+all are currently at VFR conditions, expect that to change 
+overnight, dropping to MVFR for all and then more likely IFR (if not 
+LIFR) CIGs and VIS where precipitation changes over to snow. This 
+change over is most likely at SUN, DIJ, and IDA. However, 
+temperatures have already dropped to 31 deg/F here at PIH, so 
+perhaps some -RASN is the more likely precipitation type. 
+Precipitation will come to an end in the second half of the day, but 
+it will take longer for CIGs to come back up.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...AMM

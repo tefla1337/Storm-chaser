@@ -1,0 +1,111 @@
+FXUS65 KSLC 270034
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+634 PM MDT Mon Oct 26 2026
+
+.KEY MESSAGES, Issued Issued by National Weather Service Grand Junction CO...
+
+
+- A couple of weak systems brushing northern Utah through mid-week
+  will keep temperatures seasonably cool, with mostly dry
+  conditions prevailing.
+
+- Two storm systems bring wetter weather back to the region Friday
+  into the weekend, with widespread precipitation through this
+  period resulting in an increased risk for flash flooding.
+
+- Colder air moving in Saturday into early Monday will result in 
+  lowering snow levels, allowing for accumulating snowfall 
+  generally above 8500 feet.
+
+&&
+
+.DISCUSSION, Issued Issued by National Weather Service Grand Junction CO...
+Generally benign conditions are expected for the
+first half of this week. While a couple weak systems are expected
+to brush northern Utah through mid-week -- the first moving 
+through overnight tonight, and the second late Tuesday into 
+Wednesday -- little impact is expected outside of a slight 
+cooldown and some isolated showers near the Idaho border.
+
+A more active pattern is expected late this week into the weekend
+as a couple stronger weather systems with more efficient moisture
+taps impact the region. The first system arrives Friday as a 
+shortwave ejects around the eastern periphery of a deepening 
+trough along the west coast. Increasing southerly flow aloft will 
+bring an influx of tropical moisture to the region, with PWAT 
+anomalies increasing to around 200-250% of normal across much of 
+southern and central Utah on Friday into early Saturday. There is 
+still quite a bit of spread on how much precipitation this system 
+brings to the region, with the 25th percentile showing next to 
+northing across much of Utah and southwest Wyoming, while the 75th
+percentile brings 0.3-0.5 inches to much of southern Utah except 
+upwards of an inch across the southern mountains. Given recent 
+rainfall across central and southern Utah, the flash flood risk is
+elevated Friday into Saturday despite this uncertainty. WPC 
+currently highlights much of southern Utah under a Marginal Risk 
+(Level 1 of 4) of excessive rainfall through this period.
+
+Ensembles show good agreement on a brief lull on Saturday 
+afternoon ahead of the second, more potent system. A strong 
+atmospheric river is expected to make landfall along the southern 
+California coast late Saturday, bringing a stream of very deep 
+tropical moisture that will overspread much of Utah and southwest 
+Wyoming on Sunday. Concurrently, an upper-level trough begins to 
+dig southward into the Great Basin, resulting in substantial 
+instability developing across the region. As such, ensembles are 
+in good agreement on this portion of the storm bringing widespread
+moderate to heavy rainfall to the region. While heavy rain is 
+likely across southern Utah, with a 75% chance to exceed 1" of 
+rain across much of the area through Monday morning, models show 
+quite a bit of spread in rainfall accumulations across central and
+northern Utah given some models indicate potential for a more 
+southerly track of deepest moisture. Across these areas, the 25th 
+percentile brings a widespread 0.2-0.5", while the 75th percentile
+indicates widespread accumulations of 1.0-1.5". 
+
+Cooler air moving in with the aforementioned trough on Sunday 
+will result in snow levels dipping around 8000-8500 feet. As such,
+accumulating snowfall is expected for all Utah mountains into 
+Monday morning. Current forecast indicates 3-6" of snow 
+accumulations between Sunday and Monday morning for elevations 
+above 8500 feet, with locally higher totals of 6-10" across the 
+central and southern Utah mountains and the Uintas. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will persist for the KSLC terminal through the 
+period. A shallow cold front will move through the terminal ~06Z 
+with a wind shift out of the north. There is ~15% chance of brief 
+showers, but most of this will stay well north of the terminal. 
+Another brief switch to southerlies will be possible in the early 
+morning before the diurnal north lake breeze sets back up during the 
+afternoon.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist for 
+the entire airspace through the period. A weak cold front will be 
+grazing this northern airspace overnight with isolated showers near 
+the Idaho border between 03-06Z. Only the northern terminals will 
+see a light northerly wind establish behind the front. Elsewhere 
+winds will remain primarily out of the south with light and 
+diurnally driven winds during the day tomorrow.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

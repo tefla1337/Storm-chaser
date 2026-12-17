@@ -1,0 +1,99 @@
+FXUS65 KPIH 151737
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1037 AM MST Tue Dec 15 2026
+
+.KEY MESSAGES...
+
+- Quick burst of snow and wind today including potential for
+  snow squalls
+
+- Look for mostly dry conditions midweek
+
+- Breezy along with increasing potential for rain and snow
+  heading into the weekend
+
+&&
+
+.DISCUSSION...
+Issued at 1112 PM MST Mon Dec 14 2026
+
+Quite a bit of fog or stratus remains across central and eastern
+Idaho early this morning. There has been and will continue to be
+pockets of light snow or freezing drizzle under the stratus
+deck until the front passes later today. The initial push of
+showers will arrive in the central mountains just before
+sunrise. The main frontal band will reach I-15 between 10am-
+Noon, and finally exit southeast Idaho around 3pm-4pm. We are
+also looking at a convergence band developing around Noon and
+clearing the Wyoming border just after sunset. The higher
+resolution models are showing typical mishandling of where to
+place the southern extent of this second band of precipitation.
+The RRFS and GFS do not drop it any farther south than Idaho 
+Falls to Palisades. The HRRR, Idaho Power WRF, and REFS take it 
+as far south as Fort Hall through almost Soda Springs. The Blend
+of Models keeps it farther north at the moment. The third issue
+today will be stronger winds along and behind the front. The
+strongest gusts will be 35-45 mph across eastern Idaho, with
+locally higher gusts likely. We do have a WIND ADVISORY in
+effect for the Snake Plain, Magic Valley, adjacent bench areas,
+and the South Hills. The biggest issue may end up being snow
+squalls associated with the front and perhaps even with the
+convergence band. The parameters are fairly high but it is not
+necessarily the perfect set up either. It will be something we
+will need to watch, especially with temperatures dropping behind
+the front in some areas leading to flash freeze for any snow
+falling or water on roadways. Snow amounts overall will be light
+EXCEPT for the Sawtooths and surrounding ranges, and the higher
+elevations of the eastern and southeast highlands. We are
+forecasting 2-5" in those locations with a few spots trying to
+eek out just above 6". Any wind will create some blowing and
+drifting conditions, especially in any squall situation along
+with low visibility. 
+
+Wednesday will be dry with high pressure briefly in control. A
+low sliding by to our north will produce some very light snow
+across portions of the central mountains and along the Wyoming
+border Thursday. We will see another pattern shift starting
+Friday and lasting into early next week. Strong west to
+northwest flow will help push temperatures up and ramp up winds
+across the state. Highs over the weekend jump back into the 40s
+and perhaps near 50 where downslope occurs. This will also direct
+a decent stream of Pacific moisture across central and eastern 
+Idaho. There has been some waffling, and not out of the 
+ordinary, on how far south to dip the pattern before shifting it
+north briefly. There has been a consistent signal for targeting
+the Sawtooths and surrounding ranges and across the eastern 
+highlands. We should see that shift north into Montana Sunday, 
+followed with low pressure sweeping back through southern Canada
+and the northern U.S. Monday.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1031 AM MST Tue Dec 15 2026
+
+Main impact will be early in TAF period 18Z through 00Z with 
+very strong cold frontal passage producing low ceilings and very
+low visibility in brief heavy snow and extremely strong winds. 
+Have tempo one half mile to one mile through 20 to 22Z at PIH,
+IDA, DIJ and BYI. And through 19Z at SUN. Have 25 to 30 knots
+sustained at PIH, IDA and BYI with gusts up to 40 knots through
+about 00Z. 15 to 20 knots and gusts 25 to 30 knots at SUN and
+DIJ. Winds will die down overnight in the 03 to 05Z time frame.
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 8 PM MST this evening for IDZ051-052-
+054>058.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...GK

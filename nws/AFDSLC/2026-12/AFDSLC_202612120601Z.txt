@@ -1,0 +1,120 @@
+FXUS65 KSLC 120601
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1101 PM MST Fri Dec 11 2026
+
+.KEY MESSAGES...
+
+- Cold air will settle into the area, with daytime highs Saturday
+  and Sunday near or below freezing for all areas except the 
+  lower southern Utah valleys. 
+ 
+- There is high confidence that lake effect snowfall will develop
+  tonight through Saturday. Confidence remains low in the precise
+  placement of the band, but it is most likely to impact areas 
+  south and southeast of the Great Salt Lake, with a high chance 
+  of locally significant totals for areas under any band that 
+  develops. 
+ 
+- A weak storm system may bring some light precipitation to far
+  northern Utah and southwest Wyoming Sunday into early Monday
+  with drier conditions expected to develop thereafter.
+
+
+&&
+
+.DISCUSSION...An upper trough continues to cross Utah and the 
+Rocky Mountain region this evening. The surface cold front has now
+made it almost all the way through southern Utah. With the front
+having outrun the upper dynamics, most of the precipitation near 
+the H7 baroclinic zone has tapered off with just isolated flurries
+noted on a few webcams across portions of central/southwest Utah.
+Meanwhile, across northern Utah, snow showers continue over/near 
+some of the northern Utah mountains owing to lingering instability
+and favorable orographics. Some showers have originated near the 
+GSL, but most have thus far been pulse-type showers rather than an
+organized lake band. These showers are expected to continue
+through much of the night and mostly favoring Davis and Weber 
+Counties, with some showers perhaps making it into far northern SL
+County.
+
+A trailing wave bringing a reinforcing shot of cold air to Utah on
+Saturday. Increasing lapse rates with this colder air is expected
+to bring some additional showers to the northern mountains and
+also increase the potential for lake effect snow. Hi-res models
+show a more organized banded feature Saturday morning, mainly
+impacting Davis and northeastern SL Counties. Then, as the flow
+turns more northerly, this band is expected to shift across the 
+SL valley through the afternoon, ending up near the Oquirrhs and 
+western part of the SL Valley Saturday evening before dissipating.
+As typical with lake effect snow, there remains much uncertainty
+regarding snow amounts. However, based on latest models, it 
+appears the most favorable area will be in the Davis County area.
+By the time an organized lake band might get into the SL Valley,
+the band looks to be transient and as such, would not bring
+significant snow to any one area. 
+
+Temperatures on Saturday and into Sunday will remain on the cold
+side. Most valleys outside of far southern Utah will fail to even
+reach above freezing through Sunday. Those areas that do will
+likely not exceed the mid 30s. In the valleys, these temperatures
+will be 5-10 degrees below climatological normals. Overnight,
+valley temperatures will be in the teens to mid 20s overnight, but
+by Saturday night, most valleys outside of far southern Utah are
+expected to fall into the low to mid teens.
+
+As the trough moves east of the area, moist warm advection will
+strengthen across northern Utah late Sunday into Monday. This will
+bring another round of snow to the area. Currently, probabilistic
+data favor sub-advisory snow amounts both in the mountains and 
+valleys for this event, although there is some model spread 
+regarding how long into Monday the snow will last.
+
+The pattern is expected to remain progressive through the coming
+week. The next storm system is expected on Tuesday. However,
+latest globals continue to minor out this trough, with it only
+grazing northern Utah. Consensus scenario at this time seems to be
+a mostly dry cold front moving into northern Utah on Tuesday with
+perhaps some snow near the Idaho border at best. Thereafter,
+models diverge more significantly on the evolution of the late
+week storm system. The 00z GFS is bringing an increasingly 
+favorable track for Utah while the EC maintains a cutoff low 
+solution, with various solutions noted in cluster analysis of 
+global ensembles.
+
+&&
+
+.AVIATION...
+KSLC...Predominant VFR conditions with west-northwest winds will 
+prevail overnight into Saturday morning, as lake 
+effect snow showers largely remain north and east of the terminal. 
+There is a 20% chance snow showers reduce CIGS/VIS into the MVFR or 
+IFR category through 18Z Saturday. These showers are expected to 
+spread over the terminal Saturday afternoon bringing periods of MVFR 
+to IFR conditions in light to moderate snow. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Snow showers will persist 
+overnight through much of the day Saturday, mainly east and 
+southeast of the Great Salt Lake, but also impacting KLGU and KEVW 
+at times. These showers will temporarily reduce CIGS/VIS into the 
+IFR categories with the potential for a quick inch or two on 
+untreated surfaces. KSVR and KPVU will likely remain west of these 
+showers until Saturday afternoon. VFR conditions will prevail across 
+southern Utah terminals through the period. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Seaman
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

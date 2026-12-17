@@ -1,0 +1,105 @@
+FXUS65 KSLC 231930
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1230 PM MST Mon Nov 23 2026
+
+.KEY MESSAGES...
+
+- A mostly quiet weather pattern looks to persist as systems 
+continue to move in from the west, then dip south after traversing 
+the Sierra range. 
+
+- Temperatures are expected to run near normal through mid-week, 
+then warming to 5-10F above normal through the remainder of 
+November. 
+
+- A signal exists for a return to an active pattern starting 
+December 1st, though many differences exist regarding trough 
+placement which would significantly impact the forecast yielding 
+great uncertainty. 
+
+&&
+
+.DISCUSSION...Currently, a weak mid-level trough is traversing east 
+across the Great Basin into the Southwest. Stronger ascent remains 
+further south across AZ, keeping most of UT and southwest WY dry and 
+cool. A light dusting of mountain snow looks to have occurred across 
+our southern UT mountains, though dry air and lack of meaningful 
+ascent has kept any precipitation confined much further south. 
+
+Transient ridging looks to develop across the Great Basin following 
+this system with quiescent weather expected to persist through at 
+least mid-week. Temperatures are expected to warm slightly through 
+mid-week, though will remain near-normal each day. Conditions are 
+forecast to remain dry and stable with terrain driven winds as a 
+result. 
+
+Come Thursday, a strong ridge of high pressure looks to develop 
+across the Eastern Pacific just off the coast of Baja California. 
+Additionally, numerous mid-level troughs look to eject east into CA. 
+Unfortunately, a split flow pattern looks to develop as this ridge 
+will shift these troughs north initially, will result in these 
+troughs digging south across the Sierra range into Southern CA and 
+AZ. This will yield weaker ascent across the forecast area and keep 
+colder mid-level temperatures further north resulting in less 
+precipitation occurring across the forecast area, if at all. This 
+pattern looks to persist through the end of November, keeping us dry 
+for the most part. Some perturbations look to split north through 
+the period yielding low PoPs across our northern UT high terrain 
+(~30%) which could result in some light mountain snow and perhaps 
+valley rainfall in the absence of meaningful large scale ascent. 
+
+Around the end of November into early December, ensemble guidance 
+continues to hint at a more active pattern raising PoPs in the 
+forecast CWA-wide. However, numerous caveats exist with this 
+forecast given large model spread down the line. While frequent 
+troughing is expected, ensemble guidance continues to struggle with 
+trough placement and whether they dive south across the Sierra range 
+or hold together further north. When looking at meteograms for 
+snowfall across the Cottonwoods, it becomes evident that the models 
+are rather uncertain yielding extreme differences in snowfall 
+accumulations, potentially as low as 1" to 40". When diving into 
+cluster analysis, it appears that the southern track is favored at 
+this time with around 60% of all members supporting this solution. 
+The forecast is expected to change as the month comes to an end, and 
+this forecaster certainly hopes that the southern track does not 
+continue to remain favored similar to last season. 
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will continue through the daytime and evening 
+hours, with fog development appearing more likely to return between 
+roughly 11-15z Tuesday. Fog may slosh back and forth depending on 
+prevailing wind direction; if even light northwest winds return, 
+this could produce IFR conditions over part of or all of the 
+airfield. If winds remain southeasterly through this period, fog may 
+be kept in the vicinity, with MVFR VIS over the airfield. Currently, 
+estimating a 70% chance of MVFR conditions and a 25% chance of IFR 
+conditions. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Most sites will see VFR 
+conditions and light, terrain-driven winds through the valid TAF 
+period. The only exceptions are where fog may redevelop early 
+Tuesday morning. At KLGU, there is a 20% chance of IFR conditions 
+(25% chance of IFR at KSLC, 20% chance of IFR at KOGD). The most 
+likely timing will be roughly 09-15z, with the highest chances 
+around 12-14z. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Worster
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

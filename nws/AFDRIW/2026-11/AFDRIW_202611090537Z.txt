@@ -1,0 +1,105 @@
+FXUS65 KRIW 090537
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1037 PM MST Sun Nov 8 2026
+
+.KEY MESSAGES...
+
+- Wind will decrease across central Wyoming tonight.
+
+- Apart from low shower chances (20%) across northwest Wyoming
+  on Tuesday, there is high confidence in continued dry weather,
+  occasional breezy afternoon winds, and above normal
+  temperatures Monday through Saturday.
+
+&&
+
+.UPDATE...
+Issued at 100 PM MST Sun Nov 8 2026
+
+Warm temperatures are on track for the day, having already
+reached well into the 50s and 60s for most areas, and Johnson
+County has reached 70 along the I-25 corridor. Humidity has
+remained mostly above 25 percent, but the breezy portions of
+Johnson County have fallen into the upper teens, so elevated
+fire concerns continue there for the rest of the afternoon.
+
+&&
+
+.DISCUSSION...
+Issued at 137 AM MST Sun Nov 8 2026
+
+The upper level ridge that was in place over Wyoming on Saturday has 
+begun to fold over and flatten as of 1AM. Water vapor imagery is 
+already showing more zonal flow across northwest Wyoming. By mid to 
+late morning, zonal flow will prevail across the state with a 
+surface high centered over Colorado. Although 700mb temperatures 
+will be in the 4C to 8C degree range, deep mixing is not expected 
+for most locations and these temperatures will likely not translate 
+to the surface. Nonetheless, another warm and dry day is expected 
+with highs in the 50s west of the Continental Divide and upper 50s 
+and 60s for most locations east of the Continental Divide. 
+
+Zonal flow aloft is forecast to strengthen throughout the day over 
+northern Wyoming. This is particularly favorable for gusty winds 
+across Yellowstone National Park and the Absarokas, around Dubois, 
+and for downsloping to occur off of the Bighorns into Johnson 
+County. Temperatures across Johnson County will have no issue 
+warming into the low 70s today with many locations seeing minimum 
+relative humidity values dropping into the 15% to 20% range. Gusty 
+winds are also forecast from South Pass to southeast Johnson County 
+and eastern Natrona County ahead of a weak cold front this evening. 
+Given the abnormally warm temperatures, low relative humidity 
+values, and breezy winds across Johnson County, elevated to near 
+critical fire weather conditions are expected this afternoon. 
+
+Zonal flow will remain present across the state on Monday with 
+breezy conditions across many of the same locations as today due to 
+fairly strong flow aloft. Most will see similar temperatures to 
+today and more dry weather on Monday. Johnson County will be the 
+exception due to forecasted 700mb temperatures being decently cooler 
+(1C vs the 8C today) behind this evening's cold front. There is 
+consensus amongst model guidance that a shortwave trough will 
+traverse the area on Tuesday. There is forecast to be just enough 
+moisture and orographic lift for light showers (20% chance) across 
+northwest Wyoming. Most will remain dry with warm temperatures and 
+breezy afternoon winds.
+
+Confidence continues to increase that an upper level ridge will 
+dominate the region Wednesday through Saturday. Current 700mb and 
+500mb temperatures accompanying this ridge are above the 90th 
+percentile of climatology. This means that dry weather and 
+abnormally warm temperatures will linger as we enter the middle of 
+November. In fact, the current forecasted highs in the 50s and 60s 
+are 10 to 20 degrees above normal. So if you are ready for the 
+cooler November temperatures, you will have to wait just a bit
+longer.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 1036 PM MST Sun Nov 8 2026
+
+VFR conditions are expected through the period. The breezy southwest 
+wind at KCPR will decrease early in the period but return by late 
+Monday morning. Otherwise wind will remain fairly light with gusts 
+under 20 knots. Other than passing high or orographic clouds, skies 
+will remain mostly clear. 
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+UPDATE...Straub
+DISCUSSION...Gerhardt
+AVIATION...Myers

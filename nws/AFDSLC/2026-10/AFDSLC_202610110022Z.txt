@@ -1,0 +1,169 @@
+FXUS65 KSLC 110022
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+622 PM MDT Sat Oct 10 2026
+
+.KEY MESSAGES, Issued 149 PM MDT Sat Oct 10 2026...
+
+
+
+- Widespread heavy rainfall is expected to occur across the
+  entirety of the forecast area starting Saturday
+  afternoon/evening as Tropical Storm Rachel transitions to an
+  extratropical system to our southwest and interacts with a
+  strong midlevel trough. Widespread rainfall amounts from 1-3"
+  are expected across much of the forecast area, with localized
+  amounts potentially reaching 4+" across locations such as higher
+  terrain locations across southwest Utah, the Book Cliffs, and
+  locations within and adjacent to the Bear River Range.
+
+- A wind threat is expected to accompany this system as it begins
+  to take on extratropical characteristics. Advisory level winds 
+  will begin to develop across most Utah valley locations starting
+  just after midnight tonight, becoming more widespread Saturday 
+  afternoon. Advisory level winds are forecast to remain in place 
+  through at least Monday afternoon. 
+
+- The potential for severe weather exists across southern and
+  eastern Utah Sunday into Monday morning. The primary threat will
+  be severe thunderstorm gusts and possibly isolated tornadoes.
+
+- Significant mountain snowfall is possible as a closed low moves
+  through Monday through Wednesday with areas that do well in
+  northerly/northwest flow receiving the highest amounts.
+
+&&
+
+.DISCUSSION, Issued 149 PM MDT Sat Oct 10 2026...
+Current radar analysis shows light showers with
+embedded thunder across central and northern Utah with more robust
+convection across southern Utah that has been producing
+0.25-0.5"/hour. Additionally, southerly winds are picking up ahead
+of an approaching trough. Gusts in the 40s and a few isolated 50s
+are noted across most of western Utah. These winds will continue
+through the evening and into tomorrow as remnants of tropical
+storm Rachel move into the area.
+
+Rachel is currently moving northwest toward the northern Baja
+California with an anticipated landfall overnight tonight. NHC has
+noted that Rachel has been tracking to the right of the forecast
+track which has shift the forecast track slightly more towards the
+east compared to yesterday when the center of circulation was
+expected to move through southern Nevada. Now that track is more
+likely moving through southwestern Utah. However, guidance still
+continues to struggle with the exact track, but regardless the
+impacts will primarily remain the same: widespread rain, heavy at
+times, strong southerly winds, and the potential for strong to
+severe thunderstorms.
+
+The most widespread activity today will be across eastern Utah
+with moderate to heavy rainfall rates possible along with frequent
+lightning. The more widespread precipitation move in tonight
+through tomorrow with a moderate risk of flash flooding across
+southwestern Utah where upslope flow along southerly facing
+terrain will enhance precipitation totals. Areas along northerly
+facing aspects that tend to do poorly in southerly flow could be
+shadowed a bit, such as the northern half of the Salt Lake Valley
+and Cedar City. This has been evident in the CAMs, but the globals
+struggle depicting these smaller scale features. Additionally, a
+favorable shear signature and strong synoptic flow will help fuel
+some strong to severe thunderstorms, primarily across the 
+southern half and eastern half of Utah. These will be capable of 
+strong gusty winds, an increased risk of flash flooding due to 
+higher rainfall rates, and a tornado or two.
+
+Overall precipitation will be between 1-3 inches with locally
+higher amounts of 4"+ across the favored upslope regions. This
+amount is just through early Monday morning. Areas of central and
+northern Utah may actually see more precipitation with the closed
+low that slowly moves through Monday-Wednesday. This will bring
+colder air aloft with snow levels falling to ~7500 feet by
+Wednesday along with 6-12 inches of snow above 9000 feet with
+some locations that are favored in northwest flow receiving over
+15". Some ensemble members are showing upwards of 30" of snow at
+the top of the Cottonwoods which might be a bit aggressive, but a
+stout northwest flow wrapping around this closed low and a warm
+lake that could lead to some lake effect could make for an
+overperforming event. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...Strong southerly winds will continue through the valid TAF 
+period, with winds expected to pick up once again after 03-04z or 
+so. Persistent light rainfall is expected after 06z, though strong 
+southerlies may result in a bit lighter rainfall rates and better 
+VIS in the VFR range. CIGs are expected to dip below 6000ft AGL 
+after 09-10z. Rainfall will become more showery/spotty in nature 
+after 18z, with a chance for isolated thunder. Low-level wind shear 
+may develop Sunday evening (after 02z) as 2000ft AGL winds approach 
+45kts, though confidence in this development is lower at this time. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Persistent light-moderate 
+rainfall will overspread the state from south to north this evening, 
+lasting through the overnight hours and through much of the morning 
+in most areas. While many areas will remain VFR overnight, there is 
+still a 30-50% chance for MVFR-IFR VIS within heavier rainfall or 
+MVFR CIGs at higher elevation sites. Rainfall will become more 
+scattered in nature Sunday afternoon, with chances for isolated 
+thunderstorms within these showers. Strong southerly winds will 
+persist across the area, but will likely be a bit lighter during the 
+overnight hours. A swath of even stronger southerlies is likely to 
+move from south to north through the day Sunday, beginning late 
+morning across southern UT and maximizing across northern UT by the 
+evening hours. Some sites in particular may see very strong winds in 
+excess of 45kts with localized downslope winds. This includes 
+KCDC/KMLF/KBCE mid-day, KTVY Sunday evening, and portions of the 
+Cache Valley by late Sunday evening. Low-level wind shear may also 
+accompany this wind swath particularly Sunday evening (including at 
+KLGU).
+
+&&
+
+.FIRE WEATHER, Issued 149 PM MDT Sat Oct 10 2026...
+A storm system is approaching the area with plenty of 
+tropical moisture to work with. Southerly winds will be strong 
+across the area today, with widespread gusts 30-50 mph. Scattered 
+showers and thunderstorms will also develop across the area today,
+primarily across the eastern half, with increasing chances for 
+wetting rain. The storm will pull in tropical storm remnants late 
+tonight through Sunday, with widespread moderate to heavy rainfall
+expected. Winds will also likely remain strong and out of the 
+south in association with the remnants. The storm system will then
+slowly cross the area Monday through early Wednesday, although 
+the heavier rainfall rates will decrease. We will maintain an 
+active and cooler pattern with widespread wetting rains and high 
+elevation snow through this timeframe. A drying and warming trend 
+is likely for the latter part of the week.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory until 6 AM MDT Sunday for UTZ101>109-118.
+
+     Flood Watch from midnight MDT tonight through Monday afternoon 
+     for UTZ101>112-114-115.
+
+     Flood Watch through Monday afternoon for UTZ113-116>131.
+
+     Wind Advisory until 6 AM MDT Monday for UTZ115-116-119-122-126-
+     127.
+
+     Wind Advisory from 6 AM Sunday to 6 AM MDT Monday for UTZ117-125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Cunningham
+FIRE WEATHER...Mahan
+HYDROLOGY...
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

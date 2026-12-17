@@ -1,0 +1,117 @@
+FXUS65 KPIH 200541
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1041 PM MST Thu Nov 19 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory for portions of the central Idaho 
+  mountains continues through 11 PM tonight.
+
+- Additional Winter Weather Advisories for much of eastern
+  Idaho, including the Snake River Plain, eastern and
+  southeastern Highlands. A Winter Storm Warning has been 
+  issued for the Bear River Range and Big Hole Mountains
+
+- 2 to 4 inches of snow expected for valley floors and 4 to 8 
+  inches up to 6500 ft. The highest peaks in the Bear River 
+  Range and Big Hole Mountains will see between 10 and 20 
+  inches. 
+
+- Ridge of high pressure will build in this weekend allowing for
+  a quieter period of weather. light precipitation chances will
+  increase once again as we progress into the work week.
+
+&&
+
+.DISCUSSION...
+Issued at 232 PM MST Thu Nov 19 2026
+
+Currently our region is under the influence of broad south-westerly 
+flow associated with a potent upper-level low that has since made 
+its way inland along the Pacific Coast. As the day progresses, 
+expect further building of clouds and precipitation. Downslope winds 
+are occurring across the Magic Valley and southern snake plain 
+resulting in gusty south-easterly winds pushing temperatures into 
+the low 40s. Snow levels today will remain generally around 5500 ft, 
+favoring high elevation snow and valley rain. The greatest 
+concentration of impactful snow will be in the Central Mountains, 
+where a Winter Weather Advisory remains in effect. Expect an 
+additional 3-6 inches before snow finally begins to taper off as we 
+head into the overnight period.
+
+Attention shifts to the eastern portion of our area as the low will 
+be moving through the region bringing an appreciable chance for 
+accumulating snow. Confidence has increased enough to issue Winter 
+Weather Advisories for much of the region. Winter Storm Warnings 
+have been issues as well for the highest elevations. In the advisory 
+areas, expect 2-4 inches for valley floors and 4-8 inches for areas 
+up to 6500 ft. 10-20 inches of snow is possible for the highest of 
+peaks in the Bear River range and the Big Holes where the Winter 
+Storm Warning is issued. There is still some uncertainty regarding 
+amounts, especially in the lower elevations. The National Blend of 
+Models (NBM) displays a 2-3 inch range for valley levels, while the 
+HRRR and RRFS are slightly more aggressive in totals, pushing the 
+higher end of the forecast range. This is likely due to the CAMs 
+depicting localized banding and NW flow orientation which may favor 
+some locally higher amounts compared to the current forecast. As of 
+now, the 2-4 inch range seems reasonable. 
+
+Conditions look to quiet down as we progress into mid-day on 
+Saturday as the influence of an upper-level ridge will begin to move 
+into the region. Clouds will begin the clear out allowing for partly 
+sunny conditions, and temperatures will remain on the cool side 
+topping out in the 30s with lows bottoming out in the teens to 
+low 20s. On Sunday, clouds will once again begin to increase as 
+another piece of energy begins to make its way toward our 
+region. The low amplitude trough will likely keep temperatures 
+below normal, and any precipitation that does occur should be 
+light. Tuesday looks dry as another ridge looks to set in.
+
+As we progress towards the Thanksgiving holiday, forecast variability 
+increases. Deterministic ECMWF and GFS display two different 
+scenarios. ECMWF favors a soggy holiday but the GFS favors upper-
+level ridging and pleasant conditions. Based on current 
+probabilistic guidance, the drier solution looks to be the more 
+likely solution at this range.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SATURDAY/...
+Issued at 1041 PM MST Thu Nov 19 2026
+
+Models continue to struggle with this system, seemingly wanting to 
+continue a downward trend in precipitation and snowfall, but given 
+what we are currently seeing, not totally sure where they are coming 
+up with that. So, have tried to hold the TAFs fairly status quo from 
+earlier issuance. Adjusted timing slightly at a few points and 
+raised CIGs back to borderline VFR/MVFR for the next couple of hours 
+as we are just getting precipitation to move back into BYI, PIH, and 
+SUN now. Models seem to be running a little warm and are suggesting 
+more rainfall early tonight, but seems more likely we will have a 
+least a mix if not all snow. Conditions will continue to deteriorate 
+through tonight as moisture continues streaming in from the south, 
+so expect drops to at least IFR VIS and CIGs early Friday morning. 
+There will be some breaks in the precipitation here and there, but 
+snow showers will continue on and off through the day. Look for 
+winds to increase later in Friday with gusts of 25-30kts at BYI, 
+PIH, and IDA Friday evening. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST Saturday for IDZ053-054-
+058-059-062-063-065>067.
+Winter Weather Advisory until 11 PM MST Friday for IDZ056-057.
+Winter Storm Warning until 5 AM MST Saturday for IDZ060-064.
+Winter Weather Advisory until 11 PM MST this evening for 
+IDZ073>075.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/McKaughan
+AVIATION...AMM

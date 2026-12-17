@@ -1,0 +1,103 @@
+FXUS02 KWBC 130650
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+150 AM EST Fri Nov 13 2026
+
+Valid 12Z Mon Nov 16 2026 - 12Z Fri Nov 20 2026
+
+...Overview...
+
+An amplified upper level flow pattern will be in place next week 
+with troughing over the East, and multiple rounds of troughing over
+the West. This brings widespread rain and mountain snow, which 
+could eventually spread into the central U.S. by midweek. In 
+between, warmer than average temperatures are likely for the north-
+central U.S. as an upper ridge sets up ahead of the western 
+troughs. A southern stream shortwave/low is forecast to undercut 
+the ridge and bring rain and scattered thunderstorms to the Gulf 
+Coast states early in the week.
+
+
+...Guidance/Predictability Assessment...
+
+Guidance shows good agreement the first half of the week featuring
+a departing trough across the East, a shortwave lifting through 
+the West, and amplified ridging in between. A general model 
+compromise worked well for the forecast progs, with the exception 
+of the UKMET which seemed different with the West shortwave. 
+
+After Wednesday, guidance differs with details, placement, and 
+timing of an upper low as it enters the West late Wednesday or 
+early Thursday. The 12z ECMWF seemed like a clear outlier bringing 
+the low further south into the Southwest by next Friday, with the 
+new 00z run tonight slightly north and a bit more in line with the 
+current consensus of placement over the Great Basin. Given general 
+agreement in the guidance on the presence of this deeper upper low 
+or trough moving into the West late period, a heavier blend towards
+the ensemble means seemed like the best course of action for now 
+while the exact details of its evolution get worked out. 
+
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of moderate to occasionally heavy precipitation 
+are forecast for the West as frontal boundaries and moisture plumes
+affect the region. One relatively strong front will be moving 
+through the West on Monday, spreading lower elevation rain and 
+higher elevation snow across the Great Basin and Rockies. While the
+details are uncertain, some rain and snow may reach the northern 
+Plains by midweek with rain farther south. The Pacific Northwest 
+can expect persistent precipitation into early next week as another
+upper low drops down the coast, pushing into California by 
+midweek. This brings more widespread rain and mountain snows across
+the West, with precipitation eventually increasing into the 
+Central U.S. as well.
+
+A low pressure/frontal system traversing the southern tier of the 
+nation to the south of a broad east-central to eastern U.S. surface
+high will result in rainfall spreading across the Gulf Coast and 
+Florida next week, with the heaviest rainfall continuing to stay 
+mostly offshore.
+
+Cooler than average high temperatures will be the norm across 
+California into the central Great Basin underneath upper troughing 
+next week. The broad surface high centered in the Ohio Valley and 
+vicinity early next week will bring chilly temperatures to the 
+South and East. Highs in the 50s in portions of Texas are more 
+typical of January, and frost/freeze hazards could be a concern for
+portions of the Southeast and Mid-Atlantic for the early part of 
+next week. Meanwhile the north-central U.S. is the primary region 
+that can expect above normal conditions during the period under the
+upper ridge, with widespread highs in the 50s. The warmer than 
+average temperatures should gradually spread east and south later 
+next week which should moderate conditions across the East.
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

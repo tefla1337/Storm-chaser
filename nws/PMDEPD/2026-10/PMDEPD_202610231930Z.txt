@@ -1,0 +1,98 @@
+FXUS02 KWBC 231930
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+330 PM EDT Fri Oct 23 2026
+
+Valid 12Z Mon Oct 26 2026 - 12Z Fri Oct 30 2026
+
+
+...Overview...
+
+An upper low is forecast to swing into the Northwest early next 
+week while another shortwave moves from the central Rockies through
+the Upper Midwest, bringing some rain and snow to these regions. 
+An upper ridge downstream will allow for warmer than average 
+temperatures to spread across much of the eastern half of the U.S. 
+The upper-level flow pattern should continue to flatten somewhat 
+for mid-to late week, though with the same general pattern, as 
+shortwave energy moves through the northern tier and subtropical 
+ridging reaches the Southeast. Rounds of rain and thunderstorms are
+possible across the south-central U.S. with favorable flow aloft. 
+Overall, weather across the lower 48 does not appear widely 
+hazardous next week.
+
+
+...Guidance/Predictability Assessment...
+
+The latest 12Z model guidance has come into much better agreement 
+with its depiction of the large scale pattern through most of the 
+medium range period, especially with its handling of a series of 
+waves dropping into the Pacific Northwest (and ejecting downstream 
+across the northern tier). Prior solutions showed above normal 
+uncertainty, with the 00Z ECMWF in particular favoring an outlier 
+evolution with an upper level low developing in the eastern Pacific
+west of Haida Gwaii Tuesday into Wednesday. Other models, namely 
+the CMC, AIGFS, and EC-AIFS, generally have energy dropping south 
+through British Columbia midweek to bring troughing into the 
+Northwest by Thursday. 12Z guidance from the ECMWF and the GFS 
+(which was closer to consensus than the EC but still not nearly as 
+agreeable at 06Z and 00Z) are now much more aligned with the 
+consensus evolution which bolsters forecast confidence.
+
+The WPC forecast was composed with a multi-model blend of the 
+dynamical and AI models, but did not utilize the 00Z or 06Z runs of
+the ECWMF and GFS. Instead, the blend favored the AIs, CMC, and 
+the ensemble means in increasing proportions as the forecast 
+progressed. This approach maintained continuity and generally 
+aligned with the National Blend of Models. 
+
+...Weather/Hazards Highlights...
+
+Multiple rounds of rain and higher elevation snow are forecast for
+the Pacific Northwest across the northern Great Basin and Rockies 
+next week under a couple of upper troughs. Shortwaves in the 
+northern tier will also support precipitation in the north-central 
+U.S., and some snow could mix in at times even in lower elevations 
+of the northern Plains. Farther south, rain and thunderstorms are 
+possible in the southern/central Plains. Rain totals look to be 
+pretty modest there with some isolated higher totals possible, 
+though into later next week amounts may increase, depending on how 
+the pattern evolves. Additionally, showers and thunderstorms could 
+affect at least the east coast of Florida in easterly flow behind a
+stalled front farther south.
+
+Warmer than average temperatures are expected for portions of the 
+central and eastern U.S. from day to day under mean upper ridging. 
+Highs in the 70s are forecast as far north as the Mid-Mississippi 
+and Ohio Valleys. Temperatures should be near average to slightly 
+below average for highs in the western U.S. next week. 
+
+
+Tate/Miller
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

@@ -1,0 +1,112 @@
+FXUS02 KWBC 230800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Mon Nov 23 2026
+
+Valid 12Z Thu Nov 26 2026 - 12Z Mon Nov 30 2026
+
+
+...Thanksgiving storm expected to bring heavy rain, high winds,
+snow and coastal impacts to the Mid-Atlantic and Northeast...
+
+...Wet pattern continues through holiday weekend for West Coast...
+
+
+...Overview...
+
+Upper troughing in the East will support a powerful holiday 
+coastal storm system, which is expected to produce heavy rain,
+snow, high winds and coastal impacts for the East Coast between 
+Wednesday and Saturday. Elsewhere, multiple shortwaves will
+generate rounds of precipitation over the Northwest between 
+Thursday and Saturday then extending down to the California coast 
+on Sunday. Troughing over the Southern Plains and northern/central 
+Mexico will support below average temperatures for much of the
+south-central U.S. before temps begin to moderate this weekend.
+
+
+...Guidance/Predictability Assessment...
+
+Guidance starts out somewhat stratified at the start of day 3, due
+to a phasing process occurring in the Midwest. Models are well 
+aligned in the West, while some intensity differences are present
+with the shortwave in the Southwest/Baja. Models converge in the 
+East by Friday as the two streams are fully phased by then.
+Shortwave energy diving south through Central Canada is captured
+well by the deterministic guidance. The East Pacific pattern
+becomes less predictable on Saturday with some timing differences
+of the next disturbance approaching the West Coast. The 00z GFS is
+more progressive with the southern stream system than consensus,
+but clusters well with the deterministic Canadian and EC in the
+Northeast. The speed of the East Pacific system and when it exactly
+pushes onshore is the main aspect of uncertainty with it by next
+Sunday.
+
+
+...Weather/Hazards Highlights...
+
+Confidence is high for an impactful holiday storm to bring heavy
+rain, high winds and coastal impacts to the East Coast on Wednesday
+and Thanksgiving. The heavy rain threat is mainly for Thanksgiving
+Day along the Mid-Atlantic and Northeast Coasts. Anomalous moisture
+(3-5 stndv) is expected to stream into the region, producing 1-4"
+of rainfall in the Carolinas and Mid-Atlantic and 1-2" for the
+Northeast. A broad marginal risk (at least 5% chance) of excessive
+rainfall is in effect from Carolina/Virginia Tidewater up through
+southern New England on Thursday. Strong gusty winds, especially
+over water, will accompany this heavy rain threat.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

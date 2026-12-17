@@ -1,0 +1,132 @@
+FXUS65 KSLC 201256
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+556 AM MST Fri Nov 20 2026
+
+.KEY MESSAGES, Issued 1021 PM MST Thu Nov 19 2026...
+
+
+- A Pacific Northwest storm system will bring periods of snow to
+  Utah's mountains through early Saturday, increasingly focused
+  over northern Utah as time goes on. Significant snow
+  accumulations will bring travel difficulties to high elevation 
+  routes. Snow levels will drop to northern Utah valley floors 
+  Friday night, bringing a chance of accumulating snow.
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings.
+
+- Dry conditions are expected over the weekend, with an active
+  pattern continuing into next week as a weaker system impacts
+  primarily northern and central Utah on Monday.
+ 
+&&
+
+.DISCUSSION, Issued 1021 PM MST Thu Nov 19 2026...
+A broad upper low is currently centered roughly 
+over the NorCal and south-central Oregon area. Ahead of it, a 
+moist southwesterly flow aloft remains in place over Utah. H7 
+temperatures currently range from around -2 to -6C across Utah, 
+keeping snow levels above 5.5-6 kft this evening as showers 
+continue across the area. 
+
+The upper low is expected to fill as it continues inland, 
+crossing Utah in a couple of notable pieces. The first vort
+embedded wave will eject across Utah from southwest to east-
+northeast overnight, accompanied by a midlevel circulation that is
+expected to cross northern Utah Friday morning. This is expected 
+to continue to spread a swath of precipitation across southern 
+Utah tonight, with northern Utah looking to see more spotty 
+precipitation before it briefly fills in more near the 
+circulation early Friday morning. By mid-morning Friday, 
+precipitation will mostly taper off across southern Utah while 
+northern Utah will see lingering precipitation. Thereafter, a 
+trailing vort max will cross northern Arizona, with a positively- 
+tilted trough axis moving through Utah late Friday afternoon into 
+Friday night. Because the best dynamics and cold pool aloft will 
+be associated with the vort lobe to the south, this does little to
+aid significant precipitation across Utah, other than some 
+favorable orographics for the northern Utah mountains that 
+continue into Saturday morning. With colder air spreading in 
+behind the trough axis, snow levels are expected to reach the 
+valley floors by Friday evening, but valley precipitation chances 
+look to be quickly decreasing during this time. Recent hi-res 
+model runs have trended less aggressive with precipitation 
+amounts across the north for much of the day Friday.
+
+Some of the coldest temperatures so far this season are expected
+behind this storm system, Saturday morning for the south and
+Sunday morning for the north. Freezing temperatures will be 
+possible across lower Washington County and Zion NP Saturday 
+morning as a result. 
+
+A transient shortwave ridge will cross the area late Saturday 
+into Sunday morning before southwesterly flow increases again on 
+Sunday ahead of the next storm system. While there is good model 
+agreement on the existence of a fast-moving shortwave trough on 
+Monday, cluster analysis of global ensembles continues to 
+indicate varying degrees of amplification with this system. 
+Regardless, model consensus suggests that this will likely not 
+be a major precipitation producer. 
+
+This early week trough will be followed by another shortwave but
+higher-amplitude ridge. Given the stronger high pressure, it looks
+like the potential midweek storm may end up being weaker and 
+unable to produce much in the way of impacts over Utah. Cluster 
+analysis shows less than 25% of members bringing a noticeable 
+trough through. The 12z deterministic EC has a weak progressive 
+trough while the GFS develops a closed low over Arizona which will
+then create a blocking pattern through the end of the week. 
+Obviously, this is still a bit farther out in the forecast, but 
+model trends certainly are looking less favorable for keeping up 
+the stormy pattern over the area. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...The storm system will continue to progress through the area, 
+with persistent southerly winds. Rain showers will continue, with 
+increasing chances of periodic MVFR CIGS. There is around a 30-40% 
+chance of a rain/snow mix prior to sunrise, which will likely bring 
+MVFR to IFR CIGS/VIS, especially if precipitation rates are heavier. 
+Precipitation will trend more showery through Friday afternoon. 
+Guidance also support southerlies shifting more out of the W, if not 
+slightly WNW, this afternoon before flipping back to SE winds in the 
+evening.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A broad storm system will 
+continue to churn through the region. While southern terminals are 
+gradually clearing this morning, northern terminals will continue to 
+see wrap around showers through the afternoon. Snow levels around 5 
+kft could roughly fall to  4.5-5.0 kft. Where snow mixes in or 
+becomes dominant, IFR CIGS/VIS become more likely. Elsewhere periods 
+of MVFR CIGS/VIS are expected during heavier precip rates. Winds may 
+at times experience periods of variability due to precipitation 
+influence in the vicinity.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Saturday for UTZ108.
+
+     Winter Storm Warning until 11 AM MST Saturday for UTZ110-111.
+
+     Winter Weather Advisory until 11 AM MST Saturday for UTZ112.
+
+     Winter Weather Advisory until 5 PM MST this afternoon for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

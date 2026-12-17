@@ -1,0 +1,233 @@
+FXUS06 KWBC 102002
+PMDMRD
+Prognostic Discussion for 6 to 10 and 8 to 14 day outlooks
+NWS Climate Prediction Center College Park, MD
+300 PM EST Tue November 10 2026
+
+6-10 DAY OUTLOOK FOR NOV 16 - 20 2026
+
+The 0z ECMWF, GEFS, and Canadian ensembles are in good agreement regarding the 
+500-hPa height pattern during the 6-10 day period. Anomalous ridging over the 
+eastern and central CONUS is forecast to gradually shift eastward and displace 
+departing troughing over the western Atlantic, with a +240 meter positive 
+height anomaly center depicted south of Hudson Bay in the 6-10 day manual 
+height blend. Upstream, a series of shortwave troughs are predicted to move 
+across the Bering Sea, northeastern Pacific, and into the West Coast of the 
+CONUS. The manual blend depicts above-normal heights for nearly all of the 
+CONUS east of the Rockies, with the exception of the Florida Peninsula where 
+near-normal heights are indicated. For the western portion of the domain, two 
+-120 meter height minima are indicated, over the Bering Sea slightly north of 
+the Aleutians, and near the coast of northern California, with below-normal 
+heights extending across western Alaska and the western third of the CONUS. 
+Expanding mid-level ridging over western Canada favors above-normal heights 
+across eastern Mainland and Southeast Alaska. Above-normal heights are favored 
+for Hawaii tied to strong ridging across the tropical central Pacific.
+
+Departing troughing favors slightly increased chances of below-normal 
+temperatures across coastal portions of the southern Mid-Atlantic and 
+Southeast, although the coldest temperatures are more likely prior to the start 
+of the forecast period with a transition to relatively warmer temperatures 
+underway. Much of the central and northern CONUS is favored to have 
+above-normal temperatures tied to anomalous ridging, with the highest 
+probabilities (greater than 80 percent) across the Northern Plains and Upper 
+Mississippi Valley. A series of shortwave troughs moving into the West favors a 
+tendency toward cooler temperatures across portions of California, Great Basin, 
+and the Southwest, and this is reflected more so in the uncalibrated guidance 
+than the reforecast tools. Given support from the analogs and also the 
+increased likelihood of enhanced cloud cover and precipitation, near- to 
+below-normal temperatures are favored across the region. Ridging expanding into 
+western Canada supports elevated chances for above-normal temperatures over 
+much of Alaska, decreasing farther to the west closer to troughing over the 
+Bering Sea, with near- to below-normal temperatures favored for the Aleutians. 
+Above-normal temperatures are likely over Hawaii due to enhanced ridging over 
+the state.
+
+The aforementioned shortwave troughing propagating inland over the western 
+CONUS favors increased probabilities of above-normal precipitation across much 
+of the western and central CONUS, with the highest odds (greater than 70 
+percent) over the Four Corners due in part to low climatology. An additional 
+surge of moisture is possible across the West Coast, particularly California, 
+around the middle of the period. While surface high pressure continues to favor 
+enhanced odds of below-normal precipitation across portions of the East, return 
+flow around this feature is likely to contribute to elevated probabilities of 
+above-normal precipitation across Florida and near the Gulf Coast. Troughing 
+over the Bering Sea favors enhanced southerly mid-level flow and near-to 
+above-normal precipitation across Alaska, supported by most forecast tools. 
+Near-normal precipitation is favored over Hawaii.
+
+The official 6-10 day 500-hPa height blend consists of 30% of Today's 0z GFS 
+Ensemble Mean centered on Day 8, 40% of Today's 0z European Ensemble Mean 
+centered on Day 8, and 30% of Today's 0z Canadian Ensemble Mean centered on Day 
+8 
+ 
+
+FORECAST CONFIDENCE FOR THE 6-10 DAY PERIOD: Well above average, 5 out of 5, 
+due to very good model agreement regarding the progression of mid-level 
+features across the forecast domain and consistency among tools regarding the 
+temperature and precipitation outlook.
+
+8-14 DAY OUTLOOK FOR NOV 18 - 24 2026 
+
+Good dynamical model agreement continues into week-2 with the overall 500-hPa 
+pattern consistent with that of the 6-10 day period. Ridging remains forecast 
+over much of the eastern third of the CONUS. Shortwave troughing moving farther 
+inland favors decreasing mid-level heights across the central CONUS with time, 
+with the GEFS and Canadian ensembles depicting a farther eastward progression 
+of troughing into the southeastern U.S later in week-2 compared to the ECMWF 
+ensemble. The week-2 manual height blend depicts above-normal heights for 
+nearly all of the CONUS from the Great Plains to the East Coast, with the 
+exception of the immediate Gulf Coast and Florida where near-normal heights are 
+indicated. Below-normal heights are depicted from the Central and Southern High 
+Plains to the Pacific Coast and extending through western Mainland Alaska and 
+the Aleutians. Enhanced ridging over western Canada supports above-normal 
+heights over much of the Mainland and Southeast Alaska. Above-normal heights 
+remain forecast over Hawaii although a downward trend is predicted through the 
+period.
+
+Increased probabilities for above-normal temperatures are indicated for much of 
+the CONUS from the Rockies eastward and into the northwestern CONUS near the 
+Canadian border. The highest probabilities are across the Upper Mississippi 
+Valley and Great Lakes (above 70 percent), with an increase in probabilities 
+relative to the 6-10 day outlook over the East Coast, consistent with an 
+eastward progression of the ridge axis. Conversely, shortwave troughing moving 
+into the Southwest supports a tilt toward below-normal temperatures, supported 
+mainly by the uncalibrated models and the analogs. Ridging over western Canada 
+and subsequently higher mid-level heights expanding into Alaska support 
+increased probabilities of above-normal temperatures over most of the state. 
+Above-normal temperatures remain favored for Hawaii.
+
+As troughing shifts farther inland, lee cyclogenesis is possible toward the 
+middle of week-2 leading to increased chances for above-normal precipitation 
+extending from much of the West into the Great Plains, Mississippi Valley, and 
+Southeast. Models generally favor a more southerly track compared to yesterday, 
+although probabilities are still nudged above 60 percent across portions of the 
+Great Plains and adjacent Mississippi Valley given support from the ECMWF 
+reforecast tool and teleconnection analysis with the positive height anomaly 
+center over eastern Canada indicating a potential surface low track through the 
+Plains. Probabilities above 50 percent extend back through the Southwest and 
+California given continued inland progression of shortwaves and the potential 
+for increased precipitation across coastal California at the beginning of the 
+period. Below-normal precipitation odds remain elevated across parts of the 
+Northeast underneath ridging and associated surface high pressure. Enhanced 
+southerly flow favors near-to above-normal precipitation over Alaska, supported 
+by reforecast and uncalibrated tools. Near-normal precipitation is favored for 
+Hawaii.
+
+The official 8-14 day 500-hPa height blend consists of: 30% of Today's 0z GFS 
+Ensemble Mean centered on Day 11, 40% of Today's 0z European Ensemble Mean 
+centered on Day 11, and 30% of Today's 0z Canadian Ensemble Mean centered on 
+Day 11 
+
+
+FORECAST CONFIDENCE FOR THE 8-14 DAY PERIOD: Above average, 4 out of 5, due to 
+continued very good model agreement regarding the mid-level pattern, with some 
+uncertainty later in the period as features begin to de-amplify.
+
+FORECASTER: Thomas Collow
+
+Notes:
+
+
+The notation for the categorical forecast indicated on the maps is 
+the same as that in the tables: A-above   N-near normal   B-below 
+ 
+The temperature map shows regions with > 33% chance of being warmer
+(orange, "A"), colder (blue, "B"), or close to (gray, "N") normal.
+Labels on the shaded lines give the probability (> 33%) of the more
+likely category (B or A). Probability of N is always < 40%.
+ 
+The precipitation map shows regions with > 33% chance of being 
+wetter (green, "A"), drier (tan, "B"), or close to (gray, "N")
+normal. Labels on the shaded lines give the probability (> 33%) of
+the more likely category (B or A). Probability of N is always < 40%.
+ 
+In the southwest and other climatologically dry regions - there will 
+be a greater than 33.3% chance of no precipitation and occasionally 
+even a normal (i.e. Median) value of zero - especially during the dry 
+seasons.  In such cases a forecast of near normal is effectively a 
+forecast of little or no precipitation. 
+ 
+The climate prediction center uses 1991-2020 base period means as  
+reference in the climate outlooks.
+
+The next set of long-lead monthly and seasonal outlooks will be released on 
+November 19.
+
+
+Analogs to the 5 day mean observed pattern centered 3 days ago (D-3)
+for the region from 20N to 70N latitude and 175E to 60W longitude
+include the 5 day periods centered on the following dates:
+20161104 - 20101102 - 20251030 - 19951118 - 20011104
+
+
+Analogs to the 7 day mean observed pattern centered 4 days ago (D-4)
+for the region from 20N to 70N latitude and 175E to 60W longitude
+include the 7 day periods centered on the following dates:
+20161104 - 20251027 - 20161109 - 20101104 - 20091123
+
+
+6-10 DAY OUTLOOK TABLE
+Outlook for Nov 16 - 20 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  N    N     OREGON      B    A     NRN CALIF   B    A     
+SRN CALIF   B    A     IDAHO       N    A     NEVADA      B    A     
+W MONTANA   A    A     E MONTANA   A    A     WYOMING     A    A     
+UTAH        N    A     ARIZONA     N    A     COLORADO    A    A     
+NEW MEXICO  A    A     N DAKOTA    A    A     S DAKOTA    A    A     
+NEBRASKA    A    A     KANSAS      A    A     OKLAHOMA    A    A     
+N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    A     
+MINNESOTA   A    A     IOWA        A    A     MISSOURI    A    A     
+ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    A     
+ILLINOIS    A    N     MISSISSIPPI A    A     MICHIGAN    A    B     
+INDIANA     A    B     OHIO        A    B     KENTUCKY    A    B     
+TENNESSEE   A    B     ALABAMA     A    A     NEW YORK    A    B     
+VERMONT     A    B     NEW HAMP    A    B     MAINE       A    B     
+MASS        A    B     CONN        N    B     RHODE IS    N    B     
+PENN        A    B     NEW JERSEY  N    B     W VIRGINIA  A    B     
+MARYLAND    N    B     DELAWARE    N    B     VIRGINIA    N    B     
+N CAROLINA  B    B     S CAROLINA  B    A     GEORGIA     N    A     
+FL PNHDL    N    A     FL PENIN    N    A     AK N SLOPE  A    N     
+AK ALEUTIAN N    A     AK WESTERN  A    A     AK INT BSN  A    A     
+AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
+ 
+                           
+
+8-14 DAY OUTLOOK TABLE
+Outlook for Nov 18 - 24 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  N    B     OREGON      N    N     NRN CALIF   B    A     
+SRN CALIF   B    A     IDAHO       N    A     NEVADA      B    A     
+W MONTANA   A    N     E MONTANA   A    A     WYOMING     A    A     
+UTAH        B    A     ARIZONA     B    A     COLORADO    A    A     
+NEW MEXICO  N    A     N DAKOTA    A    A     S DAKOTA    A    A     
+NEBRASKA    A    A     KANSAS      A    A     OKLAHOMA    A    A     
+N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    A     
+MINNESOTA   A    A     IOWA        A    A     MISSOURI    A    A     
+ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    A     
+ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    A    A     
+INDIANA     A    A     OHIO        A    N     KENTUCKY    A    A     
+TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    B     
+VERMONT     A    B     NEW HAMP    A    B     MAINE       A    B     
+MASS        A    B     CONN        A    N     RHODE IS    A    N     
+PENN        A    N     NEW JERSEY  A    N     W VIRGINIA  A    N     
+MARYLAND    A    N     DELAWARE    A    N     VIRGINIA    A    A     
+N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
+FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  A    N     
+AK ALEUTIAN A    A     AK WESTERN  A    A     AK INT BSN  A    A     
+AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
+ 
+                           LEGEND
+TEMPS WITH RESPECT TO NORMAL     PCPN WITH RESPECT TO MEDIAN
+A - ABOVE   N  - NEAR NORMAL     A - ABOVE   N - NEAR MEDIAN
+B - BELOW                        B - BELOW
+ 
+THE FORECAST CLASSES REPRESENT AVERAGES FOR EACH STATE. NORMAL
+VALUES - WHICH MAY VARY WIDELY ACROSS SOME STATES - ARE
+AVAILABLE FROM YOUR LOCAL WEATHER SERVICE FORECAST OFFICE.
+ 
+FOR ADDITIONAL INFORMATION SEE MESSAGE FXUS06 KWBC - ON AWIPS AS
+PMDMRD.
+
+$$

@@ -1,0 +1,110 @@
+FXUS65 KSLC 181211
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+511 AM MST Wed Nov 18 2026
+
+.KEY MESSAGES...
+ 
+- Another storm system will bring significant mountain snow
+  Thursday into Friday, with snow levels falling near to below
+  5000 feet by Friday. Another 6 to 12 inches of mountain snow,
+  with locally higher amounts near 2 feet for the upper
+  Cottonwoods is expected in northern Utah, while 4 to 10 inches
+  of mountain snow is forecast for central and southern Utah. 
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings.
+ 
+&&
+
+.DISCUSSION, Issued 945 PM MST Tue Nov 17 2026...
+An energetic, negatively tilted shortwave trough
+continues to lift through northern Utah/far southwest Wyoming this
+evening. While the better forcing is shifting north and east of
+the forecast area, orographically enhanced snowfall will persist
+across northern Utah through the remainder of the evening before
+diminishing overnight. Thus far any enhancement from the GSL has
+been minimal, however the potential remains as -10C 700mb
+temperatures remain over the area. Large scale subsidence in the
+wake of the ejecting trough will bring and end to any lingering 
+precipitation overnight, and have adjusted the going Winter Wx 
+Advisories to end at 4am across the north, while canceling the 
+remaining advisory for southern Utah. 
+
+Shortwave ridging will bring a temporary drying trend Wednesday as
+a cool and more stable airmass settles across the forecast area.
+Max temperatures will remain in the 40s across most
+northern/western valleys Wednesday afternoon, running roughly 5 
+degrees below climo. 
+
+The next upper trough to impact the region will make landfall
+along the Pacific Coast on Wednesday, then gradually spread inland
+and cross the Great Basin/Intermountain Region during the
+Thursday/Friday timeframe. Unlike the current trough, this late-
+week system will come through in a more piecemeal fashion. The
+initial surge of moisture advection will arrive Thursday, however
+this plume will be cresting the Sierra which will block a
+substantial amount of moisture from penetrating further inland. A
+portion of this upper trough is forecast to eject across the
+region Thursday night into early Friday, followed by the larger
+scale trough axis Friday night into early Saturday. As such,
+widespread heavy precipitation looks unlikely during this
+timeframe, but when all is said and done the northern mountains
+are looking at another 6-12" (locally higher) with a half inch of
+QPF in the valleys. Colder air with the main trough axis Friday
+will lower snow levels to the valley floors of northern Utah with
+some accumulation possible, particularly along the benches.
+Precipitation across southern Utah will remain largely focused on
+the Thurday-Thursday night window, thus lower precip totals are
+expected. 
+
+With colder air spreading into the region late this week, freezing
+temperatures will be possible around the St George and Zion Canyon
+areas Friday and Saturday nights. On the topic of freezing
+temperatures, KSLC fell to 32 degrees this evening, which tied the
+date of the latest first fall freeze on record (2021 and 2016). 
+
+
+&&
+
+.AVIATION...
+KSLC...Northwest winds have become established at the SLC terminal 
+as a cold front moves through the area. Some low-level wind shear 
+can be expected until 01-02z. Precipitation will fill in this 
+evening, with occasional heavier rates driving down snow levels. As 
+such, periods of snow or mixed precipitation will be possible until 
+precipitation winds down around 07z. Mostly MVFR to IFR conditions 
+can be expected through the duration of the precipitation event. A 
+transition back to south winds is expected around 05z and will 
+likely continue through the day Wednesday. Clouds will gradually 
+clear through the night. 
+
+
+REST OF UTAH AND SOUTHWEST WYOMING...Precipitation will continue 
+across north-central and northeast Utah through around 06-08z while 
+gradually clearing across northwest Utah. Occasional heavier rates 
+will drive down snow levels to below 4500ft AGL. Mostly MVFR to IFR 
+conditions can be expected through the duration of the precipitation 
+event. Across southern Utah, isolated showers will continue through 
+around 04z with snow levels down to near 5000 ft MSL. Brief MVFR to 
+IFR conditions will be possible with these showers. Clouds will 
+gradually clear through the night, with patchy fog possible in some 
+valley areas. West to northwest winds this evening behind a cold 
+front are expected to trend more diurnal later tonight. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+Seaman/Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

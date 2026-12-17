@@ -1,0 +1,101 @@
+FXUS65 KSLC 130023
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+523 PM MST Sat Dec 12 2026
+
+.KEY MESSAGES, Issued 1050 AM MST Sat Dec 12 2026...
+
+
+- The coldest air of the season so far will remain over Utah and
+  southwest Wyoming this weekend, with high temperatures near or
+  below freezing for all areas except the southern Utah valleys. 
+ 
+- Lake effect snowfall will continue through the day before
+  tapering off tonight, with areas south and southeast of the
+  Great Salt Lake continuing to be favored. Accumulations will be
+  generally light, but could result in some travel difficulties. 
+ 
+- The next storm system will bring additional snow to far northern
+  Utah and southwest Wyoming late Sunday into Monday, with another
+  grazing system following for Tuesday. Drier conditions are then
+  expected to develop thereafter.
+
+&&
+
+.DISCUSSION, Issued 1050 AM MST Sat Dec 12 2026...
+While the majority of the Pacific Northwest trough
+that brought a strong cold front through Utah and southwest
+Wyoming has moved east of the area this morning, one last trailing
+wave has started to make its way into northern Utah. Lake effect
+snow continues southeast of the Great Salt Lake, as it has since
+last night, but seeing a few more showers fill in over the Cache
+Valley and Bear River range. The main impact of this wave will be
+to enhance going lake effect snow later this afternoon and to give
+a more northerly component to the flow aloft, shifting the focus
+of the band to areas south of the lake, such as the western Salt
+Lake Valley and Tooele. As this trailing wave exits, snow is
+expected to taper off during the evening. 
+
+The front brought a quite unseasonably cold airmass into the area,
+and temperatures today are expected to stay near or below freezing
+across all but far southern Utah. With a bit of clearing overnight
+behind the exiting wave, overnight lows will be cold across Utah
+and southwest Wyoming, with almost all valleys in the teens and 
+some outlying valleys in the single digits. This would meet Code 
+Blue criteria for the Wasatch Front, indicating an enhanced risk 
+to unsheltered populations and others without access to adequate 
+heating. 
+
+As a ridge builds off the California coast, another weak wave is
+expected to move over the top of this ridge and into northern Utah
+late Sunday into Monday, bringing additional snow accumulations in
+a primarily warm to neutral advection regime, primarily focused
+over far northern Utah and southwest Wyoming. Latest guidance has
+trended a bit slower and less weak with this feature, with better
+jet support moving over the area. Still, associated accumulations
+look light at best. The ridge is then expected to flatten and 
+slip southward as another storm system moves onshore along the 
+Pacific Northwest coast late Monday, grazing northern Utah late 
+Tuesday into early Wednesday, bringing another quick shot of 
+precip focused near the Utah/Idaho border. After that, drier
+conditions are then expected to prevail with increasing influence
+from the Pacific ridge. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...Snow showers are starting to dissipate across the terminal 
+with most of the activity shift south and west of the terminal 
+through ~06Z. IFR conditions will transition to MVFR/VFR conditions 
+by ~01Z, but mountain obscuration will persist with low CIGs and 
+area snow showers persisting. Light southerly winds have established 
+and will primarily hold, but there is ~25% chance of some light 
+northerlies over the through ~02Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Snow showers across the 
+northern airspace are starting to dissipate with most of the 
+activity ending ~06Z and a return to MVFR/VFR as CIGs rise this 
+evening. Brief IFR/LIFR conditions with passing snow showers that 
+have had a history of VIS <1/4SM under the heaviest portions.
+Mountain obscuration will persist with light and variable winds. 
+Conditions across the southern airspace will remain dry with VFR 
+conditions and northerly winds.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

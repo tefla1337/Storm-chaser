@@ -1,0 +1,120 @@
+FXUS65 KPIH 142342
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+442 PM MST Mon Dec 14 2026
+
+.KEY MESSAGES...
+
+- Lingering Mountain Snow: Low stratus remains trapped across 
+  lower valleys with occasional freezing drizzle creating 
+  localized slick spots, while upslope northwest flow maintains 
+  light snow in the Eastern Highlands into this afternoon.
+
+- Wind Advisory & Snow Squall Potential Tuesday: A fast-moving 
+  frontal system sweeps through Tuesday, prompting a Wind 
+  Advisory for the Arco Desert, lower Snake Plain, Magic Valley,
+  and South Hills where probabilistic guidance shows a 50% to 
+  80% chance of gusts exceeding 45 mph. A brief burst of heavy 
+  snow along the front may warrant Snow Squall Warnings, though 
+  fast movement will limit totals to 0.50 inches or less in 
+  lower valleys, 1 to 3 inches in the Central Mountains and 
+  Eastern Highlands, and 3 to 5 inches on the highest peaks.
+
+- Mid-Week Lull & Weak Late-Week Waves: Weak ridging brings 
+  quieter conditions Wednesday before a quick upper trough 
+  passes Thursday into Friday, producing increased clouds and 
+  low-end high-terrain snow chances.
+
+- Weekend Upslope Mountain Snow & Valley Moderation: Zonal 
+  Pacific flow pushes moisture into favored upslope regions of 
+  the Central Mountains and Eastern Highlands late Friday into 
+  Saturday, while lower valleys stay largely dry and moderate 
+  well into the 40s— potentially near 50 — assuming persistent 
+  valley stratus does not redevelop.
+
+&&
+
+.DISCUSSION...
+Issued at 145 PM MST Mon Dec 14 2026
+
+Another cloud-covered afternoon is underway across eastern 
+Idaho as many lower-elevation valleys remain trapped beneath a 
+stubborn low stratus deck topped by mid-to-high level clouds. 
+Northwest flow aloft continues to generate light, upslope- 
+enhanced snow across the Eastern Highlands this afternoon, while
+occasional freezing drizzle beneath the valley stratus deck has
+produced localized slick spots on area roadways. Precipitation 
+will largely wind down late this afternoon, though this quiet 
+interlude will be short-lived as a fast-moving storm system 
+approaches from the northwest. Surface winds will begin 
+increasing overnight — particularly across higher terrain — as 
+the regional pressure gradient tightens ahead of the incoming 
+front.
+
+Tuesday looks to be a windy, active day across much of eastern 
+Idaho as the fast-moving frontal system sweeps through the 
+region. A Wind Advisory has been issued for the Arco Desert, 
+lower Snake Plain, Magic Valley, and South Hills, where model 
+guidance indicates a 50% to 80% probability of wind gusts 
+exceeding 45 mph, with the strongest gusts likely coinciding 
+with the frontal passage. In addition to strong crosswinds, 
+travelers will contend with a quick burst of frontal snow. High-
+resolution convective-allowing models (CAMs) bring 
+precipitation into the Central Mountains during the pre-dawn 
+hours before shifting the band eastward into the Snake Plain by 
+late morning or around midday. The combination of gusty winds 
+and brief, intense snowfall rates along the front may create 
+rapid visibility reductions, making localized Snow Squall 
+Warnings a possibility on Tuesday. However, the rapid 
+progression of this system will keep overall snow accumulations 
+modest: expect 0.50 inches or less across the lower valleys of 
+the Snake Plain and Magic Valley, 1 to 3 inches across the 
+Central Mountains and Eastern Highlands, and 3 to 5 inches over 
+the highest terrain. Given these relatively light totals and the
+brief duration of snowfall, winter weather headlines are not 
+warranted at this time. 
+
+Conditions will quiet down mid-week as weak upper-level ridging
+builds over eastern Idaho on Wednesday. Another quick-moving
+upper trough will cross the region Thursday into Friday,
+bringing renewed cloud cover and low-end precipitation chances
+confined primarily to higher terrain. Better chances for
+organized mountain precipitation return late Friday into
+Saturday as zonal flow directs Pacific moisture into favored
+upslope zones of the Central Mountains and Eastern Highlands.
+The remainder of the forecast area looks predominantly dry at
+this range. Assuming lower elevations can avoid renewed
+boundary-layer stratus buildups, afternoon temperatures across
+the valleys are projected to moderate well into the 40s over the
+weekend and could even push 50 in a few spots, a trend
+forecasters will continue to monitor closely in the days ahead.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 441 PM MST Mon Dec 14 2026
+
+Low ceilings continue at PIH/IDA and will do so through much of
+the night and quite possibly into Tuesday morning. Think 
+clearing will occur at BYI with models reasonably supporting 
+that. SUN will most likely remain clear with the low stratus 
+still well to the south, the downslope wind should develop 
+around 03z and ensure vfr conditions through the night. Expect 
+scattered to broken line of snow showers, possibly squalls, 
+tomorrow morning with the front. Gusty conditions continuing 
+through the afternoon.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory from 8 AM to 8 PM MST Tuesday for IDZ051-052-
+054>058.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...13

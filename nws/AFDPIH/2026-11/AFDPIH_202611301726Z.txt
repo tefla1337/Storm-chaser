@@ -1,0 +1,69 @@
+FXUS65 KPIH 301726
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1026 AM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Rain and snow today. Snow levels above 6 thousand feet by noon
+  perhaps starting near valley floors in the early morning. Some
+  travel impacts crossing mountain passes. 
+
+- Mainly dry Tuesday with rain and snow southeast Tuesday night.
+
+- Chances of precipitation Friday through Sunday.
+
+&&
+
+.DISCUSSION...
+Issued at 233 AM MST Mon Nov 30 2026
+
+Upper level system pushing through eastern Idaho today with
+widespread rain and snow. Snow levels beginning near valley
+floors before 7 am quickly rising to around 6 thousand to 6500
+feet through the morning into early afternoon. Heaviest snow in
+the Sawtooths with up to 6 inches at pass level and generally 1
+to 3 inches below 6500 feet. Lighter snow in the eastern
+mountains. Snake River Plain and Magic Valley will see rain as
+well as mountain valleys by late morning. Drying overnight and
+dry conditions Tuesday with more rain and snow Tuesday night in
+the Snake River Plain and southern and eastern mountains. Dry
+conditions expected Wednesday and Thursday with a chance of rain
+and snow Friday through the weekend. No major storms expected
+with temperatures well above normal through next weekend.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z TUESDAY/...
+Issued at 1021 AM MST Mon Nov 30 2026
+
+As the main push of rain and snow moves out, we do expect
+showers to persist through late afternoon. Conditions have
+widely varied from LIFR to VFR, so we went with PROB30 (toss up
+between that and VCSH) and MVFR/high end IFR weather in
+conjunction with any showers. We should see a break this
+evening, with the next round moving in from the southwest
+tomorrow morning. The bulk of the precipitation will remain
+OUTSIDE of the central mountains, so we maintained a longer
+period of VCSH and MVFR conditions everywhere except SUN. That 
+said, we did include a brief period where some showers COULD 
+impact the airport closer to sunrise. A few of the higher
+resolution models pull the main area of precipitation a bit more
+northwest, meaning a higher chance of rain or snow directly
+impacting BYI, PIH, and IDA. We will need to monitor that trend
+to see if future adjustments are needed, but that is still 18-24
+hours out.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...Keyes

@@ -1,0 +1,115 @@
+FXUS65 KSLC 281207
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+507 AM MST Sat Nov 28 2026
+
+.KEY MESSAGES...
+
+- Strong downslope winds will develop across Castle Country this
+  morning, and persist through this afternoon. Gusts in excess of
+  60 mph are expected, particularly from Castle Dale and 
+  Orangeville southward through Fremont Junction. 
+ 
+- A weak storm system will move across northern Utah and southwest
+  Wyoming this morning bringing generally light valley rain and 
+  mountain snow.
+
+- Dry conditions will return temporarily on Sunday before another
+  weak system grazes northern Utah on Monday. A more potent system
+  may impact primarily southern Utah for the latter half of the
+  upcoming week. 
+
+&&
+
+.DISCUSSION, Issued 1049 PM MST Fri Nov 27 2026...
+A shortwave trough associated with a deteriorating
+atmospheric river will track through Utah and southwest Wyoming
+through the overnight hours and into Saturday, bringing generally
+light mountain snow and valley rain with periods of moderate
+precipitation rates in the Bear River mountains overnight. Breezy
+conditions will accompany this shortwave trough, with widespread
+gusts of 25-35 mph arriving along, and behind, the associated cold
+frontal boundary, mainly across the northeastern half of the
+forecast area. While many locations will not see headline worthy
+wind gusts, the Castle Country region will see ideal conditions to
+support strong downsloping winds along the SR-10 corridor with
+peak gusts of up to 50 to 60 mph between 9AM and 2PM. Travel
+along SR-10 during this timeframe may become dangerous to high-
+profile vehicles. Current model guidance is supportive of the
+strongest winds materializing around 11AM to noon, with REFS 90th
+percentile wind gusts exceeding 65-70 mph from Emery to Fremont
+Junction. Wind headlines for this area will go into effect at 9AM
+on Saturday and are set to expire at 2PM as favorable conditions
+for strong winds dissipate.
+
+Stabilizing and drying conditions will follow in the wake of this
+shortwave trough as a compact ridge of high pressure traverses the
+region on Sunday. That said, an active upstream storm track will
+help to send shortwave energy back into the region by Monday. A
+weak shortwave trough following on the heels of this brief ridge
+will track through the region during the day on Monday, with
+minimal moisture pairing with the feature. As such, another round
+of light, high-elevation snowfall and valley rain can be
+anticipated from the Ogden area northward.
+
+Thereafter the focus then shifts toward our next large scale low
+pressure system moving into the region as this energy is displaced
+from the eastern Pacific. Ensembles remain in good agreement on
+this feature pivoting into the southwestern U.S. from Tuesday
+through Thursday, bringing potential for moderate to heavy
+precipitation across the southern half of the forecast area. That
+said, widespread precipitation across the forecast area will still
+be in the playing cards as this feature brings widespread moisture
+and lift into the region. Due to this low's modification as it
+tracks across the subtropical Pacific, temperatures are looking to
+be warm enough to favor valley rain and high elevation
+(7,500-8,000ft+) snowfall, so major disruptions to travel are not
+anticipated at this time. 
+
+After this system clears the area on Thursday, ensemble guidance
+maintains an active subtropical Pacific storm track into the
+western U.S., providing more opportunity for precipitation across
+Utah and southwest Wyoming... potentially looking for our first
+opportunity for widespread valley snowfall some time around the
+December 7th to 9th timeframe. Time will tell.
+
+
+&&
+
+.AVIATION...
+
+.KSLC...A cold front will cross the terminal around 14Z shifting
+winds to northwesterly with gusts around 25 KTS. These winds will
+persist through the day with speeds and gusts decreasing this
+afternoon. There is a 40% chance of rain showers through 16Z which
+may lower CIGS to near 5kft. VFR conditions will prevail through
+the TAF period. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...A cold front crossing
+northern Utah and southwest Wyoming this morning will result in
+gusty northwesterly winds at all terminals. Showers associated
+with this front may lower CIGS/VIS into the IFR range at KEVW at
+times through this morning, otherwise VFR conditions will prevail
+at all terminals through the valid TAF period.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory until noon MST today for UTZ101.
+
+     High Wind Warning from 9 AM this morning to 3 PM MST this 
+     afternoon for UTZ120.
+
+WY...None.
+
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Seaman
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

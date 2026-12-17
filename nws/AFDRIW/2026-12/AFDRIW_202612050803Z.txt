@@ -1,0 +1,121 @@
+FXUS65 KRIW 050803
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+103 AM MST Sat Dec 5 2026
+
+.KEY MESSAGES...
+
+- Snow continues this morning through Sunday morning ending from
+  west to east. Highest amounts still appear to be across central
+  portions of the area.
+
+- Winter Storm Warnings and Winter Weather Advisories remain in
+  effect for much of the area due to snow and wind.
+
+- Snowfall amounts have trended down, especially for Casper. This
+  is thanks to a period of dry conditions with the weather 
+  system expected to be further north as it moves east.
+
+- The coldest temperatures of the season are on the way next
+  week behind this weather system with lows in the single digits
+  for most locations Sunday night through Wednesday night.
+
+&&
+
+.DISCUSSION...
+Issued at 100 AM MST Sat Dec 5 2026
+
+The weather system continues to slowly track east today into 
+tomorrow. Current model guidance now shows this low shifting a 
+little further north and remaining tight, which will result in the 
+dry slot reaching further north than originally anticipated. This 
+dry slot will develop Saturday morning and hang around into Saturday 
+afternoon before more snow wraps back in late Saturday afternoon 
+into Saturday night. This has led to decreased snowfall amounts for 
+the Wind River Basin to Casper. These slow moving systems can 
+be quite tricky and lead to frequently changing forecasts, so 
+be sure to keep up to date over the next couple of days. All the
+Winter Storm Warnings and Winter Weather Advisories remain in 
+place, although it seems more likely now that Natrona County 
+will only end up with Advisory level snowfall amounts at this 
+point. This new storm track will favor more upslope flow into 
+the southeastern portions of the Absarokas, which is reflected 
+in the forecast with increased snowfall amounts there, including
+Meeteetse. Still looks like some gusty northerly wind behind a 
+cold front for northern portions of the area Saturday night. 
+This will blow around snow and may reduce visibility at times.
+
+This weather system will bring cold air with it as it moves through 
+the area, which will be enhanced by snowpack. This will lead to the 
+coldest temperatures of the season For most of the area next week. 
+Low temperatures will drop into the single digits for most beginning 
+Sunday night with highs well below freezing. The warmest locations 
+should be Cody and Buffalo where some downsloping wind will warm 
+things a bit. Behind this weather system general troughing will 
+occur as another system drops south early in the week. This weather 
+system looks like it will move quickly and have little to no 
+moisture with it. By mid-week some warming should occur as a 
+transient ridge sets up. The pattern will remain short-lived ridging 
+followed by quick-moving weaker troughs through the end of next week 
+and into the weekend.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SUNDAY/...
+Issued at 945 PM MST Fri Dec 4 2026
+
+Well-defined upper low over western Utah late Friday evening will
+be the primary weather-maker across the forecast area through 
+06Z/Sunday. Multiple waves of precipitation make their way north
+in difluent upper-level flow with one heavier band expected 
+during the initial six hours of the forecast. Widespread 
+IFR/MVFR conditions prevail through 15Z/Saturday, with 
+occasional LIFR associated with the northward-moving snow band.
+The slow eastward trek of the upper low likely brings a period 
+of improving conditions as a dry slot pushes into central 
+Wyoming ahead of the low. Terminal forecasts reflect this 
+period of improvement between about 15Z-21Z/Saturday, but 
+confidence in exact timing and level of improvement is marginal.
+Northerly low-level flow finally arrives Saturday afternoon on 
+the backside of the upper low. This leads to favored upslope 
+snow and IFR conditions east of the Continental Divide, with 
+conditions generally improving to MVFR or low-end VFR west of 
+the Divide. Snow lingers across the east through the end of the 
+period. Mountains obscured through 06Z/Sunday.
+
+Please see the Aviation Weather Center and/or CWSU ZLC and ZDV for 
+the latest information on smoke, icing, and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 PM MST this evening for 
+WYZ001-002.
+
+Winter Weather Advisory until 5 AM MST Sunday for WYZ003-005-
+007>009.
+
+Winter Weather Advisory until 2 AM MST Sunday for WYZ006-014.
+
+Winter Weather Advisory from 5 AM early this morning to 5 AM 
+MST Sunday for WYZ010.
+
+Winter Weather Advisory until 8 AM MST Sunday for WYZ011.
+
+Winter Weather Advisory until 5 PM MST this afternoon for 
+WYZ012-025>027.
+
+Winter Storm Warning until 5 AM MST Sunday for WYZ015>018.
+
+Winter Storm Warning until 8 AM MST Sunday for WYZ019-020-022.
+
+Winter Storm Warning until 5 PM MST this afternoon for WYZ024.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...CNJ

@@ -1,0 +1,124 @@
+FXUS65 KSLC 031801
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1101 AM MST Thu Dec 3 2026
+
+.KEY MESSAGES, Issued 1054 PM MST Wed Dec 2 2026...
+
+
+- A significant winter storm is expected to move into the Great
+  Basin Thursday night and persist through Sunday morning with
+  valley rain transitioning to snow and significant mountain snow
+  expected.
+
+&&
+
+.DISCUSSION, Issued 1054 PM MST Wed Dec 2 2026...
+The storm system that brought the latest round of
+weather to the area is moving out of the area. With precipitation
+ending, areas of stratus will continue to linger over a good
+portion of the forecast area for much of the night, especially as
+a more stable airmass moves into the area with an approaching
+shortwave ridge. Some patchy fog will be possible where the 
+stratus manages to clear out enough. This ridge will shift 
+overhead around midday Thursday, leading to a brief period of 
+quiet weather conditions.
+
+The next storm system is currently noted on satellite imagery 
+approaching the PacNW coast. This storm will move inland Thursday
+and approach Utah Thursday night. Southerly flow will strengthen 
+over Utah ahead of this storm Thursday evening, then precipitation
+is expected to begin working its way into the area late in the 
+evening and through the overnight hours under increasing upper 
+diffluence. As the airmass will remain on the warm side during
+this time, snow levels will largely remain above the valley
+floors, near 7.5-8 kft. 
+
+During the day Friday, the associated midlevel circulation is 
+expected to work its way into Utah. While there has been some 
+model spread regarding where this low will track, latest 
+deterministics have the H7 circulation crossing the GSL while the 
+H5 circulation tracks into central Utah. As this circulation moves
+through, cooler air will advect into the area, with lowering snow
+levels the result. By Friday night into Saturday morning, snow 
+levels are expected to reach most valley floors. Additionally, a 
+transition to a more northwesterly flow will favor northwesterly 
+aspects compared to the earlier portion of the storm which favors 
+southwesterly aspects. Precipitation will then continue across 
+mainly northern and central Utah through at least Saturday night, 
+owing in part to a TROWAL feature along the northern/western 
+periphery of the low. Bottom line, widespread precipitation is 
+expected with this storm, with northern and central Utah seeing 
+longer duration precipitation, with snow down to most valley 
+floors.
+
+Mountains are likely to see significant snow accumulations with 
+this storm, with 25th-75th percentile amounts in the 10-20 inch 
+range with locally higher amounts near or in excess of 2 feet. 
+Valley amounts are still in a bit of a flux, as they will depend 
+on the eventual track of the low and how quickly the colder air 
+moves in. At this time, most valley floors are expected to see 
+around 3 inches or less. A Winter Storm Watch is in effect for 
+all mountain zones, with Winter Weather Advisories for the Wasatch
+Back, Bear River Valley, and Uinta County, WY.
+
+As the storm exits the area on Sunday, a cool airmass will linger
+in its wake. The pattern then looks to remain rather progressive.
+However, the next storms look to miss or graze Utah, and as a
+result, there does not currently look to be any other significant
+storms through the 7 day forecast period. 
+
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Expansive stratus has built in across Utah this morning and 
+could bring MVFR CIGS but otherwise VFR conditions will prevail. 
+Look for increasing southerly surface winds this afternoon in 
+advance of the next storm system, which will bring rain to the 
+terminal beginning as early as 06Z this evening, with rainfall 
+chances becoming increasingly likely between 06Z-09Z tonight. Rain 
+then continues through Friday morning before mixing with and 
+changing to snow late Friday afternoon/early evening. Expect 
+diminishing conditions down into the MVFR range after 06Z this 
+evening, deteriorating further to between MVFR and IFR by 12Z Friday 
+morning. Once the changeover to snow occurs, there is a 10-20% of 
+LIFR CIGs.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Expansive low stratus has 
+overspread the entire area, bringing widespread MVFR CIGs to the 
+region. Anticipate this lingering through much of the morning before 
+lifting slightly this afternoon. Widespread precipitation will then 
+move into the area from the west this evening, overspreading the 
+area from west to east. Look for widespread rain and high elevation 
+snow with mountain obscuration. Look for snow levels to drop to 
+around 5.5kft-7kft MSL by 12Z Friday morning, falling to 4k-5kft 
+just after the forecast period Friday evening, with valley snow for 
+many locations by this time.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 5 AM Friday to 5 AM MST Sunday for 
+     UTZ108-109.
+
+     Winter Storm Watch from 11 PM MST this evening through late 
+     Saturday night for UTZ110>113-117-125.
+
+WY...Winter Weather Advisory from 5 AM Friday to 5 AM MST Sunday for 
+     WYZ021.
+
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

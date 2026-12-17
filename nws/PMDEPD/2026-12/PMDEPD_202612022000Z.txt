@@ -1,0 +1,147 @@
+FXUS02 KWBC 022000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Wed Dec 2 2026
+
+Valid 12Z Sat Dec 05 2026 - 12Z Wed Dec 09 2026
+
+
+...Heavy snow possible in the central Rockies as well as the first
+significant winter storm of the season for the central High Plains
+Sunday...
+
+...Heavy rain is forecast across the south-central to southeastern
+U.S. this weekend...
+
+...Overview...
+
+Over the weekend, an upper low will track across the Four Corners 
+states to central Plains and spin up a surface low pressure system.
+Heavy rain is possible ahead of the system across the Lower 
+Mississippi Valley Saturday into the Southeast Sunday. The cold 
+air on the backside of the low will support the potential for heavy
+snow in the central Rockies, and chances are increasing for the
+first significant winter storm of the season for the central High
+Plains including both accumulating snow and gusty winds. This 
+system should bring some precipitation to the Eastern Seaboard 
+Sunday into Monday, including wintry weather in the Interior 
+Northeast. Another upper trough is forecast to come into the West 
+early next week and move more slowly east into midweek, but limited
+moisture should keep precipitation totals light with that system.
+
+
+...Guidance/Predictability Assessment...
+
+The latest 00/12Z model guidance continues to remain in generally
+good agreement despite a complex split flow pattern across the
+CONUS this weekend and into next week. One of the first main
+features to track through will be a southern stream upper-trough
+moving out of the western U.S. and leading to surface cyclogenesis
+in the central/southern Plains as it emerges out of the Rockies.
+The low track and phasing with northern stream energy/trailing 
+frontal boundary will help determine the ultimate extent of
+precipitation expected with the system, though the NBM looked to
+provide a good compromise between the various solutions for now.
+This includes both a heavy rain and severe threat in the warm
+sector with a continued trend towards the first significant winter
+storm of the season across the central High Plains to the 
+northwest of the system. Precipitation chances have also continued 
+to trend upward across the northeastern U.S. late Sunday and into 
+the day Monday as the guidance converges on a wetter solution, and 
+the ECens/GEFS means were used to augment QPF amounts from the NBM.
+Thereafter, additional upper-energies are expected in both the 
+northern and southern stream, though despite the usual smaller- 
+scale differences in progression/timing with increasing lead time, 
+sensible weather impacts look to remain less significant than the 
+initial system. The approach of northern/southern stream systems 
+towards the West Coast around Tuesday look to bring at least a bit 
+more precipitation to the West Coast/Intermountain West compared to
+the NBM, though the heaviest amounts should be isolated to the 
+Pacific Northwest. Therefore, a general model consensus plus 
+inherited PoPs from the NBM were sufficient for the WPC forecast. 
+Overall, the updated WPC forecast package used a composite blend of
+the best clustered deterministic/AI guidance while trending 
+towards the ECens/GEFS means by the end of the period as individual
+wave differences increased. The CMC was most out of phase compared
+to the rest of the guidance and was the first deterministic model 
+to be removed from the blend. 
+
+...Weather/Hazards Highlights...
+
+The Lower Great Lakes to Northeast may see some lingering 
+precipitation Saturday behind an exiting low, with some upslope 
+precipitation possible in the Appalachians as well. Then 
+precipitation is likely with a low pressure system traversing the 
+Rockies to the Eastern Seaboard over the weekend into Monday. The 
+warm sector east of the cold front will feature ample moisture and 
+instability, bringing thunderstorms to portions of the 
+southern/central Plains and Lower/Middle Mississippi Valley on 
+Saturday, and pushing east into the Southeast, Tennessee Valley, 
+and southern Appalachians on Sunday. Some heavier rain may 
+lingering along the trailing frontal boundary across the coastal 
+southeastern U.S. into Monday. Flooding concerns are possible with 
+this activity. Meanwhile on the northern/western side of the low 
+track, the upper low will support snow across the Intermountain 
+West, with potentially heavy amounts on Saturday across the central
+Rockies/San Juans. There is also growing concern this system may 
+bring the first significant winter storm of the season to the 
+central High Plains, focused on the Colorado/Wyoming Front Range. 
+This includes both accumulating snow and gusty winds/blowing snow. 
+Areas on the northern side of the precipitation shield could see 
+snow mix in across the Midwest, and the Interior Northeast could 
+see some accumulating snow Sunday into Monday, particularly for 
+favored regions downwind of the Great Lakes and higher elevations. 
+Precipitation should exit the Eastern Seaboard Monday for drier 
+conditions into Tuesday.
+
+The next upper trough settling in the West does not appear to have
+much moisture associated with it. Coastal areas of California 
+could see some light rain showers Sunday-Monday, and the Four 
+Corners states may end up with light precipitation as well. The 
+details are still nebulous at this point, but at least there is 
+some confidence that precipitation will not be very heavy. The 
+Pacific Northwest may also see rounds of precipitation with 
+weak/dying fronts coming toward the region, but amounts generally 
+look to stay pretty light until they may increase on Tuesday. 
+
+Much above normal temperatures are forecast this weekend across 
+the eastern half of the lower 48. Highs in the 70s are forecast for
+much of the southern tier (80s in Florida) while 50s and 60s reach
+as far north as the Ohio Valley and Great Lakes. The low 
+temperatures will be more typical of late September and highs like 
+mid to late October. Cooler than normal temperatures behind cold 
+fronts will press eastward from the West into the central U.S. 
+early next week, limiting above average temperatures to the East on
+Monday, and moderating in the East as well for Tuesday-Wednesday. 
+The north-central U.S. can expect milder than average temperatures 
+though, with highs in the 30s and 40s.
+
+
+Putnam/Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

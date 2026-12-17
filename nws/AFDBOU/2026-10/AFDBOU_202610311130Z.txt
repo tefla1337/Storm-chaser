@@ -1,0 +1,102 @@
+FXUS65 KBOU 311130
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+530 AM MDT Sat Oct 31 2026
+
+.KEY MESSAGES...
+
+- Areas of dense fog again late tonight through Saturday morning
+  across portions of northeast and eastern Colorado.
+
+- Mild and mostly dry through Saturday.
+
+- Unsettled weather returns late Sunday and Monday. Mountain snow
+  is likely (>70% chance) above 8500ft during this time. High 
+  uncertainty remains for the foothills and plains.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1145 PM MDT Fri Oct 30 2026
+
+Once again will be dealing with areas of dense later tonight thru 
+Sat morning over portions of the plains and I-25 Corridor. Timing of 
+its development, closer to nrn areas of the I-25 Corridor and over 
+Weld county, is still a bit uncertain.  However, believe it will 
+begin developing around 09z and then spread south into the Denver 
+Metro by 11z or so.  Fog will likely last thru 16z and then 
+gradually lift in most areas. 
+
+Meanwhile, for the rest of Sat, a disturbance embedded in SW flow 
+aloft will move across the higher terrain by midday.  This feature 
+will bring a chc of showers to portions of the higher terrain as it 
+moves across.  Over the plains, expect mainly dry conditions with 
+highs in the mid 50's to lower 60's.
+
+Looking ahead to Sun, the ECMWF and GFS have an elongated upper 
+level trough moving into the nrn Rockies and Great Basin by late Sun 
+aftn. Ahead of this feature, rather stg SSW flow aloft will be over 
+the area with an influx of subtropical moisture.  For most of the 
+day, the best chc of precip will stay to the west but by late aftn 
+should see an increasing chc of showers over the higher terrain. 
+Across the plains, sfc low pres will extend from ern WY into ern CO 
+with gusty southerly winds by aftn. 
+
+For Sun night into Mon, the elongated upper level trough will move 
+eastward with a couple pieces of energy associated with it. One 
+piece of energy will move into the Dakota's while the 2nd piece of 
+energy tracks across srn CO/nrn NM.  As the main upper level trough 
+and associated QG ascent moves across will see rain and snow over 
+the higher terrain Sun night into Mon.  Over nern CO, a cold front 
+will move across Mon morning with gusty NNW winds behind it. QG 
+fields still show favorable mid level ascent across the plains thru 
+the aftn so will keep in a good chc of showers over the plains. 
+However, the downslope NNW winds may reduce precip chances closer to 
+the I-25 Corridor.    
+
+By Mon night, the main upper level trough will move east of the area 
+with drier air moving in behind the system.  Will continue to see a 
+good chc of showers Mon evening mainly over the east central plains. 
+However, by late Mon evening should see precip gradually end.
+
+On Tue, an upper level ridge will begin to build into the area with 
+dry conditions and near seasonal temperatures.  Looking ahead to the 
+middle part of next week, there is considerable uncertainty as to 
+whether another system will affect the area or not.  The latest GFS 
+tracks this system across the nrn Rockies while the ECMWF has it 
+moving across Colorado. 
+
+&&
+
+.AVIATION /12Z TAFS through 12Z Sunday/...
+Issued at 524 AM MDT Sat Oct 31 2026
+
+With winds turning more northwest, fog is now impacting DEN and
+BJC, with visibility down to 1/4SM. Once more northerly winds
+arrive at APA, expect fog to shortly arrive at the airport. The
+best timing for LIFR conditions remain to be between now and 16Z,
+however impacts are still expected through 17Z-18Z with gradual
+improvement during that time. VFR conditions will return by 20Z
+today. 
+
+Typical diurnal wind pattern is expected this afternoon, with very
+light (6-7kts) drainage flow tonight. Guidance has hinted at fog
+developing over the plains once more Sunday morning, but there is
+some uncertainty to impacts to the terminals. For this reason, I
+have included VCFG, as I am more confident of fog north of DEN
+rather than over the airport. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Dense Fog Advisory until 10 AM MDT this morning for COZ038>040-
+042-043-046-047.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...MAI

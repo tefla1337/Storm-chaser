@@ -1,0 +1,108 @@
+FXUS65 KSLC 181820
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1120 AM MST Wed Nov 18 2026
+
+.KEY MESSAGES...
+
+ 
+- A longer duration storm will come through the area in pieces
+  from Thursday morning through Saturday morning with the highest
+  snow totals across the northern mountains and valley snow
+  possible Friday evening into Saturday morning.
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings.
+ 
+&&
+
+.DISCUSSION...The 12Z KSLC sounding showed -11.5C at 700mb which
+is on the low end of the forecast envelope which is what led to
+the widespread valley snow yesterday. This has also led to our
+first freezing temperatures of the season at KSLC which ties the
+latest on record. Temperatures will remain 3-8 degrees below
+normal through the next week. 
+
+A transient ridge has moved overhead with mostly clear skies and
+cold temperatures, especially for areas that have snow covering
+the ground. This will be a short-lived dry period before a broad
+slow moving trough pushes into the Great Basin tomorrow. This
+trough will bring several rounds of precipitation through Saturday
+morning. The first round moves in on Thursday with the heaviest
+across southern Utah as an atmospheric river rounds the southern
+periphery of the Sierras coinciding with the left exit region of a
+110+ kt jet. Snow levels will start much lower with this system
+with snow levels generally between 6000-6500 feet. Flow aloft will
+stay southwesterly during the duration of this first wave which
+will favor aspects that do well in southerly flow. 
+
+This first wave of precipitation associated with the initial 
+trough axis will exit by Friday afternoon. This will likely be the
+only period of precipitation for the southern half of Utah as the
+trailing wave Friday night into Saturday morning focuses on 
+northern Utah/SW Wyoming. This limited duration across southern
+Utah will keep snow totals generally between 4-8" for the southern
+mountains.
+
+A secondary trailing wave on Friday evening will usher in colder
+air aloft with median 700 mb temperatures falling to -10C which
+would be cold enough to bring snow levels down to valley floors
+by Friday evening as winds aloft become west/northwesterly.
+Guidance is split on exactly how this will play out. A more
+westerly flow will favor areas of Weber/Davis county, particularly
+the benches while a more northwesterly flow will favor Tooele and
+Salt Lake valleys. Moisture will remain in the mid to lower
+portions of the column through 00Z Saturday before becoming
+confined to the lower portion of the column, but this could allow
+snow to continue through Saturday morning for areas across
+northern Utah that reside in the preferential flow regime. Snow
+totals for the northern mountains will range from 10-20" with
+higher totals across the preferred aspects of 24"+. Valley snow
+totals will be between 1-4" once a transition from rain to snow
+occurs.
+
+50% of guidance have another system moving through the state on
+Monday that could be cold enough for valley snow to accompany the
+entire event, but the other 50% of guidance do not bring this
+system through. Regardless, temperatures will be cold with the
+first freeze of the season likely for portions of Zion and lower
+Washington county Saturday and Sunday morning.
+
+
+&&
+
+.AVIATION...
+
+KSLC...As we experience a brief lull in-between systems, VFR 
+conditions will prevail with winds sustaining themselves out of the 
+S/SE through tomorrow. Later in the TAF period, -SHRA/-RA will 
+develop near the terminal with lowering CIGs, though only mountain 
+obscurations are expected within this TAF period. Looking forward 
+into Friday morning, a transition from -RA to -SN is expected, 
+though timing remains somewhat uncertain at the moment. 
+
+REST OF UTAH AND SOUTHWEST WYOMING... Widespread S flow is expected 
+across the majority of the airspace today with VFR conditions 
+persisting into Thursday morning ahead of an incoming system. On 
+Thursday, mountain obscurations will develop across our northern UT 
+sites with -SHRA around roughly 15-17z. Our southern UT and 
+southwest WY sites will follow, just outside of the current TAF 
+period.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

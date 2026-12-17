@@ -1,0 +1,58 @@
+FXUS65 KPIH 250846
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+146 AM MST Wed Nov 25 2026
+
+.KEY MESSAGES...
+
+- Quiet weather into Thursday. 
+
+- A more unsettled pattern arrives later this week into the
+  weekend with rain and snow showers Thursday and Friday the
+  most likely days then another chance late Sunday into Monday.
+  
+- Temperatures near normal to slightly above through the
+  weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 144 AM MST Wed Nov 25 2026
+
+Forecast remains mainly unchanged. Dry weather is still likely 
+into Thursday. The flow turns northwesterly which favors the 
+central mountains around Stanley and the upper Snake highlands. 
+QPF totals for these areas are 0.25 to 0.50 inches into Saturday
+morning. Most snow will fall above 6000 feet. Snow amounts are 
+only expected to be a few inches in these areas. There is a 
+slightly stronger push of moisture that arrives Friday night 
+into Saturday which may spread precipitation into the southern 
+and southeast highlands. However, qpf amounts look light, 
+perhaps up to 0.25 inches in those areas. We should see a break 
+until Sunday Night into Monday when a trough of low pressure 
+passes through from the west. This may result in better chances 
+for widespread precipitation.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z THURSDAY/...
+Issued at 144 AM MST Wed Nov 25 2026
+
+Monitoring the possible development of patchy fog and stratus 
+this morning. Although development at any site is less than 30%.
+Otherwise expect mid to high level clouds to pass through 
+today. Winds look light today.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...13
+AVIATION...13

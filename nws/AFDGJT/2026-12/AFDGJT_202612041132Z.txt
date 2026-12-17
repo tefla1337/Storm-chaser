@@ -1,0 +1,137 @@
+FXUS65 KGJT 041132
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+432 AM MST Fri Dec 4 2026
+
+.KEY MESSAGES...
+
+- A much colder storm system is expected to bring more
+  widespread precipitation with mountain snow and valley
+  rain/snow Friday and Saturday. 
+
+- A line of heavier precipitation is expected to develop along a
+  strong cold front moving through Friday afternoon through
+  Friday night with potential for snow squalls. 
+ 
+- Cold and mostly dry conditions are expected early next week.
+  Potential exists for an unsettled pattern mid to late next
+  week but uncertainty remains.
+
+&&
+
+.DISCUSSION...
+Issued at 1100 PM MST Thu Dec 3 2026
+
+NEXT SYSTEM EXPECTED TO BRING MORE SNOW FRIDAY INTO SATURDAY:
+
+The pattern remains active with another system beginning to 
+move through. Temperatures will remain mild overnight as clouds
+and low-level moisture remain. A closed upper level low is 
+currently moving through the Pacific Northwest and will drop 
+into the Great Basin tonight and into Friday. This system has a 
+colder airmass compared to the previous system but moisture will
+be less anomalous with PWATs between 0.4-0.6 inches (140-160% 
+of normal). This will create different impacts including the 
+potential for the first snowfall in some valley locations. 
+
+The system moves through the Great Basin Friday morning.
+Southwest flow will favor orographic upslope flow across the
+eastern Uinta Mountains with accumulating snowfall which should
+continue through much of the day Friday. Showers start 
+developing in the Uinta Basin along the associated cold front 
+with a few showers possible over eastern Utah and western 
+Colorado. Deterministic guidance shows a dry slot developing 
+ahead of the upper level low at the 500 mb level. This is 
+important because this should bring some clearing ahead of the 
+front which will destabilize the atmosphere and bring surface 
+heating. The result is convection developing with MUCAPE values 
+between 50-150 J/kg. Ahead of the cold front, convective showers
+and a few embedded thunderstorms will develop with gusty winds 
+being possible. Precipitation type in valley locations will be 
+tough to pinpoint due to the line of showers moving through 
+ahead of and along the cold front. Snow squalls are also a 
+concern with the steep lapse rates, instability, and 
+frontogentical forcing. This line moves through eastern Utah 
+late Friday morning into the early afternoon and across western 
+Colorado late Friday afternoon into Friday evening, bringing 
+locally heavy snowfall and gusty winds at times. Behind the 
+front, wrap around moisture with the upper-level low should 
+continue to bring a few lingering snow showers but precipitation
+diminishes in coverage. The timing of the cold air and the 
+convective nature will make snowfall amounts difficult to 
+forecast. This is the best chance so far this season for 
+snowfall to reach valley floors due to the much colder air mass 
+but much of this cold air arrives behind the front and heaviest 
+precipitation, so accumulations in the lower elevations are 
+tough to forecast and currently on the lighter side. Also, snow
+may be tough to accumulate in the lower valleys due to the 
+antecedent warm surface conditions. Mountain locations should 
+fall below freezing which will create snow squalls and locally 
+heavier snowfall with this system. 
+
+As far as winter weather headlines, models have consistently
+painted the eastern Uinta Mountains and southwest San Juans as
+the most favored for higher snowfall accumulations with this
+system. Granted the heaviest precipitation is expected along the
+strong cold front that will move through, but southwest
+orographics will favor upslope snowfall in the eastern Uintas
+beginning Friday morning through Friday night before the flow
+shifts to northwest and the northern side of the eastern Uintas
+gets favored for upslope snowfall with the trough passage during
+the day on Saturday. The southwest San Juans are favored for
+orographic upslope snowfall Friday afternoon through Friday
+night with the heaviest snowfall although snow will continue
+through Sunday morning. So issued Winter Weather Advisory for
+the eastern Uinta Mountains and southwest San Juans with this
+timing in mind. Also, given potential for snow squalls and
+locally higher amounts, that was a good nudger but overall 4 to
+10 inches of snow is expected in these locations. Much less
+snowfall is forecasted elsewhere staying below advisory amounts
+at this time due to uncertainty of the convective element and
+not as favored orographics, forcing and limited moisture. 
+
+COLD BUT MOSTLY DRY FOR EARLY NEXT WEEK:
+
+The system will move east of the Divide Sunday morning with a 
+few lingering snow showers possible in the mountains. 
+Temperatures will drop to slightly below seasonal normals with 
+the coldest readings of the season expected. Beyond Sunday, 
+models agree on the pattern remaining unsettled across the west
+with numerous shortwaves moving through but there are 
+uncertainties and large model spread on track and timing. While
+early next week is trending towards cold and mostly dry with 
+temperatures remaining slightly below average, plenty of
+uncertainty remains in the mid to late week period.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SATURDAY/...
+Issued at 429 AM MST Fri Dec 4 2026
+
+High to mid level clouds persist over the region this morning,
+with KRIL and KEGE flirting with ILS breakpoints. These ceilings
+should lift somewhat by 18z before lowering once again by 20z
+with the arrival of the cold front. Gusty winds will accompany
+the front, along with the potential for snow squalls and reduced
+visibility. Higher elevation terminals will see ceilings at or
+below breakpoints through the night after 00z. VFR conditions
+will prevail through 00z this evening, though occasional drops
+to MVFR/IFR are possible with rain or snow showers. After 00z,
+MVFR/IFR conditions will prevail for most terminals.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory from 2 PM this afternoon to 5 AM MST 
+     Sunday for COZ019.
+UT...Winter Weather Advisory until 5 AM MST Sunday for UTZ023.
+
+&&
+
+$$
+
+DISCUSSION...MDA/RJ
+AVIATION...TGJT

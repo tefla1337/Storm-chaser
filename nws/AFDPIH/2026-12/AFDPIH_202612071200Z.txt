@@ -1,0 +1,70 @@
+FXUS65 KPIH 071200
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+500 AM MST Mon Dec 7 2026
+
+.KEY MESSAGES...
+
+- Widespread fog and low stratus present across Snake Plain and
+  Magic Valley
+
+- Quiet and seasonal conditions through Tuesday. Slightly above
+  average temperatures Wednesday and Thursday with light snow 
+  possible for the central mountains and eastern highlands
+
+- Greater chance for gusty winds and widespread precipitation 
+  Friday
+
+&&
+
+.DISCUSSION...
+Issued at 156 AM MST Mon Dec 7 2026
+
+Residual low-level moisture and light winds have allowed for 
+widespread fog and low stratus development across portions of 
+the Snake Plain and Magic Valley. The layer is shallow so should
+see improvement by late morning. Winds and high clouds increase
+ahead of a weak system moving through northern Idaho Monday 
+afternoon. High pressure will build back into the region on 
+Tuesday keeping conditions quiet with temperatures remaining 
+seasonal. By Wednesday and Thursday, another disturbance will 
+bring light snow chances to the central mountains and eastern 
+highlands. Expecting dry conditions to persist and temperatures 
+to be slight above average for the Snake Plain and Magic Valley.
+On Friday, a more appreciable chance for widespread 
+precipitation exists as a low rapidly moves across the northwest
+US. Gusty winds are expected as the system passes, with snow in
+the mountains and a rain/snow mix for the lower elevations due 
+to warmer temperatures. Precipitation amounts look light at this
+time.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 500 AM MST Mon Dec 7 2026
+
+IFR ceilings and visibilty due to FG and FZFG expected to
+continue into late morning for KPIH/KIDA/KBYI. Models show increasing
+winds and high clouds allowing VFR conditions around 20Z, this
+is associated with a system passing through northern Idaho this
+afternoon. VFR conditions expected at KSUN and KDIJ through the
+day. Could see fog redevelopment for KPIH and KIDA this evening,
+but confidence remains low in this outcome. KDIJ may see
+periodic MVFR conditions tonight into the overnight hours due 
+to low CIGs as the system passes.
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Dense Fog Advisory until 11 AM MST this morning for IDZ053>055-
+058.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/Cropp
+AVIATION...Bramblett/Cropp

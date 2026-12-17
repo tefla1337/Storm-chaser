@@ -1,0 +1,107 @@
+FXUS65 KSLC 260550
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1049 PM MST Wed Nov 25 2026
+
+.KEY MESSAGES, Issued 1016 PM MST Wed Nov 25 2026...
+
+
+- Utah and Southwest Wyoming will remain largely dry as high 
+pressure remains in place across the region. This will yield 
+temperatures roughly 5-10F above normal across the forecast area 
+through the next several days. 
+
+- On Friday night / Saturday morning, a weak shortwave trough will 
+traverse the northern Great Basin bringing light valley rain and 
+light high elevation snow to portions of Northern Utah and Southwest 
+Wyoming. 
+
+- High pressure builds back in following the departure of this 
+system keeping the forecast area dry through at least Monday. 
+
+- Long range guidance continues to suggest the potential for a 
+return to an active upper air pattern, though uncertainty with 
+southern extent of these systems remain in place. 
+
+&&
+
+.DISCUSSION, Issued 1016 PM MST Wed Nov 25 2026...
+ Per SPC Mesoanalysis, high pressure has been analyzed 
+across northwest UT with modest west-northwesterly flow aloft as 
+conditions remain stable areawide. With increasing geopotential 
+heights, particularly across northern UT, cloud cover will continue 
+eroding with clear skies developing over the next few hours and 
+lasting into the morning. This will set another favorable 
+environment for fog development, particularly across the Great Salt 
+Lake / West Desert areas. This is expected to occur around 08-15z, 
+with some instances of fog reducing visibilities to a mile or less. 
+
+Through at least Friday, ridging will remain over the region keeping 
+conditions dry. Additionally, increasing heights will yield 
+temperatures roughly 5-10F above average across much of the forecast 
+area. Lastly, winds will remain light, potentially yielding some air 
+quality concerns as we enter the weekend. 
+
+A weak mid-level trough will traverse the northern Great Basin late 
+Friday into Saturday morning serving to increase PoPs somewhat 
+across northern UT and southwest WY. While ascent remains week with 
+this system, light valley rainfall and high elevation snowfall given 
+snow levels greater than 8000ft are expected across northern UT and 
+southwest WY. Moisture content will remain modest at best with this 
+system, with both rainfall and snowfall accumulations remaining low. 
+
+Following the departure of this feature, ridging will continue to 
+build in its wake across the Great Basin keeping conditions dry 
+across the forecast area through Monday/Tuesday. While ensemble 
+guidance favors a longwave trough progressing east across the Sierra 
+Range, it remains to be seen if this feature will hold together into 
+the northern Great Basin, or if it will dive south into southern 
+CA/AZ. Markedly high spread exists within both the GEFS and EPS 
+suites, resulting in rather high QPF/Snowfall total spreads across 
+much of the forecast area. Cluster analysis indicates around ~60% of 
+all ensemble members favoring a southern track, yielding more modest 
+precipitation amounts across the CWA given lack of meaningful 
+forcing. However, even if the northern solution occurs (~40% chance 
+at this time), guidance has this feature becoming less amplified, 
+also weakening ascent and potentially yielding less precipitation. 
+This will be worth watching as we enter next week. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will continue at the KSLC terminal through 
+tonight into early tomorrow morning with some High clouds and 
+terrain-driven winds. Areas of patchy fog/mist devoloping near the 
+Great Salt Lake may spread towards the terminal starting around 8-
+15Z, bringing reductions in visibility into the MVFR-IFR category at 
+times through 18z. There is a 40% chance of LIFR conditions. 
+Otherwise, VFR conditions and light winds can be expected through 
+the rest of the TAF period. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...High clouds and calm winds will 
+remain dominant through tonight into early tomorrow morning. Areas 
+of patchy fog will continue through around 15z across portions of 
+northern Utah, especially in the Cache Valley and near the Great 
+Salt Lake, bringing some reductions into the MVFR-IFR categories 
+with pockets of LIFR. Otherwise, VFR conditions and light winds can 
+be expected after this time and elsewhere, with high clouds 
+increasing through late Thursday afternoon. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Worster
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,118 @@
+FXUS65 KRIW 281044
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+444 AM MDT Wed Oct 28 2026
+
+.KEY MESSAGES...
+
+- Any showers will end early today, with a dry conditions,
+  increasing amounts of sunshine and near normal temperatures
+  the rule.
+
+- Mainly dry and tranquil weather is expected on Thursday, with
+  all but far western Wyoming remaining dry through Friday.
+  Temperatures will average 8 to 12 degrees above normal.
+
+- A weather system may bring more substantial rain and mountain
+  snow Sunday into Monday, but details in placement and amounts
+  of the heaviest rain and snow remain rather uncertain.
+
+&&
+
+.DISCUSSION...
+Issued at 303 AM MDT Wed Oct 28 2026
+
+The forecast is again working out fairly well this morning as some 
+jet enhanced precipitation is currently working its way across 
+roughly the southern half of the area, including here at the humble 
+Riverton Weather Abode. It is rain at our office right now, but 
+there has been some snow in places like Pinedale and Big Piney. 
+A few lightning strikes have also been noted. Almost all showers 
+should end by sunrise today. However, there will likely be some 
+slick spots on roads that saw snow. And, a few locations have seen 
+the fog monster crawl out of this lair to feed on the moisture from 
+the precipitation.
+
+Once the showers end, ridging should build across the area and bring 
+at least two days of fairly tranquil weather with many areas having 
+three days of fairly quiet weather, lasting through Friday. There 
+will still be somewhat of a pressure gradient in the wind prone 
+areas from  Muddy Gap through Casper so a gusty wind will continue 
+there, but not nearly as strong as yesterday. Wind should decrease 
+through Friday as well. Temperatures will also be on the rise. The 
+temperatures in the forecast are probably the coolest it will be. I 
+could see it 3 to 5 degrees higher on each day. The warmest day 
+looks to be Friday when places like Casper may be well up into the 
+60s. 
+
+The next chance of showers will begin to move into western Wyoming 
+as a trough rotates around an upper level low off of the Pacific 
+Northwest Coast and brings increasing moisture to the area. There 
+continues to be disagreement in the guidance in regards to placement 
+and intensity of the showers, with some models, like the GFS, 
+keeping things mainly dry through most of Saturday. For now, most 
+areas have some chance of Saturday but most places should be dry 
+most of the time.
+
+The most interesting feature of the forecast though is from Sunday 
+into Monday. There is an interesting and complex situation setting 
+up. We have two main players. The first is the aforementioned upper 
+level low that will get kicked eastward into the Rockies Sunday 
+night and into Monday. Another player is an area of low pressure 
+from further south in the Pacific Ocean that will move into southern 
+California on Sunday and track east to northeastward into the 
+southern Rockies. The big question is how will these systems 
+interact, how much moisture from the much wetter southern system can 
+get drawn northward and if the systems phase, where will they phase. 
+The guidance, of both the deterministic and ensemble varieties, 
+continues to be have a rather wide spread in regards to all of these 
+variables. In the deterministic realm, the European phases the 
+systems further eastward and is slower, which would mean a wetter 
+solution. The GFS is faster and drier, with the phasing and 
+deepening of the low further east. So, although we are fairly 
+confident of at least some unsettled weather across the area, 
+precipitation amounts and the placement and timing of precipitation 
+remains highly uncertain. A first look at the NBM ensemble gives at 
+least a 1 in 2 chance for most areas to get at least a quarter of an 
+inch or QPF from Sunday morning through Monday evening. As for 
+snow, the 1 in2  chance of 6 inches over the same time frame is 
+largely confined to the mountains above 8000 feet. It could get cold 
+enough for lower elevations to see the first snowflakes of the year, 
+but chances of decent accumulations of greater than 2 inches remains 
+low, under 1 out of 4 at this time. But remember, this is still 5 
+days out so a lot can and probably will change.Stay tuned as we get 
+closer to the event for more clarity. After this system departs, 
+there is good model agreement in ridging building over the area, 
+possibly bringing dry and tranquil for much of next week.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z THURSDAY/...
+Issued at 439 AM MDT Wed Oct 28 2026
+
+Any showers from a weather system should end by 14Z this morning
+in vicinity of KCPR. Areas of fog with IFR to potential LIFR
+conditions will continue in vicinity of KBPI until 15 to 16Z
+today before lifting. There is around a 20 percent chance of fog
+in vicinity of KRIW, KLND and KPNA until 15Z this morning with 
+IFR conditions possible, but not enough confidence to include in
+the TAFs at this time. All locations should have VFR conditions
+by 18Z that will continue through 12Z Thursday. Wind should
+remain at 12 knots or less for almost all terminals. The
+exception will be in vicinity of KCPR where wind gusts to 25
+knots will be likely (a greater than 70 percent chance) between
+18Z Wednesday and 00Z Thursday.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hattings
+AVIATION...Hattings

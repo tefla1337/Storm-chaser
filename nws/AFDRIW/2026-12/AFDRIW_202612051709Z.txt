@@ -1,0 +1,127 @@
+FXUS65 KRIW 051709
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1009 AM MST Sat Dec 5 2026
+
+.KEY MESSAGES...
+
+- Snow continues through Sunday morning ending from northwest to
+  southeast. Highest amounts will be for higher elevation east 
+  of the Divide.
+
+- More moderate to heavier snow at times will be after sunset
+  Saturday evening and through sunrise Sunday morning, highest
+  for areas near South Pass and Casper Mountain. 
+
+- Colder temperatures behind a cold front for Sunday and into 
+  next week with low temperatures in the single digits in many 
+  locations and afternoon highs struggling to reach the freezing
+  mark. 
+
+- A couple subtle systems will push through Tuesday night and
+  again Friday that will bring some minor snow chances for areas
+  west of the Divide. Temperatures will moderate by mid to end
+  of the work week back to around seasonable for this time of
+  year.
+
+&&
+
+.DISCUSSION...
+Issued at 100 AM MST Sat Dec 5 2026
+
+The weather system continues to slowly track east today into 
+tomorrow. Current model guidance now shows this low shifting a 
+little further north and remaining tight, which will result in the 
+dry slot reaching further north than originally anticipated. This 
+dry slot will develop Saturday morning and hang around into Saturday 
+afternoon before more snow wraps back in late Saturday afternoon 
+into Saturday night. This has led to decreased snowfall amounts for 
+the Wind River Basin to Casper. These slow moving systems can 
+be quite tricky and lead to frequently changing forecasts, so 
+be sure to keep up to date over the next couple of days. All the
+Winter Storm Warnings and Winter Weather Advisories remain in 
+place, although it seems more likely now that Natrona County 
+will only end up with Advisory level snowfall amounts at this 
+point. This new storm track will favor more upslope flow into 
+the southeastern portions of the Absarokas, which is reflected 
+in the forecast with increased snowfall amounts there, including
+Meeteetse. Still looks like some gusty northerly wind behind a 
+cold front for northern portions of the area Saturday night. 
+This will blow around snow and may reduce visibility at times.
+
+This weather system will bring cold air with it as it moves through 
+the area, which will be enhanced by snowpack. This will lead to the 
+coldest temperatures of the season For most of the area next week. 
+Low temperatures will drop into the single digits for most beginning 
+Sunday night with highs well below freezing. The warmest locations 
+should be Cody and Buffalo where some downsloping wind will warm 
+things a bit. Behind this weather system general troughing will 
+occur as another system drops south early in the week. This weather 
+system looks like it will move quickly and have little to no 
+moisture with it. By mid-week some warming should occur as a 
+transient ridge sets up. The pattern will remain short-lived ridging 
+followed by quick-moving weaker troughs through the end of next week 
+and into the weekend.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SUNDAY/...
+Issued at 1008 AM MST Sat Dec 5 2026
+
+West of the Divide...KBPI/KJAC/KPNA/KRKS Terminals.
+
+MVFR to IFR conditions continue through Saturday afternoon as a 
+winter weather system moves across the area. Snow becomes a bit more 
+showery towards the latter afternoon, resulting in periods of 
+heavier snow and possibly times where snow stops. The majority of 
+snow ends between 00z and 03z. Models take out low clouds fairly 
+quickly, though they can sometimes be too quick, so have kept low-
+end VFR to MVFR ceilings in the TAFs. Low cloud and fog development 
+may also become a concern overnight and into Sunday, especially 
+around KBPI and KPNA, though all sites have evidence for it.
+
+East of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals.
+
+A complex weather system continues to shift eastwards Saturday into 
+Sunday. For today, a dry slot complicates things further. Areas 
+under the dry slot will not see snow, but may continue to have low 
+clouds. As the dry slot shifts eastwards, some areas get snow, while 
+others see it end. Furthermore, as the system moves eastwards, 
+places like KLND (and to some degree KRIW) and KCPR will get favored 
+upslope, bringing heavier snow and lower cloud ceilings. TAFs 
+attempt to summarize this complex system, with a combination of 
+TEMPO, PROB30, and prevailing groups to capture these shifts in 
+moisture and wind direction.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on icing and turbulence forecasts. 
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 PM MST this evening for 
+WYZ001-002.
+
+Winter Weather Advisory until 5 AM MST Sunday for WYZ003-005-
+007>010-016>018.
+
+Winter Weather Advisory until 2 AM MST Sunday for WYZ006-014.
+
+Winter Weather Advisory until 8 AM MST Sunday for WYZ011-019-
+020.
+
+Winter Storm Warning until 5 AM MST Sunday for WYZ015.
+
+Winter Storm Warning until 8 AM MST Sunday for WYZ022.
+
+Winter Weather Advisory until 5 PM MST this afternoon for 
+WYZ024>027.
+
+&&
+
+$$
+
+DISCUSSION...Rowe
+AVIATION...Wittmann

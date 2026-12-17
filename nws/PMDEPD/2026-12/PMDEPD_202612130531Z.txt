@@ -1,0 +1,98 @@
+FXUS02 KWBC 130531
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+1231 AM EST Sun Dec 13 2026
+
+Valid 12Z Wed Dec 16 2026 - 12Z Sun Dec 20 2026
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance indicated a somewhat complex mid-level
+flow pattern, but models show agreement of a amplified trough
+gradually progressing southeastward towards the West Coast and
+eventually into interior western U.S. There remain notable
+differences among the deterministic models and AI models regarding
+the evolution of the central and eastern U.S. flow. These
+difference have implications for the timing an strength of 
+shortwave troughs across the Mississippi Valley and Northeast, 
+which will determine frontal position and precipitation. The 
+ensemble means show good agreement of a wetter solution across the
+West. Given the increasing spread with time, a blend of the ECMWF 
+and GFS deterministic and ensemble means were used for the WPC 
+forecast through the early period, with heavier weight on the 
+ensemble means towards the late period. 
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+The departure of the earlier eastern U.S. storm system should allow
+cooler and generally drier conditions to develop initially across
+the Mississippi Valley into Mid-Atlantic/Northeast. Some lingering
+showers and lake- effect snow showers may persist across portions 
+of the Great Lakes through midweek, particularly downwind of the 
+lakes as colder air filters into the region. 
+
+Successive shortwave troughs will maintain periods of low-
+elevation and coastal rain and high elevation snow across the 
+Northwest and northern California into the weekend. The approach 
+of a deeper trough over the northeastern Pacific should support 
+increasing onshore flow and enhanced moisture transport, 
+potentially resulting in more widespread precipitation by late 
+week. The Pacific disturbances will also bring periodic rain/snow 
+will spread across northern Intermountain West and northern Rockies
+through midweek. Additionally, the system will bring strong gusty 
+winds across the Rockies into the Plains through Wednesday.
+
+Across central U.S., the brief calm conditions will transition to
+an unsettled pattern as embedded shortwaves may produce occasional
+precipitation chances across the northern Plains/Rockies near 
+midweek. By late week, increasing southwesterly flow ahead of the 
+western trough could support renewed showers and embedded 
+thunderstorms across portions of the southern Plains and 
+Mississippi Valley into the Southeast, Ohio Valley and Great Lakes,
+with chances for high elevation snow across the Northern Tier. 
+Some of the precipitation may spread into the Mid- Atlantic and 
+Northeast by the weekend.
+ 
+
+
+Oudit
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

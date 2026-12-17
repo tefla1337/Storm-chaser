@@ -1,0 +1,113 @@
+FXUS65 KSLC 072335
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+435 PM MST Mon Dec 7 2026
+
+.KEY MESSAGES, Issued 1052 PM MST Sun Dec 6 2026...
+
+- Dry conditions prevail through much of the upcoming week, with a
+  warming trend establishing from Wednesday through Thursday.
+
+- A potentially impactful winter storm will move into the region
+  on Friday, bringing modest chances for significant valley and
+  mountain snowfall for a portion of northern Utah, as well as
+  much colder temperatures.
+
+&&
+
+.DISCUSSION, Issued 216 PM MST Mon Dec 7 2026...
+Weak high pressure remains well established over the
+region, bringing much cooler temperatures and a few areas of fog
+and low stratus across Utah and southwest Wyoming. These areas of
+low stratus remain evident on afternoon satellite imagery and
+DOT cameras, likely remaining in place through the next 24 hours
+in northern Utah (particularly the Cache Valley and Bear River
+Valley). 
+
+A weak shortwave trough will usher in a quick hitting, dry cold
+front across Utah. Given the lack in moisture, no precipitation is
+expected with this system. Very limited impacts can be anticipated
+in southwest Utah due to strong winds channeling through terrain
+features between Cedar City and St. George. In this area
+(southwest Iron County and northwest Washington County) wind gusts
+of up to 40 to 45 mph can be expected during the early morning
+hours on Tuesday.
+
+Thereafter, the forecast area will remain on the eastern periphery
+of a ridge of high pressure and under a northwest flow regime.
+With an active pattern expected to continue across the northern 
+Rockies region, we'll find the northern portions of the forecast 
+area on the periphery of another storm system passing to our north
+on Wednesday morning. No significant impacts appear evident with 
+this pattern, aside from a maintenance of breezy northwest winds 
+(especially in the northern and central mountains). After this 
+wave passes to our north, warm southwesterly return flow will 
+spread over Utah and southwest Wyoming, introducing a warming 
+trend that will persist into Thursday.
+
+The focus of the forecast then shifts toward a potential winter
+storm that would bring impacts across the northern half of the
+forecast area from Friday into late Saturday/ early Sunday.
+Ensemble guidance is in overall good agreement on the large scale
+pattern introducing a deep, longwave trough into the western U.S.
+That said, there are subtle differences in the guidance that would
+support very different impacts across northern Utah and southwest
+Wyoming. The current ensemble mean from the GEFS and EPS both
+place this trough just far enough north and east to produce a
+glancing blow, with limited snowfall in the mountains and valleys
+of northern Utah. That said, about a third of model solutions
+favor a deeper trough which would introduce a greater amount of
+cold air and moisture into the region, in turn favoring upwards of
+9-12 inches in the northern Utah mountains and upwards of 5-7
+inches of snowfall in the Salt Lake Valley (lower amounts in the
+northern Wasatch Front and Cache Valley). On the lower end of the
+model spectrum (25th percentile), only about 2-5 inches of
+snowfall would fall in the northern mountains, with less than a
+half inch in the Wasatch Front. 
+
+There is plenty of uncertainty to work through with this storm.
+The biggest takeaways to leave with is that there is low to medium
+potential for significant amounts of mountain and valley snowfall,
+as well as temperatures dropping into the low-teens Saturday and 
+Sunday morning which would bring higher impact to the unsheltered
+communities. Keep monitoring the forecast as we head through the
+week to stay up to date on the latest from this storm system.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...A brief period of light SE drainage or VRB flow is possible 
+early this evening, but otherwise a dry cold front will largely 
+cause winds to favor N to NW through into Tuesday evening. Periods 
+of MVFR CIGS are expected overnight, scattering out and lifting some 
+Tuesday afternoon. There is around a 10% chance this settles out to 
+BR/FG, resulting in IFR VIS/CIGS overnight.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Low BKN/OVC CIGS expected to 
+settle out as FG at some sheltered valley terminals (LGU) and higher 
+elevation terminals (EVW) overnight, scattering and lifting some 
+Tuesday afternoon. Other Wasatch Front terminals will more likely 
+see MVFR CIGS overnight, also lifting and scattering out some 
+Tuesday. A dry cold front passing will generally support a favored 
+light northerly wind direction at most area terminals, though more 
+sheltered locations will likely be light and variable.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

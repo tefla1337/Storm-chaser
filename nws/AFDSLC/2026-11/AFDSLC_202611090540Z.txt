@@ -1,0 +1,76 @@
+FXUS65 KSLC 090540
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1040 PM MST Sun Nov 8 2026
+
+.KEY MESSAGES, Issued 1019 PM MST Sun Nov 8 2026...
+
+
+- Patchy fog may develop again tonight in prone areas such as the
+  Cache and Heber Valleys.
+
+- Conditions remain dry and mild areawide through a majority of
+  the week, with the next chance for precipitation arriving late 
+  this weekend.
+
+&&
+
+.DISCUSSION, Issued 1019 PM MST Sun Nov 8 2026...
+Quiescent conditions prevail areawide tonight, as
+high pressure remains the dominant feature across the western US.
+Patchy fog development remains a concern overnight, especially for
+fog prone areas like the Cache Valley, though increasing high
+cloud cover across northern Utah tonight may delay or completely
+inhibit fog development. 
+
+Persistent high pressure has allowed for strengthening valley
+inversions and resultant valley haze over the past few days, which
+is expected to continue into Monday. A weak and dry shortwave
+trough traversing northern Utah on Tuesday will bring cooling
+temperatures aloft that may work to mix out some of the
+accumulated valley haze. High pressure quickly re-amplifies across
+the western US Wednesday through the latter half of the week,
+keeping haze in place through this period.
+
+Models have converged on a continued dry and mild pattern
+continuing through at least Saturday as we remain under the 
+influence of high pressure. The pattern becomes more progressive 
+across the west on Sunday as a cutoff low off the coast of 
+southern California moves inland. This system brings our first 
+shot at precipitation, though uncertainty in the exact track of 
+the low is leading to low confidence at this time.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will prevail through the forecast period. 
+Southeasterly winds will remain in place through Monday morning 
+before switching to northwesterlies around 18Z. Southeasterly winds 
+will return Monday evening. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail at 
+all TAF sites through most of the period. Periodic IFR CIGs 
+/ vsbys will develop at KLGU, KHCR, and perhaps KPVU between 10Z and 
+15Z Monday morning as fog builds in once again. Otherwise, VFR 
+conditions will persist through the period with diurnal winds at 
+each terminal. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

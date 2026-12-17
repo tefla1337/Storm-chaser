@@ -1,0 +1,119 @@
+FXUS65 KSLC 162203
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+303 PM MST Mon Nov 16 2026
+
+.KEY MESSAGES...
+
+
+- Widespread valley rain/snow and mountain snow Tuesday and
+  Tuesday night.
+
+- Another longer last widespread valley rain/snow and mountain
+  snow event for Thursday/Friday.
+
+- Freezing temperatures are increasing in probability for lower
+  Washington County and the Virgin River corridor near Zion
+  National Park Saturday and Sunday morning
+ 
+&&
+
+.DISCUSSION...A trough is deepening and moving into central
+California which will bring widespread precipitation to most of 
+the CWA tomorrow. This storm will quickly exit Tuesday night with
+drier conditions for Wednesday. Another more long lasting storm is
+slated to arrive on Thursday with more widespread precipitation. A
+flattened ridge builds into the area for the weekend providing a
+small break in the action.
+
+The approaching trough will bring scattered snow showers in
+southwestern Utah overnight tonight with snow level above 9000
+feet. The baroclinic zone will bring a north to south band of heavier
+precipitation, in addition to falling snow levels, into the area 
+by sunrise on Tuesday morning with the most widespread activity
+occurring during the day on Tuesday. WPC has issued a marginal
+excessive rainfall outlook for portions of southwestern Utah
+highlighting the potential for rain rates up to 0.5"/hour. Given
+the record high soil moisture content across southwestern Utah
+areal flooding will be possible, although limited given the
+rapidly decreasing snow levels that will hold a lot of moisture in
+the higher terrain in the form of snowpack.
+
+The trough has trended colder over the past couple of runs. Prior
+ensemble median temperatures brought in -8C 700mb temps, but now 
+those temperatures are coming in at -10C. This is increasing the
+potential for snow to get as low as valley floors after sunset on
+Tuesday across northern Utah. The dynamics of this negatively
+tilted trough start to enhance as it moves into Utah. It reaches
+peak intensity as a vorticity lobe moves through and a 
+deformation zone and trowal potentially develop across northern 
+Utah. This can be seen in many model soundings that show enhanced 
+lift across the DGZ Tuesday evening with northwesterly winds 
+developing near the surface and a moist southwesterly flow 
+remaining aloft. Even though surface temperatures will likely 
+remain above freezing while it's precipitating across valley 
+locations there could be high enough precip rates to force snow 
+levels down to valley floors. This window will be short-lived, but
+a quick inch or two of snow will be possible along with road 
+slush for eastern benches and the Wasatch Back. 
+
+Mountain locations across the central and southern mountains will
+see a shorter duration of snowfall which will limit snow totals to
+3-7 inches, with higher totals near 9 inches near Brian head. The
+northern mountains are favored given the first round of
+precipitation associated with the frontal passage and the back end
+deformation zone precipitation. 5-10 inches of snow is expected
+for mountains above 8000 feet with locally higher totals of 12-20
+inches possible in the upper Cottonwoods.
+
+This activity winds down overnight Tuesday as transient ridging
+redevelops across Utah and southwest Wyoming. The coldest air of
+the season will filter in Tuesday night with most locations
+outside of lower Washington county below freezing. 
+
+A broader and longer duration trough moves into the area by
+Thursday with a trend towards colder 700 mb temperatures (-10C)
+that could signal more valley snowfall possible in addition to
+more widespread mountain snowfall with up to 12"+ across the
+higher terrain.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will persist through roughly 17-19z tomorrow 
+before conditions degrade as a system approaches the area. South 
+flow will generally maintain itself through the period as well, 
+though a few shifts to northerly may occur near the end of the 
+period. Precipitation associated with the incoming system is 
+expected to arrive around 15z tomorrow with CIGs gradually lowering 
+through the period with MVFR CIGs developing as early as 19z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist 
+across the airspace through tomorrow morning. Our southern UT sites 
+will see MVFR CIGs and precipitation first, with both KSGU and KCDC 
+seeing both develop around 10-12z. This threat then begins to move 
+towards northern UT, with nearly all sites seeing at least mountain 
+obscurations by 15-17z, with MVFR CIGs expected to develop just 
+outside of the TAF period. KEVW will see impacts roughly 2-4hrs 
+following our UT sites. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 9 PM this evening to 11 PM MST 
+     Tuesday for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

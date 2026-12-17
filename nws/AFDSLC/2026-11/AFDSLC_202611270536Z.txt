@@ -1,0 +1,116 @@
+FXUS65 KSLC 270536
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1036 PM MST Thu Nov 26 2026
+
+.KEY MESSAGES...
+
+
+- Temperatures will be increasingly mild for Friday, with maxes 
+  around 5-10F above seasonal normals. 
+
+- A weak storm system will move across northern Utah late Friday
+  into Saturday, bringing generally light valley rain and mountain
+  snow to northern Utah and southwest Wyoming.
+
+- Dry conditions will return temporarily on Sunday, with a more
+  active pattern resuming into the middle of the week. A potent
+  area of low pressure looks to make impacts primarily across
+  southern Utah, bringing high elevation snowfall and valley rain.
+
+&&
+
+.DISCUSSION...A weak area of high pressure remains steadfast over
+the region and will continue to do so through the next 24-hours.
+This area of high pressure will gradually weaken throughout the
+day on Friday, with weak shortwave impulses ushering in cooler air
+overhead. This decrease in temperatures overhead looks to aid in
+better mixing across the region, which will help to bring an
+increase in temperatures as valley inversions weaken. Increased 
+moisture overhead from an active northern stream will also allow 
+for increased cloud cover through the day on Friday.
+
+This moisture, tied to an upstream atmospheric river, will 
+continue to increase through Friday evening/ Saturday morning as 
+the parent shortwave trough moves into the region. The existing
+inland-pentrating atmospheric river will weaken as the parent
+shortwave energy moves into northern Utah early Saturday morning.
+That said, the anomalous moisture will pair with the shortwave
+trough and interact with the high terrain in northern Utah to
+generate a period of high elevation snowfall and valley rain from
+roughly Salt Lake/ Tooele County northward. Depending on the
+overall depth of the trough, we could see precipitation extend as
+far south as the I-70 corridor (primarily in the high terrain),
+but the expected limited impacts will exist north of the I-80
+corridor. Again, while impacts will be limited, a brief period of
+moderate high elevation snowfall and low elevation (<6,800ft) rain
+should be anticipated in the Bear River mountains and Ogden area
+mountains early Saturday morning. No headlines are expected to be
+issued at this time.
+
+A brief period of ridging will round out the weekend, bringing
+stable conditions areawide on Sunday with mild temperatures
+expected throughout Utah and southwest Wyoming. Largely dry
+conditions will prevail through at least Tuesday morning across
+much of the area with the exception of the northern Bear Rivers.
+The aforementioned active northern stream looks to bring another
+round of light precipitation to this area from Monday afternoon
+through early Tuesday.
+
+Focus of the forecast period will then shift to the
+Tuesday/Wednesday/Thursday timeframe as the persistent ridge we've
+been dealing with begins to break down, opening the door to much
+more potent areas of low pressure. Ensemble guidance is in fairly
+good agreement on a deep area of low pressure moving in from the
+eastern Pacific, tracking into the southwestern U.S. (textbook El
+Nino) from Tuesday through Thursday. While the ensemble means from
+the EPS and GEFS are in generally good agreement, there still
+exists a fairly high amount of spread when breaking down and
+clustering individual members. The biggest uncertainty at this
+time is figuring out how far south/north the low will pass... a
+farther northern track will allow for much more widespread valley
+rain and mountain snow (45% chance), whereas a more southern
+track (in line with ensemble means) would favor primary
+precipitation concerns across the southern half of Utah (55%
+chance). While odds are generally split, southern Utah still looks
+to fare better with precipitation totals from this system but the
+forecast spread remains high.
+
+Beyond this system, there is medium confidence that this wavetrain
+continues through the first to second week of December. We'll need
+to see how things evolve throughout the week, but there looks to
+be a non-zero chance that we'll see our first decent chance at
+widespread lower elevation snowfall across Utah around December
+6-8... something to keep and eye on!
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will continue to prevail at the terminal 
+through the TAF period under a persistent deck of high level clouds. 
+Northwesterly winds prevail, transitioning to southeasterly flow 
+regime around 03z. Valley haze lingering across the Salt Lake Valley 
+will continue to bring slantwise VIS reductions, especially during 
+sunrise/sunset.
+
+REST OF UTAH AND SOUTHWEST WYOMING... VFR conditions will persist 
+across all area terminals through the TAF period. Winds will largely 
+remain terrain driven and light through the period. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

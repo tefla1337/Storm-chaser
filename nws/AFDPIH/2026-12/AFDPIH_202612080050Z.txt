@@ -1,0 +1,105 @@
+FXUS65 KPIH 080050
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+550 PM MST Mon Dec 7 2026
+
+.KEY MESSAGES...
+
+- Fog and stratus persists through Tuesday evening
+
+- Breezy conditions develop for the latter half of the week
+  along with occasional light snow for the mountains
+
+- The chance of rain or snow picks up Friday and continues into
+  the weekend
+
+&&
+
+.DISCUSSION...
+Issued at 1130 AM MST Mon Dec 7 2026
+
+Fog and stratus developed across the Snake Plain, Magic Valley,
+Stanley Basin, and the southeast highlands overnight. We are
+seeing some improvement on the edges any areas of stratus, and
+some dissipation of dense freezing fog. Any improvement should
+be short-lived as all of the models point to stratus and fog
+reforming in the sames areas overnight of at least re-expanding.
+The questions are will we see enough coverage of dense freezing
+fog to warrant another advisory, and the potential for seeder
+feeder snow/flurries under stratus. There will likely be some
+pockets of dense freezing fog, but confidence is too low to re-
+issue a headline at the moment. That will need to be watched
+throughout the evening to see if that changes. We do expect some
+light snow/flurries under any stratus as a low drops south
+across eastern Idaho through tonight, but the chance is less
+than 15%. Where inversions hold, highs will only be in the 20s
+and low 30s. Otherwise, highs will remain in the mid 30s to near
+40. 
+
+For midweek, the ridge shifts slightly southwest. This will put
+eastern Idaho on the edge of ridge. We will see a couple of low
+clips the Divide for some light snow across portions in the
+central mountains, eastern, and southeast highlands. Favored
+areas will be where northwest flow will maximize any upslope
+conditions. Amounts will be light. Winds will pick up through
+out that period, which will also help break any inversions in
+place. Expect highs to push above freezing in many areas, with
+the warmer spots pushing into the low 40s. As low pressure cross
+the region, look for an increase in rain or snow on Friday along
+with a bigger jump in winds. The pattern will continue to favor
+the Sawtooths and surrounding mountains, and the eastern
+highlands. Light snow accumulations are possible across other
+highland areas, with most of the Snake Plain and Magic Valley
+shadowed due to downslope. Low pressure will remain over the
+region with some potential for light snow mainly in the
+mountains and bench areas from Burley to Rexburg.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 444 PM MST Mon Dec 7 2026
+
+Low-level clouds and fog will continue to be the main problems
+for all TAF sites this evening into tomorrow. Low visibility may
+not be as widespread as last night as winds will be slightly 
+elevated this early evening with a very weak system passing over
+the Island Park area currently. We have lingering low-level 
+moisture across the Snake Plain and low CIGS are building back 
+in for PIH and BYI. Low-level clouds never lifted for IDA. 
+However, for IDA CIGS have risen slightly the last hour. This 
+will likely be short-lived for IDA before CIGS drop again. 
+For PIH and BYI models show IFR CIGS remaining all night into 
+the early to mid afternoon before becoming VFR by early to mid 
+afternoon. Models show IDA becoming MVFR by mid afternoon. There
+is a chance IDA may becomes VFR by mid to late afternoon 
+tomorrow before another system moves into the area tomorrow 
+evening. Models do show winds picking up and clearing out lower 
+CIGS for BYI and PIH tomorrow afternoon ahead of another system 
+moving across the area tomorrow evening. SUN with southerly 
+winds has IFR CIGS currently due to moisture moving up out of 
+the Snake Plain/Eastern Magic Valley into Sun Valley. When drier
+northerly winds take over for SUN, expect VFR conditions by 2 
+to 3z. After 2 to 3z Sun will likely see VFR conditions with a 
+slight uptick in winds through tomorrow afternoon. The next 
+system tomorrow evening could bring MVFR conditions briefly for 
+SUN with VCSH and/or -SN starting in the early evening. For DIJ 
+a weak system is moving over the area now bringing light snow 
+and IFR/MVFR conditions. Expect IFR/MVFR CIGS overnight into 
+tomorrow. There is a possibility of DIJ becoming VFR briefly 
+before the next system tomorrow evening. However, the GFS model 
+currently shows continued IFR/MVFR conditions this evening 
+through tomorrow afternoon and then into tomorrow evening.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...TW

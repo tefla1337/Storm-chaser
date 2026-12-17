@@ -1,0 +1,115 @@
+FXUS65 KBOU 151956
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1256 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES... 
+
+- Periods of light snow/flurries in the mountains
+  through Wednesday, with blowing snow possible impacting 
+  mountain travel Tuesday night.
+
+- Windy in the mountains, foothills, and eastern plains Tuesday 
+  night into Wednesday.
+
+- Lower elevations expected to remain largely dry.
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1103 PM MST Mon Dec 14 2026
+
+Weak ridging in the northwest flow aloft will move across the 
+area on Tuesday. This will usher in warmer air with temperatures 
+10-15F warmer than Monday. Water vapor and IR satellite imagery 
+show clouds/moisture being wrung out over the northern Colorado 
+mountains and upstream in Wyoming and Idaho. Cross sections 
+indicate this moisture will linger through most of Tuesday 
+morning, leading to continued cloudy skies for the north central 
+mountains with periods of light snow or flurries. Up to 2 
+additional inches of snow are possible for the northern mountains,
+but most locations should only see a skiff or less. 
+
+It doesn't take long for snow to return to the northern mountains
+as the next shortwave trough embedded in the northwest flow aloft
+moves across the region tonight. Snow moves into the 
+northern mountains just after sunset. This will be a quick moving 
+system with limited moisture. Snowfall amounts Tuesday night for 
+the northern mountains are expected to be up to 4 inches with 
+locally more in the orographically favored locations. For areas 
+east of the mountains, downslope flow will greatly limit the 
+chance of snow. A little light snow or flurries will be possible 
+after midnight over the eastern plains, away from the downslope 
+flow. Windy conditions are expected with this system Tuesday night
+and Wednesday. Flow aloft becomes nearly straight northerly 
+behind the shortwave trough, so not an ideal for mountain wave 
+development and high winds. For the Front Range, some models show 
+the winds turning anti-cyclonic (north to northeasterly) on 
+Wednesday. This would favor upslope-forced snow, but the airmass 
+will be dry. Temperatures will cool Wednesday behind this system 
+with highs in the upper 30s to mid 40s across northeast Colorado. 
+Cross sections show it dries out quickly over the mountains with 
+snow ending by sunrise Wednesday morning. 
+
+Dry and mild conditions prevail for Thursday ahead of the next 
+shortwave trough embedded in the northwest flow. This system will 
+track across the area Thursday night. It will be similar to the 
+Tuesday night system, but slightly weaker with less moisture. 
+We'll see a round of light snow for the mountains Thursday night 
+with dry conditions returning Friday. Breezy to windy conditions 
+will be possible Thursday night and Friday with winds likely 
+decreasing Friday afternoon. There will be very little to no cool 
+down behind this system with highs expected to reach the upper 40s
+to lower 50s over northeast Colorado.  
+
+Strong zonal flow will prevail  for the weekend and next Monday, 
+generally along the U.S./Canada border. Slight ridging will be 
+over the western half of the country this weekend before the next 
+Pacific system moves onshore early next week. For Colorado, dry 
+conditions and above normal temperatures are expected for the 
+weekend and next Monday. Highs could top 60F degrees Sunday and 
+Monday along the I-25 corridor and across the eastern plains. The 
+next chance for widespread snow across the area will be next 
+Tuesday as an upper level trough tracks southeast across the area.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Wednesday/...
+Issued at 1256 PM MST Tue Dec 15 2026
+
+West or west-northwest winds will be gusty in channels this 
+afternoon with gusts up to 22 knots possible. However, especially 
+towards 21Z, winds are likely to be light and may have variable 
+direction. Winds will remain some form of west or northwest this 
+evening ahead of a cold front. The cold front will pass through 
+around 04-05Z at BJC and 05-06Z at DEN and APA. There will be gusty 
+northwest winds behind this front that could briefly reach 40 knots 
+before settling to gusts around 30-35 knots. With fronts like this, 
+they are normally stronger than models predict and it does look like 
+there will be snow showers that fall but the impacts will be 
+minimal. Ceilings may drop to 3,000-4,000 feet for a bit and 
+visibility could be as low as 8 SM but again, these are minimal 
+impacts. 
+
+Winds will briefly relax during the early morning before sunrise. 
+Shortly after sunrise, winds will increase substantially and will 
+gust to between 35-45 knots at DEN and APA and between 30-40 knots 
+at BJC. The winds will peak in the late morning generally around 16-
+17Z and will slowly weaken in the afternoon. By the late afternoon, 
+a Longmont anticyclone will develop that will turn winds to the 
+northeast at DEN and APA and east at BJC along with much lighter 
+speeds. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...Danielson

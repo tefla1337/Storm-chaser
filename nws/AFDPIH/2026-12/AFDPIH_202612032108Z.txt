@@ -1,0 +1,142 @@
+FXUS65 KPIH 032108
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+208 PM MST Thu Dec 3 2026
+
+.KEY MESSAGES...
+
+- Winter Storm Warning Issued (Southern/Southeastern Idaho,
+  Magic Valley & Lower Snake Plain): A potent upper low tracking
+  across northern Utah will bring heavy snow to southern and
+  eastern zones tonight through Saturday. Model consensus in the
+  Burley-to-Pocatello corridor has climbed to 4 to 6 inches —
+  with higher upside potential if the rain-to-snow transition 
+  occurs earlier — alongside a sharp snowfall gradient expected 
+  between Pocatello and Fort Hall/Blackfoot.
+
+- Winter Weather Advisory for Central Mountains & Upper Snake 
+  Plain: Previous watches have been converted to a Winter 
+  Weather Advisory for the Central Mountains and Upper Snake 
+  Plain toward Island Park, where totals look lighter: 1 to 2 
+  inches around Idaho Falls and Rexburg, and 3 to 6 inches 
+  (locally higher) in the Central Mountains.
+
+- Lingering Saturday Snow Bands: Temperatures and snow levels 
+  drop quickly Friday evening, transitioning precipitation to 
+  snow regionwide overnight into Saturday, with wrap-around snow
+  bands lingering across the warned area and south of the Snake
+  Plain through much of Saturday.
+
+- Cold Next Week & Valley Stratus Risk: Highs remain in the 20s
+  and 30s with lows in the single digits to low 20s next week 
+  under north-to-northwest flow; fresh snowpack may promote 
+  lingering valley low stratus not well captured by models, 
+  while weak mid-week impulses bring only light high- elevation 
+  snow. &&
+
+.DISCUSSION...
+Issued at 201 PM MST Thu Dec 3 2026
+
+An active winter weather pattern is set to take hold across 
+eastern Idaho as a potent upper-level low moves across the 
+northern extent of the Great Basin. This system will approach 
+the region later this evening and overnight, allowing 
+precipitation to overspread the area. At onset, lower-elevation 
+temperatures will remain warm enough to support valley rain 
+while snow falls in the mountains. The exact timing of the 
+transition from rain to snow in the lower elevations will 
+ultimately be the deciding factor in final valley snowfall 
+totals. Several models suggest that lower elevations around 
+Burley and Pocatello could transition to all snow earlier than 
+currently forecast, which would push accumulations notably 
+higher than current projections. Forecasters will monitor this 
+thermal transition closely over the next 12 to 24 hours.
+
+Based on the latest model analysis, significant adjustments 
+have been made to winter weather headlines. A Winter Storm 
+Warning has been issued for southern and southeastern portions 
+of the forecast area, including the lower Snake Plain and Magic 
+Valley. The upper low is projected to follow a track across 
+northern Utah that climatologically favors enhanced snowfall 
+across these warned zones—particularly around the Pocatello 
+metro area—via favorable upslope enhancement and wrap-around 
+convergence banding depicted by high-resolution models. Model 
+consensus in the Burley-to-Pocatello corridor has climbed to 4 
+to 6 inches for storm-total accumulations, with clear upside 
+potential if mesoscale banding and an earlier changeover align. 
+Notably, this synoptic setup frequently produces a sharp 
+snowfall gradient across the lower Snake Plain between Pocatello
+and Fort Hall/Blackfoot. Given the 4 to 6 inch consensus and 
+the potential for locally higher amounts, upgrading to a Winter 
+Storm Warning was warranted.
+
+Elsewhere across the higher terrain of the Central Mountains 
+and into parts of the Upper Snake Plain toward Island Park, 
+forecast totals look comparatively lighter, prompting the 
+conversion of the previous Winter Storm Watch to a Winter 
+Weather Advisory. Accumulations around Idaho Falls and Rexburg 
+are expected to come in around 1 to 2 inches, while higher 
+elevations in the Central Mountains should receive 3 to 6 inches
+with locally higher amounts on the highest peaks.
+
+Snow levels and surface temperatures will drop rapidly Friday
+evening and overnight, transitioning precipitation to all snow
+regionwide heading into Saturday. High-resolution guidance
+indicates that wrap-around snowfall bands will likely linger
+across the warned area for a substantial portion of Saturday,
+especially across the Snake Plain and southward. Behind the
+departing storm system, conditions will quiet down for the
+second half of the weekend as far as precip is concerned.
+However, persistent upper-level north-to-northwest flow will
+maintain a cold air mass across the region. Cold temperatures
+will persist through much of next week, with daytime highs
+remaining restricted to the 20s and 30s and overnight lows
+dropping into the single digits, teens, and lower 20s
+regionwide. Forecasters and aviation interests will need to
+monitor the potential for lingering low stratus across the
+valleys depending on how much snow accumulates over the next 48
+hours, as models often struggle with sky cover and boundary-
+layer temperatures following a significant snowfall. While a few
+weak upper-level impulses passing through during the middle of
+next week could generate some light high-elevation snow, this
+weekend's storm remains the primary high-impact system of the
+7-day forecast period.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z FRIDAY/...
+Issued at 1050 AM MST Thu Dec 3 2026
+
+A weak breakout from the stratus and BR this morning (along with
+what must be DZ or --RA) will be short-lived as a significantly
+wet storm moves in tonight. All but KSUN should experience solid
+VFR conditions by late afternoon, with KSUN staying marginal VFR
+for CIG. Strengthening Sly to SWly flow ahead of the storm will
+help in this partial clearing, but by mid- to late evening at
+least marginal VFR for CIG develops, along with scattered
+SHRA/BR returning. By 04/04Z in the west at KBYI and KSUN, and
+by 04/13Z at KDIJ, consistent -RA BR develops. Based on
+elevation, this will change to -SN, -RASN as 04/13Z approaches.
+This will push every airdrome into IFR conditions, both VSBY and
+CIG. It appears to last all day at KSUN, making it a tough day
+operationally. Fri afternoon also looks bad for the other 4
+airports, although not yet in the valid time of their forecasts.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM Friday to 5 PM MST Saturday 
+for IDZ053.
+Winter Storm Warning from 8 AM Friday to 11 PM MST Saturday 
+for IDZ054>063.
+Winter Weather Advisory from 11 PM this evening to 11 PM MST 
+Friday for IDZ066>074.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/McKaughan
+AVIATION...Messick

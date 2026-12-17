@@ -1,0 +1,84 @@
+FXUS65 KGJT 161131
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+431 AM MST Wed Dec 16 2026
+
+.KEY MESSAGES...
+
+- Snow squalls are moving through along a cold front bringing heavy 
+snow and gusty winds with brief reduced visibility.
+
+- Another system moves through on Friday with light snow   possible 
+for the northern and central mountains.
+
+- Temperatures moderate by midweek, climbing above average by
+  the coming weekend with a potential storm for early next week.
+
+&&
+
+.DISCUSSION...
+Issued at 1048 PM MST Tue Dec 15 2026
+
+SNOW SQUALLS MOVING THROUGH TONIGHT:
+
+A strong cold front is presently moving through the northern and 
+central Colorado mountains. Along it, snow squalls have developed 
+with strong winds, 1/4 mile visibility, and heavy snow. This line is 
+moving southwards where it's expected to weaken as lapse rates 
+become less steep. The SPC's snow squall parameter indicates this 
+with values >0.5 confined over the Park Range and southwestern 
+Wyoming. Highest impacts for the remainder of the night are expected 
+near Vail Pass and along Highways 82 and 133. The main concerns with 
+this line will be reduced visibility (and possible whiteout 
+conditions) and icy roads.
+
+ANOTHER QUICK SYSTEM MOVES THROUGH ON FRIDAY:
+
+A few lingering snow showers are possible Wednesday, but ridging 
+builds back in with drier conditions through Thursday. A second 
+shortwave moves through Thursday night into Friday. The upper-level 
+dynamics are impressive but PWATs are poor compared to the system 
+that produced this evening's snow squalls. The NBM is holding very 
+low probabilities (20% or lower) of 2+ inches over the higher 
+terrain. With impressive dynamics, this system is worth monitoring 
+but this second wave will likely hold minor impacts at best. 
+
+MONITORING A POTENTIAL SYSTEM EARLY NEXT WEEK:
+
+Low-amplitude ridging settles in for the weekend. Zonal flow off the 
+Pacific Northwest looks to bring an atmospheric river and increased 
+moisture over the weekend. There isn't a well defined shortwave that 
+looks to take advantage of an increase of PWATs over the weekend but 
+certainly something to watch. Confidence is increasing on a 
+potentially impactful system moving through early next week. 
+Deterministic guidance is showing a strong trough moving through the 
+region which would bring a chance of snow and potentially much 
+colder temperatures. This is still about a week out but be prepared 
+for potential impacts to holiday travel plans.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z THURSDAY/...
+Issued at 428 AM MST Wed Dec 16 2026
+
+VFR conditions have returned to most of the terminals. Some
+leftover cloud debris against the Divide is keeping some
+ceilings at KHDN, KEGE, KASE, and KGUC. These clouds will be
+mostly gone around 0900 MST and light winds with clear skies 
+will prevail through the remainder of this period.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...RJ
+AVIATION...TGJT

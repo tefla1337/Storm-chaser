@@ -1,0 +1,123 @@
+FXUS65 KGJT 201732
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1032 AM MST Fri Nov 20 2026
+
+.KEY MESSAGES...
+
+- Measurable snowfall is expected tonight into Saturday for the
+  mountains, with some high valleys also seeing light 
+  accumulations.
+
+- Temperatures will trend downward for the weekend, with most
+  desert valleys seeing their first freezing temperatures of the
+  year.
+
+- Fast moving storms are possible through much of Thanksgiving
+  week. Stay tuned for updates to timing and impacts as they
+  become available.
+
+&&
+
+.DISCUSSION...
+Issued at 1042 PM MST Thu Nov 19 2026
+
+STORM SYSTEM MOVING ACROSS THE REGION THROUGH SATURDAY:
+
+Looking at upstream precipitation totals across California this
+AR was efficiently wrung out with feet of snow over the Sierras
+and some record rainfall rates set over the LA basin. Obviously
+there was plenty of moisture to go around and strong southerly 
+flow as pulled this plume across the Intermountain West. Showers
+blossomed over the western CWA through the afternoon/evening
+with webcams showing impactful snow over the roadways of the
+Uinta mountains. Models and the forecast remains on track with
+the first lobe of PV energy rotating around the upstream low
+slated to move across the northwest CWA tonight. As expected the
+precipitation has been convective/banded in nature including a 
+mesoscale convergent band showing up downwind of the La Sals.
+Reports of graupel over northwest Colorado is also not
+unexpected. The precipitation bands will begin to migrate
+eastward toward sunrise as the main core of the jet and PV lobe
+rotates across the northwest CWA. This looks to push an ill
+defined front through with thickness values decreasing through
+mid morning. There looks to be at least a small probability of a
+snow squall threat over portions of NW Colorado including US40
+and I-70 tomorrow morning as this front interacts with 
+instability in place. This is a low confidence forecast but 
+something to keep an eye on. Subsidence moving in behind the 
+passing PV lobe looks to scour out the dendritic layer over much
+of the western CWA with showers staying focused over the
+Colorado High Country and the high San Juans. The focus shifts 
+to the SE CWA tomorrow night into early Saturday. The upstream
+energy digs through the southern Great Basin carving out a
+meridional trough that swings through the Rockies by mid-day on
+Saturday. This pushes a strong QG signal across our southern CWA
+providing strong ascent but little moisture to work with.
+Forecasts continue to keep most of the significant snow over the
+higher peaks of the southern and central mountains where
+generally 2 to 5 inches will fall. There will likely be some
+higher amounts reported especially if a precipitation band
+stalls but confidence is almost nil where this might occur. The
+Flat Tops and northern Park ranges look to pick up a bit more
+with this event...4 to 8" with locally higher but outside the
+higher impact travel routes. That said winds will also be quite
+strong in the pre and post frontal environment tonight into
+Friday morning and this will lead to blowing and drifting snow
+over the higher mountain corridors and travel will not be
+pleasant at times. 
+
+
+SUNDAY & BEYOND: 
+
+The pattern to start the holiday week looks to be progressive
+and active. Trend for the first storm continue to focus on the
+Monday/Monday night timeframe. Being transitory snow amounts
+are forecast to be light and mainly impact the divide areas.
+Behind this deterministic global model consensus falls off a 
+cliff with GFS showing a compact Omega pattern over the southern
+CONUS and the EURO has a ridge out west and digging trough in
+the central CONUS. Ensemble clusters would favor the EURO at
+this point which means another quick moving system in the
+Thursday timeframe and persistent NW flow keeping a threat of
+snow over the northern mountains. Whether this plays out or not
+is far from certain. Continue to monitor the latest forecasts 
+as model consensus improves on the timing of these waves. Daily 
+highs and lows will also trend roughly 5 degrees below seasonal 
+normals.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1026 AM MST Fri Nov 20 2026
+
+Rain and snow are beginning to exit the region, but some
+terminals are holding onto lowered ceilings. Ceilings begin to
+rise over the next few hours which will cause some breaks in the
+cloud cover. Wind gusts to begin the TAF period will be upwards
+of 30-35 kts in some places. Those are expected to die down ~00Z
+with a return to a more light, terrain-driven wind regime.
+Precipitation chances return overnight and into Saturday,
+particularly for the southern and central Divide mountains. 
+KTEX, KGUC, and KASE will likely see the most impacts from this,
+with cigs approaching, if not below ILS breakpoints and 
+fluctuations between flight categories. All that said, VFR 
+conditions will prevail for a majority of terminals, with 
+possible MVFR/IFR at the above mentioned mountain terminals. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...Winter Weather Advisory until 5 PM MST this afternoon for 
+     UTZ023.
+
+&&
+
+$$
+
+DISCUSSION...TGJT
+AVIATION...TGJT

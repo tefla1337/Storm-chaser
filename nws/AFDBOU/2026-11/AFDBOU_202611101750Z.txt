@@ -1,0 +1,85 @@
+FXUS65 KBOU 101750
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1050 AM MST Tue Nov 10 2026
+
+.KEY MESSAGES...
+ 
+- Above normal temperatures and dry conditions will likely prevail
+  through Friday.
+
+- Increasing chances for light mountain rain/snow showers by this
+  weekend. 
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1050 PM MST Mon Nov 9 2026
+
+Our weather pattern this week will be dominated by a persistent 
+upper level ridge over the western United States. This will keep our 
+forecast area dry with above normal temperatures through Friday. By 
+this weekend, a weak system could bring light precipitation (30-40% 
+chance as of now) to the high country and cooler temperatures to the 
+region.
+
+Current water vapor satellite imagery shows a weak upper level 
+shortwave over the far Pacific Northwest. This will trek across the 
+northern United States and into the northern Great Plains Tuesday 
+and into Wednesday. While this system will be too far away from 
+Colorado for any precipitation chances, there will be increased 
+cloud cover over our region on Tuesday, which should keep 
+temperatures over the Denver area a few degrees cooler than 
+Monday. However, still expect maximum temperatures to be in the 
+mid-to-high 60s across the plains. A "cool" front (if you can 
+even call it that) associated with the system will bring breezy 
+winds to the northern and eastern plains, with gusts up to 20-30 
+mph possible in the afternoon. Due to this, elevated fire weather 
+conditions will be possible. However, relative humidity values 
+should stay above critical thresholds, especially with the 
+expected cloud cover. 
+
+We will be a bit cooler on Wednesday, with highs in the low-to-mid 
+60s. But, this will be short-lived as the axis of the upper level 
+ridge should shift over wester Colorado on Thursday and Friday. 
+Temperatures in the mid-to-high 60s will return, with a few ensemble 
+solutions showing low 70s.  
+
+Ensemble guidance does favor a weak system moving through the region 
+over the weekend. This will give us our first chance in a while for 
+mountain rain/snow showers. Accumulations look light at this point, 
+given the lack of decent moisture and strong forcing. For the 
+plains, precipitation chances do not look as favorable over the 
+weekend. However, there could be an isolated rain shower or two. We 
+should begin cooling down towards the beginning of next week, with 
+seasonal temperatures returning and possibly a more active 
+pattern. Stay tuned...
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Wednesday/...
+Issued at 1050 AM MST Tue Nov 10 2026
+
+VFR will continue to prevail through the TAF period. Gusty 
+northwest winds along the Cheyenne Ridge to north of Denver will 
+produce an anti-cyclonic wind pattern over the Denver area today. 
+For DEN, winds are expected to continue turning clockwise, 
+becoming southeast later this afternoon. Winds are expected to 
+remain light (less than 10 knots) under this pattern. A weak cold 
+front may bring a brief period of north to northeast winds from 
+02Z to 05Z. After this, winds are expected to settle at a 
+southerly drainage direction. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...MAI
+AVIATION...BM

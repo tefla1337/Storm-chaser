@@ -1,0 +1,80 @@
+FXUS65 KBOU 031817
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1217 PM MDT Sat Oct 3 2026
+
+.KEY MESSAGES...
+
+- Dry and unseasonably warm weather returns for the majority of
+  the week ahead. Record/near record warmth Monday.
+
+- A few showers possible Tuesday as a weak disturbance moves 
+  across.
+  
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 1216 PM MDT Sat Oct 3 2026
+
+An upper-level ridge has settled over the area and should stick 
+around for the next several days, keeping things warm and dry for 
+the foreseeable future. A weak cold front is expected to move 
+across Colorado this afternoon, bringing a few hours of drier air 
+(RH<20%) and breezy conditions (15-20 kts with gusts of 25-30 kts)
+to the eastern plains. As such, elevated fire weather conditions 
+are expected this afternoon and evening in the plains. Highs today
+will be in the mid 60s-70s for the mountains and in the low 80s 
+for the plains and urban corridor. Tomorrow will be the coolest 
+day of the week behind today's cold front, with highs expected to 
+be a few degrees cooler than today. 
+
+Temperatures climb back up into the mid-80s on Monday, reaching near-
+record values for Denver, and then drop by a few degrees again on 
+Tuesday. A weak shortwave is still expected to push across the state 
+on Tuesday, so we've kept PoPs at 20-30% for scattered showers for 
+most of the higher terrain, with the highest chances for 
+precipitation concentrated over Park and Clear Creek Counties. After 
+the shortwave moves out of the area, the upper-level ridge should 
+settle back in, keeping Wednesday, Thursday, and Friday warm and dry 
+with highs in the mid 60s/70s for the mountains and low 80s for the 
+plains.
+
+As of the latest model consensus, the ridge pattern should hold 
+through Saturday before moving eastward Saturday evening into Sunday 
+morning. That being said, there's still a good amount of uncertainty 
+with this, as some models have the ridge starting to move earlier, 
+while some have it sticking around a little later into Sunday. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Sunday/...
+Issued at 1122 AM MDT Sat Oct 3 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Winds have shifted to the north and speeds with steadily
+increase over the coming hours, favoring a NNE direction with
+gusts approaching or slightly exceeding 20 kts at times at KDEN. 
+Expect a transition towards more NE- erly flow (040-050) by around
+21Z this afternoon, with the strongest gusts expected in the mid 
+to late afternoon period, potentially nearing 25 kts. 
+
+Expect relatively quick weakening and veering towards SE flow
+between 00-02Z, before southerly drainage becomes more established
+overnight. Said drainage will be light initially, but speeds are
+expected to increase between 10-14Z, climbing to 11-15 kts for
+KDEN.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AGS
+AVIATION...BRQ

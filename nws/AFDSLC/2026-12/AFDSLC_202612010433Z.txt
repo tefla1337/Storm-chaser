@@ -1,0 +1,100 @@
+FXUS65 KSLC 010433
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+933 PM MST Mon Nov 30 2026
+
+.KEY MESSAGES...
+
+- Areas of valley rain and mountain snow will spread across
+  western Utah on Tuesday ahead of an approaching storm system.
+  The system will track across the Desert Southwest Wednesday into
+  Thursday, shifting the focus of precipitation to southern Utah. Areas
+  of heavy rain are possible across southwest Utah late Tuesday 
+  into Wednesday, where there is a Marginal (level 1 of 4) Risk 
+  for Excessive Rainfall.
+ 
+- An active pattern is expected to remain in place through the
+  upcoming weekend and into next week. Although considerable 
+  uncertainty remains about the details of specific systems, 
+  southern Utah looks to be favored.
+
+&&
+
+.DISCUSSION...A broad trough is approaching the California coast 
+this evening, and high and mid level clouds are streaming across 
+Utah and southwest Wyoming out ahead of it. After a mild day with 
+maxes averaging 10F above seasonal normals, this cloud cover will 
+keep low temperatures somewhat elevated.
+
+The trough is expected to move onshore during the day Tuesday,
+with some moisture being provided from a landfalling atmospheric
+river. A tongue of this moisture is expected to move into western
+Utah during the day, bringing some valley rain and mountain snow.
+Guidance this evening is trending farther westward with this
+moisture, decreasing the potential for precipitation during this
+initial push. 
+
+For Wednesday into Thursday, confidence is high that the system
+will track across the Desert Southwest, its centering staying over
+Arizona and New Mexico. This will still bring some moisture and
+instability into primarily southern Utah as it treks east,
+bringing periods of valley rain and mountain snow. Given the warm
+nature of this system, snow levels will be on the high side, in
+the 7000-8000 foot range. Thus, notable snow accumulations will be
+confined to the highest terrain of southern Utah, with totals that
+could touch advisory amounts. However, given the isolated nature
+of these totals and lack of travel impacts, have continued to hold
+off on issuing headlines.
+
+By Thursday afternoon, dry and mild conditions will return with
+high pressure making a brief return. The active pattern looks to
+continue this weekend into at least early next week, with a series
+of relatively quick moving storm systems tracking across the west.
+There still remains more uncertainty than usual with regard to the
+track of each individual system starting this weekend, so
+confidence is relatively low in timing, amounts, and impacts from
+any particular system. 
+
+&&
+
+.AVIATION, Issued 452 PM MST Mon Nov 30 2026...
+
+
+KSLC...VFR conditions prevail through the TAF period, with minimal 
+operational concerns forecast overnight. Southerly winds will remain 
+the dominant flow direction this evening, however, there is a 40% 
+chance that light northerly winds develop before 02Z. If this 
+occurs, winds are expected to be less than 6kts and may only cover 
+the northern half of the airfield. A weak area of showers will push 
+over the area around 09Z, bringing a 20% chance for light rain 
+through 16Z. Otherwise, anticipate lowering CIGs through the early 
+to mid-morning.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected to 
+prevail across all terminals outside of southwest Wyoming and 
+similar elevation airfields on the Wasatch Back where MVFR to IFR 
+conditions will be possible on Tuesday afternoon. Anticipate 
+increasing low-level cloud cover through the overnight hours, with 
+CIGs lowering to 4-6kft AGL for most areas, again, with the 
+exception of KEVW and nearby airfields which may see lowering to 2-
+3kft AGL. Otherwise, expect south winds to prevail across a majority 
+of the area overnight. Rain/ high elevation snow showers will 
+increase in coverage areawide through the mid- to late-morning hours 
+tomorrow.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

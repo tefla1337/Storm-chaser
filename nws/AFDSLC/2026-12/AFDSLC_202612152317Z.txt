@@ -1,0 +1,122 @@
+FXUS65 KSLC 152317
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+417 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES, Issued 1023 AM MST Tue Dec 15 2026...
+
+
+
+- A cold front moves into the Wasatch Front for the Tuesday
+  afternoon and evening, bringing a potentially rapid onset of
+  snowfall during the commuting hours. A quick shot of 0.5-2" can
+  be expected along this boundary from the UT/ID border through
+  the southern Wasatch Front, and primarily east of the Great Salt
+  Lake.
+
+- The remainder of the week will be relatively dry and quiet with
+  warming trend through the weekend ahead of a more substantial
+  trough early next week that could bring widespread impacts from
+  accumulating snow.
+
+&&
+
+.DISCUSSION, Issued 1023 AM MST Tue Dec 15 2026...
+A robust shortwave trough, currently noted over the
+northern Rockies, will continue its track southeast through the
+northern half of the forecast area later this afternoon and
+evening. As the associated cold frontal boundary tracks across
+northern Utah and southwest Wyoming, brief but strong low level
+lift will pair with the increased low level moisture content,
+helping to support a period of light to moderate snowfall. This
+boundary looks to track into the northern reaches of the forecast
+area by around noon to 1PM, continuing its track southward into
+the Wasatch Front by 4-5PM. Most hi-res guidance does not appear
+to produce as much precipitation as the more coarse global models,
+however, the two are uniquely different in how they're handling
+lower level moisture - the global models contain much higher
+moisture near the surface than hi-res. With the recent
+performance of global models handling lower level moisture better
+than CAMs, have decided to trend the forecast toward solutions
+provided by the ECMWF and GFS instead of HRRR and RRFS. As such,
+we anticipate rapidly dropping temperatures to allow for a period
+of moderate snowfall along the boundary, producing upwards of 0.5
+to 2 inches. If this boundary holds strong as it pushes through
+the Wasatch Front, and moisture remains ample, impacts to the
+evening commute will become more likely.
+
+All that said, this boundary and the associated moisture looks to
+clear the forecast area rather quickly, with a majority of
+precipitation ending by 10-11PM this evening. Winds behind the
+boundary, however, look to remain elevated in the western Uinta
+Basin where minor downsloping can be anticipated. Peak wind gusts
+may exceed 40-45 mph for a brief 1-2 hour period as the
+aforementioned boundary progresses southeast through this area
+between 5PM and 7PM. Otherwise, the strongest winds will remain
+tied to the higher terrain, especially on the Manti Skyline,
+southern Wasatch, and Uinta Mountains through early Wednesday
+morning.
+
+Brief shortwave ridging will quickly build in behind this robust
+shortwave through the second half of Wednesday, which will aid in
+the development of more stable conditions across Utah and
+southwest Wyoming while also decreasing winds across the
+mountainous terrain. Following quickly in the heels of this brief
+ridge, however, will be another quick moving shortwave trough
+scraping by the northern area from Thursday into early Friday.
+Very little, if any, precipitation can be expected with this
+feature.
+
+A much more broad upper level ridge shifts into the region late in
+the week and through the first half of the weekend, which will
+help to establish a warming trend across the region from Friday
+through Sunday. Thereafter, there is generally high confidence
+that we'll see a significant pattern shift around Monday, with a
+deep upper level trough supporting the introduction of below
+normal temperatures, as well as widespread snowfall potential for
+both mountains and valleys. While overall details will need to be
+ironed out through the remainder of the week, the biggest thing to
+note is that our next significant storm system will be introduced
+into the region early next week.
+
+
+
+&&
+
+.AVIATION... 
+KSLC...Snow accompanying a cold front passage will wrap up at the 
+terminal by 00z. Drier air moving in behind the front is expected to 
+result in quickly diminishing cloud cover this evening, with only 
+some low clouds lingering across the Wasatch into early Wednesday 
+morning. VFR conditions prevail through the remainder of the TAF 
+period as a result. Winds remain generally light out of the 
+southeast into Wednesday, though a period of northerly winds is 
+possible between 12-15z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...Generally benign conditions are 
+expected across southern Utah into Wednesday, with generally clear 
+skies and terrain driven winds. Conditions have cleared out 
+significantly behind a cold front passage across northern Utah this 
+afternoon, and will continue to improve for all terminals across 
+northern Utah and southwest Wyoming by around 02z as this front 
+weakens and moves out of the region. As such, VFR conditions prevail 
+overnight outside of some lingering clouds across the high terrain 
+of northern Utah, producing areas of terrain obscuration through 
+Wednesday morning.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

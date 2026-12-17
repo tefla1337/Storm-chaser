@@ -1,0 +1,221 @@
+FXUS06 KWBC 071902
+PMDMRD
+Prognostic Discussion for 6 to 10 and 8 to 14 day outlooks
+NWS Climate Prediction Center College Park, MD
+300 PM EDT Wed October 07 2026
+
+6-10 DAY OUTLOOK FOR OCT 13 - 17 2026
+
+The 0Z ECMWF, GEFS, and Canadian ensemble mean forecasts are in fairly good 
+agreement on the average large-scale circulation pattern over North America for 
+the 6-10 day period. The manual height blend is based on 0Z ECMWF, GEFS, and 
+Canadian ensemble 500-hPa height forecasts, weighting the ECMWF ensemble mean 
+greater due to recent model skill. The manual blend indicates an amplified 
+trough and negative 500-hPa height anomalies over the Bering Sea and Aleutians 
+extending into the North Pacific to the north of Hawaii. Downstream of this 
+trough, a ridge and positive 500-hPa height anomalies extend across western 
+Canada into the northwestern and northern central Contiguous U.S. (CONUS). 
+Cyclonic flow is predicted across the southwestern CONUS. Positive 500-hPa 
+height anomalies are forecast over much of the eastern CONUS, while a trough 
+and negative 500-hPa height anomalies are predicted over the Northeast. Near 
+normal 500-hPa heights are favored for the Hawaiian islands in the manual blend.
+
+Below normal temperatures are favored for the far western Aleutians and far 
+northern Alaska Slope, under northerly flow behind the predicted trough and 
+below normal 500-hPa heights. Above normal temperatures are likely for most of 
+western Mainland Alaska and Southeast Alaska, under anomalous southerly flow 
+ahead of the trough. Enhanced probabilities for above normal temperatures are 
+predicted across the most of the south-central CONUS and the eastern CONUS 
+under positive 500-hPa height anomalies and consistent with the consolidation 
+of reforecast calibrated GEFS and ECMWF temperatures. Below normal temperatures 
+are favored over the northeastern CONUS in association with a predicted trough 
+and below normal 500-hPa heights over the region. Above normal temperatures are 
+favored for portions of the northwestern CONUS, under positive 500-hPa height 
+anomalies. Above normal temperatures are favored across most of the Hawaiian 
+Islands, consistent with an automated blend of temperature tools.  
+ 
+Above normal precipitation is favored across the Aleutian Islands, consistent 
+with most dynamical model precipitation tools. Under anomalous southerly flow, 
+above normal precipitation is also favored across Mainland and Southeast 
+Alaska, with probabilities exceeding 50 percent for parts of the southeastern 
+Mainland. Below normal precipitation is favored for southwestern Oregon and 
+northern California, consistent with precipitation anomaly forecasts from the 
+consolidation. Ahead of cyclonic flow and with enhanced moisture from the 
+tropical Pacific, probabilities for above normal precipitation are enhanced for 
+the remainder of the CONUS, supported by most of the dynamical precipitation 
+forecast tools. Above normal precipitation is slightly favored for the Hawaii 
+islands, consistent with both the automated blend and consolidation of 
+precipitation forecast tools.
+
+The official 6-10 day 500-hPa height blend consists of 30% of Today's 0z GFS 
+Ensemble Mean centered on Day 8, 40% of Today's 0z European Ensemble Mean 
+centered on Day 8, and 30% of Today's 0z Canadian Ensemble Mean centered on Day 
+8 
+ 
+
+FORECAST CONFIDENCE FOR THE 6-10 DAY PERIOD: About average, 3 out of 5, with 
+fairly good agreement on the 500-hPa height pattern forecast, offset by 
+differences among temperature and precipitation tools in some areas.
+
+8-14 DAY OUTLOOK FOR OCT 15 - 21 2026 
+
+The 0Z ECMWF, GEFS, and Canadian ensemble mean solutions for the 8â14 day 
+period predict a fairly consistent 500-hPa circulation pattern relative to the 
+6â10 day period across North America and the surrounding regions. ECMWF based 
+tools were generally weighted more in the forecast, due to greater skill and 
+persistence of yesterday's forecast. However, uncertainty increases in the 
+forecasts for several areas of the domain. The 8-14 day manual blend 500-hPa 
+height pattern shows a broad trough and negative 500-hPa height anomalies over 
+the Bering Sea extending further into the North Pacific. A ridge and positive 
+500-hPa height anomalies extend across western Canada into the western and 
+northern central CONUS. Positive 500-hPa height anomalies are forecast over 
+most of the eastern CONUS, while cyclonic flow and weak 500-hPa height 
+anomalies are forecast over New England. Near normal 500-hPa heights are 
+favored for the Hawaiian islands in the manual blend.
+
+Near to below normal temperatures are favored across the Aleutian Islands and 
+over parts of western Mainland Alaska, under the predicted trough and 
+consistent with the consolidation. Above normal temperatures are favored across 
+eastern Mainland Alaska and Southeast Alaska, under anomalous southerly flow. 
+Above normal temperatures are likely for most of the western CONUS, as a ridge 
+and positive 500-hPa height anomalies amplify over the region during the 
+period. Enhanced probabilities of above normal temperatures also extend across 
+most of the central and eastern CONUS, under transient positive 500-hPa height 
+anomalies during much of the period, consistent with a consensus of dynamical 
+model temperature tools. Near to below normal temperatures are favored for much 
+of the northeastern CONUS, supported by most of the dynamical temperature 
+forecast tools. Above normal temperatures are favored for Hawaii, consistent 
+with the temperature consolidation. 
+ 
+Above normal precipitation is favored across the Aleutian Islands in the week-2 
+period, supported by all dynamical model precipitation tools. With a persistent 
+amplified trough to the west, above normal precipitation continues to be 
+favored across most of Mainland and Southeast Alaska. Under a predicted ridge, 
+below normal precipitation is favored over much of the western CONUS, from most 
+of the West Coast, excluding portions of Southern California, eastward across 
+the Northern and Central Great Basin into the northern Rockies. Above normal 
+precipitation is favored for parts of the Southwest, with the potential for 
+enhanced southerly moisture flow. Above normal precipitation is favored for 
+much of the Southern Plains, and across the Gulf Coast northeastward into the 
+southeastern CONUS, consistent with precipitation anomaly forecasts from the 
+consolidation. Above normal precipitation is favored across most of Hawaii, 
+consistent with the precipitation consolidation.
+
+The official 8-14 day 500-hPa height blend consists of: 30% of Today's 0z GFS 
+Ensemble Mean centered on Day 11, 40% of Today's 0z European Ensemble Mean 
+centered on Day 11, and 30% of Today's 0z Canadian Ensemble Mean centered on 
+Day 11 
+
+
+FORECAST CONFIDENCE FOR THE 8-14 DAY PERIOD: About average, 3 out of 5, with 
+fairly good agreement on the 500-hPa height pattern forecast, offset by 
+differences among temperature and precipitation tools in some areas.
+
+FORECASTER: Luke H
+
+Notes:
+
+
+The notation for the categorical forecast indicated on the maps is 
+the same as that in the tables: A-above   N-near normal   B-below 
+ 
+The temperature map shows regions with > 33% chance of being warmer
+(orange, "A"), colder (blue, "B"), or close to (gray, "N") normal.
+Labels on the shaded lines give the probability (> 33%) of the more
+likely category (B or A). Probability of N is always < 40%.
+ 
+The precipitation map shows regions with > 33% chance of being 
+wetter (green, "A"), drier (tan, "B"), or close to (gray, "N")
+normal. Labels on the shaded lines give the probability (> 33%) of
+the more likely category (B or A). Probability of N is always < 40%.
+ 
+In the southwest and other climatologically dry regions - there will 
+be a greater than 33.3% chance of no precipitation and occasionally 
+even a normal (i.e. Median) value of zero - especially during the dry 
+seasons.  In such cases a forecast of near normal is effectively a 
+forecast of little or no precipitation. 
+ 
+The climate prediction center uses 1991-2020 base period means as  
+reference in the climate outlooks.
+
+The next set of long-lead monthly and seasonal outlooks will be released on 
+October 15.
+
+
+Analogs to the 5 day mean observed pattern centered 3 days ago (D-3)
+for the region from 20N to 70N latitude and 175E to 60W longitude
+include the 5 day periods centered on the following dates:
+20201007 - 20081017 - 20200919 - 20171016 - 20050928
+
+
+Analogs to the 7 day mean observed pattern centered 4 days ago (D-4)
+for the region from 20N to 70N latitude and 175E to 60W longitude
+include the 7 day periods centered on the following dates:
+20201007 - 20081017 - 20050928 - 20171017 - 20200919
+
+
+6-10 DAY OUTLOOK TABLE
+Outlook for Oct 13 - 17 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  A    N     OREGON      A    N     NRN CALIF   N    B     
+SRN CALIF   N    N     IDAHO       N    N     NEVADA      N    N     
+W MONTANA   A    N     E MONTANA   N    A     WYOMING     N    A     
+UTAH        N    A     ARIZONA     N    A     COLORADO    N    A     
+NEW MEXICO  N    A     N DAKOTA    N    A     S DAKOTA    N    A     
+NEBRASKA    N    A     KANSAS      A    A     OKLAHOMA    A    A     
+N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    A     
+MINNESOTA   N    A     IOWA        N    A     MISSOURI    A    A     
+ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   N    A     
+ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    N    A     
+INDIANA     A    A     OHIO        A    A     KENTUCKY    A    A     
+TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    B    A     
+VERMONT     B    A     NEW HAMP    B    A     MAINE       B    A     
+MASS        B    A     CONN        B    A     RHODE IS    B    A     
+PENN        N    A     NEW JERSEY  B    A     W VIRGINIA  A    A     
+MARYLAND    N    N     DELAWARE    B    N     VIRGINIA    A    A     
+N CAROLINA  A    N     S CAROLINA  A    N     GEORGIA     A    A     
+FL PNHDL    A    A     FL PENIN    A    N     AK N SLOPE  N    A     
+AK ALEUTIAN N    A     AK WESTERN  N    A     AK INT BSN  A    A     
+AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
+ 
+                           
+
+8-14 DAY OUTLOOK TABLE
+Outlook for Oct 15 - 21 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  A    B     OREGON      A    B     NRN CALIF   A    B     
+SRN CALIF   A    N     IDAHO       A    B     NEVADA      A    N     
+W MONTANA   A    B     E MONTANA   A    N     WYOMING     A    N     
+UTAH        A    N     ARIZONA     A    A     COLORADO    A    A     
+NEW MEXICO  A    A     N DAKOTA    A    N     S DAKOTA    A    N     
+NEBRASKA    N    N     KANSAS      N    A     OKLAHOMA    A    A     
+N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    A     
+MINNESOTA   A    N     IOWA        A    N     MISSOURI    A    A     
+ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    N     
+ILLINOIS    A    N     MISSISSIPPI A    A     MICHIGAN    A    N     
+INDIANA     A    N     OHIO        N    N     KENTUCKY    A    N     
+TENNESSEE   A    N     ALABAMA     A    A     NEW YORK    N    N     
+VERMONT     B    N     NEW HAMP    B    N     MAINE       B    N     
+MASS        B    N     CONN        B    N     RHODE IS    B    N     
+PENN        N    N     NEW JERSEY  B    N     W VIRGINIA  N    N     
+MARYLAND    N    N     DELAWARE    N    N     VIRGINIA    N    N     
+N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
+FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  B    A     
+AK ALEUTIAN N    A     AK WESTERN  N    A     AK INT BSN  A    A     
+AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
+ 
+                           LEGEND
+TEMPS WITH RESPECT TO NORMAL     PCPN WITH RESPECT TO MEDIAN
+A - ABOVE   N  - NEAR NORMAL     A - ABOVE   N - NEAR MEDIAN
+B - BELOW                        B - BELOW
+ 
+THE FORECAST CLASSES REPRESENT AVERAGES FOR EACH STATE. NORMAL
+VALUES - WHICH MAY VARY WIDELY ACROSS SOME STATES - ARE
+AVAILABLE FROM YOUR LOCAL WEATHER SERVICE FORECAST OFFICE.
+ 
+FOR ADDITIONAL INFORMATION SEE MESSAGE FXUS06 KWBC - ON AWIPS AS
+PMDMRD.
+
+$$

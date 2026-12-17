@@ -1,0 +1,81 @@
+FXUS65 KPIH 161138
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+438 AM MST Mon Nov 16 2026
+
+.KEY MESSAGES...
+
+- First snow in a while for the Snake River plain arrives
+  Tuesday afternoon.
+
+- Light to moderate snow in the mountains; Winter Weather
+  Advisories may be needed starting tonight for the west,
+  Tuesday for the southern and eastern highlands.
+
+- Moderate to heavy rain precedes the changeover to snow, most
+  locations exceeding 0.40 of an inch Tuesday-Tuesday Night.
+
+&&
+
+.DISCUSSION...
+Issued at 1256 AM MST Mon Nov 16 2026
+
+Sat img shows high amplitude trough nearing the west coast, with
+a baroclinic cloud leaf already over southern Idaho. Thus,
+should get plenty of moisture in the warm sector starting likely
+by this afternoon in the mountains and highlands and later for
+the lower elevations as the pattern shifts eastward. As the cold
+front approaches, precipitation continues and the colder air
+does, by Tue afternoon, produce snow as low as Snake River plain
+elevations. The Advisory level accumulations are still fairly
+high in elevation at this time; Stanley at 6200ft elevation
+receives 4 inches, while Hailey likely to only get a trace at
+5500ft elevation. Heavier amounts but still at high elevation in
+the southern highlands, while the eastern highlands barely get
+to Advisory level. In the Snake River plain, from Pocatello
+northward 1 to 3 inches of snow with highest amounts on the
+north end well north of even St Anthony, with most at 1 to 2.5
+inches of snow accumulation. Any valley locations west or south
+of Pocatello Airport will likely see rain only.
+
+Moderate to windy conditions arrive in the cold sector, so it
+holds off until Tue afternoon/Tue evening before gusts to 30 mph
+develop. By Late Tue night possibly a small area from Idaho 
+Falls eastward could see Wind Advisory.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 430 AM MST Mon Nov 16 2026
+
+CIGs will remain as a well-organized winter storm moves into the
+region. Ahead of the low, which will include today and most of
+tonight, expect east to south wind which will not subside
+overnight. Do not expect the downslope wind at KSUN this morning
+to return tonight. KSUN is where the CIG will deteriorate first
+and will be the most impacted prior to 17/12Z with southerly
+flow bringing in marginal VFR CIGs and worse, with IFR around
+17/13Z. Also included is IFR VSBY due to a switch in
+precipitation type from SHRA to SHSN. KBYI appears to have the
+best chance of SHRA from among the rest of the airports.
+However, do not see any impact to CIG or VSBY at any of the
+valley airdromes: KBYI, KPIH, or KIDA. Finally, for KDIJ,
+precipitation starts just beyond the end of the current 16/12Z
+forecast. 
+
+Expect G20KT or G25KT towards the end of this current forecast
+as well. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...Messick

@@ -1,0 +1,107 @@
+FXUS65 KGJT 160009
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+509 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES...
+
+- A cold front will move through the area late this afternoon
+  through early Wednesday morning. Snow totals of 2-4 inches are
+  expected with the highest amounts in the northern mountains.
+
+- The combination of snow and gusty winds could cause brief
+  whiteout conditions across portions of northwest Colorado 
+  this evening.
+
+- Temperatures begin to moderate by midweek, with a climb to
+  above average by the coming weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 941 AM MST Tue Dec 15 2026
+
+QUICK-HITTING STORMS THROUGH THE WORK WEEK:
+
+A pair of shortwaves will descend through the northwest flow 
+established across the region this week. Both are similar in track, 
+but moisture will play a key factor in overall impacts. The first is 
+well-agreed upon by deterministic models with modest forcing 
+entering the CWA from the northwest late in the afternoon Tuesday. 
+Moisture is above normal (however unimpressive), so we will have 
+showers through out the day before the wave arrives. Although most
+of the precipitation will be focused along the cold front that 
+moves in from the northwest. Most of these showers will dissipate
+between midnight and sunrise. There is a chance for snow squalls
+or brief whiteout conditions across northwest Colorado in the 
+evening. Wind gusts along and behind the front could reach 45 
+mph in spots, which could contribute to impacts from blowing 
+snow. This is especially true along the highway 40 corridor and 
+mountain passes. As far as snow totals go, it's pretty much a 
+copy-paste situation as 2-4 inches looks to be the general range
+for accumulations, though as has been seen for the past several
+quick-hitting storms, higher totals at pass level and above 
+cannot be ruled out. The northern mountains will have the 
+highest totals, with lesser amounts in the central mountains and
+even less in the southern mountains.
+
+Transient ridging behind the first shortwave shuts off showers by 
+Wednesday afternoon before the second shortwave enters the picture 
+overnight Thursday into Friday. Moisture is pitiful with this second 
+system though, and though upper-level dynamics should be relatively 
+similar to the first wave, precipitation will be on the weaker side 
+due to the dryness. In fact, the NBM is holding very low 
+probabilities of 2+ inches over the high terrain. We'll continue to 
+monitor to see if models change, but it's looking very likely that 
+this second wave will hold minor impacts at most.
+
+MONITORING A POTENTIAL STORM EARLY NEXT WEEK:
+
+Broad, low-amplitude ridging settles in by the weekend. Zonal flow 
+off the PacNW will already be streaming AR moisture into the 
+northwestern CONUS, and by the weekend, it should be making its way 
+across the northern Rockies. There remains little consistency among 
+ensembles on the timing of this surging moisture. In addition, 
+ensembles are struggling to key in on how much of a northerly 
+component the upper-level flow takes on. This would play a 
+significant role on if moisture dips into our area. Confidence is 
+increasing for a decent trough dropping into the region early next 
+week. It's too far in advance to discuss details, but it has caught 
+our eye and will be monitored over the next several days.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z THURSDAY/...
+Issued at 444 PM MST Tue Dec 15 2026
+
+A storm system with a cold front is just starting to move into 
+northeast UT and northwest CO. This fast moving cold front will
+push northwest to southeast across the region through 06Z 
+bringing possible snow squalls to the northern areas with brief 
+heavy snowfall, gusts to 50 kts and zero visibility to KVEL, 
+KHDN and possibly reaching as far south as KRIL, KEGE and KASE. 
+Otherwise, look for wind gusts 30-40 mph in the mountains, and 
+20-30 mph in the valleys as the front continues to the south 
+through the region. Expect snow showers for a few hours with and
+post frontal passage at the above sites and KGUC and possibly 
+KMTJ with conditions below ILS breakpoints. Some snow showers 
+will likely linger into Wednesday morning as some of this 
+activity gets hung up along the northern and central Divide, but
+generally, skies will clear out across the region by late 
+morning.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...TGJT
+AVIATION...DB

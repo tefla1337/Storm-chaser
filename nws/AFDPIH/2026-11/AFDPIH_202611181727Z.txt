@@ -1,0 +1,107 @@
+FXUS65 KPIH 181727
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1027 AM MST Wed Nov 18 2026
+
+.KEY MESSAGES...
+
+- A break between storms for most today, but precipitation
+  develops again tonight, peaking between late night tonight and
+  Thursday afternoon, depending on location.
+
+- Winter Weather Advisory may be needed for the Sawtooths and
+  the Sun Valley region starting tonight.
+
+- Blustery wind should subside during the morning today, but
+  increasing again late tonight for the southern hills and 
+  eastern Magic Valley.
+
+&&
+
+.DISCUSSION...
+Issued at 142 AM MST Wed Nov 18 2026
+
+Today through Fri night...Nearly stationary upper level low off
+the OR- CA coast has ejected another shortwave towards the 
+Pacific Northwest. At this time, the shortwave is in western OR
+and timing its arrival in central and southern Idaho should be 
+very late afternoon or very early evening for the forecast area.
+This wave does not have a good connection to subtropical 
+moisture and amounts should be about two thirds of what was 
+received with the storm that is winding down at this time. On 
+the other hand, the air mass is colder and that may boost snow 
+totals. Overall, during the first 24 hour period of this storm, 
+the Sawtooth region (including Stanley Basin) and the Sun Valley
+region appear to warrant Winter Weather Advisories for the 
+amount of snow. Snow is possible everywhere, but significant 
+accumulations will be limited to areas above 5500ft elevation, 
+and even most of those locations have light amounts in the first
+24 hours of start (tonight through Thursday afternoon). 
+Precipitation continues Thu night through Fri night as this 
+feature is also a slow moving storm.
+
+Sunshine today will allow some strong warming compared to
+Tuesday afternoon, as most highs yesterday were actually from late
+Monday night. Most of the Snake River plain should cross the 40
+deg F threshold. The increasing cloud cover tonight should keep
+overnight lows seasonably mild, but still nearly all locations
+should get below freezing. The mild start allows some warming
+for Thu as the forecast area stays in the warm sector of the
+storm. Cloud cover keeps temperatures seasonably mild for Thu
+night, but the cold sector moves in for Fri and keeps
+temperatures below 40 deg F for most.
+
+The blustery wind will end during the morning hours, and is not
+expected to repeat, although breezy conditions should develop
+again in the southern hills and the eastern Magic Valley late
+tonight into Thu morning. Limited areas, mostly on ridges in the
+southern hills, could reach Wind Advisory levels. Beyond this
+time and location, wind will get breezy at times, but not to
+significant speeds. 
+
+Sat through Tue...Sat appears to be a time between shortwave
+troughs once again, like today, but some clusters appear to not
+have much of an upper level ridge. By Sun, all clusters have
+that OR-CA upper level low finally become an open wave and move
+inland. Timing and strength variability among the clusters
+indicate precipitation likely, but amounts and temperatures make
+snow amounts difficult to predict out this far. Consensus breaks
+down completely by Mon, so expect the Mon-Tue forecast to vary
+widely for right now. The majority of clusters place southern ID
+under an upper level ridge, but a significant minority continues
+to have upper level troughing in the western states.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z THURSDAY/...
+Issued at 1026 AM MST Wed Nov 18 2026
+
+The next round of precipitation moves in late this afternoon and
+continues into Thursday. There is enough potential for
+precipitation at BYI and SUN to include at least PROB30 or
+predominant showers at both TAF sites overnight and the first
+part of Thursday morning. We included VCSH for PIH as downslope
+winds should widespread precipitation to form, but still enough
+potential in and around the airport to leave that mention in
+place. For later tomorrow morning, stronger southeast winds 
+should downslope all TAF sites except SUN. At that point we are
+going with VCSH. For SUN, even though it is upslope flow into
+the valley...it does look like widespread snow would be
+switching to showers. We did keep lower ceilings but drop back
+to VCSH for the rest of the day. In fact, once we see clouds and
+precipitation move in, we do have MVFR/potential IFR conditions
+in the TAFs for all sites.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Messick
+AVIATION...Keyes

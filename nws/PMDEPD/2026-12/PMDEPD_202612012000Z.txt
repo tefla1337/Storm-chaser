@@ -1,0 +1,136 @@
+FXUS02 KWBC 012000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Tue Dec 1 2026
+
+Valid 12Z Fri Dec 04 2026 - 12Z Tue Dec 08 2026
+
+
+...Heavy snow possible in higher elevations of the Intermountain
+West Friday-Saturday...
+
+
+...Overview...
+
+The medium range period late this week into early next week will 
+feature a progressive and amplified pattern with several systems 
+traversing the lower 48. The first system of note will be an upper 
+trough supporting a surface low quickly tracking from the Mid- 
+Mississippi Valley Friday into the Lower Great Lakes/Northeast 
+early Saturday, spreading precipitation across the East. Meanwhile 
+the next upper trough will bring widespread precipitation to the 
+West for late week, with heavy snow possible in higher elevations. 
+Expect this system to spread another round of rain to the central 
+and eastern U.S. over the weekend into Monday. Yet another trough 
+may yield another round of (lighter) precipitation in California on
+Sunday and the Four Corners states Monday.
+
+
+...Guidance/Predictability Assessment...
+
+The latest guidance remains in favorable agreement on the overall 
+pattern through most of the period despite a somewhat complex 
+split-flow evolution. An initial southern stream upper-wave over 
+the Mississippi Valley/accompanying surface system will lift 
+northeastward towards the Northeast and then into the Atlantic in 
+the Friday-Saturday time frame with another system in the northern 
+stream following quickly in its wake. Meanwhile, another upper- 
+trough will deepen over the western U.S. and then progress eastward
+leading to cyclogenesis in the southern Plains by Sunday. The 
+picture then begins to get more complex as trailing fronts 
+associated with both the initial and then another northern-stream 
+wave follow/potentially interact with this next southern stream 
+system. Finally, both additional northern and southern stream 
+energies should approach the West Coast in the Sunday - Tuesday 
+timeframe. While the deterministic/AI and mean guidance generally 
+support this overall pattern, the details not surpringly will help 
+determine the more uncertain evolution of precipitation chances 
+with each noted system. The deterministic guidance shows variable 
+swaths depending on front passage/timing from the central to 
+eastern U.S. with additional differences along the West Coast 
+depending on the evolution of the associated upper-energies. For 
+now, the NBM seemed to provide a reasonable compromise given the 
+much greater spread in some of the QPF footprints. The updated WPC 
+forecast package relied on a composite blend of the 
+deterministic/AI guidance with the ECens mean included to replace 
+the time-limited UKMET by the end of the period given the overall 
+good clustering on the broader pattern. As noted, the NBM was left 
+unedited as this would have required choosing one of several 
+variable solutions amongst the guidance without particularly strong
+support. 
+
+
+...Weather/Hazards Highlights...
+
+An upper trough will support a surface low sweeping surface fronts
+across the eastern third of the U.S. on Friday, yielding 
+widespread precipitation there. This will mostly be in the form of 
+rain aside from potential wintry weather in the Interior Northeast.
+Localized heavy rain may occur in the southern Appalachians and 
+vicinity.
+
+Meanwhile another round of precipitation is forecast to affect the
+West late this week with another upper trough. Precipitation 
+totals are forecast to stay relatively light for coastal 
+California, while higher available moisture reaches the 
+Intermountain West under an upper low. Thus moderate to heavy snow 
+is likely for portions of the Sierra as well as Nevada, Utah, and 
+Colorado higher elevations Friday into Saturday. Snow chances are 
+also trending upward across portions of the central High Plains 
+along the northwest side of a developing southern Plains surface 
+cyclone later Saturday and into early Sunday. This includes the 
+potential for accumulating snow along the Colorado Front Range 
+along/north of the Palmer Divide. The upper trough and emerging 
+surface low will bring another round of moderate to possibly heavy 
+rain in the south- central U.S. Saturday and Southeast on Sunday, 
+with more modest totals farther north across the central 
+Plains/Mid- Mississippi Valley into the Ohio Valley, and then the 
+East Coast late Sunday into Monday.
+
+The next upper trough moving through the West early next week 
+could bring another round of precipitation. Model spread is greater
+with the details of that system, and thus the sensible weather 
+like precipitation coverage and amounts. The current forecast 
+brings some QPF into southern California Sunday and the Four 
+Corners states on Monday.
+
+The series of upper troughs in the West will yield near to below 
+average temperatures there, but warmer than average temperatures 
+are likely for the central to eastern U.S. into late week. Highs in
+the 70s are forecast for much of the southern tier (80s in 
+Florida) while 50s and 60s reach as far north as the Ohio Valley 
+and Great Lakes. The low temperatures will be more typical of late 
+September and highs like mid to late October. A cold front will 
+gradually cool temperatures from west to east over the weekend into
+early next week, limiting warmer than average temperatures to the 
+East Monday and moderating by Tuesday.
+
+
+Putnam/Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+$$

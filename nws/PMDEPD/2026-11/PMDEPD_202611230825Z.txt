@@ -1,0 +1,140 @@
+FXUS02 KWBC 230825
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+325 AM EST Mon Nov 23 2026
+
+Valid 12Z Thu Nov 26 2026 - 12Z Mon Nov 30 2026
+
+
+...Thanksgiving storm expected to bring heavy rain, high winds,
+wintry weather and coastal impacts to the Mid-Atlantic and 
+Northeast...
+
+...Wet pattern continues through holiday weekend for West Coast...
+
+
+...Overview...
+
+Upper troughing in the East will support a powerful holiday 
+coastal storm system, which is expected to produce heavy rain, some
+wintry weather, high winds and coastal impacts for the East Coast 
+between Wednesday and Saturday. Elsewhere, multiple shortwaves will
+generate rounds of precipitation over the Northwest between 
+Thursday and Saturday then extending down to the California coast 
+on Sunday. Troughing over the Southern Plains and northern/central 
+Mexico will support below average temperatures for much of the 
+south-central U.S. through this weekend.
+
+
+...Guidance/Predictability Assessment...
+
+Guidance starts out somewhat stratified at the start of day 3, due
+to a phasing process occurring in the Midwest. Models are well 
+aligned in the West, while some intensity differences are present
+with the shortwave in the Southwest/Baja. Models converge in the 
+East by Friday as the two streams are fully phased by then.
+Shortwave energy diving south through Central Canada is captured
+well by the deterministic guidance. The East Pacific pattern
+becomes less predictable on Saturday with some timing differences
+of the next disturbance approaching the West Coast. The 00z GFS is
+more progressive with the southern stream system than consensus,
+but clusters well with the deterministic Canadian and EC in the
+Northeast. The speed of the East Pacific system and when it exactly
+pushes onshore is the main aspect of uncertainty with it by next
+Sunday.
+
+
+...Weather/Hazards Highlights...
+
+Confidence is high for an impactful holiday storm to bring heavy
+rain, high winds and coastal impacts to the East Coast on Wednesday
+and Thanksgiving. The heavy rain threat is mainly for Thanksgiving
+Day along the Mid-Atlantic and Northeast Coasts. Anomalous moisture
+(3-5 stndv) is expected to stream into the region, producing 1-4"
+of rainfall in the Carolinas and Mid-Atlantic and 1-2" for the
+Northeast. A broad marginal risk (at least 5% chance) of excessive
+rainfall is in effect from Carolina/Virginia Tidewater up through
+southern New England on Thursday amidst strong Integrated Water
+Vapor Transport (750-1000 Kg/ms) directly into the Mid-Atlantic and
+Northeast. 
+
+Powerful winds will accompany the heavy rain threat through at 
+least Friday night, which is when the pressure gradient relaxes as 
+the mid- latitude cyclone moves into the Canadian maritime. In the 
+meantime, wind gusts of 50+ mph are forecast along the coast with 
+40+ mph gusts inland into the I-95 corridor. Power outages and tree
+damage are possible. Strong onshore winds, high surf and high 
+astronomical tides could lead to significant coastal flooding and 
+beach erosion from Georgia up through the Northeast. Snow showers
+are possible on the backside of the system Friday into Saturday,
+with minor impacts likely. Those traveling should monitor National
+Weather Service forecasts and heed guidance from local officials.
+
+A sequence of low pressure systems are expected to produce rounds
+of precipitation across the Pacific Northwest later this week, then
+northern California by Sunday. Fortunately, none of the rain will 
+be heavy enough to warrant any excessive rainfall outlooks at this 
+time. Snow in the northern Cascades should be heavy enough to cause
+moderate impacts on Thanksgiving and Friday. Troughing in the 
+Southern Plains and Lower Mississippi Valley should drop maximum 
+temperatures to below average on Thursday and Friday before 
+moderating this weekend. Minimum temperatures in the low to mid 
+30s could lead to frost and freeze conditions across the Southern 
+Plains late through the weekend.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

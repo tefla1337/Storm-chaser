@@ -1,0 +1,119 @@
+FXUS02 KWBC 151853
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+153 PM EST Sun Nov 15 2026
+
+Valid 12Z Wed Nov 18 2026 - 12Z Sun Nov 22 2026
+
+...Heavy rain and heavy mountain snow likely in California
+Wednesday-Thursday...
+
+
+...Overview...
+
+The upper level flow pattern across the CONUS during the upcoming 
+medium range period will remain amplified with mean troughing over 
+the West and an upper ridge shifting across the East. An initial 
+shortwave will track from the Rockies into the Plains midweek, 
+while a strong upper low and associated atmospheric river brings 
+widespread heavy rain and snow to especially California, spreading
+across the West and eventually the Central U.S. with time. 
+Additionally, a shortwave moving across Florida and easterly flow 
+at the surface will provide support for showers and thunderstorms 
+at least along Florida's east coast. Temperatures are forecast to 
+warm to above normal in the eastern half of the U.S. under the 
+ridge.
+
+
+...Guidance/Predictability Assessment...
+
+Model agreement remains good with the initial upper trough and 
+surface low pressure system tracking across the Rockies/Plains 
+midweek, while the next upper low moving into the West Coast late 
+Wednesday into Thursday begins with good agreement as well. There 
+is increasing model spread with how quickly it moves eastward into 
+late week and spins up a surface low tracking from the Plains to 
+Upper Midwest. Previous ECMWF runs had been on the slow side moving
+east, but the new 12Z ECMWF has come in faster, so guidance 
+generally seems to be converging on a faster trend. However, even 
+minor differences could bring sensible weather differences like 
+precipitation placement and type. Models show reasonable consensus 
+with the next upper low moving toward the West next weekend.
+
+Farther east, an upper ridge should move through the south-central
+to eastern U.S. with good consensus. However, there is some 
+shortwave energy left behind over Florida and vicinity with some 
+uncertainties of what may emerge from it. AI/dynamical models and 
+ensembles are showing higher probabilities of a surface low 
+developing to the east of Florida late week and moving north next 
+weekend, but lots of uncertainty in its depth and track. The 12Z 
+GFS is alone (so far) in showing the low moving inland into the 
+Southeast, but some models/members show the low close enough to the
+coast to bring rain to the Eastern Seaboard. Will continue to 
+monitor this potential.
+
+The WPC forecast was based on a multi-model dynamical and AI blend
+for much of the period, with some ensemble means for the latter 
+part of the period to mitigate individual model differences.
+
+
+...Weather/Hazards Highlights...
+
+The initial shortwave lifting into the north-central U.S. on 
+Wednesday may spread some light precipitation across parts of the 
+Central U.S. and the Great Lakes. The most impactful system during 
+the period will be an atmospheric river to bring moderate to heavy 
+rainfall for coastal and portions of interior California Wednesday 
+into Thursday, including the risk of flooding. Heavy snow is also 
+likely in the mountains, especially the Sierra, parts of Utah, and 
+the San Juans. Lesser amounts of rain and snow are forecast to 
+spread across the rest of the Intermountain West, and then 
+precipitation should move out into the Plains late week. Snow is 
+possible on the north and west side of the surface low/frontal 
+system, and the northern/central High Plains may need to monitor 
+this snow potential. High winds are also expected behind the 
+frontal system across the Plains Friday-Saturday.
+
+Rain is forecast to continue into the medium range period for the 
+east coast of Florida with a lingering trough and potential wave of
+low pressure nearby. Localized flooding is possible especially in 
+urban areas. North of Florida, the East Coast should stay dry 
+through late week, though there is some signal for a low pressure 
+system to move north across the western Atlantic, which may bring 
+rain to coastal areas by next weekend. 
+
+Cooler than average high temperatures will remain across 
+California into the central Great Basin underneath upper troughing.
+Meanwhile the Upper Midwest can expect above normal conditions 
+into Wednesday under the upper ridge, with widespread highs in the 
+50s. The warmer than average temperatures should gradually spread 
+east and south later week and next weekend, for highs in the 60s as
+far north as the Great Lakes region and 70s through the southern 
+tier.
+
+
+Tate/Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+$$

@@ -1,0 +1,139 @@
+FXUS65 KSLC 082323
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+423 PM MST Tue Dec 8 2026
+
+.KEY MESSAGES, Issued 140 PM MST Tue Dec 8 2026...
+
+
+
+- Areas of fog are anticipated to redevelop along the Wasatch Back
+  and Cache Valley overnight, bringing around a 15-20% chance of
+  widespread visibility of 1 mile or less.
+
+- Our next storm system is expected to push into the region on
+  Friday, bringing a much colder air mass, mountain snow, and
+  valley snow with potential disruptions to travel along the
+  northern and central Wasatch Front.
+
+- An active storm pattern looks to continue as we head into next
+  week.
+
+&&
+
+.DISCUSSION, Issued 140 PM MST Tue Dec 8 2026...
+Afternoon satellite imagery reveals a persistent and
+expanded field of low-hanging stratus clouds across northern and
+central Utah, primarily along the I-15 corridor as the moisture
+becomes banked along the main terrain features. This area of
+stratus is generally expected to remain in place (especially
+across northern Utah) through tomorrow as lower level moisture
+remains trapped under overhead stability.
+
+A storm system, currently bringing impacts over the northern
+Rockies, will slide by the northeastern reaches of the forecast
+area overnight tonight, bringing a few light snow showers across
+the northern Bear River Mountains and adjacent valley areas. No
+significant impacts are anticipated with these snow showers.
+Additionally, strong winds associated with this passing storm will
+advect over the northern mountains and Uinta County, Wyoming and
+will result in breezy conditions developing across southwest
+Wyoming, the Bear River Mountains, and Uinta Mountains during the
+day on Wednesday. As this system passes to our northeast,
+warm southwesterly return flow will spread across Utah and
+introduce a gradual warming trend that will remain in place over
+the area through Thursday.
+
+Thereafter, the main focus of the forecast period shifts toward a
+cold winter storm system that looks to impact the northwestern
+U.S. and the eastern Great Basin. For our area, the main impact
+area we're keeping a close eye on will be across the northern Utah
+mountains and the northern/central Wasatch Front. While there
+still remains a lot of uncertainty with this system, there a few
+things we can discern from current model guidance.
+
+1) A strong cold front looks to push into northern Utah, providing
+an environment that's ripe for high intensity snowfall along the
+boundary itself. A quick 1 to 2 inches will be possible (20-30%
+chance) within a 1 to 2 hour period across the northern and
+central Wasatch Front. 
+
+2) The post-frontal environment will become favorable for lake
+enhanced snow showers for areas south and east of the Great Salt
+Lake, particularly Salt Lake City, Cottonwood Heights, North Salt
+Lake, and Bountiful. This is where a lot of the uncertainty for
+valley snowfall is rooted; whether or not the post-frontal snow
+showers continue through Saturday. These post-frontal showers will
+also favor good orographic precipitation in the central Wasatch
+(especially in the Cottonwood Canyons).
+
+From an ensemble perspective, all ensemble members show the
+parent deeper trough moving through a portion of northern Utah and
+southwest Wyoming, with around 40% of members favoring a deeper
+trough over Utah. This deeper trough solution would favor colder
+temperatures, a stronger frontal boundary and associated frontal 
+snow band, and colder temperatures to support continued moderate
+intensity snow showers on the Wasatch Front and adjacent terrain.
+Additionally, there is uncertainty revolving around the timing of
+this boundary as it moves into northern Utah. Models are currently
+converging around some time between late Friday morning and Friday
+evening. An earlier arrival of the front would bring far less
+disruption to travel than a front moving through during the
+commuting hours on Friday evening, especially if 1+ inch per hour
+rates are achieved. 
+
+The remaining 60% of ensemble members still favor a cold trough
+over Utah which would still support at least minor snow
+accumulations in valley areas of northern Utah, with sub-advisory
+amounts of snow in the northern mountains. Big picture, it's going
+to snow in northern Utah, however, the specifics of how this all
+unfolds is still relatively uncertain... but certainty is notably
+increased since yesterday.
+
+Sunday forward, the pattern looks to remain active as we begin
+slipping into a negative phase of the Pacific-North American
+pattern (favoring average below normal mid-level heights - or low
+surface pressure - over a portion of the western U.S.). As such,
+we'll be looking at 2 more potential windows for seeing cold
+storms impact Utah on Sunday/ Monday and Tuesday/ Wednesday next
+week. Something to keep an eye on!
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Winds expected to shift SE ~01-03Z Wednesday. They are 
+largely favored to maintain a S to SE direction thereafter, though 
+there is around a 20-30% chance of VRB to NW ~20-24Z. Generally 
+anticipate BKN VFR cloud cover around 3-6 kft to hold much of the 
+TAF period, with a 10% chance for CIGS to dip into MVFR.
+
+REST OF UTAH AND SOUTHWEST WYOMING...At far N UT sheltered terminals 
+(LGU) and SE WY terminals (EVW), low CIGS IFR/MVFR likely maintained 
+much of TAF period, with LIFR possible if FG once again develops (20 
+to 30% chance). Further south along the Wasatch terminals, BKN MVFR 
+to VFR CIGS ~2.5 to 6 kft more likely to hold much of the TAF 
+period, possibly lifting and scattering out more Wednesday 
+afternoon. At southern terminals, clear to mostly clear skies 
+expected. Winds areawide will increasingly favor a southerly 
+component, if not follow a diurnal pattern with periods of light 
+variability.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

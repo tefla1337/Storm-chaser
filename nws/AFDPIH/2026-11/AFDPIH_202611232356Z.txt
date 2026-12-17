@@ -1,0 +1,66 @@
+FXUS65 KPIH 232356
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+456 PM MST Mon Nov 23 2026
+
+.KEY MESSAGES...
+
+- Quiet weather to begin this week
+
+- A more unsettled pattern arrives later this week into the weekend.
+
+- Temperatures remain seasonal this week.
+
+&&
+
+.DISCUSSION...
+Issued at 1252 PM MST Mon Nov 23 2026
+
+A weak shortwave is passing through the region today, low to mid 
+level clouds remain with some lingering snow showers primarily on 
+the ID/WY border. In its wake, conditions will begin to quiet down 
+until the holiday, and temperatures will remain seasonal as an upper-
+level ridge sets in. Beginning Thursday night, the pattern will 
+begin to become unsettled as another wave of moisture begins to move 
+in. Our region will be under a NW flow regime, leading to increased 
+snow chances for the central mountains and eastern highlands. 
+amounts generally look light with current guidance suggesting a few 
+inches. Snow levels look to remain above 6000ft. QPF amounts for 
+valley locations look limited, especially in the northern Snake 
+Plain where shadowing is possible. The low will eventually progress 
+inland by the end of the weekend bringing a more appreciable chance 
+for widespread precipitation to the region. Probabilistic 
+guidance from The NBM over the weekend into early next week 
+suggests 25th to 75th percentile QPF values ranging from 0.1 to 
+0.5 inches for valley locations, with around 0.25" being the 
+mean. The higher elevation QPF values are much more aggressive 
+in the 1-2 inch range. Snow levels will be decreasing late 
+weekend into early next week as well, increasing the chance for 
+rain/snow in valley locations.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 432 PM MST Mon Nov 23 2026
+
+VFR generally expected to prevail through the period with skies
+expected to clear out a bit during the overnight and into the
+early part of the day Tuesday. That being said, there is still
+some lingering BKN 2-3 kft CIGs around KIDA and KDIJ that could
+linger over the next few hours leading to some intermittent MVFR
+CIGs but these should be short-lived. Winds will be light
+overnight and into tomorrow. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/GK
+AVIATION...Bramblett/McKaughan

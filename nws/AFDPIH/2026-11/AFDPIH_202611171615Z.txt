@@ -1,0 +1,114 @@
+FXUS65 KPIH 171615
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+915 AM MST Tue Nov 17 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory in portions of the central Idaho
+  mountains until 1100 AM today.
+
+- Winter Weather Advisory through 500 AM Wednesday for the upper
+  Snake River highlands, the Big Hole Mountains, and the Bear
+  River Range. 
+
+- Much colder temperatures tonight with blustery wind tonight, 
+  then turning colder Friday.
+
+&&
+
+.UPDATE...
+Issued at 908 AM MST Tue Nov 17 2026
+
+We are having to take a pretty big swing toward accumulating
+snow under the heavier bands of precipitation this morning. We
+are seeing snow sticking especially on elevated surfaces across
+the Snake Plain, Magic Valley and lower mountain valleys. This
+trend will transition north and east as precipitation shifts
+that direction this morning. Right now, we generally have pushed
+the forecast toward 1" or less at lowest elevations...although
+we are seeing spots locally already at or above 1" down low. The
+Blend of Models is really struggling to grasp the forecast
+especially with snow levels. The Blend/WPC precipitation
+forecast is also a bit low, so we did boost the liquid numbers 
+0.05-0.15" depending on location as well. We should eventually 
+shift toward snow falling at all locations by this evening, with
+the likelihood that snow will begin to melt in some valleys as 
+precipitation tapers off...even if we still see snow falling. We
+will need to evaluate the WINTER WEATHER ADVISORIES in the next
+couple of hours. Snow is tapering off quickly in the central
+mountains, so that particular headline should end at 11 AM. We
+will need to see if there needs to be any adjustments, mainly in
+terms of areas covered farther east.  
+
+&&
+
+.DISCUSSION...
+Issued at 1247 AM MST Tue Nov 17 2026
+
+Today through Thu night...Slowly moving trough still has that
+same cloud leaf sitting over southern Idaho. Precipitation has
+been slow to progress eastward. This will keep temperatures mild
+in eastern Idaho until the west side of the cloud leaf pushes
+to the east, which likely may not be until late tonight, at 
+least on the east side of the forecast area. Expect the heaviest
+rainfall this morning in the west, and in the afternoon in the
+east. Precipitation ends in the west early this evening, then
+late tonight in the east. There should be a 12 to 18 hour break
+in precipitation, then the next shortwave digs farther south and
+entrains some subtropical moisture. However, not much gets
+beyond the Sierra Nevada, at least by Thu, but it gets much
+wetter for Thu night. Thus this could actually produce more snow
+because it arrives at night. 
+
+Fri through Mon...Extensive cloud cover finally has
+an effect on afternoon highs by Fri with temperatures staying
+below 40 deg F. Sat/Sat Night appears to be a brief break before
+another shortwave trough arrives at the west coast. This keeps
+Sun and Mon wet, but slightly warmer as wind mostly has a west
+to southwest component, with some locations exceeding the 40 deg
+F threshold. 
+
+Wind will be blustery tonight, as long as the trough actually
+passes to the east. Fri night/Sat should also be windy with the
+trough approach.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z WEDNESDAY/...
+Issued at 440 AM MST Tue Nov 17 2026
+
+It is going to be a hard day in eastern Idaho for aviation
+interests. Incoming storm is already creating intermittent IFR
+conditions where it has reached in the western airdromes such as
+KSUN, KBYI, and just now here at KPIH. KBYI and KSUN will have
+serious issues for this morning. The good news is that these
+will be the first airports to improve, and it should happen in
+the afternoon at KSUN and a few hours later at KBYI. Meanwhile,
+KIDA and KDIJ will see conditions sour in the afternoon. IFR
+conditions should be standard, and it will not be until late
+tonight for improvement. 
+
+The other issue is strong wind, as much as G30KT. The good news
+here is that other than whatever low level turbulence there is,
+the wind is basically right down the main runway with little
+cross wind. The wind comes just two hours before the
+precipitation. It weakens little behind the precipitation.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST Wednesday for IDZ060-
+064-066.
+Winter Weather Advisory until 11 AM MST this morning for 
+IDZ072>074.
+
+&&
+
+$$
+
+UPDATE...Keyes
+DISCUSSION...Messick
+AVIATION...Messick

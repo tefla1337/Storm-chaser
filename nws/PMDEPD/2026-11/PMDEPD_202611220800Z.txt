@@ -1,0 +1,124 @@
+FXUS02 KWBC 220800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Sun Nov 22 2026
+
+Valid 12Z Wed Nov 25 2026 - 12Z Sun Nov 29 2026
+
+
+...Holiday storm to bring heavy rain, strong winds and high surf 
+to the East Coast, with some wintry weather potential from the 
+Central Appalachians up through the interior Northeast...
+
+...Wet pattern continues through holiday weekend for West Coast...
+
+
+...Overview...
+
+A pair of mid-level disturbances phase and amplify over the
+Eastern half of the country while moving into the Canadian 
+Maritime later this week. These systems will be responsible for 
+hazardous weather that occurs across the East Coast and interior 
+areas through the Thanksgiving holiday. Diffluent to zonal flow 
+over the Western U.S. should support multiple days of precipitation
+for the Northwest Coast and some inland areas.
+
+
+...Guidance/Predictability Assessment...
+
+Models are fairly agreeable on day 3, with only minor timing
+differences between the deterministic GFS and Euro with respect to
+the northern stream disturbance. The southern stream system is a
+newer development on the latest model runs, but is still captured
+well by the ensemble means and the EC/GFS. Pattern predictability 
+drops considerably by day 4, probably due to uncertainty on when
+exactly the two streams will phase. Models appear more agreeable 
+with a closed low over the Great Lakes by day 5, however, some 
+positional discrepancies allow for more ensemble mean weighting in 
+the blend. The ensemble mean weights are gradually increased 
+through day 7 due to increased pattern variability in the 
+deterministic guidance.
+
+
+...Weather/Hazards Highlights.
+
+A coastal low, supported by a potent southern stream disturbance 
+will begin spreading heavy rain and strong winds along the 
+Southeast and Mid-Atlantic Coasts on Wednesday. Heavy to excessive
+rainfall is expected to occur along the immediate coast from South
+Carolina up to the Virginia Tidewater. A slight risk (at least 15%
+chance) of excessive rainfall is in effect for portions of the
+Carolina Coast east of I-95. Strong winds, gusting to over 40 kts 
+at times, could contribute to beach erosion, high surf and coastal 
+flooding on Wednesday. 
+
+The system intensifies and lifts north on Thanksgiving day. Heavy 
+rain and damaging winds spread into the Mid- Atlantic and 
+Northeast (I-95 corridor included), where a marginal risk (at least
+5% chance) of excessive rainfall is in effect. The lack of 
+instability is a mitigating factor for a more elevated/widespread 
+flash flood risk at this time. However, coastal/areal flooding and 
+beach erosion remain a concern. Some minor to moderately impactful
+snowfall may develop over portions of the Central Appalachians, 
+Lower Great Lakes and interior Northeast/New England on 
+Thanksgiving and continue into Friday. Windy conditions with 
+rain and snow showers are expected to linger across portions of 
+New England on Friday before things begin to improve next weekend.
+
+An active pattern continues across the Northwest as a series of 
+low pressure systems lash the coastline this week. Marginal risks
+(at least 5% chance) of excessive rainfall are in effect from
+northern California to the Olympic Peninsula of Washington on
+Wednesday and Thursday. Snow is expected for the highest elevations
+of the Cascades down to the northern California Sierra.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

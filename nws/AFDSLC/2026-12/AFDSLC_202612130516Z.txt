@@ -1,0 +1,91 @@
+FXUS65 KSLC 130516
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1016 PM MST Sat Dec 12 2026
+
+.KEY MESSAGES...
+
+- The coldest air of the season so far will remain over Utah and
+  southwest Wyoming this weekend, with high temperatures near or
+  below freezing for all areas except the southern Utah valleys. 
+  
+- The next storm system will bring additional snow to far northern
+  Utah and southwest Wyoming late Sunday into Monday, with another
+  grazing system following for Tuesday. Drier conditions are then
+  expected to develop thereafter.
+
+&&
+
+.DISCUSSION...An upper trough continues to carve into southern
+Utah late this evening while upstream, an upper ridge is building
+into the PacNW. As the trough continues to slide southeast 
+overnight, a more stable airmass will move into Utah with the
+current northerly flow turning more anticyclonic. This 
+stabilizing trend will bring the lingering showers to a gradual 
+end shortly after midnight tonight. Until then, expect a few 
+showers to continue primarily over the northern Utah mountains as 
+well as south of the GSL (impacting the eastern Tooele Valley, far
+western Salt Lake Valley, and portions of Utah County. As skies
+continue to clear, temperatures will be cold tonight, with 
+overnight mins in most lower valleys in the teens to lower 20s.
+
+Sunday through Sunday night, a shortwave trough will follow the 
+north-northwesterly flow aloft along the leading edge of the 
+ridge and drop south across Montana into western Wyoming and 
+western Colorado. While this trough will remain east of Utah, 
+moist warm advection is expected, which will bring another round 
+of snow to portions of northern Utah, mainly Sunday evening into 
+Monday. At this time, general consensus has generally sub-advisory
+snow accumulations in both the mountains and valleys, with the 
+greatest snow rates occurring Sunday night. Temperatures will 
+remain on the cold side on Sunday, with afternoon highs near 
+freezing in most valleys except far southern Utah. By Monday, 
+however, the airmass will modify under the warm advection to see 
+max temperatures in the valleys bump up 4-8 degrees to values
+closer to climatological normals.
+
+The large-scale pattern looks to remain progressive through the
+coming week, with the next trough arriving on Tuesday. Models are
+in good agreement with this trough nicking northern/eastern Utah 
+Tuesday afternoon and evening. This will push a cold front into 
+the area, producing a quick round of snow in the northeastern 
+third of Utah along with southwest Wyoming. Global models than 
+bring another similar-looking trough into the area Thursday 
+through Thursday night, although there has been a lack of run to 
+run consistency for this forecast period, so have little 
+confidence on this solution at this time.
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions have returned for the KSLC terminal and should 
+mostly remain there through the remainder of the period. There is 
+~20% chance of an isolated and brief snow shower overnight that 
+could result in short-lived IFR conditions, but otherwise conditions 
+should remain mostly dry. Winds will remain light and out of the 
+south. Light snow will return to the terminal Sunday night. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Snow showers are ending across 
+most of the northern airspace with the exception of terminals 
+directly south of the Great Salt Lake that will continue to see 
+periods of snow showers. Otherwise, conditions will remain mostly 
+dry across most of the airspace with CIGs improving and only limited 
+mountain obscuration. Winds will be light and variable with light 
+snow returning to the northern airspace Sunday night.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

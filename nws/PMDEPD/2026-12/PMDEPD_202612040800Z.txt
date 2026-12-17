@@ -1,0 +1,74 @@
+FXUS02 KWBC 040800
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 AM EST Fri Dec 4 2026
+
+Valid 12Z Mon Dec 07 2026 - 12Z Fri Dec 11 2026
+
+...Northwest and South/Southeast/East U.S. Storm Threats...
+
+
+...Pattern Overview and Guidance/Predictability Assessment...
+
+Latest model, ensemble and machine learning guidance solutions
+overall seem clustered better than normal for much of next week in
+an active flow pattern seems increasingly likely to focus main 
+storm threats into the Northwest and Southeast/East U.S. this
+period with a series of progressive and dynamic systems including 
+a possible later next week Southeast/East Coastal low. While system
+timing and strength differences remain, the overall storm signals 
+are growing to bolster forecast confidence. Favor a guidance 
+composite that will tend to mitigate variances consistent with 
+predictability and maintain best product and messaging continuity.
+
+...Weather/Hazards Highlights...
+
+Multiple dynamic Pacific systems will focus deepest moisture into
+the Pacific Northwest next week in a heavy precipitation pattern.
+additional precipitation and enhanced winds should also spread 
+broadly inland across the Northwest U.S. later next week with 
+downstream system translation to include enhanced terrain snows
+with frontal/low system approach and cooling/unsettling passage.
+
+Meanwhile, a leading upper trough and surface system and widespread
+enhanced precipitation and winds will swing through a cooling  
+Northeast/East early next week. Additional and ample upper trough 
+energies will progress across the nation toward the South and East
+mid-later next week. This seems likely to lead to subsequent 
+organized system development and enhanced moisture inflow/rainfall 
+potential emergence over the South/Southeast midweek and possible 
+East Coastal storm threats to monitor for later next week that 
+offers some cold air wintry potential wrapped back from the Great 
+Lakes and Appalachains into the Interior Northeast.
+
+
+Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+$$

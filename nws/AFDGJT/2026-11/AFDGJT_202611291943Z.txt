@@ -1,0 +1,71 @@
+FXUS65 KGJT 291943
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1243 PM MST Sun Nov 29 2026
+
+.KEY MESSAGES...
+
+- High pressure will allow for quiet weather through Monday. 
+
+- Active weather is forecast to return this week, potentially
+  bringing valley rain and mountain snow to some areas during 
+  the midweek.
+
+&&
+
+.DISCUSSION...
+Issued at 1038 AM MST Sun Nov 29 2026
+
+QUIET WEATHER THROUGH MONDAY:
+
+A ridge of high pressure aloft will allow for quiet weather
+today and Monday. Precipitation is not expected today. Tomorrow, a
+passing weak disturbance may allow for light mountain snow at
+the highest peaks, although little to no accumulations are 
+forecast. With the exception of high terrain areas, winds will
+generally be much weaker today and Monday, especially when
+compared to yesterday's gusts. Temperatures will be near normal
+today, but will warm by about 5 degrees to above normal 
+tomorrow. A more active weather pattern is expected to begin 
+midweek, but high temperatures are currently forecast to remain 
+above normal through much of the week as the flow moving over 
+our region will generally be from our southwest.
+
+ACTIVE PATTERN BEGINS MIDWEEK: 
+
+A series of troughs are expected to move across the West this
+week. Impacts will begin in eastern Utah and western Colorado 
+midweek, with most guidance favoring a system moving through our
+CWA on Wednesday and Thursday, and then again late in the week.
+With the first system, southern Colorado is favored for  
+mountain snow accumulations and chances of valley rain. 
+Deterministic guidance shows solid agreement on the timing and 
+placement of this system, however, ensembles show substantial 
+differences between each other and respective ensemble members. 
+So, confidence is not yet high enough to discuss the details and
+specific snow totals expected with this system.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z MONDAY/...
+Issued at 1035 AM MST Sun Nov 29 2026
+
+Some high clouds will begin to propagate through today with more
+BKN cloud cover expected by Monday morning. VFR conditions will
+prevail with light, terrain-driven winds for the TAF period.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...GF
+AVIATION...TGJT

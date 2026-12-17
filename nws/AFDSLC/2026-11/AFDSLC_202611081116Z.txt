@@ -1,0 +1,75 @@
+FXUS65 KSLC 081116
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+416 AM MST Sun Nov 8 2026
+
+.KEY MESSAGES, Issued 1005 PM MST Sat Nov 7 2026...
+
+  
+- Patchy fog is expected to develop tonight in prone areas such 
+  as the Cache Valley.
+
+- Conditions remain dry and mild areawide through a majority of
+  the week, with the next chance for precipitation arriving next 
+  weekend.
+
+&&
+
+.DISCUSSION, Issued 1005 PM MST Sat Nov 7 2026...
+With clear skies in place across the region, patchy
+fog is expected to develop in fog prone areas such as the Cache 
+Valley. Fog will dissipate through Sunday morning, with additional
+chances for fog development overnight Sunday decreasing due to
+increasing cloud cover across northern Utah. 
+
+Quiescent conditions with a gradual warming trend prevails into
+early this upcoming week as longwave ridging remains the dominant
+feature across the region. Warming aloft through this period will
+allow valley inversions to strengthen, resulting in hazy skies. A
+weak shortwave trough is slated to traverse northern Utah on
+Tuesday, ushering in slightly cooler air aloft, which may assist
+in mixing out some valley haze. Following the departure of this
+weak wave, high pressure re-amplifies across the region in
+response to a trough deepening off the west coast. 
+
+Ensembles have diverged in the progression of the aforementioned
+trough as we head into next weekend, with around 20% of members
+supportive of a shortwave ejecting off the parent trough and
+bringing increased chances for precipitation as early as Saturday.
+The remainder of models eject this energy too far south for any
+meaningful precipitation outside of slight chances across southern
+Utah. Regardless, the pattern looks to remain more progressive,
+though the exact storm track is uncertain at this point.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will prevail through the TAF period. Diurnal 
+wind shifts are expected through the period, with northwesterly 
+winds developing around 18z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Periodic IFR CIGs / vsbys will 
+develop at KLGU, KHCR, and perhaps KPVU this morning as fog builds 
+in once again. There is a chance of this occurring at KOGD, though 
+chances less than 20% preclude any TEMPO addition at this time. 
+Otherwise, VFR conditions will persist through the period with 
+diurnal winds at each terminal. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

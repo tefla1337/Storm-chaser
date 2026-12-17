@@ -1,0 +1,70 @@
+FXUS65 KBOU 081855
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1155 AM MST Sun Nov 8 2026
+
+.KEY MESSAGES...
+ 
+- Above normal temperatures and dry conditions will continue for
+  at least the next seven days.
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 1155 AM MST Sun Nov 8 2026
+
+An upper level ridge will continue to bring sunny skies, light 
+winds, and well above normal temperatures through Monday. Cross 
+sections show the airmass will stay very dry with only some cirrus
+clouds at times. High temperatures will run 10F to 15F above 
+normal with highs in the mid to upper 60s across northeast 
+Colorado. Even a few low 70s will be possible. 
+
+A shortwave trough will pass north of Colorado on Tuesday. The 
+GFS model has been trending more south with the shortwave trough's
+track compared to the other models, and it continues to do so but
+the latest run shows a northward shift. This system will bring 
+gusty west to northwest winds to northern Colorado Tuesday and 
+Tuesday night.  A weak cold front will also accompany this system,
+leading to slightly cooler temperatures for Wednesday. High 
+temperatures on Wednesday are expected to be in the upper 50s to 
+lower 60s.  No precipitation is expected with this system. 
+
+The upper level ridge reestablishes itself over the Intermountain
+West on Thursday. Northerly flow aloft will prevail over Colorado
+with temperatures reaching the lower to mid 60s. The ridging
+slides east and will center over the Central Rockies for Friday
+and Saturday. This is expected to push temperatures back into the
+mid to upper 60s across northeast Colorado. A few low 70s will
+also be possible. The ridge slides east of the region by Sunday as
+a shortwave trough moves across the Desert Southwest. Dry
+conditions are expected to persist Sunday under a dry southwest
+flow aloft. Temperatures will continue to run well above average
+(10-15F).  
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Monday/...
+Issued at 1035 AM MST Sun Nov 8 2026
+
+VFR conditions continue for the foreseeable future, with only a few 
+high clouds at times. Current observations show winds are near-calm, 
+and we expect light and variable (<06KT) winds to prevail this 
+afternoon. A weak convergence zone may develop over Denver, bringing 
+a shift to NW winds at KBJC and KDEN at ~01Z, although speeds will 
+remain very light. Drainage S-SW flow should return by 04Z this
+evening.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...AA

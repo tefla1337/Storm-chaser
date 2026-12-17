@@ -1,0 +1,111 @@
+FXUS65 KBOU 140019
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+519 PM MST Sun Dec 13 2026
+
+.KEY MESSAGES... 
+
+- Chilly and breezy for most areas through Monday, with slightly
+  warmer conditions on Tuesday.
+
+- Periods of mostly light snow showers in the mountains through
+  Wednesday, with blowing snow creating widespread mountain 
+  travel impacts.
+
+- Winds will strengthen in the mountains late Tuesday into
+  Wednesday, with the potential to bring gusty conditions to the
+  foothills and plains.
+
+- Lower elevations expected to remain largely dry.
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 108 PM MST Sun Dec 13 2026
+
+It's a chilly start to the week, as high temperatures today and 
+tomorrow will be in the mid 30s for the plains and in the low teens-
+20s for the mountains and valleys. A weak disturbance aloft will 
+move across the area tonight, bringing more snow chances for the 
+northern mountains, mainly the Park Range and Medicine Bow Range, 
+with accumulations of up to 2 inches expected. On the plains, a cold 
+front will move through Monday morning, bringing breezier (25-30 
+mph) northerly winds with it and keeping temperatures cooler. As the 
+upper-level disturbance heads east out of Colorado, a weak ridge 
+moves in on Tuesday. Downsloping winds will warm things back up, 
+with highs expected in the upper 40s to low 50s for the plains and 
+urban corridor.  
+
+Tuesday night into Wednesday morning continues to look favorable for 
+strong northwest winds over the mountains and foothills as a more 
+prominent shortwave moves east across Colorado. Sustained winds of 
+35-45 mph are likely (60-70%) for the high terrain, with about a 
+medium chance (40-50%) for gusts over 70 mph as per the latest NBM 
+probabilities. The question remains whether or not the stronger 
+winds will make it onto the plains via mountain wave enhancement. 
+Model guidance has trended the 500mb jet further south and west of 
+our area, keeping northeastern Colorado just out of the most 
+favorable jet regions for mountain wave events. Additionally, the 
+GFS seems to be the most bullish with QG subsidence in the 06-18Z 
+Wednesday time frame, with values ranging between 30-40 mb/hr over 
+the mountains and foothills; comparatively, the ECMWF keeps the 
+strongest subsidence much farther to our south. 
+
+This system will also bring more snowfall to the higher terrain late 
+Tuesday night into Wednesday morning. Widespread accumulations of 1 
+to 3 inches are expected, and locally higher amounts, up to 5-6 
+inches, are possible. With the timing of the greatest snowfall 
+coinciding with the high winds, blowing snow will be a concern for 
+travelers on mountain passes. Snow chances over the plains remain
+low, and accumulations, if any, would only be a few tenths of an 
+inch at most.
+
+Once the upper-level low moves east out of the area Wednesday night, 
+another weak ridge will settle over Colorado on Thursday. As such, 
+temperatures should be warmer again, with highs back in the mid-
+upper 40s for the plains and 20s-30s for the mountains. Models 
+continue to bring the next system to the area on Friday, though 
+precipitation chances, if any, remain confined to the high terrain. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Tuesday/...
+Issued at 439 PM MST Sun Dec 13 2026
+
+W-NW winds prevailed at the terminals this afternoon with gusty
+downsloping winds at KBJC. Expect KDEN to turn counter clockwise 
+favoring a SW drainage flow for most of the night. KAPA should
+favor a light NW flow through the night, and KBJC should see
+occasional gusty northwesterly winds. There is uncertainty 
+regarding the chance for a brief period of easterly winds at KBJC,
+but confidence is higher for a NW component to continue. Tomorrow
+between ~17-19z, a weak cold front will bring a push of gusty 
+north winds (~20-25 kts) to all the terminals. How strong the 
+winds will gust at KBJC remains a uncertainty, but they should be 
+a touch lighter compared to the other terminals. By ~22-23z these 
+gusty winds will start lightening up. 
+
+Current satellite imagery shows a cloud shield moving through 
+southern Wyoming making its way into Northern Colorado. These 
+clouds will roll into the terminals later this evening. Latest 
+guidance has backed off the potential for low ceilings between 
+10-16z. A SCT050 with BKN and OVC above looks more reasonable. By
+~17z, a slight clearing is expected. Similar cloud heights appear
+to develop once again heading into Monday evening. 
+
+
+
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AGS
+AVIATION...Schnell

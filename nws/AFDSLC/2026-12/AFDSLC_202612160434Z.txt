@@ -1,0 +1,87 @@
+FXUS65 KSLC 160434
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+934 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES...
+
+- Strong downslope winds gusting to near 70 mph will persist
+  across portions of Castle Country from Ferron south to I-70 into
+  the overnight hours. 
+
+- A cold and stable airmass will settle across the region tonight,
+  with overnight temperatures falling into the teens to low 20s
+  across northern, central and southwest valleys, and near
+  freezing around St George and Zion Canyon.
+
+- Dry weather is expected through the upcoming weekend with a
+  warming trend late this week through the weekend. A transition 
+  to a cold and snowy pattern is expected early next week.
+
+&&
+
+.DISCUSSION...A strong cold front which brought a band of snow to
+northern Utah earlier continues to push through central Utah this
+evening, as the parent shortwave trough digs through Wyoming. A
+100+kt upper jet along the upstream side of this wave helped
+enhance post-frontal winds across northern Utah earlier, and is
+aiding in a favorable environment for downslope winds along the
+Highway 10 corridor in Castle Country south of Castle Dale. Winds
+have been gusting into the low 60 mph range at Fremont Jct over
+the past hour. This window will persist through midnight before 
+the critical layer near ridgeline diminishes. Additionally,
+orographic snowfall has developed across the northern mountains as
+the coldest air aloft passes overhead. This window will also
+diminish quickly overnight as the upper trough pulls away from the
+region. 
+
+In the wake of the passing front, a cold airmass will settle
+across the forecast area overnight, with temperatures falling into
+the teens to low 20s across northern, central and southwest
+valleys, and near freezing around the St George area. 
+
+Aside from a grazing shortwave pushing a re-enforcing shot of cold
+air into northern Utah/southwest Wyoming Thursday, fairly tranquil
+weather is expected through the upcoming weekend as mid-level
+ridging becomes the dominant feature. A warming trend will begin
+across southern Utah Thursday, with warmer temperatures across 
+the CWA Friday through the upcoming weekend. 
+
+Confidence is fairly high in a deep upper trough developing 
+across the region early next week, bringing much colder
+temperatures along widespread accumulating snowfall. Still a fair
+amount of variability within the model guidance in how this plays
+out and where the heaviest snowfall occurs. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...The SLC terminal will see VFR conditions through the night 
+with decreasing clouds. Southerly winds are expected to prevail by 
+06Z, but there is a 30 percent chance of light and variable winds 
+developing overnight, most likely between 12Z and 15Z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected 
+across the airspace tonight and into Wednesday. Some lower cigs will 
+continue to bring mountain obscurations across northern Utah through 
+about 08Z, with clouds decreasing thereafter. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...High Wind Warning until 2 AM MST Wednesday for UTZ120.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Traphagan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

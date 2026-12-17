@@ -1,0 +1,114 @@
+FXUS02 KWBC 081937
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+237 PM EST Tue Dec 8 2026
+
+Valid 12Z Fri Dec 11 2026 - 12Z Tue Dec 15 2026
+
+
+...Heavy rain and severe weather potential increasing across parts
+of the Gulf Coast and Southeast late this weekend into early next 
+week...
+
+
+...Pattern Overview and Guidance/Predictability Assessment...
+
+Recent guidance continues to feature multiple shortwave troughs 
+progressing inland across the western U.S. and southern Canada that
+translate downstream over central to eastern North America. A 
+series of Pacific troughs will bring unsettled/wet weather across 
+the Northwest U.S. and a windy Intermountain West/Rockies/Plains. 
+Shortwave energies working downstream into the Lower 48 will 
+interact with increasing lead moisture returns from the Gulf and 
+Atlantic into the Southern/Southeast U.S. to fuel heavy rain and 
+possible severe weather later this weekend into early next week. 
+Induced storm developments over the Southeast and subsequent 
+coastal storm genesis will also support enhanced winds/surf and 
+rains up the East Coast.
+
+Models remain reasonably well clustered on the above pattern, but 
+offer some continued uncertainty in the timing and strength of 
+individual systems, especially beyond Day 6 and 7. Accordingly, the
+WPC fronts and pressures were created using a composite of best 
+clustered guidance of the deterministic GFS/ECMWF and the 
+GEFS/ECMWF ensemble means in an effort to mitigate variance 
+consistent with predictability and messaging continuity.
+
+
+...Weather/Hazards Highlights...
+
+A series of Pacific systems will focus deepened moisture into the 
+Pacific Northwest through early next week, leading to several 
+opportunities for coastal/lower elevation rains and accumulating 
+mountain snows. Additional precipitation and enhanced winds should 
+also spread across the Intermountain West, Rockies, and Plains as 
+systems advance inland. 
+
+Meanwhile, following a system exiting into the Canadian Maritimes 
+with lingering rain/high elevation snow showers across parts of the
+Ohio Valley, Mid-Atlantic, and Northeast Friday into Saturday... 
+deepening and amplifying troughing across the central U.S. will 
+likely lead to the development and strengthening of a low pressure 
+system across the eastern U.S. later this weekend into early next 
+week. Strong warm air and moisture advection ahead of this dynamic 
+storm will set the stage for potentially heavy rains and possible 
+severe weather for portions of the Gulf Coast and Southeast. On the
+northwest/colder side of the storm, some snow or rain/snow mix 
+will also be possible across parts of the Mid-Mississippi and Ohio 
+Valleys. While the finer details remain unclear, trends will need 
+to be monitored over the next few days given implications for 
+multiple hazards.
+
+
+Schichtel/Miller
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

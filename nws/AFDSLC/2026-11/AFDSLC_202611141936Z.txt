@@ -1,0 +1,86 @@
+FXUS65 KSLC 141936
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1236 PM MST Sat Nov 14 2026
+
+.KEY MESSAGES...
+
+- Guidance is trending slightly warmer with the upcoming two
+  storms on Tuesday/Wednesday and Thursday/Friday which will limit
+  the valley snow potential.
+
+- There is still a high amount of uncertainty regarding the late
+  week storm.
+
+&&
+
+.DISCUSSION...A cold front has moved through the CWA with
+lingering mountain snow remaining across areas that do well in
+northwest flow. This period of northwest flow hasn't been as
+efficient as some of the guidance suggested yesterday so only
+another inch or two of snow is expected across the terrain before
+drier air starts to move into the region. 
+
+Ridging will quickly build into the area later tonight and persist
+through Sunday and Monday. The coldest temperatures of the season
+will develop overnight tonight with most locations, outside of
+lower Washington county getting near or below freezing. High
+temperatures will warm back up 3-8 degrees above normal Sunday and
+Monday before another negatively tilted trough moves in for
+Tuesday.
+
+The 700 mb temperatures associated with the trough on Tuesday have
+trended slightly warmer in the most recent guidance. This will
+limit the valley snow probabilities with current snow levels
+getting down to 5500-6000 feet by Wednesday morning before
+conditions start to dry. This trough looks very similar to the one
+that moved through today. It will be a fast moving trough with a
+cold front that will bring widespread valley rain and mountain
+snow to the entire CWA with the highest totals favored across the
+southern mountains. Snow amounts will be between 3-8 inches with
+5-10 inches across the southern mountains.
+
+The Thursday/Friday storm continues to have little run-to-run
+consistency. ~60% of ensemble members bring a closed low through
+the area while the other 40% of members have a more progressive
+open wave. This system has also trended slightly warmer over the
+last several model runs which will decrease the potential for
+valley snowfall. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...CIGs will continue to improve from MVFR to VFR through the 
+next few hours following the passage of a cold front. Mid-upper 
+level clouds are expected to persist, though low CIGs are not 
+expected to return through the TAF period. Conditions will continue 
+to dry out, resulting in VFR conditions developing within the next 
+3hrs. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...MVFR to occasionally IFR CIGs 
+are currently being observed across the majority of our sites, with 
+the exception of our southern UT sites. Conditions across our 
+northern UT sites, as well as KEVW will continue to improve through 
+the next 3-5hrs as a cold front sweeps through the area, with VFR 
+conditions developing later on. Mid-upper level clouds will persist, 
+though no CIG related restrictions are expected through the 
+remainder of the TAF period. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

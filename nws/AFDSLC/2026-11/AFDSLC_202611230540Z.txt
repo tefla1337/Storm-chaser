@@ -1,0 +1,79 @@
+FXUS65 KSLC 230540
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1040 PM MST Sun Nov 22 2026
+
+.KEY MESSAGES, Issued 938 PM MST Sun Nov 22 2026...
+
+
+- Fairly quiet weather is forecast across the region through
+  Thanksgiving with temperatures running near normal for the
+  latter portion of November. 
+
+- A more active pattern will return next weekend with elevated
+  chances for valley rain and mountain snow persisting into the
+  following week.
+ 
+&&
+
+.DISCUSSION, Issued 938 PM MST Sun Nov 22 2026...
+
+
+Relatively quiet weather is expected through Thanksgiving across 
+the forecast area, with temperatures fluctuating within a couple 
+degrees of normal for the latter portion of November. A couple of 
+weak weather features will cross the region during this timeframe 
+bringing increases in mid-high cloud cover, but little if any 
+chance for measurable precipitation. The first system currently 
+entering the Great Basin will progress eastward across the 
+forecast area through Monday, with only a small chance of light 
+precipitation mainly across the central Utah mountains. A second 
+splitting wave will cross the region Wednesday bringing another 
+increase in cloud cover but little else. 
+
+Beyond Thanksgiving, a more active pattern looks to return for the
+end of the forecast period and beyond. As early as Friday, a
+landfalling AR across the Pacific Northwest will spread moisture
+inland, with roughly 30% of models (heavily influenced by EC
+ensemble members) bringing this moisture into far northern Utah. 
+Confidence is relatively high that a more progressive pattern 
+with a series of shortwave troughs will become established later 
+in the weekend into the following week, bringing an elevated 
+chance for valley rain/mountain snow. 
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Forecasted operational concerns remain low for the KSLC 
+terminal through the overnight period. Light and variable winds will 
+prevail through around 09-10Z before light southerlies return 
+through the morning hours.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across the forecast area through the overnight period with generally 
+light and terrain driven flows anticipated at all terminals. 
+Increasing low- to mid-level cloud cover will spread across Utah 
+through the remainder of the evening hours. CIGs are expected to be 
+around 6-8kft AGL, with areas of light snowfall expected along 
+terrain features south of I-70 and east of I-15 around 11Z through 
+18Z.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

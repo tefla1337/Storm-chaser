@@ -1,0 +1,58 @@
+FXUS65 KPIH 260810
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+110 AM MST Thu Nov 26 2026
+
+.KEY MESSAGES...
+
+- Unsettled weather into Saturday, with another chance late
+  Sunday into Monday
+
+&&
+
+.DISCUSSION...
+Issued at 108 AM MST Thu Nov 26 2026
+
+Northwest flow will arrive tonight with initial qpf amounts 
+looking light. The stronger push arrives Friday night into 
+Saturday. QPF amounts in the Snake Plain and Magic Valley will 
+most likely range from 0.05 to 0.20 inches but could approach 
+0.30 inches if the system is wetter than expected. The eastern 
+highlands and central mountains do much better in this pattern 
+with 0.25 to 0.50 inches most likely but if the system is wetter
+than expected 0.50 to 1.00 inches is certainly possible and 
+upper elevations could easily exceed 1.00 inches. This is a warm
+system with accumulating snow above 6500 feet. 1 to 3 inches is
+most likely but some upper elevations could see 6 to 12 inches.
+
+
+Saturday night and most of Sunday look dry. Another system arrives 
+Monday with light precipitation possible. Then the bigger system for 
+next week looks like it will be a split flow type system with heart 
+of the system passing to our south. So for now precipitation amounts 
+look very light, but that could easily change as run to run 
+confidence has been virtually nonexistent.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z FRIDAY/...
+Issued at 108 AM MST Thu Nov 26 2026
+
+Some patchy fog/stratus is once again possible this morning 
+with less than 20% confidence of occurring at any give location.
+Mid to high level clouds will pass overhead today in advance of
+the next system. Winds continue to look light.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...13
+AVIATION...13

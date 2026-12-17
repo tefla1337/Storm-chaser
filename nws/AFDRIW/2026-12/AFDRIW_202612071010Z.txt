@@ -1,0 +1,158 @@
+FXUS65 KRIW 071010
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+310 AM MST Mon Dec 7 2026
+
+.KEY MESSAGES...
+
+- Patchy dense fog will be around this morning, otherwise fairly
+  quiet to start the workweek with a gusty breeze in the favored
+  locations. 
+
+- An approaching weather system will bring windy conditions to
+  much of the area Tuesday night into Wednesday. Light snow will
+  fall in the western mountains.
+
+- Another system approaches on Friday, with another chance of
+  snow in the western mountains.
+
+&&
+
+.DISCUSSION...
+Issued at 1259 AM MST Mon Dec 7 2026
+
+I've sometimes been asked about the origin of the fog monster. It is 
+unknown, but I personally believe he had his origins in the Moors of 
+Scotland and he hitched a ride on the wind to Wyoming. He is a 
+mysterious creature, appearing some random and some predictable 
+times. This time was a bit more predictable, given the fresh 
+snow cover and fairly rapid clearing today that allowed for 
+sunshine and some melting of the snow. This introduced a decent 
+amount of moisture into the area and with the rapid drop of 
+temperatures to the dew point and long December nights, he has 
+emerged. And, at least in some areas like the Wind River Basin 
+and Sweetwater County, it is a late Thanksgiving feast for him 
+as he feeds on the moisture to bring travel problems with the 
+reduced visibility. Nighttime physics satellite imagery shows 
+the denser fog expanding eastward into eastern Sweetwater County
+and into the Lander Foothills, so we have added these zones to 
+Dense Fog Advisory. The worst of the fog should lift late this 
+morning, but it may stick around for longer. 
+
+Otherwise, things look fairly uneventful today. Some of the basins 
+and areas with deeper snow will have their coldest day so far this 
+season with inversions holding. Places like Casper and Cody will 
+have a gusty wind, and this will mix the atmosphere and keep 
+temperatures a bit warmer. The fog monster may return again tonight, 
+but he is an unpredictable creature so we will hold off from 
+introducing fog at this time. It will be another cold night 
+though in areas with light wind, possibly a few degrees colder 
+than on Sunday night.
+
+Tuesday looks dry as well. However, a shortwave and weak cold
+front will be approaching from the west and will tighten the 
+pressure gradient a bit. As a result, areas favored by southwest
+flow will see a breezy to windy day, like from Muddy Gap to 
+Casper. At this time 700 millibar wind does not look sufficient 
+for high wind, although there is a greater than 1 in 2 chance of
+wind gusts over 40 mph in the above locations. Inversions will 
+likely hold again in the basins as wind will not reach there.
+
+Things should get more active Tuesday night. The aforementioned
+trough and cold front will move into western Wyoming and bring 
+the next round of snow to the western mountains. Moisture is 
+rather limited with this system though. Only the highest 
+elevations of southwestern Yellowstone and the Absarokas have a 
+greater than 1 in 2 chance of 3 inches of snow or greater, with 
+basically zero chance of 6 inches or more. So, any potential 
+Winter Weather Highlights look highly unlikely at this time. 
+With downsloping flow, any potential snow in East of the Divide,
+looks minor, except for possibly a few snow showers with the 
+trough and frontal passage.
+
+The far greater concern will be wind, and the potential for high 
+wind. We have a decent set up for gap wind across northwestern 
+Wyoming, with an 8 to 10 millibar gradient between Cody and 
+Yellowstone on Tuesday night. In addition, an 120 knot jet streak 
+will be approaching, moving across the area late Tuesday night into 
+Wednesday morning. The 700 millibar winds are also impressive, 
+rising as high as 65 knots, so there is wind for the front and 
+jet to mix to the ground. The NBM ensemble shows some potential
+as well, with a greater than 1 in 2 chance of wind gusts past 
+55 mph near the Cody Foothills later Tuesday night before the 
+frontal passage, when the wind tends to decrease with cold 
+advection. The other area of concern for this is northern 
+Johnson County. However, this would be during the day on 
+Wednesday, as strong wind here usually occurs with northwest 
+flow and cold advection behind the frontal passage. These areas 
+also have around a 1 in 2 chance of wind gusts past 55 mph. We 
+may need some high wind highlights here but will hold off for 
+now and let the day shift take another look at it. Elsewhere, we
+do not expect high wind but it will be breezy to windy. It 
+should also be enough to break the inversions in the basins and 
+bring milder temperatures on Wednesday.
+
+Somewhat quieter weather returns for Thursday. although a gusty wind 
+will continue across the favored locations. The next system then 
+approaches for Friday. This system has a bit more moisture to 
+work with, and could bring somewhat greater snow to the western 
+mountains. East of the Divide, one again the main impact would 
+be wind, but a bit too far out for details. Uncertainly 
+increases next weekend, with a split in the models in regards to
+the next system that may impact the area. So, it looks like a 
+fairly typical week in regards to the weather in western and 
+central Wyoming, with fog, snow and wind, oh my.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 310 AM MST Mon Dec 7 2026
+
+With clear skies and light wind fog has developed from the Wind 
+River Basin to southwestern Wyoming this morning. This fog and low 
+clouds will plague the area this morning, with improvement this 
+afternoon. With little wind in these same areas fog and low clouds 
+may very well develop once again Monday evening into Monday night, 
+or it may not dissipate this afternoon at some terminals. For now 
+thinking there is a better chance for the fog and low clouds to 
+dissipate this afternoon and then redevelop quickly this evening, 
+especially around KRIW/KLND. Wind will increase a bit at KRKS, KBPI, 
+and KPNA Monday evening, which may prevent fog development at those 
+terminals. For KJAC confidence is low that low clouds will develop 
+again Monday night, but did include a FEW015 to show there is a 
+chance.
+
+Terminals impacted by fog and/or low clouds this morning are KJAC, 
+KBPI, KPNA, KRKS, KRIW, and KLND. At KJAC CIGS will hover near 
+MVFR/IFR with scattering by mid-morning. For KBPI prevailing 
+conditions will be VFR with a TEMPO down to IFR/LIFR. For KPNA 
+prevailing conditions will be VFR with a TEMPO down to LIFR. For 
+KRKS prevailing conditions will be LIFR with a TEMPO of IFR. For 
+KLND prevailing conditions will be IFR with a TEMPO down to LIFR. 
+For KRIW prevailing conditions will be LIFR with a TEMPO to VFR late 
+morning. All these terminals become VFR between 15-18Z, but this 
+will likely need to be tweaked as fog typically likes to linger in 
+these situations. Wind will remain about 15-20 knots with gusts 
+around 30 knots at KCPR until mid-afternoon today then it will 
+become 10-15 knots through tonight. All other terminals will have 
+wind remain 10 knots and below through the period. Frequent mountain 
+obscuration in western Wyoming this morning improving in the 
+afternoon.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on icing and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Dense Fog Advisory until 11 AM MST this morning for WYZ017-018-
+026>028-030.
+
+&&
+
+$$
+
+DISCUSSION...Hattings
+AVIATION...Rowe

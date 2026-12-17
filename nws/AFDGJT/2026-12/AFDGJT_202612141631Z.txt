@@ -1,0 +1,80 @@
+FXUS65 KGJT 141631
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+931 AM MST Mon Dec 14 2026
+
+.KEY MESSAGES...
+
+- Light snow remains in the forecast today, particularly for the
+  Colorado high country and northern Utah mountains.
+
+- Another system arrives Tuesday night through Wednesday,
+  bringing additional snow mostly to the Flat Tops and Park
+  Range again.
+
+- Temperatures begin to moderate by midweek, with a climb to
+  above average by the coming weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 928 AM MST Mon Dec 14 2026
+
+LIGHT FLURRIES CONTINUE TODAY: 
+
+Cold air remains locked in today as passing disturbances bring 
+periods of light snow to the Colorado high country and northern Utah 
+mountains, with the highest accumulations favoring the Flat Tops and 
+Park Range. Expect occasional travel impacts, particularly over 
+mountain passes. Elsewhere, a brief ridge of high pressure will 
+build across parts of the Intermountain West, helping temperatures 
+moderate before the next storm system arrives Tuesday night.
+
+NEXT SYSTEM ARRIVES TUESDAY NIGHT THROUGH WEDNESDAY:
+
+Forecast models are in better agreement regarding the timing of the 
+next system, though discrepancies remain on the southern extent of 
+the precipitation. The GFS keeps moisture largely confined to the 
+northern and central divide mountains, whereas the ECMWF and 
+Canadian models push precipitation further south. Either way, the 
+Flat Tops and Park Range remain the favored areas for snowfall. 
+Because precipitable water (PWAT) values are modest, accumulations 
+look limited to 1 to 4 inches across the higher elevations. 
+Additionally, passing winds will pick up, with gusts of 40-45 mph 
+possible across the high terrain of western Colorado and eastern 
+Utah. This will introduce blowing snow to some parts of the forecast 
+area Tuesday evening through Wednesday morning. 
+
+Temperatures will begin to moderate by midweek, trending above 
+average heading into the weekend. Additional precipitation chances 
+remain slim through the remainder of the week; while another passing 
+wave is possible Friday evening, it currently appears weak and 
+localized.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 426 AM MST Mon Dec 14 2026
+
+Low clouds and snow will impact several TAF sites through mid
+morning before some improvement comes...however ILS ceilings may
+linger into the afternoon before lifting or scattering out.
+Another wave of moisture arrives tonight and again ceilings will
+lower and snow spread across the northern TAF sites and ILS
+conditions drop into the KRIl KEGE and KASE airfields.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...BS
+AVIATION...TGJT

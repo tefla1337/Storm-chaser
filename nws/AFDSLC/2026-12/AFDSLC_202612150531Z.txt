@@ -1,0 +1,118 @@
+FXUS65 KSLC 150531
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1031 PM MST Mon Dec 14 2026
+
+.KEY MESSAGES...
+
+- A cold front moves into the Wasatch Front for the Tuesday
+  evening commute bringing a quick burst of snow that could bring
+  between T-2" of snow.
+
+- Cold temperatures across the Wasatch Front will result in 
+  pockets of Code Blue criteria as apparent temperatures in the 
+  low to mid teens are expected Tuesday and Wednesday night.
+
+- The remainder of the week will be relatively dry and quiet with
+  warming trend through the weekend ahead of a more substantial
+  trough early next week that could bring widespread impacts from
+  accumulating snow.
+
+&&
+
+.DISCUSSION...
+
+A trough is currently situated off the Washington coast and will
+bring a cold front through the region tomorrow afternoon and
+evening. Pre-frontal temperatures will rise into the low to mid
+40s along the Wasatch Front during the afternoon before a cold
+airmass is ushered in behind the frontal passage. H7 temperatures
+will dip down to ~-13C across northern Utah. This will be cold 
+enough for snow down to valley floors during most of the duration 
+of precipitation that is accompanied with the front. The question 
+is how much, if any, snow will occur along the front. Most of the 
+global models (~97% of the members) have some amount of snow for 
+the Wasatch Front and areas northeast. They are suggesting a quick
+(1-3 hour) burst of snow resulting in a T-2" of snow right around
+the evening commute which could create some minor issues for the 
+commute. However, if you consult the hi-res models it's hard to 
+find much snow at all. Part of this is because they want to keep 
+the associated trough a little bit further north and east, but 
+they have a similar vertical profile of moisture and lift along
+the front so it's hard to imagine that it's a completely dry FROPA.
+One thing is for sure, any precipitation that does occur won't 
+extend into central or southern Utah.
+
+Post-frontal winds will be elevated, particularly for areas in the
+terrain, southwest Wyoming, and eastern valleys that get gusty
+downsloping northwesterly winds. Wind gusts in the terrain will be
+as high as 60-75 mph. Lower elevations will likely remain below 40
+mph gusts. These winds will quickly weaken overnight on Tuesday as
+cold air settles into the area. Apparent temperatures in the low
+to mid teens are expected for portions of the Wasatch Front which
+will be dangerous for those without adequate shelter. Even some
+areas down in the Capitol Reef to Lake Powell area will flirt with
+the teens making it dangerous for most locations outside of lower
+Washington county.
+
+Another grazing trough will pass by further north on Thursday with
+little to no precipitation associated with it. Then zonal flow
+becomes established with westerly flow through the weekend. This
+flow pattern will keep temperatures fairly stable aloft with 
+enough winds to prevent any substantial inversion conditions from 
+developing which will help temperatures warm into the 40s and low 
+50s. 
+
+An airmass currently located over Siberia will start to make its
+way into the Gulf of Alaska this weekend before diving down into
+the PNW and finally the Great Basin by early next week. All of the
+ensemble members currently represent this deep trough moving in
+next week, but there are still some timing and track differences
+that will need to be ironed out over time, but the median H7 air
+for early next week is down to -18C which would make for the
+coldest air of the season. Additionally, there could be widespread
+snow associated with the incoming trough that could potentially
+impact all of Utah and SW Wyoming with a substantial amount of
+snow that could create travel impacts for the days leading up to
+Christmas.  
+
+
+&&
+
+.AVIATION...
+
+KSLC...MVFR CIGS are expected through around 08-09z at the SLC 
+terminal, with a 60 percent chance of improving to VFR thereafter, 
+but CIGS will remain below 6 kft AGL. Clouds are then expected to 
+become more scattered Tuesday morning. Southerly winds will continue 
+until the arrival of a cold front around midafternoon Tuesday which 
+will turn winds northwest. There is a 30 percent chance of MVFR to 
+IFR conditions in snow behind the cold front lasting for 2-4 hours. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Southern portions of the 
+airspace will see VFR conditions through the valid TAF period, with 
+some low clouds bringing local mountain top obscurations overnight. 
+Northern portions of the airspace will see areas of MVFR conditions 
+and mountain obscurations through at least late tonight, especially 
+north of KSLC. Even with some improvement into the VFR category late 
+tonight into Tuesday morning, CIGS will largely remain below 6 kft 
+AGL. A cold front will arrive across northern Utah Tuesday 
+afternoon, producing a period of enhanced northwesterly winds along 
+with a short period of MVFR to IFR conditions in snow. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

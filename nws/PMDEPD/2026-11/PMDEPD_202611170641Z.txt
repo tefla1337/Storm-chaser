@@ -1,0 +1,111 @@
+FXUS02 KWBC 170641
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+141 AM EST Tue Nov 17 2026
+
+Valid 12Z Fri Nov 20 2026 - 12Z Tue Nov 24 2026
+
+
+...Heavy rain likely for eastern Florida with rain possibly 
+spreading north up the East Coast...
+
+
+...Overview...
+
+The upper level flow pattern across the CONUS during the upcoming 
+medium range period will remain amplified with a series of troughs 
+through the West, bringing periods of moderate to locally heavy 
+rainfall and mountain snow through the period, eventually reaching 
+the Central U.S. as well. Elsewhere, there remains potential for 
+coastal low development that could spread rain up the East Coast 
+this weekend as the low moves north, but there is considerable 
+uncertainty in the low track.
+
+
+...Guidance/Predictability Assessment...
+
+Model agreement is good with the timing of an initial upper low 
+over the Northwest on Friday opening up and moving east this 
+weekend through the north-central U.S.. Behind this, the next 
+system reaching the coast by Sunday shows more uncertainty with 
+upper low placement, and then evolution and timing into the Central
+U.S. early next week. The GFS was an outlier with a farther south 
+low off the Northwest Coast, but the 00z run came in north and 
+better in line with the consensus. Another trough will again 
+approach the coast by next Tuesday or Wednesday, with more 
+uncertainty in timing and strength, and associated impacts along 
+the coast, including rain and wind.
+
+A shortwave shifting across the Southeast should induce surface 
+low development off the Florida coast by Saturday. Guidance has 
+come into better agreement with this low, showing a low off 
+Florida, deepening as it moves northward. Previous runs of the 
+ECMWF were way offshore with this low but the 00z run tonight 
+trended much closer to the coast and more in line with the 
+consensus. There is considerable uncertainty still on the track, 
+with some guidance (the GFS, and AI guidance) tracking the low up 
+the Eastern Seaboard, and others moving more easterly and out to 
+sea. Lots of discrepancies on timing as well. 
+
+The WPC forecast tonight generally favored a model compromise for 
+the first half of the period, with increasing weight of the 
+ensemble means late period.
+
+
+...Weather/Hazards Highlights...
+
+First trough moving from the West to the north-central U.S. will 
+spread precipitation across the Intermountain West and to the Great
+Lakes and Midwest Friday and Saturday. Snow is possible in the 
+higher elevations, but also on the north and west side of the 
+surface low across the northern Plains. Gusty winds may occur 
+behind the low as well for the Rockies/Plains. The next couple of 
+troughs into the West Coast (Saturday and then again Tuesday) will 
+keep especially California wet and unsettled.
+
+Rain is forecast to continue into the medium range period for the 
+east coast of Florida with a lingering shortwave and potential wave
+of low pressure nearby. Flooding is possible especially in urban 
+areas and if heavy rain occurs over areas that have been previously
+saturated. There is increasing confidence that surface low 
+development off the Southeast coast will track close enough to 
+bring possible rainfall to the East Coast, but possibly also 
+coastal wind and flooding concerns as well. This is all entirely 
+dependent on how close to the coast the low tracks.
+
+Cooler than average high temperatures will remain across 
+California into the central Great Basin underneath upper troughing,
+moderating somewhat with time. Meanwhile, warmer than average 
+temperatures should overspread the eastern half of the country, 
+with the warmest anomalies located over the Upper Midwest and Great
+Lakes as highs rise into the 60s. Temperatures should return back 
+towards normal following frontal passage early to mid next week.
+
+
+Santorelli
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+$$

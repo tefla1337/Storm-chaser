@@ -1,0 +1,117 @@
+FXUS65 KSLC 022028
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+128 PM MST Wed Dec 2 2026
+
+.KEY MESSAGES...
+
+
+- Light mountain snow and valley rain will gradually push east
+  throughout the evening.
+
+- A significant winter storm is expected to move into the Great
+  Basin Thursday night and persist through Sunday morning with
+  valley rain transitioning to snow and significant mountain snow
+  expected.
+
+&&
+
+.DISCUSSION...The powerful storm that moved into southern
+California yesterday is continuing to trek through the desert
+southwest with some peripheral moisture moving as far north as the
+southern Wasatch mountains. This moisture will remain light,
+generally <0.1" of liquid, before it shifts east out of our CWA
+later this evening. 
+
+Brief ridging will build into the area for Thursday keeping much
+of the day dry, but our next storm will start to push into the
+area Thursday night in the form of mountain snow and valley rain
+with snow levels starting ~7000-7500 feet. This upcoming winter
+storm will be significant for the mountains of Utah, particularly
+the central and northern mountains. There is also potential for
+heavy valley snow to accumulate, depending on the exact track that
+this storm takes.
+
+The storm is currently located in the northeastern Pacific Ocean.
+As such, there is very little observations in this part of the 
+ocean to sample the storm giving the models limited data to 
+assimilate. As it moves into the PNW overnight tonight and models 
+start to assimilate more data then the details regarding the storm
+should start to become more trustworthy. Regardless, there has 
+been some good run-to-run consistency regarding the general track 
+of the storm into the Great Basin. 700 mb temperatures have 
+trended cooler from ~-7C a couple days ago to now closer to -10C 
+by Saturday morning. 
+
+By Thursday night diffluence aloft ahead of the approaching trough
+will help to generate widespread precipitation across the area in
+the form of valley rain and mountain snow. This time through
+Friday afternoon will be characterized by southerly flow aloft
+which will favor mountain aspects that do well in this flow
+regime. By Friday night the upper level cyclonic circulation will
+move over the region, currently favored to move over northern
+Utah. This will be the period in which snow levels start to fall
+to valley floors. 
+
+Moisture will remain across the mid to low levels throughout much
+of the day on Saturday as the upper level low shifts to the east.
+Guidance is struggling on the exact upper level flow direction 
+behind the low, but some northerly component will likely develop 
+in the wake of the upper level low passage which will favor snowy 
+conditions persisting for central and northern Utah down to 
+valley floors. As the low kicks out there will likely be a 
+trowal/deformation band feature develop somewhere between Elko and
+the Wasatch Front. Areas located underneath this band have the 
+potential to see a significant amount of snow. Some model members 
+suggest isolated areas of 6"+ underneath this heavier band of 
+snow. It's features like this that will benefit from better 
+sampling of the approaching storm over the next 24 hours. 
+
+Storm total snow for mountains will be significant with the
+25th-75th percentile ranging from 8-16" across most mountain
+locations with the heaviest across the central and northern
+mountains. Locally higher totals of 20"+ will be possible for
+areas such as the Upper Cottonwoods and the Manti Skyline. The
+Wasatch Back/Upper Bear River Valley/Uinta County Wyoming will
+also see totals of 3-7" with locally higher totals of 7"+ for
+higher elevation areas, such as Park City.
+
+Snow will linger in the mountains through Sunday morning before
+drier air starts to move into the area. Cold air will remain in 
+place as highs will struggle to get out of the 30s for most valley
+locations through the middle of next week.
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions are expected to prevail through the valid TAF 
+period. CIGS will likely fall below 7kft later this afternoon, then 
+remain below 6kft with a 30% chance of MVFR CIGS this evening 
+through tonight, resulting in mountain obscurations.
+Northwest winds are expected to become established between 18-
+19z. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+across most sites through this afternoon, with a 30% chance of MVFR 
+CIGs this afternoon for PVU, HCR and CDC with periodic showers. 
+Extensive low CIGS in the MVFR to low-end VFR range will be possible 
+tonight. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Verzella
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

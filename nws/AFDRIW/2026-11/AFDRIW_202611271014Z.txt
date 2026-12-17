@@ -1,0 +1,123 @@
+FXUS65 KRIW 271014
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+314 AM MST Fri Nov 27 2026
+
+.KEY MESSAGES...
+
+- The next weather system moves into the western mountains
+  today, bringing widespread snow across the mountains of 
+  western and central Wyoming. Winter Storms Warnings are in 
+  effect today and Saturday.
+
+- Lower elevations temperatures remain mild today ahead of the
+  system, with highs in the upper 40s and lower 50s. Colder
+  temperatures arrive tonight, with colder temps and chances 
+  for light snow Saturday morning.
+
+- Temperatures remain cooler through the weekend.
+
+&&
+
+.DISCUSSION...
+Issued at 101 AM MST Fri Nov 27 2026
+
+Convective banding already starting to pick up on radar this
+morning, with snow spreading across Jackson Hole and over
+Togwotee Pass currently. The northwest flow will continue
+producing scattered snow with the leading edge of the lifting
+aloft, but snowfall rates in the western mountains will be
+fairly low into this afternoon. Once the next trough and
+associated jet max sweep in starting around sunset tonight,
+better lifting and moisture will result in quicker and more
+productive snowfall production, and this activity will also 
+spread into the Bighorns after sunset. The peak snowfall 
+production will generally occur between midnight tonight and 
+noon Saturday. Overall snow amount forecast has not changed 
+noticeably, so current alignment of Winter Storm Warnings and 
+Advisories will not need adjustments with this package. 
+
+As the trough sweeps through overnight, an associated cold front
+will race southward for areas east of the Divide, bringing
+colder temperatures back into the region. As it pivots through,
+a band of snow showers will sweep across east of the Divide, 
+bringing a brief band of snowfall to the Bighorn and Wind River 
+Basins and across Johnson and Natrona Counties. Since the system
+is moving through quickly, the period of snowfall will be 
+brief, but some accumulations are expected, ranging from a trace
+to one inch for most of the Wind River and Bighorn Basins, to 
+one to two inches for Johnson and Natrona Counties downwind from
+the Bighorn Range. By noon or so on Saturday, the system will 
+be well to the southeast, and all snowfall production will be 
+complete, both higher and lower elevation. Daytime highs will be
+dependent on how much snow stick to surfaces, but highs will 
+struggle to get into the 30s east of the Divide. Most of the 
+Green River Basin and Sweetwater County will miss out on this 
+system, so highs will push back into the low to mid 40s on 
+Saturday.
+
+Behind this system, broad H5 ridging return across the Rockies.
+Temperatures Sunday will again hover in the 30s for most areas,
+with warmer temperatures along the I-80 corridor. The broad
+trough off the West Coast will eject into Canada on Monday. The
+tail end of this system will clip western Wyoming, bringing
+another round of snow to the western mountains. As flow from
+this system will be more form the southwest, and moisture will
+be more limited, snowfall amounts Monday will be low.
+
+The general trend into next week will be temperatures near
+normal, while the main storm track sets up farther to the south
+across the Four Corners region.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SATURDAY/...
+Issued at 300 AM MST Fri Nov 27 2026
+
+A Pacific weather system will into the area and bring some
+impacts. The western terminals, mainly KJAC, KBPI and KPNA will
+see the main impacts through the period. Deepening moisture
+will bring lowering cloud ceilings and periods of rain and snow,
+becoming all snow after 02Z. The most impactful conditions are
+expected in vicinity of KJAC, where IFR conditions are likely at
+times (greater than a 60 percent chance) after 23Z today and
+continuing through much of the night. IFR conditions are 
+possible at KBPI and KPNA as well (around a 40 percent chance), 
+but less confidence in the exact timing of the heavier 
+precipitation. For terminals East of the Divide, VFR conditions 
+are expected through most of the period. A cold front dropping 
+across the area may bring a period of MVFR to possibly brief IFR
+conditions after 06Z tonight as it drops from north to south. 
+Elected to go with PROB30 groups for now with the uncertainty of
+exact timing of the arrival of possible snow.
+
+A gusty wind will continue in vicinity of KRKS through much of
+the area, with gusts to around 40 knots possible. Gusty wind
+will also occur in vicinity of KJAC and KCPR through much of the
+day. Wind gusts are also possible at other terminals after the
+frontal passage, but the strongest wind should hold off until
+after 12Z Sunday.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence
+forecasts.
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Warning until 11 AM MST Saturday for WYZ001-002-
+012-014-015-024-025.
+
+Winter Weather Advisory from 5 PM this afternoon to 5 PM MST 
+Saturday for WYZ008-009.
+
+High Wind Watch from this afternoon through Saturday morning 
+for WYZ019-030.
+
+&&
+
+$$
+
+DISCUSSION...Straub
+AVIATION...Hattings

@@ -1,0 +1,109 @@
+FXUS65 KBOU 101730
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1130 AM MDT Sat Oct 10 2026
+
+.KEY MESSAGES...
+
+- Unseasonably warm through at least Sunday.
+
+- Mainly dry weather continues, with only isolated to 
+  scattered showers (15-30% coverage) and a couple weak storms 
+  over the mountains through Sunday. Any precipitation would be 
+  light.
+
+- Elevated fire weather conditions as southwest breezes
+  increase, especially on Saturday.
+
+- Pattern change next week, with cooler temperatures 
+  finally arriving by Tuesday. Main precipitation chances hold off
+  until the middle of next week, but even then much uncertainty.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1014 PM MDT Fri Oct 9 2026
+
+There is good agreement thru the weekend that an elongated upper 
+level trough will extend from the Pacific NW southward into 
+California. This will allow for mainly SW flow aloft across the 
+area thru Sun. Ahead of this trough, moisture from Rachel will 
+move northeast with the best PW's staying over wrn CO into the 
+Great Basin. Thus precip chances will stay on the low side across 
+much of the area, except west of the Divide, where there will be a
+a chc of showers and a few tstms each aftn. As far as temps, 
+readings will remain well above normal, across much of the area on
+Sat, with highs in the mid to upper 80's over nern CO. For Sun, 
+depending on how much higher level cloud cover there is, readings 
+may end slightly cooler over the plains with highs in the lower 
+to mid 80's.
+
+Looking ahead to Mon, an upper level low will develop over 
+California and Nevada with SW flow aloft over the area. Once 
+again, any tropical moisture with the remnants of Rachel will stay
+west of the area. Thus, any chc for showers/tstms will remain 
+west of the divide. Meanwhile, there is still some disagreement 
+as to whether a cool front will backdoor into nern CO. The latest 
+data has it stalling out over the far nern plains. As a result, 
+this would lead to another day of above normal temps over much of 
+the area.
+
+By Tue, the upper level low will move into the Great Basin with SW 
+flow aloft remaining over the area. There is agreement that a 
+cool front will move across nern CO Mon night into Tue. As a 
+result, should see highs drop back to more seasonal levels across 
+the plains. Meanwhile, as far as precip chances, once again it 
+appears best chance will stay mainly to the west of the area with 
+any shower/tstm activity focused west of the divide.
+
+For Tue night thru Wed, there remains a lot of uncertainty on how 
+quickly the upper level low will move to the ENE.  The GFS has this 
+system moving from Utah into central WY by Wed aftn while the ECMWF 
+keeps the system stalled over Utah.  Overall, should see a gradual 
+increase in precip chances for the higher terrain late Tue night 
+into Wed, unless the system slows down even further.  In addition, 
+would likely see accumulating snow in the mtns as well. Across nern 
+CO, it will be cooler as highs stay in the 60's with a good chc of 
+showers and a few tstms, especially on Wed.
+
+By Thu, the ECMWF has an elongated weakening upper level low 
+extending from sern WY into swrn CO.  Meanwhile, the GFS has the 
+upper level low over central South Dakota.  If the ECMWF is correct 
+then it would remain cool and unsettled over the area.  On the other 
+hand, the GFS solution would lead to dry conditions with seasonal 
+temperatures. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Sunday/...
+Issued at 1126 AM MDT Sat Oct 10 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. The corridors of gustier W winds over the western metro
+have almost entirely vanished per latest TDEN returns, in favor of
+weaker southerly flow, although a corridor of more robust S/SW
+flow remains evident in the vicinity of KAPA. Will need to monitor
+this area given at least some potential to push towards KDEN in
+the coming hours. For now though, opting to retain weaker WSW/SW
+flow in the KDEN TAF. 
+
+Guidance continues to indicate potential for isolated high based
+light SHRA (predominantly virga) over the I-25 corridor mid to
+late afternoon, however have pushed back the start time for PROB30
+groups to 21Z to reflect latest timing confidence. A few gusts to
+around 20 kts or briefly slightly higher will be possible with
+passing virga. Expect a return to drainage flow this evening.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...BRQ

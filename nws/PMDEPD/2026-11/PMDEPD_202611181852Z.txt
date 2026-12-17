@@ -1,0 +1,99 @@
+FXUS02 KWBC 181852
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+152 PM EST Wed Nov 18 2026
+
+Valid 12Z Sat Nov 21 2026 - 12Z Wed Nov 25 2026
+
+
+...Heavy rainfall/flooding and wind/wave threats with a weekend
+coastal storm off the Southeast to up the East Coast early next 
+week that is being followed by the National Hurricane Center...
+
+
+...Overview...
+
+The upper level flow pattern across the CONUS during the upcoming 
+medium range period will remain amplified and active with a series 
+of troughs through the West, bringing periods of moderate to 
+locally heavy rainfall and mountain snows, with energies then 
+working over the Central U.S.. Elsewhere, coastal low development 
+will likely spread wrapping enhanced winds/rains up/off the East 
+Coast this weekend and early next week as the low moves north, but
+there is considerable low track/timing and subtropical/tropical 
+characteristic uncertainty beyond the weekend to monitor.
+
+...Guidance/Predictability Assessment...
+
+Recent guidance offers reasonable agreement on the large scale 
+pattern the first half of the period with multi-stream upper 
+troughs shifting from the North-Central U.S. to the Midwest/Great 
+Lakes/Northeast as amplified low/troughs reach the West early next
+week. A guidance composite is favored. However, there are then 
+significant unresolved differences with the phasing/timing of Great
+Lakes/Northeast troughing that affect uncertain lead coastal 
+system lifting/timing and impacts for early next week to monitor.
+
+...Weather/Hazards Highlights...
+
+The North-Central U.S. to Great Lakes upper trough will spread 
+precipitation from the Midwest to the Great Lakes/Northeast this 
+weekend into early next week, with limited snow on the northern 
+portion of the precipitation shield. The next couple of troughs in 
+the West Coast this weekend and early next week will keep 
+California wet/unsettled. More impactful rainfall may be possible 
+with the second trough next Tuesday, with heavy rainfall threat 
+across northern California and heavy snow especially in the Sierra 
+as all indicated in WPC EROs and Hazards Outlook products etc.
+
+Heavy rain is forecast to continue into the medium range period 
+for the coastal Southeast U.S. as a southern stream shortwave helps
+foster a deepening low pressure system east of Florida. There is 
+potential that this low could intensify and track close enough to 
+bring rainfall up the East Coast, along with coastal wind/wave 
+erosion and flooding concerns. This is all entirely dependent on 
+how close to the coast the low tracks, with flooding impacts 
+uncertain into next week for the coastal Mid-Atlantic/Northeast.
+
+Cooler than average high temperatures will remain across the West,
+gradually spreading into the Central U.S. with time. Meanwhile, 
+warmer than average temperatures should overspread the eastern half
+of the country this weekend, with the warmest anomalies located 
+over the Upper Midwest and Great Lakes as highs rise into the 60s. 
+Temperatures should return back towards normal following frontal 
+passage early to mid next week.
+
+
+Santorelli/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+$$

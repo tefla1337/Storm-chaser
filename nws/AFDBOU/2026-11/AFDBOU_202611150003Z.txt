@@ -1,0 +1,133 @@
+FXUS65 KBOU 150003
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+503 PM MST Sat Nov 14 2026
+
+.KEY MESSAGES...
+
+- Scattered rain and mountain snow showers today.
+
+- Areas of fog are expected again Sunday morning, including the
+  northern I-25 corridor and I-70 corridor. 
+
+- A return to mild and dry conditions Sunday through Tuesday.
+
+&&
+
+.UPDATE...
+Issued at 501 PM MST Sat Nov 14 2026
+
+Fog has begun to develop over parts of the east Colorado plains. 
+Current webcams and observations show visibilities deteriorating 
+over much of Lincoln County and parts of Elbert County, particularly 
+along I-70. We have opted to issue a Dense Fog Advisory for Lincoln 
+County at this time, but it may need to be expanded to surrounding 
+counties as the fog continues to spread in the overnight hours. 
+Visibilities may drop to less than 1/4 mile at times, and this has 
+already been observed in Limon over the last hour. We expect 
+visibilities to improve by late Sunday morning. We have adjusted 
+low temperatures over the eastern Colorado plains tonight to 
+better reflect the heat-trapping effect of the fog and low clouds.
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 1239 PM MST Sat Nov 14 2026
+
+A negatively tilted trough is moving over the area this afternoon. 
+Moisture has increased significantly at mid and upper levels as this 
+system approached the area. As of early this afternoon, the DCVZ 
+was just to the east of Denver, with very light showers to its 
+east and north. We still have a bit of a dry layer around 750mb 
+across the plains, and with how light the precip is, it could 
+struggle to make it to the ground in some areas until the layer 
+starts to saturate more. Overall rain amounts are expected to be 
+very light for much of the plains. Snow showers are moving into 
+the mountains from the west and south as of early this afternoon. 
+Coverage of snow showers this afternoon and evening will be best 
+south of I-70, with most likely accumulations around a trace to 3 
+inches above 9000ft. Elevations around 8000ft to 9000ft could see 
+a rain/snow mix today, but accumulations are unlikely. 
+
+Overnight, we're expecting more fog development across the plains. 
+The REFS currently has a medium to high chance (50-75%) that 
+portions of the I-70 and northern I-25 corridors will see fog with
+visiblities less than 0.5 mile in the early morning. Fog should 
+start to clear around 10AM give or take an hour. 
+
+Upper level ridging begins to build over the area again on 
+Sunday. Warmer and drier conditions will prevail Sunday through 
+much of Tuesday. On Tuesday, an upper level trough will move onto
+the West Coast. Winds at mid levels will strengthen as the 
+pressure gradient tightens between the upper ridge and trough. 
+However, the strongest winds are forecast to remain to the south 
+and east of our area. The trough will weaken and move east, 
+sending a shortwave through the area early Wednesday. Precip 
+chances will increase late Tuesday in the higher terrain as the 
+shortwave approaches. The shortwave will be moving rather quickly 
+and the southwesterly to westerly winds aloft are not super 
+favorable for our area, so impacts from this event will be rather 
+limited with snow totals around an inch or less for the higher 
+elevations. For the plains, a cold front is forecast to move 
+through sometime Wednesday, bringing slightly cooler temps for 
+Wednesday into the end of the work week. Rain chances remain low 
+(<20%) for the plains with the this system.
+
+That shortwave will quickly move off to the northeast as an upper 
+low moves onto the West Coast. The progression of this upper 
+low/trough Thursday into the weekend is highly uncertain. A 
+couple of days ago, models had a slower moving closed low headed 
+towards the four corners region, now the most recent runs have a 
+quicker moving more open wave going over and out of the area by 
+late Saturday. The former is much more favorable for snowfall 
+across our area, which is why we've seen a steady downward trend 
+in precip amounts in the ensemble members. However, we are still 
+quite a ways out, so things could swing back the other direction.
+We'll be keeping a close eye on this system. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Sunday/...
+Issued at 1055 AM MST Sat Nov 14 2026
+
+With fog clearing at all terminals, expect VFR conditions to
+return and last through late this evening. Light and variable
+winds should give way to easterly winds in the next hour or so,
+however there is some uncertainty with wind direction and speed
+later this afternoon. A cyclone will develop later today and track
+northeast throughout the afternoon. While earlier guidance kept
+the DCVZ boundary east of all airports, model trends have been
+pushing the boundary closer to APA and DEN. This would mean that
+the airports would see southeast winds instead of a east/northeast
+component. For now, am more confident that APA could see these
+southeast winds, so have introduced that accordingly. Less
+confident at DEN, so have kept any mention of southeast winds out
+of the TAF for now. However, will be monitoring trends closely.
+
+Current radar imagery shows light precipitation over southern Park
+County tracking northeast. With recent CAMs still showing a
+potential for rain showers moving off the higher terrain and
+towards APA, have introduced a PROB30 for light rain showers late
+this afternoon and evening. DEN and BJC should not receive any
+rain showers. 
+
+Another round of fog is expected as early as 09Z/10Z and lasting
+through mid-morning tomorrow. Visibilities should drop to 1/4 mile
+at times before gradually clearing out by 17Z. Expect a typical
+diurnal wind patter with dry conditions and mostly clear skies by
+the afternoon.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Dense Fog Advisory until 10 AM MST Sunday for COZ046-047.
+
+&&
+
+$$
+
+UPDATE...AA
+DISCUSSION...AP
+AVIATION...MAI

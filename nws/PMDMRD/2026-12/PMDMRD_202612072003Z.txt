@@ -1,0 +1,195 @@
+FXUS06 KWBC 072003
+PMDMRD
+Prognostic Discussion for 6 to 10 and 8 to 14 day outlooks
+NWS Climate Prediction Center College Park, MD
+300 PM EST Mon December 07 2026
+
+6-10 DAY OUTLOOK FOR DEC 13 - 17 2026
+
+Today's numerical models are in fairly good agreement on the mean 500-hPa 
+pattern across North America and vicinity. The 6-10 day manual height blend 
+features broad troughing over the Bering Sea and North Pacific, positive height 
+anomalies over the West Coast, another trough over the central Contiguous U.S. 
+(CONUS) and moderate positive height anomalies covering New England and the 
+Canadian Maritimes. While these features are consistent across models, there is 
+quite a bit of spread among today's solutions with regard to the strength of 
+various features, slightly reducing forecast confidence.
+
+Positive height anomalies over the North Pacific and eastern CONUS pair to keep 
+cold Arctic air confined to higher latitudes and favor above-normal 
+temperatures across most of the Lower 48. Probabilities exceed 80% over New 
+England, while odds drop further to the south due to troughing over the central 
+CONUS, and near- to below-normal temperatures are most likely from the Four 
+Corners across the Southern Plains and into the Lower Mississippi Valley. 
+Below-normal temperatures are also favored for western Alaska as persistent 
+troughing over the Bering Sea and northeasterly flow along the western coast 
+allow colder air in from higher latitudes, while continued southwesterly to 
+southerly flow keeps eastern portions of the Mainland and Southeast Alaska 
+tilting towards above-normal temperatures.. Near-normal temperatures are 
+favored for Hawaii, consistent with the Hawaii-CON tool.
+
+Persistent troughing over the Great Plains, enhanced baroclinicity, and 
+multiple passing surface low pressure systems favor above-normal precipitation 
+across much of the eastern CONUS, particularly along the Eastern Seaboard where 
+odds exceed 50%. Positive 500-hPa height anomalies over the California coast 
+are likely to focus incoming moisture from the Pacific northward, resulting in 
+near- to below-normal precipitation favored over much of the southwestern CONUS 
+and into the Central Plains, while above-normal precipitation is most likely 
+for the Pacific Northwest and Northern Rockies. Southwesterly flow weakly 
+favors above-normal precipitation for much of Alaska, while near-normal 
+precipitation is most likely for southwestern portions of the Mainland. Near- 
+to below-normal precipitation is also indicated for Hawaii, consistent with 
+most forecast tools.
+
+The official 6-10 day 500-hPa height blend consists of 33% of Today's 0z GFS 
+Ensemble Mean centered on Day 8, 34% of Today's 0z European Ensemble Mean 
+centered on Day 8, and 33% of Today's 0z Canadian Ensemble Mean centered on Day 
+8 
+ 
+
+FORECAST CONFIDENCE FOR THE 6-10 DAY PERIOD: About Average, 3 out 5, due to 
+reasonable model agreement among today's model solutions, offset by larger 
+spread with regard to strength of synoptic features.
+
+8-14 DAY OUTLOOK FOR DEC 15 - 21 2026 
+
+The week-2 period looks to be characterized by a slight shift eastward of 
+persistent synoptic features seen in the 6-10 day period. Models indicate an 
+amplification of troughing over the North Pacific, moving the trough axis 
+toward the West Coast. Negative height anomalies persist over the southeastern 
+CONUS, while an amplified ridge remains in place over the North Atlantic and 
+Canadian Maritimes..
+
+Above-normal temperatures continued to be favored across most of the Lower 48. 
+As troughing moves further east over the Southeast U.S., so too does an area of 
+near-normal temperatures, now indicated for the Gulf Coast and Deep South. 
+Otherwise, above-normal temperatures continue to be favored across the CONUS, 
+with odds continuing to exceed 70% for portions of New England and Northern 
+Plains, and at least above 50% for most of the West, Northern and Central 
+Plains, the Upper Midwest, and Great Lakes. Below-normal temperatures remain 
+favored for much of Mainland Alaska as persistent troughing over the Bering Sea 
+and northeasterly flow along the western coast allow colder air in from higher 
+latitudes, while continued southwesterly to southerly flow keeps Southeast 
+Alaska tilting towards above-normal temperatures.. Below-normal temperatures 
+are slightly favored for Hawaii, consistent with the Hawaii-CON tool.
+
+Above-normal precipitation remains most likely across portions of the Gulf 
+Coast and the eastern CONUS due to increased baroclinic instability and return 
+flow introducing Gulf moisture into the region, especially over the Florida 
+Peninsula where odds exceed 50%. Increased troughing over the North Pacific 
+continues to tilt the odds towards above-normal precipitation for the Pacific 
+Northwest and Northern Rockies as well as portions of northern California and 
+the northern Great Basin. Near-to below normal-precipitation is indicated from 
+southern California and the Desert Southwest into the Central and Northern 
+Plains and the Upper and Middle Mississippi Valley, regions in between troughs 
+and associated precipitation. Above-normal precipitation remains favored across 
+much of Alaska due to continued southwesterly surface flow, while near-normal 
+precipitation is most likely for Hawaii, consistent with the Hawaii forecast 
+tools.
+
+The official 8-14 day 500-hPa height blend consists of: 33% of Today's 0z GFS 
+Ensemble Mean centered on Day 11, 34% of Today's 0z European Ensemble Mean 
+centered on Day 11, and 33% of Today's 0z Canadian Ensemble Mean centered on 
+Day 11 
+
+
+FORECAST CONFIDENCE FOR THE 8-14 DAY PERIOD: About Average, 3 out 5, due to 
+reasonable model agreement among today's model solutions, offset by larger 
+spread with regard to strength of synoptic features.
+
+FORECASTER: Daniel Barandiaran
+
+Notes:
+
+
+The notation for the categorical forecast indicated on the maps is 
+the same as that in the tables: A-above   N-near normal   B-below 
+ 
+The temperature map shows regions with > 33% chance of being warmer
+(orange, "A"), colder (blue, "B"), or close to (gray, "N") normal.
+Labels on the shaded lines give the probability (> 33%) of the more
+likely category (B or A). Probability of N is always < 40%.
+ 
+The precipitation map shows regions with > 33% chance of being 
+wetter (green, "A"), drier (tan, "B"), or close to (gray, "N")
+normal. Labels on the shaded lines give the probability (> 33%) of
+the more likely category (B or A). Probability of N is always < 40%.
+ 
+In the southwest and other climatologically dry regions - there will 
+be a greater than 33.3% chance of no precipitation and occasionally 
+even a normal (i.e. Median) value of zero - especially during the dry 
+seasons.  In such cases a forecast of near normal is effectively a 
+forecast of little or no precipitation. 
+ 
+The climate prediction center uses 1991-2020 base period means as  
+reference in the climate outlooks.
+
+The next set of long-lead monthly and seasonal outlooks will be released on 
+December 17.
+
+
+6-10 DAY OUTLOOK TABLE
+Outlook for Dec 13 - 17 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    N     
+SRN CALIF   A    B     IDAHO       A    A     NEVADA      A    B     
+W MONTANA   A    A     E MONTANA   A    A     WYOMING     A    A     
+UTAH        A    N     ARIZONA     A    B     COLORADO    N    B     
+NEW MEXICO  N    B     N DAKOTA    A    N     S DAKOTA    A    N     
+NEBRASKA    A    B     KANSAS      A    B     OKLAHOMA    N    B     
+N TEXAS     N    N     S TEXAS     B    A     W TEXAS     B    B     
+MINNESOTA   A    N     IOWA        A    N     MISSOURI    A    N     
+ARKANSAS    N    A     LOUISIANA   N    A     WISCONSIN   A    N     
+ILLINOIS    A    A     MISSISSIPPI N    A     MICHIGAN    A    A     
+INDIANA     A    A     OHIO        A    A     KENTUCKY    A    A     
+TENNESSEE   A    A     ALABAMA     N    A     NEW YORK    A    A     
+VERMONT     A    A     NEW HAMP    A    A     MAINE       A    A     
+MASS        A    A     CONN        A    A     RHODE IS    A    A     
+PENN        A    A     NEW JERSEY  A    A     W VIRGINIA  A    A     
+MARYLAND    A    A     DELAWARE    A    A     VIRGINIA    A    A     
+N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
+FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  N    A     
+AK ALEUTIAN B    N     AK WESTERN  B    N     AK INT BSN  N    A     
+AK S INT    B    A     AK SO COAST B    A     AK PNHDL    A    A     
+ 
+                           
+
+8-14 DAY OUTLOOK TABLE
+Outlook for Dec 15 - 21 2026
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
+SRN CALIF   A    N     IDAHO       A    A     NEVADA      A    A     
+W MONTANA   A    A     E MONTANA   A    N     WYOMING     A    N     
+UTAH        A    N     ARIZONA     A    N     COLORADO    A    N     
+NEW MEXICO  A    N     N DAKOTA    A    N     S DAKOTA    A    B     
+NEBRASKA    A    B     KANSAS      A    B     OKLAHOMA    A    N     
+N TEXAS     A    A     S TEXAS     N    A     W TEXAS     A    N     
+MINNESOTA   A    N     IOWA        A    N     MISSOURI    A    N     
+ARKANSAS    A    N     LOUISIANA   N    A     WISCONSIN   A    N     
+ILLINOIS    A    N     MISSISSIPPI N    N     MICHIGAN    A    N     
+INDIANA     A    N     OHIO        A    A     KENTUCKY    A    N     
+TENNESSEE   A    N     ALABAMA     N    A     NEW YORK    A    A     
+VERMONT     A    A     NEW HAMP    A    A     MAINE       A    A     
+MASS        A    A     CONN        A    A     RHODE IS    A    A     
+PENN        A    A     NEW JERSEY  A    A     W VIRGINIA  A    A     
+MARYLAND    A    A     DELAWARE    A    A     VIRGINIA    A    A     
+N CAROLINA  A    A     S CAROLINA  N    A     GEORGIA     N    A     
+FL PNHDL    N    A     FL PENIN    N    A     AK N SLOPE  B    A     
+AK ALEUTIAN B    A     AK WESTERN  B    A     AK INT BSN  B    A     
+AK S INT    B    A     AK SO COAST B    A     AK PNHDL    A    A     
+ 
+                           LEGEND
+TEMPS WITH RESPECT TO NORMAL     PCPN WITH RESPECT TO MEDIAN
+A - ABOVE   N  - NEAR NORMAL     A - ABOVE   N - NEAR MEDIAN
+B - BELOW                        B - BELOW
+ 
+THE FORECAST CLASSES REPRESENT AVERAGES FOR EACH STATE. NORMAL
+VALUES - WHICH MAY VARY WIDELY ACROSS SOME STATES - ARE
+AVAILABLE FROM YOUR LOCAL WEATHER SERVICE FORECAST OFFICE.
+ 
+FOR ADDITIONAL INFORMATION SEE MESSAGE FXUS06 KWBC - ON AWIPS AS
+PMDMRD.
+
+$$

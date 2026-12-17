@@ -1,0 +1,113 @@
+FXUS65 KBOU 131736
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1036 AM MST Sun Dec 13 2026
+
+.KEY MESSAGES... 
+
+- Chilly and breezy for most areas through Monday, with slightly
+  warmer conditions come Tuesday.
+
+- Periods of mostly light snow showers in the mountains through
+  Wednesday. Winds will increase late Tuesday into Wednesday,
+  bringing more widespread mountain travel impacts.
+
+- Lower elevations expected to remain largely dry.
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 1039 PM MST Sat Dec 12 2026
+
+The upper level shortwave will move through the area overnight, 
+bringing additional light snow accumulations to portions of the 
+mountains. The best chance for snow in the plains overnight will 
+be just south of our forecast area (where it's currently snowing).
+We could see some light snow creep into our southern most 
+counties overnight, but impacts will be limited. Temperatures in 
+the morning will be cold, with lows in the single digits and teens
+on the plains and generally around 5 to -15F in the higher 
+terrain. Winds will start to increase in the early morning, 
+leading to a couple of hours of pretty cold wind chills, 
+especially for the higher terrain. In the plains, wind chills will
+generally be between 5F and -5F and for the higher terrain wind 
+chills will drop close to -20F for many of our ski towns. 
+
+Late Sunday into early Monday, moisture will increase in the 
+mountains and an upper level disturbance will move through the flow 
+aloft. This will bring additional snow chances for the higher 
+terrain, favoring the northern mountains. Additional accumulations 
+around 0.5 to 2 inches are expected. A cold front will move through 
+the plains, bringing breezy winds and keeping highs below-normal.
+It will likely be too dry for precipitation to make it to the 
+surface across the plains with this event. 
+
+Weak ridging and downsloping west winds will lead to warmer 
+conditions Tuesday. This however will be short lived as another 
+pronounced shortwave moves towards the area late Tuesday into early 
+Wednesday. Another cold front will move through the area overnight, 
+bringing stronger northwest winds for Wednesday morning and 
+afternoon. Models are showing a 90kt 500mb jet over the area on 
+Wednesday. Winds above tree line will be very strong Wednesday 
+morning, with the NBM currently at a medium chance (45-65%) that 
+wind gusts will exceed High Wind Warning criteria for the highest
+mountain elevations. Winds will be oriented too far NW for a 
+Chinook mountain wave event, but we may need to keep an eye on 
+the potential for a more bora like event. Models are showing 
+strong QG subsidence later Wednesday morning/afternoon and skies 
+are forecast to be mostly clear to partly cloudy, so we could see 
+some of the stronger winds make it to the surface on the plains. 
+Snow chances will return to the higher terrain with this system, 
+starting late Tuesday and continuing into early Wednesday morning.
+The higher terrain could pick up a few more inches of snow during
+this time. The strong winds and snow will create hazardous travel
+conditions overnight Tuesday into early Wednesday. Chances for 
+precipitation on the plains will be lower, but there is still a 
+medium chance for some very light snow accumulations for portions 
+of the plains. 
+
+The mid level jet will move off to the east late Wednesday, with 
+winds weakening around sunset. Weak upper ridging on Thursday will 
+bring warmer temperatures across the region. Models are in better 
+agreement today on the evolution of the upper level low/trough for 
+Friday. But right now, the track of the low and moisture 
+associated with this system doesn't look great for precipitation 
+in our area.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Monday/...
+Issued at 1031 AM MST Sun Dec 13 2026
+
+VFR conditions expected to prevail for all terminals through at
+least this evening (~06-07Z). Thereafter, mid-level moisture will
+steadily increase through early/mid morning Mon, and latest
+guidance is slightly more bullish with 040-060 CIG potential at
+the terminals, mainly between 10-16Z Mon. Have thus introduced
+some CIGS into the TAFs, though confidence remains medium at best.
+Latest TAF package has also tapered the shift to N winds early Mon
+associated with the frontal passage, as this front should undergo
+quite a bit of weakening and slowing, appearing to almost entirely
+wash out prior to reaching the urban corridor. Nonetheless,
+anticipate a shift to N winds at KDEN near mid-morning Mon, with
+potential for occasional gusts near 20 kts early afternoon.
+
+Otherwise, winds will be quite light for KDEN/KAPA and it's
+difficult to discern much of a prevailing direction for today.
+Meanwhile, KBJC will continue to see prevailing gusty W winds
+through this evening, with some weakening anticipated overnight as
+winds veer more NWerly.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...BRQ

@@ -1,0 +1,141 @@
+FXUS65 KBOU 160043
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+543 PM MST Tue Dec 15 2026
+
+.KEY MESSAGES... 
+
+- Snow and blowing snow in the mountains through early Wednesday
+  morning and decreasing Wednesday afternoon, with impacts to 
+  mountain travel Tuesday night.
+
+- Windy in the mountains, foothills, and eastern plains Tuesday 
+  night into Wednesday.
+
+- Lower elevations expected to remain largely dry.
+
+&&
+
+.DISCUSSION /Through Tuesday/...
+Issued at 110 PM MST Tue Dec 15 2026
+
+Clear skies and breezy (10-20 mph) westerly winds greet us this 
+afternoon, and conditions are expected to generally stay the same 
+through the evening. High temperatures will be warmer than the last 
+couple of days, in the low 50s for the plains and urban corridor and 
+the 20s-30s for the mountains. Some areas along the Park and 
+Medicine Bow Ranges could continue to see some flurries this 
+afternoon, as well, though additional accumulations would be only a 
+couple tenths of an inch at most. 
+
+The next big push of snow for the mountains comes tonight as a cold 
+front associated with an upper-level shortwave trough pushes 
+southeast across the area. This front should reach the Wyoming-
+Colorado border around 7pm and quickly move southward, reaching the 
+I-70 corridor sometime between 9-11pm. Snowfall is expected to start 
+around the same time as the frontal passage and continue through 
+Wednesday morning. Most areas should see widespread accumulations up 
+to 3 inches, with locally higher amounts at the highest elevations. 
+As the front moves over the foothills and onto the plains, there is 
+a slight (10-15%) chance that the urban corridor and plains see a 
+light dusting of snow overnight. Additionally, winds are expected to 
+strengthen out of the west/northwest behind the front, bringing 
+several hours of 30-40 mph sustained winds to the higher terrain and 
+isolated gusts of 60-70 mph. Current model trends suggest two waves 
+of these strong winds; one with the onset of the front, around 9-
+11pm Tuesday, and another around 3-6am Wednesday, with the highest 
+wind speeds concentrated along the Front Range mountains. While 
+blowing snow is expected to impact travel conditions through 
+mountain passes, snow squalls shouldn't be as much of a concern with 
+this system. Winds and moisture are there, as is sufficient 
+frontogenetic forcing, but the main inhibitor of snow squall 
+potential will be our lack of instability.
+
+Temperatures behind the front Wednesday afternoon will be cool, in 
+the upper 30s to low 40s for the plains. While not as strong as in 
+the mountains, winds over the plains will get up into the 25-35 mph 
+range out of the northwest, gusting up to 40-50 mph. There's still a 
+chance (30-40%) we get up to High Wind Warning criteria for areas 
+south of the Cheyenne Ridge and east of the Palmer Divide, though
+the current forecast stays just below those thresholds. With a 
+dryer airmass also moving in behind the front, elevated fire 
+weather conditions may be a concern over the eastern plains 
+through Wednesday evening.
+
+Weak ridging takes over once the shortwave moves east out of 
+Colorado, keeping flow aloft predominantly westerly. At the surface, 
+downsloping should warm things back up into the low 40s/upper 50s 
+across the plains and urban corridor. The next shortwave trough is 
+expected to move southeast across the state between 5pm Thursday 
+evening and 2pm Friday afternoon, but this one should be weaker than 
+Wednesday's system. The northern mountains have the highest chances 
+for seeing more snow, and the plains should stay dry. Another upper-
+level ridge settles over the area through the Monday. Zonal flow 
+aloft and downsloping winds will keep temperatures warmer, as high 
+as 60F across the plains and into the I-25 corridor Saturday through 
+Monday. Tuesday is looking to be our next best chance for snow as an 
+upper-level trough tracks eastward across the U.S., though 
+confidence is low regarding how deep the trough gets and what its 
+exact path will be, both of which will impact our snowfall 
+accumulations. 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Thursday/...
+Issued at 445 PM MST Tue Dec 15 2026
+
+Gusty westerly winds are in place at KBJC this evening, with gusts
+ranging between 25-35kts observed over the past hour. While we are
+expecting a few hour lull between roughly 2Z-5Z tonight, winds
+should increase again with the arrival of a cold front between
+4Z-6Z tonight. Winds at KDEN/KAPA are currently light and variable
+as they transition towards a more normal southwesterly drainage
+between now and the arrival of the aforementioned cold front. 
+
+While there is a chance we see some snowflakes with the frontal 
+passage, the main impact will continue to be with gusty winds at 
+all the Denver TAF sites through the day on Wednesday. Guidance 
+has shifted towards more of an initial push of strong westerly 
+winds developing between the 4Z-6Z time frame, where gusts between
+25-35kts are expected along with some lower ceilings as the front
+moves through. Ceilings may drop to around 7,000' to 9,000' AGL 
+with the initial front (20-30% chance they drop to 4,000'-5,000'if
+we end up with any snowflakes), but with a more northerly shift 
+not anticipated until the 10Z-12Z time frame, and drier air 
+expected behind the front, confidence is increasing towards CIG 
+staying around the higher of those values. There is a hint that we
+may see a short period of 6,000' AGL CIG once the northerly winds
+develop around 15Z, but these shouldn't last for too long and no 
+CIG issues are expected beyond that for the remainder of the TAF 
+period. 
+
+There are some uncertainties on what winds do at KBJC after about
+12Z Wednesday morning, but gusty westerly winds are anticipated to
+gradually decrease through the morning before winds turn to the
+north and stronger northerly winds mix down somewhere between
+16Z-17Z. Gusts should generally range between 20-28kts before
+winds turn to the NNE-NE between 21Z-23Z and become light and
+variable through the rest of the TAF period. Though, there is a
+chance that an anticyclone develops and winds just become light
+and variable here through the afternoon. 
+
+Slightly stronger wind gusts are expected at KDEN/KAPA beyond the
+frontal passage, with more northerly winds expected by 15-17Z.
+These winds should remain gusty between 25-35kts through around 
+20-21Z when winds should start to slacken significantly as they 
+turn to the northeast by early evening, transitioning towards a 
+southerly drainage for the overnight hours. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AGS
+AVIATION...9

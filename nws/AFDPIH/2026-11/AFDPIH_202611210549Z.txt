@@ -1,0 +1,101 @@
+FXUS65 KPIH 210549
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1049 PM MST Fri Nov 20 2026
+
+.KEY MESSAGES...
+
+- Winter Storm Warnings for Big Hole Mountains and Bear River
+  Mountains in effect through 5 AM Saturday.
+
+- Winter Weather Advisories for the eastern highlands and Marsh
+  and Arbon Highlands region until 5 AM.
+
+- Lighter snow on Saturday limited to upper Snake River
+  highlands, northern end of Snake River plain, and eastern
+  highlands.
+
+&&
+
+.DISCUSSION...
+Issued at 117 PM MST Fri Nov 20 2026
+
+Complex upper pattern per satellite imagery showing main trough
+axis stretching directly overhead early this afternoon. Models 
+continue to have problems resolving fine details of this system,
+but general trend is to confine heaviest consolidated 
+precipitation across the south half of the forecast area, 
+leaving isolated to scattered showers across the north. Snow 
+levels are hovering right at or just above valley floors as 
+temperatures linger right at freezing, complicating snow vs rain
+forecast. Radar shows broad convergence band across the Lower 
+Snake River Plain roughly extending from Pocatello northwest 
+toward Carey. HRRR maintains this band for several hours, then 
+dissipates it as upper trough axis continues to slowly creep 
+west. At that time, focus becomes more orographic into the 
+eastern foothills along I-15 between Pocatello and Idaho 
+Falls/Rexburg. These features are highly localized, further 
+complicating the overall snow forecast through the evening. Have
+tweaked the forecast QPF through tonight above NBM forecast 
+values, but have spread out the influence of the mesoscale 
+features with lower confidence in how and where they will 
+resolve. Result is a slightly weaker snow forecast overall, The 
+important message is that the snowfall within lower elevations 
+of the Winter Weather Advisory area may be "feast or famine". 
+Some locations may see very little accumulation and some 
+locations may overperform. NBM and REFS probabilities still show
+a wide spread of accumulating snowfall values, with the 
+greatest potential of accumulating snowfall along and east of 
+the I-15 corridor. Overall, there is little confidence at this 
+time in removing any particular zone from the current Winter 
+Weather Advisory areas, especially the Upper and Lower Snake 
+Plain zones, given the mesoscale impacts. 
+
+As the precipitation focus shifts to the eastern highlands
+overnight, expect winds to increase throughout the Snake Plain.
+Gusts 25-30 mph will be common overnight. The winds decrease
+late overnight into early Saturday, but remain locally breezy
+throughout the day. Orographic light showers also continue
+across portions of the eastern highlands through the day
+Saturday, but the bulk of the accumulating snow will be over by
+then. Transitory ridge tries to build into the region for late
+Saturday into Sunday, but shortwave ejecting out of the next
+Pacific low could arrive as early as Sunday afternoon keeping a
+threat for showers over higher elevations through Monday. Next
+feature arrives by Wednesday with precipitation spreading across
+East Idaho mainly focused over higher elevations. There is good
+support in the ensemble clusters regarding timing of these
+features. There is some potential to see a ridge building into
+the intermountain west by the end of the work week and forecast
+period, but it may be short-lived as additional Pacific energy
+remains upstream.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SUNDAY/...
+Issued at 1038 PM MST Fri Nov 20 2026
+
+Main impact will be LIFR and IFR ceilings at all sites except
+BYI overnight. Will see some reduced visibility in intermittent
+snow at IDA, DIJ, and PIH into early morning as well. Went 2 to
+4 miles in TEMPO groups at those three sites. May see some
+lifting of the stratus Saturday afternoon. Went with VFR
+conditions by 12Z at SUN and have VFR at BYI through the next 24
+hours. Did not increase to VFR until 23Z at DIJ, and 18Z at PIH
+and 22Z at IDA.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST Saturday for IDZ058-059-
+062-063-065-066.
+Winter Storm Warning until 5 AM MST Saturday for IDZ060-064.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...GK

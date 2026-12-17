@@ -1,0 +1,130 @@
+FXUS65 KSLC 051827
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1127 AM MST Sat Dec 5 2026
+
+.KEY MESSAGES...
+
+- Periods of snow will continue to impact northern and central
+  Utah through late afternoon, gradually diminishing through this
+  evening across most locations. Areas in the western Uinta
+  Mountains and Wasatch Plateau and Book Cliffs will see periods
+  of snow gradually end overnight tonight.
+
+- Winter Weather Advisories continue for portions of northern and
+  central Utah, with most locations expiring at 11 PM tonight,
+  except the Book Cliffs, Wasatch Plateau and western Uinta
+  Mountains, which continue through early Sunday morning.
+
+- Gusty easterly winds can be expected near canyons from roughly
+  Millcreek Canyon north to Sardine Canyon tonight into Sunday
+  morning. Gusts will be strongest near Weber and Ogden Canyons,
+  with gusts up to 40 mph, gusts up to 30 mph elsewhere.
+
+- A dry pattern will shift into the region, with temperatures
+  initially near to slightly below normal gradually warming to
+  Wednesday into Thursday.
+
+- The next shot at precipitation will be Friday with the highest
+  probability of precipitation across northern Utah.
+
+&&
+
+.DISCUSSION...An upper level low remains centered near Uinta
+County, WY this morning. A shortwave trough rotating around the
+southern periphery of this low continues to shift across Arizona.
+Across northern Utah, generally north to northwest flow continues.
+Latest radar imagery indicates a broad area of light snow across
+northern Utah, largely north and west of a line from Delta to
+Duchesne. 
+
+As the upper level low shifts south across eastern Utah tonight,
+easterly flow will build into northern Utah. This will effectively
+end precipitation for the majority of locations, with the
+potential exception of southwestern Salt Lake County, the Oquirrhs
+and other areas that can see upslope flow in eastern to
+northeastern flow regimes. Even looking at the maximum 6 hour qpf
+(100th percentile) for the Sunday 06-12Z period, the vast majority
+of locations outside of the previously mentioned areas struggled
+to see more than a few hundredths. 
+
+Given this, trimmed the end times for the bulk of the winter
+weather advisories to 06Z this evening (and some may be able to be
+cancelled earlier). The only areas remaining with a 12Z Sunday
+expiration time will be the western Uinta Mountains and the
+Wasatch Plateau and Book Cliffs...which are closer to the center
+of the upper level low. No other adjustments to the headlines are
+needed or anticipated at this time.
+
+One sneaky potential impact will be if the northeasterly to
+easterly flow is sufficient to bring several inches of snow to
+southwestern Salt Lake County tonight into Sunday morning. While
+the 95th percentile snow accumulation for this area is around 2
+inches in the NBM, will need to monitor for overperformance in
+this unusual flow regime. 
+
+With the previously mentioned easterly flow, expect gusty winds
+near canyons from roughly Millcreek north to Sardine. There are no
+members of the ensemble systems indicating this will be a strong
+downslope event, but the 95th percentile wind gusts for Weber and
+Ogden Canyons are near 40 mph. Other canyons like Parleys and
+Sardine will see wind gusts up to 30 mph or so. No headlines are
+needed at this point for these areas, but future shifts will
+monitor evolving trends in the high-resolution guidance.
+
+As the upper level low shifts away from the region, expect a dry
+pattern with temperatures near to below normal through Tuesday,
+then gradually warming to above normal Wednesday into Thursday.
+The next chance of precipitation will be Friday, mainly across
+northern Utah. This in response to an upper level low digging into
+the northern Plains. There is some variance among the ensemble
+systems on how far east this upper level low digs into the
+northern High Plains and thus how amplified the upper level ridge
+is across the western United States. Something to watch...but at
+this point, none of the ensemble members are very excited about
+more than a quarter inch of qpf across the northern mountains. 
+
+&&
+
+.AVIATION...KSLC... Precipitation will continue through much of 
+the day, likely through ~03z this evening. Winds are currently 
+west to northwesterly with MVFR to IFR conditions before 
+switching back to southeasterlies around 5Z this evening. Although
+precipitation type will likely be snow through the day, there 
+could be periods of a rain-snow mix during the afternoon, 
+particularly when precipitation is light. CIGs will remain MVFR or
+lower through the day, with a 40% chance of reaching IFR CIGs/VIS
+this afternoon. There is also a chance of some Fog developing 
+over the terminal around 10-12Z although confidence remains low. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Light to moderate snowfall will 
+continue through much of the day across northern/central UT and SW-
+WY. Additionally, while snow is expected to be the dominant 
+precipitation type, valleys more broadly across the Wasatch 
+Front/Cache Valley could see periods of a rain-snow mix this 
+afternoon. Widespread MVFR conditions are expected, with conditions 
+dipping into IFR during periods of heavier precipitation. Winds will 
+become broadly northwesterly across the area this afternoon. Across 
+southern UT, expected quieter weather as isolated showers continue 
+to wind down.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 11 PM MST this evening for 
+     UTZ108>111-117.
+
+     Winter Weather Advisory until 5 AM MST Sunday for UTZ112-113.
+
+WY...Winter Weather Advisory until 11 PM MST this evening for WYZ021.
+
+&&
+
+$$
+
+Kruse/Tekoe
+
+For more information from NOAA's National Weather Service 
+visit... http://weather.gov/saltlakecity

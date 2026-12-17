@@ -1,0 +1,138 @@
+FXUS65 KRIW 171147
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+447 AM MST Tue Nov 17 2026
+
+.KEY MESSAGES...
+
+- A system will bring accumulating mountain snow to western and 
+  central Wyoming beginning this afternoon. Winter travel 
+  conditions are possible over the mountain passes through 
+  Wednesday morning. Light snow is expected in the western 
+  valleys tonight.
+
+- Strong southwesterly wind gusts of 40 to 65 mph are expected
+  today and tonight ahead of a cold front. The strongest gusts 
+  are expected in the Casper area beginning late this evening.
+
+- Rain chances spread to areas east of the Divide tonight. Some 
+  areas may see a light dusting of snow by Wednesday morning. 
+
+- Cooler and unsettled conditions continue through the week,
+  with another chance of widespread precipitation Thursday
+  through Friday.
+
+&&
+
+.DISCUSSION...
+Issued at 429 AM MST Tue Nov 17 2026
+
+IR imagery early this morning shows an approaching trough closing in 
+on Wyoming, with a cloud shield now extending from southern Nevada 
+through Idaho. This will bring a welcome return of moisture to the 
+area, starting first across western Wyoming. Rain and mountain snow 
+will move in late this morning, spreading northeast through the day. 
+This will mostly be limited to areas along and west of the 
+Continental Divide through sunset. Locations east of the Divide will 
+see one more warm day, with temperatures peaking 10 to near 20 
+degrees above normal. But for most of these areas, this will also 
+come with a wind tax. The entire wind corridor, from Sweetwater 
+County through southern Johnson County, can expect southwesterly 
+gusts of 30 to 45 mph this afternoon. This will come ahead of a cold 
+front that will push into western Wyoming around sunset. This will 
+lower snow levels across the west down to valley bottoms tonight. 
+Most of the snow will remain in the mountains, however, particularly 
+across the Tetons, southwestern Yellowstone National Park, and the 
+western slopes of the Wind River Range. Accumulations here are now 
+in the 5 to 10 inch range above 9,000 feet. Winter Weather 
+Advisories are now in effect for portions of these areas, most 
+notably covering Teton and Togwotee passes which could see 3 to 6 
+inches. Snowfall rates will be heaviest ahead of the front this 
+afternoon as upper level lift is maximized, as well as behind the 
+front tonight as upslope flow increases. With this afternoon's 
+precipitation falling as rain across the western valleys, 
+accumulating snow will be limited, with only 1 to 2 inches expected 
+by Wednesday morning.
+
+Meanwhile, wind will ramp up further late this evening along and 
+east of the Divide as a surface low develops across northern Wyoming 
+ahead of the advancing cold front. This will lead to gusts of 55 to 
+65 mph across the more susceptible areas of the Wind Corridor, 
+though gusts of 35 to 45 will be more widespread elsewhere. High 
+Wind Warnings are now in effect for the strongest wind gusts, most 
+notably in the Casper area.
+
+Precipitation chances increase east of the Divide tonight, and with 
+the cold front some locations may even find a light dusting of snow 
+Wednesday morning. Overall, moisture across the basins is expected 
+to be low, generally under a tenth of an inch. The Bighorns will 
+fare better, with accumulating snowfall expected tonight through 
+Wednesday morning. Forecast snow totals across the higher elevations 
+here have been increasing as of late (4 to 8 inches). This bears 
+watching for a possible additional Winter Weather Advisory; 
+confidence on totals was not high enough to issue one this morning. 
+
+One other area to watch will be the I-80 Corridor in Sweetwater 
+County after sunset tonight. There will be enough instability for 
+showers and even a few thunderstorms this afternoon and evening, 
+with most of the associated precipitation falling as rain. However, 
+temperatures will drop with the front, which could lead to some snow 
+squall activity late this evening and early Wednesday morning. 
+Models have been picking up on the potential for light snow up 
+to an inch with this activity. This could lead to some travel 
+impacts tonight along I-80, especially when combined with the 
+gusty winds. 
+
+Precipitation will come to an end everywhere by late Wednesday 
+morning. A cooler airmass will keep temperatures much more 
+seasonable with highs behind the system in the 30s and 40s. The next 
+system will follow quickly, with most models bringing it into 
+western Wyoming Thursday morning and spreading precipitation chances 
+across remaining areas. Forecast precipitation totals have not 
+changed much, though perhaps trended slightly down as of late, with 
+most valleys and basins forecast to see less than a tenth of an 
+inch. Regardless, cooler and more unsettled conditions are expected 
+to continue through this weekend.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z WEDNESDAY/...
+Issued at 446 AM MST Tue Nov 17 2026
+
+Cloud ceilings lower ahead of the approaching weather system 
+impacting terminals from west to east throughout the period. An 
+initial band of precipitation will move west to east, with terminals 
+west of the Divide (KJAC, KBPI, KPNA, KRKS) seeing more 
+precipitation than terminals east of the Divide. Lingering showers 
+follow the initial band. Precipitation may fall as rain or a 
+rain/snow mix, especially for terminals east of the Divide, but 
+terminals (especially west of the Divide) will eventually see a 
+transition to snow from 00Z to 06Z. The Wind Corridor from KRKS to 
+KCPR will see gusty southwest winds throughout the morning. Winds 
+will increase at all terminals in the afternoon and persist 
+overnight, with gusts of 20 to 30 knots expected at all terminals. 
+The exceptions: KCOD and KRIW will see lighter winds of 10 to 20 
+knots, while KCPR will see gusts of 40 to 50 knots.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts.
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 AM this morning to 5 AM MST 
+Wednesday for WYZ012.
+
+Winter Weather Advisory from 1 PM this afternoon to 5 AM MST 
+Wednesday for WYZ014.
+
+High Wind Warning from 9 PM this evening to 2 PM MST Wednesday 
+for WYZ019-020-022.
+
+&&
+
+$$
+
+DISCUSSION...Myers
+AVIATION...Lindblom/Wittmann

@@ -1,0 +1,112 @@
+FXUS65 KRIW 090815
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+115 AM MST Mon Nov 9 2026
+
+.KEY MESSAGES...
+
+- Today will be similar to yesterday with above normal
+  temperatures and a mix of sunshine and high clouds.
+
+- A weak weather system will bring a gusty wind to much of the
+  area tomorrow and isolated to scattered showers to northern
+  Wyoming.
+
+- Dry and mild weather returns Wednesday and lasts at least
+  through Friday.
+
+&&
+
+.DISCUSSION...
+Issued at 110 AM MST Mon Nov 9 2026
+
+The weather patterns often remind may of my college work in 
+meteorology many moons ago. Some of the courses, like map analysis, 
+synoptic and mesoscale (the forecasting classes) as well as severe 
+weather, were the exciting and interesting classes. Then we had 
+courses like dynamics (I still have bad flashbacks about having to 
+derive the equations almost 30 years later) that are, no offense to 
+my former professors, rather boring and tedious. The forecast over 
+the next five days or so, falls into the latter, rather boring.
+
+Things today look fairly similar to yesterday with a flat ridging / 
+zonal flow over the area. This means temperatures fairly similar to 
+yesterday (8 to 12 degrees), cloud cover similar to yesterday 
+(passing areas of mid to high clouds) and (noticing a pattern), wind 
+fairly similar to yesterday (light to moderate for most, but gusty 
+in westerly flow locations, like the lee of the Absarokas and 
+Casper). Humidity does look a bit higher than yesterday though, so 
+fire concerns should be a bit less (there had to be one difference).
+
+The one bit of rather measured excitement will occur late tonight 
+into tomorrow as a weak shortwave brushes by to the north. There 
+will be two main impacts. One will be the chance, although a small 
+one for some showers across northern Wyoming. The chance outside of 
+the models is very small through, generally less than 1 out of 5 
+with any amounts rather negligible. But even in the mountains, the 
+chance of greater than a tenth of an inch of precipitation is less 
+than 1 out of 10. All showers should be east of the area by mid 
+afternoon. The other impact will be for gusty wind across the area. 
+The 700 millibar winds only max out at around 30 to 35 knots, so 
+high wind is not expected. However, much of the area has at least a 
+3 out of 5 chance of wind gusts on Tuesday, with the strongest gusts 
+in the afternoon with wave passage and period of maximum diurnal 
+mixing. Wind should decrease at night as the wave moves away and the 
+atmosphere decouples.
+
+We then enter a boring period as strong ridging moves over the area 
+starting Wednesday and lasting at least into Friday. This means a 
+few pleasant days with sunshine and mild temperatures. Wind should 
+be light through most of the period for most locations. The 
+exception will be in the favored southwest flow locations, which may 
+see a gusty wind as the pressure gradient tightens ahead of the next 
+potential weather maker.
+
+And notice the word potential (aren't modifiers wonderful). Because, 
+as would be expected this far out, there is a fair amount of 
+uncertainty with the details. Different ensemble members are all 
+over the place, as well as the deterministic models. All guidance 
+has the ridge breaking down, although at different speeds. For 
+example, the European is faster and shows the Pacific system being a 
+little stronger, with the associated trough becoming negatively 
+tilted and bring a bit more wrap around moisture to northern 
+Wyoming. The GFS is much slower, holding the ridge and not 
+bringing the system in until Sunday night or Monday. The trough
+is also much weaker and having more of a west / southwesterly 
+flow upslope - downslope pattern with the precipitation, with 
+most falling in the western mountains. It also means a longer 
+period of above normal temperatures and gusty southwest wind; 
+with potentially elevated fire weather to portions of central 
+Wyoming. The European does tend to be too fast with Pacific 
+systems this far out, so the greater chance (about a 2 out of 3 
+chance) is for a slower arrival of the precipitation. Stay tuned
+as we get closer to next weekend as the details come into 
+better focus.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 1036 PM MST Sun Nov 8 2026
+
+VFR conditions are expected through the period. The breezy southwest 
+wind at KCPR will decrease early in the period but return by late 
+Monday morning. Otherwise wind will remain fairly light with gusts 
+under 20 knots. Other than passing high or orographic clouds, skies 
+will remain mostly clear. 
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC for 
+the latest information on smoke, icing, and turbulence forecasts.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Gerhardt
+AVIATION...Myers

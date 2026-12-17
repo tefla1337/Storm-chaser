@@ -1,0 +1,126 @@
+FXUS65 KRIW 060412
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1012 PM MDT Mon Oct 5 2026
+
+.KEY MESSAGES...
+
+- Daytime high temperatures remain 10 to 15 degrees above
+  seasonal normals through the week, with the potential for 
+  record or near-record temperatures.
+
+- Other than a few showers, producing little if any rain, over
+  the southwest-quarter of Wyoming Tuesday afternoon, 
+  conditions remain dry through the week.
+
+- Elevated fire weather conditions are possible Friday and
+  Saturday as gusty southwest wind increases over central
+  Wyoming ahead of an approaching weather system.
+
+- The next system pushes into the state late Saturday and Sunday
+  boosting the chances for mountain snow and valley rain.
+
+&&
+
+.UPDATE...
+Issued at 100 PM MDT Mon Oct 5 2026
+
+Little change to the short term forecast with temperatures
+pushing not only record high temperatures this afternoon, but 
+for the entire month of October. Highest confidence still reigns
+east of the Divide, mainly for the Bighorn Basin to 
+Johnson/Natrona Counties. Otherwise, critical fire weather 
+conditions still expected this afternoon as well. Not quite as 
+warm, but still above average for this time of year for the 
+remainder of the week and into the start of the weekend. For the
+system late Saturday and into Sunday, models are better 
+aligning with the deepening trough extending from a GOA low to 
+the Pacific Northwest. Where models diverge is whether it stays
+more closed or become a more progressive wave into early next 
+week. This will determine how fast it pushes east and its longer
+term impacts to the CWA. This will mainly be mountain snow 
+above 11-12kft and some valley rain. Any snow will remain above 
+any of the western passes. Stay tuned for updated forecasts in 
+the coming days.
+
+&&
+
+.DISCUSSION...
+Issued at 213 AM MDT Mon Oct 5 2026
+
+H5 ridging continues to push the main storm track well to the
+north across the US/Canada border, leaving most of the Rocky
+Mountain Region dry and very warm. With temperatures running 10
+to 15 degrees above normal, several record high temperatures are
+in jeopardy this afternoon. While ridging is in place, there is
+a weak trough passing by to the north, which will tighten the
+local pressure gradient. This will be enough to bring wind gusts
+up near 25 mph across the main wind corridor from RKS to CPR. 
+With dry air already in place, this will bring fire weather 
+conditions near critical this afternoon. Red Flag Warnings are 
+already in place, and no adjustments will be needed there. The 
+other note with this trough is that there's enough midlevel 
+moisture to spark some virga showers early this afternoon across
+the northern tier of counties of WY. Chances for actual 
+measurable precip are very low (<5%).
+
+Tuesday will be similar to today, with ridging being the main
+feature, keeping temperatures well above normal. Winds will be
+lower, as the northern weather system moves east quickly, with
+relaxing gradient. There is another trough moving into Colorado
+from northern California during the afternoon, which may bring
+virga showers to the southern counties, but again, due to very
+dry surface air, chances for any accumulation remains very low
+(<5%).
+
+The remainder of the week remains similar, with warm 
+temperatures continuing under the ridge. The next considerable 
+shift in the weather pattern still pointing to a deep trough 
+digging along the Rockies this weekend, with colder temperatures
+and a much better chance for precipitation. As noted yesterday,
+models have been a bit quick bringing this trough in, with 
+better chances leaning more toward Sunday.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z WEDNESDAY/...
+Issued at 1010 PM MDT Mon Oct 5 2026
+
+All terminals to be VFR through the forecast period within west-
+northwest flow aloft. A weak upper-level disturbance generating 
+thunderstorms over northeast Nevada late Monday evening slowly spins 
+to our south by late Tuesday. There appears to be enough instability 
+for weak convection between 21Z/Tuesday and 01Z/Wednesday over far 
+southwest Wyoming in vicinity of the disturbance. Surface winds will 
+be diurnally-driven, with southwest terminals seeing 7-11kt west to 
+northwest wind from mid-afternoon until around sunset Tuesday.
+
+Please see the Aviation Weather Center and/or CWSU ZDV and ZLC 
+for the latest information on smoke, icing, and turbulence 
+forecasts.
+
+&&
+
+.FIRE WEATHER...
+Issued at 557 PM MDT Mon Oct 5 2026
+
+There will be good RH recovery overnight as winds diminish 
+towards sunset Monday. The remainder of the week sees elevated
+fire weather conditions due to the low humidity, but winds will
+remain relatively light until Friday and Saturday.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+UPDATE...Lowe
+DISCUSSION...Straub
+AVIATION...CNJ/LaVoie
+FIRE WEATHER...Lowe

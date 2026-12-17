@@ -1,0 +1,107 @@
+FXUS65 KPIH 070555
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1055 PM MST Sun Dec 6 2026
+
+.KEY MESSAGES...
+
+- Mostly dry conditions until Wednesday, except for light snow
+  tomorrow afternoon/evening across the eastern highlands and
+  Snake Plain
+
+- Potential for fog and stratus increase due to inversion
+  conditions 
+
+- Chance of rain or snow increases Friday as low pressures
+  swings through the region
+
+&&
+
+.DISCUSSION...
+Issued at 1134 AM MST Sun Dec 6 2026
+
+High pressure will be in control for the most part until midweek.
+This allowed for clearing skies this morning, except for stratus
+and pockets of fog across portions of the Snake Plain, Magic
+Valley, and a few valleys across the southeast corner. The Blend
+of Models didn't handle things this morning in that regard, so
+leaned into the HRRR/REFS/RRFS cloud cover forecasts through
+Tuesday. Those models have all of this dissipating except for a
+few pockets along/close to the Snake River this afternoon.
+Confidence is low on that happening, and tried to leave those
+potential pockets in the grids, at least in terms of stratus.
+The models do have stratus/patchy freezing fog redeveloping
+along the Snake River overnight, and more widespread across the
+Upper Snake Plain into Island Park and Teton Valley. We did
+"beef up" fog and stratus potential in those areas tonight and
+Monday morning. For tomorrow afternoon through Tuesday, the
+Blend had a decent handle on stratus potential across the Upper
+Snake Plain, across Island Park, and in the Teton Valley.
+However, it seemed a bit low across the rest of the Magic Valley
+and Snake Plain. So we once again "beefed up" that potential.
+We will need to watch later tomorrow for light snow across the
+mountains of the eastern highlands, AND under the stratus deck
+farther north. A weak low drops south across eastern Idaho, and
+this looks a "seeder feeder" scenario where we will see light
+snow/flurries falling for the low cloud deck. It is also 
+expected that some light snow will fall across the mountains in
+the eastern highlands. We may have to watch on Tuesday as well
+for some light snow/flurries as high pressure rebuilds and
+moisture clips areas along the Divide. One last thing related to
+this is temperature inversions. Temperatures should remain on
+the cooler side, but even a bit more cool where those inversions
+set up and/or we see stratus and fog. Anywhere that remains
+within/above the inversion layer or they actually dissipate in
+the afternoon, look for highs in the mid 30s to near 40. Expect
+highs only in the 20s and lower 30s, otherwise. 
+
+For midweek, moisture streaming around the edge of the ridge is
+expected to produce light precipitation across portions of the
+central mountains and eastern highlands. If inversions/stratus
+holds, we may continue to see a potential issue with light
+snow/flurries from the stratus. The next best chance of more
+widespread moisture is Friday as low pressure swings across
+Canada and the northern U.S. We should see increasing winds and
+warmer temperatures ahead of the low, meaning the bulk of the
+moisture will fall as at least a mix across lower elevations and
+snow in the mountains. Precipitation amounts aren't terribly
+impressive right now, but the storm is several days out and we
+will see changes in the models likely daily until it gets closer
+in time.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z TUESDAY/...
+Issued at 1039 PM MST Sun Dec 6 2026
+
+Strong high pressure will continue to bring dry conditions and
+overall light winds tonight into early Monday. High pressure 
+with lingering low-level moisture will continue to bring IFR 
+CIGS/VIS with FG/FZFG/BR through the evening into tomorrow 
+afternoon for BYI and PIH. IDA will likely see MVFR/IFR 
+conditions as well with fog this evening through mid to late 
+tomorrow morning. SUN and DIJ will likely remain VFR overnight. 
+When SUN shifts to southerly winds tomorrow afternoon, some 
+lower-level moisture could move into SUN bringing IFR 
+conditions. However, the moisture layer is shallow and will 
+likely clear out near SUN before the wind direction switches 
+becoming southerly. Any lower CIGS/VIS for BYI should improve to
+VFR by early to mid tomorrow afternoon with increasing winds 
+and upper level clouds ahead of weak system that will move over 
+northern Idaho late Monday. Models are showing PIH holding on to
+the lower CIGS/VIS until mid to late afternoon tomorrow and 
+possibly into early evening tomorrow before becoming VFR. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...TW

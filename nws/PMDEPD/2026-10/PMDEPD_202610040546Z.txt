@@ -1,0 +1,143 @@
+FXUS02 KWBC 040546
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+146 AM EDT Sun Oct 4 2026
+
+Valid 12Z Wed Oct 07 2026 - 12Z Sun Oct 11 2026
+
+
+...Persistent Heavy Rainfall threat continues across the Gulf Coast
+into Southeast/Florida into Thursday...
+
+...Long Duration Late-Season Heat Wave Expected for California...
+
+
+...Guidance/Predictability Assessment...
+
+The latest models guidance continues to show good agreement
+regarding the persistence of the eastern U.S. troughing through the
+period, but spread increases in regard to the evolution of the 
+East Pacific trough. Some guidance supports a more amplified
+western trough and quicker erosion of the ridge, while other
+solutions maintain a stronger ridge, delaying cooler conditions. 
+This will also impact the timing and intensity of precipitation 
+developing across the Pacific Northwest into the northern Rockies. 
+Additionally, deterministic models continue to show differences 
+with the placement of the frontal boundary over the Gulf Coast into
+the Southeast and Florida, which impacts the placement of the 
+heaviest rainfall axis.
+
+A general multi-model blend is preferred for the forecast, with 
+increasing weight towards the ensemble means and AI guidance 
+towards days 5 through 7. This approach should help mitigate the 
+tendency for individual deterministic runs to become overly 
+amplified with smaller-scale shortwave features, while retaining 
+the signal for the western trough. 
+
+
+...Pattern Overview and Weather/Hazards Highlights...
+
+The large-scale pattern through the period will feature a
+pronounced mean trough over eastern U.S., ridging over western 
+U.S., and troughing over eastern Pacific. At the surface, a slow-
+moving frontal boundary should remain draped from the Gulf Coast
+into the Southeast and Florida through the weekend. Deep tropical
+moisture pooled along the boundary will support repeated rounds of
+showers and thunderstorms, particularly across Florida and adjacent
+portions of the Southeast. Training convection and high rainfall 
+rates could produce locally excessive rainfall, particularly where 
+storms repeatedly occur. Therefore, WPC Excessive Rainfall 
+Outlook continues to highlight a Marginal Risk for portions of
+Florida on Day 4/Thursday. The greatest heavy-rain potential should 
+gradually shift with the position of the front, but Florida remains
+the favored area for prolonged convection through Thursday. By the
+weekend, the axis of heavy rainfall shifts eastward along the Gulf
+Coast. 
+
+Across the Midwest into the Northeast, the persistent upper trough
+should maintain generally cooler conditions. Periodic shortwaves 
+rotating through the trough may produces areas of light showers, 
+particularly near frontal boundaries. Farther west, upper ridging 
+should continue to support above average temperatures. Highs in 
+the upper 90s to lower 100s will remain possible across portions of
+the Southwest and southern California. Warm overnight temperatures
+will also limit relief from the heat, leading to heat-related 
+illness concerns especially for those without adequate cooling and 
+hydration. See WPC's Key Messages for the California October Heat 
+Wave for additional information. The ridge should gradually weaken 
+and shift as the eastern Pacific trough becomes more amplified by 
+Friday. Additionally, as the trough continues to move inland, 
+precipitation chances increases into the weekend over Pacific 
+Northwest into the northern Rockies.
+
+
+
+Oudit
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

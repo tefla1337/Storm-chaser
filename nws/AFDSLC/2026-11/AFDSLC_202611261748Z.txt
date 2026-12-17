@@ -1,0 +1,80 @@
+FXUS65 KSLC 261748
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1048 AM MST Thu Nov 26 2026
+
+.KEY MESSAGES...
+
+- Dry conditions will persist for Thanksgiving Day with
+  temperatures near seasonal normals. Temperatures will be
+  increasingly mild for Friday, with maxes around 5-10F above
+  seasonal normals. 
+
+- A weak storm system will move across northern Utah late Friday
+  into Saturday, bringing generally light valley rain and mountain
+  snow to northern Utah and southwest Wyoming.
+
+- Dry conditions will return for the weekend with increasingly
+  mild temperatures, with an active pattern expected to return by
+  the middle of the upcoming week. 
+
+&&
+
+.DISCUSSION...High pressure is centered off the southern
+California coast his morning, bringing a dry northwest flow to
+Utah and southwest Wyoming. Seeing some high clouds from a 
+Pacific Northwest storm system passing well to the north of the 
+area, but otherwise conditions are tranquil with highs expected to
+be near seasonal normals once again.
+
+The ridge is expected to flatten during the day across the area
+tomorrow as a strong Pacific Northwest storm system approaches,
+bringing an increasing westerly flow, allowing for better mixing
+in currently inverted valleys and warmer temperatures, with maxes
+running 5-10F above seasonal normals. This trough is eventually
+expected to cross northern Utah and southwest Wyoming Friday night
+into Saturday morning, bringing light valley rain/mountain snow to
+northern portions of the area, primarily north of I-80. Overall,
+guidance is trending northward with the track of this system, thus
+limiting the southern extent of this precipitation. 
+
+Saturday's maxes should return to near normal for this time of
+year, but rebuilding high pressure will bring increasingly mild
+temperatures for the early part of the upcoming week. Guidance
+continues to indicate the potential of a more significant storm
+system to impact the area for the middle to latter part of the
+upcoming week, but a large subset of the guidance is indicating
+this might be an event primarily for southern Utah. Still,
+confidence in any solution remains low this far out. 
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions prevail through the TAF period under a 
+persistent deck of high level clouds. Southeasterly winds prevail 
+this morning, transitioning northwesterly around 20-21z, then 
+returning to a southeasterly flow regime after 03z. Valley haze 
+lingering across the Salt Lake Valley will continue to bring 
+slantwise VIS reductions, especially during sunrise/sunset.
+
+REST OF UTAH AND SOUTHWEST WYOMING... VFR conditions will persist 
+across all area terminals through the TAF period. Winds will largely 
+remain terrain driven and light through the period. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan	
+AVIATION...Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

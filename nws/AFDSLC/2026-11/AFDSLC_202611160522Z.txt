@@ -1,0 +1,112 @@
+FXUS65 KSLC 160522
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1022 PM MST Sun Nov 15 2026
+
+.KEY MESSAGES...
+
+- A cold system rich with Pacific moisture will bring widespread
+  rain and mountain snow to the region late Monday through
+  Tuesday.
+
+- An even colder system impacts the region Thursday into Friday,
+  with more substantial snowfall expected for all Utah mountains
+  given lower snow levels. Light accumulations could also make it
+  down to 5000 feet late Friday.
+
+- Coldest temperatures of the season are expected behind the late
+  week system, with freeze conditions possible for lower 
+  Washington County and the Zion National Park area on Saturday.
+ 
+&&
+
+.DISCUSSION...Dry and mild conditions continue overnight and 
+through a majority of Monday under increasing southwesterly flow 
+aloft ahead of our next weather system. High-res guidance
+indicates showery precipitation beginning across southwest Utah as
+early as Monday evening, with the bulk of moisture moving in mid-
+to-late Tuesday morning as the associated upper-level shortwave
+trough pivots into the Great Basin. Expect widespread
+precipitation to overspread the region with this moisture surge 
+Tuesday morning. A lull in activity is expected by early
+afternoon, ahead of a cold front passage late Tuesday afternoon 
+into the evening. A quick-moving band of heavy precipitation is 
+expected to accompany this frontal passage, with heaviest 
+precipitation rates favored mainly across northern Utah and 
+southwest Wyoming where dynamics will be maximized. High- res 
+guidance indicates a more disorganized, spotty line further south 
+into central and southern Utah late Tuesday. Shower activity will
+quickly dwindle behind the frontal passage, with most activity 
+wrapped up by Tuesday night.
+
+Snow levels will remain around 8000-9000 feet through a majority 
+of this storm, though snow levels drop to around 5500-6000 feet 
+behind the cold front passage late Tuesday. As such, snow
+accumulations are favored for Utah's mountains, particularly those
+above 8000 feet. Caution is advised for those traveling across
+high-elevation routes through this period, as accumulating snow is
+expected to bring dangerous travel conditions.
+
+A brief break in active weather is expected on Wednesday as a
+shortwave ridge traverses the region ahead of our next storm. Of 
+note, however, is the potential to finally reach a low of 32F or 
+less here in SLC on Wednesday morning; current guidance indicates 
+a 90% chance. This would be the first time SLC observes freezing 
+temperatures this season.
+
+Our late-week storm is still on track to be colder and longer
+duration, impacting the region beginning early Thursday through at
+least Friday night. There still remains a bit of uncertainty on 
+how quickly the colder airmass moves into the region, however,
+with ensembles indicating H7 temperatures ranging between -3 to 
+-8C Thursday afternoon. About 20% of models indicate this colder 
+scenario that could bring snow levels close to valley floors 
+Thursday night, while the rest indicate snow levels remaining more
+elevated through this period. This H7 temperature spread 
+decreases significantly on Friday morning, with models in good 
+agreement in temperatures around -8 to -9C, indicative of snow 
+levels near or below valley floors. All said, this system is 
+looking like it will bring more substantial snowfall to all Utah 
+mountains between Thursday and Friday. The one key uncertainty at 
+this point is if snow levels can drop quickly enough to result in 
+measurable snow down to valley levels. Will remain something to 
+monitor over the next few days.
+
+&&
+
+.AVIATION...KSLC...Winds generally anticipated to maintain a SE direction 
+overnight, picking up to around 10-15 kts out of the S late Monday 
+morning through the afternoon. VFR cloud cover generally above 14 
+kft will continue to stream through, with some lowering possible 
+after 00Z ahead of an approaching system. There is then around a 10% 
+to 20% chance of showers after around 09Z Tuesday.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR cloud cover largely above 
+14 kft or so will continue to stream through overhead through much 
+of the TAF period, with some CU development possible Monday 
+afternoon off of the terrain. Winds overnight will favor diurnally 
+normal to light and VRB, and then most terminals will see a favored 
+southerly component. Some modest gusts 20-25 kts will be possible at 
+more exposed terminals Monday afternoon. Cloud cover will start to 
+lower later Monday evening ahead of an approaching system, with 
+around a 10-30% chance of showers noted at southern terminals by the 
+end of the TAF period.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 9 PM Monday to 11 PM MST Tuesday 
+     for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Whitlam
+AVIATION...Warthen
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

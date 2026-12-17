@@ -1,0 +1,132 @@
+FXUS65 KSLC 171153 CCA
+AFDSLC
+
+Area Forecast Discussion...CORRECTED
+National Weather Service Salt Lake City UT
+453 AM MST Tue Nov 17 2026
+
+.KEY MESSAGES...
+
+- There is a marginal risk for excessive rainfall (level 1 of 4)
+  across southern Utah today, as a strong cold front sweeps 
+  through the region.
+ 
+- Winter Weather Advisories are in effect for the Wasatch, western
+  Uinta, and southern mountains where 4 to 10 inches of snow is
+  expected through tonight. A Winter Weather Advisory is also in 
+  effect for the Wasatch Back, where 1 to 4 inches of snow is 
+  expected. 
+
+- Another storm system will bring significant mountain snow
+  Thursday into Friday, with snow levels falling near to below
+  5000 feet by Friday. Another 6 to 12 inches of mountain snow,
+  with locally higher amounts near 2 feet for the upper
+  Cottonwoods and near Brian Head can be expected.
+
+- Freezing temperatures are increasing in probability for the 
+  Virgin River corridor near Zion National Park Saturday and 
+  Sunday mornings
+ 
+&&
+
+.DISCUSSION, Issued 958 PM MST Mon Nov 16 2026...
+A progressive shortwave trough currently translating
+through California and western NV will continue east overnight, 
+before becoming negatively-tilted as it ejects across the forecast
+area Tuesday through Tuesday night. The result will be widespread
+valley rain and mountain snow across much of the forecast area 
+through Tuesday, with snow levels likely falling to the benches of
+the Wasatch Front Tuesday evening. 
+
+As this wave approaches southwest Utah, increasing large scale
+forcing late tonight through Tuesday morning will result in
+widespread showers and occasional thunderstorms. The window for
+heaviest precipitation looks to be late morning through early
+afternoon as the low level baroclinic zone lifts through the 
+area. Instances of heavy rain will be possible, and given moist 
+antecedent conditions runoff should continue to be efficient. As 
+such there is a Slight Risk of Excessive Rainfall (level 1 of 4) 
+across much of southern Utah on Tuesday. Cooling temperatures
+through the afternoon will allow snow levels to fall from roughly
+8500 feet Tuesday morning to around 7000 feet by late afternoon.
+The ejecting upper trough axis will allow drier mid-level air to
+quickly spread into the area mid to late afternoon which will
+limit snowfall duration, however elevations above 8000 feet still
+look to pick up 4-8", and the going Winter Weather Advisory looks
+reasonable. 
+
+Northern Utah will likely see two periods of organized
+precipitation as this system lifts through the region. The initial
+round will be tied to the lifting baroclinic zone, and will likely
+be accompanied by embedded convection as it quickly crosses the 
+area midday. This will be followed by a period of more stratiform
+precipitation associated with the ejecting mid-level trough axis
+Tuesday afternoon/evening, with orographic precipitation 
+lingering through the evening potentially into the overnight 
+hours. Low level flow remains largely WNW to W through the evening
+which will likely limit orographic influence to some degree in 
+the upper Cottonwoods. Additionally, hi-res guidance indicates 
+the potential for lake enhanced showers late evening and 
+overnight, which would largely impact Davis/Weber Counties, and 
+perhaps northern Sale Lake. 
+
+In terms of snow levels, 700mb temperatures near -5C by late 
+afternoon will fall near -8C through the evening, which will 
+lower snow levels to the benches. It's not out of the question 
+snow levels fall to the valley floors at times before
+precipitation winds down, particularly in heavier bands. Any 
+accumulation will remain rate- driven and largely confined to 
+grassy/elevated surfaces given warm surface temperatures, with the
+exception of the upper benches. 
+ 
+A transient shortwave ridge will bring a temporary drying trend
+Wednesday, before the next upstream trough spreads inland
+Thursday. A fair amount of uncertainty remains regarding the
+evolution of this trough which will drive precip timing and
+amounts. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...Showers will continue to develop in the vicinity of the
+terminal through 19Z. A heavier area of rain will cross the
+terminal between 19-22Z, bringing MVFR conditions. After a break,
+another round of heavier rain will impact the terminal between
+02-06Z bringing MVFR conditions. There is a 40% chance rain will 
+mix with or change to snow after 03Z, which would bring an
+increased threat of IFR conditions. After 06Z lingering stratus
+may keep ceilings around 3500 feet AGL. Expect generally southerly
+winds to shift to the northwest around 19Z, though the wind
+forecast is low confidence today and unforecast wind shifts are
+likely. 
+
+
+REST OF UTAH AND SOUTHWEST WYOMING...Many terminals will see 
+periods of MVFR conditions between 15-22Z under heavier rainfall.
+While precipitation will gradually end across central and 
+southern Utah after 20Z, another round of heavier precipitation 
+will impact northern terminals between 00-06Z. Many northern
+terminals will see rain mix with or change to snow from South
+Valley Regional northward, bringing periodic MVFR to IFR 
+conditions. Precipitation will gradually end after 06Z, with some 
+stratus lingering near terminals.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 11 AM this morning to 11 AM MST 
+     Wednesday for UTZ108-110-111.
+
+     Winter Weather Advisory until 11 PM MST this evening for UTZ125.
+
+WY...None.
+&&
+
+$$
+
+Seaman/Kruse
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
