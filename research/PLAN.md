@@ -118,6 +118,22 @@ brief has a measured bias and a measured range.
     answers which question"). It uses whole runs of ECMWF HRES, which are 15 days long from September
     2024 (10 days from March to June 2024), so a 3-day window is complete at leads 3, 5 and 7 and a 7-day
     window at lead 7 in the 15-day runs, and at lead 3 only in the 10-day runs.
+  - **Scoring rules for question 4 (written Dec 16 before any result, with `pipeline/leadtime_score.py`; for
+    review before `score` runs; they fill what the bullets above leave open).** *Daily water:* the climo lane's
+    own daily rules on both history and cycles (`snotel_daily`, `alta_daily`), floor 0.2" (its water floor).
+    *Cuts:* the seasons through 2024–25 its 90%-coverage rule admits; under 8 such seasons a station has no tier
+    and is left out (its own rule; Atwater and Castle Peak). SNOTEL history before 2020–21 is added to
+    `research-data` with `backtest_fetch.py extend-snotel` before `score` runs. *Tiers are cumulative:* at each
+    threshold a cycle counts if it reached at least that tier and is shown if its paired signal did; a signal
+    is false if its paired cycle did not. *Pairing* takes every event above the floor on both sides (common ones
+    too) and every signal of the run; the observation-gap rule only takes a signal out of the false-alert count.
+    *Leads:* missed windows at 3, 5 and 7 (3-day) and 3 (7-day); false alerts at signal leads 3, 5, 6 and 7
+    (3-day) and 3 (7-day), each on its own. *A grouped event* is shown (or false) at every member, at none, or
+    split: three counts, never folded into one. *Columns* by run date: runs 2020–21 to 2024–25 pooled (the
+    headline), split beside it at the July 2022 QPF06 patch (it changed the 6 h totals at 54 to 168 h, these
+    leads), and 2025–26 held out; the version columns are context, too few to read alone. *Edge:* flagged on
+    cycles and on signals; "without" drops edge cycles from missed windows and edge signals from false alerts.
+    Question 1's bias is not recomputed here: `q1_blend.md` is printed beside it.
 - **Issue cutoff (changed after the probe, and again after ChatGPT's review of PR 11).** The rule stays:
   a lead-N forecast is what a scan could have read by 6 am Mountain time on the day N days before the
   first day S of the window. That is 13:00Z in standard time and 12:00Z in daylight time (from the second
