@@ -1,0 +1,209 @@
+# hrrr nearest cells and 3x3 blocks; grid=[1799, 1059, 21.1381, 237.2805]
+point,kind,name,lat,lon,elev_m,dj,di,cell_j,cell_i,cell_lat,cell_lon,km,model_hgt_m,hgt_minus_elev_m,hgt_read_from
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,-1,-1,636,502,40.55821,-111.65017,3.820,3043.6,376.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,-1,0,636,503,40.56233,-111.6151,3.740,2996.1,329.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,-1,1,636,504,40.56645,-111.58003,5.600,2819.7,152.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,0,-1,637,502,40.58485,-111.65561,1.667,2825.1,158.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,0,0,637,503,40.58898,-111.62052,1.476,2928.9,261.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,0,1,637,504,40.59309,-111.58544,4.422,2856.9,189.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,1,-1,638,502,40.6115,-111.66105,2.990,2833.6,166.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,1,0,638,503,40.61562,-111.62595,2.888,2692.6,25.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1308:UT:SNTL,snotel,Atwater,40.59124,-111.63775,2667,1,1,638,504,40.61974,-111.59085,5.071,2674.4,7.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,-1,-1,635,501,40.52744,-111.67979,4.973,3056.4,261.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,-1,0,635,502,40.53157,-111.64474,4.337,2932.0,137.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,-1,1,635,503,40.53569,-111.60968,5.555,2613.9,-181.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,0,-1,636,501,40.55408,-111.68524,2.811,2796.7,1.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,0,0,636,502,40.55821,-111.65017,1.405,3043.6,248.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,0,1,636,503,40.56233,-111.6151,3.745,2996.1,201.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,1,-1,637,501,40.58072,-111.69069,3.006,2816.4,21.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,1,0,637,502,40.58485,-111.65561,1.765,2825.1,30.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+766:UT:SNTL,snotel,Snowbird,40.56914,-111.65852,2795,1,1,637,503,40.58898,-111.62052,3.894,2928.9,133.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,-1,-1,741,538,43.49821,-110.9279,2.415,2410.8,-79.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,-1,0,741,539,43.50211,-110.89124,2.378,2028.9,-461.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,-1,1,741,540,43.506,-110.85458,4.831,1889.4,-600.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,0,-1,742,538,43.52479,-110.93328,1.888,2702.1,212.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,0,0,742,539,43.5287,-110.89661,1.840,2389.7,-100.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,0,1,742,540,43.53259,-110.85994,4.590,1983.7,-506.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,1,-1,743,538,43.55138,-110.93868,4.376,2676.5,186.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,1,0,743,539,43.55528,-110.90199,4.356,2849.3,359.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+689:WY:SNTL,snotel,Phillips Bench,43.51687,-110.91258,2490,1,1,743,540,43.55918,-110.8653,6.054,2191.6,-298.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,-1,-1,750,539,43.74136,-110.93976,4.330,2454.2,-367.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,-1,0,750,540,43.74526,-110.90297,4.282,2502.7,-319.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,-1,1,750,541,43.74915,-110.86618,5.981,2959.1,137.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,0,-1,751,539,43.76793,-110.94517,1.883,2525.8,-296.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,0,0,751,540,43.77184,-110.90837,1.771,2653.3,-168.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,0,1,751,541,43.77573,-110.87156,4.535,2907.1,85.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,1,-1,752,539,43.79451,-110.95059,2.487,2513.1,-308.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,1,0,752,540,43.79842,-110.91377,2.404,2482.9,-339.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1082:WY:SNTL,snotel,Grand Targhee,43.77933,-110.92783,2822,1,1,752,541,43.80231,-110.87695,4.818,2912.1,90.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,-1,-1,617,640,40.5209,-106.70773,3.211,3070.0,-164.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,-1,0,617,641,40.52359,-106.67244,1.574,3151.9,-82.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,-1,1,617,642,40.52627,-106.63715,3.553,2816.5,-417.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,0,-1,618,640,40.54773,-106.71128,3.151,3154.9,-79.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,0,0,618,641,40.55042,-106.67597,1.448,3101.6,-132.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,0,1,618,642,40.5531,-106.64066,3.499,2822.6,-411.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,1,-1,619,640,40.57456,-106.71483,5.247,3191.0,-43.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,1,0,619,641,40.57725,-106.67951,4.438,3059.8,-174.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+825:CO:SNTL,snotel,Tower,40.5374,-106.67655,3234,1,1,619,642,40.57993,-106.64418,5.462,2789.0,-445.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,-1,-1,587,663,39.77443,-105.79945,3.735,3272.1,-171.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,-1,0,587,664,39.77686,-105.7645,3.189,3315.3,-128.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,-1,1,587,665,39.77927,-105.72954,4.938,3349.1,-94.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,0,-1,588,663,39.8013,-105.80261,2.130,3593.3,149.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,0,0,588,664,39.80372,-105.76765,0.873,3512.2,68.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,0,1,588,665,39.80614,-105.73268,3.870,3684.5,240.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,1,-1,589,663,39.82816,-105.80578,3.622,3562.3,118.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,1,0,589,664,39.83058,-105.7708,3.056,3273.9,-170.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+335:CO:SNTL,snotel,Berthoud Summit,39.80364,-105.77786,3444,1,1,589,665,39.833,-105.73582,4.853,3451.0,7.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,-1,-1,581,660,39.60594,-105.88514,4.703,3362.5,-23.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,-1,0,581,661,39.60839,-105.85027,4.539,3508.9,122.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,-1,1,581,662,39.61083,-105.8154,6.090,3616.1,230.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,0,-1,582,660,39.6328,-105.88833,2.221,3431.3,45.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,0,0,582,661,39.63525,-105.85345,1.849,3718.1,332.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,0,1,582,662,39.63769,-105.81856,4.461,3901.9,515.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,1,-1,583,660,39.65966,-105.89151,2.396,3623.3,237.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,1,0,583,661,39.66211,-105.85662,2.056,3691.5,305.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+505:CO:SNTL,snotel,Grizzly Peak,39.64646,-105.8694,3386,1,1,583,662,39.66455,-105.82173,4.550,3464.7,78.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,-1,-1,583,659,39.6572,-105.9264,2.783,3627.2,149.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,-1,0,583,660,39.65966,-105.89151,1.884,3623.3,145.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,-1,1,583,661,39.66211,-105.85662,4.165,3691.5,213.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,0,-1,584,659,39.68406,-105.92961,2.551,3674.9,196.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,0,0,584,660,39.68652,-105.89471,1.521,3466.5,-11.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,0,1,584,661,39.68897,-105.8598,4.014,3455.6,-22.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,1,-1,585,659,39.71092,-105.93282,4.823,3650.7,172.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,1,0,585,660,39.71338,-105.8979,4.367,3670.7,192.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+602:CO:SNTL,snotel,Loveland Basin,39.67428,-105.90264,3478,1,1,585,661,39.71583,-105.86298,5.733,3603.8,125.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,-1,-1,576,650,39.44662,-106.21712,6.139,3630.8,430.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,-1,0,576,651,39.44917,-106.18234,4.544,3580.0,380.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,-1,1,576,652,39.4517,-106.14756,4.647,3340.8,140.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,0,-1,577,650,39.47348,-106.22042,4.544,3460.8,260.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,0,0,577,651,39.47602,-106.18563,1.897,3418.3,218.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,0,1,577,652,39.47856,-106.15084,2.132,3331.9,131.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,1,-1,578,650,39.50033,-106.22373,4.647,3318.6,118.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,1,0,578,651,39.50288,-106.18893,2.133,3169.8,-30.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+415:CO:SNTL,snotel,Copper Mountain,39.48917,-106.17154,3200,1,1,578,652,39.50542,-106.15412,2.344,3127.1,-72.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,-1,-1,560,630,38.96419,-106.85544,4.302,3497.2,-10.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,-1,0,560,631,38.96692,-106.82092,4.076,3712.7,204.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,-1,1,560,632,38.96964,-106.7864,5.720,3637.8,129.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,0,-1,561,630,38.99103,-106.85896,2.027,3783.8,275.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,0,0,561,631,38.99376,-106.82443,1.488,3568.2,60.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,0,1,561,632,38.99648,-106.7899,4.280,3686.3,178.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,1,-1,562,630,39.01786,-106.86249,2.775,3891.2,383.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,1,0,562,631,39.0206,-106.82794,2.410,3401.3,-106.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+1326:CO:SNTL,snotel,Castle Peak,39.00074,-106.83912,3508,1,1,562,632,39.02332,-106.7934,4.681,3301.0,-207.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,-1,-1,562,636,39.03412,-106.65518,5.942,3779.4,557.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,-1,0,562,637,39.03679,-106.62062,4.367,3636.1,414.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,-1,1,562,638,39.03946,-106.58606,4.565,3852.0,630.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,0,-1,563,636,39.06096,-106.65863,4.372,3659.6,437.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,0,0,563,637,39.06364,-106.62406,1.699,3478.9,256.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,0,1,563,638,39.0663,-106.58949,2.157,3660.8,438.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,1,-1,564,636,39.08781,-106.66209,4.575,3366.1,144.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,1,0,564,637,39.09048,-106.6275,2.168,3472.7,250.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+542:CO:SNTL,snotel,Independence Pass,39.07543,-106.61154,3222,1,1,564,638,39.09315,-106.59291,2.543,3636.5,414.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,-1,-1,636,501,40.55408,-111.68524,4.735,2796.7,-148.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,-1,0,636,502,40.55821,-111.65017,2.328,3043.6,98.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,-1,1,636,503,40.56233,-111.6151,2.530,2996.1,51.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,0,-1,637,501,40.58072,-111.69069,4.469,2816.4,-128.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,0,0,637,502,40.58485,-111.65561,1.725,2825.1,-119.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,0,1,637,503,40.58898,-111.62052,1.988,2928.9,-16.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,1,-1,638,501,40.60736,-111.69614,5.958,2628.9,-316.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,1,0,638,502,40.6115,-111.66105,4.301,2833.6,-111.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+CLN-STAKE,stake,Alta-Collins study plot,40.577,-111.638,2945,1,1,638,503,40.61562,-111.62595,4.413,2692.6,-252.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,-1,-1,636,501,40.55408,-111.68524,4.735,2796.7,-102.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,-1,0,636,502,40.55821,-111.65017,2.328,3043.6,144.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,-1,1,636,503,40.56233,-111.6151,2.530,2996.1,97.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,0,-1,637,501,40.58072,-111.69069,4.469,2816.4,-82.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,0,0,637,502,40.58485,-111.65561,1.725,2825.1,-73.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,0,1,637,503,40.58898,-111.62052,1.988,2928.9,29.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,1,-1,638,501,40.60736,-111.69614,5.958,2628.9,-270.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,1,0,638,502,40.6115,-111.66105,4.301,2833.6,-65.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ALTA,resort,Alta,40.577,-111.638,2899,1,1,638,503,40.61562,-111.62595,4.413,2692.6,-206.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,-1,-1,635,501,40.52744,-111.67979,4.910,3056.4,-20.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,-1,0,635,502,40.53157,-111.64474,3.935,2932.0,-145.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,-1,1,635,503,40.53569,-111.60968,4.983,2613.9,-463.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,0,-1,636,501,40.55408,-111.68524,3.083,2796.7,-280.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,0,0,636,502,40.55821,-111.65017,0.938,3043.6,-33.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,0,1,636,503,40.56233,-111.6151,3.199,2996.1,-80.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,1,-1,637,501,40.58072,-111.69069,3.588,2816.4,-260.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,1,0,637,502,40.58485,-111.65561,2.062,2825.1,-251.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWBIRD,resort,Snowbird,40.56645,-111.65258,3077,1,1,637,503,40.58898,-111.62052,3.688,2928.9,-148.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,-1,-1,743,539,43.55528,-110.90199,5.113,2849.3,-220.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,-1,0,743,540,43.55918,-110.8653,4.001,2191.6,-878.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,-1,1,743,541,43.56306,-110.82861,4.871,1912.7,-1157.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,0,-1,744,539,43.58187,-110.90737,3.345,2891.3,-178.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,0,0,744,540,43.58577,-110.87067,1.028,2719.0,-351.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,0,1,744,541,43.58965,-110.83396,2.962,2139.5,-930.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,1,-1,745,539,43.60845,-110.91276,3.754,2696.8,-373.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,1,0,745,540,43.61235,-110.87604,1.990,2708.6,-361.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-JACKSON,resort,Jackson Hole,43.595,-110.87,3070,1,1,745,541,43.61624,-110.83932,3.417,2558.6,-511.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,-1,-1,751,538,43.76402,-110.98197,4.622,2213.8,-793.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,-1,0,751,539,43.76793,-110.94517,2.302,2525.8,-481.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,-1,1,751,540,43.77184,-110.90837,2.660,2653.3,-353.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,0,-1,752,538,43.79059,-110.9874,4.305,2258.6,-748.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,0,0,752,539,43.79451,-110.95059,1.571,2513.1,-493.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,0,1,752,540,43.79842,-110.91377,2.061,2482.9,-524.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,1,-1,753,538,43.81716,-110.99283,5.792,2176.3,-830.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,1,0,753,539,43.82108,-110.95601,4.181,2419.0,-588.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-TARGHEE,resort,Grand Targhee,43.787,-110.934,3007,1,1,753,540,43.82499,-110.91917,4.389,2715.1,-291.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,-1,-1,614,638,40.43502,-106.76762,2.988,2677.2,-528.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,-1,0,614,639,40.43773,-106.73237,2.158,3003.2,-202.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,-1,1,614,640,40.44042,-106.69712,4.285,3091.7,-114.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,0,-1,615,638,40.46185,-106.77118,2.422,2669.3,-536.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,0,0,615,639,40.46455,-106.73592,1.263,2974.1,-231.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,0,1,615,640,40.46725,-106.70066,3.912,3042.6,-163.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,1,-1,616,638,40.48867,-106.77474,4.559,2542.6,-663.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,1,0,616,639,40.49138,-106.73947,4.063,2816.7,-389.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-STEAMBOAT,resort,Steamboat,40.455,-106.744,3206,1,1,616,640,40.49408,-106.70419,5.497,3035.8,-170.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,-1,-1,568,627,39.17061,-106.98754,3.889,3350.3,380.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,-1,0,568,628,39.17338,-106.95293,1.865,3290.1,320.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,-1,1,568,629,39.17614,-106.91831,3.136,3080.4,110.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,0,-1,569,627,39.19744,-106.99112,3.639,2805.1,-164.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,0,0,569,628,39.20021,-106.9565,1.266,2721.7,-248.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,0,1,569,629,39.20297,-106.92187,2.821,2645.0,-325.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,1,-1,570,627,39.22427,-106.99471,5.419,2665.6,-304.4,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,1,0,570,628,39.22705,-106.96007,4.210,2618.7,-351.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS,resort,Aspen Snowmass,39.19,-106.95,2970,1,1,570,629,39.22981,-106.92543,4.907,2531.1,-438.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,-1,-1,567,627,39.14377,-106.98396,4.206,3700.8,211.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,-1,0,567,628,39.14654,-106.94936,2.959,3477.9,-11.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,-1,1,567,629,39.1493,-106.91476,4.221,3124.1,-364.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,0,-1,568,627,39.17061,-106.98754,2.989,3350.3,-138.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,0,0,568,628,39.17338,-106.95293,0.042,3290.1,-198.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,0,1,568,629,39.17614,-106.91831,3.010,3080.4,-408.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,1,-1,569,627,39.19744,-106.99112,4.264,2805.1,-683.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,1,0,569,628,39.20021,-106.9565,3.041,2721.7,-767.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-SNOWMASS-PLUME,resort,Aspen Snowmass (Utah plume point),39.173,-106.953,3489,1,1,569,629,39.20297,-106.92187,4.279,2645.0,-844.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,-1,-1,590,663,39.85502,-105.80894,2.793,3243.6,94.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,-1,0,590,664,39.85745,-105.77395,2.005,3195.9,46.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,-1,1,590,665,39.85986,-105.73896,4.270,3226.0,77.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,0,-1,591,663,39.88188,-105.81211,2.440,2939.5,-209.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,0,0,591,664,39.88431,-105.77711,1.475,2934.3,-214.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,0,1,591,665,39.88673,-105.7421,4.048,3029.5,-119.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,1,-1,592,663,39.90874,-105.81528,4.701,2789.0,-360.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,1,0,592,664,39.91117,-105.78026,4.280,2800.3,-348.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-WINTERPARK,resort,Winter Park,39.87293,-105.786,3149,1,1,592,665,39.91359,-105.74524,5.703,3030.3,-118.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,-1,-1,581,659,39.60348,-105.92,4.711,3156.1,-539.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,-1,0,581,660,39.60594,-105.88514,2.654,3362.5,-333.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,-1,1,581,661,39.60839,-105.85027,3.144,3508.9,-187.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,0,-1,582,659,39.63034,-105.9232,4.063,3316.4,-379.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,0,0,582,660,39.6328,-105.88833,1.165,3431.3,-264.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,0,1,582,661,39.63525,-105.85345,2.049,3718.1,22.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,1,-1,583,659,39.6572,-105.9264,5.367,3627.2,-68.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,1,0,583,660,39.65966,-105.89151,3.696,3623.3,-72.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-ABASIN,resort,Arapahoe Basin,39.6287,-105.87581,3696,1,1,583,661,39.66211,-105.85662,4.062,3691.5,-4.5,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,-1,-1,576,651,39.44917,-106.18234,3.590,3580.0,146.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,-1,0,576,652,39.4517,-106.14756,3.348,3340.8,-93.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,-1,1,576,653,39.45423,-106.11278,5.245,3728.2,294.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,0,-1,577,651,39.47602,-106.18563,1.785,3418.3,-15.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,0,0,577,652,39.47856,-106.15084,1.225,3331.9,-102.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,0,1,577,653,39.48109,-106.11605,4.220,3485.0,51.0,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,1,-1,578,651,39.50288,-106.18893,3.387,3169.8,-264.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,1,0,578,652,39.50542,-106.15412,3.128,3127.1,-306.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-COPPER,resort,Copper Mountain,39.47859,-106.16511,3434,1,1,578,653,39.50794,-106.11932,5.108,3581.8,147.8,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,-1,-1,566,629,39.12247,-106.91121,5.040,3021.7,-200.3,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,-1,0,566,630,39.12522,-106.87661,3.043,3335.2,113.2,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,-1,1,566,631,39.12795,-106.84202,3.335,2934.1,-287.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,0,-1,567,629,39.1493,-106.91476,4.194,3124.1,-97.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,0,0,567,630,39.15205,-106.88015,1.206,2937.4,-284.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,0,1,567,631,39.15479,-106.84554,1.821,2830.1,-391.9,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,1,-1,568,629,39.17614,-106.91831,5.271,3080.4,-141.6,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,1,0,568,630,39.17889,-106.88369,3.413,2772.9,-449.1,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
+R-HIGHLANDS,resort,Aspen Highlands,39.15136,-106.86619,3222,1,1,568,631,39.18163,-106.84907,3.675,2545.3,-676.7,hrrr.20201202/conus/hrrr.t12z.wrfsfcf06.grib2
