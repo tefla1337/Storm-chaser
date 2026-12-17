@@ -80,6 +80,25 @@ Every call that could change a decision goes in `live/` before the storm, using 
 template, and gets verified after. Lessons go back into the playbook with their evidence
 tag updated.
 
+## Live questions (sky tonight, snow tomorrow, the NWS forecast)
+Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 16 2026):
+1. `git clone -q --depth 1 -b flow https://github.com/tefla1337/Storm-chaser sc-flow`, then read the site's
+   section of `sc-flow/latest/nws.md` (e.g. `sed -n '/^## CLN/,/^## /p' sc-flow/latest/nws.md`).
+2. If its fetch time is more than ~1 h old or the site is marked STALE or not refreshed, dispatch the flow
+   workflow and wait for that run, not the previous one, to complete (~3–6 min):
+   ```
+   T=$(date -u -d '-10 sec' +%FT%TZ); GH_TOKEN= gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/dispatches -f ref=main
+   for i in $(seq 20); do sleep 30; GH_TOKEN= gh api 'repos/tefla1337/Storm-chaser/actions/workflows/flow.yml/runs?event=workflow_dispatch&per_page=5' \
+     --jq "[.workflow_runs[] | select(.created_at > \"$T\" and .status == \"completed\")] | length" | grep -qv '^0$' && break; done
+   ```
+   Then `rm -rf sc-flow`, clone again and re-check the site's fetch time. If it is still old, say so and go
+   to step 3.
+3. Only then fall back to api.weather.gov directly (the cell is on the page:
+   `https://api.weather.gov/gridpoints/<WFO>/<x>,<y>/forecast`). Never quote a weather.gov page without its
+   issue time.
+4. In the answer, say "NWS grid issued <time>", and the cell height if it differs much from the site's
+   (both are printed; on Dec 17 the Jackson cell sat ~2,400 ft below Rendezvous Bowl).
+
 ## Brief format
 Lead with the decision. Keep it short.
 
