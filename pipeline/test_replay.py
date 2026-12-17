@@ -295,7 +295,8 @@ for rid, site, d0, snow in (("R01", "CLN", dt.date(2025, 1, 1), [5.0, 1.0, 1.0])
         m = (d0 + k * D1).isoformat()
         base.append({"replay_id": rid, "site": site, "kind": "snow_morning", "date": m, "asnow_in": f"{snow[k - 1]}"})
         base.append({"replay_id": rid, "site": site, "kind": "snotel_day", "date": m, "qmd_p10_in": "0.1",
-                     "qmd_p50_in": "0.3", "qmd_p90_in": "0.55"})
+                     "qmd_p50_in": "0.3", "qmd_p90_in": "0.55",   # made-up contiguous 06Z-06Z days
+                     "valid_start_utc": f"{d0 + k * D1}T06Z", "valid_end_utc": f"{d0 + (k + 1) * D1}T06Z"})
 water = {"1308:UT:SNTL": {dt.date(2025, 1, 2): 0.5, dt.date(2025, 1, 3): 0.2, dt.date(2025, 1, 4): 0.0},
          "766:UT:SNTL": {dt.date(2025, 1, 2): 0.7, dt.date(2025, 1, 3): 0.2, dt.date(2025, 1, 4): 0.0}}
 rows = [
@@ -310,7 +311,7 @@ rows = [
      "water_lo": "0.0", "water_hi": "0.2", "snow_ml": "1", "snow_lo": "0", "snow_hi": "3", "snow_from": "2025-01-12", "snow_to": "2025-01-13"},
 ]
 resort = r.read_resort([HERE / "fixtures" / "replay" / "resort_record.csv"])
-check(resort[("Alta", dt.date(2025, 1, 13))] is None and resort[("Steamboat Summit", dt.date(2025, 1, 3))] is None
+check(resort[("Alta", dt.date(2025, 1, 13))] is None and resort[("Steamboat", dt.date(2025, 1, 3))] is None
       and resort[("Alta", dt.date(2025, 1, 2))] == 8, "resort record: a missing or estimated morning reads as no report")
 for real in ("resort_daily_snow.csv", "resort_daily_snow_wy_ut.csv"):
     c = r.resort_columns(tmp / real)  # set Dec 17 2026 to the files' real header: resort,date,snow_in,estimated
@@ -334,16 +335,24 @@ check(abs(b["blend_water"] - 0.6) < 1e-9 and b["blend_water_hit"] is None and b[
 check(sorted((x["replay_id"], x["day"], x["hit"]) for x in days if x["replay_id"] == "R01")
       == [("R01", 1, False), ("R01", 2, True), ("R01", 3, False)],
       "NBM p10-p90 on single days D+1, D+2, D+3, each beside that day's SNOTEL")
-check(not c_["counted"] and c_["reason"] == "a morning not reported", "an estimated morning makes the row unscorable")
+check(not c_["counted"] and c_["reason"] == "a morning not reported" and r.RESORT_NAME["STORM"] == "Steamboat"
+      and ("Steamboat", dt.date(2025, 1, 3)) in resort, "an estimated morning makes the row unscorable (the fixture names the resort as the scorer does)")
 check(not d_["counted"] and d_["set"] == "surprise", "a missing morning makes the row unscorable; ISO dates accepted")
 check(r.membership(a, 6) == "both" and r.membership(b, 3) == "reported_only" and r.membership(b, 6) == "" and r.membership(a, 12) == "",
       "6\"+, 3\"+ and 12\"+ membership on forecast snow_ml or reported")
-check(a["recognized"] and a["leak_guess"] == "no" and not b["recognized"],
-      "leak check: recognized = the year was named; the 20% guess is carried apart")
-pub = r.public_row(a)
+check(a["recognized"] is True and a["leak_guess"] == "no" and b["recognized"] is None and c_["recognized"] is None
+      and (r.tri("yes"), r.tri("No "), r.tri(""), r.tri(None)) == (True, False, None, None),
+      "leak check: recognized = the year was named; a missing flag is not joined (None), never 'no'")
+check(r.public_row(b)[r.PUBLIC_COLS.index("recognized")] == "", "public row: a replay with no leak check shows a blank, not 'no'")
+stk = {"Alta": {dt.date(2025, 1, 2): 8.0}}
+pub = r.public_row(a, stk)
 b9 = dict(b, obs_snow=9.0)
-check(pub[r.PUBLIC_COLS.index("obs_snow_single_morning_6in_plus")] == "8" and r.public_obs(b9) == "" and r.public_obs(b) == ""
-      and "3" not in r.public_row(b)[11:], "public row: an observed amount only for a single 6\"+ morning, never a 2-day sum")
+check(pub[r.PUBLIC_COLS.index("obs_snow_single_morning_6in_plus")] == "8" and r.public_obs(b9, stk) == "" and r.public_obs(b, stk) == ""
+      and "3" not in r.public_row(b, stk)[11:], "public row: an observed amount only for a single 6\"+ morning, never a 2-day sum")
+check(r.public_obs(a) == "" and r.public_obs(a, {}) == "" and r.public_obs(a, {"Alta": {dt.date(2025, 1, 2): 7.0}}) == ""
+      and r.public_obs(a, {"Alta": {dt.date(2025, 1, 3): 8.0}}) == "" and r.public_obs(a, {"Snowbird": {dt.date(2025, 1, 2): 8.0}}) == ""
+      and r.public_row(a)[r.PUBLIC_COLS.index("obs_snow_single_morning_6in_plus")] == "",
+      "public row: a 6\"+ morning is shown only on an exact resort, morning and amount match in the public stakes file")
 check(pub[r.PUBLIC_COLS.index("recognized")] == "yes" and pub[r.PUBLIC_COLS.index("leak_guess_within_20pct")] == "no",
       "public row carries recognized and the guess column apart")
 check(len(pub) == len(r.PUBLIC_COLS) and len(r.private_row(a)) == len(r.PRIVATE_COLS), "row widths match headers")
@@ -384,8 +393,62 @@ else:
     check(r.SLICES_FROM.startswith("mirror of PR 51") and r.SLICE_REGION == r.bs.REGION and r.lead_slice(1) == "lead 1"
           and r.lead_slice(2) == "lead 2-3" and r.lead_slice(0) is None, "PR 51 not merged here: the mirror is used")
 
-md_ = r.summary_md(sc, [{"region": "all", "season": "all", "stratum": "storm", "share": "0.4"}], days)
-check("Surprise set" in md_ and "Main set" in md_ and "Primary: all replays" in md_ and "Sensitivity (decides nothing)" in md_
+# ---- review of PR 63 (Dec 17 2026): five errors, each with its check
+# 1. no snow baseline row for a stake whose report clock is not confirmed (Copper), in `baseline` and in `score`
+check(r.snow_window(J, "06", "05:00", J + D1, "CO070") == (None, r.UNCONFIRMED) and r.snow_window(J, "06", "05:00", J + D1, "SCEC2")[1] is None
+      and "not confirmed at the resort" in next(x for x in obs_cfg["reports"]["CO070"] if x.get("primary"))["confidence"],
+      "Copper: obs.json still says its report time is not confirmed, so no NBM snow row is built (re-read CLOCK_UNCONFIRMED if this fails)")
+cu = dt.date(2025, 1, 2).isoformat()
+cbase = base + [{"replay_id": "R02", "site": "CO070", "kind": "snow_morning", "date": cu, "asnow_in": "2.0"}]
+kept, ndrop = r.confirmed_clock_only(cbase)
+crow = dict(rows[2], site="CO070", snow_from="day 1", snow_to="day 1")
+cres = {**resort, ("Copper Mountain", dt.date(2025, 1, 2)): 4.0}
+cs = r.score_rows([crow], r.read_picks(picks_csv), cbase, cres, water, obs_cfg)[0][0]
+check(ndrop == 1 and len(kept) == len(base) and cs["counted"] and cs["hit"] and cs["blend_snow"] is None and cs.get("closer") is None,
+      "score: a Copper snow row in an older baseline file is dropped and counted; the row is scored, with no NBM beside it")
+# 2. lead-2 NBM water: the 06z run's D+2 period ends 06Z, its D+3 period starts 12Z; that sum is not paired
+gbase = [dict(x) for x in base]
+for x in gbase:
+    if x["kind"] == "snotel_day" and x["replay_id"] == "R01" and x["date"] == "2025-01-04":
+        x["valid_start_utc"], x["valid_end_utc"] = "2025-01-04T12Z", "2025-01-05T12Z"
+ga, gb = r.score_rows(rows[:2], r.read_picks(picks_csv), gbase, resort, water, obs_cfg)[0]
+check(gb["blend_water"] is None and gb["blend_water_gap"] and gb.get("blend_water_err") is None and gb["water_counted"]
+      and not ga["blend_water_gap"] and abs(ga["blend_water"] - 0.3) < 1e-9 and not b["blend_water_gap"]
+      and r.contiguous([{"valid_end_utc": "a"}, {"valid_start_utc": "a"}]) and not r.contiguous([{}, {}]),
+      "water lead 2: periods with a 6 h hole (or no stated times) are not added into the paired NBM bias; single days stay")
+gmd = r.summary_md([ga, gb], [], [])
+check("Left out of the NBM pairing: 1 multi-day rows" in gmd and "on 1 paired rows" in gmd, "summary counts the lead-2 sums left out")
+# 4. water is filtered on its own; the sensitivity table covers water; a missing leak flag is pending, not "no"
+wonly = [dict(x, counted=False) for x in sc]
+wmd = r.summary_md(wonly, [], days)
+check(wmd.split("## Surprise set")[0].count("### Water (SNOTEL)") == 1 and "No counted snow rows." in wmd and "Our range hit 1/2" in wmd,
+      "summary: water is reported where no snow row counts")
+md_ = r.summary_md(sc, [], days)
+check("Sensitivity (decides nothing): PENDING" in md_ and "without recognized and in_sample" not in md_.split("## Main set")[1]
+      and "no leak check joined 2" in md_, "summary: no leak check joined (the frozen rows have no `recognized`): sensitivity pending, not printed")
+lk = {"R01": {"recognized": "yes", "leak_guess_within_20pct": "no"}, "R02": {"recognized": "no"}, "R03": {"recognized": "no"}}
+scl, daysl = r.score_rows(rows, r.read_picks(picks_csv), base, resort, water, obs_cfg, lk)
+mdl = r.summary_md(scl, [], daysl)
+main_md = mdl.split("## Main set")[1].split("## Surprise set")[0]
+sens = main_md.split("### Sensitivity (decides nothing): without recognized and in_sample replays")
+check(all(x["recognized"] is True for x in scl[:2]) and scl[2]["recognized"] is False and "PENDING" not in mdl and len(sens) == 2
+      and "Our range hit 1/2" in sens[0] and "### Water (SNOTEL)" in sens[1] and "No counted water rows." in sens[1]
+      and "on day 1 alone" in sens[0] and "on day 1 alone" not in sens[1]
+      and {d["recognized"] for d in daysl if d["replay_id"] == "R01"} == {True},
+      "summary: with the leak check joined by replay, the sensitivity table drops recognized (R01) and in_sample (R02) replays from snow, water and the NBM day table")
+# 5. reweighted: within a replay first, then region x stratum cells by eligible region-days
+rw = [{"region": "Colorado", "stratum": "storm", "replay_id": "C1", "hit": False} for _ in range(5)] \
+    + [{"region": "Utah", "stratum": "storm", "replay_id": "U1", "hit": True}]
+shr = [{"region": reg, "season": "all", "stratum": "storm", "eligible_days": "100", "share": "0.5"} for reg in ("Colorado", "Utah")] \
+    + [{"region": "all", "season": "all", "stratum": "storm", "eligible_days": "200", "share": "0.5"},
+       {"region": "Utah", "season": "2024-25", "stratum": "storm", "eligible_days": "999", "share": "0.5"}]
+check(r.reweighted(rw, shr).startswith("50% over 2 of 2") and r.reweighted(rw, [dict(x, eligible_days="300") if x["region"] == "Utah" else x for x in shr]).startswith("75%")
+      and r.reweighted(rw + [{"region": "Utah", "stratum": "storm", "replay_id": "U2", "hit": False}], shr).startswith("25%")
+      and r.reweighted(rw[:5] + [{"region": "Colorado", "stratum": "storm", "replay_id": "C2", "hit": True}], shr).startswith("50% over 1 of 2")
+      and "no counted replay in: Utah storm" in r.reweighted(rw[:5], shr) and r.reweighted(rw, []) == "no rows",
+      "reweighted: a five-site Colorado replay weighs as one replay; cells weighted by eligible region-days, not pooled rows")
+md_ = r.summary_md(sc, shr, days, ["a note"])
+check("- a note" in md_ and "Surprise set" in md_ and "Main set" in md_ and "Primary: all replays" in md_ and "Sensitivity (decides nothing)" in md_
       and "thin: counts only" in md_ and "No significance test" in md_ and "FINDING" not in md_ and "binomial" not in md_
       and "12\"+ slice" in md_ and "never graded" in md_, "summary: primary all replays, sensitivity table, no test, 12\"+ description only")
 check(r.resolve_day("day 2", D) == D + 2 * D1 and r.resolve_day("2024-12-20", D) == dt.date(2024, 12, 20), "day N tokens")

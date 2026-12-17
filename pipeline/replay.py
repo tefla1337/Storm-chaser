@@ -12,6 +12,7 @@ list, picker, packet builder, the NBM baseline and the scorer. Standard library,
                                                   excluded cases (their ids carry years, so no packet lists them)
   score    --rows R --picks P --baseline B --snotel S --resort F [--resort F2] --main MAIN
            --private OUT_PRIVATE --public OUT_PUBLIC --summary OUT_MD [--shares strata_shares.csv]
+           [--stakes RD/stakes/resort_days_6in.csv] [--leak leak.csv]
 RD = a checkout of the research-data branch (blend/, backtest/, hrrr/, stakes/); MAIN = a checkout of this repo.
 
 UNIT (PLAN §7): a replay = one region and one issue day D, issued as at 09:30 MT on D. Per site two rows: lead 1 =
@@ -74,12 +75,17 @@ BASELINE (`baseline`, PLAN §7 "Baseline, the raw Blend"): ONE fixed run for eve
     to f036 and 6 h periods ending 00/06/12/18Z; a morning is tiled with them, and a snow row is KEPT ONLY where
     periods start and end exactly on the report hour (e.g. 05:00 MST = 12Z all three mornings; Alta 04:00 MST = 11Z
     morning D+1 only, from the hourly periods). Rows left out, by reason (baseline_left_out.csv): "no confirmed
-    report clock" (no report_mt in obs.json: Winter Park, Snowmass), "periods do not start and end on the report
-    hour", "record missing in the 06z run". No snow range: summed percentiles are not a percentile.
+    report clock" (no report_mt in obs.json: Winter Park, Snowmass), "report clock not confirmed at the resort"
+    (CLOCK_UNCONFIRMED: Copper, whose 05:00 is Aybars's and obs.json says is not confirmed), "periods do not start
+    and end on the report hour", "record missing in the 06z run". `score` also drops and counts any snow baseline
+    row of a CLOCK_UNCONFIRMED site in a baseline file written before that rule (replay-data 3119ef6 holds 36).
+    No snow range: summed percentiles are not a percentile.
   Water: qmd of the stored 06z run, per SNOTEL day S (08Z S .. 08Z S+1) the period ending 06Z S+1 (-2 h, §1's
     matched period) where the run has one (to f090), else the nearest, ending 12Z S+1 (+4 h). p50 for every day;
     p10-p90 as the NBM's water range on single days only. The lead-2 row's NBM water = the two days' p50s added
-    (a point value, not a two-day median), with no range beside it.
+    (a point value, not a two-day median), with no range beside it, AND ONLY where the two periods are contiguous.
+    In the 06z run they are not: D+2 ends 06Z on D+3 and D+3 starts 12Z on D+3 (a 6 h hole), so `score` leaves
+    that sum out of the paired NBM water bias and counts it; the single-day rows and ranges stay.
 
 SCORE: the live rules (score_forecasts.py): snow against the resort's own report on reported mornings only (any
 morning missing or not "reported" makes the row unscorable), counted only with explicit snow_lo..snow_hi; hit =
@@ -89,9 +95,15 @@ code is present, else the mirror below of scorecard/slices bbbe98b: 6"+, 3"+ (th
 description only (rows, storms, membership). NO SIGNIFICANCE TEST on this batch (PLAN §7): every number is a
 description. "Closer than the NBM" = absolute error of our ml against the NBM's on paired rows, counted per storm
 (storms where most rows were closer / not / split) as a description. Primary sample = all replays; the same tables
-without recognized and in_sample replays are a sensitivity table that decides nothing. Leak check columns in the
-rows file: `recognized` (the leak-check session named the year) and `leak_guess_within_20pct` (its D+1..D+3 snow
-guess at the stratifier's site within 20%: a description column only).
+(snow and water) without recognized and in_sample replays are a sensitivity table that decides nothing. Leak check
+columns: `recognized` (the leak-check session named the year) and `leak_guess_within_20pct` (its D+1..D+3 snow
+guess at the stratifier's site within 20%: a description column only), read from `--leak` (replay_id + the two
+columns; the frozen rows file is not edited) or from the rows file. A replay with neither is "not joined", never
+"no": the sensitivity table is then marked pending and not printed. Reweighted range hit: rows are averaged within
+a replay first, replays within a region x stratum cell, and cells weighted by their eligible region-days
+(strata_shares.csv), so a five-site Colorado replay counts as much as a one-site Utah one. An observed amount goes
+in the public rows only where `--stakes` (research-data stakes/resort_days_6in.csv) holds the same resort, morning
+and amount; without that file, or without a match, it is left blank.
 """
 import argparse
 import csv
@@ -1027,6 +1039,10 @@ BASE_COLS = ["replay_id", "region", "issue_date", "site", "kind", "date", "nbm_r
              "valid_end_utc", "offset_h", "asnow_in", "qmd_p10_in", "qmd_p50_in", "qmd_p90_in"]
 LEFT_COLS = ["replay_id", "region", "issue_date", "site", "date", "reason"]
 NO_CLOCK = "no confirmed report clock (obs.json has no report_mt)"
+# PLAN §7: a site with no CONFIRMED report clock has no snow baseline row. obs.json gives Copper a report_mt (05:00,
+# from Aybars) but says it is "not confirmed at the resort", so report_mt alone does not meet the rule.
+CLOCK_UNCONFIRMED = {"CO070"}
+UNCONFIRMED = "report clock not confirmed at the resort (obs.json confidence)"
 OFF_HOUR = "the run's snowfall periods do not start and end on the report hour"
 NO_RECORD = "ASNOW record missing in the 06z run"
 HOURLY_TO = 36      # the 06z core run's 1 h ASNOW periods end at f001..f036 (.idx, checked Jan 2025)
@@ -1066,8 +1082,10 @@ def tile(a, b, periods):
     return out
 
 
-def snow_window(day, cyc, report_mt, m):
+def snow_window(day, cyc, report_mt, m, site=None):
     """(periods, reason) for report morning M of a stake from the run `cyc`z of D. reason None = kept."""
+    if site in CLOCK_UNCONFIRMED:
+        return None, UNCONFIRMED
     end = report_end_utc(report_mt, m)
     if end is None:
         return None, NO_CLOCK
@@ -1137,7 +1155,7 @@ def cmd_baseline(a):
             prim = next(r for r in obs_cfg["reports"][site] if r.get("primary"))
             for k in (1, 2, 3):
                 m = day + k * D1
-                ps, why = snow_window(day, cyc, prim.get("report_mt"), m)
+                ps, why = snow_window(day, cyc, prim.get("report_mt"), m, site)
                 if why:
                     left.append([p["replay_id"], p["region"], p["issue_date"], site, m.isoformat(), why])
                 else:
@@ -1319,10 +1337,34 @@ def yesno(v):
     return (v or "").strip().lower() == "yes"
 
 
-def score_rows(rows, picks, base, resort, water, obs_cfg):
+def tri(v):
+    """yes -> True, no -> False, anything else (a missing column, a blank) -> None: not joined, never "no"."""
+    return {"yes": True, "no": False}.get((v or "").strip().lower())
+
+
+def confirmed_clock_only(base):
+    """(baseline rows without the snow rows of CLOCK_UNCONFIRMED sites, how many were dropped). PLAN §7: no snow
+    baseline row for a site with no confirmed report clock, whatever the baseline file holds."""
+    keep = [b for b in base if not (b["kind"] == "snow_morning" and b["site"] in CLOCK_UNCONFIRMED)]
+    return keep, len(base) - len(keep)
+
+
+def contiguous(bw):
+    """True when each baseline period starts where the one before ends (valid_start_utc / valid_end_utc)."""
+    return all(a.get("valid_end_utc") and a.get("valid_end_utc") == b.get("valid_start_utc") for a, b in zip(bw, bw[1:]))
+
+
+def read_leak(path):
+    """{replay_id: row} from the leak check's file (replay_id, recognized, leak_guess_within_20pct)."""
+    return {r["replay_id"]: r for r in read_dicts(path)}
+
+
+def score_rows(rows, picks, base, resort, water, obs_cfg, leak=None):
     """Scores replay rows. Returns (per-row dicts (exact numbers: private), NBM single-day water ranges beside
     SNOTEL for D+1..D+3 (private))."""
     pk = {p["replay_id"]: p for p in picks}
+    leak = leak or {}
+    base, _ = confirmed_clock_only(base)
     stations = {s["code"]: [t["triplet"] for t in s["stations"]] for s in obs_cfg["sites"]}
     bmorn = {(b["replay_id"], b["site"], b["date"]): b for b in base if b["kind"] == "snow_morning"}
     bday = {(b["replay_id"], b["site"], b["date"]): b for b in base if b["kind"] == "snotel_day"}
@@ -1335,9 +1377,10 @@ def score_rows(rows, picks, base, resort, water, obs_cfg):
     for i, r in enumerate(rows):
         p = pk[r["replay_id"]]
         d0 = p["day"]
+        lk = leak.get(r["replay_id"], r)        # the leak file wins; else the rows file's own columns, if any
         x = {"key": i, "replay_id": r["replay_id"], "site": r["site"], "set": p["set"], "season": p["season"],
-             "stratum": p["stratum"], "region": p["region"], "recognized": yesno(r.get(LEAK_YEAR_COL)),
-             "leak_guess": (r.get(LEAK_GUESS_COL) or "").strip().lower(),
+             "stratum": p["stratum"], "region": p["region"], "recognized": tri(lk.get(LEAK_YEAR_COL)),
+             "leak_guess": (lk.get(LEAK_GUESS_COL) or "").strip().lower(),
              "in_sample": yesno(r.get("in_sample") or p["in_sample"]), "method": r.get("method", ""),
              "snow_ml": nnum(r.get("snow_ml")), "snow_lo": nnum(r.get("snow_lo")), "snow_hi": nnum(r.get("snow_hi")),
              "reason": ""}
@@ -1369,6 +1412,10 @@ def score_rows(rows, picks, base, resort, water, obs_cfg):
         x["obs_water"] = None if None in per else sum(per)
         bw = [bday.get((r["replay_id"], r["site"], dd.isoformat())) for dd in days]
         x["blend_water"] = None if None in bw or any(b["qmd_p50_in"] == "" for b in bw) else sum(float(b["qmd_p50_in"]) for b in bw)
+        # a two-day sum of periods with a hole between them is not the NBM's water for those two days: left out
+        x["blend_water_gap"] = x["blend_water"] is not None and not contiguous(bw)
+        if x["blend_water_gap"]:
+            x["blend_water"] = None
         brange = (float(bw[0]["qmd_p10_in"]), float(bw[0]["qmd_p90_in"])) if (
             len(days) == 1 and bw[0] and bw[0]["qmd_p10_in"] != "" and bw[0]["qmd_p90_in"] != "") else None
         x["water_counted"] = None not in (wml, wlo, whi, x["obs_water"]) and wlo <= whi
@@ -1380,6 +1427,10 @@ def score_rows(rows, picks, base, resort, water, obs_cfg):
             x["blend_water_err"] = None if x["blend_water"] is None else x["blend_water"] - ow
         out.append(x)
     days_out = []
+    rec = {}
+    for x in out:   # a replay is recognized if any of its rows says so; not joined (None) unless every row is joined
+        v = rec.get(x["replay_id"], False)
+        rec[x["replay_id"]] = True if True in (v, x["recognized"]) else (None if None in (v, x["recognized"]) else False)
     for (rid, site, date), b in sorted(bday.items()):
         if rid not in pk or b["qmd_p10_in"] == "" or b["qmd_p90_in"] == "":
             continue
@@ -1388,6 +1439,7 @@ def score_rows(rows, picks, base, resort, water, obs_cfg):
         if ow is None:
             continue
         days_out.append({"replay_id": rid, "site": site, "set": pk[rid]["set"], "day": (dd - pk[rid]["day"]).days,
+                         "recognized": rec.get(rid), "in_sample": yesno(pk[rid]["in_sample"]),
                          "hit": float(b["qmd_p10_in"]) <= ow <= float(b["qmd_p90_in"])})
     return out, days_out
 
@@ -1411,12 +1463,17 @@ def yn(v):
     return "" if v is None else ("yes" if v else "no")
 
 
-def public_obs(x):
-    """The observed amount a public row may carry: a single report morning of 6"+ (public in stakes/), never a sum."""
-    return f"{x['obs_snow']:g}" if x["counted"] and x["single_morning"] and x["obs_snow"] >= SLICE_BIG else ""
+def public_obs(x, stakes=None):
+    """The observed amount a public row may carry: a single report morning of 6"+ that the public stakes file
+    ({resort: {date: inches}}, load_stakes) holds for the same resort and morning with the same amount; never a
+    sum. No stakes file, or no exact match: blank (being 6"+ in the private record is not proof it is public)."""
+    if not (stakes and x["counted"] and x["single_morning"] and x["obs_snow"] >= SLICE_BIG):
+        return ""
+    pub = stakes.get(RESORT_NAME[x["site"]], {}).get(x["snow_from"])
+    return f"{x['obs_snow']:g}" if pub is not None and pub == x["obs_snow"] else ""
 
 
-def public_row(x):
+def public_row(x, stakes=None):
     c = x["counted"]
     return [x["replay_id"], x["site"], x["lead"], x["set"], x["stratum"], x["season"], yn(x["recognized"]),
             x["leak_guess"], yn(x["in_sample"]), yn(c), x["reason"], yn(x.get("hit")) if c else "",
@@ -1424,7 +1481,7 @@ def public_row(x):
             *[membership(x, t) if c else "" for t in (SLICE_BIG, SLICE_WET, SLICE_HUGE)],
             (lead_slice(x["lead"]) or "") if c else "",
             ("tie" if x.get("closer") is None and x.get("blend_err") is not None else yn(x.get("closer"))) if c else "",
-            public_obs(x),
+            public_obs(x, stakes),
             yn(x.get("water_hit")) if x["water_counted"] else "", yn(x.get("blend_water_hit")) if x["water_counted"] else ""]
 
 
@@ -1474,68 +1531,102 @@ def slice_block(title, xs, unit, graded=True):
 
 
 def reweighted(xs, shares_rows):
-    w = {r["stratum"]: float(r["share"]) for r in shares_rows if r["region"] == "all" and r["season"] == "all"}
-    parts = {}
-    for s, _ in STRATA:
-        ys = [x for x in xs if x["stratum"] == s]
-        if ys:
-            parts[s] = (sum(x["hit"] for x in ys) / len(ys), w.get(s, 0))
+    """Range hit reweighted to the eligible issue days (a description). The draw is stratified per region, and a
+    replay has one to five sites, so: rows are averaged within a replay, replays within a region x stratum cell,
+    and cells are weighted by their eligible region-days (strata_shares.csv, season "all"). Pooling rows first
+    would let a five-site Colorado issue outweigh a one-site Utah one."""
+    w = {(r["region"], r["stratum"]): float(r["eligible_days"]) for r in shares_rows
+         if r["region"] != "all" and r["season"] == "all" and r.get("eligible_days") not in (None, "")}
+    by = {}
+    for x in xs:
+        by.setdefault((x["region"], x["stratum"]), {}).setdefault(x["replay_id"], []).append(x["hit"])
+    parts = {c: (sum(sum(v) / len(v) for v in reps.values()) / len(reps), w[c], len(reps))
+             for c, reps in by.items() if w.get(c)}
     tw = sum(v[1] for v in parts.values())
     if not tw:
         return "no rows"
-    rate = sum(r * ww for r, ww in parts.values()) / tw
-    return (f"{100 * rate:.0f}% (strata present: " + ", ".join(f"{s} {100 * r:.0f}% x share {ww:.2f}" for s, (r, ww) in parts.items())
-            + ")")
+    rate = sum(r * ww for r, ww, _ in parts.values()) / tw
+    absent = sorted(f"{c[0]} {c[1]}" for c in w if c not in parts)
+    return (f"{100 * rate:.0f}% over {len(parts)} of {len(w)} region x stratum cells (cell: mean of its replays' own "
+            "hit rates x eligible region-days: "
+            + ", ".join(f"{c[0]} {c[1]} {100 * r:.0f}% of {n} replays x {ww:g}" for c, (r, ww, n) in sorted(parts.items()))
+            + (f"; no counted replay in: {', '.join(absent)}" if absent else "") + ")")
 
 
-def summary_md(scored, shares_rows, days=()):
+def water_lines(ws, ds):
+    """The water block for one sample: our rows `ws` (water_counted) and the NBM single-day diagnostics `ds`."""
+    out = ["", "### Water (SNOTEL)"]
+    if not ws and not ds:
+        return out + ["No counted water rows."]
+    if ws:
+        bw = [x for x in ws if x.get("blend_water_err") is not None]
+        gap = sum(1 for x in ws if x.get("blend_water_gap"))
+        line = f"- Our range hit {sum(x['water_hit'] for x in ws)}/{len(ws)}; bias {sum(x['water_err'] for x in ws) / len(ws):+.2f}\"."
+        if bw:
+            line += f" NBM p50 bias {sum(x['blend_water_err'] for x in bw) / len(bw):+.2f}\" on {len(bw)} paired rows."
+        if gap:
+            line += (f" Left out of the NBM pairing: {gap} multi-day rows whose NBM periods are not contiguous (the 06z "
+                     "run's D+2 period ends 06Z and its D+3 period starts 12Z: a 6 h hole, so the two p50s are not added).")
+        out.append(line)
+    for k in (1, 2, 3):
+        dk = [d for d in ds if d["day"] == k]
+        if dk:
+            out.append(f"- NBM qmd p10-p90 on day {k} alone, beside that day's SNOTEL: hit {sum(d['hit'] for d in dk)}/{len(dk)}.")
+    return out
+
+
+def summary_md(scored, shares_rows, days=(), notes=()):
     out = ["# Replay scores (summary; aggregates only)", "",
            f"Slices and statuses: {SLICES_FROM}. No significance test is run on this batch (research/PLAN.md §7): every "
            "number below is a description. Primary sample: all replays. The tables without recognized and in_sample "
            "replays are a sensitivity table, which decides nothing. NBM water days are 06Z to 06Z against SNOTEL's "
            "08Z to 08Z (2 h early; +4 h on day 3, ending 12Z, where the run has no 06Z end).", ""]
+    out += [f"- {n}" for n in notes] + ([""] if notes else [])
     for setname in ("main", "surprise"):
-        xs = [x for x in scored if x["set"] == setname and x["counted"]]
+        every = [x for x in scored if x["set"] == setname]
+        xs = [x for x in every if x["counted"]]
+        ws = [x for x in every if x["water_counted"]]
+        ds = [d for d in days if d["set"] == setname]
+        pending = sorted({x["replay_id"] for x in every if x["recognized"] is None})
         out += [f"## {'Main set' if setname == 'main' else 'Surprise set (picked on the outcome; never pooled)'}", "",
-                f"Counted snow rows {len(xs)}; unscorable {sum(1 for x in scored if x['set'] == setname and not x['counted'])}. "
-                f"Leak check: replays whose year was named {len({x['replay_id'] for x in xs if x['recognized']})}; "
+                f"Counted snow rows {len(xs)}; unscorable {len(every) - len(xs)}. Counted water rows {len(ws)}. "
+                f"Leak check: replays whose year was named {len({x['replay_id'] for x in every if x['recognized']})}; "
                 f"replays whose snow guess was within 20% (description only) "
-                f"{len({x['replay_id'] for x in xs if x['leak_guess'] == 'yes'})}."]
-        if not xs:
-            continue
-        for label, ys in (("Primary: all replays", xs),
-                          ("Sensitivity (decides nothing): without recognized and in_sample replays",
-                           [x for x in xs if not x["recognized"] and not x["in_sample"]])):
-            unit = storm_ids(ys)
-            unit.update({x["key"]: ("replay", x["replay_id"]) for x in ys if x["key"] not in unit})
+                f"{len({x['replay_id'] for x in every if x['leak_guess'] == 'yes'})}; replays with no leak check "
+                f"joined {len(pending)}."]
+        samples = [("Primary: all replays", lambda x: True)]
+        if not pending:
+            samples.append(("Sensitivity (decides nothing): without recognized and in_sample replays",
+                            lambda x: x["recognized"] is False and not x["in_sample"]))
+        for label, keep in samples:
+            ys = [x for x in xs if keep(x)]
             out += ["", f"### {label}"]
-            wet = [x for x in ys if in_amount_slice(x, SLICE_WET)]
-            blocks = [("all rows", ys, True), (f"{SLICE_BIG:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_BIG)], True),
-                      (f"{SLICE_HUGE:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_HUGE)], False),
-                      (f"{SLICE_WET:g}\"+ slice", wet, True)]
-            blocks += [(f"{SLICE_WET:g}\"+ {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
-                       for name, _, _ in SLICE_LEADS]
-            if setname == "main":
-                blocks += [(f"stratum {s}", [x for x in ys if x["stratum"] == s], True) for s, _ in STRATA]
-            for s in SEASONS:
-                blocks.append((f"season {s}", [x for x in ys if x["season"] == s], True))
-            for title, zs, graded in blocks:
-                out += [""] + slice_block(title, zs, unit, graded)
-            if setname == "main":
-                out += ["", f"- Range hit reweighted to the strata's share of all eligible issue days (a description): "
-                            f"{reweighted(ys, shares_rows)}."]
-        ws = [x for x in scored if x["set"] == setname and x["water_counted"]]
-        if ws:
-            bw = [x for x in ws if x.get("blend_water_err") is not None]
-            out += ["", "### Water (SNOTEL)",
-                    f"- Our range hit {sum(x['water_hit'] for x in ws)}/{len(ws)}; bias {sum(x['water_err'] for x in ws) / len(ws):+.2f}\"."
-                    + (f" NBM p50 (lead-2 rows: the two days' p50s added) bias "
-                       f"{sum(x['blend_water_err'] for x in bw) / len(bw):+.2f}\" on {len(bw)} rows." if bw else "")]
-            ds = [d for d in days if d["set"] == setname]
-            for k in (1, 2, 3):
-                dk = [d for d in ds if d["day"] == k]
-                if dk:
-                    out.append(f"- NBM qmd p10-p90 on day {k} alone, beside that day's SNOTEL: hit {sum(d['hit'] for d in dk)}/{len(dk)}.")
+            if not ys:
+                out += ["", "No counted snow rows."]
+            else:
+                unit = storm_ids(ys)
+                unit.update({x["key"]: ("replay", x["replay_id"]) for x in ys if x["key"] not in unit})
+                wet = [x for x in ys if in_amount_slice(x, SLICE_WET)]
+                blocks = [("all rows", ys, True), (f"{SLICE_BIG:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_BIG)], True),
+                          (f"{SLICE_HUGE:g}\"+ slice", [x for x in ys if in_amount_slice(x, SLICE_HUGE)], False),
+                          (f"{SLICE_WET:g}\"+ slice", wet, True)]
+                blocks += [(f"{SLICE_WET:g}\"+ {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+                           for name, _, _ in SLICE_LEADS]
+                if setname == "main":
+                    blocks += [(f"stratum {s}", [x for x in ys if x["stratum"] == s], True) for s, _ in STRATA]
+                for s in SEASONS:
+                    blocks.append((f"season {s}", [x for x in ys if x["season"] == s], True))
+                for title, zs, graded in blocks:
+                    out += [""] + slice_block(title, zs, unit, graded)
+                if setname == "main":
+                    out += ["", f"- Range hit reweighted to the eligible issue days (a description): "
+                                f"{reweighted(ys, shares_rows)}."]
+            out += water_lines([x for x in ws if keep(x)], [d for d in ds if keep(d)])
+        if pending:
+            out += ["", "### Sensitivity (decides nothing): PENDING",
+                    f"Not printed: {len(pending)} replays have no leak check joined (`--leak`), and a missing flag is not "
+                    "a \"no\". Score again once the leak check is in."]
+        out.append("")
     return "\n".join(out) + "\n"
 
 
@@ -1551,12 +1642,19 @@ def cmd_score(a):
     picks = read_picks(a.picks)
     rows = [r for r in read_dicts(a.rows) if not r["replay_id"].startswith("#")]
     obs_cfg = json.loads((pathlib.Path(a.main) / "pipeline" / "obs.json").read_text())
-    scored, days = score_rows(rows, picks, read_dicts(a.baseline), read_resort(a.resort), snotel_new_water(a.snotel),
-                              obs_cfg)
+    base = read_dicts(a.baseline)
+    dropped = confirmed_clock_only(base)[1]
+    scored, days = score_rows(rows, picks, base, read_resort(a.resort), snotel_new_water(a.snotel), obs_cfg,
+                              read_leak(a.leak) if a.leak else None)
+    stakes = load_stakes(a.stakes) if a.stakes else None
     write_csv(a.private, PRIVATE_COLS, [private_row(x) for x in scored])
-    write_csv(a.public, PUBLIC_COLS, [public_row(x) for x in scored])
+    write_csv(a.public, PUBLIC_COLS, [public_row(x, stakes) for x in scored])
     shares_rows = read_dicts(a.shares) if a.shares else []
-    pathlib.Path(a.summary).write_text(summary_md(scored, shares_rows, days))
+    notes = [f"NBM snow pairing: {dropped} baseline site-mornings dropped ({', '.join(sorted(CLOCK_UNCONFIRMED))}: "
+             f"{UNCONFIRMED}); those rows are scored against the report but have no NBM beside them."] if dropped else []
+    if not stakes:
+        notes.append("No --stakes file: the public rows carry no observed amount.")
+    pathlib.Path(a.summary).write_text(summary_md(scored, shares_rows, days, notes))
     print(f"scored {len(scored)} rows; private {a.private}; public {a.public}; summary {a.summary}")
 
 
@@ -1583,6 +1681,8 @@ def main(argv=None):
         s.add_argument(f"--{k}", required=True)
     s.add_argument("--resort", action="append", required=True)
     s.add_argument("--shares")
+    s.add_argument("--stakes", help="research-data stakes/resort_days_6in.csv: an amount is public only if it is there")
+    s.add_argument("--leak", help="leak check file: replay_id, recognized, leak_guess_within_20pct")
     a = ap.parse_args(argv)
     {"eligible": cmd_eligible, "pick": cmd_pick, "packet": cmd_packet, "baseline": cmd_baseline, "cases": cmd_cases,
      "score": cmd_score}[a.cmd](a)
