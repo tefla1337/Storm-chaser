@@ -358,13 +358,17 @@ process, advocate.
   `playbook/model-trust.md` Dec 17, status unchanged; Aybars: "lets track this and see if its worth leaning on
   more heavily" (`DECISIONS.md`). The reading holds on all days only: not on 3"+ days at any one resort, not
   at the Collins stake, and day 1 forecasts less snow at all nine resorts, so "closer" may partly be "says
-  less" (`research/backtest.md`, "Short range"). What would justify leaning harder: (a) the 18z one-week test
-  and full pull give a night-before window that is closer than the morning-before one, same direction;
-  (b) after the scorer's whole-inch step fix (item above, (2)), day 1 still passes on 3"+ days; (c) 2026–27,
-  in the archive in April 2027, does not contradict; (d) a check that separates accuracy from saying less
-  (the said-6"+ hit and bust shares once they have a reading rule). Proposal: look again at the Jan 3 reweigh
-  of the card, after the 18z full pull is read, and in April 2027; propose `working` for the narrow sentence
-  only if (a) or (b) holds and (c) does not contradict. (Claude, Dec 17)
+  less" (`research/backtest.md`, "Short range"). What would justify leaning harder on that sentence (morning
+  before against two mornings before), all three: (b) after the scorer's whole-inch step fix (item above, (2)),
+  day 1 passes on 3"+ days by the plan's paired rule, which it does not now at any one resort (the pool at one
+  cell only), with 2025–26 populated, not thin (`ROADMAP.md` §3); (c) 2026–27, in the archive in April 2027,
+  does not contradict; (d) a check that separates accuracy from saying less: both runs on the same site-days
+  against a fixed baseline, its rule fixed and reviewed before it is run (the said-6"+ shares cannot do it:
+  each run's own 6"+ days are different storms). Tracked apart: (a) the 18z one-week test and full pull. A
+  night-before window closer than the morning-before one is a different comparison; it would support its own
+  sentence, not this one. Collins stays "not established" whatever the pool does. Proposal: look again at the
+  Jan 3 reweigh of the card, after the 18z full pull is read, and in April 2027; propose `working` for the
+  narrow sentence only if (b), (c) and (d) all hold. (Claude, Dec 17)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
