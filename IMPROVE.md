@@ -9,6 +9,21 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The scorecard is the right core; it needs every forecast logged, slices for the days that
+  matter, and a fixed first reading.** Audit, Dec 17, revised after Aybars's answers and the PR 45 review.
+  What works: calls go into `live/forecasts.csv` before the report morning they score (some only hours before,
+  e.g. evening issues), append-only, timestamped by git, with the brief's inputs saved; resort reports carry
+  reported vs estimated and the report time; the scorer is public, reruns in Actions and compares us with the
+  Blend. Snow amounts at the resort drive his decisions, so they stay the first thing graded. Gaps: (1) not every
+  forecast was logged (only ≥ 0.15" or WATCH): changed in `pipeline/SCAN.md`, PR 45; (2) the counted rows so far
+  come from one Colorado night, about one independent result (scorecard); a range hit rate is worth reading at
+  roughly 30–40 storms (±12–15 points around 80%), timing unknown; (3) no slice for the days he'd drive for
+  (`TODO.md` B); (4) truth gaps: Winter Park and Snowmass, already among the counted rows, and three other
+  resorts have unconfirmed report windows (PR 39); reports are typed in by the scan, so a 1-in-10 spot-check
+  is cheap; (5) the single 2025–26 hold-out left most storm-size cells (0.25"+ water) unable to pass before
+  April: replaced by a season-by-season check (`ROADMAP.md` §3, PR 45); (6) a rule card change names no later
+  check: each should name its scorecard slice and recheck date; (7) no workflow runs `pipeline/test_*.py` on
+  PRs; (8) resort-snow findings use `private/`, so the reviewer can't rerun them: say so on each such PR. (Claude, Dec 17)
 - [accuracy] **The backtest scores some gauges against a forecast point kilometres away.** Quick look, Dec 15
   (`research-data`, `quicklook/QUICKLOOK.md`, exploratory): the Blend was read at one point per site, and
   the gauges paired with it sit 4.6 km (Copper), 4.2 (Grizzly Peak), 8.9 (Phillips Bench), 10.2 (Tower), 22

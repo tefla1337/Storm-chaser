@@ -375,9 +375,8 @@ and say how close the match is.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
 4. **Forecast log (`live/forecasts.csv`, append only):** one row per site per storm window you gave
-   an amount for today, wherever the most likely water is ≥ 0.15" or the site is at WATCH, Tier 3
-   included, chase or not. **Home mountains (Aybars, Dec 15):** Winter Park (CABTP), A-Basin (SCEC2) and
-   Copper (CO070) get a row on every day the brief gives them an amount, whatever the water. Window = calendar days MT starting tomorrow or later; water in inches at
+   an amount for today, whatever the amount and whatever the call (GO, WATCH, SKIP or none), Tier 3
+   included (Aybars, Dec 17: every forecast is scored; was ≥ 0.15" or WATCH). Window = calendar days MT starting tomorrow or later; water in inches at
    the site's SNOTEL (low–high ≈ 10th–90th percentile); `conf` = the confidence you stated. Repeat
    the row on later days as the call evolves (lead-time scoring needs it). **Snow (the primary score,
    Dec 14):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the
