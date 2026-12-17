@@ -1,6 +1,7 @@
 name: Pipeline tests
 
-# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/ or this file.
+# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/, live/experts.csv
+# (the scan appends to it daily; test_experts_log.py checks it) or this file.
 # A red X means at least one test file exited non-zero; the last step names the files that failed, and the
 # log above it shows the failing check. All files run even after one fails. No network or secrets needed.
 on:
@@ -8,10 +9,12 @@ on:
     branches: [main]
     paths:
       - "pipeline/**"
+      - "live/experts.csv"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
       - "pipeline/**"
+      - "live/experts.csv"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
