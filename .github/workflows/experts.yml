@@ -68,6 +68,9 @@ jobs:
             `nws/index.csv`: issued_utc, pil, office, kind, has_long_term, bytes, path, fetched_utc. `kind`
             (full/update/other) and `has_long_term` are rough tags from the section headings, defined in the
             script's header. Source: Iowa Environmental Mesonet AFOS archive. NWS text is public domain.
+            File names follow the WMO header time; IEM's own product ids follow the local time line in the
+            text and can differ by 1-3 minutes, so match a row to an IEM id within a few minutes. Rows are
+            appended as files are saved, not in time order across runs: sort by issued_utc.
           - `jim/index.csv`: Jim Steenburgh, Wasatch Weather Weenies: published_utc, updated_utc, title, url,
             labels, fetched_utc. An edited post gets a new row. Links only: the posts are copyrighted.
           - `seth/index.csv`: Seth Linden, Seth's Weather Report: posted_date (a date, no time), title, url,

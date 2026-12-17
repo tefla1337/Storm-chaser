@@ -10,6 +10,13 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
                                                  (UTC); a correction or amendment issued at the same minute
                                                  carries its BBB code: ..._<YYYYMMDDHHMM>Z_CCA.txt
   nws/index.csv    issued_utc, pil, office, kind, has_long_term, bytes, path, fetched_utc
+                   Exactly one row per saved file. Rows are appended after each request (sorted within it),
+                   so a run cut short loses at most the rows of one request; each run first indexes any file
+                   under nws/ that has no row (fetched_utc = that run's time). Sort by issued_utc to read in
+                   time order. File names follow the WMO header time; IEM's own product ids follow the local
+                   time line in the text and can differ by 1-3 minutes.
+  Known limitation: two different products with the same header minute and the same BBB keep only the
+  first (none seen in Dec 2026 data).
   Source: IEM's AFOS archive, retrieve.py?pil=..&sdate=..&edate=..&fmt=text (edate exclusive; products are
   separated by \\x01 ... \\x03). One request per product per chunk of `chunk_days`, 1 s apart, retries with
   backoff. Window per product: from its newest saved issue time minus `overlap_days`, but no more than
@@ -26,7 +33,7 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
 
 Jim Steenburgh, Wasatch Weather Weenies (copyrighted: links and dates only, no post text):
   jim/index.csv    published_utc, updated_utc, title, url, labels, fetched_utc
-  Blogger JSON feed ordered by update time, from `max_back_days` back (or --since). One row per post per
+  Blogger JSON summary feed (/feeds/posts/summary: no post bodies downloaded) ordered by update time, from `max_back_days` back (or --since). One row per post per
   update time: an edited post gets a new row and its old rows stay.
 
 Seth Linden, Seth's Weather Report (copyrighted: links and dates only, no post text):
@@ -187,12 +194,55 @@ def nws_path(pil, issued, bbb):
     return f"nws/{pil}/{issued:%Y-%m}/{name}"
 
 
+FILE = re.compile(r"^([A-Z0-9]+)_(\d{12})Z(?:_([A-Z]{3}))?\.txt$")
+
+
+def nws_row(text, pil, issued, office, path, nbytes, now):
+    kind, has_lt = classify(text, pil)
+    return {"issued_utc": stamp(issued), "pil": pil, "office": office, "kind": kind,
+            "has_long_term": has_lt, "bytes": nbytes, "path": path, "fetched_utc": stamp(now)}
+
+
+def index_orphans(out, known, now):
+    """Rows for files under nws/ with no index row (left by a run cut short between writing and indexing)."""
+    rows, base = [], os.path.join(out, "nws")
+    if not os.path.isdir(base):
+        return rows
+    for pil in sorted(os.listdir(base)):
+        pdir = os.path.join(base, pil)
+        if not os.path.isdir(pdir):
+            continue
+        for month in sorted(os.listdir(pdir)):
+            mdir = os.path.join(pdir, month)
+            if not os.path.isdir(mdir):
+                continue
+            for name in sorted(os.listdir(mdir)):
+                m = FILE.match(name)
+                path = f"nws/{pil}/{month}/{name}"
+                if not m or m.group(1) != pil or path in known:
+                    continue
+                with open(os.path.join(mdir, name), "rb") as f:
+                    data = f.read()
+                text = data.decode("latin-1")
+                wmo = WMO.match(text.split("\n", 1)[0])
+                issued = dt.datetime.strptime(m.group(2), "%Y%m%d%H%M").replace(tzinfo=dt.timezone.utc)
+                rows.append(nws_row(text, pil, issued, wmo.group(2) if wmo else "", path, len(data), now))
+                known.add(path)
+    rows.sort(key=lambda r: (r["issued_utc"], r["pil"], r["path"]))
+    return rows
+
+
 def run_nws(cfg, out, now, since):
     """-> (new issuances saved, ok)."""
     index = os.path.join(out, "nws", "index.csv")
     rows = read_index(index)
     known = {r["path"] for r in rows}
-    new_rows, ok, first = [], True, True
+    orphans = index_orphans(out, known, now)
+    if orphans:
+        print(f"  nws: indexed {len(orphans)} saved file(s) that had no index row")
+        append_index(index, NWS_COLS, orphans)
+        rows += orphans
+    total, ok, first = 0, True, True
     for pil in cfg["pils"]:
         for sdate, edate in nws_chunks(rows, pil, now, since, cfg):
             if not first:
@@ -205,6 +255,7 @@ def run_nws(cfg, out, now, since):
                 print(f"  nws {pil} {sdate}..{edate}: fetch failed")
                 ok = False
                 continue
+            new_rows = []
             for text in split_products(raw.decode("latin-1")):
                 head = parse_header(text, sdate, edate)
                 if head is None:
@@ -219,14 +270,12 @@ def run_nws(cfg, out, now, since):
                 data = text.encode("latin-1")
                 with open(full, "wb") as f:
                     f.write(data)
-                kind, has_lt = classify(text, pil)
-                row = {"issued_utc": stamp(issued), "pil": pil, "office": office, "kind": kind,
-                       "has_long_term": has_lt, "bytes": len(data), "path": path, "fetched_utc": stamp(now)}
-                new_rows.append(row)
+                new_rows.append(nws_row(text, pil, issued, office, path, len(data), now))
                 known.add(path)
-    new_rows.sort(key=lambda r: (r["issued_utc"], r["pil"], r["path"]))
-    append_index(index, NWS_COLS, new_rows)
-    return len(new_rows), ok
+            new_rows.sort(key=lambda r: (r["issued_utc"], r["pil"], r["path"]))
+            append_index(index, NWS_COLS, new_rows)  # per request: a run cut short loses at most these rows
+            total += len(new_rows)
+    return total, ok
 
 
 # ---------- Jim (Blogger feed) ----------

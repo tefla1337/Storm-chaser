@@ -10,7 +10,7 @@
   },
   "jim": {
     "_note": "Jim Steenburgh, Wasatch Weather Weenies (Blogger). Copyrighted: index rows only (dates, title, link, labels), never post text.",
-    "feed": "https://wasatchweatherweenies.blogspot.com/feeds/posts/default",
+    "feed": "https://wasatchweatherweenies.blogspot.com/feeds/posts/summary",
     "page_size": 150,
     "max_back_days": 10
   },

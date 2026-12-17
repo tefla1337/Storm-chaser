@@ -95,7 +95,9 @@ try:
                  "has_long_term": "y", "bytes": str(os.path.getsize(os.path.join(tmp, r["path"]))),
                  "path": "nws/AFDSLC/2026-12/AFDSLC_202612161818Z.txt", "fetched_utc": "2026-12-17T05:00Z"}
     assert any(r["path"] == "nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt" for r in nws)
-    assert [r["issued_utc"] for r in nws] == sorted(r["issued_utc"] for r in nws)
+    for pil in ncfg["pils"]:  # rows are appended per request: in time order within each product
+        t = [r["issued_utc"] for r in nws if r["pil"] == pil]
+        assert t == sorted(t), pil
     saved_text = open(os.path.join(tmp, r["path"]), encoding="latin-1").read()
     assert saved_text.startswith("FXUS65 KSLC 161818\nAFDSLC\n") and saved_text == prods[0]
     # every product asked for, one request each (7 products, one chunk each)
@@ -149,6 +151,41 @@ try:
     assert fx.run(CFG, tmp2, now=NOW + dt.timedelta(hours=1)) == 0
     assert any(r["pil"] == "AFDRIW" for r in rows(os.path.join(tmp2, "nws", "index.csv")))
     shutil.rmtree(tmp2)
+
+    # a run cut short (kill or exception at the 4th product's request) still leaves one row per saved file,
+    # and a file saved with no row (stopped between writing it and its row) is indexed by the next run
+    def all_files(d):
+        return sorted(os.path.relpath(os.path.join(r, f), d).replace(os.sep, "/")
+                      for r, _, fs in os.walk(os.path.join(d, "nws")) for f in fs if f.endswith(".txt"))
+    for exc in (KeyboardInterrupt, RuntimeError):
+        tmp3 = tempfile.mkdtemp()
+        n = [0]
+        def stopping_get(url, tries=3, exc=exc):
+            if "retrieve.py" in url:
+                n[0] += 1
+                if n[0] == 4:
+                    raise exc("stopped")
+            return fake_get(url)
+        fx.http_get = stopping_get
+        try:
+            fx.run(CFG, tmp3, now=NOW)
+        except KeyboardInterrupt:
+            pass
+        fx.http_get = fake_get
+        idx = os.path.join(tmp3, "nws", "index.csv")
+        assert sorted(r["path"] for r in rows(idx)) == all_files(tmp3) and len(all_files(tmp3)) == 5, exc
+        # stopped between writing a file and its row: drop the AFDPIH CCA row, keep the file
+        lines = open(idx, encoding="utf-8").read().splitlines(True)
+        open(idx, "w", encoding="utf-8").write("".join(l for l in lines if "_CCA.txt" not in l))
+        assert fx.run(CFG, tmp3, now=NOW + dt.timedelta(hours=1)) == 0
+        got = rows(idx)
+        assert sorted(r["path"] for r in got) == all_files(tmp3) and len(got) == 7, exc  # exactly one row each
+        cca = next(r for r in got if r["path"].endswith("_CCA.txt"))
+        assert (cca["issued_utc"], cca["pil"], cca["office"], cca["fetched_utc"]) == \
+            ("2026-12-11T00:49Z", "AFDPIH", "KPIH", "2026-12-17T06:00Z")
+        assert cca["bytes"] == str(os.path.getsize(os.path.join(tmp3, cca["path"])))
+        assert fx.run(CFG, tmp3, now=NOW + dt.timedelta(hours=2)) == 0 and len(rows(idx)) == 7  # no duplicates
+        shutil.rmtree(tmp3)
 finally:
     shutil.rmtree(tmp)
 
