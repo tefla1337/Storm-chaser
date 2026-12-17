@@ -72,7 +72,7 @@ Dated examples and numbers live in the cases, not in the playbook; a rule cites 
   own. **Season-by-season check** (replaces the single 2025–26 hold-out): take the statistic the findings
   page already uses for that cell (a paired block vote, mean error, share or median) and compute it for each season
   separately. A season *counts* if it has 10+ site-days in the cell from 3+ storm blocks (as `research/PLAN.md` §6 defines them). The result passes when
-  the pooled cell meets the page's own test with 20+ site-days, at least three seasons count, and none of
+  the pooled cell (all scored seasons together, not split into spans) meets the page's own test with 20+ site-days, at least three seasons count, and none of
   them points the other way when three or four count, at most one when five or more count (a sign the other
   way, not a test). Blend seasons before
   the July 2022 patch count only where the page shows the patch did not change that cell. This is a
