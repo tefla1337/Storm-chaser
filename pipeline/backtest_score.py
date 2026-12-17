@@ -79,13 +79,15 @@ ARCHIVE_UNTRUSTED = {
                                        "(runs 2024-02-26 12z to at least 2026-04-24; checked against NOAA's GFS output)"},
 }
 # Stitched hours wrong only in a span of runs: dropped (the site-day is then not scored at that lead), not
-# corrected. IFS 0.25: against ECMWF's own open-data tp (AWS bucket ecmwf-forecasts, nearest 0.25 cell), every
-# 6-hourly step past 144 h of runs up to "runs_to" holds 2.0 times the run's water; 3-hourly steps (to 144 h) and
-# later runs match (research/backtest.md, "What looked wrong").
+# corrected. IFS 0.25: against ECMWF's own open-data tp (AWS bucket ecmwf-forecasts, nearest 0.25 cell), the
+# 6-hourly steps past 144 h held about twice the run's water in every wet window checked (runs Feb 3 to Feb 26 00z
+# 2024); 3-hourly steps (to 144 h) and the later runs checked match. Runs up to "runs_to" that were not checked are
+# dropped as a precaution (research/backtest.md, "What looked wrong").
 ARCHIVE_DROP = {
     "ecmwf_ifs025": {"after_h": 144, "runs_to": dt.datetime(2024, 2, 26, 0, tzinfo=UTC),
-                     "why": "stitched hours past 144 h of runs up to 2024-02-26 00z hold twice the model's water "
-                            "(checked against ECMWF open data); those site-days are dropped at the leads that read them"},
+                     "why": "stitched hours past 144 h of runs up to 2024-02-26 00z held about twice the model's water "
+                            "in the runs checked against ECMWF open data; those site-days are dropped at the leads "
+                            "that read them"},
 }
 
 

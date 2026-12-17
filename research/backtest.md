@@ -99,27 +99,31 @@ mild (3.5–5.1"). The temperature is what happened (lead-0 GFS), not a forecast
   **[F]** pools sites that differ. Alta's 04:00 is assumed standard time after mid-March.
 
 ## What looked wrong (the two suspected archive faults checked Dec 16 2026; tables not yet re-run)
-1. **GEM at Grand Targhee: the model's own behaviour, not a fetch fault.** Forecast mean 0.23–0.47" a day against
+1. **GEM at Grand Targhee: the model's own behaviour in December 2026, not a fetch fault; earlier seasons show the
+   same pattern, cause not checked.** Forecast mean 0.23–0.47" a day against
    0.15–0.18" observed, three seasons, every lead (n=81–152, [S]); GEM's Jackson Hole point 0.10–0.16". The archive
    reads Open-Meteo's nearest 0.15° GEM cell (43.80, -111.00; GEM terrain 2,420 m). In ECCC's own output (GeoMet WMS
    `GetFeatureInfo`, layer `GDPS_15km_Precip-Accum`), that cell holds about three times its neighbours: run Dec 15
    12z to Dec 18 00z, 19.7 mm against 6.0–6.6 mm in the cells east, west and at Jackson Hole; run Dec 16 00z, 2.4
    against 0.1–1.0 mm. Open-Meteo's Single Runs API (`models=gem_global`, run 2026-12-15T00) matches ECCC to 0.2 mm
    at Targhee, Jackson Hole, Alta and Storm Peak. The raw archive gives Targhee about twice Jackson Hole in every
-   season and every `previous_dayK` column (5.4–9.1 against 2.6–3.9 mm a day), so the cause stays the same over time,
-   as fixed terrain would. Limit: ECCC serves the last two days only, so this checks GEM as it runs in December 2026,
-   not the 2024–26 versions. GEM's Targhee point is one wet cell, not a site forecast; its Jackson rows in [F] stay
+   season and every `previous_dayK` column (5.4–9.1 against 2.6–3.9 mm a day): the pattern persists, which fixed
+   terrain would give, but that is description, not a checked cause. Limit: ECCC serves the last two days only, so
+   the cause is checked for GEM as it runs in December 2026, not for the 2024–26 versions. GEM's Targhee point is one wet cell, not a site forecast; its Jackson rows in [F] stay
    unused.
 2. **IFS 0.25, early 2024, L4–L6: an archive fault, now dropped by the scorer.** The [S] forecast mean at Alta stepped
    from 0.10–0.12" a day at L1–L3 to 0.17–0.18" at L5–L6 (n=66–71). Against ECMWF's own open data (AWS bucket
    `ecmwf-forecasts`, `<date>/<hh>z/0p25/oper/`, from Feb 29 2024 `<date>/<hh>z/ifs/0p25/oper/`; `tp` read by byte
-   range from each step's `.index`; nearest 0.25° cell), every 6-hourly step past 144 h in the archive holds 2.00 times
-   the run's water. Summed over the eight sites, runs Feb 3 00z and Feb 20 00z gave 1.93–2.02 (medians of their wet
+   range from each step's `.index`; nearest 0.25° cell), the 6-hourly steps past 144 h in the archive hold about twice
+   the run's water in every wet window checked. Summed over the eight sites, runs Feb 3 00z and Feb 20 00z gave 1.93–2.02 (medians of their wet
    windows 1.99–2.03); Alta's single windows from runs Feb 3 to Feb 26 00z gave 1.97–2.07. 3-hourly steps (to 144 h)
    match (0.96–1.03), and so do the wet runs checked from Feb 26 12z on (Feb 26 12z, Feb 27 00z and 12z, Apr 10 and
    Nov 20 2024: 0.99–1.10). Feb 26 12z is also the first run of the GFS long-lead fault (`ARCHIVE_UNTRUSTED`). The
-   reconstruction gate could not see it: its samples are 2026 runs. `backtest_score.ARCHIVE_DROP` now drops those
-   hours: 24 site-days a site at L4–L6 (valid Feb 8 to Mar 4 2024), nothing else. The early-2024 IFS L4–L6 cells stand
+   reconstruction gate could not see it: its samples are 2026 runs. `backtest_score.ARCHIVE_DROP` now drops every
+   hour past 144 h of runs up to Feb 26 00z; runs between those checked are dropped as a precaution, not on a
+   measurement. Days lost per site (counted from the `research-data` archive, a52dbdc): on the SNOTEL day, 24 at each
+   of L4 (Feb 8–Mar 2), L5 (Feb 9–Mar 3) and L6 (Feb 10–Mar 4); on Alta-Collins's 04:00 day, 24 at L4 (Feb 8–Mar 2),
+   23 at L5 (Feb 9–Mar 2) and 23 at L6 (Feb 10–Mar 3). L1–L3 lose none. The early-2024 IFS L4–L6 cells stand
    until the tables are re-run; no statement here used them. Not settled: in one 2025–26 run (Dec 10 2025 00z,
    `previous_day7`, eight sites summed) one 6-h window matched the run the stitching rule names, one a run a day older
    and two no run fetched, so which run feeds a stitched hour in 2025–26 is not confirmed by ECMWF's output (`IMPROVE.md`).
