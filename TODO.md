@@ -18,18 +18,19 @@ item when it's done (CLAUDE.md, "One home per fact").
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
       A. ~~`tests` workflow~~ done Dec 17: `.github/workflows/tests.yml` runs `pipeline/test_*.py` on PRs.
-      B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
-         1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
-         then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
-         read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
-      E. Method version on every forecast row (playbook commit and AI model), so a change of method or model
-         shows on the scorecard (Aybars, Dec 17). Full review (it changes what is logged).
+      B. Scorecard slices and the first reading: definitions in `pipeline/score_forecasts.py`'s header ("Slices",
+         "First reading"). **Sun Jan 10 2027 (monthly playbook review):** read the slice counts only (rows,
+         independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
+         slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
+         description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). **Next, for Aybars at the PR:** say how `ROADMAP.md` §3 counts a season in a cell of events
          (gauge-days from 3+ blocks, or 10+ events): until then the lead-time shares stay descriptions (`IMPROVE.md`).
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
+      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): design merged; then picker,
+         packet builder and scorer (sc-builder), first batch of 36 + 12 replays, reading in `research/backtest.md`.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
