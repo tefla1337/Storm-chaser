@@ -160,6 +160,67 @@ First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed b
     forecast-only and reported-only rows, and for us when two equally skilled forecasts straddle the threshold
     (5" falls; we say 6" and the NBM 3", we win by an inch; swap the calls and the row is in no 6"+ slice).
     A test for question 3 waits for the same selection-aware change as the rates.
+Backtest beside the live card (Dec 17 2026; Aybars: count the blind backtests beside the live rows). Fixed before
+any backtest slice was computed. The same slices on six seasons of the backtest, built by hand with
+`pipeline/blend_score.py beside` from research-data and published there as BESIDE_PATH; the scorecard prints a
+link under its Slices table and reads nothing from it (the obs run fetches nothing more). Every table there is
+labelled by source: "live: our forecasts" is this scorecard; "backtest: the Blend (model only, not our call)" is
+that file. The backtest graded the MODEL, not our briefs: the briefs lean on the Blend but add judgment, other
+models and their own ranges; and the archive is Blend v4.0 to v4.3 (2020-21 to 2025-26), not the v5.x the briefs
+read now (blend_score.py, "No column includes v5.x"). Read the two together as "our calls" beside "the Blend's own
+range on the same kinds of days", never as one population.
+  Rows: one per site (or gauge), report morning and lead. The Blend's range is its p10-p90 (an 80% range, as the
+    brief's lo-hi, ~P10-P90), its most likely the p50: the 24 h water of the 06z run's percentile files
+    (blend_score.qmd_period). A 24 h observation is filed under the morning it ends on: the Alta-Collins row S
+    and the SNOTEL day S are morning S+1; a resort report morning M is the period ending 12Z on M.
+  Lead: as here, report morning minus issue date, the run's date standing for the issue date (the 06z run is out
+    about 1 am MT that day). So the backtest's lead = blend_score's lead + 1: lead 1 is the run of the window's
+    first day (about 5 h before an Alta or resort window starts, where the brief issues about 5 h after with the
+    12z run: the backtest's run is about 6 h staler at every lead). Leads 1-7 only (blend_score's 0-6); its lead
+    7 (here 8) is in no slice. Leads 1-7 are REQUESTED, not guaranteed: a lead has no row where no Blend period ends
+    within blend_score.MAX_OFFSET_H of the window (the published range test has none at blend_score lead 6, here 7:
+    research-data blend/score/results/q2_range.md), and the amount bars leave different counts at each lead. So the
+    6"+, 12"+ and 3"+ pooled slices are "available rows of leads 1-7", each row counted once: not equal weight per
+    lead, and not the live mix. beside.md prints the rows at every requested lead (zeros included) and the matched
+    period's offset from the window's end at each lead: the offset changes between leads (SNOTEL: -2 h at
+    blend_score leads 1-2, +4 h at 3-5 in that file), so a lead comparison also compares different hours. A lead
+    slice's name is the leads asked for, not the leads present.
+  Amounts: the archive holds the Blend's water, not its snow. So a water amount enters a slice at BESIDE_SLR (12)
+    inches of snow per inch of water: 6" is 0.50" of water (the backtest's top forecast-bin edge,
+    backtest_score.FC_BINS), 3" is 0.25" (0.3"+ at a single gauge read in 0.1" steps), 12" is 1.00". 12 is a
+    round figure among the Collins ratios already published (research/backtest.md, ratio table); not fitted, not checked at any other
+    site. It only decides which days are in a slice: every statistic stays in water inches. Membership, storms
+    and lead slices then go through the same functions as the live slices (in_amount_slice, storm_ids,
+    lead_slice), on the water times BESIDE_SLR.
+  Tables, never pooled with each other:
+    (a) Alta-Collins stake water: the plot the live card scores Alta on (obs.json), the only resort stake with
+        water. Every statistic of the live slice table but the NBM column (this IS the Blend), plus range hit
+        by season (ROADMAP §3's season-by-season check reads seasons; this column only shows them).
+    (b) SNOTEL gauges co-located with their Blend grid point (blend_score.CO_LOCATED_KM, the per-gauge pairing
+        rule; two gauges under one site averaged, blend_score.qmd_site_days). Mismatched gauges are left out and
+        counted: they measure a place kilometres from the forecast (research/backtest.md, "Per gauge"). Water at a
+        gauge, not at a resort (DECISIONS.md, Dec 16).
+    (c) Alta-Collins snow, 6"+ and 12"+ membership (the live "slice membership" lines): the stake's full daily
+        record gives the reported side in snow; the forecast side is the Blend's p50 at 0.50"+ (6"+) or 1.00"+
+        (12"+) water. Both / forecast only / reported only: 6"+ pooled and per lead slice, 12"+ pooled.
+    (d) Resort-reported 6"+ mornings (research-data stakes/resort_days_6in.csv) at the seven other resorts that
+        are a live site's scored stake (STAKE_SITE in blend_score.py; Alta is (c), Snowbird and Aspen Highlands
+        are no site's scored stake). The file holds only 6"+ days, so only the reported side exists: on those
+        mornings, how often the Blend's p50 was 0.50"+ ("both") and how often its p90 was (the range reached it);
+        likewise at 1.00" on the reported 12"+ mornings among them (pooled over leads; a Blend-only 12" call
+        on a 6-11.9" morning is not counted, as forecast-only days are not).
+        Forecast-only days cannot be counted (a day absent from the file may be under 6", unreported or an
+        estimate), so this table shows misses, never false alarms. Storms here are runs of 6"+ mornings, so a
+        light morning inside a storm splits it (the storm count is an upper bound). Whether OpenSnow's history for
+        Jackson Hole and Steamboat is the plot the live card scores (Rendezvous Bowl, the summit stake) is not
+        checked; resort mornings are taken at 5 am MST (12Z) whatever the resort's report time.
+  Status: the live thresholds (SLICE_THIN, READING_ROWS, READING_STORMS). The 12"+ slice is ungraded, as live: here
+    it has the same columns as the others (statistics from SLICE_THIN rows) but its status is always "description
+    only (never graded)", never reading size, whatever its count. No backtest row is a finding here: a
+    backtest finding is made on a research/ findings page under ROADMAP §3.
+  Left out on purpose: the Rendezvous Bowl archive (no stated clock; 1 of 3 plot-days matched the 5 am sheet,
+    research-data rendezvous-bowl/README.md), the raw global models and the HRRR (not what the brief leans on),
+    the private full resort set (never published), and question 4's 3- and 7-day totals (not a slice's window).
 
 RRFS rows (Dec 16 2026; Aybars, DECISIONS.md Dec 15). Optional 4th argument: a checkout of runs-<season> holding
 rrfs/ (pipeline/rrfs_save.py; its header has the stored row format). Without it nothing below runs and every
@@ -876,6 +937,21 @@ def slice_section(sysrows):
     return out
 
 
+BESIDE_PATH = "blend/score/results/beside.md"   # on research-data, written by blend_score.py beside (header, "Backtest beside")
+BESIDE_URL = "https://github.com/tefla1337/storm-chaser/blob/research-data/" + BESIDE_PATH
+
+
+def beside_lines():
+    """The link to the backtest beside the live card. Reads nothing: the obs run fetches no backtest data."""
+    return ["", "### Backtest beside the live card",
+            f"The slices above are **live: our forecasts**. The same slices on six seasons of the backtest are in "
+            f"research-data [`{BESIDE_PATH}`]({BESIDE_URL}), labelled **backtest: the Blend (model only, not our call)**: "
+            "water at the Alta-Collins stake and the co-located gauges, and the 6\"+ and 12\"+ membership at the stakes. Not our "
+            "briefs and not the Blend version the briefs read today; read the two side by side, never as one population. "
+            "Definitions: `pipeline/score_forecasts.py` header, \"Backtest beside the live card\". "
+            "If the link is missing, the backtest side has not been run yet."]
+
+
 def snow_section(scored, waiting, unscorable, windows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
@@ -925,6 +1001,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
         if blind:
             out.append(block("Snow: blind second forecaster", blind))
         out += slice_section(sysrows)
+        out += beside_lines()
     pws = [x for x in scored if x["pw_counted"] and (x.get("source") or "system") == "system"]
     if pws:
         both = [x for x in pws if x["fc_ratio"] and x["obs_ratio"]]
