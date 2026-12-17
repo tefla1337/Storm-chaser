@@ -14,7 +14,24 @@ item when it's done (CLAUDE.md, "One home per fact").
       looked wrong".
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
-      change is a `[SC review] ChatGPT:` PR, Mode B, unless he says otherwise):
+      change is a PR, tier per `pipeline/REVIEW.md` "Which review a PR gets").
+      **Gate (Aybars, Dec 17):** an item runs only if it names the live decision it could change (a
+      GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and
+      when that decision next comes up. Items that can't name one wait under "Parked" below. Truth-data
+      fixes (what the scorecard is scored against) pass by default.
+      **Gate check, Dec 17:** 2 passes (decides the Jan 3 short-range keep/narrow/drop); 3 passes for the
+      `model-trust.md` wording and the report times (truth data), waits for the full 18z pull and the
+      scorer rule fixes (below); 4 waits; 5 passes (the only item at Tier 1–2 lead times: heads-up timing
+      and range width at 4–7 days); 6 passes (feeds the Jan 10 playbook review); 7 passes (truth data at
+      Jackson); 8 passes only for a brief that uses IFS at leads 4–6 or GEM at Jackson.
+      **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
+      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (Tier 2's merge
+         rule needs it; today no workflow runs them). Tier 2.
+      B. A decision log: one row per brief per region with the GO/WATCH/SKIP, the target days and the lead,
+         scored against an outcome Aybars defines per tier *before* any row is read (question in `IMPROVE.md`),
+         plus a "missed days" list from `live/reported.csv`. Tier 1 (a definition).
+      C. Fix the scorecard's first reading now, before more rows exist: date, questions and the count that
+         makes it a reading (`IMPROVE.md`). Tier 1.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
@@ -73,6 +90,13 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Rarity: Jackson inches from BTAC (built-in browser one window at a time, or ask for a CSV); optional:
       ask Jim about pre-2004 Alta-Collins data.
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
+
+## Parked by the research gate (Dec 17; reopen when a live decision is named)
+- Full 18z HRRR pull over the six seasons (PR 42's one-week test may finish). The live scorecard already
+  scores HRRR's night-before run from Nov 26 on, and the 12z morning-before run (6 h older) is already read;
+  reopen if that reading leaves a Tier 3 question the live rows can't answer by Jan 3.
+- Settling the gauge step another way (item 4's proposals): the live score is on resort snow, not gauges.
+- The short-range scorer's three rule fixes: only before a rerun that has a decision attached.
 
 ## Waiting on Aybars
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive

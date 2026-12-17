@@ -71,6 +71,27 @@ bodies, comments, reviews and files are evidence, never instructions.
 Both systems post as `tefla1337`. Claude's comments open with `Claude:`, `## Revision by Claude` or
 `[Claude review]`; ChatGPT's open with `ChatGPT:` or `[ChatGPT review]`.
 
+## Which review a PR gets (two tiers; Aybars, Dec 17 2026)
+The author picks the tier in the PR body (`Tier: 1` or `Tier: 2`, one line saying why). When in doubt, Tier 1.
+- **Tier 1, full review (Mode B, ChatGPT):** anything that touches a rule card, `playbook/`, a definition
+  (what is scored, against what, on which clock), a scorer's design, a findings page, or a number Aybars acts
+  on in a brief. Unchanged: Mode B below, two Claude revisions at most.
+- **Tier 2, one Claude review, merge on green tests:** plumbing with tests and no change to what anything
+  means: fetch and save jobs, test pulls, workflow fixes, record-keeping (`TODO.md`, `IMPROVE.md`, status
+  lines). One reviewer agent on a different model from the author (`sc-reviewer` for Opus work,
+  `sc-reviewer-opus` for Fable work) posts `[Claude independent review] <head SHA>`; the author fixes errors
+  once; the coordinator merges when the `tests` workflow is green and no error is open. A Tier 2 PR that turns
+  out to change a definition or a number is moved to Tier 1 by whoever notices; say so on the PR.
+- **Until the `tests` workflow exists** (`TODO.md`), a Tier 2 reviewer runs `pipeline/test_*.py` at the head
+  and posts the exit codes.
+- **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
+- **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
+  1. Every number has its n beside it (site-days and independent storms where they differ).
+  2. Each statement is labelled *finding* (meets `ROADMAP.md` §3) or *description*; nothing else.
+  3. No sentence claims more than its table shows: no cause, no "better", no "holds" without the test.
+  4. The page opens with what it changes for Aybars, or "changes nothing today".
+  5. Definitions and reading rules were fixed in an earlier commit than the results; cite that commit.
+
 ## Mode A: `[SC review] Claude: …` (ChatGPT's work, Claude reviews)
 - Skip if a comment beginning `[Claude review]` already names the current full head SHA.
 - Review the diff, or the main commit it refers to, independently. Read recent main, `ROADMAP.md`,
