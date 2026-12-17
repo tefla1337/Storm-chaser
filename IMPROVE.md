@@ -343,6 +343,17 @@ process, advocate.
     An extra 06z HRRR run would give a full 24 h with 22 h (08Z) or 19 h (11Z) inside. All 24 inside needs a
     run starting at 08z or 11z, and those cycles run 18 h only.
   - Where each resort measures the snow it reports is unknown, so whether a resort point sits in the stake's cell is unknown.
+- [accuracy] **Short-range scorer, first run (Dec 16): four things the reading had to work around.** Evidence:
+  `research/backtest.md`, "Short range" (`research-data` `hrrr-score/`, a52dbdc). (1) The bias rule prints
+  "forecast high" in 68 lowest-bin cells where the observed quartiles are both zero and the observed mean is
+  above the forecast: the rule's letter, not a bias. (2) The pair rule allows for the 0.1" gauge step but not
+  for the resorts' whole-inch reports, so the "all days" day-1 reading leans on days with almost no snow; on
+  3"+ days it does not pass. (3) The said-6"+ hit and bust shares, the numbers closest to a day-trip
+  decision, have no reading rule, only a thin mark. (4) No window is the night-before forecast (18z runs not
+  pulled), so the question section 6 was added for is still unanswered. Also: the Collins cache has zero
+  snow and water with a non-zero density on Oct 11–14 2026. Proposal: fix (1) to (3) in one scorer PR whose
+  definitions are reviewed before any rerun, since the results have been seen; cost the 18z pull and ask
+  Aybars; check the four Collins rows against the source. (Claude, Dec 16)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
