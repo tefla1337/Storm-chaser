@@ -3,7 +3,7 @@
 import os, sys
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-from check_freshness import check, check_timer, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES
+from check_freshness import check, check_timer, check_rules_pr, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES, NOT_STARTED
 
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}
@@ -24,7 +24,7 @@ assert stale == ["obs"] and any("could not read" in l for l in lines)
 assert check(dict(fresh, obs=now - timedelta(hours=15)), now)[1] == []
 
 # a branch missing from the readings is stale too
-assert check({"flow": now}, now)[1] == ["plumes", "obs"]
+assert check({"flow": now}, now)[1] == ["plumes", "obs", "rules"]
 
 # timer: hourly dispatch passes; the scan's 2 a day alone, or an unreadable count, fails
 assert check_timer({"flow.yml": 12, "plumes.yml": 11})[1] == []
@@ -34,4 +34,25 @@ assert check_timer({"flow.yml": None, "plumes.yml": 12})[1] == ["flow.yml"]
 assert AUTHORS["obs"] == "obs-archiver" and set(AUTHORS) == set(LIMITS_H)
 
 assert parse("2026-12-17T03:38:09Z").hour == 3
+
+# rules: 35 days, written by rules-check (the workflow's commit author)
+assert LIMITS_H["rules"] == 35 * 24 and AUTHORS["rules"] == "rules-check"
+assert check(dict(fresh, rules=now - timedelta(days=35)), now)[1] == []
+assert check(dict(fresh, rules=now - timedelta(days=35, minutes=1)), now)[1] == ["rules"]
+# a rules branch that does not exist yet: "not started" before 2027-01-09, stale from then on
+lines, stale = check(dict(fresh, rules=NOT_STARTED), now)
+assert stale == [] and any("rules: not started" in l for l in lines)
+assert check({"rules": NOT_STARTED}, parse("2027-01-08T23:59:00Z"), {"rules": LIMITS_H["rules"]})[1] == []
+assert check({"rules": NOT_STARTED}, parse("2027-01-09T00:00:00Z"), {"rules": LIMITS_H["rules"]})[1] == ["rules"]
+# an unreadable rules branch is still stale, not "not started"
+assert check(dict(fresh, rules=None), now)[1] == ["rules"]
+
+# rules PR: after the 12th, from 2027-01, a PR of that month's run must exist
+title = "[SC review] ChatGPT: Monthly rules run 2027-01"
+assert check_rules_pr([], parse("2026-12-20T12:00:00Z"))[1] == []          # before the first month
+assert check_rules_pr([], parse("2027-01-12T23:00:00Z"))[1] == []          # the 12th itself: not yet
+assert check_rules_pr([], parse("2027-01-13T00:00:00Z"))[1] == ["rules PR"]
+assert check_rules_pr([title], parse("2027-01-13T00:00:00Z"))[1] == []
+assert check_rules_pr([title], parse("2027-02-13T00:00:00Z"))[1] == ["rules PR"]   # last month's PR doesn't count
+assert check_rules_pr(None, parse("2027-01-20T00:00:00Z"))[1] == ["rules PR"]       # unreadable fails
 print("check_freshness: all tests passed")

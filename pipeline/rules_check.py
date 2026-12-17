@@ -1,0 +1,813 @@
+#!/usr/bin/env python3
+"""Monthly rules run, part 1: which rule cards the evidence now supports (Dec 17 2026).
+
+The design, the bars and every definition live in `pipeline/REVIEW.md`, "Monthly rules run: findings to
+rules" (the bars themselves: `ROADMAP.md` §3). This script applies them as written and changes nothing in the
+repo; the PR that acts on its output is opened by a separate scheduled task. In short, it reads:
+- rule cards (`##`/`###` blocks in playbook/**/*.md holding `**Status:**`) and their `[case:N …]`,
+  `[contradicted: N …]` and `[backtest: …]` tags; cases/<region>/<id>.md and verified live/<id>.md logs;
+- DECISIONS.md (`rules-declined: <key> @ <fingerprint>` lines) and TODO.md (`Rules check:` lines);
+- obs `latest/scorecard.md` (its "Slices" table), research-data `findings/cells.csv` and the research-data
+  `replay/` listing, through `gh api` at the branch's current commit, or local files given by flag.
+A remote file that is not there is reported as "not there yet". It writes candidates.md (for people) and
+candidates.json (same content, for the PR task) into the output folder, naming every commit it read.
+
+Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
+- A status is "by eye" when it names two ladder words or keeps words outside parentheses after its one ladder
+  word ("working at Alta, prior elsewhere"); a parenthesised note ("trusted (3 seasons)") does not count.
+- A card with no counted case falls back to its own level if that is prior/expert/yours, else to `[yours]`,
+  `[expert: …]` or `[prior]` found in its text, else prior. prior, expert and yours rank equal (below observed).
+- A passing cited cell raises the level a demote is measured against to working (so trusted with a passing
+  cell and only observed cases is still a demote, to working).
+- cells.csv: a cell is an NBM cell when its `nbm_patch_unchanged` field is filled (yes/no); blank = not NBM.
+  A cell is counted by events (refused) when an optional `unit` column says `events` or `site_days` is not a
+  whole number.
+- Live recheck: the scorecard's Slices table carries no direction against the cell, so at 20+ rows the
+  recheck is listed as due and the direction is read by eye in the PR.
+- Live lesson items are split on `;` outside brackets and parentheses, so `[filed: a; b]` stays whole. Only
+  live lessons have an age (end of storm_window); case lessons have none and are never flagged as old.
+- Backticked lesson targets without `#` (`forecasters/alan-smith`, `sites/jackson`) point at a file, not a
+  card: listed separately, not as unresolved anchors.
+
+Usage:
+  python3 pipeline/rules_check.py --main . --out /tmp/rules            (remote inputs read with `gh api`)
+  python3 pipeline/rules_check.py --main . --out /tmp/rules --offline  (remote inputs absent unless given:)
+      [--scorecard FILE] [--cells FILE] [--replay-dir DIR] [--today YYYY-MM-DD]
+Exit 0 when the outputs are written (missing inputs included); 2 when a remote read fails for another
+reason than "not found" (so the workflow does not publish a half-read result); 1 on bad arguments.
+"""
+import argparse, csv, hashlib, io, json, os, re, subprocess, sys
+from datetime import date, datetime, timezone
+
+REPO = "tefla1337/Storm-chaser"
+LADDER = ["prior", "expert", "yours", "observed", "working", "trusted"]
+RANK = {"prior": 0, "expert": 0, "yours": 0, "observed": 1, "working": 2, "trusted": 3}
+ID_RE = r"[a-z]+-\d{4}-\d{2}-\d{2}"
+OPEN_DAYS = 60
+LIVE_RECHECK_ROWS = 20
+SIZE = {"file": 300, "patterns": 15, "model-trust": 4, "decide": 60}
+
+
+class RemoteError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- small helpers
+def season_of(day):
+    """'2025-12-24' -> '2025-26' (seasons run Jul 1 to Jun 30)."""
+    y, m = int(day[:4]), int(day[5:7])
+    start = y if m >= 7 else y - 1
+    return f"{start}-{(start + 1) % 100:02d}"
+
+
+def id_date(i):
+    m = re.search(r"(\d{4}-\d{2}-\d{2})$", i)
+    return m.group(1) if m else None
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def split_top(text, sep=";"):
+    """Split on sep outside (), [] and backticks."""
+    out, depth, tick, cur = [], 0, False, ""
+    for ch in text:
+        if ch == "`":
+            tick = not tick
+        elif not tick and ch in "([":
+            depth += 1
+        elif not tick and ch in ")]":
+            depth = max(0, depth - 1)
+        if ch == sep and depth == 0 and not tick:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return [x.strip() for x in out if x.strip()]
+
+
+def front_matter(text):
+    fm = {}
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        for line in text[3:end].splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                fm[k.strip()] = v.split("#", 1)[0].strip()
+    return fm
+
+
+def section(text, title_re):
+    """Lines of the first `## ` section whose title matches title_re (up to the next `## `)."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if inside:
+                break
+            inside = bool(re.match(title_re, line[3:].strip(), re.I))
+            continue
+        if inside:
+            out.append(line)
+    return out
+
+
+def bullets(lines):
+    """Join `- ` bullets with their indented continuation lines."""
+    out = []
+    for line in lines:
+        if re.match(r"^- ", line):
+            out.append(line[2:].strip())
+        elif out and line.startswith(" ") and line.strip():
+            out[-1] += " " + line.strip()
+        elif not line.strip() or line.startswith("#"):
+            if out and out[-1] is not None:
+                out.append(None)
+    return [b for b in out if b]
+
+
+# ---------------------------------------------------------------- evidence files
+class Evidence:
+    """Which ids count: case files and verified live logs."""
+
+    def __init__(self, main):
+        self.main = main
+        self.cases, self.live, self.unverified = {}, {}, set()
+        cdir = os.path.join(main, "cases")
+        for region in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
+            rdir = os.path.join(cdir, region)
+            if not os.path.isdir(rdir):
+                continue
+            for f in sorted(os.listdir(rdir)):
+                if f.endswith(".md") and re.fullmatch(ID_RE + r"\.md", f) and f.startswith(region + "-"):
+                    self.cases[f[:-3]] = os.path.join(rdir, f)
+        ldir = os.path.join(main, "live")
+        for f in sorted(os.listdir(ldir)) if os.path.isdir(ldir) else []:
+            if re.fullmatch(ID_RE + r"\.md", f):
+                path = os.path.join(ldir, f)
+                text = open(path, encoding="utf-8").read()
+                fm = front_matter(text)
+                if fm.get("verified", "").lower() == "yes":
+                    self.live[f[:-3]] = {"path": path, "text": text, "fm": fm}
+                else:
+                    self.unverified.add(f[:-3])
+
+    def counts(self, i):
+        return i in self.cases or i in self.live
+
+    def why_not(self, i):
+        if i in self.unverified:
+            return "live log not verified"
+        return "no such case file or verified live log"
+
+
+# ---------------------------------------------------------------- cards
+TAG_RE = re.compile(r"\[(case|contradicted|backtest):([^\]]*)\]")
+
+
+def parse_tags(body):
+    tags = []
+    for m in TAG_RE.finditer(body):
+        kind, inner = m.group(1), " ".join(m.group(2).split())
+        if kind == "backtest":
+            cell = re.search(r"#([^\s;,\]]+)", inner)
+            live = re.search(r";\s*live:\s*([^\]]+)$", inner)
+            tags.append({"kind": kind, "text": " ".join(m.group(0).split()), "cell": cell.group(1) if cell else None,
+                         "live": live.group(1).strip() if live else None})
+            continue
+        n = re.match(r"\s*(\d+)", inner)
+        tags.append({"kind": kind, "text": " ".join(m.group(0).split()), "n": int(n.group(1)) if n else None,
+                     "ids": re.findall(ID_RE, inner)})
+    return tags
+
+
+def status_of(body):
+    m = re.search(r"\*\*Status:\*\*\s*(.*?)(?=\s{2,}\*\*|\s*\*\*[A-Z][a-z]+:\*\*|$)", body, re.M | re.S)
+    raw = m.group(1).strip() if m else ""
+    raw = raw.split("\n")[0].strip()
+    outside = re.sub(r"\([^)]*\)?", " ", raw)
+    words = re.findall(r"[a-z]+", outside.lower())
+    ladder = [w for w in words if w in LADDER]
+    first = ladder[0] if ladder else None
+    by_eye = None
+    if first is None:
+        by_eye = "no ladder word in the status"
+    elif len(ladder) > 1:
+        by_eye = "two statuses"
+    elif [w for w in words if w != first]:
+        by_eye = "a qualifier outside parentheses"
+    return raw, first, by_eye
+
+
+def parse_cards(main):
+    cards = []
+    pdir = os.path.join(main, "playbook")
+    for root, _, files in sorted(os.walk(pdir)):
+        for f in sorted(files):
+            if not f.endswith(".md"):
+                continue
+            path = os.path.join(root, f)
+            rel = os.path.relpath(path, pdir)[:-3]
+            lines = open(path, encoding="utf-8").read().splitlines()
+            blocks, cur, fence, parent = [], None, False, None
+            for n, line in enumerate(lines, 1):
+                if line.startswith("```"):
+                    fence = not fence
+                m = None if fence else re.match(r"^(#{2,3}) (.+)$", line)
+                if m:
+                    if len(m.group(1)) == 2:
+                        parent = m.group(2).strip()
+                    cur = {"level": len(m.group(1)), "heading": m.group(2).strip(), "line": n, "body": [],
+                           "section": parent if len(m.group(1)) == 3 else None}
+                    blocks.append(cur)
+                elif cur is not None:
+                    cur["body"].append(line)
+            for b in blocks:
+                body = "\n".join(b["body"])
+                if "**Status:**" not in body:
+                    continue
+                raw, stated, by_eye = status_of(body)
+                pm = re.match(r"^(P\d+)\b", b["heading"])
+                anchor = pm.group(1) if (rel == "patterns" and pm) else b["heading"]
+                ks = slug(b["heading"]) if not b["section"] else f"{slug(b['section'])}/{slug(b['heading'])}"
+                cards.append({
+                    "file": f"playbook/{rel}.md", "stem": rel, "heading": b["heading"], "line": b["line"],
+                    "section": b["section"], "name": b["heading"] + (f" ({b['section']})" if b["section"] else ""),
+                    "key": f"{rel}#{anchor if pm and rel == 'patterns' else ks}",
+                    "status_text": raw, "stated": stated, "by_eye": by_eye, "body": body,
+                    "body_lines": sum(1 for x in b["body"] if x.strip()), "tags": parse_tags(body)})
+    return cards
+
+
+def own_level(card):
+    if card["stated"] in ("prior", "expert", "yours"):
+        return card["stated"]
+    if "[yours]" in card["body"]:
+        return "yours"
+    if "[expert:" in card["body"]:
+        return "expert"
+    return "prior"
+
+
+def ladder(card, ev):
+    """Counts and earned level (REVIEW.md, ladder test). Also returns the card's tag errors."""
+    errors, for_ids, against_ids = [], [], []
+    for t in card["tags"]:
+        if t["kind"] == "backtest":
+            continue
+        if t["n"] is None:
+            errors.append(f"{t['text']}: no N")
+        elif t["n"] != len(t["ids"]):
+            errors.append(f"{t['text']}: N is {t['n']} but {len(t['ids'])} ids are listed")
+        for i in t["ids"]:
+            if not ev.counts(i):
+                errors.append(f"`{i}`: {ev.why_not(i)}")
+                continue
+            target = for_ids if t["kind"] == "case" else against_ids
+            if i not in target:
+                target.append(i)
+    for i in sorted(set(for_ids) & set(against_ids)):
+        errors.append(f"`{i}` is both for and against")
+    seasons = sorted({season_of(id_date(i)) for i in for_ids})
+    nf, na = len(for_ids), len(against_ids)
+    if nf >= 4 and len(seasons) >= 2 and 4 * na < nf:
+        earned = "trusted"
+    elif nf >= 2 and na == 0:
+        earned = "working"
+    elif nf >= 1:
+        earned = "observed"
+    else:
+        earned = own_level(card)
+    return {"for": for_ids, "against": against_ids, "seasons": seasons, "earned": earned,
+            "fingerprint": f"for{nf}-against{na}-seasons{len(seasons)}"}, errors
+
+
+def lacks(target, c):
+    nf, na, ns = len(c["for"]), len(c["against"]), len(c["seasons"])
+    out = []
+    if target == "observed":
+        out.append("needs 1 counted case or verified live log")
+    elif target == "working":
+        if nf < 2:
+            out.append(f"needs {2 - nf} more case(s)")
+        if na:
+            out.append(f"has {na} against (working needs none)")
+    elif target == "trusted":
+        if nf < 4:
+            out.append(f"needs {4 - nf} more case(s)")
+        if ns < 2:
+            out.append(f"needs {2 - ns} more season(s)")
+        if 4 * na >= nf:
+            out.append(f"against {na} is not under a quarter of for {nf}")
+    return "; ".join(out) or "nothing (passes)"
+
+
+# ---------------------------------------------------------------- backtest cells
+def truthy(v):
+    return str(v).strip().lower() in ("1", "true", "yes", "y")
+
+
+def season_start(s):
+    m = re.match(r"(\d{4})", s or "")
+    return int(m.group(1)) if m else None
+
+
+def cell_test(rows):
+    """rows: dicts of one cell (seasons + pooled). Returns (passes, reason, detail)."""
+    pooled = [r for r in rows if r.get("season", "").strip().lower() == "pooled"]
+    per = [r for r in rows if r.get("season", "").strip().lower() != "pooled"]
+    if any((r.get("unit") or "").strip().lower() == "events" or not (r.get("site_days") or "").strip().isdigit()
+           for r in rows):
+        return False, "refused: counted by events, not site-days (ROADMAP §3 does not yet say how an event cell counts)", {}
+    if not pooled:
+        return False, "no pooled row", {}
+    p = pooled[0]
+    counting, neg = [], []
+    for r in per:
+        nbm = (r.get("nbm_patch_unchanged") or "").strip() != ""
+        ok = int(r["site_days"]) >= 10 and int(r.get("blocks") or 0) >= 3
+        if ok and nbm and (season_start(r["season"]) or 0) < 2022 and not truthy(r["nbm_patch_unchanged"]):
+            ok = False
+        if ok:
+            counting.append(r["season"])
+            if str(r.get("sign", "")).strip() in ("-1", "−1"):
+                neg.append(r["season"])
+    detail = {"pooled_site_days": int(p["site_days"]), "pooled_met": truthy(p.get("pooled_met")),
+              "seasons_counting": counting, "against": neg}
+    why = []
+    if not truthy(p.get("pooled_met")):
+        why.append("pooled cell does not meet the page's test")
+    if int(p["site_days"]) < 20:
+        why.append(f"pooled site-days {p['site_days']} (needs 20)")
+    if len(counting) < 3:
+        why.append(f"needs {3 - len(counting)} more season(s) counting")
+    allowed = 0 if len(counting) < 5 else 1
+    if len(counting) >= 3 and len(neg) > allowed:
+        why.append(f"{len(neg)} counting season(s) point the other way (at most {allowed} with {len(counting)} counting)")
+    return (not why), "; ".join(why) or "passes", detail
+
+
+def fingerprint_cell(rows):
+    h = hashlib.sha1()
+    for r in sorted(rows, key=lambda r: r.get("season", "")):
+        h.update("|".join(str(r.get(k, "")) for k in
+                          ("season", "value", "site_days", "blocks", "sign", "pooled_met", "nbm_patch_unchanged")).encode())
+    return h.hexdigest()[:10]
+
+
+# ---------------------------------------------------------------- scorecard slices
+def parse_slices(text):
+    """Rows of the Slices table, or None when the scorecard has no such table."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        cols = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cols[:4] == ["Slice", "Rows", "Independent storms", "Status"]:
+            out = []
+            for row in lines[i + 2:]:
+                if not row.startswith("|"):
+                    break
+                c = [x.strip() for x in row.strip().strip("|").split("|")]
+                rows = int(c[1]) if c[1].isdigit() else 0
+                storms = int(c[2]) if c[2].isdigit() else 0
+                out.append({"slice": c[0], "rows": rows, "storms": storms, "status": c[3]})
+            return out
+    return None
+
+
+# ---------------------------------------------------------------- lesson queue
+def case_lessons(ev, cards):
+    by_anchor = {}
+    for c in cards:
+        by_anchor.setdefault(c["stem"].split("/")[-1], []).append(c)
+    queue, unresolved, file_refs = [], [], []
+    for cid, path in sorted(ev.cases.items()):
+        text = open(path, encoding="utf-8").read()
+        for b in bullets(section(text, r"Lessons\b")):
+            m = re.match(r"^\**\s*(CONFIRMS|CONTRADICTS)\b", b)
+            if not m:
+                continue
+            verb = m.group(1)
+            for tok in re.findall(r"`([^`]+)`", b):
+                if "#" in tok:
+                    stem, x = tok.split("#", 1)
+                    cand = by_anchor.get(stem.split("/")[-1], [])
+                    hit = [c for c in cand if (stem.endswith("patterns") and re.match(rf"^{re.escape(x.strip())}\b", c["heading"]))
+                           or c["heading"].strip().lower() == x.strip().lower()]
+                    if not hit:
+                        unresolved.append({"case": cid, "verb": verb, "anchor": tok, "why": "no card has this heading"})
+                        continue
+                    if any(cid in t.get("ids", []) for c in hit for t in c["tags"]):
+                        continue
+                    if len(hit) > 1:
+                        unresolved.append({"case": cid, "verb": verb, "anchor": tok,
+                                           "why": "heading names %d cards: %s" % (len(hit), "; ".join(c["name"] for c in hit))})
+                        continue
+                    card = hit[0]
+                    queue.append({"case": cid, "verb": verb, "anchor": tok, "card": card["key"],
+                                  "card_heading": card["name"]})
+                elif re.fullmatch(r"(forecasters|sites)/[\w-]+|[\w-]+\.md", tok):
+                    file_refs.append({"case": cid, "verb": verb, "target": tok})
+    return queue, unresolved, file_refs
+
+
+def live_lessons(ev, today):
+    items = []
+    for lid, log in sorted(ev.live.items()):
+        end = re.findall(r"\d{4}-\d{2}-\d{2}", log["fm"].get("storm_window", ""))
+        end = end[-1] if end else None
+        for b in bullets(section(log["text"], r"Score and lessons")):
+            if not re.match(r"^\**\s*Lessons\b", b):
+                continue
+            text = re.sub(r"^\**\s*Lessons[^:]*:\**\s*", "", b)
+            for item in split_top(text):
+                closed = bool(re.search(r"\[(filed|no change):", item))
+                age = (today - date.fromisoformat(end)).days if end else None
+                items.append({"log": lid, "item": item, "open": not closed, "storm_end": end, "age_days": age,
+                              "over_60": (not closed) and age is not None and age > OPEN_DAYS})
+    return items
+
+
+def total_verdict(text):
+    for b in bullets(section(text, r"Score and lessons")):
+        if re.match(r"^\**\s*Total\b", b):
+            bold = re.findall(r"\*\*(hit|high|low)\*\*", b, re.I)
+            word = bold or re.findall(r"\b(hit|high|low)\b", re.sub(r"^\**\s*Total[^:]*:\**", "", b), re.I)
+            return word[0].lower() if word else "unread"
+    return "no Total line"
+
+
+def later_checks(main, ev, cards, today):
+    path = os.path.join(main, "TODO.md")
+    out = []
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        s = re.sub(r"^\s*(?:[-*]\s+)?(?:\[[ x]\]\s+)?", "", line.rstrip("\n"))
+        if not s.startswith("Rules check:"):
+            continue
+        m = re.match(r"Rules check:\s*(.+?),\s*(\d{4}-\d{2}-\d{2}):(.*)$", s)
+        if not m:
+            out.append({"line": s, "due": False, "why": "could not read the card or date", "logs": []})
+            continue
+        name, made, rest = m.group(1).strip(), m.group(2), m.group(3)
+        by = re.search(r"\bby (\d{4}-\d{2}-\d{2})", rest)
+        by = by.group(1) if by else None
+        pm = re.match(r"^(P\d+)\b", name)
+        logs = []
+        for lid, log in sorted(ev.live.items()):
+            end = re.findall(r"\d{4}-\d{2}-\d{2}", log["fm"].get("storm_window", ""))
+            if not end or end[-1] < made:
+                continue
+            pats = re.findall(r"P\d+", log["fm"].get("patterns", ""))
+            if (pm and pm.group(1) in pats) or name.lower() in log["text"].lower():
+                logs.append({"log": lid, "total": total_verdict(log["text"])})
+        due_by_date = by is not None and by <= today.isoformat()
+        due = due_by_date or len(logs) >= 3
+        why = (f"date {by} passed" if due_by_date else f"{len(logs)} verified log(s) since {made}"
+               + ("" if len(logs) >= 3 else f" (due at 3{', or on ' + by if by else ''})"))
+        out.append({"line": s, "card": name, "made": made, "by": by, "due": due, "why": why, "logs": logs})
+    return out
+
+
+def declined(main):
+    out = {}
+    path = os.path.join(main, "DECISIONS.md")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            m = re.search(r"rules-declined:\s*(\S+)\s*@\s*(\S+?)[.)\s]*$", line.strip())
+            if m:
+                out.setdefault(m.group(1), set()).add(m.group(2))
+    return out
+
+
+def size_limits(main, cards):
+    out = []
+    pdir = os.path.join(main, "playbook")
+    for root, _, files in sorted(os.walk(pdir)):
+        for f in sorted(files):
+            if f.endswith(".md"):
+                p = os.path.join(root, f)
+                n = sum(1 for _ in open(p, encoding="utf-8"))
+                rel = "playbook/" + os.path.relpath(p, pdir)
+                if n > SIZE["file"]:
+                    out.append({"what": rel, "lines": n, "limit": SIZE["file"]})
+                if rel == "playbook/decide.md" and n > SIZE["decide"]:
+                    out.append({"what": rel + " (one page)", "lines": n, "limit": SIZE["decide"]})
+    for c in cards:
+        lim = SIZE.get(c["stem"]) if c["stem"] in ("patterns", "model-trust") else None
+        if lim is not None and c["body_lines"] > lim:
+            out.append({"what": f"{c['file']} \"{c['name']}\"", "lines": c["body_lines"], "limit": lim})
+    return out
+
+
+# ---------------------------------------------------------------- remote reads
+def gh(args, raw=False):
+    cmd = ["gh", "api"] + (["-H", "Accept: application/vnd.github.raw"] if raw else []) + args
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise RemoteError(f"gh api {args[0]}: {e}")
+    if p.returncode != 0:
+        if "HTTP 404" in p.stderr or '"status":"404"' in p.stdout:
+            return None
+        raise RemoteError(f"gh api {args[0]}: {p.stderr.strip()[:200]}")
+    return p.stdout
+
+
+def branch_sha(branch):
+    out = gh([f"repos/{REPO}/commits/{branch}", "--jq", ".sha"])
+    return out.strip() if out else None
+
+
+def read_inputs(a):
+    """Returns ({name: text or None}, {source: commit or path}, replay names or None)."""
+    srcs, texts, replay = {}, {}, None
+    if a.offline:
+        for name, path in (("scorecard", a.scorecard), ("cells", a.cells)):
+            texts[name] = open(path, encoding="utf-8").read() if path and os.path.exists(path) else None
+            srcs[name] = f"local file {path}" if path else "not given (offline)"
+        if a.replay_dir and os.path.isdir(a.replay_dir):
+            replay = sorted(x for x in os.listdir(a.replay_dir) if not x.startswith("."))
+        srcs["replay"] = f"local folder {a.replay_dir}" if a.replay_dir else "not given (offline)"
+        return texts, srcs, replay
+    obs = branch_sha("obs")
+    rd = branch_sha("research-data")
+    srcs["scorecard"] = f"obs @ {obs}" if obs else "obs branch not there"
+    srcs["cells"] = srcs["replay"] = f"research-data @ {rd}" if rd else "research-data branch not there"
+    texts["scorecard"] = gh([f"repos/{REPO}/contents/latest/scorecard.md?ref={obs}"], raw=True) if obs else None
+    texts["cells"] = gh([f"repos/{REPO}/contents/findings/cells.csv?ref={rd}"], raw=True) if rd else None
+    if rd:
+        out = gh([f"repos/{REPO}/contents/replay?ref={rd}", "--jq", ".[] | .name"])
+        replay = sorted(out.splitlines()) if out is not None else None
+    return texts, srcs, replay
+
+
+def main_sha(main):
+    try:
+        return subprocess.run(["git", "-C", main, "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unknown (not a git checkout)"
+
+
+# ---------------------------------------------------------------- the run
+def run(a):
+    today = date.fromisoformat(a.today) if a.today else datetime.now(timezone.utc).date()
+    ev = Evidence(a.main)
+    cards = parse_cards(a.main)
+    texts, srcs, replay = read_inputs(a)
+    srcs = {"main": f"{main_sha(a.main)}", **srcs}
+    decl = declined(a.main)
+
+    # backtest cells
+    cells = None
+    if texts.get("cells") is not None:
+        cells = {}
+        for r in csv.DictReader(io.StringIO(texts["cells"])):
+            cells.setdefault(r["cell"], []).append(r)
+    cell_results = {k: cell_test(v) for k, v in (cells or {}).items()}
+
+    # slices
+    slices = parse_slices(texts["scorecard"]) if texts.get("scorecard") is not None else None
+
+    passing, tried, tag_errors, by_eye, rechecks = [], [], [], [], []
+    cited = {}
+    for c in cards:
+        lad, errs = ladder(c, ev)
+        c["_ladder"] = lad
+        for e in errs:
+            tag_errors.append({"card": c["key"], "heading": c["name"], "file": c["file"], "error": e})
+        bts = [t for t in c["tags"] if t["kind"] == "backtest"]
+        for t in bts:
+            if t["cell"]:
+                cited.setdefault(t["cell"], []).append(c["key"])
+        if c["by_eye"]:
+            by_eye.append({"card": c["key"], "heading": c["name"], "file": c["file"],
+                           "status": c["status_text"], "why": c["by_eye"]})
+            continue
+        base = {"card": c["key"], "heading": c["name"], "file": c["file"], "stated": c["stated"],
+                "earned": lad["earned"], "for": lad["for"], "against": lad["against"], "seasons": lad["seasons"],
+                "fingerprint": lad["fingerprint"]}
+        cell_pass = [t["cell"] for t in bts if t["cell"] and cell_results.get(t["cell"], (False,))[0]]
+        held = RANK[lad["earned"]] < RANK["working"] and cell_pass
+        floor = max(RANK[lad["earned"]], RANK["working"] if cell_pass else 0)
+        nf, na = len(lad["for"]), len(lad["against"])
+        if RANK[lad["earned"]] > RANK[c["stated"]]:
+            passing.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=lad["earned"]))
+        elif RANK[c["stated"]] < RANK["trusted"]:
+            nxt = [l for l in ("observed", "working", "trusted") if RANK[l] > RANK[c["stated"]]][0]
+            tried.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=nxt, lacks=lacks(nxt, lad)))
+        if c["stated"] in ("working", "trusted") and floor < RANK[c["stated"]]:
+            to = "working" if cell_pass else lad["earned"]
+            passing.append(dict(base, kind="demote", key=f"demote:{c['key']}", to=to,
+                                note="passing cell(s) hold it at working: " + ", ".join(cell_pass) if cell_pass else ""))
+        if na >= nf >= 1:
+            passing.append(dict(base, kind="rewrite-or-demote", key=f"rewrite-or-demote:{c['key']}", to=None))
+        # cited cells that stop passing, and the live recheck
+        for t in bts:
+            if not t["cell"] or cells is None or t["cell"] not in cell_results:
+                continue
+            ok, why, det = cell_results[t["cell"]]
+            if not ok and c["stated"] in ("working", "trusted") and RANK[lad["earned"]] < RANK["working"]:
+                passing.append(dict(base, kind="demote", key=f"demote-cell:{c['key']}#{t['cell']}", to=lad["earned"],
+                                    fingerprint=fingerprint_cell(cells[t["cell"]]), note=f"cited cell {t['cell']}: {why}"))
+        if held and c["stated"] == "working":
+            for t in bts:
+                if t["cell"] not in cell_pass:
+                    continue
+                live = t["live"]
+                r = {"card": c["key"], "heading": c["name"], "cell": t["cell"], "live": live}
+                if not live or live.lower() == "none":
+                    r["state"] = "no live slice: stays working and says so on the card"
+                elif slices is None:
+                    r["state"] = "scorecard has no Slices table yet"
+                else:
+                    s = [x for x in slices if x["slice"].lower() == live.lower()]
+                    if not s:
+                        r["state"] = f"slice \"{live}\" not on the scorecard"
+                    elif s[0]["rows"] >= LIVE_RECHECK_ROWS:
+                        r["state"] = (f"due: {s[0]['rows']} rows (20+); drop to description if its statistic points "
+                                      f"the other way (read by eye)")
+                        passing.append(dict(base, kind="drop-to-description", key=f"drop-to-description:{c['key']}#{t['cell']}",
+                                            to="description", fingerprint=f"rows{s[0]['rows']}",
+                                            note=f"live slice \"{live}\" has {s[0]['rows']} rows; read its direction"))
+                    else:
+                        r["state"] = f"{s[0]['rows']} rows (recheck at 20)"
+                rechecks.append(r)
+
+    # uncited passing cells
+    cell_rows = []
+    for cell, (ok, why, det) in sorted(cell_results.items()):
+        cell_rows.append({"cell": cell, "passes": ok, "why": why, "cited_by": cited.get(cell, []), **det})
+        fp = fingerprint_cell(cells[cell])
+        if ok and cell not in cited:
+            passing.append({"kind": "new-or-changed-card", "key": f"new-card:{cell}", "cell": cell, "to": "working",
+                            "fingerprint": fp, "card": None, "heading": None,
+                            "note": f"passing cell no card cites; per-season rows in cells.csv ({det.get('seasons_counting')})"})
+        elif not ok and cell not in cited:
+            tried.append({"kind": "new-or-changed-card", "key": f"new-card:{cell}", "cell": cell, "fingerprint": fp,
+                          "lacks": why, "card": None, "heading": None})
+    unread_cells = [{"card": c["key"], "heading": c["name"], "tag": t["text"], "cell": t["cell"]}
+                    for c in cards for t in c["tags"] if t["kind"] == "backtest"
+                    and (cells is None or not t["cell"] or t["cell"] not in cell_results)]
+
+    # declined
+    skipped, kept = [], []
+    for p in passing:
+        fps = decl.get(p["key"], set())
+        if p["fingerprint"] in fps:
+            skipped.append(p)
+        else:
+            if fps:
+                p["note"] = (p.get("note", "") + f" (declined before at {', '.join(sorted(fps))}; evidence changed)").strip()
+            kept.append(p)
+
+    queue, unresolved, file_refs = case_lessons(ev, cards)
+    lessons = live_lessons(ev, today)
+    checks = later_checks(a.main, ev, cards, today)
+    sizes = size_limits(a.main, cards)
+    first_due = [s for s in (slices or []) if s["status"] == "reading size"]
+
+    result = {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "today": today.isoformat(),
+        "read": srcs, "spec": "pipeline/REVIEW.md, Monthly rules run: findings to rules",
+        "top": {"lessons_open_over_60_days": [x for x in lessons if x["over_60"]],
+                "later_checks_due": [x for x in checks if x["due"]]},
+        "candidates": kept, "tag_errors": tag_errors, "by_eye": by_eye, "size_limits": sizes,
+        "lesson_queue": {"case_lessons": queue, "unresolved_anchors": unresolved, "file_targets": file_refs,
+                         "live_lessons_open": [x for x in lessons if x["open"]],
+                         "live_lessons_closed": [x for x in lessons if not x["open"]]},
+        "later_checks": checks,
+        "backtest": {"cells_csv": "read" if cells is not None else "not there yet", "cells": cell_rows,
+                     "cited_but_unread": unread_cells, "live_recheck": rechecks},
+        "slices": {"table": "not there yet" if texts.get("scorecard") is None else
+                   ("absent (PR 51 not merged yet)" if slices is None else "read"),
+                   "rows": slices or [], "first_reading_due": [s["slice"] for s in first_due]},
+        "replay": {"listing": "not there yet" if replay is None else "read", "count": len(replay or []),
+                   "entries": replay or [], "note": "description only until research/PLAN.md §7 fixes a test"},
+        "tried_not_passing": tried, "declined_skipped": skipped,
+    }
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "candidates.json"), "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1, ensure_ascii=False)
+    with open(os.path.join(a.out, "candidates.md"), "w", encoding="utf-8") as f:
+        f.write(render(result))
+    return result
+
+
+def ids(xs):
+    return ", ".join(xs) if xs else "none"
+
+
+def render(r):
+    o = ["# Rules check: candidates", "",
+         f"Generated {r['generated']} (today {r['today']}) by `pipeline/rules_check.py`; rules and definitions: "
+         f"`{r['spec']}`. Nothing here changes a card; the monthly PR does, on Aybars's yes.", "", "Read at:"]
+    o += [f"- {k}: {v}" for k, v in r["read"].items()]
+    top = r["top"]
+    o += ["", "## First: old lessons and due later checks"]
+    if not top["lessons_open_over_60_days"] and not top["later_checks_due"]:
+        o.append("Nothing open over 60 days; no later check due.")
+    for x in top["lessons_open_over_60_days"]:
+        o.append(f"- OPEN {x['age_days']} days: `{x['log']}`: {x['item']}")
+    for x in top["later_checks_due"]:
+        o.append(f"- DUE later check: {x['line']} ({x['why']}; Totals: "
+                 + (", ".join(f"{l['log']} {l['total']}" for l in x['logs']) or "none") + ")")
+    o += ["", "## Candidates that pass"]
+    if not r["candidates"]:
+        o.append("None.")
+    for c in r["candidates"]:
+        what = f"\"{c['heading']}\" (`{c['file']}`)" if c.get("heading") else f"cell `{c.get('cell')}`"
+        line = f"- **{c['kind']}** {what}"
+        if c.get("stated"):
+            line += f": stated {c['stated']}, earned {c['earned']}"
+        if c.get("to"):
+            line += f" → {c['to']}"
+        if c.get("for") is not None:
+            line += (f". For {len(c['for'])} ({ids(c['for'])}); against {len(c['against'])} ({ids(c['against'])}); "
+                     f"seasons {len(c['seasons'])} ({ids(c['seasons'])})")
+        if c.get("note"):
+            line += f". {c['note']}"
+        line += f". Key `{c['key']}` @ `{c['fingerprint']}`"
+        o.append(line)
+    o += ["", "## Tag errors (fixed in the PR; not rule changes)"]
+    o += [f"- \"{x['heading']}\" (`{x['file']}`): {x['error']}" for x in r["tag_errors"]] or ["None."]
+    o += ["", "## By-eye cards (status not tested)"]
+    o += [f"- \"{x['heading']}\" (`{x['file']}`): status \"{x['status']}\" ({x['why']})" for x in r["by_eye"]] or ["None."]
+    o += ["", "## Size limits (ROADMAP §3)"]
+    o += [f"- {x['what']}: {x['lines']} lines (limit {x['limit']})" for x in r["size_limits"]] or ["All within limits."]
+    q = r["lesson_queue"]
+    o += ["", "## Lesson queue", "", "Case lessons a card does not cite (uncounted evidence; add the id to the card's tag):"]
+    o += [f"- `{x['case']}` {x['verb']} `{x['anchor']}` → \"{x['card_heading']}\"" for x in q["case_lessons"]] or ["- None."]
+    o += ["", "Unresolved anchors (fix by hand):"]
+    o += [f"- `{x['case']}` {x['verb']} `{x['anchor']}`: {x['why']}" for x in q["unresolved_anchors"]] or ["- None."]
+    o += ["", f"Lessons that name a file, not a card (forecaster or site notes; not counted): {len(q['file_targets'])}"
+          + (" (" + "; ".join(f"{x['case']} → {x['target']}" for x in q["file_targets"]) + ")" if q["file_targets"] else ""),
+          "", "Live lessons open (no `[filed: …]` or `[no change: …]`):"]
+    o += [f"- `{x['log']}` (storm ended {x['storm_end']}, {x['age_days']} days): {x['item']}" for x in q["live_lessons_open"]] or ["- None."]
+    o.append(f"\nLive lessons closed: {len(q['live_lessons_closed'])}.")
+    o += ["", "Later checks (`TODO.md` `Rules check:` lines):"]
+    o += [f"- {'DUE' if x['due'] else 'not due'}: {x['line']} ({x['why']})" for x in r["later_checks"]] or ["- None."]
+    b = r["backtest"]
+    o += ["", "## Backtest cells"]
+    if b["cells_csv"] != "read":
+        o.append("No cells.csv yet (`research-data` `findings/cells.csv`): no cell can be tested.")
+    for x in b["cells"]:
+        o.append(f"- `{x['cell']}`: {'PASSES' if x['passes'] else 'does not pass'} ({x['why']}); cited by "
+                 f"{ids(x['cited_by'])}")
+    if b["cited_but_unread"]:
+        o.append("\nCells cited by cards that cannot be read (no cells.csv, no `#cell` id in the tag, or not in the file):")
+        o += [f"- \"{x['heading']}\": {x['tag']}" for x in b["cited_but_unread"]]
+    if b["live_recheck"]:
+        o.append("\nLive recheck of backtest-held cards:")
+        o += [f"- \"{x['heading']}\" (cell `{x['cell']}`, live slice {x['live'] or 'none'}): {x['state']}" for x in b["live_recheck"]]
+    s = r["slices"]
+    o += ["", "## Slices (obs `latest/scorecard.md`)"]
+    if s["table"] == "not there yet":
+        o.append("Scorecard not there yet.")
+    elif s["table"] != "read":
+        o.append("No Slices table on the scorecard (PR 51 not merged yet).")
+    else:
+        o += [f"- {x['slice']}: {x['rows']} rows, {x['storms']} independent storms, {x['status']}" for x in s["rows"]]
+        o.append("First reading due: " + (", ".join(s["first_reading_due"]) + " (its own findings PR)"
+                                          if s["first_reading_due"] else "no slice at reading size."))
+    rp = r["replay"]
+    o += ["", "## Replay (`research-data` `replay/`, description only)"]
+    o.append("Not there yet." if rp["listing"] != "read" else f"{rp['count']} entries: " + (", ".join(rp["entries"]) or "none") + ". Never a candidate.")
+    o += ["", "## Tried, not passing"]
+    for t in r["tried_not_passing"]:
+        what = f"\"{t['heading']}\"" if t.get("heading") else f"cell `{t.get('cell')}`"
+        extra = f" (stated {t['stated']}; for {len(t['for'])}, against {len(t['against'])}, seasons {len(t['seasons'])})" if t.get("stated") else ""
+        o.append(f"- {t['kind']} {what} → {t.get('to', 'working')}{extra}: {t['lacks']}")
+    if not r["tried_not_passing"]:
+        o.append("None.")
+    o += ["", "## Declined, skipped (`DECISIONS.md` `rules-declined:`; back when the fingerprint changes)"]
+    o += [f"- `{x['key']}` @ `{x['fingerprint']}`" for x in r["declined_skipped"]] or ["None."]
+    return "\n".join(o) + "\n"
+
+
+def cli(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--main", required=True, help="main checkout (playbook/, cases/, live/, DECISIONS.md, TODO.md)")
+    p.add_argument("--out", required=True, help="folder for candidates.md and candidates.json")
+    p.add_argument("--offline", action="store_true", help="no gh reads; remote inputs only from the flags below")
+    p.add_argument("--scorecard", help="local obs latest/scorecard.md (with --offline)")
+    p.add_argument("--cells", help="local research-data findings/cells.csv (with --offline)")
+    p.add_argument("--replay-dir", help="local research-data replay/ folder (with --offline)")
+    p.add_argument("--today", help="YYYY-MM-DD (default: today, UTC)")
+    a = p.parse_args(argv)
+    if not os.path.isdir(os.path.join(a.main, "playbook")):
+        print(f"rules_check: {a.main} has no playbook/", file=sys.stderr)
+        return 1
+    try:
+        r = run(a)
+    except RemoteError as e:
+        print(f"rules_check: remote read failed: {e}", file=sys.stderr)
+        return 2
+    print(f"rules_check: {len(r['candidates'])} candidate(s), {len(r['tag_errors'])} tag error(s); wrote {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(cli())
