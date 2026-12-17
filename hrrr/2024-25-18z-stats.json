@@ -1,0 +1,18 @@
+{
+ "source": "hrrr",
+ "label": "2024-25-18z",
+ "requests": 361,
+ "bytes": 170421164,
+ "seconds": 60,
+ "runs": [
+  {
+   "run": "49964615648",
+   "started": "2026-12-17T03:21Z",
+   "runs": 20
+  }
+ ],
+ "runs_stored": 20,
+ "gap_runs": 0,
+ "partial_runs": 0,
+ "unfinished_runs": 0
+}
