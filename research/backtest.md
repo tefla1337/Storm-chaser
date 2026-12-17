@@ -1,7 +1,7 @@
 # Backtest findings: bias (question 1), range (question 2) and snow-to-water ratio (question 3)
 
 Second draft, Dec 15 2026, for review: `pipeline/backtest_score.py score … --reviewed` rerun at main 9ab6d0a (PRs 14,
-15). Tables: `research-data`, `backtest/results/` (42d7136). Question 4 (lead time) is the last section, added Dec 16; question 2 has its own section, and the
+15). Tables: `research-data`, `backtest/results/` (42d7136). Question 4 (lead time) follows the short-range section, added Dec 16; the scorecard's slices on the Blend ("Backtest beside the live card", Dec 17) are the last; question 2 has its own section, and the
 "Per gauge" section reads questions 1 and 2 per gauge; the short-range section (HRRR, RRFS; PLAN §6) follows it. **The six-season section
 adds six seasons of the Blend from NOAA's archive; a statement here that it changes says so.**
 **Caution (Dec 15; rewritten Dec 16 from the reviewed per-gauge tables: the last section, "Per gauge"):** several
@@ -923,3 +923,81 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
    runs; a co-located-only pool beside each regional row (the recounts above, made the scorer's).
 5. **The plan's cross-check on whole HRES runs (two seasons) is not done;** and the scan's own lead time needs the `live/`
    logs and the kept ensemble runs. The season-by-season check on the cells with 20 events is not run either. Retest the 2025–26 column's direction when 2026–27 is in the archive.
+
+## Backtest beside the live card: the scorecard's slices on six seasons of the Blend (first run, Dec 17 2026)
+`blend_score.py beside … --reviewed` at main 96fe0ff; output: `research-data` `blend/score/results/beside.md` (1d22bde).
+Rules fixed before any slice was computed, and not changed here: `pipeline/score_forecasts.py` header, "Slices" and "First
+reading" (PR 51, squash b5f4088) and "Backtest beside the live card" (PR 56, squash 96fe0ff). **Every statement below is a
+description, not a finding** (no test is defined for these questions: the header's "Finding vs description"); no cause is
+named and nothing is called better or worse. "Rows" are site (or gauge) × report morning × lead; "storms" are the
+independent storms of the header. Leads are the live card's (report morning minus run date); lead 7 has no row anywhere
+(no Blend period within 6 h), so every "lead 4-7" is leads 4–6. "Mine": my arithmetic on the file's own counts.
+
+### What this means for Aybars
+**It changes nothing today**: no rule card, notice rule or brief changes, and it is not a grade of our forecasts.
+In plain words: over six winters (2020–21 to 2025–26) the seven resorts our card scores outside Alta (A-Basin, Aspen
+Snowmass, Copper, Winter Park, Steamboat, Jackson Hole, Grand Targhee) reported 729 mornings of 6"+ (at most 242
+separate storms). The day before, the Blend's middle number reached half an inch of water (6" at 12:1) on 29% of them
+(213 of 729); 2–3 days out on 22% (328 of 1,458 morning-leads); 4–6 days out on 12% (269 of 2,186). The top of its
+range (its 1-in-10 high end) reached it on 67%, 65% and 63% at those leads; on the remaining third, even its high end
+said under 6" (mine). At Alta, on the Collins stake's own 6"+ mornings, its middle number reached 0.50" on 59% a day
+out (112 of 191 rows), 53% at 2–3 days (205 of 384), 38% at 4–6 days (216 of 575); when its middle number said 6"+, the
+stake got under 6" about one time in five at every lead (28 of 140, 52 of 257, 58 of 274) (all mine, from table (c);
+101, 101 and 99 storms). Three limits sit under every one of those numbers: the 6" bar is water at 12:1, and on a cold
+Collins day (about 16:1, the ratio table above) 6" is about 0.37" of water, so a 6" morning can sit under the Blend's
+0.50" bar with its water exactly right (the table does not separate those days; ratios at the other resorts are not
+checked); this is Blend v4.0–4.3, not the v5.x the briefs read; and at the seven resorts only 6"+ days are on file, so
+the Blend's false alarms there cannot be counted. **What it can say about our forecasts: nothing directly.** It grades
+the model the briefs lean on, not the briefs, which add judgment, other models and their own ranges. Its use is as the
+frame beside the live 6"+ slice when that reaches reading size (likely Feb–Mar): "our calls" beside "the Blend's own
+range on the same kinds of days", never one population.
+
+### The first reading's questions, on the backtest (descriptions; n is rows, storms)
+- **Q1, 6"+: does the range hold?** The Blend's p10–p90 is an 80% range. Alta-Collins water (table a): inside on 64%
+  (1,134 rows, 96 storms); by season 31% (105), 57% (123), 65% (267), 70% (272), 67% (199), 73% (168). The two pre-patch
+  seasons are in the pool; the four post-patch seasons alone come to about 68% (906 rows; mine, from the rounded season
+  cells, so ±1 point). Co-located SNOTEL gauges (table b): 62% (2,320 rows, 225 storms); by season 41–75% (n=232–527).
+  Selection (header): a row enters on the Blend's p50 OR the observation, so observed-only rows are under-forecasts by
+  construction and Blend-only rows over-forecasts; that can move coverage either way.
+- **Q2, 6"+: which way do the misses go?** Bias, p50 minus observed: Collins -0.39" of water (1,134 rows, 96 storms);
+  gauges -0.20" (2,320, 225). Membership: Collins both 556, Blend only 115, observed only 463; gauges 708, 461, 1,151.
+  Part of the sign is set by membership: the 463 and 1,151 observed-only rows have the p50 under 0.50" and the
+  observation at or over it.
+- **Q3 (closer than the NBM?)** does not apply: the backtest is the Blend.
+- **Q4, 3"+ by lead (each on its own; leads are never compared).** Collins: lead 1 inside 66%, bias -0.19" (291 rows,
+  116 storms); lead 2-3 69%, -0.23" (589, 116); lead 4-7 68%, -0.34" (891, 118). Gauges: lead 1 62%, -0.02" (848, 356);
+  lead 2-3 63%, -0.06" (1,706, 360); lead 4-7 65%, -0.17" (2,492, 358). At the gauges the matched period ends 2 h early
+  at leads 1–3 and 4 h late at leads 4–6, so the lead slices also cover different hours.
+- **Q5, 3"+ pooled.** Collins inside 68%, bias -0.28" (1,771 rows, 120 storms); gauges 64%, -0.11" (5,046, 381).
+- **12"+, described only** (never graded). Collins water: 520 rows, 60 storms; both 135, Blend only 53, observed only
+  332. Collins snow (table c): 582 rows, 63 storms; both 103, Blend only 85, stake only 394. Gauges: 600 rows, 82
+  storms; 137, 108, 355. Seven resorts (table d): 785 morning-leads (131 mornings), 77 storms; p50 at 1.00" on 52, p90 on
+  231, neither 554.
+
+### Limits
+- **The Blend's model, not our calls**, and v4.0–4.3 (two of the six seasons pre-patch), not v5.x. Every pooled slice is
+  "available rows of leads 1–7", each row once: not equal weight per lead and not the live mix of leads.
+- **12:1 decides only who is in a slice**; it is a round figure among Collins's ratios (cool days 11.3, cold 16.1, mild
+  8.1: the ratio table), not checked at any other site. Tables (c) and (d) set the Blend's water against reported snow.
+- **Rows are not independent:** 1,134 Collins rows sit in 96 storms, about 12 a storm; the "reading size" status means
+  30+ rows and storms, not a test passed. Table (d)'s storms are runs of 6"+ mornings (an upper bound) and its resort
+  mornings are matched at 5 am MST whatever the resort's report time; whether the OpenSnow history for Jackson Hole and
+  Steamboat is the stake the live card scores is not checked.
+- **Table (d) counts misses only**: a day absent from `stakes/` may be under 6", unreported or estimated.
+
+### What looked wrong (no count changes)
+- Table (d)'s column "Blend p90 at it (range reached it)" includes the "both" rows (`snow_member_table`: p90 counts all
+  rows with p90 at the bar; "Neither" = total minus that), so the three columns do not add to the total. The label does
+  not say so; reading it as exclusive would overstate the range's reach by the p50 count.
+
+### Against the page's earlier statements (none reworded)
+- The range test (question 2) has the Collins stake inside on 76–89% of wet-forecast days (forecast median 0.10"+;
+  v4.1, v4.2; n=53–95); this 6"+ slice has 64%. Different populations (picked by forecast there, by forecast or
+  observation here, at a 0.50" bar), so neither rewords the other, and the gap between them is not a finding.
+- The six-season section's "read low against the stake on 0.25–1.00" days" (forecast-binned) and this slice's negative
+  Collins bias point the same way, but this bias is partly set by membership (Q2 above): it adds no support to that line.
+
+### Proposals (nothing edited)
+1. Relabel table (d)'s column "Blend p90 at it (includes 'both')" in `blend_score.py` (light review; no count changes).
+2. When the live 6"+ slice is first read, print this file's Q1 and Q2 lines beside it with both sets of n, and say in
+   the same breath that the population differs (our calls, v5.x, live leads) as the header requires.
