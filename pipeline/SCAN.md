@@ -365,12 +365,19 @@ and say how close the match is.
      ensemble", "the Blend"), no codes.
    - **Explain the thinking:** why I sit where I do vs OpenSnow, NWS and the models; what I'm unsure of.
    - No verdict line for its own sake; say "this is the trip" only when the setup earns it.
-   - Length: whatever the day needs; a quiet day is short. Phases, member counts and table-level
+   - Length: whatever the day needs. A quiet day is not a short brief: it still covers the synoptic setup (ridge or trough, how long it holds), the long range and what the experts say about it, and which days ski best or are worth avoiding (sun, flat light, wind) (Aybars, Dec 17). Phases, member counts and table-level
      model detail still go in the `live/` call, not the brief.
    - Ask Aybars at most one or two questions, in "On the radar".
    - **Tier 1–2 items: give my own call before any question** (Aybars, Dec 13): "In your shoes: I'd
      go / I'd save the trip", with the reason, including what spending one of the season's few
      trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
+   - **How rare, in conversation (Aybars, Dec 17; no fixed percentile bar):** for a storm worth talking about,
+     give the cycle's rarity at the resort (its percentile, `pipeline/RARITY.md` §5; until that table exists, the
+     climo tier) and think it through in words: what it means in this season so far (snowpack, what's already
+     fallen, how many trips are left) and where we are in the season (early: plenty of chances left; late: fewer).
+   - **Refundable bookings, casually:** when a Tier 1 or Tier 2 trip is in play, say whether now is a sensible
+     time to hold a bed that cancels free, knowing how he travels (`chase-rules.md`: lodging, dog-friendly for
+     Tier 1), and what the cancellation deadline would force. A suggestion, not a rule.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
    from `live/_template.md` before the storm.
@@ -391,6 +398,20 @@ and say how close the match is.
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
+   **Expert rows (proposed Dec 17 2026, Aybars: calibrate ours against the experts; not live yet).** They
+   start once the scorer change in `TODO.md` is merged: today a row without water stops the scorer. Until
+   then experts' numbers stay in the brief and the `live/` file. Then: when an expert gives a number for a
+   scored site's own stake and for report mornings we also called, add a row with the same `site`,
+   `snow_from`..`snow_to`, `snow_ml` and `snow_lo`–`snow_hi`, water blank, and `source` =
+   `opensnow` (the Daily Snow author's stated range for that resort; author in `note`), `nws` (the point
+   forecast's snow summed over the same mornings, `flow` `latest/nws.md`; grid issue time and cell height in
+   `note`) or `steenburgh` (his Alta-Collins numbers; CLN only). Log it as stated: the middle of a range is
+   `snow_ml` only when no most-likely is given; a zone-wide number or a different window gets no row, never
+   a converted one. One row per expert, site and window on each day they post one.
+   **Feedback.** Per forecast: when our most likely sits outside the expert's range, or differs from their
+   middle by more than a third, the brief says why in one line. Per method: each expert is scored over time
+   like the Blend, and the monthly playbook review updates "Calibration so far" on their
+   `playbook/forecasters/` card from those scores.
 5. **Thursdays: the weekly season note** (`live/season-*.md`; ROADMAP §2 asks for it weekly and no run
    wrote it until Dec 14). From reads this scan already made: rewrite **Standing** (base and % open from
    today's snow-report pages; a cell today's page doesn't show keeps its old value and date) and **The bar
