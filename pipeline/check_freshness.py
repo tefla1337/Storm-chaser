@@ -14,10 +14,12 @@ GitHub's failed-run email):
    when it saved something new; its limit allows a quiet day.
 3. Monthly rules run (`pipeline/REVIEW.md`, "Monthly rules run"): the `rules` branch's own newest commit (author
    rules-check) is at most 35 days old, and after the 12th of a month, from 2027-01 on, a pull request of any
-   state whose title contains `Monthly rules run YYYY-MM` for that month exists when the rules branch's
-   `rules/candidates.json` says `monthly_action_needed` for `monthly_month` = this month (set by the first run on
-   or after the 8th and carried over by later push runs, `pipeline/rules_check.py`). A quiet month needs no PR;
-   a file that is missing, unreadable or holds no decision for this month fails. Until 2027-01-09 (the day
+   state whose title contains `Monthly rules run YYYY-MM` for that month exists when that month's snapshot,
+   `rules/YYYY-MM/candidates.json` on the rules branch, says `action_needed` (written once by the first
+   run on or after the 8th, `pipeline/rules_check.py`; the monthly task reads the same file). Likewise a PR titled
+   `First reading: scorecard slices` must exist after the 12th when the snapshot says `first_reading: due`, and
+   in any case after May 3 2027 (PR 51's Apr 30 fallback, read from the date). A quiet month needs no PR; a
+   snapshot that is missing, unreadable or for another month fails. Until 2027-01-09 (the day
    after the first run) a `rules` branch that does not exist yet is reported "not started", not stale.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
@@ -37,6 +39,7 @@ AUTHORS = {"flow": "flow-table", "plumes": "plume-archiver", "obs": "obs-archive
 NOT_STARTED = "not started"
 STARTS = {"rules": datetime(2027, 1, 9, tzinfo=timezone.utc)}
 RULES_PR_FROM, RULES_PR_AFTER_DAY = (2027, 1), 12
+FIRST_READING_PR, FIRST_READING_BY = "First reading: scorecard slices", datetime(2027, 5, 4, tzinfo=timezone.utc)
 # Timer: workflow_dispatch runs per workflow in the last 12 h. Hourly timer: ~12; scan alone: 0-2.
 TIMER_WORKFLOWS = ("flow.yml", "plumes.yml")
 MIN_DISPATCHES, WINDOW_H = 6, 12
@@ -89,25 +92,37 @@ def rules_pr_due(now):
 
 
 def check_rules_pr(titles, now, candidates):
-    """titles: PR titles (any state), or None if unreadable; candidates: the rules branch's candidates.json
-    (dict), or None if missing/unreadable. Returns (lines, failing)."""
+    """titles: PR titles (any state), or None if unreadable; candidates: this month's snapshot
+    rules/YYYY-MM/candidates.json (dict), or None if missing/unreadable. Returns (lines, failing)."""
+    month = f"{now:%Y-%m}"
+    lines, want = [], []
+    needed = candidates.get("action_needed") if isinstance(candidates, dict) else None
     if not rules_pr_due(now):
-        return [f"ok    rules PR: not checked before the {RULES_PR_AFTER_DAY + 1}th "
-                f"(from {RULES_PR_FROM[0]}-{RULES_PR_FROM[1]:02d})"], []
-    want = f"Monthly rules run {now:%Y-%m}"
-    if not isinstance(candidates, dict):
-        return ["STOP  rules PR: could not read rules/candidates.json on the rules branch"], ["rules PR"]
-    needed = candidates.get("monthly_action_needed")
-    if candidates.get("monthly_month") != f"{now:%Y-%m}" or not isinstance(needed, bool):
-        return [f"STOP  rules PR: rules/candidates.json holds no decision for {now:%Y-%m} "
-                f"(monthly_month {candidates.get('monthly_month')}): no rules run on or after the 8th"], ["rules PR"]
-    if not needed:
-        return [f"ok    rules PR: {now:%Y-%m} quiet month, no PR needed (monthly_action_needed false)"], []
-    if titles is None:
-        return [f"STOP  rules PR: could not read the pull requests (looking for \"{want}\")"], ["rules PR"]
-    if any(want in t for t in titles):
-        return [f"ok    rules PR: \"{want}\" exists"], []
-    return [f"STOP  rules PR: no pull request titled \"… {want}\" after the {RULES_PR_AFTER_DAY}th"], ["rules PR"]
+        lines.append(f"ok    rules PR: monthly snapshot not checked before the {RULES_PR_AFTER_DAY + 1}th "
+                     f"(from {RULES_PR_FROM[0]}-{RULES_PR_FROM[1]:02d})")
+    elif not isinstance(candidates, dict):
+        lines.append(f"STOP  rules PR: could not read rules/{month}/candidates.json on the rules branch "
+                     f"(no rules run on or after the 8th?)")
+    elif candidates.get("snapshot") != month or not isinstance(needed, bool):
+        lines.append(f"STOP  rules PR: the {month} snapshot holds no decision for {month} "
+                     f"(snapshot {candidates.get('snapshot')})")
+    else:
+        if needed:
+            want.append(f"Monthly rules run {month}")
+        else:
+            lines.append(f"ok    rules PR: {month} quiet month, no PR needed (snapshot action_needed false)")
+        if candidates.get("first_reading") == "due":
+            want.append(FIRST_READING_PR)
+    if now >= FIRST_READING_BY and FIRST_READING_PR not in want:
+        want.append(FIRST_READING_PR)       # PR 51's Apr 30 2027 fallback, from the date
+    for w in want:
+        if titles is None:
+            lines.append(f"STOP  rules PR: could not read the pull requests (looking for \"{w}\")")
+        elif any(w in t for t in titles):
+            lines.append(f"ok    rules PR: \"{w}\" exists")
+        else:
+            lines.append(f"STOP  rules PR: no pull request titled \"… {w}\" after the {RULES_PR_AFTER_DAY}th")
+    return lines, (["rules PR"] if any(l.startswith("STOP") for l in lines) else [])
 
 
 def gh(path, jq, tries=3):
@@ -136,9 +151,9 @@ def pr_titles():
     return None if out is None else out.splitlines()
 
 
-def rules_candidates():
-    """The rules branch's rules/candidates.json as a dict, or None if missing or unreadable."""
-    out = gh(f"repos/{REPO}/contents/rules/candidates.json?ref=rules", ".content", tries=2)
+def rules_candidates(now):
+    """This month's snapshot rules/YYYY-MM/candidates.json as a dict, or None if missing or unreadable."""
+    out = gh(f"repos/{REPO}/contents/rules/{now:%Y-%m}/candidates.json?ref=rules", ".content", tries=2)
     try:
         d = json.loads(base64.b64decode(out or "")) if out else None
     except ValueError:
@@ -169,7 +184,8 @@ def main():
     now = datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
     d_lines, stale = check({b: own_commit_date(b) for b in LIMITS_H}, now)
-    p_lines, p_bad = check_rules_pr(pr_titles(), now, rules_candidates() if rules_pr_due(now) else None)
+    p_lines, p_bad = check_rules_pr(pr_titles() if rules_pr_due(now) or now >= FIRST_READING_BY else [], now,
+                                    rules_candidates(now) if rules_pr_due(now) else None)
     print("\n".join(t_lines + d_lines + p_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "

@@ -52,11 +52,12 @@ assert check({"rules": NOT_STARTED}, parse("2027-01-09T00:00:00Z"), {"rules": LI
 # an unreadable rules branch is still stale, not "not started"
 assert check(dict(fresh, rules=None), now)[1] == ["rules"]
 
-# rules PR: after the 12th, from 2027-01, a PR of that month's run must exist when that month's
-# candidates.json says monthly_action_needed (set on/after the 8th, carried over by later push runs)
+# rules PR: after the 12th, from 2027-01, a PR of that month's run must exist when that month's snapshot
+# (rules/YYYY-MM/candidates.json, written once on/after the 8th) says action_needed. The snapshot's
+# transitions against later runs are tested in test_rules_check.py (monthly_snapshot_*).
 title = "[SC review] ChatGPT: Monthly rules run 2027-01"
-act = {"action_needed": True, "monthly_month": "2027-01", "monthly_action_needed": True}
-quiet = {"action_needed": True, "monthly_month": "2027-01", "monthly_action_needed": False}  # a later push flipped it
+act = {"action_needed": True, "snapshot": "2027-01"}
+quiet = {"action_needed": False, "snapshot": "2027-01"}
 assert check_rules_pr([], parse("2026-12-20T12:00:00Z"), None)[1] == []          # before the first month
 assert check_rules_pr([], parse("2027-01-12T23:00:00Z"), act)[1] == []           # the 12th itself: not yet
 assert check_rules_pr([], parse("2027-01-13T00:00:00Z"), act)[1] == ["rules PR"]  # action month without PR
@@ -64,9 +65,22 @@ assert check_rules_pr([title], parse("2027-01-13T00:00:00Z"), act)[1] == []     
 lines, bad = check_rules_pr([], parse("2027-01-20T00:00:00Z"), quiet)            # quiet month: no alarm
 assert bad == [] and "quiet month, no PR needed" in lines[0]
 assert check_rules_pr([title], parse("2027-02-13T00:00:00Z"),
-                      dict(act, monthly_month="2027-02"))[1] == ["rules PR"]     # last month's PR doesn't count
+                      dict(act, snapshot="2027-02"))[1] == ["rules PR"]     # last month's PR doesn't count
 assert check_rules_pr([title], parse("2027-02-13T00:00:00Z"), act)[1] == ["rules PR"]  # no decision this month
 assert check_rules_pr([title], parse("2027-01-20T00:00:00Z"), None)[1] == ["rules PR"]  # file missing/unreadable
 assert check_rules_pr(None, parse("2027-01-20T00:00:00Z"), act)[1] == ["rules PR"]      # PRs unreadable fails
 assert check_rules_pr(None, parse("2027-01-20T00:00:00Z"), quiet)[1] == []              # quiet: PRs not needed
+# first reading: its own PR when the snapshot says due; after May 3 2027 from the date alone
+fr = "[SC review] ChatGPT: First reading: scorecard slices"
+due = dict(quiet, first_reading="due")
+assert check_rules_pr([], parse("2027-01-13T00:00:00Z"), due)[1] == ["rules PR"]
+assert check_rules_pr([fr], parse("2027-01-13T00:00:00Z"), due)[1] == []
+assert check_rules_pr([title], parse("2027-01-13T00:00:00Z"), dict(act, first_reading="due"))[1] == ["rules PR"]
+assert check_rules_pr([title, fr], parse("2027-01-13T00:00:00Z"), dict(act, first_reading="due"))[1] == []
+may = dict(quiet, snapshot="2027-05")
+assert check_rules_pr([], parse("2027-05-03T23:00:00Z"), None)[1] == []          # before May 4: not yet
+assert check_rules_pr([], parse("2027-05-04T00:00:00Z"), None)[1] == ["rules PR"]  # from May 4, any day
+assert check_rules_pr([fr], parse("2027-05-04T00:00:00Z"), None)[1] == []
+assert check_rules_pr([], parse("2027-05-13T00:00:00Z"), may)[1] == ["rules PR"]
+assert check_rules_pr([fr], parse("2027-05-13T00:00:00Z"), may)[1] == []
 print("check_freshness: all tests passed")

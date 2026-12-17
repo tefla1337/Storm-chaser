@@ -20,11 +20,14 @@ def test(f):
     return f
 
 
-def run(main=MAIN, today="2026-12-17", cells=None, scorecard=None, replay=None, previous=None):
-    out = tempfile.mkdtemp()
+def run(main=MAIN, today="2026-12-17", cells=None, scorecard=None, replay=None, out=None, titles=None):
+    out = out or tempfile.mkdtemp()
     argv = ["--main", main, "--out", out, "--offline", "--today", today]
-    for flag, v in (("--cells", cells), ("--scorecard", scorecard), ("--replay-dir", replay),
-                    ("--previous", previous)):
+    if titles is not None:
+        f = os.path.join(tempfile.mkdtemp(), "titles.txt")
+        open(f, "w", encoding="utf-8").write("\n".join(titles))
+        argv += ["--pr-titles", f]
+    for flag, v in (("--cells", cells), ("--scorecard", scorecard), ("--replay-dir", replay)):
         if v:
             argv += [flag, v]
     with contextlib.redirect_stdout(io.StringIO()):
@@ -101,7 +104,9 @@ def candidates_promote_demote_rewrite():
     p1 = cand(r, "promote:patterns#P1")
     assert p1 and p1[0]["to"] == "trusted" and p1[0]["fingerprint"] == "for4-against0-seasons3"
     assert cand(r, "demote:patterns#P3")[0]["to"] == "observed"
-    assert cand(r, "rewrite-or-demote:patterns#P4") and cand(r, "demote:patterns#P4")
+    assert cand(r, "rewrite-or-demote:patterns#P4") and not cand(r, "demote:patterns#P4")   # one disposition
+    keys = [c["card"] for c in r["candidates"] if c.get("card")]
+    assert len(keys) == len(set(keys))
     # P2 earned what it states: no candidate, listed as tried with what it lacks
     assert not [c for c in r["candidates"] if c.get("card") == "patterns#P2"]
     t = [x for x in r["tried_not_passing"] if x["card"] == "patterns#P2"][0]
@@ -112,10 +117,25 @@ def candidates_promote_demote_rewrite():
 
 @test
 def demote_is_held_at_working_by_a_passing_cell():
-    no_cells = run()
-    assert cand(no_cells, "demote:model-trust#utah/card-c")
     with_cells = run(cells=os.path.join(FIX, "cells.csv"))
     assert not cand(with_cells, "demote:model-trust#utah/card-c")
+
+
+@test
+def unavailable_evidence_never_changes_a_status():
+    # Card C (working) rests only on cellA. No cells.csv, or cellA missing from it, or cellA malformed: unknown,
+    # so no demote; listed as tried with why.
+    d = tempfile.mkdtemp()
+    nocella = os.path.join(d, "nocella.csv")
+    open(nocella, "w", encoding="utf-8").write("".join(l for l in open(os.path.join(FIX, "cells.csv"), encoding="utf-8")
+                                                       if not l.startswith("cellA,")))
+    dup = os.path.join(d, "dup.csv")
+    open(dup, "w", encoding="utf-8").write(open(os.path.join(FIX, "cells.csv"), encoding="utf-8").read()
+                                           .replace("cellA,abc1234,paired block vote,2022-23", "cellA,abc1234,paired block vote,2021-22"))
+    for r in (run(), run(cells=nocella), run(cells=dup)):
+        assert not cand(r, "demote:model-trust#utah/card-c")
+        t = [x for x in r["tried_not_passing"] if x.get("card") == "model-trust#utah/card-c"]
+        assert t and "unknown" in t[0]["lacks"]
 
 
 @test
@@ -126,8 +146,14 @@ def cited_cell_that_stops_passing_is_a_demote():
                                                                                 "cellA,abc1234,paired block vote,pooled,0.6,38,10,1,no,")
     open(bad, "w", encoding="utf-8").write(rows)
     r = run(cells=bad)
-    assert [c for c in r["candidates"] if c["key"].startswith("demote-cell:model-trust#utah/card-c#cellA")]
-    assert cand(r, "demote:model-trust#utah/card-c")
+    c = cand(r, "demote:model-trust#utah/card-c")
+    assert c and len([x for x in r["candidates"] if x.get("card") == "model-trust#utah/card-c"]) == 1
+    assert "cellA" in c[0]["note"] and "cellA:" in c[0]["fingerprint"]
+    # another cited cell that passes holds it at working: no demote
+    m = copy_main()
+    edit(os.path.join(m, "playbook", "model-trust.md"), "#cellA; live",
+         "#cellA; live: none]` `[backtest: n=36, research/backtest.md#cellB; live")
+    assert not cand(run(main=m, cells=bad), "demote:model-trust#utah/card-c")
 
 
 @test
@@ -188,20 +214,8 @@ def action_needed_flag_and_first_line():
     r = run()
     assert r["action_needed"] is True and "passing candidate" in r["action_reason"]
     assert r["_md"].splitlines()[2].startswith("Action needed: yes (")
-    def quiet(evidence, live=None, jackson=False, todo=False):
-        d = tempfile.mkdtemp()
-        os.makedirs(os.path.join(d, "playbook"))
-        shutil.copytree(os.path.join(MAIN, "cases", "utah"), os.path.join(d, "cases", "utah"))
-        if jackson:      # its lesson CONFIRMS patterns#P1, which a quiet P1 does not cite
-            shutil.copytree(os.path.join(MAIN, "cases", "jackson"), os.path.join(d, "cases", "jackson"))
-        open(os.path.join(d, "playbook", "patterns.md"), "w", encoding="utf-8").write(
-            f"## P1 — Quiet\n**Rule:** x.  **Status:** prior\n**Evidence:** {evidence}\n")
-        if todo:
-            shutil.copy(os.path.join(MAIN, "TODO.md"), os.path.join(d, "TODO.md"))
-        if live:
-            os.makedirs(os.path.join(d, "live"))
-            shutil.copy(os.path.join(MAIN, "live", live), os.path.join(d, "live", live))
-        return run(main=d)
+    def quiet(evidence, **k):
+        return run(main=quiet_main(evidence, **k))
     r = quiet("`[yours]`")
     assert r["action_needed"] is False and r["tried_not_passing"]          # a tried candidate is not action
     assert r["_md"].splitlines()[2].startswith("Action needed: no (")
@@ -212,25 +226,55 @@ def action_needed_flag_and_first_line():
     assert "open live lesson" in quiet("`[yours]`", live="utah-2026-10-01.md")["action_reason"]
 
 
+def quiet_main(evidence, live=None, jackson=False, todo=False):
+    """A main checkout whose one card (P1, prior) needs no action unless the flags add some."""
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "playbook"))
+    shutil.copytree(os.path.join(MAIN, "cases", "utah"), os.path.join(d, "cases", "utah"))
+    if jackson:      # its lesson CONFIRMS patterns#P1, which a quiet P1 does not cite
+        shutil.copytree(os.path.join(MAIN, "cases", "jackson"), os.path.join(d, "cases", "jackson"))
+    open(os.path.join(d, "playbook", "patterns.md"), "w", encoding="utf-8").write(
+        f"## P1 — Quiet\n**Rule:** x.  **Status:** prior\n**Evidence:** {evidence}\n")
+    if todo:
+        shutil.copy(os.path.join(MAIN, "TODO.md"), os.path.join(d, "TODO.md"))
+    if live:
+        os.makedirs(os.path.join(d, "live"))
+        shutil.copy(os.path.join(MAIN, "live", live), os.path.join(d, "live", live))
+    return d
+
+
 @test
-def monthly_action_needed_set_on_or_after_the_8th_then_carried_over():
-    def prev(month, needed):
-        f = os.path.join(tempfile.mkdtemp(), "candidates.json")
-        json.dump({"action_needed": needed, "monthly_month": month, "monthly_action_needed": needed}, open(f, "w"))
-        return f
+def monthly_snapshot_written_once_on_or_after_the_8th():
+    from check_freshness import check_rules_pr, parse
     assert run()["action_needed"] is True                                   # the repo's evidence needs action
-    # first run of a month before the 8th does not set it (keeps last month's)
-    r = run(today="2027-02-07", previous=prev("2027-01", False))
-    assert (r["monthly_month"], r["monthly_action_needed"]) == ("2027-01", False)
-    r = run(today="2027-02-07")
-    assert r["monthly_month"] is None and r["monthly_action_needed"] is None
-    # first run on/after the 8th sets it from this run (no file, last month's, or an unreadable one)
-    for p in (None, prev("2027-01", False), os.path.join(tempfile.mkdtemp(), "missing.json")):
-        r = run(today="2027-02-08", previous=p)
-        assert (r["monthly_month"], r["monthly_action_needed"]) == ("2027-02", True)
-    # a later push run in the same month carries it over, though its own action_needed differs
-    r = run(today="2027-02-20", previous=prev("2027-02", False))
-    assert r["action_needed"] is True and (r["monthly_month"], r["monthly_action_needed"]) == ("2027-02", False)
+    def snap(out, month):
+        f = os.path.join(out, month, "candidates.json")
+        return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+    quiet = quiet_main("`[yours]`")
+    title = "[SC review] ChatGPT: Monthly rules run 2027-01"
+    # false on Jan 8, then true on Jan 9: the snapshot (which the task and the alarm both read) stays false,
+    # so no PR is opened and the alarm agrees; the Jan 9 evidence waits for February's snapshot.
+    out = tempfile.mkdtemp()
+    assert run(main=quiet, today="2027-01-07", out=out) and snap(out, "2027-01") is None     # before the 8th
+    run(main=quiet, today="2027-01-08", out=out)
+    r = run(today="2027-01-09", out=out)
+    s = snap(out, "2027-01")
+    assert r["action_needed"] is True and s["action_needed"] is False and s["snapshot"] == "2027-01"
+    assert check_rules_pr([], parse("2027-01-13T00:00:00Z"), s)[1] == []
+    assert snap(out, "2027-02") is None and run(today="2027-02-08", out=out) and snap(out, "2027-02")["action_needed"]
+    # true on Jan 8, then false on Jan 9: the snapshot stays true; the task opens the PR, and without it the
+    # alarm fires
+    out = tempfile.mkdtemp()
+    run(today="2027-01-08", out=out)
+    r = run(main=quiet, today="2027-01-09", out=out)
+    s = snap(out, "2027-01")
+    assert r["action_needed"] is False and s["action_needed"] is True
+    assert check_rules_pr([], parse("2027-01-13T00:00:00Z"), s)[1] == ["rules PR"]
+    assert check_rules_pr([title], parse("2027-01-13T00:00:00Z"), s)[1] == []
+    # a first run after the 8th (the dispatch failed) still writes the month's snapshot
+    out = tempfile.mkdtemp()
+    run(today="2027-01-11", out=out)
+    assert snap(out, "2027-01")["action_needed"] is True
 
 
 # ---------------------------------------------------------------- tag errors, by eye
@@ -330,23 +374,44 @@ def uncited_passing_cell_is_a_new_card_at_most_working():
 def live_recheck_at_20_rows():
     sc = os.path.join(FIX, "scorecard_slices.md")
     r = run(cells=os.path.join(FIX, "cells.csv"), scorecard=sc)
-    assert cand(r, "drop-to-description:model-trust#utah/card-c#cellA")
+    # 20+ rows make a check due (it reaches the task), never a drop-to-description candidate by itself
+    assert not [c for c in r["candidates"] if c["kind"] == "drop-to-description"]
+    due = r["backtest"]["live_recheck_due"]
+    assert [x["card"] for x in due] == ["model-trust#utah/card-c"] and "recheck" not in r["action_reason"]
+    assert "population, statistic, direction and units" in due[0]["state"] and "stays working" in due[0]["state"]
     d = tempfile.mkdtemp()
     sc19 = os.path.join(d, "scorecard.md")
     open(sc19, "w", encoding="utf-8").write(open(sc, encoding="utf-8").read().replace('6"+ | 20 |', '6"+ | 19 |'))
     r = run(cells=os.path.join(FIX, "cells.csv"), scorecard=sc19)
-    assert not cand(r, "drop-to-description:model-trust#utah/card-c#cellA")
-    assert "19 rows (recheck at 20)" in r["_md"]
+    assert not r["backtest"]["live_recheck_due"] and "19 rows (recheck at 20)" in r["_md"]
 
 
 # ---------------------------------------------------------------- slices and replay
 @test
 def slices_first_reading_and_absent_table():
-    r = run(scorecard=os.path.join(FIX, "scorecard_slices.md"))
-    assert r["slices"]["first_reading_due"] == ['Snow: forecast or reported 1"+']
+    sc = os.path.join(FIX, "scorecard_slices.md")
+    q = quiet_main("`[yours]`")
+    # PR 51's trigger is the 6"+ slice only: the 3"+ slice at 31 rows / 30 storms does not start it
+    r = run(main=q, scorecard=sc)
+    assert r["first_reading"] == "not due" and "20 rows" in r["first_reading_why"]
+    d = tempfile.mkdtemp()
+    sc6 = os.path.join(d, "scorecard.md")
+    open(sc6, "w", encoding="utf-8").write(open(sc, encoding="utf-8").read().replace(
+        '6"+ | 20 | 12 | description |', '6"+ | 30 | 30 | reading size |'))
+    # the 6"+ slice at 30/30 with no other work: due, a separate flag from action_needed (its own PR)
+    r = run(main=q, scorecard=sc6, titles=[])
+    assert r["first_reading"] == "due" and r["action_needed"] is False
+    assert "First reading: due" in r["_md"].splitlines()[3]
+    # done once a first-reading PR exists (any state), so it is raised once
+    r = run(main=q, scorecard=sc6, titles=["[SC review] ChatGPT: First reading: scorecard slices"])
+    assert r["first_reading"] == "done"
+    # the month's snapshot carries the flag the task and the alarm read
+    out = tempfile.mkdtemp()
+    run(main=q, scorecard=sc6, titles=[], today="2027-02-08", out=out)
+    assert json.load(open(os.path.join(out, "2027-02", "candidates.json"), encoding="utf-8"))["first_reading"] == "due"
     r = run(scorecard=os.path.join(FIX, "scorecard_noslices.md"))
     assert r["slices"]["table"].startswith("absent") and "PR 51 not merged" in r["_md"]
-    assert "Scorecard not there yet" in run()["_md"]
+    assert "Scorecard not there yet" in run()["_md"] and run()["first_reading"] == "not due"
 
 
 @test
@@ -408,6 +473,50 @@ def declined_fingerprint_skip_and_unskip():
 
 
 @test
+def malformed_cells_are_invalid_not_passing():
+    ok = season_rows(OK3)
+    assert rc.cell_test(ok)[0]
+    dup = season_rows([OK3[0], OK3[1], OK3[1]])                   # two distinct seasons, one listed twice
+    for rows in (dup, ok + [dict(ok[-1], pooled_met="no")],        # a second pooled row
+                 [dict(r, page_commit="zzz") if i == 0 else r for i, r in enumerate(ok)],
+                 [dict(r, statistic="other") if i == 0 else r for i, r in enumerate(ok)]):
+        passes, why, det = rc.cell_test(rows)
+        assert not passes and why.startswith("invalid") and det.get("invalid")
+    r = run(cells=os.path.join(FIX, "cells.csv"))
+    assert [x for x in r["backtest"]["cells"] if x["cell"] == "cellA"][0]["passes"]
+
+
+@test
+def tag_errors_hold_status_changes():
+    m = copy_main()
+    edit(os.path.join(m, "playbook", "patterns.md"),
+         "[case:4 utah-2019-01-10, utah-2020-01-10, utah-2021-01-10, jackson-2021-01-10]`  **Against:** `[contradicted: 0]`",
+         "[case:1 utah-2019-01-10, utah-2020-01-10]`")
+    r = run(main=m)
+    assert [e for e in r["tag_errors"] if e["card"] == "patterns#P1"]
+    assert not [c for c in r["candidates"] if c.get("card") == "patterns#P1"]
+    assert [x for x in r["tried_not_passing"] if x["key"] == "held:patterns#P1"]
+    assert not [c for c in run()["candidates"] if c.get("card") == "patterns#P5"]     # P5's tag errors hold it too
+
+
+@test
+def later_checks_exact_pattern_ids_and_mixed_totals():
+    m = copy_main()
+    with open(os.path.join(m, "TODO.md"), "a", encoding="utf-8") as f:
+        f.write("- [ ] Rules check: P1, 2026-11-01: after the next 3 verified storms in its setup, or by 2027-06-01, did it?\n")
+    edit(os.path.join(m, "live", "utah-2026-12-01.md"), "patterns: [", "patterns: [P10, ")
+    r = run(main=m)
+    assert [x for x in r["later_checks"] if x["card"] == "P1"][0]["logs"] == []    # P10 in a log is not P1
+    edit(os.path.join(m, "live", "utah-2026-12-01.md"), "patterns: [P10, ", "patterns: [P10, P1")
+    assert [l["log"] for l in [x for x in run(main=m)["later_checks"] if x["card"] == "P1"][0]["logs"]] == ["utah-2026-12-01"]
+    assert rc.total_verdict("## Score and lessons\n- **Total:** 2 of 5 inside; Steamboat high, Winter Park low.\n") == "mixed"
+    assert rc.total_verdict("## Score and lessons\n- **Total:** **hit**, all inside.\n") == "hit"
+    assert rc.total_verdict(open(os.path.join(REPO, "live", "colorado-2026-12-12.md"), encoding="utf-8").read()) == "mixed"
+    assert all("impact" in l for x in r["later_checks"] for l in x["logs"])
+    assert "only a shown worsening adds" in r["_md"]
+
+
+@test
 def size_limits():
     r = run()
     what = {x["what"]: x["lines"] for x in r["size_limits"]}
@@ -426,7 +535,7 @@ def size_limits():
 @test
 def outputs_name_commits_and_keys():
     r = run()
-    assert set(r["read"]) == {"main", "scorecard", "cells", "replay"} and "Read at:" in r["_md"]
+    assert set(r["read"]) == {"main", "scorecard", "cells", "replay", "pull requests"} and "Read at:" in r["_md"]
     assert all(c.get("key") and c.get("fingerprint") for c in r["candidates"])
     keys = [c["key"] for c in r["candidates"]]
     assert len(keys) == len(set(keys))
@@ -444,9 +553,7 @@ def real_repo_tree_exits_0():
     assert not [c for c in r["candidates"] if "cold-nw-flow-little-cottonwood" in (c.get("card") or "")]
     # "Warm SW flow / AR (Wasatch)": working, for 4, against 1 -> no demote now (an against does not demote)
     assert not [c for c in r["candidates"] if c.get("card") == "model-trust#wasatch/warm-sw-flow-ar"]
-    # P4's case tags sit in its Note, not Evidence: by eye, not a promote
-    assert [x for x in r["by_eye"] if x["card"] == "patterns#P4" and "Evidence" in x["why"]]
-    assert not [c for c in r["candidates"] if c.get("card") == "patterns#P4"]
+    # (tags outside Evidence -> by eye is tested on fixture P8, not on a real card that may be corrected)
     assert isinstance(r["action_needed"], bool) and r["moved_the_call"]["months"]
 
 

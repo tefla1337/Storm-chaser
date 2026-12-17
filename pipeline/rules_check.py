@@ -15,10 +15,10 @@ A remote file that is not there is reported as "not there yet". It writes candid
 candidates.json (same content, for the PR task) into the output folder, naming every commit it read.
 Cost cap: candidates.json's top-level `action_needed` (and candidates.md's "Action needed:" line) is true when a
 candidate passes or there is a tag error, a case lesson in the queue, an open live lesson or a due later check;
-the monthly Claude task stops without a PR when it is false. `monthly_action_needed` / `monthly_month` keep the
-month's decision: set from the first run on or after the 8th of a month (the run the task on the 10th reads), then
-carried over from `--previous` (the branch's existing candidates.json) by later push runs, so a later flip of
-`action_needed` does not move the alarm in `check_freshness.py`.
+the monthly Claude task stops without a PR when it is false. The month's snapshot: the first run on or after the
+8th also writes `YYYY-MM/candidates.{json,md}` under the output folder, once; later runs leave it alone
+(the workflow keeps the folder). `first_reading` (due / done / not due) is a separate flag, not in action_needed. The task on the 10th and the alarm in `check_freshness.py` both read it, so they
+see one decision; anything that arrives after it waits for next month's snapshot.
 
 Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 - A status is "by eye" when it names two ladder words or keeps words outside parentheses after its one ladder
@@ -30,8 +30,16 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 - cells.csv: a cell is an NBM cell when its `nbm_patch_unchanged` field is filled (yes/no); blank = not NBM.
   A cell is counted by events (refused) when an optional `unit` column says `events` or `site_days` is not a
   whole number.
-- Live recheck: the scorecard's Slices table carries no direction against the cell, so at 20+ rows the
-  recheck is listed as due and the direction is read by eye in the PR.
+- Cited cells are pass, fail or unknown (no cells.csv, no `#cell` id, not in the file, or invalid rows: a season
+  twice, two pooled rows, mixed page_commit or statistic). Unknown never changes a status; a demote needs a
+  passing cell absent and a cited cell read and failing (or no cell cited). One disposition per card
+  (rewrite-or-demote, else demote, else promote); a card with a tag error gets none ("held").
+- Live recheck: at 20+ rows it is listed as due, never a candidate and not in action_needed: a drop needs a
+  reviewed slice test (none yet) and a slice with the cell's population, statistic, direction and units.
+- First reading: "done" if any PR title holds "First reading: scorecard slices" (the latest 100 PRs, any state),
+  else "due" when the 6"+ slice (matched in the slice title) is at reading size.
+- Later checks: P-cards match by exact id in a log's `patterns:`; others by whole name in the body. A Total
+  naming more than one outcome is "mixed"; each log says whether it names the card (impact) or not (unknown).
 - Live lesson items are split on `;` outside brackets and parentheses, so `[filed: a; b]` stays whole. Only
   live lessons have an age (end of storm_window); case lessons have none and are never flagged as old.
 - Ladder exits: an against blocks promotion to working but does not demote. A card keeps ("held") trusted while
@@ -50,7 +58,7 @@ Choices the spec leaves open (also listed in the build report, PR 58 follow-up):
 Usage:
   python3 pipeline/rules_check.py --main . --out /tmp/rules            (remote inputs read with `gh api`)
   python3 pipeline/rules_check.py --main . --out /tmp/rules --offline  (remote inputs absent unless given:)
-      [--scorecard FILE] [--cells FILE] [--replay-dir DIR] [--today YYYY-MM-DD] [--previous candidates.json]
+      [--scorecard FILE] [--cells FILE] [--replay-dir DIR] [--today YYYY-MM-DD]
 Exit 0 when the outputs are written (missing inputs included); 2 when a remote read fails for another
 reason than "not found" (so the workflow does not publish a half-read result); 1 on bad arguments.
 """
@@ -367,14 +375,29 @@ def season_start(s):
 
 
 def cell_test(rows):
-    """rows: dicts of one cell (seasons + pooled). Returns (passes, reason, detail)."""
+    """rows: dicts of one cell (seasons + pooled). Returns (passes, reason, detail). A cell whose rows are
+    malformed (a season twice, two pooled rows, rows from more than one page commit or statistic) is "invalid":
+    unknown evidence, neither a pass nor a failure (detail {"invalid": True})."""
     pooled = [r for r in rows if r.get("season", "").strip().lower() == "pooled"]
     per = [r for r in rows if r.get("season", "").strip().lower() != "pooled"]
+    bad = []
+    seen = [r.get("season", "").strip() for r in per]
+    dup = sorted({s for s in seen if seen.count(s) > 1})
+    if dup:
+        bad.append("season(s) listed twice: " + ", ".join(dup))
+    if len(pooled) > 1:
+        bad.append(f"{len(pooled)} pooled rows")
+    for col in ("page_commit", "statistic"):
+        vals = {(r.get(col) or "").strip() for r in rows}
+        if len(vals) > 1:
+            bad.append(f"mixed {col}: " + ", ".join(sorted(vals)))
+    if bad:
+        return False, "invalid: " + "; ".join(bad) + " (unknown, not a failure)", {"invalid": True}
     if any((r.get("unit") or "").strip().lower() == "events" or not (r.get("site_days") or "").strip().isdigit()
            for r in rows):
-        return False, "refused: counted by events, not site-days (ROADMAP §3 does not yet say how an event cell counts)", {}
+        return False, "refused: counted by events, not site-days (ROADMAP §3 does not yet say how an event cell counts)", {"invalid": True}
     if not pooled:
-        return False, "no pooled row", {}
+        return False, "invalid: no pooled row (unknown, not a failure)", {"invalid": True}
     p = pooled[0]
     counting, neg = [], []
     for r in per:
@@ -482,12 +505,22 @@ def live_lessons(ev, today):
 
 
 def total_verdict(text):
+    """hit / high / low when the Total line names one outcome ("inside" = hit); "mixed" when it names more than
+    one (unresolved: one word cannot say whether a change helped); "unread" when it names none."""
     for b in bullets(section(text, r"Score and lessons")):
         if re.match(r"^\**\s*Total\b", b):
-            bold = re.findall(r"\*\*(hit|high|low)\*\*", b, re.I)
-            word = bold or re.findall(r"\b(hit|high|low)\b", re.sub(r"^\**\s*Total[^:]*:\**", "", b), re.I)
-            return word[0].lower() if word else "unread"
+            words = re.findall(r"\b(hit|inside|high|low)\b", re.sub(r"^\**\s*Total[^:]*:\**", "", b), re.I)
+            kinds = {"hit" if w.lower() == "inside" else w.lower() for w in words}
+            return kinds.pop() if len(kinds) == 1 else ("mixed" if kinds else "unread")
     return "no Total line"
+
+
+def body_of(text):
+    """A log's text without its front matter."""
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        return text[end + 4:] if end >= 0 else text
+    return text
 
 
 def later_checks(main, ev, cards, today):
@@ -512,14 +545,26 @@ def later_checks(main, ev, cards, today):
             end = re.findall(r"\d{4}-\d{2}-\d{2}", log["fm"].get("storm_window", ""))
             if not end or end[-1] < made:
                 continue
-            pats = re.findall(r"P\d+", log["fm"].get("patterns", ""))
-            if (pm and pm.group(1) in pats) or name.lower() in log["text"].lower():
-                logs.append({"log": lid, "total": total_verdict(log["text"])})
+            # A pattern card matches by exact id in `patterns:` (P1 is not P10); any other card by its whole name
+            # in the log's body. Impact: the log names the card in its body (the changed rule bore on the call);
+            # otherwise the effect is unknown and the log's Total is not evidence about the change.
+            body = body_of(log["text"])
+            if pm:
+                hit = pm.group(1) in re.findall(r"\bP\d+\b", log["fm"].get("patterns", ""))
+                named = re.search(rf"(?<![\w#]){re.escape(pm.group(1))}(?!\d)", body) is not None
+            else:
+                named = hit = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", body, re.I) is not None
+            if hit:
+                logs.append({"log": lid, "total": total_verdict(log["text"]),
+                             "impact": "card named in the log" if named else "unknown (not named in the log)"})
         due_by_date = by is not None and by <= today.isoformat()
         due = due_by_date or len(logs) >= 3
         why = (f"date {by} passed" if due_by_date else f"{len(logs)} verified log(s) since {made}"
                + ("" if len(logs) >= 3 else f" (due at 3{', or on ' + by if by else ''})"))
-        out.append({"line": s, "card": name, "made": made, "by": by, "due": due, "why": why, "logs": logs})
+        out.append({"line": s, "card": name, "made": made, "by": by, "due": due, "why": why, "logs": logs,
+                    "note": "read by eye: compare the calls before and after the change against the same outcome; "
+                            "a mixed or unread Total, or a log without impact, stays unresolved; only a shown "
+                            "worsening adds [contradicted: …]"})
     return out
 
 
@@ -655,6 +700,8 @@ def read_inputs(a):
         if a.replay_dir and os.path.isdir(a.replay_dir):
             replay = sorted(x for x in os.listdir(a.replay_dir) if not x.startswith("."))
         srcs["replay"] = f"local folder {a.replay_dir}" if a.replay_dir else "not given (offline)"
+        texts["titles"] = open(a.pr_titles, encoding="utf-8").read().splitlines() if a.pr_titles else None
+        srcs["pull requests"] = f"local file {a.pr_titles}" if a.pr_titles else "not given (offline)"
         return texts, srcs, replay
     obs = branch_sha("obs")
     rd = branch_sha("research-data")
@@ -665,6 +712,9 @@ def read_inputs(a):
     if rd:
         out = gh([f"repos/{REPO}/contents/replay?ref={rd}", "--jq", ".[] | .name"])
         replay = sorted(out.splitlines()) if out is not None else None
+    out = gh([f"repos/{REPO}/pulls?state=all&per_page=100", "--jq", ".[].title"])
+    texts["titles"] = out.splitlines() if out is not None else None
+    srcs["pull requests"] = "GitHub, latest 100 (any state)"
     return texts, srcs, replay
 
 
@@ -714,29 +764,45 @@ def run(a):
         base = {"card": c["key"], "heading": c["name"], "file": c["file"], "stated": c["stated"],
                 "earned": lad["earned"], "for": lad["for"], "against": lad["against"], "seasons": lad["seasons"],
                 "fingerprint": lad["fingerprint"]}
-        cell_pass = [t["cell"] for t in bts if t["cell"] and cell_results.get(t["cell"], (False,))[0]]
+        # Each cited cell is pass, fail (a valid cell that fails the test) or unknown (no cells.csv, no #cell id,
+        # not in the file, or invalid rows). Unknown evidence never changes a status.
+        cell_pass, cell_fail, cell_unknown = [], [], []
+        for t in bts:
+            res = cell_results.get(t["cell"]) if t["cell"] else None
+            if res is None or res[2].get("invalid"):
+                cell_unknown.append(t["cell"] or t["text"])
+            else:
+                (cell_pass if res[0] else cell_fail).append(t["cell"])
         held = RANK[lad["held"]] < RANK["working"] and cell_pass
         floor = max(RANK[lad["held"]], RANK["working"] if cell_pass else 0)
         nf, na = len(lad["for"]), len(lad["against"])
-        if RANK[lad["earned"]] > RANK[c["stated"]]:
-            passing.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=lad["earned"]))
+        # One disposition per card, held while its tags are in error: rewrite-or-demote, else demote, else promote.
+        disp = None
+        if errs:
+            tried.append(dict(base, kind="held", key=f"held:{c['key']}", to=c["stated"],
+                              lacks="tag error(s) listed below: no status change until the evidence is valid"))
+        elif na >= nf >= 1:
+            disp = dict(base, kind="rewrite-or-demote", key=f"rewrite-or-demote:{c['key']}", to=None)
+        elif c["stated"] in ("working", "trusted") and floor < RANK[c["stated"]]:
+            if cell_unknown and not cell_pass:
+                tried.append(dict(base, kind="demote", key=f"demote:{c['key']}", to=lad["held"],
+                                  lacks="cited cell(s) unknown (" + ", ".join(cell_unknown) + "): no demote until a "
+                                        "cell is read and fails"))
+            else:
+                to = "working" if cell_pass else lad["held"]
+                note = ("passing cell(s) hold it at working: " + ", ".join(cell_pass) if cell_pass else
+                        "cited cell(s) fail: " + "; ".join(f"{x}: {cell_results[x][1]}" for x in cell_fail)
+                        if cell_fail else "")
+                fp = lad["fingerprint"] + "".join(f"-{x}:{fingerprint_cell(cells[x])}" for x in cell_pass + cell_fail)
+                disp = dict(base, kind="demote", key=f"demote:{c['key']}", to=to, note=note, fingerprint=fp)
+        elif RANK[lad["earned"]] > RANK[c["stated"]]:
+            disp = dict(base, kind="promote", key=f"promote:{c['key']}", to=lad["earned"])
         elif RANK[c["stated"]] < RANK["trusted"]:
             nxt = [l for l in ("observed", "working", "trusted") if RANK[l] > RANK[c["stated"]]][0]
             tried.append(dict(base, kind="promote", key=f"promote:{c['key']}", to=nxt, lacks=lacks(nxt, lad)))
-        if c["stated"] in ("working", "trusted") and floor < RANK[c["stated"]]:
-            to = "working" if cell_pass else lad["held"]
-            passing.append(dict(base, kind="demote", key=f"demote:{c['key']}", to=to,
-                                note="passing cell(s) hold it at working: " + ", ".join(cell_pass) if cell_pass else ""))
-        if na >= nf >= 1:
-            passing.append(dict(base, kind="rewrite-or-demote", key=f"rewrite-or-demote:{c['key']}", to=None))
-        # cited cells that stop passing, and the live recheck
-        for t in bts:
-            if not t["cell"] or cells is None or t["cell"] not in cell_results:
-                continue
-            ok, why, det = cell_results[t["cell"]]
-            if not ok and c["stated"] in ("working", "trusted") and RANK[lad["held"]] < RANK["working"]:
-                passing.append(dict(base, kind="demote", key=f"demote-cell:{c['key']}#{t['cell']}", to=lad["held"],
-                                    fingerprint=fingerprint_cell(cells[t["cell"]]), note=f"cited cell {t['cell']}: {why}"))
+        if disp:
+            passing.append(disp)
+        # the live recheck of a card held at working by a passing cell
         if held and c["stated"] == "working":
             for t in bts:
                 if t["cell"] not in cell_pass:
@@ -752,11 +818,12 @@ def run(a):
                     if not s:
                         r["state"] = f"slice \"{live}\" not on the scorecard"
                     elif s[0]["rows"] >= LIVE_RECHECK_ROWS:
-                        r["state"] = (f"due: {s[0]['rows']} rows (20+); drop to description if its statistic points "
-                                      f"the other way (read by eye)")
-                        passing.append(dict(base, kind="drop-to-description", key=f"drop-to-description:{c['key']}#{t['cell']}",
-                                            to="description", fingerprint=f"rows{s[0]['rows']}",
-                                            note=f"live slice \"{live}\" has {s[0]['rows']} rows; read its direction"))
+                        # A check, not a candidate: the slice is contrary evidence only if it measures the same
+                        # population, statistic, direction and units as the cell; else the card stays working.
+                        r["state"] = (f"{s[0]['rows']} rows (20+), listed only: a drop needs a reviewed slice test "
+                                      f"(none yet) and a slice with the cell's population, statistic, direction and "
+                                      f"units pointing the other way; until then it stays working")
+                        r["due"] = True
                     else:
                         r["state"] = f"{s[0]['rows']} rows (recheck at 20)"
                 rechecks.append(r)
@@ -787,12 +854,13 @@ def run(a):
             if fps:
                 p["note"] = (p.get("note", "") + f" (declined before at {', '.join(sorted(fps))}; evidence changed)").strip()
             kept.append(p)
+    recheck_due = [x for x in rechecks if x.get("due")]
 
     queue, unresolved, file_refs = case_lessons(ev, cards)
     lessons = live_lessons(ev, today)
     checks = later_checks(a.main, ev, cards, today)
     sizes = size_limits(a.main, cards)
-    first_due = [s for s in (slices or []) if s["status"] == "reading size"]
+    reading = first_reading(slices, texts.get("titles"))
     moved = moved_the_call(a.main)
 
     # cost cap: the monthly Claude task stops without a PR when this is false
@@ -816,42 +884,54 @@ def run(a):
                          "live_lessons_closed": [x for x in lessons if not x["open"]]},
         "later_checks": checks,
         "backtest": {"cells_csv": "read" if cells is not None else "not there yet", "cells": cell_rows,
-                     "cited_but_unread": unread_cells, "live_recheck": rechecks},
+                     "cited_but_unread": unread_cells, "live_recheck": rechecks, "live_recheck_due": recheck_due},
         "slices": {"table": "not there yet" if texts.get("scorecard") is None else
                    ("absent (PR 51 not merged yet)" if slices is None else "read"),
-                   "rows": slices or [], "first_reading_due": [s["slice"] for s in first_due]},
+                   "rows": slices or []},
+        "first_reading": reading["state"], "first_reading_why": reading["why"],
         "replay": {"listing": "not there yet" if replay is None else "read", "count": len(replay or []),
                    "entries": replay or [], "note": "description only until research/PLAN.md §7 fixes a test"},
         "moved_the_call": {"note": "description only, never a candidate; inputs from the script's fixed list "
                                    "(MOVED_INPUTS); a name not on it is not counted", "months": moved},
         "tried_not_passing": tried, "declined_skipped": skipped,
     }
-    result.update(monthly(result["action_needed"], today, a.previous))
-    os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "candidates.json"), "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=1, ensure_ascii=False)
-    with open(os.path.join(a.out, "candidates.md"), "w", encoding="utf-8") as f:
-        f.write(render(result))
+    write(a.out, result)
+    # This month's snapshot: written once by the first run on/after the 8th and never rewritten. The monthly
+    # task and the alarm both read YYYY-MM/; anything that arrives later waits for next month's snapshot.
+    snap = os.path.join(a.out, f"{today:%Y-%m}")
+    if today.day >= MONTHLY_FROM_DAY and not os.path.exists(os.path.join(snap, "candidates.json")):
+        write(snap, dict(result, snapshot=f"{today:%Y-%m}"))
     return result
 
 
-MONTHLY_FROM_DAY = 8  # the dispatch on the 8th; the PR task reads the branch on the 10th
+MONTHLY_FROM_DAY = 8  # the dispatch on the 8th; the PR task on the 10th reads that month's snapshot
 
 
-def monthly(action_needed, today, previous):
-    """This month's decision for the alarm: set by the first run on/after the 8th, else carried over."""
-    prev = {}
-    if previous:
-        try:
-            with open(previous, encoding="utf-8") as f:
-                prev = json.load(f)
-        except (OSError, ValueError):
-            prev = {}
-    month = f"{today:%Y-%m}"
-    if today.day >= MONTHLY_FROM_DAY and not (prev.get("monthly_month") == month
-                                              and isinstance(prev.get("monthly_action_needed"), bool)):
-        return {"monthly_month": month, "monthly_action_needed": action_needed}
-    return {"monthly_month": prev.get("monthly_month"), "monthly_action_needed": prev.get("monthly_action_needed")}
+def write(folder, result):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "candidates.json"), "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1, ensure_ascii=False)
+    with open(os.path.join(folder, "candidates.md"), "w", encoding="utf-8") as f:
+        f.write(render(result))
+
+
+SIX_RE = re.compile(r"(?<![\d.])6(?:\.0)?\s*(?:\"|″|in\b)\s*\+")
+FIRST_READING_PR = "First reading: scorecard slices"
+
+
+def first_reading(slices, titles):
+    """PR 51's trigger, separate from action_needed: "done" once a PR titled `… First reading: scorecard slices`
+    exists (any state), else "due" when the 6"+ slice (no other) is at reading size, else "not due". January's
+    counts-only look and the Apr 30 2027 fallback are TODO.md item B's dated actions, done by hand."""
+    if titles is not None and any(FIRST_READING_PR in t for t in titles):
+        return {"state": "done", "why": f"a \"{FIRST_READING_PR}\" PR exists"}
+    six = [x for x in (slices or []) if SIX_RE.search(x["slice"])]
+    if six and six[0]["status"] == "reading size":
+        return {"state": "due", "why": f"{six[0]['slice']} at reading size ({six[0]['rows']} rows, {six[0]['storms']} "
+                                       f"independent storms)" + ("" if titles is not None else "; PR titles not read")}
+    why = ("no Slices table" if slices is None else "no 6\"+ slice on the scorecard" if not six else
+           f"{six[0]['slice']}: {six[0]['rows']} rows, {six[0]['storms']} storms, {six[0]['status']}")
+    return {"state": "not due", "why": why}
 
 
 def ids(xs):
@@ -860,7 +940,9 @@ def ids(xs):
 
 def render(r):
     o = ["# Rules check: candidates", "",
-         f"Action needed: {'yes' if r['action_needed'] else 'no'} ({r['action_reason']}).", "",
+         f"Action needed: {'yes' if r['action_needed'] else 'no'} ({r['action_reason']}).",
+         f"First reading: {r['first_reading']} ({r['first_reading_why']}; its own PR, \"[SC review] ChatGPT: "
+         f"{FIRST_READING_PR}\", never in the rules PR).", "",
          f"Generated {r['generated']} (today {r['today']}) by `pipeline/rules_check.py`; rules and definitions: "
          f"`{r['spec']}`. Nothing here changes a card; the monthly PR does, on Aybars's yes.", "", "Read at:"]
     o += [f"- {k}: {v}" for k, v in r["read"].items()]
@@ -872,7 +954,8 @@ def render(r):
         o.append(f"- OPEN {x['age_days']} days: `{x['log']}`: {x['item']}")
     for x in top["later_checks_due"]:
         o.append(f"- DUE later check: {x['line']} ({x['why']}; Totals: "
-                 + (", ".join(f"{l['log']} {l['total']}" for l in x['logs']) or "none") + ")")
+                 + (", ".join(f"{l['log']} {l['total']} [impact: {l['impact']}]" for l in x['logs']) or "none")
+                 + f"). {x['note']}")
     o += ["", "## Candidates that pass"]
     if not r["candidates"]:
         o.append("None.")
@@ -920,7 +1003,8 @@ def render(r):
         o += [f"- \"{x['heading']}\": {x['tag']}" for x in b["cited_but_unread"]]
     if b["live_recheck"]:
         o.append("\nLive recheck of backtest-held cards:")
-        o += [f"- \"{x['heading']}\" (cell `{x['cell']}`, live slice {x['live'] or 'none'}): {x['state']}" for x in b["live_recheck"]]
+        o += [f"- \"{x['heading']}\" (cell `{x['cell']}`, live slice {x['live'] or 'none'}): {x['state']}"
+              for x in b["live_recheck"]]
     s = r["slices"]
     o += ["", "## Slices (obs `latest/scorecard.md`)"]
     if s["table"] == "not there yet":
@@ -929,8 +1013,7 @@ def render(r):
         o.append("No Slices table on the scorecard (PR 51 not merged yet).")
     else:
         o += [f"- {x['slice']}: {x['rows']} rows, {x['storms']} independent storms, {x['status']}" for x in s["rows"]]
-        o.append("First reading due: " + (", ".join(s["first_reading_due"]) + " (its own findings PR)"
-                                          if s["first_reading_due"] else "no slice at reading size."))
+        o.append("Slices are descriptions; no slice changes a card.")
     rp = r["replay"]
     o += ["", "## Replay (`research-data` `replay/`, description only)"]
     o.append("Not there yet." if rp["listing"] != "read" else f"{rp['count']} entries: " + (", ".join(rp["entries"]) or "none") + ". Never a candidate.")
@@ -964,8 +1047,8 @@ def cli(argv=None):
     p.add_argument("--scorecard", help="local obs latest/scorecard.md (with --offline)")
     p.add_argument("--cells", help="local research-data findings/cells.csv (with --offline)")
     p.add_argument("--replay-dir", help="local research-data replay/ folder (with --offline)")
+    p.add_argument("--pr-titles", help="local file of PR titles, one per line (with --offline)")
     p.add_argument("--today", help="YYYY-MM-DD (default: today, UTC)")
-    p.add_argument("--previous", help="the rules branch's existing candidates.json (monthly fields carried over)")
     a = p.parse_args(argv)
     if not os.path.isdir(os.path.join(a.main, "playbook")):
         print(f"rules_check: {a.main} has no playbook/", file=sys.stderr)

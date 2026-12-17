@@ -46,14 +46,11 @@ jobs:
       - name: Rules check (reads obs and research-data through gh api)
         env:
           GH_TOKEN: ${{ github.token }}
-        # --previous: the branch's existing candidates.json, so this month's decision (monthly_action_needed,
-        # set by the first run on/after the 8th) is carried over by later push runs (check_freshness.py alarm).
+        # rules/YYYY-MM/ is kept: the first run on/after the 8th writes that month's snapshot once, and the
+        # monthly task and the alarm both read it (check_freshness.py). Only the latest files are replaced.
         run: |
-          prev="$RUNNER_TEMP/previous-candidates.json"
-          rm -f "$prev"
-          if [ -f archive/rules/candidates.json ]; then cp archive/rules/candidates.json "$prev"; fi
-          rm -rf archive/rules
-          python3 main/pipeline/rules_check.py --main main --out archive/rules --previous "$prev"
+          rm -f archive/rules/candidates.json archive/rules/candidates.md
+          python3 main/pipeline/rules_check.py --main main --out archive/rules
 
       - name: Publish (single commit)
         run: |
@@ -61,8 +58,9 @@ jobs:
           cat > README.md <<'EOT'
           # Rules check (generated)
           Monthly rules run, part 1, written by `.github/workflows/rules.yml` on main (`pipeline/rules_check.py`).
-          One force-pushed commit; no history. `rules/candidates.md` is for people, `rules/candidates.json` for the
-          monthly PR task; both name the commits they read. Design and bars: main's `pipeline/REVIEW.md`,
+          One force-pushed commit; no history. `rules/candidates.{md,json}` hold the
+          latest run; `rules/YYYY-MM/` is that month's snapshot (first run on/after the 8th, never rewritten),
+          which the monthly PR task and the alarm read. All name the commits they read. Design and bars: main's `pipeline/REVIEW.md`,
           "Monthly rules run: findings to rules". Nothing here changes a rule card; the monthly PR does.
           EOT
           rm -rf .git
