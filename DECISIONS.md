@@ -14,6 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Roadmap: a sequenced "Where we are and what's next" section in the agreed order (record first, rarity in the brief before the first real Tier 1–2 signal, experts beside us, finish the in-flight research by Jan 3–10, research month ends ~Jan 15, then let the record build); budget, the one-computer dependency and public personal details are back-burnered. Approved by merging this PR. → `ROADMAP.md` §6
+- A quiet day is not a short brief: it still covers the synoptic setup, the long range and the experts' take on it, and which days ski best or are worth avoiding ("just because there's nothing to chase doesn't mean it's a 5-liner"). → `pipeline/SCAN.md` §3.1, CLAUDE.md
+- No fixed trip bar: when a storm comes up, the brief gives the cycle's rarity percentile at the resort and talks it through in the context of this season and where we are in it, plus a casual word on when to hold refundable travel if a trip is in play ("I don't think we need to have a specific trip policy where it's like top 5%, top 10%... give me what the percentage is, contextually, in a conversational way"). The resort-snow cycle rarity definition and logging the experts' numbers beside ours are agreed in direction. Approved by merging this PR. → `pipeline/SCAN.md` Write step 1, `pipeline/RARITY.md` §5
+- The start-of-chat read in the forecasting chats becomes tiered: a small core every time, then only what the question needs ("every time I start a chat... everything gets read or pulled. And that just seems unnecessary... We should be getting the information that is needed to build the brief"). Supersedes the Dec 12 line. The brief itself is not shortened. → `PROJECT_INSTRUCTIONS.md`, `CLAUDE.md` "Before any forecast or chase discussion"
 - Briefs do not cite the five night-before results that pass only under the all-seasons "pooled" reading until the scorer applies the season-by-season check itself and a rerun confirms them (Aybars agreed with Claude's recommendation). → `research/backtest.md` night-before section, proposal 1
 - Fix GitHub's skipped scheduled runs properly, whatever access it takes ("I need you to fix it"): cron-job.org now dispatches `flow` and `plumes` hourly and `obs` on its own clock, plus a twice-daily check that fails when the timer stops or a data branch goes quiet. → `pipeline/README.md` (External trigger)
 - Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
@@ -279,7 +283,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - ~~Harvest 1–2 cases a week~~ (superseded Dec 13: paused).
 - Partner and critic role: raise problems unprompted, push back, end sessions with a critic note;
   independent review twice a week; blind second forecaster at Tier 1–2 COMMIT. → CLAUDE.md, `pipeline/REVIEW.md`
-- Keep the full start-of-chat playbook read for now; revisit only if usage becomes a problem. → IMPROVE
+- ~~Keep the full start-of-chat playbook read for now; revisit only if usage becomes a problem. → IMPROVE~~ (superseded Dec 17: tiered read)
 - Jackson means JHMR; Targhee only once a Jackson trip is planned. → ROADMAP §1
 - Dec 19–21: Colorado only, no out-of-state travel. → `live/season-2026-27.md`
 - External trigger: cron-job.org dispatches `flow` and `plumes` (token expires Dec 12 2027). → TODO #1

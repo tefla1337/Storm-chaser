@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **The roadmap now has an order; the backlog doesn't, and it is over its cap.** Dec 17 (PR 50, roadmap
+  and roadblocks thread): `ROADMAP.md` §6 sets the order of work, but this list holds 33 open items against a cap
+  of ~15, so the weekly review can't triage it and old items hide new ones. Also deferred from PR 50's independent
+  review (Sonnet, additions): the rarity labels reuse the climo cuts on a different population (6"+ resort cycles
+  vs SNOTEL/Collins events), so "rare" may not mean the same in both; expert rows should go live on a marker in
+  the scorer, not on "once merged"; his travel windows are asked for in several places. Proposal: at the Sunday
+  review, merge or drop down to 15, tag each survivor with the §6 step it serves, and drop what serves none.
+  (Claude, Dec 17)
 - [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says.** Dec 16
   (PR for the two archive faults): against ECMWF open data, run Dec 10 2025 00z, `previous_day7` summed over the eight
   sites, 6-h windows ending Dec 17 06z to Dec 18 00z: one matched the rule's run (16.3 against 16.0 mm), one the run a
@@ -239,9 +247,10 @@ process, advocate.
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
   run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 
-- [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
-  for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
-  (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
+- [weight] **The start-of-chat read is tiered from Dec 17** (`DECISIONS.md`; was the whole playbook). Rough
+  size by file bytes: ~38k tokens before for a Utah question, ~10k for the core, ~22k for a full storm call (core plus method, chase rules, patterns, model trust and the region file; review fix, Dec 17).
+  Watch for: a call that missed a rule because its file wasn't read. The monthly review checks for one and
+  re-measures. (Claude, Dec 12; updated Dec 17)
 - [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
   column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
   case-text word bins were one bin off in 12 of 37 rows, so matching uses the archive. Limits: (1) the

@@ -22,8 +22,11 @@ item when it's done (CLAUDE.md, "One home per fact").
          1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
          then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
          read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      E. Method version on every forecast row (playbook commit and AI model), so a change of method or model
+         shows on the scorecard (Aybars, Dec 17). Full review (it changes what is logged).
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
-      D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
+      D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
+         "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
@@ -67,6 +70,17 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **~Jan 10 2027 (scheduled):** monthly playbook review: promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
+- [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, it changes what is scored):** expert rows in
+      the scorer (`pipeline/SCAN.md` Write step 4, "Expert rows"): accept rows with blank water; `source`
+      `opensnow` / `nws` / `steenburgh` each get their own scorecard block, paired with the system's row for
+      the same site, mornings and issue day; kept out of every system tally and the missed-storm list, like
+      blind rows; tests; then widen the `source` line in the `live/forecasts.csv` header. Add "update
+      forecaster cards from expert scores" to the monthly review once rows exist.
+- [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, a definition):** resort-snow cycle rarity
+      (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
+      then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
+- [ ] **After the Dec 17 proposal merges:** Aybars pastes `PROJECT_INSTRUCTIONS.md` into the Project (tiered
+      start-of-chat read) and fills the windows (`live/season-2026-27.md`).
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
