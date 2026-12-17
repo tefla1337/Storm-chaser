@@ -60,11 +60,17 @@ SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson'
 avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings and shows the
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
 
-**External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` and `plumes`, on top of
-GitHub's own schedules and the scan's dispatch. Set up as `flow` 09:30/21:30 UTC and `plumes` 11:30/23:30 UTC; the
-Actions log for Dec 13–14 shows both arriving at 11:30 and 23:30 UTC and no 09:30/21:30 `flow` dispatch (the
-00z and 12z runs are in by then either way). `obs` is not on it. Fine-grained token
-(Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
+**External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
+of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of
+GitHub's own schedules and the scan's dispatch: `flow` hourly at :17 UTC, `plumes` hourly at :11 UTC, `obs` at
+13:05, 15:05 and 22:05 UTC (its own clock), and `freshness` at 04:40 and 16:40 UTC. `keep_runs`, `rrfs_save` and
+`aspen_stations` follow by `workflow_run`; `climo` is weekly and its cron has fired. Each cron-job.org job emails
+Aybars if its dispatch fails (twice running for the hourly ones). Fine-grained token (Storm-chaser only, Actions
+read/write) expires Dec 12 2027; it lives only in cron-job.org.
+**How to tell a job has stopped:** the `Data freshness check` workflow (`check_freshness.py`) fails, with
+GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
+the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`) or 26 h
+(`obs`). Each cron-job.org job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote
