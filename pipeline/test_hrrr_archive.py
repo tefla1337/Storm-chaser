@@ -4,6 +4,7 @@ synthetic buckets and a fake decoder for everything else. No network, no pygrib,
 Run from anywhere: python3 pipeline/test_hrrr_archive.py   (exits 1 on the first failure)"""
 import argparse
 import contextlib
+import csv
 import datetime as dt
 import io
 import json
@@ -464,6 +465,78 @@ def test_resume_and_points_file():
             raise AssertionError("points change not caught")
         except SystemExit:
             pass
+
+
+def test_18z_cycles():
+    """18z runs (Dec 17 2026): leads 6+hE and 30+hE for every clock end hour, hrrr only, their own label."""
+    assert h.HOURS[18] == (14, 17, 18, 38, 41, 42) and h.HOURS[0] == (8, 11, 12, 24, 32, 35, 36, 48)
+    for he in (8, 11, 12):
+        assert 6 + he in h.HOURS[18] and 30 + he in h.HOURS[18]
+    assert h.CYCLES == (0, 12) and h.parse_cycles("", "hrrr") == (0, 12) and h.parse_cycles("00,12", "rrfs_ops") == (0, 12)
+    assert h.parse_cycles("18", "hrrr") == (18,)
+    for spec, src in (("18", "rrfs_retro"), ("18", "rrfs_ops"), ("06", "hrrr"), ("0,12,18", "hrrr"), ("12", "hrrr")):
+        try:
+            h.parse_cycles(spec, src)
+            raise AssertionError(f"cycles {spec} accepted for {src}")
+        except ValueError:
+            pass
+    with contextlib.redirect_stderr(io.StringIO()):
+        try:
+            h.main(["fetch", "--source", "rrfs_retro", "--season", "2023-24", "--cycles", "18", "--data", "x",
+                    "--points", "y"])
+            raise AssertionError("--cycles 18 accepted for rrfs_retro")
+        except SystemExit as e:
+            assert e.code == 2
+    r = h.season_runs("hrrr", "2020-21", cycles=(18,))
+    assert r[0] == dt.datetime(2020, 12, 2, 18) and r[-1] == dt.datetime(2021, 4, 30, 18) and len(r) == 150
+    assert len(h.season_runs("hrrr", "2023-24", cycles=(18,))) == 182
+    assert h.season_runs("hrrr", "2023-24", h.parse_days("2024-01-15"), cycles=(18,)) == [dt.datetime(2024, 1, 15, 18)]
+    assert h.season_runs("hrrr", "2020-21") == h.season_runs("hrrr", "2020-21", cycles=(0, 12))  # default unchanged
+    assert h.label("hrrr", "2023-24", (18,)) == "2023-24-18z" and h.label("hrrr", "2023-24", (0, 12)) == "2023-24"
+    assert h.file_path("hrrr", dt.datetime(2024, 1, 15, 18), 42) == "hrrr.20240115/conus/hrrr.t18z.wrfsfcf42.grib2"
+    # no window is defined on an 18z run (a scorer definition, reviewed before any 18z value is read)
+    for clock in ("snotel", "collins", "resort"):
+        for kind in ("short", "long", "first24"):
+            for d in (dt.date(2024, 1, 15), dt.date(2024, 4, 1)):
+                assert h.forecast_window(h.obs_end(d, clock), kind)[0].hour in (0, 12)
+
+
+def test_18z_stored_apart():
+    """An 18z pull writes only its own <season>-18z files; the season's 00z/12z files stay byte-identical, and
+    neither pull re-fetches or reads the other's runs."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pts = pathlib.Path(tmp) / "points.json"
+        pts.write_text(json.dumps({"points": POINTS}))
+        days = "2024-01-15/2024-01-16"
+        h.cmd_fetch(args(tmp, pts, days), client(FakeBucket()), fake_decoder, fake_hgt)
+        d = pathlib.Path(tmp) / "hrrr"
+        before = {p.name: p.read_bytes() for p in d.iterdir()}
+        assert set(before) == {"2023-24.csv", "2023-24-block.csv", "2023-24-log.csv", "2023-24-stats.json",
+                               "points-2023-24.csv"}
+        b = FakeBucket(missing={41})
+        store = h.cmd_fetch(args(tmp, pts, days, cycles="18"), client(b), fake_decoder, fake_hgt)
+        assert store.label == "2023-24-18z" and sorted(store.rows) == ["2024011518", "2024011618"]
+        assert all(".t18z." in u for u in b.calls)
+        assert {int(u.split("wrfsfcf")[1][:2]) for u in b.calls} == set(h.HOURS[18])
+        assert {p.name: p.read_bytes() for p in d.iterdir() if p.name in before} == before
+        assert set(p.name for p in d.iterdir()) - set(before) == {
+            "2023-24-18z.csv", "2023-24-18z-block.csv", "2023-24-18z-log.csv", "2023-24-18z-stats.json",
+            "points-2023-24-18z.csv"}
+        rows = list(csv.DictReader(io.StringIO((d / "2023-24-18z.csv").read_text())))
+        assert {r["lead_h"] for r in rows} == {"14", "17", "18", "38", "42"}  # f41 missing: a logged gap, no zero
+        r = [x for x in rows if x["run_utc"] == "2024011518" and x["point"] == "B" and x["lead_h"] == "14"][0]
+        assert r["valid_utc"] == "2024-01-16T08Z" and r["apcp_mm"] == "15.00", r
+        assert store.logrows["2024011518"]["status"] == "partial" and "f41 file missing" in store.logrows["2024011518"]["detail"]
+        # 18z cells agree with the season's own points file (same grid, same cells and terrain)
+        assert h.read_points_file(d / "points-2023-24-18z.csv")[1] == h.read_points_file(d / "points-2023-24.csv")[1]
+        # reruns of either fetch nothing; a wider 00z/12z range fetches no 18z file
+        b2, b3 = FakeBucket(), FakeBucket()
+        h.cmd_fetch(args(tmp, pts, days, cycles="18"), client(b2), fake_decoder, fake_hgt)
+        h.cmd_fetch(args(tmp, pts, days), client(b3), fake_decoder, fake_hgt)
+        assert b2.calls == [] and b3.calls == []
+        b4 = FakeBucket()
+        h.cmd_fetch(args(tmp, pts, "2024-01-15/2024-01-17"), client(b4), fake_decoder, fake_hgt)
+        assert b4.calls and not any(".t18z." in u for u in b4.calls)
 
 
 def test_grid_change_not_stored():
