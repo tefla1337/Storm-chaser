@@ -1190,13 +1190,16 @@ def cmd_baseline(a):
 # `score` refuse that file until the mapping is set. Any other file name (the test fixture) uses RESORT_COLUMNS.
 RESORT_COLUMNS = {"resort": "resort", "date": "date", "snow": "snow_in", "status": "status"}
 RESORT_COLUMNS_BY_FILE = {
-    "resort_daily_snow.csv": {"resort": None, "date": None, "snow": None, "status": None},        # Colorado: SET ME
-    "resort_daily_snow_wy_ut.csv": {"resort": None, "date": None, "snow": None, "status": None},  # WY/UT: SET ME
+    "resort_daily_snow.csv": {"resort": "resort", "date": "date", "snow": "snow_in", "status": "estimated", "ok": {"no"}},
+    "resort_daily_snow_wy_ut.csv": {"resort": "resort", "date": "date", "snow": "snow_in", "status": "estimated",
+                                    "ok": {"no"}},  # estimated=no is a resort report; yes/unknown: unscorable
 }
 RESORT_STATUS_OK = {"reported"}        # status values that count as a verified report (anything else: unscorable)
 # The name each site's scored stake has in the resort record (obs.json "reports" primary entry): SET/CHECK ME.
-RESORT_NAME = {"CLN": "Alta", "JHRV": "Jackson Hole Rendezvous Bowl", "GTFM": "Grand Targhee",
-               "STORM": "Steamboat Summit", "CABTP": "Winter Park", "SCEC2": "Arapahoe Basin",
+# The private record holds resort headlines only: Jackson Hole and Steamboat are the headline, not the live
+# scorer's Rendezvous Bowl and summit stakes (a stated deviation of the replay).
+RESORT_NAME = {"CLN": "Alta", "JHRV": "Jackson Hole", "GTFM": "Grand Targhee",
+               "STORM": "Steamboat", "CABTP": "Winter Park", "SCEC2": "Arapahoe Basin",
                "CO070": "Copper Mountain", "SMASS": "Aspen Snowmass"}
 # ======== end of mapping ========
 LEAK_YEAR_COL = "recognized"                  # leak check: the session named the year (yes/no)
@@ -1293,11 +1296,12 @@ def read_resort(paths, cols=None, ok=None):
     out = {}
     for p in paths:
         c = cols or resort_columns(p)
+        okp = c.get("ok", ok)
         with open(p) as fh:
             for r in csv.DictReader(fh):
                 st = r.get(c["status"], "").strip().lower() if c.get("status") else None
                 v = nnum(r.get(c["snow"]))
-                good = v is not None and (st is None or st in ok)
+                good = v is not None and (st is None or st in okp)
                 out[(r[c["resort"]].strip(), dt.date.fromisoformat(r[c["date"]].strip()))] = v if good else None
     return out
 

@@ -313,12 +313,14 @@ resort = r.read_resort([HERE / "fixtures" / "replay" / "resort_record.csv"])
 check(resort[("Alta", dt.date(2025, 1, 13))] is None and resort[("Steamboat Summit", dt.date(2025, 1, 3))] is None
       and resort[("Alta", dt.date(2025, 1, 2))] == 8, "resort record: a missing or estimated morning reads as no report")
 for real in ("resort_daily_snow.csv", "resort_daily_snow_wy_ut.csv"):
-    try:
-        r.resort_columns(tmp / real)
-        refused = False
-    except SystemExit as e:
-        refused = "RESORT_COLUMNS_BY_FILE" in str(e)
-    check(refused, f"the real private file {real} is refused until its column mapping is set")
+    c = r.resort_columns(tmp / real)  # set Dec 17 2026 to the files' real header: resort,date,snow_in,estimated
+    check(c["snow"] == "snow_in" and c["status"] == "estimated" and c["ok"] == {"no"},
+          f"the real private file {real} counts only mornings not marked estimated")
+(tmp / "resort_daily_snow.csv").write_text("resort,date,snow_in,estimated\nAlta,2025-01-02,8,no\n"
+                                         "Alta,2025-01-03,5,yes\nAlta,2025-01-04,4,unknown\n")
+rr = r.read_resort([tmp / "resort_daily_snow.csv"])
+check(rr[("Alta", dt.date(2025, 1, 2))] == 8 and rr[("Alta", dt.date(2025, 1, 3))] is None
+      and rr[("Alta", dt.date(2025, 1, 4))] is None, "estimated yes or unknown is no report")
 sc, days = r.score_rows(rows, r.read_picks(picks_csv), base, resort, water, obs_cfg)
 a, b, c_, d_ = sc
 check(a["counted"] and a["hit"] and a["err"] == -1 and a["blend_err"] == -3 and a["closer"] is True and a["lead"] == 1,
