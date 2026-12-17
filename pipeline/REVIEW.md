@@ -251,7 +251,8 @@ that slice has 20+ rows and its statistic points the other way, **drop to descri
 - An item open over 60 days is flagged at the top of the next run.
 - *Inputs that moved the call* (Aybars, Dec 17: every input stays; what matters is when each one moved a call):
   the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`, the
-  script's fixed list of input names; unlisted names are shown, not counted) and days when nothing moved. A
+  script's fixed list of input names; other names are not counted, and each line is kept whole in
+  `candidates.json`) and days when nothing moved. A
   description beside the forecaster and model-trust cards, never a candidate.
 
 **What the PR contains.** For each candidate that passes: the card edit in §3's format with its evidence tags and
@@ -269,4 +270,5 @@ declines, or one the review shows to be wrong, gets a `DECISIONS.md` line ending
 merges on review clearance alone.
 
 **Alarm.** `check_freshness.py` fails when the `rules` branch's own newest commit is over 35 days old, or when
-after the 12th no PR titled `… Monthly rules run <this month>` exists.
+after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's `candidates.json`
+says `action_needed` (a quiet month opens no PR and raises no alarm).
