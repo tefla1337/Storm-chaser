@@ -33,8 +33,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
          (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`): 18z fetch merged (PR 42), full six-season 18z pull dispatched Dec 17 (Actions
-         run 49964615648); night-before window in review (PR 46), then its matching-hours fetch (`--leads eve`) and the
-         first night-before reading. Report times: only Targhee states one (07:00, merged PR 39); the other four stay
+         run 49964615648); night-before window merged (PR 46); its matching-hours pull dispatched Dec 17 (Actions run
+         49974587669); next the first night-before reading. Report times: only Targhee states one (07:00, merged PR 39); the other four stay
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).

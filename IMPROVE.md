@@ -461,3 +461,7 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
 - [accuracy] **Deferred from PR 41 (lead-time reading, merged Dec 17).** One older "reads low" line in the backtest
   page legend still overstates (the reading shows the big cycles carried about half their water at 3 days, picked by
   what fell, not a bias); reword it with item C's re-read. (Claude, Dec 17)
+- [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
+  (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
+  2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any
+  rerun is read. (Claude, Dec 17)
