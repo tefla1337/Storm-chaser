@@ -70,15 +70,16 @@ Dated examples and numbers live in the cases, not in the playbook; a rule cites 
 - **Backtest evidence (Aybars, Dec 15; hold-out changed Dec 17):** a result on a `research/` findings page
   counts with the tag `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its
   own. **Season-by-season check** (replaces the single 2025–26 hold-out): take the statistic the findings
-  page already uses for that cell (its paired block vote or its mean error) and compute it for each season
-  separately. A season *counts* if it has 10+ site-days in the cell from 3+ storms. The result passes when
-  the pooled cell meets the page's own test with 20+ site-days, at least three seasons count, and no more
-  than one counting season points the other way (a sign the other way, not a test). Blend seasons before
+  page already uses for that cell (a paired block vote, mean error, share or median) and compute it for each season
+  separately. A season *counts* if it has 10+ site-days in the cell from 3+ storm blocks (as `research/PLAN.md` §6 defines them). The result passes when
+  the pooled cell meets the page's own test with 20+ site-days, at least three seasons count, and none of
+  them points the other way when three or four count, at most one when five or more count (a sign the other
+  way, not a test). Blend seasons before
   the July 2022 patch count only where the page shows the patch did not change that cell. This is a
   consistency check on seasons already read, not an unseen test: the page lists cells tried beside cells
   passed. **The unseen test is live:** a backtest `working` rule is rechecked at each monthly playbook
-  review against its live scorecard cell; once that cell has 20 rows pointing the other way it drops to
-  description; with no live cell it stays `working` and says so on the card. Cases and verified live logs
+  review against its live scorecard cell; once that live cell has 20+ rows and its statistic points the
+  other way, it drops to description; with no live cell it stays `working` and says so on the card. Cases and verified live logs
   still decide trusted. Results read before Dec 17 are re-read under this bar as written, not re-tuned.
 
 **Size limits.** About 15 lines per pattern and 4 lines per model-trust card. Any playbook file

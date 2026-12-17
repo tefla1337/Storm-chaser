@@ -14,10 +14,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       looked wrong".
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
-      change is a PR, tier per `pipeline/REVIEW.md` "Which review a PR gets").
+      change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
       **Gate check (`research/PLAN.md` "Research gate"), Dec 17:** items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
       `model-trust.md` wording, report times and the 18z pull set how HRRR is weighed the night before a day
-      trip; 4 and 5 can now reach the bar under the rotating hold-out, `ROADMAP.md` §3; 6 feeds the Jan 10
+      trip; 4 and 5 can now reach the bar under the season-by-season check, `ROADMAP.md` §3; 6 feeds the Jan 10
       playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
