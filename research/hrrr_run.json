@@ -3,8 +3,38 @@
  "jobs": [
   {
    "source": "hrrr",
+   "season": "2020-21",
+   "days": "",
+   "cycles": "18"
+  },
+  {
+   "source": "hrrr",
+   "season": "2021-22",
+   "days": "",
+   "cycles": "18"
+  },
+  {
+   "source": "hrrr",
+   "season": "2022-23",
+   "days": "",
+   "cycles": "18"
+  },
+  {
+   "source": "hrrr",
    "season": "2023-24",
-   "days": "2024-01-15/2024-01-21",
+   "days": "",
+   "cycles": "18"
+  },
+  {
+   "source": "hrrr",
+   "season": "2024-25",
+   "days": "",
+   "cycles": "18"
+  },
+  {
+   "source": "hrrr",
+   "season": "2025-26",
+   "days": "",
    "cycles": "18"
   }
  ]
