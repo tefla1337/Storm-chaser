@@ -1,0 +1,116 @@
+FXUS65 KBOU 172038
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+138 PM MST Thu Dec 17 2026
+
+.KEY MESSAGES... 
+
+- A weak low pressure system will move across the area today with
+  flurries for the mountains and gusty winds. 
+
+- Above normal temperatures for the weekend and into Monday with
+  temperatures in the upper 50s and low 60s across the plains. 
+
+- Strong winds possible for the Front Range mountains Saturday
+  morning. 
+
+- A low pressure system will move across Colorado Monday night
+  through Tuesday night. There is high confidence this system will
+  bring chilly air but there is low to medium confidence in
+  snowfall amounts across our area. 
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 136 PM MST Thu Dec 17 2026
+
+Current water vapor satellite imagery shows an upper level shortwave 
+over northern Wyoming. This has led to lee-cyclogenesis at the 
+surface in Colorado, which has caused an interesting temperature 
+forecast for the plains. For the Denver metro area, breezy southwest 
+winds have allowed temperatures to rise up to the high 40s to low 
+50s already, where-as the Greeley area still had temperatures in the 
+high 30s to mid 40s with a lighter northerly wind as of noon. For 
+this reason, have bumped up temperatures for the Denver metro area 
+accordingly. 
+
+The upper level shortwave will continue to track southeast today 
+and tonight, with an associated cold front arriving later this 
+afternoon. Across the plains, breezy northwest winds of 25-35 mph 
+(slightly stronger just off the Cheyenne Ridge) is expected behind
+the front. The mountains and possibly foothills should see gusts 
+up to 50 mph periodically. Despite mid-level moisture increasing 
+with the arrival of this system, the overall lack of forcing and 
+dry lower levels will keep precipitation chances near zero this 
+evening. The northern mountains will have the best chance to see 
+flurries (10- 20% chance). However, little to no accumulation is 
+expected. 
+
+Broad upper level ridging will dominate our weather pattern Friday 
+and into the beginning of next week. This will lead to warm and 
+mostly quiet weather through the weekend. Ensemble solutions are in 
+good agreement of temperatures reaching up to the upper 50s to 
+low 60s across the plains Saturday through Monday, with recent 
+guidance indicating potential of maximum temperatures reaching 
+mid-60s for the eastern plains. 
+
+Confidence is increasing of strong winds (with gusts of 60-65 mph) 
+impacting the Front Range mountains Saturday morning as westerly 
+flow aloft increases with the flattening of the upper level ridge. 
+As of right now, it doesn't look like we have all the right 
+"ingredients" for any mountain wave amplification (the expected 
+weak cold air advection aloft would make the temperature inversion
+at ridgetop too weak). However, it is worth keeping an eye on any
+changes. I do expect typical windy spots just off the foothills 
+could briefly see downsloping winds of 30-40 mph in the afternoon.
+Saturday could also feature light orographic snow showers on the 
+western slopes of our northern mountains, given the stronger flow 
+aloft. However, little if any accumulation is expected. 
+
+Confidence remains high on a deep trough arriving sometime Tuesday 
+of next week. This will bring cold air into the forecast area, with 
+maximum temperatures likely in the 30s to even mid-20s (and possibly 
+lower on Wednesday!) across the plains Tuesday through Thursday. 
+However, there are still some uncertainties in terms of snowfall 
+amounts for our forecast area due to variability in the track and 
+evolution of this system. As of right now, higher confidence that 
+our mountains will see a prolonged period of snowfall with 
+accumulations favored on the western slopes. For the plains, lower 
+confidence in snowfall accumulations, but ensemble solutions favor 
+the areas near the foothills and Palmer Divide area for greatest 
+amounts due to favorable upslope flow. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Friday/...
+Issued at 1106 AM MST Thu Dec 17 2026
+
+VFR conditions to prevail through the TAF period. Winds are expected 
+to start turning northerly in the next couple of hours ahead of a 
+cold front. Recent observations from Ft. Lupton and Keenesburg show 
+wind shifts from southwesterly to north/northeasterly occurring 
+within the last half hour. We currently expect the front to move 
+over KDEN sometime between 23-24Z, though the exact timing is still 
+a bit uncertain. For now, we've started the gusty (20-30kt) 
+north/northwesterly winds at 00Z in the TAF, but should the front 
+continue moving quickly, KDEN could see the onset of those stronger 
+winds an hour or two earlier. Winds will stay northerly behind the 
+front through this evening, with the gusts weakening between 03-05Z. 
+After that, winds should go light and variable around 08-09Z before 
+settling into southerly flow overnight at all three TAF sites. 
+Additionally, cloud ceilings are expected to stay above 9000 ft 
+through the TAF period.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...MAI
+AVIATION...AGS
