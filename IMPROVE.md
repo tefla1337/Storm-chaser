@@ -9,6 +9,18 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **weather.utah.edu now fails SSL verification from GitHub Actions too, so the Utah plumes, the Alta and
+  lake-effect text and the RRFS Utah plume read have stopped updating.** Dec 17 morning scan: `plumes` runs at
+  14:11, 16:11 and 16:54Z fetched normally; the runs at 17:11Z (×2) and 17:20Z all logged `CERTIFICATE_VERIFY_FAILED
+  ... unable to get local issuer certificate` for every weather.utah.edu URL (plume PNGs, `RRFSPL_*` images,
+  "Alta text: failed", "Lake effect: failed"), while the jobs still report success (the text step is
+  continue-on-error), so nothing flags it except the note atop `latest/alta.md`. Same symptom the cloud workspace hit
+  earlier (`pipeline/utah_get.sh` adds the emSign Root CA - G1 for it); the Python fetchers use the system bundle.
+  Today's 00z ensemble was saved before it started; this afternoon's 12z run and Saturday's short-range trial
+  (Colorado Tue 12/22) need it. Proposal (light-review plumbing, urgent): give the urllib calls in
+  `fetch_plumes.py`, `fetch_utah_text.py` and any other weather.utah.edu fetcher an SSL context with the normal bundle plus
+  `pipeline/certs/emsign-root-ca-g1.pem`, and make a failed text fetch fail the step (or the freshness check)
+  rather than pass silently. (Claude, Dec 17)
 - [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
   runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
   15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a
