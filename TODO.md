@@ -15,22 +15,20 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, tier per `pipeline/REVIEW.md` "Which review a PR gets").
-      **Gate (Aybars, Dec 17):** an item runs only if it names the live decision it could change (a
-      GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and
-      when that decision next comes up. Items that can't name one wait, named as parked here. Truth-data
-      fixes (what the scorecard is scored against) pass by default.
-      **Gate check, Dec 17:** all items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
+      **Gate check (`research/PLAN.md` "Research gate"), Dec 17:** items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
       `model-trust.md` wording, report times and the 18z pull set how HRRR is weighed the night before a day
       trip; 4 and 5 can now reach the bar under the rotating hold-out, `ROADMAP.md` §3; 6 feeds the Jan 10
       playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
-      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (Tier 2's merge
-         rule needs it; today no workflow runs them). Tier 2.
-      B. Scorecard slices: "forecast or reported 6"+" (the Colorado day worth the drive, `ROADMAP.md` §1)
-         and lead 1, 2–3, 4–7 days; then fix the first reading's date, questions and the count that makes it
-         a reading. Tier 1.
-      C. Re-read items 4 and 5's results under the rotating hold-out, the bar applied as written. Tier 1.
+      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (the light review's
+         merge rule needs it; today only `research-hrrr.yml` runs one test, on its own branch). It must install
+         tesseract for `test_rrfs_save.py`. Light review.
+      B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
+         1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
+         then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
+         read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
       D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
