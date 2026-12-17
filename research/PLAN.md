@@ -16,6 +16,10 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
   question 4 is rewritten for it here; it is frozen when ChatGPT has re-reviewed this revision. The probe
   also changes what questions 1 and 2 can use (lead mapping, no archived ensembles): those two edits are
   marked **changed after the probe** and are part of the same re-review.
+- **Research gate (Aybars, Dec 17).** An item runs only if it names the live decision it could change (a
+  GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and when
+  that decision next comes up; otherwise it waits. Truth-data fixes (what the scorecard is scored against)
+  pass by default. `TODO.md` records which items passed.
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on the `research-data` branch** (git can't hold a branch named `research` beside
   `research/...` branches), not on `main`. `main` gets scripts, this plan, one findings

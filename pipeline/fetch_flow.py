@@ -683,8 +683,8 @@ def main():
     if any(runs.values()):
         latest = root / "latest"
         latest.mkdir(parents=True, exist_ok=True)
-        for f in latest.glob("*.md"):  # this script's pages only: nbm.md belongs to fetch_nbm.py (audit F-06)
-            if f.name != "nbm.md":
+        for f in latest.glob("*.md"):  # this script's pages only: nbm.md and nws.md have their own steps (audit F-06)
+            if f.name not in ("nbm.md", "nws.md"):
                 f.unlink()
         for site in cfg["sites"]:
             if all(r and site["code"] in r["sites"] for r in runs.values() if r):

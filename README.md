@@ -186,9 +186,9 @@ from resort reports.
 
 ### From an issued row to a score
 
-1. **Log the forecast.** [`live/forecasts.csv`](live/forecasts.csv) is append-only. A site enters
-   when its most likely water total reaches 0.15 inches or it is on WATCH, including Colorado and
-   storms being skipped. The key is `issued | site | start | end | source`. Later issues retain
+1. **Log the forecast.** [`live/forecasts.csv`](live/forecasts.csv) is append-only. Every site amount
+   the brief gives is logged, whatever the amount or the call (from Dec 17 2026; before that, most likely
+   water 0.15 inches or WATCH, plus the three home mountains from Dec 16). The key is `issued | site | start | end | source`. Later issues retain
    their own lead times. Blind forecasts have a separate source.
 2. **Match the observations.** [`score_forecasts.py`](pipeline/score_forecasts.py) sums daily
    precipitation for each station over the inclusive Mountain Time dates and averages the station

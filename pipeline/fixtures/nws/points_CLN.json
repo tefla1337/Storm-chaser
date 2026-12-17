@@ -1,0 +1,10 @@
+{
+"properties": {
+"gridId": "SLC",
+"gridX": 108,
+"gridY": 166,
+"forecast": "https://api.weather.gov/gridpoints/SLC/108,166/forecast",
+"forecastGridData": "https://api.weather.gov/gridpoints/SLC/108,166",
+"timeZone": "America/Denver"
+}
+}

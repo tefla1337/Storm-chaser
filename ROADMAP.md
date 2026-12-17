@@ -9,8 +9,8 @@ Make good chase decisions with enough lead time, in this order of importance:
 | Trip tier | What it is | Destinations | Bar | Notice needed |
 |---|---|---|---|---|
 | **Tier 1** | The one longer trip of the season with Sarah (and the dog) | Jackson (Victor/Driggs lodging) or Alta/Snowbird | Plausibly the best cycle of the season | Soft plan at 5–7 days; commit at 2–3 |
-| **Tier 2** | Solo ski-bum trips, ~3 nights (longer if it's really good), cheapest decent lodging; 1–2 per season | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
-| **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything | 0–2 days |
+| **Tier 2** | Solo ski-bum trips, ~3 nights (longer if it's really good), cheapest decent lodging; 1–2 per season. No one-day out-of-state trips on most occasions (~15–16 h of driving for one ski day; Aybars, Dec 16) | Alta/Snowbird (cheaper) or Jackson | Clearly beats Colorado for those days; a top-few cycle | Heads-up at 4–5 days; commit at 2–3 |
+| **Tier 3** | Colorado day trips | Winter Park, Copper, A-Basin; Aspen, Steamboat (Aspen: very early start or a booked bed) | Low; timing is everything. Scored as worth the drive at 6"+ reported at the stake the site is scored on (`pipeline/obs.json` "reports"; Aybars, Dec 17) | 0–2 days |
 
 Taos is parked. Jackson means JHMR: Grand Targhee stays in the data but is looked at only once a
 Jackson trip is planned (Aybars, Dec 12). "Destinations" are places; "tiers" are trip types. The core product is a
@@ -67,11 +67,20 @@ Dated examples and numbers live in the cases, not in the playbook; a rule cites 
 - **trusted:** 4+ cases across at least 2 seasons, and against < a quarter of for.
 - When cases against reach cases for, rewrite or demote the rule.
 - One season can't make a rule trusted (2025–26 was a record-warm outlier).
-- **Backtest evidence (Aybars, Dec 15):** a result on a `research/` findings page counts with the tag
-  `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its own; it needs
-  20+ site-days in the cell it rests on and a held-out season that does not contradict it. A held-out
-  season too thin to test (under 20 site-days in that cell) does not meet this: the result stays a
-  description and changes no rule (Aybars, Dec 15). Cases and verified live logs still decide trusted.
+- **Backtest evidence (Aybars, Dec 15; hold-out changed Dec 17):** a result on a `research/` findings page
+  counts with the tag `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its
+  own. **Season-by-season check** (replaces the single 2025–26 hold-out): take the statistic the findings
+  page already uses for that cell (a paired block vote, mean error, share or median) and compute it for each season
+  separately. A season *counts* if it has 10+ site-days in the cell from 3+ storm blocks (as `research/PLAN.md` §6 defines them). The result passes when
+  the pooled cell meets the page's own test with 20+ site-days, at least three seasons count, and none of
+  them points the other way when three or four count, at most one when five or more count (a sign the other
+  way, not a test). Blend seasons before
+  the July 2022 patch count only where the page shows the patch did not change that cell. This is a
+  consistency check on seasons already read, not an unseen test: the page lists cells tried beside cells
+  passed. **The unseen test is live:** a backtest `working` rule is rechecked at each monthly playbook
+  review against its live scorecard cell; once that live cell has 20+ rows and its statistic points the
+  other way, it drops to description; with no live cell it stays `working` and says so on the card. Cases and verified live logs
+  still decide trusted. Results read before Dec 17 are re-read under this bar as written, not re-tuned.
 
 **Size limits.** About 15 lines per pattern and 4 lines per model-trust card. Any playbook file
 over about 300 lines gets a consolidation pass before new rules are added. `playbook/decide.md`
