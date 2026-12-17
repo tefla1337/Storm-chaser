@@ -539,6 +539,65 @@ def test_18z_stored_apart():
         assert b4.calls and not any(".t18z." in u for u in b4.calls)
 
 
+def test_eve_leads():
+    """Eve leads (Dec 17 2026): each earlier run's total at 18Z of M-1, hrrr 00z/12z only, their own label."""
+    assert h.LEAD_SETS["eve"] == {0: (18,), 12: (6, 30)}
+    for he in (11, 12):   # the earlier runs' leads at 18Z of M-1 for a resort morning M ending at hE
+        m = dt.datetime(2024, 1, 15, he)
+        for kind in ("short", "long", "first24"):
+            run = h.forecast_window(m.replace(tzinfo=UTC), kind)[0]
+            lead = int((dt.datetime(2024, 1, 14, 18) - run).total_seconds() // 3600)
+            assert lead in h.LEAD_SETS["eve"][run.hour], (kind, lead)
+    for c in (0, 12):     # disjoint from the stored leads, so a loader can merge the two files without a clash
+        assert not set(h.LEAD_SETS["eve"][c]) & set(h.HOURS[c])
+    assert h.parse_leads("", "rrfs_ops") == "" and h.parse_leads("eve", "hrrr") == "eve"
+    for spec, src, cyc in (("eve", "rrfs_retro", h.CYCLES), ("eve", "rrfs_ops", h.CYCLES), ("eve", "hrrr", (18,)),
+                           ("all", "hrrr", h.CYCLES)):
+        try:
+            h.parse_leads(spec, src, cyc)
+            raise AssertionError(f"leads {spec} accepted for {src} {cyc}")
+        except ValueError:
+            pass
+    with contextlib.redirect_stderr(io.StringIO()):
+        for extra in (["--source", "rrfs_ops", "--leads", "eve"], ["--source", "hrrr", "--leads", "eve", "--cycles", "18"]):
+            try:
+                h.main(["fetch", "--season", "2023-24", "--data", "x", "--points", "y"] + extra)
+                raise AssertionError(f"accepted {extra}")
+            except SystemExit as e:
+                assert e.code == 2
+    assert h.label("hrrr", "2023-24", h.CYCLES, "eve") == "2023-24-eve" and h.label("hrrr", "2023-24") == "2023-24"
+    assert h.run_leads(dt.datetime(2024, 1, 15, 12), "eve") == (6, 30) and h.run_leads(RUN0) == h.HOURS[0]
+
+
+def test_eve_stored_apart():
+    """An eve pull reads only the eve leads and writes only <season>-eve files; the season's files stay
+    byte-identical and keep their runs; reruns fetch nothing."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pts = pathlib.Path(tmp) / "points.json"
+        pts.write_text(json.dumps({"points": POINTS}))
+        days = "2024-01-15/2024-01-16"
+        h.cmd_fetch(args(tmp, pts, days), client(FakeBucket()), fake_decoder, fake_hgt)
+        d = pathlib.Path(tmp) / "hrrr"
+        before = {p.name: p.read_bytes() for p in d.iterdir()}
+        b = FakeBucket()
+        store = h.cmd_fetch(args(tmp, pts, days, leads="eve"), client(b), fake_decoder, fake_hgt)
+        assert store.label == "2023-24-eve" and sorted(store.rows) == ["2024011500", "2024011512", "2024011600",
+                                                                       "2024011612"]
+        assert {(u.split(".t")[1][:2], int(u.split("wrfsfcf")[1][:2])) for u in b.calls} == {("00", 18), ("12", 6),
+                                                                                             ("12", 30)}
+        assert {p.name: p.read_bytes() for p in d.iterdir() if p.name in before} == before
+        assert set(p.name for p in d.iterdir()) - set(before) == {
+            "2023-24-eve.csv", "2023-24-eve-block.csv", "2023-24-eve-log.csv", "2023-24-eve-stats.json",
+            "points-2023-24-eve.csv"}
+        rows = list(csv.DictReader(io.StringIO((d / "2023-24-eve.csv").read_text())))
+        assert {(r["run_utc"][-2:], r["lead_h"]) for r in rows} == {("00", "18"), ("12", "6"), ("12", "30")}
+        assert all(r["valid_utc"].endswith("T18Z") for r in rows if r["lead_h"] in ("18", "6", "30"))
+        b2, b3 = FakeBucket(), FakeBucket()
+        h.cmd_fetch(args(tmp, pts, days, leads="eve"), client(b2), fake_decoder, fake_hgt)
+        h.cmd_fetch(args(tmp, pts, days), client(b3), fake_decoder, fake_hgt)
+        assert b2.calls == [] and b3.calls == []
+
+
 def test_grid_change_not_stored():
     with tempfile.TemporaryDirectory() as tmp:
         pts = pathlib.Path(tmp) / "points.json"

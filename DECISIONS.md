@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
 - Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
 - Pull HRRR 18z runs: a one-week test pull first to measure cost, then the full six-season pull if the cost is reasonable ("Agree with your rec"). → `TODO.md` research-month item 3
 - Five resort report times (Snowbird, Targhee, Winter Park, Snowmass, Highlands): confirm from the resorts' pages or a quick web search, without spending much effort; any resort with no stated time stays description only; 5 am is not accepted after the results were seen ("Agree with rec ... dont spend a ton of time or energy on this though"). → `pipeline/obs.json`, `research/PLAN.md` §6

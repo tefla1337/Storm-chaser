@@ -464,6 +464,126 @@ with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2:
           and cli is not None and "published" in cli and not pub.exists(),
           "--private-out is refused in the data checkout or the output tree, before anything is read or written")
 
+# ================================================================ night-before (eve), PLAN section 6, "Night-before window"
+# Eve and each partner cover the same valid hours, 18Z of M-1 to the report's end, on every day of a season and clock.
+spans_ok = True
+for k in range(0, 182):
+    m = D(2023, 11, 1) + dt.timedelta(days=k)
+    for kind in ("resort", "collins"):
+        end = hs.obs_end(kind, m)
+        start = dt.datetime(end.year, end.month, end.day, 18) - dt.timedelta(days=1)
+        for w in hs.EVE_KINDS:
+            run, a, b = hs.eve_span(end, w)
+            spans_ok &= (run + dt.timedelta(hours=a) == start and run + dt.timedelta(hours=b) == end.replace(tzinfo=None))
+        spans_ok &= all(b == 18 if end.hour == 12 else b == 17 for b in [hs.eve_span(end, "eve")[2]])
+        spans_ok &= hs.eve_span(end, "eve")[0].hour == 18 and hs.eve_span(end, "eve")[1] == 0
+jan, apr = hs.obs_end("resort", D(2024, 1, 15)), hs.obs_end("resort", D(2024, 4, 10))
+check(spans_ok and hs.eve_span(jan, "eve") == (dt.datetime(2024, 1, 14, 18), 0, 18)
+      and hs.eve_span(jan, "first24 eve-hours") == (dt.datetime(2024, 1, 14, 12), 6, 24)
+      and hs.eve_span(jan, "short eve-hours") == (dt.datetime(2024, 1, 14, 0), 18, 36)
+      and hs.eve_span(jan, "long eve-hours") == (dt.datetime(2024, 1, 13, 12), 30, 48)
+      and hs.eve_span(apr, "eve") == (dt.datetime(2024, 4, 9, 18), 0, 17) and hs.eve_span(apr, "long eve-hours")[1:] == (30, 47),
+      "eve is the 18z run of M-1, f00-f18 (January) or f00-f17 (April, Collins); each partner has exactly its valid hours")
+check(hs.eve_span(jan, "short morning") == (dt.datetime(2024, 1, 14, 0), 12, 18) and hs.eve_span(apr, "short morning")[1:] == (11, 18)
+      and hs.eve_span(jan, "first24 morning") == (dt.datetime(2024, 1, 14, 12), 0, 6),
+      "the quiet-morning spans: short's run over all the uncovered hours (f12 or f11 to f18), first24's f00-f06")
+try:
+    hs.eve_span(hs.obs_end("snotel", D(2024, 1, 15)), "eve")
+    no_snotel = False
+except ValueError:
+    no_snotel = True
+sn = {"name": "G (SNOTEL)", "kind": "snotel", "site": "CLN", "region": "Utah", "point": "766:UT:SNTL", "var": "apcp",
+      "cells": {"scored": (0, 0)}, "obs": {D(2024, 1, 15): 0.5}, "why": {}, "corrections": {}, "step": 0.1}
+check(no_snotel and "eve" not in hs.build_records([sn], {}, [D(2024, 1, 15)])[0]["fc"]
+      and hs.out_reason(hs.build_records([sn], {}, [D(2024, 1, 15)])[0], "eve") == "window not defined at this clock",
+      "eve is not defined at SNOTEL (08Z: 14 h of 24)")
+
+# Window values: eve 18 h, the partners the same 18 h of their runs; the quiet mornings come from forecasts only.
+def eve_T(m, morning_rate):
+    """Run totals for report morning m at Copper (0,0): 1 mm of snow an hour on every run, except that short's and
+    first24's runs grow by morning_rate over the uncovered morning hours."""
+    m1, m2 = m - dt.timedelta(days=1), m - dt.timedelta(days=2)
+    at = lambda d, h: dt.datetime(d.year, d.month, d.day, h)  # noqa: E731
+    T = {}
+    T.update(totals(at(m1, 18), "R-COPPER", (0, 0), {h: (0.1 * h, float(h)) for h in (14, 17, 18, 38, 41, 42)}))
+    T.update(totals(at(m2, 12), "R-COPPER", (0, 0), {h: (0.1 * h, float(h)) for h in (6, 20, 23, 24, 30, 44, 47, 48)}))
+    T.update(totals(at(m1, 0), "R-COPPER", (0, 0), {12: (0, 0.0), 18: (0, 6.0 * morning_rate), 36: (0, 6.0 * morning_rate + 18)}))
+    T.update(totals(at(m1, 12), "R-COPPER", (0, 0), {6: (0, 6.0 * morning_rate), 24: (0, 6.0 * morning_rate + 18)}))
+    return T
+mq = D(2024, 1, 15)
+rq = hs.build_records([resort_series(obs={mq: 1.0})], eve_T(mq, 1.0), [mq])[0]
+rn = hs.build_records([resort_series(obs={mq: 1.0})], eve_T(mq, 3.0), [mq])[0]
+ro = hs.build_records([resort_series(obs={mq: 40.0})], eve_T(mq, 1.0), [mq])[0]
+rm = hs.build_records([resort_series(obs={mq: 1.0})], {k: v for k, v in eve_T(mq, 1.0).items() if k[2] != 6}, [mq])[0]
+check(all(hrs(rq["fc"][w]) == 18 for w in hs.EVE_KINDS) and hrs(rq["fc"]["short morning"]) == 6
+      and hs.quiet(rq) is True and hs.quiet(rn) is False and hs.quiet(ro) is True and hs.quiet(rm) is None
+      and rm["why_fc"]["first24 eve-hours"] == "missing run total",
+      "eve and its partners are 18 h each; a morning is quiet under 0.5\" of snow on both runs (6 mm is, 18 mm is not), "
+      "whatever was reported; a missing run total makes it unknown, not quiet")
+
+# Pairs: quiet mornings get (e)'s readings; all mornings stay a description; the clock and the two cells still rule.
+votes = bvotes(2022, 20, D(2022, 12, 1), 5.0, 2.0, 5.0, dry=False) + bvotes(2025, 10, D(2025, 12, 1), 5.0, 2.0, 5.0, dry=False)
+def eve_items(eligible=True, b_nearest=2.0):
+    near = [dict(x, b=b_nearest) for x in votes]
+    return [(f"Copper Mountain ({c})", "first24", {"quiet mornings": its, "all mornings": its}, [1.0, -1.0],
+             {"pooled": False, "eligible": eligible, "group": "Copper Mountain"})
+            for c, its in (("rule's cell", votes), ("nearest cell", near))]
+em, en, ec = (hs.paired_md([], [], {}, eve_items()), hs.paired_md([], [], {}, eve_items(False)),
+              hs.paired_md([], [], {}, eve_items(True, 5.0)))
+check(em.count(f"- all days: {hs.EVE_MET}, eve closer (holds at both cells){hs.EVE_PENDING}") == 2
+      and em.count(f"- all days: {hs.NO_EVE_ALL}") == 2 and "reading:" not in em + en + ec and "season-by-season" in em
+      and hs.EVE_MET not in en and hs.NO_CLOCK in en
+      and "depends on the cell" in ec and "n=2, mean +0.0\", median absolute 1.0\"" in em
+      and "## Night-before (eve)" in em and "## Night-before" not in hs.paired_md([], [], {}),
+      "eve: 20-0 and 10-0 block votes meet the block test on quiet mornings only, worded as a description pending the "
+      "season-by-season check (never 'reading:'); an assumed clock or a split cell does not meet it")
+
+# The quiet mornings are decided once, at the rule's cell, and both cells are compared on them (PR 46 review): three
+# seasons where the cells alternate which one forecasts a quiet morning, and which forecast is closer.
+two = dict(resort_series(), cells={"scored": (0, -1), "nearest": (0, 0)})
+def cell_rec(cell, day, morning, eve, part, unknown=False):
+    fc = {k: part for k in hs.EVE_KINDS}
+    fc.update({"eve": eve, "short morning": None if unknown else morning, "first24 morning": morning})
+    return {"series": two["name"], "kind": "resort", "cell": cell, "day": day, "season": hs.bs.season_of(day), "obs": 5.0,
+            "fc": fc, "step": None}
+crecs, even = [], set()
+for y in (2021, 2022, 2023):
+    for k in range(20):
+        d = D(y, 12, 1) + dt.timedelta(days=2 * k)
+        ev = k % 2 == 0                       # even: quiet at the rule's cell only, eve closer there, first24 at the nearest
+        even |= {d} if ev and k else set()    # k == 0: the rule's cell has no total for short's morning (unknown)
+        crecs.append(cell_rec("scored", d, 0.1 if ev else 0.8, 5.0 if ev else 2.0, 2.0 if ev else 5.0, unknown=k == 0))
+        crecs.append(cell_rec("nearest", d, 0.8 if ev else 0.1, 2.0 if ev else 5.0, 5.0 if ev else 2.0))
+cv = {x[0]: x for x in hs.eve_comparisons([two], crecs) if x[1] == "first24" and not x[0].startswith("Pool")}
+qs, qn = (cv[f"Copper Mountain ({c})"][2]["quiet mornings"] for c in ("rule's cell", "nearest cell"))
+cmd = hs.paired_md([], [], {}, list(cv.values()))
+check({i["day"] for i in qs} == {i["day"] for i in qn} == even and len(even) == 27
+      and all(i["a"] == 5.0 for i in qs) and all(i["a"] == 2.0 for i in qn)
+      and len(cv["Copper Mountain (nearest cell)"][2]["all mornings"]) == 60 and len(cv["Copper Mountain (nearest cell)"][3]) == 60
+      and "holds at both cells" not in cmd,
+      "eve: quiet mornings are the rule's cell's at both cells (never each cell's own, which here share no morning); a "
+      "morning unknown at the rule's cell is quiet at neither; the all-morning pairs and the forecast-only line keep every morning")
+wsn = dict(resort_series(kind="collins", name="Collins water"), var="apcp")
+check("eve" not in hs.build_records([wsn], {}, [mq])[0]["fc"] and "eve" in hs.build_records([resort_series(kind="collins")], {}, [mq])[0]["fc"],
+      "eve windows are built for the snow series compared only: none on the stake's water")
+
+# Files: the season, its 18z runs and the eve leads load together; a key held twice with two values stops the scorer.
+with tempfile.TemporaryDirectory() as tmp:
+    r0 = pathlib.Path(tmp)
+    (r0 / "hrrr").mkdir()
+    (r0 / "hrrr" / "2023-24.csv").write_text("run_utc,point,lead_h,valid_utc,apcp_mm,asnow_mm\n2024011500,P,12,,1.00,10.0\n")
+    (r0 / "hrrr" / "2023-24-eve.csv").write_text("run_utc,point,lead_h,valid_utc,apcp_mm,asnow_mm\n2024011500,P,18,,2.00,20.0\n")
+    (r0 / "hrrr" / "2023-24-18z.csv").write_text("run_utc,point,lead_h,valid_utc,apcp_mm,asnow_mm\n2024011518,P,18,,3.00,30.0\n")
+    Tl = hs.load_totals(r0, "hrrr", ["2023-24", "2023-24-18z", "2023-24-eve"], {})
+    (r0 / "hrrr" / "2023-24-x.csv").write_text("run_utc,point,lead_h,valid_utc,apcp_mm,asnow_mm\n2024011500,P,12,,1.50,10.0\n")
+    try:
+        hs.load_totals(r0, "hrrr", ["2023-24", "2023-24-x"], {})
+        clash = False
+    except ValueError:
+        clash = True
+check(len(Tl) == 3 and Tl[("2024011500", "P@0,0", 18)]["asnow"] == "20.0" and clash,
+      "the season, -18z and -eve files load together; the same run, point and lead with two values stops the scorer")
+
 # ================================================================ the CLI end to end, on a tiny synthetic data dir
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp) / "data"
@@ -477,12 +597,29 @@ with tempfile.TemporaryDirectory() as tmp:
         wb.writerow(hf.BLOCK_COLUMNS)
         for dd in [days[0] - dt.timedelta(days=2), days[0] - dt.timedelta(days=1)] + days:
             for cyc, leads in hf.HOURS.items():
+                if cyc == 18:      # 18z runs live in their own file (below)
+                    continue
                 run = dt.datetime(dd.year, dd.month, dd.day, cyc)
                 for p in ("766:UT:SNTL", "CLN-STAKE", "R-COPPER"):
                     for h in leads:
                         wa.writerow([hs.run_key(run), p, h, "", f"{0.5 * h:.2f}", f"{5 * h:.1f}"])
                         for c in ((0, 1), (0, -1)):
                             wb.writerow([hs.run_key(run), p, h, c[0], c[1], f"{0.6 * h:.2f}", f"{6 * h:.1f}"])
+    # 18z runs at 5 mm of snow an hour; the eve leads with no morning snow (00z f18 = f12, 12z f06 = 0), so every
+    # morning is quiet and, at the nearest cell, eve is 18 h x 5 mm (3.54") against first24's 24 x 5 mm (4.72").
+    for lab, rows in (("2023-24-18z", [(18, h, 0.5 * h, 5 * h) for h in hf.HOURS[18]]),
+                      ("2023-24-eve", [(0, 18, 6.0, 60.0), (12, 6, 0.0, 0.0), (12, 30, 15.0, 150.0)])):
+        with (root / "hrrr" / f"{lab}.csv").open("w", newline="") as fa, (root / "hrrr" / f"{lab}-block.csv").open("w", newline="") as fb:
+            wa, wb = csv.writer(fa), csv.writer(fb)
+            wa.writerow(hf.COLUMNS)
+            wb.writerow(hf.BLOCK_COLUMNS)
+            for dd in [days[0] - dt.timedelta(days=2), days[0] - dt.timedelta(days=1)] + days:
+                for cyc, h, a_, s_ in rows:
+                    run = dt.datetime(dd.year, dd.month, dd.day, cyc)
+                    for p in ("766:UT:SNTL", "CLN-STAKE", "R-COPPER"):
+                        wa.writerow([hs.run_key(run), p, h, "", f"{a_:.2f}", f"{s_:.1f}"])
+                        for c in ((0, 1), (0, -1)):
+                            wb.writerow([hs.run_key(run), p, h, c[0], c[1], f"{1.2 * a_:.2f}", f"{1.2 * s_:.1f}"])
     with (root / "backtest" / "obs" / "snotel_daily.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["triplet", "date", "prec"])
@@ -514,5 +651,16 @@ with tempfile.TemporaryDirectory() as tmp:
     check("Pool: Colorado (Copper Mountain)" in snow and "n=6 **thin**: fc mean 5.67" in snow
           and "n=6 **thin**: fc mean 4.72" in snow,
           "the resort is scored at the rule's cell (0,-1: 6 mm of snow an hour, 144 mm = 5.67\") and at the nearest (4.72\")")
+    paired = (out / "s" / "paired.md").read_text(encoding="utf-8")
+    sec = paired.split("### Copper Mountain (nearest cell): eve against first24's same hours")[1].split("\n### ")[0]
+    check("| Copper Mountain | scored | eve (available, not scored) | 6 / 0 |" in cov
+          and "| Copper Mountain | scored | first24 morning (available, not scored) | 6 / 0 |" in cov
+          and "| Snowbird (SNOTEL) | scored | eve" not in cov and "availability, not what is scored" in cov
+          and not [ln for ln in cov.splitlines() if "| eve" in ln and "water" in ln.lower()]
+          and "| all days | before 2025-26 | 6 thin | 0% | 100% | 0% | -3.5 | -2.3 |" in sec.split("#### all mornings")[0]
+          and "n=8, mean -1.2\", median absolute 1.2\"." in sec and "eve against long's same hours" in paired,
+          "end to end: eve is read from the -18z file, its partners from the season and -eve files; the reports print "
+          "the quiet-morning and all-morning pairs and the forecast-only difference (8 mornings have both forecasts, "
+          "6 a report)")
 
 print("all checks passed")
