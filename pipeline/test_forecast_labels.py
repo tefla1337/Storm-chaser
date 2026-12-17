@@ -4,7 +4,8 @@ forecasting method version) and `writer` (<model>/<run>); definitions in pipelin
 No network, no pytest. Run from anywhere: python3 pipeline/test_forecast_labels.py (exits 1 on the first failure)
 
 Covers: the real log's header ends with the two columns and every real row still parses (structure only, no
-score); the label format (blank = before versioning, malformed shown as such, blind only on blind rows); the
+score); the label format (blank = before versioning before 2026-12-17, unlabelled from it; malformed shown as
+such; blind only on blind rows); a non-number in a pw field (shifted labels) named on the scorecard; the
 scorer carries both labels onto the water and snow ledgers (old headers upgraded in place, old rows kept byte
 for byte) and the scored files; the snow section's by-method and by-writer lines, counts only under 20 rows."""
 import contextlib
@@ -55,7 +56,10 @@ check(rows and not bad, f"every real row parses: dates, no extra field, pw blank
 
 # ---------------------------------------------------------------- the label format
 lt = sf.label_text
-check(lt({}, "method") == lt({"method": " "}, "writer") == "before versioning", "a blank or missing label prints as before versioning")
+check(lt({}, "method") == lt({"method": " "}, "writer") == lt({"issued": "2026-12-16"}, "method") == "before versioning",
+      "a blank or missing label on a row issued before 2026-12-17 prints as before versioning")
+check(lt({"issued": "2026-12-17"}, "method") == lt({"issued": "2026-12-18", "writer": ""}, "writer") == "unlabelled",
+      "a blank label on a row issued from 2026-12-17 (m1's start) prints as unlabelled, not before versioning")
 check(lt({"method": "m1"}, "method") == "m1" and lt({"method": "m12"}, "method") == "m12", "m1, m12 are method versions")
 check(all(lt({"method": v}, "method").endswith("(malformed)") for v in ("m0", "1", "v1", "M1", "m1.1", "2026-12-17")),
       "anything else in method prints as malformed")
@@ -76,6 +80,8 @@ HEAD = ",".join(sf.FIELDS + sf.SNOW_FIELDS + ["pw_ml", "pw_lo", "pw_hi"] + sf.VE
 OLD = "2026-12-13,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,old row,3,8,2026-12-16,2026-12-16\n"
 NEW = "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,new row,3,8,2026-12-16,2026-12-16,,,,m1,fable-5.2/scan\n"
 BLIND = "2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,6,medium,blind,b,3,9,2026-12-16,2026-12-16,,,,m1,opus-5.5/blind\n"
+# The slip the header warns about: no plot water and the three empty pw commas left out, so m1 lands in pw_ml.
+SHIFTED = "2026-12-18,JHRV,2026-12-19,2026-12-19,0.30,0.15,0.55,5,medium,system,shifted,3,8,2026-12-19,2026-12-19,m1,fable-5.2/scan\n"
 OBS_JSON = json.dumps({"sites": [], "reports": {"STORM": [{"slug": "steamboat", "primary": True}]}})
 REP = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h\n2026-12-16,steamboat,6,reported,,,,2026-12-16,,report,\n"
 SNAP = json.dumps({"fetched": "x", "stations": {"825:CO:SNTL": {"site": "STORM", "daily_water": {"2026-12-15": 0.2, "2026-12-16": 0.1}, "daily_depth": {}}}})
@@ -93,7 +99,7 @@ sf.dt.datetime = FakeNow
 
 with tempfile.TemporaryDirectory() as tmp:
     t = pathlib.Path(tmp)
-    write(t / "main/live/forecasts.csv", "# comment\n" + HEAD + OLD + NEW + BLIND)
+    write(t / "main/live/forecasts.csv", "# comment\n" + HEAD + OLD + NEW + BLIND + SHIFTED)
     write(t / "main/live/reported.csv", REP)
     write(t / "main/pipeline/obs.json", OBS_JSON)
     write(t / "obs/daily/2026-12-17.json", SNAP)
@@ -131,13 +137,17 @@ with tempfile.TemporaryDirectory() as tmp:
           "snow section: counted system rows by method version, unlabelled ones as before versioning")
     check("- By writer (system and blind rows): before versioning 1; fable-5.2/scan 1; opus-5.5/blind 1." in snow_part,
           "snow section: counted rows by writer, blind included")
+    check("**Log check: 1 row(s)" in snow_part and "2026-12-18 JHRV (pw_ml, pw_lo)" in snow_part
+          and snow_part.index("Log check") < snow_part.index("Observed ="),
+          "a row whose labels shifted into pw_ml/pw_lo is named at the top of the snow section")
     check("range hit" not in snow_part.split("### By method version and writer")[1].split("###")[0],
           "under 20 rows a group prints its count only")
     sf.dt.datetime = dt.datetime
 
 # ---------------------------------------------------------------- statistics from VERSION_THIN rows
-def x(method, hit, err, source="system", writer="fable-5.2/scan"):
-    return {"counted": True, "source": source, "method": method, "writer": writer, "hit": hit, "err": err}
+def x(method, hit, err, source="system", writer="fable-5.2/scan", issued="2026-12-16"):
+    return {"counted": True, "source": source, "method": method, "writer": writer, "hit": hit, "err": err,
+            "issued": issued}
 
 
 xs = [x("m1", i < 15, 1.0) for i in range(sf.VERSION_THIN)] + [x("m2", True, -2.0)] + [x("", False, 0.0)]
@@ -147,4 +157,10 @@ check(f"m1 {sf.VERSION_THIN}, range hit 75%, bias +1.0; m2 1." in out and "befor
       "at 20 rows a group adds range hit and bias; smaller groups stay counts; uncounted and blind rows stay out of the method line")
 check(f"fable-5.2/scan {sf.VERSION_THIN + 2}," in out and "opus-5.5/blind 1." in out, "the writer line counts system and blind rows")
 check(sf.version_lines([{**x("m1", True, 0.0), "counted": False}]) == [], "no counted rows: no lines")
+out = "\n".join(sf.version_lines([x("", True, 0.0), x("", True, 0.0, issued="2026-12-18"), x("m1", True, 0.0, issued="2026-12-18")]))
+check("- By method version (system rows): before versioning 1; m1 1; unlabelled 1." in out,
+      "a counted blank row issued from 2026-12-17 is grouped as unlabelled, apart from before versioning")
+check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": "0.2", "pw_hi": "0.6"}]) == []
+      and len(sf.shifted_lines([{"issued": "2026-12-18", "site": "X", "pw_hi": "m1"}])) == 2,
+      "blank or numeric pw fields are not flagged; a non-number in any pw field is")
 print("all forecast-label checks passed")

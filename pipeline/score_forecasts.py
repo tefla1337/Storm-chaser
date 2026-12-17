@@ -55,7 +55,9 @@ Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forec
 `writer` (<model>/<run>, run one of WRITER_RUNS; blind only on source blind). The scorer copies both onto the
 water and snow ledgers (appended columns, blank on older rows) and the scored files, and the snow section
 prints counted rows by method version (system rows) and by writer (system and blind). A blank label prints as
-"before versioning", one that breaks the format as "<value> (malformed)". Statistics print from VERSION_THIN
+"before versioning" on a row issued before M1_START and "unlabelled" from it; one that breaks the format as
+"<value> (malformed)". A pw_* field that is not a number (labels shifted left by missing empty pw commas) is
+named at the top of the snow section, so the slip can't pass as blank labels. Statistics print from VERSION_THIN
 rows a group; under that, counts only. A group is a description, never a finding: versions also differ in
 season stage and storms.
 
@@ -792,6 +794,9 @@ WRITER_RUNS = ("scan", "afternoon", "chat", "blind")   # = pipeline/SCAN.md "Met
 WRITER_RE = re.compile(r"(?:[a-z]+-[0-9]+(?:\.[0-9]+)*|unknown)/(" + "|".join(WRITER_RUNS) + ")")
 VERSION_THIN = 20   # ROADMAP §3's thin line: under it a group prints its count only
 BEFORE = "before versioning"
+M1_START = "2026-12-17"   # SCAN.md "Method version" log: a blank label from this issue date on is a slip, not history
+UNLABELLED = "unlabelled"
+PW = ("pw_ml", "pw_lo", "pw_hi")
 
 
 def labels(r):
@@ -800,14 +805,26 @@ def labels(r):
 
 
 def label_text(r, k):
-    """How a label prints: blank -> before versioning; off the format -> "<value> (malformed)". A writer whose run
-    is blind must be on a source-blind row and the other way round."""
+    """How a label prints: blank -> before versioning (issued before M1_START) or unlabelled (from it); off the
+    format -> "<value> (malformed)". A writer whose run is blind must be on a source-blind row and the other way round."""
     v = labels(r)[k]
     if not v:
-        return BEFORE
+        return UNLABELLED if (r.get("issued") or "").strip() >= M1_START else BEFORE
     m = (METHOD_RE if k == "method" else WRITER_RE).fullmatch(v)
     ok = m is not None and (k == "method" or (m.group(1) == "blind") == ((r.get("source") or "system") == "blind"))
     return v if ok else f"{v} (malformed)"
+
+
+def shifted_lines(rows):
+    """Logged rows with a pw_* field that is not a number: most likely the labels shifted left because the three
+    empty pw commas were left out. Named on the scorecard; the row is otherwise scored as it parses."""
+    bad = [r for r in rows if any((r.get(k) or "").strip() and num(r.get(k)) is None for k in PW)]
+    if not bad:
+        return []
+    return ["", f"**Log check: {len(bad)} row(s) in `live/forecasts.csv` have a pw field that is not a number "
+            "(labels shifted by missing empty pw commas?); their labels are not read until the row is fixed:** "
+            + "; ".join(f"{r.get('issued')} {r.get('site')} ({', '.join(k for k in PW if (r.get(k) or '').strip())})"
+                        for r in bad) + "."]
 
 
 def version_lines(scored):
@@ -817,6 +834,7 @@ def version_lines(scored):
         return []
     out = ["", "### By method version and writer",
            "Counted rows grouped by the labels they were logged with (`pipeline/SCAN.md` \"Method version\"). "
+           f"Blank labels: \"{BEFORE}\" before {M1_START}, \"{UNLABELLED}\" from it. "
            f"Under {VERSION_THIN} rows a group shows its count only. A description, not a finding: versions also "
            "differ in season stage and storms."]
     for k, title, xs in (("method", "By method version (system rows)",
@@ -1770,7 +1788,8 @@ def main():
             hrrr = score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
         except Exception as e:  # never takes the other scores down
             print(f"HRRR scoring failed: {e!r}")
-    out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "

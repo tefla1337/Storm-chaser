@@ -486,8 +486,10 @@ of method or model splits the scores instead of mixing into them. The scorer pri
   (afternoon second look), `chat` (a Storm Chaser Project chat), `blind` (the blind second forecaster, with
   the spawned agent's model; on `source` = blind rows only, and those always say `blind`).
 - **Log** (one line per version, newest last):
-  - `m1`, from 2026-12-17: the method on `main` when this section merged. Rows before it have blank
-    labels and score as "before versioning".
+  - `m1`, from 2026-12-17: the method on `main` at `55ec73c` (the PR that added this section changed no
+    playbook file and no amount). Blank labels print as "before versioning" on rows issued before it, "unlabelled" after.
+- Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
+  copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 
 ## Cost discipline
 Text before images; each source read once; no screenshots for reading pages (use page text; the
