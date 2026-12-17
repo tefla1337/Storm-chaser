@@ -13,6 +13,8 @@
 | WPC Extended Forecast Discussion (`PMDEPD`) and CPC 6–10/8–14 day discussion (`PMDMRD`) | CONUS pattern | Public, IEM archive (same URL pattern, `pil=PMDEPD` / `pil=PMDMRD`) | Big picture for days 3–14: ridge/trough, storm track, pattern changes. |
 | Avalanche centers | All | Public: UAC, Bridger-Teton, CAIC, Taos Avalanche Center | Danger level + wind slab info feed the "too big" and "wind board" checks. |
 
+Every post the scan reads is archived in `live/experts.csv` (summary, numbers, link); what it records and what the public repo may hold of each source: `pipeline/SCAN.md`, "Expert log".
+
 ### NWS offices by site
 | Office (AFD id) | Covers |
 |---|---|

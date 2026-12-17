@@ -22,8 +22,6 @@ item when it's done (CLAUDE.md, "One home per fact").
          1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
          then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
          read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
-      E. Method version on every forecast row (playbook commit and AI model), so a change of method or model
-         shows on the scorecard (Aybars, Dec 17). Full review (it changes what is logged).
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
