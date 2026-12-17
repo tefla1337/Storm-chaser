@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
 
+# Shared with aspen_stations.yml, which also writes to obs: this job force-pushes obs from its own checkout,
+# so the two must never overlap.
 concurrency:
   group: obs
   cancel-in-progress: false

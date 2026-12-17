@@ -24,8 +24,12 @@ on:
 permissions:
   contents: write
 
+# Shares obs.yml's group (IMPROVE.md, Dec 16): obs.yml force-pushes obs from its own checkout, so a save
+# pushed while it ran was dropped; now the two never run at once. GitHub keeps one run pending per group and
+# a newer queued run replaces it, so a waiting run of either lane can be cancelled by the other (rare; the
+# next run of that lane catches up).
 concurrency:
-  group: aspen-stations
+  group: obs
   cancel-in-progress: false
 
 jobs:
@@ -47,7 +51,7 @@ jobs:
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" obs archive
 
       # Writes only archive/aspen/; rebuilds it on the published obs and pushes without force, with retries
-      # (obs.yml force-pushes the branch from its own checkout; see pipeline/README.md for that race).
+      # (other writers to obs; obs.yml itself cannot overlap, by the shared concurrency group above).
       - name: Save
         run: |
           git -C archive config user.name "aspen-stations"

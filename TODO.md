@@ -25,8 +25,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          the 18z runs for a night-before window); the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
-      4. Gauge-step column in the Blend scorer's range tables (`IMPROVE.md`; definition reviewed first, since
-         the results have been seen).
+      4. Gauge-step column: merged Dec 16 (PR 36). Next: re-run `blend_score.py score --reviewed`, publish, and
+         read the column under `research/PLAN.md`'s rule.
       5. Question 4 (lead time) scorer on the Blend core data.
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
@@ -34,8 +34,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
       8. Approved Dec 16 (Aybars: "the build work is approved"), after 4 and 5, one PR each: check the two suspected
-         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below); the shared concurrency group for
-         `obs.yml` and the Aspen save (`IMPROVE.md`); the RRFS chart reader's borrowed-width check (`IMPROVE.md`).
+         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below).
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).

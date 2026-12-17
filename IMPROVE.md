@@ -26,10 +26,8 @@ process, advocate.
   Steamboat turns out to matter. **Dec 16 (PRs 23, 27):** the per-gauge tables exist and are read
   (`research/backtest.md`, "Per gauge"). The Loveland Basin figure above did not survive: most low misses
   there are a 0.0" reading against a 10th percentile under 0.10", below the gauge's 0.1" step; the Colorado
-  note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. **Proposal:** a gauge-step column
-  in the scorer's range tables (a low miss counts only where the bound is at least what the gauge can
-  resolve; say how a truncating gauge is handled), its definition reviewed before it is run, since the
-  results have been seen. The pooled Colorado and Jackson statements were reworded Dec 16. Deferred from PR 29:
+  note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. The gauge-step column is built and
+  merged (PR 36, Dec 16; definition in `research/PLAN.md`); next, re-run the Blend score with it and read it. The pooled Colorado and Jackson statements were reworded Dec 16. Deferred from PR 29:
   §6 leaves out days a gauge's total fell by more than 0.10" (22 of 11,388 gauge-days); question 1 still scores
   them as zero, which can favour a dry forecast. Proposal: drop them from question 1 as well, in the same change.
   (Claude, Dec 15, 16)
@@ -59,13 +57,6 @@ process, advocate.
   from backslash paths; needs `PYTHONUTF8=1` too). Proposal: let `sc-harvest` commit scorecard rows and
   evidence-tag additions on its branch (not new rules or wording), so lint passes where the case is written and
   the coordinator reviews one diff; and normalise paths in the lint (one line). (Claude, Dec 16, session note)
-- [build] **A save to `obs` can be dropped by `obs.yml`'s force-push (Aspen lane, Dec 16).** `obs.yml` rebuilds
-  the branch from its own checkout and force-pushes one commit, so an Aspen save pushed while it runs is
-  lost. Self-healing for the hours (the page holds 25; the lane fetches about four times a day), but that
-  save's raw page and first-seen values go. The reverse is safe (simulated: the Aspen push is rejected,
-  retried on the new branch, and lands on top). Proposal: one shared concurrency group for the two
-  workflows, so they never overlap; it touches the live obs lane, so it needs Aybars's yes. Also confirm
-  after the next `obs.yml` run that `aspen/` was carried forward. (Claude, Dec 16)
 - [build] **Short-range fetch: two limits left by the final review of PR 26 (Dec 16).** (1) A point moved
   between the HRRR pull and the RRFS pull is not stopped: the moved-point check looks only in the label's own
   directory (`hrrr/` or `rrfs_det/`). Harmless while `research/hrrr_points.json` is untouched until both
@@ -104,7 +95,7 @@ process, advocate.
   after `research/PLAN.md` §6 has the fetch code, read RRFS and its members at the sites from NOAA once a
   day into the `runs-<season>` branch, and add scorecard rows once SCAN.md's two prerequisites are met.
   (Claude, Dec 15)
-- [build] **RRFS save: a borrowed line width is not checked against the legend (final review of PR 24, Dec 16).** A panel with no clear column takes the other panel's raw width (`read_plume`), so on a run ending in the hour snow starts the water hours read below zero, are dropped, and the chart is stored `unverified` (reviewer's cuts of two real charts: 23 px and 14 px borrowed against a 9 px legend; 10 of 56 pictures have an hour where a run ending there would meet this). Nothing wrong is stored and it is no step back. Proposal: test the borrowed width against the legend sample too (one line, plus a fixture); also watch on the first long heavy storm whether the tightened steep test leaves more water hours out of the NOAA comparison.
+- [build] **RRFS save: after the borrowed-width fix (PR 34, merged Dec 16), three loose ends.** (1) Watch on the first long heavy storm whether the tightened steep test leaves more water hours out of the NOAA comparison. (2) A cropped real-chart fixture for the borrowed-width case, to test the panel wiring (ChatGPT, Dec 16). (3) Re-read the charts stored `unverified` to count how many now verify. (Claude, Dec 16)
 - [build] **RRFS save: open points from the build (branch `lane/rrfs-save`).** (1) The workflow has not run in
   Actions yet (tesseract install, the push to `runs-<season>` beside `keep_runs.yml`); the script ran locally on 8
   real cycles. (2) Snowmass: the Utah plume is drawn for 39.173, -106.953, ~1.9 km from `flow.json`'s point and a
