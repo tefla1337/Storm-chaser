@@ -67,7 +67,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
-- [ ] **~Jan 10 2027 (scheduled):** monthly playbook review: promote / demote / prune per the ladder, size
+- [ ] **~Jan 10 2027 (scheduled):** monthly playbook review, run as the first monthly rules run (`pipeline/REVIEW.md`,
+      "Monthly rules run"; the 8th's `rules` output, then its PR on the 10th): promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
 - [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, it changes what is scored):** expert rows in
