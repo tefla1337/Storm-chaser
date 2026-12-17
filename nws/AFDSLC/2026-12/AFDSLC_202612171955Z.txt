@@ -1,0 +1,119 @@
+FXUS65 KSLC 171955
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1255 PM MST Thu Dec 17 2026
+
+.KEY MESSAGES...
+
+
+- Temperatures warm gradually through the weekend with forecast
+  highs into the 50s by Sunday, assuming inversion conditions
+  remain limited.
+
+- A cold winter storm arrives on Monday bringing a band of snow
+  along the cold front Monday morning through the afternoon for
+  most of Utah, aside from lower desert elevations. 
+
+- Post-frontal snow remains uncertain, but highest chances 
+  currently south and east of the GSL.
+
+- Dangerous cold that we have not seen in a couple of years
+  settles into the area with a reinforcing cold air mass possible
+  by the middle of next week with wind chills as low at -30F in
+  the mountains.
+
+&&
+
+.DISCUSSION...A dry shortwave is passing by to the northeast which
+has resulted in some high clouds across the north half of the CWA.
+This will keep temperatures tapered a bit this afternoon with
+highs struggling to get out of the 30s. But shortwave ridging
+starts to develop overnight and through the day tomorrow. This
+will be the start of a warming trend, assuming inversion
+conditions don't develop. Right now inversions look unlikely given
+that the flow aloft remains 15-25 knots and zonal flow becomes
+established on Saturday that will bring in some cooler air aloft.
+Some haze might develop tomorrow as the shortwave ridge peaks
+during the day. Dry conditions will persist through the weekend
+with highs getting into the 50s across most locations by Sunday.
+With southerly flow increasing on Sunday there could be some
+locations approaching the 60s.
+
+The pattern will change dramatically as we head into Monday as a 
+deep trough brings in a very cold airmass to the western CONUS.
+This air mass is currently moving into the Gulf of Alaska where a
+broad low is spinning. This will continue to track to the east 
+before moving into the PNW on Sunday. There is pretty remarkable 
+agreement amongst all of the ensemble members regarding this 
+trough moving into the west. All members are showing this with
+subtle differences on timing, track, and precipitation details. 
+Regardless, there is high confidence in a cold air mass moving 
+into the region next week. 25th-75th percentile for H7 air next 
+Wednesday morning is -18 to -20C with a min of -23C and a max of 
+-17C which is a fairly tight spread this far out in time. The last
+ time 700mb temperatures were -20C or colder for KSLC was back on
+ February 12, 2025. This is about a once in every three year 
+ recurrence interval for KSLC.
+
+Along with the cold front, there will be a band of precipitation
+that will bring snow to most valley floors, outside of the lower
+desert elevations. The residence time of this band looks to be
+fairly short with a quick burst of snow leading to accumulations
+up to 3". Behind this front is where the potential for more
+significant snow lies. Low-level and mid-level moisture persist 
+after this front moves through, according to model forecast 
+soundings. With northwest or northerly flow in place, areas south
+and east of the GSL will be favored to receive more low density 
+snow as snow ratios approach 20:1. Snow ratios could be even 
+higher given that this cold air mass is colder than our previous 
+one where we were seeing ratios above 30:1 during the coldest part
+of the storm. This lake potential is noticeable amongst the 
+ensemble members. For SLC the 10th-90th percentile is 1-18", but 
+going just a little further north up into Ogden it is only 1-3" 
+which suggests how much of an impact the post-frontal snow 
+potential could have on snow totals south and southeast of the 
+GSL.
+
+Areas that receive a significant amount of snow will result in
+even colder temperatures, especially as the coldest air settles in
+by Tuesday night/Wednesday morning. Current guidance has a
+reinforcing continental air mass moving into the Great Basin. The
+continental nature of this means that it will be relatively dry,
+but temperatures in the low teens to single digits are forecast
+for Wednesday and Thursday morning. Mountain locations will likely
+dip below 0, and paired with some elevated winds could bring wind
+chills as cold as -30F which will bring elevated danger to those
+recreating in the mountains. EFI is highlighting this cold air
+signal in the mountains showing this to be within the 10th
+percentile of cold air for this time of year. Daytime highs will
+struggle to make it out of the 20s next Tuesday-Thursday for most
+locations outside of the lower desert elevations.
+
+&&
+
+.AVIATION...
+
+KSLC...Light and variable winds late this morning will likely 
+transition to northwesterly winds around 5-7kts after 20z or so. VFR 
+conditions will prevail.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail 
+with largely light, terrain-driven winds. KEVW will see breezy 
+westerly winds this afternoon with gusts up to 20kts.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Mahan
+AVIATION...Cunningham
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
