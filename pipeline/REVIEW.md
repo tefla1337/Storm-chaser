@@ -197,11 +197,14 @@ Aybars's yes.
 dispatched by cron-job.org on the 8th of each month at 14:05 UTC, and on every push to `main` touching
 `live/`, `cases/`, `playbook/` or `DECISIONS.md` (so a verified storm reaches the queue the day it is verified).
 It publishes `rules/candidates.md` (for people) and `rules/candidates.json` (for the next step) to the `rules`
-data branch (one force-pushed commit, like `obs`; permanent). (2) A scheduled Claude Code task on the 10th at
-10:40 am MT reads that file at its commit and opens **one** PR, `[SC review] ChatGPT: Monthly rules run YYYY-MM`,
-full review. **Cost cap (Aybars, Dec 17: more automation, not at the cost of usage that doesn't help):** counting
-is code and costs no Claude usage. The task first reads `candidates.json`; if nothing passed, no tag error, no
-open lesson and no due check, it stops without a PR and the file says so. Otherwise one session a month, reading
+data branch (one force-pushed commit, like `obs`; permanent). The 8th's run also writes the month's snapshot,
+`rules/YYYY-MM/candidates.json` and `.md`, which every later push carries forward unchanged. (2) A scheduled
+Claude Code task on the 10th at 10:40 am MT reads **that snapshot** (never the latest file) and opens **one** PR,
+`[SC review] ChatGPT: Monthly rules run YYYY-MM`, full review; the alarm reads the same snapshot. A lesson that
+arrives after the 8th shows in the latest file and waits for next month's snapshot. **Cost cap (Aybars, Dec 17:
+more automation, not at the cost of usage that doesn't help):** counting is code and costs no Claude usage. The
+snapshot's `action_needed` is true if anything passed or there is a tag error, an open lesson, a due later check
+or a first reading due (any one alone sets it); if false, the task stops without a PR. Otherwise one session a month, reading
 only the cards, cases and logs the file names, at most 8 card changes per PR (oldest queue items first; the rest
 wait a month).
 
@@ -209,9 +212,9 @@ wait a month).
 1. *Cases and verified live logs* (`cases/`, `live/*.md` with `verified: yes`). The only source that can make a
    rule `trusted`.
 2. *Backtest cells* (`research-data` `findings/cells.csv`, written by the scorers; format below). At most `working`.
-3. *Live scorecard slices* (`obs` `latest/scorecard.md`, "Slices"). Read only through the first-reading rule in
-   `score_forecasts.py`'s header: a slice at "reading size" makes a *first reading due*, which is its own
-   findings PR; no slice changes a card directly.
+3. *Live scorecard slices* (`obs` `latest/scorecard.md`, "Slices"). Read only under the first-reading rule in
+   `score_forecasts.py`'s header (PR 51), not restated here: the 6"+ slice alone triggers it, January's run reads
+   counts only, Apr 30 2027 is the fallback, it happens once, as its own findings PR. No slice changes a card directly.
 4. *Blind replay* (`research-data` `replay/`): description only until `research/PLAN.md` §7 fixes a test;
    counted and listed, never a candidate.
 
@@ -241,9 +244,12 @@ site_days ≥ 10 and blocks ≥ 3, and for NBM cells it is 2022–23 or later un
 `pooled_met` and pooled site_days ≥ 20 and ≥ 3 seasons count and the counting seasons with sign −1 number 0 (when 3
 or 4 count) or at most 1 (when 5+ count). A cell counted by events, not site-days, is refused until §3 says how
 an event cell counts (PR 52's open point). A passing cell that no card cites is a **new or changed card**
-candidate at most `working`; a cited cell that stops passing is a **demote** candidate. **Live recheck:** a card
-held at `working` by a cell names its live slice (`; live: <slice>` inside the tag) or says it has none; when
-that slice has 20+ rows and its statistic points the other way, **drop to description**. Until a scorer writes
+candidate at most `working`; a cited cell that stops passing is a **demote** candidate. **Live recheck** (a
+separate question from the first reading): a card held at `working` by a cell names a live slice (`; live: <slice>`
+inside the tag) only if it has the cell's population, statistic, direction and units (a pooled snow hit rate
+cannot speak to one gauge's water tail), else `; live: none`. Only such a slice, at 20+ rows, read under a
+reviewed test (slices are descriptions until one exists) and pointing the other way, makes a **drop to
+description** candidate. With no comparable slice the card stays `working` and the run lists the gap (§3). Until a scorer writes
 `cells.csv`, the run says so and lists the findings-page cells it cannot read.
 
 **Lesson queue (between runs).** Each run rebuilds the queue from the files, so it needs no state of its own:
@@ -264,9 +270,11 @@ that slice has 20+ rows and its statistic points the other way, **drop to descri
 `Reviewed:` date; the candidate's numbers (for, against, seasons; or the cell's per-season rows) in the PR body;
 and a **later check**, as a `TODO.md` line `Rules check: <card>, <date>: after the next 3 verified storms in its
 setup, or by <date>, did the change move the call toward what fell?` `rules_check.py` lists each check as due when
-its date passes or 3 verified logs naming that card or pattern have been filed since; the run reads those logs'
-"Total" verdict (hit / high / low) and a change that made them worse goes back on the card as `[contradicted: …]`,
-which the ladder then weighs. Expert and forecaster-card updates join when expert rows exist (`TODO.md`).
+its date passes or 3 verified logs naming that card or pattern have been filed since, and lists those logs. The
+PR scores each by hand, not from a "Total" word (one log can hold inside, high and low calls): a log counts only
+if it shows the changed card affected that call, and then the call made is compared with the call the old card
+gave, against the same reported outcome. Effect unknown: unscored, said so. Only a shown worsening goes back on
+the card as `[contradicted: …]`, which the ladder then weighs. Expert and forecaster-card updates join when expert rows exist (`TODO.md`).
 
 **What happens to candidates that fail.** Nothing is lost: every candidate is recomputed from data each month and
 listed under "Tried, not passing" with what it lacks (e.g. "needs 1 more season counting"). A candidate Aybars
@@ -275,5 +283,5 @@ declines, or one the review shows to be wrong, gets a `DECISIONS.md` line ending
 merges on review clearance alone.
 
 **Alarm.** `check_freshness.py` fails when the `rules` branch's own newest commit is over 35 days old, or when
-after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's `candidates.json`
+after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's snapshot
 says `action_needed` (a quiet month opens no PR and raises no alarm).
