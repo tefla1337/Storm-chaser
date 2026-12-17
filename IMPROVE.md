@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says.** Dec 16
+  (PR for the two archive faults): against ECMWF open data, run Dec 10 2025 00z, `previous_day7` summed over the eight
+  sites, 6-h windows ending Dec 17 06z to Dec 18 00z: one matched the rule's run (16.3 against 16.0 mm), one the run a
+  day older (5.6 against 5.4), two no run (1.9 and 20.1 against 0.2–6.1 and 0.0–32.6 from the five runs tried). One run, four windows;
+  the reconstruction gate (2026 runs) passed. Proposal: check two or three more 2025–26 runs with the same scratch method
+  before any IFS 0.25 lead-time statement for 2025–26 is read as one run's skill. (Claude, Dec 16 2026)
 - [accuracy] **The scorecard is the right core; it needs every forecast logged, slices for the days that
   matter, and a fixed first reading.** Audit, Dec 17, revised after Aybars's answers and the PR 45 review.
   What works: calls go into `live/forecasts.csv` before the report morning they score (some only hours before,

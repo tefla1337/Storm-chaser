@@ -130,6 +130,28 @@ check(f["failed"] > 0 and f["replaced"] == 0 and f["approximate"],
 f = bs.assemble("ncep_nbm_conus", S, bs.stake_hours(dt.date(2025, 1, 20)), dt.date(2025, 1, 20), 1)
 check(f["failed"] == f["replaced"] == 1, "Blend lead 1, stake clock (January): the 11Z hour fails and is replaced")
 
+# --- IFS 0.25's doubled steps (ARCHIVE_DROP): hours past 144 h of runs up to 2024-02-26 00z are dropped
+S24 = series(utc(2024, 2, 1), utc(2024, 4, 1))
+r0 = utc(2024, 2, 26, 0)
+check(not bs.dropped_hour("ecmwf_ifs025", r0, r0 + 144 * bs.H) and bs.dropped_hour("ecmwf_ifs025", r0, r0 + 145 * bs.H)
+      and not bs.dropped_hour("ecmwf_ifs025", r0 + 12 * bs.H, r0 + 200 * bs.H)
+      and not bs.dropped_hour("gfs_global", r0, r0 + 145 * bs.H),
+      "IFS 0.25 drop rule: past 144 h, runs up to 2024-02-26 00z only, IFS 0.25 only")
+feb, mar = dt.date(2024, 2, 20), dt.date(2024, 3, 20)
+check(all(bs.assemble("ecmwf_ifs025", S24, bs.snotel_hours(feb, -7), feb, ld) is None for ld in (4, 5, 6))
+      and all(bs.assemble("ecmwf_ifs025", S24, bs.snotel_hours(feb, -7), feb, ld) is not None for ld in (1, 2, 3))
+      and all(bs.assemble("ecmwf_ifs025", S24, bs.snotel_hours(mar, -7), mar, ld) is not None for ld in range(1, 7))
+      and bs.assemble("gem_global", S24, bs.snotel_hours(feb, -7), feb, 6) is not None,
+      "IFS 0.25, February 2024: leads 4-6 dropped, leads 1-3 kept; March 2024 keeps every lead; GEM untouched")
+# last dropped day per lead on each clock; the day after is kept (PR 44 review: the two clocks differ at L5-L6)
+for name, hours, last in (("SNOTEL day", lambda d: bs.snotel_hours(d, -7), {4: 2, 5: 3, 6: 4}),
+                          ("Alta-Collins day", bs.stake_hours, {4: 2, 5: 2, 6: 3})):
+    for ld, dd in last.items():
+        d, n = dt.date(2024, 3, dd), dt.date(2024, 3, dd + 1)
+        check(bs.assemble("ecmwf_ifs025", S24, hours(d), d, ld) is None
+              and bs.assemble("ecmwf_ifs025", S24, hours(n), n, ld) is not None,
+              f"IFS 0.25 drop, {name}, lead {ld}: March {dd} is the last day dropped, March {dd + 1} is kept")
+
 
 # --- end to end on a synthetic backtest folder: lead 6 lands in "approximate", a model that fails the gate
 #     is refused, score refuses to run without --reviewed, coverage prints counts only
