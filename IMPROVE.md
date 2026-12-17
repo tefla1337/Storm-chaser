@@ -179,7 +179,7 @@ process, advocate.
   can hide misses. **The backtest's range test reported Dec 15 (`research/backtest.md`, question 2) and
   cannot answer this:** it tests the Blend's own percentiles, not the ensemble envelope, and counts misses,
   not distances. What it did show: the Blend's range held at Alta; in the pooled Colorado and Jackson gauge figures the
-  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days), which per gauge is neither a
+  day-before low end failed (under the 10th percentile on 21–28% of wet-forecast days, as counted; it depends on the gauge step, PR 37), which per gauge is neither a
   finding nor a clean bill at the well-paired Colorado gauges (`research/backtest.md`, "Per gauge"). Proposal: keep
   "~a quarter past each family's end" as the stopgap; settle it by scoring the ensemble runs kept on
   `runs-<season>` (from Dec 15) and the live scorecard's ranges once a slice has ~5 storms. Deferred from

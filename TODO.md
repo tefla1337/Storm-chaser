@@ -20,14 +20,14 @@ item when it's done (CLAUDE.md, "One home per fact").
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
-         (`research/backtest.md`, "Short range"); the reading is in review as a `[SC review] ChatGPT:` PR. Still open
-         after it merges: Aybars's answers to the section's proposals (the `model-trust.md` wording; whether to pull
+         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Still open: Aybars's answers to the section's proposals (the `model-trust.md` wording; whether to pull
          the 18z runs for a night-before window); the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
-      4. Gauge-step column: merged Dec 16 (PR 36). Next: re-run `blend_score.py score --reviewed`, publish, and
-         read the column under `research/PLAN.md`'s rule.
-      5. Question 4 (lead time) scorer on the Blend core data.
+      4. ~~Gauge-step column~~ merged Dec 16 (PR 36), re-run and read Dec 17 (PR 37): the Colorado and Teton gauge
+         low-end verdicts now depend on the gauge step. Open for Aybars: whether to settle it another way (the PR's proposals).
+      5. Question 4 (lead time) scorer: merged Dec 17 (PR 38), not yet run. Next: extend SNOTEL history on `research-data`
+         (`backtest_fetch.py extend-snotel`), re-run coverage, then `score --reviewed` and the first reading.
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
