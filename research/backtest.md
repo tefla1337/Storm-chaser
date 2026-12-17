@@ -567,8 +567,9 @@ is runs of 2020–21 to 2024–25, the headline; 2025–26 is held out. Every ce
 events]. "Mine": my arithmetic or recount from the scorer's own rows, with the definition; everything else is the scorer's.
 
 ### What this means for Aybars
-- **Nothing here changes a rule card or a notice rule.** 2025–26 holds 1 to 7 events in every cell, too few to test, so by
-  the ladder every statement below is a description. Shares are printed only in the notable cells with 20 events; rare and
+- **Nothing here changes a rule card or a notice rule.** 2025–26 holds at most 7 events in any cell (none in several rare
+  and very rare cells), too few to test under the single hold-out, the rule when this ran (Dec 16). `ROADMAP.md` §3 replaced
+  it on Dec 17 with a season-by-season check, not run on these cells, so every statement below is a description. Shares are printed only in the notable cells with 20 events; rare and
   very rare are lists of storms. **This is the raw Blend alone, one run a day, the versions before today's (v5.x): not the
   scan, which reads ensembles, experts and trend. It measures water tiers at gauges and one stake, not ski quality and not a
   resort's report.**
@@ -583,7 +584,7 @@ events]. "Mine": my arithmetic or recount from the scorer's own rows, with the d
   49–77% of what fell at three days, gauge by gauge (57% at the Collins stake, n=28; no signal counted as zero; mine). **That is not a bias to correct:**
   these storms are picked by what fell, and any uncertain forecast reads low on them. The mirror holds from the other side:
   where the Blend said notable or bigger, the median observed window was 46–95% of the signal at lead 3 at nine of ten series
-  (Tower 127%, n=9; signal rows, repeats included; mine). Both under 1 means the three-day total is not sharp enough to rank a storm by tier, not that the Blend runs low.
+  (Tower 127%, n=9; signal rows, repeats included; mine). Each list is picked on one side, so each ratio is pulled under 1; neither says the Blend runs low, and neither tests how well it ranks storms (Limits).
 - **Rare and very rare cycles: mostly not shown at their tier (lists, not rates); the Teton gauges at three days are the
   exception (7 of 11 rare-or-bigger shown; Grand Targhee 4 of 6, Phillips Bench 5 of 7).** Before 2025–26, of 15 very
   rare 3-day events (8 Colorado, 3 Teton, 4 Utah) one was shown as very rare at three days (Collins, Dec 30 2022 to Jan 1
@@ -596,8 +597,8 @@ events]. "Mine": my arithmetic or recount from the scorer's own rows, with the d
   out to six days, and less often in Colorado.** Hit at every gauge, split, false (Table Q4-2): Utah 60%, 10%, 30% at lead 3
   (n=20), 59%, 5%, 36% at 5 (n=22), 56%, 4%, 40% at 6 (n=25), 36%, 18%, 45% at 7 (n=22). Colorado 26%, 29%, 44% at 3 (n=34),
   18%, 36%, 45% at 5, 17%, 23%, 60% at 6, 24%, 21%, 55% at 7 (n=33–35). Tetons 40%, 25%, 35% at 3 (n=20); too few at 5 to 7
-  (n=16–18). **2025–26 leans the other way at Alta and is too few to say so:** 2 hits and 5 false of 7 at lead 3, 6 hits and
-  14 false of 20 over the four leads (which share storms). A false alert here is a tier not reached at a gauge, not a wasted trip.
+  (n=16–18). **2025–26 leans the other way at Alta and is too few to say so:** hits and false, each lead on its own (leads share
+  storms and are not added): 2 and 5 of 7 at lead 3, 2 and 2 of 4 at 5, 1 and 4 of 5 at 6, 1 and 3 of 4 at 7. A false alert here is a tier not reached at a gauge, not a wasted trip.
 - **Seven-day windows, three days ahead (the only lead a run can hold): Colorado is the one cell with 20 events,** 4% shown,
   17% split, 79% missed (n=24) and 14% hit, 18% split, 68% false (n=22). Utah and the Tetons: too few (shown 6 of 16 and 6 of
   14; hit 4 of 9 and 2 of 10).
@@ -626,7 +627,10 @@ Tower only: 10/10/15, 9/7/19, 6/8/21 of 35. The pool's picture does not rest on 
 Rare-or-bigger signals, all too few (lists in `q4_leadtime.md`): Colorado 5 hit, 2 split, 12 false of 19 at lead 3 and 1 hit,
 18 false of 19 at lead 6; Utah 2/1/2 of 5 and 2/1/6 of 9; Tetons 2/5/3 of 10 and 2/1/3 of 6. No very-rare signal hit in full at
 any lead (0 of 1–6 events a region and lead; three splits). Per gauge with a gauge's repeats from successive runs merged (mine; the
-scorer's per-series alert table counts them separately), leads 3, 5, 6, 7: Collins stake 12 of 18, 8 of 12, 10 of 17, 5 of
+scorer's per-series alert table counts them separately. Definition: the scorer's own grouping, `groups`, on one gauge's
+notable-or-bigger signal rows at one lead, headline column, edge signals included; signals whose windows overlap are one
+alert, a hit only if every merged signal was a hit. Hit in some runs and false in others counts as not hit: 3 such at
+the Collins stake at lead 7, 1 at Snowbird at leads 3 and 7, 1 at Targhee at lead 7, none elsewhere), leads 3, 5, 6, 7: Collins stake 12 of 18, 8 of 12, 10 of 17, 5 of
 13; Snowbird 11 of 17, 13 of 22, 14 of 23, 11 of 22; Grand Targhee 8 of 17, 6 of 15, 7 of 18, 6 of 16; Berthoud Summit 9 of
 17, 7 of 20, 6 of 17, 5 of 13; Loveland Basin 8 of 21, 5 of 24, 5 of 17, 4 of 14. Mostly under 20: description.
 
@@ -652,8 +656,9 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
 ### What reaches the bar, and what does not
 - **By the plan's count rule (20 events), shares exist in:** all nine notable recall cells of Table Q4-1; Colorado's rare
   recall (n=24 [23]); the notable false-alert cells for Utah (four leads), Colorado (four leads) and the Tetons at lead 3;
-  Colorado's two 7-day notable cells. **By the rule-card ladder none of them is more than a description:** the held-out
-  season has under 20 events in every one.
+  Colorado's two 7-day notable cells. **None of them is more than a description.** Under the single 2025–26
+  hold-out, the rule when this ran, the held-out season has under 20 events in every one; the season-by-season check that
+  replaced it on Dec 17 (`ROADMAP.md` §3) has not been run on them (proposal 5).
 - **Recall fell from three days to seven; not shown from three to five.** Gauge-cycles shown at three days and not at seven:
   51; the reverse: 13 (of 227 with both leads; exact sign test P under 0.0001 with gauge-cycles as independent, which they
   are not: gauges share storms; mine). Three against five: 28 and 12 (P 0.017 the same way, weaker once storms are shared).
@@ -666,7 +671,7 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
   other way (older 6 of 11 at lead 3, post-patch 6 of 22), so no reading on the patch from this table. The headline pools
   both; Utah's post-patch cells alone (n=26): 42%, 15%, 42% at lead 3; 42%, 8%, 50% at 5; 23%, 27%, 50% at 7.
 - **Edge events change no statement above:** leaving them out drops at most four events from a cell and moves no share
-  by more than five points.
+  by more than five points, but for Utah's false share at lead 7 (10 of 22 to 8 of 20: 45% to 40%, 5.5 points).
 
 ### Limits
 - **Not the scan and not today's Blend.** One model, one run a day, no ensemble, no trend across runs, no forecaster; the
@@ -692,7 +697,8 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
    alert cells are coarser than they look.
 2. **The scorer's per-series false-alert table counts those repeats one by one** (Collins, 7-day, lead 3: 29 signals and 16
    "hits" against 15 notable cycles in those seasons). I did not use it; the per-gauge alert counts above are my merged recount.
-3. **51 of the 60,453 added SNOTEL station-days have no value.** The climo rule's 90% test decides which seasons count; the
+3. **All 60,453 added SNOTEL station-days have a value.** The file's 51 blank days were there before the extension, in
+   rows dated September 2024 and later (corrected Dec 17: the first draft counted them as added). The climo rule's 90% test decides which seasons count; the
    seasons admitted are in `q4_coverage.md` (19 to 47 a gauge). Older seasons are NRCS's record as served, not re-checked.
 4. Known and unchanged: Tower's Blend point holds far less than the gauge (two-season section); here 5 of 29 notable cycles
    shown at lead 3 and 1 of 17 rare ones.
@@ -702,7 +708,7 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
   side. Nearly every notable cycle had a signal at three days; the amount reached the tier for a third.
 - **"Said 1.00"+ at L1: stake 1.40" … not [low] above"** (six seasons): not contradicted, and it needs a companion sentence.
   Binned by the forecast, a big Blend number at Alta was about right; binned by what fell, the big cycles had carried about
-  half their water at three days (Table Q4-3). Both are what a forecast without much sharpness at that lead looks like.
+  half their water at three days (Table Q4-3). Each cut is picked on one side; neither tests how well the Blend ranks storms (Limits).
 - **"Cold NW flow, Little Cottonwood … cannot be tested"** (proposals 4 and 5): still cannot. The Collins list leans its way
   (Jan 2023, Dec 2023, Dec 2024 at 25–51% of what fell), but it is picked by what fell and has no flow bins: not evidence.
 - **"Pooling hides Tower"**: agrees (above). **"The pre-patch column, and why not to use it"**: agrees at Utah, not shown at
@@ -712,7 +718,8 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
   no tag: the ladder is not met.
 
 ### Proposals (nothing edited)
-1. **No rule card and no change to the notice bars.** Every cell fails the ladder's held-out condition.
+1. **No rule card and no change to the notice bars.** No cell has passed the ladder: each failed the hold-out
+   in force on Dec 16, and the season-by-season check (`ROADMAP.md` §3, Dec 17) is not run.
 2. **For Aybars, a wording he may want in `pipeline/RARITY.md` or the scan, not applied:** at three to seven days the
    Blend's 3-day total under a tier cut is not a reason to hold back a WATCH; in six seasons it was under the notable cut
    for most cycles that verified notable, and under the rare cut for most that verified rare (not at the Teton gauges at
@@ -725,4 +732,4 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
 4. **Scorer output, small:** per-gauge false alerts with successive runs merged; whether a split is across gauges or across
    runs; a co-located-only pool beside each regional row (the recounts above, made the scorer's).
 5. **The plan's cross-check on whole HRES runs (two seasons) is not done;** and the scan's own lead time needs the `live/`
-   logs and the kept ensemble runs. Retest the 2025–26 column's direction when 2026–27 is in the archive.
+   logs and the kept ensemble runs. The season-by-season check on the cells with 20 events is not run either. Retest the 2025–26 column's direction when 2026–27 is in the archive.
