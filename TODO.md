@@ -23,6 +23,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
          read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
+      E. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): design in review; then picker,
+         packet builder and scorer (sc-builder), first batch of 36 + 12 replays, reading in `research/backtest.md`.
       D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.

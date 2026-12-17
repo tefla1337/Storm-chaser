@@ -577,6 +577,80 @@ header and leads only; the seven 18z test runs on `research-data` (PR 42) were n
 
 **Done when:** `research/backtest.md` has a short-range section with counts, or says why not.
 
+## 7. Blind replay of the forecaster (design fixed Dec 17 2026, before any replay was run or scored)
+**Why (Aybars, Dec 17):** the system is a forecaster on top of the models (read the models and the NWS, apply the
+playbook, give a range and GO/WATCH/SKIP). Its live record is a few rows; six seasons of model archive and resort
+reports exist. Replaying the method on past dates, blind, gives its record now. **Gate:** it can change how far a
+brief's own range is trusted against the raw Blend (a range's width, the Blend's weight in a brief) and the rule
+cards at the ~Jan 10 playbook review; it comes up in every brief.
+
+**Unit.** A *replay* = one region (Utah: CLN; Jackson: JHRV, GTFM; Colorado: STORM, CABTP, SCEC2, CO070, SMASS)
+and one issue day D, issued as at 9:30 am MT on D like the morning brief. Per site, two rows in
+`live/forecasts.csv`'s columns: report morning D+1 (lead 1) and mornings D+2 to D+3 summed (lead 2), each with
+snow ml/lo/hi at the scored stake (`pipeline/obs.json` "reports", primary) and water ml/lo/hi at the site's SNOTEL
+station(s); plus the region's GO/WATCH/SKIP with best day, logged and not scored in this batch (`TODO.md` D).
+
+**Picking cases without the outcome.** A script (seed 20261217, committed before it runs) draws issue days Dec 1
+to Mar 31 of 2023-24, 2024-25 and 2025-26 (the seasons with IFS, GEM, GFS and the Blend stored), at least 5 days
+apart per region, stratified by the **Blend's own forecast at issue** (06z qmd p50 water, summed over D+1 to D+3,
+largest site in the region): *dry* under 0.10", *light* 0.10-0.50", *storm* 0.50"+. The script reads no
+observation. First batch: 36 replays, 12 per region, 3 dry / 4 light / 5 storm per region (every stratum and
+season present); rates are reported per stratum and also reweighted to each stratum's share of all issue days, so
+the storm-heavy draw does not pass for an average day. Busts come in by this route (Blend storms that missed,
+light days that boomed). Separately a **surprise set**: 4 replays per region drawn from issue days whose Blend p50
+was under 0.50" but a report morning in D+1 to D+3 was 6"+ in the public `research-data` `stakes/` file. It is
+picked on the outcome, so it is shown in its own table and never pooled.
+
+**What the forecaster gets** (one packet per replay, built by script from stored data only, frozen and hashed on
+`research-data` `replay/` before any forecast is made): the Blend (qmd p10/p50/p90 24 h water and core 6 h
+totals, D+1 to D+7, last run before issue); IFS 0.25, GEM and GFS daily water by lead from the backtest's stored
+runs (GFS leads 1-2 only, as the backtest refuses the rest); HRRR 00z and 12z of D where stored; 700 hPa
+temperature and wind at the sites (backtest `l0_700`); SNOTEL water and depth through the morning of D; the NWS
+area forecast discussion for the region's office issued last before 9:30 am MT on D, from IEM; the playbook at
+the method version below; `cases/INDEX.md` and `cases/` minus every case of that region whose dates fall within
+14 days of D. **Missing, and named in every packet:** OpenSnow and other expert posts, ensembles and plumes,
+WeatherBell, RRFS, upper-air maps and satellite, avalanche and road reports, the NWS point forecast. So a replay
+tests a thinner input set than a live brief: models plus the NWS, read through the playbook. **The year is
+hidden:** dates show as month and day with D = "day 0"; the season's stage stays.
+
+**Keeping the outcome hidden.** Three workers, never the same session: a builder (`sc-builder`) writes the
+picker, packet builder and scorer; the forecasters (the daily brief's model, a fresh session per 4-5 replays,
+mixed regions and seasons) read only a folder holding the packets and the playbook copy, with no network, git or
+other path, and write only their rows; the scorer runs after every row is committed. While forecasts are made, no
+truth file is on that machine: the resort record (`private/`) is not copied in and `research-data` is not checked
+out. Each forecaster lists every file it read; any file outside its folder voids that worker's replays.
+
+**Leak check (storms the model may remember).** After all rows are frozen, a separate session gets each packet
+and is asked to name the year and the storm, if it can, and what fell. A replay whose year it names, or whose
+reported total it gets within 20%, is marked `recognized`. Separately, a replay is `in_sample` when a case filed
+before Dec 17 2026 in that region lies within 14 days of D (the playbook's rule cards may cite it). Every
+result is shown on all replays and again without recognized and in_sample replays; where the two disagree in
+direction, the smaller set is the result.
+
+**What is scored, against what.** The live scorer's rules unchanged: snow against the resort's report
+(`private/` full daily record, reported mornings only; a morning marked estimated or missing makes the row
+unscorable), water against SNOTEL; the slices, lead split, independent storms and reading statistics of
+`pipeline/score_forecasts.py`'s "Slices" and "First reading" (PR 51; whatever that PR merges is used): range hit
+against ~80%, bias, 6"+ membership (both / forecast only / reported only), 1"+. **Baseline, the raw Blend:** snow =
+the Blend's own snowfall (ASNOW) summed over the same report mornings from the run before issue, fetched for the
+picked runs only; water = qmd p50, and qmd p10-p90 as the Blend's water range, so our water range hit is set
+beside the Blend's. "Closer than the Blend" = absolute error of our ml against the Blend's, paired rows,
+storm-majority vote and exact binomial as PR 51. A finding needs that test and `ROADMAP.md` §3's season-by-season
+check over the three seasons; anything less is a description.
+
+**Labels, kept apart from live rows.** Replay rows go to `research-data` `replay/forecasts.csv` (live columns
+plus `replay_id`, `stratum`, `recognized`, `in_sample`), never to `live/forecasts.csv`. `source` = replay;
+`method` = `pb-<main short SHA the playbook was copied from>+<model ID>`, e.g. `pb-e5adcfb+claude-fable-5-2`, and
+`inputs` = `replay-v1` (the packet spec above). A scorecard table beside the live one is a later PR. The
+private record stays private: committed per-row results carry hit/miss, slice membership and closer-or-not;
+an observed amount appears only when 6"+ (already public in `stakes/`); errors are published only as aggregates.
+
+**Cost and trust.** 36 + 12 replays, about 4 to 5 hours of worker time. 36 replays reach the slices' 30 rows
+easily but not 30 independent storms in the 6"+ slice, so the first batch is a **description** unless a cell
+passes its test; it is read once, written up in `research/backtest.md` ("Replay"), and the next batch size is set
+from what it shows. Known limits: the thinner inputs (above); the playbook was partly written from these seasons;
+one model; resort reports are resort numbers.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
