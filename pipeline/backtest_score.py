@@ -78,6 +78,23 @@ ARCHIVE_UNTRUSTED = {
     "gfs_global": {"max_h": 120, "why": "stitched hours past 120 h hold a third of the model's water "
                                        "(runs 2024-02-26 12z to at least 2026-04-24; checked against NOAA's GFS output)"},
 }
+# Stitched hours wrong only in a span of runs: dropped (the site-day is then not scored at that lead), not
+# corrected. IFS 0.25: against ECMWF's own open-data tp (AWS bucket ecmwf-forecasts, nearest 0.25 cell), the
+# 6-hourly steps past 144 h held about twice the run's water in every wet window checked (runs Feb 3 to Feb 26 00z
+# 2024); 3-hourly steps (to 144 h) and the later runs checked match. Runs up to "runs_to" that were not checked are
+# dropped as a precaution (research/backtest.md, "What looked wrong").
+ARCHIVE_DROP = {
+    "ecmwf_ifs025": {"after_h": 144, "runs_to": dt.datetime(2024, 2, 26, 0, tzinfo=UTC),
+                     "why": "stitched hours past 144 h of runs up to 2024-02-26 00z held about twice the model's water "
+                            "in the runs checked against ECMWF open data; those site-days are dropped at the leads "
+                            "that read them"},
+}
+
+
+def dropped_hour(model, run, t):
+    """True if the archive's value for valid hour t from `run` is in ARCHIVE_DROP's span."""
+    u = ARCHIVE_DROP.get(model)
+    return bool(u) and run <= u["runs_to"] and t - run > dt.timedelta(hours=u["after_h"])
 
 
 # ---------------------------------------------------------------- issue cutoff
@@ -153,7 +170,7 @@ def assemble(model, series, hours, first_day, lead):
             else:
                 kept += 1  # newer than a scan could have read: the day is "approximate"
         v = series.get(k, {}).get(t)
-        if v is None:
+        if v is None or dropped_hour(model, source_run(model, t, k), t):
             return None
         total += v
     return {"mm": total, "hours": len(hours), "failed": failed, "replaced": replaced, "approximate": kept > 0}
@@ -332,6 +349,8 @@ def refusal_lines(refused, partial):
         if leads:
             why = ARCHIVE_UNTRUSTED.get(m, {}).get("why", "a column they read did not pass the reconstruction gate")
             out.append(f"{MODELS[m]['label']}: leads {', '.join(map(str, leads))} refused (in no table): {why}.")
+    for m, u in ARCHIVE_DROP.items():
+        out.append(f"{MODELS[m]['label']}: {u['why']}.")
     return out
 
 

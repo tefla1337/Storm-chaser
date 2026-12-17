@@ -8,33 +8,47 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before any IFS statement at leads 4 to 6, or any GEM statement at Jackson, is used:** check the two
-      suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
-      water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
-      looked wrong".
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
-      change is a `[SC review] ChatGPT:` PR, Mode B, unless he says otherwise):
+      change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
+      **Gate check (`research/PLAN.md` "Research gate"), Dec 17:** items 1–8 pass (2 decides the Jan 3 short-range keep/narrow/drop; 3's
+      `model-trust.md` wording, report times and the 18z pull set how HRRR is weighed the night before a day
+      trip; 4 and 5 can now reach the bar under the season-by-season check, `ROADMAP.md` §3; 6 feeds the Jan 10
+      playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
+      short-range scorer's three rule fixes, until a rerun has a decision attached.
+      **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
+      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (the light review's
+         merge rule needs it; today only `research-hrrr.yml` runs one test, on its own branch). It must install
+         tesseract for `test_rrfs_save.py`. Light review.
+      B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
+         1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
+         then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
+         read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
+      D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
+         `live/reported.csv` against the resorts' pages.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
-         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Still open: Aybars's answers to the section's proposals (the `model-trust.md` wording; whether to pull
-         the 18z runs for a night-before window); the scorer rule fixes and the Collins Oct 11–14 2026 rows
+         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`): 18z fetch merged (PR 42), full six-season 18z pull dispatched Dec 17 (Actions
+         run 49964615648); night-before window in review (PR 46), then its matching-hours fetch (`--leads eve`) and the
+         first night-before reading. Report times: only Targhee states one (07:00, merged PR 39); the other four stay
+         description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
       4. ~~Gauge-step column~~ merged Dec 16 (PR 36), re-run and read Dec 17 (PR 37): the Colorado and Teton gauge
          low-end verdicts now depend on the gauge step. Open for Aybars: whether to settle it another way (the PR's proposals).
-      5. Question 4 (lead time) scorer: merged Dec 17 (PR 38), not yet run. Next: extend SNOTEL history on `research-data`
-         (`backtest_fetch.py extend-snotel`), re-run coverage, then `score --reviewed` and the first reading.
+      5. ~~Question 4 (lead time) scorer~~ merged Dec 17 (PR 38), first run and reading merged Dec 17 (PR 41;
+         `research-data` `leadtime-score/`): description only; its season-by-season re-read is item C above.
       6. Harvest, 4 cases a day, one at a time, after the day's brief is on main (Dec 16: four filed;
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
-      8. Approved Dec 16 (Aybars: "the build work is approved"), after 4 and 5, one PR each: check the two suspected
-         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below).
+      8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
+         the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).

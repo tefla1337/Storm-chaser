@@ -47,7 +47,8 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
   Tables: per series and window, forecast bins (water: backtest_score.FC_BINS; snow: SNOW_BINS), each cell from
     blend_score.binned_cell; columns before 2025-26, 2025-26 held out, single seasons (description). A bias reading
     (bias_reading) per bin. Snow: hit, bust and missed shares per window. Resorts pool by region only where obs.json
-    gives the report a report_mt (POOLED); a pooled cell also needs MIN_DATES distinct dates.
+    gives the report a report_mt of 05:00, the clock scored here (clock_stated); a pooled cell also needs MIN_DATES
+    distinct dates.
   Gauge step: printed per series (series_step). Where it is 0.1" a daily value d stands for [max(d-0.10, 0), d+0.10]:
     medians marked as reported; a mean gap under WITHIN_STEP_IN is "within the step"; in a pair a forecast is closer
     only if closer at both ends, else a tie. A raw SNOTEL difference under -0.10" is a gauge correction: left out of
@@ -122,6 +123,7 @@ QUIET_IN = 0.5                             # a quiet morning: both runs under ha
 CELL_TOL_M = 50.0
 MIN_N = bs.MIN_N                           # under 20 site-days is thin
 MIN_DATES = 20                             # a pooled resort cell also needs 20 distinct dates
+ARCHIVE_RESORT_CLOCK = "05:00"             # the only resort report clock the archive windows end on (hf.obs_end)
 SNOW_BINS = [1.0, 3.0, 6.0, 12.0]
 SNOW_BIN_LABELS = ["< 1", "1–3", "3–6", "6–12", ">= 12"]
 SAID_BIG, BUST_UNDER = 6.0, 3.0            # said 6"+: hit if reported 6"+, bust if under 3"
@@ -366,6 +368,14 @@ def resort_obs(paths):
 
 
 # ---------------------------------------------------------------- series
+def clock_stated(obs_cfg, slug):
+    """True only where obs.json states the report time AND it is the clock the resort windows end on (5 am Mountain).
+    A stated time at another hour (Targhee, 07:00) is right for the live scorer but has no archive window here:
+    the resort stays on the 5 am clock as a description, no reading and no pool."""
+    return any(r.get("report_mt") == ARCHIVE_RESORT_CLOCK
+               for reps in obs_cfg["reports"].values() for r in reps if r["slug"] == slug)
+
+
 def obs_end(kind, day):
     """UTC end of the observed 24 h of a series kind on `day` (a report morning at the resorts)."""
     if kind == "snotel":
@@ -402,8 +412,7 @@ def build_series(obs_cfg, cells, snotel, collins, resorts):
                         "point": STAKE[0], "var": var, "cells": cells[STAKE[0]], "obs": vals, "why": {},
                         "corrections": {}, "step": series_step(vals.values()), "blend_clock": "stake, 04 MST",
                         "gauge_name": "Alta-Collins (stake)"})
-    stated = {v[0]: any("report_mt" in r for reps in obs_cfg["reports"].values() for r in reps if r["slug"] == v[2])
-              for v in RESORTS.values()}
+    stated = {v[0]: clock_stated(obs_cfg, v[2]) for v in RESORTS.values()}
     for name, (point, site, slug, region) in RESORTS.items():
         if name not in resorts or point not in cells:
             continue
@@ -886,11 +895,12 @@ def snow_md(series, recs):
     out += [x for n in HEAD_NOTES for x in (n, "")]
     out += ["Resorts: the private set's report mornings (a value and `estimated` = no only; findings carry counts). "
             "Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock: **a description "
-            "until the clock is confirmed there**. A clock-change morning is left out. Jackson is the resort's headline, "
+            "until the clock is confirmed there**. Targhee's resort states 7 am, which no stored window ends on: its 5 am "
+            "tables stop two hours early and stay a description. A clock-change morning is left out. Jackson is the resort's headline, "
             "which leans to the snowier of two plots. Every resort table is printed at the rule's cell and at the "
             "nearest cell; a statement counts only if it holds at both, else it \"depends on the cell\". Alta's resort "
             "series is a check on the private set (same plot, Collins clock; Feb 13-18 2021 left out), never pooled. "
-            "Pools: by region, resorts whose report time `pipeline/obs.json` states; a pooled cell also needs 20 "
+            "Pools: by region, resorts whose report time `pipeline/obs.json` states as 5 am; a pooled cell also needs 20 "
             "distinct dates.", "", "Steps:", "", *steps_lines([s for s in series if s["var"] == "asnow"]), ""]
     fo = fc_only_line(series, recs)
     if fo:
@@ -904,7 +914,8 @@ def snow_md(series, recs):
         s0, names = mem[0], {m["name"] for m in mem}
         out += [f"## {title}", ""]
         if s0["kind"] == "resort" and not pooled and not s0.get("stated_clock"):
-            out += ["Report time not stated in `pipeline/obs.json`: the 5 am clock is assumed, a description only.", ""]
+            out += ["No 5 am report time in `pipeline/obs.json` (not stated, or stated at another hour): the 5 am clock is "
+                    "assumed, a description only.", ""]
         for w in WINDOWS:
             by_cell = []
             for cname, clab in series_cells(s0):

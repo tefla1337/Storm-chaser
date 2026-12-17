@@ -16,6 +16,10 @@ brief a delegated session reads before it starts. It is deleted or cut to a poin
   question 4 is rewritten for it here; it is frozen when ChatGPT has re-reviewed this revision. The probe
   also changes what questions 1 and 2 can use (lead mapping, no archived ensembles): those two edits are
   marked **changed after the probe** and are part of the same re-review.
+- **Research gate (Aybars, Dec 17).** An item runs only if it names the live decision it could change (a
+  GO/WATCH/SKIP, a heads-up's timing, a range's width, a model's weight in a brief, a rule card) and when
+  that decision next comes up; otherwise it waits. Truth-data fixes (what the scorecard is scored against)
+  pass by default. `TODO.md` records which items passed.
 - **Nothing invented.** Extracted numbers come with their source line; unknown stays unknown.
 - **Data lives on the `research-data` branch** (git can't hold a branch named `research` beside
   `research/...` branches), not on `main`. `main` gets scripts, this plan, one findings
@@ -479,9 +483,14 @@ the forecast at the gauge (`DECISIONS.md`, Dec 16). Snow: the same cell with for
 under 3" (bust); of days **reported 6"+**, the share HRRR said under 3" (missed; picked by what fell, so
 secondary). Columns: before 2025–26 pooled, 2025–26 held out ("Fitting"; nothing is fitted here), single
 seasons as a description. Under 20 site-days is thin (ROADMAP §3). Resorts pool by region only where
-`obs.json` states the report time (Jackson; Steamboat, Arapahoe Basin, Copper), and a pooled cell also needs
-20 distinct dates. Snowbird, Targhee, Winter Park, Snowmass and Highlands are scored on the assumed 5 am clock
-in their own tables: a description until the clock is confirmed there. No clock is chosen by its fit to the
+`obs.json` states the report time as 5 am, the clock scored here (Jackson; Steamboat, Arapahoe Basin, Copper),
+and a pooled cell also needs 20 distinct dates. Targhee's resort states 7:00 am ("24 hour totals are updated
+every morning at 7:00am", grandtarghee.com/the-mountain/cams-conditions/mountain-report, read Dec 17 2026):
+`obs.json` carries 07:00 for the live scorer, but no stored window ends at 7 am, so here Targhee stays on the
+5 am clock in its own table, unpooled, a description (its window stops two hours early). Snowbird, Winter Park,
+Snowmass and Highlands stay on the assumed 5 am clock in their own tables, a description until a time is stated
+(Dec 17 search found none; Snowmass and Highlands stake pages say the 24 h total runs "from 4 PM",
+aspensnowmass.com, which is not a report time). No clock is chosen by its fit to the
 forecasts. **A bias reading** needs the cell's mean forecast outside the observed 25th to 75th percentile
 before 2025–26, and 2025–26 not thin with its median on the same side of its own mean forecast.
 **Gauge step.** The scorer prints each series' step. Where it is 0.1" (every SNOTEL: `research/backtest.md`,
