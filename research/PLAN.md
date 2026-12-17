@@ -620,11 +620,13 @@ forecast. So a replay tests a thinner input set than a live brief: models plus t
 **The year is hidden:** dates show as month and day with D = "day 0"; the season's stage stays.
 
 **Keeping the outcome hidden.** Three workers, never the same session: a builder (`sc-builder`) writes the
-picker, packet builder and scorer; the forecasters (the daily brief's model, a fresh session per 4-5 replays,
-mixed regions and seasons) read only a folder holding the packets and the playbook copy, with no network, git or
-other path, and write only their rows; the scorer runs after every row is committed. While forecasts are made, no
-truth file is on that machine: the resort record (`private/`) is not copied in and `research-data` is not checked
-out. Each forecaster lists every file it read; any file outside its folder voids that worker's replays.
+picker, packet builder and scorer; the forecasters (the daily brief's model, **one fresh session per replay**) read
+only a folder holding that one packet and the playbook copy, with no network, git or other path, and write only
+their rows; the scorer runs after every row is committed. One replay per session because packets leak into each
+other: a case removed from one packet's library can sit in another's, and a later packet's SNOTEL history can show
+an earlier replay's outcome. While forecasts are made, no truth file is on that machine: the resort record
+(`private/`) is not copied in and `research-data` is not checked out. Each forecaster lists every file it read; any
+file outside its folder voids that replay.
 
 **Leak check (storms the model may remember).** After all rows are frozen, a separate session gets each packet and
 is asked to name the year and the storm, if it can, and what fell. A replay whose year it names is marked
@@ -640,9 +642,13 @@ against SNOTEL; the slices, lead split, independent storms and reading statistic
 "Slices" and "First reading" (PR 51; whatever that PR merges is used): range hit against ~80%, bias, 6"+ membership
 (both / forecast only / reported only), 1"+. **Baseline, the raw Blend:** snow = the Blend's own snowfall (ASNOW)
 over the same report mornings; water = qmd p50 (the two days' p50s added for the lead-2 row: a point value, not a
-two-day median). Both come from the 06z run of D, the latest run that covers the whole D+1 window (it opens before
-issue: 04:00 MST on D at Alta), fetched for the picked runs only; a site with no confirmed report clock (`obs.json`)
-has no snow baseline row. The Blend's water range is qmd p10-p90 on single days only (lead 1, and D+2 and D+3 each
+two-day median). Both come from the 06z run of D, **one fixed run for every site**, fetched for the picked runs
+only. It is chosen because the D+1 window opens before issue (04:00 MST on D at Alta) and qmd exists only in the
+00/06/12/18z runs; it is not the latest covering run everywhere (Targhee's window opens at 07:00 MT, inside the 12z
+run). The qmd day is §1's matched 24 h period (06z to 06z for a SNOTEL day of 08z to 08z: two hours early, stated
+beside every table). A snow pair is kept only where the run's snowfall periods start and end on the stake's report
+hour; any other pair, and any site with no confirmed report clock (`obs.json`), has no snow baseline row, and the
+rows left out are counted by reason. The Blend's water range is qmd p10-p90 on single days only (lead 1, and D+2 and D+3 each
 beside that day's SNOTEL water): daily p10s and p90s do not add up to a two-day range, so the lead-2 row has no
 Blend range beside it. "Closer than the Blend" = absolute error of our ml against the Blend's, paired rows, counted
 per storm. **No test is run on this batch:** the storm vote is unweighted while the draw is stratified, and PR 51's
@@ -655,7 +661,8 @@ plus `replay_id`, `stratum`, `recognized`, `in_sample`), never to `live/forecast
 `method` = `pb-<main short SHA the playbook was copied from>+<model ID>`, e.g. `pb-e5adcfb+claude-fable-5-2`, and
 `inputs` = `replay-v1` (the packet spec above). A scorecard table beside the live one is a later PR. The
 private record stays private: committed per-row results carry hit/miss, slice membership and closer-or-not;
-an observed amount appears only when 6"+ (already public in `stakes/`); errors are published only as aggregates.
+an observed amount appears only for a single report morning already public in `stakes/` (6"+), never for a D+2 to
+D+3 sum (a sum beside a public day gives away the private one); errors are published only as aggregates.
 
 **Cost and trust.** 36 + 12 replays, about 4 to 5 hours of worker time. 36 replays reach the slices' 30 rows easily
 but not 30 independent storms in the 6"+ slice, so the first batch is a **description**; it is read once, written up
