@@ -68,6 +68,17 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **~Jan 10 2027 (scheduled):** monthly playbook review: promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
+- [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, it changes what is scored):** expert rows in
+      the scorer (`pipeline/SCAN.md` Write step 4, "Expert rows"): accept rows with blank water; `source`
+      `opensnow` / `nws` / `steenburgh` each get their own scorecard block, paired with the system's row for
+      the same site, mornings and issue day; kept out of every system tally and the missed-storm list, like
+      blind rows; tests; then widen the `source` line in the `live/forecasts.csv` header. Add "update
+      forecaster cards from expert scores" to the monthly review once rows exist.
+- [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, a definition):** resort-snow cycle rarity
+      (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
+      then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
+- [ ] **After the Dec 17 proposal merges:** Aybars pastes `PROJECT_INSTRUCTIONS.md` into the Project (tiered
+      start-of-chat read), confirms the sliding-bar numbers and fills the windows (`playbook/chase-rules.md` TODO).
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 

@@ -239,9 +239,10 @@ process, advocate.
   the call" footer was dropped in the Dec 13 format rework and restored Dec 13 (Aybars OK'd). Proposal:
   run it for a month, then drop what never moved one. (Claude, Dec 12; review Dec 13)
 
-- [weight] **The start-of-chat read is the whole playbook (~600 lines + sites).** Aybars chose to keep it
-  for now (Dec 2026). Proposal: the reviewer estimates the cost once a month; revisit a tiered load
-  (decide.md + region files first) only if usage becomes a problem. (Claude, Dec 12)
+- [weight] **The start-of-chat read is tiered from Dec 17** (`DECISIONS.md`; was the whole playbook). Rough
+  size by file bytes: ~38k tokens before for a Utah question, ~10k for the core, ~23k for a full storm call.
+  Watch for: a call that missed a rule because its file wasn't read. The monthly review checks for one and
+  re-measures. (Claude, Dec 12; updated Dec 17)
 - [accuracy] **Archived 700 mb data added; two limits remain.** Dec 13: 35 of 39 cases have a measured 700 mb
   column (GFS archive; ECMWF agreed within 0.7 °C on 11 dates; 9 of 10 case-text numbers agree). The
   case-text word bins were one bin off in 12 of 37 rows, so matching uses the archive. Limits: (1) the

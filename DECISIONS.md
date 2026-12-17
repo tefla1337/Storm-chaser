@@ -14,6 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Roadmap: a sequenced "Where we are and what's next" section in the agreed order (record first, trip policy before the first real Tier 1–2 signal, experts beside us, finish the in-flight research by Jan 3–10, research month ends ~Jan 15, then let the record build); budget, the one-computer dependency and public personal details are back-burnered. Approved by merging this PR. → `ROADMAP.md` §6
+- A quiet day is not a short brief: it still covers the synoptic setup, the long range and the experts' take on it, and which days ski best or are worth avoiding ("just because there's nothing to chase doesn't mean it's a 5-liner"). → `pipeline/SCAN.md` §3.1, CLAUDE.md
+- Trip policy (sliding bar in resort-snow rarity percentiles, a bed held that cancels free), the resort-snow cycle rarity definition, and logging the experts' numbers beside ours: agreed in direction ("I think we should do that"; "we should be using the experts' reports a little bit more often to calibrate and adjust ours"); the numbers are proposals until he confirms them. Approved by merging this PR. → `playbook/chase-rules.md`, `pipeline/RARITY.md` §5, `pipeline/SCAN.md`
+- The start-of-chat read in the forecasting chats becomes tiered: a small core every time, then only what the question needs ("every time I start a chat... everything gets read or pulled. And that just seems unnecessary... We should be getting the information that is needed to build the brief"). Supersedes the Dec 12 line. The brief itself is not shortened. → `PROJECT_INSTRUCTIONS.md`, `CLAUDE.md` "Before any forecast or chase discussion"
 - Night-before HRRR window is the 18z run's forecast for the coming night, compared like for like with the same hours of earlier runs ("Def A") → `research/PLAN.md` §6
 - Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
 - Pull HRRR 18z runs: a one-week test pull first to measure cost, then the full six-season pull if the cost is reasonable ("Agree with your rec"). → `TODO.md` research-month item 3
@@ -276,7 +280,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - ~~Harvest 1–2 cases a week~~ (superseded Dec 13: paused).
 - Partner and critic role: raise problems unprompted, push back, end sessions with a critic note;
   independent review twice a week; blind second forecaster at Tier 1–2 COMMIT. → CLAUDE.md, `pipeline/REVIEW.md`
-- Keep the full start-of-chat playbook read for now; revisit only if usage becomes a problem. → IMPROVE
+- ~~Keep the full start-of-chat playbook read for now; revisit only if usage becomes a problem. → IMPROVE~~ (superseded Dec 17: tiered read)
 - Jackson means JHMR; Targhee only once a Jackson trip is planned. → ROADMAP §1
 - Dec 19–21: Colorado only, no out-of-state travel. → `live/season-2026-27.md`
 - External trigger: cron-job.org dispatches `flow` and `plumes` (token expires Dec 12 2027). → TODO #1

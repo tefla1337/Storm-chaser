@@ -83,6 +83,7 @@ Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-
 4. **The bar itself:** with 2–3 chases a season and ~80% of season-bests still to come in
    mid-December, an early-season Tier 1 GO should need roughly a 90th-percentile cycle. The bar
    falls as the season runs out (the limited-choices rule in `chase-rules.md`). Tune with Aybars.
+   (Dec 17: the bar's home is now `chase-rules.md`, "Sliding bar", in the percentiles of section 5.)
 
 ## 4. Still open
 - Jackson inches: BTAC Rendezvous Bowl (1974–). The archive form refused a scripted POST (Dec 11);
@@ -90,3 +91,42 @@ Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-
 - Other resorts' published daily histories (Snowbird, JHMR, Winter Park): check like Alta's.
 - Pre-2004 Alta-Collins: Jim likely knows how to get it; low priority.
 - Wind isn't in any of these records; the scan applies P6 from the forecast.
+
+## 5. Resort-snow cycle rarity (proposed Dec 17 2026; definition for Aybars's yes; not built)
+His ask: how rare is this storm cycle, by total snowfall at the resort.
+
+**Source:** the resorts' own daily reported snow, about six to seven seasons, ten resorts (Alta, Snowbird,
+Jackson Hole, Grand Targhee, Winter Park, Copper, A-Basin, Steamboat, Aspen Snowmass, Aspen Highlands).
+The full set is private (`CLAUDE.md`, "Private data").
+
+**Definition**
+- **Active day:** a report morning with 1" or more. Under 1" is a dry or trace day.
+- **Cycle:** a run of active days. Up to two dry or trace days in a row inside it do not break it; three end it.
+  So two storms within about five days are one cycle, as Aybars described it (Dec 17).
+- **Cycle total:** the sum of every report in the cycle. Also kept: its length in days.
+- **Ranked set:** per resort, every cycle totalling 6" or more, Nov 15 – Apr 15, all seasons pooled.
+  A cycle's rarity is its percentile in that set.
+- **Labels:** the climo lane's tiers, unchanged: notable = top 25%, rare = top 10%, very rare = top 3%,
+  else common.
+- **Season check, as in section 2:** the median of each season's best and third-best cycle. At or above the
+  median best ≈ Tier 1's "plausibly the best"; at or above the median third-best ≈ Tier 2's "top few".
+- **Forecast side:** the cycle's most likely total in the resort's report, the same number the forecast log
+  already calls (`snow_ml`), summed over the cycle's mornings.
+
+**Limits to say out loud**
+- Six seasons support "top 10% of the cycles we've seen", not "once a decade". Very rare rests on a
+  handful of cycles per resort; a season median rests on six or seven numbers.
+- Reported totals depend on each resort's practice (stake, report time, rounding). Compare a resort with
+  itself, never across resorts.
+- 2025–26 was a record-warm outlier. Publish the cuts with and without it; if they differ by a tier, say so.
+- It measures size only: no density, wind or rain line. A long chain of small days can rank beside one big storm;
+  give the length with the label.
+
+**With the climo lane:** complement, not replacement. The resort percentile leads "how rare" in the brief,
+because the resort's report is what a chase is judged on (`DECISIONS.md`, Dec 16). The climo lane keeps
+"what kind of rare" (light or cold snow against water) and the long record (20–47 seasons) as the check on
+a short one. When the two differ by a tier or more, give both. Until this is built, the climo read leads as now.
+
+**Build (later; `TODO.md`):** a script run locally that reads `private/` and publishes only the table per
+resort: seasons, cycles counted, the three cuts, the two season medians, with and without 2025–26. Never
+daily rows or single cycles.

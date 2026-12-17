@@ -1,6 +1,6 @@
 # Chase rules (Aybars)
 
-Personal rules the system applies on top of the forecast. Fields marked TODO need Aybars's input.
+Personal rules the system applies on top of the forecast. Open questions for Aybars are at the bottom.
 
 ## Trip tiers
 Defined in `ROADMAP.md` §1 (the only copy of the table; `decide.md` carries the notice and bar per
@@ -66,6 +66,38 @@ in older text means Alta/Snowbird and Jackson.
 - **Routes:** prefers I-70 over I-80 to Utah. Roads, not the car, are the limit.
 - **Aspen:** get there very early or stay over; car camping is strictly enforced now.
 
+## Trip policy (proposed Dec 17 2026; the numbers wait for Aybars's yes)
+Turns a Tier 1 or Tier 2 signal into an action without re-deciding everything. Tiers and notice:
+`ROADMAP.md` §1. The windows he can travel: `live/season-*.md`, "Available windows". A signal outside an
+open window is tracked for verification only.
+
+### Sliding bar
+**Rule:** the rarity a cycle needs before it spends a trip comes down as the season runs out with trips unused.  **Status:** yours (the numbers are a proposal)
+**When:** a Tier 1 or Tier 2 signal inside an open window.  **Do:** take the forecast cycle's most likely
+total at the destination resort and read its percentile (`pipeline/RARITY.md` §5; until that table is built,
+use the climo tiers: top 10% = rare, top 25% = notable). At or above the bar: the brief says it clears and the
+soft plan starts. Below: WATCH for the record. Ski quality must pass too (`decide.md` §3): a big wet or
+wind-hammered cycle doesn't clear on size. If only the high end of the range clears, say so.
+
+| Cycle starts | Tier 1 | Tier 2 |
+|---|---|---|
+| To Jan 15 | top 5% | top 10% |
+| Jan 16 – Feb 28 | top 10% | top 20% |
+| March | top 20% | top 25% |
+| April on | any notable cycle that skis well | same |
+
+With one Tier 2 trip left, use the Tier 1 column. A finale (pattern P7) is judged on the whole cycle it ends.
+**Evidence:** Aybars, Dec 13 and Dec 17 2026 (the direction; no storm has tested the numbers).  **Against:** none.  **Reviewed:** 2026-12-17
+
+### Hold a bed you can cancel
+**Rule:** when a signal clears the bar at heads-up range, book lodging that cancels free, and cancel it if the storm fades.  **Status:** yours (proposed)
+**When:** Tier 1 at 5–7 days, Tier 2 at 4–5.  **Do:** the brief names the nights and asks for the listing's
+free-cancellation deadline. The COMMIT call (2–3 days) lands before that deadline; if the deadline is earlier,
+the brief says it forces an early call. Tier 1: dog-friendly. Tier 2: cheapest decent that still cancels; if
+only non-refundable is cheap, wait for COMMIT. Have ready: two or three saved listings per destination
+(SLC; Victor/Driggs) with their cancellation terms.
+**Evidence:** Aybars, Dec 17 2026.  **Against:** none.  **Reviewed:** 2026-12-17
+
 ## Past chases → cases to file (priority)
 | Chase | Dates | How it went | Case |
 |---|---|---|---|
@@ -107,7 +139,14 @@ All four are now filed in `cases/` (Aspen is partial). Two local day trips are f
   to be open; save the open bowls for the clear day after. (Dec 12 2026)
 - **The best days are cycle finales.** The last refresh before a forecast dry spell, on a base that recent storms already softened. Even 8–9" can be all-time. (Winter Park Feb 21 2025, A-Basin Mar 23 2025, Alta Apr 3 2026)
 
-## TODO — needs Aybars
+## Open questions for Aybars
+- [ ] Sliding bar: confirm or change the numbers in the table.
+- [ ] Available windows: fill the table in `live/season-2026-27.md`.
+- [ ] What the Tier 1 trip needs to be for both of you (Sarah's must-haves and deal-breakers, the dog, work
+      from the road, nights, non-ski days):
+- [ ] Saved listings: two or three refundable places per destination, dog-friendly for Tier 1.
+
+## Aybars's answers (Dec 2026; the rules above came from these)
 - [x] Season pass(es): Ikon / Epic / other?
       Full ikon
 - [ ] Fly or drive: is SLC / JAC flying an option, and at what lead time?

@@ -122,7 +122,43 @@ not SNOTEL.
 
 ## 5. Working agreements
 - Commit content straight to `main`: cases, rule updates within the card format, live logs,
-  scorecards.
+  scorecards. Code and findings changes go through a pull request (`pipeline/REVIEW.md`).
 - Discuss first: anything that changes the project's structure (new folders or files in
   `playbook/`, renamed concepts, changes to this roadmap, the pipeline's design).
 - Keep the core function (section 1) true, and keep the playbook from bloating (section 3).
+
+## 6. Where we are and what's next (agreed with Aybars, Dec 17 2026)
+**Where it's going:** a GO / WATCH / SKIP call for each tier, early enough for its notice, that he can
+trust because it has a record: our calls graded on the scorecard beside the raw models and the experts,
+and each trip decision graded on whether it was worth it. Sections 1–5 above are the standing charter;
+this section is the order of work. Open actions and dates live in `TODO.md`; this lists steps, not tasks.
+
+**Where we are:** the data lanes, the daily brief, the forecast log and scorecard, the six-season model
+backtest and the case index are built. The backtest graded the weather models (what to trust, by site and
+lead); the scorecard grades our own calls, which only exist from Dec 12. Few of our calls are scored yet.
+
+**Steps, in order** (each waits on the one named):
+1. **Now: make the record trustworthy.** A tests workflow on every pipeline PR; scheduled data runs that
+   actually fire; scorecard slices for 6"+ days and by lead time, with the backtest's model record shown beside
+   our live rows; every forecast labelled with its method version (playbook and AI model). Then a decision log:
+   each GO / WATCH / SKIP, what he did, and whether it was worth it. *Depends on:* nothing.
+2. **Before the first real Tier 1 or Tier 2 signal: the trip policy.** The sliding bar, a bed held that cancels
+   free, his available windows, what the Tier 1 trip needs for both travellers (`playbook/chase-rules.md`), and
+   the resort-snow cycle rarity it is measured in (`pipeline/RARITY.md` §5). *Depends on:* his numbers and
+   windows; the rarity table needs the private resort history, run locally.
+3. **Experts beside us.** Log the experts' numbers in the forecast log and score them like the Blend; the brief
+   says why when we differ a lot; forecaster cards are updated at the monthly review. *Depends on:* step 1's
+   scorer changes.
+4. **By Jan 3–10: finish the research already running, then stop adding to it.** The night-before HRRR
+   reading and the season-by-season re-read (`TODO.md` C) feed the Jan 3 short-range review and the Jan 10
+   playbook review. New research passes the gate in `research/PLAN.md` or waits.
+5. **~Jan 15: research month ends.** `research/PLAN.md` is cut to a pointer; what continues is the daily
+   brief, the lanes, the scorecard and the monthly review.
+6. **Rest of the season: let the record build.** The daily brief is restructured (a separate job; a quiet day
+   still gets the synoptic picture, the long range and which days ski best). First real scorecard reading when
+   the 6"+ slice has enough storms (likely Feb–Mar). April: season review, retests that need 2026–27 in the
+   archive, and a check of the repo's size.
+
+**Back burner, on purpose (Aybars, Dec 17):** the Claude budget after the research month (efficiency comes
+first: a tiered start-of-chat read), the subscriber lane's dependence on his computer, and personal details
+in this public repo.

@@ -5,15 +5,19 @@ who chases big storm cycles in Utah, Wyoming and Colorado. Trip tiers: Tier 1 = 
 trip with Sarah; Tier 2 = solo ski-bum trips; Tier 3 = Colorado day trips. Out-of-state
 destinations: Alta/Snowbird and Jackson Hole (Targhee only once a Jackson trip is planned). See `ROADMAP.md`.
 
-## Before any forecast or chase discussion
-0. Read `ROADMAP.md` (purpose, rhythm, rule format, what needs discussion first),
-   `playbook/decide.md` (the one-page front door) and `DECISIONS.md` (what Aybars has already decided).
-1. Read `playbook/method.md` and follow it.
-2. Read `playbook/patterns.md`, `playbook/model-trust.md` and `playbook/chase-rules.md`.
-3. Read the `playbook/sites/` and `playbook/forecasters/` files for the regions involved.
-4. Check `live/` for open (unverified) calls in the region.
-5. Check `TODO.md` for what's next; tick items off as they're done.
-6. Check `IMPROVE.md` (critic backlog and questions for Aybars).
+## Before any forecast or chase discussion (tiered read; Aybars, Dec 17 2026)
+Read what the question needs, not everything. The scheduled scan keeps its own list (`pipeline/SCAN.md` §1).
+0. **Always:** `playbook/decide.md` (the one-page front door); `DECISIONS.md` (the two newest dates; search
+   the rest for the topic before proposing anything); the newest brief in `live/briefs/`; `live/season-*.md`;
+   the current call in any open (unverified) `live/` file for the region asked about.
+1. **A storm call or a brief:** add `playbook/method.md` (follow it), `playbook/chase-rules.md` and the
+   region's `playbook/sites/` file.
+2. **Only when the step needs it:** `playbook/patterns.md` to classify a setup; `playbook/model-trust.md`
+   (the lead-time table and the region's section) to weigh models; a forecaster's card in
+   `playbook/forecasters/` to weigh their post; `ROADMAP.md` for tiers, the rule format or how the system works.
+3. **A working session (not a forecast question):** `ROADMAP.md`, `TODO.md` (tick items off as they're
+   done) and `IMPROVE.md` (critic backlog and questions for Aybars).
+If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
 
 ## Reading and writing the repo (Dec 15 2026)
 Read by cloning (`git clone --depth 1 https://github.com/tefla1337/Storm-chaser`; the repo is public) and
@@ -125,4 +129,4 @@ paste it, and the weekly review compares the two.
   `live/_template.md`, and verified after. Verified logs feed lessons back into the playbook.
 - Past storm cycles go in `cases/<region>/` using `cases/_template.md`; follow `cases/HOW-TO-HARVEST.md`.
 - Store rules and short paraphrased notes from OpenSnow and blog posts, never copies of posts.
-- Keep briefs short and lead with GO / WATCH / SKIP.
+- Lead briefs with GO / WATCH / SKIP; length is whatever the day needs, quiet days included (`pipeline/SCAN.md` §3.1).
