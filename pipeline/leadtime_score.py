@@ -28,7 +28,9 @@ What it does, all fixed in PLAN.md before any result:
   * Recall: an observed cycle with first day S, lead N: only the run of day S-N, which must cover every day of the
     cycle (else left out of that lead, counted by reason). False alerts: a signal's lead is its first day minus its
     run date; it is scored only if the observations cover every day of its window (else left out, counted), and it
-    earns no recall credit either: a cycle paired with such a signal is left out of that lead, counted by reason.
+    earns no recall credit either: a cycle paired with such a signal is left out of that lead at the thresholds the
+    signal reaches (counted by reason and threshold); at a higher threshold the signal could not have shown the
+    cycle whatever the missing day held, so the cycle stays a miss there.
   * Pairing, within one run: every event above the floor on both sides, one to one, most overlapping days first,
     then nearest start.
   * Grouping: within each lead, threshold and window length, members in one region whose windows overlap
@@ -58,6 +60,7 @@ RECALL_LEADS = {3: (3, 5, 7), 7: (3,)}      # PLAN.md: a 264 h run holds a 3-day
 ALERT_LEADS = {3: (3, 5, 6, 7), 7: (3,)}    # signal leads (first day minus run date), each reported on its own
 THRESHOLDS = ("notable", "rare", "very rare")
 GAP_PAIR = "paired signal over an observation gap"   # PLAN.md "Missed window": such a signal is no hit and no false alert
+                                                     # (left out only at the thresholds the signal reaches: counts_at)
 LIST_FROM = "rare"               # rare and very rare are listed storm by storm
 MIN_EVENTS = 20                  # PLAN.md "Counts": under 20 events a cell is "too few"
 MAX_RUN_LEAD = 11                # a 07z 264 h run reaches day R+10 at most (f263 ends 06Z R+11)
@@ -178,11 +181,12 @@ def run_dates(core, site):
 
 def score_series(s, core, W, cut):
     """Recall rows, alert rows and exclusion counts for one series and window length.
-    recall row: {series, site, region, W, lead, run_date, first, end, value, tier, edge, sig_value, sig_tier}
+    recall row: {series, site, region, W, lead, run_date, first, end, value, tier, edge, sig_value, sig_tier, sig_gap}
     alert row:  {series, site, region, W, lead, run_date, first, end, value, tier, edge, obs_value, cyc_tier}
     excluded: {("recall", lead, reason) | ("alert", lead, "observation gap"): count}, notable-or-bigger only.
-    A cycle whose paired notable-or-bigger signal lies over an observation gap is left out of that lead (GAP_PAIR):
-    neither shown nor missed."""
+    A cycle whose paired notable-or-bigger signal lies over an observation gap keeps its row, flagged sig_gap. At each
+    threshold the signal reaches, the cycle is left out of that lead (neither shown nor missed; counts_at), counted
+    as ("recall", lead, "<GAP_PAIR>, at <threshold>"). Above the signal's tier it is a miss like any other."""
     cycles = kept_events(s["daily"], W)
     for c in cycles:
         c["tier"] = bc.tier(c["value"], cut)
@@ -215,13 +219,15 @@ def score_series(s, core, W, cut):
                 k = ("recall", n, "run does not cover the window")
             else:
                 hit = [sig[i] for i, cc in pairs.items() if cc is c]
-                if hit and at_least(hit[0]["tier"], THRESHOLDS[0]) and not observed(hit[0]):
-                    k = ("recall", n, GAP_PAIR)        # no credit from a signal that cannot itself be scored
-                    excl[k] = excl.get(k, 0) + 1
-                    continue
-                recall.append(dict(base, lead=n, run_date=rd, first=c["first"], end=c["end"], value=c["value"],
-                                   tier=c["tier"], edge=c["edge"], sig_value=hit[0]["value"] if hit else None,
-                                   sig_tier=hit[0]["tier"] if hit else None))
+                gap = bool(hit) and at_least(hit[0]["tier"], THRESHOLDS[0]) and not observed(hit[0])
+                row = dict(base, lead=n, run_date=rd, first=c["first"], end=c["end"], value=c["value"],
+                           tier=c["tier"], edge=c["edge"], sig_value=hit[0]["value"] if hit else None,
+                           sig_tier=hit[0]["tier"] if hit else None, sig_gap=gap)
+                recall.append(row)
+                for t in THRESHOLDS:                   # no credit from a signal that cannot itself be scored
+                    if at_least(c["tier"], t) and not counts_at(row, t):
+                        k = ("recall", n, f"{GAP_PAIR}, at {t}")
+                        excl[k] = excl.get(k, 0) + 1
                 continue
             excl[k] = excl.get(k, 0) + 1
     for rd in run_dates(core, s["site"]):
@@ -295,6 +301,13 @@ def cell(c, words):
 
 
 # ---------------------------------------------------------------- the report
+def counts_at(r, threshold):
+    """Whether a row is scored at this threshold: its own tier reaches it, and (recall rows) its paired signal is not
+    one over an observation gap that reaches it too. Such a signal can be credited at no threshold it reaches; above
+    its tier it could not have shown the cycle, so the row is a known miss there and stays in."""
+    return at_least(r["tier"], threshold) and not (r.get("sig_gap") and at_least(r["sig_tier"], threshold))
+
+
 def shown(threshold):
     return lambda r: at_least(r["sig_tier"], threshold)
 
@@ -309,7 +322,7 @@ def section(rows, kind, W, leads, edge_free):
     head = "| threshold | lead | region | " + " | ".join(lab for _, lab in COLUMNS) + " |"
     out = [head, "|---|---|---|" + "---|" * len(COLUMNS)]
     for t in THRESHOLDS:
-        member = (lambda r, t=t: at_least(r["tier"], t))
+        member = (lambda r, t=t: counts_at(r, t))
         ok = shown(t) if kind == "recall" else hit(t)
         for n in leads:
             rl = [r for r in rows if r["lead"] == n and member(r)]
@@ -329,7 +342,7 @@ def per_series(rows, kind, W, leads):
     for name in sorted({r["series"] for r in rows}):
         for t in THRESHOLDS:
             for n in leads:
-                g = [r for r in rows if r["series"] == name and r["lead"] == n and at_least(r["tier"], t)]
+                g = [r for r in rows if r["series"] == name and r["lead"] == n and counts_at(r, t)]
                 cells = []
                 for k, _ in COLUMNS:
                     gk = [r for r in g if in_column(column(r["run_date"]), k)]
@@ -346,14 +359,15 @@ def fmt(v):
 def storm_list(recall, alerts):
     out = [f"## Storm by storm: {LIST_FROM} and bigger", "",
            "Recall: every observed cycle of at least that tier at each lead scored, with the paired signal of that "
-           "lead's run (none = no signal of the run overlapped it).", "",
+           "lead's run (none = no signal of the run overlapped it; \"over a gap\" = the signal lies over a missing "
+           "observation day, so the cycle is left out at the thresholds the signal reaches and missed above them).", "",
            "| W | series | cycle | observed (in) | tier | edge | lead | run | signal (in) | signal tier |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted((r for r in recall if at_least(r["tier"], LIST_FROM)),
                     key=lambda r: (r["W"], r["first"], r["series"], r["lead"])):
         out.append(f"| {r['W']} | {r['series']} | {r['first']} to {r['end']} | {fmt(r['value'])} | {r['tier']} | "
                    f"{'edge' if r['edge'] else ''} | {r['lead']} | {r['run_date']} | {fmt(r['sig_value'])} | "
-                   f"{r['sig_tier'] or 'none'} |")
+                   f"{r['sig_tier'] or 'none'}{', over a gap' if r['sig_gap'] else ''} |")
     out += ["", "False alerts: every scored signal of at least that tier, with its paired cycle.", "",
             "| W | series | signal window | signal (in) | tier | edge | lead | run | observed cycle (in) | cycle tier |",
             "|---|---|---|---|---|---|---|---|---|---|"]

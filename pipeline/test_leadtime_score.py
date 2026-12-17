@@ -122,11 +122,26 @@ rec, al, ex = lt.score_series(ser(obs_days(d(12, 1), d(12, 31), gaps={d(12, 26)}
 check(not al and ex == {("alert", 5, "observation gap"): 1},
       "a signal over an observation gap is left out and counted, not a false alert")
 rec, al, ex = lt.score_series(ser(obs_days(d(12, 1), d(12, 31), {d(12, 25): 2.5}, gaps={d(12, 26)})), core, 3, CUT)
-check(not al and ex == {("alert", 5, "observation gap"): 1, ("recall", 3, lt.GAP_PAIR): 1},
+check(not al and ex == {("alert", 5, "observation gap"): 1, ("recall", 3, lt.GAP_PAIR + ", at notable"): 1,
+                        ("recall", 3, lt.GAP_PAIR + ", at rare"): 1},
       "a partly observed window already past the rare cut is left out too, not a hit")
-check(sorted(r["lead"] for r in rec) == [5, 7] and all(r["sig_tier"] is None for r in rec),
-      "the complete Dec 23-25 cycle paired with that gap signal is left out of lead 3 (counted): no recall credit, "
-      "not a miss; at leads 5 and 7, where no signal pairs, it is still a miss")
+byl = {r["lead"]: r for r in rec}
+check(sorted(byl) == [3, 5, 7] and byl[3]["sig_gap"] and not any(lt.counts_at(byl[3], t) for t in lt.THRESHOLDS)
+      and all(byl[n]["sig_tier"] is None and lt.counts_at(byl[n], "rare") for n in (5, 7)),
+      "the complete Dec 23-25 cycle (rare) paired with that very rare gap signal is left out of lead 3 at notable and "
+      "rare (counted): no recall credit, not a miss; at leads 5 and 7, where no signal pairs, it is still a miss")
+core = new_core()                                                  # the same gap, a signal of only notable (1.5")
+runs_every_day(core, "STORM", d(12, 10), d(12, 31), {d(12, 20): {d(12, 25): .5, d(12, 26): .5, d(12, 27): .5}})
+rec, al, ex = lt.score_series(ser(obs_days(d(12, 1), d(12, 31), {d(12, 25): 2.5}, gaps={d(12, 26)})), core, 3, CUT)
+r3 = [r for r in rec if r["lead"] == 3]
+check(not al and ex == {("alert", 5, "observation gap"): 1, ("recall", 3, lt.GAP_PAIR + ", at notable"): 1}
+      and len(r3) == 1 and r3[0]["sig_gap"] and r3[0]["sig_tier"] == "notable" and not lt.counts_at(r3[0], "notable")
+      and lt.counts_at(r3[0], "rare") and not lt.shown("rare")(r3[0]),
+      "a notable gap signal paired with a rare cycle: alert left out, cycle left out at notable only, and still a "
+      "miss at rare, which the signal could not have reached (PR 38 review)")
+tab = [ln for ln in lt.per_series(rec, "recall", 3, (3,)) if ln.startswith("| Tower")]
+check("none" in tab[0] and "shown" not in tab[0] and "0 shown, 1 missed" in tab[1],
+      "the per-series table reads the same: nothing at notable, one miss at rare")
 
 # ---------------------------------------------------------------- cumulative thresholds
 core = new_core()

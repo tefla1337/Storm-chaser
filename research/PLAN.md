@@ -128,7 +128,8 @@ brief has a measured bias and a measured range.
     is false if its paired cycle did not. *Pairing* takes every event above the floor on both sides (common ones
     too) and every signal of the run. A notable-or-bigger signal over an observation gap is scored on neither side
     (the rule above): it is out of the false-alert count, and a cycle paired with it is left out of that lead,
-    counted by reason, not shown and not missed.
+    counted by reason, not shown and not missed, at each threshold the signal reaches. Above the signal's tier the
+    cycle stays a miss: the signal could not have shown it whatever the missing day held (PR 38 review).
     *Leads:* missed windows at 3, 5 and 7 (3-day) and 3 (7-day); false alerts at signal leads 3, 5, 6 and 7
     (3-day) and 3 (7-day), each on its own. *A grouped event* is shown (or false) at every member, at none, or
     split: three counts, never folded into one. *Columns* by run date: runs 2020–21 to 2024–25 pooled (the
