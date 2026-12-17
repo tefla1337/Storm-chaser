@@ -36,8 +36,10 @@ item when it's done (CLAUDE.md, "One home per fact").
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
-         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Still open: Aybars's answers to the section's proposals (the `model-trust.md` wording; whether to pull
-         the 18z runs for a night-before window); the scorer rule fixes and the Collins Oct 11–14 2026 rows
+         (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`); next: a one-week HRRR 18z test
+         pull to measure cost, then the full six-season 18z pull if the cost is reasonable (night-before window); confirm the
+         five report times (Snowbird, Targhee, Winter Park, Snowmass, Highlands) from the resorts' pages or a quick web
+         search, little effort, then `pipeline/obs.json` (no stated time: description only). Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
       4. ~~Gauge-step column~~ merged Dec 16 (PR 36), re-run and read Dec 17 (PR 37): the Colorado and Teton gauge

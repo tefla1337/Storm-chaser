@@ -14,6 +14,9 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
+- Model-trust "Inside 60 hours": add the HRRR day-1-over-day-2 evidence, status unchanged, tracked for promotion ("Agree with your rec, but lets track this and see if its worth leaning on more heavily"). → `playbook/model-trust.md`, `IMPROVE.md`
+- Pull HRRR 18z runs: a one-week test pull first to measure cost, then the full six-season pull if the cost is reasonable ("Agree with your rec"). → `TODO.md` research-month item 3
+- Five resort report times (Snowbird, Targhee, Winter Park, Snowmass, Highlands): confirm from the resorts' pages or a quick web search, without spending much effort; any resort with no stated time stays description only; 5 am is not accepted after the results were seen ("Agree with rec ... dont spend a ton of time or energy on this though"). → `pipeline/obs.json`, `research/PLAN.md` §6
 - Every forecast amount the brief gives is logged and scored, whatever the GO/WATCH/SKIP; snow amounts stay the first thing graded; a Colorado day counts as worth the drive at 6"+ reported. Approved by merging PR 45. → `pipeline/SCAN.md` Write step 4, `ROADMAP.md` §1
 - Backtest evidence: a season-by-season check across all seasons instead of the single 2025–26 hold-out (Aybars left the choice to Claude's recommendation); a backtest `working` rule is rechecked on the live scorecard. Approved by merging PR 45. → `ROADMAP.md` §3
 - Two review levels (full ChatGPT review for rules, definitions, scorer designs and findings; one Claude review on a different model and green tests for plumbing), runs bundled with their reading, an author checklist for findings wording, and a research gate (an item names the live decision it could change, or waits). Approved by merging PR 45. → `pipeline/REVIEW.md` "Which review a PR gets", `research/PLAN.md` "Ground rules"

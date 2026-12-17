@@ -369,6 +369,22 @@ process, advocate.
   snow and water with a non-zero density on Oct 11–14 2026. Proposal: fix (1) to (3) in one scorer PR whose
   definitions are reviewed before any rerun, since the results have been seen; cost the 18z pull and ask
   Aybars; check the four Collins rows against the source. (Claude, Dec 16)
+- [accuracy] **HRRR day 1 over day 2 is evidence on "Inside 60 hours", not yet something to lean on.** Added to
+  `playbook/model-trust.md` Dec 17, status unchanged; Aybars: "lets track this and see if its worth leaning on
+  more heavily" (`DECISIONS.md`). The reading holds on all days only: not on 3"+ days at any one resort, not
+  at the Collins stake, and day 1 forecasts less snow at all nine resorts, so "closer" may partly be "says
+  less" (`research/backtest.md`, "Short range"). What would justify leaning harder on that sentence (morning
+  before against two mornings before), all three: (b) after the scorer's whole-inch step fix (item above, (2)),
+  day 1 passes on 3"+ days by the plan's paired rule, which it does not now at any one resort (the pool at one
+  cell only), and that cell passes the season-by-season check as `ROADMAP.md` §3 now states it (no season
+  is named here); (c) a proposed safeguard beyond §3's bar, not part of it: 2026–27, in the archive in April
+  2027, does not contradict; (d) a check that separates accuracy from saying less: both runs on the same site-days
+  against a fixed baseline, its rule fixed and reviewed before it is run (the said-6"+ shares cannot do it:
+  each run's own 6"+ days are different storms). Tracked apart: (a) the 18z one-week test and full pull. A
+  night-before window closer than the morning-before one is a different comparison; it would support its own
+  sentence, not this one. Collins stays "not established" whatever the pool does. Proposal: look again at the
+  Jan 3 reweigh of the card, after the 18z full pull is read, and in April 2027; propose `working` for the
+  narrow sentence only if (b), (c) and (d) all hold. (Claude, Dec 17)
 
 - [build] **NWS point page (PR 43): additions deferred from the Dec 17 review.** Evidence: the independent
   review, https://github.com/tefla1337/Storm-chaser/pull/43#issuecomment-7793244397. (1) Jackson: the JHRV
