@@ -23,6 +23,7 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 | RRFS plumes (short-range trial) | Same Action; `rrfs_sites` = 7 sites (CLN, JHRV, STORM, CABTP, SCEC2, CO070, SMASS), kept 4 days, fetched with no end date (Aybars, Dec 15). Per-site newest run in `manifest.json` `latest_by_site`. | On since Dec 14 (Aybars). ~36 requests for 28 images a day in simulation (hourly checks, ~5 h posting delay). |
 | **RRFS save** (NOAA members + Utah plume read), 7 RRFS sites | `.github/workflows/rrfs_save.yml` runs `rrfs_save.py` after every `plumes` run (`workflow_run`), on a cron GitHub fires about once a day here, and on dispatch (date range for backfill; `reopen_gaps` retries old gaps; `reread_unverified` reads again charts stored unverified while their pictures exist); each automatic check takes the runs that started 4 h to 10 days ago and are not done. Writes only `rrfs/` on `runs-<season>`, never pruned. Part A: NOAA's control and members (`rrfs_members` in `plumes.json`), APCP and ASNOW run totals at the leads whose valid hour is 06/07/08/11/12/13Z, read by `.idx` byte range. Part B: the plume's hourly mean and visible member ends, read by pixel (axes by OCR), checked against part A's water; keeps a shrunk 18z picture per site. Row format, window rule, tolerance, final ages: the script's header. | Built Dec 15 (Aybars, build-hold exception); ~420 MB of NOAA downloads a day (measured Dec 14-15). The first automatic run also catches up the previous 10 days (~4 GB, once). Tests: `test_rrfs_save.py` (needs tesseract). Scored by `score_forecasts.py` as RRFS rows (Dec 16; the obs job reads `rrfs/*.csv` from `runs-<season>`; tests `test_rrfs_score.py`). Part H (Dec 16): HRRR's APCP and ASNOW run totals at the same points, read from NOAA by `.idx` byte range (`hrrr_archive_fetch.py`'s reader), only the 06/12/18z leads the scorer's rows use, ~10-20 MB a day; backfill by the same dated dispatch. Tests: `test_hrrr_rows.py`. |
 | **Aspen station pages** (Snowmass, Highlands hourly tables) | `.github/workflows/aspen_stations.yml` runs `aspen_stations.py` after every `plumes` run (`workflow_run`), throttled to skip while both pages were saved under 5 h ago (so about four fetches a day at most); crons at 03:23 and 15:23 UTC as a fallback; dispatch (`force` skips the throttle). Writes only `aspen/` on `obs`: monthly CSV per page, one row per printed hour x station group x column, value as printed ("-" = missing), clock as printed (`tz` = `unstated`), `revised.csv`, `log.csv` (ok/failed per fetch, gap lines), raw pages 7 days. A changed layout fails that page alone. Format and rules: the script's header. | Built Dec 16 (Aybars, build-hold exception). The pages hold 25 hours, so one surviving save a day loses nothing. `obs.yml` force-pushes `obs` from its own checkout, so the two workflows share one concurrency group (`obs`) and never overlap; a waiting run of either can be replaced by a newer one of the other (GitHub keeps one pending per group). Raw, unverified, not scored (`IMPROVE.md`, Aspen item). Tests: `test_aspen_stations.py`. |
+| **Pipeline tests** | `.github/workflows/tests.yml` runs every `pipeline/test_*.py` from the repo root on each PR and push to main touching `pipeline/**` (or the workflow), and on dispatch; installs pygrib, numpy, Pillow, tesseract; runs all files and names the ones that failed. | Built Dec 17 (`TODO.md` A). No network or secrets. |
 | Reading expert inputs | NWS discussions (IEM) and Jim's blog: cloud sessions directly. OpenSnow: built-in browser, signed in. Seth's Weather Report: Claude in Chrome when Colorado has a storm (signed in). Chris Horner: not automated | Run after ~9:30 am MT so posts are out. |
 
 ## Works, with caveats
@@ -58,11 +59,17 @@ SNOTEL as the diagnostic. Where the scored stake reports its own water (Jackson'
 avalanche center's 5AM–5AM sheet) it also scores water at that stake for the same mornings and shows the
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
 
-**External trigger (Dec 12):** cron-job.org (Aybars's account) dispatches `flow` and `plumes`, on top of
-GitHub's own schedules and the scan's dispatch. Set up as `flow` 09:30/21:30 UTC and `plumes` 11:30/23:30 UTC; the
-Actions log for Dec 13–14 shows both arriving at 11:30 and 23:30 UTC and no 09:30/21:30 `flow` dispatch (the
-00z and 12z runs are in by then either way). `obs` is not on it. Fine-grained token
-(Storm-chaser only, Actions read/write) expires Dec 12 2027; it lives only in cron-job.org.
+**External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
+of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of
+GitHub's own schedules and the scan's dispatch: `flow` hourly at :17 UTC, `plumes` hourly at :11 UTC, `obs` at
+13:05, 15:05 and 22:05 UTC (its own clock), and `freshness` at 04:40 and 16:40 UTC. `keep_runs`, `rrfs_save` and
+`aspen_stations` follow by `workflow_run`; `climo` is weekly and its cron has fired. Each cron-job.org job emails
+Aybars if its dispatch fails (twice running for the hourly ones). Fine-grained token (Storm-chaser only, Actions
+read/write) expires Dec 12 2027; it lives only in cron-job.org.
+**How to tell a job has stopped:** the `Data freshness check` workflow (`check_freshness.py`) fails, with
+GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
+the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`) or 26 h
+(`obs`). Each cron-job.org job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
 a checkout of the branch. `checkout_branch.sh` does that checkout: it starts an empty branch only when the remote

@@ -17,15 +17,16 @@ item when it's done (CLAUDE.md, "One home per fact").
       playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
-      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (the light review's
-         merge rule needs it; today only `research-hrrr.yml` runs one test, on its own branch). It must install
-         tesseract for `test_rrfs_save.py`. Light review.
+      A. ~~`tests` workflow~~ done Dec 17: `.github/workflows/tests.yml` runs `pipeline/test_*.py` on PRs.
       B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
          1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
          then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
          read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      E. Method version on every forecast row (playbook commit and AI model), so a change of method or model
+         shows on the scorecard (Aybars, Dec 17). Full review (it changes what is logged).
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
-      D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
+      D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
+         "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
@@ -34,7 +35,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       3. **Short-range scorer:** first run published Dec 16 (`research-data` `hrrr-score/`, a52dbdc) and read
          (`research/backtest.md`, "Short range"); merged Dec 17 (PR 35). Aybars decided Dec 17 (`DECISIONS.md`): 18z fetch merged (PR 42), full six-season 18z pull dispatched Dec 17 (Actions
          run 49964615648); night-before window merged (PR 46); its matching-hours pull dispatched Dec 17 (Actions run
-         49974587669); next the first night-before reading. Report times: only Targhee states one (07:00, merged PR 39); the other four stay
+         49974587669); first night-before reading merged Dec 17 (PR 48): 11 am run not shown better than the 5 am run;
+         closer than the day-before runs at the Colorado resorts and Jackson (small edge). Report times: only Targhee states one (07:00, merged PR 39); the other four stay
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).

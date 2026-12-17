@@ -10,10 +10,10 @@ Read what the question needs, not everything. The scheduled scan keeps its own l
 0. **Always:** `playbook/decide.md` (the one-page front door); `DECISIONS.md` (the two newest dates; search
    the rest for the topic before proposing anything); the newest brief in `live/briefs/`; `live/season-*.md`;
    the current call in any open (unverified) `live/` file for the region asked about.
-1. **A storm call or a brief:** add `playbook/method.md` (follow it), `playbook/chase-rules.md` and the
-   region's `playbook/sites/` file.
-2. **Only when the step needs it:** `playbook/patterns.md` to classify a setup; `playbook/model-trust.md`
-   (the lead-time table and the region's section) to weigh models; a forecaster's card in
+1. **A storm call or a brief:** add `playbook/method.md` (follow it), `playbook/chase-rules.md`, the
+   region's `playbook/sites/` file, `playbook/patterns.md` and `playbook/model-trust.md` (the lead-time table
+   and the region's section), since the method uses both.
+2. **Only when the step needs it:** a forecaster's card in
    `playbook/forecasters/` to weigh their post; `ROADMAP.md` for tiers, the rule format or how the system works.
 3. **A working session (not a forecast question):** `ROADMAP.md`, `TODO.md` (tick items off as they're
    done) and `IMPROVE.md` (critic backlog and questions for Aybars).

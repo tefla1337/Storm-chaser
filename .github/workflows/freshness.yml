@@ -1,0 +1,26 @@
+name: Data freshness check
+
+# Fails (red X, and GitHub's failed-run email) when the outside timer stops dispatching flow and plumes, or
+# when flow, plumes or obs has not published within its limit (pipeline/check_freshness.py).
+# Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.
+on:
+  schedule:
+    - cron: "40 4,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tests
+        run: python3 pipeline/test_check_freshness.py
+      - name: Check the data branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/check_freshness.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
