@@ -8,10 +8,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
-- [ ] **Before any IFS statement at leads 4 to 6, or any GEM statement at Jackson, is used:** check the two
-      suspected archive faults against the models' own output (IFS 0.25° in early 2024 holds about twice the
-      water at long leads; GEM runs wet at Grand Targhee in every season). `research/backtest.md`, "What
-      looked wrong".
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
       change is a PR, review level per `pipeline/REVIEW.md` "Which review a PR gets").
@@ -51,8 +47,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
       7. Dec 22: raise the avalanche-center email again (draft exists).
-      8. Approved Dec 16 (Aybars: "the build work is approved"), after 4 and 5, one PR each: check the two suspected
-         archive faults (IFS at leads 4–6, GEM at Targhee; the "Dated" item below).
+      8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
+         the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).
