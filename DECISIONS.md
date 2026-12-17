@@ -14,7 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-17
-- Two review tiers (full ChatGPT review for rules, definitions, scorer designs and findings; one Claude review on a different model and green tests for plumbing), runs bundled with their reading, an author checklist for findings wording, and a research gate (an item names the live decision it could change, or waits). Approved by merging PR (this one). → `pipeline/REVIEW.md` "Which review a PR gets", `TODO.md` research month
+- Two review tiers (full ChatGPT review for rules, definitions, scorer designs and findings; one Claude review on a different model and green tests for plumbing), runs bundled with their reading, an author checklist for findings wording, and a research gate (an item names the live decision it could change, or waits). Approved by merging PR 45. → `pipeline/REVIEW.md` "Which review a PR gets", `TODO.md` research month
 
 ## 2026-12-16
 - One-day out-of-state trips (Utah, Jackson) aren't worth it on most occasions: ~15–16 h of round-trip driving for one ski day ("Even for me... that's hard to justify"). Don't flag them; the Wed 12/23 one-day Alta option is closed, and Dec 21–23 stays tracked for verification only. → `ROADMAP.md` §1 (Tier 2)
