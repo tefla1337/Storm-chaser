@@ -581,10 +581,10 @@ events]. "Mine": my arithmetic or recount from the scorer's own rows, with the d
 - **The Blend mostly saw the storm; it was the size that fell short.** At three days nearly every notable cycle had some
   window of 0.2" or more in that run overlapping it (all gauges in 45 of 46 events in Colorado, 31 of 33 in the Tetons, 33 of
   34 in Utah; at seven days 29, 25 and 27; mine). On the cycles that verified notable or bigger, the median signal was
-  49–77% of what fell at three days, gauge by gauge (57% at the Collins stake, n=28; no signal counted as zero; mine). **That is not a bias to correct:**
-  these storms are picked by what fell, and any uncertain forecast reads low on them. The mirror holds from the other side:
+  49–77% of what fell at three days, gauge by gauge (57% at the Collins stake, n=28; no signal counted as zero; mine). **That alone shows no bias to correct:**
+  these storms are picked by what fell, and picking the large ones can pull the ratio down. Seen from the other side,
   where the Blend said notable or bigger, the median observed window was 46–95% of the signal at lead 3 at nine of ten series
-  (Tower 127%, n=9; signal rows, repeats included; mine). Each list is picked on one side, so each ratio is pulled under 1; neither says the Blend runs low, and neither tests how well it ranks storms (Limits).
+  (Tower 127%, n=9; signal rows, repeats included; mine). Each list is picked on one side, which can pull either ratio downward (Tower shows it need not). These comparisons alone establish neither an overall bias nor ranking skill (Limits).
 - **Rare and very rare cycles: mostly not shown at their tier (lists, not rates); the Teton gauges at three days are the
   exception (7 of 11 rare-or-bigger shown; Grand Targhee 4 of 6, Phillips Bench 5 of 7).** Before 2025–26, of 15 very
   rare 3-day events (8 Colorado, 3 Teton, 4 Utah) one was shown as very rare at three days (Collins, Dec 30 2022 to Jan 1
