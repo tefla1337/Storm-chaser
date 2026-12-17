@@ -17,9 +17,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       playbook review; 7 is Jackson truth data; 8 gates IFS at leads 4–6 and GEM at Jackson). Parked: the
       short-range scorer's three rule fixes, until a rerun has a decision attached.
       **Added by the Dec 17 accuracy audit (`IMPROVE.md`, first item), before any new research item:**
-      A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (the light review's
-         merge rule needs it; today only `research-hrrr.yml` runs one test, on its own branch). It must install
-         tesseract for `test_rrfs_save.py`. Light review.
+      A. ~~`tests` workflow~~ done Dec 17: `.github/workflows/tests.yml` runs `pipeline/test_*.py` on PRs.
       B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
          1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
          then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
