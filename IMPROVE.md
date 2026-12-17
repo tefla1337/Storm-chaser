@@ -9,18 +9,25 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [accuracy] **In the first blind replay the method added nothing measurable to the raw Blend on snow, and both
+- [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
   under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
-  paired rows ours closer 33, the Blend 30, 37 ties (n=100; 29, 23, 28 of 80 without Copper, as the fixed scorer
-  00584de pairs them; rescore pending), mean miss 1.6" each; 6"+ slice 14 against 16 (30 paired
-  rows, 17 storms); 59 of 100 of our numbers within 0.5" of the Blend's. In the 6"+ slice (n=49, 22 storms) 19 rows
+  paired rows ours closer 33, NBM 30, 37 ties (n=100, first scoring; rescored at
+  00584de: 29 against 23 of 80, mean miss 1.6" against 1.7"), mean miss 1.6" each; 6"+ slice 14 against 16 (30 paired
+  rows, 17 storms); 59 of 100 of our numbers within 0.5" of NBM's. In the 6"+ slice (n=49, 22 storms) 19 rows
   were reported only against 9 forecast only, the range held on 32, and 12"+ was reported on 13 rows with our most
-  likely there on 3. Where our 6"+ number went under the Blend's it was further off on 10 rows and closer on 5. Against
+  likely there on 3. Where our 6"+ number went under NBM's it was further off on 10 rows and closer on 5. Against
   it: thin packets (no experts, ensembles or point forecast), one model, seasons pointing three ways, Jackson and
   Steamboat scored on headlines, and the year was not hidden (45 of 48 named it; no amount recalled). Proposal: do
-  not widen ranges or reweight the Blend on this; fix the test and the leak check in `research/PLAN.md` §7, run a
+  not widen ranges or reweight NBM on this; fix the test and the leak check in `research/PLAN.md` §7, run a
   batch 2 of 50 to 65 that stands alone, and fit the combining formula on the stored archive, not on replay rows,
-  so batch 2 can test formula, forecaster and Blend side by side. (Claude, Dec 17)
+  so batch 2 can test formula, forecaster and NBM side by side. (Claude, Dec 17)
+- [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
+  PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
+  alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
+  card's Rule/When/Do/Status also moved `current m…`; (3) labels reach a ledger row only at first score, so a label
+  added to the CSV later shows on the scorecard line but not in either ledger (append-only by rule). Proposal: decide
+  (1) in one clause of `pipeline/SCAN.md` "Method version" (or a deliberate no); add a check for (2) only if a missed
+  bump is seen; leave (3) as a note. (Claude, Dec 17)
 - [process] **The expert log depends on the scan remembering to write it, and nothing checks that it did.** Dec 17
   (PRs 59 and 60): the `experts` branch now saves every NWS discussion since Oct 1 by itself (2,567 issuances on the
   first run), but OpenSnow, Jim and Seth reach `live/experts.csv` only if the scan writes rows; the CSV checker in
