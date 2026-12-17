@@ -465,3 +465,8 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
   2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any
   rerun is read. (Claude, Dec 17)
+- [process] **`ROADMAP.md` §3's "pooled cell" can be read two ways, and five results turn on it.** Evidence: the
+  night-before reading (PR 48, Dec 17) passes seven cells under either reading and five more only if "pooled" means
+  all six seasons together rather than the scorer's two spans; the reading of §3 was settled while the first results
+  were in view (the page says so). Proposal: fix the wording of §3 in the same PR that builds the season-by-season
+  check into the scorer, reviewed before any rerun is read; count only the seven until then. (Claude, Dec 17)
