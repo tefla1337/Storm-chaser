@@ -557,6 +557,18 @@ check("| Snow: forecast or reported 6\"+ | 30 | 1 | description |" in slice_card
 check("No counted rows issued from 2026-12-17 yet." in slice_card([srow("old", "STORM", 9, 9, "2026-12-16", issued="2026-12-15")]),
       "only pre-Dec 17 rows: no slice is drawn")
 
+# PR 51 review (Dec 17): equal absolute errors are a tie, never a row the NBM "won"; the selection note is printed
+same = [srow(f"t{i}", "STORM", 6, 8, "2026-12-20", err=-2.0, nbm_err=2.0) for i in range(19)] + [srow("c", "STORM", 6, 7, "2026-12-20", err=-1.0, nbm_err=-2.0)]
+check("(n=20, we're closer in 1, tied 19)" in slice_card(same), "us vs NBM: equal absolute errors are counted as tied, not as not-closer")
+check("tied" not in slice_card([srow(f"n{i}", "STORM", 6, 7, "2026-12-20", err=-1.0, nbm_err=-2.0) for i in range(20)]),
+      "us vs NBM: no tie count is printed when there is none")
+check("under the stated ~80% by construction" in twenty, "the slices note says range hit in a forecast-or-reported slice runs under 80%")
+doc = sf.__doc__[sf.__doc__.index("First reading (Dec 17 2026"):sf.__doc__.index("RRFS rows (Dec 16 2026")]
+check("tested against 80%" not in doc and "Questions 1, 2, 4 and 5 are DESCRIPTIONS" in doc and "89.6%" in doc
+      and "tied and has no vote" in doc and "30+ rows with an NBM pair" in doc,
+      "first-reading rule: no vote rate is tested against 80%, NBM ties cast no vote, question 3's minimum is on pairs")
+check(abs(0.8 ** 3 + 3 * 0.8 ** 2 * 0.2 - 0.896) < 1e-9, "three independent 80% rows give a hit majority 89.6% of the time (the header's figure)")
+
 with tempfile.TemporaryDirectory() as tmp:  # end to end: the scorecard shows the slices on the new population only
     t = pathlib.Path(tmp)
     sf.load_reported = LOAD_REPORTED

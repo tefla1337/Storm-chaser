@@ -118,24 +118,36 @@ First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed b
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
     description. The Jan 10 2027 review reads the slice counts (rows, storms) only, no rate or error.
   Questions, read in this order, each on its own slice; leads are never pooled:
-    1. 6"+: does the range hold on the days he'd drive for? Range hit rate against the stated ~80%.
-    2. 6"+: which way do the misses go? Bias (forecast minus reported), and forecast-only against reported-only
-       counts (said 6"+ and it didn't come, against came and we didn't say so).
+    1. 6"+: does the range hold on the days he'd drive for? Range hit rate, shown beside the stated ~80%.
+    2. 6"+: which way do the misses go? Mean bias (forecast minus reported), the over and under counts, and
+       forecast-only against reported-only counts (said 6"+ and it didn't come, against came and we didn't say so).
     3. 6"+: are we closer than the NBM's snow on the same rows (paired rows only)?
-    4. 3"+ by lead (1, 2-3, 4-7): do range hit and bias change with lead? Each lead slice on its own.
+    4. 3"+ by lead (1, 2-3, 4-7): range hit and bias in each lead slice, each on its own.
     5. 3"+: the same as 1 on any 3"+ day, as context for whether 6"+ days behave differently.
     The 12"+ slice is never read: it is described (rows, storms, membership) at every reading.
   Minimum: a slice is read (questions 1-5) only at 30+ rows AND 30+ independent storms; under that it is
-    described (counts, and statistics from 20 rows) and no statement is made. About 30-40 storms put roughly
-    ±12-15 points around an 80% hit rate (IMPROVE.md, Dec 17 audit).
-  Finding vs description (ROADMAP §3's words): rows of one storm are not independent, so each storm casts one
-    vote, the majority of its rows in the slice (an even split is tied and dropped): hit or miss (question 1,
-    tested against 80%), over or under (question 2, against half), closer or not than the NBM (question 3,
-    against half; a row with no NBM pair has no vote). Exact two-sided binomial on the non-tied votes. A result
-    is a FINDING when the slice is at the minimum, has 20+ non-tied votes and P < 0.05; anything else is a
-    DESCRIPTION, stated with its counts. Question 4 compares lead slices only by their own findings, never by
-    reading a difference between two descriptions. A finding from one season is live evidence for a rule
-    card's recheck (ROADMAP §3), not a promotion on its own.
+    described (counts, and statistics from 20 rows) and no statement is made. Question 3 takes its minimum on
+    pairs: 30+ rows with an NBM pair in 30+ storms holding one. About 30-40 storms put roughly ±12-15 points
+    around an 80% hit rate (IMPROVE.md, Dec 17 audit).
+  Finding vs description (ROADMAP §3's words; revised Dec 17 after review on PR 51, before any slice was read):
+    Questions 1, 2, 4 and 5 are DESCRIPTIONS at any count, stated with rows and storms; no test is defined for
+    them. Selection: a slice takes a row on forecast OR reported, so a call whose top of range is under the
+    threshold is in only when the report beat it (a miss and an under-forecast by construction), and a
+    forecast-only row is an over-forecast the same way. A calibrated ~80% range therefore scores under 80% in a
+    slice, and part of the over/under split is set by membership. Clustering: rows of one storm are not
+    independent, and a storm-majority vote is no fix (rows that hit 80% independently give a three-row storm a
+    hit majority 89.6% of the time), so no vote rate is held against 80%. A difference between two leads is
+    never stated beyond the two descriptions: no direct comparison is defined. A test that handles selection
+    and clustering is a later, reviewed change, made before the rates it would read.
+    Question 3 can be a FINDING. Each storm casts one vote, the majority of its paired rows in the slice: closer
+    than the NBM, or farther. A row whose two absolute errors are equal is tied and has no vote, so the same
+    forecast as the NBM's can never count against us; a storm split evenly, or all ties, is tied and dropped.
+    Exact two-sided binomial against half on the non-tied votes. FINDING when the pairs are at the minimum, there
+    are 20+ non-tied votes and P < 0.05; anything else is a DESCRIPTION, stated with its counts. The vote tests
+    how often we are closer, not by how much (mean absolute errors are described beside it). Selection tilts it
+    against us (rows enter on our forecast, never on the NBM's), so only a result in our favour is a finding;
+    one against us is a description. A finding from one season is live evidence for a rule card's recheck
+    (ROADMAP §3), not a promotion on its own.
 
 RRFS rows (Dec 16 2026; Aybars, DECISIONS.md Dec 15). Optional 4th argument: a checkout of runs-<season> holding
 rrfs/ (pipeline/rrfs_save.py; its header has the stored row format). Without it nothing below runs and every
@@ -797,9 +809,10 @@ def storm_ids(rows):
 def snow_stats(xs):
     """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
     paired = [x for x in xs if x["nbm_err"] is not None]
+    tied = sum(1 for x in paired if abs(x['err']) == abs(x['nbm_err']))   # equal errors: neither is closer
     nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
-          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
-          if paired else "no NBM pairs")
+          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
+          + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
     return [pct(len(xs), sum(1 for x in xs if x["hit"])), f"{st.mean(x['width'] for x in xs):.1f}",
             f"{st.mean(x['iscore'] for x in xs):.1f}", f"{st.mean(abs(x['err']) for x in xs):.1f}",
             f"{st.mean(x['err'] for x in xs):+.1f}", nb]
@@ -813,6 +826,7 @@ def slice_section(sysrows):
            f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
            f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
            f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
+           f"A slice takes rows on forecast or reported, so its range hit runs under the stated ~80% by construction. "
            f"The {SLICE_HUGE:g}\"+ slice is never graded: counts and membership only."]
     if not new:
         return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
