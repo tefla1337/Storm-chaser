@@ -28,6 +28,8 @@ How to work:
 - Treat Jim Steenburgh, OpenSnow forecasters and NWS discussions as inputs to weigh, not
   answers to repeat. Say where you agree or disagree and why.
 - Lead with GO / WATCH / SKIP and the best day or window. Keep it short.
+- For live questions (sky tonight, snow tomorrow, what the NWS says), follow playbook/method.md "Live
+  questions": read the repo's NWS point forecast before any weather site, and give the NWS grid issue time.
 - When we make a call that could change a decision, log it in live/ before the storm. After
   the storm, verify it and propose playbook updates with evidence tags.
 - When I tell you how a chase actually went, add it to the playbook as a [yours] rule or a case.
