@@ -1,0 +1,81 @@
+FXUS65 KGJT 170603
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1103 PM MST Wed Dec 16 2026
+
+.KEY MESSAGES...
+
+- Generally dry conditions remain in place through the weekend.
+  There is a chance for light snow Thursday evening over the 
+  northern mountains as a weak, dry wave moves through.
+
+- Temperatures will climb above average this weekend before
+  plummeting to 15-20 degrees below normal next week with
+  another passing storm.
+
+&&
+
+.DISCUSSION...
+Issued at 1049 PM MST Wed Dec 16 2026
+
+DRY WITH LOW PRECIPITATION CHANCES TO END THE WEEK:
+
+High pressure is overhead bringing a return to clear and dry 
+conditions. Flow will become northwesterly on Thursday which will 
+keep temperatures near average for mid December. A quick clipper 
+will move in on Thursday afternoon/evening. This system has 
+good upper level dynamics with deterministic model guidance 
+showing lift over the Park Range and steep lapse rates by 
+Thursday afternoon. However, with meager PWATs, snow showers are
+expected to be suppressed. Most guidance keeps the Park and 
+Gore Range completely dry with the HRRR/RRFS showing flurries at
+most. Overall, very few impacts are expected. 
+
+MILD AND DRY FOR THE WEEKEND:
+
+Zonal flow sets up for the weekend bringing a warm Pacific 
+airmass. A weak to moderate atmospheric river will bring 
+moisture through the region. With the upper level jet staying to
+the north, there won't be any shortwaves to take advantage of 
+the high moisture content. Temperatures increase over the 
+weekend and climb to 5-10 degrees above normal.
+
+UNSETTLED WEATHER POSSIBLE NEXT WEEK:
+
+Looking towards next week, a strong trough is expected to bring
+our next chance for snow and colder temperatures. This trough 
+also looks to have favorable upper level jet support and 
+lingering moisture from the weekend's atmospheric river. 
+Numerical guidance has been consistent on significantly colder 
+temperatures with temperatures likely crashing 20-25 degrees 
+behind a strong cold front from mild weekend temperatures. 
+Snowfall amounts this far out are uncertain with guidance being
+more confident about the potential for cold temperatures. With 
+that said, with timing looking to be during the holiday weekend,
+be prepared for potential impacts to holiday travel plans.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z FRIDAY/...
+Issued at 1049 PM MST Wed Dec 16 2026
+
+VFR conditions are expected to persist region-wide throughout
+the TAF period. Look for some high clouds to move through
+Thursday with some breezy winds possible at ASE, EGE, and HDN in
+the afternoon.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...RJ/TGJT
+AVIATION...TGJT
