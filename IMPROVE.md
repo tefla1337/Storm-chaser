@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
+  PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
+  alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
+  card's Rule/When/Do/Status also moved `current m…`; (3) labels reach a ledger row only at first score, so a label
+  added to the CSV later shows on the scorecard line but not in either ledger (append-only by rule). Proposal: decide
+  (1) in one clause of `pipeline/SCAN.md` "Method version" (or a deliberate no); add a check for (2) only if a missed
+  bump is seen; leave (3) as a note. (Claude, Dec 17)
 - [process] **The expert log depends on the scan remembering to write it, and nothing checks that it did.** Dec 17
   (PRs 59 and 60): the `experts` branch now saves every NWS discussion since Oct 1 by itself (2,567 issuances on the
   first run), but OpenSnow, Jim and Seth reach `live/experts.csv` only if the scan writes rows; the CSV checker in

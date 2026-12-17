@@ -50,6 +50,17 @@ record, else every station mapped to the site; a day missing at any of them make
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
 
+Method and writer (Aybars, Dec 17 2026; definitions and the version log: pipeline/SCAN.md "Method version").
+Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forecasting method version) and
+`writer` (<model>/<run>, run one of WRITER_RUNS; blind only on source blind). The scorer copies both onto the
+water and snow ledgers (appended columns, blank on older rows) and the scored files, and the snow section
+prints counted rows by method version (system rows) and by writer (system and blind). A blank label prints as
+"before versioning" on a row issued before M1_START and "unlabelled" from it; one that breaks the format as
+"<value> (malformed)". A pw_* field that is not a number (labels shifted left by missing empty pw commas) is
+named at the top of the snow section, so the slip can't pass as blank labels. Statistics print from VERSION_THIN
+rows a group; under that, counts only. A group is a description, never a finding: versions also differ in
+season stage and storms.
+
 Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
 entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
 Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
@@ -112,30 +123,43 @@ morning a verified report; blind rows never) so that the days that matter are no
   Status column: under SLICE_THIN (20, ROADMAP §3's thin line) rows a slice prints counts only; from 20 rows it
     prints statistics marked "description"; at READING_ROWS (30) rows and READING_STORMS (30) storms it is
     marked "reading size". The 12"+ slice always prints "description only (never graded)" and counts only. No
-    status makes a result a finding: only the first reading does, under its rule.
+    status makes a result a finding, and under the first reading's rule below nothing in it does yet.
 First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed before any real slice was read.
   Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
     description. The Jan 10 2027 review reads the slice counts (rows, storms) only, no rate or error.
   Questions, read in this order, each on its own slice; leads are never pooled:
-    1. 6"+: does the range hold on the days he'd drive for? Range hit rate against the stated ~80%.
-    2. 6"+: which way do the misses go? Bias (forecast minus reported), and forecast-only against reported-only
-       counts (said 6"+ and it didn't come, against came and we didn't say so).
+    1. 6"+: does the range hold on the days he'd drive for? Range hit rate, shown beside the stated ~80%.
+    2. 6"+: which way do the misses go? Mean bias (forecast minus reported), the over and under counts, and
+       forecast-only against reported-only counts (said 6"+ and it didn't come, against came and we didn't say so).
     3. 6"+: are we closer than the NBM's snow on the same rows (paired rows only)?
-    4. 3"+ by lead (1, 2-3, 4-7): do range hit and bias change with lead? Each lead slice on its own.
+    4. 3"+ by lead (1, 2-3, 4-7): range hit and bias in each lead slice, each on its own.
     5. 3"+: the same as 1 on any 3"+ day, as context for whether 6"+ days behave differently.
     The 12"+ slice is never read: it is described (rows, storms, membership) at every reading.
   Minimum: a slice is read (questions 1-5) only at 30+ rows AND 30+ independent storms; under that it is
-    described (counts, and statistics from 20 rows) and no statement is made. About 30-40 storms put roughly
-    ±12-15 points around an 80% hit rate (IMPROVE.md, Dec 17 audit).
-  Finding vs description (ROADMAP §3's words): rows of one storm are not independent, so each storm casts one
-    vote, the majority of its rows in the slice (an even split is tied and dropped): hit or miss (question 1,
-    tested against 80%), over or under (question 2, against half), closer or not than the NBM (question 3,
-    against half; a row with no NBM pair has no vote). Exact two-sided binomial on the non-tied votes. A result
-    is a FINDING when the slice is at the minimum, has 20+ non-tied votes and P < 0.05; anything else is a
-    DESCRIPTION, stated with its counts. Question 4 compares lead slices only by their own findings, never by
-    reading a difference between two descriptions. A finding from one season is live evidence for a rule
-    card's recheck (ROADMAP §3), not a promotion on its own.
+    described (counts, and statistics from 20 rows) and no statement is made. Question 3 takes its minimum on
+    pairs: 30+ rows with an NBM pair in 30+ storms holding one. About 30-40 storms put roughly ±12-15 points
+    around an 80% hit rate (IMPROVE.md, Dec 17 audit).
+  Finding vs description (ROADMAP §3's words; revised Dec 17 after review on PR 51, before any slice was read):
+    Questions 1 to 5 are all DESCRIPTIONS at any count, stated with rows and storms; no test is defined for
+    them, so the first reading states no finding. Selection: a slice takes a row on forecast OR reported, so a call whose top of range is under the
+    threshold is in only when the report beat it (a miss and an under-forecast by construction), and a
+    forecast-only row is an over-forecast the same way. Selection can therefore change a slice's coverage (it
+    drops no row when every most-likely call clears the threshold), and part of the over/under split is set by
+    membership. Clustering: rows of one storm are not
+    independent, and a storm-majority vote is no fix (rows that hit 80% independently give a three-row storm a
+    hit majority 89.6% of the time), so no vote rate is held against 80%. A difference between two leads is
+    never stated beyond the two descriptions: no direct comparison is defined. A test that handles selection
+    and clustering is a later, reviewed change, made before the rates it would read.
+    Question 3 is described by storm votes. Each storm casts one vote, the majority of its paired rows in the slice: closer
+    than the NBM, or farther. A row whose two absolute errors are equal is tied and has no vote, so the same
+    forecast as the NBM's can never count against us; a storm split evenly, or all ties, is tied and dropped.
+    The votes are stated as counts (closer, farther, tied) with no test against half, in either direction. The
+    vote shows how often we are closer, not by how much (mean absolute errors are described beside it). Rows
+    enter on our forecast, never on the NBM's, and that can tilt the vote either way: against us in the
+    forecast-only and reported-only rows, and for us when two equally skilled forecasts straddle the threshold
+    (5" falls; we say 6" and the NBM 3", we win by an inch; swap the calls and the row is in no 6"+ slice).
+    A test for question 3 waits for the same selection-aware change as the rates.
 Backtest beside the live card (Dec 17 2026; Aybars: count the blind backtests beside the live rows). Fixed before
 any backtest slice was computed. The same slices on six seasons of the backtest, built by hand with
 `pipeline/blend_score.py beside` from research-data and published there as BESIDE_PATH; the scorecard prints a
@@ -309,6 +333,7 @@ import csv
 import datetime as dt
 import json
 import math
+import re
 import pathlib
 import statistics as st
 import sys
@@ -324,10 +349,13 @@ FIELDS = ["issued", "site", "start", "end", "water_ml", "water_lo", "water_hi", 
 SNOW_FIELDS = ["snow_lo", "snow_hi", "snow_from", "snow_to"]
 SNOW_LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "resort", "snow_from", "snow_to",
                "window", "source", "obs_snow", "daily", "provenance", "nbm_snow", "nbm_snapshot", "reason",
-               "obs_pw", "pw_daily"]   # plot water (Dec 14 2026): appended at the end, blank on older rows
+               "obs_pw", "pw_daily",   # plot water (Dec 14 2026): appended at the end, blank on older rows
+               "method", "writer"]     # forecast labels (Dec 17 2026): appended at the end, blank on older rows
 SNOW_GRACE = 3       # days after the last report morning before a missing report makes a row unscorable
 LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "start", "end", "source",
-          "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason"]
+          "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason",
+          "method", "writer"]   # forecast labels (Dec 17 2026): appended at the end, blank on older rows
+VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (header, "Method and writer")
 
 
 def d(s):
@@ -719,7 +747,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
                 "issued": r["issued"], "site": r["site"], "resort": resort,
                 "snow_from": first.isoformat(), "snow_to": last.isoformat(), "window": how,
-                "source": r.get("source") or "system"}
+                "source": r.get("source") or "system", **labels(r)}
         daily_s = json.dumps(daily, separators=(",", ":"), sort_keys=True)
         prov_s = json.dumps(prov, separators=(",", ":"), sort_keys=True)
         pw, pw_daily = plot_water(resort, reported, first, last) if obs is not None and resort in water_ok else (None, {})
@@ -794,7 +822,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "verified", "counted",
                      "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
                      "nbm_err", "water", "other", "pw_ml", "pw_lo", "pw_hi", "obs_pw", "obs_density", "obs_ratio",
-                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"]
+                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS
     with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -858,9 +886,10 @@ def storm_ids(rows):
 def snow_stats(xs):
     """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
     paired = [x for x in xs if x["nbm_err"] is not None]
+    tied = sum(1 for x in paired if abs(x['err']) == abs(x['nbm_err']))   # equal errors: neither is closer
     nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
-          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
-          if paired else "no NBM pairs")
+          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
+          + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
     return [pct(len(xs), sum(1 for x in xs if x["hit"])), f"{st.mean(x['width'] for x in xs):.1f}",
             f"{st.mean(x['iscore'] for x in xs):.1f}", f"{st.mean(abs(x['err']) for x in xs):.1f}",
             f"{st.mean(x['err'] for x in xs):+.1f}", nb]
@@ -874,6 +903,7 @@ def slice_section(sysrows):
            f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
            f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
            f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
+           f"A slice takes rows on forecast or reported, and that selection can change its range hit against the stated ~80%. "
            f"The {SLICE_HUGE:g}\"+ slice is never graded: counts and membership only."]
     if not new:
         return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
@@ -990,6 +1020,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
             out.append(f"| {title} | {len(xs)} | {pct(len(xs), sum(1 for x in xs if x['pw_hit']))} | "
                        f"{st.mean(x['pw_width'] for x in xs):.2f} | {st.mean(abs(x['pw_err']) for x in xs):.2f} | "
                        f"{st.mean(x['pw_err'] for x in xs):+.2f} | {rt} |")
+    out += version_lines(scored)
     if scored:
         out += ["", "### Latest snow scores (newest 10)",
                 "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | Plot water: ours → fell | SNOTEL water, same row |",
@@ -1010,6 +1041,71 @@ def snow_section(scored, waiting, unscorable, windows=()):
         out += ["", "### Snow unscorable"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
     return out + [""]
+
+
+# ---------------------------------------------------------------- method and writer (Dec 17 2026; header)
+METHOD_RE = re.compile(r"m[1-9][0-9]*")
+WRITER_RUNS = ("scan", "afternoon", "chat", "blind")   # = pipeline/SCAN.md "Method version"
+WRITER_RE = re.compile(r"(?:[a-z]+-[0-9]+(?:\.[0-9]+)*|unknown)/(" + "|".join(WRITER_RUNS) + ")")
+VERSION_THIN = 20   # ROADMAP §3's thin line: under it a group prints its count only
+BEFORE = "before versioning"
+M1_START = "2026-12-17"   # SCAN.md "Method version" log: a blank label from this issue date on is a slip, not history
+UNLABELLED = "unlabelled"
+PW = ("pw_ml", "pw_lo", "pw_hi")
+
+
+def labels(r):
+    """The row's method and writer as logged (blank on rows before Dec 17 2026, and on short rows)."""
+    return {k: (r.get(k) or "").strip() for k in VERSION_FIELDS}
+
+
+def label_text(r, k):
+    """How a label prints: blank -> before versioning (issued before M1_START) or unlabelled (from it); off the
+    format -> "<value> (malformed)". A writer whose run is blind must be on a source-blind row and the other way round."""
+    v = labels(r)[k]
+    if not v:
+        return UNLABELLED if (r.get("issued") or "").strip() >= M1_START else BEFORE
+    m = (METHOD_RE if k == "method" else WRITER_RE).fullmatch(v)
+    ok = m is not None and (k == "method" or (m.group(1) == "blind") == ((r.get("source") or "system") == "blind"))
+    return v if ok else f"{v} (malformed)"
+
+
+def shifted_lines(rows):
+    """Logged rows with a pw_* field that is not a number: most likely the labels shifted left because the three
+    empty pw commas were left out. Named on the scorecard; the row is otherwise scored as it parses."""
+    bad = [r for r in rows if any((r.get(k) or "").strip() and num(r.get(k)) is None for k in PW)]
+    if not bad:
+        return []
+    return ["", f"**Log check: {len(bad)} row(s) in `live/forecasts.csv` have a pw field that is not a number "
+            "(labels shifted by missing empty pw commas?); their labels are not read until the row is fixed:** "
+            + "; ".join(f"{r.get('issued')} {r.get('site')} ({', '.join(k for k in PW if (r.get(k) or '').strip())})"
+                        for r in bad) + "."]
+
+
+def version_lines(scored):
+    """Counted snow rows by method version (system rows) and by writer (system and blind)."""
+    counted = [x for x in scored if x["counted"]]
+    if not counted:
+        return []
+    out = ["", "### By method version and writer",
+           "Counted rows grouped by the labels they were logged with (`pipeline/SCAN.md` \"Method version\"). "
+           f"Blank labels: \"{BEFORE}\" before {M1_START}, \"{UNLABELLED}\" from it. "
+           f"Under {VERSION_THIN} rows a group shows its count only. A description, not a finding: versions also "
+           "differ in season stage and storms."]
+    for k, title, xs in (("method", "By method version (system rows)",
+                          [x for x in counted if (x.get("source") or "system") == "system"]),
+                         ("writer", "By writer (system and blind rows)", counted)):
+        groups = {}
+        for x in xs:
+            groups.setdefault(label_text(x, k), []).append(x)
+        cells = []
+        for name in sorted(groups, key=lambda g: (g != BEFORE, g)):
+            g = groups[name]
+            stats = (f", range hit {pct(len(g), sum(1 for x in g if x['hit']))}, bias {st.mean(x['err'] for x in g):+.1f}"
+                     if len(g) >= VERSION_THIN else "")
+            cells.append(f"{name} {len(g)}{stats}")
+        out.append(f"- {title}: " + ("; ".join(cells) or "none") + ".")
+    return out
 
 
 # ---------------------------------------------------------------- RRFS rows (Dec 16 2026; rule in the header)
@@ -1834,6 +1930,7 @@ def main():
     frozen = {k: (v if isinstance(v, dict) else {"value": v, "method": "legacy", "snapshot": None})
               for k, v in frozen.items()}
     ledger_p = obs_dir / "scores" / "ledger.csv"
+    upgrade_header(ledger_p, LEDGER)
     ledger = read_ledger(ledger_p)
     latest = {}
     for e in ledger:
@@ -1860,7 +1957,7 @@ def main():
                                 or prev["stations"] != " ".join(stations)):
             entry = {"key": key, "revision": 0 if prev is None else int(prev["revision"]) + 1,
                      "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
-                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")},
+                     **{k: r[k] for k in ("issued", "site", "start", "end", "source")}, **labels(r),
                      "obs_water": obs, "stations": " ".join(stations),
                      "daily": json.dumps(daily, separators=(",", ":"), sort_keys=True),
                      "snapshots": f"{snaps[0]}..{snaps[-1]}" if snaps else "",
@@ -1907,7 +2004,7 @@ def main():
         print(f"snow scoring failed: {e!r}")
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
-                     "nbm_err", "obs_depth_gain"]
+                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -1946,7 +2043,8 @@ def main():
             hrrr = score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now)
         except Exception as e:  # never takes the other scores down
             print(f"HRRR scoring failed: {e!r}")
-    out += snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
            f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "

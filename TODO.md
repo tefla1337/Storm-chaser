@@ -22,13 +22,13 @@ item when it's done (CLAUDE.md, "One home per fact").
          "First reading"). **Sun Jan 10 2027 (monthly playbook review):** read the slice counts only (rows,
          independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
          slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
-         description. Its questions, minimum count and finding rule: the header. **No hit rate is read before then.**
-      E. Method version on every forecast row (playbook commit and AI model), so a change of method or model
-         shows on the scorecard (Aybars, Dec 17). Full review (it changes what is logged).
+         description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
+      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): design merged; then picker,
+         packet builder and scorer (sc-builder), first batch of 36 + 12 replays, reading in `research/backtest.md`.
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
