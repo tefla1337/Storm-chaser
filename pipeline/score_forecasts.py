@@ -89,23 +89,30 @@ morning a verified report; blind rows never) so that the days that matter are no
     6"+ and it didn't come; reported only = it came and we didn't say 6"+).
     A row with several report mornings is sliced on its total, so a 6"+ two-morning row need not be one 6"
     morning; the forecast exists only as that total, and both sides are compared on the same mornings.
-  1"+ slice ("forecast or reported 1"+"): the same rule at 1". It is the "any snow" population.
+  3"+ slice ("forecast or reported 3"+"): the same rule at 3" (Aybars, Dec 17; it replaced a 1"+ slice before any
+    slice was read). It is the "snow day" population, and 3" is also what makes a storm morning (below).
+  12"+ slice ("forecast or reported 12"+"; Aybars, Dec 17): the same rule at 12", DESCRIPTION ONLY. It prints rows,
+    independent storms and the membership split (both / forecast only / reported only), never a statistic, a
+    status, "reading size" or a finding, and it has no reading question: a season has too few live 12"+ rows to
+    grade, and the Tier 3 drive bar stays 6" (ROADMAP §1). It sits inside the 6"+ and 3"+ slices.
   Lead slices: lead = the MT calendar date of the row's first report morning (snow_from) minus the MT date the
     row was issued (the brief date in forecasts.csv), in days; the clock time of issue is not used, so a 10 am
     brief and a 7:50 pm chat issue the same day have the same lead (about 19 h and 9 h before a 5 am report).
     This is the lead the scorer already stored on every snow row ("lead"). Slices: lead 1 (exactly 1), lead 2-3,
-    lead 4-7. Lead 0 or 8+ is in no lead slice (counted on the scorecard). Lead slices are taken INSIDE the 1"+
-    slice: with every forecast logged, rows under 1" both ways hit by default and would set every lead's rate.
+    lead 4-7. Lead 0 or 8+ is in no lead slice (counted on the scorecard). Lead slices are taken INSIDE the 3"+
+    slice: with every forecast logged, rows under 3" both ways mostly hit by default and would set every lead's rate.
     A multi-morning row's lead is to its first morning only.
   Independent storms: per region (SLICE_REGION, = backtest_score.REGION: Utah, Jackson, Colorado), a storm is a
-    run of consecutive report mornings on which at least one 1"+ row (above) of the population falls; a
-    morning with no such row ends the run. A row belongs to the storm holding its first morning (a 1"+ row's
-    mornings are all in one storm). Rows under 1" both ways belong to none. Each slice counts the distinct
+    run of consecutive report mornings on which at least one 3"+ row (above) of the population falls; a
+    morning with no such row ends the run. The storm threshold is the 3"+ slice's, for every slice (6"+ and 12"+
+    rows are 3"+ rows, so they are always in a storm). A row belongs to the storm holding its first morning (a
+    3"+ row's mornings are all in one storm). Rows under 3" both ways belong to none. Each slice counts the distinct
     storms among its own rows: one storm called at lead 1 and lead 3 is one storm in each lead slice, never
     two in one. Same idea as research/PLAN.md §6's storm blocks and question 4's independent events.
   Status column: under SLICE_THIN (20, ROADMAP §3's thin line) rows a slice prints counts only; from 20 rows it
     prints statistics marked "description"; at READING_ROWS (30) rows and READING_STORMS (30) storms it is
-    marked "reading size". No status makes a result a finding: only the first reading does, under its rule.
+    marked "reading size". The 12"+ slice always prints "description only (never graded)" and counts only. No
+    status makes a result a finding: only the first reading does, under its rule.
 First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed before any real slice was read.
   Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
     size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
@@ -115,8 +122,9 @@ First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed b
     2. 6"+: which way do the misses go? Bias (forecast minus reported), and forecast-only against reported-only
        counts (said 6"+ and it didn't come, against came and we didn't say so).
     3. 6"+: are we closer than the NBM's snow on the same rows (paired rows only)?
-    4. 1"+ by lead (1, 2-3, 4-7): do range hit and bias change with lead? Each lead slice on its own.
-    5. 1"+: the same as 1 on any snow day, as context for whether 6"+ days behave differently.
+    4. 3"+ by lead (1, 2-3, 4-7): do range hit and bias change with lead? Each lead slice on its own.
+    5. 3"+: the same as 1 on any 3"+ day, as context for whether 6"+ days behave differently.
+    The 12"+ slice is never read: it is described (rows, storms, membership) at every reading.
   Minimum: a slice is read (questions 1-5) only at 30+ rows AND 30+ independent storms; under that it is
     described (counts, and statistics from 20 rows) and no statement is made. About 30-40 storms put roughly
     ±12-15 points around an 80% hit rate (IMPROVE.md, Dec 17 audit).
@@ -787,7 +795,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
 # ---------------------------------------------------------------- slices (Dec 17 2026; rule in the header, "Slices")
 SLICE_FROM = dt.date(2026, 12, 17)   # first brief issued under "log every forecast" (PR 45, merged 20:20 MT Dec 16)
 SLICE_BIG = 6.0                      # ROADMAP §1 Tier 3: worth the drive at 6"+ reported at the scored stake
-SLICE_WET = 1.0                      # the 1"+ slice, and a storm morning
+SLICE_WET = 3.0                      # the 3"+ slice, and a storm morning (Aybars, Dec 17; was 1")
+SLICE_HUGE = 12.0                    # the 12"+ slice: description only, never graded (header, "Slices")
 SLICE_LEADS = (("lead 1", 1, 1), ("lead 2-3", 2, 3), ("lead 4-7", 4, 7))
 SLICE_THIN = 20                      # ROADMAP §3 thin line (as RRFS_THIN): under it a slice prints counts only
 READING_ROWS = 30                    # the first reading's minimum (header, "First reading")
@@ -818,8 +827,8 @@ def lead_slice(lead):
 
 
 def storm_ids(rows):
-    """key -> storm id for every row in the 1"+ slice. A storm is a run of consecutive report mornings in one
-    region on which some 1"+ row of `rows` falls; a morning with none ends the run. Rows under 1" both ways
+    """key -> storm id for every row in the 3"+ slice. A storm is a run of consecutive report mornings in one
+    region on which some 3"+ row of `rows` falls; a morning with none ends the run. Rows under 3" both ways
     belong to no storm."""
     wet = {}
     for x in rows:
@@ -854,25 +863,30 @@ def slice_section(sysrows):
            f"Rows issued before {SLICE_FROM} were logged under the old rule (only most likely water 0.15\"+ or WATCH; "
            f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
            f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
-           f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms."]
+           f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms. "
+           f"The {SLICE_HUGE:g}\"+ slice is never graded: counts and membership only."]
     if not new:
         return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
     storms = storm_ids(new)
     wet = [x for x in new if in_amount_slice(x, SLICE_WET)]
-    slices = [(f"Snow: forecast or reported {SLICE_BIG:g}\"+", [x for x in new if in_amount_slice(x, SLICE_BIG)]),
-              (f"Snow: forecast or reported {SLICE_WET:g}\"+", wet)]
-    slices += [(f"Snow {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name]) for name, _, _ in SLICE_LEADS]
+    slices = [(f"Snow: forecast or reported {SLICE_BIG:g}\"+", [x for x in new if in_amount_slice(x, SLICE_BIG)], True),
+              (f"Snow: forecast or reported {SLICE_HUGE:g}\"+", [x for x in new if in_amount_slice(x, SLICE_HUGE)], False),
+              (f"Snow: forecast or reported {SLICE_WET:g}\"+", wet, True)]
+    slices += [(f"Snow {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+               for name, _, _ in SLICE_LEADS]
     out += ["", "| Slice | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
             "|---|---|---|---|---|---|---|---|---|---|"]
-    for title, xs in slices:
+    for title, xs, graded in slices:
         k = len({storms[x["key"]] for x in xs})
-        if len(xs) < SLICE_THIN:
+        if not graded:   # the 12"+ slice: counts and membership only, whatever its size
+            status, cells = "description only (never graded)", ["—"] * 6
+        elif len(xs) < SLICE_THIN:
             status, cells = "thin: counts only", ["—"] * 6
         else:
             status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
             cells = snow_stats(xs)
         out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
-    for t in (SLICE_BIG, SLICE_WET):
+    for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
         xs = [x for x in new if in_amount_slice(x, t)]
         ml = [x for x in xs if (num(x.get("snow_ml")) or 0) >= t]
         both = sum(1 for x in ml if x["obs_snow"] >= t)
