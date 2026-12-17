@@ -22,6 +22,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
 
+LOAD_REPORTED = sf.load_reported  # one check below replaces it with a crashing stub
+
 
 def check(cond, what):
     if not cond:
@@ -475,5 +477,74 @@ with tempfile.TemporaryDirectory() as tmp:  # water score unchanged by the snow 
     run(a)
     check((a / "obs/scores/ledger.csv").exists() and "No ranged snow forecasts" in card(a),
           "if the snow pass crashes, the water score is still written")
+
+# ---------------------------------------------------------------- slices (Dec 17 2026; header "Slices")
+def srow(key, site, ml, obs, frm, to=None, lead=1, issued="2026-12-17", hit=True, err=0.0, nbm_err=None):
+    a = dt.date.fromisoformat(frm)
+    return {"key": key, "site": site, "snow_ml": str(ml), "obs_snow": float(obs), "snow_from": a,
+            "snow_to": dt.date.fromisoformat(to) if to else a, "lead": lead, "issued": issued, "hit": hit,
+            "width": 4.0, "iscore": 4.0, "err": err, "nbm_err": nbm_err}
+
+
+check(sf.in_amount_slice(srow("a", "STORM", 6, 0, "2026-12-20"), 6), "6\" slice: a most-likely call of exactly 6\" is in")
+check(not sf.in_amount_slice(srow("a", "STORM", 5.9, 5.9, "2026-12-20"), 6), "6\" slice: 5.9\" called and 5.9\" reported is out")
+check(sf.in_amount_slice(srow("a", "STORM", 2, 6, "2026-12-20"), 6), "6\" slice: reported only (6\" fell on a 2\" call) is in")
+check(sf.in_amount_slice(srow("a", "STORM", 6.5, 0, "2026-12-20"), 6), "6\" slice: forecast only (6.5\" called, nothing fell) is in")
+x = srow("a", "STORM", 3, 2, "2026-12-20")
+x["snow_hi"] = "8"
+check(not sf.in_amount_slice(x, 6), "6\" slice is on the most-likely value, not the top of the range")
+check(sf.in_amount_slice(srow("a", "STORM", 1, 0, "2026-12-20"), 1) and sf.in_amount_slice(srow("a", "STORM", 0, 1, "2026-12-20"), 1)
+      and not sf.in_amount_slice(srow("a", "STORM", 0.9, 0.9, "2026-12-20"), 1), "1\" slice: exactly 1\" either side is in, 0.9\" both is out")
+check([sf.lead_slice(n) for n in range(10)] == [None, "lead 1", "lead 2-3", "lead 2-3", "lead 4-7", "lead 4-7", "lead 4-7",
+                                                 "lead 4-7", None, None], "lead slices at their edges: 0 none, 1, 2-3, 4-7, 8+ none")
+new, old = sf.slice_population([srow("a", "STORM", 6, 6, "2026-12-17", issued="2026-12-16"),
+                                srow("b", "STORM", 6, 6, "2026-12-18", issued="2026-12-17")])
+check([x["key"] for x in new] == ["b"] and [x["key"] for x in old] == ["a"],
+      "rows issued Dec 16 are left out of the slices; Dec 17 is the first sliced issue date")
+import backtest_score  # noqa: E402
+check(sf.SLICE_REGION == backtest_score.REGION, "the slices' regions mirror backtest_score.REGION")
+ids = sf.storm_ids([srow("s1", "STORM", 4, 5, "2026-12-20"), srow("s2", "CO070", 3, 2, "2026-12-21", lead=3),
+                    srow("u1", "CLN", 4, 5, "2026-12-20"), srow("s3", "STORM", 2, 3, "2026-12-23"),
+                    srow("dry", "CABTP", 0, 0, "2026-12-22"), srow("w", "SMASS", 1, 0, "2026-12-24", "2026-12-25")])
+check(ids["s1"] == ids["s2"] and ids["u1"] != ids["s1"] and ids["s3"] != ids["s1"] and "dry" not in ids and ids["w"] == ids["s3"],
+      "storms: consecutive 1\"+ mornings in one region are one storm, another region or a dry morning starts a new one, dry rows have none")
+
+
+def slice_card(rows):
+    return "\n".join(sf.slice_section(rows))
+
+
+one = slice_card([srow("a", "STORM", 6, 7, "2026-12-20"), srow("b", "STORM", 6, 7, "2026-12-20", lead=3),
+                  srow("c", "STORM", 0, 0, "2026-12-21"), srow("d", "CLN", 7, 2, "2026-12-20", hit=False),
+                  srow("e", "CLN", 2, 6, "2026-12-26", lead=5), srow("f", "CLN", 3, 3, "2026-12-27", lead=8),
+                  srow("old", "STORM", 9, 9, "2026-12-16", issued="2026-12-15")])
+check("| Snow: forecast or reported 6\"+ | 4 | 3 | thin: counts only | — |" in one
+      and "| Snow: forecast or reported 1\"+ | 5 | 3 |" in one, "6\"+ and 1\"+ slices count rows and independent storms; thin slices print no statistic")
+check("| Snow 1\"+: lead 1 | 2 | 2 |" in one and "| Snow 1\"+: lead 2-3 | 1 | 1 |" in one and "| Snow 1\"+: lead 4-7 | 1 | 1 |" in one
+      and "in no lead slice (lead 0 or 8+ days): 1" in one,
+      "lead slices sit inside the 1\"+ slice (the dry row is in none), one storm counts once in each lead it was called at")
+check("6\"+ slice membership: both 2, forecast only 1, reported only 1" in one, "6\"+ membership: both, forecast only, reported only")
+check("1 such rows" in one, "the pre-Dec 17 row is counted as left out and is in no slice")
+twenty = slice_card([srow(f"r{i}", "STORM", 6, 6, "2026-12-20") for i in range(20)])
+check("| Snow: forecast or reported 6\"+ | 20 | 1 | description | 100% |" in twenty, "from 20 rows a slice prints statistics, marked description")
+spread = [srow(f"r{i}", "STORM", 6, 6, (dt.date(2026, 12, 20) + dt.timedelta(2 * i)).isoformat()) for i in range(30)]
+check("| Snow: forecast or reported 6\"+ | 30 | 30 | reading size |" in slice_card(spread), "30 rows in 30 storms is reading size")
+check("| Snow: forecast or reported 6\"+ | 30 | 1 | description |" in slice_card([srow(f"r{i}", "STORM", 6, 6, "2026-12-20") for i in range(30)]),
+      "30 rows in one storm stay a description")
+check("No counted rows issued from 2026-12-17 yet." in slice_card([srow("old", "STORM", 9, 9, "2026-12-16", issued="2026-12-15")]),
+      "only pre-Dec 17 rows: no slice is drawn")
+
+with tempfile.TemporaryDirectory() as tmp:  # end to end: the scorecard shows the slices on the new population only
+    t = pathlib.Path(tmp)
+    sf.load_reported = LOAD_REPORTED
+    rows = ("2026-12-16,STORM,2026-12-18,2026-12-18,0.30,0.15,0.55,7,medium,system,t,4,10,2026-12-19,2026-12-19\n"
+            "2026-12-17,STORM,2026-12-18,2026-12-18,0.30,0.15,0.55,6,medium,system,t,4,9,2026-12-19,2026-12-19\n")
+    setup(t, rows=rows, reported=rep("2026-12-19", "steamboat", 5))
+    run(t, dt.datetime(2026, 12, 20, 18, tzinfo=dt.timezone.utc))
+    c = card(t)
+    check("| Snow: every row | 2 |" in c and "| Snow: forecast or reported 6\"+ | 1 | 1 | thin: counts only |" in c
+          and "1 such rows" in c and "| Snow 1\"+: lead 1 | 0 | 0 |" in c and "| Snow 1\"+: lead 2-3 | 1 | 1 |" in c
+          and "Snow: lead 1 morning" not in c,
+          "end to end: the Dec 16 row is in the all-rows table, not the slices; the old lead rows are gone")
 
 print("all checks passed")

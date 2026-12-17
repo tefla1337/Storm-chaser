@@ -20,10 +20,11 @@ item when it's done (CLAUDE.md, "One home per fact").
       A. A `tests` workflow that runs `pipeline/test_*.py` on every PR touching `pipeline/` (the light review's
          merge rule needs it; today only `research-hrrr.yml` runs one test, on its own branch). It must install
          tesseract for `test_rrfs_save.py`. Light review.
-      B. Scorecard slices: "forecast or reported 6"+" at the scored stake (`ROADMAP.md` §1), "1"+" and lead
-         1, 2–3, 4–7 days, with the population's start date (rows before Dec 17 were logged under the old rule);
-         then fix the first reading's date, questions and the count that makes it a reading. **No hit rate is
-         read before B exists:** logging every forecast adds dry rows that hit by default. Full review.
+      B. Scorecard slices and the first reading: definitions in `pipeline/score_forecasts.py`'s header ("Slices",
+         "First reading"). **Sun Jan 10 2027 (monthly playbook review):** read the slice counts only (rows,
+         independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
+         slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
+         description. Its questions, minimum count and finding rule: the header. **No hit rate is read before then.**
       C. Re-read items 4 and 5's results under the season-by-season check (`ROADMAP.md` §3), as written. Full review.
       D. Later: a GO/WATCH/SKIP log scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.

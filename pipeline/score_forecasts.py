@@ -69,6 +69,66 @@ amount must be finite and nonnegative. A snow miss also carries a note on how th
 the same row did, kept separate; that too is a description (different place, calendar days). Per-storm rates use only a final call issued before the
 storm's first morning that covers all of it. Stakes differ by resort, so compare a site with itself.
 
+Slices (Dec 17 2026; TODO.md research-month item B, from the Dec 17 accuracy audit in IMPROVE.md). Written before
+any slice was computed on real rows. They split the counted system snow rows (own range, own mornings, every
+morning a verified report; blind rows never) so that the days that matter are not averaged in with dry days.
+  Population: rows issued on or after SLICE_FROM (2026-12-17), the first brief date under "log every forecast
+    amount" (pipeline/SCAN.md Write step 4; PR 45 merged 20:20 MT Dec 16, after that day's last brief). Earlier
+    rows were logged only when the most likely water was 0.15"+ or the site was at WATCH (from Dec 16 also the
+    three home mountains): a population chosen by the forecast, which leaves out exactly the low calls that
+    became big days. They are EXCLUDED from every slice, not kept as a separate slice: they are few, and a
+    separate table would invite a reading of a population the rule no longer produces. The scorecard prints how
+    many rows that leaves out; they stay in the all-rows, confidence and site tables.
+  6"+ slice ("forecast or reported 6"+"): a row is in it if its forecast most-likely snow (snow_ml) OR the
+    reported snow at the scored stake (obs.json "reports", primary entry) is 6" or more, both summed over the
+    row's own report mornings snow_from..snow_to. 6" is ROADMAP §1's Tier 3 bar ("worth the drive at 6"+
+    reported"). The forecast number is snow_ml, not the top of the range: snow_ml is the number the brief gives
+    as "most likely" and the one a drive decision rests on; snow_hi is the ~90th percentile, and slicing on it
+    would pull in calls that said 6" was a one-in-ten outcome (mostly low calls, the dry-hits-by-default
+    problem again). Membership is printed as both / forecast only / reported only (forecast only = we said
+    6"+ and it didn't come; reported only = it came and we didn't say 6"+).
+    A row with several report mornings is sliced on its total, so a 6"+ two-morning row need not be one 6"
+    morning; the forecast exists only as that total, and both sides are compared on the same mornings.
+  1"+ slice ("forecast or reported 1"+"): the same rule at 1". It is the "any snow" population.
+  Lead slices: lead = the MT calendar date of the row's first report morning (snow_from) minus the MT date the
+    row was issued (the brief date in forecasts.csv), in days; the clock time of issue is not used, so a 10 am
+    brief and a 7:50 pm chat issue the same day have the same lead (about 19 h and 9 h before a 5 am report).
+    This is the lead the scorer already stored on every snow row ("lead"). Slices: lead 1 (exactly 1), lead 2-3,
+    lead 4-7. Lead 0 or 8+ is in no lead slice (counted on the scorecard). Lead slices are taken INSIDE the 1"+
+    slice: with every forecast logged, rows under 1" both ways hit by default and would set every lead's rate.
+    A multi-morning row's lead is to its first morning only.
+  Independent storms: per region (SLICE_REGION, = backtest_score.REGION: Utah, Jackson, Colorado), a storm is a
+    run of consecutive report mornings on which at least one 1"+ row (above) of the population falls; a
+    morning with no such row ends the run. A row belongs to the storm holding its first morning (a 1"+ row's
+    mornings are all in one storm). Rows under 1" both ways belong to none. Each slice counts the distinct
+    storms among its own rows: one storm called at lead 1 and lead 3 is one storm in each lead slice, never
+    two in one. Same idea as research/PLAN.md §6's storm blocks and question 4's independent events.
+  Status column: under SLICE_THIN (20, ROADMAP §3's thin line) rows a slice prints counts only; from 20 rows it
+    prints statistics marked "description"; at READING_ROWS (30) rows and READING_STORMS (30) storms it is
+    marked "reading size". No status makes a result a finding: only the first reading does, under its rule.
+First reading (Dec 17 2026; the dated next action is in TODO.md item B). Fixed before any real slice was read.
+  Date: at the first monthly playbook review (about the 10th of the month) after the 6"+ slice reaches reading
+    size (30+ rows and 30+ independent storms); if it has not by Apr 30 2027 (season's end), on that date, as a
+    description. The Jan 10 2027 review reads the slice counts (rows, storms) only, no rate or error.
+  Questions, read in this order, each on its own slice; leads are never pooled:
+    1. 6"+: does the range hold on the days he'd drive for? Range hit rate against the stated ~80%.
+    2. 6"+: which way do the misses go? Bias (forecast minus reported), and forecast-only against reported-only
+       counts (said 6"+ and it didn't come, against came and we didn't say so).
+    3. 6"+: are we closer than the NBM's snow on the same rows (paired rows only)?
+    4. 1"+ by lead (1, 2-3, 4-7): do range hit and bias change with lead? Each lead slice on its own.
+    5. 1"+: the same as 1 on any snow day, as context for whether 6"+ days behave differently.
+  Minimum: a slice is read (questions 1-5) only at 30+ rows AND 30+ independent storms; under that it is
+    described (counts, and statistics from 20 rows) and no statement is made. About 30-40 storms put roughly
+    ±12-15 points around an 80% hit rate (IMPROVE.md, Dec 17 audit).
+  Finding vs description (ROADMAP §3's words): rows of one storm are not independent, so each storm casts one
+    vote, the majority of its rows in the slice (an even split is tied and dropped): hit or miss (question 1,
+    tested against 80%), over or under (question 2, against half), closer or not than the NBM (question 3,
+    against half; a row with no NBM pair has no vote). Exact two-sided binomial on the non-tied votes. A result
+    is a FINDING when the slice is at the minimum, has 20+ non-tied votes and P < 0.05; anything else is a
+    DESCRIPTION, stated with its counts. Question 4 compares lead slices only by their own findings, never by
+    reading a difference between two descriptions. A finding from one season is live evidence for a rule
+    card's recheck (ROADMAP §3), not a promotion on its own.
+
 RRFS rows (Dec 16 2026; Aybars, DECISIONS.md Dec 15). Optional 4th argument: a checkout of runs-<season> holding
 rrfs/ (pipeline/rrfs_save.py; its header has the stored row format). Without it nothing below runs and every
 output is what it was. The scorer builds the rows itself; nobody types them, and none goes in forecasts.csv.
@@ -673,6 +733,105 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     return scored, waiting, unscorable, windows
 
 
+# ---------------------------------------------------------------- slices (Dec 17 2026; rule in the header, "Slices")
+SLICE_FROM = dt.date(2026, 12, 17)   # first brief issued under "log every forecast" (PR 45, merged 20:20 MT Dec 16)
+SLICE_BIG = 6.0                      # ROADMAP §1 Tier 3: worth the drive at 6"+ reported at the scored stake
+SLICE_WET = 1.0                      # the 1"+ slice, and a storm morning
+SLICE_LEADS = (("lead 1", 1, 1), ("lead 2-3", 2, 3), ("lead 4-7", 4, 7))
+SLICE_THIN = 20                      # ROADMAP §3 thin line (as RRFS_THIN): under it a slice prints counts only
+READING_ROWS = 30                    # the first reading's minimum (header, "First reading")
+READING_STORMS = 30
+SLICE_REGION = {"CLN": "Utah", "JHRV": "Jackson", "GTFM": "Jackson", "STORM": "Colorado", "CABTP": "Colorado",
+                "SCEC2": "Colorado", "CO070": "Colorado", "SMASS": "Colorado"}   # = backtest_score.REGION (mirrored; tested)
+
+
+def slice_population(sysrows):
+    """(rows issued on or after SLICE_FROM, rows issued before it). Only the first are sliced."""
+    new = [x for x in sysrows if d(x["issued"]) >= SLICE_FROM]
+    return new, [x for x in sysrows if d(x["issued"]) < SLICE_FROM]
+
+
+def in_amount_slice(x, t):
+    """Forecast most-likely snow (snow_ml) or reported snow at the scored stake, over the row's report mornings,
+    at t inches or more."""
+    ml = num(x.get("snow_ml"))
+    return (ml is not None and ml >= t) or x["obs_snow"] >= t
+
+
+def lead_slice(lead):
+    """Name of the lead slice for a lead in days (first report morning's MT date minus the issue date), or None."""
+    for name, a, b in SLICE_LEADS:
+        if a <= lead <= b:
+            return name
+    return None
+
+
+def storm_ids(rows):
+    """key -> storm id for every row in the 1"+ slice. A storm is a run of consecutive report mornings in one
+    region on which some 1"+ row of `rows` falls; a morning with none ends the run. Rows under 1" both ways
+    belong to no storm."""
+    wet = {}
+    for x in rows:
+        if in_amount_slice(x, SLICE_WET):
+            reg = SLICE_REGION.get(x["site"], x["site"])
+            for n in range((x["snow_to"] - x["snow_from"]).days + 1):
+                wet.setdefault(reg, set()).add(x["snow_from"] + dt.timedelta(n))
+    start = {}
+    for reg, days in wet.items():
+        for day in sorted(days):
+            prev = day - dt.timedelta(1)
+            start[(reg, day)] = start[(reg, prev)] if prev in days else day
+    return {x["key"]: (SLICE_REGION.get(x["site"], x["site"]), start[(SLICE_REGION.get(x["site"], x["site"]), x["snow_from"])])
+            for x in rows if in_amount_slice(x, SLICE_WET)}
+
+
+def snow_stats(xs):
+    """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
+    paired = [x for x in xs if x["nbm_err"] is not None]
+    nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
+          f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
+          if paired else "no NBM pairs")
+    return [pct(len(xs), sum(1 for x in xs if x["hit"])), f"{st.mean(x['width'] for x in xs):.1f}",
+            f"{st.mean(x['iscore'] for x in xs):.1f}", f"{st.mean(abs(x['err']) for x in xs):.1f}",
+            f"{st.mean(x['err'] for x in xs):+.1f}", nb]
+
+
+def slice_section(sysrows):
+    """The scorecard's slices: counted system rows issued from SLICE_FROM. Definitions in the header."""
+    new, old = slice_population(sysrows)
+    out = ["", f"### Slices (rows issued from {SLICE_FROM}; definitions and the reading rule: `pipeline/score_forecasts.py` header, \"Slices\")",
+           f"Rows issued before {SLICE_FROM} were logged under the old rule (only most likely water 0.15\"+ or WATCH; "
+           f"from Dec 16 the home mountains too) and are in no slice: {len(old)} such rows, still in the tables above. "
+           f"A slice under {SLICE_THIN} rows prints counts only. Every slice is a description until the first reading "
+           f"(`TODO.md`), and is read there only at {READING_ROWS}+ rows and {READING_STORMS}+ independent storms."]
+    if not new:
+        return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
+    storms = storm_ids(new)
+    wet = [x for x in new if in_amount_slice(x, SLICE_WET)]
+    slices = [(f"Snow: forecast or reported {SLICE_BIG:g}\"+", [x for x in new if in_amount_slice(x, SLICE_BIG)]),
+              (f"Snow: forecast or reported {SLICE_WET:g}\"+", wet)]
+    slices += [(f"Snow {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name]) for name, _, _ in SLICE_LEADS]
+    out += ["", "| Slice | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for title, xs in slices:
+        k = len({storms[x["key"]] for x in xs})
+        if len(xs) < SLICE_THIN:
+            status, cells = "thin: counts only", ["—"] * 6
+        else:
+            status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
+            cells = snow_stats(xs)
+        out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
+    for t in (SLICE_BIG, SLICE_WET):
+        xs = [x for x in new if in_amount_slice(x, t)]
+        ml = [x for x in xs if (num(x.get("snow_ml")) or 0) >= t]
+        both = sum(1 for x in ml if x["obs_snow"] >= t)
+        out.append(f"- {t:g}\"+ slice membership: both {both}, forecast only {len(ml) - both}, "
+                   f"reported only {len(xs) - len(ml)}.")
+    outside = sum(1 for x in wet if lead_slice(x["lead"]) is None)
+    out.append(f"- {SLICE_WET:g}\"+ rows in no lead slice (lead 0 or 8+ days): {outside}.")
+    return out
+
+
 def snow_section(scored, waiting, unscorable, windows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
@@ -687,16 +846,9 @@ def snow_section(scored, waiting, unscorable, windows=()):
         out.append("No ranged snow forecasts scored yet.")
     else:
         def block(title, xs):
-            n, hits = len(xs), sum(1 for x in xs if x["hit"])
-            if not n:
+            if not xs:
                 return f"| {title} | 0 | — | — | — | — | — | — |"
-            paired = [x for x in xs if x["nbm_err"] is not None]
-            nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
-                  f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
-                  if paired else "no NBM pairs")
-            return (f"| {title} | {n} | {pct(n, hits)} | {st.mean(x['width'] for x in xs):.1f} | "
-                    f"{st.mean(x['iscore'] for x in xs):.1f} | {st.mean(abs(x['err']) for x in xs):.1f} | "
-                    f"{st.mean(x['err'] for x in xs):+.1f} | {nb} |")
+            return f"| {title} | {len(xs)} | " + " | ".join(snow_stats(xs)) + " |"
         # Storms and their final calls come from every issued window; a final call then counts only if
         # that same row is scored and counted. An update can't be promoted because the full call lost its report.
         storms, issued_finals = final_calls([w for w in windows if w["source"] == "system"], "snow_from", "snow_to")
@@ -709,10 +861,6 @@ def snow_section(scored, waiting, unscorable, windows=()):
             xs = [x for x in sysrows if x["conf"].strip().lower().startswith(c[:3])]
             if xs:
                 out.append(block(f"Snow: confidence {c}", xs))
-        for name, a, b in (("Snow: lead 1 morning", 0, 1), ("Snow: lead 2-3", 2, 3), ("Snow: lead 4+", 4, 99)):
-            xs = [x for x in sysrows if a <= x["lead"] <= b]
-            if xs:
-                out.append(block(name, xs))
         for s in sorted({x["site"] for x in sysrows}):
             xs = [x for x in sysrows if x["site"] == s]
             out.append(block(f"Snow: {s} ({xs[0]['resort']})", xs))
@@ -732,6 +880,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
         blind = [x for x in scored if x["counted"] and x.get("source") == "blind"]
         if blind:
             out.append(block("Snow: blind second forecaster", blind))
+        out += slice_section(sysrows)
     pws = [x for x in scored if x["pw_counted"] and (x.get("source") or "system") == "system"]
     if pws:
         both = [x for x in pws if x["fc_ratio"] and x["obs_ratio"]]
