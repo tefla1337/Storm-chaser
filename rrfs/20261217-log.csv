@@ -33,3 +33,8 @@ run_utc,site,part,status,detail
 2026121712,STORM,B,unverified,"part A lacks f054 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026121712,*,H,fetch,requests=12 MB=4.2
 2026121712,*,H,done,"requests=12 MB=4.2 fetches=1 leads=1,23,24,25"
+2026121718,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026121718,*,A,fetch,requests=236 MB=64.7
+2026121718,*,A,done,"requests=236 MB=64.7 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121718,*,H,fetch,requests=6 MB=2.4
+2026121718,*,H,done,"requests=6 MB=2.4 fetches=1 leads=14,38"
