@@ -21,6 +21,10 @@ process, advocate.
   `fetch_plumes.py`, `fetch_utah_text.py` and any other weather.utah.edu fetcher an SSL context with the normal bundle plus
   `pipeline/certs/emsign-root-ca-g1.pem`, and make a failed text fetch fail the step (or the freshness check)
   rather than pass silently. (Claude, Dec 17)
+  Afternoon Dec 17: intermittent, not total. The 00:21Z run still failed both text fetches, yet the branch has the
+  12z plume images (`ens/2026121712`, all nine sites) and lake-effect text through GFS 18z from other runs. From the
+  cloud shell, `utah_get.sh` with the emSign root fetched the Alta page fine at 00:25Z (still the 00z run; the 12z
+  text hadn't posted). Consistent with some runners or some server nodes sending a chain without the emSign path.
 - [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
   runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
   15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a
