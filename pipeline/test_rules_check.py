@@ -154,6 +154,13 @@ def cited_cell_that_stops_passing_is_a_demote():
     edit(os.path.join(m, "playbook", "model-trust.md"), "#cellA; live",
          "#cellA; live: none]` `[backtest: n=36, research/backtest.md#cellB; live")
     assert not cand(run(main=m, cells=bad), "demote:model-trust#utah/card-c")
+    # a failing cell plus an unknown one (not in cells.csv) and none passing: still a demote; unknown only holds
+    # when no cited cell was read (PR 62 review round 2)
+    m2 = copy_main()
+    edit(os.path.join(m2, "playbook", "model-trust.md"), "#cellA; live",
+         "#cellA; live: none]` `[backtest: n=36, research/backtest.md#cellZ; live")
+    c2 = cand(run(main=m2, cells=bad), "demote:model-trust#utah/card-c")
+    assert c2 and "cellA:" in c2[0]["note"] and "cellZ" in c2[0]["note"]
 
 
 @test

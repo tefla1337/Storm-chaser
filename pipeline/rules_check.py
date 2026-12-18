@@ -784,7 +784,7 @@ def run(a):
         elif na >= nf >= 1:
             disp = dict(base, kind="rewrite-or-demote", key=f"rewrite-or-demote:{c['key']}", to=None)
         elif c["stated"] in ("working", "trusted") and floor < RANK[c["stated"]]:
-            if cell_unknown and not cell_pass:
+            if cell_unknown and not cell_pass and not cell_fail:
                 tried.append(dict(base, kind="demote", key=f"demote:{c['key']}", to=lad["held"],
                                   lacks="cited cell(s) unknown (" + ", ".join(cell_unknown) + "): no demote until a "
                                         "cell is read and fails"))
@@ -793,6 +793,8 @@ def run(a):
                 note = ("passing cell(s) hold it at working: " + ", ".join(cell_pass) if cell_pass else
                         "cited cell(s) fail: " + "; ".join(f"{x}: {cell_results[x][1]}" for x in cell_fail)
                         if cell_fail else "")
+                if cell_fail and cell_unknown:
+                    note += "; also cited, unknown: " + ", ".join(cell_unknown)
                 fp = lad["fingerprint"] + "".join(f"-{x}:{fingerprint_cell(cells[x])}" for x in cell_pass + cell_fail)
                 disp = dict(base, kind="demote", key=f"demote:{c['key']}", to=to, note=note, fingerprint=fp)
         elif RANK[lad["earned"]] > RANK[c["stated"]]:
