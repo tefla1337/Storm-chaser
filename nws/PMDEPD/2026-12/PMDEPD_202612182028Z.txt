@@ -1,0 +1,109 @@
+FXUS02 KWBC 182028
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+328 PM EST Fri Dec 18 2026
+
+Valid 12Z Mon Dec 21 2026 - 12Z Fri Dec 25 2026
+
+
+...Multi-phase winter storm system traverses the CONUS next week 
+with a powerful low tracking over the Midwest/Great Lakes. A wide 
+range of weather hazards are expected to disrupt Christmas-related 
+travel at times...
+
+
+...Overview...
+
+Amplified pattern next week with a trough over the West Monday
+with a powerful low developing off the base of the trough over the
+southern Plains Tuesday with a rapid intensification as it reaches
+the Midwest Tuesday night and the western Great Lakes Wednesday.  
+Related rain and mountain snows persist across the West into
+Tuesday with powerful wind. Widespread rain ahead of this system
+develops Tuesday night over the lower Mississippi Valley the
+lifting from the Southeast up the Eastern Seaboard Wednesday into
+Thursday. Heavy snow should develop in a stripe from the southern
+Plains to the Upper Midwest Tuesday night/Wednesday. The 
+associated strong cold front will transition temperatures from well
+above normal to below normal from west to east as the week 
+progresses. Another shortwave into the Northwest on Wednesday night
+brings renewed rain and high mountain snow threats.
+
+
+...Guidance/Predictability Assessment...
+
+The key weather feature is the transition of the deep trough over
+the West sending a potent southern stream driven wave midweek from
+the southern Rockies through the Great Lakes. This is a powerful
+system with understandable differences in deterministic and ai
+guidance in the Day 4-6 timeframe. The EC-AIFS has trended farther
+north/west with the low track up the Midwest while also having a
+more progressive cold front sweeping across the East. The WPC
+forecast utilized the EC-AIFS to provide detail to the NBM,
+in particular for PoP/QPF. The surface pressure forecast is a
+blend of the EC/EC-AIFS with some GFS and AI-GFS. This will be a
+deep system with a huge wind field and broad precip impacts both
+heavy rain and snow and impact Christmas travel. 
+
+
+...Weather/Hazards Highlights...
+
+As the trough moves over the Rockies Tuesday, the rain/mountain 
+snow and wind tapers off over the West while the Plains/central
+U.S. becomes very active. Leading southerly flow and Gulf moisture
+on leads to widespread moderate to heavy rainfall and possibly 
+severe thunderstorms across the south- central U.S. through much 
+of the Eastern Seaboard Tuesday night into Thursday. Heavy bands of
+snow develop on the back side of the low Tuesday night through
+Wednesday along a swath from the southern Plains through the Upper
+Midwest. Prolonged wrap around/lake effect snow is possible behind
+the low system over the Great Lakes Wednesday night through
+Thursday. A broad and strong wind field will accompany this
+particularly deep low, especially across the north- central U.S. 
+into the Northeast, with the cold front moving off the East Coast 
+Thursday night. 
+
+Another shortwave shifts into the Northwest Wednesday night. This 
+will bring another round of moderate to locally heavy rainfall 
+across the Pacific Northwest with higher mountain snows in the 
+Cascades and northern Rockies Thursday, then the Sierra Nevada by
+Friday.
+
+Much above average temperatures by 15 to 25 degrees traverse the 
+central U.S. to the East Tuesday/Wednesday ahead of the cold 
+front. Temperatures will be more like October as highs in the 50s 
+and 60s shift through the Ohio Valley will into New England. Then 
+behind the strong cold front, below average temperatures spread 
+from the West to the south in the mid to late parts of next week.
+This includes mid-20s min temps in the Deep South by Thursday
+night.
+
+
+Jackson
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+$$
