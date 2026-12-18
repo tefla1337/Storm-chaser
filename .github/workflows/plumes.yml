@@ -19,6 +19,10 @@ jobs:
   archive:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # fetch_plumes.py and fetch_utah_text.py append weather.utah.edu SSL/connection failures here (outside
+      # the archive, so never published); the last step fails the job on them (pipeline/utah_ssl.py).
+      UTAH_FAILURES: ${{ github.workspace }}/utah-failures.txt
     steps:
       - name: Check out main (script and site list)
         uses: actions/checkout@v5
@@ -77,4 +81,15 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add -A
             git diff --cached --quiet || { git commit -q -m "Storm archive $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q "$REPO" "HEAD:$B"; }
+          fi
+
+      # Dec 17 2026: weather.utah.edu failed SSL verification for hours while every run reported success.
+      # Runs last, after the publish, so whatever was fetched is still published; a 404 (run not posted yet)
+      # never counts, only SSL or connection errors (pipeline/utah_ssl.py).
+      - name: Fail if weather.utah.edu could not be reached
+        run: |
+          if [ -s "$UTAH_FAILURES" ]; then
+            echo "::error::weather.utah.edu fetches failed with SSL or connection errors; the archive was published without them."
+            cat "$UTAH_FAILURES"
+            exit 1
           fi

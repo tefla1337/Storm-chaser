@@ -421,7 +421,8 @@ and say how close the match is.
    different window gets no row, never a converted one. One row per source, site and window on each issue day.
    The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule
    (the `nws` rows still come from the point forecast; the discussions' numbers are zone-wide and stay in the log
-   only). How they are scored (one-sided bounds, pairing with our row, kept out of our tallies): the header of
+   only). How they are scored (one-sided bounds, pairing with our row, our slices on each source's own rows, kept
+   out of our tallies and slices): the header of
    `pipeline/score_forecasts.py`.
    **Feedback.** Per forecast: when our most likely sits outside the expert's range, or differs from their
    middle by more than a third, the brief says why in one line. Per method: each expert is scored over time

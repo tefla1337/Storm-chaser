@@ -7,7 +7,9 @@ Covers: an expert row with blank water is scored on its snow and doesn't stop th
 of every system tally, the storms, the version lines, the latest table and the "no forecast logged" list; pairing
 picks the last system row in file order for the same issue day, site and mornings; every source gets its own
 block and opensnow-model lands in the model block beside NBM; one-sided bounds; the ledger-key rules; labels may be
-blank on these rows; and system and blind output is unchanged byte for byte when expert rows are added."""
+blank on these rows; system and blind output is unchanged byte for byte when expert rows are added, our Slices
+table included (rows issued from Dec 17, at reading size); and each source gets our slices, status and membership
+lines on its own rows, in a table rules_check never takes for ours."""
 import contextlib
 import csv
 import datetime as dt
@@ -207,8 +209,10 @@ with tempfile.TemporaryDirectory() as tmp:
           and "vs NBM 3.0" in models, "opensnow-model lands in the model block beside NBM (8 called, 8 reported)")
     lin = experts.split("(`linden`)**")[1].split("**")[0]
     check("| every row | 1 | — | — | — | 1 of 1 | — | — |" in lin, "a lone low end (\"6+\") is scored as held, nothing else")
-    check("| lead 2-3 | 1 |" in experts and "| STORM (steamboat) | 1 |" in experts,
-          "the system block's lead and site slices are used")
+    check("| every row | 1 |" in experts and "| STORM (steamboat) | 1 |" in experts and "| lead " not in experts,
+          "the system block's every-row and site lines are used; the old ad hoc lead lines are gone (leads are slices now)")
+    check("Slices: rows issued from 2026-12-17; rows issued before it in no slice: 1." in experts and "| Source slice |" not in experts,
+          "rows issued before SLICE_FROM are in no source slice, as for ours")
 
 # ---------------------------------------------------------------- key rules and labels
 with tempfile.TemporaryDirectory() as tmp:
@@ -232,6 +236,72 @@ with tempfile.TemporaryDirectory() as tmp:
     hi = [e for e in s if e["source"] == "opensnow-model"][0]
     check(hi["obs_snow"] == "8.0" and hi["counted"] == "True" and "0 of 1" in c.split("(`opensnow-model`)**")[1],
           "a lone high end (\"up to 3\") that was beaten is scored as not held")
+
+# ---------------------------------------------------------------- slices: ours unchanged, each source gets the same slices
+import rules_check  # noqa: E402
+
+FakeNow.at = dt.datetime(2027, 3, 1, 18, tzinfo=dt.timezone.utc)
+D0 = dt.date(2026, 12, 17)
+sys_rows, ex_rows, reps = "", "", ""
+for n in range(60):   # issued D0+n for the next morning (lead 1); even n a 6"+ call, odd n a dry call and a dry morning
+    iss, mor = D0 + dt.timedelta(n), D0 + dt.timedelta(n + 1)
+    big = n % 2 == 0
+    ml, lo, hi, fell = (6, 3, 9, 8 if n % 4 == 0 else 4) if big else (1, 0, 2, 0)
+    sys_rows += row(iss, "STORM", iss, iss, ml, lo, hi, "system", mor, mor, labels="m1,fable-5.2/scan")
+    reps += rep(mor, "steamboat", fell)
+    if big:
+        ex_rows += ex("opensnow", 7, 5, 10, issued=iss, frm=mor, to=mor) + ex("nws", "", 6, "", issued=iss, frm=mor, to=mor)
+    if n < 6:
+        ex_rows += ex("opensnow-model", 12, "", "", issued=iss, frm=mor, to=mor)
+
+
+def setup_slices(t, rows_):
+    setup(t, rows_)
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + reps)
+
+
+with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tempfile.TemporaryDirectory() as c_:
+    ta, tb, tc = pathlib.Path(a), pathlib.Path(b), pathlib.Path(c_)
+    setup_slices(ta, sys_rows)
+    setup_slices(tb, sys_rows + ex_rows)
+    setup_slices(tc, ex_rows)
+    run(ta), run(tb), run(tc)
+    ca, cb, cc = card(ta), card(tb), card(tc)
+    ours = ca.split("### Slices")[1].split("###")[0]
+    check("| Snow: forecast or reported 6\"+ | 30 | 30 | reading size |" in ours
+          and "| Snow 3\"+: lead 1 | 30 | 30 | reading size |" in ours,
+          "fixture: our 6\"+ and 3\"+ lead 1 slices reach reading size with statistics (30 rows, 30 storms)")
+    check(ca.split("## Water at SNOTEL")[0].rstrip() == cb.split("## Experts and outside models")[0].rstrip()
+          and ca.split("## Water at SNOTEL")[1] == cb.split("## Water at SNOTEL")[1],
+          "with 60+ expert and model rows added, every system slice, count, status, membership line and the first-reading "
+          "text are byte-identical to the run without them")
+    check(rules_check.parse_slices(ca) == rules_check.parse_slices(cb)
+          and rules_check.first_reading(rules_check.parse_slices(cb), [])["state"] == "due",
+          "rules_check reads the same Slices table (ours) with expert rows present")
+    check(rules_check.parse_slices(cc) is None and "| Source slice |" in cc,
+          "a card with expert slices only has no Slices table for rules_check: an expert's 6\"+ can't trigger our first reading")
+    os_ = cb.split("(`opensnow`)**")[1].split("**")[0]
+    check("| Snow: forecast or reported 6\"+ | 30 | 30 | reading size | 50% (n=30) |" in os_
+          and "| Snow: forecast or reported 12\"+ | 0 | 0 | description only (never graded) | — |" in os_
+          and "| Snow 3\"+: lead 2-3 | 0 | 0 | thin: counts only | — |" in os_
+          and "- 6\"+ slice membership: both 15, forecast only 15, reported only 0." in os_,
+          "an expert gets our slices, storms, status and membership lines on its own rows (7 called; 8 or 4 fell)")
+    nws = cb.split("(`nws`)**")[1].split("**")[0]
+    check("| Snow: forecast or reported 6\"+ | 15 | 15 | thin: counts only | — |" in nws
+          and "| Snow: forecast or reported 3\"+ | 30 | 30 | reading size | — | — | — | 15 of 30 |" in nws,
+          "a one-sided row with no most likely enters a slice on its report only; one end held is shown")
+    mod = cb.split("(`opensnow-model`)**")[1]
+    check("| Snow: forecast or reported 12\"+ | 6 | 1 | description only (never graded) | — |" in mod
+          and "- 12\"+ slice membership: both 0, forecast only 6, reported only 0." in mod,
+          "the 12\"+ slice is never graded for a source either; storms come from the source's own 3\"+ rows "
+          "(six 12\" calls on six straight mornings: one storm)")
+    check("Our first-reading rule applies unchanged" in cb and "doesn't bring it forward" in cb,
+          "the expert section states that our first-reading rule governs its slices")
+    sl = sf.slice_section([x for x in sf.score_snow(
+        [r for r in csv.DictReader(l for l in (tb / "main/live/forecasts.csv").open() if not l.startswith("#"))],
+        tb / "main", tb / "obs", tb / "flow", FakeNow.at, {})[0] if x["counted"] and sf.source_of(x) == "system"])
+    check("\n".join(sl) in ca, "the Slices section is built from system rows only (slice_section on source system)")
+FakeNow.at = T19
 
 # ---------------------------------------------------------------- our rows keep today's water rule
 with tempfile.TemporaryDirectory() as tmp:
