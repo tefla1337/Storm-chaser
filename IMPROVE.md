@@ -12,7 +12,7 @@ process, advocate.
 - [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
   under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
   rescored (d423dcb) paired rows ours closer 29, NBM 23 (n=80), mean miss 1.6" against 1.7"; 6"+ slice 13 against
-  13 (26 paired rows), 3.8" each; 43 of 80 of our numbers within 0.5" of NBM's (first scoring, history: 33–30 of 100). In the 6"+ slice (n=49, 22 storms) 19 rows
+  13 (26 paired rows), 3.8" each; 43 of 80 of our numbers within 0.5" of NBM's (first scoring, history: 59 of 100). In the 6"+ slice (n=49, 22 storms) 19 rows
   were reported only against 9 forecast only, the range held on 32, and 12"+ was reported on 13 rows with our most
   likely there on 3. Where our 6"+ number went under NBM's it was further off on 8 rows and closer on 5 (rescore). Against
   it: thin packets (no experts, ensembles or point forecast), one model, seasons pointing three ways, Jackson and
