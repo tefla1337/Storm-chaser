@@ -46,6 +46,15 @@ process, advocate.
   this is the main way an obs run is still lost. Proposal (light-review plumbing): give each request a hard total
   deadline (e.g. run it in a thread and give up after 90 s) and print which station it was on, so a hang becomes
   a logged retry instead of a cancelled run. (Claude, Dec 17)
+- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** Dec 17 (Utah ensemble scoring PR): which run
+  counts for a lead assumes the Alta text page posts with the pictures (pictures: 11.0-16.4 h after the run, 13 runs);
+  its own posting time is not logged, and in daylight time (from Mar 14 2027) a 00z posted after 16 h was not on
+  screen by the 10:00 MDT brief; known-late runs cannot be excluded until it is. The 24 h is also differences of
+  cumulative percentiles, not each member's 24 h: since the Dec 18 revision (ChatGPT review) the median change is
+  scored as a proxy, crossed rows are kept, and no range is graded. Proposal: log the text page's Last-Modified in
+  `publish-times.csv` (one line in `fetch_utah_text.py`) before Mar 14 and drop as-of pairs whose run posted after
+  the issue time; store member increments (or the page's daily quantiles, if it has them) to grade a range.
+  (Claude, Dec 17; updated Dec 18)
 - [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
   PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
   alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a

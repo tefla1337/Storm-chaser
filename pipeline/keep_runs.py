@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
 """Copy the flow lane's reduced run files into a season archive that is never pruned.
 
-Usage: keep_runs.py <flow checkout> <archive checkout>
+Usage: keep_runs.py <flow checkout> <archive checkout> [<plumes checkout>]
 
 The `flow` branch keeps `runs/<model>/<stamp>.json` for 7 days (fetch_flow.py, fetch_nbm.py). Nobody else
 archives ensemble forecasts for our points (archive probe, Dec 15 2026), so each run that ages out is gone.
 This copies every run file into the archive and never deletes one there. A file already archived is
 replaced only by a valid, different copy from `flow` (fetch_flow can rewrite a run while it is the newest).
 Reads nothing from the network. Exit 1 if `flow` holds no run files (a broken checkout must not publish).
+
+Utah Snow Ensemble text (Dec 17 2026; Aybars: score the plumes, Alta first). With a third argument, a checkout
+of `plumes` holding `text/alta/<YYYYMMDDHH>.json` (fetch_utah_text.py; kept 7 days there), every run file is
+also copied to `utah/alta/<YYYYMMDDHH>.json` here and never deleted. APPEND-ONLY: the first valid copy of a run
+is the one kept; a later copy that differs is not written, only counted ("differs") and printed, so a score
+built on a run can never change under it. Valid = JSON whose "run" is the file name and whose six tables
+(fetch_utah_text.TABLES) each carry Min..Max rows as long as their times. A missing or empty plumes checkout
+copies nothing and fails nothing (the flow copy above is unaffected). score_forecasts.py reads these files
+("Utah Snow Ensemble rows" in its header).
 """
 import json, os, shutil, sys
+
+TEXT_SITES = ("alta",)   # text/<site>/ on plumes: fetch_utah_text.py writes Alta only (no other site has a text page)
+TEXT_TABLES = ("water_total", "snow_total", "water_6h", "snow_6h", "slr", "wetbulb_ft")   # = fetch_utah_text.TABLES
+TEXT_ROWS = ("Min", "P10", "P25", "P50", "P75", "P90", "Max")                             # = fetch_utah_text.ROWS
 
 
 def keep(flow_dir, archive_dir):
@@ -45,11 +58,62 @@ def keep(flow_dir, archive_dir):
     return {"seen": seen, "added": added, "replaced": replaced, "unreadable": bad}
 
 
+def text_run_ok(name, raw):
+    """True if raw is a whole parsed Utah text run named name (YYYYMMDDHH.json)."""
+    try:
+        j = json.loads(raw)
+        if not name.endswith(".json") or j.get("run") != name[:-5] or len(j["run"]) != 10 or not j["run"].isdigit():
+            return False
+        for t in TEXT_TABLES:
+            times, rows = j["tables"][t]["times"], j["tables"][t]["rows"]
+            if not times or tuple(rows) != TEXT_ROWS or any(len(rows[k]) != len(times) for k in TEXT_ROWS):
+                return False
+        return True
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def keep_text(plumes_dir, archive_dir):
+    """Copy plumes text/<site>/*.json to utah/<site>/ (append-only: the first valid copy is kept)."""
+    added = same = differs = bad = seen = 0
+    for site in TEXT_SITES:
+        src_dir = os.path.join(plumes_dir, "text", site)
+        for name in sorted(os.listdir(src_dir)) if os.path.isdir(src_dir) else []:
+            if not name.endswith(".json"):
+                continue
+            seen += 1
+            with open(os.path.join(src_dir, name), "rb") as fh:
+                raw = fh.read()
+            if not text_run_ok(name, raw):
+                bad += 1
+                continue
+            dst = os.path.join(archive_dir, "utah", site, name)
+            if os.path.exists(dst):
+                with open(dst, "rb") as fh:
+                    old = fh.read()
+                if old == raw:
+                    same += 1
+                elif text_run_ok(name, old):
+                    differs += 1
+                    print(f"keep_text: {site}/{name} on plumes differs from the kept copy; the kept copy stays")
+                else:
+                    differs += 1   # a kept file that is not valid is never overwritten either: it is reported
+                    print(f"::warning::keep_text: kept {site}/{name} is not a valid run; left as it is")
+                continue
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(dst, "wb") as fh:
+                fh.write(raw)
+            added += 1
+    return {"seen": seen, "added": added, "same": same, "differs": differs, "unreadable": bad}
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     out = keep(sys.argv[1], sys.argv[2])
     print(json.dumps(out))
+    if len(sys.argv) == 4:
+        print(json.dumps({"utah_text": keep_text(sys.argv[3], sys.argv[2])}))
     if out["seen"] == 0:
         print("::error::keep_runs: the flow checkout has no run files; nothing published")
         sys.exit(1)

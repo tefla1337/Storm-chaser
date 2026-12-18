@@ -2,7 +2,7 @@
 """Tests for keep_runs.py (run: python3 pipeline/test_keep_runs.py)."""
 import json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
-from keep_runs import keep
+from keep_runs import keep, keep_text
 
 
 def w(path, text):
@@ -31,3 +31,38 @@ with tempfile.TemporaryDirectory() as t:
     assert json.load(open(f"{arch}/runs/a/2026121506.json"))["own_until"] == "x"  # good copy survives
     assert keep(os.path.join(t, "empty"), arch)["seen"] == 0         # caller exits 1 on this
 print("keep_runs: all tests pass")
+
+
+def text_run(run, extra=0.0, short=False):
+    times = ["2026-12-15T06:00Z", "2026-12-15T12:00Z"]
+    rows = {k: [0.0, 1.0 + extra] for k in ("Min", "P10", "P25", "P50", "P75", "P90", "Max")}
+    if short:
+        rows["P50"] = [0.0]
+    tabs = {t: {"times": times, "rows": rows} for t in ("water_total", "snow_total", "water_6h", "snow_6h", "slr", "wetbulb_ft")}
+    return json.dumps({"run": run, "point": "p", "tables": tabs})
+
+
+# Utah Snow Ensemble text runs (Dec 17 2026): plumes text/alta/ -> utah/alta/, append-only, first copy kept.
+with tempfile.TemporaryDirectory() as t:
+    pl, arch = os.path.join(t, "plumes"), os.path.join(t, "arch")
+    w(f"{pl}/text/alta/2026121500.json", text_run("2026121500"))
+    w(f"{pl}/text/alta/2026121512.json", text_run("2026121512"))
+    w(f"{pl}/text/lake/2026121500.txt", "lake text")
+    assert keep_text(pl, arch) == {"seen": 2, "added": 2, "same": 0, "differs": 0, "unreadable": 0}
+    assert not os.path.exists(f"{arch}/utah/lake") and not os.path.exists(f"{arch}/text")   # Alta's runs only
+    assert keep_text(pl, arch)["added"] == 0 and keep_text(pl, arch)["same"] == 2          # idempotent
+    os.remove(f"{pl}/text/alta/2026121500.json")                                           # plumes prunes at 7 days
+    keep_text(pl, arch)
+    assert json.load(open(f"{arch}/utah/alta/2026121500.json"))["run"] == "2026121500"     # the archive never deletes
+    w(f"{pl}/text/alta/2026121512.json", text_run("2026121512", extra=2.0))               # the page rewrote a run
+    r = keep_text(pl, arch)
+    assert r["differs"] == 1 and r["added"] == 0
+    assert json.load(open(f"{arch}/utah/alta/2026121512.json"))["tables"]["snow_total"]["rows"]["P50"][1] == 1.0  # first copy kept
+    w(f"{pl}/text/alta/2026121600.json", text_run("2026121600")[:-5])                     # truncated
+    w(f"{pl}/text/alta/2026121612.json", text_run("2026121600"))                          # run is not the file name
+    w(f"{pl}/text/alta/2026121700.json", text_run("2026121700", short=True))              # a row shorter than its times
+    r = keep_text(pl, arch)
+    assert r["unreadable"] == 3 and r["added"] == 0
+    assert not os.path.exists(f"{arch}/utah/alta/2026121600.json")
+    assert keep_text(os.path.join(t, "none"), arch)["seen"] == 0                           # no plumes checkout: nothing, no error
+print("keep_runs: Utah text tests pass")
