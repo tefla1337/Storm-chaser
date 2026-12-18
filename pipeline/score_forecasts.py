@@ -344,13 +344,14 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
   Site and stake: CLN, scored against the same report as the system's Alta rows: obs.json "reports" primary entry
     (alta, the Collins study plot), read by snow_obs for that one morning; counted only when the morning is kind
     "reported" on window "report" (verified_report), as every other snow row.
-  Most likely and range: most likely = the median (P50); range = P10 to P90, an 80% range like the brief's lo-hi, so
-    ~80% should hit and the interval score uses ALPHA. The 24 h amount for a window [S, E] is each statistic's
-    cumulative value at E minus its value at S (at S = the run's start, 0). That is the difference of cumulative
-    percentiles, not the percentile of each member's 24 h amount: exact only when S is the run's start, otherwise an
-    approximation (members wet before S need not be the ones wet after). Every member's total only grows, so each
-    difference is >= 0 up to rounding. A row whose differences are not in order (P10 <= P50 <= P90), or fall below
-    zero, or miss a value at S or E, is not built: a note, never a repaired value.
+  Most likely, and no range (revised Dec 18 on ChatGPT's review): most likely = dP50, the cumulative P50 at E minus
+    at S (at S = the run's start, 0): a proxy for the median of the members' 24 h amounts, not that median (exact
+    only when S is the run's start; members wet before S need not be the ones wet after: 41 members 0 -> 20" and 41
+    at 10 -> 10" give dP10 = dP50 = dP90 = 10" while no member gained 10"). dP10 and dP90 are kept in the ledger
+    (lo, hi) as recorded, not as a range: they are no 80% interval and can cross (the Dec 12 00z run for Dec 16:
+    0.7 / 1.4 / 0.0"). No range hit, width or interval score is computed or printed for these rows until member
+    increments or direct daily quantiles are stored. A row needs dP50 at S and E, >= 0 (each member's total only
+    grows); crossed outer differences never drop it. Else no row: a note, never a repaired value.
   Window (the 24 h boundary): the stake's report window, from its report time (obs.json report_mt) on M-1 to the same
     clock on M (report_window, the RRFS rows' own function). The ensemble is stored every 6 h only, so each end is
     moved to the nearest stored step (00/06/12/18Z) if that is at most UTAH_MAX_SHIFT_H (2 h) away; otherwise no row.
@@ -367,9 +368,10 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     is ~6 h in).
     The 16 h: the plumes branch's publish-times.csv logs the Utah site's Last-Modified for the ensemble pictures,
     11.0-16.4 h after the run start for 00z (7 runs) and 11.0-16.2 h for 12z (6 runs), Dec 9-17 2026; the text page's own
-    posting time is not logged (it is fetched in the same job and assumed to post with the pictures). A run posted
-    after 16 h still counts in MST (the 10:00 brief is 17 h after 00z); in daylight time (from Mar 8 2027) a 00z run
-    posted 16-17 h after its start was on screen only after 10:00 MDT. If the chosen run is not in the archive (the
+    posting time is not logged (it is fetched in the same job and ASSUMED to post with the pictures; printed as
+    assumed on the card). A run posted after 16 h still counts in MST (the 10:00 brief is 17 h after 00z, past every
+    posting seen); in daylight time (from Mar 14 2027) a 00z run posted 16-17 h after its start was on screen only
+    after 10:00 MDT, and no known-late run can be excluded until the text page's posting time is logged (IMPROVE). If the chosen run is not in the archive (the
     page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
   NBM beside it: the snapshot rule of the system's rows, at the same issue time. Snapshot = the newest runs/nbm/
     <YYYYMMDDHHMM>.json on runs-<season> fetched at or before 10:00 MT on M - L and on that MT date (else no pair: an
@@ -944,13 +946,18 @@ def storm_ids(rows):
             for x in rows if in_amount_slice(x, SLICE_WET)}
 
 
-def snow_stats(xs, closer="we're closer"):
-    """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
+def nbm_cell(xs, closer="we're closer"):
+    """The 'vs NBM' cell: mean abs err on the NBM-paired rows, who is closer, ties."""
     paired = [x for x in xs if x["nbm_err"] is not None]
     tied = sum(1 for x in paired if abs(x['err']) == abs(x['nbm_err']))   # equal errors: neither is closer
-    nb = (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
-          f"(n={len(paired)}, {closer} in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
-          + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
+    return (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
+            f"(n={len(paired)}, {closer} in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
+            + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
+
+
+def snow_stats(xs):
+    """The snow table's statistic cells: range hit, mean width, interval score, mean abs err, bias, us vs NBM."""
+    nb = nbm_cell(xs)
     return [pct(len(xs), sum(1 for x in xs if x["hit"])), f"{st.mean(x['width'] for x in xs):.1f}",
             f"{st.mean(x['iscore'] for x in xs):.1f}", f"{st.mean(abs(x['err']) for x in xs):.1f}",
             f"{st.mean(x['err'] for x in xs):+.1f}", nb]
@@ -1959,11 +1966,11 @@ def hrrr_notes(h, rrfs, rows):
 
 
 # ---------------------------------------------------------------- Utah Snow Ensemble rows (Dec 17 2026; header)
-UTAH_SCORER = "2026-12-17u1"
+UTAH_SCORER = "2026-12-18u2"
 UTAH_SOURCE = "utah-ens"
 UTAH_NAME = "model: Utah Snow Ensemble"
 UTAH_SITES = {"alta": "CLN"}                  # utah/<name>/ on runs-<season> -> site code (keep_runs.TEXT_SITES)
-UTAH_STATS = ("P10", "P50", "P90")            # range low, most likely, range high
+UTAH_STATS = ("P10", "P50", "P90")            # recorded only, most likely (proxy), recorded only (header)
 UTAH_CYCLE_H = 12                             # 00z and 12z runs
 UTAH_POST_H = 16                              # deemed posting delay after the run start (header, "Which run")
 UTAH_ISSUE = dt.time(10, 0)                   # MT on the issue date: the morning scan's clock
@@ -2043,13 +2050,14 @@ def utah_value(rec, run_t, s, e):
         a = 0.0 if s == run_t else rec[k][idx[s]]
         b = rec[k][idx[e]]
         if a is None or b is None:
-            return None, f"no {k} at {(s if a is None else e):%Y-%m-%dT%HZ}"
+            if k == "P50":
+                return None, f"no P50 at {(s if a is None else e):%Y-%m-%dT%HZ}"
+            out[k] = None            # dP10 / dP90 are recorded only; a gap there never drops the row
+            continue
         out[k] = round(b - a, 1)
-    if min(out.values()) < 0:
-        return None, "a statistic falls over the window"
-    if not out["P10"] <= out["P50"] <= out["P90"]:
-        return None, "percentile differences out of order"
-    return out, None
+    if out["P50"] < 0:
+        return None, "P50 falls over the window"
+    return out, None                 # crossed dP10 / dP90 are kept as recorded (header)
 
 
 def utah_nbm(snaps, read, site, morning, issue):
@@ -2141,7 +2149,8 @@ def score_utah(runs_dir, main_dir, obs_dir, now):
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": UTAH_SCORER,
                 "source": UTAH_SOURCE, "site": r["site"], "day": r["day"].isoformat(), "lead": r["lead"],
                 "run": r["run"], "window_utc": f"{r['s']:%Y-%m-%dT%HZ}..{r['e']:%Y-%m-%dT%HZ}", "shift_h": r["shift"],
-                "forecast": r["ml"], "lo": r["lo"], "hi": r["hi"], "nbm": "" if r["nbm"] is None else r["nbm"],
+                "forecast": r["ml"], "lo": "" if r["lo"] is None else r["lo"],
+                "hi": "" if r["hi"] is None else r["hi"], "nbm": "" if r["nbm"] is None else r["nbm"],
                 "nbm_snapshot": r["nbm_snapshot"]}
         if obs is not None:
             entry = {**base, "obs": obs, "obs_detail": json.dumps(prov, separators=(",", ":"), sort_keys=True),
@@ -2179,16 +2188,16 @@ def score_utah(runs_dir, main_dir, obs_dir, now):
     for e in latest.values():
         if e["obs"] in ("", None):
             continue
-        ml, lo, hi, o = float(e["forecast"]), float(e["lo"]), float(e["hi"]), float(e["obs"])
+        ml, o = float(e["forecast"]), float(e["obs"])
         nb = num(e["nbm"])
         day = d(e["day"])
-        scored.append({**e, "snow_ml": ml, "lo": lo, "hi": hi, "obs_snow": o, "snow_from": day, "snow_to": day,
-                       "lead": int(e["lead"]), "counted": str(e["counted"]) == "True", "hit": lo <= o <= hi,
-                       "err": round(ml - o, 1), "width": round(hi - lo, 1), "iscore": round(interval_score(lo, hi, o), 1),
-                       "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1)})
+        # no hit / width / interval score: dP10-dP90 is not a range (header)
+        scored.append({**e, "snow_ml": ml, "lo": num(e["lo"]), "hi": num(e["hi"]), "obs_snow": o, "snow_from": day,
+                       "snow_to": day, "lead": int(e["lead"]), "counted": str(e["counted"]) == "True",
+                       "err": round(ml - o, 1), "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1)})
     scored.sort(key=lambda x: (x["site"], x["day"], x["lead"]))
     with (obs_dir / "scores" / "scored_utah_ens.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=UTAH_LEDGER + ["hit", "err", "width", "iscore", "nbm_err"], extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=UTAH_LEDGER + ["err", "nbm_err"], extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
     return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting,
@@ -2202,9 +2211,11 @@ def utah_section(u):
     out = ["", f"### {UTAH_NAME} at Alta, beside the NBM (definitions: `pipeline/score_forecasts.py` header, "
                "\"Utah Snow Ensemble rows\")",
            "The University of Utah's 82-member ensemble, its own numbers for its grid point nearest Alta-Collins: most "
-           "likely = the median (P50), range = P10-P90, each as the change in the cumulative percentile over the "
-           "window (approximate). Scored against Alta's report (the Collins plot) for one morning, at each lead 1-7 "
-           "from the 00z run of the issue date (issue 10:00 MT). The ensemble's 24 h is 12Z to 12Z: "
+           "likely = the change in the cumulative median over the window, a proxy for the median 24 h amount, not "
+           "that median. No range is graded: P10-P90 changes are not an 80% interval (they can cross), so range hit, "
+           "width and interval score are withheld. Scored against Alta's report (the Collins plot) for one morning, at "
+           "each lead 1-7 from the 00z run of the issue date (issue 10:00 MT; that the run is on screen by then is "
+           "assumed, its text page's posting time is not logged). The ensemble's 24 h is 12Z to 12Z: "
            + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet")
            + " from the stake's 04:00 MST window, uncorrected. NBM: the Blend snapshot fetched by 10:00 MT that day, "
            "its 24 h to 06:00 MT (approx.). Model rows, not our forecasts: a description, never a finding. "
@@ -2231,17 +2242,18 @@ def utah_section(u):
               (f"{UTAH_NAME}: median or reported {SLICE_WET:g}\"+", wet, True)]
     slices += [(f"{UTAH_NAME} {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
                for name, _, _ in SLICE_LEADS]
-    out += ["", "| Slice | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    out += ["", "| Slice | Rows | Independent storms | Status | Mean abs err (proxy median) | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
+            "|---|---|---|---|---|---|---|"]
     for title, xs, graded in slices:
         k = len({storms[x["key"]] for x in xs})
         if not graded:
-            status, cells = "description only (never graded)", ["—"] * 6
+            status, cells = "description only (never graded)", ["—"] * 3
         elif len(xs) < SLICE_THIN:
-            status, cells = "thin: counts only", ["—"] * 6
+            status, cells = "thin: counts only", ["—"] * 3
         else:
             status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
-            cells = snow_stats(xs, "the ensemble is closer")
+            cells = [f"{st.mean(abs(x['err']) for x in xs):.1f}", f"{st.mean(x['err'] for x in xs):+.1f}",
+                     nbm_cell(xs, "the ensemble is closer")]
         out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
     for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
         xs = [x for x in xs_all if in_amount_slice(x, t)]

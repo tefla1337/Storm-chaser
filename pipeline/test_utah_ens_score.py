@@ -4,8 +4,9 @@ Run from anywhere: python3 pipeline/test_utah_ens_score.py   (exits 1 on the fir
 
 Covers each rule in the header's "Utah Snow Ensemble rows": which run counts for a lead (the 16 h posting rule, in
 standard and daylight time, at its boundary); the window moved to the nearest stored step and refused past 2 h; the
-24 h amount as differences of cumulative P10/P50/P90 (and zero at the run's start); out-of-order, falling or missing
-statistics give no row; a missing run is never replaced by an older one; the NBM pair (newest snapshot by the
+24 h amount as differences of cumulative P10/P50/P90 (and zero at the run's start); crossed outer differences keep the
+row (dP50 only is scored; Dec 18 revision), a falling or missing P50 gives no row; no range hit, width or interval
+score anywhere; a missing run is never replaced by an older one; the NBM pair (newest snapshot by the
 issue time, on the issue date, the cutoff minute); counted only on verified reports; the ledger (a rerun adds
 nothing, a corrected report invalidates, a withdrawn report time invalidates); the slices (median or report, 12"+
 never graded, leads, statistics from SLICE_THIN rows, the source label); and nothing without utah/ runs."""
@@ -104,15 +105,35 @@ v, why = sf.utah_value(rec12, Z(2026, 12, 20, 12), Z(2026, 12, 20, 12), Z(2026, 
 check(v == {"P10": 2.0, "P50": 5.0, "P90": 9.0}, "a window starting at the run's start counts from 0")
 check(sf.utah_value(rec, Z(2026, 12, 20, 0), Z(2026, 12, 19, 12), Z(2026, 12, 20, 12))[1] == "window starts before the run",
       "a window starting before the run gives no row")
-bad = dict(rec, P10=list(rec["P10"]))
-i = bad["t"].index(Z(2026, 12, 22, 12))
-bad["P10"][i] = bad["P50"][i] + 0.5
-check(sf.utah_value(bad, Z(2026, 12, 20, 0), Z(2026, 12, 21, 12), Z(2026, 12, 22, 12))[1] == "percentile differences out of order",
-      "P10 change above the P50 change: no row, never a repaired value")
-fall = dict(rec, P90=list(rec["P90"]))
-fall["P90"][i] = 0.0
-check(sf.utah_value(fall, Z(2026, 12, 20, 0), Z(2026, 12, 21, 12), Z(2026, 12, 22, 12))[1] == "a statistic falls over the window",
-      "a statistic that falls over the window: no row")
+i = rec["t"].index(Z(2026, 12, 22, 12))
+
+
+def two_step(at_s, at_e):
+    """A rec whose cumulative P10/P50/P90 are at_s at 12Z Dec 21 and at_e at 12Z Dec 22."""
+    r = {"t": [Z(2026, 12, 21, 12), Z(2026, 12, 22, 12)], "point": ""}
+    for j, k in enumerate(sf.UTAH_STATS):
+        r[k] = [at_s[j], at_e[j]]
+    return r
+
+
+# ChatGPT's review (Dec 18), example 1: 41 members 0 -> 20", 41 at 10 -> 10". Every cumulative percentile moves 10",
+# yet no member gained 10": dP50 is a proxy, and dP10-dP90 is no range.
+v, why = sf.utah_value(two_step((0.0, 5.0, 10.0), (10.0, 15.0, 20.0)), Z(2026, 12, 20, 0), Z(2026, 12, 21, 12),
+                       Z(2026, 12, 22, 12))
+check(v == {"P10": 10.0, "P50": 10.0, "P90": 10.0}, "two-cluster example: all three differences are 10\" (proxy only)")
+# example 2, the real Dec 12 00z Alta run for Dec 16: dP10 / dP50 / dP90 = 0.7 / 1.4 / 0.0 (crossed)
+v, why = sf.utah_value(two_step((10.0, 14.0, 30.0), (10.7, 15.4, 30.0)), Z(2026, 12, 20, 0), Z(2026, 12, 21, 12),
+                       Z(2026, 12, 22, 12))
+check(v == {"P10": 0.7, "P50": 1.4, "P90": 0.0} and why is None,
+      "crossed outer differences (Dec 12 00z for Dec 16): the row is kept, dP50 1.4\" scored")
+fall = dict(rec, P50=list(rec["P50"]))
+fall["P50"][i] = 0.0
+check(sf.utah_value(fall, Z(2026, 12, 20, 0), Z(2026, 12, 21, 12), Z(2026, 12, 22, 12))[1] == "P50 falls over the window",
+      "P50 that falls over the window: no row, never a repaired value")
+hole = dict(rec, P90=list(rec["P90"]))
+hole["P90"][i] = None
+v, why = sf.utah_value(hole, Z(2026, 12, 20, 0), Z(2026, 12, 21, 12), Z(2026, 12, 22, 12))
+check(v["P90"] is None and v["P50"] == 4.0, "a missing P90 is recorded as blank and never drops the row")
 gap = dict(rec, P50=list(rec["P50"]))
 gap["P50"][i] = None
 check("no P50" in sf.utah_value(gap, Z(2026, 12, 20, 0), Z(2026, 12, 21, 12), Z(2026, 12, 22, 12))[1],
@@ -179,8 +200,11 @@ with tempfile.TemporaryDirectory() as t:
     check(r["nbm"] == 6.0 and r["nbm_snapshot"] == "202612201600", "NBM paired from the issue-time snapshot")
     check(got[("2026-12-22", 1)]["nbm"] is None, "no snapshot on the issue date: no NBM pair")
     sc = {(x["day"], x["lead"]): x for x in u["scored"]}
-    check(sc[("2026-12-21", 1)]["hit"] and not sc[("2026-12-22", 2)]["hit"] and sc[("2026-12-22", 2)]["err"] == -9.0 and sc[("2026-12-22", 2)]["nbm_err"] == -7.0,
-          "range hit P10 <= report <= P90; error = median minus report; NBM error beside it")
+    check(sc[("2026-12-22", 2)]["err"] == -9.0 and sc[("2026-12-22", 2)]["nbm_err"] == -7.0
+          and not any(k in x for x in u["scored"] for k in ("hit", "width", "iscore")),
+          "error = dP50 minus report; NBM error beside it; no range hit, width or interval score")
+    head = (t / "obs/scores/scored_utah_ens.csv").read_text().splitlines()[0]
+    check("hit" not in head.split(",") and "iscore" not in head, "scored_utah_ens.csv carries no range grade")
     check(not sc[("2026-12-23", 2)]["counted"] and sc[("2026-12-21", 1)]["counted"],
           "a history-panel fill is scored but not counted; a verified report is counted")
     n0 = len(ledger(t))
@@ -205,6 +229,9 @@ with tempfile.TemporaryDirectory() as t:
     check(any("model: Utah Snow Ensemble" in x for x in lines), "the scorecard labels the source")
     check(any("description only (never graded)" in x and "12\"+" in x for x in lines), "12\"+ is never graded")
     check(any("+1 h" in x for x in lines), "the 1 h offset is printed")
+    check(any("proxy" in x and "withheld" in x and "assumed" in x for x in lines),
+          "the card says proxy median, range grades withheld, posting time assumed")
+    check(not any("Range hit" in x or "Interval score" in x for x in lines), "no range columns on the card")
 
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
