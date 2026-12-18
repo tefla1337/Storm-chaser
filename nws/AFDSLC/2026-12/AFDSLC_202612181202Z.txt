@@ -1,0 +1,97 @@
+FXUS65 KSLC 181202
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+502 AM MST Fri Dec 18 2026
+
+.KEY MESSAGES, Issued 948 PM MST Thu Dec 17 2026...
+
+
+- Temperatures warm gradually through the weekend with forecast
+  highs into the 50s by Sunday, assuming inversion conditions
+  remain limited.
+
+- A cold winter storm arrives on Monday bringing a band of snow
+  along the cold front Monday morning through the afternoon for
+  most of Utah, aside from lower desert elevations. 
+
+- Post-frontal snow remains uncertain, but highest chances 
+  currently south and east of the Great Salt Lake.
+
+- Dangerous cold that we have not seen in a couple of years
+  settles into the area with a reinforcing cold air mass possible
+  by the middle of next week with wind chills as low at -30F in
+  the mountains.
+
+&&
+
+.DISCUSSION, Issued 948 PM MST Thu Dec 17 2026...
+A predominantly zonal flow extending across the
+Pacific Northwest and northern Great Basin will overspread the
+forecast area over the next couple of days. The resultant gradual
+warming trend will allow daytime temperatures to climb a few
+degrees above normal Friday, with additional warming continuing
+into Saturday. This flow will begin to buckle Sunday in response 
+to an amplifying trough off the Pacific Northwest coast, which 
+will result in a mild southwesterly flow across the Great Basin. 
+This will boost daytime temperatures into the 50s across most 
+western valleys, and low 60s in the low deserts of southwest
+Utah, roughly 15F above normal.
+
+Confidence remains very high in a transition to a much colder
+pattern early next week, as the aforementioned upstream trough 
+deepens across the Interior West. The initial cold front will 
+sweep through northern Utah Monday morning, then cross central 
+and southern Utah Monday afternoon. A band of snow will accompany
+the trailing baroclinic zone, likely impacting the Monday morning
+commute across northern Utah. 1-3" of snow looks likely with this
+band across most western valleys including the Wasatch Front, 
+with higher totals on the benches. 
+
+The coldest air of the season thus far will follow this front,
+with 700mb temperatures forecast to approach -20C by Tuesday
+night. This will keep daytime temperatures confined to the 20s
+both Tuesday and Wednesday across all but the low deserts of 
+southern Utah. Overnight lows Tuesday night will likely fall into 
+the teens, and depending on snow cover and cloud cover, could 
+reach the single digits along portions of the Wasatch Front, but 
+more likely in outlying areas such as the Cache Valley. 
+
+While confidence is very high in the cold temperatures, confidence
+is lower regarding snowfall potential later Monday through Tuesday
+as the upper trough settles over the region. Snow potential in 
+the post-frontal environment later Monday through Tuesday will be 
+driven by the evolution of the upper trough and embedded shortwave
+features, as well as the potential for lake enhancement downwind 
+of the Great Salt Lake and other un-frozen bodies of water, and it
+won't take much to squeeze very low- density snowfall out of a 
+very cold airmass.
+
+
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions with southerly winds and mid and high 
+clouds will prevail through the valid TAF period.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions with light, 
+terrain-driven winds will prevail at all TAF sites through the 
+period. SCT-BKN mid and high clouds can be expected across northern 
+Utah terminals.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...
+AVIATION...Cheng
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
