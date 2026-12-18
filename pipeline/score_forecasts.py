@@ -392,6 +392,34 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     report appends a revision; a report corrected away, or the stake's report_mt withdrawn, appends an
     invalidation); scores/scored_utah_ens.csv holds the latest.
 
+Utah Snow Ensemble family means (Dec 18 2026; Aybars: grade the GEFS and ECMWF family means read from the plume
+images, Alta first). Written before any of these rows was built or scored on real data. Same optional 4th argument;
+without runs-<season> utah/alta-fam/ nothing below runs. Model rows, built by the scorer, as the pooled rows above.
+  Sources "utah-ens-gefs-mean" and "utah-ens-ecmwf-mean", printed "model: Utah Snow Ensemble, GEFS mean (read from
+    image)" and "model: Utah Snow Ensemble, ECMWF mean (read from image)", every line labelled "pixel reading,
+    unverified". Input: utah/alta-fam/<run>.json, the thick "GEFS Mean" and "ENS Mean" lines of the run's Alta plume
+    (Accumulated Snow panel) read by pixel at every 6 h step by utah_fam_read.py (its header: how, the overlap rule,
+    clipped and hidden lines, refusals). Each family's mean over its own members (31 GEFS, 51 ECMWF ENS) of the
+    cumulative snow since the run started, at the ensemble's own snow-to-liquid ratio.
+  Plausibility (utah_fam_read.plausible, before any row): a step's value is used only if the same run's text file
+    (utah/alta/<run>.json) has the pooled Min and Max there and the value lies within them +- 2.5 px of the chart's
+    snow axis, and it is not below an earlier step of the same family by more than that. A step that fails has no
+    value and a row needing it is not built (a note with the reason). Nothing checks a value against a reference:
+    the rows stay "pixel reading, unverified".
+  Most likely = the family mean at E minus at S (0 at the run's start). The mean of the members' 24 h amounts IS the
+    change of their mean (a mean is linear), so this is that family's mean 24 h amount, exactly, not a proxy as the
+    pooled dP50 is. Kept as read when slightly negative within the tolerance (a dry window read half a pixel apart);
+    never repaired. No range: lo and hi are not recorded, no range grade.
+  Overlap: where either end's step is flagged "overlap" (the two thick lines within about a line width; both
+    families got the visible line's value), the row carries flag "overlap" and is scored like the others; the card
+    counts them. Such a row's two families are not independent readings.
+  Everything else is the pooled rows' rule, by the same functions: window and the 2 h move to a stored step; the run
+    (00z of M - L, 16 h posting, missing run = no row, never an older one; a refused picture = no row, its reason
+    as the note); the NBM pair; counted only on a verified report; PR 51's grades (3"+, 6"+, 12"+ description only,
+    leads 1, 2-3, 4-7 inside 3"+; slices on the mean or the report); every line a description, never a finding.
+  Ledger: scores/utah_fam_ledger.csv (both sources; the pooled ledger's columns plus "flag"), the same append-only
+    revision and invalidation rules; scores/scored_utah_fam.csv holds the latest.
+
 Expert and outside-model rows (Aybars, Dec 17 2026: "Yes, and yes"; what each row holds: pipeline/SCAN.md Write
 step 4, "Expert rows"). Rows in live/forecasts.csv whose source is one of EXPERT_SOURCES (opensnow, nws,
 steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
@@ -2330,8 +2358,10 @@ def utah_nbm(snaps, read, site, morning, issue):
     return v, f.stem, None
 
 
-def build_utah_rows(store, runs_dir, clocks, snow_last):
-    """(rows, notes): one row per site, report morning and lead (header). notes: (site, morning, lead, reason)."""
+def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
+    """(rows, notes): one row per site, report morning and lead (header). notes: (site, morning, lead, reason).
+    value(rec, run_t, s, e) -> ({"P10", "P50", "P90"[, "flag"]}, reason): utah_value unless given (family means)."""
+    value = value or utah_value
     folder = pathlib.Path(runs_dir) / "runs" / "nbm"
     snaps = []
     for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
@@ -2369,14 +2399,14 @@ def build_utah_rows(store, runs_dir, clocks, snow_last):
                     notes.append((site, day, lead, f"run {run}: " + ("before the archive's first run" if run < first_run
                                                                      else "not archived")))
                     continue
-                v, why2 = utah_value(runs[run], run_t, s, e)
+                v, why2 = value(runs[run], run_t, s, e)
                 if v is None:
                     notes.append((site, day, lead, f"run {run}: {why2}"))
                     continue
                 nb, stem, _ = utah_nbm(snaps, read, site, day, issue)
                 rows.append({"site": site, "day": day, "lead": lead, "run": run, "s": s, "e": e, "shift": shift,
                              "lo": v["P10"], "ml": v["P50"], "hi": v["P90"], "nbm": nb, "nbm_snapshot": stem or "",
-                             "point": runs[run]["point"]})
+                             "point": runs[run].get("point", ""), "flag": v.get("flag", "")})
             day += dt.timedelta(1)
     return rows, notes
 
@@ -2386,31 +2416,44 @@ def score_utah(runs_dir, main_dir, obs_dir, now):
     store, bad = load_utah(runs_dir)
     if not any(store.values()):
         return None
+    return score_utah_stores([(UTAH_SOURCE, store, utah_value)], bad, runs_dir, main_dir, obs_dir, now,
+                             "utah_ens_ledger.csv", "scored_utah_ens.csv", UTAH_LEDGER)
+
+
+def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name, scored_name, cols):
+    """Shared by the pooled rows and the family-mean rows: stores = [(source, store, value function)]."""
     today = now.astimezone(MT).date()
     snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
     resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
-    store = {s: r for s, r in store.items() if s in resorts}
-    built, notes = build_utah_rows(store, runs_dir, clocks, snow_last)
-    ledger_p = obs_dir / "scores" / "utah_ens_ledger.csv"
+    built, notes, runs_n = [], [], {}
+    for source, store, value in stores:
+        store = {s: r for s, r in store.items() if s in resorts}
+        b, n = build_utah_rows(store, runs_dir, clocks, snow_last, value)
+        built += [{**r, "source": source} for r in b]
+        notes += [(*x, source) for x in n]
+        runs_n[source] = {s: len(r) for s, r in store.items()}
+    ledger_p = obs_dir / "scores" / ledger_name
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new, waiting = [], 0
     for r in built:
-        key = "|".join([UTAH_SOURCE, r["site"], r["day"].isoformat(), f"lead {r['lead']}"])
+        key = "|".join([r["source"], r["site"], r["day"].isoformat(), f"lead {r['lead']}"])
         obs, _, prov, reason = snow_obs(resorts[r["site"]], reported, r["day"], r["day"])
         prev = latest.get(key)
         live = prev is not None and prev["obs"] not in ("", None)
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": UTAH_SCORER,
-                "source": UTAH_SOURCE, "site": r["site"], "day": r["day"].isoformat(), "lead": r["lead"],
+                "source": r["source"], "site": r["site"], "day": r["day"].isoformat(), "lead": r["lead"],
                 "run": r["run"], "window_utc": f"{r['s']:%Y-%m-%dT%HZ}..{r['e']:%Y-%m-%dT%HZ}", "shift_h": r["shift"],
                 "forecast": r["ml"], "lo": "" if r["lo"] is None else r["lo"],
                 "hi": "" if r["hi"] is None else r["hi"], "nbm": "" if r["nbm"] is None else r["nbm"],
                 "nbm_snapshot": r["nbm_snapshot"]}
+        if "flag" in cols:
+            base["flag"] = r["flag"]
         if obs is not None:
             entry = {**base, "obs": obs, "obs_detail": json.dumps(prov, separators=(",", ":"), sort_keys=True),
                      "counted": verified_report(prov)}
-            same = live and all(str(prev[k]) == str(entry[k]) for k in ("run", "window_utc", "shift_h", "forecast", "lo",
-                                                                       "hi", "nbm", "nbm_snapshot", "obs", "obs_detail",
-                                                                       "counted"))
+            same = live and all(str(prev.get(k, "")) == str(entry.get(k, "")) for k in (
+                "run", "window_utc", "shift_h", "forecast", "lo", "hi", "nbm", "nbm_snapshot", "obs", "obs_detail",
+                "counted", "flag"))
             if not same:
                 entry.update(revision=0 if prev is None else int(prev["revision"]) + 1,
                              reason="first score" if prev is None else ("restored" if not live else "forecast, NBM or report changed"))
@@ -2433,7 +2476,7 @@ def score_utah(runs_dir, main_dir, obs_dir, now):
     if new:
         exists = ledger_p.exists()
         with ledger_p.open("a", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=UTAH_LEDGER)
+            w = csv.DictWriter(f, fieldnames=cols)
             if not exists:
                 w.writeheader()
             w.writerows(new)
@@ -2449,18 +2492,110 @@ def score_utah(runs_dir, main_dir, obs_dir, now):
                        "snow_to": day, "lead": int(e["lead"]), "counted": str(e["counted"]) == "True",
                        "err": round(ml - o, 1), "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1)})
     scored.sort(key=lambda x: (x["site"], x["day"], x["lead"]))
-    with (obs_dir / "scores" / "scored_utah_ens.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=UTAH_LEDGER + ["err", "nbm_err"], extrasaction="ignore")
+    with (obs_dir / "scores" / scored_name).open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols + ["err", "nbm_err"], extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
-    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting,
-            "runs": {s: len(r) for s, r in store.items()}}
+    if len(stores) == 1:
+        notes = [x[:4] for x in notes]
+        runs_n = runs_n[stores[0][0]]
+    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n}
 
 
-def utah_section(u):
-    """The scorecard's Utah Snow Ensemble subsection: PR 51's slices on the counted rows (header)."""
+# ---------------------------------------------------------------- Utah Snow Ensemble family means (Dec 18 2026; header)
+UTAH_FAM = {"gefs": "utah-ens-gefs-mean", "ecmwf": "utah-ens-ecmwf-mean"}     # utah_fam_read.FAMILIES -> source
+UTAH_FAM_NAMES = {"utah-ens-gefs-mean": "model: Utah Snow Ensemble, GEFS mean (read from image)",
+                  "utah-ens-ecmwf-mean": "model: Utah Snow Ensemble, ECMWF mean (read from image)"}
+UTAH_FAM_LABEL = "pixel reading, unverified"
+
+
+def load_fam(runs_dir):
+    """({source: {site: {run: rec}}}, unreadable files). rec: {"t": [UTC], "P50": [inches or None after the
+    plausibility check], "flag": [..], "why": [reason or ""]}, or {"refused": reason} for a refused picture."""
+    from utah_fam_read import plausible
+    out, bad = {src: {} for src in UTAH_FAM.values()}, 0
+    for name, site in UTAH_SITES.items():
+        for f in sorted((pathlib.Path(runs_dir) / "utah" / f"{name}-fam").glob("*.json")):
+            try:
+                j = json.loads(f.read_text())
+                if j["run"] != f.stem:
+                    raise ValueError("run name")
+                rrfs_run_time(j["run"])
+                text_p = pathlib.Path(runs_dir) / "utah" / name / f"{f.stem}.json"
+                text = json.loads(text_p.read_text()) if text_p.exists() else None
+                for fam, src in UTAH_FAM.items():
+                    if j["status"] != "read":
+                        rec = {"refused": j.get("reason") or "refused"}
+                    else:
+                        times = [dt.datetime.strptime(x, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC) for x in j["times"]]
+                        if len(j[fam]) != len(times) or len(j["flags"][fam]) != len(times):
+                            raise ValueError("row length")
+                        if text is None:
+                            chk = {x: (None, "no text run for the pooled Min-Max check") for x in j["times"]}
+                        else:
+                            chk = plausible(j, text, fam)
+                        rec = {"t": times, "P50": [chk[x][0] for x in j["times"]],
+                               "flag": j["flags"][fam], "why": [chk[x][1] if chk[x][0] is None else "" for x in j["times"]]}
+                    out[src].setdefault(site, {})[f.stem] = rec
+            except Exception:
+                bad += 1
+                continue
+    return out, bad
+
+
+def fam_value(rec, run_t, s, e):
+    """({"P10": None, "P50": change, "P90": None, "flag"}, reason): the family mean at E minus at S (header)."""
+    if "refused" in rec:
+        return None, f"picture refused: {rec['refused']}"
+    if s < run_t:
+        return None, "window starts before the run"
+    idx = {t: i for i, t in enumerate(rec["t"])}
+    if e not in idx or (s != run_t and s not in idx):
+        return None, f"no stored step at {(e if e not in idx else s):%Y-%m-%dT%HZ}"
+    ends = [(e, idx[e])] + ([] if s == run_t else [(s, idx[s])])
+    for t, i in ends:
+        if rec["P50"][i] is None:
+            return None, f"no mean at {t:%Y-%m-%dT%HZ}: {rec['why'][i]}"
+    a = 0.0 if s == run_t else rec["P50"][idx[s]]
+    flag = "overlap" if any(rec["flag"][i] == "overlap" for _, i in ends) else ""
+    return {"P10": None, "P50": round(rec["P50"][idx[e]] - a, 1), "P90": None, "flag": flag}, None
+
+
+def score_utah_fam(runs_dir, main_dir, obs_dir, now):
+    """Build, observe and ledger the family-mean rows. Returns a dict, or None with no utah/alta-fam/ files."""
+    stores, bad = load_fam(runs_dir)
+    if not any(st_ for st_ in stores.values()) and not bad:
+        return None
+    return score_utah_stores([(src, stores[src], fam_value) for src in UTAH_FAM.values()], bad, runs_dir, main_dir,
+                             obs_dir, now, "utah_fam_ledger.csv", "scored_utah_fam.csv", UTAH_LEDGER + ["flag"])
+
+
+def utah_section(u, fam=None):
+    """The scorecard's Utah Snow Ensemble subsection: PR 51's slices on the counted rows (header). fam: a family
+    source (UTAH_FAM): the same table for that family's rows, labelled as a pixel reading."""
+    name, stat, label = UTAH_NAME, "median", ""
+    if fam:
+        name, stat, label = UTAH_FAM_NAMES[fam], "mean", f" [{UTAH_FAM_LABEL}]"
+        u = {**u, "scored": [x for x in u["scored"] if x["source"] == fam],
+             "notes": [x[:4] for x in u["notes"] if x[4] == fam], "runs": u["runs"].get(fam, {})}
     xs_all = [x for x in u["scored"] if x["counted"]]
     shift = sorted({float(x["shift_h"]) for x in u["scored"]})
+    if fam:
+        out = ["", f"### {name} at Alta, beside the NBM ({UTAH_FAM_LABEL}; definitions: `pipeline/score_forecasts.py` "
+                   "header, \"Utah Snow Ensemble family means\")",
+               "This family's mean line read by pixel from the ensemble's Alta plume (Accumulated Snow panel; "
+               "`pipeline/utah_fam_read.py`), each step checked only for plausibility against the same run's pooled "
+               "Min-Max and for not falling: nothing verifies the reading itself. Most likely = the change in the "
+               "family mean over the window, which is exactly that family's mean 24 h amount. No range. Rows where "
+               "the two thick lines overlapped carry both families the visible line's value (flag \"overlap\"). Same "
+               "runs, window (" + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet") + " from the "
+               "stake's window, uncorrected), report, NBM and slices as the pooled rows. Model rows, not our "
+               f"forecasts: a description, never a finding. A slice under {SLICE_THIN} rows prints counts only; the "
+               f"{SLICE_HUGE:g}\"+ slice is never graded."]
+        out.append(f"Rows with an overlap step: {sum(1 for x in u['scored'] if x.get('flag') == 'overlap')} of "
+                   f"{len(u['scored'])} scored ({sum(1 for x in xs_all if x.get('flag') == 'overlap')} of "
+                   f"{len(xs_all)} counted).")
+        return utah_table(u, xs_all, out, name + label, stat, "the family mean is closer")
     out = ["", f"### {UTAH_NAME} at Alta, beside the NBM (definitions: `pipeline/score_forecasts.py` header, "
                "\"Utah Snow Ensemble rows\")",
            "The University of Utah's 82-member ensemble, its own numbers for its grid point nearest Alta-Collins: most "
@@ -2473,11 +2608,15 @@ def utah_section(u):
            + " from the stake's 04:00 MST window, uncorrected. NBM: the Blend snapshot fetched by 10:00 MT that day, "
            "its 24 h to 06:00 MT (approx.). Model rows, not our forecasts: a description, never a finding. "
            f"A slice under {SLICE_THIN} rows prints counts only; the {SLICE_HUGE:g}\"+ slice is never graded."]
+    return utah_table(u, xs_all, out, name, stat, "the ensemble is closer")
+
+
+def utah_table(u, xs_all, out, name, stat, closer):
     by_lead = {L: sum(1 for x in xs_all if x["lead"] == L) for L in UTAH_LEADS}
     out.append(f"Rows counted: {len(xs_all)} (by lead 1-7: " + ", ".join(str(by_lead[L]) for L in UTAH_LEADS) + "); "
                f"scored but not counted (not a verified report): {sum(1 for x in u['scored'] if not x['counted'])}; "
                f"built, no report on file: {u['waiting']}; runs kept: "
-               + ", ".join(f"{s} {n}" for s, n in sorted(u["runs"].items()))
+               + (", ".join(f"{s} {n}" for s, n in sorted(u["runs"].items())) or "none")
                + (f"; unreadable run files: {u['bad']}" if u["bad"] else "") + ".")
     kinds = {}
     for _, _, _, why in u["notes"]:
@@ -2490,12 +2629,12 @@ def utah_section(u):
         return out + ["", "No counted rows yet."]
     storms = storm_ids(xs_all)
     wet = [x for x in xs_all if in_amount_slice(x, SLICE_WET)]
-    slices = [(f"{UTAH_NAME}: median or reported {SLICE_BIG:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_BIG)], True),
-              (f"{UTAH_NAME}: median or reported {SLICE_HUGE:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_HUGE)], False),
-              (f"{UTAH_NAME}: median or reported {SLICE_WET:g}\"+", wet, True)]
-    slices += [(f"{UTAH_NAME} {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+    slices = [(f"{name}: {stat} or reported {SLICE_BIG:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_BIG)], True),
+              (f"{name}: {stat} or reported {SLICE_HUGE:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_HUGE)], False),
+              (f"{name}: {stat} or reported {SLICE_WET:g}\"+", wet, True)]
+    slices += [(f"{name} {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
                for name, _, _ in SLICE_LEADS]
-    out += ["", "| Slice | Rows | Independent storms | Status | Mean abs err (proxy median) | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
+    out += ["", "| Slice | Rows | Independent storms | Status | Mean abs err (" + ("proxy median" if stat == "median" else "family mean") + ") | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
             "|---|---|---|---|---|---|---|"]
     for title, xs, graded in slices:
         k = len({storms[x["key"]] for x in xs})
@@ -2506,13 +2645,13 @@ def utah_section(u):
         else:
             status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
             cells = [f"{st.mean(abs(x['err']) for x in xs):.1f}", f"{st.mean(x['err'] for x in xs):+.1f}",
-                     nbm_cell(xs, "the ensemble is closer")]
+                     nbm_cell(xs, closer)]
         out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
     for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
         xs = [x for x in xs_all if in_amount_slice(x, t)]
         ml = [x for x in xs if x["snow_ml"] >= t]
         both = sum(1 for x in ml if x["obs_snow"] >= t)
-        out.append(f"- {t:g}\"+ slice membership: both {both}, median only {len(ml) - both}, reported only {len(xs) - len(ml)}.")
+        out.append(f"- {t:g}\"+ slice membership: both {both}, {stat} only {len(ml) - both}, reported only {len(xs) - len(ml)}.")
     return out
 
 
@@ -2673,9 +2812,17 @@ def main():
             utah = score_utah(runs_dir, main_dir, obs_dir, now)
         except Exception as e:  # never takes the other scores down
             print(f"Utah Snow Ensemble scoring failed: {e!r}")
+    fam = None
+    if runs_dir:
+        try:
+            fam = score_utah_fam(runs_dir, main_dir, obs_dir, now)
+        except Exception as e:  # never takes the other scores down
+            print(f"Utah Snow Ensemble family-mean scoring failed: {e!r}")
     snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
     if utah:   # beside the system's slices, inside the snow section (before its trailing blank line)
         snow = snow[:-1] + utah_section(utah) + snow[-1:]
+    if fam:    # the two family means right after the pooled rows
+        snow = snow[:-1] + sum((utah_section(fam, src) for src in UTAH_FAM.values()), []) + snow[-1:]
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "

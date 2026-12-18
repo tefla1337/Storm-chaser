@@ -9,6 +9,16 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Dec 18
+  (family-means PR): where the two thick lines lie within about a line width (15 px, ~3" on a 0-100" axis) the hidden
+  line cannot be read, so both get the top line's value, flagged "overlap" (the rule set in the brief). On the ten
+  Alta pictures on hand (Dec 12-18 00z/12z) 90 of 396 GEFS steps and 90 ECMWF steps were overlap steps, mostly on the
+  zero line before snow starts; 7 ECMWF overlap values failed the check against a later own reading (the hidden ENS
+  line was lower), which is the bias this rule carries. Proposal: once the card has counted rows, compare overlap and
+  non-overlap rows' errors; if overlap rows differ, read a partly hidden line from its free outer edge (half a line
+  width in, as the zero-line rule does) instead of giving it the top line's value, or leave overlap rows out of the
+  slices. Also: the reading runs only on the original picture while plumes keeps it (7 days), since the 64-colour
+  copy broke the OCR on 5 of 10 runs. (Claude, Dec 18)
 - [accuracy] **OpenSnow's snow-summary day boundaries are unknown, so `opensnow-model` rows sit on an assumed window.**
   Dec 17 (expert-rows scorer PR): nothing in the repo says when OpenSnow's "next 5 days" starts or ends, or how its
   per-day lines map to a resort's report mornings; the Dec 15 brief found the pages showed only 5- and 10-day totals.

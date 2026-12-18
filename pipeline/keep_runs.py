@@ -17,12 +17,21 @@ built on a run can never change under it. Valid = JSON whose "run" is the file n
 (fetch_utah_text.TABLES) each carry Min..Max rows as long as their times. A missing or empty plumes checkout
 copies nothing and fails nothing (the flow copy above is unaffected). score_forecasts.py reads these files
 ("Utah Snow Ensemble rows" in its header).
+
+Utah Snow Ensemble pictures (Dec 18 2026; Aybars: read the family means from the plume images, Alta first). With
+the same third argument, every `ens/<YYYYMMDDHH>/CLN.png` on plumes (kept 7 days there) is also kept here as
+`utah/alta-png/<YYYYMMDDHH>.png`, shrunk to a 64-colour palette at full size (rrfs_save.shrink_png, as the RRFS
+pictures), append-only (a run already kept is never rewritten; a picture that does not open is counted
+"unreadable" and not kept). ~0.17-0.21 MB a run, two runs a day: ~60 MB a season. A record for eyes: the family
+means are read from the original on plumes by utah_fam_read.py (its header says why), into utah/alta-fam/.
 """
 import json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 TEXT_SITES = ("alta",)   # text/<site>/ on plumes: fetch_utah_text.py writes Alta only (no other site has a text page)
 TEXT_TABLES = ("water_total", "snow_total", "water_6h", "snow_6h", "slr", "wetbulb_ft")   # = fetch_utah_text.TABLES
 TEXT_ROWS = ("Min", "P10", "P25", "P50", "P75", "P90", "Max")                             # = fetch_utah_text.ROWS
+PNG_SITE = "CLN"         # ens/<run>/CLN.png on plumes: the Alta-Collins plume (utah_fam_read.py reads it)
 
 
 def keep(flow_dir, archive_dir):
@@ -107,6 +116,33 @@ def keep_text(plumes_dir, archive_dir):
     return {"seen": seen, "added": added, "same": same, "differs": differs, "unreadable": bad}
 
 
+def keep_png(plumes_dir, archive_dir):
+    """Copy plumes ens/<run>/CLN.png to utah/alta-png/<run>.png, shrunk; append-only."""
+    from rrfs_save import shrink_png
+    import pathlib
+    added = kept = bad = seen = 0
+    src = pathlib.Path(plumes_dir) / "ens"
+    for p in sorted(src.glob(f"*/{PNG_SITE}.png")) if src.is_dir() else []:
+        run = p.parent.name
+        if len(run) != 10 or not run.isdigit():
+            continue
+        seen += 1
+        dst = pathlib.Path(archive_dir) / "utah" / "alta-png" / f"{run}.png"
+        if dst.exists():
+            kept += 1
+            continue
+        try:
+            shrink_png(p, dst)
+        except Exception as e:   # empty, truncated or not a picture: not kept, the next run tries again
+            if dst.exists():
+                dst.unlink()
+            print(f"keep_png: {run} not kept: {type(e).__name__}")
+            bad += 1
+            continue
+        added += 1
+    return {"seen": seen, "added": added, "kept": kept, "unreadable": bad}
+
+
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
@@ -114,6 +150,7 @@ if __name__ == "__main__":
     print(json.dumps(out))
     if len(sys.argv) == 4:
         print(json.dumps({"utah_text": keep_text(sys.argv[3], sys.argv[2])}))
+        print(json.dumps({"utah_png": keep_png(sys.argv[3], sys.argv[2])}))
     if out["seen"] == 0:
         print("::error::keep_runs: the flow checkout has no run files; nothing published")
         sys.exit(1)
