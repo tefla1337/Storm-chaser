@@ -73,7 +73,9 @@ A change to a card's Rule, When, Do or Status bumps the forecast method version 
   counts with the tag `[backtest: n, page]`. It can lift a rule as far as **working**, never to trusted on its
   own. **Season-by-season check** (replaces the single 2025–26 hold-out): take the statistic the findings
   page already uses for that cell (a paired block vote, mean error, share or median) and compute it for each season
-  separately. A season *counts* if it has 10+ site-days in the cell from 3+ storm blocks (as `research/PLAN.md` §6 defines them). The result passes when
+  separately. A season *counts* if it has 10+ site-days in the cell from 3+ storm blocks (as `research/PLAN.md` §6 defines them).
+  In a cell that counts storm events (question 4, lead time), a season counts if its events cover 10+ gauge-days
+  from 3+ storm blocks **and** it holds at least 5 events (Aybars, Dec 18). The result passes when
   the pooled cell (all scored seasons together, not split into spans) meets the page's own test with 20+ site-days, at least three seasons count, and none of
   them points the other way when three or four count, at most one when five or more count (a sign the other
   way, not a test). Blend seasons before
