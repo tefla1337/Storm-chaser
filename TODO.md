@@ -23,6 +23,10 @@ item when it's done (CLAUDE.md, "One home per fact").
          independent storms), no rate or error. **First reading:** at the first monthly review after the 6"+
          slice is marked "reading size" on the scorecard; if it is not by Apr 30 2027, on that date, as a
          description. Its questions and minimum count: the header; every answer is a description, no finding (PR 51 review). **No hit rate is read before then.**
+         The backtest beside it (six seasons of the Blend, the model, not our calls) is in research-data
+         `blend/score/results/beside.md` and read in `research/backtest.md`, "Backtest beside the live card": at the
+         first reading, set its Q1–Q2 lines beside the live ones, populations kept apart (that section's proposal 2).
+         Open there, light review: relabel table (d)'s p90 column (its proposal 1).
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). **Next, for Aybars at the PR:** say how `ROADMAP.md` §3 counts a season in a cell of events
          (gauge-days from 3+ blocks, or 10+ events): until then the lead-time shares stay descriptions (`IMPROVE.md`).
