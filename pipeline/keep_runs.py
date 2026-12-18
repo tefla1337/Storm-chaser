@@ -18,12 +18,14 @@ built on a run can never change under it. Valid = JSON whose "run" is the file n
 copies nothing and fails nothing (the flow copy above is unaffected). score_forecasts.py reads these files
 ("Utah Snow Ensemble rows" in its header).
 
-Utah Snow Ensemble pictures (Dec 18 2026; Aybars: read the family means from the plume images, Alta first). With
-the same third argument, every `ens/<YYYYMMDDHH>/CLN.png` on plumes (kept 7 days there) is also kept here as
-`utah/alta-png/<YYYYMMDDHH>.png`, shrunk to a 64-colour palette at full size (rrfs_save.shrink_png, as the RRFS
-pictures), append-only (a run already kept is never rewritten; a picture that does not open is counted
-"unreadable" and not kept). ~0.17-0.21 MB a run, two runs a day: ~60 MB a season. A record for eyes: the family
-means are read from the original on plumes by utah_fam_read.py (its header says why), into utah/alta-fam/.
+Utah Snow Ensemble pictures (Dec 18 2026; Aybars: read the family means from the plume images, Alta first, then
+the seven sites of utah_fam_read.SITES). With the same third argument, every `ens/<YYYYMMDDHH>/<CODE>.png` on plumes
+(kept 7 days there) for those sites is also kept here as `utah/<name>-png/<YYYYMMDDHH>.png` (name: utah_fam_read.SITES),
+shrunk to a 64-colour palette at full size (rrfs_save.shrink_png, as the RRFS pictures), append-only (a run already
+kept is never rewritten; a picture that does not open is counted "unreadable" and not kept). Measured on the 70
+pictures on hand (Dec 12-18 2026): 0.17-0.20 MB a picture by site, 0.18 MB on average; 7 sites x 2 runs a day:
+~2.6 MB a day, ~390 MB over a 150-day season. A record for eyes: the family means are read from the original on plumes by
+utah_fam_read.py (its header says why), into utah/<name>-fam/.
 """
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +33,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 TEXT_SITES = ("alta",)   # text/<site>/ on plumes: fetch_utah_text.py writes Alta only (no other site has a text page)
 TEXT_TABLES = ("water_total", "snow_total", "water_6h", "snow_6h", "slr", "wetbulb_ft")   # = fetch_utah_text.TABLES
 TEXT_ROWS = ("Min", "P10", "P25", "P50", "P75", "P90", "Max")                             # = fetch_utah_text.ROWS
-PNG_SITE = "CLN"         # ens/<run>/CLN.png on plumes: the Alta-Collins plume (utah_fam_read.py reads it)
 
 
 def keep(flow_dir, archive_dir):
@@ -117,17 +118,19 @@ def keep_text(plumes_dir, archive_dir):
 
 
 def keep_png(plumes_dir, archive_dir):
-    """Copy plumes ens/<run>/CLN.png to utah/alta-png/<run>.png, shrunk; append-only."""
+    """Copy plumes ens/<run>/<CODE>.png to utah/<name>-png/<run>.png for utah_fam_read.SITES, shrunk; append-only."""
     from rrfs_save import shrink_png
+    from utah_fam_read import SITES
     import pathlib
     added = kept = bad = seen = 0
     src = pathlib.Path(plumes_dir) / "ens"
-    for p in sorted(src.glob(f"*/{PNG_SITE}.png")) if src.is_dir() else []:
+    pics = [(p, name) for code, name in SITES.items() for p in (sorted(src.glob(f"*/{code}.png")) if src.is_dir() else [])]
+    for p, name in pics:
         run = p.parent.name
         if len(run) != 10 or not run.isdigit():
             continue
         seen += 1
-        dst = pathlib.Path(archive_dir) / "utah" / "alta-png" / f"{run}.png"
+        dst = pathlib.Path(archive_dir) / "utah" / f"{name}-png" / f"{run}.png"
         if dst.exists():
             kept += 1
             continue
@@ -136,7 +139,7 @@ def keep_png(plumes_dir, archive_dir):
         except Exception as e:   # empty, truncated or not a picture: not kept, the next run tries again
             if dst.exists():
                 dst.unlink()
-            print(f"keep_png: {run} not kept: {type(e).__name__}")
+            print(f"keep_png: {name} {run} not kept: {type(e).__name__}")
             bad += 1
             continue
         added += 1

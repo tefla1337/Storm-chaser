@@ -393,19 +393,27 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     invalidation); scores/scored_utah_ens.csv holds the latest.
 
 Utah Snow Ensemble family means (Dec 18 2026; Aybars: grade the GEFS and ECMWF family means read from the plume
-images, Alta first). Written before any of these rows was built or scored on real data. Same optional 4th argument;
-without runs-<season> utah/alta-fam/ nothing below runs. Model rows, built by the scorer, as the pooled rows above.
+images, Alta first; the same day, all seven sites of utah_fam_read.SITES: Alta, Jackson Hole's Rendezvous Bowl and
+the five Colorado plume sites). Written before any of these rows was built or scored on real data. Same optional
+4th argument; without runs-<season> utah/<name>-fam/ nothing below runs. Model rows, built by the scorer, as the
+pooled rows above.
   Sources "utah-ens-gefs-mean" and "utah-ens-ecmwf-mean", printed "model: Utah Snow Ensemble, GEFS mean (read from
     image)" and "model: Utah Snow Ensemble, ECMWF mean (read from image)", every line labelled "pixel reading,
-    unverified". Input: utah/alta-fam/<run>.json, the thick "GEFS Mean" and "ENS Mean" lines of the run's Alta plume
-    (Accumulated Snow panel) read by pixel at every 6 h step by utah_fam_read.py (its header: how, the overlap rule,
+    unverified". Input: utah/<name>-fam/<run>.json, the thick "GEFS Mean" and "ENS Mean" lines of the run's plume
+    for that site (Accumulated Snow panel) read by pixel at every 6 h step by utah_fam_read.py (its header: how, the overlap rule,
     clipped and hidden lines, refusals). Each family's mean over its own members (31 GEFS, 51 ECMWF ENS) of the
     cumulative snow since the run started, at the ensemble's own snow-to-liquid ratio.
-  Plausibility (utah_fam_read.plausible, before any row): a step's value is used only if the same run's text file
-    (utah/alta/<run>.json) has the pooled Min and Max there and the value lies within them +- 2.5 px of the chart's
-    snow axis, and it is not below an earlier step of the same family by more than that. A step that fails has no
-    value and a row needing it is not built (a note with the reason). Nothing checks a value against a reference:
-    the rows stay "pixel reading, unverified".
+  Plausibility (utah_fam_read.plausible, before any row): at Alta a step's value is used only if the same run's
+    text file (utah/alta/<run>.json, whose own "run" must equal the picture's: another run's Min-Max at the same
+    valid times is never used) has the pooled Min and Max there and the value lies within them +- 2.5 px of the
+    chart's snow axis. The other six sites have no text page (utah_fam_read header): the WEAKER check, the value
+    within the chart's own axis range +- 2.5 px. At every site it must not fall below an earlier step of the same
+    family by more than that. A step that fails has no value and a row needing it is not built (a note with the
+    reason). Nothing checks a value against a reference: the rows stay "pixel reading, unverified".
+  Site and clock: each site against its own primary stake and report morning, as the system's rows and the pooled
+    rows (obs.json "reports", report_mt), the window from that site's own report time (utah_window); a stake with
+    no stated report time (no report_mt) gets no row, a note, as for the RRFS rows. For a 05:00 MT stake both ends
+    are 12Z in MST (exact) and 11Z moved to 12Z in MDT (+1 h).
   Most likely = the family mean at E minus at S (0 at the run's start). The mean of the members' 24 h amounts IS the
     change of their mean (a mean is linear), so this is that family's mean 24 h amount, exactly, not a proxy as the
     pooled dP50 is. Kept as read when slightly negative within the tolerance (a dry window read half a pixel apart);
@@ -415,7 +423,8 @@ without runs-<season> utah/alta-fam/ nothing below runs. Model rows, built by th
     counts them. Such a row's two families are not independent readings.
   Everything else is the pooled rows' rule, by the same functions: window and the 2 h move to a stored step; the run
     (00z of M - L, 16 h posting, missing run = no row, never an older one; a refused picture = no row, its reason
-    as the note); the NBM pair; counted only on a verified report; PR 51's grades (3"+, 6"+, 12"+ description only,
+    as the note); the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
+    grades, all seven sites pooled in each slice as the system's own slices are (3"+, 6"+, 12"+ description only,
     leads 1, 2-3, 4-7 inside 3"+; slices on the mean or the report); every line a description, never a finding.
   Ledger: scores/utah_fam_ledger.csv (both sources; the pooled ledger's columns plus "flag"), the same append-only
     revision and invalidation rules; scores/scored_utah_fam.csv holds the latest.
@@ -2513,17 +2522,25 @@ UTAH_FAM_LABEL = "pixel reading, unverified"
 def load_fam(runs_dir):
     """({source: {site: {run: rec}}}, unreadable files). rec: {"t": [UTC], "P50": [inches or None after the
     plausibility check], "flag": [..], "why": [reason or ""]}, or {"refused": reason} for a refused picture."""
-    from utah_fam_read import plausible
+    from utah_fam_read import SITES, TEXT_SITES, plausible
     out, bad = {src: {} for src in UTAH_FAM.values()}, 0
-    for name, site in UTAH_SITES.items():
+    for site, name in SITES.items():
         for f in sorted((pathlib.Path(runs_dir) / "utah" / f"{name}-fam").glob("*.json")):
             try:
                 j = json.loads(f.read_text())
                 if j["run"] != f.stem:
                     raise ValueError("run name")
                 rrfs_run_time(j["run"])
-                text_p = pathlib.Path(runs_dir) / "utah" / name / f"{f.stem}.json"
-                text = json.loads(text_p.read_text()) if text_p.exists() else None
+                no_text = None
+                if site in TEXT_SITES:   # pooled Min-Max bounds, from the same run's text file only
+                    text_p = pathlib.Path(runs_dir) / "utah" / name / f"{f.stem}.json"
+                    text = json.loads(text_p.read_text()) if text_p.exists() else None
+                    if text is None:
+                        no_text = "no text run for the pooled Min-Max check"
+                    elif text.get("run") != j["run"]:
+                        no_text = "text run file names another run"   # as load_utah: another cycle's Min-Max is no check
+                else:
+                    text = None          # no text page: the weaker axis-range check (header)
                 for fam, src in UTAH_FAM.items():
                     if j["status"] != "read":
                         rec = {"refused": j.get("reason") or "refused"}
@@ -2531,10 +2548,8 @@ def load_fam(runs_dir):
                         times = [dt.datetime.strptime(x, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC) for x in j["times"]]
                         if len(j[fam]) != len(times) or len(j["flags"][fam]) != len(times):
                             raise ValueError("row length")
-                        if text is None:
-                            chk = {x: (None, "no text run for the pooled Min-Max check") for x in j["times"]}
-                        elif text.get("run") != f.stem:   # as load_utah: another cycle's Min-Max is no check
-                            chk = {x: (None, "text run file names another run") for x in j["times"]}
+                        if no_text:
+                            chk = {x: (None, no_text) for x in j["times"]}
                         else:
                             chk = plausible(j, text, fam)
                         rec = {"t": times, "P50": [chk[x][0] for x in j["times"]],
@@ -2565,7 +2580,7 @@ def fam_value(rec, run_t, s, e):
 
 
 def score_utah_fam(runs_dir, main_dir, obs_dir, now):
-    """Build, observe and ledger the family-mean rows. Returns a dict, or None with no utah/alta-fam/ files."""
+    """Build, observe and ledger the family-mean rows. Returns a dict, or None with no utah/<name>-fam/ files."""
     stores, bad = load_fam(runs_dir)
     if not any(st_ for st_ in stores.values()) and not bad:
         return None
@@ -2585,20 +2600,27 @@ def utah_section(u, fam=None):
     xs_all = [x for x in u["scored"] if x["counted"]]
     shift = sorted({float(x["shift_h"]) for x in u["scored"]})
     if fam:
-        out = ["", f"### {name} at Alta, beside the NBM ({UTAH_FAM_LABEL}; definitions: `pipeline/score_forecasts.py` "
-                   "header, \"Utah Snow Ensemble family means\")",
-               "This family's mean line read by pixel from the ensemble's Alta plume (Accumulated Snow panel; "
-               "`pipeline/utah_fam_read.py`), each step checked only for plausibility against the same run's pooled "
-               "Min-Max and for not falling: nothing verifies the reading itself. Most likely = the change in the "
+        from utah_fam_read import SITES, TEXT_SITES
+        weak = ", ".join(c for c in SITES if c not in TEXT_SITES)
+        out = ["", f"### {name} at seven plume sites, beside the NBM ({UTAH_FAM_LABEL}; definitions: "
+                   "`pipeline/score_forecasts.py` header, \"Utah Snow Ensemble family means\")",
+               "This family's mean line read by pixel from the ensemble's plume for each site (Accumulated Snow panel; "
+               "`pipeline/utah_fam_read.py`). Nothing verifies the reading itself; each step is only checked for "
+               "plausibility: at " + ", ".join(sorted(TEXT_SITES)) + " against the same run's pooled Min-Max; at "
+               + weak + " (no pooled text page) only the WEAKER check, inside the chart's own axis range; everywhere "
+               "for not falling. Most likely = the change in the "
                "family mean over the window, which is exactly that family's mean 24 h amount. No range. Rows where "
-               "the two thick lines overlapped carry both families the visible line's value (flag \"overlap\"). Same "
-               "runs, window (" + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet") + " from the "
-               "stake's window, uncorrected), report, NBM and slices as the pooled rows. Model rows, not our "
+               "the two thick lines overlapped carry both families the visible line's value (flag \"overlap\"). Each "
+               "site against its own stake and report morning; runs and window as the pooled rows (" +
+               (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet") + " from each stake's report-time "
+               "window, uncorrected; a stake with no stated report time has no rows); NBM and slices as the pooled "
+               "rows, all sites pooled in each slice. Model rows, not our "
                f"forecasts: a description, never a finding. A slice under {SLICE_THIN} rows prints counts only; the "
                f"{SLICE_HUGE:g}\"+ slice is never graded."]
         out.append(f"Rows with an overlap step: {sum(1 for x in u['scored'] if x.get('flag') == 'overlap')} of "
                    f"{len(u['scored'])} scored ({sum(1 for x in xs_all if x.get('flag') == 'overlap')} of "
-                   f"{len(xs_all)} counted).")
+                   f"{len(xs_all)} counted). Counted by site: "
+                   + (", ".join(f"{c} {sum(1 for x in xs_all if x['site'] == c)}" for c in SITES)) + ".")
         return utah_table(u, xs_all, out, name + label, stat, "the family mean is closer")
     out = ["", f"### {UTAH_NAME} at Alta, beside the NBM (definitions: `pipeline/score_forecasts.py` header, "
                "\"Utah Snow Ensemble rows\")",

@@ -5,8 +5,9 @@ name: Keep model runs (season archive of flow/runs)
 # checked against outcomes later. It only reads the flow branch; it cannot change the flow lane.
 # Since Dec 17 2026 it also keeps the Utah Snow Ensemble's Alta text runs (plumes text/alta/, 7 days there) under
 # utah/alta/, append-only (pipeline/keep_runs.py). It reads plumes and cannot change it.
-# Since Dec 18 2026 also the Alta plume picture (64-colour copy, utah/alta-png/) and the two family means read from
-# the original by pixel (utah/alta-fam/, pipeline/utah_fam_read.py), both append-only.
+# Since Dec 18 2026 also the plume pictures of the seven sites in utah_fam_read.SITES (64-colour copies,
+# utah/<name>-png/) and the two family means read from the originals by pixel (utah/<name>-fam/,
+# pipeline/utah_fam_read.py), both append-only.
 on:
   workflow_run:
     workflows: ["700 hPa flow table (lane B)"]
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   keep:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30   # ~5 s a picture read; the first run after Dec 18 reads up to 7 days x 2 runs x 7 sites
     steps:
       - name: Check out main (scripts)
         uses: actions/checkout@v5
@@ -42,13 +43,16 @@ jobs:
       - name: Check out the archive branch (or start it)
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ steps.name.outputs.branch }}" keep
 
-      # Only text/alta/ (~14 KB a run) and the Alta pictures ens/*/CLN.png (~0.7 MB each, 7 days). A failed read
+      # Only text/alta/ (~14 KB a run) and the seven sites' pictures ens/*/<CODE>.png (~0.7 MB each, 7 days; the
+      # codes are utah_fam_read.SITES, test_utah_fam.py checks this list against it). A failed read
       # leaves the folder empty: the Utah copies are skipped this run (plumes keeps 7 days, so the next run catches
       # up) and the flow copy goes on.
-      - name: Check out the Utah text runs and Alta pictures from plumes (read only)
+      - name: Check out the Utah text runs and the plume pictures from plumes (read only)
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plumes \
-            && git -C plumes sparse-checkout set --no-cone '/text/alta/*.json' '/ens/*/CLN.png' || { rm -rf plumes; mkdir -p plumes; }
+            && git -C plumes sparse-checkout set --no-cone '/text/alta/*.json' '/ens/*/CLN.png' '/ens/*/JHRV.png' \
+              '/ens/*/STORM.png' '/ens/*/CABTP.png' '/ens/*/SCEC2.png' '/ens/*/CO070.png' '/ens/*/SMASS.png' \
+            || { rm -rf plumes; mkdir -p plumes; }
 
       - uses: actions/setup-python@v5
         with:
@@ -62,7 +66,7 @@ jobs:
 
       # Tesseract is installed only when a picture waits for its reading (about twice a day). A failure here
       # never stops the publish: the picture stays on plumes for 7 days and the next run reads it.
-      - name: Read the family means from new Alta pictures (append-only)
+      - name: Read the family means from new plume pictures (append-only)
         run: |
           n="$(python3 main/pipeline/utah_fam_read.py keep plumes --pending || echo 0)"
           echo "pictures waiting for a reading: $n"
@@ -87,9 +91,10 @@ jobs:
           has been on the `plumes` branch since this copy began (Dec 2026; plumes keeps 7 days), first copy kept, never
           replaced (`pipeline/keep_runs.py`; format `pipeline/fetch_utah_text.py`). Source: University of Utah
           Weather Center (weather.utah.edu).
-          `utah/alta-png/<run>.png`: the same ensemble's Alta-Collins plume picture, shrunk to 64 colours, first copy
-          kept (`pipeline/keep_runs.py`). `utah/alta-fam/<run>.json`: its GEFS and ECMWF family means read by pixel
-          from the original picture, first reading kept, unverified (`pipeline/utah_fam_read.py`).
+          `utah/<name>-png/<run>.png`: the same ensemble's plume picture for Alta-Collins (`alta`) and six Jackson
+          and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept (`pipeline/keep_runs.py`).
+          `utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
+          first reading kept, unverified (`pipeline/utah_fam_read.py`).
           Kept so stated ranges can be checked against what fell; nothing else archives these.
           TXT
           git config user.name "keep-runs"

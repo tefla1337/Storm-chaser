@@ -38,8 +38,8 @@ jobs:
 
       # RRFS rows (Dec 16 2026): only rrfs/*.csv from the season's never-pruned archive branch (no pictures);
       # the same files hold HRRR (part H), and runs/nbm/*.json the Blend snapshots for the same-day baseline;
-      # utah/alta/*.json the Utah Snow Ensemble runs for Alta (Dec 17 2026, keep_runs.py); utah/alta-fam/*.json its
-      # two family means read from the plume picture (Dec 18 2026, utah_fam_read.py).
+      # utah/alta/*.json the Utah Snow Ensemble runs for Alta (Dec 17 2026, keep_runs.py); utah/*-fam/*.json the
+      # two family means read from the plume pictures of seven sites (Dec 18 2026, utah_fam_read.py; no pictures).
       # A failed checkout leaves the argument empty: the scorecard then has no RRFS or HRRR lines this run, and
       # the ledgers in scores/ keep what was scored before.
       - name: Check out the RRFS save (read only)
@@ -47,7 +47,7 @@ jobs:
         run: |
           b="$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')"
           if git clone -q --depth 1 --filter=blob:none --sparse --branch "$b" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" runs \
-             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/alta-fam/*.json'; then
+             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/*-fam/*.json'; then
             echo "dir=runs" >> "$GITHUB_OUTPUT"
           else
             echo "dir=" >> "$GITHUB_OUTPUT"
