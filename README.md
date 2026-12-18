@@ -4,4 +4,8 @@ appeared on the `flow` branch since Dec 8 2026, copied here and never pruned: pe
 the 10th/50th/90th percentile water and the 700 hPa flow summary for IFS ENS, AIFS ENS, GEFS,
 AI GEFS and WeatherNext 2, and the National Blend by site (`runs/nbm/`). File format:
 `pipeline/fetch_flow.py` and `pipeline/fetch_nbm.py`. Source: Open-Meteo (CC BY 4.0) and NOAA.
+`utah/alta/<run>.json`: the University of Utah Snow Ensemble's numbers for Alta-Collins, every run that
+has been on the `plumes` branch since this copy began (Dec 2026; plumes keeps 7 days), first copy kept, never
+replaced (`pipeline/keep_runs.py`; format `pipeline/fetch_utah_text.py`). Source: University of Utah
+Weather Center (weather.utah.edu).
 Kept so stated ranges can be checked against what fell; nothing else archives these.
