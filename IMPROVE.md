@@ -507,7 +507,9 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   **Dec 18:** Aybars adopted gauge-days and blocks with a 5-event floor (`DECISIONS.md`, `ROADMAP.md` §3); recount in
   `research/backtest.md` Table S4: 11 of the 24 lead-time cells with 20 events on six seasons pass (Teton and Colorado
   notable recall at 3, 5, 7 days; Colorado alerts at four leads; Utah alerts at L5 alone), and the floor was chosen
-  after the unfloored results were known, so it is a consistency check only. Still open below: the sign of a share,
+  after the unfloored results were known, so it is a consistency check only. They pass the season step only: the
+  lead-time page fixes no pooled test for a share, so all stay descriptions until one is fixed first (ChatGPT, Dec 18,
+  PR 68 review). Still open below: the pooled test for a share (Aybars),
   the range test's pooled step, and the per-season counts being a recount outside the scorers. History: item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
   season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
   events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed

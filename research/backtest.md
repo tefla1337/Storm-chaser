@@ -909,7 +909,7 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
 
 ### Proposals (nothing edited)
 1. **No rule card and no change to the notice bars.** No cell has passed the ladder: each failed the hold-out
-   in force on Dec 16, and under the season-by-season check (`ROADMAP.md` §3, Dec 17; the page's last section) 11 share cells pass under the event-cell rule Aybars adopted Dec 18 (Table S4, the page's last section): findings as counted, none used by a card.
+   in force on Dec 16, and under the season-by-season check (`ROADMAP.md` §3, Dec 17; the page's last section) 11 share cells pass under the event-cell rule Aybars adopted Dec 18 (Table S4, the page's last section): descriptions, as this page fixes no pooled test for a share (Table S4's labels); none used by a card.
 2. **For Aybars, a wording he may want in `pipeline/RARITY.md` or the scan, not applied:** at three to seven days the
    Blend's 3-day total under a tier cut is not a reason to hold back a WATCH; in six seasons it was under the notable cut
    for most cycles that verified notable, and under the rare cut for most that verified rare (not at the Teton gauges at
@@ -1291,11 +1291,13 @@ six-season n includes it. Its count is the four season counts less the v4.1, v4.
 section prints season counts (Loveland Basin L1 and L2 high, Berthoud Summit L1); elsewhere it is unknown and marked so.
 
 ### Update Dec 18: lead time under the event-cell rule Aybars adopted
-**What it changes for Aybars:** nothing in a brief, a card or a GO/WATCH/SKIP today. It settles which lead-time
-results are findings. **At the Teton gauges and Colorado's six gauges, the raw Blend's 3-day total was under the
-notable cut for more than half of notable cycles at 3, 5 and 7 days, in every season that counts; not at Alta.**
-So the lead-time section's proposal 2 ("a Blend 3-day total under a tier cut is no reason to hold back a WATCH")
-could carry `[backtest]` for notable cycles at those gauges (proposal 2 below); nothing is applied. Colorado's rare
+**What it changes for Aybars:** nothing in a brief, a card or a GO/WATCH/SKIP today. It settles which seasons count
+in the lead-time cells; it makes no lead-time result a finding *(revised after review)*: §3 also asks the pooled cell
+to meet the page's own test, and the lead-time page fixes none for a share (one half was taken as the reference after
+the pooled shares were known). **Described, not found: at the Teton gauges and Colorado's six gauges, the raw Blend's
+3-day total was under the notable cut for more than half of notable cycles at 3, 5 and 7 days, in every season that
+counts; not at Alta.** No `[backtest]` tag follows until a pooled test for shares is fixed before it is applied
+(proposal 2 below). The per-season counts are provisional until the scorer prints them (proposal 3). Colorado's rare
 cycles and the 7-day windows no longer pass. Colorado's pass is the six-gauge pool's; the two well-paired gauges
 alone do not pass (two seasons count).
 
@@ -1334,10 +1336,11 @@ six-season pools from `q4_leadtime.md`. No scorer was rerun or changed.
   L6 alert cell, which the re-read left unchecked). The floor removes six: Colorado rare recall ×3, the two Colorado
   7-day cells and Tetons alerts L6, each left with two seasons or none of 5+ events. It moves no verdict the other
   way. A counted season holds 5 to 12 events (15 to 114 gauge-days, 4 to 12 blocks).
-- **Labels (`ROADMAP.md` §3):** the 11 are **findings as counted** about the raw Blend (one 07z run a day, versions
-  before v5.x) at SNOTEL gauges and the Collins stake: each could carry `[backtest: n, research/backtest.md]` and lift a card
-  as far as `working`, never further. Everything else in Table S4 stays a **description**. No card uses any of them today.
-- **What the passes do not show (mine, not part of §3's bar, which asks for a side of half and no chance bound):**
+- **Labels (`ROADMAP.md` §3; revised after review):** "passes" above means the season-count step only. All of Table
+  S4 stays a **description**: §3 also asks the pooled cell to meet the page's own test, `q4_leadtime.md` prints shares
+  with a 20-event display floor and no test against a reference, and the side of half was my reading, taken after the
+  pooled shares were known. None can carry `[backtest]` until a pooled test is fixed first (proposal 2). No card uses any.
+- **What the passes do not show (mine; the chance bounds show why a test matters):**
   the six-season share is within what chance allows of one half at Tetons recall L3 and L5 (24 of 39, 24 of 38: exact
   two-sided binomial P 0.20 and 0.14), Colorado recall L3 (29 of 53, P 0.58) and Utah alerts L5 (15 of 26, P 0.56);
   it is not at Tetons L7 (29 of 39, P 0.003), Colorado recall L5 and L7 (34 of 53, P 0.053; 39 of 53, P 0.0008) or
@@ -1383,8 +1386,8 @@ six-season pools from `q4_leadtime.md`. No scorer was rerun or changed.
   seven days. The pooled figure leaned on the two seasons before the July 2022 patch (0 of 7–8 shown), which cannot count.
 - **Lead time, the Teton and Colorado gauges: more than half of notable cycles were missed outright at 3, 5 and 7
   days in every season that counts, if a season is counted by gauge-days and storm blocks** *(written Dec 17, before
-  §3 said how an event cell is counted; under the rule adopted Dec 18 the notable cells pass and are findings as
-  counted, Table S4)*. Tetons, three days: 5 of 8, 5 of 7, 5 of 7, 4 of 6; Colorado: 7 of
+  §3 said how an event cell is counted; under the rule adopted Dec 18 the notable cells pass the season step and stay
+  descriptions, Table S4)*. Tetons, three days: 5 of 8, 5 of 7, 5 of 7, 4 of 6; Colorado: 7 of
   10, 6 of 12, 6 of 9, 4 of 7 (Table S3). §3 counts a season by site-days; these cells count events, and §3 does not
   say how to convert. Counted by gauge-days from 3+ blocks, 16 of the 23 cells with 20 events through 2024–25 pass
   (each also on the six-season pool: 20+ events, same side, Table S3); counted by 10+
@@ -1563,12 +1566,11 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
    **Also for him (raised in review):** for the range test, whether §3's pooled step is the page's version test with
    the six-season count beside it (used here) or one six-season count; the second meets the pooled step in more cells
    (under Table S2), nine of them not yet counted by season, three of those unresolved until the thin spans are recounted.
-2. **No rule card, tag or notice change now.** With (a) and the floor adopted (Table S4): the lead-time section's
-   proposal 2 could carry `[backtest: 38–39 events, 4 seasons, research/backtest.md]` for notable cycles at the Teton
-   gauges and `[backtest: 53 events, 4 seasons, research/backtest.md]` at Colorado's six gauges pooled, worded as
-   about the raw Blend at gauges, notable cut only (its rare-cut clause does not pass); not for Alta, and not as about
-   Colorado's two well-paired gauges, which do not pass. At three and five days the Teton share and at three days
-   Colorado's are within chance of half (Table S4's notes): "more than half" is a sign, not a margin. The stake's low-end finding fits no card today; if a brief ever
+2. **No rule card, tag or notice change now (revised after review).** The notable cells at the Teton gauges and
+   Colorado's six gauges pass the season step (Table S4) but are descriptions: the lead-time page has no pooled test for
+   a share. **For Aybars:** whether to fix one before any tag (for example an exact binomial against one half, under
+   which Tetons L3 and L5, Colorado recall L3 and Utah alerts L5 would fail on today's counts), written down before it is applied and stated as
+   chosen after these counts were seen. Until then the lead-time section's proposal 2 stays untagged. The stake's low-end finding fits no card today; if a brief ever
    quotes the Blend's 10th percentile at Alta it could carry `[backtest: n=53–95 a version, 4 seasons]`, and its
    live cell would be the scorecard's Alta rows against that percentile (not logged today).
 3. **Scorer output, small, its own PR:** print the per-season counts and block counts beside each pooled cell in
