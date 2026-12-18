@@ -1,7 +1,8 @@
 name: Data freshness check
 
 # Fails (red X, and GitHub's failed-run email) when the outside timer stops dispatching flow and plumes, or
-# when flow, plumes, obs or experts has not published within its limit (pipeline/check_freshness.py).
+# when flow, plumes, obs, experts or rules has not published within its limit, or a month's rules-run PR is
+# missing after the 12th (pipeline/check_freshness.py).
 # Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.
 on:
   schedule:
@@ -11,6 +12,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read   # the monthly rules-run PR check lists pull requests
 
 jobs:
   check:
