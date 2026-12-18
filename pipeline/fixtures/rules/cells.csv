@@ -1,0 +1,11 @@
+cell,page_commit,statistic,season,value,site_days,blocks,sign,pooled_met,nbm_patch_unchanged
+cellA,abc1234,paired block vote,2020-21,0.6,12,3,1,,
+cellA,abc1234,paired block vote,2021-22,0.7,15,4,1,,
+cellA,abc1234,paired block vote,2022-23,0.5,11,3,1,,
+cellA,abc1234,paired block vote,pooled,0.6,38,10,1,yes,
+cellB,abc1234,mean error,2022-23,-0.2,14,4,1,,no
+cellB,abc1234,mean error,2023-24,-0.3,12,3,1,,no
+cellB,abc1234,mean error,2024-25,-0.1,10,3,1,,no
+cellB,abc1234,mean error,pooled,-0.2,36,10,1,yes,no
+cellC,abc1234,share,2022-23,0.5,events,4,1,,
+cellC,abc1234,share,pooled,0.5,events,4,1,yes,

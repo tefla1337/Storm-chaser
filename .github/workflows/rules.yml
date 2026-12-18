@@ -1,0 +1,72 @@
+name: Monthly rules run (rules check)
+
+# Part 1 of the monthly rules run (pipeline/REVIEW.md, "Monthly rules run: findings to rules"): runs
+# pipeline/rules_check.py on main and publishes rules/candidates.md and rules/candidates.json to the `rules`
+# branch (one force-pushed commit, like obs). No Claude usage. Dispatched by cron-job.org on the 8th at 14:05
+# UTC; the cron below is a fallback (GitHub skips most crons here). A push to main that touches the evidence
+# reruns it, so a verified storm reaches the lesson queue the day it is verified.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5 14 8 * *"
+  push:
+    branches: [main]
+    paths:
+      - "live/**"
+      - "cases/**"
+      - "playbook/**"
+      - "DECISIONS.md"
+      - "TODO.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules
+  cancel-in-progress: false
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main (script and the evidence)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Tests
+        run: python3 main/pipeline/test_rules_check.py
+
+      - name: Check out the rules branch (or start it)
+        # Starts an empty branch only if rules truly doesn't exist; any other failure stops the job before
+        # the publish step (pipeline/checkout_branch.sh).
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rules archive
+
+      - name: Rules check (reads obs and research-data through gh api)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # rules/YYYY-MM/ is kept: the first run on/after the 8th writes that month's snapshot once, and the
+        # monthly task and the alarm both read it (check_freshness.py). Only the latest files are replaced.
+        run: |
+          rm -f archive/rules/candidates.json archive/rules/candidates.md
+          python3 main/pipeline/rules_check.py --main main --out archive/rules
+
+      - name: Publish (single commit)
+        run: |
+          cd archive
+          cat > README.md <<'EOT'
+          # Rules check (generated)
+          Monthly rules run, part 1, written by `.github/workflows/rules.yml` on main (`pipeline/rules_check.py`).
+          One force-pushed commit; no history. `rules/candidates.{md,json}` hold the
+          latest run; `rules/YYYY-MM/` is that month's snapshot (first run on/after the 8th, never rewritten),
+          which the monthly PR task and the alarm read. All name the commits they read. Design and bars: main's `pipeline/REVIEW.md`,
+          "Monthly rules run: findings to rules". Nothing here changes a rule card; the monthly PR does.
+          EOT
+          rm -rf .git
+          git init -q -b rules
+          git config user.name "rules-check"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Rules check $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rules
