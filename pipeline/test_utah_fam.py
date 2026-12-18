@@ -8,6 +8,7 @@ The picture fixture is the real Alta plume of the 00z Dec 18 2026 run with every
 lines with known values in the chart's own style (3 px dark edge, 9 px fill, 3 px dark edge; ENS Mean drawn first,
 GEFS Mean over it), placed with a scale taken by eye from the fixture's ticks (0" at row 617, 100" at row 132; 0 h
 at column 1092, 240 h at column 1939), not from the reader.
+The title fixture is the real title strip (the top 82 px, in grey) of A-Basin's (SCEC2) plume of the same run.
 """
 import csv
 import datetime as dt
@@ -183,6 +184,14 @@ with tempfile.TemporaryDirectory() as td:
     (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
     check(keep_runs.keep_png(pl, arch)["kept"] == 3 and (arch / "utah/alta-png/2026121800.png").read_bytes() == before,
           "keep_png is append-only")
+
+# ------------------------------------------------------------------ the title (rrfs_save.read_title, shared with RRFS)
+# A-Basin's real title: at the old 4x OCR scale "39.679N" read "39.6/79N" and all 10 SCEC2 pictures were refused
+title = rs.read_title(Image.open(HERE / "fixtures" / "utah_fam" / "2026121800_SCEC2_title.png"), [(0, 120, 0, 0)])
+check((title["run"], title["members"], title["lat"], title["lon"]) == (RUN, 82, 39.679, -105.904),
+      "A-Basin's title: run, members and grid point read whole (39.679N, not 39.6/79N)")
+check(rs.haversine(*u.site_lls(HERE / "flow.json")["SCEC2"], title["lat"], title["lon"]) <= rs.MAX_POINT_KM,
+      "and its point is within MAX_POINT_KM of flow.json's SCEC2 point")
 
 # ------------------------------------------------------------------ plausibility (header, PLAUSIBILITY)
 T6 = ["2026-12-20T06:00Z", "2026-12-20T12:00Z", "2026-12-20T18:00Z", "2026-12-21T00:00Z"]

@@ -382,8 +382,8 @@ def ocr(img, psm, whitelist=None, scale=4):
     return words
 
 
-def ocr_text(img, psm=7, whitelist=None):
-    return " ".join(w["text"] for w in ocr(img, psm, whitelist))
+def ocr_text(img, psm=7, whitelist=None, scale=4):
+    return " ".join(w["text"] for w in ocr(img, psm, whitelist, scale))
 
 
 def runs_of(mask):
@@ -647,7 +647,10 @@ def member_ends(a, panel, frame):
 
 def read_title(img, frames):
     top = min(f[1] for f in frames)
-    txt = ocr_text(img.crop((0, 0, img.width, top - 38)), 6)
+    # OCR at 2x, not the usual 4x: at 4x tesseract splits a "7" after a digit into "/7" (A-Basin's "39.679N" read
+    # "39.6/79N" on all 10 Utah plumes, Dec 12-18 2026; at 5x and 6x Targhee's and Jackson's titles too). At 2x
+    # all 188 plume titles on hand (90 Utah, 98 RRFS) read whole, the same as at 4x wherever 4x read (Dec 18 2026).
+    txt = ocr_text(img.crop((0, 0, img.width, top - 38)), 6, scale=2)
     m = re.search(r"Initialized (\d{2})(\d{2}) UTC (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", txt)
     n = re.search(r"\((\d+) Members?\)", txt)
     p = re.search(r"Guidance for (\d+\.\d+)N (-?\d+\.\d+)W", txt)
@@ -701,7 +704,7 @@ def read_plume(path, run, code, site_ll):
     title = read_title(img, frames)
     if title["run"] != run:
         raise Refused(f"title run {title['run']:%Y%m%d%H} does not match the file's run {run:%Y%m%d%H}")
-    # the site code in the title is not checked by text (OCR reads CO070 as CO0/0); its grid point is
+    # the site code in the title is not checked by text (OCR read CO070 as CO0/0 at the old 4x scale); its grid point is
     km = haversine(site_ll[0], site_ll[1], title["lat"], title["lon"])
     if km > MAX_POINT_KM:
         raise Refused(f"title point {title['lat']}N {title['lon']}W is {km:.1f} km from {code}")
