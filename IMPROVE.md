@@ -438,7 +438,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
-- Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently.
+- Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.
 - Dec 17: the page legend's "any forecast reads low there" (deferred from PR 41) reworded with item C's re-read; items 4 and 5 re-read season by season (`research/backtest.md`, last section): the gauges' low end still depends on the gauge step, the Collins stake's low end passes as counted, nothing changes a card.
 - Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.
 - Dec 15: first two live calls verified (`live/utah-2026-12-12`, `live/colorado-2026-12-12`; Jackson Fri Dec 18).
