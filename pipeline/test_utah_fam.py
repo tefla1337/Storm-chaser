@@ -267,6 +267,16 @@ with tempfile.TemporaryDirectory() as t:
     check(any("model: Utah Snow Ensemble, GEFS mean (read from image)" in x for x in lines)
           and all("pixel reading, unverified" in x for x in lines if x.startswith("| model")),
           "card: the GEFS name, every slice line labelled pixel reading, unverified")
+    body = [x for x in lines if x.startswith("| ") and not x.startswith("| Slice")]
+    check(len(body) == 3 + len(sf.SLICE_LEADS) and all(
+        "GEFS mean (read from image) [pixel reading, unverified]" in x.split(" | ")[0] for x in body)
+        and any(f"{sf.SLICE_WET:g}\"+: lead 1 |" in x for x in body), "every table row, lead rows included, names the model and the label")
+    REPORTED = {"2026-12-21", "2026-12-22"}
+    wait = {src: sum(1 for x in f["built"] if x["source"] == src and x["day"].isoformat() not in REPORTED)
+            for src in sf.UTAH_FAM.values()}
+    check(wait["utah-ens-gefs-mean"] != wait["utah-ens-ecmwf-mean"] and all(
+        any(f"built, no report on file: {wait[src]};" in x for x in sf.utah_section(f, src)) for src in wait),
+        f"waiting rows counted per family, not pooled ({wait})")
     check(any("Rows with an overlap step: 1 of 2 scored" in x for x in lines), "card counts the overlap rows")
     check(any("mean or reported 6\"+" in x for x in lines) and not any("median" in x for x in lines if x.startswith("|")),
           "slices on the family mean, not the median")
@@ -274,6 +284,16 @@ with tempfile.TemporaryDirectory() as t:
     check(any("ECMWF mean (read from image)" in x for x in lines) and not any("GEFS mean" in x for x in lines),
           "the ECMWF table holds only ECMWF rows")
     check(sf.fam_value({"refused": "x"}, None, None, None)[1] == "picture refused: x", "fam_value: refused picture")
+
+with tempfile.TemporaryDirectory() as t:   # a text file holding another cycle's run, same valid times
+    t = pathlib.Path(t)
+    tm = steps("2026122000")
+    write(t / "utah/alta-fam/2026122000.json", json.dumps(fam_json("2026122000", [1.0] * len(tm), [1.0] * len(tm), None, tm)))
+    write(t / "utah/alta/2026122000.json", json.dumps(text_json("2026121912", [0.0] * len(tm), [30.0] * len(tm), tm)))
+    st, _ = sf.load_fam(t)
+    recs = [st[src]["CLN"]["2026122000"] for src in sf.UTAH_FAM.values()]
+    check(all(all(v is None for v in r["P50"]) and r["why"][0] == "text run file names another run" for r in recs),
+          "a text file naming another run: no step passes the Min-Max check")
 
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)

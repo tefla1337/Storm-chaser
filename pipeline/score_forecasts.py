@@ -2434,7 +2434,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
         runs_n[source] = {s: len(r) for s, r in store.items()}
     ledger_p = obs_dir / "scores" / ledger_name
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
-    new, waiting = [], 0
+    new, waiting = [], {}   # waiting rows by source, so each family table counts its own
     for r in built:
         key = "|".join([r["source"], r["site"], r["day"].isoformat(), f"lead {r['lead']}"])
         obs, _, prov, reason = snow_obs(resorts[r["site"]], reported, r["day"], r["day"])
@@ -2465,7 +2465,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             new.append(entry)
             latest[key] = entry
         else:
-            waiting += 1
+            waiting[r["source"]] = waiting.get(r["source"], 0) + 1
     for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
         if prev["obs"] not in ("", None) and prev["site"] in clocks and not clocks[prev["site"]]:
             entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
@@ -2499,6 +2499,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
     if len(stores) == 1:
         notes = [x[:4] for x in notes]
         runs_n = runs_n[stores[0][0]]
+        waiting = waiting.get(stores[0][0], 0)
     return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n}
 
 
@@ -2532,6 +2533,8 @@ def load_fam(runs_dir):
                             raise ValueError("row length")
                         if text is None:
                             chk = {x: (None, "no text run for the pooled Min-Max check") for x in j["times"]}
+                        elif text.get("run") != f.stem:   # as load_utah: another cycle's Min-Max is no check
+                            chk = {x: (None, "text run file names another run") for x in j["times"]}
                         else:
                             chk = plausible(j, text, fam)
                         rec = {"t": times, "P50": [chk[x][0] for x in j["times"]],
@@ -2577,7 +2580,8 @@ def utah_section(u, fam=None):
     if fam:
         name, stat, label = UTAH_FAM_NAMES[fam], "mean", f" [{UTAH_FAM_LABEL}]"
         u = {**u, "scored": [x for x in u["scored"] if x["source"] == fam],
-             "notes": [x[:4] for x in u["notes"] if x[4] == fam], "runs": u["runs"].get(fam, {})}
+             "notes": [x[:4] for x in u["notes"] if x[4] == fam], "runs": u["runs"].get(fam, {}),
+             "waiting": u["waiting"].get(fam, 0)}
     xs_all = [x for x in u["scored"] if x["counted"]]
     shift = sorted({float(x["shift_h"]) for x in u["scored"]})
     if fam:
@@ -2632,8 +2636,8 @@ def utah_table(u, xs_all, out, name, stat, closer):
     slices = [(f"{name}: {stat} or reported {SLICE_BIG:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_BIG)], True),
               (f"{name}: {stat} or reported {SLICE_HUGE:g}\"+", [x for x in xs_all if in_amount_slice(x, SLICE_HUGE)], False),
               (f"{name}: {stat} or reported {SLICE_WET:g}\"+", wet, True)]
-    slices += [(f"{name} {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
-               for name, _, _ in SLICE_LEADS]
+    slices += [(f"{name} {SLICE_WET:g}\"+: {lname}", [x for x in wet if lead_slice(x["lead"]) == lname], True)
+               for lname, _, _ in SLICE_LEADS]
     out += ["", "| Slice | Rows | Independent storms | Status | Mean abs err (" + ("proxy median" if stat == "median" else "family mean") + ") | Bias | Ensemble vs NBM snow (approx.), mean abs err |",
             "|---|---|---|---|---|---|---|"]
     for title, xs, graded in slices:
