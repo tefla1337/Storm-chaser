@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Checks for the Utah Snow Ensemble family means: utah_fam_read.py (the pixel reader), keep_runs.keep_png (the
+picture archive) and the family-mean rows in score_forecasts.py (Dec 18 2026). No network. Needs numpy, Pillow and
+tesseract. Run from anywhere: OMP_THREAD_LIMIT=1 python3 pipeline/test_utah_fam.py   (exits 1 on the first failure)
+
+The picture fixture is the real Alta plume of the 00z Dec 18 2026 run with every panel but the snow panel blanked
+(its frame, axes, labels and legend kept). The synthetic pictures paint that snow panel white and draw two thick
+lines with known values in the chart's own style (3 px dark edge, 9 px fill, 3 px dark edge; ENS Mean drawn first,
+GEFS Mean over it), placed with a scale taken by eye from the fixture's ticks (0" at row 617, 100" at row 132; 0 h
+at column 1092, 240 h at column 1939), not from the reader.
+"""
+import csv
+import datetime as dt
+import json
+import pathlib
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
+import rrfs_save as rs  # noqa: E402
+import utah_fam_read as u  # noqa: E402
+import keep_runs  # noqa: E402
+import score_forecasts as sf  # noqa: E402
+
+FIX = HERE / "fixtures" / "utah_fam" / "2026121800_CLN.png"
+RUN = dt.datetime(2026, 12, 18)
+LL = (40.577, -111.638)    # flow.json CLN
+FRAME = (1092, 120, 1939, 617)
+UTC = dt.timezone.utc
+
+
+def check(cond, what):
+    if not cond:
+        print(f"FAIL: {what}")
+        sys.exit(1)
+    print(f"ok    {what}")
+
+
+def row_of(v):
+    return 617 - v * 485 / 100
+
+
+def col_of(h):
+    return 1092 + h * 847 / 240
+
+
+def draw(gefs, ecmwf, path, skip_ecmwf=()):
+    """A synthetic plume: the fixture with its snow panel repainted and two thick lines drawn column by column."""
+    a = np.asarray(Image.open(FIX).convert("RGB")).copy()
+    l, t, r, b = FRAME
+    leg = rs.find_legend(a.astype(int), FRAME)
+    keep = a[leg[1] - 1:leg[3] + 2, leg[0] - 1:leg[2] + 2].copy()
+    a[t + 2:b, l + 2:r - 1] = 255
+    a[leg[1] - 1:leg[3] + 2, leg[0] - 1:leg[2] + 2] = keep
+    for fn, colour, skip in ((ecmwf, (191, 0, 191), skip_ecmwf), (gefs, (0, 0, 255), ())):
+        for x in range(l + 2, r - 1):
+            h = (x - 1092) * 240 / 847
+            if any(lo <= h <= hi for lo, hi in skip):
+                continue
+            c = int(round(row_of(fn(h))))
+            for y in range(c - 7, c + 8):
+                if y <= (leg[3] + 1 if leg[0] - 1 <= x <= leg[2] + 1 else t + 1) or y >= b:
+                    continue
+                a[y, x] = (0, 0, 0) if abs(y - c) >= 5 else colour
+    Image.fromarray(a).save(path)
+
+
+def ramp(h0, v0, h1, v1):
+    return lambda h: v0 if h <= h0 else v1 if h >= h1 else v0 + (v1 - v0) * (h - h0) / (h1 - h0)
+
+
+def gefs(h):
+    return ramp(48, 0.0, 96, 30.0)(h)
+
+
+def ecmwf(h):
+    return ramp(48, 0.0, 96, 12.0)(h) if h <= 96 else ramp(96, 12.0, 180, 29.5)(h)
+
+
+# ------------------------------------------------------------------ the reader on a picture with known lines
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td)
+    draw(gefs, ecmwf, td / "syn.png")
+    rd = u.read_family_means(td / "syn.png", RUN, LL)
+    at = {f: dict(zip(range(6, 241, 6), zip(rd[f], rd["flags"][f]))) for f in ("gefs", "ecmwf")}
+    px = rd["in_per_px"]
+    check(rd["status"] == "read" and len(rd["times"]) == 40 and rd["times"][0] == "2026-12-18T06:00Z",
+          "40 steps, 6 h to 240 h, on the text page's clock")
+    check(abs(px - 100 / 485) < 0.002, "snow axis read by OCR: ~0.206\" a pixel")
+    clear = [(f, h) for f, fn in (("gefs", gefs), ("ecmwf", ecmwf)) for h in (78, 90, 108, 132, 150)]
+    check(all(at[f][h][1] == "" and abs(at[f][h][0] - fn(h)) <= 1.0 * px
+              for f, h in clear for fn in [gefs if f == "gefs" else ecmwf]),
+          "clear lines: each family's own value within a pixel at its step")
+    check(all(at[f][h][1] == "overlap" for f in ("gefs", "ecmwf") for h in (6, 12, 24, 42)),
+          "both on the zero line (GEFS on top, ENS hidden): both flagged overlap")
+    check(all(abs(at[f][h][0]) <= px for f in ("gefs", "ecmwf") for h in (6, 24, 42)),
+          "clipped zero line: both read ~0 (centre half a line width below the fill's top)")
+    check(all(at["ecmwf"][h][1] == "overlap" and at["ecmwf"][h][0] == at["gefs"][h][0] for h in (186, 210, 240)),
+          "ENS line partly under the GEFS line (3\" lower, < one line width): it gets the visible GEFS value")
+    check(all(at["gefs"][h][1] == "overlap" for h in (186, 210, 240)), "and the visible family is flagged overlap too")
+    check(all(abs(at["gefs"][h][0] - 30.0) <= px for h in (186, 240)), "the visible value is the top line's own")
+    check(rd["W"] == {"gefs": 9.0, "ecmwf": 9.0} and rd["T"] == {"gefs": 15.0, "ecmwf": 15.0},
+          "line width and outer thickness from the legend samples")
+
+    # a line that vanishes away from the other is never filled in
+    draw(gefs, ecmwf, td / "gap.png", skip_ecmwf=((117, 135),))
+    rd = u.read_family_means(td / "gap.png", RUN, LL)
+    at = dict(zip(range(6, 241, 6), zip(rd["ecmwf"], rd["flags"]["ecmwf"])))
+    check(all(at[h] == (None, "missing: line not found") for h in (120, 126, 132)),
+          "ENS line absent where GEFS is far away: no value, never the GEFS value")
+    check(at[114][1] == "" and at[138][1] == "", "the steps around the gap keep their own values")
+
+    # OCR failure on the snow axis: refused, never a guess; read_all writes the refusal and keeps it
+    a = np.asarray(Image.open(td / "syn.png").convert("RGB")).copy()
+    a[110:640, 1092 - 90:1092 - 6] = 255
+    Image.fromarray(a).save(td / "noaxis.png")
+    try:
+        u.read_family_means(td / "noaxis.png", RUN, LL)
+        check(False, "y axis without labels must refuse")
+    except rs.Refused as e:
+        check("y axis" in str(e), "y axis labels unreadable: refused with the reason")
+    (td / "notpng.png").write_bytes(b"<html>error</html>")
+    try:
+        u.read_family_means(td / "notpng.png", RUN, LL)
+        check(False, "a non-picture must refuse")
+    except rs.Refused as e:
+        check("not a readable picture" in str(e), "not a picture: refused")
+    try:
+        u.read_family_means(td / "syn.png", RUN + dt.timedelta(hours=12), LL)
+        check(False, "wrong run must refuse")
+    except rs.Refused as e:
+        check("does not match" in str(e), "title run differs from the file's run: refused")
+
+    pl, arch = td / "plumes", td / "arch"
+    for run, src in (("2026121800", "syn.png"), ("2026121812", "noaxis.png")):
+        (pl / "ens" / run).mkdir(parents=True)
+        (pl / "ens" / run / "CLN.png").write_bytes((td / src).read_bytes())
+    (pl / "ens" / "2026121812" / "JHRV.png").write_bytes(b"x")
+    check(u.pending(arch, pl) == ["2026121800", "2026121812"], "pending: Alta pictures with no reading")
+    # the 12z file carries the 00z picture's title in this fixture, so it is refused for the run, which is the point
+    done = u.read_all(arch, pl, LL)
+    check(done == {"read": 1, "refused": 1, "kept": 0}, "read_all: one read, one refused")
+    ref = json.loads((arch / "utah/alta-fam/2026121812.json").read_text())
+    check(ref["status"] == "refused" and ref["reason"] and "gefs" not in ref, "a refusal is written with its reason, no values")
+    first = (arch / "utah/alta-fam/2026121800.json").read_bytes()
+    (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "gap.png").read_bytes())
+    check(u.read_all(arch, pl, LL) == {"read": 0, "refused": 0, "kept": 2}
+          and (arch / "utah/alta-fam/2026121800.json").read_bytes() == first,
+          "append-only: a reading is never replaced")
+
+    # the picture archive: 64-colour copy, append-only, a broken picture not kept
+    (pl / "ens" / "2026121900").mkdir()
+    (pl / "ens" / "2026121900" / "CLN.png").write_bytes(b"")
+    k = keep_runs.keep_png(pl, arch)
+    check(k == {"seen": 3, "added": 2, "kept": 0, "unreadable": 1}, "keep_png: two kept, the empty file not")
+    kept = Image.open(arch / "utah/alta-png/2026121800.png")
+    check(kept.mode == "P" and len(kept.getcolors()) <= 64 and kept.size == (1984, 1962), "kept copy: 64 colours, full size")
+    check(not (arch / "utah/alta-png/2026121900.png").exists() and not (arch / "utah/alta-png/JHRV.png").exists(),
+          "only Alta's readable pictures are kept")
+    before = (arch / "utah/alta-png/2026121800.png").read_bytes()
+    (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
+    check(keep_runs.keep_png(pl, arch)["kept"] == 2 and (arch / "utah/alta-png/2026121800.png").read_bytes() == before,
+          "keep_png is append-only")
+
+# ------------------------------------------------------------------ plausibility (header, PLAUSIBILITY)
+T6 = ["2026-12-20T06:00Z", "2026-12-20T12:00Z", "2026-12-20T18:00Z", "2026-12-21T00:00Z"]
+
+
+def fam_json(run, g, e, flags=None, times=T6, px=0.2):
+    return {"run": run, "reader": "t", "status": "read", "reason": "", "in_per_px": px, "times": times,
+            "gefs": g, "ecmwf": e, "flags": flags or {"gefs": [""] * len(times), "ecmwf": [""] * len(times)}}
+
+
+def text_json(run, mn, mx, times=T6):
+    rows = {k: [0.0] * len(times) for k in ("P10", "P25", "P50", "P75", "P90")}
+    rows.update(Min=mn, Max=mx)
+    tab = {"times": times, "rows": rows}
+    return {"run": run, "point": "p", "tables": {k: tab for k in keep_runs.TEXT_TABLES}}
+
+
+j = fam_json("2026122000", [0.0, 2.0, 1.0, 5.0], [0.0, 9.9, 3.0, 3.2])
+tx = text_json("2026122000", [0.0, 0.0, 0.0, 0.0], [1.0, 9.0, 9.0, 9.0])
+p = u.plausible(j, tx, "gefs")
+check(p["2026-12-20T06:00Z"] == (0.0, "") and p["2026-12-21T00:00Z"] == (5.0, ""), "inside Min-Max and rising: kept")
+check(p["2026-12-20T18:00Z"][0] is None and "falls below" in p["2026-12-20T18:00Z"][1],
+      "a step 1\" below an earlier one (tolerance 0.5\"): dropped")
+check(p["2026-12-20T12:00Z"] == (2.0, ""), "and the earlier step itself stays")
+p = u.plausible(j, tx, "ecmwf")
+check(p["2026-12-20T12:00Z"][0] is None and "outside the pooled Min-Max" in p["2026-12-20T12:00Z"][1],
+      "above the pooled Max by more than 2.5 px: dropped")
+check(p["2026-12-21T00:00Z"] == (3.2, "") and u.plausible(fam_json("r", [0, 9.4, 9.4, 9.4], [0] * 4), tx, "gefs")
+      ["2026-12-20T12:00Z"] == (9.4, ""), "within the tolerance of Max (0.5\"), and a 0.2\" dip: kept as read")
+ov = fam_json("r", [0.0, 4.0, 1.5, 2.0], [0.0] * 4, {"gefs": ["", "overlap", "", ""], "ecmwf": [""] * 4})
+p = u.plausible(ov, tx, "gefs")
+check(p["2026-12-20T12:00Z"][0] is None and "overlap value above a later own reading" in p["2026-12-20T12:00Z"][1]
+      and p["2026-12-20T18:00Z"] == (1.5, "") and p["2026-12-21T00:00Z"] == (2.0, ""),
+      "an overlap value above a later own reading fails, and sets no bar for the own readings after it")
+tx2 = text_json("2026122000", [0.0, None, 0.0, 0.0], [1.0, None, 9.0, 9.0])
+check(u.plausible(j, tx2, "gefs")["2026-12-20T12:00Z"] == (None, "no pooled Min/Max at this step"),
+      "no pooled Min-Max at the step: dropped")
+
+# ------------------------------------------------------------------ the rows (score_forecasts header, family means)
+NOW = dt.datetime(2026, 12, 24, 18, tzinfo=UTC)
+OBS_JSON = json.dumps({"sites": [], "reports": {"CLN": [{"slug": "alta", "primary": True, "report_mt": "04:00 MST"}]}})
+REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h\n"   # test_utah_ens_score
+REP = ("2026-12-21,alta,7,reported,,,,2026-12-21,,report,\n"
+       "2026-12-22,alta,13,reported,,,,2026-12-22,,report,\n")
+
+
+def steps(run):
+    r = dt.datetime.strptime(run, "%Y%m%d%H").replace(tzinfo=UTC)
+    return [f"{r + dt.timedelta(hours=h):%Y-%m-%dT%H:%MZ}" for h in range(6, 241, 6)]
+
+
+def write(p, text):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    tm = steps("2026122000")
+    n = len(tm)
+    g = [0.0] * n
+    e = [0.0] * n
+    for i, s in enumerate(tm):   # GEFS: 4" by 12Z Dec 20, 10" by 12Z Dec 21; ENS: 2" then 5"
+        h = (i + 1) * 6
+        g[i] = 0.0 if h < 12 else 4.0 if h < 36 else 10.0
+        e[i] = 0.0 if h < 12 else 2.0 if h < 36 else 5.0
+    fl = {"gefs": [""] * n, "ecmwf": [""] * n}
+    fl["gefs"][9] = fl["ecmwf"][9] = "overlap"                       # 60 h = 12Z Dec 22: an overlap step
+    write(t / "runs/utah/alta-fam/2026122000.json", json.dumps(fam_json("2026122000", g, e, fl, tm)))
+    write(t / "runs/utah/alta/2026122000.json", json.dumps(text_json("2026122000", [0.0] * n, [30.0] * n, tm)))
+    tm1 = steps("2026122100")
+    g1 = [0.0] * len(tm1)
+    g1[5] = 50.0                                                    # 36 h: far above the pooled Max (30")
+    write(t / "runs/utah/alta-fam/2026122100.json", json.dumps(fam_json("2026122100", g1, [0.0] * len(tm1), None, tm1)))
+    write(t / "runs/utah/alta/2026122100.json", json.dumps(text_json("2026122100", [0.0] * len(tm1), [30.0] * len(tm1), tm1)))
+    write(t / "runs/utah/alta-fam/2026122200.json", json.dumps({"run": "2026122200", "reader": "t", "status": "refused",
+                                                                "reason": "y axis: 1 readable tick labels"}))
+    write(t / "main/pipeline/obs.json", OBS_JSON)
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REP)
+    (t / "obs/scores").mkdir(parents=True)
+    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    got = {(x["source"], x["day"].isoformat(), x["lead"]): x for x in f["built"]}
+    r1 = got[("utah-ens-gefs-mean", "2026-12-21", 1)]
+    check(r1["ml"] == 6.0 and r1["lo"] is None and r1["hi"] is None and r1["flag"] == "" and r1["run"] == "2026122000",
+          "lead 1 for Dec 21 (00z Dec 20, 12Z-12Z): GEFS mean 10 - 4 = 6\"; no range")
+    check(got[("utah-ens-ecmwf-mean", "2026-12-21", 1)]["ml"] == 3.0, "ECMWF mean scored on its own: 5 - 2 = 3\"")
+    r2 = got[("utah-ens-gefs-mean", "2026-12-22", 2)]
+    check(r2["ml"] == 0.0 and r2["flag"] == "overlap", "lead 2 for Dec 22: 10 - 10 = 0\", flagged overlap from its end step")
+    check(("utah-ens-gefs-mean", "2026-12-22", 1) not in got and any(
+        x[2] == 1 and x[1].isoformat() == "2026-12-22" and "outside the pooled Min-Max" in x[3] and x[4] == "utah-ens-gefs-mean"
+        for x in f["notes"]), "an implausible end step (50\" over a 30\" Max): no row, the reason as a note")
+    check(any("picture refused: y axis" in x[3] for x in f["notes"]), "a refused picture: no row, its reason as the note")
+    led = list(csv.DictReader((t / "obs/scores/utah_fam_ledger.csv").open()))
+    check(led and "flag" in led[0] and {x["source"] for x in led} == {"utah-ens-gefs-mean", "utah-ens-ecmwf-mean"},
+          "one ledger for both sources, with the flag column")
+    n0 = len(led)
+    sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    check(len(list(csv.DictReader((t / "obs/scores/utah_fam_ledger.csv").open()))) == n0, "a rerun adds nothing")
+    check(not (t / "obs/scores/utah_ens_ledger.csv").exists(), "the pooled ledger is not touched")
+    lines = sf.utah_section(f, "utah-ens-gefs-mean")
+    check(any("model: Utah Snow Ensemble, GEFS mean (read from image)" in x for x in lines)
+          and all("pixel reading, unverified" in x for x in lines if x.startswith("| model")),
+          "card: the GEFS name, every slice line labelled pixel reading, unverified")
+    body = [x for x in lines if x.startswith("| ") and not x.startswith("| Slice")]
+    check(len(body) == 3 + len(sf.SLICE_LEADS) and all(
+        "GEFS mean (read from image) [pixel reading, unverified]" in x.split(" | ")[0] for x in body)
+        and any(f"{sf.SLICE_WET:g}\"+: lead 1 |" in x for x in body), "every table row, lead rows included, names the model and the label")
+    REPORTED = {"2026-12-21", "2026-12-22"}
+    wait = {src: sum(1 for x in f["built"] if x["source"] == src and x["day"].isoformat() not in REPORTED)
+            for src in sf.UTAH_FAM.values()}
+    check(wait["utah-ens-gefs-mean"] != wait["utah-ens-ecmwf-mean"] and all(
+        any(f"built, no report on file: {wait[src]};" in x for x in sf.utah_section(f, src)) for src in wait),
+        f"waiting rows counted per family, not pooled ({wait})")
+    check(any("Rows with an overlap step: 1 of 2 scored" in x for x in lines), "card counts the overlap rows")
+    check(any("mean or reported 6\"+" in x for x in lines) and not any("median" in x for x in lines if x.startswith("|")),
+          "slices on the family mean, not the median")
+    lines = sf.utah_section(f, "utah-ens-ecmwf-mean")
+    check(any("ECMWF mean (read from image)" in x for x in lines) and not any("GEFS mean" in x for x in lines),
+          "the ECMWF table holds only ECMWF rows")
+    check(sf.fam_value({"refused": "x"}, None, None, None)[1] == "picture refused: x", "fam_value: refused picture")
+
+with tempfile.TemporaryDirectory() as t:   # a text file holding another cycle's run, same valid times
+    t = pathlib.Path(t)
+    tm = steps("2026122000")
+    write(t / "utah/alta-fam/2026122000.json", json.dumps(fam_json("2026122000", [1.0] * len(tm), [1.0] * len(tm), None, tm)))
+    write(t / "utah/alta/2026122000.json", json.dumps(text_json("2026121912", [0.0] * len(tm), [30.0] * len(tm), tm)))
+    st, _ = sf.load_fam(t)
+    recs = [st[src]["CLN"]["2026122000"] for src in sf.UTAH_FAM.values()]
+    check(all(all(v is None for v in r["P50"]) and r["why"][0] == "text run file names another run" for r in recs),
+          "a text file naming another run: no step passes the Min-Max check")
+
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    check(sf.score_utah_fam(t, t, t, NOW) is None, "no utah/alta-fam/ files: nothing built or written")
+print("utah_fam: all tests pass")
