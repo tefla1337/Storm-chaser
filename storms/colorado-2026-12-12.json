@@ -143,7 +143,9 @@
  },
  "cited_missing": [
   "rrfs/2026121412/SMASS.png",
-  "rrfs/2026121412/STORM.png"
+  "rrfs/2026121412/STORM.png",
+  "rrfs/2026121418/SMASS.png",
+  "rrfs/2026121418/STORM.png"
  ],
  "waiting_for_complete_run": [],
  "rule": {
