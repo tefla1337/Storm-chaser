@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **Two Claude sessions revised the same PR at once.** Dec 18, PR 69: the project thread posted at 15:39 that
+  it was making revision 1 (three ChatGPT errors plus Aybars's six-site scope change) and asked the PR-replies task not
+  to push; the PR-replies task pushed e144de8 and 03175b3 anyway, ChatGPT then split the sites off, and the thread's
+  builder spent ~28 min on a duplicate fix whose push was rejected (the sites became PR 70). Nothing broke, but work
+  was doubled and Aybars's scope change was briefly recorded as "Deferred" without him. Proposal: one owner per
+  revision round, marked by a label (e.g. `sc-revising-thread`) that the PR-replies task checks before pushing and
+  skips the PR while it is set; the thread removes it when its revision comment is posted. Needs a REVIEW.md edit
+  (full review) and Aybars's yes. (Claude, Dec 18)
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Dec 18
   (family-means PR): where the two thick lines lie within about a line width (15 px, ~3" on a 0-100" axis) the hidden
   line cannot be read, so both get the top line's value, flagged "overlap" (the rule set in the brief). On the ten
