@@ -1,0 +1,95 @@
+FXUS65 KBOU 180546
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1046 PM MST Thu Dec 17 2026
+
+.KEY MESSAGES... 
+
+- Above normal temperatures for the weekend and into Monday with
+  temperatures in the upper 50s to mid 60s across the plains. 
+
+- Strong winds possible along the east slopes of the Front Range
+  mountains Saturday.
+
+- A storm system will move across Colorado Monday night through
+  Tuesday night bringing cold air to the area. Confidence in 
+  snowfall amounts is low to medium. 
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1046 PM MST Thu Dec 17 2026
+
+Water vapor satellite imagery shows a closed upper level low over
+Nebraska with dry north-northwest flow aloft over Colorado. A 
+little moisture is trapped over the north central mountains where 
+flurries are possible. Cross sections indicate there could be 
+enough moisture for on and off flurries today. No accumulations or
+impacts are expected where we see the flurries. Yesterday's cold 
+front brought more dry air than cold air. Temperatures are 
+expected to only be a few degrees cooler today with highs in the 
+upper 40s to lower 50s. 
+
+For the Saturday through Monday time period, we'll see broad 
+ridging over the western part of the country this weekend. An 
+upper level trough moving onto the west coast will push the ridge 
+east of the region Monday, resulting in southwest flow aloft over 
+Colorado. Temperatures will be well above normal all three days 
+with highs in the upper 50s to mid 60s. We'll keep an eye out for 
+strong winds along the east slopes of the Front Range mountains 
+and the higher foothills Saturday morning and afternoon. Cross 
+sections and soundings show a stable layer above ridge top level. 
+RRFS and HRRR show wind gusts around 65 mph descending along the 
+east slopes of the Front Range mountains down to about 9000 feet 
+MSL. As the ridge fully builds over the region the threat for 
+strong winds will subside Saturday evening. Winds are expected to 
+pick up Monday as southwest flow aloft increases throughout the 
+day. By Monday afternoon, windy conditions are expected for most 
+locations. There's even a chance for red flag conditions across 
+the plains if relative humidities fall into the teens. Moisture 
+starts to increase late Monday with a few snow showers possible in
+the north central mountains. 
+
+The upper level trough over the western states will quickly
+progress eastward and be centered over the Great Basin and Rockies
+on Tuesday. A strong cold front moves across the area Monday
+evening causing temperatures to plummet. Highs Tuesday are
+expected to be in the mid to upper 20s. Snow is likely (60-80%
+chance) sometime Monday night and Tuesday. The details regarding
+shortwave timing and placement remain somewhat unclear. Overall,
+this system looks disorganized, and generally light snowfall
+amounts are expected. North to northwest flow aloft is expected
+Wednesday on the backside of the trough. Cold air will remain over
+the area with highs only in the 20s and possibly upper teens
+across northeast Colorado. Snow showers may continue over the
+mountains Wednesday.  A slow warm up begins Thursday with
+temperatures expected to climb above freezing.  
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Saturday/...
+Issued at 1046 PM MST Thu Dec 17 2026
+
+VFR conditions should prevail through the TAF period. Winds
+continue to slowly weaken at the terminals and should gradually
+turn towards a more typical drainage flow at DEN/APA overnight. 
+
+Some uncertainty with prevailing wind directions during the day
+Friday as some deterministic guidance hints at a weak cyclone
+forming somewhere over the Denver area, but speeds are expected to
+be less than 10kt. A quick return back to drainage is likely near
+or after 00z.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...Hiris
