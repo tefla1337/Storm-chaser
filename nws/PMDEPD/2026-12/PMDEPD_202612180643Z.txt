@@ -1,0 +1,125 @@
+FXUS02 KWBC 180643
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+143 AM EST Fri Dec 18 2026
+
+Valid 12Z Mon Dec 21 2026 - 12Z Fri Dec 25 2026
+
+
+...Strong storm system traverses the country next week with a wide
+range of weather hazards, disrupting Holiday travel...
+
+
+...Overview...
+
+The flow across the U.S. next week will grow more and more 
+amplified as a trough comes into the West by Monday, deepening 
+considerably as it moves into the Rockies and Plains by mid-week. 
+This will bring rain and mountain snows across the West with some 
+wind. Rain chances become more widespread by Tuesday-Wednesday in 
+the east-central to eastern U.S. as the trough taps into Gulf 
+moisture, with still uncertain potential for wintry weather on the 
+backside of the surface low, generally in the central U.S./Midwest.
+The trough carrying a strong cold front ahead of it will 
+transition temperatures from well above normal to below normal from
+west to east as the week progresses. Another shortwave into the 
+West next Thursday could bring renewed rainfall to the Pacific 
+Northwest.
+
+
+...Guidance/Predictability Assessment...
+
+There remains good agreement on the large scale pattern for next 
+week, but considerable uncertainty in the details which have large 
+impacts on sensible weather across the CONUS. There is a lot of 
+variability, especially as the upper trough moves into the Central 
+U.S., on individual embedded energies and stream separation and the
+ultimate timing of the cold front into the East later next week. 
+Recent runs of the ECMWF and the EC-AIFS, along with the 00z UKMET,
+are faster than the GFS/CMC/AIGFS camp. The CMC and some runs of 
+the GFS (including the new 00z run tonight) show more north and 
+south stream separation too which leads to a secondary low spin up 
+across the east-central U.S. later in the week. There remains a lot
+of run to run variability, and this kind of pattern is quite 
+sensitive to small differences and how they impact the 
+precipitation placement and type, so this will continued to be 
+monitored closely, especially considering the impacts it could have
+to Holiday travel next week across the country. 
+
+The WPC forecast used a blend of the ECMWF, GFS, and CMC the first
+half of the period where agreement on cold front timing and low 
+placement was sufficient. By the latter half of next week, blended 
+more heavily towards the ECMWF and ensemble means which helped 
+maintain continuity with the previous WPC forecast and smooth out 
+the late period differences.
+
+
+...Weather/Hazards Highlights...
+
+As the trough moves inland over the West early next week, 
+precipitation will become more widespread into the Great Basin and 
+northern and central Rockies/Plains through Monday and continue 
+eastward into Tuesday. Periods of mountain snow could impact travel
+through higher- elevation passes, and the deepening trough will 
+gradually lower snow levels. Gusty winds are a concern along the 
+Rockies/Plains into early next week as well.
+
+As the trough continues to progress eastward, the associated 
+frontal boundary will track across the central to eastern U.S. The 
+boundary will interact with southerly flow and Gulf moisture on 
+Tuesday through Thursday, leading to widespread moderate to heavy 
+rainfall and possibly severe thunderstorms across the south- 
+central U.S. into much of the East. The most uncertain part of the 
+forecast will be the potential for wintry weather on the backside 
+of the system. Snow generally looks possible in the 
+northern/central Plains to Midwest on Tuesday and Wednesday. Models
+are indicating the potential for a transition zone of mixed 
+precipitation as well. Winter weather amounts and placement are 
+likely to shift with time, so continue to monitor forecasts. Lake 
+effect snow is possible behind the low system. Gusty winds may 
+accompany the front, especially across the north-central U.S. into 
+the Northeast, with the cold front possibly moving off the East 
+Coast around Friday. 
+
+Another shortwave looks to move into the West next Thursday. This 
+will bring another round of moderate to locally heavy rainfall 
+across the Pacific Northwest with snow in the Cascades and northern
+Rockies.
+
+Well above average temperatures by 15 to 25 degrees will traverse 
+from the central U.S. to the East as the week progresses ahead of 
+the cold front. Temperatures will be more like October as highs in 
+the 50s and 60s reach the Ohio Valley to parts of the Northeast. 
+Meanwhile behind the strong cold front, cooler than average 
+temperatures are forecast to spread from the West early next week, 
+reach the Plains midweek, and cool down the east- central U.S. by 
+the end of the week.
+
+
+Santorelli/Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+$$
