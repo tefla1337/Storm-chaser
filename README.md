@@ -8,7 +8,8 @@ AI GEFS and WeatherNext 2, and the National Blend by site (`runs/nbm/`). File fo
 has been on the `plumes` branch since this copy began (Dec 2026; plumes keeps 7 days), first copy kept, never
 replaced (`pipeline/keep_runs.py`; format `pipeline/fetch_utah_text.py`). Source: University of Utah
 Weather Center (weather.utah.edu).
-`utah/alta-png/<run>.png`: the same ensemble's Alta-Collins plume picture, shrunk to 64 colours, first copy
-kept (`pipeline/keep_runs.py`). `utah/alta-fam/<run>.json`: its GEFS and ECMWF family means read by pixel
-from the original picture, first reading kept, unverified (`pipeline/utah_fam_read.py`).
+`utah/<name>-png/<run>.png`: the same ensemble's plume picture for Alta-Collins (`alta`) and six Jackson
+and Colorado sites (lowercase plume code), shrunk to 64 colours, first copy kept (`pipeline/keep_runs.py`).
+`utah/<name>-fam/<run>.json`: its GEFS and ECMWF family means read by pixel from the original picture,
+first reading kept, unverified (`pipeline/utah_fam_read.py`).
 Kept so stated ranges can be checked against what fell; nothing else archives these.
