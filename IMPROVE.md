@@ -18,7 +18,9 @@ process, advocate.
   non-overlap rows' errors; if overlap rows differ, read a partly hidden line from its free outer edge (half a line
   width in, as the zero-line rule does) instead of giving it the top line's value, or leave overlap rows out of the
   slices. Also: the reading runs only on the original picture while plumes keeps it (7 days), since the 64-colour
-  copy broke the OCR on 5 of 10 runs. (Claude, Dec 18)
+  copy broke the OCR on 5 of 10 runs. A-Basin (SCEC2, added Dec 18 with the other sites): all 10 pictures on hand
+  refused, the title OCR reads "39.679N" as "39.6/79N" (`rrfs_save.read_title`, shared with the RRFS reader), so
+  A-Basin has no family-mean rows until that is fixed in its own PR. (Claude, Dec 18)
 - [accuracy] **OpenSnow's snow-summary day boundaries are unknown, so `opensnow-model` rows sit on an assumed window.**
   Dec 17 (expert-rows scorer PR): nothing in the repo says when OpenSnow's "next 5 days" starts or ends, or how its
   per-day lines map to a resort's report mornings; the Dec 15 brief found the pages showed only 5- and 10-day totals.

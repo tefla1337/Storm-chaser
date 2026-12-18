@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
-"""Read the Utah Snow Ensemble's two family means (GEFS, ECMWF ENS) for Alta from the plume picture, by pixel.
+"""Read the Utah Snow Ensemble's two family means (GEFS, ECMWF ENS) from the plume pictures, by pixel.
 
   utah_fam_read.py <archive checkout> <plumes checkout> [--flow flow.json]
-  Reads every Alta plume on the plumes checkout (ens/<YYYYMMDDHH>/CLN.png, the original picture; plumes keeps 7
-  days) that has no utah/alta-fam/<YYYYMMDDHH>.json on the archive checkout (runs-<season>) yet, and writes that
-  file. APPEND-ONLY, as the text runs: the first reading of a run is kept and never replaced, so a score built on
-  it cannot change under it. Reads no network. Exit 1 if tesseract is missing (nothing is written then: a missing
-  tool is not a refusal). The original is read, not the 64-colour copy keep_runs.py keeps (utah/alta-png/): on
-  the ten runs on hand (Dec 12-18 2026) OCR of the title or time axis failed on 5 of the 64-colour copies (and on
+  Reads every plume of the SITES below on the plumes checkout (ens/<YYYYMMDDHH>/<CODE>.png, the original picture;
+  plumes keeps 7 days) that has no utah/<name>-fam/<YYYYMMDDHH>.json on the archive checkout (runs-<season>) yet,
+  and writes that file. APPEND-ONLY, as the text runs: the first reading of a run is kept and never replaced, so a
+  score built on it cannot change under it. Reads no network. Exit 1 if tesseract is missing (nothing is written then: a missing
+  tool is not a refusal). The original is read, not the 64-colour copy keep_runs.py keeps (utah/<name>-png/): on
+  the ten Alta runs on hand (Dec 12-18 2026) OCR of the title or time axis failed on 5 of the 64-colour copies (and on
   2 and 1 of 5 hard ones at 128 and 256 colours), never on an original; where both were read, the values agreed.
   The kept copy is a record for eyes, not an input.
+
+SITES (Aybars, Dec 18 2026: Alta first, then the same reading at the Jackson and Colorado plume sites): the seven
+sites with an RRFS plume (plumes.json rrfs_sites on Dec 18: Targhee and Steamboat's lower station left out, as
+there). The list is held here, not read from rrfs_sites, so stopping the RRFS fetch does not stop these readings.
+Folder name: "alta" for CLN (its text runs were already kept under utah/alta/ since Dec 17), the lowercase plume
+code for the others, so a site's three folders sit together: utah/<name>/ (text, Alta only), utah/<name>-png/
+(keep_runs.keep_png), utah/<name>-fam/ (this reader).
 
 Approved by Aybars Dec 18 2026 ("Read the plume images"). Written before any real value was read with it (the
 layout of one picture was looked at to find the colours and the line's structure; no forecast value was taken
 from it and no score was read). The scorer: score_forecasts.py header, "Utah Snow Ensemble family means".
 
-WHAT IS READ. Only the "Accumulated Snow" panel (top right) of the Alta-Collins (CLN) plume. Its legend names
-four lines: thin "GEFS Members" and "ENS Members", thick "GEFS Mean" (blue, 0/0/255) and "ENS Mean" (magenta,
+WHAT IS READ. Only the "Accumulated Snow" panel (top right) of each site's plume (one layout at every
+site). Its legend names four lines: thin "GEFS Members" and "ENS Members", thick "GEFS Mean" (blue, 0/0/255) and "ENS Mean" (magenta,
 191/0/191). The thick lines are the family means: the mean, over that family's members (31 GEFS, 51 ECMWF ENS;
 Steenburgh, "The Utah Snow Ensemble", Sept 2024), of each member's cumulative snow since the run started, at the
 ensemble's own snow-to-liquid ratio. Read at every 6 h step from 6 h to the end of the chart (240 h), the steps of
-the text page (fetch_utah_text.py), so each reading sits beside the pooled Min..Max of the same run and step.
+the text page (fetch_utah_text.py), so at Alta each reading sits beside the pooled Min..Max of the same run and step.
 
 HOW (rrfs_save.py part B's approach and helpers, reused, not copied): six panel frames (find_frames), the panel
 title read "accumulated snow" and the chart title's run equal to the file's run and its grid point within
-MAX_POINT_KM of Alta-Collins (read_title); y axis by OCR of the tick labels fitted to a straight line
+MAX_POINT_KM of the site's flow.json point (read_title); y axis by OCR of the tick labels fitted to a straight line
 (read_y_axis); time axis by OCR of the "00z" / "DD-Mon" labels under the ticks, fitted the same way (own function
 below: this chart's date labels need a smaller OCR scale and may lose the hyphen; a fit not straight to within
 1 px, or fewer than 3 labels, refuses). In the pixel column of each step (clamped 2 px inside the frame, so the
@@ -53,14 +60,19 @@ refuses that family ("not found on the chart"). Hidden or clipped lines are only
 REFUSAL. Any layout, title, axis-OCR or width failure: the file is written with status "refused" and the reason,
 and no values: never a guess. A picture that does not open is refused the same way.
 
-FILE utah/alta-fam/<run>.json: {"run", "reader", "status": "read"|"refused", "reason", "title": {lat, lon,
-members}, "in_per_px", "y_labels", "W": {gefs, ecmwf}, "T": {gefs, ecmwf}, "times": [UTC, 6 h steps],
+FILE utah/<name>-fam/<run>.json: {"run", "reader", "status": "read"|"refused", "reason", "title": {lat, lon,
+members}, "in_per_px", "y_labels", "y_range": [inches at the frame's bottom, at its top], "W": {gefs, ecmwf}, "T": {gefs, ecmwf}, "times": [UTC, 6 h steps],
 "gefs": [inches|null], "ecmwf": [...], "flags": {"gefs": [...], "ecmwf": [...]}} with flags "" (whole),
 "clipped", "overlap", "missing: <why>". Values are inches, the line centre rounded to half a pixel.
 
 PLAUSIBILITY (applied by the scorer, plausible() below; no reference verifies a pixel value directly, so every
-row built on these readings is labelled "pixel reading, unverified"). A family value at a step passes when the
-text run of the same run has Min and Max at that step and Min - TOL <= value <= Max + TOL, and the value is not
+row built on these readings is labelled "pixel reading, unverified"). Bounds: at Alta (TEXT_SITES: the only site
+with the pooled text page; weather.utah.edu's menu lists one Utah Snow Ensemble text page, "Little Cottonwood
+(USE)", and guessed addresses for other sites return the site's home page, Dec 18 2026), the text run of the same
+run (its "run" equal to the picture's) must have Min and Max at that step and Min - TOL <= value <= Max + TOL. At
+the other six sites (no text page) the WEAKER check: the value must lie on the chart's own snow axis, y_range[0] -
+TOL <= value <= y_range[1] + TOL (a value read inside the frame always does, so this guards only against a broken
+axis fit); the card says those sites have the weaker check. At every site the value is not
 below any earlier passing step's own value of the same family by more than TOL (cumulative snow cannot fall; the
 value at 0 h is 0). An "overlap" value is not the family's own reading, so it sets no bar; it fails instead when it
 lies above a later own (not overlap) passing value by more than TOL, since then the hidden line was the lower one.
@@ -79,12 +91,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import rrfs_save as rs  # noqa: E402
 
-READER = "2026-12-18f1"
+READER = "2026-12-18f2"   # f2: y_range stored, seven sites
 FAMILIES = (("gefs", (0, 0, 255)), ("ecmwf", (191, 0, 191)))   # thick "GEFS Mean", thick "ENS Mean"
 STEP_H = 6
 TOL_PX = rs.TOL_PX
 MAX_POINT_KM = rs.MAX_POINT_KM
-SITE = "CLN"
+SITES = {"CLN": "alta", "JHRV": "jhrv", "STORM": "storm", "CABTP": "cabtp", "SCEC2": "scec2", "CO070": "co070",
+         "SMASS": "smass"}   # plume code -> folder name under utah/ (header, SITES)
+TEXT_SITES = {"CLN"}         # sites with the pooled text page (fetch_utah_text.py; keep_runs.TEXT_SITES = ("alta",))
 
 
 def read_x_axis(img, a, frame, run):
@@ -216,7 +230,7 @@ def resolve(steps, cols, W, T):
     return out
 
 
-def read_family_means(path, run, site_ll):
+def read_family_means(path, run, site_ll, site="CLN"):
     """Everything read from one picture (dict, status "read"), or raises rs.Refused with the reason."""
     import numpy as np
     from PIL import Image
@@ -241,7 +255,7 @@ def read_family_means(path, run, site_ll):
         raise rs.Refused(f"title run {title['run']:%Y%m%d%H} does not match the file's run {run:%Y%m%d%H}")
     km = rs.haversine(site_ll[0], site_ll[1], title["lat"], title["lon"])
     if km > MAX_POINT_KM:
-        raise rs.Refused(f"title point {title['lat']}N {title['lon']}W is {km:.1f} km from {SITE}")
+        raise rs.Refused(f"title point {title['lat']}N {title['lon']}W is {km:.1f} km from {site}")
     y_ax = rs.read_y_axis(img, a, sf)
     x_ax = read_x_axis(img, a, sf, run)
     l, t, r, b = sf
@@ -270,7 +284,8 @@ def read_family_means(path, run, site_ll):
     in_per_px = -y_ax["k"]
     out = {"run": f"{run:%Y%m%d%H}", "reader": READER, "status": "read", "reason": "",
            "title": {"lat": title["lat"], "lon": title["lon"], "members": title["members"]},
-           "in_per_px": round(in_per_px, 5), "y_labels": y_ax["labels"], "W": W, "T": T,
+           "in_per_px": round(in_per_px, 5), "y_labels": y_ax["labels"],
+           "y_range": [round(rs.value_at(y_ax, b), 2), round(rs.value_at(y_ax, t), 2)], "W": W, "T": T,
            "times": [f"{run + dt.timedelta(hours=h):%Y-%m-%dT%H:%MZ}" for h in steps], "flags": {}}
     for f, _ in FAMILIES:
         vals, flags = [], []
@@ -294,12 +309,19 @@ def read_family_means(path, run, site_ll):
 
 
 def plausible(fam, text, family):
-    """{UTC time: (value or None, reason or "")} for one family of one reading against the text run of the same
-    run (header, PLAUSIBILITY). fam: a utah/alta-fam JSON; text: a utah/alta JSON."""
+    """{UTC time: (value or None, reason or "")} for one family of one reading (header, PLAUSIBILITY). fam: a
+    utah/<name>-fam JSON; text: the same run's utah/alta JSON (pooled Min-Max bounds), or None at a site with no
+    text page (the weaker check: the chart's own axis range). The caller decides which applies and checks the run."""
     tol = TOL_PX * fam["in_per_px"]
-    tt = text["tables"]["snow_total"]
-    lo = dict(zip(tt["times"], tt["rows"]["Min"]))
-    hi = dict(zip(tt["times"], tt["rows"]["Max"]))
+    if text is not None:
+        tt = text["tables"]["snow_total"]
+        lo = dict(zip(tt["times"], tt["rows"]["Min"]))
+        hi = dict(zip(tt["times"], tt["rows"]["Max"]))
+        what = "pooled Min-Max"
+    else:
+        lo = dict.fromkeys(fam["times"], fam["y_range"][0])
+        hi = dict.fromkeys(fam["times"], fam["y_range"][1])
+        what = "chart's snow axis"
     out, highest = {}, 0.0
     for t, v, flag in zip(fam["times"], fam[family], fam["flags"][family]):
         if v is None:
@@ -308,7 +330,7 @@ def plausible(fam, text, family):
         if lo.get(t) is None or hi.get(t) is None:
             out[t] = (None, "no pooled Min/Max at this step")
         elif not (lo[t] - tol <= v <= hi[t] + tol):
-            out[t] = (None, f"outside the pooled Min-Max ({lo[t]:g}-{hi[t]:g})")
+            out[t] = (None, f"outside the {what} ({lo[t]:g}-{hi[t]:g})")
         elif v < highest - tol:
             out[t] = (None, f"falls below an earlier step ({highest:g})")
         else:
@@ -327,43 +349,56 @@ def plausible(fam, text, family):
     return out
 
 
-def site_ll(flow_json):
-    for s in json.load(open(flow_json))["sites"]:
-        if s["code"] == SITE:
-            return float(s["lat"]), float(s["lon"])
-    raise SystemExit(f"{SITE} not in {flow_json}")
+def site_lls(flow_json):
+    """{plume code: (lat, lon)} for SITES from flow.json."""
+    got = {s["code"]: (float(s["lat"]), float(s["lon"])) for s in json.load(open(flow_json))["sites"]}
+    missing = [c for c in SITES if c not in got]
+    if missing:
+        raise SystemExit(f"{missing} not in {flow_json}")
+    return {c: got[c] for c in SITES}
 
 
-def read_all(archive_dir, plumes_dir, ll):
-    """Read every Alta plume on plumes that has no reading yet. Returns counts."""
+def read_all(archive_dir, plumes_dir, lls):
+    """Read every plume of SITES on plumes that has no reading yet. Returns {"read", "refused", "kept", "sites":
+    {code: {"read", "refused", "kept"}}}. lls: {code: (lat, lon)}; a site not in it is skipped."""
     src = pathlib.Path(plumes_dir) / "ens"
-    dst = pathlib.Path(archive_dir) / "utah" / "alta-fam"
-    done = {"read": 0, "refused": 0, "kept": 0}
-    for p in sorted(src.glob(f"*/{SITE}.png")) if src.is_dir() else []:
-        out_p = dst / f"{p.parent.name}.json"
-        if out_p.exists():
-            done["kept"] += 1
+    done = {"read": 0, "refused": 0, "kept": 0, "sites": {}}
+    for code, name in SITES.items():
+        if code not in lls:
             continue
-        try:
-            run = dt.datetime.strptime(p.parent.name, "%Y%m%d%H")
-        except ValueError:
-            continue
-        try:
-            out = read_family_means(p, run, ll)
-        except rs.Refused as e:
-            out = {"run": p.parent.name, "reader": READER, "status": "refused", "reason": str(e)}
-        dst.mkdir(parents=True, exist_ok=True)
-        out_p.write_text(json.dumps(out, separators=(",", ":")) + "\n")
-        done[out["status"]] += 1
-        print(f"utah_fam_read: {p.parent.name} {out['status']} {out['reason']}")
+        dst = pathlib.Path(archive_dir) / "utah" / f"{name}-fam"
+        per = done["sites"].setdefault(code, {"read": 0, "refused": 0, "kept": 0})
+        for p in sorted(src.glob(f"*/{code}.png")) if src.is_dir() else []:
+            out_p = dst / f"{p.parent.name}.json"
+            if out_p.exists():
+                done["kept"] += 1
+                per["kept"] += 1
+                continue
+            try:
+                run = dt.datetime.strptime(p.parent.name, "%Y%m%d%H")
+            except ValueError:
+                continue
+            try:
+                out = read_family_means(p, run, lls[code], code)
+            except rs.Refused as e:
+                out = {"run": p.parent.name, "reader": READER, "status": "refused", "reason": str(e)}
+            dst.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+            done[out["status"]] += 1
+            per[out["status"]] += 1
+            print(f"utah_fam_read: {code} {p.parent.name} {out['status']} {out['reason']}")
     return done
 
 
 def pending(archive_dir, plumes_dir):
-    """Runs on plumes with no reading on the archive (the workflow installs tesseract only when there are some)."""
-    have = {p.stem for p in (pathlib.Path(archive_dir) / "utah" / "alta-fam").glob("*.json")}
-    return sorted(p.parent.name for p in (pathlib.Path(plumes_dir) / "ens").glob(f"*/{SITE}.png")
-                  if p.parent.name not in have)
+    """(code, run) pairs on plumes with no reading on the archive (the workflow installs tesseract only when there
+    are some)."""
+    out = []
+    for code, name in SITES.items():
+        have = {p.stem for p in (pathlib.Path(archive_dir) / "utah" / f"{name}-fam").glob("*.json")}
+        out += [(code, p.parent.name) for p in sorted((pathlib.Path(plumes_dir) / "ens").glob(f"*/{code}.png"))
+                if p.parent.name not in have]
+    return out
 
 
 if __name__ == "__main__":
@@ -377,4 +412,4 @@ if __name__ == "__main__":
     if not shutil.which("tesseract"):
         print("::error::utah_fam_read: tesseract is not installed; nothing read")
         sys.exit(1)
-    print(json.dumps(read_all(args[0], args[1], site_ll(flow))))
+    print(json.dumps(read_all(args[0], args[1], site_lls(flow))))

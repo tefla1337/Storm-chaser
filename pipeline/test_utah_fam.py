@@ -134,20 +134,36 @@ with tempfile.TemporaryDirectory() as td:
     except rs.Refused as e:
         check("does not match" in str(e), "title run differs from the file's run: refused")
 
+    check(rd["y_range"][0] == 0.0 or abs(rd["y_range"][0]) <= px, "y_range: the frame's bottom is ~0\"")
+    check(abs(rd["y_range"][1] - (617 - 120) * 100 / 485) <= 2 * px, "y_range: the frame's top, ~102\"")
+
     pl, arch = td / "plumes", td / "arch"
     for run, src in (("2026121800", "syn.png"), ("2026121812", "noaxis.png")):
         (pl / "ens" / run).mkdir(parents=True)
         (pl / "ens" / run / "CLN.png").write_bytes((td / src).read_bytes())
     (pl / "ens" / "2026121812" / "JHRV.png").write_bytes(b"x")
-    check(u.pending(arch, pl) == ["2026121800", "2026121812"], "pending: Alta pictures with no reading")
+    (pl / "ens" / "2026121812" / "GTFM.png").write_bytes((td / "syn.png").read_bytes())   # not one of SITES
+    check(u.pending(arch, pl) == [("CLN", "2026121800"), ("CLN", "2026121812"), ("JHRV", "2026121812")],
+          "pending: every site's pictures with no reading (Targhee is not a site)")
     # the 12z file carries the 00z picture's title in this fixture, so it is refused for the run, which is the point
-    done = u.read_all(arch, pl, LL)
-    check(done == {"read": 1, "refused": 1, "kept": 0}, "read_all: one read, one refused")
+    done = u.read_all(arch, pl, {"CLN": LL, "JHRV": (43.595, -110.87)})
+    check({k: done[k] for k in ("read", "refused", "kept")} == {"read": 1, "refused": 2, "kept": 0}
+          and done["sites"]["CLN"] == {"read": 1, "refused": 1, "kept": 0}
+          and done["sites"]["JHRV"] == {"read": 0, "refused": 1, "kept": 0},
+          "read_all: one read, one refused at Alta; the broken Jackson picture refused, counted per site")
+    check(json.loads((arch / "utah/jhrv-fam/2026121812.json").read_text())["status"] == "refused"
+          and not (arch / "utah/gtfm-fam").exists(), "each site in its own folder, utah/<code lower>-fam/")
+    # the Alta picture filed as Jackson's: its title point is ~340 km away, so it is refused for that site
+    (pl / "ens" / "2026121800" / "JHRV.png").write_bytes((td / "syn.png").read_bytes())
+    u.read_all(arch, pl, {"JHRV": (43.595, -110.87)})
+    ref = json.loads((arch / "utah/jhrv-fam/2026121800.json").read_text())
+    check(ref["status"] == "refused" and "km from JHRV" in ref["reason"], "a title point far from the site: refused")
+    (pl / "ens" / "2026121800" / "JHRV.png").unlink()
     ref = json.loads((arch / "utah/alta-fam/2026121812.json").read_text())
     check(ref["status"] == "refused" and ref["reason"] and "gefs" not in ref, "a refusal is written with its reason, no values")
     first = (arch / "utah/alta-fam/2026121800.json").read_bytes()
     (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "gap.png").read_bytes())
-    check(u.read_all(arch, pl, LL) == {"read": 0, "refused": 0, "kept": 2}
+    check({k: v for k, v in u.read_all(arch, pl, {"CLN": LL}).items() if k != "sites"} == {"read": 0, "refused": 0, "kept": 2}
           and (arch / "utah/alta-fam/2026121800.json").read_bytes() == first,
           "append-only: a reading is never replaced")
 
@@ -155,14 +171,17 @@ with tempfile.TemporaryDirectory() as td:
     (pl / "ens" / "2026121900").mkdir()
     (pl / "ens" / "2026121900" / "CLN.png").write_bytes(b"")
     k = keep_runs.keep_png(pl, arch)
-    check(k == {"seen": 3, "added": 2, "kept": 0, "unreadable": 1}, "keep_png: two kept, the empty file not")
+    check(k == {"seen": 4, "added": 2, "kept": 0, "unreadable": 2}, "keep_png: two kept, the empty and broken files not")
     kept = Image.open(arch / "utah/alta-png/2026121800.png")
     check(kept.mode == "P" and len(kept.getcolors()) <= 64 and kept.size == (1984, 1962), "kept copy: 64 colours, full size")
-    check(not (arch / "utah/alta-png/2026121900.png").exists() and not (arch / "utah/alta-png/JHRV.png").exists(),
-          "only Alta's readable pictures are kept")
+    check(not (arch / "utah/alta-png/2026121900.png").exists() and not (arch / "utah/jhrv-png").exists()
+          and not (arch / "utah/gtfm-png").exists(), "only readable pictures of the seven sites are kept")
+    (pl / "ens" / "2026121812" / "SMASS.png").write_bytes((td / "syn.png").read_bytes())
+    keep_runs.keep_png(pl, arch)
+    check((arch / "utah/smass-png/2026121812.png").exists(), "a Colorado site's picture: utah/smass-png/<run>.png")
     before = (arch / "utah/alta-png/2026121800.png").read_bytes()
     (pl / "ens" / "2026121800" / "CLN.png").write_bytes((td / "syn.png").read_bytes())
-    check(keep_runs.keep_png(pl, arch)["kept"] == 2 and (arch / "utah/alta-png/2026121800.png").read_bytes() == before,
+    check(keep_runs.keep_png(pl, arch)["kept"] == 3 and (arch / "utah/alta-png/2026121800.png").read_bytes() == before,
           "keep_png is append-only")
 
 # ------------------------------------------------------------------ plausibility (header, PLAUSIBILITY)
@@ -201,6 +220,24 @@ check(p["2026-12-20T12:00Z"][0] is None and "overlap value above a later own rea
 tx2 = text_json("2026122000", [0.0, None, 0.0, 0.0], [1.0, None, 9.0, 9.0])
 check(u.plausible(j, tx2, "gefs")["2026-12-20T12:00Z"] == (None, "no pooled Min/Max at this step"),
       "no pooled Min-Max at the step: dropped")
+
+# no pooled text page (every site but Alta): the weaker check, the chart's own axis range, and not falling
+ax = fam_json("r", [0.0, 2.0, 1.0, 40.0], [0.0, 30.4, 31.0, 31.0])
+ax["y_range"] = [0.0, 30.0]
+p = u.plausible(ax, None, "gefs")
+check(p["2026-12-20T12:00Z"] == (2.0, "") and p["2026-12-20T18:00Z"][0] is None
+      and "falls below" in p["2026-12-20T18:00Z"][1], "no text: a value that falls is still dropped")
+check(p["2026-12-21T00:00Z"][0] is None and "outside the chart's snow axis (0-30)" in p["2026-12-21T00:00Z"][1],
+      "no text: a value above the axis top by more than 2.5 px is dropped")
+p = u.plausible(ax, None, "ecmwf")
+check(p["2026-12-20T12:00Z"] == (30.4, "") and p["2026-12-20T18:00Z"][0] is None,
+      "no text: within 2.5 px (0.5\") of the top kept, 1\" over it dropped")
+check(list(u.SITES) == ["CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS"] and u.TEXT_SITES == {"CLN"},
+      "the seven sites (Aybars, Dec 18: rrfs_sites that day); only Alta has the text page")
+wf = (HERE.parent / ".github/workflows/keep_runs.yml").read_text()
+check(all(f"'/ens/*/{c}.png'" in wf for c in u.SITES), "the workflow checks out every site's pictures")
+check("'/utah/*-fam/*.json'" in (HERE.parent / ".github/workflows/obs.yml").read_text(),
+      "the scorer's workflow checks out every site's readings")
 
 # ------------------------------------------------------------------ the rows (score_forecasts header, family means)
 NOW = dt.datetime(2026, 12, 24, 18, tzinfo=UTC)
@@ -295,7 +332,50 @@ with tempfile.TemporaryDirectory() as t:   # a text file holding another cycle's
     check(all(all(v is None for v in r["P50"]) and r["why"][0] == "text run file names another run" for r in recs),
           "a text file naming another run: no step passes the Min-Max check")
 
+# scope change (Aybars, Dec 18): the six other sites, each on its own stake and clock, with the weaker check
+OBS7 = json.dumps({"sites": [], "reports": {
+    "CLN": [{"slug": "alta", "primary": True, "report_mt": "04:00 MST"}],
+    "JHRV": [{"slug": "jacksonhole-rendezvous-bowl", "primary": True, "report_mt": "05:00"}],
+    "CABTP": [{"slug": "winterpark", "primary": True}]}})
+REP7 = REP + ("2026-12-21,jacksonhole-rendezvous-bowl,9,reported,,,,2026-12-21,,report,\n"
+              "2026-12-21,winterpark,5,reported,,,,2026-12-21,,report,\n")
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
-    check(sf.score_utah_fam(t, t, t, NOW) is None, "no utah/alta-fam/ files: nothing built or written")
+    tm = steps("2026122000")
+    n = len(tm)
+    g = [0.0 if (i + 1) * 6 < 12 else 4.0 if (i + 1) * 6 < 36 else 10.0 for i in range(n)]
+    for name in ("jhrv", "cabtp"):
+        j_ = fam_json("2026122000", g, g, None, tm)
+        j_["y_range"] = [0.0, 50.0]
+        write(t / f"runs/utah/{name}-fam/2026122000.json", json.dumps(j_))
+    j_ = fam_json("2026122000", g, [0.0, 0.0] + [80.0] * (n - 2), None, tm)   # ENS off the 0-50" axis
+    j_["y_range"] = [0.0, 50.0]
+    write(t / "runs/utah/storm-fam/2026122000.json", json.dumps(j_))
+    write(t / "main/pipeline/obs.json", OBS7)
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REP7)
+    (t / "obs/scores").mkdir(parents=True)
+    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    jh = {(x["source"], x["day"].isoformat(), x["lead"]): x for x in f["built"] if x["site"] == "JHRV"}
+    r = jh[("utah-ens-gefs-mean", "2026-12-21", 1)]
+    check(r["ml"] == 6.0 and r["shift"] == 0.0 and f"{r['s']:%Y-%m-%dT%H}" == "2026-12-20T12"
+          and f"{r['e']:%Y-%m-%dT%H}" == "2026-12-21T12",
+          "Jackson: no text page, read with the axis check; its own 05:00 MT window (12Z-12Z in MST, no shift)")
+    check(not any(x["site"] == "CABTP" for x in f["built"])
+          and any(x[0] == "CABTP" and "no report time" in x[3] for x in f["notes"]),
+          "Winter Park: no stated report time, so no rows (a note), as for the RRFS rows")
+    check(not any(x["site"] == "STORM" for x in f["built"]), "Steamboat: not in this obs.json's reports, no rows")
+    sc = {(x["source"], x["site"]): x for x in f["scored"] if x["day"] == "2026-12-21" and x["lead"] == 1}
+    check(sc[("utah-ens-gefs-mean", "JHRV")]["obs_snow"] == 9.0 and sc[("utah-ens-gefs-mean", "JHRV")]["counted"],
+          "Jackson against its own stake's report (9\"), counted")
+    lines = sf.utah_section(f, "utah-ens-gefs-mean")
+    check(any("only the WEAKER check" in x and "JHRV, STORM, CABTP, SCEC2, CO070, SMASS" in x for x in lines)
+          and any("Counted by site: CLN 0, JHRV " in x for x in lines),
+          "card: the six sites named with the weaker check; counted rows by site")
+    st = sf.load_fam(t / "runs")[0]["utah-ens-ecmwf-mean"]["STORM"]["2026122000"]
+    check(st["P50"][2] is None and "outside the chart's snow axis" in st["why"][2] and st["P50"][1] == 0.0,
+          "a value off the chart's axis at a site with no text page: dropped with the reason")
+
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    check(sf.score_utah_fam(t, t, t, NOW) is None, "no utah/<name>-fam/ files: nothing built or written")
 print("utah_fam: all tests pass")
