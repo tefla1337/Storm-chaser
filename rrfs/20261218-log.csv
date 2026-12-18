@@ -2,3 +2,10 @@ run_utc,site,part,status,detail
 2026121800,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121800,*,A,fetch,requests=308 MB=86.6
 2026121800,*,A,done,"requests=308 MB=86.6 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026121800,CABTP,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,CLN,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,CO070,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,JHRV,B,unverified,part A lacks f042 for some member
+2026121800,SCEC2,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,SMASS,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,STORM,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
