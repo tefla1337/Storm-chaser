@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-18
+- Season-by-season check, cells of storm events (lead time): a season counts when its events cover 10+ gauge-days from 3+ storm blocks and it holds at least 5 events (proposal 1 of the season-by-season re-read, PR 52; chosen on a decision card). → `ROADMAP.md` §3, `research/backtest.md` "Season-by-season re-read"
+
 ## 2026-12-17
 - Findings reach the playbook on a regular schedule run by the project, not by Aybars noticing them: a monthly job checks the scorecard, the blind replay and the backtest against the evidence bar by code, and proposes rule changes in one PR reviewed like code; between runs each verified storm adds its lessons to a queue ("We need some type of system for findings to reach rules for real on a regular basis that is coordinated by the project, not just me"; "approved on those two asks"). Rule changes merge only on his yes. → `pipeline/REVIEW.md` "Monthly rules run", `ROADMAP.md` §2
 - Keep what the experts said: every expert post the scan reads gets rows in `live/experts.csv` (our summary, the numbers as stated, the link); NWS text is saved whole on the `experts` branch; paid and social posts never in full ("Why aren't we saving any aspect of the expert write-ups? ... at least the NWS stuff, as well as Seth and Jim, and then snippets of OpenSnow as relevant"). Scoring them still waits on the expert-rows yes. Approved by merging this PR. → `pipeline/SCAN.md` "Expert log"

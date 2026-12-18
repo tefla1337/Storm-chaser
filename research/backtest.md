@@ -848,7 +848,7 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
   recall (n=24 [23]); the notable false-alert cells for Utah (four leads), Colorado (four leads) and the Tetons at lead 3;
   Colorado's two 7-day notable cells. **None of them is more than a description.** Under the single 2025–26
   hold-out, the rule when this ran, the held-out season has under 20 events in every one; the season-by-season check that
-  replaced it on Dec 17 (`ROADMAP.md` §3) is run in the page's last section (Table S3): 16 of the 23 pass if a season is counted by gauge-days and storm blocks, none if by 10+ events, and §3 does not say which.
+  replaced it on Dec 17 (`ROADMAP.md` §3) is run in the page's last section (Table S3): 16 of the 23 pass if a season is counted by gauge-days and storm blocks, none if by 10+ events. Aybars set the count on Dec 18 (gauge-days and blocks with at least 5 events a season): 11 of the 24 cells with 20 events on six seasons pass (Table S4).
 - **Recall fell from three days to seven; not shown from three to five.** Gauge-cycles shown at three days and not at seven:
   51; the reverse: 13 (of 227 with both leads; exact sign test P under 0.0001 with gauge-cycles as independent, which they
   are not: gauges share storms; mine). Three against five: 28 and 12 (P 0.017 the same way, weaker once storms are shared).
@@ -909,7 +909,7 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
 
 ### Proposals (nothing edited)
 1. **No rule card and no change to the notice bars.** No cell has passed the ladder: each failed the hold-out
-   in force on Dec 16, and under the season-by-season check (`ROADMAP.md` §3, Dec 17; the page's last section) the share cells wait on how §3 counts an event cell.
+   in force on Dec 16, and under the season-by-season check (`ROADMAP.md` §3, Dec 17; the page's last section) 11 share cells pass under the event-cell rule Aybars adopted Dec 18 (Table S4, the page's last section): findings as counted, none used by a card.
 2. **For Aybars, a wording he may want in `pipeline/RARITY.md` or the scan, not applied:** at three to seven days the
    Blend's 3-day total under a tier cut is not a reason to hold back a WATCH; in six seasons it was under the notable cut
    for most cycles that verified notable, and under the rare cut for most that verified rare (not at the Teton gauges at
@@ -1290,6 +1290,73 @@ and Grizzly Peak (leads 1, 2) and Copper (lead 1) that is the v4.0 span to Jan 1
 six-season n includes it. Its count is the four season counts less the v4.1, v4.2 and 2025–26 columns where this
 section prints season counts (Loveland Basin L1 and L2 high, Berthoud Summit L1); elsewhere it is unknown and marked so.
 
+### Update Dec 18: lead time under the event-cell rule Aybars adopted
+**What it changes for Aybars:** nothing in a brief, a card or a GO/WATCH/SKIP today. It settles which lead-time
+results are findings. **At the Teton gauges and Colorado's six gauges, the raw Blend's 3-day total was under the
+notable cut for more than half of notable cycles at 3, 5 and 7 days, in every season that counts; not at Alta.**
+So the lead-time section's proposal 2 ("a Blend 3-day total under a tier cut is no reason to hold back a WATCH")
+could carry `[backtest]` for notable cycles at those gauges (proposal 2 below); nothing is applied. Colorado's rare
+cycles and the 7-day windows no longer pass. Colorado's pass is the six-gauge pool's; the two well-paired gauges
+alone do not pass (two seasons count).
+
+**The rule as adopted** (`ROADMAP.md` §3, `DECISIONS.md` Dec 18): in a cell of events a season counts when its events
+cover 10+ gauge-days from 3+ storm blocks **and** it holds at least 5 events. Applied as written, not re-tuned;
+everything else as under "How the bar was applied" below (seasons 2022–23 to 2025–26 can count; the pooled cell is
+all six seasons with 20+ events; the side of half; a tie points neither way). **This is a consistency check, not an
+unseen test, and the floor was not chosen blind:** the 5-event floor was proposed (proposal 1 below) after the
+results without it were on this page (16 of 23 cells passing by gauge-days and blocks alone) and after Table S3 had
+printed every season's event count, so which seasons a floor of 5 would drop could be read off before it was adopted.
+
+**How (mine):** the scorer's own row builders (`leadtime_score.score_all`, `groups`, `outcome`, `counts_at`, `shown`,
+`hit`) at main 5df4b17 on `research-data` 1d22bde (its `blend/core` and `backtest/obs` unchanged since 60a4298,
+the data the re-read used), grouped by the season of each event's run date in a scratch script outside the repo.
+Gauge-days: each grouped member's window days (3 per member in a 3-day cell); blocks: runs of consecutive dates in
+the union of the season's windows. It reproduces every cell of Table S3 (events, outcomes, each season) and the
+six-season pools from `q4_leadtime.md`. No scorer was rerun or changed.
+
+#### Table S4: the 24 lead-time cells with 20+ events on the six-season pool, under the adopted rule. Season cells: missed outright (recall) or hit in full (alerts) of events; seasons 2022–23, 2023–24, 2024–25, 2025–26; "nc": does not count (under 5 events, or under 10 gauge-days or 3 blocks)
+| Cell | All six seasons | By season | Seasons counting | Adopted rule | Without the floor (Table S3) | Without edge events, adopted rule |
+|---|---|---|---|---|---|---|
+| Recall, notable, Tetons, L3 / L5 / L7 | 24 of 39 / 24 of 38 / 29 of 39 | 5 of 8, 5 of 7, 5 of 7, 4 of 6 / 5 of 8, 5 of 7, 4 of 7, 4 of 6 / 8 of 8, 6 of 7, 5 of 7, 4 of 6 | 4 / 4 / 4 | **passes ×3** | passes ×3 | passes ×3 (22 of 35, 21 of 34, 26 of 35) |
+| Recall, notable, Colorado, L3 / L5 / L7 | 29 of 53 / 34 of 53 / 39 of 53 | 7 of 10, 6 of 12 (tie), 6 of 9, 4 of 7 / 9 of 10, 8 of 12, 6 of 9, 5 of 7 / 8 of 10, 11 of 12, 6 of 9, 7 of 7 | 4 / 4 / 4 | **passes ×3** (L3 with a tie) | passes ×3 | passes ×3 (L3 with two ties) |
+| Recall, notable, Utah, L3 / L5 / L7 | 19 of 38 (half: not met) / 22 of 37 / 24 of 38 | 7 of 12, 4 of 9, 0 of 5, 1 of 4 (nc) / 7 of 12, 5 of 9, 1 of 5, 2 of 4 (nc) / 7 of 12, 6 of 9, 0 of 5, 3 of 4 (nc) | 3 / 3 / 3 | fails ×3 (2024–25 the other way; 2023–24 too at L3) | fails ×3 | fails ×3 |
+| Recall, rare, Colorado, L3 / L5 / L7 | 22 of 27 / 24 of 27 / 26 of 27 | 5 of 5, 6 of 8, 4 of 4 (nc), 3 of 3 (nc) / 5 of 5, 8 of 8, 3 of 4 (nc), 3 of 3 (nc) / 5 of 5, 8 of 8, 4 of 4 (nc), 3 of 3 (nc) | 2 / 2 / 2 | **fails ×3: two seasons count** | passes ×3 | fails ×3 |
+| Recall, 7-day, notable, Colorado, L3 | 21 of 26 | 5 of 5, 7 of 8, 3 of 4 (nc), 2 of 2 (nc) | 2 | **fails: two seasons count** | passes | fails |
+| Alerts, notable, Colorado, L3 / L5 / L6 / L7 | 10 of 38 / 7 of 39 / 7 of 39 / 8 of 37 | 1 of 5, 2 of 7, 2 of 5, 1 of 4 (nc) / 0 of 6, 2 of 7, 2 of 7, 1 of 6 / 1 of 5, 2 of 7, 1 of 7, 1 of 4 (nc) / 1 of 5, 3 of 8, 1 of 5, 0 of 4 (nc) | 3 / 4 / 3 / 3 | **passes ×4** | passes ×4 | L3 **fails** (2022–23 drops to 3 events: 1 of 3); L5–L7 pass |
+| Alerts, notable, Utah, L3 / L5 / L6 / L7 | 14 of 27 / 15 of 26 / 15 of 30 (half: not met) / 9 of 26 | 4 of 7, 3 of 5, 5 of 6, 2 of 7 / 4 of 6, 5 of 9, 4 of 6, 2 of 4 (nc) / 4 of 5, 5 of 11, 5 of 7, 1 of 5 / 1 of 5, 3 of 8, 3 of 5, 1 of 4 (nc) | 4 / 3 / 4 / 3 | L3 fails (2025–26); **L5 passes** (it passed on a tie before; 2025–26 now does not count); L6 fails; L7 fails (2024–25) | same verdicts | same verdicts |
+| Alerts, notable, Tetons, L3 | 10 of 22 | 3 of 6 (tie), 2 of 4 (nc), 2 of 3 (nc), 2 of 2 (nc) | 1 | fails | fails | fails |
+| Alerts, notable, Tetons, L6 (20 events only with 2025–26) | 7 of 22 | 1 of 4, 2 of 4, 1 of 3, 2 of 4 (all nc) | 0 | **fails: no season counts** | passes (17 of 24 by the gauge-days reading; not counted in the re-read) | fails |
+| Alerts, 7-day, notable, Colorado, L3 | 3 of 23 | 0 of 4, 0 of 3, 1 of 4, 0 of 1 (all nc) | 0 | fails | fails (on three seasons by gauge-days; no season counts with the floor) | fails |
+
+- **Cells tried: the scorer's 81. Reaching the pooled step (20+ events on six seasons): 24. Passing the adopted rule:
+  11** (Tetons recall ×3, Colorado notable recall ×3, Colorado alerts ×4, Utah alerts L5). Without edge events: 10
+  (Colorado alerts L3 drops). Without the floor the same data give 17 of 24 (the re-read's 16 of 23 plus the Tetons
+  L6 alert cell, which the re-read left unchecked). The floor removes six: Colorado rare recall ×3, the two Colorado
+  7-day cells and Tetons alerts L6, each left with two seasons or none of 5+ events. It moves no verdict the other
+  way. A counted season holds 5 to 12 events (15 to 114 gauge-days, 4 to 12 blocks).
+- **Labels (`ROADMAP.md` §3):** the 11 are **findings as counted** about the raw Blend (one 07z run a day, versions
+  before v5.x) at SNOTEL gauges and the Collins stake: each could carry `[backtest: n, research/backtest.md]` and lift a card
+  as far as `working`, never further. Everything else in Table S4 stays a **description**. No card uses any of them today.
+- **What the passes do not show (mine, not part of §3's bar, which asks for a side of half and no chance bound):**
+  the six-season share is within what chance allows of one half at Tetons recall L3 and L5 (24 of 39, 24 of 38: exact
+  two-sided binomial P 0.20 and 0.14), Colorado recall L3 (29 of 53, P 0.58) and Utah alerts L5 (15 of 26, P 0.56);
+  it is not at Tetons L7 (29 of 39, P 0.003), Colorado recall L5 and L7 (34 of 53, P 0.053; 39 of 53, P 0.0008) or
+  the Colorado alert cells (7 to 10 of 37 to 39, P 0.005 or under), events treated as independent. **Utah alerts L5 is a lone pass:**
+  its neighbours at leads 3, 6 and 7 fail, three counted seasons sit at 4 of 6, 5 of 9 and 4 of 6, and among 24 cells
+  one marginal pass is what chance gives. It is listed, not proposed for any use. The "hit in full" alert cells
+  depend on how many gauges a group holds: Colorado's six-gauge pool splits more easily than a single gauge.
+- **The well-paired gauges alone (mine, the scorer's grouping on those gauges), under the adopted rule.** Loveland
+  Basin and Berthoud Summit, recall, notable: 18, 21, 23 of 29 on six seasons at L3, L5, L7; 2022–23 (4 events)
+  and 2025–26 (3) do not count, so two seasons count and **all three fail** (they passed by gauge-days alone).
+  Grand Targhee alone: 18, 15, 19 of 26; 2025–26 (3 events) does not count; **passes at L3 and L7** on three seasons
+  (4 of 5, 4 of 5, 4 of 6; 5 of 5, 4 of 5, 4 of 6), **fails at L5** (2 of 5 in 2022–23), as before. Colorado's alerts
+  on the two well-paired gauges, now on six seasons: L3 7 of 24 (one season counts: fails), **L5 5 of 29 passes**
+  (0 of 6, 1 of 6, 2 of 7; 2025–26 nc), L6 6 of 21 (two count: fails), L7 17 events (under 20).
+- **Recall fell from three days to seven: still passes** (each season holds 17–30 events, so the floor drops none;
+  Table S3's paragraph). Three against five still fails.
+- **For Aybars, Tier 1 and 2 notice (Jackson and Alta):** the Teton result is the pool of Phillips Bench (Teton Pass)
+  and Grand Targhee; Jackson Hole itself has no well-paired gauge. Alta's recall does not pass (2024–25 the other way).
+
 ### What this means for Aybars
 - **The gauges' low end (item 4's headline): still neither a finding nor a clean bill** *(description)*. At Loveland
   Basin, Berthoud Summit and Grand Targhee the pooled test fails at the surely count before any season is looked at
@@ -1315,12 +1382,14 @@ section prints season counts (Loveland Basin L1 and L2 high, Berthoud Summit L1)
   4; at seven: 7 of 12, 6 of 9, 0 of 5, 3 of 4. In 2024–25 the Blend showed four of the five in full at five and
   seven days. The pooled figure leaned on the two seasons before the July 2022 patch (0 of 7–8 shown), which cannot count.
 - **Lead time, the Teton and Colorado gauges: more than half of notable cycles were missed outright at 3, 5 and 7
-  days in every season that counts, if a season is counted by gauge-days and storm blocks** *(description until §3
-  says how an event cell is counted; proposal 1)*. Tetons, three days: 5 of 8, 5 of 7, 5 of 7, 4 of 6; Colorado: 7 of
+  days in every season that counts, if a season is counted by gauge-days and storm blocks** *(written Dec 17, before
+  §3 said how an event cell is counted; under the rule adopted Dec 18 the notable cells pass and are findings as
+  counted, Table S4)*. Tetons, three days: 5 of 8, 5 of 7, 5 of 7, 4 of 6; Colorado: 7 of
   10, 6 of 12, 6 of 9, 4 of 7 (Table S3). §3 counts a season by site-days; these cells count events, and §3 does not
   say how to convert. Counted by gauge-days from 3+ blocks, 16 of the 23 cells with 20 events through 2024–25 pass
   (each also on the six-season pool: 20+ events, same side, Table S3); counted by 10+
-  events a season, none does (at most two seasons reach 10). **Tier 1 and 2 notice is about Jackson and Alta: Jackson
+  events a season, none does (at most two seasons reach 10). Under the adopted rule (5+ events a season), 11 of 24 pass (Table S4).
+  **Tier 1 and 2 notice is about Jackson and Alta: Jackson
   Hole has no well-paired gauge, the Grand Targhee gauge alone does not pass at five days (2 of 5 missed in 2022–23),
   and Alta does not pass at all.**
 - **Recall fell from three days to seven in each season** *(finding, under either way of counting a season; no
@@ -1460,8 +1529,8 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 - **A consistency check, not new evidence.** The same days and events as the two readings; the per-season counts
   are small (a lead-time season is 3 to 12 events) and §3 asks only for a sign. Seasons share nothing but the
   gauges; days within a season share storms.
-- **Three things §3 does not settle, all stated above rather than chosen quietly:** how a cell of events is counted
-  as site-days; what "the other way" is for a share (I took the side of one half the section's own sentence names);
+- **Three things §3 did not settle on Dec 17, all stated above rather than chosen quietly:** how a cell of events is counted
+  as site-days (settled by Aybars Dec 18: Table S4); what "the other way" is for a share (I took the side of one half the section's own sentence names);
   and how its six-season pool meets a range test that is defined version by version.
 - **The "within 10%" test is a count.** It has no chance bound, and a zero 10th percentile makes a low miss
   impossible: at the stake that is 19–31% of wet-forecast days at leads 1 and 2 (mine, Table S2).
@@ -1490,12 +1559,16 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
    six seasons of 3-day cycles almost none could). My recommendation is (a) with one addition, a floor of 5 events
    a season: §3 already takes three blocks as enough for a sign, but a sign from three events is weak.
    That floor is new, has not been applied here, and would be applied only after he and the reviewer agree.
+   **Decided Dec 18:** Aybars adopted (a) with the 5-event floor (`DECISIONS.md`); applied in Table S4.
    **Also for him (raised in review):** for the range test, whether §3's pooled step is the page's version test with
    the six-season count beside it (used here) or one six-season count; the second meets the pooled step in more cells
    (under Table S2), nine of them not yet counted by season, three of those unresolved until the thin spans are recounted.
-2. **No rule card, tag or notice change now.** If (a) is adopted: the lead-time section's proposal 2 could carry
-   `[backtest: 28–38 events, 4 seasons, research/backtest.md]` for the Teton and Colorado gauges only, worded as
-   about the raw Blend at gauges; not for Alta. The stake's low-end finding fits no card today; if a brief ever
+2. **No rule card, tag or notice change now.** With (a) and the floor adopted (Table S4): the lead-time section's
+   proposal 2 could carry `[backtest: 38–39 events, 4 seasons, research/backtest.md]` for notable cycles at the Teton
+   gauges and `[backtest: 53 events, 4 seasons, research/backtest.md]` at Colorado's six gauges pooled, worded as
+   about the raw Blend at gauges, notable cut only (its rare-cut clause does not pass); not for Alta, and not as about
+   Colorado's two well-paired gauges, which do not pass. At three and five days the Teton share and at three days
+   Colorado's are within chance of half (Table S4's notes): "more than half" is a sign, not a margin. The stake's low-end finding fits no card today; if a brief ever
    quotes the Blend's 10th percentile at Alta it could carry `[backtest: n=53–95 a version, 4 seasons]`, and its
    live cell would be the scorecard's Alta rows against that percentile (not logged today).
 3. **Scorer output, small, its own PR:** print the per-season counts and block counts beside each pooled cell in
