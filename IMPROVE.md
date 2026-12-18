@@ -9,14 +9,6 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [process] **Two Claude sessions revised the same PR at once.** Dec 18, PR 69: the project thread posted at 15:39 that
-  it was making revision 1 (three ChatGPT errors plus Aybars's six-site scope change) and asked the PR-replies task not
-  to push; the PR-replies task pushed e144de8 and 03175b3 anyway, ChatGPT then split the sites off, and the thread's
-  builder spent ~28 min on a duplicate fix whose push was rejected (the sites became PR 70). Nothing broke, but work
-  was doubled and Aybars's scope change was briefly recorded as "Deferred" without him. Proposal: one owner per
-  revision round, marked by a label (e.g. `sc-revising-thread`) that the PR-replies task checks before pushing and
-  skips the PR while it is set; the thread removes it when its revision comment is posted. Needs a REVIEW.md edit
-  (full review) and Aybars's yes. (Claude, Dec 18)
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Dec 18
   (family-means PR): where the two thick lines lie within about a line width (15 px, ~3" on a 0-100" axis) the hidden
   line cannot be read, so both get the top line's value, flagged "overlap" (the rule set in the brief). On the ten
@@ -498,6 +490,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- [process] Two Claude sessions revised PR 69 at once → `sc-revising` label lock in REVIEW.md Mode B (Aybars yes, Dec 18).
 - Dec 18: Jackson Tuesday-hold item closed at the verification (`live/jackson-2026-12-16`): holds happened (Alan: lift closures) with our 700 mb p90 at 35 kt and the summit's highest hour at 39 mph (~34 kt), gust 58 mph. P6's 40–50 kt flow line missed a frontal-squall hold; the gust-based claim (Alan, NWS) hit. P6 now carries an observed cold-front line: keep an expert gust-based hold call under the flow line.
 - Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.
 - Dec 17: the page legend's "any forecast reads low there" (deferred from PR 41) reworded with item C's re-read; items 4 and 5 re-read season by season (`research/backtest.md`, last section): the gauges' low end still depends on the gauge step, the Collins stake's low end passes as counted, nothing changes a card.

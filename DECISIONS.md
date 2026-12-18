@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-18
+- One Claude session revises a PR at a time: the `sc-revising` label is the lock, checked and set before any revision, removed after the reply (proposed in IMPROVE.md after PR 69; "Yeah, go for it"). → `pipeline/REVIEW.md` Mode B "One reviser at a time"
 - The Feb 12–21 SLC trip does not use the Tier 1 (with Sarah) budget; it would count only if a very good stretch makes them extend it (TBD). → `live/season-2026-27.md` "Chases used"
 - Season travel windows: away Jan 22–31 (no out-of-state chase Jan 20 – Feb 2, Colorado fine in the 2-day margins; still report storms); Feb 12–21 friend's SLC trip, Aybars and Sarah join ~4–5 days picked by the forecast (storm cycle first, else pleasant days); everything else open, depending on plans. Notice: solo 2–3 days (on radar earlier), with Sarah 4–5+. ~40–50 ski days, not a constraint. → `live/season-2026-27.md` "Available windows"
 - Season-by-season check, cells of storm events (lead time): a season counts when its events cover 10+ gauge-days from 3+ storm blocks and it holds at least 5 events (proposal 1 of the season-by-season re-read, PR 52; chosen on a decision card). → `ROADMAP.md` §3, `research/backtest.md` "Season-by-season re-read"

@@ -117,6 +117,12 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   "Not in scope", and asks the reviewer to mark each point `error` or `addition`. Additions are deferred by
   default (below), so the reviewer knows a new idea belongs in `IMPROVE.md`, not in this PR.
 - Act only if a ChatGPT comment or review is newer than Claude's latest comment on the PR.
+- **One reviser at a time (Aybars, Dec 18 2026).** Any Claude session about to revise a PR (the PR-replies
+  task or a project thread) first checks for the `sc-revising` label. If it is set, another session owns the
+  round: change nothing, post nothing. Otherwise add the label, re-read the PR, and if a revision or a newer
+  head landed meanwhile, remove the label and stop. Remove it once your `## Revision by Claude` or `Claude:`
+  reply is posted, or when you give up. A label with no push or Claude reply in 2 hours is stale: remove it
+  and say so in your reply. (PR 69: a "please don't push" comment did not stop a second revision.)
 - Take each point on the evidence (CLAUDE.md, "Working with ChatGPT"): reproduce it where you can, then
   agree, disagree with reasons, or say what would settle it. A point that reverses one of Aybars's decisions,
   changes structure, or is a call about travel or priorities is his: list it for him.
