@@ -57,6 +57,10 @@ Meteorologist. Writes the daily Tetons forecast.
 | jackson-2021-02-02 (storm 2, D-3 → D-1, Buckrail) | 7–14" → 12–24" Tetons Thu night – Sat AM; cold, ~6%, Fri a powder day | 25–35"; Rendezvous 28", Raymer 37" | low (cold NW orographic) |
 | jackson-2021-02-02 (storm 3, D-2, Buckrail) | 10–20" Tetons Sat – Mon AM, trending stronger | 6–14"; Rendezvous 13", Raymer 7.5" | hit (lower half) |
 | jackson-2021-02-02 (placement, D-1) | NW flow: Targhee among the deepest | Targhee 43" vs Raymer 60", Rendezvous 57" (Feb 2–8) | miss |
+| jackson-2026-12-16 (Sat, D-0) | Fri "near the lower end" of his range; Sat +1–3" | Rendezvous 1", Fri–Sat 7"; Targhee 16" | hit (low end) |
+| jackson-2026-12-16 (Sun–Mon, D-1) | 4–10" Tetons, ~15:1 | Rendezvous 5", Raymer 11", Targhee 15–17" | hit at the bowl; low at Raymer and Targhee |
+| jackson-2026-12-16 (Tue front, D-1 → D-0) | 3–6", isolated 8"; gusts 50+ mph, lift holds | 4–7"; summit gust 58 mph; lift closures | hit |
+| jackson-2026-12-16 (pattern, D-4) | Dry Wed–Fri | 0.0" Thu AM, 0.1" Fri AM | hit |
 
 ## More observed tendencies
 - Tends to be low on W–WNW orographic phases (cold or mild) and high on warm-front phases.

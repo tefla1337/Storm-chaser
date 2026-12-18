@@ -21,9 +21,9 @@ and is unlikely to this season. Look at Targhee only once a Jackson trip is on. 
 - **WNW flow:** favors Targhee for the deepest totals. `[expert: Alan Smith, 2025-12-03]`
   Exception: a deep, cold NW-flow storm loaded JHMR's upper plots more (46" vs 34" Targhee, Jan
   2023). `[case:2 jackson-2023-01-26, jackson-2021-02-02]`
-  `[case:3 jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10]` (Jan 8 2026: Targhee 8" at
+  `[case:4 jackson-2026-01-03, jackson-2024-12-26, jackson-2025-01-10, jackson-2026-12-16]` (Jan 8 2026: Targhee 8" at
   15:1 vs 3" at JHMR; Dec 30 2024: Targhee 10" at 20:1 vs 1–3" east side; Jan 10–11 2025: 17" vs
-  9–14", with the terrain-driven backside snow nearly all at Targhee)
+  9–14", with the terrain-driven backside snow nearly all at Targhee; Dec 11–15 2026: Targhee ~2x Rendezvous Bowl)
 - **Subtropical / atmospheric-river southwest flow:** lots of water, but high snow levels and
   dense snow (see pattern P1). `[case:1 jackson-2025-12-17]`
 
@@ -99,3 +99,8 @@ snow reports, tram-top wind station.
 ## Open questions (fill from cases)
 - Wind thresholds for tram closure vs. a skiable upper mountain (one anchor: see Wind).
 - Which setups give classic, low-density Teton powder (cold northwest flow?) — need cases.
+- Early season, does the zone order above hold? Two days after a storm in mid-December (64% open) the Alta
+  Chutes were still closed while Expert Chutes and the Hobacks were open: season coverage or storm order is
+  unknown from one snapshot. `[case:1 jackson-2026-12-16]`
+- Raymer vs Rendezvous Bowl: a 6" gap came on a moderate-wind morning and none on the windiest; whether the
+  gap reads wind in the bowl or WNW placement is open. `[case:1 jackson-2026-12-16]`

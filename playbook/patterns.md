@@ -77,11 +77,13 @@ in the other `[case:1 jackson-2024-01-09]`.
 **When:** check 700–600 mb wind during the snowiest hours, not the daily average.
 **Thresholds so far (JHMR tram top):** 700 mb 60–80 kt → ~70–90 mph gusts and wind-affected snow
 (50–90 kt → 69–75 mph and lower-mountain-only days `[case:1 jackson-2026-03-10]`);
-~40–50 kt W–SW during snow → significant lift closures, snow still good the next day.
+~40–50 kt W–SW during snow → significant lift closures, snow still good the next day;
+fast cold front with squall bands: closures at 700 mb p90 ~35 kt (summit highest hour ~34 kt, gusts 58 mph),
+so keep an expert gust-based hold call under the flow line `[case:1 jackson-2026-12-16]` (observed).
 **Do:** lower the score for storm days; shift the target to the calm day after, or the morning
 before the wind ramps up; note sheltered trees. Big multi-day totals don't offset it.
 **Inverse:** light wind through a cold storm makes the storm days the best days `[case:2 jackson-2023-01-26, utah-2020-01-08]`.
-**Evidence:** `[case:14 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06, jackson-2017-02-06, jackson-2024-12-26, jackson-2025-02-01, utah-2024-01-12, utah-2025-12-05]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-11
+**Evidence:** `[case:15 jackson-2025-12-17, jackson-2025-12-27, jackson-2024-03-01, jackson-2025-03-13, colorado-2024-12-27, utah-2023-02-26, jackson-2024-01-09, jackson-2026-03-10, utah-2017-02-06, jackson-2017-02-06, jackson-2024-12-26, jackson-2025-02-01, utah-2024-01-12, utah-2025-12-05, jackson-2026-12-16]` `[yours]`  **Against:** `[contradicted: 0]`  **Reviewed:** 2026-12-18
 
 ## P7 — Cycle finale (Aybars's favorite target)
 **Rule:** after a cycle has built a soft, deep base, the last storm followed by a cool, calm high

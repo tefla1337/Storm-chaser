@@ -263,7 +263,6 @@ process, advocate.
   avalanche center's sheet has a per-day data address an Action could read without the scan (not built: it
   is their site's own feed, ask first). Revisit at the Jan 10 review.
   (Claude, Dec 14, session critic note)
-- [accuracy] **The Jackson Tuesday hold call has drifted below its own rule.** The open call (`live/jackson-2026-12-16.md`, Quality) says holds likely from Dec 11's 37 kt p50 / 44 kt p90 at 700 mb. The 12z Dec 13 tables have Tue 5 pm at 30 kt p50 / 34–36 kt p90 in both ECMWF ensembles, under the P6 40–50 kt line, and 700 mb there is regional flow ~30–230 m below the summit (audit F-01, now labeled in `flow`). This morning's brief kept "likely lift holds", which now rests on Alan's and NWS's gust numbers, not our flow. Proposal: at the Dec 18 verification, score the two separately (P6 flow threshold; gust-based claim). If holds happen at ~30 kt regional flow, P6's threshold is too high for cold-front gusts; if not, the brief should drop a hold claim once our flow falls under the line. (Claude, Dec 13, session critic note)
 - [accuracy] **Per-day family column: is the direction right?** Built Dec 13: `trend.md` now has an
   IFS · GEFS column per site and day (raw grid, from stored runs; no new fetch), and the Alta SPLIT flag
   points to it. First check disagrees on direction: Mon 12/21 at CLN the raw grid says IFS ~2× wetter
@@ -487,6 +486,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 18: Jackson Tuesday-hold item closed at the verification (`live/jackson-2026-12-16`): holds happened (Alan: lift closures) with our 700 mb p90 at 35 kt and the summit's highest hour at 39 mph (~34 kt), gust 58 mph. P6's 40–50 kt flow line missed a frontal-squall hold; the gust-based claim (Alan, NWS) hit. P6 now carries an observed cold-front line: keep an expert gust-based hold call under the flow line.
 - Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.
 - Dec 17: the page legend's "any forecast reads low there" (deferred from PR 41) reworded with item C's re-read; items 4 and 5 re-read season by season (`research/backtest.md`, last section): the gauges' low end still depends on the gauge step, the Collins stake's low end passes as counted, nothing changes a card.
 - Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.

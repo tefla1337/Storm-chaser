@@ -97,3 +97,8 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-17,steamboat-mid,3,reported,22,15,5:00am,2026-12-17,Steamboat Daily Message (fell before Wed close),report,
 2026-12-17,jacksonhole-rendezvous-bowl,0.0,reported,45,,5:00am,2026-12-17,BTAC 5AM-5AM sheet,report,0.0
 2026-12-17,jacksonhole-raymer,0.0,reported,50,,5:00am,2026-12-17,BTAC 5AM-5AM sheet,report,0.0
+2026-12-12,jacksonhole-rendezvous-bowl,6.0,history,43,,5:00am,2026-12-18,BTAC 5AM-5AM sheet for Dec 12 read Dec 18 (date picker); density 8.3%,report,0.5
+2026-12-12,jacksonhole-raymer,6.0,history,42,,5:00am,2026-12-18,BTAC 5AM-5AM sheet for Dec 12 read Dec 18 (date picker); density 7.5%,report,0.45
+2026-12-13,jacksonhole-raymer,1.0,history,41,,5:00am,2026-12-18,BTAC 5AM-5AM sheet for Dec 13 read Dec 18 (date picker); density 7.5%,report,0.075
+2026-12-18,jacksonhole-rendezvous-bowl,0.1,reported,42,,5:00am,2026-12-18,BTAC 5AM-5AM sheet (verification run),report,0.01
+2026-12-18,jacksonhole-raymer,0.1,reported,48,,5:00am,2026-12-18,BTAC 5AM-5AM sheet (verification run),report,0.01

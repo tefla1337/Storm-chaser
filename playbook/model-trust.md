@@ -91,7 +91,7 @@ warm-front waves. Full AR plumes have verified near forecast.  **Status:** trust
 **When:** flow roughly perpendicular to the range, moist, cold or mild, with the jet over or south of
 the Tetons; vs. a warm-advection wave. Not under a ridge-topping jet (next card).
 **Evidence:** `[case:10 jackson-2025-12-04, jackson-2025-02-13, jackson-2025-12-24, jackson-2026-01-03, jackson-2023-01-26, jackson-2025-01-10, jackson-2024-01-09, jackson-2019-02-23, jackson-2020-01-08, jackson-2021-02-02]` `[expert: Alan Smith, 2025-02-08]`
-**Against:** `[contradicted: 1 jackson-2017-12-27]` (mild, stable, jet to the north). Mild but moist SW–W flow under a strong 700 mb jet still ran high (jackson-2019-02-23).  **Reviewed:** 2026-12-15
+**Against:** `[contradicted: 2 jackson-2017-12-27, jackson-2026-12-16]` (mild, stable, jet to the north; WNW cycle: bowl at the bottom of the range while Raymer and Targhee ran high, so in WNW flow lean high on the west side, see `sites/jackson.md`). Mild but moist SW–W flow under a strong 700 mb jet still ran high (jackson-2019-02-23).  **Reviewed:** 2026-12-18
 
 ### Ridge-topping jet (mild NW–WSW flow)
 **Rule:** when Teton snow depends on a jet riding over a West Coast ridge, in mild air with warm
@@ -108,7 +108,7 @@ divergence can push heavy precip into the valleys `[expert: Alan Smith, 2025-12-
 ### Wind
 **Rule:** trim ~10% off extreme blend gusts (forecast >100, observed 90); Alan's own summit-point
 gust forecasts have verified untrimmed. Wind-board and closure thresholds: see patterns P6.
-**Status:** working  **Evidence:** `[case:2 jackson-2025-12-17, jackson-2026-03-10]`; Wasatch: Jim's >100 → 94 mph `[case:1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
+**Status:** working  **Evidence:** `[case:3 jackson-2025-12-17, jackson-2026-03-10, jackson-2026-12-16]`; Wasatch: Jim's >100 → 94 mph `[case:1 utah-2017-02-06]`  **Reviewed:** 2026-12-11
 
 ### Jet-streak bands (marginal moisture)
 **Rule:** with a cold front under the jet's left exit, models showing light precipitation can run
@@ -152,6 +152,9 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   grid box and the downscaling multiplies them up. Don't side with either family on "the calibrated tools
   agree with ENS" alone. Log the family split vs observed in `live/` whenever the plume image shows one
   (`latest/alta.md` SKEW is only a cue to look). Anchoring on the RRFS mean is a trial card (Wasatch, above).
+- **Snow ratio at the Rendezvous Bowl plot:** in a cold WNW cycle the Blend's and the Utah plume's water verified
+  at the bowl but their snow ran high (Blend ~22:1, plume 17–19:1 on Sat vs ~12:1 measured); Raymer matched the
+  Blend's snow on twice the bowl's water (jackson-2026-12-16). Log plot water beside snow at Jackson.
 - **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
   miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.

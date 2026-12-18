@@ -108,7 +108,9 @@ browser, one JS call each after the page loads; checked Dec 14 2026, details in 
   report shows only "Summit", which is the higher plot). Check the "For <date>" line is today, then take the
   rows `RBowl 9,580` and `Raymer 9,360`: New Snow is cell 13, water 14 (log it as `swe_24h`), density 15
   (`[...document.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('th,td')].map(c=>c.innerText.trim())).filter(c=>/^(Summit|RBowl|Raymer|Mid Mtn)/.test(c[0]||''))`).
-  The `Summit 10,450` row's 24 h average wind and max gust go in the open call for the wind check.
+  The `Summit 10,450` row's 24 h average wind (cells 6–7; cells 4–5 are the *current* wind, misread as the
+  average on Dec 15 and 17), highest hour (time, speed, direction: cells 9–11) and max gust (cell 12) go in the
+  open call for the wind check. Past mornings: the page's "Previous" button steps the date back a day.
 - **Steamboat:** `https://www.steamboat.com/the-mountain/mountain-report`, the Daily Message ("snow report
   from 5am"): "At Mid Mountain, we've had N new inches … past 24 hours" and "At the Summit, we've had N new
   inches … past 24 hours". Check its date is today. The tiles show mid-mountain only.

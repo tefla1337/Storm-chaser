@@ -72,8 +72,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **~Wed Dec 16:** check the scorecard scored its first rows; the "no forecast logged" list should read
       as it did before `1e0a719` (no blind rows are logged yet).
 - [ ] **Thu Dec 17:** second weekly season note: first one written by the scan (`pipeline/SCAN.md` §3 step 5); check it happened.
-- [ ] **Fri Dec 18, 9:40 am MT (scheduled):** verify `live/jackson-2026-12-16`. First real rarity test: check the
-      light-snow and cold-water tiers against it and the Dec 18–23 signal.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
@@ -96,8 +94,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
       (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`),
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
-- [ ] **Pending from Dec 15:** `archive700` was dispatched 16:49Z for the two Dec 12 calls and was still running
-      after ~13 min; copy `archive700.json` to `cases/` and rebuild the index when it's done (next scan or session).
 
 ## When it comes up
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often

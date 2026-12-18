@@ -110,3 +110,6 @@ Office-to-site mapping and archive URLs are in `playbook/sources.md`.
 | utah-2026-12-12 | SLC | Stepped back: confidence "quite low", no advisories (D-0) | as above | under-signaled |
 | colorado-2026-12-12 (Fri night) | BOU / GJT | Mountains 2–6" (BOU), 4–6" with "anemic" moisture (GJT) (D-0) | Divide 2–3"; Steamboat 10–13", Snowmass 7"; GJT: models underperformed | BOU hit on the Divide; GJT low west of it |
 | colorado-2026-12-12 (Sun night) | BOU / GJT | 0.5–2" north (BOU); Park Range under 3" (GJT) (D-1) | WP/A-Basin 1", Steamboat 3" | hit |
+| jackson-2026-12-16 (Fri–Sat, D-0) | RIW | 6–12" Tetons / SW Yellowstone through Sat | Rendezvous and Raymer 7", Targhee 16" | hit (low end at JHMR, above at Targhee) |
+| jackson-2026-12-16 (Sun–Mon, D-1) | RIW | 4–8" NW mountains; 60–80% for 6"+ Tetons by Mon PM | Raymer 11–13", Targhee 15–17", Rendezvous 5–7" | hit range-wide |
+| jackson-2026-12-16 (Tue front, D-0) | RIW | 40–80% for 4"+, best odds of 6"+ Tetons; 700 mb jet 55–65 kt; gusts 30–45 widely | 4–7"; JHMR summit gust 58 mph | hit |
