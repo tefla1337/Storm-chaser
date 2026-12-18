@@ -13,11 +13,21 @@ process, advocate.
   Dec 17 (expert-rows scorer PR): nothing in the repo says when OpenSnow's "next 5 days" starts or ends, or how its
   per-day lines map to a resort's report mornings; the Dec 15 brief found the pages showed only 5- and 10-day totals.
   `pipeline/SCAN.md` Write step 4 uses the simplest rule (5-day total read at the morning scan = report mornings
-  issued+1..issued+5) and marks it unconfirmed. If day 1 is today, every row is shifted a morning late. Also: the
-  page is a resort number, scored on the site's stake (Steamboat: the summit stake). Proposal: before any
-  `opensnow-model` score is quoted, confirm the boundaries from OpenSnow's own help pages or by matching two or three
-  days of per-day lines against the next mornings' reports; then fix the rule (and use per-day lines if they map
-  cleanly) in SCAN.md and note from which issue date rows follow it. (Claude, Dec 17)
+  issued+1..issued+5) and marks it unconfirmed. A report morning M covers about 5 am M-1 to 5 am M, so snow on
+  calendar day D shows mostly on morning D+1 (its midnight-5 am part on morning D). Two things are unknown, and
+  the rule is right in two of the four combinations: (a) whether day 1 at the morning scan is today or tomorrow
+  (the PR 64 reviewer read A-Basin's page at ~9:20 pm MT Dec 17: "Next 1-5 Days" ran Fri 18 to Tue 22, so day 1
+  was tomorrow at least in the evening; a morning read may differ); (b) whether a page day is a calendar day or is
+  labelled by report morning (5 am to 5 am ending that morning). Day 1 today, calendar days: snow on today..+4 is
+  reported issued+1..issued+5, the rule is right (less the hours before the read). Day 1 tomorrow, calendar days:
+  the snow is reported issued+2..issued+6, the rule is a morning early. Day 1 tomorrow, report-morning days: right.
+  Day 1 today, report-morning days: the snow is mornings issued..issued+4, the rule is a morning late (and morning
+  issued is already reported). (PR 64 first had the direction backwards.) Also: the page is a resort number, scored
+  on the site's stake (Steamboat: the summit stake). Proposal: before any `opensnow-model` score is quoted, settle
+  (a) by noting the page's first day label at the morning scan, and (b) from OpenSnow's own help pages or by matching
+  two or three days of per-day lines against the next mornings' reports; then fix the rule (and use per-day lines
+  if they map cleanly) in SCAN.md and note from which issue date rows follow it. (Claude, Dec 17; corrected Dec 18
+  after the PR 64 review)
 - [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
   under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
   rescored (d423dcb) paired rows ours closer 29, NBM 23 (n=80), mean miss 1.6" against 1.7"; 6"+ slice 13 against

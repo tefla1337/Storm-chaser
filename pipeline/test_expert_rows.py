@@ -9,7 +9,9 @@ picks the last system row in file order for the same issue day, site and morning
 block and opensnow-model lands in the model block beside NBM; one-sided bounds; the ledger-key rules; labels may be
 blank on these rows; system and blind output is unchanged byte for byte when expert rows are added, our Slices
 table included (rows issued from Dec 17, at reading size); and each source gets our slices, status and membership
-lines on its own rows, in a table rules_check never takes for ours."""
+lines on its own rows, in a table rules_check never takes for ours. PR 64 review: a mistyped source is listed
+unscorable and every other row keeps scoring; expert rows count from EXPERT_START (2026-12-18), only for report
+mornings after the issue day, and not with snow_lo above snow_hi; the section says the pairs are not independent."""
 import contextlib
 import csv
 import datetime as dt
@@ -22,6 +24,11 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
+
+REAL_START = sf.EXPERT_START
+# The fixtures below were written before the start date and are dated Dec 14-17; they test the scoring rules, so
+# they run with the start moved back. The start date itself is checked at the end with the real value.
+sf.EXPERT_START = dt.date(2026, 12, 1)
 
 
 def check(cond, what):
@@ -314,5 +321,58 @@ with tempfile.TemporaryDirectory() as tmp:
     except ValueError:
         stopped = True
     check(stopped, "a system row with blank water still stops the scorer, as before (only expert and model rows may)")
+
+# ---------------------------------------------------------------- a mistyped source (PR 64 review, error 1)
+with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+    ta, tb = pathlib.Path(a), pathlib.Path(b)
+    setup(ta, SYS + BLIND + SYS_CLN)
+    setup(tb, SYS + ex("OpenSnow", 7, 5, 10) + BLIND + SYS_CLN)
+    run(ta)
+    s = run(tb)   # before the fix: ValueError on float("") in the water loop, no scorecard at all
+    cb = card(tb)
+    check({e["source"] for e in s} == {"system", "blind"},
+          "a row with an unknown source (blank water) doesn't stop the scorer and is scored nowhere")
+    same = lambda src: src in ("system", "blind")
+    check(rows_by(ta / "obs/scores/snow_ledger.csv", same) == rows_by(tb / "obs/scores/snow_ledger.csv", same)
+          and (ta / "obs/scores/scored.csv").read_bytes() == (tb / "obs/scores/scored.csv").read_bytes()
+          and (ta / "obs/scores/ledger.csv").read_text().count("\n") == (tb / "obs/scores/ledger.csv").read_text().count("\n"),
+          "our snow and water scores are unchanged beside it")
+    why = "unknown source 'OpenSnow'"
+    check(why in cb.split("### Snow unscorable")[1].split("##")[0]
+          and why in cb.split("### Unscorable (window over")[1].split("##")[0] and "(`OpenSnow`)" not in cb,
+          "it is listed unscorable, with the reason, in the snow and the water sections, and gets no block")
+
+# ---------------------------------------------------------------- start date, lead and lo > hi (PR 64 review)
+sf.EXPERT_START = REAL_START
+check(sf.EXPERT_START == dt.date(2026, 12, 18), "expert and model rows count from 2026-12-18")
+FakeNow.at = dt.datetime(2026, 12, 21, 18, tzinfo=dt.timezone.utc)
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    m19 = dict(frm="2026-12-19", to="2026-12-19")
+    setup(t, row("2026-12-18", "STORM", "2026-12-19", "2026-12-19", 5, 3, 8, "system", "2026-12-19", "2026-12-19",
+                 labels="m1,fable-5.2/scan")
+          + ex("opensnow", 7, 5, 10, issued="2026-12-18", **m19)            # counts: issued on the start day, lead 1
+          + ex("nws", 6, 4, 8, issued="2026-12-17", **m19)                  # issued before the start
+          + ex("linden", 6, "", "", issued="2026-12-18", frm="2026-12-18", to="2026-12-19")   # first morning = issue day
+          + ex("steenburgh", 6, 4, 8, site="CLN", issued="2026-12-19", **m19)   # issued the morning it covers
+          + ex("opensnow-model", 6, 8, 3, issued="2026-12-18", **m19))      # lo above hi
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + rep("2026-12-18", "steamboat", 2)
+          + rep("2026-12-19", "steamboat", 6) + rep("2026-12-19", "alta", 6))
+    s = run(t)
+    c = card(t)
+    check(sorted(e["source"] for e in s) == ["opensnow", "system"],
+          "only the expert row issued from the start date, for a morning after its issue day, with lo <= hi, is scored")
+    ex_sec = c.split("## Experts and outside models")[1]
+    check("nws 2026-12-17 STORM 2026-12-19..2026-12-19: before expert scoring began" in ex_sec,
+          "a row issued before EXPERT_START is listed unscorable: before expert scoring began")
+    check("linden 2026-12-18 STORM 2026-12-18..2026-12-19: first report morning on or before the issue day" in ex_sec
+          and "steenburgh 2026-12-19 CLN 2026-12-19..2026-12-19: first report morning on or before the issue day" in ex_sec,
+          "a row whose first report morning is on or before its issue day is listed unscorable (already reported)")
+    check("opensnow-model 2026-12-18 STORM 2026-12-19..2026-12-19: snow_lo above snow_hi" in ex_sec,
+          "a row with snow_lo above snow_hi is listed unscorable, not counted")
+    check("Not an independent comparison: our same-day brief has usually read the expert's post" in ex_sec
+          and "issued from 2026-12-18" in ex_sec,
+          "the section says the pairs are not independent, and from when rows count")
+FakeNow.at = T19
 
 print("all expert-row checks passed")

@@ -50,9 +50,12 @@ for i, r in enumerate(rows, 2):
         assert r["site"] and None not in r                                   # no field past the header
         assert all(r.get(k) in (None, "") or sf.num(r[k]) is not None for k in ("pw_ml", "pw_lo", "pw_hi"))
         assert not any(sf.label_text(r, k).endswith("(malformed)") for k in sf.VERSION_FIELDS)
+        assert sf.source_of(r) in sf.KNOWN_SOURCES                           # PR 64 review: a typo is never scored
+        assert sf.is_compare(r) or all(sf.num(r[k]) is not None for k in ("water_ml", "water_lo", "water_hi"))
     except Exception:
         bad.append(i)
-check(rows and not bad, f"every real row parses: dates, no extra field, pw blank or a number, labels blank or well formed ({len(rows)} rows; bad: {bad})")
+check(rows and not bad, f"every real row parses: dates, no extra field, pw blank or a number, labels blank or well formed, "
+      f"source known (system, blind, expert or model), water numbers on our rows ({len(rows)} rows; bad: {bad})")
 
 # ---------------------------------------------------------------- the label format
 lt = sf.label_text

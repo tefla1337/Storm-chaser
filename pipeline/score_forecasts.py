@@ -341,13 +341,29 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     hit, width or interval score; the scorecard counts whether that one end held (reported >= lo, or <= hi).
     snow_ml blank: no error, bias or pairing for that row. A row counts once its report mornings are explicit and
     every morning is a verified report (the system rule without the "both bounds" part).
+  - Start (EXPERT_START, 2026-12-18, the day this scoring merged): an expert or model row issued before it is
+    listed unscorable ("before expert scoring began"), so rows backfilled later, with outcomes known, never count.
+  - Lead: an expert or model row counts only if its first report morning is after its issue day (snow_from >=
+    issued + 1); one on or before the issue day is listed unscorable (that morning's report is already out when
+    the row is written). System rows have no such check in code, but their written rule allows no same-day window
+    (live/forecasts.csv header, "start >= issued + 1"; SCAN.md Write step 4, "starting tomorrow or later"), so
+    there is no same-day exception to mirror. (A system row with lead 0 would count in "every row" and in no lead
+    slice; the real log has none, Dec 18.)
+  - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
+    counted).
   - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
     snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that breaks this,
     has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the first row
     with a key is the one scored).
+  - A source outside KNOWN_SOURCES (system, blind and the sources above; blank = system), e.g. a mistyped
+    "OpenSnow", is never guessed into ours or an expert's: it is listed unscorable in the water and snow sections
+    and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
   - Labels (method, writer) are optional on these rows: blank prints nothing; a given label is checked as usual.
   - Pairing: each expert or model row is paired with the system row with the same issued, site and report
     mornings (several: the last in file order). The pair counts only when both rows count and both have snow_ml.
+    It is not an independent comparison: our same-day brief has usually read the expert's post before it issues
+    (SCAN.md Write step 4, "Feedback"), so "we're closer" compares a call made after seeing theirs. The scorecard
+    says so.
     NBM snow for the row is the one the system row would get (same issue record, same mornings).
   - Each source gets its own block (experts) or a block in "Outside models beside NBM" (opensnow-model), with the
     system snow block's every-row and site lines (not storms or confidence), and then the Slices above, built by
@@ -398,6 +414,8 @@ VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (head
 EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
 MODEL_SOURCES = ("opensnow-model",)
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
+KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES   # any other source: listed unscorable, never scored (header)
+EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
 SOURCE_NAMES = {"opensnow": "OpenSnow Daily Snow author", "nws": "NWS point forecast",
                 "steenburgh": "Jim Steenburgh (Alta-Collins)", "linden": "Seth Linden",
                 "opensnow-model": "OpenSnow per-resort model (snow-summary)"}
@@ -409,6 +427,13 @@ def source_of(r):
 
 def is_compare(r):
     return source_of(r) in COMPARE_SOURCES
+
+
+def unknown_source(r):
+    """The reason a row's source is not one the scorer knows, or None. Blank = system."""
+    if source_of(r) in KNOWN_SOURCES:
+        return None
+    return f"unknown source {source_of(r)!r} (known: {', '.join(KNOWN_SOURCES)}); not scored"
 
 
 def d(s):
@@ -770,6 +795,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
+        if unknown_source(r):   # never guessed into ours or an expert's block (header, "Expert and outside-model rows")
+            unscorable.append((r, unknown_source(r)))
+            continue
         ml = num(r.get("snow_ml"))
         resort = resorts.get(r["site"])
         compare = is_compare(r)
@@ -782,10 +810,16 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         first, last, how = snow_window(r)
         if compare:   # header, "Expert and outside-model rows": explicit mornings, start..end = mornings, one key
             why = None
-            if how != "explicit":
+            if d(r["issued"]) < EXPERT_START:
+                why = f"before expert scoring began (rows issued from {EXPERT_START} count)"
+            elif how != "explicit":
                 why = "expert and model rows need their own snow_from..snow_to"
             elif (r["start"].strip(), r["end"].strip()) != (first.isoformat(), last.isoformat()):
                 why = "start..end must equal snow_from..snow_to on expert and model rows (keeps the ledger key unique)"
+            elif first <= d(r["issued"]):
+                why = "first report morning on or before the issue day (already reported); snow_from must be issued + 1 or later"
+            elif lo_ is not None and hi_ is not None and lo_ > hi_:
+                why = "snow_lo above snow_hi"
             elif key in seen_compare:
                 why = "repeats an earlier row's issued, site, mornings and source; the first row is the one scored"
             if why:
@@ -1218,13 +1252,16 @@ def compare_lines(scored, waiting, unscorable):
     if not (scored or waiting or unscorable):
         return []
     out = ["", "## Experts and outside models against the same reports",
-           "Rows logged from the experts' and OpenSnow's own numbers (`pipeline/SCAN.md` Write step 4, \"Expert rows\"), "
+           f"Rows logged from the experts' and OpenSnow's own numbers (`pipeline/SCAN.md` Write step 4, \"Expert rows\"), "
+           f"issued from {EXPERT_START} for report mornings after the issue day, "
            "scored like our snow rows: same stake, report mornings, error, range hit, width and interval score. Snow "
            "only; never in our tallies, slices, storms, version lines or the \"no forecast logged\" list. Range hit, width and "
            "interval score use rows with both ends given; \"One end held\" counts rows with one end only (\"6+\": "
            "reported >= 6; \"up to 6\": reported <= 6); error, bias and the pairs use rows with a most likely. "
            "\"Ours\" = our system row for the same issue day, site and mornings (several: the last logged), when it "
-           "counts. NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
+           "counts. Not an independent comparison: our same-day brief has usually read the expert's post before it "
+           "issues, so \"we're closer\" compares a call made after seeing theirs. "
+           "NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
            "Each source's slices are ours (`pipeline/score_forecasts.py` header, \"Slices\"), taken on that source's own "
            "rows and storms, with our status rule: under "
            f"{SLICE_THIN} rows counts only, \"reading size\" at {READING_ROWS}+ rows and {READING_STORMS}+ independent "
@@ -2156,6 +2193,9 @@ def main():
     scored, pending, unscorable = [], 0, []
     for r in rows:
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
+            continue
+        if unknown_source(r):   # a mistyped source must not take every score down (PR 64 review)
+            unscorable.append((r, unknown_source(r)))
             continue
         key = key_of(r)
         rec = issue_record(main_dir, r["issued"])

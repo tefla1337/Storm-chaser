@@ -401,9 +401,10 @@ and say how close the match is.
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
    and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m1,fable-5.2/scan`: a row
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
-   **Expert rows (live Dec 17 2026; Aybars: score the experts against the resort reports like our own rows, Seth
-   included, and track OpenSnow's per-resort model numbers).** When an expert gives a number for a scored site's own
-   stake and for report mornings we also called, add a row with the same `site`, `snow_from`..`snow_to`,
+   **Expert rows (Aybars, Dec 17 2026: score the experts against the resort reports like our own rows, Seth
+   included, and track OpenSnow's per-resort model numbers; rows count from issue date Dec 18 2026, `EXPERT_START`
+   in the scorer).** When an expert gives a number for a scored site's own stake and for report mornings we also
+   called, all after today (first morning tomorrow or later: today's report is already out), add a row with the same `site`, `snow_from`..`snow_to`,
    `snow_ml` and `snow_lo`–`snow_hi`; water and `conf` blank; `start`..`end` = `snow_from`..`snow_to` (keeps the
    scorer's key, issued|site|start|end|source, one per row); `method` and `writer` optional. `source`:
    - `opensnow`: the Daily Snow author's stated range for that resort (author in `note`);
@@ -412,11 +413,13 @@ and say how close the match is.
    - `steenburgh`: his Alta-Collins numbers (CLN only);
    - `linden`: Seth's numbers, only when he names a scored resort or its stake;
    - `opensnow-model`: OpenSnow's per-resort `snow-summary` numbers (OpenSnow's model, not a forecaster; scored
-     in a block beside NBM, not with the experts). Rule (**window unconfirmed**: OpenSnow's day boundaries are
-     not established anywhere in the repo, `IMPROVE.md`): the next-5-day total read at the morning scan is
-     `snow_ml` for report mornings issued+1..issued+5, no range, one row per resort page read (no call of ours
-     needed); no row from the per-day lines until their boundaries are confirmed. Don't quote an
-     `opensnow-model` score in a brief until then.
+     in a block beside NBM, not with the experts). Rule (**window unconfirmed**, `IMPROVE.md`): the next-5-day
+     total read at the morning scan is `snow_ml` for report mornings issued+1..issued+5, no range, one row per
+     resort page read (no call of ours needed); no row from the per-day lines until their boundaries are
+     confirmed. That window is right only if the page's five days line up with those report mornings: unknown are
+     whether day 1 at the morning scan is today or tomorrow (an evening read, Dec 17, started tomorrow) and whether
+     a day is a calendar day or a report morning's 24 h; depending on which, the rows sit a morning early or late
+     (`IMPROVE.md`). Don't quote an `opensnow-model` score in a brief until then.
    Log it as stated: the middle of a range is `snow_ml` only when no most-likely is given; a zone-wide number or a
    different window gets no row, never a converted one. One row per source, site and window on each issue day.
    The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule
