@@ -4943,6 +4943,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,CABTP,A,m005,asnow,48,2026-12-20T12Z,0.0048,0.00012288,m,39.8037,-105.7676,1.02,ok,
 2026121812,CABTP,A,m005,asnow,49,2026-12-20T13Z,0.0048,0.00012288,m,39.8037,-105.7676,1.02,ok,
 2026121812,CABTP,A,m005,asnow,60,2026-12-21T00Z,0.0065,0.00016384,m,39.8037,-105.7676,1.02,ok,
+2026121812,CABTP,B,hidden1,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden2,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden3,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden4,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden5,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden6,apcp,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CABTP,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CABTP,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,39.804,-105.768,1.02,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,CABTP,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,39.8037,-105.7677,1.02,ok,
 2026121812,CABTP,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,39.8037,-105.7677,1.02,ok,
 2026121812,CABTP,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,39.8037,-105.7677,1.02,ok,
@@ -5119,6 +5193,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,CLN,A,m005,asnow,48,2026-12-20T12Z,0.0000,0,m,40.5849,-111.6556,1.72,ok,
 2026121812,CLN,A,m005,asnow,49,2026-12-20T13Z,0.0000,0,m,40.5849,-111.6556,1.72,ok,
 2026121812,CLN,A,m005,asnow,60,2026-12-21T00Z,0.0000,0,m,40.5849,-111.6556,1.72,ok,
+2026121812,CLN,B,hidden1,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden2,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden3,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden4,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden5,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden6,apcp,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CLN,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CLN,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,40.585,-111.656,1.76,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,CLN,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,40.5849,-111.6556,1.73,ok,
 2026121812,CLN,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,40.5849,-111.6556,1.73,ok,
 2026121812,CLN,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,40.5849,-111.6556,1.73,ok,
@@ -5295,6 +5443,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,CO070,A,m005,asnow,48,2026-12-20T12Z,0.0000,0,m,39.5272,-106.2270,1.04,ok,
 2026121812,CO070,A,m005,asnow,49,2026-12-20T13Z,0.0000,0,m,39.5272,-106.2270,1.04,ok,
 2026121812,CO070,A,m005,asnow,60,2026-12-21T00Z,0.0000,0,m,39.5272,-106.2270,1.04,ok,
+2026121812,CO070,B,hidden1,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden2,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden3,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden4,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden5,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden6,apcp,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,CO070,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,CO070,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,39.527,-106.227,1.04,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,CO070,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,39.5272,-106.2270,1.04,ok,
 2026121812,CO070,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,39.5272,-106.2270,1.04,ok,
 2026121812,CO070,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,39.5272,-106.2270,1.04,ok,
@@ -5471,6 +5693,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,JHRV,A,m005,asnow,48,2026-12-20T12Z,4.7926,0.121733,m,43.5858,-110.8707,1.03,ok,
 2026121812,JHRV,A,m005,asnow,49,2026-12-20T13Z,4.7926,0.121733,m,43.5858,-110.8707,1.03,ok,
 2026121812,JHRV,A,m005,asnow,60,2026-12-21T00Z,4.7926,0.121733,m,43.5858,-110.8707,1.03,ok,
+2026121812,JHRV,B,hidden1,apcp,30,2026-12-19T18Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,JHRV,B,hidden2,apcp,30,2026-12-19T18Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,JHRV,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,14,2026-12-19T02Z,0.0047,616,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,15,2026-12-19T03Z,0.0047,616,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,16,2026-12-19T04Z,0.0108,615,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,17,2026-12-19T05Z,0.0289,612,px,43.586,-110.871,1.00,unverified,clipped; part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,18,2026-12-19T06Z,0.0470,609,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,19,2026-12-19T07Z,0.0742,604.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,20,2026-12-19T08Z,0.1074,599,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,21,2026-12-19T09Z,0.1497,592,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,22,2026-12-19T10Z,0.1890,585.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,23,2026-12-19T11Z,0.2282,579,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,24,2026-12-19T12Z,0.2765,571,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,25,2026-12-19T13Z,0.3188,564,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,26,2026-12-19T14Z,0.3551,558,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,27,2026-12-19T15Z,0.3792,554,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,28,2026-12-19T16Z,0.4064,549.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,29,2026-12-19T17Z,0.4426,543.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,apcp,30,2026-12-19T18Z,0.4698,539,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis1,apcp,30,2026-12-19T18Z,1.1493,426.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis2,apcp,30,2026-12-19T18Z,0.9560,458.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis3,apcp,30,2026-12-19T18Z,0.6963,501.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis4,apcp,30,2026-12-19T18Z,0.3822,553.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,JHRV,B,mean,snow_utah,0,2026-12-18T12Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,1,2026-12-18T13Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,2,2026-12-18T14Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,3,2026-12-18T15Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,4,2026-12-18T16Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,5,2026-12-18T17Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,6,2026-12-18T18Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,7,2026-12-18T19Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,8,2026-12-18T20Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,9,2026-12-18T21Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,10,2026-12-18T22Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,11,2026-12-18T23Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,12,2026-12-19T00Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,13,2026-12-19T01Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,14,2026-12-19T02Z,0.0027,617,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,15,2026-12-19T03Z,0.0657,615,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,16,2026-12-19T04Z,0.1288,613,px,43.586,-110.871,1.00,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,17,2026-12-19T05Z,0.3023,607.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,18,2026-12-19T06Z,0.5072,601,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,19,2026-12-19T07Z,0.8226,591,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,20,2026-12-19T08Z,1.2957,576,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,21,2026-12-19T09Z,1.7372,562,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,22,2026-12-19T10Z,2.1787,548,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,23,2026-12-19T11Z,2.6360,533.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,24,2026-12-19T12Z,3.1564,517,px,43.586,-110.871,1.00,unverified,steep; part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,25,2026-12-19T13Z,3.6610,501,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,26,2026-12-19T14Z,4.0237,489.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,27,2026-12-19T15Z,4.3075,480.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,28,2026-12-19T16Z,4.6386,470,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,29,2026-12-19T17Z,5.0171,458,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,mean,snow_utah,30,2026-12-19T18Z,5.3482,447.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis1,snow_utah,30,2026-12-19T18Z,12.4599,222,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis2,snow_utah,30,2026-12-19T18Z,11.1511,263.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis3,snow_utah,30,2026-12-19T18Z,9.6373,311.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis4,snow_utah,30,2026-12-19T18Z,8.0289,362.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
+2026121812,JHRV,B,vis5,snow_utah,30,2026-12-19T18Z,4.4021,477.5,px,43.586,-110.871,1.00,unverified,part A lacks f030 for some member
 2026121812,JHRV,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,43.5858,-110.8707,1.03,ok,
 2026121812,JHRV,H,hrrr,apcp,23,2026-12-19T11Z,0.5102,12.96,mm,43.5858,-110.8707,1.03,ok,
 2026121812,JHRV,H,hrrr,apcp,24,2026-12-19T12Z,0.5130,13.03,mm,43.5858,-110.8707,1.03,ok,
@@ -5647,6 +5943,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,SCEC2,A,m005,asnow,48,2026-12-20T12Z,0.0161,0.0004096,m,39.6865,-105.8947,1.50,ok,
 2026121812,SCEC2,A,m005,asnow,49,2026-12-20T13Z,0.0161,0.0004096,m,39.6865,-105.8947,1.50,ok,
 2026121812,SCEC2,A,m005,asnow,60,2026-12-21T00Z,0.0161,0.0004096,m,39.6865,-105.8947,1.50,ok,
+2026121812,SCEC2,B,hidden1,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden2,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden3,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden4,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden5,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden6,apcp,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SCEC2,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SCEC2,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,39.687,-105.895,1.50,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,SCEC2,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,39.6865,-105.8947,1.50,ok,
 2026121812,SCEC2,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,39.6865,-105.8947,1.50,ok,
 2026121812,SCEC2,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,39.6865,-105.8947,1.50,ok,
@@ -5823,6 +6193,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,SMASS,A,m005,asnow,48,2026-12-20T12Z,0.0000,0,m,39.2002,-106.9565,1.27,ok,
 2026121812,SMASS,A,m005,asnow,49,2026-12-20T13Z,0.0000,0,m,39.2002,-106.9565,1.27,ok,
 2026121812,SMASS,A,m005,asnow,60,2026-12-21T00Z,0.0000,0,m,39.2002,-106.9565,1.27,ok,
+2026121812,SMASS,B,hidden1,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden2,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden3,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden4,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden5,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden6,apcp,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,SMASS,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,SMASS,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,39.173,-106.953,1.91,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,SMASS,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,39.2002,-106.9565,1.27,ok,
 2026121812,SMASS,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,39.2002,-106.9565,1.27,ok,
 2026121812,SMASS,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,39.2002,-106.9565,1.27,ok,
@@ -6175,6 +6619,80 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2026121812,STORM,A,m005,asnow,48,2026-12-20T12Z,0.0000,0,m,40.4646,-106.7359,1.26,ok,
 2026121812,STORM,A,m005,asnow,49,2026-12-20T13Z,0.0000,0,m,40.4646,-106.7359,1.26,ok,
 2026121812,STORM,A,m005,asnow,60,2026-12-21T00Z,0.0000,0,m,40.4646,-106.7359,1.26,ok,
+2026121812,STORM,B,hidden1,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden2,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden3,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden4,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden5,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden6,apcp,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,mean,apcp,0,2026-12-18T12Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,1,2026-12-18T13Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,2,2026-12-18T14Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,3,2026-12-18T15Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,4,2026-12-18T16Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,5,2026-12-18T17Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,6,2026-12-18T18Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,7,2026-12-18T19Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,8,2026-12-18T20Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,9,2026-12-18T21Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,10,2026-12-18T22Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,11,2026-12-18T23Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,12,2026-12-19T00Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,13,2026-12-19T01Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,14,2026-12-19T02Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,15,2026-12-19T03Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,16,2026-12-19T04Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,17,2026-12-19T05Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,18,2026-12-19T06Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,19,2026-12-19T07Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,20,2026-12-19T08Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,21,2026-12-19T09Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,22,2026-12-19T10Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,23,2026-12-19T11Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,24,2026-12-19T12Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,25,2026-12-19T13Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,26,2026-12-19T14Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,27,2026-12-19T15Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,28,2026-12-19T16Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,29,2026-12-19T17Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,apcp,30,2026-12-19T18Z,-0.0013,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,hidden1,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden2,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden3,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden4,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden5,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,hidden6,snow_utah,30,2026-12-19T18Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2026121812,STORM,B,mean,snow_utah,0,2026-12-18T12Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,1,2026-12-18T13Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,2,2026-12-18T14Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,3,2026-12-18T15Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,4,2026-12-18T16Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,5,2026-12-18T17Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,6,2026-12-18T18Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,7,2026-12-18T19Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,8,2026-12-18T20Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,9,2026-12-18T21Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,10,2026-12-18T22Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,11,2026-12-18T23Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,12,2026-12-19T00Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,13,2026-12-19T01Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,14,2026-12-19T02Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,15,2026-12-19T03Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,16,2026-12-19T04Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,17,2026-12-19T05Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,18,2026-12-19T06Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,19,2026-12-19T07Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,20,2026-12-19T08Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,21,2026-12-19T09Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,22,2026-12-19T10Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,23,2026-12-19T11Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,24,2026-12-19T12Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,25,2026-12-19T13Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,26,2026-12-19T14Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,27,2026-12-19T15Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,28,2026-12-19T16Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,29,2026-12-19T17Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
+2026121812,STORM,B,mean,snow_utah,30,2026-12-19T18Z,0.0029,617,px,40.465,-106.736,1.30,unverified,clipped; line width from the legend; part A lacks f030 for some member
 2026121812,STORM,H,hrrr,apcp,1,2026-12-18T13Z,0.0000,0.00,mm,40.4646,-106.7359,1.26,ok,
 2026121812,STORM,H,hrrr,apcp,23,2026-12-19T11Z,0.0000,0.00,mm,40.4646,-106.7359,1.26,ok,
 2026121812,STORM,H,hrrr,apcp,24,2026-12-19T12Z,0.0000,0.00,mm,40.4646,-106.7359,1.26,ok,
