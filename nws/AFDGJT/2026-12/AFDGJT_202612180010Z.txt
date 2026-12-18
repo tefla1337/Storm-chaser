@@ -1,0 +1,83 @@
+FXUS65 KGJT 180010
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+510 PM MST Thu Dec 17 2026
+
+.KEY MESSAGES...
+
+- Generally dry conditions remain in place through the weekend.
+  There is a chance for light snow this evening and again Friday
+  into Saturday over the northern mountains as a couple weak, 
+  dry waves move through.
+
+- Temperatures will climb 10 above average this weekend before
+  plummeting 20-25 degrees next week with another passing 
+  storm.
+
+&&
+
+.DISCUSSION...
+Issued at 1157 AM MST Thu Dec 17 2026
+
+MILD AND DRY WITH LOW PRECIPITATION CHANCES THROUGH THE WEEKEND:
+
+General ridging west of the Continental Divide and troughing across 
+the Eastern States is pushing any disturbance well to our northeast 
+limiting any impacts to eastern Utah and Western Colorado through 
+the coming weekend. A shortwave drops south over the Plains to night 
+bringing only a slight chance for snow showers in the northern 
+mountains. Most guidance had no chance for showers, but with low-
+level residual moisture hanging around, expecting a few light snow 
+showers in the northern mountains with little if any impacts. 
+Blended in some 1hr GFS PoP's to bump them up across the northern 
+areas, but they're still < 20%. The flow aloft becomes zonal behind 
+this shortwave bringing warm a Pacific airmass to the northern half 
+of the region. Though guidance has no PoPs in the forecast, with the 
+Pacific moisture available, can't rule out light orographic mountain 
+snow showers Friday and Saturday on the west to northwest slopes, 
+again with little if any impacts. Look for temperatures warming to 
+10 to 15 degrees above through the weekend into Monday. 
+
+UNSETTLED WEATHER RETURNS NEXT WEEK:
+
+Models are in good agreement with a deep trough plunging south 
+across the Western States early next week bringing a return of 
+unsettled weather. There is still a lot of uncertainty with how much 
+moisture this system will have to work with, but current guidance 
+doesn't look like it will be a big storm with major impacts. 
+Depending on how much of the Pacific moisture lingers in the area, 
+we can see light to moderate snow in the 6-12 inch range in the 
+mountains with an inch or two possible in the lower valleys from 
+Tuesday into Christmas Eve, which is enough to make a mess on the 
+roads, especially on the higher mountain passes. If you're planning 
+travel later next week, you'll want to leave extra time, especially 
+if you plan to drive. What we can expect is temperatures falling 20 
+to 25 degrees early to mid next week as this trough opens the door 
+to pull cold air south straight out of northern Canada. Look for 
+this cold to hang around for several days as the trough holds this 
+door open.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SATURDAY/...
+Issued at 432 PM MST Thu Dec 17 2026
+
+A few high clouds will move across the area but no aviation
+concerns noted for TAF sites. Light winds continue.
+
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...DB
+AVIATION...TGJT
