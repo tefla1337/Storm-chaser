@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-18
+- Season-by-season check, cells of storm events (lead time): a season counts when its events cover 10+ gauge-days from 3+ storm blocks and it holds at least 5 events (proposal 1 of the season-by-season re-read, PR 52; chosen on a decision card). → `ROADMAP.md` §3, `research/backtest.md` "Season-by-season re-read"
 - Grade the Utah Snow Ensemble's GEFS and ECMWF family means, read by pixel from the plume images, Alta first, beside the NBM and the pooled row (decision card "Read the plume images"); every line labelled "pixel reading, unverified". → `pipeline/utah_fam_read.py`, `pipeline/score_forecasts.py` header "Utah Snow Ensemble family means"
 
 ## 2026-12-17

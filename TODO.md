@@ -28,8 +28,10 @@ item when it's done (CLAUDE.md, "One home per fact").
          first reading, set its Q1–Q2 lines beside the live ones, populations kept apart (that section's proposal 2).
          Open there, light review: relabel table (d)'s p90 column (its proposal 1).
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
-         review). **Next, for Aybars at the PR:** say how `ROADMAP.md` §3 counts a season in a cell of events
-         (gauge-days from 3+ blocks, or 10+ events): until then the lead-time shares stay descriptions (`IMPROVE.md`).
+         review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
+         of that section (branch `research/event-count-rule`, full review). **Next, after that PR merges:** Aybars says whether
+         to fix a pooled test for share cells before any `[backtest]` tag (proposal 2 of the re-read); the scorer prints
+         per-season counts (`IMPROVE.md`).
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.

@@ -541,8 +541,14 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
   (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
   design the "says less" check with the scorer fixes. (Claude, Dec 17)
-- [accuracy] **`ROADMAP.md` §3's season check does not say how a cell of events is counted, and the answer decides
-  the lead-time result.** Item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
+- [accuracy] **`ROADMAP.md` §3's season check: open points left from the re-read (the event-cell count is settled).**
+  **Dec 18:** Aybars adopted gauge-days and blocks with a 5-event floor (`DECISIONS.md`, `ROADMAP.md` §3); recount in
+  `research/backtest.md` Table S4: 11 of the 24 lead-time cells with 20 events on six seasons pass (Teton and Colorado
+  notable recall at 3, 5, 7 days; Colorado alerts at four leads; Utah alerts at L5 alone), and the floor was chosen
+  after the unfloored results were known, so it is a consistency check only. They pass the season step only: the
+  lead-time page fixes no pooled test for a share, so all stay descriptions until one is fixed first (ChatGPT, Dec 18,
+  PR 68 review). Still open below: the pooled test for a share (Aybars),
+  the range test's pooled step, and the per-season counts being a recount outside the scorers. History: item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
   season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
   events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
   outright more than half the time at 3, 5 and 7 days; not Alta, where 2024–25 points the other way); counted by
@@ -550,8 +556,7 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   side of one half the section's sentence names), how §3's six-season pool meets the range test's version-by-version
   rule (raised in review; both readings are on the page, nine cells uncounted by season under the second, three of them unresolved until per_gauge.md's thin spans are recounted), and the
   per-season counts are a recount outside the scorers.
-  Proposal: Aybars picks the form at the PR, knowing both results (recommended: gauge-days and blocks, with a floor
-  of 5 events a season, a new number to be reviewed before it is applied); then print per-season counts from
+  Proposal: (event-cell form decided Dec 18) Aybars picks the range test's pooled reading; then print per-season counts from
   `blend_score.py` and `leadtime_score.py` in one small PR, with the short-range scorer's item below. (Claude, Dec 17)
 - [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
   (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
