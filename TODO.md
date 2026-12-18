@@ -33,8 +33,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
-      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): design merged; then picker,
-         packet builder and scorer (sc-builder), first batch of 36 + 12 replays, reading in `research/backtest.md`.
+      F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batch 1 (36 + 12) run, scored
+         and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Next, before any batch 2: fix
+         the test and the leak check in §7 (full review), then draw about 50 to 65 replays (the section's proposals 2–4).
       1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
