@@ -184,3 +184,112 @@ ready (the closing comment is posted, or a Mode A review is in), a blocked hando
 reviews still disagree on after the last revision. Then finish with a message under 100 words for his
 phone: which PR, what it now does, what needs his decision. In every other case, including a round where
 you posted or pushed, finish with the single line `Nothing to do.`
+
+# Monthly rules run: findings to rules (design fixed Dec 17 2026, before any run; Aybars, Dec 17)
+
+**Why.** Findings reached the playbook only when someone noticed them by hand. This run checks every month,
+by code, which rule cards the evidence now supports, and puts the changes in one PR. It is the monthly
+playbook review of `ROADMAP.md` §2 (promote, demote, prune, size limits), not a second one. It changes no
+evidence bar: the bars are `ROADMAP.md` §3's, applied by `pipeline/rules_check.py`. Rule changes merge only on
+Aybars's yes.
+
+**Two parts.** (1) `rules_check.py` (no Claude, no network but GitHub), run by `.github/workflows/rules.yml`:
+dispatched by cron-job.org on the 8th of each month at 14:05 UTC, and on every push to `main` touching
+`live/`, `cases/`, `playbook/` or `DECISIONS.md` (so a verified storm reaches the queue the day it is verified).
+It publishes `rules/candidates.md` (for people) and `rules/candidates.json` (for the next step) to the `rules`
+data branch (one force-pushed commit, like `obs`; permanent). The 8th's run also writes the month's snapshot,
+`rules/YYYY-MM/candidates.json` and `.md`, which every later push carries forward unchanged. (2) A scheduled
+Claude Code task on the 10th at 10:40 am MT reads **that snapshot** (never the latest file); the alarm reads the
+same snapshot. A lesson that arrives after the 8th shows in the latest file and waits for next month's snapshot.
+**Cost cap (Aybars, Dec 17: more automation, not at the cost of usage that doesn't help):** counting is code and
+costs no Claude usage. The snapshot carries two separate flags, and the task acts on each on its own:
+- `action_needed` (rules work only): true if anything passed or there is a tag error, an open lesson or a due
+  later check (any one alone sets it). Then it opens **one** PR, `[SC review] ChatGPT: Monthly rules run YYYY-MM`,
+  full review, at most 8 card changes (oldest queue items first; the rest wait a month), reading only the cards,
+  cases and logs the file names. If false, no rules PR.
+- `first_reading`: `due` when the 6"+ slice is at reading size in that snapshot, `done` once any PR titled
+  `[SC review] ChatGPT: First reading: scorecard slices` exists (open or merged; the script asks GitHub), else
+  `not due`. When `due`, the task opens that findings PR (source 3), never folded into the rules PR. Both due:
+  two PRs. `done` is final, so it never repeats. If neither flag is set, the task stops with no PR.
+
+**Sources and what each can do** (read at fixed commits named in the output):
+1. *Cases and verified live logs* (`cases/`, `live/*.md` with `verified: yes`). The only source that can make a
+   rule `trusted`.
+2. *Backtest cells* (`research-data` `findings/cells.csv`, written by the scorers; format below). At most `working`.
+3. *Live scorecard slices* (`obs` `latest/scorecard.md`, "Slices"). Read only under the first-reading rule in
+   `score_forecasts.py`'s header (PR 51), not restated here: the 6"+ slice alone triggers it, January's run reads
+   counts only, it happens once, as its own findings PR. The Apr 30 2027 fallback (still thin: read as a
+   description) is `TODO.md` item B's dated action, done that day by hand under the same PR title, not by the 8th's snapshot. No slice
+   changes a card directly.
+4. *Blind replay* (`research-data` `replay/`): description only until `research/PLAN.md` §7 fixes a test;
+   counted and listed, never a candidate.
+
+**Rule cards, parsed.** A card is a `##`/`###` block in `playbook/` holding `**Status:**`. Its status is the first
+ladder word (prior, expert, yours, observed, working, trusted); a card with two statuses or a qualifier that
+changes the level ("working at Alta, prior elsewhere") is listed as *by eye*, not tested. *For* = the distinct
+ids in the `[case:N …]` tags of its `**Evidence:**` field; *against* = the ids in `[contradicted: N …]` (in
+`**Against:**` or Evidence). Tags in other fields (a Note, a Do) are context, not counted; a card whose case tags
+sit only there is *by eye* until its tags move to Evidence. An id counts only if it is a file
+in `cases/<region>/` or a verified `live/` log; its season runs Jul 1 to Jun 30 by the id's date.
+
+**Ladder test (cases and live logs; ROADMAP §3 as written).** Earned level = trusted if for ≥ 4 from ≥ 2 seasons
+and 4 × against < for; else working if for ≥ 2 and against = 0; else observed if for ≥ 1; else the card's own
+prior/expert/yours. The thresholds are entry conditions: an against blocks a promotion to working but does not by itself
+demote (§3's exit is "when cases against reach cases for"). Candidates: **promote** when earned is above the
+stated level; **demote** when stated is working or trusted and for is below that level's count (2, or 4 from 2
+seasons), or trusted fails 4 × against < for, and no passing backtest cell (below) holds it at working;
+**rewrite or demote** when against ≥ for ≥ 1. **Tag errors** (N not equal to the ids listed, an id that is no file, an id both
+for and against) are fixed in the PR and are not rule changes. **Size limits** (§3): files over 300 lines,
+pattern cards over 15 lines, model-trust cards over 4 lines, `decide.md` over one page (60 lines) are listed.
+
+**Backtest test (§3's season-by-season check, as code).** `findings/cells.csv` has one row per cell and season
+plus one `pooled` row: `cell` (id, also written in the card's tag as `[backtest: n, research/backtest.md#cell]`),
+`page_commit`, `statistic`, `season`, `value`, `site_days`, `blocks`, `sign` (+1 with the page's claim, −1 against,
+0 neither), `pooled_met` (the page's own test, computed by the scorer), `nbm_patch_unchanged`. A season counts if
+site_days ≥ 10 and blocks ≥ 3, and for NBM cells it is 2022–23 or later unless `nbm_patch_unchanged`. **Pass** =
+`pooled_met` and pooled site_days ≥ 20 and ≥ 3 seasons count and the counting seasons with sign −1 number 0 (when 3
+or 4 count) or at most 1 (when 5+ count). A cell counted by events, not site-days, is refused until §3 says how
+an event cell counts (PR 52's open point). A passing cell that no card cites is a **new or changed card**
+candidate at most `working`; a cited cell that stops passing is a **demote** candidate. **Live recheck** (a
+separate question from the first reading): a card held at `working` by a cell names a live slice (`; live: <slice>`
+inside the tag) only if it has the cell's population, statistic, direction and units (a pooled snow hit rate
+cannot speak to one gauge's water tail), else `; live: none`. Only such a slice, at 20+ rows, read under a
+reviewed test (slices are descriptions until one exists) and pointing the other way, makes a **drop to
+description** candidate. With no comparable slice the card stays `working` and the run lists the gap (§3). Until a scorer writes
+`cells.csv`, the run says so and lists the findings-page cells it cannot read.
+
+**Lesson queue (between runs).** Each run rebuilds the queue from the files, so it needs no state of its own:
+- *Case lessons:* every `CONFIRMS`/`CONTRADICTS` line in a case's `## Lessons` whose anchor resolves to a card
+  (`patterns#P3`, `model-trust#<heading>`) and whose case id that card does not cite (for or against). These are
+  uncounted evidence; the PR adds the id to the card's tag, which feeds the ladder test above. Unresolved anchors
+  are listed for a hand fix.
+- *Live lessons:* each item (split on `;`) of a verified log's "Lessons" line that carries neither `[filed: …]`
+  nor `[no change: …]`. The PR files it (edits a card, adds an id, or adds a `cases/` lesson) and marks the item.
+- An item open over 60 days is flagged at the top of the next run.
+- *Inputs that moved the call* (Aybars, Dec 17: every input stays; what matters is when each one moved a call):
+  the run tallies, per month, the inputs named on each brief's "Moved the call" line (`live/briefs/`, the
+  script's fixed list of input names; other names are not counted, and each line is kept whole in
+  `candidates.json`) and days when nothing moved. A
+  description beside the forecaster and model-trust cards, never a candidate.
+
+**What the PR contains.** For each candidate that passes: the card edit in §3's format with its evidence tags and
+`Reviewed:` date; the candidate's numbers (for, against, seasons; or the cell's per-season rows) in the PR body;
+and a **later check**, as a `TODO.md` line `Rules check: <card>, <date>: after the next 3 verified storms in its
+setup, or by <date>, did the change move the call toward what fell?` `rules_check.py` lists each check as due when
+its date passes or 3 verified logs naming that card or pattern have been filed since, and lists those logs. The
+PR scores each by hand, not from a "Total" word (one log can hold inside, high and low calls): a log counts only
+if it shows the changed card affected that call, and then the call made is compared with the call the old card
+gave, against the same reported outcome. Effect unknown: unscored, said so. Only a shown worsening goes back on
+the card as `[contradicted: …]`, which the ladder then weighs. Expert and forecaster-card updates join when expert rows exist (`TODO.md`).
+
+**What happens to candidates that fail.** Nothing is lost: every candidate is recomputed from data each month and
+listed under "Tried, not passing" with what it lacks (e.g. "needs 1 more season counting"). A candidate Aybars
+declines, or one the review shows to be wrong, gets a `DECISIONS.md` line ending `rules-declined: <candidate key>
+@ <evidence fingerprint>`; the run skips it until the fingerprint (its counts) changes. A rule change never
+merges on review clearance alone.
+
+**Alarm.** `check_freshness.py` fails when the `rules` branch's own newest commit is over 35 days old, or when
+after the 12th no PR titled `… Monthly rules run <this month>` exists while that month's snapshot says
+`action_needed`, or no `… First reading: scorecard slices` PR exists after the 12th of a month whose snapshot
+says `first_reading: due`, or after May 3 2027 (the fallback, read from the date, not a snapshot). A quiet month
+opens no PR and raises no alarm.

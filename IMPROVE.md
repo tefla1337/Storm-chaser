@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
+  runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
+  15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a
+  120 s socket timeout, which a slow server trickling bytes never trips. The outside timer now fires every run, so
+  this is the main way an obs run is still lost. Proposal (light-review plumbing): give each request a hard total
+  deadline (e.g. run it in a thread and give up after 90 s) and print which station it was on, so a hang becomes
+  a logged retry instead of a cancelled run. (Claude, Dec 17)
 - [process] **Method version: three gaps the PR 57 review named, deferred.** Dec 17 (Claude independent review of
   PR 57): (1) the bump rule excludes pipeline code flatly, but a `pipeline/flow.json` or `plumes.json` change that
   alters which models a forecast reads changes how an amount is made; (2) nothing checks that a commit changing a
@@ -431,6 +438,8 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.
+- Dec 17: the page legend's "any forecast reads low there" (deferred from PR 41) reworded with item C's re-read; items 4 and 5 re-read season by season (`research/backtest.md`, last section): the gauges' low end still depends on the gauge step, the Collins stake's low end passes as counted, nothing changes a card.
 - Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.
 - Dec 15: first two live calls verified (`live/utah-2026-12-12`, `live/colorado-2026-12-12`; Jackson Fri Dec 18).
   Session critic note, fixed: the Dec 13 process audit "corrected" Alta to ~14" by summing the automated
@@ -483,9 +492,18 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
   (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
   design the "says less" check with the scorer fixes. (Claude, Dec 17)
-- [accuracy] **Deferred from PR 41 (lead-time reading, merged Dec 17).** One older "reads low" line in the backtest
-  page legend still overstates (the reading shows the big cycles carried about half their water at 3 days, picked by
-  what fell, not a bias); reword it with item C's re-read. (Claude, Dec 17)
+- [accuracy] **`ROADMAP.md` §3's season check does not say how a cell of events is counted, and the answer decides
+  the lead-time result.** Item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
+  season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
+  events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
+  outright more than half the time at 3, 5 and 7 days; not Alta, where 2024–25 points the other way); counted by
+  10+ events, none. PR 41 deferred the check for this reason. Also open: the sign of a share (the re-read took the
+  side of one half the section's sentence names), how §3's six-season pool meets the range test's version-by-version
+  rule (raised in review; both readings are on the page, nine cells uncounted by season under the second, three of them unresolved until per_gauge.md's thin spans are recounted), and the
+  per-season counts are a recount outside the scorers.
+  Proposal: Aybars picks the form at the PR, knowing both results (recommended: gauge-days and blocks, with a floor
+  of 5 events a season, a new number to be reviewed before it is applied); then print per-season counts from
+  `blend_score.py` and `leadtime_score.py` in one small PR, with the short-range scorer's item below. (Claude, Dec 17)
 - [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
   (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
   2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any

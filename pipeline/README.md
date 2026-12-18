@@ -31,7 +31,7 @@ Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
 ## Works, with caveats
 | What | Caveat |
 |---|---|
-| weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions: use `pipeline/utah_get.sh <url> [out]`. The site chains to the emSign root, which current trust stores dropped; the script trusts that root for this host only (`pipeline/certs/`). GitHub runners still trust it; if lane A starts failing with certificate errors after a runner update, apply the same fix in `fetch_plumes.py`. |
+| weather.utah.edu pages | Built-in browser fails to load it; Claude in Chrome works. Cloud sessions: use `pipeline/utah_get.sh <url> [out]`. The site chains to the emSign root, which current trust stores dropped; the script trusts that root for this host only (`pipeline/certs/`). GitHub runners dropped it too (Dec 17 ~17:11Z): `fetch_plumes.py` and `fetch_utah_text.py` use the same root through `pipeline/utah_ssl.py`, and `plumes.yml` ends red after its publish when any weather.utah.edu fetch hit an SSL or connection error (a 404 doesn't count). Tests: `test_utah_ssl.py`. |
 | WeatherBell | Built-in browser signed in Dec 11 (Chrome also works). Needs the desktop app open. Stations are the nearest WeatherBell has, often valley airports; WeatherBell snow is 10:1: trend and agreement only, not totals. |
 | Built-in browser / Chrome generally | Both depend on Aybars's computer and the desktop app or extension being connected; the bridge dropped once on Dec 11. |
 | Unattended page fetches (web-fetch agent) | Can stall on a permission prompt nobody answers; prefer the browser or an Action. |

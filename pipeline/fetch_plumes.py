@@ -24,6 +24,8 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
+import utah_ssl
+
 BASE = "https://weather.utah.edu"
 PRODUCTS = {
     # product: (url folder, file prefix, forecast-hour suffix, run hours to try)
@@ -61,15 +63,16 @@ def image_url(product, run, code):
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=60, context=utah_ssl.context()) as r:
             body = r.read()
             if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/png"):
                 return body, r.headers.get("Last-Modified")
     except urllib.error.HTTPError as e:
         if e.code != 404:
             print(f"  HTTP {e.code} {url}")
-    except Exception as e:  # network hiccup: try again next check
+    except Exception as e:  # network hiccup: try again next check; SSL/connection errors fail the job after publish
         print(f"  error {e} {url}")
+        utah_ssl.note_failure(e, url)
     return None, None
 
 
