@@ -9,6 +9,36 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **OpenSnow's snow-summary day boundaries are unknown, so `opensnow-model` rows sit on an assumed window.**
+  Dec 17 (expert-rows scorer PR): nothing in the repo says when OpenSnow's "next 5 days" starts or ends, or how its
+  per-day lines map to a resort's report mornings; the Dec 15 brief found the pages showed only 5- and 10-day totals.
+  `pipeline/SCAN.md` Write step 4 uses the simplest rule (5-day total read at the morning scan = report mornings
+  issued+1..issued+5) and marks it unconfirmed. A report morning M covers about 5 am M-1 to 5 am M, so snow on
+  calendar day D shows mostly on morning D+1 (its midnight-5 am part on morning D). Two things are unknown, and
+  the rule is right in two of the four combinations: (a) whether day 1 at the morning scan is today or tomorrow
+  (the PR 64 reviewer read A-Basin's page at ~9:20 pm MT Dec 17: "Next 1-5 Days" ran Fri 18 to Tue 22, so day 1
+  was tomorrow at least in the evening; a morning read may differ); (b) whether a page day is a calendar day or is
+  labelled by report morning (5 am to 5 am ending that morning). Day 1 today, calendar days: snow on today..+4 is
+  reported issued+1..issued+5, the rule is right (less the hours before the read). Day 1 tomorrow, calendar days:
+  the snow is reported issued+2..issued+6, the rule is a morning early. Day 1 tomorrow, report-morning days: right.
+  Day 1 today, report-morning days: the snow is mornings issued..issued+4, the rule is a morning late (and morning
+  issued is already reported). (PR 64 first had the direction backwards.) Also: the page is a resort number, scored
+  on the site's stake (Steamboat: the summit stake). Proposal: before any `opensnow-model` score is quoted, settle
+  (a) by noting the page's first day label at the morning scan, and (b) from OpenSnow's own help pages or by matching
+  two or three days of per-day lines against the next mornings' reports; then fix the rule (and use per-day lines
+  if they map cleanly) in SCAN.md and note from which issue date rows follow it. (Claude, Dec 17; corrected Dec 18
+  after the PR 64 review)
+- [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
+  under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
+  rescored (d423dcb) paired rows ours closer 29, NBM 23 (n=80), mean miss 1.6" against 1.7"; 6"+ slice 13 against
+  13 (26 paired rows), 3.8" each; 43 of 80 of our numbers within 0.5" of NBM's (first scoring, history: 59 of 100). In the 6"+ slice (n=49, 22 storms) 19 rows
+  were reported only against 9 forecast only, the range held on 32, and 12"+ was reported on 13 rows with our most
+  likely there on 3. Where our 6"+ number went under NBM's it was further off on 8 rows and closer on 5 (rescore). Against
+  it: thin packets (no experts, ensembles or point forecast), one model, seasons pointing three ways, Jackson and
+  Steamboat scored on headlines, and the year was not hidden (45 of 48 named it; no amount recalled). Proposal: do
+  not widen ranges or reweight NBM on this; fix the test and the leak check in `research/PLAN.md` §7, run a
+  batch 2 of 50 to 65 that stands alone, and fit the combining formula on the stored archive, not on replay rows,
+  so batch 2 can test formula, forecaster and NBM side by side. (Claude, Dec 17)
 - [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
   runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
   15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a

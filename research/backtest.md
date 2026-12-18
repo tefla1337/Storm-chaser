@@ -924,6 +924,273 @@ the cycle's own days, so these are the Blend's amounts, not a pairing artefact (
 5. **The plan's cross-check on whole HRES runs (two seasons) is not done;** and the scan's own lead time needs the `live/`
    logs and the kept ensemble runs. The season-by-season check on the cells with 20 events is in the page's last section. Retest the 2025–26 column's direction when 2026–27 is in the archive.
 
+## Replay (blind, batch 1): our forecaster on 48 past issue days, against the resorts (PLAN §7; first reading, Dec 17 2026)
+Rules: `research/PLAN.md` §7, fixed at main 55ec73c (PR 55) before any replay was run or scored and not changed here.
+**§7 runs no test on this batch: every number below is a description, none is a finding under `ROADMAP.md` §3.**
+What ran: 48 replays (36 main, drawn by NBM's own forecast with no observation read; 12 "surprise", picked on the
+outcome and kept apart), 256 rows, forecaster `claude-fable-5-2` with the playbook at main 55ec73c, one fresh session
+per replay reading only its packet folder (every files-read list checked by the coordinator). Four pilot replays (R01,
+R02, R04, R06) were voided and rerun before any outcome was read, because the brief had not said SNOTEL water is
+calendar days (`replay/void/README.md`). Order on `research-data` branch `replay-data`: picks and packets 3119ef6,
+forecasts frozen 12d0b84, leak check 6fa7acb, scores 16f5613 (`replay/score/summary.md`, `public.csv`); scorer
+`pipeline/replay.py` at 7ee6690. **A row** is one site and either report morning D+1 (lead 1) or mornings D+2 and D+3
+summed (lead 2). **Hit** = the resort's report inside our low–high (stated as about 80%). **Bias** = our most likely
+minus the report. **A slice** (3"+, 6"+, 12"+) holds rows where our most likely *or* the report reached the amount;
+"both / forecast only / reported only" says which. **Units:** a storm is a run of consecutive 3"+ mornings in a region;
+rows under 3" count one unit per replay, so "units" under a table mixes the two. **NBM** here is the raw NBM
+snowfall from the 06z run of D on the same mornings; a row is *paired* only where that run's periods end on the stake's
+report hour. "Mine": my recount, with its source; everything else is the scorer's summary.
+**Rescored (Dec 17): the numbers to quote are the rescore's.** These scores were first made by the scorer at 7ee6690
+(16f5613). ChatGPT's review of PR 63 then fixed five things, all on the NBM side of the pairing (commit 00584de). The
+rows were rescored with the fixed scorer (`replay-data` d423dcb; forecasts unchanged since they were frozen at 12d0b84).
+What moved: Copper's NBM snow rows are no longer paired (its 05:00 report time is not confirmed at the resort), and
+NBM water p50 is paired only on single days (89 rows, NBM bias −0.03"), because the run's two-day periods are not
+contiguous. Range hits, bias, mean miss and membership for our own rows did not move. Rescored "closer than NBM", main
+set: all rows paired 80, ours closer 29, NBM 23, storms 18 / 13 / split 4, mean miss 1.6" against 1.7"; 6"+ paired 26,
+13 against 13, storms 6 / 7 / 4, 3.8" against 3.8"; 3"+ paired 36, 20 against 16, 3.3" against 3.4"; 3"+ lead 2–3
+paired 12, 7 against 5, 2.6" against 3.1"; seasons 2023–24 12–6, 2024–25 6–9, 2025–26 11–8. Surprise set: 17 against 8
+of 28, 2.2" against 2.5". Where Table R2 and the text below give a "without Copper" column, that is the rescore's
+row count; the units and mean misses in its other columns are the first scoring's.
+
+### What this means for Aybars
+- **Changes nothing today: no rule card, no range width, no weight on NBM.** This is the first look at how the
+  method does against resort reports on storms it could not see the end of. It is one batch, one model, a thinner input
+  set than a live brief (no OpenSnow or other experts, no ensembles or plumes, no NWS point forecast), and Colorado
+  supplies 116 of the 184 main rows (five sites a replay against Utah's one; mine). Three things to carry into the next
+  batch, each a description:
+- **On snow, the method and the raw NBM came out level (description).** Rescored: paired 80, ours closer 29, NBM 23, mean miss 1.6" against 1.7"; 6"+ 13 against 13 of 26. First scoring, for the tables below: main set, paired rows (n=100 of 184): ours
+  closer on 33, NBM on 30, 37 ties; units 17, 13, split 7; mean miss 1.6" each (without Copper, as the fixed
+  scorer will have it: 29, 23 and 28 ties of 80; mine). All 37 ties are 0" called by both and 0"
+  reported (mine). In the 6"+ slice (30 paired rows of 49; 17 of its 22
+  storms have a paired row, mine): 14 against 16, units 6, 7, split 4, mean miss 3.9" against 3.8" (without Copper
+  13 against 13 of 26; mine). On 59 of the 100
+  paired rows our number was within 0.5" of NBM's (mine; rescore 43 of 80): for most rows the method passed NBM through.
+- **Big days were under-called, by us and by NBM alike (description).** 6"+ slice, main set (n=49, 22 storms):
+  both 21, forecast only 9, reported only 19; bias −2.4"; of the 17 misses, 13 were above our high end and 4 below our
+  low end (mine). 12"+ (n=15, 10 storms; never graded): the resort reported 12"+ on 13 rows and our most likely reached
+  12" on 3 of them. NBM did no better on the rows where it can be compared: of the 100 paired rows 25 reported
+  6"+, and its number reached 6" on 12 of them, ours on 14 (mine; a count from the private rows). The slice takes rows
+  from either side, and a "reported only" row is under-forecast by definition: what the table shows is that there were
+  twice as many of those as "forecast only" rows, not a bias to correct.
+- **The ranges: the all-rows 87% is padded by dry days; where it snowed they held less often than stated
+  (description).** All rows 160/184 = 87%. Rows under 3" both ways hit 105/107 (mine), and 85 of the 184 rows were a
+  reported 0" (84 hit; mine). In the 3"+ slice 55/77 = 71% (29 storms); in the 6"+ slice 32/49 = 65% (22 storms). No
+  test is run and rows share storms, so "under 80%" is not established; the direction is the thing to test in batch 2.
+- **The year-hiding did not work, and the check §7 set cannot separate anything.** 45 of 48 leak-check sessions named
+  the right season, so `recognized` flags 45 and the sensitivity table is empty (2 rows). None of the 48 gave a
+  remembered amount for a scored morning. Details and what it does and does not mean: "Leak check" below.
+- **Not enough to fit a combining formula** (the design he approved: start from NBM, correct it, blend other
+  inputs with stated weights, range from past misses). 22 storms at 6"+, 17 of them with a NBM pair. Proposal 5.
+
+### Table R1: main set (36 replays), by the cuts §7 requires. Hit = report inside our range; membership = both / forecast only / reported only at 6"+
+| Cut | Rows (units) | Range hit | Bias | Mean miss | 6"+ membership | 12"+ membership |
+|---|---|---|---|---|---|---|
+| All rows | 184 (57) | 160 = 87% | −0.6" | 1.6" | 21 / 9 / 19 | 3 / 2 / 10 |
+| 3"+ slice | 77 (29 storms) | 55 = 71% | −1.6" | 3.4" | 21 / 9 / 19 | 3 / 2 / 10 |
+| 6"+ slice | 49 (22 storms) | 32 = 65% | −2.4" | 4.3" | 21 / 9 / 19 | 3 / 2 / 10 |
+| 3"+, lead 1 (one morning) | 35 (18) | 22 = 63% | −1.6" | 3.4" | 11 / 5 / 5 | 2 / 0 / 6 |
+| 3"+, lead 2–3 (two mornings summed) | 42 (22) | 33 = 79% | −1.5" | 3.4" | 10 / 4 / 14 | 1 / 2 / 4 |
+| Stratum storm (NBM said 0.50"+ water) | 78 (23) | 64 = 82% | −0.9" | 2.5" | 17 / 8 / 14 | 3 / 2 / 8 |
+| Stratum light (0.10–0.50") | 61 (23) | 52 = 85% | −0.7" | 1.4" | 4 / 1 / 5 | 0 / 0 / 2 |
+| Stratum dry (under 0.10") | 45 (11) | 44 = 98% | 0.0" | 0.3" | 0 / 0 / 0 | 0 / 0 / 0 |
+| Season 2023–24 (late Jan to Mar only) | 60 (19) | 48 = 80% | −1.4" | 2.0" | 6 / 2 / 8 | 1 / 1 / 6 |
+| Season 2024–25 | 58 (18) | 50 = 86% | −0.2" | 1.6" | 9 / 4 / 8 | 1 / 1 / 0 |
+| Season 2025–26 | 66 (20) | 62 = 94% | −0.3" | 1.2" | 6 / 3 / 3 | 1 / 0 / 4 |
+
+Eight main rows are unscorable (a morning not reported: Arapahoe Basin 4, Grand Targhee 4). No row has a lead past 3, by
+design. Range hit reweighted to each stratum's share of all 894 eligible issue days (storm 0.45, light 0.20, dry
+0.35): 88%, the same padding as the all-rows figure. The lead-2 row is a two-morning sum with a wider range, so the
+two lead rows are not one forecast seen at two distances. By region (mine, from `public.csv`): Utah 21/24, Jackson
+38/44, Colorado 101/116; in the 6"+ slice Utah 5/7, Jackson 13/17, Colorado 14/25, and 14 of the slice's 19 "reported
+only" rows are Colorado's (Winter Park 4, Snowmass 3, Arapahoe Basin 3, Copper 2, Steamboat 2). Seven of those 19 sit at
+Winter Park and Snowmass, whose report clock is not confirmed (`obs.json`); without those two sites the slice is 29/40
+with 20 / 8 / 12 (mine).
+
+### Table R2: closer than NBM, main set. Rows ours closer – NBM closer (paired rows; the rest are ties); units closer / not / split; mean miss ours against NBM's on the paired rows. Columns 2–5 are the first scoring (v1, 16f5613), kept as history; last column (mine, `public.csv`): the rows without Copper, as the rescore (d423dcb) pairs them
+| Cut | Paired rows | Rows | Units | Mean miss | Without Copper: rows (paired) |
+|---|---|---|---|---|---|
+| All rows | 100 | 33 – 30 | 17 / 13 / 7 | 1.6" against 1.6" | 29 – 23 (80) |
+| 6"+ slice | 30 | 14 – 16 | 6 / 7 / 4 | 3.9" against 3.8" | 13 – 13 (26) |
+| 3"+ slice | 44 | 23 – 21 | 10 / 9 / 4 | 3.3" against 3.3" | 20 – 16 (36) |
+| 3"+, lead 1 | 28 | 14 – 14 | 7 / 7 / 4 | 3.4" against 3.2" | 13 – 11 (24) |
+| 3"+, lead 2–3 | 16 | 9 – 7 | 5 / 4 / 0 | 3.1" against 3.4" | 7 – 5 (12) |
+| Stratum storm | 46 | 18 – 20 | 5 / 7 / 6 | 2.2" against 2.2" | 16 – 15 (36) |
+| Stratum light | 29 | 11 – 8 | 8 / 5 / 1 | 1.7" against 2.0" | 10 – 6 (24) |
+| Stratum dry | 25 | 4 – 2 | 4 / 1 / 0 | 0.3" against 0.2" | 3 – 2 (20) |
+| Season 2023–24 | 32 | 16 – 8 | 10 / 3 / 1 | 1.7" against 1.9" | 12 – 6 (24) |
+| Season 2024–25 | 32 | 6 – 11 | 1 / 4 / 3 | 1.5" against 1.3" | 6 – 9 (27) |
+| Season 2025–26 | 36 | 11 – 11 | 6 / 6 / 3 | 1.6" against 1.7" | 11 – 8 (29) |
+
+- **Which rows have a pair.** 84 of 184 do not (104 once Copper's 20 go): Winter Park and Snowmass never (48 rows, no
+  confirmed report clock),
+  and most lead-2 rows (30 of 90 paired against 70 of 94 at lead 1; mine), because the run's 6-hour periods do not end
+  on the report hour. Alta's lead-2 row is never paired. So this is mostly a lead-1 comparison at six sites.
+- **The seasons point three ways** (ours ahead in 2023–24, NBM in 2024–25, level or just ahead in 2025–26, with or without Copper). Under the
+  season-by-season idea of `ROADMAP.md` §3 that is no direction; it is not that check, which needs a test first.
+- **By site, the level total hides two opposite lumps (mine, `public.csv`; mean misses from the private rows as
+  aggregates).** Jackson Hole: ours closer 11, NBM 3 (19 paired; 2.0" against 3.0"). Alta: ours 2, NBM 6
+  (12 paired, all lead 1; 2.5" against 1.7"; our mean bias −1.9" against NBM's −0.4"). The rest together: 20 – 21 (16 – 14 without Copper).
+  Jackson Hole here is the resort headline, not the Rendezvous Bowl stake the live scorer uses (Limits). Without
+  Jackson Hole and Steamboat, the two sites scored on a headline: 15 – 22 (61 paired; 11 – 15 of 41 without Copper
+  too). Each site is 12 to 20 rows: no site statement is supported.
+- **When the method moved off NBM on a 6"+ row (rescore, 26 paired rows; ChatGPT's join and the PR backstop's agree).**
+  Where ours was the lower number it was closer on 5 and further on 8; where higher, closer on 8 and further on 5
+  (13 rows each, storms shared; first scoring: 5–10 and 9–6 of 30). A pointer for batch 2, nothing more.
+- **NBM's own bias on the same rows (mine, private rows, aggregates):** all paired −0.5" (ours −0.7"), 6"+
+  paired −1.6" (ours −2.3"). Membership at 6" on the 100 paired rows: NBM 12 / 4 / 13, ours 14 / 5 / 11.
+
+### Table R3: the eight main-set lead-1 rows in the 12"+ slice (single report mornings, already public in `stakes/`; our call from `replay/forecasts.csv`)
+| Replay, issue day, stratum | Site | Our most likely [range] | Reported | In range | Closer than NBM |
+|---|---|---|---|---|---|
+| R05, Feb 24 2026, storm | Jackson Hole (headline) | 14" [8–22] | 14" | yes | yes |
+| R05, Feb 24 2026, storm | Grand Targhee | 11" [6–18] | 19" | no | no |
+| R06, Jan 1 2026, storm | Alta | 8" [4–13] | 13" | yes | no |
+| R13, Feb 11 2026, light | Jackson Hole (headline) | 6" [3–10] | 16" | no | yes |
+| R19, Feb 6 2024, storm | Jackson Hole (headline) | 4" [1.5–8] | 13" | no | no |
+| R24, Feb 27 2024, storm | Snowmass | 3.5" [0.5–8] | 17" | no | no pair |
+| R33, Mar 6 2026, light | Alta | 4" [1–9] | 12" | no | yes |
+| R37, Mar 6 2025, storm | Alta | 13" [8–20] | 18" | yes | no |
+
+Seven of the eight were reported above our most likely by 5" or more, and five above the top of the range. The other
+seven 12"+ rows are two-morning sums (not printed: §7): reported only 4 (1 in range), forecast only 2, both 1.
+
+### The surprise set (12 replays, picked on the outcome: NBM p50 under 0.50" and a public 6"+ morning in D+1 to D+3). Never pooled
+- **Rows 64 (22 units): range hit 51/64 = 80%, bias −1.3", mean miss 1.8".** 3"+ slice (n=33, 12 storms): 21/33 = 64%,
+  bias −2.5", mean miss 3.2". 6"+ slice: 17 rows, 12 storms, thin, counts only: both 4, forecast only 0, reported only
+  13; hit 8 of 17 (mine). 12"+: one row, reported only. By season: 2024–25 20/26, 2025–26 16/20; 2023–24 thin (18 rows).
+- **The method mostly did not see these coming:** in 3 of the 12 replays did any site's most likely reach 6" (mine).
+  That is what the set was built to probe: a morning NBM had low. It says the thin packet plus the playbook
+  rarely found what NBM missed; it cannot say how often such mornings happen (they were picked because they did).
+- **Closer than NBM: rows 19 – 10 (34 paired; 5 ties), units 9 / 5 / 2, mean miss 2.1" against 2.3";** 3"+ slice
+  13 – 9 (22 paired), 3.1" against 3.4". Without Copper (mine): 17 – 8 of 28, and 12 – 7 of 19. The set is chosen where NBM was low, so anything that says more than
+  NBM is favoured here; on the 10 paired 6"+ rows both numbers were under the report every time (mine).
+
+### Water against SNOTEL, and NBM's own range beside it
+- **Ours, main set: 157/178 = 88% inside the range, bias −0.07"; NBM's p50 bias −0.08" on the same 178 rows**
+  (lead-2 rows: its two days' p50s added, which scorer 00584de no longer pairs: 89 rows after a rescore). Surprise set: 50/58, −0.06" and −0.07" (rescore: NBM −0.02" on its 29 single-day pairs). Fourteen main rows and six surprise
+  rows have no water score (no SNOTEL value for the window: Snowmass 12, Grand Targhee 8; mine).
+- **NBM's p10–p90, one day at a time (main): 64/89 on day 1, 60/89 on day 2, 68/89 on day 3** (surprise: 21, 20
+  and 18 of 29). **These are not the same rows as ours:** half of our 178 are two-day sums, where NBM has no
+  range (daily percentiles do not add). Its day is 06Z to 06Z against SNOTEL's 08Z to 08Z (two hours early; four
+  hours late on day 3).
+- **Like for like, day 1 only (mine, `public.csv`): ours 84/89, NBM's 64/89;** both in on 63 days, ours only on
+  21, NBM's only on 1. **Not evidence that our water range is the better one.** The gauges read in 0.1" steps and
+  the value is a mean of the site's stations; our ranges are written in tenths (median width 0.10", mean 0.28"), the
+  NBM's go to thousandths (median 0.03", mean 0.23"; zero width on 35 of the 89 days; `forecasts.csv`,
+  `baseline.csv`). Of NBM's 25 day-1 misses, 13 were by less than one gauge step (mine, private rows, a count).
+  Mean miss of the most likely on those 89 days: ours 0.09", NBM's p50 0.07"; on the two-day rows 0.22" against
+  0.23" (n=89; mine, aggregates).
+- Our two-day water rows hit 73/89 (mine), 12 of the 16 misses above the range.
+
+### Leak check: what the sessions knew (`replay/leak/`, one line per replay; my reading of the 48 lines)
+- **45 of 48 named the right season** (34 of 36 main, 11 of 12 surprise); the three that did not all guessed with low
+  confidence. Of the 45, **26 cite a calendar clue left in the packet** (20 a weekday or weekend reference in the NWS
+  discussion or the day numbering, 6 the Feb 29 leap day, 1 an equinox time; one cites two). The other 19 cite none:
+  9 are low-confidence guesses, 4 recognised the period itself (R09, R23, R44, R46), and 6 give other reasons or
+  none (snowpack levels, discussion content, the wider pattern). The scrubber does replace weekday names with day numbers;
+  "weekend", "next week" and a few "Sun" headers got through.
+- **11 said they recognised the period** (8 main, 3 surprise). **None of the 48 gave a number for a scored morning.**
+  Seven described the general character of the scored days, or of the week they fall in, without amounts (R09, R12,
+  R23, R24, R26, R45, R46: a dry spell, a front that day, a warm and windy cycle); one of them (R46, surprise) recalled
+  northern Utah drying out where Alta has a public 6"+ morning on day 1. The rest recalled nothing, or only storms outside days 1 to 3.
+- **§7's snow-guess column was never filled** (blank in all 256 scorer-input rows), so the summary's "within 20%: 0" is
+  "not computed", not "none". My recount from the private sums, counts only: the leak session's packet-only guess at
+  the stratifier's site was within 20% of the three-morning report in 12 of 31 main replays (3 of them 0" for 0"; 2
+  more named another site, 3 are unscorable) and 2 of 12 surprise; the forecaster's own numbers on the same definition,
+  13 of 33 and 3 of 12. The memory-check sessions were no closer than the forecaster.
+- **What this means.** Knowing the year is not knowing the outcome, and nothing here shows a session remembering a
+  resort's number. **What it does not mean:** that memory played no part. The check is the model's own report of what
+  it remembers, made in a different session from the forecast; a forecaster that has worked out the year could draw on
+  a vague memory of that winter without reporting one; and with 45 of 48 flagged there is no unflagged group to compare
+  against (the three unflagged replays hold 6 main and 4 surprise rows). So batch 1 has no leak-free reading at all.
+- **`in_sample` alone (27 of 48: 19 main, 8 surprise), the one split left (mine, `public.csv`; decides nothing).** Main
+  set, in-sample against not: range hit 80/90 against 80/94; 6"+ slice 18/26 against 14/23; closer than NBM
+  12 – 17 against 21 – 13. No sign in this batch that replays near a filed case did better; if anything the reverse
+  on NBM comparison.
+
+### What this batch can and cannot support
+- **Can:** a description of one model's reading of a thin packet through the playbook at 55ec73c, against resort
+  reports, with its size; the next batch's size and the test to fix before it; the leak-check redesign.
+- **Cannot:** any statement that the method is better or worse than NBM, at any site, lead or season; any
+  statement that the ranges are too narrow (no test; 22 storms where 30 are asked); any correction, weight or range
+  width; anything about a live brief, which reads experts, ensembles and the NWS point forecast; anything about
+  GO/WATCH/SKIP, which was logged and not scored (`TODO.md` D); any lead past 3 days.
+
+### Limits
+- **Two sites are not scored as the live scorer scores them.** The private record holds resort headlines only, so
+  Jackson (JHRV) and Steamboat (STORM) are scored on the Jackson Hole and Steamboat headlines, not Rendezvous Bowl and
+  the summit stake (48 of 184 main rows, 16 of 64 surprise). The Jackson headline leans to the snowier of two plots
+  (short-range section). Decided at scoring, after §7 was fixed: a deviation.
+- **Winter Park and Snowmass have no NBM snow row** and no confirmed report clock: their mornings may not be the 24
+  hours our row means, and a quarter of the main rows (48) cannot be compared with NBM. Copper joins them under
+  scorer 00584de (its 05:00 is not confirmed at the resort): 72 of 184.
+- **Resort reports are whole inches from the resort;** a 0" call on a 0" morning is a hit and a tie.
+- **Rows share storms and replays.** A Colorado replay is ten rows from one day's weather.
+- **The draw is storm-heavy** (15 storm, 12 light, 9 dry of 36); 2023–24 has 56 eligible days of 122 (late January on).
+- **Slices and statuses are a mirror of PR 51 at scorecard/slices bbbe98b,** not merged code. If PR 51 merges with
+  other definitions the summary is rerun, and this section with it.
+- **One model, one playbook version, partly written from these seasons;** 27 of 48 replays are `in_sample`.
+
+### What looked wrong (item 1 changes NBM comparison; the rest change no count above)
+1. **The first scores were made before the scorer's last fix** (16f5613, scorer 7ee6690). Rescored at d423dcb: see
+   "Rescored" in the section header.
+2. **The snow-guess leak column is empty and prints as 0** (above). The scorer should print "not computed".
+3. **"Independent storms/replays" mixes two units** (storms for 3"+ rows, one per replay for the rest), so the
+   all-rows and stratum "storm" counts are not storms. The 3"+, 6"+ and 12"+ rows are storms only.
+4. **The coordinator's brief said almost all 45 seasons were named from calendar clues.** The leak lines support 26;
+   19 cite none (above). The conclusion (the year was not hidden) stands.
+5. **One leak session (R26) listed the output folder's file names;** it says it opened none. Self-reported.
+6. **Observed amounts:** the 23 in the first scoring's `public.csv` (v1) all match the public `stakes/` file (resort,
+   morning, amount; mine); the rescore's `public.csv` prints none (0 of 256 rows), and Table R3's eight amounts match
+   `stakes/`. Nothing private is printed.
+
+### Against the page's earlier statements (listed for rewording, none applied)
+- **Header caution, "none is any one gauge's, still less a resort's":** this section is the first on the page scored
+  against resort reports for our own numbers; it changes no gauge statement.
+- **"Said 1.00"+ at L1 … not [low] above" (six seasons) and question 4's "it was the size that fell short":** the
+  replay's NBM snow leans the same way as question 4 on rows picked partly by what fell (6"+ paired bias −1.6", n=30;
+  13 "reported only" rows of 100). Same caveat as there: picked on one side; no bias established.
+- **"Alta, description only: the reverse below a foot" (HRRR ran low at the Collins stake):** not tested here (no HRRR
+  row is scored), but our own Alta rows lean low too (bias −1.3", n=24; 6"+ slice 5 both, 2 reported only, n=7). Thin.
+- **Trial card "Long cold NW flow at Alta: lean on the RRFS mean" (`model-trust.md`, observed):** no RRFS in a packet,
+  so untested; the Alta lump above (ours lower than NBM and further off, 12 rows) is not evidence for it or
+  against it, and no flow cut exists.
+- **Night-before and short-range readings:** untouched; no replay row isolates a model run.
+
+### Proposals (nothing edited)
+1. **Rescore: done at d423dcb** (header, "Rescored"). **No rule card, no change to a brief's range or to NBM's weight:** batch 1 is a description by §7.
+2. **Batch 2, sized from this one (my arithmetic).** The 6"+ slice gave 22 storms from 36 replays: one per storm-stratum
+   replay (15 of 15), 7 from 12 light, none from 9 dry. Batch 1 has been read, so batch 2 should stand alone: 30
+   storms at 6"+ needs about 50 replays at this mix, and about 65 if each storm must have a NBM pair (17 of 22 did).
+   Fewer if Winter Park's and Snowmass's report clocks are confirmed first (`DECISIONS.md` Dec 17 already asks) and if
+   the baseline can pair lead-2 mornings. Keep some dry days: they are where a false alarm would show.
+3. **Fix the test in §7 before batch 2 is drawn** (full review). It has to match the stratified draw and count storms,
+   not rows. Candidates to write down: (a) range coverage in the 6"+ slice against 80%, as a storm-clustered share (or a storm bootstrap), not a per-storm
+   majority vote (three independent rows each at 80% give a majority 89.6% of the time; ChatGPT, Dec 17); (b) ours
+   against NBM on paired 6"+ rows, per storm, with the direction of our move off NBM as a declared second
+   cut; (c) the season-by-season check as §3 words it. Name which is primary before the draw.
+4. **The leak check.** Either hide the year properly (scrub "weekend", "next week", week-position phrases and the
+   "Sun" headers; draw no issue day whose packet window holds Feb 29; drop equinox and solstice times), or accept
+   that a season can be inferred from snowpack and discussion format anyway and change `recognized` to "gave an amount
+   or the character of the scored days from memory" (7 of 48 here on character, 0 on amounts). I recommend the second
+   with the cheap scrubs of the first: 19 sessions got the season with no calendar clue. Fill the snow-guess column.
+5. **A combining formula: batch 1 is not enough to fit one, and the replay is the wrong data to fit it on.** It has 100
+   paired rows, 30 at 6"+, from 17 storms and six sites, with the seasons pointing three ways. The formula's parts
+   do not need a forecaster: NBM's correction and the weights on other models can be fitted on the stored
+   archive against the resort record (six seasons; the short-range section's 3"+ cells hold hundreds of site-days), and
+   the range from that formula's own past misses, under `ROADMAP.md` §3's season-by-season check. The replay's job is
+   then the test: formula, forecaster and raw NBM on the same batch-2 rows, formula frozen first. For a range built
+   from the *forecaster's* misses instead, a 10th and 90th percentile needs on the order of 100 storms a slice (30
+   storms puts three in each tail; my arithmetic), which is four to five batches of this size.
+6. **Score Jackson and Steamboat on the live scorer's stakes** if those records can be added to `private/`; until
+   then say "headline" beside every Jackson and Steamboat replay number.
+7. **Scorer output, small:** "not computed" for an empty leak column; storms and replay units printed apart; a
+   by-site and by-region block; the day-1 water rows like for like with the gauge-step count beside them; the 6"+
+   slice without the unconfirmed-clock sites (the recounts above, made the scorer's).
+8. **Worth a look before batch 2, not a finding:** on paired 6"+ rows where the method went under NBM it was further
+   off on 8 and closer on 5 (rescore; above it, closer 8 and further 5), and at Alta it sat a mean 1.5" under NBM on lead-1 mornings
+   (12 rows). If batch 2 repeats it under the fixed test, the playbook is pulling big days down.
+
 ## Backtest beside the live card: the scorecard's slices on six seasons of the Blend (first run, Dec 17 2026)
 `blend_score.py beside … --reviewed` at main 96fe0ff; output: `research-data` `blend/score/results/beside.md` (1d22bde).
 Rules fixed before any slice was computed, and not changed here: `pipeline/score_forecasts.py` header, "Slices" and "First

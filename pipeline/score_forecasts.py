@@ -391,6 +391,60 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
   Ledger: scores/utah_ens_ledger.csv, append-only with the RRFS ledger's revision rules (a changed forecast, NBM or
     report appends a revision; a report corrected away, or the stake's report_mt withdrawn, appends an
     invalidation); scores/scored_utah_ens.csv holds the latest.
+
+Expert and outside-model rows (Aybars, Dec 17 2026: "Yes, and yes"; what each row holds: pipeline/SCAN.md Write
+step 4, "Expert rows"). Rows in live/forecasts.csv whose source is one of EXPERT_SOURCES (opensnow, nws,
+steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
+  - Water is never read or scored for them (blank or not), so they write nothing to ledger.csv, nbm_frozen.json or
+    scored.csv. System and blind rows keep today's rule: their water fields must be numbers.
+  - Snow is scored exactly as a system row is: same report source and stake, same error (forecast minus reported),
+    same range hit, width and interval score, same report-morning and "verified report" rules, same snow ledger.
+    What differs is what may be missing: a row needs snow_ml or at least one bound. Both bounds given: range hit,
+    width and interval score as for system rows. One bound given ("6+" = lo only, "up to 6" = hi only): no range
+    hit, width or interval score; the scorecard counts whether that one end held (reported >= lo, or <= hi).
+    snow_ml blank: no error, bias or pairing for that row. A row counts once its report mornings are explicit and
+    every morning is a verified report (the system rule without the "both bounds" part).
+  - Start (EXPERT_START, 2026-12-18, the day this scoring merged): an expert or model row issued before it is
+    listed unscorable ("before expert scoring began"), so rows backfilled later, with outcomes known, never count.
+  - Lead: an expert or model row counts only if its first report morning is after its issue day (snow_from >=
+    issued + 1); one on or before the issue day is listed unscorable (that morning's report is already out when
+    the row is written). System rows have no such check in code, but their written rule allows no same-day window
+    (live/forecasts.csv header, "start >= issued + 1"; SCAN.md Write step 4, "starting tomorrow or later"), so
+    there is no same-day exception to mirror. (A system row with lead 0 would count in "every row" and in no lead
+    slice; the real log has none, Dec 18.)
+  - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
+    counted).
+  - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
+    snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that breaks this,
+    has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the first row
+    with a key is the one scored).
+  - A source outside KNOWN_SOURCES (system, blind and the sources above; blank = system), e.g. a mistyped
+    "OpenSnow", is never guessed into ours or an expert's: it is listed unscorable in the water and snow sections
+    and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
+  - Labels (method, writer) are optional on these rows: blank prints nothing; a given label is checked as usual.
+  - Pairing: each expert or model row is paired with the system row with the same issued, site and report
+    mornings (several: the last in file order). The pair counts only when both rows count and both have snow_ml.
+    It is not an independent comparison: our same-day brief has usually read the expert's post before it issues
+    (SCAN.md Write step 4, "Feedback"), so "we're closer" compares a call made after seeing theirs. The scorecard
+    says so.
+    NBM snow for the row is the one the system row would get (same issue record, same mornings).
+  - Each source gets its own block (experts) or a block in "Outside models beside NBM" (opensnow-model), with the
+    system snow block's every-row and site lines (not storms or confidence), and then the Slices above, built by
+    the same functions as ours (slice_population, slice_sets, storm_ids, slice_status, membership_lines) on that
+    source's own counted rows: rows issued from SLICE_FROM; forecast or reported 6"+, 12"+ (never graded) and
+    3"+; lead 1, 2-3 and 4-7 inside 3"+; independent storms from that source's own 3"+ rows, per region. The forecast
+    side of membership is snow_ml, as ours: a row with no snow_ml (one-sided) enters a slice on its report only.
+    Statistics are the block's own cells (range hit on rows with both ends, one end held, error on rows with a
+    most likely, the pair with our row, NBM), each naming its n when it uses fewer than the slice's rows. The
+    table's first column is "Source slice", so rules_check.parse_slices (first table headed "Slice | Rows |
+    Independent storms | Status") never reads a source's table as ours.
+  - Reading rule: ours, unchanged ("Slices" status column and "First reading" above). Same SLICE_THIN,
+    READING_ROWS and READING_STORMS; a source's slice is read only at our first reading (set by our 6"+ slice; a
+    source at reading size does not bring it forward), as a description, and a statistic only where its own n
+    meets the minimum. The scorecard's expert section says so.
+  - They are never in a system tally, the blind block, the storms and final calls, the slices, the version lines,
+    the latest scores table, the waiting and unscorable lists for our rows, or the "no forecast logged" list
+    (source system only, as for blind rows).
 """
 import csv
 import datetime as dt
@@ -419,6 +473,30 @@ LEDGER = ["key", "revision", "recorded_utc", "scorer", "issued", "site", "start"
           "obs_water", "stations", "daily", "snapshots", "nbm", "nbm_method", "nbm_snapshot", "reason",
           "method", "writer"]   # forecast labels (Dec 17 2026): appended at the end, blank on older rows
 VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (header, "Method and writer")
+# Expert and outside-model rows (Dec 17 2026; header, "Expert and outside-model rows"): snow only, never ours.
+EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
+MODEL_SOURCES = ("opensnow-model",)
+COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
+KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES   # any other source: listed unscorable, never scored (header)
+EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
+SOURCE_NAMES = {"opensnow": "OpenSnow Daily Snow author", "nws": "NWS point forecast",
+                "steenburgh": "Jim Steenburgh (Alta-Collins)", "linden": "Seth Linden",
+                "opensnow-model": "OpenSnow per-resort model (snow-summary)"}
+
+
+def source_of(r):
+    return (r.get("source") or "system").strip() or "system"
+
+
+def is_compare(r):
+    return source_of(r) in COMPARE_SOURCES
+
+
+def unknown_source(r):
+    """The reason a row's source is not one the scorer knows, or None. Blank = system."""
+    if source_of(r) in KNOWN_SOURCES:
+        return None
+    return f"unknown source {source_of(r)!r} (known: {', '.join(KNOWN_SOURCES)}); not scored"
 
 
 def d(s):
@@ -778,14 +856,39 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     upgrade_header(ledger_p, SNOW_LEDGER)
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
-    for r in rows:
+    seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
+    for i, r in enumerate(rows):
+        if unknown_source(r):   # never guessed into ours or an expert's block (header, "Expert and outside-model rows")
+            unscorable.append((r, unknown_source(r)))
+            continue
         ml = num(r.get("snow_ml"))
         resort = resorts.get(r["site"])
-        if ml is None:
+        compare = is_compare(r)
+        lo_, hi_ = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        if ml is None and not (compare and (lo_ is not None or hi_ is not None)):
+            if compare:
+                unscorable.append((r, "no snow number (snow_ml, snow_lo or snow_hi)"))
             continue
         key = key_of(r)
         first, last, how = snow_window(r)
-        lo_, hi_ = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        if compare:   # header, "Expert and outside-model rows": explicit mornings, start..end = mornings, one key
+            why = None
+            if d(r["issued"]) < EXPERT_START:
+                why = f"before expert scoring began (rows issued from {EXPERT_START} count)"
+            elif how != "explicit":
+                why = "expert and model rows need their own snow_from..snow_to"
+            elif (r["start"].strip(), r["end"].strip()) != (first.isoformat(), last.isoformat()):
+                why = "start..end must equal snow_from..snow_to on expert and model rows (keeps the ledger key unique)"
+            elif first <= d(r["issued"]):
+                why = "first report morning on or before the issue day (already reported); snow_from must be issued + 1 or later"
+            elif lo_ is not None and hi_ is not None and lo_ > hi_:
+                why = "snow_lo above snow_hi"
+            elif key in seen_compare:
+                why = "repeats an earlier row's issued, site, mornings and source; the first row is the one scored"
+            if why:
+                unscorable.append((r, why))
+                continue
+            seen_compare.add(key)
         if how == "explicit" and lo_ is not None and hi_ is not None and lo_ <= hi_:   # the same test as "ranged"
             windows.append({"key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
                             "snow_from": first, "snow_to": last})
@@ -847,6 +950,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         verified = verified_report(json.loads(prev["provenance"] or "{}"))
         nbm = nb.get("value")
         hit = (lo <= o <= hi) if ranged else None
+        side = None if ranged or not compare else ("lo" if lo is not None and hi is None else
+                                                   "hi" if hi is not None and lo is None else None)
+        held = None if side is None else (o >= lo if side == "lo" else o <= hi)
         # Water at the same stake for the same mornings (where the stake reports it), and our call for it.
         opw = num(prev.get("obs_pw"))
         pml, plo, phi = num(r.get("pw_ml")), num(r.get("pw_lo")), num(r.get("pw_hi"))
@@ -861,19 +967,21 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
         scored.append({
             **r, "key": key, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
-            "verified": verified, "counted": ranged and verified,
+            "verified": verified, "counted": (how == "explicit" if compare else ranged) and verified,
+            "_i": i, "side": side, "held": held,
             "lead": (first - d(r["issued"])).days, "obs_snow": o, "revision": prev["revision"],
             "provenance": "+".join(sorted(set(json.loads(prev["provenance"] or "{}").values()))),
-            "hit": hit, "err": round(ml - o, 1),
+            "hit": hit, "err": None if ml is None else round(ml - o, 1),
             "width": round(hi - lo, 1) if ranged else None,
             "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
             "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1),
-            "water": water_note(water_by_key.get(key), ml - o) if ranged and not hit else "",
+            "water": water_note(water_by_key.get(key), ml - o) if ranged and not hit and not compare else "",
             "obs_pw": opw, "obs_ratio": ratio(o, opw), "obs_density": round(100 * opw / o, 1) if opw is not None and o > 0 else None,
             "pw_ranged": pw_ranged, "pw_counted": pw_counted, "pw_hit": pw_hit, "pw_err": pw_err,
             "pw_width": round(phi - plo, 3) if pw_ranged else None, "fc_ratio": ratio(ml, pml),
             "other": "; ".join(other),
         })
+    pair_rows(rows, scored)
     frozen_p.write_text(json.dumps(frozen, indent=1, sort_keys=True))
     if new_entries:
         exists = ledger_p.exists()
@@ -891,6 +999,27 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         w.writeheader()
         w.writerows(scored)
     return scored, waiting, unscorable, windows
+
+
+def pair_rows(rows, scored):
+    """Pair each expert or model row with the system row for the same issued day, site and report mornings (several:
+    the last in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
+    last = {}
+    for i, r in enumerate(rows):
+        if source_of(r) == "system":
+            try:
+                a, b, _ = snow_window(r)
+            except Exception:
+                continue
+            last[(r["issued"], r["site"], a, b)] = i
+    by_i = {x["_i"]: x for x in scored if source_of(x) == "system"}
+    for x in scored:
+        if not is_compare(x):
+            continue
+        p = by_i.get(last.get((x["issued"], x["site"], x["snow_from"], x["snow_to"])))
+        ok = p is not None and p["counted"] and p["err"] is not None and x["counted"] and x["err"] is not None
+        x["pair_err"] = p["err"] if ok else None
+        x["pair_issued"] = p["issued"] if ok else None
 
 
 # ---------------------------------------------------------------- slices (Dec 17 2026; rule in the header, "Slices")
@@ -963,6 +1092,41 @@ def snow_stats(xs):
             f"{st.mean(x['err'] for x in xs):+.1f}", nb]
 
 
+def slice_sets(new):
+    """(title, rows, graded) for each slice of a population, in scorecard order (header, "Slices"). Used for our
+    rows and, the same way, for each expert and model source (header, "Expert and outside-model rows")."""
+    wet = [x for x in new if in_amount_slice(x, SLICE_WET)]
+    slices = [(f"Snow: forecast or reported {SLICE_BIG:g}\"+", [x for x in new if in_amount_slice(x, SLICE_BIG)], True),
+              (f"Snow: forecast or reported {SLICE_HUGE:g}\"+", [x for x in new if in_amount_slice(x, SLICE_HUGE)], False),
+              (f"Snow: forecast or reported {SLICE_WET:g}\"+", wet, True)]
+    return slices + [(f"Snow {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
+                     for name, _, _ in SLICE_LEADS]
+
+
+def slice_status(n, k, graded):
+    """The Status column (header, "Slices"): statistics print only at "description" or "reading size"."""
+    if not graded:   # the 12"+ slice: counts and membership only, whatever its size
+        return "description only (never graded)"
+    if n < SLICE_THIN:
+        return "thin: counts only"
+    return "reading size" if n >= READING_ROWS and k >= READING_STORMS else "description"
+
+
+def membership_lines(new):
+    """Both / forecast only / reported only for each amount slice, and the 3"+ rows in no lead slice. A row with no
+    most likely (an expert's one-sided row) enters on its report only."""
+    out = []
+    for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
+        xs = [x for x in new if in_amount_slice(x, t)]
+        ml = [x for x in xs if (num(x.get("snow_ml")) or 0) >= t]
+        both = sum(1 for x in ml if x["obs_snow"] >= t)
+        out.append(f"- {t:g}\"+ slice membership: both {both}, forecast only {len(ml) - both}, "
+                   f"reported only {len(xs) - len(ml)}.")
+    outside = sum(1 for x in new if in_amount_slice(x, SLICE_WET) and lead_slice(x["lead"]) is None)
+    out.append(f"- {SLICE_WET:g}\"+ rows in no lead slice (lead 0 or 8+ days): {outside}.")
+    return out
+
+
 def slice_section(sysrows):
     """The scorecard's slices: counted system rows issued from SLICE_FROM. Definitions in the header."""
     new, old = slice_population(sysrows)
@@ -976,33 +1140,14 @@ def slice_section(sysrows):
     if not new:
         return out + ["", f"No counted rows issued from {SLICE_FROM} yet."]
     storms = storm_ids(new)
-    wet = [x for x in new if in_amount_slice(x, SLICE_WET)]
-    slices = [(f"Snow: forecast or reported {SLICE_BIG:g}\"+", [x for x in new if in_amount_slice(x, SLICE_BIG)], True),
-              (f"Snow: forecast or reported {SLICE_HUGE:g}\"+", [x for x in new if in_amount_slice(x, SLICE_HUGE)], False),
-              (f"Snow: forecast or reported {SLICE_WET:g}\"+", wet, True)]
-    slices += [(f"Snow {SLICE_WET:g}\"+: {name}", [x for x in wet if lead_slice(x["lead"]) == name], True)
-               for name, _, _ in SLICE_LEADS]
     out += ["", "| Slice | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
             "|---|---|---|---|---|---|---|---|---|---|"]
-    for title, xs, graded in slices:
+    for title, xs, graded in slice_sets(new):
         k = len({storms[x["key"]] for x in xs})
-        if not graded:   # the 12"+ slice: counts and membership only, whatever its size
-            status, cells = "description only (never graded)", ["—"] * 6
-        elif len(xs) < SLICE_THIN:
-            status, cells = "thin: counts only", ["—"] * 6
-        else:
-            status = "reading size" if len(xs) >= READING_ROWS and k >= READING_STORMS else "description"
-            cells = snow_stats(xs)
+        status = slice_status(len(xs), k, graded)
+        cells = snow_stats(xs) if status in ("description", "reading size") else ["—"] * 6
         out.append(f"| {title} | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |")
-    for t in (SLICE_BIG, SLICE_HUGE, SLICE_WET):
-        xs = [x for x in new if in_amount_slice(x, t)]
-        ml = [x for x in xs if (num(x.get("snow_ml")) or 0) >= t]
-        both = sum(1 for x in ml if x["obs_snow"] >= t)
-        out.append(f"- {t:g}\"+ slice membership: both {both}, forecast only {len(ml) - both}, "
-                   f"reported only {len(xs) - len(ml)}.")
-    outside = sum(1 for x in wet if lead_slice(x["lead"]) is None)
-    out.append(f"- {SLICE_WET:g}\"+ rows in no lead slice (lead 0 or 8+ days): {outside}.")
-    return out
+    return out + membership_lines(new)
 
 
 BESIDE_PATH = "blend/score/results/beside.md"   # on research-data, written by blend_score.py beside (header, "Backtest beside")
@@ -1089,11 +1234,16 @@ def snow_section(scored, waiting, unscorable, windows=()):
                        f"{st.mean(x['pw_width'] for x in xs):.2f} | {st.mean(abs(x['pw_err']) for x in xs):.2f} | "
                        f"{st.mean(x['pw_err'] for x in xs):+.2f} | {rt} |")
     out += version_lines(scored)
-    if scored:
+    ours = [x for x in scored if not is_compare(x)]   # the tables below are our rows (system and blind) only
+    compare = ([x for x in scored if is_compare(x)], [w for w in waiting if is_compare(w[0])],
+               [u for u in unscorable if is_compare(u[0])])
+    waiting = [w for w in waiting if not is_compare(w[0])]
+    unscorable = [u for u in unscorable if not is_compare(u[0])]
+    if ours:
         out += ["", "### Latest snow scores (newest 10)",
                 "| Issued | Site (stake scored) | Report mornings | Ours (lo-hi) | Reported | Other stake | NBM (approx.) | In range | Plot water: ours → fell | SNOTEL water, same row |",
                 "|---|---|---|---|---|---|---|---|---|---|"]
-        for x in sorted(scored, key=lambda x: (x["snow_to"], x["issued"]))[-10:]:
+        for x in sorted(ours, key=lambda x: (x["snow_to"], x["issued"]))[-10:]:
             rng = f"{x['snow_ml']} ({x['snow_lo']}-{x['snow_hi']})" if x["ranged"] else f"{x['snow_ml']} (no range)"
             hit = "legacy" if not x["ranged"] else ("yes" if x["hit"] else "no")
             tag = "" if x["verified"] else f" ({x['provenance']}: shown, not counted)"
@@ -1108,7 +1258,108 @@ def snow_section(scored, waiting, unscorable, windows=()):
     if unscorable:
         out += ["", "### Snow unscorable"]
         out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
+    out += compare_lines(*compare)
     return out + [""]
+
+
+def _m(xs, f, fmt="{:.1f}"):
+    return fmt.format(st.mean(f(x) for x in xs)) if xs else "—"
+
+
+def compare_cells(xs):
+    """The statistic cells for counted expert or model rows (header, "Expert and outside-model rows"). A statistic
+    taken on fewer rows than xs says how many: range hit (n=), one end held (k of n), mean abs err and bias (n=)."""
+    two = [x for x in xs if x["ranged"]]
+    one = [x for x in xs if x["side"]]
+    e = [x for x in xs if x["err"] is not None]
+    pr = [x for x in e if x.get("pair_err") is not None]
+    nb = [x for x in e if x["nbm_err"] is not None]
+    rng = f"{pct(len(two), sum(1 for x in two if x['hit']))} (n={len(two)})" if two else "—"
+    held = f"{sum(1 for x in one if x['held'])} of {len(one)}" if one else "—"
+    en = f" (n={len(e)})" if e and len(e) < len(xs) else ""
+    pt = (f"n={len(pr)}: {_m(pr, lambda x: abs(x['err']))} vs ours {_m(pr, lambda x: abs(x['pair_err']))}; "
+          f"they're closer in {sum(1 for x in pr if abs(x['err']) < abs(x['pair_err']))}, "
+          f"we're closer in {sum(1 for x in pr if abs(x['pair_err']) < abs(x['err']))}") if pr else "no pairs"
+    nt = (f"n={len(nb)}: {_m(nb, lambda x: abs(x['err']))} vs NBM {_m(nb, lambda x: abs(x['nbm_err']))}; "
+          f"closer than NBM in {sum(1 for x in nb if abs(x['err']) < abs(x['nbm_err']))}") if nb else "no NBM pairs"
+    return [rng, _m(two, lambda x: x['width']), _m(two, lambda x: x['iscore']), held,
+            _m(e, lambda x: abs(x['err'])) + en, _m(e, lambda x: x['err'], '{:+.1f}') + en, pt, nt]
+
+
+def compare_block(title, xs):
+    """One table line for counted expert or model rows."""
+    if not xs:
+        return f"| {title} | 0 | — | — | — | — | — | — | — | — |"
+    return f"| {title} | {len(xs)} | " + " | ".join(compare_cells(xs)) + " |"
+
+
+def compare_slices(xs):
+    """The system slices (slice_sets, slice_status, storm_ids, membership_lines) on one source's counted rows. The
+    first column is "Source slice", not "Slice", so nothing that reads our Slices table (rules_check.parse_slices)
+    can take an expert's table for ours."""
+    new, old = slice_population(xs)
+    out = [f"Slices: rows issued from {SLICE_FROM}; rows issued before it in no slice: {len(old)}. Same definitions, "
+           f"thresholds and status as ours."]
+    if not new:
+        return out
+    storms = storm_ids(new)
+    out += ["| Source slice | Rows | Independent storms | Status | Range hit (both ends) | Mean width | Interval score | "
+            "One end held | Mean abs err | Bias | Vs our row (mean abs err) | Vs NBM snow (mean abs err) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for title, ys, graded in slice_sets(new):
+        k = len({storms[x["key"]] for x in ys})
+        status = slice_status(len(ys), k, graded)
+        cells = compare_cells(ys) if status in ("description", "reading size") else ["—"] * 8
+        out.append(f"| {title} | {len(ys)} | {k} | {status} | " + " | ".join(cells) + " |")
+    return out + membership_lines(new)
+
+
+def compare_lines(scored, waiting, unscorable):
+    """Expert blocks (one per source) and the outside-model block beside NBM. Nothing at all until a row exists, so
+    the scorecard reads as before for our own rows."""
+    if not (scored or waiting or unscorable):
+        return []
+    out = ["", "## Experts and outside models against the same reports",
+           f"Rows logged from the experts' and OpenSnow's own numbers (`pipeline/SCAN.md` Write step 4, \"Expert rows\"), "
+           f"issued from {EXPERT_START} for report mornings after the issue day, "
+           "scored like our snow rows: same stake, report mornings, error, range hit, width and interval score. Snow "
+           "only; never in our tallies, slices, storms, version lines or the \"no forecast logged\" list. Range hit, width and "
+           "interval score use rows with both ends given; \"One end held\" counts rows with one end only (\"6+\": "
+           "reported >= 6; \"up to 6\": reported <= 6); error, bias and the pairs use rows with a most likely. "
+           "\"Ours\" = our system row for the same issue day, site and mornings (several: the last logged), when it "
+           "counts. Not an independent comparison: our same-day brief has usually read the expert's post before it "
+           "issues, so \"we're closer\" compares a call made after seeing theirs. "
+           "NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
+           "Each source's slices are ours (`pipeline/score_forecasts.py` header, \"Slices\"), taken on that source's own "
+           "rows and storms, with our status rule: under "
+           f"{SLICE_THIN} rows counts only, \"reading size\" at {READING_ROWS}+ rows and {READING_STORMS}+ independent "
+           "storms, the 12\"+ slice never graded. Our first-reading rule applies unchanged (header, \"First reading\"): "
+           "a source's slice is read only at our first reading, which our 6\"+ slice sets (a source at reading size "
+           "doesn't bring it forward), only as a description, and only where the rows behind that statistic (its n) "
+           "meet the same minimum. Few rows describe, they don't rank."]
+    head = ["| Slice | N | Range hit (both ends) | Mean width | Interval score | One end held | Mean abs err | Bias | "
+            "Vs our row (mean abs err) | Vs NBM snow (mean abs err) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for heading, sources in (("### Experts", EXPERT_SOURCES), ("### Outside models beside NBM", MODEL_SOURCES)):
+        out += ["", heading]
+        for src in sources:
+            xs = [x for x in scored if source_of(x) == src and x["counted"]]
+            w = [r for r, *_ in waiting if source_of(r) == src]
+            u = [(r, why) for r, why in unscorable if source_of(r) == src]
+            shown = [x for x in scored if source_of(x) == src and not x["counted"]]
+            out += ["", f"**{SOURCE_NAMES[src]} (`{src}`)**: {len(xs)} counted, {len(shown)} shown not counted, "
+                    f"{len(w)} waiting, {len(u)} unscorable."]
+            if not xs:
+                continue
+            out += head + [compare_block("every row", xs)]
+            for site in sorted({x["site"] for x in xs}):
+                ys = [x for x in xs if x["site"] == site]
+                out.append(compare_block(f"{site} ({ys[0]['resort']})", ys))
+            out += [""] + compare_slices(xs)
+        bad = [(r, why) for r, why in unscorable if source_of(r) in sources]
+        if bad:
+            out += [""] + [f"- unscorable: {source_of(r)} {r['issued']} {r['site']} "
+                           f"{r.get('snow_from') or r['start']}..{r.get('snow_to') or r['end']}: {why}" for r, why in bad]
+    return out
 
 
 # ---------------------------------------------------------------- method and writer (Dec 17 2026; header)
@@ -1131,6 +1382,8 @@ def label_text(r, k):
     """How a label prints: blank -> before versioning (issued before M1_START) or unlabelled (from it); off the
     format -> "<value> (malformed)". A writer whose run is blind must be on a source-blind row and the other way round."""
     v = labels(r)[k]
+    if not v and is_compare(r):
+        return ""   # optional on expert and model rows: nothing to print
     if not v:
         return UNLABELLED if (r.get("issued") or "").strip() >= M1_START else BEFORE
     m = (METHOD_RE if k == "method" else WRITER_RE).fullmatch(v)
@@ -1152,7 +1405,7 @@ def shifted_lines(rows):
 
 def version_lines(scored):
     """Counted snow rows by method version (system rows) and by writer (system and blind)."""
-    counted = [x for x in scored if x["counted"]]
+    counted = [x for x in scored if x["counted"] and not is_compare(x)]   # our rows only (system and blind)
     if not counted:
         return []
     out = ["", "### By method version and writer",
@@ -2305,6 +2558,11 @@ def main():
 
     scored, pending, unscorable = [], 0, []
     for r in rows:
+        if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
+            continue
+        if unknown_source(r):   # a mistyped source must not take every score down (PR 64 review)
+            unscorable.append((r, unknown_source(r)))
+            continue
         key = key_of(r)
         rec = issue_record(main_dir, r["issued"])
         if key not in frozen:
@@ -2421,7 +2679,7 @@ def main():
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
-           f"days MT. Last full obs day: {last_day}. Rows logged: {len(rows)}; scored: {len(scored)}; "
+           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows if not is_compare(r))}; scored: {len(scored)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
            "Scored population: only the rows the brief logs (from Dec 17 2026 every site amount the brief gives; "
            "before that, most likely water ≥ 0.15\" or the site at WATCH, plus Winter Park, A-Basin and Copper "
