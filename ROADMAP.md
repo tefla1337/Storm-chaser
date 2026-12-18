@@ -37,7 +37,8 @@ cancel often, not a confident forecast.
   Pace: 4 new cases a day from Dec 16, 1 in 5 spot-checked against its sources (Aybars, Dec 15; was 2 a day
   on the first day). Verification of real storms still comes first.
 - **Monthly:** playbook review: promote, demote, prune, check size limits. Count evidence from
-  `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13).
+  `cases/INDEX.md` where it helps (phase rows from cases and verified live calls, agreed Dec 13). Run as the
+  monthly rules run (`pipeline/REVIEW.md`, Dec 17): code applies §3's bars and one PR proposes the changes.
 - **Review (agreed Dec 12):** an independent critic run (`pipeline/REVIEW.md`), weekly on Sunday
   evenings (cut from twice a week Dec 14: ChatGPT reviews Tue/Fri). It triages
   `IMPROVE.md` and sends at most three ranked proposals. Every working session also ends with one
