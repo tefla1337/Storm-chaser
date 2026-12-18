@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:11+00:00",
+ "updated": "2026-12-18T12:11+00:00",
  "mb": 52.9,
  "max_mb": 800,
  "full": false,
@@ -306,7 +306,10 @@
     "rrfs/2026121518/SMASS.png": "cited",
     "rrfs/2026121518/STORM.png": "cited"
    },
-   "cited_missing": [],
+   "cited_missing": [
+    "rrfs/2026121412/SMASS.png",
+    "rrfs/2026121412/STORM.png"
+   ],
    "waiting_for_complete_run": []
   },
   "jackson-2026-12-16": {

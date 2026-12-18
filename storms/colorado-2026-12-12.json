@@ -141,7 +141,10 @@
   "rrfs/2026121518/SMASS.png": "cited",
   "rrfs/2026121518/STORM.png": "cited"
  },
- "cited_missing": [],
+ "cited_missing": [
+  "rrfs/2026121412/SMASS.png",
+  "rrfs/2026121412/STORM.png"
+ ],
  "waiting_for_complete_run": [],
  "rule": {
   "cited": "runs named on a `runs:` line in the live file",
