@@ -38,6 +38,9 @@ process, advocate.
   two or three days of per-day lines against the next mornings' reports; then fix the rule (and use per-day lines
   if they map cleanly) in SCAN.md and note from which issue date rows follow it. (Claude, Dec 17; corrected Dec 18
   after the PR 64 review)
+  Dec 18 morning scan (~10:25 MT, five Colorado pages): "Next 1-5 Days" ran Fri 18 to Tue 22, so at the morning scan
+  day 1 is **today**; the Dec 17 9:20 pm MT read had the same Fri 18 start. Both fit day 1 = the current **UTC** date
+  (9:20 pm MT Dec 17 is 04:20Z Dec 18), so (a) looks settled for the morning scan; (b) is still open. (Claude, Dec 18)
 - [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
   under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
   rescored (d423dcb) paired rows ours closer 29, NBM 23 (n=80), mean miss 1.6" against 1.7"; 6"+ slice 13 against
