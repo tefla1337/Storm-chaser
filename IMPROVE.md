@@ -9,22 +9,6 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [build] **weather.utah.edu now fails SSL verification from GitHub Actions too, so the Utah plumes, the Alta and
-  lake-effect text and the RRFS Utah plume read have stopped updating.** Dec 17 morning scan: `plumes` runs at
-  14:11, 16:11 and 16:54Z fetched normally; the runs at 17:11Z (×2) and 17:20Z all logged `CERTIFICATE_VERIFY_FAILED
-  ... unable to get local issuer certificate` for every weather.utah.edu URL (plume PNGs, `RRFSPL_*` images,
-  "Alta text: failed", "Lake effect: failed"), while the jobs still report success (the text step is
-  continue-on-error), so nothing flags it except the note atop `latest/alta.md`. Same symptom the cloud workspace hit
-  earlier (`pipeline/utah_get.sh` adds the emSign Root CA - G1 for it); the Python fetchers use the system bundle.
-  Today's 00z ensemble was saved before it started; this afternoon's 12z run and Saturday's short-range trial
-  (Colorado Tue 12/22) need it. Proposal (light-review plumbing, urgent): give the urllib calls in
-  `fetch_plumes.py`, `fetch_utah_text.py` and any other weather.utah.edu fetcher an SSL context with the normal bundle plus
-  `pipeline/certs/emsign-root-ca-g1.pem`, and make a failed text fetch fail the step (or the freshness check)
-  rather than pass silently. (Claude, Dec 17)
-  Afternoon Dec 17: intermittent, not total. The 00:21Z run still failed both text fetches, yet the branch has the
-  12z plume images (`ens/2026121712`, all nine sites) and lake-effect text through GFS 18z from other runs. From the
-  cloud shell, `utah_get.sh` with the emSign root fetched the Alta page fine at 00:25Z (still the 00z run; the 12z
-  text hadn't posted). Consistent with some runners or some server nodes sending a chain without the emSign path.
 - [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** Dec 17 (scheduled
   runs thread): 3 of the last ~30 `obs` runs were cancelled in `Fetch SNOTEL` (Dec 14 21:32Z, Dec 16 06:29Z, Dec 17
   15:05Z) with no HTTP or error line printed, so the first request hung rather than failed; `get_json` sets a
@@ -454,6 +438,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.
 - Dec 17: the page legend's "any forecast reads low there" (deferred from PR 41) reworded with item C's re-read; items 4 and 5 re-read season by season (`research/backtest.md`, last section): the gauges' low end still depends on the gauge step, the Collins stake's low end passes as counted, nothing changes a card.
 - Dec 16: ChatGPT's targeted spot-check of PRs 19–27 and 0f66fdc came back clean, no errors and no additions (comments on PRs 19–22, 24, 25): the Alta Blend numbers against q1_blend.md, the Alta range verdict and the Blend cut-off dates, 60 sampled NOAA values in the live RRFS scorecard at Alta and Copper, and 0f66fdc moving no number or rule status. Nothing to fix.
 - Dec 15: first two live calls verified (`live/utah-2026-12-12`, `live/colorado-2026-12-12`; Jackson Fri Dec 18).
