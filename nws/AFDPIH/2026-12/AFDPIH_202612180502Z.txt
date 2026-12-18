@@ -1,0 +1,106 @@
+FXUS65 KPIH 180502
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1002 PM MST Thu Dec 17 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory for Stanley/Sawtooth Basin 
+  (Friday–Saturday Night): A focused plume of Pacific moisture 
+  will bring 3 to 6 inches of snow around Stanley and 8 to 16 
+  inches (locally higher) above 7,000 feet in the Sawtooths
+
+- Seasonably Warm & Breezy Weekend Elsewhere: Southerly 
+  downslope winds will push Saturday and Sunday highs into the 
+  40s and 50s across lower elevations, limiting precipitation 
+  outside the Sawtooths and surrounding ranges.
+
+- Potent Monday Cold Front & High Winds: Temperatures crash 
+  Monday as a strong cold front drives a band of snow across 
+  eastern Idaho, quickly shifting to post-frontal snow showers. 
+  Monday is expected to be the windiest day of the week, with 
+  Wind Advisories likely.
+
+- Arctic Air & Light Snow Showers Next Week: Broad low pressure
+  settles overhead early next week, maintaining periodic snow 
+  showers while arctic air drops daytime highs into the teens 
+  and 20s areawide Tuesday through mid-week.
+
+&&
+
+.DISCUSSION...
+Issued at 104 PM MST Thu Dec 17 2026
+
+Afternoon satellite imagery shows mainly sunny skies across 
+eastern Idaho as weak upper-level ridging shifts over the area 
+behind a departing shortwave to our east. Quiet conditions will 
+persist through the remainder of today before the upper-level 
+pattern transitions rapidly. Upper-level flow quickly becomes 
+zonal heading into Friday, ushering in a warm and windy stretch 
+of weather from late Friday through Sunday. Models have 
+consistently depicted a focused plume of Pacific moisture taking
+aim at the Central Mountains and into the Eastern Highlands. 
+This moisture plume will remain anchored over those areas 
+through Saturday night before lifting northward ahead of an 
+incoming low pressure system for Monday. While some spillover 
+precipitation will reach the Southeast Highlands, amounts there 
+will be substantially lighter. Outside of the Sawtooths and 
+surrounding ranges, meaningful precipitation impacts remain 
+minimal.
+
+Snow levels will stay elevated in the 6,000 to 7,500-foot 
+range, confining the most impactful accumulations to elevations 
+at or above 8,000 feet. Accordingly, a Winter Weather Advisory 
+has been issued for the Stanley/Sawtooth Basin zone, which will 
+bear the brunt of this moisture surge. Around Stanley, 3 to 6 
+inches of snow appears likely, with much higher totals of 8 to 
+16 inches — and locally higher amounts — forecast in the 
+Sawtooths primarily above 7,000 feet. Overall liquid-equivalent 
+amounts over this roughly 48-to-60-hour window are projected at 
+0.70 to 1.50 inches, with a 30% to 60% probability of exceeding 
+1.50 inches along the spine of the Sawtooths. While some blowing
+and drifting snow may occur at higher elevations, milder 
+temperatures may temper that potential somewhat. Elsewhere, 
+breezy southerly downslope winds will persist through much of 
+the weekend, pushing daytime highs into the 40s and 50s across 
+lower elevations Saturday and Sunday.
+
+Conditions change abruptly on Monday as a strong cold front
+sweeps across eastern Idaho, sending temperatures crashing. A
+cohesive band of snow is likely along the frontal boundary,
+quickly transitioning to scattered snow showers in its wake.
+Monday also looks to be the windiest day of the forecast period,
+with strong frontal and post-frontal gusts making Wind
+Advisories likely across parts of the region. Broad low pressure
+settles over the region during the first part of next week, with
+embedded upper-level disturbances maintaining intermittent snow
+showers. Behind Monday's front, a chilly arctic air mass will
+grip eastern Idaho from Tuesday into the middle of next week,
+holding daytime highs strictly in the teens and 20s areawide.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SATURDAY/...
+Issued at 1002 PM MST Thu Dec 17 2026
+
+Zonal flow brings more cloud coverage for the upcoming period, with 
+PIH, BYI, and IDA remaining VFR, along with maintaining the light 
+winds from previous periods. Increasing chances of snow showers 
+would arrive at SUN and DIJ after 23z, dropping VIS and CIGs to 
+MVFR. While winds remain light in SUN, gusts may pick up slightly at 
+DIJ after 20z.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 AM Friday to 11 PM MST 
+Saturday for IDZ072.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...NL/13
