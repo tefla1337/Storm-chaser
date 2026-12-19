@@ -1,0 +1,125 @@
+FXUS65 KPIH 182349
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+449 PM MST Fri Dec 18 2026
+
+.KEY MESSAGES...
+
+- Winter Weather Advisory for Stanley/Sawtooth Zone (Through 
+  Saturday): Zonal Pacific flow continues to target the 
+  Sawtooths with heavy snow—3 to 6 inches around Stanley and 8 
+  to 16 inches above 7,000 feet 
+
+- Unseasonably Mild & Breezy Weekend Elsewhere: Localized 
+  downsloping winds are already pushing Magic Valley and Snake 
+  Plain temperatures past today's forecast. Highs will reach the
+  40s and 50s across lower elevations through Sunday under 
+  breezy, sub-advisory winds.
+
+- Monday Cold Front, 40–50 mph Gusts & Blowing Snow: A fast-
+  moving upper trough and strong cold front sweep through early 
+  Monday, likely warranting Wind Advisories for gusts of 40 to 
+  50 mph. Fast movement will limit snow totals (under 1" in 
+  lower valleys, 2–4" in higher terrain, and ~6" on highest 
+  peaks), though strong winds will create blowing and drifting 
+  snow concerns.
+
+- Arctic Chill Tuesday, Gradual Holiday Moderation: Highs 
+  plunge into the teens and 20s Tuesday with lingering high-
+  terrain snow showers before rising 500 mb heights mid-week 
+  allow temperatures to moderate back closer to seasonal norms 
+  by Christmas.
+
+&&
+
+.DISCUSSION...
+Issued at 105 PM MST Fri Dec 18 2026
+
+Cloud cover is on the increase across eastern Idaho as upper- 
+level flow becomes more zonal, allowing Pacific moisture to 
+stream inland. Despite widespread clouds and moisture aloft, 
+meaningful precipitation chances through the weekend will remain
+heavily focused over the Sawtooths — and to a much lesser 
+extent across the Eastern Highlands, where only residual 
+moisture will generate light snow. A Winter Weather Advisory 
+remains in effect for the Sawtooth/Stanley zone, where ample 
+snowfall is expected — particularly above 7,000 feet. Around 3 
+to 6 inches of snow remains possible in and around Stanley, with
+much higher totals of 8 to 16 inches forecast above roughly 
+7,000 feet. Outside of the advisory area in the Central 
+Mountains, accumulations drop off sharply to just a couple of 
+inches on higher peaks, with trace amounts possible between 
+6,000 and 7,000 feet in a few spots. Similarly, across the 
+Eastern Highlands, overall precipitation amounts remain 
+light — indicative of most moisture being wrung out over the 
+Central Mountains and ranges to the north and west — with up to
+2 inches possible across the highest elevations on the Idaho 
+side of the Tetons and Yellowstone.
+
+Outside of the snowier mountain zones, unseasonable warmth will
+be the primary weather headline. Valley temperatures are 
+already exceeding today's forecast across portions of the Magic 
+Valley and Snake Plain, likely driven by localized downsloping 
+effects. Expect very mild mid-to-late December daytime highs in 
+the 40s and even 50s across lower elevations through the 
+weekend. Winds will remain breezy, though below advisory 
+thresholds, throughout the weekend as the region resides within
+a tight pressure gradient.
+
+A fast-moving upper-level trough will sweep across eastern 
+Idaho early Monday morning, driving a strong cold front through 
+the region. Winds ahead of and behind this front will strengthen
+considerably, making a Wind Advisory likely down the line as 
+gusts of 40 to 50 mph appear very probable with the frontal 
+passage. While this system will bring snow to all of eastern 
+Idaho, its rapid progression will limit overall accumulations. 
+Current projections indicate less than 1 inch across lower 
+valleys, 2 to 4 inches across the higher terrain of the Central 
+Mountains and Eastern Highlands, and around 6 inches on the 
+highest peaks. However, pairing fresh snowfall with strong 
+frontal and post-frontal winds will create blowing and drifting 
+snow concerns for Monday travel.
+
+Behind Monday's cold front, Tuesday looks quieter but markedly
+colder across eastern Idaho. Daytime highs will be restricted to
+the teens and 20s regionwide. Some lingering light snow shower
+potential will persist, particularly across higher 
+terrain, under the cold post-frontal air mass. Medium-range 
+guidance depicts rising 500 mb heights developing mid-week and 
+continuing as we approach the Christmas holiday. This pattern 
+shift should allow temperatures to gradually rebound back closer
+to seasonal norms by the end of the forecast period, right 
+around the holiday.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SUNDAY/...
+Issued at 448 PM MST Fri Dec 18 2026
+
+Zonal flow across Idaho this evening and into Saturday will bring 
+snow showers to SUN and DIJ at times, but IDA, PIH, and BYI look to 
+stay mostly dry throughout this TAF period. The increase in moisture 
+is expected to bring periods of MVFR CIGs and VIS at IDA, SUN, and 
+DIJ with PIH and BYI likely staying just above the MVFR conditions 
+with CIGs around 4000 to 6000 ft. Precipitation is tricky at SUN 
+with models showing light snow just outside of the site for most of 
+the period, but best potential looks to be around 02-06Z Saturday. 
+Models show a weak wave of moisture between IDA and DIJ on Saturday 
+afternoon, so have VCSH at IDA and an increase in -SN at DIJ to 
+reduce VIS and CIGs. Wind will also impact all sites with this zonal 
+flow. Look for gusts of 20 to 30 kts at all sites and stronger gusts 
+go 35 kts briefly at IDA on Saturday afternoon. 
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 PM MST Saturday for IDZ072.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...AMM

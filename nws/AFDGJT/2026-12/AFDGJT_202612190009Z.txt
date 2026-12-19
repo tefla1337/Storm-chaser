@@ -1,0 +1,101 @@
+FXUS65 KGJT 190009
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+509 PM MST Fri Dec 18 2026
+
+.KEY MESSAGES...
+
+- Periods of flurries cannot be ruled out over the northern
+  Divide mountains this afternoon and evening.
+
+- Widespread snow is expected Monday and Tuesday. Prepare for
+  hazardous travel conditions at all elevations from snow and 
+  blowing snow.
+
+- Cold air moves in by mid week. Expect to see the lowest
+  temperatures of the season thus far.
+
+&&
+
+.UPDATE...
+Issued at 501 PM MST Fri Dec 18 2026
+
+A Flash Flood Watch for an ice jam is now in effect through 
+Monday evening for the Roaring Fork River and downstream of it.
+Warmer temperatures forecast for the next several days will 
+increase the potential for an ice jam release. An ice jam 
+release could result in a rapid increase in water levels and 
+flow. 
+
+&&
+
+.DISCUSSION...
+Issued at 1207 PM MST Fri Dec 18 2026
+
+MILD AND MOSTLY DRY THROUGH THE WEEKEND:
+
+Northwest flow continues to drive the forecast through the 
+weekend leading to mild temperatures and mostly dry conditions. 
+However, flurries could develop over the northern Colorado 
+mountains this afternoon and evening as the southern extent of a
+moist airmass traverses along the Colorado/Wyoming border. 
+Without much dynamic support and given how dry the region has 
+been, there's little evidence for impactful snowfall as this 
+system moves through. Instead, it will work to prime the 
+atmosphere for a more favorable push of moisture early next 
+week.
+
+SNOWY AND FRIGID NEXT WEEK:
+
+Models are in good agreement regarding a deep trough moving 
+through the western CONUS early next week, bringing with it the 
+best chance of widespread precipitation that we have seen in a 
+couple weeks. 
+
+The combination of antecedent moisture and a strong cold front 
+will support impactful snow amounts across all of the Divide 
+mountains. The potential for 6" or more of mountain snow is very
+high (>80% chance), with probabilities dropping to very low 
+(<20% chance) for amounts over 10-12". Most valley locations 
+will see snowy conditions manifest as well. Snow of the light 
+and fluffy variety will blow readily in breezy winds accompanying
+the cold front. As such, snow and blowing snow look to be the 
+primary hazards of this system. Slippery to hazardous travel is
+possible across much of the Western Slope with travel becoming 
+difficult over mountain passes. Current guidance supports peak 
+impacts from Monday afternoon through Tuesday morning. Plan 
+accordingly! 
+
+Behind the cold front, temperatures will plunge to 5-15 degrees
+below normal for most and as low as 25 degrees below normal at 
+higher elevations. Wednesday and Thursday mornings will likely 
+bring the coldest temperatures of the season thus far.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SUNDAY/...
+Issued at 501 PM MST Fri Dec 18 2026
+
+Lowered ceilings in some areas will persist through the 
+evening. In particular, KASE and KEGE could have ceilings below 
+ILS breakpoints for the next few hours. Otherwise, FEW to SCT 
+mid level clouds and BKN high level clouds will be moving across
+the area. Winds will be light through the night. VFR conditions
+will prevail. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Flash Flood Watch through Monday afternoon for COZ008-010.
+UT...None.
+
+&&
+
+$$
+
+UPDATE...TGJT
+DISCUSSION...KAA/TGJT
+AVIATION...TGJT
