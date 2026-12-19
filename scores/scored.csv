@@ -1,0 +1,12 @@
+issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,lead,obs_water,revision,hit,err,width,iscore,nbm,nbm_method,nbm_err,obs_depth_gain,method,writer
+2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave,1,0.85,0,False,-0.55,0.43,3.43,0.22,shifted,-0.63,2.5,,
+2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front,1,0.5,0,True,-0.05,0.6,0.6,0.32,shifted,-0.18,3.0,,
+2026-12-13,STORM,2026-12-14,2026-12-16,0.45,0.20,0.80,8,medium,system,Sun night tail + Tue night wave; lean ECMWF,1,1.2,0,False,-0.75,0.6,4.6,0.29,shifted,-0.91,8.0,,
+2026-12-14,CLN,2026-12-15,2026-12-16,0.15,0.05,0.35,2,medium,system,Tue evening grazing front,1,0.4,0,False,-0.25,0.3,0.8,0.08,matched,-0.32,1.0,,
+2026-12-14,JHRV,2026-12-15,2026-12-16,0.40,0.20,0.70,5,medium,system,Tue quick-hit cold front,1,0.2,0,True,0.2,0.5,0.5,0.44,matched,0.24,3.0,,
+2026-12-14,STORM,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,Tue night wave; RRFS+NBM trimmed from 6,1,0.8,0,False,-0.5,0.4,2.9,0.28,matched,-0.52,5.0,,
+2026-12-15,STORM,2026-12-15,2026-12-16,0.25,0.15,0.45,5,medium,system,Tue night wave (same-day issue); summit stake; RRFS 12z ~3in at 9566 ft grid; held,0,0.8,0,False,-0.55,0.3,3.8,0.33,matched,-0.47,5.0,,
+2026-12-15,SMASS,2026-12-15,2026-12-16,0.12,0.05,0.25,2,medium,system,Tue night wave (same-day issue); RRFS 12z ~2.2in + NBM 2.1in; Sam 3-5,0,0.2,1,True,-0.08,0.2,0.2,0.11,matched,-0.09,5.0,,
+2026-12-15,SCEC2,2026-12-16,2026-12-16,0.16,0.08,0.28,5,medium,system,Tue night wave; evening issue 19:50 MT in chat (not the scan); 00z HRRR 3.6in + RRFS 5.1in at the A-Basin point; water is the after-midnight share of ~0.28in; NBM baseline is the morning snapshot,1,0.05,0,False,0.11,0.2,0.5,0.16,matched,0.11,-1.0,,
+2026-12-15,CO070,2026-12-16,2026-12-16,0.14,0.07,0.26,5,medium,system,Tue night wave; evening issue 19:50 MT in chat (not the scan); 00z HRRR 5.2in + RRFS 5.5in at the Copper point; water is the after-midnight share of ~0.32in; NBM baseline is the morning snapshot,1,0.0,0,False,0.14,0.19,0.89,0.12,matched,0.12,-1.0,,
+2026-12-15,CABTP,2026-12-16,2026-12-16,0.13,0.06,0.24,4,medium,system,Tue night wave; evening issue 19:50 MT in chat (not the scan); 00z HRRR 2.9in + RRFS 4.5in at the Mary Jane point; water is the after-midnight share of ~0.27in at Berthoud Pass; NBM baseline is the morning snapshot,1,0.0,0,False,0.13,0.18,0.78,0.12,matched,0.12,-2.0,,
