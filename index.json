@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:11+00:00",
+ "updated": "2026-12-19T18:11+00:00",
  "mb": 52.9,
  "max_mb": 800,
  "full": false,
@@ -313,7 +313,12 @@
     "rrfs/2026121418/STORM.png",
     "rrfs/2026121512/SCEC2.png",
     "rrfs/2026121512/SMASS.png",
-    "rrfs/2026121512/STORM.png"
+    "rrfs/2026121512/STORM.png",
+    "rrfs/2026121518/CABTP.png",
+    "rrfs/2026121518/CO070.png",
+    "rrfs/2026121518/SCEC2.png",
+    "rrfs/2026121518/SMASS.png",
+    "rrfs/2026121518/STORM.png"
    ],
    "waiting_for_complete_run": []
   },
