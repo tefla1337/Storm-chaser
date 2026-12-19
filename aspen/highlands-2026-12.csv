@@ -3001,3 +3001,231 @@ highlands,2026,12/18,15:00,unstated,Cloud 9 7am,Density,%,,2026-12-18T23:03Z
 highlands,2026,12/18,15:00,unstated,N.Woods 7am,7am HN,in,,2026-12-18T23:03Z
 highlands,2026,12/18,15:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-18T23:03Z
 highlands,2026,12/18,15:00,unstated,N.Woods 7am,Density,%,,2026-12-18T23:03Z
+highlands,2026,12/18,16:00,unstated,Base,Temp,°F,31,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Base,Rel Hum,%,56,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Base,Batt,V,12.19,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Temp,°F,20,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Rel Hum,%,83,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,New Snow,in,0.4,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Baro,inHg,30.32,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods,Batt,V,12.15,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Temp,°F,23,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Wind Spd,mph,14,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Wind Dir,deg,327,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Max Gust,mph,24,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Loge,Batt,V,13.51,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Temp,°F,20,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Rel Hum,%,92,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Wind Spd,mph,21,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Wind Dir,deg,271,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Max Gust,mph,31,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,AHPeak,Batt,V,12.01,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,16:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Base,Temp,°F,32,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Base,Rel Hum,%,61,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Base,Batt,V,12.19,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Temp,°F,21,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Rel Hum,%,89,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,New Snow,in,0.4,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Baro,inHg,30.31,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods,Batt,V,12.07,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Temp,°F,22,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Wind Spd,mph,19,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Wind Dir,deg,323,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Max Gust,mph,25,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Loge,Batt,V,13.08,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Temp,°F,19,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Rel Hum,%,99,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Wind Spd,mph,25,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Wind Dir,deg,271,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Max Gust,mph,37,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,AHPeak,Batt,V,11.87,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,17:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Base,Temp,°F,32,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Base,Rel Hum,%,62,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Base,Batt,V,12.19,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Temp,°F,21,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Rel Hum,%,93,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,New Snow,in,0.4,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Baro,inHg,30.31,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods,Batt,V,12.03,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Temp,°F,22,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Wind Spd,mph,15,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Wind Dir,deg,323,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Max Gust,mph,22,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Loge,Batt,V,13.01,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Temp,°F,19,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Rel Hum,%,97,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Wind Spd,mph,21,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Wind Dir,deg,271,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Max Gust,mph,30,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,AHPeak,Batt,V,11.84,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,18:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Base,Temp,°F,32,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Base,Rel Hum,%,68,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Base,Batt,V,12.19,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Temp,°F,22,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Rel Hum,%,90,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,New Snow,in,0.4,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Baro,inHg,30.27,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods,Batt,V,12.02,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Temp,°F,24,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Wind Spd,mph,18,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Wind Dir,deg,309,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Max Gust,mph,27,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Loge,Batt,V,12.98,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Temp,°F,21,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Rel Hum,%,95,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Wind Spd,mph,27,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Wind Dir,deg,267,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Max Gust,mph,38,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,AHPeak,Batt,V,11.81,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,19:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Base,Temp,°F,31,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Base,Rel Hum,%,63,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Base,Batt,V,12.19,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Temp,°F,23,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Rel Hum,%,88,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,New Snow,in,0.5,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Baro,inHg,30.25,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods,Batt,V,12.00,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Temp,°F,24,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Wind Spd,mph,22,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Wind Dir,deg,318,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Max Gust,mph,31,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Loge,Batt,V,12.96,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Temp,°F,21,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Rel Hum,%,95,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Wind Spd,mph,30,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Wind Dir,deg,262,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Max Gust,mph,44,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,AHPeak,Batt,V,11.80,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,20:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Base,Temp,°F,29,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Base,Rel Hum,%,65,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Base,Batt,V,12.18,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Temp,°F,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,New Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,SWE 1hr,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Tot Snow,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Total SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Baro,inHg,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9,Batt,V,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Temp,°F,23,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Rel Hum,%,84,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,New Snow,in,0.4,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,SWE 1hr,in,0.00,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Tot Snow,in,34,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Total SWE,in,2.46,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Baro,inHg,30.24,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods,Batt,V,11.99,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Temp,°F,25,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Rel Hum,%,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Wind Spd,mph,19,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Wind Dir,deg,308,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Max Gust,mph,28,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Net Rad,W/m²,0,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Loge,Batt,V,12.93,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Temp,°F,23,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Rel Hum,%,80,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Wind Spd,mph,26,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Wind Dir,deg,263,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Max Gust,mph,43,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,AHPeak,Batt,V,11.76,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,Cloud 9 7am,Density,%,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods 7am,7am HN,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods 7am,7am SWE,in,,2026-12-19T04:11Z
+highlands,2026,12/18,21:00,unstated,N.Woods 7am,Density,%,,2026-12-19T04:11Z
