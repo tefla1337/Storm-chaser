@@ -1,0 +1,125 @@
+FXUS02 KWBC 192025
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+325 PM EST Sat Dec 19 2026
+
+Valid 12Z Tue Dec 22 2026 - 12Z Sat Dec 26 2026
+
+
+...Powerful winter storm tracks up the from the southern Plains
+Tuesday night and through the Great Lakes Wednesday night. Expect
+wide-ranging impacts of heavy rain, severe thunderstorms, heavy 
+snow, and high wind to disrupt Christmas-related travel for large 
+sections of the country...
+
+
+...Overview...
+
+A powerful southern stream jet over northern Mexico at the base of
+a deep trough extending down the Great Plains promotes a rapidly
+developing surface low to track up from the southern Plains Tuesday
+night through the Midwest/Great Lakes Wednesday before lifting into
+Ontario Thursday. The associated cold front sweeps from the
+Midwest Wednesday through the East Coast by Friday. Widespread 
+rain develops ahead of this system Tuesday night into Wednesday over
+the Lower Mississippi Valley (also with severe weather, please see
+SPC) and Southeast then up the Eastern Seaboard late Wednesday 
+through Thursday. Snow will develop in a stripe on the west side 
+of the system the southern Plains Tuesday night and likely become
+heavier as it tracks through the Upper Midwest on Wednesday. This 
+rapidly developing system will have a broad strong wind field over
+the central parts of the country which may overlap with the heavy 
+snow in the Upper Midwest. The associated strong cold front will 
+transition temperatures from well above normal to below normal from
+west to east as the week progresses. 
+Another shortwave into the Northwest brings renewed rain and high 
+mountain snow threats there Wednesday night into Friday.
+
+
+...Guidance/Predictability Assessment...
+
+Decent agreement on the large scale pattern with 12Z guidance today,
+featuring an amplified trough crossing the Rockies Tuesday with
+northern and southern stream components phasing over the low
+Missouri River Valley Wednesday. A rapidly deepening surface low 
+lifts through the Midwest/Great Lakes Wednesday. Key differences 
+remain in the details of individual streams/shortwaves as well as 
+timing of the cold front, especially through the East on Thursday 
+and off the East Coast by Friday. Recent runs of the EC-AIFS 
+remain on the faster side of the guidance with the frontal
+progression, driven by a more dominant mid-level northern low over
+Manitoba while the CMC/GFS are slower due to a farther south mid-
+level low stalling over the western Great Lakes Thursday. The WPC 
+forecast prefers the faster European solution which is also joined
+by the UKMET. The strength of the snow bands is somewhat in
+question with guidance trending a bit lighter today, though the
+storm is just as powerful with plenty of moisture advecting in, so
+there remains a heavy snow threat. While details are yet to be
+determined, Dec 23/24 travel looks to have multiple impacts from
+this system for most of the country east of the Rockies. The EC was
+also preferred for some lake effect on the back side of the system.
+
+While heavy precip is still expected to shift south down the PacNW
+coast Wednesday night through Thursday night, the activity does
+seem more progressive than previous solutions perhaps limiting the
+overall impact from this round in the Northwest into California.
+
+
+...Weather/Hazards Highlights...
+
+Surface low pressure develops over the southern Plains late Tuesday
+with leading southerly flow and Gulf moisture allowing widespread 
+moderate to heavy rainfall and possibly severe thunderstorms across
+the south-central/Southeast U.S. through much of the Eastern 
+Seaboard Tuesday night into Thursday. Heavy bands of snow develop 
+on the back side of the low Tuesday night through Wednesday along a
+swath from the southern Plains through the Upper Midwest. 
+Prolonged wrap around/lake effect snow is possible behind the low 
+system over the Great Lakes Wednesday night through Thursday. A 
+broad and strong wind field will accompany this particularly deep 
+low, especially across the north- central U.S. into the Northeast, 
+with the cold front moving off the East Coast around Thursday 
+night.
+
+Another shortwave approaches the Northwest Wednesday night with a
+frontal zone tracking south into northern California into Thursday
+night. This will bring a round of moderate to locally heavy 
+rainfall across the Pacific Northwest with higher mountain snows in
+the Cascades and northern Rockies Thursday, then into at least the
+northern Sierra Nevada Thursday night.
+
+Temperatures 15 to 25 degrees above normal shift east ahead of the
+low/cold front from the Midwest Wednesday through the Northeast 
+Thursday. These temperatures will be more like October as highs in
+the 60s shift through the Ohio Valley and New England. Then behind
+the strong cold front, sprawling high pressure brings below 
+average temperatures from the West through the South Wednesday
+through Friday. This includes mid-20s min temps in the Deep South 
+Thursday night and perhaps Friday night.
+
+
+Jackson/Santorelli
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$

@@ -1,0 +1,118 @@
+FXUS65 KPIH 192047
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+147 PM MST Sat Dec 19 2026
+
+.KEY MESSAGES...
+
+- Advisory-Level Snow Wrapping Up Early Sunday: A focused 
+  Pacific moisture plume continues to bring heavy snow to the 
+  Central Mountains for roughly the next 12 hours, keeping the 
+  Winter Weather Advisory in place for the Sawtooths, the Frank 
+  Church Wilderness, and the far northern Sun Valley region. 
+  Moisture lifts north by sunrise Sunday, leaving mostly dry, 
+  cloudy conditions behind.
+
+- Unseasonably Mild & Breezy Lower Elevations: Downslope flow 
+  continues to push afternoon readings past prior forecasts 
+  across the Magic Valley and Snake Plain. Valley highs will sit
+  comfortably in the 40s and 50s through Sunday under breezy, 
+  sub-advisory winds.
+
+- High-Impact Monday Cold Front: An energetic trough and strong
+  cold front barrel across eastern Idaho early Monday, setting 
+  the stage for likely Wind Advisories (40–50 mph gusts). Fast 
+  frontal movement caps snow amounts (under 1 inch in valleys, 
+  2–4 inches in mountains, around 6 inches on highest peaks), 
+  though pairing fresh snow with strong gusts introduces blowing
+  and drifting snow hazards.
+
+- Brief Tuesday Freeze, Moderating by Christmas: Cold post- 
+  frontal air holds highs in the teens and 20s Tuesday with 
+  isolated mountain flurries before building heights aloft 
+  gradually steer temperatures back toward late-December normals
+  around the holiday.
+
+
+&&
+
+.DISCUSSION...
+Issued at 145 PM MST Sat Dec 19 2026
+
+Fast-moving zonal flow aloft continues to funnel bands of mid- 
+to-high cloudiness across eastern Idaho, though accumulating 
+precipitation remains anchored almost exclusively to the Central
+Mountains aside from a few stray showers elsewhere. Steady, 
+moisture-rich snowfall will persist over the next 12 hours, 
+supporting the ongoing Winter Weather Advisory for the Sawtooth 
+zone as well as its recent expansion into the Frank Church 
+Wilderness and the northernmost fringes of the Sun Valley 
+region. Guidance steadily shifts this moisture tap northward 
+around or just before daybreak Sunday, cutting off the heavier 
+mountain snow and yielding a mostly dry, albeit cloudy, close to
+the weekend.
+
+Away from the high terrain, the standout story remains 
+unseasonable warmth. Lower-elevation valleys—particularly across
+the Magic Valley and Snake Plain—are once again outpacing 
+temperature guidance, keeping daytime highs well into the 40s 
+and lower 50s through Sunday. While a tightened surface pressure
+gradient will maintain breezy conditions regionwide, wind 
+speeds are expected to hold shy of advisory criteria through the
+weekend.
+
+The calm, mild weekend comes to an abrupt halt early Monday as 
+a sharp, fast-moving upper trough drives a potent cold front 
+through the region. Strong pressure rises and deep mixing both 
+ahead of and behind this boundary point toward widespread 40 to 
+50 mph gusts, making Wind Advisories a likely addition for 
+Monday.
+
+This system will spread snow across all elevations of eastern 
+Idaho, though its brisk forward speed will restrict overall 
+liquid and snow totals. Current projections favor less than an 
+inch across lower valley floors, 2 to 4 inches across the 
+Central Mountains and Eastern Highlands, and up to roughly 6 
+inches along the highest peaks. Even with modest valley totals, 
+overlapping falling snow with 40+ mph gusts will generate 
+localized blowing and drifting snow, creating tricky travel 
+conditions across exposed corridors on Monday.
+
+In the wake of Monday's front, weather conditions turn notably
+quieter—but sharply colder—on Tuesday. The fresh arctic-origin
+air mass will cap afternoon highs in the teens and 20s area-
+wide, accompanied only by scattered, light snow showers
+lingering over the higher terrain. Ensemble and deterministic
+guidance remain aligned on 500 mb heights steadily rebounding
+from mid-week into the holiday window. This gentle ridging
+pattern will gradually flush out the early-week chill, allowing
+temperatures to climb back closer to seasonal averages just in
+time for Christmas.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SUNDAY/...
+Issued at 1122 AM MST Sat Dec 19 2026
+
+VFR conditions forecast for the bulk of the period. MVFR CIGs 
+currently in place at KDIJ and likely to persist through early 
+evening. Could also see MVFR CIGs develop at KSUN this afternoon, as 
+well, for which we have a PROB30 between 19/19z and 20/01z. Low 
+confidence in any showers reducing VIS and therefore have maintained 
+P6SM. Southerly winds will remain breezy throughout the period, with 
+strongest gusts 25 to 30 kts. KSUN will remain S/SE tonight.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 PM MST this evening for 
+IDZ071>073.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...Cropp
