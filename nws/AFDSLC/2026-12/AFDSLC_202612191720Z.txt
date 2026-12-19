@@ -1,0 +1,125 @@
+FXUS65 KSLC 191720
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1020 AM MST Sat Dec 19 2026
+
+.KEY MESSAGES...
+
+* Winds will pick up by Sunday evening ahead of an approaching
+  winter storm, with gusts in excess of 40 mph anticipated for 
+  the valleys of western Utah through Monday morning. 
+
+* The winter storm will bring a strong cold front through Utah and
+  southwest Wyoming during the day Monday, bringing potentially
+  significant snow to Utah's mountains. Some snow will linger
+  through Tuesday morning, with the highest accumulations during
+  that time expected for areas south and east of the Great Salt
+  Lake. 
+
+* The front is expected to usher in some of the coldest
+  temperatures the area has seen in a couple of years. This will
+  dangerously cold temperatures by Wednesday morning, with wind
+  chills as low as -30F in the mountains. A steady warming trend
+  is expected Thursday into the weekend.
+
+&&
+
+.DISCUSSION...High pressure is centered off the coast of northern
+Mexico this morning, resulting in dry conditions over Utah and
+southwest Wyoming with just some high clouds drifting over the
+area. Temperatures will continue to warm today, particularly as
+shortwave energy moving over the top of the ridge brings
+increasing westerly flow aloft. Thus, maxes are expected to range
+from around 10F above seasonal normals across northern Utah and
+southwest Wyoming to up to 20F above climo across southern Utah. Further
+improvement in mixing will bring temperatures similar to or 
+slightly warmer than values observed today, with maxes averaging 
+15F above seasonal normals across northern Utah. 
+
+The Pacific ridge is on track to continue south during the day
+Sunday, displaced by a strong trough approaching the Pacific
+northwest coast. Southwest flow will start to increase across the
+forecast area during the day Sunday as this system approaches,
+with the pressure gradient over western Utah becoming strong
+Sunday evening through Monday morning as this system enters the
+Great Basin. With increasing confidence in gusts in excess of 40
+mph during this time, have issued a Wind Advisory for the valleys
+of western Utah. 
+
+Guidance indicates the well defined front from this system
+tracking into northern Utah late Monday morning, reaching
+southeast Utah by mid to late evening. With good frontogenesis,
+particularly over northern Utah and southwest Wyoming, this front
+will be accompanied by a band of heavy snow, bringing the
+potential for significant snow accumulations in the mountains. The
+arrival of the front will also bring rapidly deteriorating
+conditions as it moves through, particularly for northern Utah
+midday Monday into the afternoon, which has the potential to bring
+snow squall conditions including reduced visibility and flash
+freeze conditions on roadways. Most ensemble members indicate
+frontal passage in between the morning and evening commutes, but a
+change in timing could have big impacts for commute conditions. 
+
+Moisture and instability from the main trough are expected to
+stick around over the area through the remainder of Monday and
+through at least Tuesday morning. This would bring additional
+mountain accumulations, particularly for northern Utah, with the
+potential for lake effect snow being the wild card for
+accumulations. The GSL remains quite warm, particularly in
+comparison to the incoming airmass, bringing some of the coldest
+air the area has seen in a couple of years, so the potential for a
+band looks high, with areas south and southeast of the GSL seeing
+the greatest potential.
+
+Conditions will already be quite cold for Tuesday, but with
+clearing expected Tuesday night into Wednesday morning, low
+temperatures are expected to plummet. Currently, the Wasatch Front
+and west desert are primarily expected to see lows in the teens,
+with single digit lows in outlying northern Utah valleys as well
+as many southern Utah valleys, excluding the lowest portions of
+southern Utah. This will have impacts for unsheltered populations
+and those without adequate heating. Apparent temperatures are
+expected to get as low as -30F in the mountains, which would be
+dangerously cold. Highs Wednesday afternoon are not expected to
+get above freezing for all but far southern Utah, adding to the
+danger.
+
+Behind the exiting cold trough, high pressure is expected to move
+back in briefly for Thursday, bringing noticeably less cold
+temperatures. Seeing increasing uncertainty in the forecast for
+Christmas Day and beyond with the potential for a series of weak
+grazing storm systems to impact the area. 
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions will persist for the KSLC terminal through the 
+period. Dry conditions will continue with some high clouds moving in 
+this evening. Winds will remain light and out of the south before 
+increasing in magnitude tomorrow.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will persist for 
+the entire airspace through the period. Dry conditions will continue 
+with some high clouds moving in this evening. Winds will primarily 
+be out of the south with southerly winds starting to increase 
+tomorrow.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory from 5 PM Sunday to 11 AM MST Monday for UTZ101-
+     102-115-122.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Mahan
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
