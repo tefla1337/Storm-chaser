@@ -1,0 +1,114 @@
+FXUS65 KSLC 190435
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+935 PM MST Fri Dec 18 2026
+
+.KEY MESSAGES...
+
+* Dangerously cold temperatures that we have not seen in a couple
+  of years will arrive behind the strong cold front ushered in by
+  Monday's storm, with wind chills as low as -30F in the
+  mountains. Temperatures look to warm rapidly by Thursday 
+  afternoon.
+
+* A winter storm on Monday will bring a band of snow along a 
+  well-organized cold front beginning early morning and last 
+  through late afternoon, affecting the majority of the forecast 
+  area aside from the lower desert elevations and far southern 
+  Utah.
+
+* Post-frontal snow, lingering through Tuesday afternoon, remains
+  uncertain with highest chances currently south and east of the 
+  Great Salt Lake with the potential development of lake effect 
+  bands.
+
+&&
+
+.DISCUSSION...
+
+A mild weekend is on tap across the forecast area, as a quasi-
+zonal flow Saturday transitions to a strengthening southwesterly
+flow Sunday, ahead of an amplifying upstream trough. Daytime
+temperatures Saturday will climb into the 50s across western
+valleys south of I-80, then mid-upper 50s Sunday (~15F above 
+climo). 
+
+A transition to a much colder pattern will occur early next week,
+as the aforementioned upstream trough deepens across the Interior
+West and shifts eastward. Ahead of this trough, strengthening
+southwesterly flow aloft will result in windy conditions across
+much of western Utah. Gusts Sunday afternoon/evening will likely
+reach advisory criteria (>= 45 mph for 3+ hours), and as the flow
+aloft strengthens Sunday night, some locations may see gusts reach
+or exceed 60 mph. This is most likely in downslope favored areas
+such as the northern tip of the Oquirrh and Stansbury ranges along
+I-80 in northern Utah, and the Cedar City and Enterprise areas in
+southwest Utah. 
+
+The cold front will sweep through northern Utah late Sunday night
+through Monday morning, then push across central and southern 
+Utah Monday afternoon. A band of snow will accompany the trailing 
+baroclinic zone, likely impacting the Monday morning commute 
+across northern Utah. Confidence is becoming high in a period of
+moderate to heavy snow accompanying this band, with amounts in the
+1-3" range across western valleys including the Wasatch Front,
+with higher totals along the benches along with orographically
+favored areas. 
+
+The coldest air of the season thus far will follow this front
+Monday night through Tuesday, with strong model consensus in 700mb
+temperatures approaching -20C by Tuesday night. This will keep 
+daytime temperatures below freezing Tuesday, and confined to the 
+20s area-wide on Wednesday across all valleys excluding the low 
+deserts of southern Utah. Overnight lows Tuesday night will likely
+fall into the teens, and depending on snow cover and cloud cover,
+could reach the single digits along portions of the Wasatch 
+Front, but more likely in outlying areas such as the Cache Valley.
+
+In the post-frontal environment, confidence is increasing in a
+broad area of low density snowfall Tuesday as a secondary
+shortwave trough digs into the region. second area of snowfall 
+Tuesday as a lower regarding snowfall potential later Monday 
+through Tuesday as the upper level trough axis settles in over the
+region. This is on top of the potential for lake enhancement 
+downwind of the Great Salt Lake and other open bodies of water
+late Monday through Tuesday night. 
+
+As the upper trough exits the region Wednesday, mid level ridging
+looks to build across the region Christmas Eve through Christmas
+Day. Temperatures aloft will quickly warm during this window,
+setting up a window for a short-lived inversion cycle across many
+valleys. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions are expected to persist at the KSLC terminal 
+with southerly flow persisting. There is a chance from 12z through 
+potentially as long as 18z where winds may occasionally clock 
+northwesterly, though chances of this are too low to include in the 
+TAF at this time (~20%). 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected to 
+persist across the airspace through the period. Mountain 
+obscurations are expected to build in at KLGU momentarily, improving 
+by 11z.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
