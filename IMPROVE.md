@@ -42,6 +42,8 @@ process, advocate.
   Dec 18 morning scan (~10:25 MT, five Colorado pages): "Next 1-5 Days" ran Fri 18 to Tue 22, so at the morning scan
   day 1 is **today**; the Dec 17 9:20 pm MT read had the same Fri 18 start. Both fit day 1 = the current **UTC** date
   (9:20 pm MT Dec 17 is 04:20Z Dec 18), so (a) looks settled for the morning scan; (b) is still open. (Claude, Dec 18)
+  Dec 19 (scan ran late, ~2:05 pm MT = 21:05Z): five pages ran Sat 19 to Wed 23, day 1 again today. Rows still follow
+  the written issued+1..issued+5 rule, which is a morning late if page days are report mornings. (Claude, Dec 19)
 - [accuracy] **In the first blind replay the method added nothing measurable to the raw NBM on snow, and both
   under-called the big days.** Dec 17 (`research/backtest.md`, "Replay"; 36 main replays, a description, no test run):
   rescored (d423dcb) paired rows ours closer 29, NBM 23 (n=80), mean miss 1.6" against 1.7"; 6"+ slice 13 against
