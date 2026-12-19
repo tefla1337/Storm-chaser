@@ -1,0 +1,123 @@
+FXUS02 KWBC 190714
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+214 AM EST Sat Dec 19 2026
+
+Valid 12Z Tue Dec 22 2026 - 12Z Sat Dec 26 2026
+
+
+...Multi-phase winter storm system traverses the CONUS next week 
+with a powerful low tracking over the Midwest/Great Lakes. A wide 
+range of weather hazards are expected to disrupt Christmas-related 
+travel at times...
+
+
+...Overview...
+
+A deep trough will traverse the CONUS Tuesday-Friday next week, 
+with a powerful and rapidly intensifying low pressure system 
+lifting into the Midwest and Great Lakes mid-week, and a sweeping 
+cold front into the East. Widespread rain ahead of this system 
+develops Tuesday night over the Lower Mississippi Valley, spreading
+across the Southeast and up the Eastern Seaboard on Wednesday into
+Thursday. Heavy snow should develop in a stripe from the southern 
+Plains to the Upper Midwest Tuesday night/Wednesday. This system 
+will bring gusty winds across the West on Tuesday, into the 
+northern tier and East mid to late week as well. The associated 
+strong cold front will transition temperatures from well above 
+normal to below normal from west to east as the week progresses. 
+Another shortwave into the Northwest into Thursday brings renewed 
+rain and high mountain snow threats.
+
+
+...Guidance/Predictability Assessment...
+
+The guidance continues to show good agreement on the large scale 
+pattern, featuring an amplified trough from the West to the East 
+next week, with an associated deepening surface low lifting through
+the Central U.S.. Key differences remain in the details of 
+individual streams/shortwaves as well as timing of the cold front, 
+especially into the East on Thursday and off the East Coast by 
+Friday. Recent runs of the EC-AIFS remain on the faster side of the
+guidance, with CMC/GFS/AIGFS slower (though 00z runs tonight did 
+trend a bit faster). The WPC forecast continues to prefer a blend 
+of the ECMWF and GFS, increasing weighting of the ensemble means by
+the latter half of the period when these timing differences 
+emerge. These smaller details differences, which are impossible to 
+resolve at these longer time scales, have impactful implications 
+for rainfall timing through the East, especially considering 
+Christmas travel for mid to late week. Models are showing better 
+agreement on possibly impactful snowfall on the backside of the low
+through the Midwest to Upper Great Lakes, but with considerable 
+uncertainty in exactly where the heaviest snow will fall and 
+amounts. 
+
+Behind this, there are questions on additional shortwaves dropping
+down the backside of this deep trough into next weekend, as well 
+as some minor timing differences of another shortwave or two into 
+the West later next week.
+
+
+...Weather/Hazards Highlights...
+
+As the trough moves over the Rockies Tuesday, the rain/mountain 
+snow and wind tapers off over the West while the Plains/central 
+U.S. becomes very active. Leading southerly flow and Gulf moisture 
+leads to widespread moderate to heavy rainfall and possibly severe 
+thunderstorms across the south- central U.S. through much of the 
+Eastern Seaboard Tuesday night into Thursday. Heavy bands of snow 
+develop on the back side of the low Tuesday night through Wednesday
+along a swath from the southern Plains through the Upper Midwest. 
+Prolonged wrap around/lake effect snow is possible behind the low 
+system over the Great Lakes Wednesday night through Thursday. A 
+broad and strong wind field will accompany this particularly deep 
+low, especially across the north- central U.S. into the Northeast, 
+with the cold front moving off the East Coast around Thursday 
+night.
+
+
+Another shortwave shifts into the Northwest Wednesday night. This 
+will bring another round of moderate to locally heavy rainfall 
+across the Pacific Northwest with higher mountain snows in the 
+Cascades and northern Rockies Thursday, then the Sierra Nevada by 
+Friday.
+
+Much above average temperatures by 15 to 25 degrees traverse the 
+central U.S. to the East Tuesday-Thursday ahead of the cold front. 
+Temperatures will be more like October as highs in the 50s and 60s 
+shift through the Ohio Valley well into New England. Then behind 
+the strong cold front, below average temperatures spread from the 
+West to the south in the mid to late parts of next week. This 
+includes mid-20s min temps in the Deep South by Thursday night.
+
+
+Santorelli/Jackson
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+$$
