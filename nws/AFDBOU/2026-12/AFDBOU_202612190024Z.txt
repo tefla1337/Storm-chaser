@@ -1,0 +1,136 @@
+FXUS65 KBOU 190024
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+524 PM MST Fri Dec 18 2026
+
+.KEY MESSAGES... 
+
+- Above normal temperatures for the weekend and into Monday with
+  temperatures in the upper 50s to mid 60s across the plains. 
+
+- Strong winds possible along the east slopes of the Front Range
+  above 9000ft tonight and Saturday. There's potential for strong
+  winds in the higher terrain again Monday morning, with gusty 
+  winds spreading onto the plains Monday afternoon. 
+
+- A storm system will move across Colorado Monday night through
+  Tuesday night bringing cold air and possibly snow to the area.
+  Confidence in snowfall amounts is low. 
+
+- Very cold temperatures are forecast for the morning of December
+  24th. Winds will be strong once again in the higher terrain,
+  which when combined with the cold temperatures, could produce
+  dangerously low wind chills Thursday morning. 
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 201 PM MST Fri Dec 18 2026
+
+Weak upper level ridging will sit over the area this weekend. There 
+will be a strong mid level jet to our north for much of the weekend, 
+leading to breezy winds for portions of the plains and strong winds 
+for the higher mountain elevations. Winds will strengthen 
+overnight in the higher terrain, remaining strong through much of 
+Saturday and Saturday night, before weakening Sunday afternoon as
+the ridge strengthens. Winds will be borderline High Wind Warning
+criteria (75mph) for portions of the Front Range overnight 
+tonight and into tomorrow morning, however the spatial extent of 
+the 75mph+ is forecast to be very limited within the zone, so 
+we've held off on issuing a High Wind Warning. The strongest winds
+are expected in areas above 9000ft in Boulder County and portions
+of Larimer County. Gusty winds around 30 to 50mph could make it 
+into the wind prone areas of the foothills and along the CO/WY 
+border, otherwise gusts will generally be around 20 to 35mph for 
+the plains Saturday afternoon. Temperatures will be well above 
+normal through Monday, as highs reach into the upper 50s to mid 
+60s across the plains each afternoon.
+
+The wind forecast for Monday is a little tricky. Strong southwest 
+winds will move into the area ahead of the upper level trough, with 
+a 65 to 75kt 500mb jet over the area on Monday. The threat for 
+mountain wave amplification at this point looks low. The majority
+of models are showing SW flow aloft, wind shear above ridgetop, 
+QG upward forcing, and the lack of an inversion. All of which are
+not conducive to mountain wave development. However, there is one
+model (the RRFS), which is showing the footprint of a mountain 
+wave in its wind gusts for Monday. The RRFS is showing a more 
+westerly component to the winds at ridgetop and potentially a 
+stable layer. However, with the approaching trough, i'm not sure 
+why the RRFS is trying to make winds more westerly rather than 
+southwesterly. Right now, we're not sure if the solution showing 
+the really strong winds moving off of the higher terrain and into
+the foothills and adjacent plains scientifically makes sense. 
+We'll have to keep a close eye on this event and see if other 
+models start to jump on the RRFS bandwagon. But as of right now, 
+we are expecting the strongest winds (potentially High Wind 
+Warning criteria winds) to stay confined to 8500ft and above. 
+There will still be gusty winds along the foothills and plains, 
+but these gusts should primarily be in the 30 to 50mph range 
+rather than the 60 to 80mph range like in the higher elevations. 
+The one potential problem area outside of the highest elevations 
+will be southern Jeffco and Douglas counties, which tends to see 
+higher winds in setups like this.
+
+A strong cold front will move through late Monday into early 
+Tuesday, bringing much colder temperatures and breezy north winds.
+Strong frontogenesis could cause some impacts with banded 
+snowfall and blowing snow in the mountains during this time. On 
+the plains, our snow chances will really depend on the track of 
+the upper level system and the moisture available at mid and 
+lower levels. Models are still bouncing back and forth on snow 
+amounts for the plains, but right now a good amount of ensemble 
+members have a few tenths of snow to around 2 inches for Denver. 
+Behind this front, temperatures are forecast to remain near or 
+below freezing for over 48 hours (late Monday through Thursday 
+afternoon). Temperatures Wednesday and Thursday mornings will be 
+very chilly, with lows in the single digits to low teens in the 
+plains and 0F to -15F in the mountains. Winds will be breezy 
+across the mountains and plains Wednesday morning and very strong
+in the mountains Thursday morning. This could lead to dangerously
+low apparent temperatures, particularly in the mountains Thursday
+morning (wind chills below -25F).
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Sunday/...
+Issued at 440 PM MST Fri Dec 18 2026
+
+VFR conditions expected through the TAF period. 
+
+Southwesterly winds are in place at KDEN this evening, and
+expected to turn clockwise to the SSW for the overnight hours. By
+Saturday afternoon, SW to W winds are expected with potential for
+some gusts to channel across the airfield. If the winds can make
+it to KDEN, gusts between 20-25 kts will be possible between the 
+hours of roughly 21Z-23Z. Drainage winds are then expected for the
+overnight hours. 
+
+At KAPA, similar conditions to KDEN are expected overnight 
+tonight. With regards to the gusty SW to W winds, KAPA looks to be
+in a better position to see 20-25 kt gusts channel over the
+airfield beginning around 17Z through the afternoon, turning to
+drainage for the overnight hours. 
+
+More uncertainty remains in place at KBJC tonight, as some
+guidance keeps 20-30 kt westerly gusts from now until 8Z-9Z before
+gradually weakening and turning to the SW around 12Z. There may be
+a few lulls in the winds through that time frame, so the TAF does
+portray that, but KBJC may end up with some light and variable
+winds mixed in with gusty westerly through tonight. After 21Z
+Saturday, the channels of westerly gusts (20-25 kts) are then 
+likely to develop for the afternoon. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...9
