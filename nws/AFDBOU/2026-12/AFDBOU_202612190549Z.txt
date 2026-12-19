@@ -1,0 +1,139 @@
+FXUS65 KBOU 190549
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1049 PM MST Fri Dec 18 2026
+
+.KEY MESSAGES... 
+
+- Strong winds possible along the east slopes of the Front Range
+  above 9000ft overnight and into Saturday. 
+
+- Above normal temperatures through Monday with temperatures in 
+  the upper 50s to mid 60s across the plains.
+
+- Windy with elevated to critical fire weather conditions Monday 
+  for the plains.
+ 
+- A storm system will move across Colorado Monday night 
+  through Tuesday night bringing cold air and generally light 
+  snowfall.
+
+- Cold temperatures continue through Thursday morning. 
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1028 PM MST Fri Dec 18 2026
+
+Flat upper level ridging will prevail over the Central Rockies 
+this weekend. Flow aloft will stay somewhat strong, which will 
+lead to windy conditions at times. For the rest of tonight and 
+Saturday, it will be very windy along the east slopes of the Front
+Range mountains, and possibly into the higher foothills. A 
+mountain wave develops, but doesn't amplify. Models are in good 
+agreement the strongest winds will remain near or above 9000 feet 
+MSL with speeds up to 75 mph. Given the small area and expected 
+speeds to stay just below high wind criteria, will not issue a 
+high wind highlight. Temperatures warm up Saturday with highs 
+reaching the mid 50s to lower 60s across northeast Colorado. 
+Slightly warmer temperatures are expected for Sunday, though cloud
+cover could shave a few degrees off. 
+
+Flow aloft backs to the southwest Monday ahead of a large upper 
+level trough moving onto the Pacific Northwest coast. Temperatures
+should climb well into the 60s, with ample sunshine expected. 
+Flow aloft increases during the day Monday bringing windy 
+conditions and possible fire weather concerns (see FWF section 
+below). Cooling in the 500-700mb layer will steepen lapse rates, 
+allowing stronger winds aloft to mix down with gusts of 30 to 50 
+mph possible. Southwest wind direction versus a westerly 
+component, the lack of a stable layer at/just above ridge top, and
+strong winds above 500mb (which shears the mountain wave) all 
+point towards a mountain wave not developing.  
+
+The cold front enters northwest Colorado mid to late Monday 
+afternoon and races southeastward during the evening hours. Strong
+frontogenesis behind the cold front will bring a band of snow to 
+the north central mountains late afternoon and early evening. The 
+snow spreads southeastward overnight and Tuesday. Some question 
+how much of this snow survives onto the plains as the main energy
+drops into the Southern Rockies on Tuesday. Going forecast of T-2 
+inches still looks on track for the urban corridor and plains with
+areas north of I-76 possibly struggling to see more than 
+flurries. Upslope favored areas south and west of Denver may see 
+up to 4 inches. Mountains locations amounts are on track to see 2 
+to 6 inches of snow.  
+
+The chance for snow across the lower elevations ends Tuesday 
+night. Strong north-northwest flow aloft will continue to produce 
+light snow over the mountains Tuesday night and into Wednesday. 
+Additional mountain snowfall Tuesday night and Wednesday is 
+expected to be light, totaling less than 2 inches. Northerly flow 
+aloft will prevail Wednesday and Thursday, keeping temperatures 
+below normal. The coldest period is expected from Wednesday into 
+Thursday morning. Highs over the lower elevations are expected to 
+be in the upper teens and lower 20s, and colder over the higher 
+elevations. Breezy to windy conditions on Wednesday will make for 
+a cold brisk day. How cold it gets Wednesday night/Thursday 
+morning will depend on whether skies clear and winds lighten. The 
+mountain valleys could fall well below zero, -20F or more under 
+ideal radiational cooling conditions. Temperatures will be slow to
+warm Thursday under north to northwest flow aloft, with highs in 
+the 30s across northeast Colorado.
+
+For Christmas Day, the coldest air slides east of the region as 
+flow aloft backs more westerly. Temperatures are expected to be 
+near normal with highs reaching the 40s across northeast Colorado.
+The only chance for snow at this time is possibly flurries over 
+the northern mountains, otherwise dry conditions are expected to 
+prevail.
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Sunday/...
+Issued at 1028 PM MST Fri Dec 18 2026
+
+VFR conditions through the TAF period, but winds will be a
+constant source of uncertainty. Most of the evening has featured a
+channel of gusty (25-35kt) westerly winds stretching from BJC to
+DEN, with more sporadic gusts elsewhere. These gusts should
+continue for at least another hour or two before diminishing later
+tonight. There should be an eventual turn towards a more typical
+derange at DEN.
+
+Wind direction/speed will remain a challenge through most of the
+day Saturday. The most likely scenario is for a gradual turn
+towards the west after 18z, with a few channels of gusty winds
+(20-25kt) developing again. Higher confidence that BJC sees these
+gusts than APA/DEN. Winds should weaken again and turn back
+towards drainage after 00z.
+
+&&
+
+.FIRE WEATHER...
+Issued at 1028 PM MST Fri Dec 18 2026
+
+Warm and dry conditions will prevail this weekend. Other than 
+windy conditions at times in the higher foothills and Front Range 
+mountains, winds are expected to be generally light though breezy 
+southwest winds are possible Sunday afternoon. Southwest flow 
+aloft will increase Monday ahead of an approaching storm system, 
+bringing windy conditions to a good part of the area. Relative 
+humidities will fall into the 15-25 percent range Monday 
+afternoon, resulting in elevated to critical fire weather 
+conditions for the lower elevations.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...BM
+AVIATION...Hiris
+FIRE WEATHER...BM
