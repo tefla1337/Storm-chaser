@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2026121918,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121918,*,A,fetch,requests=236 MB=77.6
 2026121918,*,A,done,"requests=236 MB=77.6 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026121918,CABTP,B,refused,time axis: 1 readable tick labels
+2026121918,CLN,B,refused,time axis: 1 readable tick labels
+2026121918,CO070,B,refused,time axis: 1 readable tick labels
+2026121918,JHRV,B,refused,time axis: 1 readable tick labels
+2026121918,SCEC2,B,refused,time axis: 1 readable tick labels
+2026121918,SMASS,B,refused,time axis: 1 readable tick labels
+2026121918,STORM,B,refused,time axis: 1 readable tick labels
 2026121918,*,H,fetch,requests=6 MB=2.6
 2026121918,*,H,done,"requests=6 MB=2.6 fetches=1 leads=14,38"
