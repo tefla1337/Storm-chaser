@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **`nws` rows summed from the point forecast's text periods can double-count the first hours of a storm.**
+  Dec 20: NWS Salt Lake's Alta text says "Tonight: snow after 5am ... 3 to 7 inches" and "Monday: 6 to 10", while the
+  grid's 6-h steps put ~5.1" in 5-11 am Monday and sum to ~12.6" for the Tue + Wed report mornings; adding every text
+  period gives 14-26". Today's row left the overnight period out (11-19", noted in the row) as a judgment call, and
+  Riverton's "tonight 2-4, after 2am" was kept. `pipeline/SCAN.md` Write step 4 says "summed over the same mornings"
+  but not how to treat a text period that only clips the window. Proposal: build the `nws` row from the grid's 6-h
+  snow steps in `flow` `latest/nws.md` (sum the steps whose end falls inside the report window; range from the text
+  periods only when no step crosses a boundary), as code in the fetcher rather than by hand at each scan. (Claude, Dec 20)
 - [process] **A definition can pass review on synthetic data and still fail on the first real run.** Dec 20 (PR 77):
   the resort-cycle rarity definition passed three ChatGPT rounds and a blind Fable review that recomputed 3,600
   aggregates, all on made-up data. On the private set, cycles with a 1" storm day ran a median of 14 to 34.5 days among
