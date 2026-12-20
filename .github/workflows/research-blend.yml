@@ -1,11 +1,13 @@
 name: Research Blend archive pull (one-off)
 
 # One-off pull of National Blend point forecasts from NOAA's public archive for the backtest
-# (research/PLAN.md section 1). Lives only on branch research/blend-archive and runs on push there;
-# research/blend_run.json names the products, seasons and (optionally) months. Writes blend/ on the
+# (research/PLAN.md section 1). Runs on push to branch research/blend-archive, where
+# research/blend_run.json names the products, seasons and (optionally) months, or on dispatch (below). Writes blend/ on the
 # `research-data` branch with ordinary commits (other research jobs share that branch; never force-pushed).
 # Forecast numbers only: no observations, nothing scored. GRIB files are never stored.
 # Politeness: 2 matrix jobs at a time x 2 download threads each = at most 4 downloads at once.
+# Dispatch (any branch holding this file, e.g. main): one product, a comma list of seasons and an optional date
+# range (first/last, YYYY-MM-DD), e.g. asnow 2025-26 2025-12-09..2025-12-15 to size a week before six seasons.
 on:
   push:
     branches: [research/blend-archive]
@@ -13,6 +15,24 @@ on:
       - "pipeline/blend_archive_fetch.py"
       - ".github/workflows/research-blend.yml"
       - "research/blend_run.json"
+  workflow_dispatch:
+    inputs:
+      product:
+        description: "core, qmd or asnow"
+        type: choice
+        options: [asnow, core, qmd]
+        required: true
+      seasons:
+        description: "Comma list, e.g. 2025-26 or 2020-21,2021-22"
+        required: true
+      first:
+        description: "Optional first run-day, YYYY-MM-DD"
+        required: false
+        default: ""
+      last:
+        description: "Optional last run-day, YYYY-MM-DD"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,17 +47,38 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       months: ${{ steps.m.outputs.months }}
+      first: ${{ steps.m.outputs.first }}
+      last: ${{ steps.m.outputs.last }}
     steps:
       - uses: actions/checkout@v5
       - id: m
-        # Product order is kept (core jobs are listed, and so started, first).
+        # Product order is kept (core jobs are listed, and so started, first). A dispatch takes its inputs instead
+        # of research/blend_run.json.
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_PRODUCT: ${{ inputs.product }}
+          IN_SEASONS: ${{ inputs.seasons }}
+          IN_FIRST: ${{ inputs.first }}
+          IN_LAST: ${{ inputs.last }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          r = json.load(open("research/blend_run.json"))
+          import datetime, json, os, re
+          if os.environ["EVENT"] == "workflow_dispatch":
+              seasons = [x.strip() for x in os.environ["IN_SEASONS"].split(",") if x.strip()]
+              assert seasons and all(re.fullmatch(r"20\d\d-\d\d", x) for x in seasons), seasons
+              r = {"products": [os.environ["IN_PRODUCT"]], "seasons": seasons}
+              for k in ("first", "last"):
+                  v = os.environ["IN_" + k.upper()].strip()
+                  if v:
+                      datetime.date.fromisoformat(v)
+                  r[k] = v
+          else:
+              r = json.load(open("research/blend_run.json"))
           inc = [{"product": p, "season": s} for p in r["products"] for s in r["seasons"]]
           print("matrix=" + json.dumps({"include": inc}))
           print("months=" + ",".join(r.get("months") or []))
+          print("first=" + r.get("first", ""))
+          print("last=" + r.get("last", ""))
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -67,6 +108,7 @@ jobs:
           git -C data config user.email "actions@users.noreply.github.com"
           python3 main/pipeline/blend_archive_fetch.py fetch --product ${{ matrix.product }} \
             --season ${{ matrix.season }} --months "${{ needs.plan.outputs.months }}" \
+            --first "${{ needs.plan.outputs.first }}" --last "${{ needs.plan.outputs.last }}" \
             --data data --sites main/pipeline/flow.json --threads 2 --batch-days 10 --max-minutes 320 \
             --run-id ${{ github.run_id }} --publish
 

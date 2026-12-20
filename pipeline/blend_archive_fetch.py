@@ -4,8 +4,10 @@
 
 Moves forecast numbers only: no observations, no comparison with what fell, no scoring.
 
-  fetch  --product core|qmd --season 2023-24 [--months 2024-02,...] --data DIR --sites flow.json
+  fetch  --product core|qmd|asnow --season 2023-24 [--months 2024-02,...] [--first YYYY-MM-DD] [--last YYYY-MM-DD]
+         --data DIR --sites flow.json
   readme --data DIR        (rewrites DIR/blend/README.md from the per-season stats and logs)
+--first/--last keep only the season's run-days in that date range (both ends included), for a trial week.
 
 Product `core` (lead-time question): the deterministic 6 h APCP of the 07z cycle. In the 01z/07z cycles
 the 6 h totals end on synoptic hours, at f011, f017, ..., f263 (43 windows); the core files carry no 6 h
@@ -23,8 +25,33 @@ than once (2023-01-17 to 2023-02-02) is read in every copy: byte-identical copie
 else the single copy that passes the header checks (rule=header), else the day is a logged gap; the rule
 and its leads are logged for the run-day.
 
+Product `asnow` (research/PLAN.md §8, input N): NBM's own deterministic snowfall (ASNOW) from the core files of
+the **06z run** of each run-day, and of no other run: a missing 06z run gives no rows and is counted, never
+replaced by 00z. Periods are stored as issued, one row per site and period (start and end lead, length, value,
+units), never re-tiled or summed: the 1 h periods (h-1, h) for h = 1..36 and the 6 h periods (h-6, h) for
+h = 6, 12, ..., 168, i.e. 64 periods from 58 files (f001-f036 hourly, then f042, f048, ..., f168). The record
+is the surface ASNOW whose .idx time is "a-b hour acc fcst" with nothing after it (percentile records read
+"acc@(fcst,dt=...)" and probability records carry "prob >..."); `replay.asnow_record` picks it and
+`replay.decode_asnow` checks its GRIB header (run, period in hours, parameter 0/1/29 total snowfall, template
+4.8) before reading the site values. Units: metres of snow, as in the files (`units` column = m). What the 06z
+.idx files show (one or more run-days in each season, checked Dec 20 2026; NOAA bucket below): the label above
+is the same from v4.0 to v4.3; 2020-21 to 2022-23 (to Jan 16 2023) list a deterministic ASNOW but no 1 h
+percentiles, from Jan 17 2023 the 1 h and 6 h periods also carry percentiles (not read); runs of 2023-01-17 to
+2023-02-02 list no 6 h ASNOW at f060 (checked each day; on Jan 17 none from f060 to f168: 19 periods, counted as
+no_record); files f037, f038, f040, f043 do not exist and f039, f045 hold no ASNOW (none is read).
+Every period not stored is counted by reason in <season>-missing.csv, never filled:
+  no_run     no .idx for any of the 58 forecast hours: the 06z run is not in the archive (one line per day)
+  no_file    the forecast hour's .idx is missing (one line per period ending at that hour)
+  no_grib    the .idx is there but the GRIB file is not (one line per period read from it)
+  no_record  the file is there and lists no deterministic ASNOW for the period
+  duplicate  the .idx lists the period's record more than once (not read: nothing says which copy is right)
+  masked     the value at a site's grid point is masked (one line per site)
+A day with every period at every site is `ok` (not logged); one with some is `partial`; one with none is a `gap`.
+A rerun skips days logged or complete.
+
 Output (under DIR/blend/<product>/): <season>.csv, <season>-log.csv (fallbacks and gaps),
-<season>-stats.json (requests, bytes, grid points). GRIB is never written to disk.
+<season>-stats.json (requests, bytes, grid points; for asnow also rows and periods not stored, by reason),
+and for asnow <season>-missing.csv (one line per period not stored, with its reason). GRIB is never written to disk.
 """
 import argparse
 import concurrent.futures as cf
@@ -46,14 +73,21 @@ PRODUCTS = {
     # cycles in order of preference; leads are the end hours whose .idx files are read
     "core": {"cycles": ("07", "01"), "leads": tuple(range(11, 264, 6)), "acc_h": 6},
     "qmd": {"cycles": ("06", "00"), "leads": tuple(range(24, 169, 6)), "acc_h": 24},
+    # asnow: the 06z run only (no fallback); leads = the files read; periods of 1 h and 6 h (asnow_periods())
+    "asnow": {"cycles": ("06",), "leads": tuple(range(1, 37)) + tuple(range(42, 169, 6)), "acc_h": None},
 }
 PCTS = (10, 50, 90)
 COLUMNS = {
     "core": ["run_date", "cycle_utc", "site", "lead_h", "valid_start", "valid_end", "apcp_6h_mm", "grid_km"],
     "qmd": ["run_date", "cycle_utc", "site", "lead_h", "valid_start", "valid_end",
             "p10_mm", "p50_mm", "p90_mm", "bare_mm", "grid_km"],
+    "asnow": ["run_date", "cycle_utc", "site", "lead_start_h", "lead_end_h", "period_h", "valid_start", "valid_end",
+              "asnow", "units", "grid_km"],
 }
 LOG_COLUMNS = ["run_date", "status", "cycle_utc", "detail"]
+ASNOW_LAST = 168
+MISSING_COLUMNS = ["run_date", "reason", "lead_start_h", "lead_end_h", "site"]
+MISSING_REASONS = ("no_run", "no_file", "no_grib", "no_record", "duplicate", "masked")
 
 
 def expected_leads(product, cyc):
@@ -376,6 +410,140 @@ def fetch_day(client, day, product, grid, decoder=decode, cycles=None, notes=())
     return status, cyc, note, rows
 
 
+# ---------------------------------------------------------------- asnow: the 06z run's snowfall periods
+def _replay():
+    import replay  # imported here so the core and qmd products never depend on it
+    return replay
+
+
+def asnow_periods():
+    """(start lead, end lead) of the periods stored, ordered by end then start: the 1 h periods ending f001-f036
+    and the 6 h periods ending f006-f168, the set replay.run_periods gives for a 06z core run, cut at f168."""
+    return tuple(sorted(_replay().run_periods(last=ASNOW_LAST), key=lambda p: (p[1], p[0])))
+
+
+def asnow_decode(msg, run, a, b, grid):
+    return _replay().decode_asnow(msg, run, a, b, grid)
+
+
+def fetch_asnow_day(client, day, grid, decoder=None):
+    """(status, cycle, detail, rows, missing) for one run-day from the 06z run alone. status: ok | partial | gap.
+    missing: [run_date, reason, lead_start_h, lead_end_h, site] for every period (and site) not stored."""
+    rp = _replay()
+    decoder = decoder or asnow_decode
+    cyc = PRODUCTS["asnow"]["cycles"][0]
+    key = f"{day:%Y-%m-%d}"
+    run = dt.datetime(day.year, day.month, day.day, int(cyc))
+    periods = asnow_periods()
+    files = PRODUCTS["asnow"]["leads"]
+    assert {b for _, b in periods} == set(files)
+    futs = {client.pool.submit(client.get, file_path(day, cyc, "core", h) + ".idx"): h for h in files}
+    idx, no_file = {}, set()
+    for f in cf.as_completed(futs):
+        try:
+            idx[futs[f]] = parse_idx(f.result().decode())
+        except NotFound:
+            no_file.add(futs[f])
+    if not idx:
+        return "gap", "", f"no {cyc}z run (no .idx for any of {len(files)} forecast hours)", [], \
+            [[key, "no_run", "", "", ""]]
+    stamp = f"{day:%Y%m%d}{cyc}"
+    for h, recs in idx.items():
+        if any(r["date"] != stamp for r in recs):
+            raise ValueError(f"f{h:03d} .idx is not for run {stamp}")
+    missing, jobs = [], {}
+    for a, b in periods:
+        if b in no_file:
+            missing.append([key, "no_file", str(a), str(b), ""])
+            continue
+        try:
+            rec = rp.asnow_record(idx[b], a, b)
+        except ValueError:  # listed twice
+            missing.append([key, "duplicate", str(a), str(b), ""])
+            continue
+        if rec is None:
+            missing.append([key, "no_record", str(a), str(b), ""])
+        else:
+            jobs[(a, b)] = rec
+    gf = {client.pool.submit(client.get, file_path(day, cyc, "core", b), r["offset"], r["end"]): (a, b)
+          for (a, b), r in jobs.items()}
+    msgs = {}
+    for f in cf.as_completed(gf):
+        try:
+            msgs[gf[f]] = f.result()
+        except NotFound:
+            a, b = gf[f]
+            missing.append([key, "no_grib", str(a), str(b), ""])
+    rows = []
+    for a, b in periods:  # decode in this thread only
+        if (a, b) not in msgs:
+            continue
+        vals = decoder(msgs[(a, b)], run, a, b, grid)
+        vs = (run + dt.timedelta(hours=a)).strftime("%Y-%m-%dT%HZ")
+        ve = (run + dt.timedelta(hours=b)).strftime("%Y-%m-%dT%HZ")
+        for s in grid.sites:
+            c = s["code"]
+            if vals.get(c) is None:
+                missing.append([key, "masked", str(a), str(b), c])
+                continue
+            rows.append([key, cyc, c, str(a), str(b), str(b - a), vs, ve, f"{vals[c]:.6f}", "m",
+                         f"{grid.points[c]['km']:.2f}"])
+    missing.sort(key=lambda m: (MISSING_REASONS.index(m[1]), int(m[3] or 0), int(m[2] or 0), m[4]))
+    if not missing:
+        return "ok", cyc, "", rows, []
+    counts = {r: sum(m[1] == r for m in missing) for r in MISSING_REASONS}
+    detail = "; ".join(f"{r} {n}" for r, n in counts.items() if n)
+    if no_file:
+        detail += " (no file f" + " f".join(f"{h:03d}" for h in sorted(no_file)) + ")"
+    return ("partial" if rows else "gap"), cyc, detail, rows, missing
+
+
+class AsnowStore:
+    """Season files of the asnow product: rows, the day log, the per-period missing list and the stats with
+    counts by reason. Same layout and resume rule as Store, its own completeness test."""
+
+    def __init__(self, data_dir, product, season):
+        self.base = Store(data_dir, product, season)
+        self.missing_path = self.base.dir / f"{season}-missing.csv"
+        self.missing = {}
+        if self.missing_path.exists():
+            for r in csv.DictReader(io.StringIO(self.missing_path.read_text())):
+                self.missing.setdefault(r["run_date"], []).append([r[c] for c in MISSING_COLUMNS])
+
+    def __getattr__(self, name):
+        return getattr(self.base, name)
+
+    def done(self):
+        """Days in the log (gap or partial: what is missing is counted) or stored with every period at every site."""
+        out = set(self.base.logrows)
+        want = len(asnow_periods())
+        for d, rows in self.base.rows.items():
+            if len({(r[2], r[3], r[4]) for r in rows}) == want * len({r[2] for r in rows}) and not self.missing.get(d):
+                out.add(d)
+        return out
+
+    def add(self, day, status, cyc, detail, rows, missing=()):
+        self.base.add(day, status, cyc, detail, rows)
+        key = f"{day:%Y-%m-%d}"
+        self.missing.pop(key, None)
+        if missing:
+            self.missing[key] = [list(m) for m in missing]
+
+    def write(self):
+        b = self.base
+        b.stats["rows"] = sum(len(r) for r in b.rows.values())
+        b.stats["missing_by_reason"] = {r: sum(m[1] == r for ms in self.missing.values() for m in ms)
+                                        for r in MISSING_REASONS}
+        paths = b.write()
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(MISSING_COLUMNS)
+        for d in sorted(self.missing):
+            w.writerows(self.missing[d])
+        self.missing_path.write_text(buf.getvalue())
+        return paths + [self.missing_path]
+
+
 # ---------------------------------------------------------------- season files
 class Store:
     def __init__(self, data_dir, product, season):
@@ -458,8 +626,10 @@ def publish(data_dir, paths, message, branch="research-data", tries=6):
 def cmd_fetch(a):
     sites = json.loads(pathlib.Path(a.sites).read_text())["sites"]
     months = [m for m in (a.months or "").split(",") if m]
-    store = Store(a.data, a.product, a.season)
-    todo = [d for d in season_days(a.season, months) if f"{d:%Y-%m-%d}" not in store.done()]
+    store = (AsnowStore if a.product == "asnow" else Store)(a.data, a.product, a.season)
+    first = dt.date.fromisoformat(a.first) if a.first else dt.date.min
+    last = dt.date.fromisoformat(a.last) if a.last else dt.date.max
+    todo = [d for d in season_days(a.season, months) if first <= d <= last and f"{d:%Y-%m-%d}" not in store.done()]
     print(f"{a.product} {a.season}: {len(todo)} run-days to fetch", flush=True)
     client, grid = Client(threads=a.threads), Grid(sites)
     t0, errors, since_pub, consecutive = time.time(), [], 0, 0
@@ -488,7 +658,10 @@ def cmd_fetch(a):
             print(f"::warning::time budget reached; {a.product} {a.season} is incomplete (rerun resumes)")
             break
         try:
-            status, cyc, detail, rows = fetch_day(client, day, a.product, grid)
+            if a.product == "asnow":
+                status, cyc, detail, rows, missing = fetch_asnow_day(client, day, grid)
+            else:
+                status, cyc, detail, rows = fetch_day(client, day, a.product, grid)
             consecutive = 0
         except Exception as e:  # not stored, so a rerun retries it
             errors.append(f"{day}: {e}")
@@ -498,7 +671,10 @@ def cmd_fetch(a):
                 flush(final=True)
                 sys.exit("5 run-days failed in a row; stopping")
             continue
-        store.add(day, status, cyc, detail, rows)
+        if a.product == "asnow":
+            store.add(day, status, cyc, detail, rows, missing)
+        else:
+            store.add(day, status, cyc, detail, rows)
         run_rec["days"] += 1
         since_pub += 1
         print(f"{day} {status} {cyc}z {detail} rows={len(rows)} req={client.requests} "
@@ -525,7 +701,7 @@ def cmd_readme(a):
         "(2.54 km Lambert conformal). Each field is read from its GRIB2 file by byte range, using the `.idx`",
         "beside it; GRIB files are not stored. Sites and coordinates: `pipeline/flow.json` on `main`; each",
         "site's value is the nearest grid point (the `grid_km` column; points in the table below).",
-        "**Units:** millimetres of water (the files' kg m-2). Times are UTC; `run_date` is the day of the run",
+        "**Units:** core and qmd: millimetres of water (the files' kg m-2); asnow: metres of snow. Times are UTC; `run_date` is the day of the run",
         "and `cycle_utc` its hour; `lead_h` is the end of the period in hours after the run.",
         "",
         "- **`core/<season>.csv`** (lead-time question): the deterministic 6 h total from the core files of",
@@ -538,6 +714,12 @@ def cmd_readme(a):
         "  totals). qmd files exist only at 00/06/12/18z, so the run is 06z (00z if 06z is missing). In the 06z",
         "  files a 24 h period ends every 6 h from f024 to f090, then every 12 h (f102 ... f162): 18 periods",
         "  with leads 24 to 168 h, each with its exact start and end.",
+        "- **`asnow/<season>.csv`** (input N of `research/PLAN.md` section 8): NBM's own deterministic snowfall",
+        "  (ASNOW) from the core files of the 06z run, never another run, as issued: one row per site and period",
+        "  with its start and end lead, length, value and `units` (m, metres of snow, as in the files): the 1 h",
+        "  periods to f036 and the 6 h periods to f168 (64 a run). Not re-tiled or summed. Every period not",
+        "  stored is a line of **`asnow/<season>-missing.csv`** with its reason (no_run, no_file, no_grib,",
+        "  no_record, duplicate, masked); the counts are in the stats file and the table below.",
         "- **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`",
         "  (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.",
         "  An `ok` line records a rule applied to the run-day: `rule=identical` when the `.idx` lists a 24 h",
@@ -558,6 +740,13 @@ def cmd_readme(a):
         pts = pts or s.get("grid_points")
         lines.append(f"| {s['product']} | {s['season']} | {s.get('run_days_stored', 0)} | "
                      f"{s.get('fallback_days', 0)} | {s.get('partial_days', 0)} | {s.get('gap_days', 0)} | {s['requests']} | {s['bytes'] / 1e9:.1f} |")
+    miss = [json.loads(p.read_text()) for p in stats]
+    miss = [s for s in miss if "missing_by_reason" in s]
+    if miss:
+        lines += ["", "asnow periods not stored, by reason (one line each in `asnow/<season>-missing.csv`):", "",
+                  "| season | rows | " + " | ".join(MISSING_REASONS) + " |", "|---|---|" + "---|" * len(MISSING_REASONS)]
+        lines += [f"| {s['season']} | {s.get('rows', 0)} | " + " | ".join(str(s['missing_by_reason'].get(r, 0))
+                                                                    for r in MISSING_REASONS) + " |" for s in miss]
     if pts:
         lines += ["", "Nearest grid points:", "", "| site | km from site | lat | lon |", "|---|---|---|---|"]
         lines += [f"| {c} | {v['km']} | {v['lat']} | {v['lon']} |" for c, v in pts.items()]
@@ -575,6 +764,8 @@ def main(argv=None):
     f.add_argument("--product", choices=PRODUCTS, required=True)
     f.add_argument("--season", required=True)
     f.add_argument("--months", default="")
+    f.add_argument("--first", default="", help="YYYY-MM-DD: skip run-days before this date")
+    f.add_argument("--last", default="", help="YYYY-MM-DD: skip run-days after this date")
     f.add_argument("--data", required=True)
     f.add_argument("--sites", required=True)
     f.add_argument("--threads", type=int, default=2)
