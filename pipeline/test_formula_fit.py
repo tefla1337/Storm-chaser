@@ -146,9 +146,29 @@ thin_ = [r for r in rows if not (r["site"] == "CLN" and r["n_in"] >= 1 and r["da
 ff.assign_blocks(thin_)
 pool2, rep2 = ff.pooling(thin_)
 cnt = ff.count_at([r for r in thin_ if r["site"] == "CLN" and r["lead"] == 1], 1.0)
-check((cnt[0] < ff.POOL_ROWS or cnt[1] < ff.POOL_BLOCKS) and pool2["k"][("CLN", 1)] in ("k|all|L1", None)
+check((cnt[0] < ff.POOL_ROWS or cnt[1] < ff.POOL_BLOCKS) and pool2["k"][("CLN", 1)] == "k|all:rows|L1"
+      and pool2["wide"]["k|all:rows|L1"] == ("k", 1, None)
       and pool2["k"][("JHRV", 1)] == "k|JHRV|L1" and any(x[:3] == ("k", "CLN lead 1", "site") for x in rep2),
-      "pooling: a k under its count is pooled up (Utah has one site, so CLN goes to the all-sites k)")
+      "pooling: a lone short k is pooled up (Utah has one site and no other site is short, so CLN takes the k fitted "
+      "on every lead-1 row)")
+# a lone short site in a region with other sites takes the k fitted on its region's rows (PLAN §8: site, region, all)
+sm = [r for r in rows if not (r["site"] == "SMASS" and r["lead"] == 2 and r["n_in"] >= 1 and r["day"].day % 3)]
+ff.assign_blocks(sm)
+psm, _ = ff.pooling(sm)
+check(psm["k"][("SMASS", 2)] == "k|Colorado:rows|L2" and psm["wide"]["k|Colorado:rows|L2"] == ("k", 2, "Colorado")
+      and psm["k"][("CABTP", 2)] == "k|CABTP|L2",
+      "pooling: a lone short site is pooled with its region's rows (Snowmass), not held neutral; the others keep theirs")
+fsm = ff.fit_all(sm)
+# that k is fitted on every Colorado lead-2 row: equal to a one-k F1 fit on those rows alone
+co2 = [r for r in sm if r["region"] == "Colorado" and r["lead"] == 2]
+ref, _ = ff.coord_search(["k"], {"k": ff.grid(*ff.KR_BOUNDS)}, {"k": 1.0}, {"k": list(range(len(co2)))},
+                         lambda i, q: abs(q["k"] * co2[i]["n_in"] - co2[i]["R"]))
+cab = [r for r in sm if r["site"] == "CABTP" and r["lead"] == 2]
+ref_c, _ = ff.coord_search(["k"], {"k": ff.grid(*ff.KR_BOUNDS)}, {"k": 1.0}, {"k": list(range(len(cab)))},
+                           lambda i, q: abs(q["k"] * cab[i]["n_in"] - cab[i]["R"]))
+check(fsm["F1"]["params"]["k|Colorado:rows|L2"] == ref["k"] and fsm["F1"]["coef"]["k"]["SMASS"]["2"] == ref["k"]
+      and fsm["F1"]["params"]["k|CABTP|L2"] == ref_c["k"],
+      "fit: the pooled-up k is fitted on every row of its region and lead; a site's own k stays fitted on its own rows")
 few, kept = [], {}
 for r in sorted(rows, key=lambda x: (x["day"], ff.SITES.index(x["site"]), x["lead"])):
     if r["region"] in ("Utah", "Jackson") and r["n_in"] >= 9:
@@ -163,12 +183,19 @@ check(pool3["r12"]["Jackson"] == pool3["r12"]["Utah"] == "r12|all" and pool3["r1
       "pooling: two regions short of 9\"+ rows (25 each) share one r12 at all; Colorado and every r6 keep their own")
 lone = [dict(r, n_in=min(r["n_in"], 8.9)) if r["region"] == "Jackson" else r for r in rows]
 ff.assign_blocks(lone)
-check(ff.pooling(lone)[0]["r12"]["Jackson"] is None, "pooling: a lone short region with nothing to pool with is held neutral")
+pl, repl = ff.pooling(lone)
+check(pl["r12"]["Jackson"] == "r12|all:rows" and pl["r12"]["Utah"] == "r12|Utah"
+      and ("r12", "every region", "all rows") in [x[:3] for x in repl],
+      "pooling: a lone short region is pooled up to the r12 fitted on every region's rows, not held neutral")
+fl = ff.fit_all(lone)
+check("r12|all:rows" in fl["F2"]["params"] and fl["F2"]["coef"]["r12"]["Jackson"] == fl["F2"]["params"]["r12|all:rows"]
+      and fl["F2"]["coef"]["r12"]["Jackson"] >= fl["F2"]["coef"]["r6"]["Jackson"] / 2,
+      "fit: Jackson's r12 takes the value fitted on every region's 6\"+ rows (and g still never falls)")
 none_ = [dict(r, n_in=0.5) for r in rows[:200]]
 ff.assign_blocks(none_)
 pool4, _ = ff.pooling(none_)
-check(all(v is None for v in pool4["k"].values()) and all(v is None for v in pool4["r6"].values()),
-      "pooling: short even at all, a number is not fitted (held neutral)")
+check(all(v is None for v in pool4["k"].values()) and all(v is None for v in pool4["r6"].values())
+      and not pool4["wide"], "pooling: short even on every row of its kind, a number is not fitted (held neutral)")
 
 fits = ff.fit_all(rows)
 check(all(f["numbers"] <= ff.MAX_NUMBERS for f in fits.values()) and fits["F3"]["numbers"] == 25,
@@ -219,6 +246,38 @@ check(ff.choose_rung(err, ["a", "b"])[0] == "F3" and ff.choose_rung(dict(err, F3
                                                                    ["a", "b"])[0] == "F0"
       and ff.choose_rung(dict(err, F3={"pooled": 1.75, "a": 1.6, "b": 2.05}), ["a"])[0] == "F2",
       "rung: 4.5% lower does not replace; higher in a counting season does not; a season that does not count is ignored")
+
+# the loss is absolute, not squared: a long upper tail moves the mean, not the median
+tail = []
+for r in rows:
+    r = dict(r, R=float(round(r["n_in"])))
+    if r["n_in"] >= 1 and r["day"].day % 5 == 0:
+        r["R"] = float(round(r["n_in"] * 3 + 20))
+    tail.append(r)
+ff.assign_blocks(tail)
+ft = ff.fit_all(tail)
+check(ff.mae([(0, 0), (0, 4)]) == 2.0 and ft["F1"]["params"]["k|CLN|L1"] <= 1.1
+      and ft["F2"]["params"]["k|CLN|L1"] <= 1.1,
+      "loss: mean absolute error (a fifth of wet rows 3N + 20\" leaves k near 1; squared error would chase them)")
+
+# the range table comes from the chosen rung's left-out predictions, not in-sample ones; the description seasons are
+# never fitted on
+res_s = ff.recipe(small, "all", ff.FIT_SEASONS)
+left_s = ff.loso(small, ff.FIT_SEASONS)[0]
+fin_s = ff.fit_all(small)
+ins = [(ff.predict(r, fin_s[res_s["rung"]]["coef"], res_s["rung"])[0], r["R"], r["lead"], r["block"]) for r in small]
+check(res_s["rung"] != "F0" and res_s["range"] == ff.range_table([(p_, r["R"], r["lead"], r["block"])
+                                                                  for r, p_ in left_s[res_s["rung"]]])
+      and res_s["range"] != ff.range_table(ins),
+      "range table: built from the chosen rung's left-out predictions (in-sample predictions give another table)")
+desc_s = synth(days=10, seasons=ff.DESC_SEASONS)
+desc_odd = [dict(r, R=r["R"] * 5 + 7) for r in desc_s]
+ra = ff.recipe(small + desc_s, "all", ff.FIT_SEASONS, desc_s)
+rb = ff.recipe(small + desc_odd, "all", ff.FIT_SEASONS, desc_odd)
+check(not set(ff.DESC_SEASONS) & {x for _, ss in ff.SETS for x in ss}
+      and ra["coef"] == rb["coef"] == res_s["coef"] and ra["errors"] == rb["errors"] and ra["range"] == rb["range"]
+      and ra["description"] != rb["description"],
+      "2020-21 and 2021-22 are described, never fitted: their rows change no coefficient, error or range")
 
 # ---------------------------------------------------------------- range table
 rng = random.Random(3)
@@ -281,6 +340,14 @@ def synth_archive(root, days, cyc_of=lambda d: "06"):
               ["run_date", "cycle_utc", "site", "lead_h", "valid_start", "valid_end", "apcp_6h_mm", "grid_km"], crows)
 
 
+def log_gaps(root, stored, seasons=ff.FIT_SEASONS, skip=()):
+    """Mark every other run-day of the seasons a logged gap, as a finished pull leaves them (`skip` stays unaccounted)."""
+    import blend_archive_fetch as baf
+    for s in seasons:
+        write_csv(root / "blend" / "asnow" / f"{s}-log.csv", ["run_date", "status", "cycle_utc", "detail"],
+                  [[d.isoformat(), "gap", "", "no 06z run"] for d in baf.season_days(s) if d not in stored and d not in skip])
+
+
 def synth_private(d, days, estimated=()):
     rows_co, rows_wu = [], []
     for day in days:
@@ -322,6 +389,20 @@ with tempfile.TemporaryDirectory() as tmp:
           and ff.read_block({ff.PACKET_BLOCK_KEY: blk}) == blk,
           "block_rows writes the schema's rows (no date or year) and read_block accepts them")
 
+    # the ski-day filter: a row is fitted only when every morning is in Nov 15 .. Apr 15
+    rd_s, priv_s = tmp / "rd_ski", tmp / "private_ski"
+    ski_days = [dt.date(2023, 11, 13), dt.date(2023, 11, 14), dt.date(2024, 4, 12), dt.date(2024, 4, 13),
+                dt.date(2024, 4, 14), dt.date(2024, 4, 15)]
+    synth_archive(rd_s, ski_days)
+    synth_private(priv_s, [d + i * D1 for d in ski_days for i in range(4)])
+    got_s = ff.build_rows(ff.Archive(rd_s, MAIN, seasons=("2023-24",), hrrr=False), ("2023-24",),
+                          ff.read_reports(priv_s))
+    check({(r["day"], r["lead"]) for r in got_s} == {(dt.date(2023, 11, 13), 2), (dt.date(2023, 11, 14), 1),
+                                                    (dt.date(2023, 11, 14), 2), (dt.date(2024, 4, 12), 1),
+                                                    (dt.date(2024, 4, 12), 2), (dt.date(2024, 4, 13), 1),
+                                                    (dt.date(2024, 4, 14), 1)},
+          "ski days: a row is fitted only when every morning is in Nov 15 .. Apr 15 (lead 2 needs D+3 in it)")
+
     # coverage prints counts only
     buf = io.StringIO()
     ff.cmd_coverage(type("A", (), {"rd": str(rd), "main": str(MAIN), "private": str(priv)})(), stdout=buf)
@@ -339,6 +420,15 @@ with tempfile.TemporaryDirectory() as tmp:
             ff.main(["fit", "--rd", str(rd), "--main", str(MAIN), "--out", str(out)] + extra)
     check(raises(lambda: run_fit(["--private", str(priv)], tmp / "o0"), SystemExit) and not (tmp / "o0").exists(),
           "fit refuses without --reviewed")
+    log_gaps(rd, set(days), skip={dt.date(2025, 3, 2)})
+    check(raises(lambda: run_fit(["--private", str(priv), "--reviewed"], tmp / "o0"), SystemExit)
+          and not (tmp / "o0").exists(), "fit refuses while a fit season's snowfall pull is unfinished (one run-day "
+                                         "neither stored nor logged as a gap)")
+    buf = io.StringIO()
+    ff.cmd_coverage(type("A", (), {"rd": str(rd), "main": str(MAIN), "private": str(priv)})(), stdout=buf)
+    check("  2024-25 | 181 | 0 | 180 | 1" in buf.getvalue() and "  2023-24 | 182 | 8 | 174 | 0" in buf.getvalue(),
+          "coverage prints each season's snowfall run-days: expected, stored, logged gaps, unaccounted")
+    log_gaps(rd, set(days))
     check(raises(lambda: run_fit(["--private", str(tmp / "none"), "--reviewed"], tmp / "o0"), SystemExit)
           and not (tmp / "o0").exists(), "fit refuses when the private files are absent")
     run_fit(["--private", str(priv), "--reviewed"], tmp / "o1")
@@ -390,6 +480,19 @@ with tempfile.TemporaryDirectory() as tmp:
                                        {"R90": "2024-25"}), SystemExit)
           and raises(lambda: ff.apply_rows(ff.read_block(packet), s_, {}), SystemExit),
           "apply refuses a set that saw the row's season, and a row whose season is unknown")
+    all_set = json.loads((tmp / "r1" / "sets" / "all.json").read_text())
+    other = json.loads((tmp / "r1" / "sets" / "minus-2023-24.json").read_text())
+    check(all(raises(lambda s=s: ff.apply_rows(ff.read_block(packet), cs, {"R90": s}), SystemExit)
+              for s in ("2024/25", "2024-2025", " 2024-25", "2024-25 ", "2019-20", "2022-23", "2020-21", "", "2024-26")
+              for cs in (s_, all_set, other)),
+          "apply fails closed: a malformed season ('2024/25', '2024-2025', ' 2024-25') or one outside batch 2 is refused "
+          "with every set, the all-seasons one included")
+    forged = dict(s_, seasons=["2022-23", "2023-24"])
+    check(raises(lambda: ff.apply_rows(ff.read_block(packet), other, {"R90": "2024-25"}), SystemExit)
+          and raises(lambda: ff.apply_rows(ff.read_block(packet), forged, {"R90": "2024-25"}), SystemExit)
+          and raises(lambda: ff.apply_rows(ff.read_block(packet), dict(s_, set="all"), {"R90": "2024-25"}), SystemExit)
+          and len(ff.apply_rows(ff.read_block(packet), s_, {"R90": "2024-25"})) == 4,
+          "apply takes only the set fitted on exactly the four fit seasons minus the row's season")
     lead2 = [x for x in got if x[2] == 2]
     check(all(x[ff.APPLY_COLS.index("nbm_pair")] == "no" and x[ff.APPLY_COLS.index("n_offset_h")] == 1 for x in lead2)
           and all(x[ff.APPLY_COLS.index("nbm_pair")] == "yes" for x in got if x[2] == 1),
