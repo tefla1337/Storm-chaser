@@ -1,0 +1,126 @@
+FXUS02 KWBC 202019
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+319 PM EST Sun Dec 20 2026
+
+Valid 12Z Wed Dec 23 2026 - 12Z Sun Dec 27 2026
+
+
+...Powerful winter storm lifts through the Upper Midwest Wednesday
+night with a powerful cold front tracking off the East Coast by
+Thursday night. Heavy rain and severe thunderstorms are forecast
+for the Southeast, heavy snow over the Upper Midwest, and high 
+wind to disrupt Christmas- related travel for a large section of 
+the country Wednesday into Thursday...
+
+
+...Overview...
+
+A powerful southern stream jet over Texas on Wednesday will be at 
+the base of a deep trough extending down the Great Plains. Northern
+stream influence from a low over the northern Plains will draw a
+negatively tilted shortwave up the southern Plains on Wednesday
+with a rapidly deepening low tracking over the Upper Midwest
+Wednesday night. The associated cold front shift from the Midwest 
+to the East Coast through Thursday with a potential additional
+shortwave lifting up the Eastern Seaboard Thursday night. 
+Heavy rain shifts from the Southeast up the Eastern Seaboard
+Wednesday night through Thursday. Heavy snow lingers over the Upper
+Midwest Wednesday night with some lake effect then continuing into
+Friday. The sprawling system will have a broad and strong wind 
+field over the central and eastern parts of the country including
+over the Great Lakes. Wide temperature swings from much above to
+below normal will occur with the strong cold frontal passage. The 
+next couple of shortwaves arrive into the Northwest Wednesday night
+and over the weekend to keep conditions unsettled there.
+
+
+...Guidance/Predictability Assessment...
+
+There was decent agreement among 12Z guidance today with the track
+and intensity of the low over the Great Lakes/Ontario. However, the
+12Z ECMWF came in much slower with a positively tilted trough down
+to the central Gulf coast Thursday night while the GFS/CMC/EC-
+AIFS/UKMET are more neutrally tilted and progressive. One note
+about this uncertainty is a slower solution would delay the
+clearing of the cold frontal precip and could enable some snow on
+the back side up the Eastern Seaboard. The D3-7 WPC 500/sfc chart 
+forecast favored the quicker 00Z ECMWF along with the 00Z ECENSmean
+and the 12Z EC-AIFS which were in decent agreement. Mainly Euro
+sources were used to boost precip both Wednesday night with the
+comma head precip (that the NBM has a low bias with) and
+subsequent lake effect through Friday.
+
+There is decent confidence on two fairly potent troughs impacting
+the Northwest Wednesday night/Thursday and again over the weekend.
+Details on those remain mixed though with the 12Z ECMWF more
+progressive with the weekend system. The 00Z ECMWF and 06Z EC-AIFS
+were used to enhance low bias NBM QPF with both systems. 
+
+
+...Weather/Hazards Highlights...
+
+Deep low with lots of wind along with snow bands over the Upper
+Midwest Wednesday night. Widespread moderate to heavy rainfall and
+possibly severe thunderstorms to progress over the Southeast 
+Wednesday night with heavy rain and strong winds tracking up the 
+Eastern Seaboard through Thursday ahead of the strong cold front. 
+Lake effect snow Thursday and Friday on a mainly westerly flow over
+the Great Lakes. 
+
+The next trough reaches the Northwest Wednesday night with a 
+frontal zone tracking south into northern California into Friday. 
+This will bring a round of moderate to locally heavy rainfall 
+across the Pacific Northwest with higher mountain snows in the 
+Cascades and northern Rockies Thursday, then into at least the 
+northern Sierra Nevada late Thursday night into Friday. There is a
+brief respite under ridging on Friday ahead of the next deeper 
+trough arriving Saturday and possibly lingering over the Northwest into
+Sunday.
+
+Temperatures 20 to 30 degrees above normal up the Eastern Seaboard
+Thursday ahead of the strong cold front coming from the Midwest 
+Wednesday night. Prolific high min records look to be set Thursday
+morning up the Eastern Seaboard with temperatures (and dewpoints)
+in the 60s, though the timing of the cold front Thursday evening will
+inhibit some of those records counting for the calendar day. Then 
+behind the strong cold front, rapid temperature decreases and
+temperatures around 10 degrees below normal over the southern
+states Thursday through Friday. This includes mid-20s min temps in
+the Deep South Thursday night and perhaps Friday night. 
+Temperatures for the East and West should gradually trend back 
+towards normal as modestly above normal temps hold Friday-Sunday 
+for the Central U.S. with a building upper ridge. Temperatures
+remain around normal with the troughing shifting into the
+Northwest.
+
+
+Jackson
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+$$

@@ -1,0 +1,130 @@
+FXUS65 KPIH 202058
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+158 PM MST Sun Dec 20 2026
+
+.KEY MESSAGES...
+
+- Record Warmth Gives Way to High Winds Overnight: Afternoon 
+  highs in the 50s are pushing or exceeding daily records across
+  the Snake Plain and Magic Valley today before a potent 
+  Pacific Northwest trough brings a dramatic pattern shift 
+  tonight. Winds increase into Wind Advisory levels overnight 
+  and into Monday, with gusts of 40 to 50 mph—and locally higher
+  gusts along the frontal passage.
+
+- Winter Weather Advisories & Early-AM Snow Squall Risk: A 
+  Winter Weather Advisory continues for the Central Mountains 
+  and has been expanded into the Eastern Highlands down through 
+  the Bear River Range. While lower-elevation snowfall will 
+  remain light (around 0.5 inches), strong winds coinciding with
+  the 3 to 6 AM frontal passage will create blowing and 
+  drifting snow hazards and a brief window (15–30 minutes) for 
+  Snow Squall Warnings and sudden whiteout conditions.
+
+- Raw Monday, Cold Mid-Week: Highs on Monday will run 15 to 25 
+  degrees colder than today (20s and 30s) with strong post- 
+  frontal winds lingering well into the evening. Cold air holds 
+  through mid-week with highs in the teens and 20s (near 
+  freezing in parts of the Magic Valley) and lingering light 
+  snow through Tuesday evening.
+
+- Holiday Travel Watch (Christmas Eve–Weekend): A couple of 
+  storm systems starting Christmas Eve will bring increasing 
+  chances for rain or snow through Christmas Day and next 
+  weekend alongside slight warming toward 40 in warmer valleys. 
+  Exact details remain uncertain, so monitor forecasts for 
+  holiday travel plans.
+
+&&
+
+.DISCUSSION...
+Issued at 143 PM MST Sun Dec 20 2026
+
+Afternoon temperatures are pushing, or have already exceeded, 
+daily record levels across portions of the Snake Plain and Magic
+Valley, with readings climbing well into the 50s. Upper-level 
+flow is backing to the southwest ahead of a potent trough 
+currently pushing into the Pacific Northwest. Changes will 
+arrive quickly as this system drives eastward across eastern 
+Idaho overnight tonight and into Monday. Already breezy winds 
+will ramp up sharply into Wind Advisory levels overnight, 
+persisting through part of Monday. Gusts of 40 to 50 mph remain 
+expected across the advised area, with isolated higher gusts 
+possible immediately along the frontal passage.
+
+A Winter Weather Advisory remains in effect for the Central 
+Mountains for overnight snowfall, and an advisory has been added
+for the Eastern Highlands southward into the Bear River Range. 
+Although snowfall totals outside of the highest terrain do not 
+strictly meet traditional advisory criteria, pairing fresh snow 
+with strong frontal winds will generate widespread blowing and 
+drifting snow. With the frontal passage timed closely to the 
+morning commute, these advisories seem prudent for travel 
+safety. There also remains a distinct potential for Snow Squall 
+Warnings Monday morning along the cold front, including across 
+lower elevations, as temperatures plummet rapidly. While lower- 
+elevation snowfall will likely amount to only around a half inch
+and recent warm ground temperatures should help limit prolonged
+road impacts, drivers traveling during the 3 to 6 AM window 
+could encounter a very brief (15 to 30 minute) burst of poor 
+visibility and localized whiteout conditions. Behind the front, 
+raw conditions will dominate Monday with temperatures stuck in 
+the 20s and 30s — 15 to 25 degrees colder than today's highs — 
+accompanied by strong winds lingering well into the evening 
+hours.
+
+Cold temperatures will remain entrenched across eastern Idaho
+through mid-week. Daytime highs will hold in the teens and 20s
+across most of the region, with a few spots in the Magic Valley
+pushing near freezing. Light snow showers will linger
+periodically through Tuesday evening before tapering off.
+Beginning on Christmas Eve, a couple of incoming storm systems
+will bring increasing chances for rain or snow through Christmas
+Day and into next weekend. Temperatures will moderate slightly
+during this period, climbing back toward 40 in warmer lower-
+elevation spots. It remains too early to pinpoint exact storm
+tracks, precipitation types, or amounts, though travelers with
+holiday outings and travel plans should stay tuned to updated
+forecasts for Christmas Eve into Christmas Day.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z MONDAY/...
+Issued at 1045 AM MST Sun Dec 20 2026
+
+Incoming trough and associated cold front will bring very 
+strong wind first, with 15KT-20KT sustained in the Snake River 
+plain and G25KT to G30KT during the afternoon. Overnight, G30KT 
+to G40KT are expected as the front passes at those airports. The
+only location that looks uncertain as far as time of gusts 
+starting, is KBYI where the deterministic HRRR is not as strong 
+as the NBM this late afternoon and evening. KSUN and KDIJ do not
+gust as strong, with G25KT expected to be the strongest at 
+these two airports.
+
+The front will also drop SHRA/SHSN starting at 21/07Z for KSUN 
+and 09Z to 11Z at the other four airdromes. The snow appears
+exceptionally light at KSUN with no impact to VSBY and no impact
+to CIG. KDIJ is a much different situation. Mid-level CIGs
+continue until 21/12Z, when marginal VFR for CIGs develops and 
+stays around, and VSBY gets very challenging in IFR conditions.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory from 8 PM this evening to 2 PM MST Monday for 
+IDZ051>058.
+Winter Weather Advisory from 3 AM to 8 PM MST Monday for 
+IDZ060>066.
+Winter Weather Advisory from 11 PM this evening to 11 AM MST 
+Monday for IDZ071>074.
+
+&&
+
+$$
+
+DISCUSSION...McKaughan
+AVIATION...Messick
