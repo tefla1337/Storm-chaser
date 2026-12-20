@@ -37,7 +37,14 @@ for e in ("yes", "unknown", ""):
 for s in ("T", "trace", " TRACE "):
     ok(rc.classify_row({"estimated": "no", "snow_in": s}) == (rc.DRY, 0.0), f"a: {s!r} is dry 0")
 ok(rc.classify_row({"estimated": "no", "snow_in": "0.9"})[0] == rc.DRY, "a: 0.9 is dry")
-ok(rc.classify_row({"estimated": "no", "snow_in": "1.0"})[0] == rc.ACTIVE, "a: 1.0 is active")
+# storm (active) day is 3.0"+, the scorecard's storm morning (Aybars, Dec 20 2026, after the first run)
+ok(rc.classify_row({"estimated": "no", "snow_in": "1.0"}) == (rc.DRY, 1.0), "a: 1.0 is dry (under 3), value kept")
+ok(rc.classify_row({"estimated": "no", "snow_in": "2"}) == (rc.DRY, 2.0), "a: 2 is dry, value kept")
+ok(rc.classify_row({"estimated": "no", "snow_in": "2.9"})[0] == rc.DRY, "a: 2.9 is dry")
+ok(rc.classify_row({"estimated": "no", "snow_in": "3.0"}) == (rc.ACTIVE, 3.0), "a: 3.0 is a storm day")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import score_forecasts
+ok(rc.ACTIVE_MIN == score_forecasts.SLICE_WET == 3.0, "a: storm day threshold is the scorecard's SLICE_WET")
 for s in ("", "abc", "-2", "nan", "1e3"):
     ok(rc.classify_row({"estimated": "no", "snow_in": s})[0] == rc.GAP, f"a: snow {s!r} is a gap")
 dup = rows_from("R", D(2023, 1, 1), ["5", "5"]) + rows_from("R", D(2023, 1, 1), ["5", "7"])
@@ -64,7 +71,21 @@ ok(len(c) == 1 and c[0]["total"] == 7.0, "c: a gap is skipped in the dry count (
 c = cycles(["4", "0", ("yes", "9"), ("yes", "9"), ("yes", "9"), ("yes", "9"), "0", "3"])
 ok(len(c) == 1, "c: gaps never close a cycle")
 c = cycles(["4", "0.5", "T", "3"])
-ok(c[0]["total"] == 7.0 and c[0]["length"] == 4, "c: dry mornings add 0 to total, count in length")
+ok(c[0]["total"] == 7.5 and c[0]["length"] == 4, "c: dry mornings inside add their snow to total (§5: every report)")
+c = cycles(["4", "1", "2", "5"])
+ok(len(c) == 1 and c[0]["total"] == 12.0 and c[0]["length"] == 4, "c: 1-2\" mornings inside count in total")
+c = cycles(["4", "2", "2", "2", "5"])
+ok(len(c) == 2 and [x["total"] for x in c] == [4.0, 5.0], "c: three 1-2\" mornings end a cycle (they are dry)")
+c = cycles(["4", "2", "0", "0", "0"])
+ok(len(c) == 1 and c[0]["total"] == 4.0 and c[0]["length"] == 1,
+   "c: dry mornings after the last storm day add nothing and do not lengthen it")
+c = cycles(["2", "2", "4", "1", "3"])
+ok(len(c) == 1 and c[0]["first"] == D(2023, 1, 3) and c[0]["total"] == 8.0,
+   "c: a cycle opens on a storm day, not on 1-2\" mornings before it")
+c = cycles(["4", "2", ("yes", "9"), "1", "3"])
+ok(len(c) == 1 and c[0]["total"] == 10.0, "c: a gap inside adds nothing to total")
+c = cycles(["4", "2", "1", "0", "3"])
+ok(len(c) == 2 and c[0]["total"] == 4.0, "c: 2, 1, 0 are three dry mornings and close it; their snow is dropped")
 c = cycles(["0", "4", "3", "0"])
 ok(len(c) == 1 and c[0]["first"] == D(2023, 1, 2) and c[0]["last"] == D(2023, 1, 3), "c: ends on last active day")
 c = cycles(["0", "4", "3"])
@@ -151,6 +172,12 @@ cs = [cyc(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9, 10), (13, 8
 s = rc.summarise(cs, {2020, 2021, 2022})
 ok(s["season_check_seasons"] == 2 and s["median_best"] == 35 and s["median_third_best"] == 8,
    "h: seasons with 3+ ranked cycles; medians of best and third-best")
+ok(all(type(s[k]) is float for k in ("median_best", "median_third_best", "median_length_rare")),
+   f"h: medians are always floats: {[type(s[k]).__name__ for k in ('median_best', 'median_third_best', 'median_length_rare')]}")
+s1 = rc.summarise([cyc(2020, D(2021, 1, d), t, length=n)
+                   for d, t, n in ((1, 30, 3), (5, 20, 5), (9, 10, 7), (13, 8, 2), (17, 7, 2))], {2020})
+ok(type(s1["median_length_rare"]) is float and type(s1["median_best"]) is float,
+   "h: odd-count medians are floats too")
 ok(s["season_check_left_out"] == ["2022\u201323"], "h: season with <3 listed as left out")
 
 # --- end to end: CSV with BOM, complete seasons, without 2025-26, no leaks ---
@@ -193,6 +220,8 @@ with tempfile.TemporaryDirectory() as t:
     ok("fewer than 3 cycles" in md, "g: md warns when very rare rests on <3")
     ok("RARITY.md" in md and "2026-12-20" in md and "resort_daily_snow.csv" in md and str(t) not in md,
        "header: pointer, run date, file name not path")
+    ok("Length check passed" in md and "Length check failed" not in md
+       and json.loads(js)["length_check"]["failed"] == [], "len: short cycles pass the length check")
     ok("A cut changes tier without 2025" in md and "Cut moves more than 1.0" not in md, "i: md marks the resort")
     ok("one cycle's total" in md and "largest cycle on record" in md,
        "wording: md says each cut and median is one cycle's total (PR 77 review of 01219a8, error 2)")
@@ -312,6 +341,53 @@ with tempfile.TemporaryDirectory() as t:
         rc.main(["--inputs", str(good), "--out", str(t / "o4"), "--today", "2026-12-20"])
     ok("estimated values by category: no 1, yes 0, unknown 0, blank 0, other 0" in buf.getvalue()
        and (t / "o4" / "resort_cycles.md").exists(), "run: a good file prints counts and writes")
+# --- length check (RARITY.md §5, "Changed after the first run", Dec 20 2026) ---
+def long_season(resort, year, big_len):
+    """Dec 1 on: eleven short cycles (two storm days, 3.5+k/10 each) and one big cycle of 4" storm days every third
+    day spanning big_len days, 1" mornings between them; the big one is the only cycle at or above the rare cut."""
+    codes = ["0"] * 151
+    for k in range(11):
+        codes[30 + 6 * k] = codes[31 + 6 * k] = f"{3.5 + k / 10:g}"
+    start = 30 + 6 * 11 + 3
+    for i in range(big_len):
+        codes[start + i] = "1"
+    for i in list(range(0, big_len, 3)) + [big_len - 1]:
+        codes[start + i] = "4"
+    return rows_from(resort, D(year, 11, 1), codes)
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    rows = long_season("Gamma", 2023, 13) + long_season("Delta", 2023, 10) + long_season("Eps", 2023, 11)
+    p = t / "len.csv"
+    with p.open("w", encoding="utf-8", newline="") as fh:
+        fh.write("resort,date,snow_in,estimated\n")
+        for r in rows:
+            fh.write(f"{r['resort']},{r['date']},{r['snow_in']},{r['estimated']}\n")
+    res = rc.build([str(p)], D(2026, 12, 20))
+    ok([res[x]["all"]["median_length_rare"] for x in ("Delta", "Eps", "Gamma")] == [10.0, 11.0, 13.0],
+       f"len: fixture rare-cycle lengths {[res[x]['all']['median_length_rare'] for x in ('Delta', 'Eps', 'Gamma')]}")
+    ok(rc.length_failures(res) == ["Eps", "Gamma"], "len: over 10 days fails; exactly 10 passes")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = rc.main(["--inputs", str(p), "--out", str(t / "o"), "--today", "2026-12-20"])
+    ok(code == 3 == rc.LENGTH_FAIL_EXIT, f"len: failed check exits 3: {code}")
+    md = (t / "o" / "resort_cycles.md").read_text(encoding="utf-8")
+    js = json.loads((t / "o" / "resort_cycles.json").read_text(encoding="utf-8"))
+    head = md.split("## ")[0]
+    ok("Length check failed: not for publishing (RARITY.md §5)" in head and "Eps, Gamma" in head
+       and "Delta" not in head, "len: md opens with the failure line naming the resorts")
+    ok(js["length_check"] == {"max_median_days": 10, "failed": ["Eps", "Gamma"]}, "len: json carries the check")
+    ok("Length check failed" in buf.getvalue(), "len: stdout says so")
+    q = t / "short.csv"
+    q.write_text("resort,date,snow_in,estimated\n" + "".join(
+        f"{r['resort']},{r['date']},{r['snow_in']},{r['estimated']}\n" for r in long_season("Delta", 2023, 10)),
+        encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        code = rc.main(["--inputs", str(q), "--out", str(t / "o5"), "--today", "2026-12-20"])
+    md = (t / "o5" / "resort_cycles.md").read_text(encoding="utf-8")
+    ok(code == 0 and "Length check failed" not in md and "Length check passed" in md, "len: 10 days passes, exit 0")
+
 ok(rc.fmt_cut(rc.cuts_for([10.0] * 100)["notable"]) == "none (no member reaches threshold)",
    "g: 100 identical totals: no cut, worded as no member reaching it")
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Resort-snow cycle rarity table (pipeline/RARITY.md §5, details fixed Dec 20 2026 in "Fixed before the first run").
+"""Resort-snow cycle rarity table (pipeline/RARITY.md §5, details fixed Dec 20 2026 in "Fixed before the first run"
+and "Changed after the first run").
 
 Reads the private resort daily-snow files (columns resort, date, snow_in, estimated) and writes only per-resort
 aggregates: never a daily row or any cycle's dates. Each published cut and season median is one cycle's total
@@ -13,6 +14,8 @@ Standard library only; runs on native Windows Python (pathlib, utf-8 with or wit
 --check prints a schema summary (aggregates only). The default run prints the unreadable-date and `estimated`
 category counts to stdout, stops (nonzero, nothing written) when a file has no report morning, and otherwise
 writes resort_cycles.md and resort_cycles.json to --out, which may not sit inside any directory named "private".
+Length check: if any resort's median length of rare cycles (all seasons) exceeds LENGTH_MAX days, the md opens with
+"Length check failed: not for publishing (RARITY.md §5)" naming the resorts, and the run exits 3 after writing.
 --today YYYY-MM-DD sets the run date (tests).
 rank(total, cycles) and label(total, cycles) are for the scan to use later; nothing calls them yet.
 """
@@ -27,9 +30,11 @@ import sys
 from collections import Counter, defaultdict
 
 COLUMNS = ("resort", "date", "snow_in", "estimated")
-ACTIVE_MIN = 1.0          # inches: an active morning
+ACTIVE_MIN = 3.0          # inches: a storm (active) morning; = score_forecasts.SLICE_WET (Aybars, Dec 20)
 RANK_MIN = 6.0            # inches: smallest cycle total in the ranked set
-DRY_TO_CLOSE = 3          # dry mornings since the last active day that close a cycle
+DRY_TO_CLOSE = 3          # dry (under 3.0") mornings since the last active day that close a cycle
+LENGTH_MAX = 10           # days: largest median length of rare cycles (all seasons) a publishable table allows
+LENGTH_FAIL_EXIT = 3      # exit code when the length check fails (files still written)
 WINDOW = ((11, 15), (4, 15))   # first active day Nov 15 – Apr 15 inclusive
 TIERS = (("notable", 75), ("rare", 90), ("very rare", 97))
 EXCLUDE_SEASON = 2025     # "without 2025–26"
@@ -140,7 +145,8 @@ def kind_on(days, d):
 
 def cycles_for(days):
     """Every cycle at one resort: list of dicts (season, first, last, total, length, gaps_inside, flag_gaps).
-    Walked per season from its first to its last report morning."""
+    Walked per season from its first to its last report morning. Total = every report morning from the first to
+    the last active day, the dry (under 3") ones included; dry mornings after the last active day add nothing."""
     by_season = defaultdict(list)
     for d, (k, _) in days.items():
         if k != GAP:
@@ -148,21 +154,22 @@ def cycles_for(days):
     out = []
     for season in sorted(by_season):
         start, end = min(by_season[season]), max(by_season[season])
-        cur, dry = None, 0
+        cur, dry, pending = None, 0, 0.0
         d = start
         while d <= end:
             k, v = kind_on(days, d)
             if k == ACTIVE:
                 if cur is None:
                     cur = {"season": season, "first": d, "total": 0.0}
-                cur["total"] += v
+                cur["total"] += pending + v       # dry mornings since the last active day join the total now
                 cur["last"] = d
-                dry = 0
+                dry, pending = 0, 0.0
             elif k == DRY and cur is not None:
                 dry += 1
+                pending += v
                 if dry >= DRY_TO_CLOSE:
                     out.append(cur)
-                    cur, dry = None, 0
+                    cur, dry, pending = None, 0, 0.0
             d += dt.timedelta(days=1)
         if cur is not None:
             out.append(cur)
@@ -252,9 +259,9 @@ def summarise(cycles, seasons):
         "very_rare_rests_on": at_or_above["very rare"],
         "season_check_seasons": len(checked),
         "season_check_left_out": [season_name(s) for s in sorted(seasons) if s not in checked],
-        "median_best": statistics.median(best) if best else None,
-        "median_third_best": statistics.median(third) if third else None,
-        "median_length_rare": statistics.median(rare_len) if rare_len else None,
+        "median_best": float(statistics.median(best)) if best else None,
+        "median_third_best": float(statistics.median(third)) if third else None,
+        "median_length_rare": float(statistics.median(rare_len)) if rare_len else None,
     }
 
 
@@ -272,6 +279,13 @@ def tier_changes(a, b):
         elif x is not None and (label(x, a) != label(x, b) or label(y, b) != label(y, a)):
             out["label_differs"].append(name)
     return out
+
+
+def length_failures(result):
+    """Resorts whose all-seasons median length of cycles at or above the rare cut exceeds LENGTH_MAX days
+    (RARITY.md §5, "Changed after the first run"). A resort with no rare cut has no value and does not fail."""
+    return [res for res, r in result.items()
+            if r["all"]["median_length_rare"] is not None and r["all"]["median_length_rare"] > LENGTH_MAX]
 
 
 def build(paths, today):
@@ -304,8 +318,17 @@ def fmt_cut(x):
 
 
 def write_md(result, names, today):
-    L = ["# Resort-snow cycle rarity", "",
-         "Definition: `pipeline/RARITY.md` §5 and its \"Fixed before the first run (Dec 20 2026)\". Aggregates only: "
+    failed = length_failures(result)
+    L = ["# Resort-snow cycle rarity", ""]
+    if failed:
+        L += [f"**Length check failed: not for publishing (RARITY.md §5).** Median length of cycles at or above the "
+              f"rare cut (all seasons) is over {LENGTH_MAX} days at: {', '.join(failed)}.", ""]
+    else:
+        L += [f"Length check passed: median length of cycles at or above the rare cut (all seasons) is {LENGTH_MAX} "
+              f"days or less at every resort that has a rare cut.", ""]
+    L += [
+         "Definition: `pipeline/RARITY.md` §5, its \"Fixed before the first run\" and \"Changed after the first run\" "
+         "(Dec 20 2026); a storm (active) day is 3.0\" or more. Aggregates only: "
          "no daily rows and no cycle's dates. Each cut and season median below is one cycle's total (a median over "
          "an even number of seasons is the mean of two), with no date or other detail; on a small set the very-rare "
          "cut is often the resort's largest cycle on record.", "",
@@ -376,7 +399,7 @@ def run(paths, out, today):
     o.mkdir(parents=True, exist_ok=True)
     (o / "resort_cycles.md").write_text(write_md(result, names, today), encoding="utf-8")
     doc = {"definition": "pipeline/RARITY.md §5", "run_date": today.isoformat(), "inputs": names,
-           "resorts": result}
+           "length_check": {"max_median_days": LENGTH_MAX, "failed": length_failures(result)}, "resorts": result}
     (o / "resort_cycles.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 
@@ -448,6 +471,10 @@ def main(argv=None):
         ap.error("--out is required unless --check")
     result = run(a.inputs, a.out, a.today)
     print(f"wrote resort_cycles.md and resort_cycles.json for {len(result)} resorts to {a.out}")
+    failed = length_failures(result)
+    if failed:
+        print(f"Length check failed: not for publishing (RARITY.md §5): {', '.join(failed)}")
+        return LENGTH_FAIL_EXIT
     return 0
 
 
