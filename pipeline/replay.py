@@ -527,8 +527,15 @@ def cmd_pick(a):
 # ---------------------------------------------------------------- AFD
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 ABBR = {"Mon": 0, "Tue": 1, "Tues": 1, "Wed": 2, "Thu": 3, "Thur": 3, "Thurs": 3, "Fri": 4, "Sat": 5, "Sun": 6}
-UNIT_AFTER = r"(?![ \t]*(?:ft|feet|foot|m\b|meters?|mb|hpa|j/kg|kts?\b|knots|utc|z\b|mst|mdt|mt\b|pst|am\b|pm\b|'|\"|in\b|inch))"
-YEAR_RE = re.compile(r"(?<![\d/.-])(?:19[5-9]\d|20[0-4]\d)(?!\d)" + UNIT_AFTER, re.I)
+UNIT = r"[ \t]*(?:ft|feet|foot|m\b|meters?|mb|hpa|j/kg|kts?\b|knots|utc|z\b|mst|mdt|mt\b|pst|am\b|pm\b|'|\"|in\b|inch)"
+UNIT_AFTER = r"(?!" + UNIT + ")"
+UNIT_RE = re.compile(UNIT, re.I)
+YEAR = r"(?:19[5-9]\d|20[0-4]\d)"
+YEAR_RE = re.compile(r"(?<![\d/.-])" + YEAR + r"(?!\d)" + UNIT_AFTER, re.I)
+# A year, or a year with a range after it (2022-2023, 2022-23, 2023/24, en dash too), for scrub_years.
+YEAR_SPAN_RE = re.compile(r"(?<![\d/.-])(" + YEAR + r")(?:([-\u2013/])(\d+))?(?!\d)")
+# What a range scrubbed only in part leaves behind ("[year]-2023", "[year]/24"): refused by leaks().
+YEAR_TAIL_RE = re.compile(r"\[year\][-\u2013/](" + YEAR + r"|\d\d)(?!\d)")
 SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\b")
 ISO_DATE_RE = re.compile(r"\b(?:19|20)\d\d-(\d\d)-(\d\d)\b")
 
@@ -540,7 +547,7 @@ def weekday_map(issued_local_date, day0, span=7):
 
 
 def scrub_afd(text, issued_local_date, day0, batch2=False):
-    """Removes the year from an AFD: 4-digit years (not followed by a unit), m/d/yy dates, ISO dates; replaces
+    """Removes the year from an AFD: 4-digit years and year ranges (scrub_years), m/d/yy dates, ISO dates; replaces
     weekday names with '[day N]' (counted from the issue day; a name maps to the next such day from the AFD's own
     date, so a reference to a past weekday reads as a future day) and MST/MDT with MT. batch2=True (packet
     replay-v2, PLAN §7 "Batch 2") first runs scrub_batch2: week-position phrases, weekday abbreviations in date
@@ -549,7 +556,7 @@ def scrub_afd(text, issued_local_date, day0, batch2=False):
     t = scrub_batch2(text) if batch2 else text
     t = ISO_DATE_RE.sub(lambda m: f"{int(m.group(1))}/{int(m.group(2))}", t)
     t = SLASH_DATE_RE.sub(lambda m: f"{m.group(1)}/{m.group(2)}", t)
-    t = YEAR_RE.sub("[year]", t)
+    t = scrub_years(t)
 
     def full(m):
         return f"[{wm[[w.lower() for w in WEEKDAYS].index(m.group(1).lower())]}]"
@@ -565,9 +572,31 @@ def scrub_afd(text, issued_local_date, day0, batch2=False):
     return t
 
 
+def _year_span(m):
+    """scrub_years' rule for one YEAR_SPAN_RE match: the text it becomes."""
+    whole, sep, tail = m.group(0), m.group(2), m.group(3)
+    if tail is not None and tail in (str(int(m.group(1)) + 1), f"{(int(m.group(1)) + 1) % 100:02d}"):
+        return "[year]"                                     # 2022-23, 2022-2023: a season, even before "in"
+    if UNIT_RE.match(m.string, m.end()):
+        return whole                                        # 2000-4000 feet, 5500-6000ft, 2000 ft: a height
+    if tail is None or re.fullmatch(YEAR, tail) or len(tail) == 2:
+        return "[year]"                                     # 1998; 2022-2023, 2022-23, 2023/24: scrubbed whole
+    return "[year]" + sep + tail                            # a year, then some other number: the year alone
+
+
+def scrub_years(text):
+    """Replaces 4-digit years (1950-2049) with "[year]". A range whose last part is a year or two digits (2022-2023,
+    2022-23, 2023/24, with a hyphen, en dash or slash) becomes one "[year]"; a range whose last part is followed by a
+    unit (2000-4000 feet, 5500-6000ft) is left whole, both numbers, unless its last part is the next year (a season,
+    "2022-23 in Utah": the unit list holds "in"); a single year followed by a unit stays, as before."""
+    return YEAR_SPAN_RE.sub(_year_span, text)
+
+
 def leaks(text):
-    """Year-like strings left in a text, for the packet check (YEAR_RE's own exceptions apply)."""
-    return YEAR_RE.findall(text)
+    """Year-like strings left in a text, for the packet check: whatever scrub_years would still change (its own
+    exceptions apply), and the tail of a range scrubbed only in part ("[year]-2023")."""
+    out = [m.group(0) for m in YEAR_SPAN_RE.finditer(text) if _year_span(m) != m.group(0)]
+    return out + [m.group(0) for m in YEAR_TAIL_RE.finditer(text)]
 
 
 IEM = "https://mesonet.agron.iastate.edu"
