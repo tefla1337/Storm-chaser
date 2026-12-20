@@ -33,3 +33,8 @@ run_utc,site,part,status,detail
 2026122012,STORM,B,refused,time axis: 0 readable tick labels
 2026122012,*,H,fetch,requests=12 MB=4.8
 2026122012,*,H,done,"requests=12 MB=4.8 fetches=1 leads=1,23,24,25"
+2026122018,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122018,*,A,fetch,requests=236 MB=88.5
+2026122018,*,A,done,"requests=236 MB=88.5 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122018,*,H,fetch,requests=6 MB=3.0
+2026122018,*,H,done,"requests=6 MB=3.0 fetches=1 leads=14,38"
