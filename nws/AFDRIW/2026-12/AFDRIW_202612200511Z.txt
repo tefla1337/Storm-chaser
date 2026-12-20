@@ -1,0 +1,116 @@
+FXUS65 KRIW 200511
+AFDRIW
+
+Area Forecast Discussion
+National Weather Service Riverton WY
+1011 PM MST Sat Dec 19 2026
+
+.KEY MESSAGES...
+
+- Snow and blowing snow continue for western and northern
+  Wyoming mountains tonight, leading to difficult and wintry 
+  travel conditions over mountain passes. The heaviest snow will
+  occur in the Absaroka Range.
+
+- Strong and gusty winds persist across Wyoming through Monday.
+  The strongest winds tonight are expected from Sweetwater
+  County through Natrona County, with gusts of 50 to 65 mph.
+
+- Near-record high temperatures are forecast Sunday for most
+  locations, but strong winds will make it feel cooler. Much
+  colder temperatures return Tuesday after a strong cold front
+  moves through on Monday.
+
+- Wind and mountain snow will accompany the strong cold front
+  Sunday night into Monday.
+
+&&
+
+.UPDATE...
+Issued at 133 PM MST Sat Dec 19 2026
+
+Snow is ongoing across western and northern Wyoming, most widespread 
+across the Absarokas and Bighorns through tonight. Little change in 
+the forecast accumulations. The more widespread impact will be wind, 
+most notably across the mountains and along the Wind Corridor from 
+South Pass through Casper. Given another expected increase this 
+evening as the surface pressure gradient tightens, a High Wind 
+Warning has been issued for these areas through Sunday morning. 
+Otherwise, snowfall will slow by sunrise Sunday, mostly coming to 
+and end by the afternoon. The next system follows quickly, adding 
+more western Wyoming snow and widespread wind to the area through 
+Monday.
+
+&&
+
+.DISCUSSION...
+Issued at 108 AM MST Sat Dec 19 2026
+
+The overall H5 flow around the advancing ridge continues to
+bring moisture into the NW mountains this morning, with snowfall
+continuing to accumulate. Highest elevation observations are
+also noting wind gusts well above 40 mph. Snow production will
+remain steady across the NW mountains through the day today,
+only slowing down Sunday morning as the ridge axis shifts 
+overhead, pushing the main moisture flow to the north. This is 
+when all winter highlights are expected to end for this event.
+
+On the flipside, the gusty winds downsloping across the region
+along with the ridging will bring much warmer temperatures to 
+lower elevations. High temps today will reach the low to mid 
+40s, and widespread temps in the 50s are expected Sunday for a 
+large portion of central WY. Winds are currently expected to 
+gust 40 to 50 mph along and downslope from mountain ranges 
+Sunday. The latest model runs are noting slightly lower peak 
+gusts during the day, but still near high wind criteria. Will 
+wait for the current snow event to subside before working into 
+High Wind highlights.
+
+The west coast trough still expected to move across Wyoming
+Monday, bringing another brief snow event for the western
+mountains. The flow behind this trough turns directly from the
+north on Tuesday, bringing much colder temps back into Wyoming.
+Highs currently expected to only reach the teens and low 20s,
+and would likely be a whole lot colder if deeper snow cover were
+present across the state.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z MONDAY/...
+Issued at 1001 PM MST Sat Dec 19 2026
+
+Winds and LLWS will be main aviation concerns in the near term,
+along with a rain/snow mix at JAC and COD during the overnight 
+hours tonight. Those two locations should have prevailing VFR
+conditions, but occasional MVFR conditions are possible due to 
+precipitation. 
+
+Elsewhere, VFR conditions prevail, but strong and gusty winds 
+will mix down to the surface at times. With a very strong jet 
+stream in the mid-levels of the atmosphere, clear air turbulence
+and even some proper LLWS is possible. LLWS of up to 50 kt seems
+most likely at COD and LND, where light surface winds will be 
+from a direction other than westerly (westerly is the 
+prevailing wind direction a couple thousand feet AGL). 
+
+Winds continue to be the main concern aviation-wise, even into 
+Sunday evening and Monday when another tight pressure gradient 
+ramps up the winds again at many sites.
+
+&&
+
+.RIW WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 AM MST Sunday for WYZ001-012-
+014-015.
+
+Winter Storm Warning until 5 AM MST Sunday for WYZ002.
+
+High Wind Warning until noon MST Sunday for WYZ019-020.
+
+&&
+
+$$
+
+UPDATE...Myers
+DISCUSSION...Straub
+AVIATION...VandenBoogart
