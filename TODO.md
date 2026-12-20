@@ -32,16 +32,14 @@ item when it's done (CLAUDE.md, "One home per fact").
          Open there, light review: relabel table (d)'s p90 column (its proposal 1).
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
-         of that section (branch `research/event-count-rule`, full review). **Next, after that PR merges:** Aybars says whether
-         to fix a pooled test for share cells before any `[backtest]` tag (proposal 2 of the re-read); the scorer prints
-         per-season counts (`IMPROVE.md`).
+         of that section (branch `research/event-count-rule`, full review). The pooled test for share cells is parked (Aybars, Dec 19);
+         the scorer prints per-season counts (`IMPROVE.md`).
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
       F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batch 1 (36 + 12) run, scored
          and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Next, before any batch 2: fix
          the test and the leak check in §7 (full review), then draw about 50 to 65 replays (the section's proposals 2–4).
-      1. ~~RRFS save's backfill to Oct 1~~ done Dec 16: every range from Oct 1 saved with no gaps.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
@@ -53,8 +51,6 @@ item when it's done (CLAUDE.md, "One home per fact").
          description only. Also open: the scorer rule fixes and the Collins Oct 11–14 2026 rows
          (`IMPROVE.md`, short-range first run). Retest the Colorado snowfall description when 2026–27 is in the
          archive (April 2027).
-      4. ~~Gauge-step column~~ merged Dec 16 (PR 36), re-run and read Dec 17 (PR 37): the Colorado and Teton gauge
-         low-end verdicts now depend on the gauge step. Open for Aybars: whether to settle it another way (the PR's proposals).
       5. ~~Question 4 (lead time) scorer~~ merged Dec 17 (PR 38), first run and reading merged Dec 17 (PR 41;
          `research-data` `leadtime-score/`): description only; re-read season by season under item C above (one comparison
          passes: recall fell from three days to seven; the share cells wait on §3's wording).
@@ -68,13 +64,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).
-- [ ] **Tue Dec 15 (ChatGPT's review):** PRs 6 and 7 were merged before its re-review of heads `3b41dda` and
-      `b245592`; take any finding as a fix on main and reply on the PR.
-- [ ] **Fri Dec 18 (ChatGPT's review):** the scorer's "no forecast logged" fix (`1e0a719`) went to main
-      without a PR; take any finding as a fix on main and reply on PR 10.
-- [ ] **~Wed Dec 16:** check the scorecard scored its first rows; the "no forecast logged" list should read
-      as it did before `1e0a719` (no blind rows are logged yet).
-- [ ] **Thu Dec 17:** second weekly season note: first one written by the scan (`pipeline/SCAN.md` §3 step 5); check it happened.
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
@@ -85,11 +74,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **Proposed Dec 17, on Aybars's yes (Claude Code; full review, a definition):** resort-snow cycle rarity
+- [ ] **Approved Dec 19, next build job (Claude Code, on his PC for `private/`; full review, a definition):** resort-snow cycle rarity
       (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
       then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
-- [ ] **After the Dec 17 proposal merges:** Aybars pastes `PROJECT_INSTRUCTIONS.md` into the Project (tiered
-      start-of-chat read) and fills the windows (`live/season-2026-27.md`).
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
@@ -98,7 +85,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`),
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
 - [ ] **Pending from Dec 18:** `archive700` (Actions run 50341589684) was dispatched 16:45Z for `jackson-2026-12-16`
-      and was still running after ~13 min; copy `archive700.json` to `cases/` and rebuild the index when it's done.
+      and finished 17:00Z (success); copy `archive700.json` to `cases/` and rebuild the index (not done yet).
 
 ## When it comes up
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often

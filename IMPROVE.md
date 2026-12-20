@@ -2,7 +2,7 @@
 
 The system's own list of what could be more accurate, lighter, or better built, with evidence.
 Anyone working in the repo adds to it (CLAUDE.md, "Partner and critic"); the reviewer
-(`pipeline/REVIEW.md`) triages it. **Cap: ~15 open items.** Merge or drop before adding past the cap.
+(`pipeline/REVIEW.md`) triages it. No fixed cap (Aybars, Dec 19): drop items that are done, stale or superseded, and merge duplicates.
 Done items move to the bottom as one line each and get pruned monthly.
 
 Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accuracy, weight, build,
@@ -87,14 +87,6 @@ process, advocate.
   counts days where `jim/index.csv` or `seth/index.csv` has a new post but `experts.csv` has no row for it, and
   lists them; revisit full copies only if blind replays show they need the experts' reasoning, not just their
   numbers. (Claude, Dec 17)
-- [process] **The roadmap now has an order; the backlog doesn't, and it is over its cap.** Dec 17 (PR 50, roadmap
-  and roadblocks thread): `ROADMAP.md` §6 sets the order of work, but this list holds 33 open items against a cap
-  of ~15, so the weekly review can't triage it and old items hide new ones. Also deferred from PR 50's independent
-  review (Sonnet, additions): the rarity labels reuse the climo cuts on a different population (6"+ resort cycles
-  vs SNOTEL/Collins events), so "rare" may not mean the same in both; expert rows should go live on a marker in
-  the scorer, not on "once merged"; his travel windows are asked for in several places. Proposal: at the Sunday
-  review, merge or drop down to 15, tag each survivor with the §6 step it serves, and drop what serves none.
-  (Claude, Dec 17)
 - [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says.** Dec 16
   (PR for the two archive faults): against ECMWF open data, run Dec 10 2025 00z, `previous_day7` summed over the eight
   sites, 6-h windows ending Dec 17 06z to Dec 18 00z: one matched the rule's run (16.3 against 16.0 mm), one the run a
@@ -138,24 +130,6 @@ process, advocate.
   §6 leaves out days a gauge's total fell by more than 0.10" (22 of 11,388 gauge-days); question 1 still scores
   them as zero, which can favour a dry forecast. Proposal: drop them from question 1 as well, in the same change.
   (Claude, Dec 15, 16)
-- [process] **Review depth is the same for every PR, and second passes cost about as much as first ones.**
-  Evidence (Dec 16, six PRs): a blind reviewer used roughly 200k to 360k tokens per PR across two passes.
-  What the first passes bought: a headline finding overturned (PR 27: the Loveland Basin result was the
-  gauge's 0.1" step), a wrong outside fact (PR 25: Winter Park's report clock), five errors and a better
-  test window (PR 26). What the second passes bought: confirmation, plus one safe-side item (PR 24) and two
-  one-clause points (PR 26). Aybars chose a lighter route twice the same day (the Aspen lane on the
-  coordinator's check; the rewording with a self-check) and nothing was lost. Proposal, for
-  `pipeline/REVIEW.md` Mode C: full blind review for anything that produces a number he acts on (scorers,
-  findings) or writes beside a live lane; coordinator's check for small lanes and text; a second pass only
-  when the revision changed logic the first pass did not see, otherwise the coordinator verifies the fixes.
-  Also: this file is far over its cap (~15); the Sunday review should merge or drop before anything is added.
-  (Claude, Dec 16)
-- [process] **Two Claude sessions revised the same PRs at once (Dec 16, PRs 31 and 32).** The PR monitor (`pipeline/REVIEW.md`)
-  pushed revision 1 on both while the Claude Code builders were doing the same fixes; the builders saw the moved
-  head before pushing and held back, so nothing collided, but one revision's work was thrown away and the two
-  limits (two rounds) could have been spent twice. The monitor did fire on a review comment and could push.
-  Proposal: one author side per PR, named in the PR body ("Revisions: Claude Code" or "Revisions: PR monitor");
-  the other only comments. (Claude, Dec 16)
 - [process] **A harvested case can't pass lint until someone else edits the playbook.** Dec 16, four cases:
   each worker's lint exited 1 on the same expected flags (orphan, uncited pattern, missing forecaster
   scorecard rows), because `sc-harvest` may not touch `playbook/`; the coordinator then applied the worker's
@@ -492,6 +466,9 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- Dec 19: [process] Backlog over its cap → cap dropped, stale items pruned instead (Aybars, Dec 19).
+- Dec 19: [process] Same review depth for every PR → full/light review levels (PR 45, Dec 17).
+- Dec 19: [process] Two sessions revised PRs 31 and 32 at once (Dec 16) → `sc-revising` lock (PR 73).
 - Dec 18: [process] Two Claude sessions revised PR 69 at once → `sc-revising` label lock in REVIEW.md Mode B (Aybars yes, Dec 18).
 - Dec 18: Jackson Tuesday-hold item closed at the verification (`live/jackson-2026-12-16`): holds happened (Alan: lift closures) with our 700 mb p90 at 35 kt and the summit's highest hour at 39 mph (~34 kt), gust 58 mph. P6's 40–50 kt flow line missed a frontal-squall hold; the gust-based claim (Alan, NWS) hit. P6 now carries an observed cold-front line: keep an expert gust-based hold call under the flow line.
 - Dec 17: weather.utah.edu SSL failures on GitHub runners: fix built on `build/utah-ssl` (first runner check after merge): the Python fetchers trust the emSign root (`pipeline/utah_ssl.py`, as `utah_get.sh` does), and `plumes` now ends red after its publish on any SSL or connection failure there instead of passing silently. The failures were intermittent (the afternoon of Dec 17 some runs still saved the 12z plumes), consistent with some runners lacking the emSign path.

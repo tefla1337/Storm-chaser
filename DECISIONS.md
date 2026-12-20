@@ -13,6 +13,12 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-19
+- Build the resort-snow cycle rarity table now (`pipeline/RARITY.md` §5; "yes, let's build it"). → `TODO.md`
+- Park the pooled test for share cells (re-read proposal 2) unless it would materially improve performance. → `TODO.md` C
+- Drop the gauge-step question (research item 4): the gauge-dependent verdicts stay "depends on the gauge step", neither a finding nor a clean bill. → `research/backtest.md`, `TODO.md`
+- IMPROVE.md has no fixed item cap; prune stale lines instead. Merged PR branches may be deleted (permanent data branches never). → `IMPROVE.md`
+
 ## 2026-12-18
 - One Claude session revises a PR at a time: the `sc-revising` label is the lock, checked and set before any revision, removed after the reply (proposed in IMPROVE.md after PR 69; "Yeah, go for it"). → `pipeline/REVIEW.md` Mode B "One reviser at a time"
 - The Feb 12–21 SLC trip does not use the Tier 1 (with Sarah) budget; it would count only if a very good stretch makes them extend it (TBD). → `live/season-2026-27.md` "Chases used"
