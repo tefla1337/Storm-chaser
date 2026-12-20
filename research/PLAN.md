@@ -43,6 +43,8 @@ coordinator, and the model is changed if that batch fails its gate.
 | 4 | Harvest: new cases | Opus 5.5 | Coordinator spot-checks 1 case in 5 against its sources |
 | 4 | Harvest: fill blank index columns from sources already read | Sonnet 5.5 | 10 rows checked |
 | 5 | Blind second forecasts | Same model as the daily scan | – |
+| 8 | Combining formula: design, reading batch 2 | Fable (`sc-analyst`) | Full review of §8 and §7 "Batch 2" before any fit |
+| 8 | Combining formula: snowfall pull, fit script, tests | Opus 5.5 (`sc-builder`); the fit itself where `private/` is staged | Tests pass; full review; frozen before batch 2's packets |
 
 ## 1. Backtest (the main one)
 **Goal:** replace anecdotes with counts. Compare what the models said 1 to 7 days ahead with what fell, for
@@ -668,6 +670,210 @@ D+3 sum (a sum beside a public day gives away the private one); errors are publi
 but not 30 independent storms in the 6"+ slice, so the first batch is a **description**; it is read once, written up
 in `research/backtest.md` ("Replay"), and the next batch size is set from what it shows. Known limits: the thinner
 inputs (above); the playbook was partly written from these seasons; one model; resort reports are resort numbers.
+
+### Batch 2: formula, forecaster and raw NBM on the same rows (design fixed Dec 20 2026, before the draw, any fit or any batch 2 row)
+Batch 1's text above stands as history; what this block does not change in §7 applies as written. It fixes the test
+and the leak check batch 1's reading asked for (`research/backtest.md`, "Replay", proposals 2 to 4) and adds §8's
+formula as a third forecast. **Not blind to batch 1:** size, mix, slices and the leak redesign were chosen knowing its
+published counts. **Gate:** §8's.
+- **Draw.** 60 replays, 20 per region, 11 storm / 6 light / 3 dry by §7's stratifier, seed 20261220, committed before
+  it runs; at least 4 of each region's 20 from 2023-24 (19% of the 894 eligible days), then as §7. Arithmetic (mine,
+  batch 1's rates): a storm replay gave one 6"+ storm (15 of 15), a light one 0.58 (7 of 12), a dry one none, so 33 +
+  18 + 9 replays give about 43 storms at 6"+, about 33 with an NBM pair (17 of 22 had one), and about 48 in the 3"+
+  slice (29 from 36), about 37 paired if pairs run alike. The dry days stay: a false alarm shows only there. Eligible
+  days are §7's plus, read from forecasts and the calendar only: the 06z run's NBM snowfall is stored (§8); the
+  packet's dates (D-2 to D+7) hold no Feb 29; D is 5+ days from every batch 1 pick of its region and every other batch
+  2 pick. No surprise set (picked on the outcome; 12 sessions for no test). No batch 1 row is pooled in.
+- **Packet `replay-v2`** = §7's plus NBM's own snowfall from the 06z run for mornings D+1 to D+3 (a live brief reads
+  it; batch 1's packets lacked it) and a machine-readable block of §8's inputs. The forecaster never sees the formula,
+  its range table or §8. `scrub_afd` also removes "weekend", "next week" and other week-position phrases, weekday
+  abbreviations in headers, and equinox and solstice times.
+- **Four row sets.** *Forecaster:* as §7. *Raw NBM:* §7's baseline, unchanged. *Formula:* written by script from the
+  frozen packet's block alone, with the coefficient set that never saw the row's season (§8 "Cross-fitting"), `source`
+  = replay-formula, after §8's freeze and before anything is scored. *F0:* raw NBM carrying §8's range table, for the
+  range cut only.
+- **Slices are unions of each comparison's own forecasts:** a row is in a comparison's 3"+ (6"+, 12"+) slice if the
+  report or either of its two most-likely numbers reached it, so neither contestant picks the rows and no third forecast
+  does (T1's slice never reads the forecaster). Cut (b) counts the three-way union, a description. Verdicts use the five sites with a confirmed report clock (Alta,
+  Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin); Winter Park, Snowmass and Copper are printed beside, a
+  description. Jackson Hole and Steamboat are the resort headline, as in batch 1.
+- **One statistic, matching the draw and counting storms.** For forecasts A and B on paired rows, d = A's absolute
+  error minus B's, in inches (a tie is 0). Rows are averaged within a replay; replays are weighted by the eligible
+  region-days of their region and stratum over the replays drawn there (as §7's reweighted range hit); T is the
+  weighted mean over replays holding a slice row. Its 90% interval comes from 10,000 resamples (seed 20261220) of
+  **storm clusters**: replays of any region with issue days within 2 days of each other, chained, are drawn together.
+  Coverage and the scorer's interval score are read the same way. No per-storm majority vote anywhere.
+- **Primary, named now: T1 = formula against raw NBM, 3"+ union slice, rows with an NBM pair** (exact tiling only; a
+row whose N is offset is never a pair). The 3"+ slice because
+  it holds about a third more storms than 6"+ and the number is given on every snow day; 6"+ is the first check on it.
+  **T2** = formula against forecaster, same slice, every scorable row of the five sites.
+- **What a result may be called** (all on archive NBM v4.1 to v4.3 and a thin packet):
+  1. *"The formula is the better starting point":* T1's interval wholly below 0; T2's not wholly above 0; in the 6"+
+     slice T1's estimate below 0 and T2's interval not wholly above 0; and `ROADMAP.md` §3's season check on T1 (all
+     three seasons count, at 10+ slice rows from 3+ clusters, and none is above 0). It supports one proposal to
+     Aybars: briefs start from the formula's number and the forecaster adjusts from there; its range joins only if cut
+     (a) clears it by (a)'s own coverage and interval-score criteria. `[backtest]`
+     evidence, `working` at most, rechecked on the live card.
+  2. *"No better than NBM":* T1's interval holds 0 or lies above it, and lies wholly above -0.5" (half an inch is a
+     whole-inch report's rounding; chosen before any result). The formula's number is dropped; F0's range is still
+     read (cut a).
+  3. *"Not decided":* anything else: a description, given with estimates, intervals and cluster counts. **A practical
+     reading, labelled as one,** may say which side of 0 T1 and T2 fell and in how many seasons; the only step it
+     supports is logging the formula as a scored model row beside the brief, changing no number in it, on Aybars's
+     yes.
+- **Secondary cuts, each with its interval; none can make result 1.** (a) *Ranges:* coverage of each row set's range
+  on the rows **its own most likely put at 3"+** (picked by the forecast, so a true 80% range holds 80% there; the
+  union slice is printed too, labelled as lowered by its membership), and the paired interval score of formula and of
+  F0 against the forecaster. "Too narrow" = coverage interval wholly below 80%. A table range that is not too narrow
+  and whose interval-score T lies wholly below 0 supports a proposal to take the brief's range from the table,
+  whatever the point number's result. (b) 6"+ and 12"+ membership counts for all three; T1 and T2 at 6"+. (c) *The
+  forecaster's move off NBM,* 6"+ paired rows: T (forecaster against NBM) where its number is 0.5"+ under NBM's, and
+  where 0.5"+ over; "the playbook pulls big days down" only if the under group's interval is wholly above 0. (d)
+  Seasons, regions and leads, and batch 1's proposal 7 recounts, as descriptions.
+- **Power, said before the draw: T1's power is unknown.** Intuition only, not T1's test: a sign count on about 37
+  paired clusters would need about two storms won in three (exact binomial, one-sided: 26 of 40 is P 0.04; 20 of 30,
+  0.05), and an edge of 55 to 60 in a hundred would not show, more so at 6"+. The size (60) and the 90% interval rest
+  on cost and Aybars's usable-this-season bar (Dec 17), not on this count. The interval's width in inches is unknown
+  until the batch's own spread exists, so none is promised;
+  result 2 needs its lower end within half an inch of 0 and may be out of reach. Batch 1's two forecasts
+  were level, so if the formula is level too, "not decided" is the likely result and cut (a) is where this batch is
+  most likely to say something. No further batch is needed before a result is stated.
+- **Leak check, redefined.** NBM and the formula cannot remember a storm: T1 needs no check; every cut holding the
+  forecaster does. After the rows are frozen, one separate session per packet fills a form: season guess, confidence,
+  clue; what it recalls of days 1 to 3 (an amount / their character / nothing); its packet-only guess of D+1 to D+3
+  snow at the stratifier's site. `recognized` = an amount or the character of the scored days from memory (batch 1: 0
+  and 7 of 48). `season_named` is logged and decides nothing. The guess column is filled; the scorer prints the leak
+  session's and the forecaster's share within 20% side by side, or "not computed". **Sensitivity table:** forecaster
+  cuts again without `recognized` and `in_sample` replays. Result 1 also needs T2's estimate there not above 0 when it
+  holds 20+ clusters; under 20 it prints "not separable" and result 1 says so. It can remove a reading, never make
+  one.
+- **Left out:** the cold arm (no playbook): 60 sessions, about 5 to 6 hours, for a question that changes nothing until
+  T1 and T2 are known; it is the follow-up if cut (c) fires. Also an arm handed the formula's number: measured on the
+  live card instead (§8).
+- **Scorer tests before any row is scored:** a ten-row and a two-row replay of one cell weigh the same; replays two
+  days apart in two regions are resampled together; a row enters a union slice on any one number; a formula row made
+  with its own season's set is refused; one seed, one interval; an unfilled leak form prints "not joined".
+
+## 8. Combining formula (design fixed Dec 20 2026, before any fit was run)
+**Why (Aybars, Dec 17):** batch 1 put the forecaster level with raw NBM on snow, both low on big days, ranges
+short of 80% where it snowed. He approved this shape: start from NBM, correct it, blend other inputs with stated
+weights, build the range from past misses. It is fitted on the stored archive against the resort record, never on
+replay rows, frozen, then tested in batch 2 (§7). **Gate:** it can change the snow number and range in every brief and
+the Colorado 6"+ day call; next reviewed ~Jan 10. **Written from** file listings, headers, coverage counts and NOAA
+index files; no error, bias, hit rate or fitted value was computed and no observation opened. **Not blind to**
+published numbers: batch 1's Tables R1 and R2; the short-range descriptions (HRRR's snowfall high at the Colorado
+resorts, low at Alta, resorts far apart); "Backtest beside the live card" (NBM's middle number reached 6" at 12:1 on
+29% of seven resorts' 6"+ mornings a day out). They shaped the knots at 6" and 12", the per-site scale and the weight
+put on the range.
+- **Target.** §7's row: resort-reported snow at one site for morning D+1 (lead 1) or D+2 and D+3 summed (lead 2),
+  issued as at 9:30 am MT on D, against the private record's reported mornings (so Jackson Hole's and Steamboat's
+  numbers are for the headline, not Rendezvous Bowl or the summit stake). **Snow only:** graded first (`DECISIONS.md`,
+  Dec 17); NBM's water already has a percentile range. **Leads to D+7: a later amendment:** no replay row tests them
+  and GFS is refused past lead 2; the pull below runs to 168 h so none is repeated.
+- **Inputs: what the archive stores at issue, one stated run each.**
+  | Input (summed over the row's mornings) | Run "last before 9:30 am MT on D" | Stored | Rung |
+  |---|---|---|---|
+  | N: NBM snowfall (ASNOW, deterministic) | 06z of D, §7's baseline run; never the 00z fallback | **no**: a forecast-only pull first (six seasons, eight sites, 6 h periods to f168, 1 h to f036). Records seen in the 06z core index on one day in each of five seasons (Dec 20); 2024-25 by `replay.py` | all |
+  | W: NBM water, core 6 h totals | 07z of D | six seasons | F3 |
+  | IFS 0.25, GEM, GFS water | 00z of D or older, §1's check counted from D | from Feb 3 2024 (IFS); late Jan 2024 (GEM, GFS) | F3 |
+  | HRRR water, §6's cell at the resort | 00z of D (the 12z run's posting time is known only file by file) | six seasons; lead 1 only | F3 |
+  N uses the periods that tile the report morning exactly where they can (then it is §7's baseline), else the nearest 6 h
+  periods, four per report morning (eight at lead 2), offset printed (Alta's lead 2 one hour late, Grand Targhee's two hours early). Winter Park,
+  Snowmass and Copper use the assumed 5 am morning: fitted, labelled, in no verdict. **Not used:** NBM's water
+  percentiles; 700 hPa temperature and wind (stored at lead zero only, and the weather that happened is never a
+  predictor); month. Faults carried: IFS's doubled water at leads 4 to 6 through Feb 26 2024 is outside these leads
+  and bars those runs from a longer-lead version; GFS enters lead-1 rows only; GEM's wet Targhee is met by F3's
+  rescaling.
+- **The ladder: four candidates, declared now; no other is tried.**
+  - **F0** = N. **F1** = k × N, one k per site and lead (16 numbers): where the stake sits against the grid point.
+  - **F2** = k × g(N): g(N) = N to 3", then a line through 6 × r6 at 6" and 12 × r12 at 12", N × r12 above; r6, r12
+    per region (6 numbers), with r12 ≥ r6 / 2 so g never falls (the fit's grid skips other pairs). This is where an
+    under-call of big days is corrected, if the archive shows one.
+  - **F3** = F2 with N first moved toward the other models. C = plain mean of the members' water (IFS, GEM; at lead 1
+    also GFS and HRRR), each first rescaled so its total equals W's at that site and lead over the same rows (the
+    training seasons' rows where W and that member are both complete; forecast against forecast). N' = N × ((1 - w)W
+    + wC) / W where W is 0.05"+; where W is under 0.05" (zero included), N' = the larger of 0 and N + 12 × w × (C - W).
+    One w per region (3 numbers) between 0 and 0.5, since NBM already contains these models; k and r stay F2's. Equal
+    members: two seasons and a third cannot separate three correlated models. A row without two members
+    covering all its mornings takes F2's number, flagged.
+  At most 25 fitted numbers. **Pooling, from counts alone before any fit:** a number needs 40 fit rows from 20 storm
+  blocks (§6's, wet = N of 1"+ at a site of the region) where it acts (N of 1"+ for k, 3"+ for r6, 9"+ for r12), else
+  it is pooled one level up (site, region, all). k and r are held between 0.5 and 2; one on a bound is reported.
+- **Loss: mean absolute error over every fit row, dry days included.** Not squared: reports are whole inches with a
+  long upper tail, squared error would hand the fit to a few 20" days, and the absolute loss aims at the median, which
+  is what "most likely" means. **Under-calls and false alarms weigh the same in the number, on purpose:** the
+  asymmetry Aybars acts on (a missed great storm is the worse error, `ROADMAP.md` §3) is carried by the odds of 6"+ below,
+  not by shading the number up. Fitted on a fixed grid (steps of 0.05, fixed order, until none moves): a rerun gives
+  the same numbers.
+- **Picking the rung on out-of-season error only.** Fit seasons 2022-23 to 2025-26 (after the July 2022 patch), §1's
+  ski days; F3's w on rows from Feb 3 2024. Each season in turn is left out, the candidate fitted on the rest and its
+  error taken on the left-out season. A rung replaces the one below only if its pooled left-out error is 5%+ lower (a
+  choice, not tuned) and not higher in any season that counts (§3: 10+ rows of N 1"+ from 3+ blocks); else the lower
+  rung stands, and F0 can win. Every candidate's error by season is published. The chosen formula is also run on
+  2020-21 and 2021-22, a description of older NBM, not a test.
+- **Range, from the formula's own out-of-season misses.** Each fit row has a left-out prediction P and a report R. By
+  band of P (under 1", 1 to 3", 3 to 6", 6 to 12", 12"+) and lead, regions pooled: the 10th, 25th, 50th, 75th and 90th
+  percentiles of R / P. Range = P × the 10th and 90th. Odds of 6"+, 12"+, 18"+ are frozen as rates, not derived from
+  the percentiles: for each lead and each P on a grid of 1" to 30" in 0.5" steps, the share of its band's ratios with
+  P × ratio at or over the bar, within 5 to 95%; `apply` rounds P to the nearest grid step (halves up, over 30" to 30"). The under-1" band stores R itself, in inches: its range is
+  R's 10th and 90th and its odds the share of R at or over the bar, same limits. The 25th and 75th give a likely band
+  from the same table, so the likely band and odds proposed for the briefs (a separate change, not decided here) would
+  need no second fit. A band needs 100 rows from 40 blocks (ten a tail); a short ratio band merges with the ratio band below (1 to 3" with
+  3 to 6", the one above), then across leads; the under-1" band merges only across leads, never with a ratio band. F0 gets the same table.
+- **Cross-fitting: no batch 2 row's season touches the formula that predicts it.** Batch 2 draws from 2023-24 to
+  2025-26, which the fit uses. So the whole recipe (pooling, fit, rung, range table) runs four times: on all four
+  seasons (the set a brief would use) and with each of those three removed; a batch 2 row is predicted by the set
+  lacking its season. Rungs may differ between sets, which is reported; "the formula" in §7 is this recipe. Cost: each
+  tested set rests on three seasons (F3 on two at most), less than the live one.
+- **Freeze.** One commit on `replay-data` `formula/` before batch 2's packets are built: the script's `main` SHA,
+  pooling counts, four coefficient sets and range tables, the error table, a sha256 manifest; §7's reading quotes its
+  hash. A later fix is a new label, and both are scored.
+- **Private data.** The fit runs only where `private/` is staged (`CLAUDE.md`) and refuses without `--reviewed`.
+  Published: coefficients, percentile and odds-rate tables, counts, error aggregates. No row or residual; observed amounts only as
+  §7 allows.
+- **Inputs the archive lacks** (the Utah Snow Ensemble's GEFS and ECMWF family means, OpenSnow's model, RRFS): none
+  enters by feel. One enters only as its own capped-w term, by a dated amendment here, once its own scorecard table
+  holds 30 rows in 30 storms at 3"+ with an NBM pair, w fitted leaving each storm out in turn. Each Utah family is its
+  own term, never one blended middle (Aybars, Dec 18); a reading labelled unverified stays out. Experts' numbers never
+  enter: they are judgments, scored beside ours, and weighing them is the forecaster's job.
+- **The forecaster** keeps the call; the formula gives a starting number, range and odds. To keep the adjustment
+  measurable the formula is logged as its own model row (`source` = formula, `method` = the frozen label) on the
+  system row's site and mornings, the scorer prints system minus formula and which was closer by storm, and the method
+  version is bumped the day a brief starts from it (`pipeline/SCAN.md`, "Method version"). None of it is built here:
+  no playbook, `SCAN.md` or pipeline file changes with this design.
+- **Limits known now.** Archive NBM is v4.0 to v4.3; briefs read v5.x, so a fitted k or r may not carry over and only
+  live rows can show it. Seasons and NBM versions split almost alike. The other models have two seasons and a third,
+  one the warm outlier. Two sites are fitted to a headline; a quarter of the record is estimated and left out.
+  Neighbouring lead-2 rows share a morning (hence blocks). The range steps at band edges.
+- **Rejected, for a reviewer to attack.** Fitting on replay rows. Squared error, or a loss that leans high (a cost
+  choice hidden in the number). Per-model fitted weights or a regression on all inputs (more numbers than two seasons
+  carry). One formula with batch 2's days and a buffer cut from the fit (the same winter stays on both sides, and it
+  takes about half a region's December to March days: 20 windows of about a week in 298, mine). NBM water times a
+  fitted snow ratio (not the number batch 2 calls raw NBM). A temperature or flow term (no stored forecast). A 12"+
+  model (too few days; the odds carry it). A range from the forecaster's misses (about 100 storms a slice: four to
+  five batches).
+- **Tests before any fit is read:** `coverage` prints counts only; an estimated or missing morning is in no fit row; a
+  left-out prediction never uses its season; same inputs, byte-identical output; a number under its count is pooled; g
+  never falls (r6 = 2 with r12 under 1 refused); W = 0 with C at 0, below, equal to and above W gives N' ≥ 0; a
+  member's rescaling uses only rows it shares with W in its training seasons; the under-1" band's range is in inches;
+  w stays in 0 to 0.5; a one-member row falls back to F2; a 00z fallback run gives no row; `apply` reads the packet
+  block only; a short band merges, the under-1" band never into a ratio band; odds stay within 5 to 95% and come from the frozen
+  rate table, P = 7.24" reading the 7" row; T1's slice ignores the forecaster's number; a lead-2 offset row uses eight
+  periods and is no NBM pair.
+- **Order of work after this merges** (code steps are PRs; full review for the fit script, the scorer changes and the
+  reading):
+  1. `sc-builder` (Opus): the NBM snowfall pull, a new product of `blend_archive_fetch.py`; one week first to size it,
+     then six seasons on Actions (about 2 worker hours; runner time not sized).
+  2. `sc-builder`: `pipeline/formula_fit.py` (`coverage`, `fit`, `apply`) and its tests (about 4 hours, 2 more for
+     review rounds).
+  3. `sc-builder`: batch 2 in `replay.py`: draw, packet v2, scrubs, leak form, cluster statistic, three-way tables
+     (about 4 hours).
+  4. Coordinator, where `private/` is staged: `coverage`, `fit --reviewed`, the freeze (under an hour).
+  5. Picker, then packets, frozen and hashed (script time).
+  6. Forecasts: 60 fresh sessions of the daily brief's model (5 to 6 hours at batch 1's rate), then 60 leak sessions
+     (about 2).
+  7. Formula rows by `apply`; scoring where `private/` is staged (under an hour).
+  8. `sc-analyst` (Fable): the reading in `research/backtest.md` (about 2 hours). About 20 to 24 worker hours in all.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

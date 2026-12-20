@@ -14,6 +14,8 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-20
+- Combining formula (PR 76 design): pull six seasons of NBM snowfall forecasts for the fit ("probably a good idea to pull the NBM snowfall numbers"); no fixed odds of 6"+ makes a Colorado day a GO, the brief gives the odds and the day is judged in context ("6 to 8 inches on a boilerplate crust skis very differently than 6 to 8 inches on a soft base"); Jackson Hole and Steamboat are fitted to the resort headline for now, not Rendezvous Bowl or the summit stake ("that's fine"). Said the evening of Dec 19 MT. → `research/PLAN.md` §8
+- If batch 2 reads "not decided", log the combining formula live as a scored model row beside the brief, changing no number in the brief ("2. Yes then"; the evening of Dec 19 MT). → `research/PLAN.md` §7 "Batch 2", result 3
 - Brief snow amounts add a likely band (even chance, ~25th–75th) and the odds of 6", 12" and 18"+, both derived from the logged range and most likely by a fixed rule; the 80% range stays (decision card "How should the brief show snow ranges"). Making forecasts more accurate, so ranges narrow honestly, is a high priority ("very important to me"). → `playbook/method.md` §4, `pipeline/SCAN.md` writing rules
 
 ## 2026-12-19
