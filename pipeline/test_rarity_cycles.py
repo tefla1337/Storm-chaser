@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Tests for rarity_cycles.py (run: python3 pipeline/test_rarity_cycles.py). Synthetic fixtures only."""
+import contextlib, datetime as dt, io, json, os, pathlib, sys, tempfile
+sys.path.insert(0, os.path.dirname(__file__))
+import rarity_cycles as rc
+
+D = dt.date
+FAILS = []
+
+
+def ok(cond, what):
+    if not cond:
+        FAILS.append(what)
+        print("FAIL", what)
+
+
+def rows_from(resort, start, codes, est="no"):
+    """codes: list of snow_in strings; None = no row that day; ("yes", "4") = a row with that estimated value."""
+    out, d = [], start
+    for c in codes:
+        if c is not None:
+            e, s = c if isinstance(c, tuple) else (est, c)
+            out.append({"resort": resort, "date": d.isoformat(), "snow_in": s, "estimated": e})
+        d += dt.timedelta(days=1)
+    return out
+
+
+def cycles(codes, start=D(2023, 1, 1)):
+    days, *_ = rc.build_days(rows_from("R", start, codes))
+    return rc.cycles_for(days["R"])
+
+
+# --- a. report mornings, dry, gaps, duplicates ---
+ok(rc.classify_row({"estimated": " No ", "snow_in": "4"}) == (rc.ACTIVE, 4.0), "a: estimated ' No ' is a report")
+for e in ("yes", "unknown", ""):
+    ok(rc.classify_row({"estimated": e, "snow_in": "4"})[0] == rc.GAP, f"a: estimated {e!r} is a gap")
+for s in ("T", "trace", " TRACE "):
+    ok(rc.classify_row({"estimated": "no", "snow_in": s}) == (rc.DRY, 0.0), f"a: {s!r} is dry 0")
+ok(rc.classify_row({"estimated": "no", "snow_in": "0.9"})[0] == rc.DRY, "a: 0.9 is dry")
+ok(rc.classify_row({"estimated": "no", "snow_in": "1.0"})[0] == rc.ACTIVE, "a: 1.0 is active")
+for s in ("", "abc", "-2", "nan", "1e3"):
+    ok(rc.classify_row({"estimated": "no", "snow_in": s})[0] == rc.GAP, f"a: snow {s!r} is a gap")
+dup = rows_from("R", D(2023, 1, 1), ["5", "5"]) + rows_from("R", D(2023, 1, 1), ["5", "7"])
+days, ident, confl, _ = rc.build_days(dup)
+ok((ident, confl) == (1, 1), "a: duplicate counts identical 1, conflicting 1")
+ok(days["R"][D(2023, 1, 1)] == (rc.ACTIVE, 5.0), "a: identical duplicate counts once")
+ok(days["R"][D(2023, 1, 2)][0] == rc.GAP, "a: conflicting duplicate is a gap")
+# a date with no row is a gap: two missing days inside an active run exclude the cycle (see d)
+c = cycles(["4", None, None, "4"])
+ok(len(c) == 1 and c[0]["gaps_inside"] == 2, "a: dates with no row are gap mornings")
+
+# --- b. seasons ---
+ok(rc.season_of(D(2025, 6, 30)) == 2024 and rc.season_of(D(2025, 7, 1)) == 2025, "b: season turns Jul 1")
+ok(rc.season_name(2025) == "2025\u201326" and rc.season_name(1999) == "1999\u201300", "b: season names")
+# a season's walk stops at its last report: Jun 29 active, Jul 1 active -> two seasons, two cycles
+c = cycles(["4", "0", "4"], start=D(2023, 6, 29))
+ok(len(c) == 2 and {x["season"] for x in c} == {2022, 2023}, "b: cycles do not cross Jul 1")
+
+# --- c. cycles ---
+c = cycles(["4", "0", "0", "3", "0", "0", "0", "5"])
+ok(len(c) == 2 and c[0]["total"] == 7.0 and c[0]["length"] == 4, "c: two dry mornings keep it open; three close")
+c = cycles(["4", "0", ("yes", "9"), "0", "3"])
+ok(len(c) == 1 and c[0]["total"] == 7.0, "c: a gap is skipped in the dry count (dry, gap, dry stays open)")
+c = cycles(["4", "0", ("yes", "9"), ("yes", "9"), ("yes", "9"), ("yes", "9"), "0", "3"])
+ok(len(c) == 1, "c: gaps never close a cycle")
+c = cycles(["4", "0.5", "T", "3"])
+ok(c[0]["total"] == 7.0 and c[0]["length"] == 4, "c: dry mornings add 0 to total, count in length")
+c = cycles(["0", "4", "3", "0"])
+ok(len(c) == 1 and c[0]["first"] == D(2023, 1, 2) and c[0]["last"] == D(2023, 1, 3), "c: ends on last active day")
+c = cycles(["0", "4", "3"])
+ok(len(c) == 1 and c[0]["total"] == 7.0, "c: open at season's last report ends there")
+
+# --- d. gaps ---
+c = cycles(["4", ("yes", "9"), "4"])
+ok(c[0]["gaps_inside"] == 1, "d: one gap inside counted")
+c = cycles(["0", "0", "0", "4", ("unknown", "1"), "0", ("yes", "1"), "4", "0", "0", "0"])
+ok(c[0]["gaps_inside"] == 2, "d: gaps inside counted in total, not in a row")
+c = cycles(["0", ("yes", "1"), ("yes", "1"), "0", "4", "4", "0", "0", "0", "0"])
+ok(c[0]["flag_gaps"] == 2, "d: two gaps in the three days before -> flag count 2")
+c = cycles(["0", "0", "0", "4", "4", "0", ("yes", "1"), "0", "0"])
+ok(c[0]["flag_gaps"] == 1, "d: one gap around")
+
+# --- e. ranked set (via summarise) ---
+def cyc(season, first, total, gaps=0, flag=0, length=2):
+    return {"season": season, "first": first, "total": total, "gaps_inside": gaps, "flag_gaps": flag,
+            "length": length}
+
+
+s = rc.summarise([cyc(2023, D(2023, 11, 15), 6.0), cyc(2023, D(2024, 4, 15), 8.0), cyc(2023, D(2023, 11, 14), 9.0),
+                  cyc(2024, D(2024, 4, 16), 9.0), cyc(2023, D(2024, 1, 5), 5.9), cyc(2023, D(2024, 1, 6), 20.0, gaps=2),
+                  cyc(2023, D(2024, 1, 9), 12.0, gaps=1, flag=2)], {2023})
+ok(s["n"] == 3, "e: 6.0 kept, 5.9 out, Nov 15 and Apr 15 in, Nov 14 and Apr 16 out, gaps>1 out")
+ok(s["excluded_for_gaps"] == 1 and s["flagged"] == 1, "d: excluded and flagged counts")
+s2 = rc.summarise([cyc(2023, D(2024, 1, 1), 10.0), cyc(2026, D(2027, 1, 1), 10.0)], {2023})
+ok(s2["n"] == 1, "e: only the given (complete) seasons")
+
+# --- f. percentile ---
+ok(rc.rank(10, [5, 10, 10, 20]) == 50.0, "f: ties count half")
+ok(rc.rank(25, [5, 10]) == 100.0 and rc.rank(1, [5, 10]) == 0.0, "f: above all / below all")
+S = [5, 10]
+rc.rank(7, S)
+ok(S == [5, 10], "f: ranking does not add to the set")
+
+# --- g. cuts and labels ---
+S = [float(x) for x in range(1, 101)]      # rank(x) = x - 0.5
+cuts = rc.cuts_for(S)
+ok(cuts == {"notable": 76.0, "rare": 91.0, "very rare": 98.0}, f"g: cuts on 1..100 {cuts}")
+ok(rc.cut_for(97, [6.0, 7.0]) is None, "g: no member reaches 97 -> none")
+ok(rc.cut_for(75, [6.0, 7.0]) == 7.0, "g: 75 on two cycles")
+ok([rc.label(x, cuts) for x in (98, 97.9, 91, 76, 75.9)] == ["very rare", "rare", "rare", "notable", "common"],
+   "g: labels at and between cuts")
+ok(rc.label(50, {"notable": None, "rare": None, "very rare": None}) == "common", "g: no cuts -> common")
+
+# --- h. season check ---
+cs = [cyc(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9, 10), (13, 8))] + \
+     [cyc(2021, D(2022, 1, d), t) for d, t in ((1, 40), (5, 12), (9, 6))] + \
+     [cyc(2022, D(2023, 1, d), t) for d, t in ((1, 50), (5, 7))]
+s = rc.summarise(cs, {2020, 2021, 2022})
+ok(s["season_check_seasons"] == 2 and s["median_best"] == 35 and s["median_third_best"] == 8,
+   "h: seasons with 3+ ranked cycles; medians of best and third-best")
+ok(s["season_check_left_out"] == ["2022\u201323"], "h: season with <3 listed as left out")
+
+# --- end to end: CSV with BOM, complete seasons, without 2025-26, no leaks ---
+def season_rows(resort, year, totals, est="no"):
+    """One season: a dry Nov 1 – Mar 31 with cycles of two active days (t/2 each) every 10 days from Dec 1."""
+    codes = ["0"] * 151
+    for i, t in enumerate(totals):
+        codes[30 + 10 * i] = f"{t / 2:g}"
+        codes[31 + 10 * i] = f"{t / 2:g}"
+    return rows_from(resort, D(year, 11, 1), codes, est)
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    rows = []
+    base = [7.3, 9.1, 11.7, 13.9, 15.5, 17.7, 21.3, 25.1]
+    for y in (2021, 2022, 2023, 2024):
+        rows += season_rows("Alpha", y, [x + (y - 2021) * 0.2 for x in base])
+    rows += season_rows("Alpha", 2025, [41.3, 45.9, 49.7, 53.1])         # outlier season moves the cuts
+    rows += season_rows("Alpha", 2026, [99.9, 99.9, 99.9])                # current season (today 2026-12-20)
+    rows += season_rows("Beta", 2024, [8.3, 10.5])
+    p = t / "resort_daily_snow.csv"
+    with p.open("w", encoding="utf-8-sig", newline="") as fh:
+        fh.write("resort,date,snow_in,estimated\r\n")
+        for r in rows:
+            fh.write(f"{r['resort']},{r['date']},{r['snow_in']},{r['estimated']}\r\n")
+    days_txt = {r["date"] for r in rows} - {"2026-12-20"}    # the run date is printed on purpose
+    out = t / "out"
+    res = rc.run([str(p)], str(out), D(2026, 12, 20))
+    a = res["Alpha"]
+    ok(a["all"]["seasons"] == ["2021\u201322", "2022\u201323", "2023\u201324", "2024\u201325", "2025\u201326"],
+       "b: complete seasons only (2026-27 left out); BOM header read")
+    ok(a["all"]["n"] == 36 and a["without_2025_26"]["n"] == 32, "i: without 2025-26 drops that season")
+    ok("2025\u201326" not in a["without_2025_26"]["seasons"], "i: season left out entirely")
+    ok("very rare" in a["cuts_differ"], "i: cut move over 1.0 marked")
+    ok(res["Beta"]["all"]["cuts"]["very rare"] is None, "g: small set -> none")
+    md = (out / "resort_cycles.md").read_text(encoding="utf-8")
+    js = (out / "resort_cycles.json").read_text(encoding="utf-8")
+    ok("none (set too small)" in md, "g: md says none (set too small)")
+    ok("fewer than 3 cycles" in md, "g: md warns when very rare rests on <3")
+    ok("RARITY.md" in md and "2026-12-20" in md and "resort_daily_snow.csv" in md and str(t) not in md,
+       "header: pointer, run date, file name not path")
+    ok("Cut moves more than 1.0" in md, "i: md marks the resort")
+    leaked = [d for d in days_txt if d in md or d in js]
+    ok(not leaked, f"no fixture dates in outputs: {leaked[:3]}")
+    allowed = set()
+    for r in res.values():
+        for k in ("all", "without_2025_26"):
+            s = r[k]
+            allowed |= {v for v in s["cuts"].values() if v is not None}
+            allowed |= {s["median_best"], s["median_third_best"]}
+    allowed.discard(None)
+    totals = {round(x + (y - 2021) * 0.2, 4) for x in base for y in range(2021, 2025)} | \
+             {41.3, 45.9, 49.7, 53.1, 99.9, 8.3, 10.5}
+    leaked_tot = [x for x in totals - allowed if f"{x:.1f}" in md or json.dumps(x) in js]
+    ok(not leaked_tot, f"no per-cycle totals beyond the aggregates: {leaked_tot[:5]}")
+    # refuse --out inside private/
+    for bad in (t / "private" / "x", t / "Private"):
+        try:
+            rc.run([str(p)], str(bad), D(2026, 12, 20))
+            ok(False, f"refuses out {bad}")
+        except SystemExit:
+            ok(not bad.exists(), f"refused out {bad} writes nothing")
+    # --check prints aggregates only, never a row or date
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc.main(["--check", "--inputs", str(p)])
+    txt = buf.getvalue()
+    ok("columns resort_daily_snow.csv: resort, date, snow_in, estimated" in txt, "check: column names")
+    ok("Alpha: " in txt and "duplicate resort-dates: identical 0, conflicting 0" in txt, "check: aggregates")
+    ok(not [d for d in days_txt if d in txt], "check prints no dates")
+    ok("2021\u201322 151" in txt, "check: report mornings per season")
+    # missing column refused
+    q = t / "bad.csv"
+    q.write_text("resort,day,snow_in,estimated\n", encoding="utf-8")
+    try:
+        rc.read_rows([str(q)])
+        ok(False, "missing column refused")
+    except SystemExit:
+        pass
+
+if FAILS:
+    print(f"rarity_cycles: {len(FAILS)} failed")
+    sys.exit(1)
+print("rarity_cycles: all tests pass")
