@@ -77,9 +77,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       "Ridge-topping jet" needs a second case. Recheck `model-trust.md` size. Review-value check (`IMPROVE.md`).
       Update forecaster cards (`playbook/forecasters/` "Calibration so far") from expert scores (scorecard,
       "Experts and outside models").
-- [ ] **Approved Dec 19, next build job (Claude Code, on his PC for `private/`; full review, a definition):** resort-snow cycle rarity
-      (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
-      then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
+- [ ] **Approved Dec 19, next build job (Claude Code, on his PC for `private/`; full review, a definition):** resort-snow rarity
+      in fixed 3-, 5- and 7-day windows (`pipeline/RARITY.md` §5, "Changed again: fixed windows"): built and run
+      Dec 20 (table on `research-data` `rarity/`). Next: point `SCAN.md` "Rarity" and `decide.md` §6 at it
+      (`window_for()` picks the window; full review).
       Open from PR 50's review: the rarity labels reuse the climo cuts on a different population (6"+ resort
       cycles vs SNOTEL/Collins events), so check that "rare" means the same in both.
 - [ ] **Next PR that edits `pipeline/REVIEW.md` (full review):** its weekly step 2 still says keep IMPROVE at "≤ ~15"
