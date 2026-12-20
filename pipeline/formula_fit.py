@@ -8,11 +8,14 @@ only (the loaders it reuses read CSV); no network.
   fit      --rd RD --private DIR --out OUT --reviewed [--main MAIN] [--label L]
                                                        the whole recipe four times (CROSS-FITTING); writes only
                                                        coefficients, tables, counts, error aggregates and a sha256
-                                                       manifest. Refuses without --reviewed or without both files.
+                                                       manifest. Refuses without --reviewed, without both files, or
+                                                       while a fit season's NBM snowfall pull is unfinished (a run-day
+                                                       of Nov 1 to Apr 30 neither stored nor logged as a gap).
   apply    --packet P.json --coef SET.json --picks picks.csv --out OUT.csv
                                                        formula and F0 rows for one packet, from its machine-readable
                                                        block (PACKET_BLOCK_SCHEMA) and one frozen set only; refuses a
-                                                       set whose seasons include the row's season.
+                                                       season that is not a batch 2 season exactly as written
+                                                       ("2024-25"), and any set but the one lacking that season.
 RD = a checkout of research-data (blend/asnow, blend/core, backtest/prev, hrrr); MAIN = a checkout of this repo
 (pipeline/obs.json, research/hrrr_points.json); DIR = the untracked private/ folder (CLAUDE.md): resort_daily_snow.csv
 and resort_daily_snow_wy_ut.csv, read with replay.read_resort (estimated=no is a report; anything else, or a blank,
@@ -57,7 +60,10 @@ LADDER (declared in PLAN; no other is tried). Inches of snow; water in inches.
   N' = N x ((1 - w)W + wC) / W where W >= 0.05", else max(0, N + 12 w (C - W)). w per region in 0..0.5. A row with
   fewer than two members covering all its mornings, or no W, takes F2's number and is flagged (f3_fallback). Rows
   before Feb 3 2024 take F2's number too, flagged, in the fit and in left-out predictions ("F3's w on rows from Feb 3
-  2024"; read as the domain of F3, so it is fitted and tested on the same kind of rows).
+  2024"; read as the domain of F3, so it is fitted and tested on the same kind of rows). The archive's first IFS
+  row is D = Feb 5 2024 (research-data cdd6b67, checked at Alta), so lead-1 rows of Feb 3 and 4 run F3 on GEM, GFS
+  and HRRR alone. apply cannot enforce the Feb 3 2024 cut, since the packet block holds no date; batch 2 does not
+  reach it (its eligible days need IFS, replay.ELIG_LEADS).
   At most 25 fitted numbers (16 k + 6 r + 3 w); the fit stops if more would be fitted.
 
 POOLING (from counts alone, on the training rows of each fit, before it runs). A number needs POOL_ROWS (40) rows from
@@ -65,9 +71,14 @@ POOL_BLOCKS (20) storm blocks where it acts: N >= 1" for k, 3" for r6, 9" for r1
 N >= 1" among the rows F3 acts on. Storm blocks (§6's): per region and lead, over issue days with a fit row, a day is
 wet if any site of the region has N >= 1" at that lead; each run of consecutive wet days is one block, each run of
 dry days one block, a day without a row ends a run; "storm blocks" counts the distinct blocks holding the qualifying
-rows. Short at its own level, a number is pooled one level up: k site -> region (the region's short sites share one
-k per lead) -> all (every still-short site of that lead shares one); r6, r12, w region -> all. Short even at "all":
-not fitted, held at its neutral value (k = r = 1, w = 0) and reported.
+rows. Short at its own level, a number is pooled one level up (PLAN: site, region, all). k: the region's short sites
+share one k per lead if their rows are enough; else, if the region has a site with its own k, they take a k fitted on
+every row of the region at that lead ("k|<region>:rows|L<lead>"); else they go to "all", where every still-short site
+of that lead shares one k if their rows are enough, else takes a k fitted on every row of that lead
+("k|all:rows|L<lead>"). r6, r12, w: the short regions share one number if their rows are enough, else take one fitted
+on every region's rows ("<kind>|all:rows"; for w, every row F3 acts on). A number fitted on a wider level's rows is
+fitted on all of them, the rows of sites or regions that keep their own number included (those rows move only it).
+Only a number short on every row of its kind is not fitted: held at its neutral value (k = r = 1, w = 0), reported.
 
 LOSS AND SEARCH. Mean absolute error over every fit row, dry days included (math.fsum). Fixed grid of 0.05 steps
 (k, r in 0.5..2, w in 0..0.5) from k = r = 1, w = 0; parameters in a fixed order (k by lead then site order, r6 and
@@ -87,7 +98,9 @@ P = N). Bands of P: under 1", 1-3, 3-6, 6-12, 12+; per lead, regions pooled. Rat
 blocks ("ten a tail" read as the reason for 100: ten rows beyond each of the 10th and 90th, not a second count). A
 short ratio band merges with the ratio band below (1-3 with 3-6, the one above), repeatedly, highest short band first,
 until none is short or the lead's ratio bands are one; still short, it pools with the same bands of the other lead;
-still short, it is used and marked short. The under-1" band merges only across leads. Merged bands share one entry.
+still short, it is used and marked short. The under-1" band merges only across leads. Bands merged within a lead
+share one entry. Across leads it is one-sided: a short group takes the other lead's rows of the same bands into its
+own entry, and the other lead keeps its own entries unless it is short too.
 Odds of 6, 12, 18": per lead and P on the 1..30" grid (0.5" steps), the share of the band's ratios with P x ratio >= the
 bar, clipped to 5..95%; the under-1" band: the share of R >= the bar, same clip. apply rounds P to the nearest grid
 step (halves up; over 30" reads 30"); P under 1" reads the under-1" band. Range = P x the 10th and 90th (under 1": R's
@@ -261,6 +274,25 @@ def load_asnow(rd, seasons):
                 e["cycles"].add(r["cycle_utc"])
                 e["vals"][(r["site"], int(r["lead_start_h"]), int(r["lead_end_h"]))] = \
                     float(r["asnow"]) if r["asnow"] != "" else None
+    return out
+
+
+def asnow_accounting(rd, asnow, seasons):
+    """{season: (run-days expected, stored, logged as gaps, unaccounted)}. Expected = the pull's season
+    (blend_archive_fetch.season_days, Nov 1 to Apr 30); stored = run-days in blend/asnow/<season>.csv (any run);
+    gaps = run-days blend/asnow/<season>-log.csv marks "gap". Unaccounted run-days mean the pull has not finished."""
+    import blend_archive_fetch as baf
+    out = {}
+    for s in seasons:
+        exp = set(baf.season_days(s))
+        stored = exp & set(asnow)
+        gaps = set()
+        log = pathlib.Path(rd) / "blend" / "asnow" / f"{s}-log.csv"
+        if log.exists():
+            with log.open(newline="") as fh:
+                gaps = {dt.date.fromisoformat(r["run_date"]) for r in csv.DictReader(fh) if r["status"] == "gap"}
+        gaps = (gaps & exp) - stored
+        out[s] = (len(exp), len(stored), len(gaps), len(exp - stored - gaps))
     return out
 
 
@@ -548,27 +580,24 @@ def count_at(rows, thr):
     return len(rs), len({r["block"] for r in rs})
 
 
-def enough(rows, thr):
-    n, b = count_at(rows, thr)
-    return n >= POOL_ROWS and b >= POOL_BLOCKS
-
-
 def pooling(train, scales=None):
     """Group names per number, from counts on the training rows: {"k": {(site, lead): name|None}, "r6": {region:
-    name|None}, "r12": ..., "w": ...} and a report [(kind, who, level, rows, blocks)]. None = held neutral."""
-    out = {"k": {}, "r6": {}, "r12": {}, "w": {}}
+    name|None}, "r12": ..., "w": ..., "wide": {name: (kind, lead, region)}} and a report [(kind, who, level, rows,
+    blocks)]. None = held neutral (short even on every row of its kind). A name in "wide" is fitted on every row of
+    its level (lead None for r and w; region None = all regions), not only on the rows it predicts (POOLING)."""
+    out = {"k": {}, "r6": {}, "r12": {}, "w": {}, "wide": {}}
     rep = []
 
     def note(kind, who, level, rows, thr):
         n, b = count_at(rows, thr)
         rep.append((kind, who, level, n, b))
+        return n >= POOL_ROWS and b >= POOL_BLOCKS
 
     for lead in LEADS:
+        at_lead = [r for r in train if r["lead"] == lead]
         left = []
         for site in SITES:
-            rs = [r for r in train if r["site"] == site and r["lead"] == lead]
-            note("k", f"{site} lead {lead}", "site", rs, ACTS["k"])
-            if enough(rs, ACTS["k"]):
+            if note("k", f"{site} lead {lead}", "site", [r for r in at_lead if r["site"] == site], ACTS["k"]):
                 out["k"][(site, lead)] = f"k|{site}|L{lead}"
             else:
                 left.append(site)
@@ -577,33 +606,42 @@ def pooling(train, scales=None):
             ss = [s for s in left if REGION[s] == reg]
             if not ss:
                 continue
-            rs = [r for r in train if r["site"] in ss and r["lead"] == lead]
-            note("k", f"{'+'.join(ss)} lead {lead}", "region", rs, ACTS["k"])
-            if enough(rs, ACTS["k"]):
+            if note("k", f"{'+'.join(ss)} lead {lead}", "region", [r for r in at_lead if r["site"] in ss], ACTS["k"]):
                 for s in ss:
                     out["k"][(s, lead)] = f"k|{reg}|L{lead}"
+            elif len(ss) < sum(REGION[s] == reg for s in SITES) and note(
+                    "k", f"{reg} lead {lead}", "region rows", [r for r in at_lead if r["region"] == reg], ACTS["k"]):
+                name = f"k|{reg}:rows|L{lead}"
+                out["wide"][name] = ("k", lead, reg)
+                for s in ss:
+                    out["k"][(s, lead)] = name
             else:
                 left2 += ss
         if left2:
-            rs = [r for r in train if r["site"] in left2 and r["lead"] == lead]
-            note("k", f"{'+'.join(left2)} lead {lead}", "all", rs, ACTS["k"])
-            name = f"k|all|L{lead}" if enough(rs, ACTS["k"]) else None
+            name = None
+            if note("k", f"{'+'.join(left2)} lead {lead}", "all", [r for r in at_lead if r["site"] in left2],
+                    ACTS["k"]):
+                name = f"k|all|L{lead}"
+            elif len(left2) < len(SITES) and note("k", f"lead {lead}", "all rows", at_lead, ACTS["k"]):
+                name = f"k|all:rows|L{lead}"
+                out["wide"][name] = ("k", lead, None)
             for s in left2:
                 out["k"][(s, lead)] = name
     f3rows = [r for r in train if f3_inputs(r, (scales or {}).get(r["site"], {}).get(str(r["lead"]), {}))[1]]
     for kind, pool in (("r6", train), ("r12", train), ("w", f3rows)):
         left = []
         for reg in REGIONS:
-            rs = [r for r in pool if r["region"] == reg]
-            note(kind, reg, "region", rs, ACTS[kind])
-            if enough(rs, ACTS[kind]):
+            if note(kind, reg, "region", [r for r in pool if r["region"] == reg], ACTS[kind]):
                 out[kind][reg] = f"{kind}|{reg}"
             else:
                 left.append(reg)
         if left:
-            rs = [r for r in pool if r["region"] in left]
-            note(kind, "+".join(left), "all", rs, ACTS[kind])
-            name = f"{kind}|all" if enough(rs, ACTS[kind]) else None
+            name = None
+            if note(kind, "+".join(left), "all", [r for r in pool if r["region"] in left], ACTS[kind]):
+                name = f"{kind}|all"
+            elif len(left) < len(REGIONS) and note(kind, "every region", "all rows", pool, ACTS[kind]):
+                name = f"{kind}|all:rows"
+                out["wide"][name] = (kind, None, None)
             for reg in left:
                 out[kind][reg] = name
     return out, rep
@@ -678,11 +716,31 @@ def fit_all(train):
     "numbers", "passes", "bounds"}}."""
     scales = member_scales(train)
     pool, report = pooling(train, scales)
-    rows = train
+    # A wide name (POOLING) is fitted on every row of its level: the rows it predicts, plus a copy of each other row
+    # of that level that carries the wide name for that one number only. A copy enters only its wide name's search.
+    rows = list(train)
+    virt = {}
+    for nm, (kind, lead, reg) in pool["wide"].items():
+        for r in train:
+            if (lead is not None and r["lead"] != lead) or (reg is not None and r["region"] != reg):
+                continue
+            own = pool["k"][(r["site"], r["lead"])] if kind == "k" else pool[kind][r["region"]]
+            if own != nm:
+                virt[len(rows)] = nm
+                rows.append(dict(r, over={kind: nm}))
     out = {}
 
+    def nm_of(r, kind):
+        o = r.get("over", {}).get(kind)
+        if o:
+            return o
+        return pool["k"][(r["site"], r["lead"])] if kind == "k" else pool[kind][r["region"]]
+
+    def rows_of(nm, kind, cond=lambda r: True):
+        return [i for i, r in enumerate(rows) if virt.get(i, nm) == nm and nm_of(r, kind) == nm and cond(r)]
+
     def kname(r):
-        return pool["k"][(r["site"], r["lead"])]
+        return nm_of(r, "k")
 
     korder = []
     for lead in LEADS:
@@ -692,7 +750,7 @@ def fit_all(train):
                 korder.append(nm)
     kr = grid(*KR_BOUNDS)
     # F1
-    aff = {nm: [i for i, r in enumerate(rows) if kname(r) == nm] for nm in korder}
+    aff = {nm: rows_of(nm, "k") for nm in korder}
     p1, n1 = coord_search(korder, {nm: kr for nm in korder}, {nm: 1.0 for nm in korder}, aff,
                           lambda i, q: abs(q[kname(rows[i])] * rows[i]["n_in"] - rows[i]["R"]))
     out["F1"] = {"coef": expand(p1, pool), "params": p1, "passes": n1}
@@ -702,21 +760,22 @@ def fit_all(train):
     order2 = korder + r6o + r12o
     aff2 = dict(aff)
     for nm in r6o:
-        aff2[nm] = [i for i, r in enumerate(rows) if pool["r6"][r["region"]] == nm and r["n_in"] > 3]
+        aff2[nm] = rows_of(nm, "r6", lambda r: r["n_in"] > 3)
     for nm in r12o:
-        aff2[nm] = [i for i, r in enumerate(rows) if pool["r12"][r["region"]] == nm and r["n_in"] > 6]
+        aff2[nm] = rows_of(nm, "r12", lambda r: r["n_in"] > 6)
 
-    def rv(q, kind, reg):
-        nm = pool[kind][reg]
+    def rv(q, kind, r):
+        nm = nm_of(r, kind)
         return q[nm] if nm else NEUTRAL[kind]
+    pairs = sorted({(nm_of(r, "r6") or "", nm_of(r, "r12") or "") for r in rows})
 
     def valid2(q):
-        return all(rv(q, "r12", reg) >= rv(q, "r6", reg) / 2 - 1e-9 for reg in REGIONS)
+        return all(q.get(b, 1.0) >= q.get(a, 1.0) / 2 - 1e-9 for a, b in pairs)
 
     def loss2(i, q):
         r = rows[i]
         k = q[kname(r)] if kname(r) else 1.0
-        return abs(k * g(r["n_in"], rv(q, "r6", r["region"]), rv(q, "r12", r["region"])) - r["R"])
+        return abs(k * g(r["n_in"], rv(q, "r6", r), rv(q, "r12", r)) - r["R"])
     init2 = {nm: (0.0 if nm.startswith("w|") else 1.0) for nm in order2}
     p2, n2 = coord_search(order2, {nm: kr for nm in order2}, init2, aff2, loss2, valid2)
     out["F2"] = {"coef": expand(p2, pool), "params": p2, "passes": n2}
@@ -726,14 +785,14 @@ def fit_all(train):
     pre = {}
     for i, r in enumerate(rows):
         c, ok = f3_inputs(r, scales.get(r["site"], {}).get(str(r["lead"]), {}))
-        if ok and pool["w"][r["region"]]:
+        if ok and nm_of(r, "w"):
             pre[i] = c
-    aff3 = {nm: [i for i in pre if pool["w"][rows[i]["region"]] == nm] for nm in wo}
+    aff3 = {nm: [i for i in rows_of(nm, "w") if i in pre] for nm in wo}
 
     def loss3(i, q):
         r = rows[i]
         reg, k = r["region"], c2["k"][r["site"]][str(r["lead"])]
-        n = n_prime(r["n_in"], r["w_in"], pre[i], q[pool["w"][reg]])
+        n = n_prime(r["n_in"], r["w_in"], pre[i], q[nm_of(r, "w")])
         return abs(k * g(n, c2["r6"][reg], c2["r12"][reg]) - r["R"])
     p3, n3 = coord_search(wo, {nm: grid(*W_BOUNDS) for nm in wo}, {nm: 0.0 for nm in wo}, aff3, loss3)
     allp = dict(p2)
@@ -752,7 +811,7 @@ def fit_all(train):
 
 def _order(name):
     kind, who = name.split("|")[:2]
-    return (["r6", "r12", "w"].index(kind), (REGIONS + ("all",)).index(who))
+    return (["r6", "r12", "w"].index(kind), (REGIONS + ("all",)).index(who.split(":")[0]), ":" in who)
 
 
 # ---------------------------------------------------------------- errors, rung and the range table
@@ -1055,6 +1114,11 @@ def cmd_fit(a):
     rep = read_reports(a.private)
     main = pathlib.Path(a.main)
     arch = Archive(a.rd, main)
+    acc = asnow_accounting(a.rd, arch.asnow, FIT_SEASONS)
+    short = [f"{s}: {u} of {e} run-days neither stored nor logged as a gap" for s, (e, _, _, u) in acc.items() if u]
+    if short:
+        raise SystemExit("refused: the NBM snowfall pull is unfinished for a fit season (run coverage; finish the "
+                         "pull first): " + "; ".join(short))
     why = {}
     rows = build_rows(arch, FIT_SEASONS, rep, why)
     desc = build_rows(arch, DESC_SEASONS, rep, why)
@@ -1124,6 +1188,11 @@ def cmd_coverage(a, stdout=None):
                   + " | ".join(str(c[m]) for m in MEMBERS) + f" | {c['m2']} | "
                   + (str(c["rep"]) if rep is not None else "not read"))
     p("")
+    p("NBM snowfall run-days (Nov 1 to Apr 30): season | expected | stored | logged gaps | unaccounted "
+      "(fit refuses while a fit season has any)")
+    for s, (e, st, gp, u) in asnow_accounting(a.rd, arch.asnow, FIT_SEASONS + DESC_SEASONS).items():
+        p(f"  {s} | {e} | {st} | {gp} | {u}")
+    p("")
     p("rows without N, by reason:")
     for (s, r), n in sorted(why.items()):
         p(f"  {s} | {r} | {n}")
@@ -1171,8 +1240,15 @@ def apply_rows(blk, coef_set, seasons_by_id):
         season = seasons_by_id.get(r["replay_id"])
         if season is None:
             raise SystemExit(f"refused: {r['replay_id']} is not in the picks file (its season is unknown)")
-        if season in coef_set["seasons"]:
-            raise SystemExit(f"refused: set {coef_set['set']} was fitted on {season}, the season of {r['replay_id']}")
+        # fail closed: only a batch 2 season, spelled exactly as the sets spell it, with the set that holds the four
+        # fit seasons minus that one (CROSS-FITTING)
+        if season not in BATCH2_SEASONS:
+            raise SystemExit(f"refused: {r['replay_id']}'s season {season!r} is not one of the batch 2 seasons "
+                             f"{', '.join(BATCH2_SEASONS)} (exactly as written)")
+        want = [x for x in FIT_SEASONS if x != season]
+        if list(coef_set.get("seasons") or ()) != want or coef_set.get("set") != f"minus-{season}":
+            raise SystemExit(f"refused: set {coef_set.get('set')} (seasons {coef_set.get('seasons')}) is not the set "
+                             f"minus-{season} fitted on {', '.join(want)}, which {r['replay_id']} ({season}) needs")
         if r["n_in"] is None:
             continue
         row = {"site": r["site"], "lead": r["lead"], "n_in": r["n_in"], "w_in": r["w_in"],
