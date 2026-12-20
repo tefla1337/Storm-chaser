@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T21:11+00:00",
- "mb": 55.3,
+ "updated": "2026-12-20T22:46+00:00",
+ "mb": 55.4,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -107,6 +107,7 @@
   "flow/google_weathernext2_ensemble/2026121612.json": "248f66014eda2ea4",
   "flow/google_weathernext2_ensemble/2026121700.json": "edde79ba3fcb4e2f",
   "flow/google_weathernext2_ensemble/2026122000.json": "8eb59e7c9288d7b0",
+  "flow/google_weathernext2_ensemble/2026122012.json": "9c3ff1f06421e187",
   "flow/ncep_aigefs025/2026121200.json": "d96b0e250de3c7b3",
   "flow/ncep_aigefs025/2026121212.json": "4ce2e69a1b90a88f",
   "flow/ncep_aigefs025/2026121300.json": "5849702e84df197d",
@@ -719,6 +720,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122000.json",
     "flow/ecmwf_ifs025_ensemble/2026122006.json",
     "flow/google_weathernext2_ensemble/2026122000.json",
+    "flow/google_weathernext2_ensemble/2026122012.json",
     "flow/ncep_aigefs025/2026122006.json",
     "flow/ncep_gefs05/2026122000.json",
     "flow/ncep_gefs05/2026122006.json",
@@ -733,6 +735,7 @@
     "flow/ecmwf_ifs025_ensemble/2026122000.json": "cycle",
     "flow/ecmwf_ifs025_ensemble/2026122006.json": "issued",
     "flow/google_weathernext2_ensemble/2026122000.json": "issued",
+    "flow/google_weathernext2_ensemble/2026122012.json": "cycle",
     "flow/ncep_aigefs025/2026122006.json": "issued",
     "flow/ncep_gefs05/2026122000.json": "cycle",
     "flow/ncep_gefs05/2026122006.json": "issued",
