@@ -52,8 +52,14 @@ gives has three parts, all from the same call:
 - **Odds of the lines that matter**: the chance of reaching 6", 12" and 18" (add 24" when the high end
   reaches it; drop lines under the most likely's half or over the high end's 1.5×). Same shape: for a line T at
   or above the most likely, z = ln(T ÷ most likely) ÷ (ln(high ÷ most likely) ÷ 1.28); below it, use the low end's
-  side, ln(most likely ÷ low). Chance = 1 − Φ(z). Round to the nearest 5%, never past 5% or 95%.
-- Written as: "Alta: 11–30", most likely 18", likely 14–24". Odds: 12"+ 85%, 18"+ 50%, 24"+ 25%."
+  side, z = ln(T ÷ most likely) ÷ (ln(most likely ÷ low) ÷ 1.28). Chance = 1 − Φ(z). Round to the nearest
+  5%, never past 5% or 95%. These are estimates from the shape, not calibrated odds.
+- **Only when 0 < low < most likely < high.** Otherwise (a zero low or most likely, a tie, a missing end) give
+  the range and most likely as called and write "band and odds n/a"; don't force the shape.
+- **Say the window.** The odds are for the whole logged window (`start`–`end`); a multi-day call's odds say so
+  ("Tue + Wed combined") and do not answer whether one morning clears a line. Single-morning odds come only
+  from a single-morning call.
+- Written as: "Alta, Tue + Wed combined: 11–30", most likely 18", likely 14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%."
   The band and odds add no judgment and no log columns: they follow from `snow_ml`, `snow_lo` and `snow_hi`, so
   they can be scored from the rows already logged. They do not narrow the range: in the blind replay (batch 1)
   the 80% ranges held only 65–71% on snow days, misses mostly above the top (`research/backtest.md`, Replay).
