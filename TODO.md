@@ -77,6 +77,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Approved Dec 19, next build job (Claude Code, on his PC for `private/`; full review, a definition):** resort-snow cycle rarity
       (`pipeline/RARITY.md` §5): a local script that reads `private/` and publishes only the percentile table;
       then point `SCAN.md` "Rarity" and `decide.md` §6 at it.
+      Open from PR 50's review: the rarity labels reuse the climo cuts on a different population (6"+ resort
+      cycles vs SNOTEL/Collins events), so check that "rare" means the same in both.
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 

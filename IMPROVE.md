@@ -126,7 +126,7 @@ process, advocate.
   (`research/backtest.md`, "Per gauge"). The Loveland Basin figure above did not survive: most low misses
   there are a 0.0" reading against a 10th percentile under 0.10", below the gauge's 0.1" step; the Colorado
   note is withdrawn (`DECISIONS.md`). Neither a finding nor a clean bill. The gauge-step column is built and
-  merged (PR 36, Dec 16; definition in `research/PLAN.md`); next, re-run the Blend score with it and read it. The pooled Colorado and Jackson statements were reworded Dec 16. Deferred from PR 29:
+  merged (PR 36, Dec 16; definition in `research/PLAN.md`); re-run and read Dec 17 (PR 37); the question is dropped (Aybars, Dec 19): the gauge-dependent verdicts stay as they read. The pooled Colorado and Jackson statements were reworded Dec 16. Deferred from PR 29:
   §6 leaves out days a gauge's total fell by more than 0.10" (22 of 11,388 gauge-days); question 1 still scores
   them as zero, which can favour a dry forecast. Proposal: drop them from question 1 as well, in the same change.
   (Claude, Dec 15, 16)
@@ -531,7 +531,7 @@ Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows
   notable recall at 3, 5, 7 days; Colorado alerts at four leads; Utah alerts at L5 alone), and the floor was chosen
   after the unfloored results were known, so it is a consistency check only. They pass the season step only: the
   lead-time page fixes no pooled test for a share, so all stay descriptions until one is fixed first (ChatGPT, Dec 18,
-  PR 68 review). Still open below: the pooled test for a share (Aybars),
+  PR 68 review). Still open below: the pooled test for a share (parked, Aybars Dec 19),
   the range test's pooled step, and the per-season counts being a recount outside the scorers. History: item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
   season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
   events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
