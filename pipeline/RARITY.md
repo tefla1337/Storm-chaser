@@ -96,22 +96,27 @@ Cycles longer than a week (Jan 2024: 87" over 8 days) need the 7-day or a cycle-
 ## 5. Resort-snow cycle rarity (proposed Dec 17 2026; definition for Aybars's yes; not built)
 His ask: how rare is this storm cycle, by total snowfall at the resort.
 
+**Superseded in part (Dec 20 2026, Aybars):** the ranked unit is now a fixed 3-, 5- or 7-day window, not a
+cycle; see "Changed again: fixed windows" at the end of this section. Struck lines no longer apply; in the lines
+left standing, read "cycle" in the ranked set, percentile, cuts, labels, season check and build as "window" of
+each length.
+
 **Source:** the resorts' own daily reported snow, about six to seven seasons, ten resorts (Alta, Snowbird,
 Jackson Hole, Grand Targhee, Winter Park, Copper, A-Basin, Steamboat, Aspen Snowmass, Aspen Highlands).
 The full set is private (`CLAUDE.md`, "Private data").
 
 **Definition**
-- **Active (storm) day:** a report morning with 3" or more (1" until the first run; changed Dec 20, see "Changed
+- ~~**Active (storm) day:** a report morning with 3" or more (1" until the first run; changed Dec 20, see "Changed
   after the first run" below). Under 3" (0, a trace, 1" or 2") is a dry day. A morning with no
   report (closed, missing, or marked estimated) is a gap: it neither adds snow nor counts as dry; a cycle with a
-  gap of more than one morning is flagged, and left out of the ranked set if the gap is inside its active days.
-- **Cycle:** starts on an active day after three or more dry mornings (or the first report of the season) and
+  gap of more than one morning is flagged, and left out of the ranked set if the gap is inside its active days.~~
+- ~~**Cycle:** starts on an active day after three or more dry mornings (or the first report of the season) and
   ends on its last active day. Up to two dry mornings in a row inside it do not break it; three end it. So two
   storms within about five days are one cycle, as Aybars described it (Dec 17). Dry mornings inside a cycle
-  count toward its length, and their snow toward its total.
-- **Cycle total:** the sum of every report in the cycle. Also kept: its length in days, first to last active day.
-- **Ranked set:** per resort, every cycle totalling 6" or more whose first active day falls Nov 15 – Apr 15
-  (a cycle running past either date keeps all its days), all seasons pooled.
+  count toward its length, and their snow toward its total.~~
+- ~~**Cycle total:** the sum of every report in the cycle. Also kept: its length in days, first to last active day.~~
+- ~~**Ranked set:** per resort, every cycle totalling 6" or more whose first active day falls Nov 15 – Apr 15
+  (a cycle running past either date keeps all its days), all seasons pooled.~~
 - **Percentile:** the share of cycles in the ranked set with a smaller total (ties count half), so "top 10%"
   means 90th percentile or above. A new or forecast cycle is ranked against the set without being added to it.
   Seasons with fewer than three ranked cycles at a resort are listed but left out of the season check.
@@ -120,7 +125,8 @@ The full set is private (`CLAUDE.md`, "Private data").
 - **Season check, as in section 2:** the median of each season's best and third-best cycle. At or above the
   median best ≈ Tier 1's "plausibly the best"; at or above the median third-best ≈ Tier 2's "top few".
 - **Forecast side:** the cycle's most likely total in the resort's report, the same number the forecast log
-  already calls (`snow_ml`), summed over the cycle's mornings; the low and high (`snow_lo`, `snow_hi`) are
+  already calls (`snow_ml`), ~~summed over the cycle's mornings~~ summed over its mornings and ranked against the
+  window of its length (rule 7 of "Changed again: fixed windows"); the low and high (`snow_lo`, `snow_hi`) are
   ranked the same way, so the brief can say "most likely notable, rare at the high end".
 
 **Limits to say out loud**
@@ -144,30 +150,31 @@ daily rows or single cycles.
 ### Fixed before the first run (Dec 20 2026)
 Aybars approved the build Dec 20. These details were fixed before any real result was read; the storm-day rule,
 the cycle total and the length check were changed after the first run (next section, which the lines below
-already follow). `pipeline/rarity_cycles.py` implements them; its tests check each one.
+already follow). `pipeline/rarity_cycles.py` implements them; its tests check each one. The cycle lines are
+struck: fixed windows replaced them the same day ("Changed again: fixed windows", below).
 - **Report morning:** a row whose `estimated` is "no" (any case, spaces trimmed) and whose `snow_in` is a
   readable value. Readable means a plain non-negative number (digits, optional decimal point) or "T"/"trace"
-  (any case), which counts as 0. Under 3.0" is dry; 3.0" or more is active (a storm day). Changed Dec 20 from 1.0"
-  (see "Changed after the first run").
+  (any case), which counts as 0. ~~Under 3.0" is dry; 3.0" or more is active (a storm day). Changed Dec 20 from 1.0"
+  (see "Changed after the first run").~~ Every report morning now counts at its value (fixed windows, below).
 - **Gap morning:** a row with `estimated` yes, unknown, blank or anything other than "no"; a blank or unreadable
   snow value (including a negative number); or a date with no row at all. Two rows for one resort and date:
   identical, they count as one; different, the date is a gap.
 - **Season:** Jul 1 to Jun 30, named by its start year ("2025–26"). Only complete seasons count: every season
   before the one holding the run date. Each resort's days are walked per season from its first to its last
   report morning.
-- **Cycle:** opens on an active day when none is open. It stays open until three dry mornings have been seen
+- ~~**Cycle:** opens on an active day when none is open. It stays open until three dry mornings have been seen
   since its last active day; gap mornings are skipped in that count (neither dry nor active) and never close a
   cycle. It ends on its last active day; one still open at the season's last report ends at its last active
   day. Total = the sum of every report morning from its first to its last active day, dry mornings inside
   included (§5's "the sum of every report in the cycle"; changed Dec 20 from "dry mornings inside add 0"); dry
-  mornings after its last active day add nothing. Length = calendar days from first to last active day, inclusive.
-- **Gaps and cycles:** a cycle with more than one gap morning in total between its first and last active day
+  mornings after its last active day add nothing. Length = calendar days from first to last active day, inclusive.~~
+- ~~**Gaps and cycles:** a cycle with more than one gap morning in total between its first and last active day
   is left out of the ranked set ("excluded for gaps"). A cycle with more than one gap morning combined in the
   three calendar days before its first active day and the three after its last active day is "flagged": kept
   in the set, and counted. Those six days are read by the same rule even outside the walked days, so a date
-  with no row there is a gap (a cycle on opening or closing day is usually flagged).
-- **Ranked set:** per resort, cycles totalling 6.0" or more whose first active day falls Nov 15 – Apr 15
-  inclusive, not excluded for gaps, from complete seasons, pooled.
+  with no row there is a gap (a cycle on opening or closing day is usually flagged).~~
+- ~~**Ranked set:** per resort, cycles totalling 6.0" or more whose first active day falls Nov 15 – Apr 15
+  inclusive, not excluded for gaps, from complete seasons, pooled.~~
 - **Percentile** of a total x against a set S of n cycles: 100 × (count below x + half the count equal to x) / n.
   A forecast is ranked without being added.
 - **Cuts:** notable 75, rare 90, very rare 97. The cut for p is the smallest member of S whose own percentile is
@@ -190,27 +197,67 @@ already follow). `pipeline/rarity_cycles.py` implements them; its tests check ea
   column, or with a date-like resort name, is refused without echoing any cell. The default run prints the same
   unreadable-date and `estimated` category counts to the screen, and stops without writing (nonzero exit) when a
   file has no report morning at all.
-- **Output:** per resort, aggregates only: seasons used, set size, cycles excluded and flagged, the three cuts
+- ~~**Output:** per resort, aggregates only: seasons used, set size, cycles excluded and flagged, the three cuts
   with the count at or above each, the two season medians, and the median length of cycles at or above the
   rare cut, and the length check's result (below). Never daily rows or any cycle's dates. Each published cut and season median is one cycle's total
   (a median over an even number of seasons is the mean of two), with no date or other detail of that cycle; on
   a small set the very-rare cut is often the resort's largest cycle on record. Resort names are the one value
-  from the files that is published (in `--check`, the headings and the JSON keys): they are the table's keys.
+  from the files that is published (in `--check`, the headings and the JSON keys): they are the table's keys.~~
 
-### Changed after the first run (Dec 20 2026, Aybars)
+### Changed after the first run (Dec 20 2026, Aybars; superseded the same day by fixed windows, below)
 This is a definition change made after real results were seen, on Aybars's decision, not a tuning step. The
 first run (1" active day) chained cycles into multi-week stretches: the median length of cycles at or above the
 rare cut was 14 to 34.5 days across the ten resorts (Jackson Hole 34.5, Grand Targhee 26, Alta 23, Steamboat
 23). Resorts report 1" or more on about half of mid-winter mornings, in whole inches, so the three dry mornings
 that close a cycle came seldom, and a "cycle" read as a stretch of a season rather than a storm cycle. What
 changed:
-- **Storm day:** an active day is a report morning of 3.0" or more, the scorecard's storm morning (`SLICE_WET`
+- ~~**Storm day:** an active day is a report morning of 3.0" or more, the scorecard's storm morning (`SLICE_WET`
   in `pipeline/score_forecasts.py`). A dry morning is a report morning under 3.0" (0, 1" and 2" alike); three
-  since the last storm day end the cycle. Gaps are read as before.
-- **Cycle total:** the sum of every report morning from the first to the last storm day, the 1–2" mornings
-  inside included, as §5's definition says. This replaces "dry mornings inside add 0".
-- **Length check:** for each resort, the all-seasons median length of cycles at or above the rare cut must be
+  since the last storm day end the cycle. Gaps are read as before.~~
+- ~~**Cycle total:** the sum of every report morning from the first to the last storm day, the 1–2" mornings
+  inside included, as §5's definition says. This replaces "dry mornings inside add 0".~~
+- ~~**Length check:** for each resort, the all-seasons median length of cycles at or above the rare cut must be
   10 days or less. If any resort is over, the table opens with "Length check failed: not for publishing
   (RARITY.md §5)" naming the resorts, the JSON lists them, and the run exits 3 after writing both files. A
-  failed table is not published. The bound was fixed before the re-run.
-The ranked-set floor (6.0"), window, gap rules, tiers and everything else above are unchanged.
+  failed table is not published. The bound was fixed before the re-run.~~
+~~The ranked-set floor (6.0"), window, gap rules, tiers and everything else above are unchanged.~~
+
+### Changed again: fixed windows (Dec 20 2026, Aybars)
+A second definition change after real results were seen, on Aybars's decision. Neither run was published. The 1"
+run gave rare cycles (at or above the rare cut, all seasons) a median length of 14 to 34.5 days. The 3" run failed
+the 10-day length check fixed before it at six resorts: Alta and Snowbird 17.5 days, Jackson Hole and Steamboat 16,
+Grand Targhee 12, Winter Park 11. A forecast covers about a week at most, so
+a forecast total has to be compared with stretches of the same length. This departs from §5's original "total
+over the cycle": cycles sprawled, so the ranked unit is now a fixed window, and a long forecast cycle is handled
+by rule 7. What was decided ("Best 3-, 5- and 7-day totals"):
+1. **Window lengths:** W = 3, 5 and 7 calendar days, each ranked on its own, per resort.
+2. **Window total:** the sum of the W report mornings (each at its reported value; no storm-day threshold). A
+   window holding any gap morning (the gap rule above, a date with no row included) is skipped. The table gives,
+   per resort and W, how many windows starting Nov 15 – Apr 15 inside each season's walked days (first to last
+   report morning) were skipped for gaps, out of how many.
+3. **One window per storm:** declustered as the climo lane does (section 2, `pipeline/build_climo.py`
+   `events()`): biggest window first; a window is kept only if its end date is at least 2W−1 days from every
+   bigger kept one (5 days for W = 3, 9 for W = 5, 13 for W = 7). Ties: earlier end date first. Declustering
+   runs over every window at the resort; the ranked set is then picked from the kept windows.
+4. **Ranked set, per W:** kept windows totalling 6.0" or more whose first day falls Nov 15 – Apr 15, from
+   complete seasons, pooled. A window's season is its first day's.
+5. **Percentile, cuts, labels** (with the small-set cap) and the very-rare "rests on" warning: as in "Fixed
+   before the first run", per W.
+6. **Season check, per W:** each season's best and third-best ranked window (seasons with 3+ ranked windows);
+   the table gives the two medians and the season count.
+7. **Forecast use (documented, not wired):** a forecast cycle of 1–3 days is ranked against W = 3, 4–5 days
+   against W = 5, 6–7 days against W = 7. A longer cycle is ranked by its best 7-day stretch against W = 7, and
+   the brief gives the cycle's length beside the label.
+8. **Removed:** the storm-day threshold, the cycle's open and close rules, cycle gap exclusion and flagging, and
+   the length check; none applies to a fixed window.
+9. **Output:** `resort_windows.md` / `.json` (the script keeps its name, `pipeline/rarity_cycles.py`). Per resort
+   and per W, for all complete seasons and without 2025–26: seasons, n, windows skipped for gaps, the three cuts
+   with the count at or above each, the rests-on count and warning, the season-check medians and season count,
+   and the 2025–26 tier mark. Aggregates only, never daily rows or any window's dates. Each published cut and
+   season median is one window's total (a median over an even number of seasons is the mean of two), with no
+   date or other detail of that window; on a small set the very-rare cut is often the resort's largest window on
+   record. Resort names are the one value from the files that is published.
+The report-morning, gap-morning, season, complete-season, percentile, cut, label, season-check, without-2025–26
+and `--check` rules of "Fixed before the first run" are unchanged. These rules were fixed before any windowed
+result was read. Known limit carried from the climo lane: a storm close behind a bigger one can come back as a
+smaller window holding its tail (`IMPROVE.md`, "Back-to-back storms may leave tail windows").

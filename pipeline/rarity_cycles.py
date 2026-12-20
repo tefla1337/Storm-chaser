@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Resort-snow cycle rarity table (pipeline/RARITY.md §5, details fixed Dec 20 2026 in "Fixed before the first run"
-and "Changed after the first run").
+"""Resort-snow rarity table in fixed 3-, 5- and 7-day windows (pipeline/RARITY.md §5, "Changed again: fixed windows",
+Dec 20 2026; the report-morning, gap, season, percentile, cut and label details are in "Fixed before the first run").
 
 Reads the private resort daily-snow files (columns resort, date, snow_in, estimated) and writes only per-resort
-aggregates: never a daily row or any cycle's dates. Each published cut and season median is one cycle's total
+aggregates: never a daily row or any window's dates. Each published cut and season median is one window's total
 (a median over an even number of seasons is the mean of two), with no date or other detail; on a small set the
-very-rare cut is often the resort's largest cycle on record. Resort names are the one file value published.
+very-rare cut is often the resort's largest window on record. Resort names are the one file value published.
 Standard library only; runs on native Windows Python (pathlib, utf-8 with or without a BOM, no shell calls).
 
   python pipeline/rarity_cycles.py --check --inputs private/resort_daily_snow.csv private/resort_daily_snow_wy_ut.csv
@@ -13,11 +13,10 @@ Standard library only; runs on native Windows Python (pathlib, utf-8 with or wit
 
 --check prints a schema summary (aggregates only). The default run prints the unreadable-date and `estimated`
 category counts to stdout, stops (nonzero, nothing written) when a file has no report morning, and otherwise
-writes resort_cycles.md and resort_cycles.json to --out, which may not sit inside any directory named "private".
-Length check: if any resort's median length of rare cycles (all seasons) exceeds LENGTH_MAX days, the md opens with
-"Length check failed: not for publishing (RARITY.md §5)" naming the resorts, and the run exits 3 after writing.
+writes resort_windows.md and resort_windows.json to --out, which may not sit inside any directory named "private".
 --today YYYY-MM-DD sets the run date (tests).
-rank(total, cycles) and label(total, cycles) are for the scan to use later; nothing calls them yet.
+rank(total, totals), label(total, totals) and window_for(days) are for the scan to use later; nothing calls them yet.
+The script keeps its old name (rarity_cycles.py) so the run steps on Aybars's PC do not change.
 """
 import argparse
 import csv
@@ -30,18 +29,14 @@ import sys
 from collections import Counter, defaultdict
 
 COLUMNS = ("resort", "date", "snow_in", "estimated")
-ACTIVE_MIN = 3.0          # inches: a storm (active) morning; = score_forecasts.SLICE_WET (Aybars, Dec 20)
-RANK_MIN = 6.0            # inches: smallest cycle total in the ranked set
-DRY_TO_CLOSE = 3          # dry (under 3.0") mornings since the last active day that close a cycle
-LENGTH_MAX = 10           # days: largest median length of rare cycles (all seasons) a publishable table allows
-LENGTH_FAIL_EXIT = 3      # exit code when the length check fails (files still written)
-WINDOW = ((11, 15), (4, 15))   # first active day Nov 15 – Apr 15 inclusive
+WINDOWS = (3, 5, 7)       # window lengths W, calendar days (Aybars, Dec 20)
+RANK_MIN = 6.0            # inches: smallest window total in the ranked set
+RANK_DATES = ((11, 15), (4, 15))   # a ranked window's first day falls Nov 15 – Apr 15 inclusive
 TIERS = (("notable", 75), ("rare", 90), ("very rare", 97))
 EXCLUDE_SEASON = 2025     # "without 2025–26"
-FLAG_DAYS = 3             # calendar days before the first and after the last active day read for the flag
 PLAIN = re.compile(r"^(\d+(\.\d*)?|\.\d+)$")
 DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
-ACTIVE, DRY, GAP = "active", "dry", "gap"
+REPORT, GAP = "report", "gap"
 DASH = "\u2013"
 
 
@@ -99,7 +94,7 @@ def classify_row(r):
     v = snow_value(r["snow_in"])
     if r["estimated"].strip().lower() != "no" or v is None:
         return GAP, None
-    return (ACTIVE if v >= ACTIVE_MIN else DRY), v
+    return REPORT, v
 
 
 def build_days(rows):
@@ -128,7 +123,7 @@ def build_days(rows):
     return days, ident, confl, bad_date
 
 
-# ---------- seasons and cycles ----------
+# ---------- seasons and windows ----------
 
 def season_of(d):
     """Start year of the Jul 1 – Jun 30 season holding d."""
@@ -143,58 +138,87 @@ def kind_on(days, d):
     return days.get(d, (GAP, None))
 
 
-def cycles_for(days):
-    """Every cycle at one resort: list of dicts (season, first, last, total, length, gaps_inside, flag_gaps).
-    Walked per season from its first to its last report morning. Total = every report morning from the first to
-    the last active day, the dry (under 3") ones included; dry mornings after the last active day add nothing."""
-    by_season = defaultdict(list)
-    for d, (k, _) in days.items():
-        if k != GAP:
-            by_season[season_of(d)].append(d)
-    out = []
-    for season in sorted(by_season):
-        start, end = min(by_season[season]), max(by_season[season])
-        cur, dry, pending = None, 0, 0.0
-        d = start
-        while d <= end:
-            k, v = kind_on(days, d)
-            if k == ACTIVE:
-                if cur is None:
-                    cur = {"season": season, "first": d, "total": 0.0}
-                cur["total"] += pending + v       # dry mornings since the last active day join the total now
-                cur["last"] = d
-                dry, pending = 0, 0.0
-            elif k == DRY and cur is not None:
-                dry += 1
-                pending += v
-                if dry >= DRY_TO_CLOSE:
-                    out.append(cur)
-                    cur, dry, pending = None, 0, 0.0
-            d += dt.timedelta(days=1)
-        if cur is not None:
-            out.append(cur)
-    one = dt.timedelta(days=1)
-    for c in out:
-        c["total"] = round(c["total"], 4)
-        c["length"] = (c["last"] - c["first"]).days + 1
-        inside = [c["first"] + one * i for i in range(1, c["length"] - 1)]
-        c["gaps_inside"] = sum(kind_on(days, x)[0] == GAP for x in inside)
-        around = [c["first"] - one * i for i in range(1, FLAG_DAYS + 1)] + \
-                 [c["last"] + one * i for i in range(1, FLAG_DAYS + 1)]
-        c["flag_gaps"] = sum(kind_on(days, x)[0] == GAP for x in around)
+def in_rank_dates(d):
+    (m1, d1), (m2, d2) = RANK_DATES
+    return (d.month, d.day) >= (m1, d1) or (d.month, d.day) <= (m2, d2)
+
+
+def window_sums(days, W):
+    """{end date: total} for every W-day window at one resort whose W mornings (end - W + 1 .. end) are all report
+    mornings; a window holding any gap morning (including a date with no row) is skipped."""
+    out = {}
+    for end in sorted(d for d, (k, _) in days.items() if k != GAP):
+        win = [kind_on(days, end - dt.timedelta(days=i)) for i in range(W)]
+        if all(k != GAP for k, _ in win):
+            out[end] = round(sum(v for _, v in win), 4)
     return out
 
 
-def in_window(d):
-    (m1, d1), (m2, d2) = WINDOW
-    return (d.month, d.day) >= (m1, d1) or (d.month, d.day) <= (m2, d2)
+def decluster(sums, W):
+    """One window per storm, the climo lane's rule (pipeline/build_climo.py events(), RARITY.md §2): biggest window
+    first; a window is kept only if its end date is at least 2W-1 days from every bigger kept one. Ties: earlier
+    end date first. Returns [(end, total)] in the order kept. Mirrors build_climo.events (no import: this script
+    runs on its own on Aybars's PC); test_rarity_cycles.py checks the two agree."""
+    used, out = set(), []
+    for end, total in sorted(sums.items(), key=lambda x: (-x[1], x[0])):
+        span = {end + dt.timedelta(days=i) for i in range(-W + 1, W)}
+        if span & used:
+            continue
+        used |= span
+        out.append((end, total))
+    return out
+
+
+def windows_for(days, W):
+    """Kept (declustered) W-day windows at one resort: list of dicts (season, first, total); the season is the
+    first day's. Declustering runs over every window at the resort; the ranked set is chosen afterwards."""
+    out = []
+    for end, total in decluster(window_sums(days, W), W):
+        first = end - dt.timedelta(days=W - 1)
+        out.append({"season": season_of(first), "first": first, "total": total})
+    return out
+
+
+def season_spans(days):
+    """{season: (first, last report morning)} at one resort: the days walked for that season."""
+    by = defaultdict(list)
+    for d, (k, _) in days.items():
+        if k != GAP:
+            by[season_of(d)].append(d)
+    return {y: (min(ds), max(ds)) for y, ds in by.items()}
+
+
+def gap_skips(days, W, seasons):
+    """(skipped, considered): W-day windows whose first day falls Nov 15 – Apr 15 in the given seasons and whose W
+    days lie inside that season's walked span (first to last report morning); skipped = those holding a gap morning.
+    A window starting before a resort opens is not counted."""
+    skipped = considered = 0
+    for y, (lo, hi) in season_spans(days).items():
+        if y not in seasons:
+            continue
+        d = lo
+        while d + dt.timedelta(days=W - 1) <= hi:
+            if in_rank_dates(d):
+                considered += 1
+                skipped += any(kind_on(days, d + dt.timedelta(days=i))[0] == GAP for i in range(W))
+            d += dt.timedelta(days=1)
+    return skipped, considered
+
+
+def window_for(length_days):
+    """Which window a forecast cycle is ranked against (RARITY.md §5, "Changed again: fixed windows", rule 7):
+    1–3 days -> 3, 4–5 -> 5, 6 or more -> 7. A cycle longer than 7 days is ranked by its best 7-day stretch, and
+    the brief gives the cycle's length beside the label. Not wired: nothing calls it yet."""
+    if length_days < 1:
+        raise ValueError("a forecast cycle is at least 1 day")
+    return 3 if length_days <= 3 else 5 if length_days <= 5 else 7
 
 
 # ---------- ranking ----------
 
-def rank(total, cycles):
+def rank(total, totals):
     """Percentile of total against the ranked set's totals (RARITY.md §5): 100 × (below + ½ equal) / n."""
-    s = list(cycles)
+    s = list(totals)
     if not s:
         return None
     below = sum(x < total for x in s)
@@ -202,58 +226,55 @@ def rank(total, cycles):
     return 100.0 * (below + 0.5 * equal) / len(s)
 
 
-def cut_for(p, cycles):
+def cut_for(p, totals):
     """Smallest member of the set whose own percentile is p or more; None when no member reaches it."""
-    hits = [x for x in sorted(set(cycles)) if rank(x, cycles) >= p]
+    hits = [x for x in sorted(set(totals)) if rank(x, totals) >= p]
     return hits[0] if hits else None
 
 
-def cuts_for(cycles):
-    return {name: cut_for(p, cycles) for name, p in TIERS}
+def cuts_for(totals):
+    return {name: cut_for(p, totals) for name, p in TIERS}
 
 
-def label(total, cycles):
+def label(total, totals):
     """The tier name ("very rare" / "rare" / "notable" / "common") from total's own percentile against the ranked
     set's totals, given only for a tier that has a cut in that set; "unavailable" for an empty set. A total that
     reaches a tier's percentile in a set with no cut for it (it sits above every member) gets the highest tier
     that has a cut, or "common" if none: n = 1 gives only "common"; 16 distinct totals give at most "rare"; 17
     give "very rare" (PR 77 review of 01219a8, error 4). Matches the cuts for a member of the set; between
     members the cuts are descriptive only (15" against 6..14 plus 20 ranks p90, though the rare cut is 20")."""
-    p = rank(total, cycles)
+    p = rank(total, totals)
     if p is None:
         return "unavailable"
-    cuts = cuts_for(cycles)
+    cuts = cuts_for(totals)
     for name, thr in reversed(TIERS):
         if p >= thr and cuts[name] is not None:
             return name
     return "common"
 
 
-def ranked_split(cycles, seasons):
-    """(ranked, excluded for gaps): cycles of 6.0"+ starting Nov 15 – Apr 15 in the given seasons."""
-    cand = [c for c in cycles if c["season"] in seasons and c["total"] >= RANK_MIN and in_window(c["first"])]
-    return [c for c in cand if c["gaps_inside"] <= 1], [c for c in cand if c["gaps_inside"] > 1]
+def ranked(windows, seasons):
+    """Kept windows of 6.0"+ whose first day falls Nov 15 – Apr 15, in the given seasons."""
+    return [w for w in windows if w["season"] in seasons and w["total"] >= RANK_MIN and in_rank_dates(w["first"])]
 
 
-def summarise(cycles, seasons):
-    """Aggregates for one resort over the given season start years."""
-    ranked, excluded = ranked_split(cycles, seasons)
-    totals = [c["total"] for c in ranked]
+def summarise(windows, seasons, skips=(0, 0)):
+    """Aggregates for one resort and one window length over the given season start years. skips = gap_skips()."""
+    rk = ranked(windows, seasons)
+    totals = [w["total"] for w in rk]
     cuts = cuts_for(totals)
     at_or_above = {n: (sum(t >= v for t in totals) if v is not None else 0) for n, v in cuts.items()}
     per_season = defaultdict(list)
-    for c in ranked:
-        per_season[c["season"]].append(c["total"])
+    for w in rk:
+        per_season[w["season"]].append(w["total"])
     checked = sorted(s for s, ts in per_season.items() if len(ts) >= 3)
     best = [sorted(per_season[s], reverse=True)[0] for s in checked]
     third = [sorted(per_season[s], reverse=True)[2] for s in checked]
-    rare = cuts["rare"]
-    rare_len = [c["length"] for c in ranked if rare is not None and c["total"] >= rare]
     return {
         "seasons": [season_name(s) for s in sorted(seasons)],
-        "n": len(ranked),
-        "excluded_for_gaps": len(excluded),
-        "flagged": sum(c["flag_gaps"] > 1 for c in ranked),
+        "n": len(rk),
+        "skipped_for_gaps": skips[0],
+        "windows_considered": skips[1],
         "cuts": cuts,
         "at_or_above": at_or_above,
         "very_rare_rests_on": at_or_above["very rare"],
@@ -261,7 +282,6 @@ def summarise(cycles, seasons):
         "season_check_left_out": [season_name(s) for s in sorted(seasons) if s not in checked],
         "median_best": float(statistics.median(best)) if best else None,
         "median_third_best": float(statistics.median(third)) if third else None,
-        "median_length_rare": float(statistics.median(rare_len)) if rare_len else None,
     }
 
 
@@ -281,27 +301,25 @@ def tier_changes(a, b):
     return out
 
 
-def length_failures(result):
-    """Resorts whose all-seasons median length of cycles at or above the rare cut exceeds LENGTH_MAX days
-    (RARITY.md §5, "Changed after the first run"). A resort with no rare cut has no value and does not fail."""
-    return [res for res, r in result.items()
-            if r["all"]["median_length_rare"] is not None and r["all"]["median_length_rare"] > LENGTH_MAX]
-
-
 def build(paths, today):
+    """{resort: {"3-day"|"5-day"|"7-day": {"all", "without_2025_26", "cuts_differ"}}}."""
     rows, _ = read_rows(paths)
     days, _, _, _ = build_days(rows)
     current = season_of(today)
     result = {}
     for res in sorted(days):
-        cycles = cycles_for(days[res])
-        complete = {season_of(d) for d, (k, _) in days[res].items() if k != GAP and season_of(d) < current}
+        complete = {y for y in season_spans(days[res]) if y < current}
         without = complete - {EXCLUDE_SEASON}
-        all_s = summarise(cycles, complete)
-        wo = summarise(cycles, without)
-        diff = tier_changes([c["total"] for c in ranked_split(cycles, complete)[0]],
-                            [c["total"] for c in ranked_split(cycles, without)[0]])
-        result[res] = {"all": all_s, "without_2025_26": wo, "cuts_differ": diff}
+        per_w = {}
+        for W in WINDOWS:
+            wins = windows_for(days[res], W)
+            per_w[f"{W}-day"] = {
+                "all": summarise(wins, complete, gap_skips(days[res], W, complete)),
+                "without_2025_26": summarise(wins, without, gap_skips(days[res], W, without)),
+                "cuts_differ": tier_changes([w["total"] for w in ranked(wins, complete)],
+                                            [w["total"] for w in ranked(wins, without)]),
+            }
+        result[res] = per_w
     return result
 
 
@@ -318,50 +336,47 @@ def fmt_cut(x):
 
 
 def write_md(result, names, today):
-    failed = length_failures(result)
-    L = ["# Resort-snow cycle rarity", ""]
-    if failed:
-        L += [f"**Length check failed: not for publishing (RARITY.md §5).** Median length of cycles at or above the "
-              f"rare cut (all seasons) is over {LENGTH_MAX} days at: {', '.join(failed)}.", ""]
-    else:
-        L += [f"Length check passed: median length of cycles at or above the rare cut (all seasons) is {LENGTH_MAX} "
-              f"days or less at every resort that has a rare cut.", ""]
-    L += [
-         "Definition: `pipeline/RARITY.md` §5, its \"Fixed before the first run\" and \"Changed after the first run\" "
-         "(Dec 20 2026); a storm (active) day is 3.0\" or more. Aggregates only: "
-         "no daily rows and no cycle's dates. Each cut and season median below is one cycle's total (a median over "
-         "an even number of seasons is the mean of two), with no date or other detail; on a small set the very-rare "
-         "cut is often the resort's largest cycle on record.", "",
+    L = ["# Resort-snow rarity in fixed windows", "",
+         "Definition: `pipeline/RARITY.md` §5, \"Changed again: fixed windows\" (Dec 20 2026), with the report-morning, "
+         "gap, season, percentile and label rules of \"Fixed before the first run\". Windows of 3, 5 and 7 calendar "
+         "days; a window with any gap morning is skipped; one window per storm (biggest first; a window is kept only "
+         "if its end date is at least 2W-1 days from every bigger kept one). Ranked set: kept windows of 6.0\" or more "
+         "whose first day falls Nov 15 – Apr 15, complete seasons pooled. Aggregates only: no daily rows and no "
+         "window's dates. Each cut and season median below is one window's total (a median over an even number of "
+         "seasons is the mean of two), with no date or other detail; on a small set the very-rare cut is often the "
+         "resort's largest window on record.", "",
          f"Run date: {today.isoformat()}  ", f"Inputs: {', '.join(names)}", ""]
-    for res, r in result.items():
+    for res, per_w in result.items():
         L.append(f"## {res}")
-        if r["cuts_differ"]["label_differs"]:
-            L.append(f"**A cut changes tier without 2025{DASH}26 (it gets a different label against the other set; "
-                     f"both sets' cuts below):** {', '.join(r['cuts_differ']['label_differs'])}.")
-        if r["cuts_differ"]["only_in_one"]:
-            L.append(f"**Cut exists in only one of the two sets (all seasons / without 2025{DASH}26):** "
-                     f"{', '.join(r['cuts_differ']['only_in_one'])}.")
         L.append("")
-        for key, title in (("all", "All complete seasons"), ("without_2025_26", f"Without 2025{DASH}26")):
-            s = r[key]
-            L.append(f"### {title}")
-            L.append(f"- Seasons: {', '.join(s['seasons']) or 'none'}")
-            L.append(f"- Ranked set n = {s['n']}; excluded for gaps: {s['excluded_for_gaps']}; "
-                     f"flagged (kept): {s['flagged']}")
-            for name, p in TIERS:
-                L.append(f"- {name.capitalize()} (p{p}) cut: {fmt_cut(s['cuts'][name])}; "
-                         f"cycles at or above: {s['at_or_above'][name]}")
-            vr = s["very_rare_rests_on"]
-            L.append(f"- The very-rare tier rests on {vr} cycle{'s' if vr != 1 else ''}.")
-            if vr < 3:
-                L.append(f"- **Warning:** the very-rare tier rests on fewer than 3 cycles; treat it as a rough mark.")
-            L.append(f"- Season check ({s['season_check_seasons']} seasons with 3+ ranked cycles): median best "
-                     f"{fmt(s['median_best'])}, median third-best {fmt(s['median_third_best'])}")
-            if s["season_check_left_out"]:
-                L.append(f"- Left out of the season check (fewer than 3 ranked cycles): "
-                         f"{', '.join(s['season_check_left_out'])}")
-            L.append(f"- Median length of cycles at or above the rare cut: {fmt(s['median_length_rare'], ' days')}")
+        for wkey, r in per_w.items():
+            L.append(f"### {wkey} windows")
+            if r["cuts_differ"]["label_differs"]:
+                L.append(f"**A cut changes tier without 2025{DASH}26 (it gets a different label against the other "
+                         f"set; both sets' cuts below):** {', '.join(r['cuts_differ']['label_differs'])}.")
+            if r["cuts_differ"]["only_in_one"]:
+                L.append(f"**Cut exists in only one of the two sets (all seasons / without 2025{DASH}26):** "
+                         f"{', '.join(r['cuts_differ']['only_in_one'])}.")
             L.append("")
+            for key, title in (("all", "All complete seasons"), ("without_2025_26", f"Without 2025{DASH}26")):
+                s = r[key]
+                L.append(f"#### {wkey}, {title[0].lower() + title[1:]}")
+                L.append(f"- Seasons: {', '.join(s['seasons']) or 'none'}")
+                L.append(f"- Ranked set n = {s['n']}; windows skipped for gaps: {s['skipped_for_gaps']} of "
+                         f"{s['windows_considered']} starting Nov 15 – Apr 15")
+                for name, p in TIERS:
+                    L.append(f"- {name.capitalize()} (p{p}) cut: {fmt_cut(s['cuts'][name])}; "
+                             f"windows at or above: {s['at_or_above'][name]}")
+                vr = s["very_rare_rests_on"]
+                L.append(f"- The very-rare tier rests on {vr} window{'s' if vr != 1 else ''}.")
+                if vr < 3:
+                    L.append("- **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.")
+                L.append(f"- Season check ({s['season_check_seasons']} seasons with 3+ ranked windows): median best "
+                         f"{fmt(s['median_best'])}, median third-best {fmt(s['median_third_best'])}")
+                if s["season_check_left_out"]:
+                    L.append(f"- Left out of the season check (fewer than 3 ranked windows): "
+                             f"{', '.join(s['season_check_left_out'])}")
+                L.append("")
     return "\n".join(L) + "\n"
 
 
@@ -397,10 +412,10 @@ def run(paths, out, today):
     names = [pathlib.Path(p).name for p in paths]
     o = pathlib.Path(out)
     o.mkdir(parents=True, exist_ok=True)
-    (o / "resort_cycles.md").write_text(write_md(result, names, today), encoding="utf-8")
-    doc = {"definition": "pipeline/RARITY.md §5", "run_date": today.isoformat(), "inputs": names,
-           "length_check": {"max_median_days": LENGTH_MAX, "failed": length_failures(result)}, "resorts": result}
-    (o / "resort_cycles.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (o / "resort_windows.md").write_text(write_md(result, names, today), encoding="utf-8")
+    doc = {"definition": "pipeline/RARITY.md §5, \"Changed again: fixed windows\"", "run_date": today.isoformat(),
+           "inputs": names, "windows": list(WINDOWS), "resorts": result}
+    (o / "resort_windows.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 
 
@@ -470,11 +485,7 @@ def main(argv=None):
     if not a.out:
         ap.error("--out is required unless --check")
     result = run(a.inputs, a.out, a.today)
-    print(f"wrote resort_cycles.md and resort_cycles.json for {len(result)} resorts to {a.out}")
-    failed = length_failures(result)
-    if failed:
-        print(f"Length check failed: not for publishing (RARITY.md §5): {', '.join(failed)}")
-        return LENGTH_FAIL_EXIT
+    print(f"wrote resort_windows.md and resort_windows.json for {len(result)} resorts to {a.out}")
     return 0
 
 

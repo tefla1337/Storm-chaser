@@ -16,7 +16,8 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 ## 2026-12-20
 - Brief snow amounts add a likely band (even chance, ~25th–75th) and the odds of 6", 12" and 18"+, both derived from the logged range and most likely by a fixed rule; the 80% range stays (decision card "How should the brief show snow ranges"). Making forecasts more accurate, so ranges narrow honestly, is a high priority ("very important to me"). → `playbook/method.md` §4, `pipeline/SCAN.md` writing rules
 - Rarity PR 77: one extra (third) revision round allowed before the first real run. → `pipeline/RARITY.md` §5
-- Rarity cycles: a storm day is 3"+ (not 1"); a cycle's total includes every report in it; publish only if rare cycles' median length is 10 days or less at every resort. → `pipeline/RARITY.md` §5
+- ~~Rarity cycles: a storm day is 3"+ (not 1"); a cycle's total includes every report in it; publish only if rare cycles' median length is 10 days or less at every resort.~~ (superseded Dec 20: fixed windows, below) → `pipeline/RARITY.md` §5
+- Rarity: rank resort-reported snow in fixed 3-, 5- and 7-day windows, one per storm (climo lane's rule), instead of cycles; a forecast is ranked against the window of its length. → `pipeline/RARITY.md` §5
 
 ## 2026-12-19
 - Build the resort-snow cycle rarity table now (`pipeline/RARITY.md` §5; "yes, let's build it"). → `TODO.md`
