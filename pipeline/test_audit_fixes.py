@@ -115,7 +115,10 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "latest").mkdir()
     (root / "latest" / "nbm.md").write_text("old NBM page\n")
     (root / "latest" / "nws.md").write_text("old NWS page\n")
-    init = dt.datetime(2026, 12, 13, 12, tzinfo=dt.timezone.utc)
+    # A recent 12z run, not a fixed date: fetch_flow prunes runs older than keep_days (7) by the real clock,
+    # so a fixed init deletes its own file once the date is a week old (failed on main Dec 20 2026, 13:19Z).
+    init = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+    stamp = init.strftime("%Y%m%d%H")
     stored = {m["id"]: None for m in CFG["models"]}
 
     def meta(mid):
@@ -144,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
     sys.argv = ["fetch_flow.py", str(HERE / "flow.json"), str(root)]
     with contextlib.redirect_stdout(io.StringIO()):
         ff.main()
-    saved = json.loads((root / "runs" / IFS / "2026121312.json").read_text())
+    saved = json.loads((root / "runs" / IFS / f"{stamp}.json").read_text())
     check(saved.get("missing") == ["JHRV"], "F-06 a run with one failed site is stored with missing = JHRV")
     check((root / "latest" / "nbm.md").read_text() == "old NBM page\n", "F-06 the flow step leaves nbm.md alone")
     check((root / "latest" / "nws.md").exists() and (root / "latest" / "nws.md").read_text() == "old NWS page\n", "F-06 the flow step leaves nws.md alone")
@@ -158,7 +161,7 @@ with tempfile.TemporaryDirectory() as tmp:
     calls.clear()
     with contextlib.redirect_stdout(io.StringIO()):
         ff.main()
-    saved = json.loads((root / "runs" / IFS / "2026121312.json").read_text())
+    saved = json.loads((root / "runs" / IFS / f"{stamp}.json").read_text())
     check(calls == ["JHRV"] and "missing" not in saved and saved["sites"]["JHRV"]["steps"],
           "F-06 the next check fetches only JHRV and completes the run")
     fn.get_json = lambda *a, **k: None
