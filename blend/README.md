@@ -7,7 +7,7 @@ Written by `pipeline/blend_archive_fetch.py` (branch `research/blend-archive`) f
 (2.54 km Lambert conformal). Each field is read from its GRIB2 file by byte range, using the `.idx`
 beside it; GRIB files are not stored. Sites and coordinates: `pipeline/flow.json` on `main`; each
 site's value is the nearest grid point (the `grid_km` column; points in the table below).
-**Units:** millimetres of water (the files' kg m-2). Times are UTC; `run_date` is the day of the run
+**Units:** core and qmd: millimetres of water (the files' kg m-2); asnow: metres of snow. Times are UTC; `run_date` is the day of the run
 and `cycle_utc` its hour; `lead_h` is the end of the period in hours after the run.
 
 - **`core/<season>.csv`** (lead-time question): the deterministic 6 h total from the core files of
@@ -20,6 +20,12 @@ and `cycle_utc` its hour; `lead_h` is the end of the period in hours after the r
   totals). qmd files exist only at 00/06/12/18z, so the run is 06z (00z if 06z is missing). In the 06z
   files a 24 h period ends every 6 h from f024 to f090, then every 12 h (f102 ... f162): 18 periods
   with leads 24 to 168 h, each with its exact start and end.
+- **`asnow/<season>.csv`** (input N of `research/PLAN.md` section 8): NBM's own deterministic snowfall
+  (ASNOW) from the core files of the 06z run, never another run, as issued: one row per site and period
+  with its start and end lead, length, value and `units` (m, metres of snow, as in the files): the 1 h
+  periods to f036 and the 6 h periods to f168 (64 a run). Not re-tiled or summed. Every period not
+  stored is a line of **`asnow/<season>-missing.csv`** with its reason (no_run, no_file, no_grib,
+  no_record, duplicate, masked); the counts are in the stats file and the table below.
 - **`<product>/<season>-log.csv`**: run-days that used the fallback run, are gaps, or are `partial`
   (stored, but the run lacks the 24 h period at leads where it is expected; named), with the reason.
   An `ok` line records a rule applied to the run-day: `rule=identical` when the `.idx` lists a 24 h
@@ -33,6 +39,12 @@ Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as
 
 | product | season | run-days stored | fallback days | partial days | gap days | requests | GB |
 |---|---|---|---|---|---|---|---|
+| asnow | 2020-21 | 179 | 0 | 0 | 1 | 22022 | 7.0 |
+| asnow | 2021-22 | 181 | 0 | 0 | 0 | 22083 | 7.2 |
+| asnow | 2022-23 | 181 | 0 | 18 | 0 | 21740 | 6.9 |
+| asnow | 2023-24 | 182 | 0 | 0 | 0 | 22204 | 6.8 |
+| asnow | 2024-25 | 181 | 0 | 0 | 0 | 22082 | 6.9 |
+| asnow | 2025-26 | 181 | 0 | 0 | 0 | 22082 | 6.9 |
 | core | 2020-21 | 180 | 0 | 0 | 1 | 15482 | 7.2 |
 | core | 2021-22 | 181 | 0 | 0 | 0 | 15567 | 7.2 |
 | core | 2022-23 | 181 | 0 | 0 | 0 | 15567 | 9.5 |
@@ -45,6 +57,17 @@ Seasons run Nov 1 to Apr 30. A rerun skips run-days already stored (or logged as
 | qmd | 2023-24 | 182 | 0 | 0 | 0 | 17654 | 23.2 |
 | qmd | 2024-25 | 181 | 0 | 0 | 0 | 17558 | 23.2 |
 | qmd | 2025-26 | 181 | 0 | 0 | 0 | 17557 | 22.9 |
+
+asnow periods not stored, by reason (one line each in `asnow/<season>-missing.csv`):
+
+| season | rows | no_run | no_file | no_grib | no_record | duplicate | masked |
+|---|---|---|---|---|---|---|---|
+| 2020-21 | 91648 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 2021-22 | 92672 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2022-23 | 89936 | 0 | 0 | 0 | 342 | 0 | 0 |
+| 2023-24 | 93184 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2024-25 | 92672 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2025-26 | 92672 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Nearest grid points:
 
