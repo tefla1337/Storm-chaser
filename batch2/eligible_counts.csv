@@ -1,0 +1,17 @@
+region,season,eligible_days,calendar_days
+Utah,2023-24,14,122
+Utah,2024-25,76,121
+Utah,2025-26,79,121
+Utah,all,169,364
+Jackson,2023-24,27,122
+Jackson,2024-25,78,121
+Jackson,2025-26,69,121
+Jackson,all,174,364
+Colorado,2023-24,9,122
+Colorado,2024-25,76,121
+Colorado,2025-26,79,121
+Colorado,all,164,364
+all,2023-24,50,366
+all,2024-25,230,363
+all,2025-26,227,363
+all,all,507,1092
