@@ -692,8 +692,9 @@ published counts. **Gate:** §8's.
   frozen packet's block alone, with the coefficient set that never saw the row's season (§8 "Cross-fitting"), `source`
   = replay-formula, after §8's freeze and before anything is scored. *F0:* raw NBM carrying §8's range table, for the
   range cut only.
-- **Slices are unions:** a row is in the 3"+ (6"+, 12"+) slice if the report or any of the three most-likely numbers
-  reached it, so no contestant picks the rows. Verdicts use the five sites with a confirmed report clock (Alta,
+- **Slices are unions of each comparison's own forecasts:** a row is in a comparison's 3"+ (6"+, 12"+) slice if the
+  report or either of its two most-likely numbers reached it, so neither contestant picks the rows and no third forecast
+  does (T1's slice never reads the forecaster). Cut (b) counts the three-way union, a description. Verdicts use the five sites with a confirmed report clock (Alta,
   Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin); Winter Park, Snowmass and Copper are printed beside, a
   description. Jackson Hole and Steamboat are the resort headline, as in batch 1.
 - **One statistic, matching the draw and counting storms.** For forecasts A and B on paired rows, d = A's absolute
@@ -702,14 +703,16 @@ published counts. **Gate:** §8's.
   weighted mean over replays holding a slice row. Its 90% interval comes from 10,000 resamples (seed 20261220) of
   **storm clusters**: replays of any region with issue days within 2 days of each other, chained, are drawn together.
   Coverage and the scorer's interval score are read the same way. No per-storm majority vote anywhere.
-- **Primary, named now: T1 = formula against raw NBM, 3"+ union slice, rows with an NBM pair.** The 3"+ slice because
+- **Primary, named now: T1 = formula against raw NBM, 3"+ union slice, rows with an NBM pair** (exact tiling only; a
+row whose N is offset is never a pair). The 3"+ slice because
   it holds about a third more storms than 6"+ and the number is given on every snow day; 6"+ is the first check on it.
   **T2** = formula against forecaster, same slice, every scorable row of the five sites.
 - **What a result may be called** (all on archive NBM v4.1 to v4.3 and a thin packet):
   1. *"The formula is the better starting point":* T1's interval wholly below 0; T2's not wholly above 0; in the 6"+
      slice T1's estimate below 0 and T2's interval not wholly above 0; and `ROADMAP.md` §3's season check on T1 (all
      three seasons count, at 10+ slice rows from 3+ clusters, and none is above 0). It supports one proposal to
-     Aybars: briefs start from the formula's number and range and the forecaster adjusts from there. `[backtest]`
+     Aybars: briefs start from the formula's number and the forecaster adjusts from there; its range joins only if cut
+     (a) clears it by (a)'s own coverage and interval-score criteria. `[backtest]`
      evidence, `working` at most, rechecked on the live card.
   2. *"No better than NBM":* T1's interval holds 0 or lies above it, and lies wholly above -0.5" (half an inch is a
      whole-inch report's rounding; chosen before any result). The formula's number is dropped; F0's range is still
@@ -774,8 +777,8 @@ put on the range.
   | W: NBM water, core 6 h totals | 07z of D | six seasons | F3 |
   | IFS 0.25, GEM, GFS water | 00z of D or older, §1's check counted from D | from Feb 3 2024 (IFS); late Jan 2024 (GEM, GFS) | F3 |
   | HRRR water, §6's cell at the resort | 00z of D (the 12z run's posting time is known only file by file) | six seasons; lead 1 only | F3 |
-  N uses the periods that tile the report morning exactly where they can (then it is §7's baseline), else the four 6 h
-  periods nearest, offset printed (Alta's lead 2 one hour late, Grand Targhee's two hours early). Winter Park,
+  N uses the periods that tile the report morning exactly where they can (then it is §7's baseline), else the nearest 6 h
+  periods, four per report morning (eight at lead 2), offset printed (Alta's lead 2 one hour late, Grand Targhee's two hours early). Winter Park,
   Snowmass and Copper use the assumed 5 am morning: fitted, labelled, in no verdict. **Not used:** NBM's water
   percentiles; 700 hPa temperature and wind (stored at lead zero only, and the weather that happened is never a
   predictor); month. Faults carried: IFS's doubled water at leads 4 to 6 through Feb 26 2024 is outside these leads
@@ -810,12 +813,13 @@ put on the range.
   2020-21 and 2021-22, a description of older NBM, not a test.
 - **Range, from the formula's own out-of-season misses.** Each fit row has a left-out prediction P and a report R. By
   band of P (under 1", 1 to 3", 3 to 6", 6 to 12", 12"+) and lead, regions pooled: the 10th, 25th, 50th, 75th and 90th
-  percentiles of R / P. Range = P × the 10th and 90th; odds of 6"+, 12"+, 18"+ = the share of the band's ratios that
-  put P × ratio at or over the bar, kept within 5 to 95%. The under-1" band stores R itself, in inches: its range is
+  percentiles of R / P. Range = P × the 10th and 90th. Odds of 6"+, 12"+, 18"+ are frozen as rates, not derived from
+  the percentiles: for each lead and each P on a grid of 1" to 30" in 0.5" steps, the share of its band's ratios with
+  P × ratio at or over the bar, within 5 to 95%; `apply` rounds P to the nearest grid step (halves up, over 30" to 30"). The under-1" band stores R itself, in inches: its range is
   R's 10th and 90th and its odds the share of R at or over the bar, same limits. The 25th and 75th give a likely band
   from the same table, so the likely band and odds proposed for the briefs (a separate change, not decided here) would
-  need no second fit. A band needs 100 rows from 40 blocks (ten a tail); a short one merges with the band below, then
-  across leads, and says so. F0 gets the same table.
+  need no second fit. A band needs 100 rows from 40 blocks (ten a tail); a short ratio band merges with the ratio band below (1 to 3" with
+  3 to 6", the one above), then across leads; the under-1" band merges only across leads, never with a ratio band. F0 gets the same table.
 - **Cross-fitting: no batch 2 row's season touches the formula that predicts it.** Batch 2 draws from 2023-24 to
   2025-26, which the fit uses. So the whole recipe (pooling, fit, rung, range table) runs four times: on all four
   seasons (the set a brief would use) and with each of those three removed; a batch 2 row is predicted by the set
@@ -825,7 +829,7 @@ put on the range.
   pooling counts, four coefficient sets and range tables, the error table, a sha256 manifest; §7's reading quotes its
   hash. A later fix is a new label, and both are scored.
 - **Private data.** The fit runs only where `private/` is staged (`CLAUDE.md`) and refuses without `--reviewed`.
-  Published: coefficients, percentile tables, counts, error aggregates. No row or residual; observed amounts only as
+  Published: coefficients, percentile and odds-rate tables, counts, error aggregates. No row or residual; observed amounts only as
   §7 allows.
 - **Inputs the archive lacks** (the Utah Snow Ensemble's GEFS and ECMWF family means, OpenSnow's model, RRFS): none
   enters by feel. One enters only as its own capped-w term, by a dated amendment here, once its own scorecard table
@@ -853,7 +857,9 @@ put on the range.
   never falls (r6 = 2 with r12 under 1 refused); W = 0 with C at 0, below, equal to and above W gives N' ≥ 0; a
   member's rescaling uses only rows it shares with W in its training seasons; the under-1" band's range is in inches;
   w stays in 0 to 0.5; a one-member row falls back to F2; a 00z fallback run gives no row; `apply` reads the packet
-  block only; a short band merges; odds stay within 5 to 95%.
+  block only; a short band merges, the under-1" band never into a ratio band; odds stay within 5 to 95% and come from the frozen
+  rate table, P = 7.24" reading the 7" row; T1's slice ignores the forecaster's number; a lead-2 offset row uses eight
+  periods and is no NBM pair.
 - **Order of work after this merges** (code steps are PRs; full review for the fit script, the scorer changes and the
   reading):
   1. `sc-builder` (Opus): the NBM snowfall pull, a new product of `blend_archive_fetch.py`; one week first to size it,

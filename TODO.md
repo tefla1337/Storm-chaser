@@ -41,8 +41,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Batch 2's test,
          its leak check and the combining formula are designed in `research/PLAN.md` §7 "Batch 2" and §8 (branch
          `research/formula-design`, full review, no fit run). **Next, once that design is reviewed and merged:** §8's
-         "Order of work", step 1 (the forecast-only NBM snowfall pull, one week first to size it); no fit, draw or
-         batch 2 row before the freeze §8 describes.
+         "Order of work", step 1 (the forecast-only NBM snowfall pull, one week first to size it); no draw or
+         batch 2 row before the freeze §8 describes; the fit itself runs at §8 step 4, after its script's review, then is frozen.
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
