@@ -1,0 +1,101 @@
+set,number,who,level,rows_where_it_acts,blocks_where_it_acts,enough
+all,k,CLN lead 1,site,245,89,yes
+all,k,JHRV lead 1,site,235,75,yes
+all,k,GTFM lead 1,site,215,80,yes
+all,k,STORM lead 1,site,253,86,yes
+all,k,CABTP lead 1,site,171,74,yes
+all,k,SCEC2 lead 1,site,187,84,yes
+all,k,CO070 lead 1,site,186,74,yes
+all,k,SMASS lead 1,site,163,63,yes
+all,k,CLN lead 2,site,341,57,yes
+all,k,JHRV lead 2,site,318,49,yes
+all,k,GTFM lead 2,site,245,50,yes
+all,k,STORM lead 2,site,355,52,yes
+all,k,CABTP lead 2,site,322,62,yes
+all,k,SCEC2 lead 2,site,271,62,yes
+all,k,CO070 lead 2,site,298,58,yes
+all,k,SMASS lead 2,site,252,51,yes
+all,r6,Utah,region,454,122,yes
+all,r6,Jackson,region,655,117,yes
+all,r6,Colorado,region,1364,132,yes
+all,r12,Utah,region,213,90,yes
+all,r12,Jackson,region,192,49,yes
+all,r12,Colorado,region,246,76,yes
+all,w,Utah,region,343,92,yes
+all,w,Jackson,region,651,84,yes
+all,w,Colorado,region,1457,103,yes
+minus-2023-24,k,CLN lead 1,site,183,69,yes
+minus-2023-24,k,JHRV lead 1,site,176,57,yes
+minus-2023-24,k,GTFM lead 1,site,161,61,yes
+minus-2023-24,k,STORM lead 1,site,192,66,yes
+minus-2023-24,k,CABTP lead 1,site,128,57,yes
+minus-2023-24,k,SCEC2 lead 1,site,148,67,yes
+minus-2023-24,k,CO070 lead 1,site,138,57,yes
+minus-2023-24,k,SMASS lead 1,site,119,46,yes
+minus-2023-24,k,CLN lead 2,site,256,42,yes
+minus-2023-24,k,JHRV lead 2,site,236,38,yes
+minus-2023-24,k,GTFM lead 2,site,196,40,yes
+minus-2023-24,k,STORM lead 2,site,266,38,yes
+minus-2023-24,k,CABTP lead 2,site,233,45,yes
+minus-2023-24,k,SCEC2 lead 2,site,217,46,yes
+minus-2023-24,k,CO070 lead 2,site,216,42,yes
+minus-2023-24,k,SMASS lead 2,site,183,36,yes
+minus-2023-24,r6,Utah,region,338,93,yes
+minus-2023-24,r6,Jackson,region,516,89,yes
+minus-2023-24,r6,Colorado,region,1024,99,yes
+minus-2023-24,r12,Utah,region,162,71,yes
+minus-2023-24,r12,Jackson,region,148,37,yes
+minus-2023-24,r12,Colorado,region,176,57,yes
+minus-2023-24,w,Utah,region,266,71,yes
+minus-2023-24,w,Jackson,region,524,68,yes
+minus-2023-24,w,Colorado,region,1145,83,yes
+minus-2024-25,k,CLN lead 1,site,182,66,yes
+minus-2024-25,k,JHRV lead 1,site,179,57,yes
+minus-2024-25,k,GTFM lead 1,site,155,62,yes
+minus-2024-25,k,STORM lead 1,site,187,64,yes
+minus-2024-25,k,CABTP lead 1,site,127,59,yes
+minus-2024-25,k,SCEC2 lead 1,site,138,64,yes
+minus-2024-25,k,CO070 lead 1,site,139,58,yes
+minus-2024-25,k,SMASS lead 1,site,131,52,yes
+minus-2024-25,k,CLN lead 2,site,250,42,yes
+minus-2024-25,k,JHRV lead 2,site,244,34,yes
+minus-2024-25,k,GTFM lead 2,site,158,35,yes
+minus-2024-25,k,STORM lead 2,site,260,40,yes
+minus-2024-25,k,CABTP lead 2,site,238,48,yes
+minus-2024-25,k,SCEC2 lead 2,site,190,48,yes
+minus-2024-25,k,CO070 lead 2,site,214,44,yes
+minus-2024-25,k,SMASS lead 2,site,190,41,yes
+minus-2024-25,r6,Utah,region,336,88,yes
+minus-2024-25,r6,Jackson,region,454,88,yes
+minus-2024-25,r6,Colorado,region,986,101,yes
+minus-2024-25,r12,Utah,region,156,68,yes
+minus-2024-25,r12,Jackson,region,122,35,yes
+minus-2024-25,r12,Colorado,region,149,57,yes
+minus-2024-25,w,Utah,region,189,54,yes
+minus-2024-25,w,Jackson,region,374,50,yes
+minus-2024-25,w,Colorado,region,813,64,yes
+minus-2025-26,k,CLN lead 1,site,202,70,yes
+minus-2025-26,k,JHRV lead 1,site,183,57,yes
+minus-2025-26,k,GTFM lead 1,site,162,61,yes
+minus-2025-26,k,STORM lead 1,site,208,65,yes
+minus-2025-26,k,CABTP lead 1,site,137,55,yes
+minus-2025-26,k,SCEC2 lead 1,site,143,59,yes
+minus-2025-26,k,CO070 lead 1,site,148,55,yes
+minus-2025-26,k,SMASS lead 1,site,136,49,yes
+minus-2025-26,k,CLN lead 2,site,272,43,yes
+minus-2025-26,k,JHRV lead 2,site,249,36,yes
+minus-2025-26,k,GTFM lead 2,site,172,37,yes
+minus-2025-26,k,STORM lead 2,site,279,40,yes
+minus-2025-26,k,CABTP lead 2,site,257,47,yes
+minus-2025-26,k,SCEC2 lead 2,site,200,44,yes
+minus-2025-26,k,CO070 lead 2,site,238,45,yes
+minus-2025-26,k,SMASS lead 2,site,211,39,yes
+minus-2025-26,r6,Utah,region,364,95,yes
+minus-2025-26,r6,Jackson,region,500,90,yes
+minus-2025-26,r6,Colorado,region,1085,100,yes
+minus-2025-26,r12,Utah,region,174,70,yes
+minus-2025-26,r12,Jackson,region,146,37,yes
+minus-2025-26,r12,Colorado,region,207,58,yes
+minus-2025-26,w,Utah,region,231,59,yes
+minus-2025-26,w,Jackson,region,404,50,yes
+minus-2025-26,w,Colorado,region,956,59,yes

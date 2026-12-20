@@ -1,0 +1,325 @@
+{
+ "all": {
+  "decisions": [
+   {
+    "against": "F0",
+    "candidate": "F1",
+    "gain": 0.0396,
+    "higher_in": [],
+    "replaces": false
+   },
+   {
+    "against": "F0",
+    "candidate": "F2",
+    "gain": 0.0525,
+    "higher_in": [],
+    "replaces": true
+   },
+   {
+    "against": "F2",
+    "candidate": "F3",
+    "gain": -0.0013,
+    "higher_in": [
+     "2025-26"
+    ],
+    "replaces": false
+   }
+  ],
+  "f3_fallback_rows": {
+   "2022-23": 2008,
+   "2023-24": 1135,
+   "2024-25": 0,
+   "2025-26": 0
+  },
+  "fold_reports": {
+   "2022-23": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2023-24": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2024-25": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2025-26": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   }
+  },
+  "rung": "F2"
+ },
+ "minus-2023-24": {
+  "decisions": [
+   {
+    "against": "F0",
+    "candidate": "F1",
+    "gain": 0.0408,
+    "higher_in": [],
+    "replaces": false
+   },
+   {
+    "against": "F0",
+    "candidate": "F2",
+    "gain": 0.0565,
+    "higher_in": [],
+    "replaces": true
+   },
+   {
+    "against": "F2",
+    "candidate": "F3",
+    "gain": 0.0016,
+    "higher_in": [
+     "2025-26"
+    ],
+    "replaces": false
+   }
+  ],
+  "f3_fallback_rows": {
+   "2022-23": 2008,
+   "2024-25": 0,
+   "2025-26": 0
+  },
+  "fold_reports": {
+   "2022-23": {
+    "F1": {
+     "bounds": [
+      "k|STORM|L1"
+     ],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2024-25": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2025-26": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   }
+  },
+  "rung": "F2"
+ },
+ "minus-2024-25": {
+  "decisions": [
+   {
+    "against": "F0",
+    "candidate": "F1",
+    "gain": 0.0239,
+    "higher_in": [],
+    "replaces": false
+   },
+   {
+    "against": "F0",
+    "candidate": "F2",
+    "gain": 0.0381,
+    "higher_in": [],
+    "replaces": false
+   },
+   {
+    "against": "F0",
+    "candidate": "F3",
+    "gain": 0.037,
+    "higher_in": [],
+    "replaces": false
+   }
+  ],
+  "f3_fallback_rows": {
+   "2022-23": 2008,
+   "2023-24": 1135,
+   "2025-26": 0
+  },
+  "fold_reports": {
+   "2022-23": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2023-24": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2025-26": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   }
+  },
+  "rung": "F0"
+ },
+ "minus-2025-26": {
+  "decisions": [
+   {
+    "against": "F0",
+    "candidate": "F1",
+    "gain": 0.0287,
+    "higher_in": [],
+    "replaces": false
+   },
+   {
+    "against": "F0",
+    "candidate": "F2",
+    "gain": 0.0538,
+    "higher_in": [],
+    "replaces": true
+   },
+   {
+    "against": "F2",
+    "candidate": "F3",
+    "gain": 0.0022,
+    "higher_in": [
+     "2023-24"
+    ],
+    "replaces": false
+   }
+  ],
+  "f3_fallback_rows": {
+   "2022-23": 2008,
+   "2023-24": 1135,
+   "2024-25": 0
+  },
+  "fold_reports": {
+   "2022-23": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2023-24": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   },
+   "2024-25": {
+    "F1": {
+     "bounds": [],
+     "numbers": 16
+    },
+    "F2": {
+     "bounds": [],
+     "numbers": 22
+    },
+    "F3": {
+     "bounds": [],
+     "numbers": 25
+    }
+   }
+  },
+  "rung": "F2"
+ }
+}
