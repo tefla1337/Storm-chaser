@@ -9,6 +9,22 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Batch 2's formula is raw NBM on every 2024-25 replay, so T1 there is 0 by construction.** Dec 20
+  (formula-v1 freeze, replay-data 90379ed): fitted without 2024-25, F2 beat F0 by 3.8% on left-out error, under the
+  5% bar, so the set `minus-2024-25` stays at F0 while the other three sets pick F2 (5.2 to 5.6%). Those replays
+  (25 of 60) give d = 0 on every exact-tiled pair, pulling T1 toward 0 and making result 2 ("no better than NBM")
+  easier to reach on a third of the rows. Nothing to change in the fixed design (§8 allows the rungs to differ); the
+  reading should print T1 with and without the 2024-25 replays beside the pooled number, as a description, and say
+  how many pairs are d = 0 by construction. (Claude, Dec 20)
+- [build] **`replay.py` writes cp1252 and CRLF text on Windows.** Dec 20: `packet2` on Aybars's PC wrote every
+  batch 2 packet in cp1252 with CRLF (`Path.write_text` with no encoding or newline), so bytes and hashes differ from
+  a Linux build; the frozen packets (replay-data c829977) were rebuilt with UTF-8 and LF forced by a wrapper.
+  Proposal: pass `encoding="utf-8", newline="\n"` in every `write_text` in `pipeline/`, with a test, light review.
+  (Claude, Dec 20)
+- [build] **The packet year scrub still misses a few rare shapes.** Dec 20 (PR 82 review): two-digit seasons
+  ("the 22-23 winter", "'22-'23"), em-dash or Unicode-hyphen ranges ("2023—24" becomes "[year]—24") and "12/2023"
+  are neither scrubbed nor flagged by `leaks()`; none occurs in the 80 cached discussions behind batch 2's packets.
+  Proposal: add them to `scrub_years` and `leaks()` before any batch 3 packet is built, light review. (Claude, Dec 20)
 - [accuracy] **In daylight time no lead-2 row at any verdict site is an NBM pair, so batch 2's T1 has no lead-2 rows
   from mid-March on.** Dec 20 (formula fit script PR): the loader check found lead 2 offset at Alta (+1 h, its 04:00 MST
   clock) and Grand Targhee (-2 h, 07:00) all season, and at the 05:00 sites (Jackson Hole, Steamboat, Arapahoe Basin) by
