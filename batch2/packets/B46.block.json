@@ -1,0 +1,45 @@
+{
+ "formula_inputs": {
+  "rows": [
+   {
+    "clock": "04:00 MST",
+    "clock_status": "confirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 1.0181,
+     "gfs": 1.185,
+     "hrrr": 1.5378,
+     "ifs": 0.5504
+    },
+    "n_exact": true,
+    "n_in": 31.5355,
+    "n_offset_h": 0,
+    "n_periods": 9,
+    "replay_id": "B46",
+    "site": "CLN",
+    "w_in": 1.9098,
+    "w_offset_h": 1
+   },
+   {
+    "clock": "04:00 MST",
+    "clock_status": "confirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.3134,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.1701
+    },
+    "n_exact": false,
+    "n_in": 6.4173,
+    "n_offset_h": 1,
+    "n_periods": 8,
+    "replay_id": "B46",
+    "site": "CLN",
+    "w_in": 0.3299,
+    "w_offset_h": 1
+   }
+  ],
+  "version": "formula-block-v1"
+ }
+}

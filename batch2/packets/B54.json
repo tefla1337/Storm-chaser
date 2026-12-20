@@ -1,0 +1,1039 @@
+{
+ "replay_id": "B54",
+ "region": "Jackson",
+ "issue": "Mar 10 (day 0) 9:30 am MT",
+ "inputs": "replay-v2",
+ "sites": [
+  {
+   "code": "JHRV",
+   "for": "Jackson Hole",
+   "resort": "jacksonhole-rendezvous-bowl",
+   "measures": "Rendezvous Bowl study plot, 9,580 ft, just outside the south gates at the bottom of the bowl",
+   "window": "24 h, 5 am to 5 am",
+   "report_mt": "05:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "689:WY:SNTL",
+     "name": "Phillips Bench (Teton Pass)",
+     "elev_ft": 8170
+    }
+   ]
+  },
+  {
+   "code": "GTFM",
+   "for": "Grand Targhee",
+   "resort": "grandtarghee",
+   "measures": "Chief Joseph Bowl plot, 8,800 ft (Alan Smith's storm lists name it; the Bridger-Teton sheet carries it as 'Chief Joseph 8,800').",
+   "window": "24 h to the morning report",
+   "report_mt": "07:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "1082:WY:SNTL",
+     "name": "Grand Targhee",
+     "elev_ft": 9260
+    }
+   ]
+  }
+ ],
+ "nbm_qmd": {
+  "run": "Mar 9 (day -1) 11 pm MT",
+  "periods": {
+   "JHRV": [
+    {
+     "end": "Mar 11 (day 1) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 11 (day 1) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.002,
+     "p90": 0.136
+    },
+    {
+     "end": "Mar 12 (day 2) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.038,
+     "p90": 0.261
+    },
+    {
+     "end": "Mar 12 (day 2) 6 pm MT",
+     "p10": 0.072,
+     "p50": 0.224,
+     "p90": 0.494
+    },
+    {
+     "end": "Mar 13 (day 3) 6 am MT",
+     "p10": 0.139,
+     "p50": 0.329,
+     "p90": 0.676
+    },
+    {
+     "end": "Mar 13 (day 3) 6 pm MT",
+     "p10": 0.013,
+     "p50": 0.14,
+     "p90": 0.457
+    },
+    {
+     "end": "Mar 14 (day 4) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.061,
+     "p90": 0.381
+    },
+    {
+     "end": "Mar 14 (day 4) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.126
+    },
+    {
+     "end": "Mar 15 (day 5) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 15 (day 5) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 16 (day 6) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 16 (day 6) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   ],
+   "GTFM": [
+    {
+     "end": "Mar 11 (day 1) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 11 (day 1) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.007,
+     "p90": 0.17
+    },
+    {
+     "end": "Mar 12 (day 2) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.052,
+     "p90": 0.323
+    },
+    {
+     "end": "Mar 12 (day 2) 6 pm MT",
+     "p10": 0.085,
+     "p50": 0.257,
+     "p90": 0.588
+    },
+    {
+     "end": "Mar 13 (day 3) 6 am MT",
+     "p10": 0.146,
+     "p50": 0.372,
+     "p90": 0.778
+    },
+    {
+     "end": "Mar 13 (day 3) 6 pm MT",
+     "p10": 0.02,
+     "p50": 0.175,
+     "p90": 0.546
+    },
+    {
+     "end": "Mar 14 (day 4) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.061,
+     "p90": 0.387
+    },
+    {
+     "end": "Mar 14 (day 4) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.078
+    },
+    {
+     "end": "Mar 15 (day 5) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 15 (day 5) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 16 (day 6) 6 am MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    {
+     "end": "Mar 16 (day 6) 6 pm MT",
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   ]
+  }
+ },
+ "nbm_core": {
+  "JHRV": [
+   {
+    "morning": "Mar 11 (day 1)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 12 (day 2)",
+    "six_hourly": [
+     0.0,
+     0.03,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 13 (day 3)",
+    "six_hourly": [
+     0.1,
+     0.13,
+     0.04,
+     0.01
+    ]
+   },
+   {
+    "morning": "Mar 14 (day 4)",
+    "six_hourly": [
+     0.02,
+     0.02,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 15 (day 5)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 16 (day 6)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 17 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "GTFM": [
+   {
+    "morning": "Mar 11 (day 1)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 12 (day 2)",
+    "six_hourly": [
+     0.0,
+     0.08,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 13 (day 3)",
+    "six_hourly": [
+     0.14,
+     0.12,
+     0.05,
+     0.04
+    ]
+   },
+   {
+    "morning": "Mar 14 (day 4)",
+    "six_hourly": [
+     0.06,
+     0.04,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 15 (day 5)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 16 (day 6)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 17 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "nbm_snowfall": {
+  "JHRV": [
+   {
+    "morning": "Mar 11 (day 1)",
+    "six_hourly_in": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 12 (day 2)",
+    "six_hourly_in": [
+     0.2,
+     0.51,
+     0.0,
+     0.12
+    ]
+   },
+   {
+    "morning": "Mar 13 (day 3)",
+    "six_hourly_in": [
+     1.18,
+     1.3,
+     0.51,
+     0.51
+    ]
+   }
+  ],
+  "GTFM": [
+   {
+    "morning": "Mar 11 (day 1)",
+    "six_hourly_in": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "morning": "Mar 12 (day 2)",
+    "six_hourly_in": [
+     0.31,
+     1.61,
+     0.0,
+     0.12
+    ]
+   },
+   {
+    "morning": "Mar 13 (day 3)",
+    "six_hourly_in": [
+     1.61,
+     1.69,
+     0.91,
+     0.79
+    ]
+   }
+  ]
+ },
+ "models": {
+  "JHRV": {
+   "IFS 0.25": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.047
+    },
+    {
+     "in": 0.177
+    },
+    {
+     "in": 0.063
+    },
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.0
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.059
+    },
+    {
+     "in": 0.171
+    },
+    {
+     "in": 0.125
+    },
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.0
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.189
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "GTFM": {
+   "IFS 0.25": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.076
+    },
+    {
+     "in": 0.501
+    },
+    {
+     "in": 0.13
+    },
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.0
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.059
+    },
+    {
+     "in": 0.539
+    },
+    {
+     "in": 0.223
+    },
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.0
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.0
+    },
+    {
+     "in": 0.142
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "hrrr": [
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 9 (day -1) 5 pm MT to Mar 10 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 11 (day 1) 6 pm MT",
+   "water_in": 0.112,
+   "snow_in": 1.2
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 9 (day -1) 5 pm MT to Mar 10 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 11 (day 1) 6 pm MT",
+   "water_in": 0.287,
+   "snow_in": 4.11
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 9 (day -1) 5 pm MT to Mar 10 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 11 (day 1) 6 pm MT",
+   "water_in": 0.13,
+   "snow_in": 1.77
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 9 (day -1) 5 pm MT to Mar 10 (day 0) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 9 (day -1) 5 pm MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 11 (day 1) 6 pm MT",
+   "water_in": 0.259,
+   "snow_in": 3.54
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 12 (day 2) 6 am MT",
+   "water_in": 0.157,
+   "snow_in": 1.66
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 12 (day 2) 6 am MT",
+   "water_in": 0.278,
+   "snow_in": 3.98
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 12 (day 2) 6 am MT",
+   "water_in": 0.236,
+   "snow_in": 3.21
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 10 (day 0) 6 am MT to Mar 11 (day 1) 6 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Mar 10 (day 0) 6 am MT",
+   "window": "Mar 11 (day 1) 6 am MT to Mar 12 (day 2) 6 am MT",
+   "water_in": 0.246,
+   "snow_in": 3.31
+  }
+ ],
+ "l0_700": {
+  "JHRV": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -11.4,
+    "wind_kt": 5.6,
+    "dir": 334.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -11.9,
+    "wind_kt": 7.2,
+    "dir": 341.0
+   },
+   {
+    "t": "Mar 7 (day -3) 11 pm MT",
+    "temp_c": -12.5,
+    "wind_kt": 10.5,
+    "dir": 8.0
+   },
+   {
+    "t": "Mar 8 (day -2) 2 am MT",
+    "temp_c": -12.8,
+    "wind_kt": 13.5,
+    "dir": 357.0
+   },
+   {
+    "t": "Mar 8 (day -2) 5 am MT",
+    "temp_c": -12.8,
+    "wind_kt": 11.6,
+    "dir": 3.0
+   },
+   {
+    "t": "Mar 8 (day -2) 8 am MT",
+    "temp_c": -12.2,
+    "wind_kt": 10.8,
+    "dir": 21.0
+   },
+   {
+    "t": "Mar 8 (day -2) 11 am MT",
+    "temp_c": -11.0,
+    "wind_kt": 9.8,
+    "dir": 14.0
+   },
+   {
+    "t": "Mar 8 (day -2) 2 pm MT",
+    "temp_c": -10.0,
+    "wind_kt": 8.8,
+    "dir": 0.0
+   },
+   {
+    "t": "Mar 8 (day -2) 5 pm MT",
+    "temp_c": -7.6,
+    "wind_kt": 7.8,
+    "dir": 17.0
+   },
+   {
+    "t": "Mar 8 (day -2) 8 pm MT",
+    "temp_c": -6.7,
+    "wind_kt": 7.5,
+    "dir": 2.0
+   },
+   {
+    "t": "Mar 8 (day -2) 11 pm MT",
+    "temp_c": -6.8,
+    "wind_kt": 6.7,
+    "dir": 349.0
+   },
+   {
+    "t": "Mar 9 (day -1) 2 am MT",
+    "temp_c": -6.2,
+    "wind_kt": 5.5,
+    "dir": 304.0
+   },
+   {
+    "t": "Mar 9 (day -1) 5 am MT",
+    "temp_c": -5.8,
+    "wind_kt": 7.7,
+    "dir": 279.0
+   },
+   {
+    "t": "Mar 9 (day -1) 8 am MT",
+    "temp_c": -5.0,
+    "wind_kt": 8.5,
+    "dir": 273.0
+   },
+   {
+    "t": "Mar 9 (day -1) 11 am MT",
+    "temp_c": -5.3,
+    "wind_kt": 10.0,
+    "dir": 214.0
+   },
+   {
+    "t": "Mar 9 (day -1) 2 pm MT",
+    "temp_c": -2.6,
+    "wind_kt": 14.2,
+    "dir": 217.0
+   },
+   {
+    "t": "Mar 9 (day -1) 5 pm MT",
+    "temp_c": -4.4,
+    "wind_kt": 19.7,
+    "dir": 212.0
+   },
+   {
+    "t": "Mar 9 (day -1) 8 pm MT",
+    "temp_c": -4.4,
+    "wind_kt": 28.4,
+    "dir": 226.0
+   },
+   {
+    "t": "Mar 9 (day -1) 11 pm MT",
+    "temp_c": -5.2,
+    "wind_kt": 25.7,
+    "dir": 233.0
+   },
+   {
+    "t": "Mar 10 (day 0) 3 am MT",
+    "temp_c": -5.8,
+    "wind_kt": 27.2,
+    "dir": 238.0
+   },
+   {
+    "t": "Mar 10 (day 0) 6 am MT",
+    "temp_c": -6.4,
+    "wind_kt": 27.1,
+    "dir": 247.0
+   }
+  ],
+  "GTFM": [
+   {
+    "t": "Mar 7 (day -3) 5 pm MT",
+    "temp_c": -12.3,
+    "wind_kt": 5.0,
+    "dir": 309.0
+   },
+   {
+    "t": "Mar 7 (day -3) 8 pm MT",
+    "temp_c": -13.1,
+    "wind_kt": 7.6,
+    "dir": 323.0
+   },
+   {
+    "t": "Mar 7 (day -3) 11 pm MT",
+    "temp_c": -13.1,
+    "wind_kt": 9.4,
+    "dir": 8.0
+   },
+   {
+    "t": "Mar 8 (day -2) 2 am MT",
+    "temp_c": -13.2,
+    "wind_kt": 12.7,
+    "dir": 350.0
+   },
+   {
+    "t": "Mar 8 (day -2) 5 am MT",
+    "temp_c": -12.9,
+    "wind_kt": 10.9,
+    "dir": 2.0
+   },
+   {
+    "t": "Mar 8 (day -2) 8 am MT",
+    "temp_c": -12.2,
+    "wind_kt": 8.7,
+    "dir": 24.0
+   },
+   {
+    "t": "Mar 8 (day -2) 11 am MT",
+    "temp_c": -11.1,
+    "wind_kt": 9.0,
+    "dir": 13.0
+   },
+   {
+    "t": "Mar 8 (day -2) 2 pm MT",
+    "temp_c": -10.2,
+    "wind_kt": 8.4,
+    "dir": 358.0
+   },
+   {
+    "t": "Mar 8 (day -2) 5 pm MT",
+    "temp_c": -7.6,
+    "wind_kt": 8.1,
+    "dir": 9.0
+   },
+   {
+    "t": "Mar 8 (day -2) 8 pm MT",
+    "temp_c": -6.7,
+    "wind_kt": 7.8,
+    "dir": 359.0
+   },
+   {
+    "t": "Mar 8 (day -2) 11 pm MT",
+    "temp_c": -6.8,
+    "wind_kt": 6.7,
+    "dir": 349.0
+   },
+   {
+    "t": "Mar 9 (day -1) 2 am MT",
+    "temp_c": -6.4,
+    "wind_kt": 6.6,
+    "dir": 292.0
+   },
+   {
+    "t": "Mar 9 (day -1) 5 am MT",
+    "temp_c": -6.1,
+    "wind_kt": 9.3,
+    "dir": 274.0
+   },
+   {
+    "t": "Mar 9 (day -1) 8 am MT",
+    "temp_c": -5.3,
+    "wind_kt": 10.7,
+    "dir": 265.0
+   },
+   {
+    "t": "Mar 9 (day -1) 11 am MT",
+    "temp_c": -5.5,
+    "wind_kt": 11.8,
+    "dir": 227.0
+   },
+   {
+    "t": "Mar 9 (day -1) 2 pm MT",
+    "temp_c": -3.3,
+    "wind_kt": 15.4,
+    "dir": 219.0
+   },
+   {
+    "t": "Mar 9 (day -1) 5 pm MT",
+    "temp_c": -4.3,
+    "wind_kt": 21.2,
+    "dir": 212.0
+   },
+   {
+    "t": "Mar 9 (day -1) 8 pm MT",
+    "temp_c": -5.3,
+    "wind_kt": 29.5,
+    "dir": 222.0
+   },
+   {
+    "t": "Mar 9 (day -1) 11 pm MT",
+    "temp_c": -5.8,
+    "wind_kt": 26.8,
+    "dir": 227.0
+   },
+   {
+    "t": "Mar 10 (day 0) 3 am MT",
+    "temp_c": -6.2,
+    "wind_kt": 29.2,
+    "dir": 237.0
+   },
+   {
+    "t": "Mar 10 (day 0) 6 am MT",
+    "temp_c": -6.4,
+    "wind_kt": 28.0,
+    "dir": 243.0
+   }
+  ]
+ },
+ "snotel": {
+  "Phillips Bench (Teton Pass)": [
+   {
+    "date": "Feb 29 (day -10)",
+    "new_water": 0.1,
+    "swe": 17.8,
+    "depth": 66
+   },
+   {
+    "date": "Mar 1 (day -9)",
+    "new_water": 1.3,
+    "swe": 19.1,
+    "depth": 81
+   },
+   {
+    "date": "Mar 2 (day -8)",
+    "new_water": 1.1,
+    "swe": 20.5,
+    "depth": 87
+   },
+   {
+    "date": "Mar 3 (day -7)",
+    "new_water": 0.1,
+    "swe": 20.8,
+    "depth": 85
+   },
+   {
+    "date": "Mar 4 (day -6)",
+    "new_water": 0.4,
+    "swe": 21.1,
+    "depth": 85
+   },
+   {
+    "date": "Mar 5 (day -5)",
+    "new_water": 0.5,
+    "swe": 22.1,
+    "depth": 94
+   },
+   {
+    "date": "Mar 6 (day -4)",
+    "new_water": 0.9,
+    "swe": 22.6,
+    "depth": 91
+   },
+   {
+    "date": "Mar 7 (day -3)",
+    "new_water": 0.0,
+    "swe": 22.6,
+    "depth": 87
+   },
+   {
+    "date": "Mar 8 (day -2)",
+    "new_water": 0.1,
+    "swe": 22.6,
+    "depth": 85
+   },
+   {
+    "date": "Mar 9 (day -1)",
+    "new_water": 0.0,
+    "swe": 22.6,
+    "depth": 83
+   }
+  ],
+  "Grand Targhee": [
+   {
+    "date": "Feb 29 (day -10)",
+    "new_water": 0.1,
+    "swe": 29.7,
+    "depth": 93
+   },
+   {
+    "date": "Mar 1 (day -9)",
+    "new_water": 1.1,
+    "swe": 31.5,
+    "depth": 107
+   },
+   {
+    "date": "Mar 2 (day -8)",
+    "new_water": 0.7,
+    "swe": 32.6,
+    "depth": 110
+   },
+   {
+    "date": "Mar 3 (day -7)",
+    "new_water": 0.1,
+    "swe": 32.7,
+    "depth": 109
+   },
+   {
+    "date": "Mar 4 (day -6)",
+    "new_water": 0.0,
+    "swe": 32.7,
+    "depth": 104
+   },
+   {
+    "date": "Mar 5 (day -5)",
+    "new_water": 0.0,
+    "swe": 32.7,
+    "depth": 102
+   },
+   {
+    "date": "Mar 6 (day -4)",
+    "new_water": 0.5,
+    "swe": 33.2,
+    "depth": 104
+   },
+   {
+    "date": "Mar 7 (day -3)",
+    "new_water": 0.0,
+    "swe": 33.2,
+    "depth": 102
+   },
+   {
+    "date": "Mar 8 (day -2)",
+    "new_water": 0.1,
+    "swe": 33.3,
+    "depth": 101
+   },
+   {
+    "date": "Mar 9 (day -1)",
+    "new_water": 0.0,
+    "swe": 33.3,
+    "depth": 100
+   }
+  ]
+ },
+ "afd": [
+  {
+   "office": "RIW",
+   "entered": "Mar 10 (day 0) 4:47 am MT",
+   "text": "869 \nFXUS65 KRIW 101047\nAFDRIW\n\nArea Forecast Discussion\nNational Weather Service Riverton WY\n447 AM MT Mar 10 [year]\n\n.KEY MESSAGES...\n\n- Dry and mild conditions continue today.\n\n- Gusty winds for the Wind Corridor again today. Combined with\n  relative humidities of 15 to 20%, elevated fire weather\n  conditions are in place for Natrona County and the southern\n  half of Johnson County.\n\n- A larger weather system moves through [day 2] through [day 4]\n  morning. Widespread snow chances occur with this, the highest\n  totals in the mountains.\n\n&&\n\n.DISCUSSION...\nIssued at 144 AM MT Mar 10 [year]\n\nThe ridge that was in place over the region [day 6] has shifted \nover the Plains this morning, indicative by an area of high clouds \nover central portions of the CWA this morning. Regardless, \nconditions will continue to be dry today but skies will be partly \ncloudy. Daytime highs will continue to run above normal east of the \nDivide, with readings near 60 degrees occurring in Johnson County \nand the eastern half of the Bighorn Basin. Lee-enhanced clouds will \nalso be possible off the east side of the Absaroka and Wind River \nMountains. Gusty winds over the Wind Corridor (from South Pass \nthrough Natrona County), will continue this morning and through the \nday today. Gusts of 30 to 35 mph will be common in this area this \nafternoon. Gusty winds will also impact more areas today to include \nthe southern half of Johnson County and eastern portions of \nSweetwater County, the Absaroka and Wind River Mountains and \nYellowstone NP. Elevated fire weather conditions will also return to \nNatrona County and include Johnson County this afternoon. Will issue \na Rangeland Fire Danger statement again for these areas as a result. \n \nThe flow aloft will turn more southwesterly [day 1], as a shortwave \ntrough passes over the region. This system will bring a new round of \nsnow to far western portions, however impacts will be minimal at \nthis time. Models have trended snowfall amounts downward with 2 to 3 \ninches in the Tetons and up to an inch over the western mountains. \nLittle to no accumulation will occur in the western valleys, as most \nof the precipitation will occur during the day and the increasing \nsun angle will melt most of the snow. Temperatures will continue to \nbe above normal east of the Divide [day 1], with near normal (above \nfreezing) readings west of the Divide. These temperatures, along \nwith the increasing sun angle, should help to slowly melt the snow \nthat remains on the ground west of the Divide. \n\nAnother round of new snow will return to far western portions by \nmidday [day 2], as a lead shortwave from an approaching storm system \nmoves over the area. Snow chances will become more widespread across \nthe CWA through the night [day 2] night, as the storm develops and \ndigs southward over eastern ID. Snow will become more likely across \nareas east of the Divide [day 3] morning, as the associated cold \nfront drops southward. This will also increase low level upslope \nflow over central portions, where higher snowfall amounts along the \neast slopes of the Wind River Mountains and Casper Mountain could \noccur. Accumulations across the forecast area will be limited during \nthe day [day 3], due to the aforementioned higher sun angle. The \nbulk of any snowfall accumulation will occur [day 3] night. Snow \nwill become light and slowly end from north to south [day 4], as a \nclosed low develops over the Four Corners. Dry and colder conditions \nwill be in place [day 5], as high pressure moves over the region in \nthe wake of this system. Overall snowfall amounts from this storm \nlook to be light to moderate, with the higher amounts being confined \nto the mountains.\n\n&&\n\n.AVIATION /12Z TAFS THROUGH 12Z [day 1]/...\nIssued at 447 PM MT Mar 10 [year]\n\nVFR conditions through the next 24 hours with only high cirrus\ntonight and again later tomorrow. Only site with elevated wind \nconditions will be KCPR, increasing to to 25G35kts by 18Z. Winds at \nKCPR will again relax by 02Z, but remain breezy around 15kts through \nthe night tonight. Showers will move into the west on [day 1], \nespecially in vicinity of KJAC, but any impacts would hold off until \nafter 12Z [day 1].\n\nPlease see the Aviation Weather Center and/or CWSU ZDV and ZLC for \nthe latest information on icing and turbulence forecasts.\n\n&&\n\n.FIRE WEATHER...\nIssued at 146 AM MT Mar 10 [year]\n\nElevated fire weather conditions for the lower elevations of Natrona \nCounty and the southern half of Johnson County today. Gusts up\nto 35 mph and minimum RHs between 15 and 20 percent expected.  \nRHs improve [week phrase removed] as a winter weather system moves through.\n\n&&\n\n.RIW WATCHES/WARNINGS/ADVISORIES...\nNone.\n\n&&\n\n$$\n\nDISCUSSION...LaVoie\nAVIATION...Hattings \nFIRE WEATHER...LaVoie"
+  }
+ ],
+ "cases_excluded_n": 1,
+ "missing": [
+  "OpenSnow and other expert posts (Evan Thayer, Joel Gratz, Sam Collentine, Alan Smith, Jim Steenburgh's blog)",
+  "ensembles and plumes (Utah Snow Ensemble, IFS/AIFS/GEFS members)",
+  "WeatherBell",
+  "RRFS",
+  "upper-air maps and satellite",
+  "avalanche and road reports",
+  "the NWS point forecast",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
+ ]
+}

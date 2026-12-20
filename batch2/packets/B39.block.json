@@ -1,0 +1,83 @@
+{
+ "formula_inputs": {
+  "rows": [
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.1689,
+     "gfs": 0.248,
+     "hrrr": 0.9602,
+     "ifs": 0.2551
+    },
+    "n_exact": true,
+    "n_in": 7.8346,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B39",
+    "site": "JHRV",
+    "w_in": 0.6398,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 1.8591,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.8811
+    },
+    "n_exact": true,
+    "n_in": 8.189,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B39",
+    "site": "JHRV",
+    "w_in": 1.1602,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "07:00",
+    "clock_status": "confirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.4161,
+     "gfs": 0.185,
+     "hrrr": null,
+     "ifs": 0.2386
+    },
+    "n_exact": true,
+    "n_in": 9.6457,
+    "n_offset_h": 0,
+    "n_periods": 9,
+    "replay_id": "B39",
+    "site": "GTFM",
+    "w_in": 0.6898,
+    "w_offset_h": -2
+   },
+   {
+    "clock": "07:00",
+    "clock_status": "confirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 5.5224,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.7236
+    },
+    "n_exact": false,
+    "n_in": 7.126,
+    "n_offset_h": -2,
+    "n_periods": 8,
+    "replay_id": "B39",
+    "site": "GTFM",
+    "w_in": 0.8996,
+    "w_offset_h": -2
+   }
+  ],
+  "version": "formula-block-v1"
+ }
+}

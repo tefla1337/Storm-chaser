@@ -1,0 +1,1039 @@
+{
+ "replay_id": "B01",
+ "region": "Jackson",
+ "issue": "Jan 1 (day 0) 9:30 am MT",
+ "inputs": "replay-v2",
+ "sites": [
+  {
+   "code": "JHRV",
+   "for": "Jackson Hole",
+   "resort": "jacksonhole-rendezvous-bowl",
+   "measures": "Rendezvous Bowl study plot, 9,580 ft, just outside the south gates at the bottom of the bowl",
+   "window": "24 h, 5 am to 5 am",
+   "report_mt": "05:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "689:WY:SNTL",
+     "name": "Phillips Bench (Teton Pass)",
+     "elev_ft": 8170
+    }
+   ]
+  },
+  {
+   "code": "GTFM",
+   "for": "Grand Targhee",
+   "resort": "grandtarghee",
+   "measures": "Chief Joseph Bowl plot, 8,800 ft (Alan Smith's storm lists name it; the Bridger-Teton sheet carries it as 'Chief Joseph 8,800').",
+   "window": "24 h to the morning report",
+   "report_mt": "07:00",
+   "office": "RIW",
+   "stations": [
+    {
+     "triplet": "1082:WY:SNTL",
+     "name": "Grand Targhee",
+     "elev_ft": 9260
+    }
+   ]
+  }
+ ],
+ "nbm_qmd": {
+  "run": "Dec 31 (day -1) 11 pm MT",
+  "periods": {
+   "JHRV": [
+    {
+     "end": "Jan 2 (day 1) 5 am MT",
+     "p10": 0.391,
+     "p50": 0.58,
+     "p90": 0.825
+    },
+    {
+     "end": "Jan 2 (day 1) 5 pm MT",
+     "p10": 0.154,
+     "p50": 0.422,
+     "p90": 0.741
+    },
+    {
+     "end": "Jan 3 (day 2) 5 am MT",
+     "p10": 0.049,
+     "p50": 0.231,
+     "p90": 0.54
+    },
+    {
+     "end": "Jan 3 (day 2) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.174,
+     "p90": 0.824
+    },
+    {
+     "end": "Jan 4 (day 3) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.122,
+     "p90": 0.662
+    },
+    {
+     "end": "Jan 4 (day 3) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.253,
+     "p90": 0.768
+    },
+    {
+     "end": "Jan 5 (day 4) 5 am MT",
+     "p10": 0.005,
+     "p50": 0.262,
+     "p90": 0.527
+    },
+    {
+     "end": "Jan 5 (day 4) 5 pm MT",
+     "p10": 0.026,
+     "p50": 0.174,
+     "p90": 0.455
+    },
+    {
+     "end": "Jan 6 (day 5) 5 am MT",
+     "p10": 0.015,
+     "p50": 0.165,
+     "p90": 0.459
+    },
+    {
+     "end": "Jan 6 (day 5) 5 pm MT",
+     "p10": 0.008,
+     "p50": 0.134,
+     "p90": 0.408
+    },
+    {
+     "end": "Jan 7 (day 6) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.054,
+     "p90": 0.227
+    },
+    {
+     "end": "Jan 7 (day 6) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.009,
+     "p90": 0.141
+    }
+   ],
+   "GTFM": [
+    {
+     "end": "Jan 2 (day 1) 5 am MT",
+     "p10": 0.346,
+     "p50": 0.558,
+     "p90": 0.834
+    },
+    {
+     "end": "Jan 2 (day 1) 5 pm MT",
+     "p10": 0.083,
+     "p50": 0.367,
+     "p90": 0.747
+    },
+    {
+     "end": "Jan 3 (day 2) 5 am MT",
+     "p10": 0.046,
+     "p50": 0.238,
+     "p90": 0.584
+    },
+    {
+     "end": "Jan 3 (day 2) 5 pm MT",
+     "p10": 0.002,
+     "p50": 0.251,
+     "p90": 1.024
+    },
+    {
+     "end": "Jan 4 (day 3) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.174,
+     "p90": 0.777
+    },
+    {
+     "end": "Jan 4 (day 3) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.296,
+     "p90": 0.898
+    },
+    {
+     "end": "Jan 5 (day 4) 5 am MT",
+     "p10": 0.009,
+     "p50": 0.268,
+     "p90": 0.565
+    },
+    {
+     "end": "Jan 5 (day 4) 5 pm MT",
+     "p10": 0.01,
+     "p50": 0.157,
+     "p90": 0.479
+    },
+    {
+     "end": "Jan 6 (day 5) 5 am MT",
+     "p10": 0.011,
+     "p50": 0.151,
+     "p90": 0.483
+    },
+    {
+     "end": "Jan 6 (day 5) 5 pm MT",
+     "p10": 0.002,
+     "p50": 0.122,
+     "p90": 0.434
+    },
+    {
+     "end": "Jan 7 (day 6) 5 am MT",
+     "p10": 0.0,
+     "p50": 0.049,
+     "p90": 0.223
+    },
+    {
+     "end": "Jan 7 (day 6) 5 pm MT",
+     "p10": 0.0,
+     "p50": 0.004,
+     "p90": 0.131
+    }
+   ]
+  }
+ },
+ "nbm_core": {
+  "JHRV": [
+   {
+    "morning": "Jan 2 (day 1)",
+    "six_hourly": [
+     0.09,
+     0.29,
+     0.28,
+     0.13
+    ]
+   },
+   {
+    "morning": "Jan 3 (day 2)",
+    "six_hourly": [
+     0.14,
+     0.06,
+     0.02,
+     0.09
+    ]
+   },
+   {
+    "morning": "Jan 4 (day 3)",
+    "six_hourly": [
+     0.07,
+     0.02,
+     0.01,
+     0.03
+    ]
+   },
+   {
+    "morning": "Jan 5 (day 4)",
+    "six_hourly": [
+     0.1,
+     0.12,
+     0.05,
+     0.02
+    ]
+   },
+   {
+    "morning": "Jan 6 (day 5)",
+    "six_hourly": [
+     0.05,
+     0.08,
+     0.04,
+     0.03
+    ]
+   },
+   {
+    "morning": "Jan 7 (day 6)",
+    "six_hourly": [
+     0.03,
+     0.02,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Jan 8 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "GTFM": [
+   {
+    "morning": "Jan 2 (day 1)",
+    "six_hourly": [
+     0.05,
+     0.29,
+     0.21,
+     0.12
+    ]
+   },
+   {
+    "morning": "Jan 3 (day 2)",
+    "six_hourly": [
+     0.1,
+     0.03,
+     0.04,
+     0.11
+    ]
+   },
+   {
+    "morning": "Jan 4 (day 3)",
+    "six_hourly": [
+     0.09,
+     0.03,
+     0.01,
+     0.03
+    ]
+   },
+   {
+    "morning": "Jan 5 (day 4)",
+    "six_hourly": [
+     0.11,
+     0.12,
+     0.05,
+     0.02
+    ]
+   },
+   {
+    "morning": "Jan 6 (day 5)",
+    "six_hourly": [
+     0.05,
+     0.07,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "morning": "Jan 7 (day 6)",
+    "six_hourly": [
+     0.03,
+     0.02,
+     0.01,
+     0.0
+    ]
+   },
+   {
+    "morning": "Jan 8 (day 7)",
+    "six_hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "nbm_snowfall": {
+  "JHRV": [
+   {
+    "morning": "Jan 2 (day 1)",
+    "six_hourly_in": [
+     0.91,
+     4.88,
+     4.41,
+     2.01
+    ]
+   },
+   {
+    "morning": "Jan 3 (day 2)",
+    "six_hourly_in": [
+     1.69,
+     0.59,
+     0.31,
+     1.1
+    ]
+   },
+   {
+    "morning": "Jan 4 (day 3)",
+    "six_hourly_in": [
+     0.98,
+     0.31,
+     0.31,
+     0.39
+    ]
+   }
+  ],
+  "GTFM": [
+   {
+    "morning": "Jan 2 (day 1)",
+    "six_hourly_in": [
+     0.59,
+     4.88,
+     3.31,
+     1.89
+    ]
+   },
+   {
+    "morning": "Jan 3 (day 2)",
+    "six_hourly_in": [
+     1.42,
+     0.31,
+     0.59,
+     0.98
+    ]
+   },
+   {
+    "morning": "Jan 4 (day 3)",
+    "six_hourly_in": [
+     1.42,
+     0.39,
+     0.39,
+     0.51
+    ]
+   }
+  ]
+ },
+ "models": {
+  "JHRV": {
+   "IFS 0.25": [
+    {
+     "in": 0.267
+    },
+    {
+     "in": 0.067
+    },
+    {
+     "in": 0.035
+    },
+    {
+     "in": 0.155
+    },
+    {
+     "in": 0.084
+    },
+    {
+     "in": 0.059
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.288
+    },
+    {
+     "in": 0.416
+    },
+    {
+     "in": 0.142
+    },
+    {
+     "in": 0.067
+    },
+    {
+     "in": 0.048
+    },
+    {
+     "in": 0.074
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.327
+    },
+    {
+     "in": 0.154
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "GTFM": {
+   "IFS 0.25": [
+    {
+     "in": 0.276
+    },
+    {
+     "in": 0.079
+    },
+    {
+     "in": 0.164
+    },
+    {
+     "in": 0.27
+    },
+    {
+     "in": 0.193
+    },
+    {
+     "in": 0.102
+    }
+   ],
+   "GEM": [
+    {
+     "in": 0.43
+    },
+    {
+     "in": 0.981
+    },
+    {
+     "in": 0.343
+    },
+    {
+     "in": 0.174
+    },
+    {
+     "in": 0.093
+    },
+    {
+     "in": 0.169
+    }
+   ],
+   "GFS": [
+    {
+     "in": 0.295
+    },
+    {
+     "in": 0.114
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "hrrr": [
+  {
+   "point": "689:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.682,
+   "snow_in": 10.19
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.029,
+   "snow_in": 0.17
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.65,
+   "snow_in": 9.44
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.01,
+   "snow_in": 0.04
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.789,
+   "snow_in": 11.98
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.034,
+   "snow_in": 0.19
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Dec 31 (day -1) 5 pm MT to Jan 1 (day 0) 5 am MT",
+   "water_in": 0.0,
+   "snow_in": 0.0
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.527,
+   "snow_in": 7.87
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Dec 31 (day -1) 5 pm MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 2 (day 1) 5 pm MT",
+   "water_in": 0.006,
+   "snow_in": 0.03
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.754,
+   "snow_in": 11.41
+  },
+  {
+   "point": "689:WY:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.046,
+   "snow_in": 0.53
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.831,
+   "snow_in": 13.46
+  },
+  {
+   "point": "1082:WY:SNTL",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.194,
+   "snow_in": 2.62
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.911,
+   "snow_in": 14.16
+  },
+  {
+   "point": "R-JACKSON",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.119,
+   "snow_in": 1.52
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 1 (day 0) 5 am MT to Jan 2 (day 1) 5 am MT",
+   "water_in": 0.726,
+   "snow_in": 11.67
+  },
+  {
+   "point": "R-TARGHEE",
+   "run": "Jan 1 (day 0) 5 am MT",
+   "window": "Jan 2 (day 1) 5 am MT to Jan 3 (day 2) 5 am MT",
+   "water_in": 0.174,
+   "snow_in": 2.2
+  }
+ ],
+ "l0_700": {
+  "JHRV": [
+   {
+    "t": "Dec 29 (day -3) 5 pm MT",
+    "temp_c": -5.8,
+    "wind_kt": 27.1,
+    "dir": 247.0
+   },
+   {
+    "t": "Dec 29 (day -3) 8 pm MT",
+    "temp_c": -6.8,
+    "wind_kt": 32.8,
+    "dir": 275.0
+   },
+   {
+    "t": "Dec 29 (day -3) 11 pm MT",
+    "temp_c": -7.6,
+    "wind_kt": 26.9,
+    "dir": 272.0
+   },
+   {
+    "t": "Dec 30 (day -2) 2 am MT",
+    "temp_c": -10.2,
+    "wind_kt": 25.4,
+    "dir": 304.0
+   },
+   {
+    "t": "Dec 30 (day -2) 5 am MT",
+    "temp_c": -11.3,
+    "wind_kt": 27.0,
+    "dir": 276.0
+   },
+   {
+    "t": "Dec 30 (day -2) 8 am MT",
+    "temp_c": -12.3,
+    "wind_kt": 24.4,
+    "dir": 307.0
+   },
+   {
+    "t": "Dec 30 (day -2) 11 am MT",
+    "temp_c": -12.8,
+    "wind_kt": 17.4,
+    "dir": 301.0
+   },
+   {
+    "t": "Dec 30 (day -2) 2 pm MT",
+    "temp_c": -12.9,
+    "wind_kt": 9.6,
+    "dir": 291.0
+   },
+   {
+    "t": "Dec 30 (day -2) 5 pm MT",
+    "temp_c": -13.8,
+    "wind_kt": 8.3,
+    "dir": 308.0
+   },
+   {
+    "t": "Dec 30 (day -2) 8 pm MT",
+    "temp_c": -14.0,
+    "wind_kt": 7.4,
+    "dir": 312.0
+   },
+   {
+    "t": "Dec 30 (day -2) 11 pm MT",
+    "temp_c": -14.2,
+    "wind_kt": 9.1,
+    "dir": 316.0
+   },
+   {
+    "t": "Dec 31 (day -1) 2 am MT",
+    "temp_c": -14.6,
+    "wind_kt": 9.7,
+    "dir": 295.0
+   },
+   {
+    "t": "Dec 31 (day -1) 5 am MT",
+    "temp_c": -15.2,
+    "wind_kt": 5.7,
+    "dir": 307.0
+   },
+   {
+    "t": "Dec 31 (day -1) 8 am MT",
+    "temp_c": -15.2,
+    "wind_kt": 11.7,
+    "dir": 315.0
+   },
+   {
+    "t": "Dec 31 (day -1) 11 am MT",
+    "temp_c": -15.7,
+    "wind_kt": 9.7,
+    "dir": 305.0
+   },
+   {
+    "t": "Dec 31 (day -1) 2 pm MT",
+    "temp_c": -15.5,
+    "wind_kt": 7.9,
+    "dir": 289.0
+   },
+   {
+    "t": "Dec 31 (day -1) 5 pm MT",
+    "temp_c": -15.8,
+    "wind_kt": 6.2,
+    "dir": 284.0
+   },
+   {
+    "t": "Dec 31 (day -1) 8 pm MT",
+    "temp_c": -16.1,
+    "wind_kt": 9.1,
+    "dir": 257.0
+   },
+   {
+    "t": "Dec 31 (day -1) 11 pm MT",
+    "temp_c": -16.1,
+    "wind_kt": 12.9,
+    "dir": 237.0
+   },
+   {
+    "t": "Jan 1 (day 0) 2 am MT",
+    "temp_c": -16.1,
+    "wind_kt": 19.3,
+    "dir": 236.0
+   },
+   {
+    "t": "Jan 1 (day 0) 5 am MT",
+    "temp_c": -15.2,
+    "wind_kt": 20.9,
+    "dir": 246.0
+   }
+  ],
+  "GTFM": [
+   {
+    "t": "Dec 29 (day -3) 5 pm MT",
+    "temp_c": -5.8,
+    "wind_kt": 27.0,
+    "dir": 242.0
+   },
+   {
+    "t": "Dec 29 (day -3) 8 pm MT",
+    "temp_c": -7.2,
+    "wind_kt": 27.1,
+    "dir": 269.0
+   },
+   {
+    "t": "Dec 29 (day -3) 11 pm MT",
+    "temp_c": -7.9,
+    "wind_kt": 22.2,
+    "dir": 291.0
+   },
+   {
+    "t": "Dec 30 (day -2) 2 am MT",
+    "temp_c": -10.7,
+    "wind_kt": 22.7,
+    "dir": 296.0
+   },
+   {
+    "t": "Dec 30 (day -2) 5 am MT",
+    "temp_c": -11.1,
+    "wind_kt": 23.4,
+    "dir": 287.0
+   },
+   {
+    "t": "Dec 30 (day -2) 8 am MT",
+    "temp_c": -12.5,
+    "wind_kt": 18.1,
+    "dir": 301.0
+   },
+   {
+    "t": "Dec 30 (day -2) 11 am MT",
+    "temp_c": -13.7,
+    "wind_kt": 13.1,
+    "dir": 299.0
+   },
+   {
+    "t": "Dec 30 (day -2) 2 pm MT",
+    "temp_c": -13.5,
+    "wind_kt": 8.7,
+    "dir": 264.0
+   },
+   {
+    "t": "Dec 30 (day -2) 5 pm MT",
+    "temp_c": -14.6,
+    "wind_kt": 7.7,
+    "dir": 279.0
+   },
+   {
+    "t": "Dec 30 (day -2) 8 pm MT",
+    "temp_c": -14.5,
+    "wind_kt": 6.7,
+    "dir": 279.0
+   },
+   {
+    "t": "Dec 30 (day -2) 11 pm MT",
+    "temp_c": -14.5,
+    "wind_kt": 8.7,
+    "dir": 289.0
+   },
+   {
+    "t": "Dec 31 (day -1) 2 am MT",
+    "temp_c": -14.8,
+    "wind_kt": 10.3,
+    "dir": 273.0
+   },
+   {
+    "t": "Dec 31 (day -1) 5 am MT",
+    "temp_c": -15.4,
+    "wind_kt": 6.5,
+    "dir": 274.0
+   },
+   {
+    "t": "Dec 31 (day -1) 8 am MT",
+    "temp_c": -15.7,
+    "wind_kt": 10.6,
+    "dir": 296.0
+   },
+   {
+    "t": "Dec 31 (day -1) 11 am MT",
+    "temp_c": -16.1,
+    "wind_kt": 9.0,
+    "dir": 288.0
+   },
+   {
+    "t": "Dec 31 (day -1) 2 pm MT",
+    "temp_c": -15.8,
+    "wind_kt": 7.0,
+    "dir": 264.0
+   },
+   {
+    "t": "Dec 31 (day -1) 5 pm MT",
+    "temp_c": -16.3,
+    "wind_kt": 6.7,
+    "dir": 244.0
+   },
+   {
+    "t": "Dec 31 (day -1) 8 pm MT",
+    "temp_c": -16.9,
+    "wind_kt": 10.6,
+    "dir": 243.0
+   },
+   {
+    "t": "Dec 31 (day -1) 11 pm MT",
+    "temp_c": -16.4,
+    "wind_kt": 13.8,
+    "dir": 236.0
+   },
+   {
+    "t": "Jan 1 (day 0) 2 am MT",
+    "temp_c": -16.3,
+    "wind_kt": 19.8,
+    "dir": 233.0
+   },
+   {
+    "t": "Jan 1 (day 0) 5 am MT",
+    "temp_c": -15.8,
+    "wind_kt": 20.0,
+    "dir": 241.0
+   }
+  ]
+ },
+ "snotel": {
+  "Phillips Bench (Teton Pass)": [
+   {
+    "date": "Dec 22 (day -10)",
+    "new_water": 0.0,
+    "swe": 6.2,
+    "depth": 31
+   },
+   {
+    "date": "Dec 23 (day -9)",
+    "new_water": 0.3,
+    "swe": 6.6,
+    "depth": 34
+   },
+   {
+    "date": "Dec 24 (day -8)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 32
+   },
+   {
+    "date": "Dec 25 (day -7)",
+    "new_water": 0.0,
+    "swe": 6.6,
+    "depth": 31
+   },
+   {
+    "date": "Dec 26 (day -6)",
+    "new_water": 0.6,
+    "swe": 7.2,
+    "depth": 39
+   },
+   {
+    "date": "Dec 27 (day -5)",
+    "new_water": 0.3,
+    "swe": 7.5,
+    "depth": 40
+   },
+   {
+    "date": "Dec 28 (day -4)",
+    "new_water": 0.8,
+    "swe": 8.3,
+    "depth": 46
+   },
+   {
+    "date": "Dec 29 (day -3)",
+    "new_water": 0.9,
+    "swe": 9.1,
+    "depth": 51
+   },
+   {
+    "date": "Dec 30 (day -2)",
+    "new_water": 0.0,
+    "swe": 9.1,
+    "depth": 49
+   },
+   {
+    "date": "Dec 31 (day -1)",
+    "new_water": 0.0,
+    "swe": 9.1,
+    "depth": 47
+   }
+  ],
+  "Grand Targhee": [
+   {
+    "date": "Dec 22 (day -10)",
+    "new_water": 0.1,
+    "swe": 11.7,
+    "depth": 46
+   },
+   {
+    "date": "Dec 23 (day -9)",
+    "new_water": 0.7,
+    "swe": 12.7,
+    "depth": 52
+   },
+   {
+    "date": "Dec 24 (day -8)",
+    "new_water": 0.1,
+    "swe": 12.7,
+    "depth": 50
+   },
+   {
+    "date": "Dec 25 (day -7)",
+    "new_water": 0.0,
+    "swe": 12.8,
+    "depth": 50
+   },
+   {
+    "date": "Dec 26 (day -6)",
+    "new_water": 0.8,
+    "swe": 14.2,
+    "depth": 57
+   },
+   {
+    "date": "Dec 27 (day -5)",
+    "new_water": 0.4,
+    "swe": 14.6,
+    "depth": 59
+   },
+   {
+    "date": "Dec 28 (day -4)",
+    "new_water": 0.2,
+    "swe": 14.9,
+    "depth": 59
+   },
+   {
+    "date": "Dec 29 (day -3)",
+    "new_water": 1.0,
+    "swe": 16.2,
+    "depth": 65
+   },
+   {
+    "date": "Dec 30 (day -2)",
+    "new_water": 0.5,
+    "swe": 16.9,
+    "depth": 72
+   },
+   {
+    "date": "Dec 31 (day -1)",
+    "new_water": 0.0,
+    "swe": 17.0,
+    "depth": 74
+   }
+  ]
+ },
+ "afd": [
+  {
+   "office": "RIW",
+   "entered": "Jan 1 (day 0) 4:19 am MT",
+   "text": "513 \nFXUS65 KRIW 011119\nAFDRIW\n\nArea Forecast Discussion\nNational Weather Service Riverton WY\n419 AM MT Jan 1 [year]\n\n.KEY MESSAGES...\n\n- Snow will return to western Wyoming this morning. Snowfall\n  rates will be heavy at times this afternoon and evening. \n  Winter travel conditions are expected, especially over the \n  mountain passes.\n\n- Lighter snow continues across the west [day 1] and [day 2].\n\n- Mainly dry and breezy elsewhere, with temperatures warming by\n  the [week phrase removed].\n\n&&\n\n.DISCUSSION...\nIssued at 403 AM MT Jan 1 [year]\n\nA stronger wave within the dominant northwest flow is quickly \napproaching this morning. This will return snow to western Wyoming \ntoday as a coinciding surge of Pacific moisture pushes up the Snake \nRiver Plain. The Tetons will be most favored, followed closely by \nthe Salt and Wyoming ranges. Of note recently is that forecast \nQPF has trended up with the latest set of guidance. And some \nsolutions, such as the NAMNest, are significantly increased. \nHave elected to increase the forecast more in line with the \nHREF, but not quite as high as some of the more extreme \nsolutions. The heaviest snowfall rates are expected this \nafternoon through the evening, with lighter snowfall then \npersisting through [day 1] afternoon. Totals for the mountains \nare now on the higher end of a Winter Weather Advisory, and an \nupgrade to a Winter Storm Warning was considered this morning. \nHowever, the quick jump on QPF this close to the onset of this \nevent has admittedly lowered overall confidence in the forecast;\ngiven this and the fact that Warning amounts are generally only\nmet after rates begin dropping tonight, we have elected to keep\nthe Advisory in place. Regardless, impacts will be most \npronounced over the mountain passes, and especially if amounts\nend up on the higher end. Teton Pass, in particular, is now \nfavored to see over 12 inches (75% chance), with most of that \nfalling before midnight tonight. Lower elevations across the \nWest, including Jackson Hole, Star Valley, and the Hoback Basin,\nhave seen a smaller increase in forecast snow amounts. The \nlocations most favored to see over 6 inches will be Alpine (75% \nchance), Bondurant (65% chance), and Hoback (50% chance).\n\nThe rest of the area will a cool and partly cloudy day, with a \nbreezy southwest wind along the Wind Corridor. As mentioned above, \nsnowfall rates will fall off sharply by tonight as the wave moves \naway and is replaced by a less active northwest flow, weakened by a \nbuilding ridge. Lighter snow will continue for the west through \n[day 1] and [day 2], with the remainder of the area again seeing \nmostly dry and breezy conditions. Additionally, temperatures will \nmoderate through [day 2] as the ridging allows warmer temperatures to \nadvect into Wyoming. \n\nFurther ahead, guidance is hinting at a more robust Pacific trough \narriving for [week phrase removed]. While this could end up bringing a more \nwidespread snow event to the area, current solutions are fairly dry \nand still generally place the associated low a little too far south \nfor a significant event east of the Divide. The most likely scenario \nas it stands now is widespread light snow chances [day 3] into \n[day 5] with only minor accumulations.\n\n&&\n\n.AVIATION /12Z TAFS THROUGH 12Z [day 1]/...\nIssued at 413 AM MT Jan 1 [year]\n\nWest of the Divide...KBPI/KJAC/KPNA/KRKS Terminals\n\nVFR conditions to start the period ahead of the next system that \nwill push in some snow to KJAC [day 0] morning. There is some \nuncertainty as to timing of the onset of the snow at KJAC, with most \nlikely onset between around 16Z. There is high confidence that \nonce snow starts, ceilings and visibility will drop rather \nquickly to IFR. Heaviest snow and most likely LIFR will be \nduring the afternoon time frame. Condition should improve \nsomewhat by 03Z and more likely around 06Z to 08Z.\n\nKBPI and KPNA will also see snow begin to push into those terminals, \nbut timing is also a bit uncertain, with most likely timing around \n20Z. Snow and associated IFR conditions look to be more persistent \nat KPNA than KBPI. \n\nKRKS is not expected to see snow through most of the period, \nbut will see a gusty 20 to 30kt wind develop by 19Z [day 0]. \nThis will start to diminish a bit after 02Z [day 1]. There is\naround 1 in 4 chance of a shower after 09Z [day 1], but not\nenough confidence to prevail.\n\nEast of the Divide...KCOD/KCPR/KLND/KRIW/KWRL Terminals\n\nVFR conditions to start the period as well with mainly dry \nconditions as the next storm system pushes into the region [day 0] \nafternoon. Mid-level cigs will return with this system, but all east \nof the Divide terminals should remain dry. The only location to have \na chance of seeing any snow showers will be KCOD late [day 0] \nafternoon, but confidence is too low to include mentions in the TAF. \n\nConfidence continues to decrease regarding fog development \nearly this morning at KRIW. Given recent snowfall and clearing \nskies, confidence is still high enough to include in the TAF, \nbut not enough to prevail fog. Most likely (50% chance) IFR/LIFR\nconditions as a result will be between 12Z and 14Z [day 0], \nbut could linger through 18Z. \n\nPlease see the Aviation Weather Center and/or CWSU ZDV and ZLC for \nthe latest information on icing and turbulence forecasts.\n\n&&\n\n.RIW WATCHES/WARNINGS/ADVISORIES...\nWinter Weather Advisory from 8 AM this morning to 11 AM MT \n[day 1] for WYZ012-013-023-024.\n\nWinter Weather Advisory from 8 AM this morning to 5 AM MT \n[day 1] for WYZ025.\n\n&&\n\n$$\n\nDISCUSSION...Myers\nAVIATION...Hattings"
+  }
+ ],
+ "cases_excluded_n": 3,
+ "missing": [
+  "OpenSnow and other expert posts (Evan Thayer, Joel Gratz, Sam Collentine, Alan Smith, Jim Steenburgh's blog)",
+  "ensembles and plumes (Utah Snow Ensemble, IFS/AIFS/GEFS members)",
+  "WeatherBell",
+  "RRFS",
+  "upper-air maps and satellite",
+  "avalanche and road reports",
+  "the NWS point forecast",
+  "the 12z NBM run (the packet's NBM is the stored 06z qmd / 07z core run)"
+ ]
+}

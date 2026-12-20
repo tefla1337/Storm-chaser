@@ -1,0 +1,197 @@
+{
+ "formula_inputs": {
+  "rows": [
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.0,
+     "gfs": 0.0,
+     "hrrr": 0.0,
+     "ifs": 0.0
+    },
+    "n_exact": true,
+    "n_in": 0.0,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B22",
+    "site": "STORM",
+    "w_in": 0.0,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.9094,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.8291
+    },
+    "n_exact": true,
+    "n_in": 15.6693,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B22",
+    "site": "STORM",
+    "w_in": 1.0295,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "assumed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.0,
+     "gfs": 0.0,
+     "hrrr": 0.0,
+     "ifs": 0.0
+    },
+    "n_exact": true,
+    "n_in": 0.0,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B22",
+    "site": "CABTP",
+    "w_in": 0.0,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "assumed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.248,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.2657
+    },
+    "n_exact": true,
+    "n_in": 4.5669,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B22",
+    "site": "CABTP",
+    "w_in": 0.3598,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.0,
+     "gfs": 0.0,
+     "hrrr": 0.0,
+     "ifs": 0.0
+    },
+    "n_exact": true,
+    "n_in": 0.0,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B22",
+    "site": "SCEC2",
+    "w_in": 0.0,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "confirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.4051,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.4287
+    },
+    "n_exact": true,
+    "n_in": 6.0236,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B22",
+    "site": "SCEC2",
+    "w_in": 0.3602,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "unconfirmed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.0,
+     "gfs": 0.0,
+     "hrrr": 0.0,
+     "ifs": 0.0
+    },
+    "n_exact": true,
+    "n_in": 0.0,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B22",
+    "site": "CO070",
+    "w_in": 0.0,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "unconfirmed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.3012,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.3626
+    },
+    "n_exact": true,
+    "n_in": 7.0866,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B22",
+    "site": "CO070",
+    "w_in": 0.3091,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "assumed",
+    "lead": 1,
+    "members_in": {
+     "gem": 0.0,
+     "gfs": 0.0,
+     "hrrr": 0.0,
+     "ifs": 0.0
+    },
+    "n_exact": true,
+    "n_in": 0.0,
+    "n_offset_h": 0,
+    "n_periods": 4,
+    "replay_id": "B22",
+    "site": "SMASS",
+    "w_in": 0.0,
+    "w_offset_h": 0
+   },
+   {
+    "clock": "05:00",
+    "clock_status": "assumed",
+    "lead": 2,
+    "members_in": {
+     "gem": 0.4854,
+     "gfs": null,
+     "hrrr": null,
+     "ifs": 0.2268
+    },
+    "n_exact": true,
+    "n_in": 5.1969,
+    "n_offset_h": 0,
+    "n_periods": 8,
+    "replay_id": "B22",
+    "site": "SMASS",
+    "w_in": 0.2799,
+    "w_offset_h": 0
+   }
+  ],
+  "version": "formula-block-v1"
+ }
+}
