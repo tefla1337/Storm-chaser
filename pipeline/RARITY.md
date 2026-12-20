@@ -139,3 +139,42 @@ a short one. When the two differ by a tier or more, give both. Until this is bui
 **Build (later; `TODO.md`):** a script run locally that reads `private/` and publishes only the table per
 resort: seasons, cycles counted, the three cuts, the two season medians, with and without 2025–26. Never
 daily rows or single cycles.
+
+### Fixed before the first run (Dec 20 2026)
+Aybars approved the build Dec 20. These details are fixed before any real result is read
+(`pipeline/rarity_cycles.py` implements them; its tests check each one).
+- **Report morning:** a row whose `estimated` is "no" (any case, spaces trimmed) and whose `snow_in` is a
+  readable value. Readable means a plain non-negative number (digits, optional decimal point) or "T"/"trace"
+  (any case), which counts as 0. Under 1.0" is dry; 1.0" or more is active.
+- **Gap morning:** a row with `estimated` yes, unknown, blank or anything other than "no"; a blank or unreadable
+  snow value (including a negative number); or a date with no row at all. Two rows for one resort and date:
+  identical, they count as one; different, the date is a gap.
+- **Season:** Jul 1 to Jun 30, named by its start year ("2025–26"). Only complete seasons count: every season
+  before the one holding the run date. Each resort's days are walked per season from its first to its last
+  report morning.
+- **Cycle:** opens on an active day when none is open. It stays open until three dry mornings have been seen
+  since its last active day; gap mornings are skipped in that count (neither dry nor active) and never close a
+  cycle. It ends on its last active day; one still open at the season's last report ends at its last active
+  day. Total = the sum of its active days' reported snow; dry mornings inside add 0 (they count toward length,
+  not total). Length = calendar days from first to last active day, inclusive.
+- **Gaps and cycles:** a cycle with more than one gap morning in total between its first and last active day
+  is left out of the ranked set ("excluded for gaps"). A cycle with more than one gap morning combined in the
+  three calendar days before its first active day and the three after its last active day is "flagged": kept
+  in the set, and counted. Those six days are read by the same rule even outside the walked days, so a date
+  with no row there is a gap (a cycle on opening or closing day is usually flagged).
+- **Ranked set:** per resort, cycles totalling 6.0" or more whose first active day falls Nov 15 – Apr 15
+  inclusive, not excluded for gaps, from complete seasons, pooled.
+- **Percentile** of a total x against a set S of n cycles: 100 × (count below x + half the count equal to x) / n.
+  A forecast is ranked without being added.
+- **Cuts:** notable 75, rare 90, very rare 97. The cut for p is the smallest member of S whose own percentile is
+  p or more; if there is none, the table says "none (set too small)". Label: at or above the very-rare cut,
+  very rare; else at or above the rare cut, rare; else at or above the notable cut, notable; else common. Each
+  resort's table says how many cycles the very-rare tier rests on, with a plain warning when it is fewer than 3.
+- **Season check:** seasons with at least three ranked cycles at that resort; per season the best and
+  third-best ranked totals; the table gives their medians and the number of seasons. Seasons with fewer are
+  listed by name.
+- **Without 2025–26:** the same computation with that season left out entirely. The table marks any resort
+  where a cut differs between the two sets by more than 1.0" (or exists in only one of them).
+- **Output:** per resort, aggregates only: seasons used, set size, cycles excluded and flagged, the three cuts
+  with the count at or above each, the two season medians, and the median length of cycles at or above the
+  rare cut. Never daily rows, single cycles, or any cycle's dates or total.
