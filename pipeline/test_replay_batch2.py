@@ -53,6 +53,21 @@ check("2:21" not in s2 and "[solstice/equinox time removed]" in s2 and "Near the
       "batch 2 scrub: a solstice or equinox time is removed; a mention without a time stays")
 check("weekend" in s1 and "Sun Dec 15" in s1 and "2:21" in s1, "batch 1 scrub unchanged (batch2=False keeps all three)")
 check(not r.leaks(s2), "no year-like string after the batch 2 scrub")
+# Synthetic copies shaped like two real hard-wrapped discussions (PR 81's review: Riverton, Mar 2026; Grand Junction,
+# Dec 2023) and a time before the word after "a.m.": the time sits on the line before the word, or ahead of it.
+wrapped = ("Snow ends by evening. The sun crosses the equator for the first time on Friday 8:46am\n"
+           "Mountain Time (the Vernal Equinox), and highs climb by Sunday.\n\n"
+           "Today marks the Winter Solstice which\nofficially begins at 827 PM MST this evening. Lows near 10.\n\n"
+           "At 2:21 a.m. MST the winter solstice occurs. Near the equinox the days\nlengthen fast.\n")
+sw = r.scrub_batch2(wrapped)
+check(all(t not in sw for t in ("8:46", "827", "2:21")) and sw.count("[solstice/equinox time removed]") == 3
+      and "Snow ends by evening." in sw and "Lows near 10." in sw and "Near the equinox the days\nlengthen fast." in sw,
+      "batch 2 scrub: a solstice or equinox time on the line before the word (hard-wrapped) or ahead of it after "
+      "'a.m.' is removed with its sentence; the sentences around it, and a mention with no digit, stay")
+old_re = __import__("re").compile(r"[^.\n]*\b(?:solstice|equinox)\b[^.\n]*", __import__("re").I)
+check(all(t in old_re.sub(lambda m: "X" if __import__("re").search(r"\d", m.group(0)) else m.group(0), wrapped)
+          for t in ("8:46", "827", "2:21")), "the one-line scrub this replaces keeps all three times (this check would "
+      "fail without the fix)")
 
 # ---------------------------------------------------------------- eligibility
 SITES_UT = r.REGIONS["Utah"]
@@ -94,6 +109,8 @@ def fixture_elig(seed=7):
             for d in r.season_days(season):
                 if season == "2023-24" and d < dt.date(2024, 2, 3):
                     continue
+                if region == "Utah" and season == "2023-24" and d < dt.date(2024, 3, 18):
+                    continue        # as the real list: Utah's batch 2 days in 2023-24 are Mar 18-31, 3 fit 5 days apart
                 u = rng.random()
                 st = "storm" if u < 0.45 else "light" if u < 0.65 else "dry"
                 out.append({"region": region, "day": d, "season": season, "x_in": 0.3, "site_max": r.REGIONS[region][0],
@@ -112,14 +129,30 @@ for region in r.REGIONS:
     check(len(ps) == 20 and [sum(1 for p in ps if p["stratum"] == st) for st, _ in r.STRATA2] == [11, 6, 3],
           f"{region}: 20 replays, 11 storm / 6 light / 3 dry")
     check(all((b - a).days >= r.MIN_GAP for a, b in zip(ds, ds[1:])), f"{region}: every batch 2 pick 5+ days from the others")
-    check(sum(1 for p in ps if p["season"] == "2023-24") >= 4, f"{region}: at least 4 of 20 from 2023-24")
+    check(sum(1 for p in ps if p["season"] == "2023-24") >= r.FLOOR_N[region],
+          f"{region}: at least {r.FLOOR_N[region]} of 20 from 2023-24")
+check(r.FLOOR_N == {"Utah": 3, "Jackson": 4, "Colorado": 4} and r.FLOOR_MAX == 4,
+      "floor per region: 4, or as many as fit 5 days apart (Utah 3; PLAN amended Dec 20 2026)")
+check(r.max_spaced([dt.date(2024, 3, 18) + k * D1 for k in range(14)]) == 3
+      and r.max_spaced([dt.date(2024, 3, 18) + k * D1 for k in range(16)]) == 4,
+      "as many as fit 5 days apart: Mar 18-31 holds 3, Mar 18-Apr 2 holds 4")
 check(all(p["set"] == r.SET2 for p in p1), "no surprise set: every pick is a batch 2 draw")
-lows_without = [min(sum(1 for p in r.pick_batch2(EL, seed=s, floor_n=0)[0] if p["region"] == g and p["season"] == "2023-24")
-                    for g in r.REGIONS) for s in range(1, 13)]
-lows_with = [min(sum(1 for p in r.pick_batch2(EL, seed=s)[0] if p["region"] == g and p["season"] == "2023-24")
-                 for g in r.REGIONS) for s in range(1, 13)]
-check(min(lows_without) < 4 <= min(lows_with), "the 2023-24 floor bites: without it some draw holds under 4 (this check "
-      "would fail without the rule)")
+def floor_gap(seed, **k):
+    """min over regions of (2023-24 picks - the region's floor): below 0 = a region missed its floor."""
+    ps = r.pick_batch2(EL, seed=seed, **k)[0]
+    return min(sum(1 for p in ps if p["region"] == g and p["season"] == "2023-24") - r.FLOOR_N[g] for g in r.REGIONS)
+
+
+check(min(floor_gap(s, floor_n=0) for s in range(1, 13)) < 0 <= min(floor_gap(s) for s in range(1, 13)),
+      "the 2023-24 floor bites: without it some draw holds under the floor (this check would fail without the rule)")
+gaps_off = [floor_gap(s, guard=False) for s in range(1, 61)]
+gaps_on = [floor_gap(s) for s in range(1, 61)]
+check(min(gaps_off) < 0 <= min(gaps_on), f"the floor step refuses a day that strands the floor: Utah reaches 3 on all 60 "
+      f"seeds (without the guard {sum(1 for g in gaps_off if g < 0)} of 60 miss it; this check would fail without it)")
+el4 = EL + [{"region": "Utah", "day": dt.date(2024, 3, 13), "season": "2023-24", "x_in": 0.3, "site_max": "CLN",
+             "stratum": "storm"}]
+check(any("Utah: floor 3 from 2023-24, but this list fits 4" in x for x in r.pick_batch2(el4)[1]),
+      "a list where 4 fit in Utah is reported (the floor is 4, or as many as fit; 3 is this list's number)")
 ids = r.assign_ids2(p1)
 check(sorted(i for i, _ in ids) == [f"B{n:02d}" for n in range(1, 61)]
       and [p["day"] for _, p in ids] != sorted(p["day"] for p in p1), "ids B01..B60, a seeded shuffle (not in date order)")
@@ -362,6 +395,42 @@ ok2c, _ = r.season_rule(bys, lambda x: x["v"], wb, clu)
 check(ok_ and not ok9 and not okp and not ok2c, "season check: every season needs 10+ rows from 3+ clusters and none "
       "above 0")
 
+# ---------------------------------------------------------------- rules near a verdict (PR 81 review: mutations no check caught)
+def boot_ref(per, w, cl, seed, n):
+    cells = {}
+    for k, v in per.items():
+        a, b = cells.get(cl[k], (0.0, 0.0))
+        cells[cl[k]] = (a + w[k] * sum(v) / len(v), b + w[k])
+    keys, rng, vals = sorted(cells), random.Random(seed), []
+    for _ in range(n):
+        pick = [cells[keys[rng.randrange(len(keys))]] for _ in keys]
+        vals.append(sum(a for a, _ in pick) / sum(b for _, b in pick))
+    return sorted(vals)
+
+
+ref = boot_ref(perv, wv, clv, r.SEED2, 2000)
+lo_b, hi_b = r.boot(perv, wv, clv, n=2000)
+check(r.BOOT_TAIL == 0.05 and abs(lo_b - ref[99]) < 1e-12 and abs(hi_b - ref[1899]) < 1e-12,
+      "the interval is 90%: the 5th and 95th percentiles, nearest rank (100th and 1900th of 2,000 resamples)")
+check(r.too_narrow(S(0.75, 0.6, 0.79)) and not r.too_narrow(S(0.70, 0.55, 0.82)) and not r.too_narrow(S(0.7, None, None)),
+      "too narrow = the coverage interval wholly below 80%, read on the interval's upper end, not the estimate")
+ks = r.sens_keep({"B01": {"recognized": False}, "B02": {"recognized": True}, "B03": {"recognized": None}})
+check(ks({"replay_id": "B01", "in_sample": False}) and not ks({"replay_id": "B01", "in_sample": True})
+      and not ks({"replay_id": "B02", "in_sample": False}) and not ks({"replay_id": "B03", "in_sample": False}),
+      "the sensitivity rows leave out recognized replays, in_sample replays and unjoined forms")
+xm = lambda f: {r.FC: {"ml": f}, r.FORMULA: None, "nbm": 10.0}  # noqa: E731
+check(r.moved_off_nbm(xm(9.5), "under") and not r.moved_off_nbm(xm(9.6), "under")
+      and r.moved_off_nbm(xm(10.5), "over") and not r.moved_off_nbm(xm(10.4), "over") and r.HALF_INCH == 0.5,
+      "cut (c): the forecaster 0.5\"+ under or over NBM (9.5 and 10.5 against 10 are in; 9.6 and 10.4 are not)")
+check(not r.within20(10.0, 8.2) and r.within20(8.2, 10.0),
+      "within 20% is of the report: a guess of 10 against 8.2 is out (it would be in on the guess's base)")
+check(r.season_norm("2024-2025") == r.season_norm("2024/25") == r.season_norm("winter 2024-25") == r.season_norm("24-25")
+      == "2024-25" and r.season_norm("") == r.season_norm("unknown") == ""
+      and raises(lambda: r.season_norm("winter 2025")) and raises(lambda: r.season_norm("2024-26")),
+      "season_guess is normalised (2024-2025, 2024/25, winter 2024-25 name 2024-25); a single year is refused")
+check(r.read_leak2([{"replay_id": "B01", "season_guess": "2024-2025", "recall": "nothing"}], pk)["B01"]["season_named"],
+      "a guess written 2024-2025 counts as naming 2024-25")
+
 # ---------------------------------------------------------------- score2 end to end (synthetic files)
 def wcsv(path, rows_):
     with open(path, "w", newline="") as fh:
@@ -398,6 +467,19 @@ check("**T1**" in sm and "**Result " in sm and "supports taking" not in sm and "
 check(len(pub_) == 6 and set(pub_[0]) == set(r.PUBLIC2_COLS) and not any("." in v for x in pub_ for v in x.values()
                                                                         if v not in ("",)),
       "public rows carry flags and membership only: no amount (no decimal anywhere)")
+check("T is weighted to batch 2's eligible days" in sm and "2023-24 counts for the season check: no" in sm
+      and "every Alta and Grand Targhee lead-2 row" in sm,
+      "the summary says T is weighted to batch 2's eligible days, whether 2023-24 counts, and which rows cut (b) cannot hold")
+wcsv(tmp / "leak.csv", [{"replay_id": rid, "season_guess": "", "recall": "nothing", "snow_guess_in": "1"}
+                        for rid in ("B01", "B02")])
+with contextlib.redirect_stdout(io.StringIO()):
+    r.main(argv)
+sens_part = (tmp / "sum.md").read_text().split("## Sensitivity")[1].split("## Leak check")[0]
+check("PENDING" not in sens_part and "cut (a) interval score, formula against forecaster" in sens_part
+      and "cut (a) interval score, F0 against forecaster" in sens_part and "cut (c) 0.5\"+ under NBM" in sens_part
+      and "cut (c) 0.5\"+ over NBM" in sens_part,
+      "every form joined: the sensitivity table re-reads T2, coverage, cut (a)'s paired interval scores (formula and F0) "
+      "and cut (c) under and over")
 check(raises(lambda: r.main([x if x != str(tmp / "priv.csv") else str(HERE / "p2.csv") for x in argv]))
       and not (HERE / "p2.csv").exists(), "score2 refuses a private path inside the repo")
 print("all checks passed")

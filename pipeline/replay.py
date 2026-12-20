@@ -121,8 +121,10 @@ BATCH 2 (PLAN §7 "Batch 2"; what it does not change is batch 1's, above). Readi
     across all three regions cannot fit 60 picks, and the clusters below expect replays of different regions close
     together).
   DRAW (seed 20261220): per region (Utah, Jackson, Colorado), 11 storm / 6 light / 3 dry by §7's stratifier; first
-    the 2023-24 floor of 4, strata in turn taking their next shuffled 2023-24 day (READ: PLAN does not split the 4);
-    then as §7, stratum by stratum, one day per season the stratum lacks, then the rest. No surprise set. Ids B01..B60.
+    the 2023-24 floor (FLOOR_N: 4, or as many as fit 5 days apart, Utah 3; PLAN amended Dec 20 2026, pending
+    Aybars's yes), strata in turn taking their next shuffled 2023-24 day (READ: PLAN does not split the floor), never
+    one that would leave the floor out of reach; then as §7, stratum by stratum, one day per season the stratum
+    lacks, then the rest. No surprise set. Ids B01..B60.
   PACKET replay-v2: §7's, plus NBM's own snowfall (06z ASNOW) for mornings D+1..D+3 by 6 h period to 5 am MST (the
     core water table's layout), each period shown only if its core bucket file is shown published before issue; the
     AFD scrub adds scrub_batch2. §8's block (formula_fit.block_rows, PACKET_BLOCK_SCHEMA) is <id>.block.json, a third
@@ -140,7 +142,8 @@ BATCH 2 (PLAN §7 "Batch 2"; what it does not change is batch 1's, above). Readi
     Interval: 10,000 resamples (seed 20261220, every call) of the clusters holding a replay, drawn whole; nearest-rank
     5th and 95th percentiles. Coverage (hit 1/0) and the interval score (score_forecasts.interval_score, alpha 0.2)
     are read the same way. Result rules 1/2/3, cuts (a)-(d), the season check and the sensitivity table: summary2 and
-    result_label. READ: season_named = the guess equals the replay's season; the forecaster's D+1..D+3 guess = its
+    result_label. READ: season_named = the guess, normalised to YYYY-YY (a single year or other text is refused),
+    equals the replay's season; the forecaster's D+1..D+3 guess = its
     lead-1 plus lead-2 most likely at the stratifier's site; "within 20%" = |guess - report| <= 0.2 x report.
   LEAK FORM (LEAK2_COLS): recall = amount | character | nothing; recognized = amount or character; a blank recall is
     not joined (never "no"), and the sensitivity table waits for every form. Water is not in batch 2's tables (PLAN
@@ -1687,7 +1690,10 @@ INPUTS_VERSION2 = "replay-v2"
 SET2 = "batch2"
 ID2_PREFIX = "B"                    # ids B01..B60: a seeded shuffle, saying nothing about region, stratum or date
 STRATA2 = (("storm", 11), ("light", 6), ("dry", 3))     # per region, 20; pick order as §7 (rarest first)
-FLOOR_SEASON, FLOOR_N = "2023-24", 4                    # at least 4 of each region's 20 from 2023-24
+FLOOR_SEASON, FLOOR_MAX = "2023-24", 4
+# PLAN §7 Batch 2 "Draw", amended Dec 20 2026 before the draw (PR 81's review; pending Aybars's yes): at least 4 of
+# each region's 20 from 2023-24, or as many as fit 5 days apart. Utah's batch 2 days there (Mar 18-31 2024) fit 3.
+FLOOR_N = {"Utah": 3, "Jackson": 4, "Colorado": 4}
 PACKET_SPAN = (-2, 7)               # the packet's dates D-2 .. D+7 hold no Feb 29
 SNOW_MORNINGS = (1, 2, 3)           # the packet's NBM snowfall: mornings D+1 .. D+3
 ROW_MORNINGS = {1: (1,), 2: (2, 3)}
@@ -1723,7 +1729,40 @@ WEEK_RE = re.compile(
     r"|\b(?:early|mid|late)\s*-?\s*week\b", re.I)
 MONTHS = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 HEADER_DAY_RE = re.compile(r"\b(?:Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun)[a-z]*\.?,?\s+(?=" + MONTHS + r"\s+\d)", re.I)
-SOLSTICE_RE = re.compile(r"[^.\n]*\b(?:solstice|equinox)\b[^.\n]*", re.I)
+SOLSTICE_WORD_RE = re.compile(r"\b(?:solstice|equinox)\b", re.I)
+PARAGRAPH_RE = re.compile(r"\n[ \t]*\n")
+# a sentence ends at . ! ? before whitespace and a capital or "(", or at the paragraph's end; never after "a.m"/"p.m"
+# (so "At 2:21 a.m. MST the winter solstice occurs" stays one sentence). Single line breaks do not end one: discussions
+# are hard-wrapped, and a time on the line before the word is in the same sentence.
+SENTENCE_END_RE = re.compile(r"(?<![aApP]\.[mM])[.!?](?=\s+[A-Z(])")
+
+
+def scrub_solstice(text):
+    """Every sentence that names the solstice or the equinox and holds a digit becomes "[solstice/equinox time
+    removed]". A sentence runs across single line breaks (hard-wrapped text) up to its end or the paragraph's (a blank
+    line); one that names neither, or names one with no digit, stays as written."""
+    out = []
+    parts = PARAGRAPH_RE.split(text)
+    seps = PARAGRAPH_RE.findall(text)
+    for i, para in enumerate(parts):
+        if SOLSTICE_WORD_RE.search(para):
+            bits, start = [], 0
+            for m in SENTENCE_END_RE.finditer(para):
+                bits.append(para[start:m.end()])
+                start = m.end()
+            bits.append(para[start:])
+            para = "".join(_drop_solstice(b) for b in bits)
+        out.append(para)
+        if i < len(seps):
+            out.append(seps[i])
+    return "".join(out)
+
+
+def _drop_solstice(sentence):
+    if not (SOLSTICE_WORD_RE.search(sentence) and re.search(r"\d", sentence)):
+        return sentence
+    lead = re.match(r"\s*", sentence).group(0)
+    return lead + "[solstice/equinox time removed]"
 
 
 def scrub_batch2(text):
@@ -1732,8 +1771,8 @@ def scrub_batch2(text):
     "[week phrase removed]" (READ: "week 2"/"weeks 3-4", "a week" and "the week" alone say nothing of the calendar and
     stay); (2) a weekday abbreviation or name standing before a month and day (an AFD's date header, "405 AM MST Sun
     Dec 15 2024") is removed; (3) any sentence or line naming the solstice or the equinox with a digit in it (its time
-    or date) becomes "[solstice/equinox time removed]"."""
-    t = SOLSTICE_RE.sub(lambda m: "[solstice/equinox time removed]" if re.search(r"\d", m.group(0)) else m.group(0), text)
+    or date), across wrapped lines, becomes "[solstice/equinox time removed]"."""
+    t = scrub_solstice(text)
     t = HEADER_DAY_RE.sub("", t)
     return WEEK_RE.sub("[week phrase removed]", t)
 
@@ -1787,11 +1826,24 @@ def eligibility2(elig1, asnow, b1days):
     return out, why
 
 
-def draw2(pool, taken, rng, floor_n=FLOOR_N):
+def max_spaced(days, taken=(), gap=MIN_GAP):
+    """How many of `days` can be held at once, each `gap`+ days from the others and from every day in `taken` (earliest
+    first is optimal on a line)."""
+    n, held = 0, list(taken)
+    for d in sorted(days):
+        if spaced(d, held):
+            held.append(d)
+            n += 1
+    return n
+
+
+def draw2(pool, taken, rng, floor_n, guard=True):
     """One region's batch 2 draw. pool: the region's eligible days. Each stratum's days are sorted by date and
     shuffled once. Then (1) the 2023-24 floor: strata in turn (storm, light, dry, storm, ...) each take their next
-    2023-24 day until `floor_n` are held or none can be taken (READ: PLAN says "at least 4 ... then as §7" and does not
-    split the 4 among strata; round robin is this script's choice); (2) as §7, stratum by stratum: one day of each
+    2023-24 day until `floor_n` are held or none can be taken (READ: PLAN does not split the floor among strata; round
+    robin is this script's choice). With `guard`, the floor step refuses a day after which the 2023-24 days still
+    free (in strata with room, spaced from every day taken) could no longer bring the region to `floor_n`, so a
+    floor that fits is reached on any seed; (2) as §7, stratum by stratum: one day of each
     season the stratum does not hold yet, in season order, then the rest in shuffled order. A day is taken only if it
     is MIN_GAP+ days from every day already taken in the region (`taken`, updated). Returns {stratum: [days]}."""
     quota = dict(STRATA2)
@@ -1810,11 +1862,19 @@ def draw2(pool, taken, rng, floor_n=FLOOR_N):
                 return True
         return False
 
+    def reachable(e, n):
+        need = floor_n - n - 1
+        if not guard or need <= 0:
+            return True
+        free = [f["day"] for st in order for f in order[st] if f["season"] == FLOOR_SEASON and f is not e
+                and f not in got[st] and len(got[st]) + (st == e["stratum"]) < quota[st]]
+        return max_spaced(free, taken + [e["day"]]) >= need
+
     n, moved = 0, True
     while n < floor_n and moved:
         moved = False
         for st, _ in STRATA2:
-            if n < floor_n and take(st, lambda e: e["season"] == FLOOR_SEASON):
+            if n < floor_n and take(st, lambda e, n=n: e["season"] == FLOOR_SEASON and reachable(e, n)):
                 n += 1
                 moved = True
     for st, _ in STRATA2:
@@ -1826,20 +1886,29 @@ def draw2(pool, taken, rng, floor_n=FLOOR_N):
     return got
 
 
-def pick_batch2(elig2, seed=SEED2, floor_n=FLOOR_N):
+def pick_batch2(elig2, seed=SEED2, floor_n=None, guard=True):
     """60 replays (20 per region, 11 storm / 6 light / 3 dry). Takes only eligibility2's output: no observation can
-    reach it. No surprise set. Returns (picks, shortfalls)."""
+    reach it. No surprise set. floor_n: {region: floor} (default FLOOR_N) or one number for every region. A region whose
+    floor is not "4, or as many as fit 5 days apart" on this list is reported, as is one that misses its floor.
+    Returns (picks, shortfalls)."""
     rng = random.Random(f"{seed}:batch2")
     out, short = [], []
     for region in REGIONS:
-        got = draw2([e for e in elig2 if e["region"] == region], [], rng, floor_n)
+        pool = [e for e in elig2 if e["region"] == region]
+        fls = FLOOR_N if floor_n is None else floor_n if isinstance(floor_n, dict) else dict.fromkeys(REGIONS, floor_n)
+        fl = fls[region]
+        fits = min(FLOOR_MAX, max_spaced([e["day"] for e in pool if e["season"] == FLOOR_SEASON]))
+        if floor_n is None and fl != fits:
+            short.append(f"{region}: floor {fl} from {FLOOR_SEASON}, but this list fits {fits} (PLAN: 4, or as many as "
+                         "fit 5 days apart)")
+        got = draw2(pool, [], rng, fl, guard)
         for st, q in STRATA2:
             if len(got[st]) < q:
                 short.append(f"{region} {st}: {len(got[st])} of {q}")
             out += [dict(e, set=SET2) for e in got[st]]
         k = sum(1 for st in got for e in got[st] if e["season"] == FLOOR_SEASON)
-        if k < floor_n:
-            short.append(f"{region}: {k} of at least {floor_n} from {FLOOR_SEASON}")
+        if k < fl:
+            short.append(f"{region}: {k} of at least {fl} from {FLOOR_SEASON}")
     return out, short
 
 
@@ -2061,10 +2130,29 @@ def cmd_formula_rows(a):
 def cmd_leak_form(a):
     """A blank leak form, one row per replay (PLAN §7 Batch 2 "Leak check, redefined"): season_guess, confidence
     (none/low/medium/high), clue; recall = amount | character | nothing (what it recalls of days 1 to 3 from memory)
-    and recall_text; site and snow_guess_in = its packet-only guess of D+1..D+3 snow at the stratifier's site."""
+    and recall_text; site and snow_guess_in = its packet-only guess of D+1..D+3 snow at the stratifier's site.
+    season_guess is a season written 2024-25 (2024-2025 and 2024/25 are read the same), or blank."""
     picks = read_picks(a.picks)
     write_csv(a.out, LEAK2_COLS, [[p["replay_id"]] + [""] * (len(LEAK2_COLS) - 1) for p in picks])
     print(f"blank leak form for {len(picks)} replays: {a.out}")
+
+
+SEASON_GUESS_RE = re.compile(r"^(?:(?:winter|season|ski season)\s+(?:of\s+)?)?(?:(20)?(\d\d))\s*[-/–]\s*(?:20)?(\d\d)"
+                             r"(?:\s+(?:winter|season|ski season))?$", re.I)
+NO_GUESS = ("", "none", "unknown", "no guess", "not sure", "n/a", "-")
+
+
+def season_norm(v, rid=""):
+    """A leak form's season_guess as "YYYY-YY" (2024-25, 2024-2025, 2024/25, 24-25, "winter 2024-25" all give
+    2024-25), or "" for no guess. A single year ("winter 2025") names no one season and is refused, as is anything
+    else, so a guess never silently counts as not named."""
+    t = (v or "").strip()
+    if t.lower() in NO_GUESS:
+        return ""
+    m = SEASON_GUESS_RE.match(t)
+    if not m or (int(m.group(2)) + 1) % 100 != int(m.group(3)):
+        raise SystemExit(f"refused: leak form {rid}: season_guess {t!r} is not a season such as 2024-25 (or blank)")
+    return f"20{m.group(2)}-{m.group(3)}"
 
 
 def read_leak2(rows, picks):
@@ -2080,7 +2168,7 @@ def read_leak2(rows, picks):
         if rec and rec not in RECALL:
             raise SystemExit(f"refused: leak form {p['replay_id']}: recall {rec!r} is not one of {RECALL}")
         joined = rec in RECALL
-        sg = (r.get("season_guess") or "").strip()
+        sg = season_norm(r.get("season_guess"), p["replay_id"])
         out[p["replay_id"]] = {"joined": joined, "recognized": (rec != "nothing") if joined else None,
                                "season_named": (sg == p["season"]) if joined and sg else None,
                                "guess": nnum(r.get("snow_guess_in")) if joined else None}
@@ -2328,7 +2416,25 @@ def membership3(xs, name, t):
 
 
 def within20(g, o):
+    """The guess is within 20% of the report (the base is the report)."""
     return abs(g - o) <= 0.2 * o
+
+
+def too_narrow(cov):
+    """Cut (a): a range is too narrow when its coverage interval lies wholly below 80% (the interval's upper end, not
+    the estimate)."""
+    return cov["hi"] is not None and cov["hi"] < RANGE_TARGET
+
+
+def moved_off_nbm(x, side):
+    """Cut (c): the forecaster's number is 0.5"+ under NBM's (side "under") or 0.5"+ over it ("over")."""
+    f, n = point(x, FC), point(x, NBM)
+    return f <= n - HALF_INCH if side == "under" else f >= n + HALF_INCH
+
+
+def sens_keep(leak):
+    """The sensitivity table's rows: replays whose leak form says not recognized and that are not in_sample."""
+    return lambda x: leak.get(x["replay_id"], {}).get("recognized") is False and not x["in_sample"]
 
 
 def leak_lines(picks, rows, leak, resort):
@@ -2369,7 +2475,8 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
     out = ["# Replay batch 2: formula, forecaster and raw NBM (summary; aggregates only)", "",
            f"Packet {INPUTS_VERSION2}. Statistic (research/PLAN.md §7 Batch 2): d = A's absolute error minus B's, inches "
            "(below 0: A closer); rows averaged within a replay, replays weighted by eligible region-days of their region "
-           f"and stratum over the replays drawn there; 90% interval from {BOOT_N} resamples (seed {SEED2}) of storm "
+           "and stratum over the replays drawn there (batch 2's own eligible list, strata_shares.csv, not §7's 894: T "
+           f"is weighted to batch 2's eligible days); 90% interval from {BOOT_N} resamples (seed {SEED2}) of storm "
            f"clusters (issue days within {CLUSTER_GAP} days, any region, chained). Slices are unions: a row is in a "
            "comparison's slice if the report or either of its two most likely numbers reached the bar. Verdict sites: "
            "Alta, Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin (Jackson Hole and Steamboat: the resort "
@@ -2382,7 +2489,7 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
     by_season = {s: [x for x in c(T1, 3.0) if x["season"] == s] for s in SEASONS}
     season_ok, per_season = season_rule(by_season, d(*T1), w, cl)
     joined = all(v["joined"] for v in leak.values()) and len(leak) == len(picks)
-    keep_s = lambda x: leak.get(x["replay_id"], {}).get("recognized") is False and not x["in_sample"]  # noqa: E731
+    keep_s = sens_keep(leak)
     t2_s = S(c(T2, 3.0, keep=keep_s), d(*T2)) if joined else None
     sens = "pending" if not joined else ("not separable" if t2_s["clusters"] < SENS_CLUSTERS else t2_s)
     n, words = result_label(t1, t2, t1_6, t2_6, season_ok, sens)
@@ -2394,6 +2501,10 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
             f"clusters; all three must count and none be above 0; pooled {POOLED_ROWS}+ rows): "
             + ("passes" if season_ok else "does not pass") + "; "
             + "; ".join(f"{s} {fmt_stat(v)}{'' if ok else ' (does not count)'}" for s, (v, ok) in per_season.items()) + ".",
+            f"- 2023-24 counts for the season check: {'yes' if per_season['2023-24'][1] else 'no'} "
+            f"({per_season['2023-24'][0]['rows']} rows from {per_season['2023-24'][0]['clusters']} clusters; its "
+            "eligible days hold few NBM pairs, so a season that does not count is a thin season, not the formula "
+            "failing).",
             f"- Sensitivity, T2 without recognized and in_sample replays: "
             + ("PENDING (leak forms not joined)" if sens == "pending" else
                f"not separable ({t2_s['clusters']} clusters, under {SENS_CLUSTERS})" if sens == "not separable"
@@ -2410,7 +2521,7 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
                and x[name]["ml"] >= 3.0]
         s_own = S(own, lambda x, n_=name: hit(x, n_))
         uni = [x for x in c((FC, FORMULA, NBM), 3.0) if ranged(x, name)]
-        narrow = s_own["hi"] is not None and s_own["hi"] < RANGE_TARGET
+        narrow = too_narrow(s_own)
         out.append(f"- {name} coverage on rows its own most likely put at 3\"+: {fmt_share(s_own)}"
                    + ("; too narrow" if narrow else "") + f". In the three-way 3\"+ union slice (lowered by its "
                    f"membership): {fmt_share(S(uni, lambda x, n_=name: hit(x, n_)))}.")
@@ -2428,10 +2539,12 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
         xs3 = c((FC, FORMULA, NBM), t)
         out.append(f"- {t:g}\"+: " + "; ".join(f"{n_} {membership3(xs3, n_, t)}" for n_ in (FC, FORMULA, NBM)) + ".")
     out.append(f"- T1 and T2 at 6\"+: above. Three-way 6\"+ union rows: {len(three)}.")
+    out.append("- The three-way union needs an NBM pair, so every Alta and Grand Targhee lead-2 row, and every lead-2 "
+               "row in daylight time, is in none of these counts (the forecaster's and the formula's included).")
     # (c) the forecaster's move off NBM
     six = c((FC, NBM), 6.0)
-    under = [x for x in six if point(x, FC) <= point(x, NBM) - HALF_INCH]
-    over = [x for x in six if point(x, FC) >= point(x, NBM) + HALF_INCH]
+    under = [x for x in six if moved_off_nbm(x, "under")]
+    over = [x for x in six if moved_off_nbm(x, "over")]
     su, so = S(under, d(FC, NBM)), S(over, d(FC, NBM))
     out += ["", "## Cut (c): the forecaster's move off NBM, 6\"+ paired rows", "",
             f"- 0.5\"+ under NBM: {fmt_stat(su)}" + ("; the playbook pulls big days down" if su["lo"] is not None
@@ -2464,8 +2577,15 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
         fco = [x for x in rows.values() if keep_s(x) and x["site"] in VERDICT_SITES and x["obs"] is not None
                and ranged(x, FC) and x[FC]["ml"] >= 3.0]
         out.append(f"- forecaster coverage, own 3\"+: {fmt_share(S(fco, lambda x: hit(x, FC)))}.")
+        for name in (FORMULA, F0):
+            pr = [x for x in c((name, FC), 3.0, keep=keep_s) if ranged(x, name) and ranged(x, FC)]
+            isd = S(pr, lambda x, n_=name: interval_score(x[n_]["lo"], x[n_]["hi"], x["obs"])
+                    - interval_score(x[FC]["lo"], x[FC]["hi"], x["obs"]))
+            out.append(f"- cut (a) interval score, {name} against forecaster (paired, 3\"+ union): {fmt_stat(isd)}.")
         six_s = c((FC, NBM), 6.0, keep=keep_s)
-        out.append(f"- cut (c) under NBM: {fmt_stat(S([x for x in six_s if point(x, FC) <= point(x, NBM) - HALF_INCH], d(FC, NBM)))}.")
+        for side in ("under", "over"):
+            out.append(f"- cut (c) 0.5\"+ {side} NBM: "
+                       f"{fmt_stat(S([x for x in six_s if moved_off_nbm(x, side)], d(FC, NBM)))}.")
     out += leak_lines(picks, rows, leak, resort)
     return "\n".join(out) + "\n"
 
