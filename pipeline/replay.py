@@ -14,6 +14,14 @@ list, picker, packet builder, the NBM baseline and the scorer. Standard library,
            --private OUT_PRIVATE --public OUT_PUBLIC --summary OUT_MD [--shares strata_shares.csv]
            [--stakes RD/stakes/resort_days_6in.csv] [--leak leak.csv]
 RD = a checkout of the research-data branch (blend/, backtest/, hrrr/, stakes/); MAIN = a checkout of this repo.
+Batch 2 (PLAN §7 "Batch 2", §8; header section BATCH 2 below; tests test_replay_batch2.py):
+  eligible2 --rd RD --batch1 B1/picks.csv [--elig1 B1/eligible.csv] --out DIR2   eligible.csv, eligible_counts.csv
+  pick2    --rd RD --main MAIN --out DIR2              picks.csv, strata_shares.csv (needs DIR2/eligible.csv)
+  packet2  --rd RD --main MAIN --out DIR2 [--cache C]  packets/<id>.md, .json (the forecaster's), .block.json (§8)
+  formula-rows --packets DIR2/packets --sets FIT/sets --picks DIR2/picks.csv --out F.csv   formula and F0 rows
+  leak-form --picks DIR2/picks.csv --out FORM.csv      a blank leak form
+  score2   --rows R --formula F --picks P --baseline B --shares S --resort F [--resort F2] --main MAIN
+           --private OUT --public OUT --summary OUT.md [--leak FORM.csv]
 
 UNIT (PLAN §7): a replay = one region and one issue day D, issued as at 09:30 MT on D. Per site two rows: lead 1 =
 report morning D+1; lead 2 = report mornings D+2 and D+3 summed. Water rows: SNOTEL calendar days D+1, and D+2..D+3.
@@ -104,6 +112,39 @@ a replay first, replays within a region x stratum cell, and cells weighted by th
 (strata_shares.csv), so a five-site Colorado replay counts as much as a one-site Utah one. An observed amount goes
 in the public rows only where `--stakes` (research-data stakes/resort_days_6in.csv) holds the same resort, morning
 and amount; without that file, or without a match, it is left blank.
+
+BATCH 2 (PLAN §7 "Batch 2"; what it does not change is batch 1's, above). Readings that are not literal are marked READ.
+  ELIGIBLE: §7's list plus, from forecasts and the calendar only: the stored NBM snowfall run of D is the 06z run and
+    holds the packet's twelve 6 h periods (mornings D+1..D+3) at every site of the region; D-2..D+7 holds no Feb 29;
+    D is 5+ days from every batch 1 pick of its region (READ: main and surprise). Spacing from the other batch 2
+    picks is the draw's, per region (READ: "every other batch 2 pick" read with §7's "per region": a 5-day spacing
+    across all three regions cannot fit 60 picks, and the clusters below expect replays of different regions close
+    together).
+  DRAW (seed 20261220): per region (Utah, Jackson, Colorado), 11 storm / 6 light / 3 dry by §7's stratifier; first
+    the 2023-24 floor of 4, strata in turn taking their next shuffled 2023-24 day (READ: PLAN does not split the 4);
+    then as §7, stratum by stratum, one day per season the stratum lacks, then the rest. No surprise set. Ids B01..B60.
+  PACKET replay-v2: §7's, plus NBM's own snowfall (06z ASNOW) for mornings D+1..D+3 by 6 h period to 5 am MST (the
+    core water table's layout), each period shown only if its core bucket file is shown published before issue; the
+    AFD scrub adds scrub_batch2. §8's block (formula_fit.block_rows, PACKET_BLOCK_SCHEMA) is <id>.block.json, a third
+    file of the frozen packet, hashed with the other two and never copied to the forecaster (READ: its key names the
+    formula); check_packet2 refuses the formula, a range table, §8 or the block in the forecaster's two files.
+  ROWS: forecaster (§7); raw NBM (§7's baseline.csv, unchanged); formula and F0 by `formula-rows` from each block and
+    the set minus-<season> (formula_fit.apply_rows; source replay-formula and replay-f0); score2 refuses a formula or
+    F0 row whose set saw its replay's season, any replay not drawn in batch 2, and duplicates.
+  SLICES: a row is in comparison (A, B)'s t"+ slice if the report or A's or B's most likely reached t; no other
+    forecast is read (T1's never reads the forecaster). NBM pair: §7's exact-tiled baseline row AND the formula
+    block's n_exact; an offset row has no NBM value. Verdict sites CLN JHRV GTFM STORM SCEC2; CABTP SMASS CO070 beside.
+  STATISTIC: d = |A err| - |B err|; replay mean; weight = eligible region-days of the replay's region x stratum
+    (batch 2's strata_shares.csv, season "all"; READ: batch 2's own eligible list) over the replays drawn there; T =
+    weighted mean over replays holding slice rows. Clusters: issue days sorted, a step over 2 days starts a new one.
+    Interval: 10,000 resamples (seed 20261220, every call) of the clusters holding a replay, drawn whole; nearest-rank
+    5th and 95th percentiles. Coverage (hit 1/0) and the interval score (score_forecasts.interval_score, alpha 0.2)
+    are read the same way. Result rules 1/2/3, cuts (a)-(d), the season check and the sensitivity table: summary2 and
+    result_label. READ: season_named = the guess equals the replay's season; the forecaster's D+1..D+3 guess = its
+    lead-1 plus lead-2 most likely at the stratifier's site; "within 20%" = |guess - report| <= 0.2 x report.
+  LEAK FORM (LEAK2_COLS): recall = amount | character | nothing; recognized = amount or character; a blank recall is
+    not joined (never "no"), and the sensitivity table waits for every form. Water is not in batch 2's tables (PLAN
+    names snow statistics only); `score` still scores batch 1's water.
 """
 import argparse
 import csv
@@ -495,12 +536,15 @@ def weekday_map(issued_local_date, day0, span=7):
             for k in range(span)}
 
 
-def scrub_afd(text, issued_local_date, day0):
+def scrub_afd(text, issued_local_date, day0, batch2=False):
     """Removes the year from an AFD: 4-digit years (not followed by a unit), m/d/yy dates, ISO dates; replaces
     weekday names with '[day N]' (counted from the issue day; a name maps to the next such day from the AFD's own
-    date, so a reference to a past weekday reads as a future day) and MST/MDT with MT."""
+    date, so a reference to a past weekday reads as a future day) and MST/MDT with MT. batch2=True (packet
+    replay-v2, PLAN §7 "Batch 2") first runs scrub_batch2: week-position phrases, weekday abbreviations in date
+    headers, equinox and solstice times. Batch 1 (batch2=False) is unchanged."""
     wm = weekday_map(issued_local_date, day0)
-    t = ISO_DATE_RE.sub(lambda m: f"{int(m.group(1))}/{int(m.group(2))}", text)
+    t = scrub_batch2(text) if batch2 else text
+    t = ISO_DATE_RE.sub(lambda m: f"{int(m.group(1))}/{int(m.group(2))}", t)
     t = SLASH_DATE_RE.sub(lambda m: f"{m.group(1)}/{m.group(2)}", t)
     t = YEAR_RE.sub("[year]", t)
 
@@ -712,15 +756,19 @@ class PubTimes:
         return email.utils.parsedate_to_datetime(v).astimezone(UTC)
 
 
-def build_packet(pick, ctx):
-    """(markdown, json-able dict) for one pick. ctx holds loaded data and fetch hooks."""
+def build_packet(pick, ctx, v2=False):
+    """(markdown, json-able dict) for one pick. ctx holds loaded data and fetch hooks. v2=True builds packet
+    replay-v2 (PLAN §7 "Batch 2"): adds the 06z NBM snowfall for mornings D+1..D+3 (ctx["asnow"]) and runs the
+    batch 2 AFD scrubs; §8's machine-readable block is NOT in these two files (cmd_packet2 writes it apart, so the
+    forecaster's packet never shows the formula). v2=False is batch 1, unchanged."""
     day, region, rid = pick["day"], pick["region"], pick["replay_id"]
     sites = region_sites(ctx["obs"], region)
     codes = [s["code"] for s in sites]
-    missing = list(MISSING_ALWAYS)
+    missing = list(MISSING_ALWAYS2 if v2 else MISSING_ALWAYS)
     L = lambda d: day_label(d, day)  # noqa: E731
     T = lambda t: time_label(t, day)  # noqa: E731
-    pj = {"replay_id": rid, "region": region, "issue": T(issue_utc(day)), "inputs": INPUTS_VERSION, "sites": sites}
+    pj = {"replay_id": rid, "region": region, "issue": T(issue_utc(day)), "inputs": INPUTS_VERSION2 if v2 else INPUTS_VERSION,
+          "sites": sites}
     md = [f"# Replay {rid}: {region}, issued {T(issue_utc(day))}",
           "",
           f"You are making the morning brief for {region} as at {T(issue_utc(day))}. The year is hidden: dates are "
@@ -801,6 +849,11 @@ def build_packet(pick, ctx):
                           + f" | {fmt(tot)} |")
                 cj.setdefault(c, []).append({"morning": L(day + k * D1), "six_hourly": [None if v is None else round(v / MM, 3) for v in vals]})
     pj["nbm_core"] = cj
+    if v2:
+        smd, sj, slate = snowfall_section(day, codes, ctx["asnow"], pub, cut)
+        md += smd
+        pj["nbm_snowfall"] = sj
+        late |= slate
     missing += sorted(late)
 
     # global models
@@ -909,7 +962,7 @@ def build_packet(pick, ctx):
             missing.append(f"NWS AFD {off}")
             md.append("(not found)")
             continue
-        text = scrub_afd(raw, t.astimezone(MT).date(), day)
+        text = scrub_afd(raw, t.astimezone(MT).date(), day, batch2=v2)
         md += [f"Entered {T(t)}. Years removed; weekday names replaced by [day N] counted from day 0 (a name is "
                "read as the next such day from the AFD's own date).", "", "```", text.strip(), "```"]
         aj.append({"office": off, "entered": T(t), "text": text.strip()})
@@ -965,40 +1018,9 @@ def sha256(path):
 
 
 def cmd_packet(a):
-    rd, out = pathlib.Path(a.rd), pathlib.Path(a.out)
+    out = pathlib.Path(a.out)
     picks = read_picks(out / "picks.csv")
-    obs_cfg = json.loads((pathlib.Path(a.main) / "pipeline" / "obs.json").read_text())
-    sites = [s for ss in REGIONS.values() for s in ss]
-    models = load_models(rd / "backtest", sites)
-    refused = {m: set(bs.refused_leads(m, bs.gate_columns(rd / "backtest", m))) for m in (IFS, GEM, GFS)}
-    l0 = {}
-    hrrr_cache = {}
-
-    def hrrr(season, day):
-        if season not in hrrr_cache:
-            runs = {f"{p['day']:%Y%m%d}{c:02d}" for p in picks for c in (0, 12) if season_of(p["day"]) == season}
-            hrrr_cache[season] = load_hrrr(rd, season, runs)
-        return hrrr_cache[season]
-
-    def l0f(code):
-        if code not in l0:
-            l0[code] = bs.load_l0(rd / "backtest", code)
-        return l0[code]
-
-    ctx = {"obs": obs_cfg, "qmd": load_blend(rd, "qmd"), "core": load_blend(rd, "core"), "models": models,
-           "refused": refused, "hrrr": hrrr, "l0": l0f,
-           "snotel": lambda trip, day: snotel_before(trip, day, cache=a.cache),
-           "afd": lambda off, day: last_afd(off, day, cache=a.cache)}
-    pub = PubTimes(a.cache)
-    keys = set()
-    for p in picks:
-        d = p["day"]
-        for kind, store in (("qmd", ctx["qmd"]), ("core", ctx["core"])):
-            if d in store:
-                keys |= {(kind, d, store[d]["cycle"], lead) for (_, lead) in store[d]["vals"]}
-        keys |= {("hrrr", d, f"{cy:02d}", lead) for cy, ws in HRRR_WINDOWS.items() for w in ws for lead in w if lead}
-    pub.prefetch(sorted(keys))
-    ctx["pub"] = pub
+    ctx = packet_ctx(a, picks)
     pdir = out / "packets"
     pdir.mkdir(parents=True, exist_ok=True)
     manifest = {"code": f"research/replay-code {a.code or '?'} (pipeline/replay.py)", "inputs": INPUTS_VERSION,
@@ -1658,6 +1680,845 @@ def cmd_score(a):
     print(f"scored {len(scored)} rows; private {a.private}; public {a.public}; summary {a.summary}")
 
 
+# ================================================================ BATCH 2 (PLAN §7 "Batch 2"; §8 for the formula)
+# Batch 1 above is unchanged. Readings of the plan that are not literal are marked "READ:" here and in the header.
+SEED2 = 20261220
+INPUTS_VERSION2 = "replay-v2"
+SET2 = "batch2"
+ID2_PREFIX = "B"                    # ids B01..B60: a seeded shuffle, saying nothing about region, stratum or date
+STRATA2 = (("storm", 11), ("light", 6), ("dry", 3))     # per region, 20; pick order as §7 (rarest first)
+FLOOR_SEASON, FLOOR_N = "2023-24", 4                    # at least 4 of each region's 20 from 2023-24
+PACKET_SPAN = (-2, 7)               # the packet's dates D-2 .. D+7 hold no Feb 29
+SNOW_MORNINGS = (1, 2, 3)           # the packet's NBM snowfall: mornings D+1 .. D+3
+ROW_MORNINGS = {1: (1,), 2: (2, 3)}
+MISSING_ALWAYS2 = [m for m in MISSING_ALWAYS if m != "the NBM's own snowfall"]
+VERDICT_SITES = ("CLN", "JHRV", "GTFM", "STORM", "SCEC2")    # Alta, Jackson Hole, Grand Targhee, Steamboat, A-Basin
+BESIDE_SITES = ("CABTP", "SMASS", "CO070")                   # Winter Park, Snowmass, Copper: printed beside
+UNION_T = (3.0, 6.0, 12.0)
+CLUSTER_GAP = 2                     # replays of any region with issue days within 2 days, chained
+BOOT_N = 10000
+BOOT_TAIL = 0.05                    # a 90% interval: the 5th and 95th percentiles (nearest rank) of the resamples
+RANGE_TARGET = 0.80
+HALF_INCH = 0.5
+SEASON_ROWS, SEASON_CLUSTERS, POOLED_ROWS = 10, 3, 20      # ROADMAP §3 as PLAN §7 words it for T1
+SENS_CLUSTERS = 20
+FC, FORMULA, F0, NBM = "forecaster", "formula", "F0", "NBM"
+FORMULA_SOURCE, F0_SOURCE = "replay-formula", "replay-f0"
+LEAK2_COLS = ["replay_id", "season_guess", "confidence", "clue", "recall", "recall_text", "site", "snow_guess_in"]
+RECALL = ("amount", "character", "nothing")
+FORBIDDEN2 = re.compile(r"(?i)formula|§\s*8|section 8|range table|\bF0\b|cross-?fit|coefficient")
+
+
+def ff_module():
+    import formula_fit  # noqa: E402  (imports this module: loaded lazily, never at import time)
+    return formula_fit
+
+
+# ---------------------------------------------------------------- batch 2: scrubs
+WEEK_RE = re.compile(
+    r"\b(?:(?:early|mid|middle|late|later|end|start|beginning|rest|remainder|first half|second half|latter part)"
+    r"(?:\s+(?:of|in|into))?\s+)?(?:(?:the|this|next|last|coming|upcoming|following|previous)\s+)+"
+    r"(?:week\s*-?\s*ends?|work\s*-?\s*weeks?|weeks?)\b"
+    r"|\b(?:mid\s*-?\s*week|week\s*-?\s*ends?|week\s*-?\s*nights?|week\s*-?\s*days?|work\s*-?\s*weeks?)\b"
+    r"|\b(?:early|mid|late)\s*-?\s*week\b", re.I)
+MONTHS = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
+HEADER_DAY_RE = re.compile(r"\b(?:Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun)[a-z]*\.?,?\s+(?=" + MONTHS + r"\s+\d)", re.I)
+SOLSTICE_RE = re.compile(r"[^.\n]*\b(?:solstice|equinox)\b[^.\n]*", re.I)
+
+
+def scrub_batch2(text):
+    """PLAN §7 Batch 2's scrubs, run before batch 1's: (1) week-position phrases ("weekend", "next week", "this
+    week", "midweek", "early next week", "end of the week", "work week", "weeknight", "weekday") become
+    "[week phrase removed]" (READ: "week 2"/"weeks 3-4", "a week" and "the week" alone say nothing of the calendar and
+    stay); (2) a weekday abbreviation or name standing before a month and day (an AFD's date header, "405 AM MST Sun
+    Dec 15 2024") is removed; (3) any sentence or line naming the solstice or the equinox with a digit in it (its time
+    or date) becomes "[solstice/equinox time removed]"."""
+    t = SOLSTICE_RE.sub(lambda m: "[solstice/equinox time removed]" if re.search(r"\d", m.group(0)) else m.group(0), text)
+    t = HEADER_DAY_RE.sub("", t)
+    return WEEK_RE.sub("[week phrase removed]", t)
+
+
+# ---------------------------------------------------------------- batch 2: eligibility and the draw
+def snowfall_periods(k):
+    """The 06z run's four 6 h ASNOW periods (start lead, end lead) of ski morning D+k (12Z D+k-1 .. 12Z D+k)."""
+    a = 6 + 24 * (k - 1)
+    return [(a + 6 * i, a + 6 * i + 6) for i in range(4)]
+
+
+def snowfall_stored(asnow, day, sites):
+    """True when the stored NBM snowfall run of D is the 06z run (a fallback run does not count, §8) and holds the
+    packet's periods (mornings D+1 .. D+3) at every site of the region."""
+    e = asnow.get(day)
+    if not e or e["cycles"] != {QMD_CYCLE}:
+        return False
+    return all(e["vals"].get((s, a, b)) is not None for s in sites for k in SNOW_MORNINGS for a, b in snowfall_periods(k))
+
+
+def feb29_in_packet(day):
+    return any((day + k * D1).month == 2 and (day + k * D1).day == 29 for k in range(PACKET_SPAN[0], PACKET_SPAN[1] + 1))
+
+
+def batch1_days(picks):
+    """{region: [issue days]} of every batch 1 pick, main and surprise (READ: "every batch 1 pick" = both sets)."""
+    out = {}
+    for p in picks:
+        out.setdefault(p["region"], []).append(p["day"])
+    return out
+
+
+def eligibility2(elig1, asnow, b1days):
+    """Batch 2's eligible days: §7's (elig1, `eligibility`'s output or the committed list) plus, from forecasts and
+    the calendar only: the 06z NBM snowfall is stored; the packet's dates hold no Feb 29; D is MIN_GAP+ days from
+    every batch 1 pick of its region. (Spacing from the other batch 2 picks is the draw's.) Returns (eligible,
+    {(region, reason): count})."""
+    out, why = [], {}
+    for e in elig1:
+        sites = REGIONS[e["region"]]
+        if not snowfall_stored(asnow, e["day"], sites):
+            reason = "06z NBM snowfall not stored for mornings D+1..D+3"
+        elif feb29_in_packet(e["day"]):
+            reason = "packet dates D-2..D+7 hold Feb 29"
+        elif not spaced(e["day"], b1days.get(e["region"], [])):
+            reason = f"within {MIN_GAP - 1} days of a batch 1 pick of the region"
+        else:
+            out.append(e)
+            continue
+        why[(e["region"], reason)] = why.get((e["region"], reason), 0) + 1
+    return out, why
+
+
+def draw2(pool, taken, rng, floor_n=FLOOR_N):
+    """One region's batch 2 draw. pool: the region's eligible days. Each stratum's days are sorted by date and
+    shuffled once. Then (1) the 2023-24 floor: strata in turn (storm, light, dry, storm, ...) each take their next
+    2023-24 day until `floor_n` are held or none can be taken (READ: PLAN says "at least 4 ... then as §7" and does not
+    split the 4 among strata; round robin is this script's choice); (2) as §7, stratum by stratum: one day of each
+    season the stratum does not hold yet, in season order, then the rest in shuffled order. A day is taken only if it
+    is MIN_GAP+ days from every day already taken in the region (`taken`, updated). Returns {stratum: [days]}."""
+    quota = dict(STRATA2)
+    order = {}
+    for st, _ in STRATA2:
+        p = sorted((e for e in pool if e["stratum"] == st), key=lambda e: e["day"])
+        rng.shuffle(p)
+        order[st] = p
+    got = {st: [] for st, _ in STRATA2}
+
+    def take(st, ok):
+        for e in order[st]:
+            if len(got[st]) < quota[st] and e not in got[st] and ok(e) and spaced(e["day"], taken):
+                got[st].append(e)
+                taken.append(e["day"])
+                return True
+        return False
+
+    n, moved = 0, True
+    while n < floor_n and moved:
+        moved = False
+        for st, _ in STRATA2:
+            if n < floor_n and take(st, lambda e: e["season"] == FLOOR_SEASON):
+                n += 1
+                moved = True
+    for st, _ in STRATA2:
+        for s in SEASONS:
+            if not any(e["season"] == s for e in got[st]):
+                take(st, lambda e, s=s: e["season"] == s)
+        while take(st, lambda e: True):
+            pass
+    return got
+
+
+def pick_batch2(elig2, seed=SEED2, floor_n=FLOOR_N):
+    """60 replays (20 per region, 11 storm / 6 light / 3 dry). Takes only eligibility2's output: no observation can
+    reach it. No surprise set. Returns (picks, shortfalls)."""
+    rng = random.Random(f"{seed}:batch2")
+    out, short = [], []
+    for region in REGIONS:
+        got = draw2([e for e in elig2 if e["region"] == region], [], rng, floor_n)
+        for st, q in STRATA2:
+            if len(got[st]) < q:
+                short.append(f"{region} {st}: {len(got[st])} of {q}")
+            out += [dict(e, set=SET2) for e in got[st]]
+        k = sum(1 for st in got for e in got[st] if e["season"] == FLOOR_SEASON)
+        if k < floor_n:
+            short.append(f"{region}: {k} of at least {floor_n} from {FLOOR_SEASON}")
+    return out, short
+
+
+def assign_ids2(picks, seed=SEED2):
+    order = list(range(len(picks)))
+    random.Random(f"{seed}:ids").shuffle(order)
+    return [(f"{ID2_PREFIX}{n:02d}", picks[i]) for n, i in enumerate(order, 1)]
+
+
+def cmd_eligible2(a):
+    rd, out = pathlib.Path(a.rd), pathlib.Path(a.out)
+    if a.elig1:
+        elig1 = read_eligible(a.elig1)
+    else:
+        elig1, _ = eligibility(load_blend(rd, "qmd"), load_models(rd / "backtest", [s for ss in REGIONS.values() for s in ss]))
+    b1 = batch1_days(read_picks(a.batch1))
+    elig, why = eligibility2(elig1, ff_module().load_asnow(rd, SEASONS), b1)
+    write_csv(out / "eligible.csv", ELIG_COLS, eligible_rows(elig))
+    write_csv(out / "eligible_counts.csv", ["region", "season", "eligible_days", "calendar_days"], eligible_counts(elig))
+    print(f"§7 eligible region-days: {len(elig1)}; batch 2 eligible: {len(elig)}")
+    for (region, reason), k in sorted(why.items()):
+        print(f"  not eligible: {region}: {reason}: {k}")
+    for row in eligible_counts(elig):
+        print("  " + ",".join(str(x) for x in row))
+    return elig
+
+
+def cmd_pick2(a):
+    out = pathlib.Path(a.out)
+    ef = out / "eligible.csv"
+    if not ef.exists():
+        raise SystemExit(f"refused: {ef} is missing. Run `eligible2` and commit its output before the draw.")
+    elig = read_eligible(ef)
+    rd = pathlib.Path(a.rd)
+    qmd, core = load_blend(rd, "qmd"), load_blend(rd, "core")
+    picks, short = pick_batch2(elig)
+    spans = case_spans(a.main)
+    rows = []
+    for rid, e in assign_ids2(picks):
+        near = cases_near(spans, e["region"], e["day"])
+        rows.append([rid, e["set"], e["region"], e["day"].isoformat(), e["season"], e["stratum"], f"{e['x_in']:.2f}",
+                     e["site_max"], qmd[e["day"]]["cycle"], core.get(e["day"], {}).get("cycle", ""),
+                     "yes" if near else "no", ";".join(near), ""])
+    rows.sort(key=lambda r: r[0])
+    write_csv(out / "picks.csv", PICK_COLS, rows)
+    write_csv(out / "strata_shares.csv", ["region", "season", "stratum", "eligible_days", "all_eligible_days", "share"],
+              shares(elig))
+    print(f"batch 2: eligible region-days {len(elig)} (from {ef}); drawn {len(picks)}")
+    for s in short:
+        print(f"  SHORT: {s}")
+    return rows
+
+
+# ---------------------------------------------------------------- batch 2: packet replay-v2
+def snowfall_section(day, codes, asnow, pub, cut):
+    """The NBM's own snowfall (deterministic ASNOW, the 06z run of D) for mornings D+1..D+3, by 6 h period and 24 h
+    to 5 am MST, as the core water table. A period whose core bucket file is not shown published before issue is
+    left out. Returns (markdown lines, json, set of late notes)."""
+    T = lambda t: time_label(t, day)  # noqa: E731
+    e = asnow.get(day)
+    late, sj = set(), {}
+    if not e or e["cycles"] != {QMD_CYCLE}:
+        return ["", "## NBM snowfall (the model's own, deterministic)", "", "(not stored)"], {}, {"NBM snowfall run"}
+    r0 = run_start(day, QMD_CYCLE)
+    md = ["", f"## NBM snowfall (the model's own, deterministic), run {T(r0)}, by report morning (24 h to 5 am MST)", "",
+          "Inches of snow, 6 h periods. Your scored stakes' own mornings may end at another hour (see the sites table).",
+          "", "| Site | Morning | 5-11 am | 11 am-5 pm | 5-11 pm | 11 pm-5 am | 24 h |", "|---|---|---|---|---|---|---|"]
+    for c in codes:
+        for k in SNOW_MORNINGS:
+            vals = []
+            for a_, b_ in snowfall_periods(k):
+                v = e["vals"].get((c, a_, b_))
+                if v is not None and not published_by(pub("core", day, QMD_CYCLE, b_), cut):
+                    late.add(f"NBM snowfall period ending {T(r0 + b_ * H)} (bucket file not shown published before issue)")
+                    v = None
+                vals.append(None if v is None else v * 39.3701)
+            tot = None if None in vals else sum(vals)
+            md.append(f"| {c} | {day_label(day + k * D1, day)} | " + " | ".join(fmt(v, 1) for v in vals)
+                      + f" | {fmt(tot, 1)} |")
+            sj.setdefault(c, []).append({"morning": day_label(day + k * D1, day),
+                                         "six_hourly_in": [None if v is None else round(v, 2) for v in vals]})
+    return md, sj, late
+
+
+def check_packet2(md, pj, day):
+    """check_packet plus: replay-v2 only, and no sign of the formula, its range table or §8 in the forecaster's two
+    files (our own text and every JSON value outside the AFD texts)."""
+    bad = check_packet(md, pj, day)
+    own = re.sub(r"```.*?```", "", md, flags=re.S)
+    js = json.dumps({k: v for k, v in pj.items() if k != "afd"})
+    if FORBIDDEN2.search(own) or FORBIDDEN2.search(js) or ff_module().PACKET_BLOCK_KEY in pj:
+        bad.append("formula, range table or §8 shown to the forecaster")
+    if pj.get("inputs") != INPUTS_VERSION2:
+        bad.append(f"inputs is not {INPUTS_VERSION2}")
+    return sorted(set(bad))
+
+
+def packet_ctx(a, picks, v2=False):
+    """Loaded data and fetch hooks for build_packet (batch 1's cmd_packet body, shared)."""
+    rd = pathlib.Path(a.rd)
+    obs_cfg = json.loads((pathlib.Path(a.main) / "pipeline" / "obs.json").read_text())
+    sites = [s for ss in REGIONS.values() for s in ss]
+    models = load_models(rd / "backtest", sites)
+    refused = {m: set(bs.refused_leads(m, bs.gate_columns(rd / "backtest", m))) for m in (IFS, GEM, GFS)}
+    l0, hrrr_cache = {}, {}
+
+    def hrrr(season, day):
+        if season not in hrrr_cache:
+            runs = {f"{p['day']:%Y%m%d}{c:02d}" for p in picks for c in (0, 12) if season_of(p["day"]) == season}
+            hrrr_cache[season] = load_hrrr(rd, season, runs)
+        return hrrr_cache[season]
+
+    def l0f(code):
+        if code not in l0:
+            l0[code] = bs.load_l0(rd / "backtest", code)
+        return l0[code]
+
+    ctx = {"obs": obs_cfg, "qmd": load_blend(rd, "qmd"), "core": load_blend(rd, "core"), "models": models,
+           "refused": refused, "hrrr": hrrr, "l0": l0f,
+           "snotel": lambda trip, day: snotel_before(trip, day, cache=a.cache),
+           "afd": lambda off, day: last_afd(off, day, cache=a.cache)}
+    if v2:
+        ctx["asnow"] = ff_module().load_asnow(rd, SEASONS)
+    pub = PubTimes(a.cache)
+    keys = set()
+    for p in picks:
+        d = p["day"]
+        for kind, store in (("qmd", ctx["qmd"]), ("core", ctx["core"])):
+            if d in store:
+                keys |= {(kind, d, store[d]["cycle"], lead) for (_, lead) in store[d]["vals"]}
+        keys |= {("hrrr", d, f"{cy:02d}", lead) for cy, ws in HRRR_WINDOWS.items() for w in ws for lead in w if lead}
+        if v2:
+            keys |= {("core", d, QMD_CYCLE, b_) for k in SNOW_MORNINGS for _, b_ in snowfall_periods(k)}
+    pub.prefetch(sorted(keys))
+    ctx["pub"] = pub
+    return ctx
+
+
+def cmd_packet2(a):
+    """packets/<id>.md and <id>.json (the forecaster's two files) and <id>.block.json (§8's machine-readable block
+    under formula_fit.PACKET_BLOCK_KEY, built by formula_fit.block_rows; `formula_fit.py apply --packet` reads it),
+    all three hashed in manifest.json. READ: PLAN puts the block in the packet and says the forecaster never sees
+    the formula; the block's own key names it, so it is a third file of the frozen packet that is not copied into
+    the forecaster's folder."""
+    ff = ff_module()
+    out = pathlib.Path(a.out)
+    picks = read_picks(out / "picks.csv")
+    if any(p["set"] != SET2 for p in picks):
+        raise SystemExit(f"refused: {out / 'picks.csv'} holds a row whose set is not {SET2}")
+    ctx = packet_ctx(a, picks, v2=True)
+    arch = ff.Archive(a.rd, a.main)
+    pdir = out / "packets"
+    pdir.mkdir(parents=True, exist_ok=True)
+    manifest = {"code": f"pipeline/replay.py {a.code or '?'}", "inputs": INPUTS_VERSION2, "seed": SEED2,
+                "block_version": ff.PACKET_BLOCK_VERSION, "packets": {}}
+    for p in picks:
+        md, pj = build_packet(p, ctx, v2=True)
+        bad = check_packet2(md, pj, p["day"])
+        if bad:
+            raise SystemExit(f"{p['replay_id']}: packet refused ({bad}); not written")
+        blk = {ff.PACKET_BLOCK_KEY: ff.block_rows(arch, p["replay_id"], p["region"], p["day"])}
+        ff.read_block(blk)
+        rid = p["replay_id"]
+        (pdir / f"{rid}.md").write_text(md)
+        (pdir / f"{rid}.json").write_text(json.dumps(pj, indent=1, ensure_ascii=False) + "\n")
+        (pdir / f"{rid}.block.json").write_text(json.dumps(blk, indent=1, sort_keys=True) + "\n")
+        manifest["packets"][rid] = {k: sha256(pdir / f"{rid}{x}") for k, x in
+                                    (("md_sha256", ".md"), ("json_sha256", ".json"), ("block_sha256", ".block.json"))}
+        manifest["packets"][rid]["missing"] = [m for m in pj["missing"] if m not in MISSING_ALWAYS2]
+        print(f"{rid}: {len(md)} chars; block rows {len(blk[ff.PACKET_BLOCK_KEY]['rows'])}; missing beyond the fixed "
+              f"list: {manifest['packets'][rid]['missing'] or 'none'}", flush=True)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+
+
+# ---------------------------------------------------------------- batch 2: formula and F0 rows (by script)
+FORMULA_COLS = ["replay_id", "site", "lead", "snow_from", "snow_to", "snow_ml", "snow_lo", "snow_hi", "source", "method",
+                "set", "rung", "nbm_pair", "n_offset_h", "clock_status", "f3_fallback", "band"]
+
+
+def set_for(season):
+    """The cross-fit set that never saw `season` (§8 "Cross-fitting")."""
+    return f"minus-{season}"
+
+
+def formula_rows(blocks, sets, picks):
+    """Formula (source replay-formula) and F0 (source replay-f0) rows from each replay's frozen block and the set
+    lacking its season, through formula_fit.apply_rows (which refuses a set that saw the season)."""
+    ff = ff_module()
+    seasons = {p["replay_id"]: p["season"] for p in picks}
+    ix = {c: i for i, c in enumerate(ff.APPLY_COLS)}
+    out = []
+    for rid in sorted(blocks):
+        if rid not in seasons:
+            raise SystemExit(f"refused: {rid} is not in the picks file")
+        name = set_for(seasons[rid])
+        if name not in sets:
+            raise SystemExit(f"refused: no frozen set {name} for {rid}")
+        for r in ff.apply_rows(ff.read_block(blocks[rid]), sets[name], seasons):
+            lead = int(r[ix["lead"]])
+            a_, b_ = ROW_MORNINGS[lead][0], ROW_MORNINGS[lead][-1]
+            out.append([r[ix["replay_id"]], r[ix["site"]], lead, f"day {a_}", f"day {b_}", r[ix["p_in"]], r[ix["lo_in"]],
+                        r[ix["hi_in"]], FORMULA_SOURCE if r[ix["form"]] == "formula" else F0_SOURCE, r[ix["label"]],
+                        r[ix["set"]], r[ix["rung"]], r[ix["nbm_pair"]], r[ix["n_offset_h"]], r[ix["clock_status"]],
+                        r[ix["f3_fallback"]], r[ix["band"]]])
+    return out
+
+
+def cmd_formula_rows(a):
+    picks = read_picks(a.picks)
+    pdir, sdir = pathlib.Path(a.packets), pathlib.Path(a.sets)
+    blocks = {p["replay_id"]: json.loads((pdir / f"{p['replay_id']}.block.json").read_text()) for p in picks}
+    sets = {f.stem: json.loads(f.read_text()) for f in sorted(sdir.glob("*.json"))}
+    rows = formula_rows(blocks, sets, picks)
+    write_csv(a.out, FORMULA_COLS, rows)
+    print(f"wrote {len(rows)} formula and F0 rows to {a.out}")
+
+
+# ---------------------------------------------------------------- batch 2: leak form
+def cmd_leak_form(a):
+    """A blank leak form, one row per replay (PLAN §7 Batch 2 "Leak check, redefined"): season_guess, confidence
+    (none/low/medium/high), clue; recall = amount | character | nothing (what it recalls of days 1 to 3 from memory)
+    and recall_text; site and snow_guess_in = its packet-only guess of D+1..D+3 snow at the stratifier's site."""
+    picks = read_picks(a.picks)
+    write_csv(a.out, LEAK2_COLS, [[p["replay_id"]] + [""] * (len(LEAK2_COLS) - 1) for p in picks])
+    print(f"blank leak form for {len(picks)} replays: {a.out}")
+
+
+def read_leak2(rows, picks):
+    """{replay_id: {"recognized", "season_named", "guess", "joined"}} for every pick. recognized = the session
+    recalled an amount or the character of the scored days from memory; a form with no recall answer (or no row) is
+    not joined: recognized None, never "no". season_named = its season guess is the replay's season (logged; decides
+    nothing)."""
+    by = {r["replay_id"]: r for r in rows}
+    out = {}
+    for p in picks:
+        r = by.get(p["replay_id"], {})
+        rec = (r.get("recall") or "").strip().lower()
+        if rec and rec not in RECALL:
+            raise SystemExit(f"refused: leak form {p['replay_id']}: recall {rec!r} is not one of {RECALL}")
+        joined = rec in RECALL
+        sg = (r.get("season_guess") or "").strip()
+        out[p["replay_id"]] = {"joined": joined, "recognized": (rec != "nothing") if joined else None,
+                               "season_named": (sg == p["season"]) if joined and sg else None,
+                               "guess": nnum(r.get("snow_guess_in")) if joined else None}
+    return out
+
+
+# ---------------------------------------------------------------- batch 2: rows, pairs, slices
+def lead_from(snow_from, snow_to, d0):
+    a_, b_ = (resolve_day(snow_from, d0) - d0).days, (resolve_day(snow_to, d0) - d0).days
+    for lead, ms in ROW_MORNINGS.items():
+        if (a_, b_) == (ms[0], ms[-1]):
+            return lead
+    return None
+
+
+def assemble2(picks, fc_rows, f_rows, base, resort):
+    """{(replay_id, site, lead): row} for every site of every batch 2 replay, leads 1 and 2: the report (obs: the
+    resort's reports summed over the row's mornings, None if any is not reported), raw NBM (§7's baseline, unchanged:
+    snow_morning rows of confirmed clocks, summed; None if any morning has none), and the forecaster's, formula's and
+    F0's (ml, lo, hi). Refuses: a pick that is not batch 2, a row of a replay not drawn in batch 2 (no batch 1 row is
+    pooled), a duplicate row, a formula or F0 row whose set saw its replay's season."""
+    ff = ff_module()
+    set_seasons = dict(ff.SETS)
+    pk = {p["replay_id"]: p for p in picks}
+    if any(p["set"] != SET2 for p in picks):
+        raise SystemExit(f"refused: a pick whose set is not {SET2} (no batch 1 replay is pooled)")
+    base, _ = confirmed_clock_only(base)
+    bm = {(b["replay_id"], b["site"], b["date"]): float(b["asnow_in"]) for b in base
+          if b["kind"] == "snow_morning" and b["asnow_in"] != ""}
+    rows = {}
+    for p in picks:
+        for site in REGIONS[p["region"]]:
+            for lead, ks in ROW_MORNINGS.items():
+                ms = [p["day"] + k * D1 for k in ks]
+                ob = [resort.get((RESORT_NAME[site], m)) for m in ms]
+                nb = [bm.get((p["replay_id"], site, m.isoformat())) for m in ms]
+                rows[(p["replay_id"], site, lead)] = {
+                    "key": (p["replay_id"], site, lead), "replay_id": p["replay_id"], "site": site, "lead": lead,
+                    "region": p["region"], "season": p["season"], "stratum": p["stratum"], "day": p["day"],
+                    "in_sample": yesno(p["in_sample"]), "obs": None if None in ob else sum(ob),
+                    "nbm": None if None in nb else sum(nb), FC: None, FORMULA: None, F0: None}
+
+    def put(r, name, val):
+        if r["replay_id"] not in pk:
+            raise SystemExit(f"refused: {name} row of {r['replay_id']}, which is not a batch 2 replay")
+        lead = lead_from(r["snow_from"], r["snow_to"], pk[r["replay_id"]]["day"])
+        k = (r["replay_id"], r["site"], lead)
+        if k not in rows:
+            raise SystemExit(f"refused: {name} row {k} is not a row of its replay")
+        if rows[k][name] is not None:
+            raise SystemExit(f"refused: duplicate {name} row {k}")
+        rows[k][name] = val
+
+    for r in fc_rows:
+        if r["replay_id"].startswith("#"):
+            continue
+        ml, lo, hi = nnum(r.get("snow_ml")), nnum(r.get("snow_lo")), nnum(r.get("snow_hi"))
+        # §7: counted only with an explicit range; an unranged row is left out (as batch 1's "no snow range")
+        put(r, FC, {"ml": ml, "lo": lo, "hi": hi} if None not in (ml, lo, hi) and lo <= hi else False)
+    for r in f_rows:
+        season = pk[r["replay_id"]]["season"] if r["replay_id"] in pk else None
+        if season is None or season in set_seasons.get(r["set"], (season,)):
+            raise SystemExit(f"refused: {r['source']} row {r['replay_id']} {r['site']} was made with set {r['set']!r}, "
+                             f"which saw {season}")
+        name = FORMULA if r["source"] == FORMULA_SOURCE else F0 if r["source"] == F0_SOURCE else None
+        if name is None:
+            raise SystemExit(f"refused: source {r['source']!r}")
+        ml, lo, hi = nnum(r.get("snow_ml")), nnum(r.get("snow_lo")), nnum(r.get("snow_hi"))
+        put(r, name, {"ml": ml, "lo": lo, "hi": hi, "pair": r.get("nbm_pair") == "yes"})
+    for x in rows.values():   # an unranged forecaster row was marked False to catch duplicates; it is no forecast
+        if x[FC] is False:
+            x[FC] = None
+    return rows
+
+
+def point(x, name):
+    """The row's most likely number from `name`, or None. NBM is a pair only with exact tiling: where the formula's
+    block says its N is offset (nbm_pair no), the row has no NBM value, whatever the baseline holds (§7, §8)."""
+    if name == NBM:
+        f = x[FORMULA]
+        return x["nbm"] if x["nbm"] is not None and (f is None or f["pair"]) else None
+    v = x[name]
+    return None if v is None else v["ml"]
+
+
+def union_rows(rows, names, t, sites=VERDICT_SITES, keep=lambda x: True):
+    """Rows where the report and every forecast in `names` exist, in the t"+ union slice: the report or ANY ONE of
+    those forecasts' most likely numbers reached t (PLAN §7 Batch 2). A forecast not in `names` is never read."""
+    out = []
+    for x in rows.values():
+        if x["site"] not in sites or x["obs"] is None or not keep(x):
+            continue
+        vs = [point(x, n) for n in names]
+        if None in vs:
+            continue
+        if x["obs"] >= t or any(v >= t for v in vs):
+            out.append(x)
+    return out
+
+
+def pair_d(x, a, b):
+    """d = A's absolute error minus B's, inches (a tie is 0)."""
+    return abs(point(x, a) - x["obs"]) - abs(point(x, b) - x["obs"])
+
+
+def interval_score(lo, hi, o, alpha=0.2):
+    """score_forecasts.interval_score (central 80% interval), restated so this module imports no scorer state."""
+    return (hi - lo) + (2 / alpha) * max(lo - o, 0) + (2 / alpha) * max(o - hi, 0)
+
+
+# ---------------------------------------------------------------- batch 2: the statistic
+def replay_weights(picks, shares_rows):
+    """{replay_id: weight}: the eligible region-days of its region and stratum (strata_shares.csv, season "all")
+    over the replays drawn in that cell. READ: "drawn there" = drawn, whether or not they hold slice rows."""
+    e = {(r["region"], r["stratum"]): float(r["eligible_days"]) for r in shares_rows
+         if r["region"] != "all" and r["season"] == "all"}
+    n = {}
+    for p in picks:
+        n[(p["region"], p["stratum"])] = n.get((p["region"], p["stratum"]), 0) + 1
+    return {p["replay_id"]: e.get((p["region"], p["stratum"]), 0.0) / n[(p["region"], p["stratum"])] for p in picks}
+
+
+def storm_clusters(picks, gap=CLUSTER_GAP):
+    """{replay_id: cluster}: replays of any region whose issue days are within `gap` days of each other, chained (a
+    run of issue days with no step over `gap` is one cluster)."""
+    out, cid, last = {}, 0, None
+    for p in sorted(picks, key=lambda p: (p["day"], p["replay_id"])):
+        if last is not None and (p["day"] - last).days > gap:
+            cid += 1
+        out[p["replay_id"]] = cid
+        last = p["day"]
+    return out
+
+
+def t_stat(per, w):
+    """T: replays' own means of the row values, weighted (per = {replay_id: [values]})."""
+    den = math.fsum(w[r] for r in per)
+    return math.fsum(w[r] * math.fsum(v) / len(v) for r, v in per.items()) / den if den else None
+
+
+def boot(per, w, cl, seed=SEED2, n=BOOT_N):
+    """(lo, hi) of T's 90% interval: `n` resamples, with replacement, of the storm clusters holding a replay in
+    `per`, drawn whole; seeded with SEED2 every call (one seed, one interval)."""
+    cells = {}
+    for r, v in per.items():
+        a_, b_ = cells.get(cl[r], (0.0, 0.0))
+        cells[cl[r]] = (a_ + w[r] * math.fsum(v) / len(v), b_ + w[r])
+    keys = sorted(cells)
+    if not keys:
+        return None, None
+    rng = random.Random(seed)
+    k, vals = len(keys), []
+    for _ in range(n):
+        num = den = 0.0
+        for _ in range(k):
+            a_, b_ = cells[keys[rng.randrange(k)]]
+            num += a_
+            den += b_
+        vals.append(num / den if den else 0.0)
+    vals.sort()
+    return vals[math.ceil(round(n * BOOT_TAIL, 9)) - 1], vals[math.ceil(round(n * (1 - BOOT_TAIL), 9)) - 1]
+
+
+def stat(xs, f, w, cl):
+    """{T, lo, hi, rows, replays, clusters} of the row values f(x) over rows xs, read as PLAN §7 Batch 2 says."""
+    per = {}
+    for x in xs:
+        per.setdefault(x["replay_id"], []).append(f(x))
+    lo, hi = boot(per, w, cl) if per else (None, None)
+    return {"T": t_stat(per, w) if per else None, "lo": lo, "hi": hi, "rows": len(xs), "replays": len(per),
+            "clusters": len({cl[r] for r in per})}
+
+
+def season_rule(rows_by_season, f, w, cl):
+    """ROADMAP §3 as PLAN §7 words it for T1: a season counts at SEASON_ROWS+ slice rows from SEASON_CLUSTERS+
+    clusters; passes when the pooled slice has POOLED_ROWS+ rows, all three seasons count and none has T above 0.
+    Returns (passes, {season: (stat, counts)})."""
+    per = {}
+    for s in SEASONS:
+        xs = rows_by_season.get(s, [])
+        st_ = stat(xs, f, w, cl) if xs else {"T": None, "rows": 0, "clusters": 0}
+        per[s] = (st_, st_["rows"] >= SEASON_ROWS and st_["clusters"] >= SEASON_CLUSTERS)
+    pooled = sum(v[0]["rows"] for v in per.values())
+    ok = pooled >= POOLED_ROWS and all(c for _, c in per.values()) and all(v["T"] <= 0 for v, _ in per.values())
+    return ok, per
+
+
+def result_label(t1, t2, t1_6, t2_6, season_ok, sens):
+    """Which of PLAN §7 Batch 2's three results a reading may be called. t1, t2: 3"+ stats; t1_6, t2_6: 6"+ stats;
+    sens: ("pending" | "not separable" | stat of T2 without recognized and in_sample replays). Returns (n, words)."""
+    def wholly_below(s, x=0.0):
+        return s["hi"] is not None and s["hi"] < x
+
+    def wholly_above(s, x=0.0):
+        return s["lo"] is not None and s["lo"] > x
+    if None in (t1["T"], t1["lo"]):
+        return 3, "not decided (T1 has no rows)"
+    one = (wholly_below(t1) and t2["lo"] is not None and not wholly_above(t2) and t1_6["T"] is not None
+           and t1_6["T"] < 0 and t2_6["lo"] is not None and not wholly_above(t2_6) and season_ok)
+    if one:
+        if sens == "pending":
+            return 1, ("the formula is the better starting point: PENDING, the leak forms are not all joined, so the "
+                       "sensitivity check (T2 without recognized and in_sample replays) is not read yet")
+        if sens == "not separable":
+            return 1, ("the formula is the better starting point; sensitivity: not separable (under "
+                       f"{SENS_CLUSTERS} clusters)")
+        if sens["T"] is None or sens["T"] <= 0:
+            return 1, "the formula is the better starting point"
+    if t1["hi"] >= 0 and wholly_above(t1, -HALF_INCH):
+        return 2, "no better than NBM"
+    return 3, "not decided"
+
+
+# ---------------------------------------------------------------- batch 2: the summary
+def fmt_stat(s):
+    if s["T"] is None:
+        return "no rows"
+    iv = "—" if s["lo"] is None else f"[{s['lo']:+.2f}, {s['hi']:+.2f}]"
+    return f"T {s['T']:+.2f}\" 90% {iv}; rows {s['rows']}, replays {s['replays']}, clusters {s['clusters']}"
+
+
+def fmt_share(s):
+    if s["T"] is None:
+        return "no rows"
+    iv = "—" if s["lo"] is None else f"[{100 * s['lo']:.0f}%, {100 * s['hi']:.0f}%]"
+    return f"{100 * s['T']:.0f}% 90% {iv}; rows {s['rows']}, replays {s['replays']}, clusters {s['clusters']}"
+
+
+def hit(x, name):
+    v = x[name]
+    return 1.0 if v["lo"] <= x["obs"] <= v["hi"] else 0.0
+
+
+def ranged(x, name):
+    v = x[name]
+    return v is not None and v["lo"] is not None and v["hi"] is not None
+
+
+def membership3(xs, name, t):
+    b = fo = ro = 0
+    for x in xs:
+        f, o = point(x, name) >= t, x["obs"] >= t
+        b, fo, ro = b + (f and o), fo + (f and not o), ro + (o and not f)
+    return f"both {b}, forecast only {fo}, reported only {ro} (rows {len(xs)})"
+
+
+def within20(g, o):
+    return abs(g - o) <= 0.2 * o
+
+
+def leak_lines(picks, rows, leak, resort):
+    """Leak check lines: not-joined replays, recognized, season_named (logged, decides nothing), and the leak
+    session's and the forecaster's share of D+1..D+3 guesses at the stratifier's site within 20%, side by side."""
+    nj = sorted(r for r, v in leak.items() if not v["joined"])
+    out = ["", "## Leak check (forecaster cuts only; NBM and the formula need none)", ""]
+    out.append(f"- Leak forms not joined: {len(nj)}" + (f" ({', '.join(nj)}): not joined" if nj else "") + ".")
+    out.append(f"- recognized (an amount or the character of days 1 to 3 from memory): "
+               f"{sum(1 for v in leak.values() if v['recognized'])} of {sum(1 for v in leak.values() if v['joined'])} "
+               "joined.")
+    out.append(f"- season_named (logged; decides nothing): {sum(1 for v in leak.values() if v['season_named'])}.")
+    lk, fc = [], []
+    for p in picks:
+        site = p["blend_site"]
+        ob = [resort.get((RESORT_NAME[site], p["day"] + k * D1)) for k in SNOW_MORNINGS]
+        if None in ob:
+            continue
+        o = sum(ob)
+        v = leak.get(p["replay_id"], {})
+        if v.get("guess") is not None:
+            lk.append(within20(v["guess"], o))
+        f1, f2 = (rows.get((p["replay_id"], site, ld), {}).get(FC) for ld in (1, 2))
+        if f1 and f2:
+            fc.append(within20(f1["ml"] + f2["ml"], o))
+    sh = lambda v: f"{sum(v)} of {len(v)}" if v else "not computed"  # noqa: E731
+    out.append(f"- D+1..D+3 snow at the stratifier's site within 20% of the report (a description): leak session "
+               f"{sh(lk)}; forecaster {sh(fc)}.")
+    return out
+
+
+def summary2(rows, picks, shares_rows, leak, resort, notes=()):
+    w, cl = replay_weights(picks, shares_rows), storm_clusters(picks)
+    S = lambda xs, f: stat(xs, f, w, cl)  # noqa: E731
+    d = lambda a, b: (lambda x: pair_d(x, a, b))  # noqa: E731
+    T1 = (FORMULA, NBM)
+    T2 = (FORMULA, FC)
+    out = ["# Replay batch 2: formula, forecaster and raw NBM (summary; aggregates only)", "",
+           f"Packet {INPUTS_VERSION2}. Statistic (research/PLAN.md §7 Batch 2): d = A's absolute error minus B's, inches "
+           "(below 0: A closer); rows averaged within a replay, replays weighted by eligible region-days of their region "
+           f"and stratum over the replays drawn there; 90% interval from {BOOT_N} resamples (seed {SEED2}) of storm "
+           f"clusters (issue days within {CLUSTER_GAP} days, any region, chained). Slices are unions: a row is in a "
+           "comparison's slice if the report or either of its two most likely numbers reached the bar. Verdict sites: "
+           "Alta, Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin (Jackson Hole and Steamboat: the resort "
+           "headline). NBM pairs: exact tiling only. Archive NBM v4.1 to v4.3 and a thin packet.", ""]
+    out += [f"- {n}" for n in notes] + ([""] if notes else [])
+    c = lambda names, t, **k: union_rows(rows, names, t, **k)  # noqa: E731
+    t1 = S(c(T1, 3.0), d(*T1))
+    t2 = S(c(T2, 3.0), d(*T2))
+    t1_6, t2_6 = S(c(T1, 6.0), d(*T1)), S(c(T2, 6.0), d(*T2))
+    by_season = {s: [x for x in c(T1, 3.0) if x["season"] == s] for s in SEASONS}
+    season_ok, per_season = season_rule(by_season, d(*T1), w, cl)
+    joined = all(v["joined"] for v in leak.values()) and len(leak) == len(picks)
+    keep_s = lambda x: leak.get(x["replay_id"], {}).get("recognized") is False and not x["in_sample"]  # noqa: E731
+    t2_s = S(c(T2, 3.0, keep=keep_s), d(*T2)) if joined else None
+    sens = "pending" if not joined else ("not separable" if t2_s["clusters"] < SENS_CLUSTERS else t2_s)
+    n, words = result_label(t1, t2, t1_6, t2_6, season_ok, sens)
+    out += ["## Primary", "",
+            f"- **T1** (formula against raw NBM, 3\"+ union slice, NBM-pair rows; primary): {fmt_stat(t1)}.",
+            f"- **T2** (formula against forecaster, 3\"+ union slice): {fmt_stat(t2)}.",
+            f"- 6\"+: T1 {fmt_stat(t1_6)}; T2 {fmt_stat(t2_6)}.",
+            f"- Season check on T1 (ROADMAP §3; a season counts at {SEASON_ROWS}+ rows from {SEASON_CLUSTERS}+ "
+            f"clusters; all three must count and none be above 0; pooled {POOLED_ROWS}+ rows): "
+            + ("passes" if season_ok else "does not pass") + "; "
+            + "; ".join(f"{s} {fmt_stat(v)}{'' if ok else ' (does not count)'}" for s, (v, ok) in per_season.items()) + ".",
+            f"- Sensitivity, T2 without recognized and in_sample replays: "
+            + ("PENDING (leak forms not joined)" if sens == "pending" else
+               f"not separable ({t2_s['clusters']} clusters, under {SENS_CLUSTERS})" if sens == "not separable"
+               else fmt_stat(t2_s)) + ".",
+            "", f"**Result {n}: {words}.**", ""]
+    if n == 3:
+        out.append(f"Practical reading (labelled as one): T1 fell {'below' if (t1['T'] or 0) < 0 else 'at or above'} 0 "
+                   f"and T2 {'below' if (t2['T'] or 0) < 0 else 'at or above'} 0; seasons with T1 below 0: "
+                   f"{sum(1 for v, _ in per_season.values() if v['T'] is not None and v['T'] < 0)} of {len(SEASONS)}.")
+    # (a) ranges
+    out += ["", "## Cut (a): ranges (secondary; cannot make result 1)", ""]
+    for name in (FC, FORMULA, F0):
+        own = [x for x in rows.values() if x["site"] in VERDICT_SITES and x["obs"] is not None and ranged(x, name)
+               and x[name]["ml"] >= 3.0]
+        s_own = S(own, lambda x, n_=name: hit(x, n_))
+        uni = [x for x in c((FC, FORMULA, NBM), 3.0) if ranged(x, name)]
+        narrow = s_own["hi"] is not None and s_own["hi"] < RANGE_TARGET
+        out.append(f"- {name} coverage on rows its own most likely put at 3\"+: {fmt_share(s_own)}"
+                   + ("; too narrow" if narrow else "") + f". In the three-way 3\"+ union slice (lowered by its "
+                   f"membership): {fmt_share(S(uni, lambda x, n_=name: hit(x, n_)))}.")
+        if name != FC:
+            pr = [x for x in c((name, FC), 3.0) if ranged(x, name) and ranged(x, FC)]
+            isd = S(pr, lambda x, n_=name: interval_score(x[n_]["lo"], x[n_]["hi"], x["obs"])
+                    - interval_score(x[FC]["lo"], x[FC]["hi"], x["obs"]))
+            ok = s_own["hi"] is not None and not narrow and isd["hi"] is not None and isd["hi"] < 0
+            out.append(f"  - interval score, {name} against forecaster (paired, 3\"+ union): {fmt_stat(isd)}"
+                       + ("; supports taking the brief's range from the table" if ok else "") + ".")
+    # (b) membership
+    three = c((FC, FORMULA, NBM), 6.0)
+    out += ["", "## Cut (b): membership, three-way union (a description)", ""]
+    for t in (6.0, 12.0):
+        xs3 = c((FC, FORMULA, NBM), t)
+        out.append(f"- {t:g}\"+: " + "; ".join(f"{n_} {membership3(xs3, n_, t)}" for n_ in (FC, FORMULA, NBM)) + ".")
+    out.append(f"- T1 and T2 at 6\"+: above. Three-way 6\"+ union rows: {len(three)}.")
+    # (c) the forecaster's move off NBM
+    six = c((FC, NBM), 6.0)
+    under = [x for x in six if point(x, FC) <= point(x, NBM) - HALF_INCH]
+    over = [x for x in six if point(x, FC) >= point(x, NBM) + HALF_INCH]
+    su, so = S(under, d(FC, NBM)), S(over, d(FC, NBM))
+    out += ["", "## Cut (c): the forecaster's move off NBM, 6\"+ paired rows", "",
+            f"- 0.5\"+ under NBM: {fmt_stat(su)}" + ("; the playbook pulls big days down" if su["lo"] is not None
+                                                     and su["lo"] > 0 else "") + ".",
+            f"- 0.5\"+ over NBM: {fmt_stat(so)}."]
+    # (d) descriptions
+    out += ["", "## Cut (d): seasons, regions, leads, sites (descriptions)", ""]
+    for label, f_ in ([(f"season {s}", lambda x, s=s: x["season"] == s) for s in SEASONS]
+                      + [(f"region {g}", lambda x, g=g: x["region"] == g) for g in REGIONS]
+                      + [(f"lead {ld}", lambda x, ld=ld: x["lead"] == ld) for ld in (1, 2)]
+                      + [(f"site {s} ({RESORT_NAME[s]})", lambda x, s=s: x["site"] == s) for s in VERDICT_SITES]):
+        out.append(f"- {label}: T1 {fmt_stat(S([x for x in c(T1, 3.0) if f_(x)], d(*T1)))}; "
+                   f"T2 {fmt_stat(S([x for x in c(T2, 3.0) if f_(x)], d(*T2)))}.")
+    out.append(f"- Storms and replay units apart: T1 3\"+ holds {t1['replays']} replays in {t1['clusters']} clusters; "
+               f"T2 {t2['replays']} replays in {t2['clusters']} clusters.")
+    out += ["", "### Beside: Winter Park, Snowmass, Copper (no confirmed report clock; in no verdict)", ""]
+    for s in BESIDE_SITES:
+        out.append(f"- {s} ({RESORT_NAME[s]}): T1 {fmt_stat(S(c(T1, 3.0, sites=(s,)), d(*T1)))}; "
+                   f"T2 {fmt_stat(S(c(T2, 3.0, sites=(s,)), d(*T2)))}.")
+    # sensitivity table
+    out += ["", "## Sensitivity (decides nothing; can remove a reading, never make one): forecaster cuts without "
+            "recognized and in_sample replays", ""]
+    if not joined:
+        out.append("PENDING: not printed until every leak form is joined (an unfilled form is not joined, never \"no\").")
+    else:
+        for t in (3.0, 6.0):
+            s_ = S(c(T2, t, keep=keep_s), d(*T2))
+            out.append(f"- T2 {t:g}\"+: " + (f"not separable ({s_['clusters']} clusters, under {SENS_CLUSTERS})"
+                                             if s_["clusters"] < SENS_CLUSTERS else fmt_stat(s_)) + ".")
+        fco = [x for x in rows.values() if keep_s(x) and x["site"] in VERDICT_SITES and x["obs"] is not None
+               and ranged(x, FC) and x[FC]["ml"] >= 3.0]
+        out.append(f"- forecaster coverage, own 3\"+: {fmt_share(S(fco, lambda x: hit(x, FC)))}.")
+        six_s = c((FC, NBM), 6.0, keep=keep_s)
+        out.append(f"- cut (c) under NBM: {fmt_stat(S([x for x in six_s if point(x, FC) <= point(x, NBM) - HALF_INCH], d(FC, NBM)))}.")
+    out += leak_lines(picks, rows, leak, resort)
+    return "\n".join(out) + "\n"
+
+
+PUBLIC2_COLS = ["replay_id", "site", "lead", "region", "season", "stratum", "verdict_site", "reported",
+                "t1_pair", "t1_union_3in", "t1_union_6in", "t2_union_3in", "t2_union_6in", "closer_t1", "closer_t2",
+                "forecaster_hit", "formula_hit", "f0_hit"]
+PRIVATE2_COLS = ["replay_id", "site", "lead", "obs", "nbm", "forecaster_ml", "forecaster_lo", "forecaster_hi",
+                 "formula_ml", "formula_lo", "formula_hi", "formula_nbm_pair", "f0_ml", "f0_lo", "f0_hi"]
+
+
+def public2_row(x):
+    """Per-row public result: slice membership, which side was closer and hits; no amount, no error."""
+    def ins(names, t):
+        return yn(x["obs"] is not None and None not in [point(x, n) for n in names]
+                  and (x["obs"] >= t or any(point(x, n) >= t for n in names)))
+
+    def closer(a, b):
+        if x["obs"] is None or point(x, a) is None or point(x, b) is None:
+            return ""
+        dd = pair_d(x, a, b)
+        return "tie" if dd == 0 else (a if dd < 0 else b)
+    return [x["replay_id"], x["site"], x["lead"], x["region"], x["season"], x["stratum"], yn(x["site"] in VERDICT_SITES),
+            yn(x["obs"] is not None), yn(point(x, NBM) is not None and x[FORMULA] is not None),
+            ins((FORMULA, NBM), 3.0), ins((FORMULA, NBM), 6.0), ins((FORMULA, FC), 3.0), ins((FORMULA, FC), 6.0),
+            closer(FORMULA, NBM), closer(FORMULA, FC),
+            *[yn(hit(x, n) == 1.0) if x["obs"] is not None and ranged(x, n) else "" for n in (FC, FORMULA, F0)]]
+
+
+def private2_row(x):
+    g = lambda v: "" if v is None else f"{v:.2f}"  # noqa: E731
+    out = [x["replay_id"], x["site"], x["lead"], g(x["obs"]), g(x["nbm"])]
+    for n in (FC, FORMULA, F0):
+        v = x[n] or {}
+        out += [g(v.get("ml")), g(v.get("lo")), g(v.get("hi"))] + ([yn(v.get("pair")) if v else ""] if n == FORMULA else [])
+    return out
+
+
+def cmd_score2(a):
+    if inside_repo(a.private):
+        raise SystemExit(f"refused: the private file {a.private} is inside a git checkout")
+    picks = read_picks(a.picks)
+    rows = assemble2(picks, read_dicts(a.rows), read_dicts(a.formula), read_dicts(a.baseline), read_resort(a.resort))
+    leak = read_leak2(read_dicts(a.leak) if a.leak else [], picks)
+    resort = read_resort(a.resort)
+    ks = sorted(rows, key=lambda k: (k[0], k[1], k[2]))
+    write_csv(a.private, PRIVATE2_COLS, [private2_row(rows[k]) for k in ks])
+    write_csv(a.public, PUBLIC2_COLS, [public2_row(rows[k]) for k in ks])
+    pathlib.Path(a.summary).write_text(summary2(rows, picks, read_dicts(a.shares), leak, resort))
+    print(f"scored {len(rows)} batch 2 rows; private {a.private}; public {a.public}; summary {a.summary}")
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1683,9 +2544,34 @@ def main(argv=None):
     s.add_argument("--shares")
     s.add_argument("--stakes", help="research-data stakes/resort_days_6in.csv: an amount is public only if it is there")
     s.add_argument("--leak", help="leak check file: replay_id, recognized, leak_guess_within_20pct")
+    # batch 2 (PLAN §7 "Batch 2")
+    e2 = sub.add_parser("eligible2")
+    e2.add_argument("--rd", required=True)
+    e2.add_argument("--batch1", required=True, help="batch 1 picks.csv (replay-data replay/picks.csv)")
+    e2.add_argument("--elig1", help="§7's committed eligible.csv; without it §7's list is rebuilt from RD")
+    e2.add_argument("--out", required=True)
+    for name in ("pick2", "packet2"):
+        s2 = sub.add_parser(name)
+        s2.add_argument("--rd", required=True)
+        s2.add_argument("--main", required=True)
+        s2.add_argument("--out", required=True)
+        s2.add_argument("--cache")
+        s2.add_argument("--code", help="short SHA of the replay.py commit, recorded in manifest.json")
+    fr = sub.add_parser("formula-rows")
+    for k in ("packets", "sets", "picks", "out"):
+        fr.add_argument(f"--{k}", required=True)
+    lf = sub.add_parser("leak-form")
+    lf.add_argument("--picks", required=True)
+    lf.add_argument("--out", required=True)
+    s3 = sub.add_parser("score2")
+    for k in ("rows", "formula", "picks", "baseline", "shares", "main", "private", "public", "summary"):
+        s3.add_argument(f"--{k}", required=True)
+    s3.add_argument("--resort", action="append", required=True)
+    s3.add_argument("--leak", help="the filled leak form (LEAK2_COLS); without it every replay is not joined")
     a = ap.parse_args(argv)
     {"eligible": cmd_eligible, "pick": cmd_pick, "packet": cmd_packet, "baseline": cmd_baseline, "cases": cmd_cases,
-     "score": cmd_score}[a.cmd](a)
+     "score": cmd_score, "eligible2": cmd_eligible2, "pick2": cmd_pick2, "packet2": cmd_packet2,
+     "formula-rows": cmd_formula_rows, "leak-form": cmd_leak_form, "score2": cmd_score2}[a.cmd](a)
 
 
 if __name__ == "__main__":
