@@ -42,6 +42,23 @@ confidence plainly (high / medium / low) and the reason. Name the upside and dow
 triggers: what would have to happen for the high or low end. Lookalikes widen the range and
 name the triggers; the rule cards set the middle unless several close lookalikes agree.
 
+**Snow amounts in the brief: range, likely band, odds (Aybars, Dec 20 2026).** Every site amount the brief
+gives has three parts, all from the same call:
+- **Range** (low–high, about the 10th–90th percentile: 1 in 10 below, 1 in 10 above) and **most likely**, the
+  middle guess (the report should land above it about half the time). Set these as now.
+- **Likely band**: an even chance the report lands inside it (about the 25th–75th). Derive it, don't judge it:
+  low = most likely × (low ÷ most likely)^0.53, high = most likely × (high ÷ most likely)^0.53, rounded to
+  whole inches (a lognormal shape through the three numbers; 11–30", most likely 18" → likely 14–24").
+- **Odds of the lines that matter**: the chance of reaching 6", 12" and 18" (add 24" when the high end
+  reaches it; drop lines under the most likely's half or over the high end's 1.5×). Same shape: for a line T at
+  or above the most likely, z = ln(T ÷ most likely) ÷ (ln(high ÷ most likely) ÷ 1.28); below it, use the low end's
+  side, ln(most likely ÷ low). Chance = 1 − Φ(z). Round to the nearest 5%, never past 5% or 95%.
+- Written as: "Alta: 11–30", most likely 18", likely 14–24". Odds: 12"+ 85%, 18"+ 50%, 24"+ 25%."
+  The band and odds add no judgment and no log columns: they follow from `snow_ml`, `snow_lo` and `snow_hi`, so
+  they can be scored from the rows already logged. They do not narrow the range: in the blind replay (batch 1)
+  the 80% ranges held only 65–71% on snow days, misses mostly above the top (`research/backtest.md`, Replay).
+  Narrower ranges must come from a more accurate forecast, not a narrower box.
+
 Expert forecasters are inputs, not answers. Where an expert and the raw models disagree in a
 setup the models handle badly, weight the expert. Where the system's own call differs from
 the experts, say so and say why.
@@ -113,5 +130,5 @@ Models / experts leaned on: ...
 
 ## Style
 - Separate what the models say from the judgment.
-- Ranges over single numbers. Say "low confidence" when it is.
+- Ranges over single numbers, with the likely band and odds (§4). Say "low confidence" when it is.
 - No hype. A skipped chase that would have been mediocre is a good call.

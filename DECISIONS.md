@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-20
+- Brief snow amounts add a likely band (even chance, ~25th–75th) and the odds of 6", 12" and 18"+, both derived from the logged range and most likely by a fixed rule; the 80% range stays (decision card "How should the brief show snow ranges"). Making forecasts more accurate, so ranges narrow honestly, is a high priority ("very important to me"). → `playbook/method.md` §4, `pipeline/SCAN.md` writing rules
+
 ## 2026-12-18
 - One Claude session revises a PR at a time: the `sc-revising` label is the lock, checked and set before any revision, removed after the reply (proposed in IMPROVE.md after PR 69; "Yeah, go for it"). → `pipeline/REVIEW.md` Mode B "One reviser at a time"
 - The Feb 12–21 SLC trip does not use the Tier 1 (with Sarah) budget; it would count only if a very good stretch makes them extend it (TBD). → `live/season-2026-27.md` "Chases used"
