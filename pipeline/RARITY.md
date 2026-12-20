@@ -167,7 +167,7 @@ Aybars approved the build Dec 20. These details are fixed before any real result
 - **Percentile** of a total x against a set S of n cycles: 100 × (count below x + half the count equal to x) / n.
   A forecast is ranked without being added.
 - **Cuts:** notable 75, rare 90, very rare 97. The cut for p is the smallest member of S whose own percentile is
-  p or more; if there is none, the table says "none (set too small)". Label, from the total's own percentile:
+  p or more; if there is none, the table says "none (no member reaches threshold)". Label, from the total's own percentile:
   97 or more very rare, 90 or more rare, 75 or more notable, else common; "unavailable" for an empty set. For a
   member of S this matches the cuts; between members the cuts are descriptive only. Each
   resort's table says how many cycles the very-rare tier rests on, with a plain warning when it is fewer than 3.
@@ -176,7 +176,8 @@ Aybars approved the build Dec 20. These details are fixed before any real result
   listed by name.
 - **Without 2025–26:** the same computation with that season left out entirely. The table marks any resort
   where a cut differs between the two sets by more than 1.0", and separately any cut that exists in only one.
-- **`--check`:** counts `estimated` and `snow_in` values by category, never printing a raw value.
+- **`--check`:** counts `estimated` and `snow_in` values by category, never printing a raw value. A file
+  missing a column, or with a date-like resort name, is refused without echoing any cell.
 - **Output:** per resort, aggregates only: seasons used, set size, cycles excluded and flagged, the three cuts
   with the count at or above each, the two season medians, and the median length of cycles at or above the
   rare cut. Never daily rows, single cycles, or any cycle's dates or total.

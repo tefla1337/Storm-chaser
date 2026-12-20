@@ -175,7 +175,7 @@ with tempfile.TemporaryDirectory() as t:
     ok(res["Beta"]["all"]["cuts"]["very rare"] is None, "g: small set -> none")
     md = (out / "resort_cycles.md").read_text(encoding="utf-8")
     js = (out / "resort_cycles.json").read_text(encoding="utf-8")
-    ok("none (set too small)" in md, "g: md says none (set too small)")
+    ok("none (no member reaches threshold)" in md, "g: md says none (no member reaches threshold)")
     ok("fewer than 3 cycles" in md, "g: md warns when very rare rests on <3")
     ok("RARITY.md" in md and "2026-12-20" in md and "resort_daily_snow.csv" in md and str(t) not in md,
        "header: pointer, run date, file name not path")
@@ -230,6 +230,30 @@ with tempfile.TemporaryDirectory() as t:
         ok(False, "missing column refused")
     except SystemExit:
         pass
+    # malformed inputs refused without echoing a cell (PR 77 review round 2, point 1)
+    for name, body in (("shifted.csv", "resort,date,snow_in,estimated\n2019-01-02,2019-01-01,8,no\n"),
+                       ("headerless.csv", "Alpha,2019-01-06,8,no\n")):
+        q = t / name
+        q.write_text(body, encoding="utf-8")
+        for args in (["--check", "--inputs", str(q)], ["--inputs", str(q), "--out", str(t / "o2")]):
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc.main(args)
+                ok(False, f"{name}: refused ({args[0]})")
+            except SystemExit as e:
+                msg = str(e.code) + buf.getvalue()
+                ok(not [x for x in ("2019-01-01", "2019-01-02", "2019-01-06", "Alpha") if x in msg],
+                   f"{name}: refusal echoes no cell ({args[0]}): {msg}")
+        ok(not (t / "o2").exists(), f"{name}: nothing written")
+
+# --- i. cut moves compared in ten-thousandths (PR 77 review round 2, point 2) ---
+def cuts1(v):
+    return {"cuts": {"notable": v, "rare": None, "very rare": None}}
+ok(rc.cut_moves(cuts1(8.3), cuts1(7.3))["moved"] == [], "i: exactly 1.0 (8.3 vs 7.3) is not a move")
+ok(rc.cut_moves(cuts1(8.3001), cuts1(7.3))["moved"] == ["notable"], "i: 1.0001 is a move")
+ok(rc.fmt_cut(rc.cuts_for([10.0] * 100)["notable"]) == "none (no member reaches threshold)",
+   "g: 100 identical totals: no cut, worded as no member reaching it")
 
 if FAILS:
     print(f"rarity_cycles: {len(FAILS)} failed")

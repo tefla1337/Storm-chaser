@@ -32,6 +32,7 @@ EXCLUDE_SEASON = 2025     # "without 2025–26"
 CUT_DIFF = 1.0            # inches: mark a resort when a cut moves more than this without 2025–26
 FLAG_DAYS = 3             # calendar days before the first and after the last active day read for the flag
 PLAIN = re.compile(r"^(\d+(\.\d*)?|\.\d+)$")
+DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
 ACTIVE, DRY, GAP = "active", "dry", "gap"
 DASH = "\u2013"
 
@@ -63,13 +64,20 @@ def read_rows(paths):
             head = [h.strip() for h in next(rd, [])]
             headers[p.name] = head
             missing = [c for c in COLUMNS if c not in head]
-            if missing:
-                raise SystemExit(f"{p.name}: missing column(s) {', '.join(missing)}; header has {', '.join(head)}")
+            if missing:   # header cells are not echoed: a headerless file's first row is data (PR 77 review)
+                unknown = sum(h not in COLUMNS for h in head)
+                raise SystemExit(f"{p.name}: missing column(s) {', '.join(missing)}; expected "
+                                 f"{', '.join(COLUMNS)}; {unknown} other column(s) found")
             idx = {c: head.index(c) for c in COLUMNS}
+            bad_resort = 0
             for rec in rd:
                 if not any(x.strip() for x in rec):
                     continue
-                rows.append({c: (rec[i] if i < len(rec) else "") for c, i in idx.items()})
+                row = {c: (rec[i] if i < len(rec) else "") for c, i in idx.items()}
+                bad_resort += bool(DATE_LIKE.search(row["resort"]))
+                rows.append(row)
+            if bad_resort:   # a date in resort would become a heading or JSON key; never echo it
+                raise SystemExit(f"{p.name}: {bad_resort} row(s) with a date-like resort name; columns misplaced?")
     return rows, headers
 
 
@@ -247,7 +255,8 @@ def cut_moves(a, b):
         x, y = a["cuts"][name], b["cuts"][name]
         if (x is None) != (y is None):
             out["only_in_one"].append(name)
-        elif x is not None and abs(x - y) > CUT_DIFF:
+        elif x is not None and abs(round(x * 10000) - round(y * 10000)) > round(CUT_DIFF * 10000):
+            # integer ten-thousandths: 8.3 - 7.3 is 1.0000000000000009 in floats (PR 77 review)
             out["moved"].append(name)
     return out
 
@@ -275,7 +284,7 @@ def fmt(x, unit='"'):
 
 
 def fmt_cut(x):
-    return "none (set too small)" if x is None else f'{x:.1f}"'
+    return "none (no member reaches threshold)" if x is None else f'{x:.1f}"'
 
 
 def write_md(result, names, today):
@@ -336,7 +345,6 @@ def run(paths, out, today):
 EST_CATS = ("no", "yes", "unknown", "blank", "other")
 SNOW_CATS = ("number", "trace", "blank", "negative", "date-like", "other")
 NEG = re.compile(r"^-(\d+(\.\d*)?|\.\d+)$")
-DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
 
 
 def est_category(raw):
