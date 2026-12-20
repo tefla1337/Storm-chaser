@@ -449,7 +449,7 @@ with tempfile.TemporaryDirectory() as tmp:
           "same inputs, byte-identical output (four sets, every file)")
     allout = "".join((tmp / "r1" / p).read_text() for p in g1)
     man = json.loads((tmp / "r1" / "manifest.json").read_text())
-    check(not re.search(r"20\d\d-\d\d-\d\d", allout) and set(man["files"]) == {str(p) for p in g1 if str(p) != "manifest.json"},
+    check(not re.search(r"20\d\d-\d\d-\d\d", allout) and set(man["files"]) == {p.as_posix() for p in g1 if p.as_posix() != "manifest.json"},
           "fit outputs hold no row (no date anywhere) and a sha256 manifest of every file")
     check({r["set"]: r["seasons"] for r in res_a} == {"all": list(ff.FIT_SEASONS),
                                                       "minus-2023-24": ["2022-23", "2024-25", "2025-26"],

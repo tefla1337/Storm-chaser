@@ -53,6 +53,31 @@ check("2:21" not in s2 and "[solstice/equinox time removed]" in s2 and "Near the
       "batch 2 scrub: a solstice or equinox time is removed; a mention without a time stays")
 check("weekend" in s1 and "Sun Dec 15" in s1 and "2:21" in s1, "batch 1 scrub unchanged (batch2=False keeps all three)")
 check(not r.leaks(s2), "no year-like string after the batch 2 scrub")
+# Year ranges (batch 2 packets B15 and B36, Dec 20): a season range is scrubbed whole, a height range is kept whole.
+yr = {"coldest high since the 2022-2023 winter": "coldest high since the [year] winter",
+      "the 2022-23 season": "the [year] season", "the 2022\u20132023 winter": "the [year] winter",
+      "the 2023/24 winter": "the [year] winter", "lower clouds (2000-4000 feet)": "lower clouds (2000-4000 feet)",
+      "bases 5500-6000ft": "bases 5500-6000ft", "since 1998.": "since [year].", "near 2000 ft": "near 2000 ft",
+      "snow levels 2000-4000": "snow levels [year]-4000", "the 2022-23 in Utah": "the [year] in Utah",
+      "since 2021-2023 in Utah": "since [year] in Utah", "from 2010-2020 in Denver": "from [year] in Denver",
+      "record from 2016-18 in Alta": "record from [year] in Alta", "since 2023 in Utah": "since [year] in Utah",
+      "Blizzard of 1978 in Massachusetts": "Blizzard of [year] in Massachusetts", "by 2000-2030Z": "by 2000-2030Z",
+      "2000-2045 UTC": "2000-2045 UTC", "near 2000 inches": "near 2000 inches", "2000-4000 in": "2000-4000 in"}
+check(r.leaks("since 2021-2023 in Utah") and r.leaks("Blizzard of 1978 in Massachusetts")
+      and r.check_packet("from 2010-2020 in Denver", {}, dt.date(2025, 12, 14)),
+      "leaks() and check_packet refuse a year left before the bare word 'in'")
+for k, v in yr.items():
+    sy = r.scrub_afd(k, D, D, batch2=True)
+    check(sy == v and not r.leaks(sy), f"year scrub: {k!r} -> {v!r}, no leak left")
+check(r.leaks("since the [year]-2023 winter") == ["[year]-2023"] and r.leaks("the [year]/24 season")
+      and r.check_packet("since the [year]-2023 winter", {}, dt.date(2020, 12, 14)),
+      "leaks() and check_packet refuse a range scrubbed only in part ('[year]-2023')")
+old_year = __import__("re").compile(r"(?<![\d/.-])(?:19[5-9]\d|20[0-4]\d)(?!\d)" + r.UNIT_AFTER, __import__("re").I)
+check(old_year.sub("[year]", "the 2022-2023 winter") == "the [year]-2023 winter"
+      and not old_year.findall("the [year]-2023 winter")
+      and old_year.sub("[year]", "(2000-4000 feet)") == "([year]-4000 feet)",
+      "the year rule this replaces leaks '2023', its check passes it, and it scrubs a height (this check would fail "
+      "without the fix)")
 # Synthetic copies shaped like two real hard-wrapped discussions (PR 81's review: Riverton, Mar 2026; Grand Junction,
 # Dec 2023) and a time before the word after "a.m.": the time sits on the line before the word, or ahead of it.
 wrapped = ("Snow ends by evening. The sun crosses the equator for the first time on Friday 8:46am\n"
