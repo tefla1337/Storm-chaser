@@ -1,0 +1,50 @@
+{
+ "id": "jackson-2026-12-25",
+ "meta": {
+  "region": "jackson",
+  "codes": [
+   "GTFM",
+   "JHRV"
+  ],
+  "logged": "2026-12-20",
+  "window": [
+   "2026-12-24",
+   "2026-12-27"
+  ]
+ },
+ "files": [
+  "ens/2026122000/GTFM.png",
+  "ens/2026122000/JHRV.png",
+  "flow/ecmwf_aifs025_ensemble/2026122000.json",
+  "flow/ecmwf_aifs025_ensemble/2026122006.json",
+  "flow/ecmwf_ifs025_ensemble/2026122000.json",
+  "flow/ecmwf_ifs025_ensemble/2026122006.json",
+  "flow/google_weathernext2_ensemble/2026122000.json",
+  "flow/ncep_aigefs025/2026122006.json",
+  "flow/ncep_gefs05/2026122000.json",
+  "flow/ncep_gefs05/2026122006.json"
+ ],
+ "why": {
+  "ens/2026122000/GTFM.png": "issued",
+  "ens/2026122000/JHRV.png": "issued",
+  "flow/ecmwf_aifs025_ensemble/2026122000.json": "cycle",
+  "flow/ecmwf_aifs025_ensemble/2026122006.json": "issued",
+  "flow/ecmwf_ifs025_ensemble/2026122000.json": "cycle",
+  "flow/ecmwf_ifs025_ensemble/2026122006.json": "issued",
+  "flow/google_weathernext2_ensemble/2026122000.json": "issued",
+  "flow/ncep_aigefs025/2026122006.json": "issued",
+  "flow/ncep_gefs05/2026122000.json": "cycle",
+  "flow/ncep_gefs05/2026122006.json": "issued"
+ },
+ "cited_missing": [],
+ "waiting_for_complete_run": [],
+ "rule": {
+  "cited": "runs named on a `runs:` line in the live file",
+  "issued": "runs named in a brief's issue record",
+  "cycle": {
+   "ens": "00z daily; 12z from 72 h before the window",
+   "rrfs": "[6, 18]z from 60 h before the window",
+   "flow": "[0, 12]z cycles, all models, all sites"
+  }
+ }
+}

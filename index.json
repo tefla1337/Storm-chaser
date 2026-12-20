@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T18:11+00:00",
- "mb": 52.9,
+ "updated": "2026-12-20T18:11+00:00",
+ "mb": 55.2,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -56,6 +56,8 @@
   "ens/2026121612/JHRV.png": "c94f39161b6637b0",
   "ens/2026121700/GTFM.png": "2d64042bf28d1d80",
   "ens/2026121700/JHRV.png": "06566f0718ed20fe",
+  "ens/2026122000/GTFM.png": "aefe3f96124d8470",
+  "ens/2026122000/JHRV.png": "c8164f46e410fdb4",
   "flow/ecmwf_aifs025_ensemble/2026121112.json": "08d4b92f6164045a",
   "flow/ecmwf_aifs025_ensemble/2026121212.json": "0982e1abb19374d4",
   "flow/ecmwf_aifs025_ensemble/2026121300.json": "c3034530913e7a17",
@@ -72,6 +74,8 @@
   "flow/ecmwf_aifs025_ensemble/2026121612.json": "f60126ad44b823e7",
   "flow/ecmwf_aifs025_ensemble/2026121700.json": "8e82ac4eed2b21f8",
   "flow/ecmwf_aifs025_ensemble/2026121706.json": "afcd798b4f06025b",
+  "flow/ecmwf_aifs025_ensemble/2026122000.json": "83b6c614faf47bda",
+  "flow/ecmwf_aifs025_ensemble/2026122006.json": "1b6dfb804da0f635",
   "flow/ecmwf_ifs025_ensemble/2026121212.json": "d1c199fd57244f23",
   "flow/ecmwf_ifs025_ensemble/2026121300.json": "077cc05d3d7d3306",
   "flow/ecmwf_ifs025_ensemble/2026121306.json": "ce568d2d9a054b5d",
@@ -87,6 +91,8 @@
   "flow/ecmwf_ifs025_ensemble/2026121612.json": "13fd7ca597097bc4",
   "flow/ecmwf_ifs025_ensemble/2026121700.json": "4ff3f94e1e82a0c8",
   "flow/ecmwf_ifs025_ensemble/2026121706.json": "64d848bb78d844d9",
+  "flow/ecmwf_ifs025_ensemble/2026122000.json": "cdaf54402280f9e7",
+  "flow/ecmwf_ifs025_ensemble/2026122006.json": "4b414c84b3ee95e2",
   "flow/google_weathernext2_ensemble/2026121100.json": "ffa6ca3d490f6f47",
   "flow/google_weathernext2_ensemble/2026121200.json": "ff48f6cf409de7d0",
   "flow/google_weathernext2_ensemble/2026121212.json": "56447d8acbef47d6",
@@ -99,6 +105,7 @@
   "flow/google_weathernext2_ensemble/2026121600.json": "287f5e7decfb5f01",
   "flow/google_weathernext2_ensemble/2026121612.json": "248f66014eda2ea4",
   "flow/google_weathernext2_ensemble/2026121700.json": "edde79ba3fcb4e2f",
+  "flow/google_weathernext2_ensemble/2026122000.json": "8eb59e7c9288d7b0",
   "flow/ncep_aigefs025/2026121200.json": "d96b0e250de3c7b3",
   "flow/ncep_aigefs025/2026121212.json": "4ce2e69a1b90a88f",
   "flow/ncep_aigefs025/2026121300.json": "5849702e84df197d",
@@ -110,6 +117,7 @@
   "flow/ncep_aigefs025/2026121600.json": "78ca3863d94e5dc6",
   "flow/ncep_aigefs025/2026121606.json": "b69e4c3bb45d854f",
   "flow/ncep_aigefs025/2026121612.json": "10c7a54de45fa024",
+  "flow/ncep_aigefs025/2026122006.json": "681f4284df74558d",
   "flow/ncep_gefs05/2026121112.json": "5b7f258c4212e6d6",
   "flow/ncep_gefs05/2026121212.json": "bea9c9e5a6f3c46f",
   "flow/ncep_gefs05/2026121300.json": "463b162ac3e9cd99",
@@ -126,6 +134,8 @@
   "flow/ncep_gefs05/2026121612.json": "aa30de83982afda0",
   "flow/ncep_gefs05/2026121700.json": "5779e56db23f7a10",
   "flow/ncep_gefs05/2026121706.json": "ff9092b7c9fd2195",
+  "flow/ncep_gefs05/2026122000.json": "5e70ff258f60e1ff",
+  "flow/ncep_gefs05/2026122006.json": "8463e30294c76c6e",
   "rrfs/2026121406/CLN.png": "bba43b95e7a15ffa",
   "rrfs/2026121406/JHRV.png": "2967713820bdd0b9",
   "rrfs/2026121412/SMASS.png": "8039c0b653635ade",
@@ -681,6 +691,46 @@
     "text/lake/2026121400.txt": "cycle",
     "text/lake/2026121412.txt": "cycle",
     "text/lake/2026121500.txt": "cycle"
+   },
+   "cited_missing": [],
+   "waiting_for_complete_run": []
+  },
+  "jackson-2026-12-25": {
+   "meta": {
+    "region": "jackson",
+    "codes": [
+     "GTFM",
+     "JHRV"
+    ],
+    "logged": "2026-12-20",
+    "window": [
+     "2026-12-24",
+     "2026-12-27"
+    ]
+   },
+   "files": [
+    "ens/2026122000/GTFM.png",
+    "ens/2026122000/JHRV.png",
+    "flow/ecmwf_aifs025_ensemble/2026122000.json",
+    "flow/ecmwf_aifs025_ensemble/2026122006.json",
+    "flow/ecmwf_ifs025_ensemble/2026122000.json",
+    "flow/ecmwf_ifs025_ensemble/2026122006.json",
+    "flow/google_weathernext2_ensemble/2026122000.json",
+    "flow/ncep_aigefs025/2026122006.json",
+    "flow/ncep_gefs05/2026122000.json",
+    "flow/ncep_gefs05/2026122006.json"
+   ],
+   "why": {
+    "ens/2026122000/GTFM.png": "issued",
+    "ens/2026122000/JHRV.png": "issued",
+    "flow/ecmwf_aifs025_ensemble/2026122000.json": "cycle",
+    "flow/ecmwf_aifs025_ensemble/2026122006.json": "issued",
+    "flow/ecmwf_ifs025_ensemble/2026122000.json": "cycle",
+    "flow/ecmwf_ifs025_ensemble/2026122006.json": "issued",
+    "flow/google_weathernext2_ensemble/2026122000.json": "issued",
+    "flow/ncep_aigefs025/2026122006.json": "issued",
+    "flow/ncep_gefs05/2026122000.json": "cycle",
+    "flow/ncep_gefs05/2026122006.json": "issued"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
