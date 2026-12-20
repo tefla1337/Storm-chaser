@@ -1691,7 +1691,7 @@ SET2 = "batch2"
 ID2_PREFIX = "B"                    # ids B01..B60: a seeded shuffle, saying nothing about region, stratum or date
 STRATA2 = (("storm", 11), ("light", 6), ("dry", 3))     # per region, 20; pick order as §7 (rarest first)
 FLOOR_SEASON, FLOOR_MAX = "2023-24", 4
-# PLAN §7 Batch 2 "Draw", amended Dec 20 2026 before the draw (PR 81's review; pending Aybars's yes): at least 4 of
+# PLAN §7 Batch 2 "Draw", amended Dec 20 2026 before the draw (PR 81's review; Aybars's yes Dec 20, DECISIONS.md): at least 4 of
 # each region's 20 from 2023-24, or as many as fit 5 days apart. Utah's batch 2 days there (Mar 18-31 2024) fit 3.
 FLOOR_N = {"Utah": 3, "Jackson": 4, "Colorado": 4}
 PACKET_SPAN = (-2, 7)               # the packet's dates D-2 .. D+7 hold no Feb 29
