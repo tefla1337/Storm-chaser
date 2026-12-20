@@ -1,14 +1,14 @@
 {
  "product": "asnow",
  "season": "2020-21",
- "requests": 14702,
- "bytes": 4794454804,
- "seconds": 2524,
+ "requests": 15922,
+ "bytes": 5181712597,
+ "seconds": 2741,
  "runs": [
   {
    "run": "50630315401",
    "started": "2026-12-20T13:19Z",
-   "days": 120
+   "days": 130
   }
  ],
  "grid_points": {
@@ -53,7 +53,7 @@
    "lon": -106.9408
   }
  },
- "rows": 60928,
+ "rows": 66048,
  "missing_by_reason": {
   "no_run": 1,
   "no_file": 0,
@@ -62,7 +62,7 @@
   "duplicate": 0,
   "masked": 0
  },
- "run_days_stored": 119,
+ "run_days_stored": 129,
  "gap_days": 1,
  "fallback_days": 0,
  "partial_days": 0
