@@ -58,7 +58,14 @@ yr = {"coldest high since the 2022-2023 winter": "coldest high since the [year] 
       "the 2022-23 season": "the [year] season", "the 2022\u20132023 winter": "the [year] winter",
       "the 2023/24 winter": "the [year] winter", "lower clouds (2000-4000 feet)": "lower clouds (2000-4000 feet)",
       "bases 5500-6000ft": "bases 5500-6000ft", "since 1998.": "since [year].", "near 2000 ft": "near 2000 ft",
-      "snow levels 2000-4000": "snow levels [year]-4000", "the 2022-23 in Utah": "the [year] in Utah"}
+      "snow levels 2000-4000": "snow levels [year]-4000", "the 2022-23 in Utah": "the [year] in Utah",
+      "since 2021-2023 in Utah": "since [year] in Utah", "from 2010-2020 in Denver": "from [year] in Denver",
+      "record from 2016-18 in Alta": "record from [year] in Alta", "since 2023 in Utah": "since [year] in Utah",
+      "Blizzard of 1978 in Massachusetts": "Blizzard of [year] in Massachusetts", "by 2000-2030Z": "by 2000-2030Z",
+      "2000-2045 UTC": "2000-2045 UTC", "near 2000 inches": "near 2000 inches", "2000-4000 in": "2000-4000 in"}
+check(r.leaks("since 2021-2023 in Utah") and r.leaks("Blizzard of 1978 in Massachusetts")
+      and r.check_packet("from 2010-2020 in Denver", {}, dt.date(2025, 12, 14)),
+      "leaks() and check_packet refuse a year left before the bare word 'in'")
 for k, v in yr.items():
     sy = r.scrub_afd(k, D, D, batch2=True)
     check(sy == v and not r.leaks(sy), f"year scrub: {k!r} -> {v!r}, no leak left")

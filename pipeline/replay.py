@@ -577,9 +577,11 @@ def _year_span(m):
     whole, sep, tail = m.group(0), m.group(2), m.group(3)
     if tail is not None and tail in (str(int(m.group(1)) + 1), f"{(int(m.group(1)) + 1) % 100:02d}"):
         return "[year]"                                     # 2022-23, 2022-2023: a season, even before "in"
-    if UNIT_RE.match(m.string, m.end()):
+    u = UNIT_RE.match(m.string, m.end())
+    yearish = tail is None or re.fullmatch(YEAR, tail) or len(tail) == 2
+    if u and not (yearish and u.group(0).strip().lower() == "in"):
         return whole                                        # 2000-4000 feet, 5500-6000ft, 2000 ft: a height
-    if tail is None or re.fullmatch(YEAR, tail) or len(tail) == 2:
+    if yearish:
         return "[year]"                                     # 1998; 2022-2023, 2022-23, 2023/24: scrubbed whole
     return "[year]" + sep + tail                            # a year, then some other number: the year alone
 
@@ -587,8 +589,10 @@ def _year_span(m):
 def scrub_years(text):
     """Replaces 4-digit years (1950-2049) with "[year]". A range whose last part is a year or two digits (2022-2023,
     2022-23, 2023/24, with a hyphen, en dash or slash) becomes one "[year]"; a range whose last part is followed by a
-    unit (2000-4000 feet, 5500-6000ft) is left whole, both numbers, unless its last part is the next year (a season,
-    "2022-23 in Utah": the unit list holds "in"); a single year followed by a unit stays, as before."""
+    unit (2000-4000 feet, 5500-6000ft, 2000-2030Z) is left whole, both numbers, and a single year followed by a unit
+    stays, as before. The bare word "in" after a year-shaped last part (a year, or a range's two-digit tail) is not a
+    unit: "since 2023 in Utah", "from 2010-2020 in Denver", "2016-18 in Alta" are scrubbed (leaks() flags them if
+    left)."""
     return YEAR_SPAN_RE.sub(_year_span, text)
 
 
