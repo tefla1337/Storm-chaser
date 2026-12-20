@@ -46,8 +46,8 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
 ## Write
 1. Fix small, clearly-correct things yourself (typos, stale TODO lines, broken references, an
    inconsistency where one file is obviously right). Content only; no structural changes.
-2. Update `IMPROVE.md`: add new items with evidence, merge duplicates, close what's done, drop what's
-   stale (no fixed cap, Aybars Dec 19). Append `## Review YYYY-MM-DD` at the bottom of Done with one line on what you checked.
+2. Update `IMPROVE.md`: add new items with evidence, merge duplicates, close what's done, keep ≤ ~15
+   open. Append `## Review YYYY-MM-DD` at the bottom of Done with one line on what you checked.
 3. Pick **at most three proposals**, ranked, each with evidence and the cost of doing it. Include at
    least one that removes or simplifies something if you can find one. If a proposal changes
    structure (new files or lanes, ROADMAP, pipeline design), it waits for Aybars's OK.
