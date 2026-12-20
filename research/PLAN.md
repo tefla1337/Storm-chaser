@@ -677,7 +677,9 @@ and the leak check batch 1's reading asked for (`research/backtest.md`, "Replay"
 formula as a third forecast. **Not blind to batch 1:** size, mix, slices and the leak redesign were chosen knowing its
 published counts. **Gate:** §8's.
 - **Draw.** 60 replays, 20 per region, 11 storm / 6 light / 3 dry by §7's stratifier, seed 20261220, committed before
-  it runs; at least 4 of each region's 20 from 2023-24 (19% of the 894 eligible days), then as §7. Arithmetic (mine,
+  it runs; at least 4 of each region's 20 from 2023-24 (19% of the 894 eligible days), then as §7. *Amended Dec 20
+  2026, before the draw, on PR 81's review:* at least 4 from 2023-24, or as many as fit 5 days apart (Utah: 3); the
+  floor step never takes a day that leaves its region's floor out of reach. Arithmetic (mine,
   batch 1's rates): a storm replay gave one 6"+ storm (15 of 15), a light one 0.58 (7 of 12), a dry one none, so 33 +
   18 + 9 replays give about 43 storms at 6"+, about 33 with an NBM pair (17 of 22 had one), and about 48 in the 3"+
   slice (29 from 36), about 37 paired if pairs run alike. The dry days stay: a false alarm shows only there. Eligible
