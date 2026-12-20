@@ -1,0 +1,1941 @@
+{
+ "definition": "pipeline/RARITY.md §5, \"Changed again: fixed windows\"",
+ "run_date": "2026-12-20",
+ "inputs": [
+  "resort_daily_snow.csv",
+  "resort_daily_snow_wy_ut.csv"
+ ],
+ "windows": [
+  3,
+  5,
+  7
+ ],
+ "resorts": {
+  "Alta": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 93,
+     "skipped_for_gaps": 18,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 30.0,
+      "rare": 41.0,
+      "very rare": 52.0
+     },
+     "at_or_above": {
+      "notable": 25,
+      "rare": 10,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 50.5,
+     "median_third_best": 30.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 81,
+     "skipped_for_gaps": 15,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 31.0,
+      "rare": 41.0,
+      "very rare": 59.0
+     },
+     "at_or_above": {
+      "notable": 19,
+      "rare": 9,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 52.0,
+     "median_third_best": 31.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 64,
+     "skipped_for_gaps": 26,
+     "windows_considered": 912,
+     "cuts": {
+      "notable": 43.0,
+      "rare": 55.0,
+      "very rare": 74.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 61.5,
+     "median_third_best": 42.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 55,
+     "skipped_for_gaps": 21,
+     "windows_considered": 760,
+     "cuts": {
+      "notable": 47.0,
+      "rare": 53.0,
+      "very rare": 74.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 68.0,
+     "median_third_best": 43.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 49,
+     "skipped_for_gaps": 34,
+     "windows_considered": 908,
+     "cuts": {
+      "notable": 57.0,
+      "rare": 75.0,
+      "very rare": 98.0
+     },
+     "at_or_above": {
+      "notable": 12,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 70.5,
+     "median_third_best": 44.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 41,
+     "skipped_for_gaps": 27,
+     "windows_considered": 756,
+     "cuts": {
+      "notable": 61.0,
+      "rare": 75.0,
+      "very rare": 98.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 76.0,
+     "median_third_best": 46.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Arapahoe Basin": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 60,
+     "skipped_for_gaps": 184,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 12.0,
+      "rare": 18.0,
+      "very rare": 23.0
+     },
+     "at_or_above": {
+      "notable": 16,
+      "rare": 6,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 18.5,
+     "median_third_best": 12.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 51,
+     "skipped_for_gaps": 183,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 12.0,
+      "rare": 18.0,
+      "very rare": 23.0
+     },
+     "at_or_above": {
+      "notable": 14,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 19.0,
+     "median_third_best": 14.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 43,
+     "skipped_for_gaps": 275,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 23.0,
+      "very rare": 34.0
+     },
+     "at_or_above": {
+      "notable": 9,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 20.5,
+     "median_third_best": 11.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 35,
+     "skipped_for_gaps": 274,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 23.0,
+      "very rare": 34.0
+     },
+     "at_or_above": {
+      "notable": 8,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 21.0,
+     "median_third_best": 11.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 33,
+     "skipped_for_gaps": 339,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 21.0,
+      "rare": 26.0,
+      "very rare": 43.0
+     },
+     "at_or_above": {
+      "notable": 8,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [
+      "2023–24"
+     ],
+     "median_best": 22.0,
+     "median_third_best": 15.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 26,
+     "skipped_for_gaps": 336,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 21.0,
+      "rare": 28.0,
+      "very rare": 43.0
+     },
+     "at_or_above": {
+      "notable": 7,
+      "rare": 2,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 4,
+     "season_check_left_out": [
+      "2023–24"
+     ],
+     "median_best": 23.5,
+     "median_third_best": 13.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Aspen Highlands": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 73,
+     "skipped_for_gaps": 160,
+     "windows_considered": 878,
+     "cuts": {
+      "notable": 16.0,
+      "rare": 23.0,
+      "very rare": 29.0
+     },
+     "at_or_above": {
+      "notable": 18,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 24.0,
+     "median_third_best": 17.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 64,
+     "skipped_for_gaps": 135,
+     "windows_considered": 729,
+     "cuts": {
+      "notable": 16.0,
+      "rare": 24.0,
+      "very rare": 29.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 25.0,
+     "median_third_best": 18.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 53,
+     "skipped_for_gaps": 182,
+     "windows_considered": 870,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 29.0,
+      "very rare": 38.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 32.5,
+     "median_third_best": 23.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 47,
+     "skipped_for_gaps": 157,
+     "windows_considered": 723,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 29.0,
+      "very rare": 52.0
+     },
+     "at_or_above": {
+      "notable": 12,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 33.0,
+     "median_third_best": 24.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 41,
+     "skipped_for_gaps": 202,
+     "windows_considered": 862,
+     "cuts": {
+      "notable": 29.0,
+      "rare": 36.0,
+      "very rare": 64.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 40.0,
+     "median_third_best": 27.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 36,
+     "skipped_for_gaps": 177,
+     "windows_considered": 717,
+     "cuts": {
+      "notable": 29.0,
+      "rare": 36.0,
+      "very rare": 64.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 44.0,
+     "median_third_best": 27.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   }
+  },
+  "Aspen Snowmass": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 86,
+     "skipped_for_gaps": 77,
+     "windows_considered": 909,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 22.0,
+      "very rare": 27.0
+     },
+     "at_or_above": {
+      "notable": 21,
+      "rare": 9,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 26.0,
+     "median_third_best": 19.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 75,
+     "skipped_for_gaps": 64,
+     "windows_considered": 760,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 23.0,
+      "very rare": 33.0
+     },
+     "at_or_above": {
+      "notable": 19,
+      "rare": 8,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 27.0,
+     "median_third_best": 19.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 65,
+     "skipped_for_gaps": 96,
+     "windows_considered": 903,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 28.0,
+      "very rare": 39.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 6,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 31.5,
+     "median_third_best": 22.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 56,
+     "skipped_for_gaps": 81,
+     "windows_considered": 756,
+     "cuts": {
+      "notable": 25.0,
+      "rare": 28.0,
+      "very rare": 39.0
+     },
+     "at_or_above": {
+      "notable": 14,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 35.0,
+     "median_third_best": 22.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 51,
+     "skipped_for_gaps": 116,
+     "windows_considered": 897,
+     "cuts": {
+      "notable": 28.0,
+      "rare": 37.0,
+      "very rare": 43.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 37.0,
+     "median_third_best": 27.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 44,
+     "skipped_for_gaps": 99,
+     "windows_considered": 752,
+     "cuts": {
+      "notable": 29.0,
+      "rare": 38.0,
+      "very rare": 49.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 39.0,
+     "median_third_best": 27.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Copper Mountain": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 71,
+     "skipped_for_gaps": 131,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 14.0,
+      "rare": 20.0,
+      "very rare": 28.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 22.5,
+     "median_third_best": 13.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 59,
+     "skipped_for_gaps": 131,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 14.0,
+      "rare": 20.0,
+      "very rare": 28.0
+     },
+     "at_or_above": {
+      "notable": 16,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 23.0,
+     "median_third_best": 14.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 54,
+     "skipped_for_gaps": 164,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 27.0,
+      "very rare": 39.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 29.0,
+     "median_third_best": 16.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 45,
+     "skipped_for_gaps": 164,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 18.0,
+      "rare": 27.0,
+      "very rare": 39.0
+     },
+     "at_or_above": {
+      "notable": 12,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 32.0,
+     "median_third_best": 18.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 44,
+     "skipped_for_gaps": 189,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 22.0,
+      "rare": 35.0,
+      "very rare": 45.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 32.5,
+     "median_third_best": 18.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 36,
+     "skipped_for_gaps": 189,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 35.0,
+      "very rare": 45.0
+     },
+     "at_or_above": {
+      "notable": 9,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 35.0,
+     "median_third_best": 21.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Grand Targhee": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 78,
+     "skipped_for_gaps": 266,
+     "windows_considered": 899,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 31.0,
+      "very rare": 40.0
+     },
+     "at_or_above": {
+      "notable": 20,
+      "rare": 8,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 33.5,
+     "median_third_best": 24.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 66,
+     "skipped_for_gaps": 256,
+     "windows_considered": 747,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 32.0,
+      "very rare": 40.0
+     },
+     "at_or_above": {
+      "notable": 18,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 34.0,
+     "median_third_best": 25.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 50,
+     "skipped_for_gaps": 325,
+     "windows_considered": 893,
+     "cuts": {
+      "notable": 30.0,
+      "rare": 43.0,
+      "very rare": 52.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 45.5,
+     "median_third_best": 27.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 40,
+     "skipped_for_gaps": 313,
+     "windows_considered": 741,
+     "cuts": {
+      "notable": 39.0,
+      "rare": 44.0,
+      "very rare": 53.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 47.0,
+     "median_third_best": 30.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 40,
+     "skipped_for_gaps": 347,
+     "windows_considered": 884,
+     "cuts": {
+      "notable": 40.0,
+      "rare": 56.0,
+      "very rare": 62.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 4,
+     "season_check_left_out": [
+      "2022–23",
+      "2023–24"
+     ],
+     "median_best": 56.0,
+     "median_third_best": 31.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 31,
+     "skipped_for_gaps": 334,
+     "windows_considered": 734,
+     "cuts": {
+      "notable": 46.0,
+      "rare": 56.0,
+      "very rare": 62.0
+     },
+     "at_or_above": {
+      "notable": 8,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 3,
+     "season_check_left_out": [
+      "2022–23",
+      "2023–24"
+     ],
+     "median_best": 56.0,
+     "median_third_best": 37.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Jackson Hole": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 89,
+     "skipped_for_gaps": 77,
+     "windows_considered": 880,
+     "cuts": {
+      "notable": 26.0,
+      "rare": 35.0,
+      "very rare": 48.0
+     },
+     "at_or_above": {
+      "notable": 23,
+      "rare": 9,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 47.5,
+     "median_third_best": 31.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 76,
+     "skipped_for_gaps": 64,
+     "windows_considered": 733,
+     "cuts": {
+      "notable": 28.0,
+      "rare": 36.0,
+      "very rare": 49.0
+     },
+     "at_or_above": {
+      "notable": 19,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 48.0,
+     "median_third_best": 32.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 59,
+     "skipped_for_gaps": 83,
+     "windows_considered": 868,
+     "cuts": {
+      "notable": 41.0,
+      "rare": 50.0,
+      "very rare": 67.0
+     },
+     "at_or_above": {
+      "notable": 14,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 63.5,
+     "median_third_best": 37.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 51,
+     "skipped_for_gaps": 70,
+     "windows_considered": 723,
+     "cuts": {
+      "notable": 43.0,
+      "rare": 55.0,
+      "very rare": 67.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 64.0,
+     "median_third_best": 41.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 44,
+     "skipped_for_gaps": 89,
+     "windows_considered": 856,
+     "cuts": {
+      "notable": 48.0,
+      "rare": 69.0,
+      "very rare": 78.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 69.0,
+     "median_third_best": 41.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 38,
+     "skipped_for_gaps": 76,
+     "windows_considered": 713,
+     "cuts": {
+      "notable": 50.0,
+      "rare": 69.0,
+      "very rare": 78.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 69.0,
+     "median_third_best": 44.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Snowbird": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 89,
+     "skipped_for_gaps": 43,
+     "windows_considered": 908,
+     "cuts": {
+      "notable": 31.0,
+      "rare": 42.0,
+      "very rare": 53.0
+     },
+     "at_or_above": {
+      "notable": 22,
+      "rare": 9,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 50.5,
+     "median_third_best": 31.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 80,
+     "skipped_for_gaps": 23,
+     "windows_considered": 756,
+     "cuts": {
+      "notable": 30.0,
+      "rare": 42.0,
+      "very rare": 58.0
+     },
+     "at_or_above": {
+      "notable": 21,
+      "rare": 8,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 53.0,
+     "median_third_best": 31.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 63,
+     "skipped_for_gaps": 45,
+     "windows_considered": 908,
+     "cuts": {
+      "notable": 44.0,
+      "rare": 58.0,
+      "very rare": 77.0
+     },
+     "at_or_above": {
+      "notable": 16,
+      "rare": 6,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 57.0,
+     "median_third_best": 45.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 55,
+     "skipped_for_gaps": 25,
+     "windows_considered": 756,
+     "cuts": {
+      "notable": 44.0,
+      "rare": 58.0,
+      "very rare": 77.0
+     },
+     "at_or_above": {
+      "notable": 14,
+      "rare": 6,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 61.0,
+     "median_third_best": 47.0
+    },
+    "cuts_differ": {
+     "label_differs": [],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 48,
+     "skipped_for_gaps": 47,
+     "windows_considered": 908,
+     "cuts": {
+      "notable": 57.0,
+      "rare": 68.0,
+      "very rare": 83.0
+     },
+     "at_or_above": {
+      "notable": 12,
+      "rare": 5,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 73.0,
+     "median_third_best": 44.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 41,
+     "skipped_for_gaps": 27,
+     "windows_considered": 756,
+     "cuts": {
+      "notable": 63.0,
+      "rare": 72.0,
+      "very rare": 83.0
+     },
+     "at_or_above": {
+      "notable": 10,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 74.0,
+     "median_third_best": 46.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Steamboat": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 87,
+     "skipped_for_gaps": 64,
+     "windows_considered": 895,
+     "cuts": {
+      "notable": 19.0,
+      "rare": 25.0,
+      "very rare": 30.0
+     },
+     "at_or_above": {
+      "notable": 22,
+      "rare": 8,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 28.0,
+     "median_third_best": 19.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 75,
+     "skipped_for_gaps": 59,
+     "windows_considered": 755,
+     "cuts": {
+      "notable": 20.0,
+      "rare": 25.0,
+      "very rare": 31.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 8,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 30.0,
+     "median_third_best": 20.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 62,
+     "skipped_for_gaps": 66,
+     "windows_considered": 889,
+     "cuts": {
+      "notable": 26.0,
+      "rare": 36.0,
+      "very rare": 41.0
+     },
+     "at_or_above": {
+      "notable": 16,
+      "rare": 6,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 37.5,
+     "median_third_best": 26.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 54,
+     "skipped_for_gaps": 61,
+     "windows_considered": 751,
+     "cuts": {
+      "notable": 29.0,
+      "rare": 37.0,
+      "very rare": 41.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 38.0,
+     "median_third_best": 29.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 45,
+     "skipped_for_gaps": 68,
+     "windows_considered": 882,
+     "cuts": {
+      "notable": 35.0,
+      "rare": 43.0,
+      "very rare": 52.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 48.5,
+     "median_third_best": 29.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 39,
+     "skipped_for_gaps": 63,
+     "windows_considered": 746,
+     "cuts": {
+      "notable": 36.0,
+      "rare": 48.0,
+      "very rare": 52.0
+     },
+     "at_or_above": {
+      "notable": 9,
+      "rare": 4,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 49.0,
+     "median_third_best": 31.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare"
+     ],
+     "only_in_one": []
+    }
+   }
+  },
+  "Winter Park": {
+   "3-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 97,
+     "skipped_for_gaps": 24,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 15.0,
+      "rare": 20.0,
+      "very rare": 27.0
+     },
+     "at_or_above": {
+      "notable": 24,
+      "rare": 10,
+      "very rare": 3
+     },
+     "very_rare_rests_on": 3,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 24.0,
+     "median_third_best": 17.5
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 82,
+     "skipped_for_gaps": 24,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 16.0,
+      "rare": 21.0,
+      "very rare": 35.0
+     },
+     "at_or_above": {
+      "notable": 20,
+      "rare": 9,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 26.0,
+     "median_third_best": 18.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   },
+   "5-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 70,
+     "skipped_for_gaps": 28,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 21.0,
+      "rare": 28.0,
+      "very rare": 50.0
+     },
+     "at_or_above": {
+      "notable": 17,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 29.0,
+     "median_third_best": 23.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 59,
+     "skipped_for_gaps": 28,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 23.0,
+      "rare": 28.0,
+      "very rare": 50.0
+     },
+     "at_or_above": {
+      "notable": 15,
+      "rare": 7,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 30.0,
+     "median_third_best": 25.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable"
+     ],
+     "only_in_one": []
+    }
+   },
+   "7-day": {
+    "all": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25",
+      "2025–26"
+     ],
+     "n": 53,
+     "skipped_for_gaps": 34,
+     "windows_considered": 913,
+     "cuts": {
+      "notable": 28.0,
+      "rare": 36.0,
+      "very rare": 55.0
+     },
+     "at_or_above": {
+      "notable": 13,
+      "rare": 5,
+      "very rare": 2
+     },
+     "very_rare_rests_on": 2,
+     "season_check_seasons": 6,
+     "season_check_left_out": [],
+     "median_best": 39.5,
+     "median_third_best": 25.0
+    },
+    "without_2025_26": {
+     "seasons": [
+      "2020–21",
+      "2021–22",
+      "2022–23",
+      "2023–24",
+      "2024–25"
+     ],
+     "n": 44,
+     "skipped_for_gaps": 32,
+     "windows_considered": 761,
+     "cuts": {
+      "notable": 30.0,
+      "rare": 37.0,
+      "very rare": 62.0
+     },
+     "at_or_above": {
+      "notable": 11,
+      "rare": 4,
+      "very rare": 1
+     },
+     "very_rare_rests_on": 1,
+     "season_check_seasons": 5,
+     "season_check_left_out": [],
+     "median_best": 42.0,
+     "median_third_best": 30.0
+    },
+    "cuts_differ": {
+     "label_differs": [
+      "notable",
+      "rare",
+      "very rare"
+     ],
+     "only_in_one": []
+    }
+   }
+  }
+ }
+}

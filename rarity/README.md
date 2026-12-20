@@ -1,0 +1,1 @@
+Resort-snow rarity in fixed 3-, 5- and 7-day windows. Definition: pipeline/RARITY.md §5, 'Changed again: fixed windows'. Script: pipeline/rarity_cycles.py at PR 77 head 500e228, run on Aybars's PC on 2026-12-20 against the private resort daily-snow set. Aggregates only: no daily rows and no window dates. Rebuild by re-running the script locally; never copy private/ here.
