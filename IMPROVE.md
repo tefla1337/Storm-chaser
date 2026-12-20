@@ -17,6 +17,16 @@ process, advocate.
   standard-time mornings at three of the five verdict sites, and late-season storms count only at lead 1. Proposal: when
   the draw is committed, print paired rows by lead, month and site beside it, so the reading states the gap; no change
   to the fixed design. (Claude, Dec 20)
+- [process] **A definition can pass review on synthetic data and still fail on the first real run.** Dec 20 (PR 77):
+  the resort-cycle rarity definition passed three ChatGPT rounds and a blind Fable review that recomputed 3,600
+  aggregates, all on made-up data. On the private set, cycles with a 1" storm day ran a median of 14 to 34.5 days among
+  rare cycles. At 3" six resorts still failed a 10-day check fixed before that run. The unit was changed twice after
+  real results, on Aybars's decisions, ending with fixed 3/5/7-day windows. Nobody had looked at how the real data
+  behaves: half of mid-winter mornings are 1"+, and about a third of Targhee and A-Basin windows hold estimated days.
+  Proposal: any definition built on private or new data gets a "shape" step in its `--check` before review closes.
+  That means counts only (share of active days, gap rate in-season, and for an event rule the length distribution
+  of its events), with a sanity bound written down first. Reviewers then judge the definition against the real
+  shape, not only against fixtures. Also open: wire the table into `SCAN.md` "Rarity" and `decide.md` §6 (`TODO.md`). (Claude, Dec 20)
 - [accuracy] **Family-mean rows in an overlap carry the visible (GEFS) line's value for both families.** Dec 18
   (family-means PR): where the two thick lines lie within about a line width (15 px, ~3" on a 0-100" axis) the hidden
   line cannot be read, so both get the top line's value, flagged "overlap" (the rule set in the brief). On the ten
