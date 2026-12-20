@@ -1,0 +1,165 @@
+FXUS65 KBOU 192359
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+459 PM MST Sat Dec 19 2026
+
+.KEY MESSAGES... 
+
+- Gusty winds continue along the east slopes of the Front Range
+  above 9000ft through Sunday morning. 
+
+- Above normal temperatures through Monday with temperatures in 
+  the upper 50s to mid 60s across the plains.
+
+- Windy with elevated to critical fire weather conditions Monday
+  for the plains. A Fire Weather Watch is in effect for the I-70
+  plains corridor and Washington County. 
+ 
+- A storm system will move across Colorado Monday night
+  through Tuesday night bringing much colder air, mountain snow,
+  and potentially light snowfall for the plains.
+
+- Cold temperatures continue through Thursday, with below zero 
+  wind chills for much of the area Thursday morning. 
+
+&&
+
+.DISCUSSION /Through Saturday/...
+Issued at 151 PM MST Sat Dec 19 2026
+
+Winds in the higher mountain elevations (9000+ft) will continue to
+gust around 40 to 65mph this afternoon, decreasing around sunset 
+to 30 to 50mph. Winds will remain gusty (~30 to 50mph) at the 
+higher elevations through Sunday morning. Temperatures will be 
+well above normal again tomorrow, with highs in the low 60s for
+much of the plains.
+
+Winds will be strong on and off across the higher terrain and 
+plains for much of the next week. An upper level trough is 
+forecast to approach the area Monday into Tuesday, pushing the
+upper ridging off to the east. Ahead of the trough, we'll see 
+strong mid level and upper level winds (500mb winds around 50 to 
+75kts). These winds will move over the area early Monday, 
+increasing the winds for the higher terrain first, then the 
+plains in the afternoon. Winds above 9000ft could gust around 
+60mph to 80mph Monday morning and early afternoon. For the 
+foothills and plains, winds will increase in the late morning, 
+with more widespread wind gusts around 30 to 50mph in the early 
+afternoon. The strongest gusts for areas below 9000ft will likely
+be in the southern foothills and Douglas county where southwest 
+winds tend to thrive. A mountain wave induced extreme wind event 
+does not look likely for the foothills and plains. The RRFS has 
+steadily backed off on the eastward progression of stronger winds 
+which is good and other models continue to show unfavorable 
+ingredients for mountain wave amplification, including SW winds, 
+large scale lift, and wind shear above mountain top. The NBM 
+currently has a low chance (<20%) that wind gusts will reach 58mph
+or above for the plains. There are fire weather concerns for the 
+plains on Monday, which is discussed further in the Fire Weather 
+section of this AFD.
+
+A strong cold front will move into our northern counties late Monday 
+afternoon, progressing through the area in the evening. Temperatures 
+will quickly drop behind the front. Strong frontogenesis, mid 
+level QG lift ahead of the trough, and upsloping will trigger snow
+in the mountains and potentially for the plains and foothills. 
+The main questions/uncertainties in the snow forecast for the 
+plains is the amount of moisture available, the strength of the 
+upslope flow, and how quickly the upper level trough will move 
+through. Some models are showing a northeastward turning of the 
+surface winds near the urban corridor and southern foothills, 
+which would increase upslope and snow chance in these areas. 
+There's still quite a bit of uncertainty in snow amounts, with the
+GFS ensembles trending lower and the Euro ensembles staying 
+pretty consistent with a few tenths of snow to around 2 inches 
+possible for Denver. Snow accumulations will likely decrease the 
+further north and east you go from Denver. The mountains are 
+forecast to generally get around 2 to 7 inches, but there is 
+potential for higher amounts on the highest elevations. Winds will
+weaken Monday evening, leaving lighter winds for the higher 
+terrain on Tuesday, helping to limit blowing snow impacts. There 
+is potential for snow banding behind the front however, so we 
+could see some visibility and travel impacts with that.
+
+Snow chances will decrease late Tuesday into early Wednesday, 
+with some light snow lingering in the mountains on Wednesday. 
+Strong northwest flow will continue to bring colder air into the 
+region Wednesday, keeping highs in the 20s across the plains and 
+in the single digits or below 0 for much of the higher terrain 
+Wednesday afternoon. Temperatures Wednesday and Thursday mornings 
+will be much colder with lows around 3F to 13F for the plains and 
+0F to -20F (or lower) in the mountains. Winds will increase in 
+the higher terrain late Wednesday into early Thursday, with gusts 
+around 40 to 70mph by Thursday morning. These winds combined with
+cold temperatures will lead to very cold and potentially 
+dangerous wind chills in the mountains the morning of December 
+24th. 
+
+Temperatures will slowly warm Thursday and Friday as upper level 
+ridging briefly builds over the area. On Christmas, expect near- 
+normal high temperatures in the afternoon, strong winds above 
+9000ft, and potentially some light snow in the mountains. Snow 
+chances for the plains on Friday are very low (<10%). 
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Monday/...
+Issued at 459 PM MST Sat Dec 19 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Winds are only slowly settling down at KDEN with a general
+westerly component to start, but some VRB winds at times 
+especially on the east side of the airport. We expect a continued 
+but slow transition to fairly normal SW drainage winds through 
+02Z-03Z. The same is expected at KAPA. The generally S-SW winds 
+should hold through almost all of Sunday, with a slight SE trend
+likely (60-70% chance) after 20Z. 
+
+KBJC will have a propensity for more W-SW winds with occasional 
+gusts to 25 kts through the entire TAF period. But a 30-40% chance
+of light and VRB or even E-SE winds at times. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 151 PM MST Sat Dec 19 2026
+
+Gusty winds will continue in the higher terrain for the rest of 
+today and into tomorrow morning. Winds will start to weaken Sunday
+afternoon, before strengthening again for Monday. We could see 
+some spotty elevated fire weather conditions on Sunday for the 
+northern foothills and portions of the plains, where relative 
+humidities drop to 15% to 20% and winds gust around 15 to 30mph. 
+Fire weather concerns will increase on Monday as widespread gusty 
+winds develop late Monday morning and humidity values drop into 
+the 13% to 25% range for the plains. The biggest area of concern 
+will be the urban corridor and the plains just east and southeast,
+where winds could gust around 30 to 50mph and humidity values 
+will be the lowest. We have issued a Fire Weather Watch for these 
+areas starting late Monday morning and continuing through Monday 
+afternoon. We will need to keep a close eye on the spatial extent
+of those critical RH values as more high res models come in. There
+is potential we may need to lower dewpoints/RHs with the
+downsloping winds and extend our fire weather products west to 
+include the plains adjacent to the foothills (fire weather zone 
+239).There is some concern for more localized near-critical fire 
+weather conditions on Monday for the non snow covered portions of
+the Palmer Divide and wind prone areas in the foothills, where 
+gusts could reach 50 to 70mph briefly with humidity values around 
+20% to 25%. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Fire Weather Watch from Monday morning through Monday afternoon 
+for COZ240-245>247-249.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...20
+FIRE WEATHER...AP
