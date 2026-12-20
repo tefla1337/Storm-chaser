@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-20
+- Brief snow amounts add a likely band (even chance, ~25th–75th) and the odds of 6", 12" and 18"+, both derived from the logged range and most likely by a fixed rule; the 80% range stays (decision card "How should the brief show snow ranges"). Making forecasts more accurate, so ranges narrow honestly, is a high priority ("very important to me"). → `playbook/method.md` §4, `pipeline/SCAN.md` writing rules
+
 ## 2026-12-19
 - Build the resort-snow cycle rarity table now (`pipeline/RARITY.md` §5; "yes, let's build it"). → `TODO.md`
 - Park the pooled test for share cells (re-read proposal 2) unless it would materially improve performance. → `TODO.md` C
