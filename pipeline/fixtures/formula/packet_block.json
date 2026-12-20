@@ -1,0 +1,18 @@
+{
+ "formula_inputs": {
+  "version": "formula-block-v1",
+  "rows": [
+   {"replay_id": "R90", "site": "CLN", "lead": 1, "clock": "04:00 MST", "clock_status": "confirmed",
+    "n_in": 7.24, "n_exact": true, "n_offset_h": 0, "n_periods": 9, "w_in": 0.6, "w_offset_h": 1,
+    "members_in": {"ifs": 0.5, "gem": 0.7, "gfs": 0.6, "hrrr": 0.8}},
+   {"replay_id": "R90", "site": "CLN", "lead": 2, "clock": "04:00 MST", "clock_status": "confirmed",
+    "n_in": 3.5, "n_exact": false, "n_offset_h": 1, "n_periods": 8, "w_in": 0.3, "w_offset_h": 1,
+    "members_in": {"ifs": 0.4, "gem": null, "gfs": null, "hrrr": null}},
+   {"replay_id": "R90", "site": "CLN", "lead": 1, "clock": "04:00 MST", "clock_status": "confirmed",
+    "n_in": null, "n_exact": false, "n_offset_h": 0, "n_periods": 0, "w_in": null, "w_offset_h": null,
+    "members_in": {"ifs": null, "gem": null, "gfs": null, "hrrr": null}}
+  ]
+ },
+ "text": "made-up packet text the formula must never read",
+ "other": {"blend": [1, 2, 3]}
+}

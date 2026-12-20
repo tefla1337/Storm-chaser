@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **In daylight time no lead-2 row at any verdict site is an NBM pair, so batch 2's T1 has no lead-2 rows
+  from mid-March on.** Dec 20 (formula fit script PR): the loader check found lead 2 offset at Alta (+1 h, its 04:00 MST
+  clock) and Grand Targhee (-2 h, 07:00) all season, and at the 05:00 sites (Jackson Hole, Steamboat, Arapahoe Basin) by
+  an hour once clocks change (5 am MDT is 11z; NBM's 6 h periods end at 06z and 12z). §7 Batch 2 keeps only exactly
+  tiled rows as pairs, and lead 1 is unaffected (1 h periods to f036). So T1's lead-2 pairs come only from
+  standard-time mornings at three of the five verdict sites, and late-season storms count only at lead 1. Proposal: when
+  the draw is committed, print paired rows by lead, month and site beside it, so the reading states the gap; no change
+  to the fixed design. (Claude, Dec 20)
 - [accuracy] **`nws` rows summed from the point forecast's text periods can double-count the first hours of a storm.**
   Dec 20: NWS Salt Lake's Alta text says "Tonight: snow after 5am ... 3 to 7 inches" and "Monday: 6 to 10", while the
   grid's 6-h steps put ~5.1" in 5-11 am Monday and sum to ~12.6" for the Tue + Wed report mornings; adding every text
