@@ -727,10 +727,12 @@ published counts. **Gate:** §8's.
   forecaster's move off NBM,* 6"+ paired rows: T (forecaster against NBM) where its number is 0.5"+ under NBM's, and
   where 0.5"+ over; "the playbook pulls big days down" only if the under group's interval is wholly above 0. (d)
   Seasons, regions and leads, and batch 1's proposal 7 recounts, as descriptions.
-- **Power, said before the draw.** About 37 paired clusters detect an edge the size of winning two storms in three
-  (exact binomial, one-sided: 26 of 40 is P 0.04; 20 of 30, 0.05). An edge of 55 to 60 in a hundred will read "not
-  decided", more so at 6"+. The interval's width in inches is unknown until the batch's own spread exists, so none is
-  promised; result 2 needs its lower end within half an inch of 0 and may be out of reach. Batch 1's two forecasts
+- **Power, said before the draw: T1's power is unknown.** Intuition only, not T1's test: a sign count on about 37
+  paired clusters would need about two storms won in three (exact binomial, one-sided: 26 of 40 is P 0.04; 20 of 30,
+  0.05), and an edge of 55 to 60 in a hundred would not show, more so at 6"+. The size (60) and the 90% interval rest
+  on cost and Aybars's usable-this-season bar (Dec 17), not on this count. The interval's width in inches is unknown
+  until the batch's own spread exists, so none is promised;
+  result 2 needs its lower end within half an inch of 0 and may be out of reach. Batch 1's two forecasts
   were level, so if the formula is level too, "not decided" is the likely result and cut (a) is where this batch is
   most likely to say something. No further batch is needed before a result is stated.
 - **Leak check, redefined.** NBM and the formula cannot remember a storm: T1 needs no check; every cut holding the
@@ -781,14 +783,15 @@ put on the range.
   rescaling.
 - **The ladder: four candidates, declared now; no other is tried.**
   - **F0** = N. **F1** = k × N, one k per site and lead (16 numbers): where the stake sits against the grid point.
-  - **F2** = k × g(N): g(N) = N to 3", then a line through 6 × r6 at 6" and 12 × r12 at 12", N × r12 above, never
-    falling; r6, r12 per region (6 numbers). This is where an under-call of big days is corrected, if the archive
-    shows one.
+  - **F2** = k × g(N): g(N) = N to 3", then a line through 6 × r6 at 6" and 12 × r12 at 12", N × r12 above; r6, r12
+    per region (6 numbers), with r12 ≥ r6 / 2 so g never falls (the fit's grid skips other pairs). This is where an
+    under-call of big days is corrected, if the archive shows one.
   - **F3** = F2 with N first moved toward the other models. C = plain mean of the members' water (IFS, GEM; at lead 1
-    also GFS and HRRR), each first rescaled so its total over all stored days at that site and lead equals NBM's
-    (forecast against forecast). N' = N × ((1 - w)W + wC) / W, or N + 12 × w × (C - W) where W is under 0.05" and C
-    larger; one w per region (3 numbers) between 0 and 0.5, since NBM already contains these models; k and r stay
-    F2's. Equal members: two seasons and a third cannot separate three correlated models. A row without two members
+    also GFS and HRRR), each first rescaled so its total equals W's at that site and lead over the same rows (the
+    training seasons' rows where W and that member are both complete; forecast against forecast). N' = N × ((1 - w)W
+    + wC) / W where W is 0.05"+; where W is under 0.05" (zero included), N' = the larger of 0 and N + 12 × w × (C - W).
+    One w per region (3 numbers) between 0 and 0.5, since NBM already contains these models; k and r stay F2's. Equal
+    members: two seasons and a third cannot separate three correlated models. A row without two members
     covering all its mornings takes F2's number, flagged.
   At most 25 fitted numbers. **Pooling, from counts alone before any fit:** a number needs 40 fit rows from 20 storm
   blocks (§6's, wet = N of 1"+ at a site of the region) where it acts (N of 1"+ for k, 3"+ for r6, 9"+ for r12), else
@@ -807,10 +810,11 @@ put on the range.
   2020-21 and 2021-22, a description of older NBM, not a test.
 - **Range, from the formula's own out-of-season misses.** Each fit row has a left-out prediction P and a report R. By
   band of P (under 1", 1 to 3", 3 to 6", 6 to 12", 12"+) and lead, regions pooled: the 10th, 25th, 50th, 75th and 90th
-  percentiles of R / P (of R under 1"). Range = P × the 10th and 90th; odds of 6"+, 12"+, 18"+ = the share of the
-  band's ratios that put P × ratio at or over the bar, kept within 5 to 95%. The 25th and 75th give a likely band from
-  the same table, so the likely band and odds proposed for the briefs (a separate change, not decided here) would need
-  no second fit. A band needs 100 rows from 40 blocks (ten a tail); a short one merges with the band below, then
+  percentiles of R / P. Range = P × the 10th and 90th; odds of 6"+, 12"+, 18"+ = the share of the band's ratios that
+  put P × ratio at or over the bar, kept within 5 to 95%. The under-1" band stores R itself, in inches: its range is
+  R's 10th and 90th and its odds the share of R at or over the bar, same limits. The 25th and 75th give a likely band
+  from the same table, so the likely band and odds proposed for the briefs (a separate change, not decided here) would
+  need no second fit. A band needs 100 rows from 40 blocks (ten a tail); a short one merges with the band below, then
   across leads, and says so. F0 gets the same table.
 - **Cross-fitting: no batch 2 row's season touches the formula that predicts it.** Batch 2 draws from 2023-24 to
   2025-26, which the fit uses. So the whole recipe (pooling, fit, rung, range table) runs four times: on all four
@@ -846,8 +850,10 @@ put on the range.
   five batches).
 - **Tests before any fit is read:** `coverage` prints counts only; an estimated or missing morning is in no fit row; a
   left-out prediction never uses its season; same inputs, byte-identical output; a number under its count is pooled; g
-  never falls; w stays in 0 to 0.5; a one-member row falls back to F2; a 00z fallback run gives no row; `apply` reads
-  the packet block only; a short band merges; odds stay within 5 to 95%.
+  never falls (r6 = 2 with r12 under 1 refused); W = 0 with C at 0, below, equal to and above W gives N' ≥ 0; a
+  member's rescaling uses only rows it shares with W in its training seasons; the under-1" band's range is in inches;
+  w stays in 0 to 0.5; a one-member row falls back to F2; a 00z fallback run gives no row; `apply` reads the packet
+  block only; a short band merges; odds stay within 5 to 95%.
 - **Order of work after this merges** (code steps are PRs; full review for the fit script, the scorer changes and the
   reading):
   1. `sc-builder` (Opus): the NBM snowfall pull, a new product of `blend_archive_fetch.py`; one week first to size it,
