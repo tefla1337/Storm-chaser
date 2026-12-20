@@ -107,9 +107,28 @@ cuts = rc.cuts_for(S)
 ok(cuts == {"notable": 76.0, "rare": 91.0, "very rare": 98.0}, f"g: cuts on 1..100 {cuts}")
 ok(rc.cut_for(97, [6.0, 7.0]) is None, "g: no member reaches 97 -> none")
 ok(rc.cut_for(75, [6.0, 7.0]) == 7.0, "g: 75 on two cycles")
-ok([rc.label(x, cuts) for x in (98, 97.9, 91, 76, 75.9)] == ["very rare", "rare", "rare", "notable", "common"],
-   "g: labels at and between cuts")
-ok(rc.label(50, {"notable": None, "rare": None, "very rare": None}) == "common", "g: no cuts -> common")
+ok([rc.label(x, S) for x in (98, 97.9, 91, 76, 75.9, 74.9)] ==
+   ["very rare", "very rare", "rare", "notable", "notable", "common"],
+   "g: labels from percentile: 97.9 ranks p97 (very rare) though the very-rare cut is 98")
+ok(rc.label(50, []) == "unavailable", "g: empty set -> unavailable")
+# label follows the forecast's own percentile, not the next member up (PR 77 review point 1)
+G = [float(x) for x in range(6, 15)] + [20.0]
+ok(rc.rank(15, G) == 90.0 and rc.cuts_for(G)["rare"] == 20.0 and rc.label(15, G) == "rare",
+   "g: 15 between 14 and 20 ranks p90 -> rare though the rare cut is 20")
+ok(rc.label(14, G) == "notable" and rc.label(13.5, G) == "notable" and rc.label(12.9, G) == "common",
+   "g: gaps: 13.5 sits at p80 -> notable; 12.9 at p70 -> common")
+ok(rc.label(10, [5, 5, 5, 10]) == "notable" and rc.label(10, [10, 10, 10, 10]) == "common",
+   "g: ties count half: p87.5 notable; an all-tied set is p50, common")
+for x in G:                                  # members: label from rank agrees with the cuts
+    c = rc.cuts_for(G)
+    by_cut = next((n for n, _ in reversed(rc.TIERS) if c[n] is not None and x >= c[n]), "common")
+    ok(rc.label(x, G) == by_cut, f"g: member {x} label matches cuts")
+# a cut lost, not moved (PR 77 review point 2): 17 distinct cycles reach p97, 16 do not
+A = {"cuts": rc.cuts_for([float(x) for x in range(17)])}
+B = {"cuts": rc.cuts_for([float(x) for x in range(16)])}
+m = rc.cut_moves(A, B)
+ok(A["cuts"]["very rare"] == 16.0 and B["cuts"]["very rare"] is None and m["only_in_one"] == ["very rare"]
+   and m["moved"] == [], f"i: a lost cut is reported as only in one set, not as a move: {m}")
 
 # --- h. season check ---
 cs = [cyc(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9, 10), (13, 8))] + \
@@ -152,7 +171,7 @@ with tempfile.TemporaryDirectory() as t:
        "b: complete seasons only (2026-27 left out); BOM header read")
     ok(a["all"]["n"] == 36 and a["without_2025_26"]["n"] == 32, "i: without 2025-26 drops that season")
     ok("2025\u201326" not in a["without_2025_26"]["seasons"], "i: season left out entirely")
-    ok("very rare" in a["cuts_differ"], "i: cut move over 1.0 marked")
+    ok("very rare" in a["cuts_differ"]["moved"], "i: cut move over 1.0 marked")
     ok(res["Beta"]["all"]["cuts"]["very rare"] is None, "g: small set -> none")
     md = (out / "resort_cycles.md").read_text(encoding="utf-8")
     js = (out / "resort_cycles.json").read_text(encoding="utf-8")
@@ -190,6 +209,19 @@ with tempfile.TemporaryDirectory() as t:
     ok("Alpha: " in txt and "duplicate resort-dates: identical 0, conflicting 0" in txt, "check: aggregates")
     ok(not [d for d in days_txt if d in txt], "check prints no dates")
     ok("2021\u201322 151" in txt, "check: report mornings per season")
+    # --check counts invalid values by category and never echoes them (PR 77 review point 3)
+    m = t / "misplaced.csv"
+    m.write_text("resort,date,snow_in,estimated\nAlpha,2019-01-01,2019-01-02,maybe-2019-01-03\n"
+                 "Alpha,2019-01-04,-2,no\nAlpha,2019-01-05,abc,\n", encoding="utf-8")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc.main(["--check", "--inputs", str(m)])
+    txt = buf.getvalue()
+    ok(not [d for d in ("2019-01-01", "2019-01-02", "2019-01-03", "2019-01-04", "2019-01-05", "abc", "maybe")
+            if d in txt], "check: a misplaced date or odd token is never printed")
+    ok("snow_in values by category: number 0, trace 0, blank 0, negative 1, date-like 1, other 1" in txt
+       and "estimated values by category: no 1, yes 0, unknown 0, blank 1, other 1" in txt,
+       f"check: invalid values counted by category")
     # missing column refused
     q = t / "bad.csv"
     q.write_text("resort,day,snow_in,estimated\n", encoding="utf-8")

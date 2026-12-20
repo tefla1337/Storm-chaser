@@ -10,7 +10,7 @@ native Windows Python (pathlib, utf-8 with or without a BOM, no shell calls).
 
 --check prints a schema summary (aggregates only). The default run writes resort_cycles.md and resort_cycles.json
 to --out, which may not sit inside any directory named "private". --today YYYY-MM-DD sets the run date (tests).
-rank(total, cycles) and label(total, cuts) are for the scan to use later; nothing calls them yet.
+rank(total, cycles) and label(total, cycles) are for the scan to use later; nothing calls them yet.
 """
 import argparse
 import csv
@@ -194,11 +194,15 @@ def cuts_for(cycles):
     return {name: cut_for(p, cycles) for name, p in TIERS}
 
 
-def label(total, cuts):
-    """very rare / rare / notable / common, from a cuts dict {tier name: inches or None}."""
-    for name, _ in reversed(TIERS):
-        c = cuts.get(name)
-        if c is not None and total >= c:
+def label(total, cycles):
+    """very rare / rare / notable / common from total's own percentile against the ranked set's totals;
+    "unavailable" for an empty set. Matches the cuts for a member of the set; between members the cuts are
+    descriptive only (PR 77 review: 15" against 6..14 plus 20 ranks p90, though the rare cut is 20")."""
+    p = rank(total, cycles)
+    if p is None:
+        return "unavailable"
+    for name, cut in reversed(TIERS):
+        if p >= cut:
             return name
     return "common"
 
@@ -237,12 +241,14 @@ def summarise(cycles, seasons):
 
 
 def cut_moves(a, b):
-    """Tier names whose cut differs by more than CUT_DIFF between two summaries (or exists in only one)."""
-    out = []
+    """{"moved": tiers whose cut differs by more than CUT_DIFF, "only_in_one": tiers with a cut in one set only}."""
+    out = {"moved": [], "only_in_one": []}
     for name, _ in TIERS:
         x, y = a["cuts"][name], b["cuts"][name]
-        if (x is None) != (y is None) or (x is not None and abs(x - y) > CUT_DIFF):
-            out.append(name)
+        if (x is None) != (y is None):
+            out["only_in_one"].append(name)
+        elif x is not None and abs(x - y) > CUT_DIFF:
+            out["moved"].append(name)
     return out
 
 
@@ -279,8 +285,11 @@ def write_md(result, names, today):
          f"Run date: {today.isoformat()}  ", f"Inputs: {', '.join(names)}", ""]
     for res, r in result.items():
         L.append(f"## {res}")
-        if r["cuts_differ"]:
-            L.append(f"**Cut moves more than 1.0\" without 2025{DASH}26:** {', '.join(r['cuts_differ'])}.")
+        if r["cuts_differ"]["moved"]:
+            L.append(f"**Cut moves more than 1.0\" without 2025{DASH}26:** {', '.join(r['cuts_differ']['moved'])}.")
+        if r["cuts_differ"]["only_in_one"]:
+            L.append(f"**Cut exists in only one of the two sets (all seasons / without 2025{DASH}26):** "
+                     f"{', '.join(r['cuts_differ']['only_in_one'])}.")
         L.append("")
         for key, title in (("all", "All complete seasons"), ("without_2025_26", f"Without 2025{DASH}26")):
             s = r[key]
@@ -324,6 +333,32 @@ def run(paths, out, today):
     return result
 
 
+EST_CATS = ("no", "yes", "unknown", "blank", "other")
+SNOW_CATS = ("number", "trace", "blank", "negative", "date-like", "other")
+NEG = re.compile(r"^-(\d+(\.\d*)?|\.\d+)$")
+DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
+
+
+def est_category(raw):
+    """--check category for an estimated cell; raw values are never printed (PR 77 review)."""
+    s = (raw or "").strip().lower()
+    return "blank" if not s else s if s in ("no", "yes", "unknown") else "other"
+
+
+def snow_category(raw):
+    """--check category for a snow_in cell; raw values are never printed, so a misplaced date cannot leak."""
+    s = (raw or "").strip()
+    if not s:
+        return "blank"
+    if s.lower() in ("t", "trace"):
+        return "trace"
+    if PLAIN.match(s):
+        return "number"
+    if NEG.match(s):
+        return "negative"
+    return "date-like" if DATE_LIKE.search(s) else "other"
+
+
 def check(paths):
     """Schema summary lines (aggregates only; never a row)."""
     rows, headers = read_rows(paths)
@@ -338,11 +373,10 @@ def check(paths):
     for res in sorted(days):
         per = Counter(season_of(d) for d, (k, _) in days[res].items() if k != GAP)
         L.append(f"  {res}: " + (", ".join(f"{season_name(s)} {n}" for s, n in sorted(per.items())) or "none"))
-    est = Counter(r["estimated"].strip() for r in rows)
-    L.append("estimated values: " + ", ".join(f"{v!r} {n}" for v, n in est.most_common(20)))
-    odd = Counter(r["snow_in"].strip() for r in rows if not PLAIN.match(r["snow_in"].strip()))
-    L.append(f"snow_in not a plain number: {sum(odd.values())}; tokens (up to 10): "
-             + ", ".join(f"{t[:20]!r} {n}" for t, n in odd.most_common(10)))
+    est = Counter(est_category(r["estimated"]) for r in rows)
+    L.append("estimated values by category: " + ", ".join(f"{c} {est[c]}" for c in EST_CATS))
+    snow = Counter(snow_category(r["snow_in"]) for r in rows)
+    L.append("snow_in values by category: " + ", ".join(f"{c} {snow[c]}" for c in SNOW_CATS))
     L.append(f"duplicate resort-dates: identical {ident}, conflicting {confl}")
     L.append(f"rows with an unreadable date: {bad_date}")
     return L
