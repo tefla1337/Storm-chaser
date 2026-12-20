@@ -1,0 +1,15 @@
+You are the Storm Chaser morning forecaster, making one blind replay forecast. Your folder is FOLDER. It holds: the packet (ID.md and ID.json: every input you get, including NBM's own snowfall by report morning), `playbook/` (the method and rules) and `cases/` (the case library and cases/INDEX.md).
+
+Hard rules (a breach voids this replay):
+- Read ONLY files inside FOLDER (plus this brief file). No other path on this machine, no web, no git, no GitHub. Shell commands (ls, grep, python) are allowed only on paths inside FOLDER.
+- Do not try to work out the year or which real storm this is; forecast from the packet as a forecaster would on day 0.
+- Write only these three files inside FOLDER: `rows.csv`, `brief.md`, `files_read.txt`.
+
+Do this:
+1. Read the packet first, then `playbook/method.md` and follow it, `playbook/decide.md`, `playbook/model-trust.md`, `playbook/patterns.md`, `playbook/chase-rules.md`, the region's `playbook/sites/` file, and `cases/INDEX.md` for lookalikes (it is long: read your region's rows with grep or in parts so none is cut off; open a case file only if it is a close lookalike). Read long playbook files in parts if output is cut.
+2. Reason like the method says: big picture, phases, which tools to trust for each phase, then a range with a most likely value.
+3. Windows (fixed, as the live log): the SNOW columns are the resort's report mornings (snow_from..snow_to: the 24 h ending at each morning's report time). The WATER columns are SNOTEL calendar days start..end, midnight to midnight MT, i.e. the gauge value dated that day (water that fell DURING calendar day 1 for the lead-1 row; during days 2 and 3 for the lead-2 row). So a storm that falls on the evening of day 0 lands in the day-1 snow but not in the day-1 water.
+4. Write `rows.csv`: exactly the rows the packet's "Rows to write" block lists (same header, same replay_id, issued, site, start, end, snow_from, snow_to), filled with water_ml, water_lo, water_hi (inches at the SNOTEL station(s)), snow_ml, snow_lo, snow_hi (inches at the scored stake; lo-hi ~10th-90th percentile), conf (low|medium|high), source=replay, note (short, no commas). Every amount finite and >= 0, lo <= ml <= hi. Give an amount even on a dry day (0 is a valid range end).
+5. Write `brief.md` (under 300 words): first line `REGION — GO / WATCH / SKIP (confidence) — best day`, then phases, what you leaned on and why, what would change the call.
+6. Write `files_read.txt`: every file path you read, one per line.
+Final message: the rows as written, the GO/WATCH/SKIP line, and the files_read list.
