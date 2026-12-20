@@ -22,7 +22,8 @@
   "flow/google_weathernext2_ensemble/2026122000.json",
   "flow/ncep_aigefs025/2026122006.json",
   "flow/ncep_gefs05/2026122000.json",
-  "flow/ncep_gefs05/2026122006.json"
+  "flow/ncep_gefs05/2026122006.json",
+  "flow/ncep_gefs05/2026122012.json"
  ],
  "why": {
   "ens/2026122000/GTFM.png": "issued",
@@ -34,7 +35,8 @@
   "flow/google_weathernext2_ensemble/2026122000.json": "issued",
   "flow/ncep_aigefs025/2026122006.json": "issued",
   "flow/ncep_gefs05/2026122000.json": "cycle",
-  "flow/ncep_gefs05/2026122006.json": "issued"
+  "flow/ncep_gefs05/2026122006.json": "issued",
+  "flow/ncep_gefs05/2026122012.json": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
