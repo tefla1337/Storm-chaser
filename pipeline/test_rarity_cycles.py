@@ -124,11 +124,25 @@ for x in G:                                  # members: label from rank agrees w
     by_cut = next((n for n, _ in reversed(rc.TIERS) if c[n] is not None and x >= c[n]), "common")
     ok(rc.label(x, G) == by_cut, f"g: member {x} label matches cuts")
 # a cut lost, not moved (PR 77 review point 2): 17 distinct cycles reach p97, 16 do not
-A = {"cuts": rc.cuts_for([float(x) for x in range(17)])}
-B = {"cuts": rc.cuts_for([float(x) for x in range(16)])}
-m = rc.cut_moves(A, B)
-ok(A["cuts"]["very rare"] == 16.0 and B["cuts"]["very rare"] is None and m["only_in_one"] == ["very rare"]
-   and m["moved"] == [], f"i: a lost cut is reported as only in one set, not as a move: {m}")
+A = [float(x) for x in range(17)]
+B = [float(x) for x in range(16)]
+m = rc.tier_changes(A, B)
+ok(rc.cuts_for(A)["very rare"] == 16.0 and rc.cuts_for(B)["very rare"] is None and m["only_in_one"] == ["very rare"]
+   and "very rare" not in m["label_differs"], f"i: a lost cut is reported as only in one set, not as a tier change: {m}")
+# (notable and rare do change tier here: B's notable cut 12 ranks p73.5, common, in A)
+ok(m["label_differs"] == ["notable", "rare"], f"i: 0..16 vs 0..15: notable and rare cuts change tier: {m}")
+# label() gives a tier only when the set has a cut for it (PR 77 review of 01219a8, error 4)
+ok(rc.label(6.5, [6.0]) == "common" and rc.label(6.0, [6.0]) == "common",
+   "g: n=1: no cut exists, so above the one member is common, not very rare")
+ok(rc.label(9, [6.0, 7.0, 8.0]) == "notable", "g: n=3: above all reaches only the notable cut (8)")
+S16 = [float(x) for x in range(1, 17)]
+ok(rc.cuts_for(S16)["very rare"] is None and rc.cuts_for(S16)["rare"] == 15.0 and rc.label(20, S16) == "rare"
+   and rc.label(16, S16) == "rare", "g: n=16: no very-rare cut; above every member is rare")
+S17 = [float(x) for x in range(1, 18)]
+ok(rc.cuts_for(S17)["very rare"] == 17.0 and rc.label(20, S17) == "very rare" and rc.label(16.5, S17) == "rare",
+   "g: n=17: very-rare cut exists (the largest member); above it is very rare")
+ok(rc.label(10, [10.0] * 4) == "common" and rc.label(11, [10.0] * 4) == "common",
+   "g: all tied: no cut, above them common")
 
 # --- h. season check ---
 cs = [cyc(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9, 10), (13, 8))] + \
@@ -171,7 +185,7 @@ with tempfile.TemporaryDirectory() as t:
        "b: complete seasons only (2026-27 left out); BOM header read")
     ok(a["all"]["n"] == 36 and a["without_2025_26"]["n"] == 32, "i: without 2025-26 drops that season")
     ok("2025\u201326" not in a["without_2025_26"]["seasons"], "i: season left out entirely")
-    ok("very rare" in a["cuts_differ"]["moved"], "i: cut move over 1.0 marked")
+    ok("very rare" in a["cuts_differ"]["label_differs"], "i: outlier season changes a cut's tier, marked")
     ok(res["Beta"]["all"]["cuts"]["very rare"] is None, "g: small set -> none")
     md = (out / "resort_cycles.md").read_text(encoding="utf-8")
     js = (out / "resort_cycles.json").read_text(encoding="utf-8")
@@ -179,7 +193,10 @@ with tempfile.TemporaryDirectory() as t:
     ok("fewer than 3 cycles" in md, "g: md warns when very rare rests on <3")
     ok("RARITY.md" in md and "2026-12-20" in md and "resort_daily_snow.csv" in md and str(t) not in md,
        "header: pointer, run date, file name not path")
-    ok("Cut moves more than 1.0" in md, "i: md marks the resort")
+    ok("A cut changes tier without 2025" in md and "Cut moves more than 1.0" not in md, "i: md marks the resort")
+    ok("one cycle's total" in md and "largest cycle on record" in md,
+       "wording: md says each cut and median is one cycle's total (PR 77 review of 01219a8, error 2)")
+    ok("one cycle's total" in rc.__doc__ and "largest cycle on record" in rc.__doc__, "wording: docstring")
     leaked = [d for d in days_txt if d in md or d in js]
     ok(not leaked, f"no fixture dates in outputs: {leaked[:3]}")
     allowed = set()
@@ -205,7 +222,17 @@ with tempfile.TemporaryDirectory() as t:
     with contextlib.redirect_stdout(buf):
         rc.main(["--check", "--inputs", str(p)])
     txt = buf.getvalue()
-    ok("columns resort_daily_snow.csv: resort, date, snow_in, estimated" in txt, "check: column names")
+    ok("columns resort_daily_snow.csv: resort, date, snow_in, estimated; 0 other column(s)" in txt,
+       "check: column names")
+    # --check prints the fixed column names and a count, never a raw header cell (PR 77 review of 01219a8)
+    x = t / "extra.csv"
+    x.write_text("resort,date,snow_in,estimated,2019-01-01\nAlpha,2023-01-01,4,no,z\n", encoding="utf-8")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc.main(["--check", "--inputs", str(x)])
+    txt_x = buf.getvalue()
+    ok("2019-01-01" not in txt_x and "columns extra.csv: resort, date, snow_in, estimated; 1 other column(s)" in txt_x,
+       f"check: an extra header cell is counted, never printed: {txt_x.splitlines()[:1]}")
     ok("Alpha: " in txt and "duplicate resort-dates: identical 0, conflicting 0" in txt, "check: aggregates")
     ok(not [d for d in days_txt if d in txt], "check prints no dates")
     ok("2021\u201322 151" in txt, "check: report mornings per season")
@@ -247,11 +274,44 @@ with tempfile.TemporaryDirectory() as t:
                    f"{name}: refusal echoes no cell ({args[0]}): {msg}")
         ok(not (t / "o2").exists(), f"{name}: nothing written")
 
-# --- i. cut moves compared in ten-thousandths (PR 77 review round 2, point 2) ---
-def cuts1(v):
-    return {"cuts": {"notable": v, "rare": None, "very rare": None}}
-ok(rc.cut_moves(cuts1(8.3), cuts1(7.3))["moved"] == [], "i: exactly 1.0 (8.3 vs 7.3) is not a move")
-ok(rc.cut_moves(cuts1(8.3001), cuts1(7.3))["moved"] == ["notable"], "i: 1.0001 is a move")
+# --- i. 2025-26 mark is a tier test, not a 1.0" move (PR 77 review of 01219a8, error 1) ---
+A = [10.0 * k for k in range(1, 101)]               # cuts 760 / 910 / 980
+B = [x + 5.0 for x in A]                            # every cut 5" higher, same tier either way
+ok(rc.tier_changes(A, B) == {"label_differs": [], "only_in_one": []},
+   "i: cuts 5\" apart but each keeps its tier against the other set: not marked")
+C = [float(x) for x in range(1, 101)]               # rare cut 91
+D2 = [x for x in C if x not in (89.0, 90.0)] + [91.5, 91.6]   # rare cut 91.6: 0.6" apart
+ok(rc.cuts_for(D2)["rare"] == 91.6 and rc.label(91.0, D2) == "notable" and "rare" in rc.tier_changes(C, D2)["label_differs"],
+   "i: rare cut 0.6\" apart but 91 ranks notable in the other set: marked")
+
+# --- default run: category counts on stdout; a file with no report morning stops (review addition 7) ---
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    good = t / "good.csv"
+    good.write_text("resort,date,snow_in,estimated\nAlpha,2023-01-01,4,no\n", encoding="utf-8")
+    for name, body in (("slashdates.csv", "resort,date,snow_in,estimated\nBeta,1/5/2024,8,no\nBeta,1/6/2024,9,no\n"),
+                       ("falsy.csv", "resort,date,snow_in,estimated\nBeta,2024-01-05,8,False\nBeta,2024-01-06,9,False\n")):
+        q = t / name
+        q.write_text(body, encoding="utf-8")
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc.main(["--inputs", str(good), str(q), "--out", str(t / "o3"), "--today", "2026-12-20"])
+            ok(False, f"run: {name} with no report morning stops nonzero")
+        except SystemExit as e:
+            ok(e.code not in (0, None) and name in str(e.code), f"run: {name} stops nonzero, named: {e.code}")
+        out_txt = buf.getvalue()
+        ok("estimated values by category:" in out_txt and "rows with an unreadable date:" in out_txt,
+           f"run: {name}: counts printed")
+        ok(not [v for v in ("1/5/2024", "False", "2024-01-05") if v in out_txt], f"run: {name}: no raw value printed")
+        ok(not (t / "o3").exists(), f"run: {name}: nothing written")
+    ok("rows with an unreadable date: 2" in rc.run_counts([str(good), str(t / "slashdates.csv")])[0][1]
+       and "other 2" in rc.run_counts([str(t / "falsy.csv")])[0][0], "run: counts match --check categories")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc.main(["--inputs", str(good), "--out", str(t / "o4"), "--today", "2026-12-20"])
+    ok("estimated values by category: no 1, yes 0, unknown 0, blank 0, other 0" in buf.getvalue()
+       and (t / "o4" / "resort_cycles.md").exists(), "run: a good file prints counts and writes")
 ok(rc.fmt_cut(rc.cuts_for([10.0] * 100)["notable"]) == "none (no member reaches threshold)",
    "g: 100 identical totals: no cut, worded as no member reaching it")
 

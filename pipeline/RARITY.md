@@ -168,16 +168,27 @@ Aybars approved the build Dec 20. These details are fixed before any real result
   A forecast is ranked without being added.
 - **Cuts:** notable 75, rare 90, very rare 97. The cut for p is the smallest member of S whose own percentile is
   p or more; if there is none, the table says "none (no member reaches threshold)". Label, from the total's own percentile:
-  97 or more very rare, 90 or more rare, 75 or more notable, else common; "unavailable" for an empty set. For a
-  member of S this matches the cuts; between members the cuts are descriptive only. Each
+  97 or more very rare, 90 or more rare, 75 or more notable, else common; "unavailable" for an empty set. A tier
+  is given only when S has a cut for it: a total above every member of a set with no very-rare cut gets the
+  highest tier that has a cut, or common if none (a set of fewer than 17 cycles never gives very rare; one
+  cycle gives only common). For a member of S this matches the cuts; between members the cuts are descriptive only. Each
   resort's table says how many cycles the very-rare tier rests on, with a plain warning when it is fewer than 3.
 - **Season check:** seasons with at least three ranked cycles at that resort; per season the best and
   third-best ranked totals; the table gives their medians and the number of seasons. Seasons with fewer are
   listed by name.
-- **Without 2025–26:** the same computation with that season left out entirely. The table marks any resort
-  where a cut differs between the two sets by more than 1.0", and separately any cut that exists in only one.
-- **`--check`:** counts `estimated` and `snow_in` values by category, never printing a raw value. A file
-  missing a column, or with a date-like resort name, is refused without echoing any cell.
+- **Without 2025–26:** the same computation with that season left out entirely, both sets' cuts printed. The
+  table marks a resort when, for any tier, its cut in one set gets a different label (the label rule above)
+  ranked against the other set than against its own, and separately any cut that exists in only one set. This
+  tier test replaces the earlier "cut differs by more than 1.0 inch" mark (Dec 20, PR 77 revision 3), which
+  §5's "if they differ by a tier" did not ask for.
+- **`--check`:** prints the four required column names and only a count of any other columns, and counts
+  `estimated` and `snow_in` values by category, never printing a raw value or header cell. A file missing a
+  column, or with a date-like resort name, is refused without echoing any cell. The default run prints the same
+  unreadable-date and `estimated` category counts to the screen, and stops without writing (nonzero exit) when a
+  file has no report morning at all.
 - **Output:** per resort, aggregates only: seasons used, set size, cycles excluded and flagged, the three cuts
   with the count at or above each, the two season medians, and the median length of cycles at or above the
-  rare cut. Never daily rows, single cycles, or any cycle's dates or total.
+  rare cut. Never daily rows or any cycle's dates. Each published cut and season median is one cycle's total
+  (a median over an even number of seasons is the mean of two), with no date or other detail of that cycle; on
+  a small set the very-rare cut is often the resort's largest cycle on record. Resort names are the one value
+  from the files that is published (in `--check`, the headings and the JSON keys): they are the table's keys.

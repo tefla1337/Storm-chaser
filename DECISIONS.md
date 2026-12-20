@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-20
+- Rarity PR 77: one extra (third) revision round allowed before the first real run. → `pipeline/RARITY.md` §5
+
 ## 2026-12-19
 - Build the resort-snow cycle rarity table now (`pipeline/RARITY.md` §5; "yes, let's build it"). → `TODO.md`
 - Park the pooled test for share cells (re-read proposal 2) unless it would materially improve performance. → `TODO.md` C

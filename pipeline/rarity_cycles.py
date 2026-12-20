@@ -2,14 +2,18 @@
 """Resort-snow cycle rarity table (pipeline/RARITY.md §5, details fixed Dec 20 2026 in "Fixed before the first run").
 
 Reads the private resort daily-snow files (columns resort, date, snow_in, estimated) and writes only per-resort
-aggregates: never a daily row, a single cycle, or any cycle's dates or total. Standard library only; runs on
-native Windows Python (pathlib, utf-8 with or without a BOM, no shell calls).
+aggregates: never a daily row or any cycle's dates. Each published cut and season median is one cycle's total
+(a median over an even number of seasons is the mean of two), with no date or other detail; on a small set the
+very-rare cut is often the resort's largest cycle on record. Resort names are the one file value published.
+Standard library only; runs on native Windows Python (pathlib, utf-8 with or without a BOM, no shell calls).
 
   python pipeline/rarity_cycles.py --check --inputs private/resort_daily_snow.csv private/resort_daily_snow_wy_ut.csv
   python pipeline/rarity_cycles.py --inputs private/resort_daily_snow.csv private/resort_daily_snow_wy_ut.csv --out rarity_out
 
---check prints a schema summary (aggregates only). The default run writes resort_cycles.md and resort_cycles.json
-to --out, which may not sit inside any directory named "private". --today YYYY-MM-DD sets the run date (tests).
+--check prints a schema summary (aggregates only). The default run prints the unreadable-date and `estimated`
+category counts to stdout, stops (nonzero, nothing written) when a file has no report morning, and otherwise
+writes resort_cycles.md and resort_cycles.json to --out, which may not sit inside any directory named "private".
+--today YYYY-MM-DD sets the run date (tests).
 rank(total, cycles) and label(total, cycles) are for the scan to use later; nothing calls them yet.
 """
 import argparse
@@ -29,7 +33,6 @@ DRY_TO_CLOSE = 3          # dry mornings since the last active day that close a 
 WINDOW = ((11, 15), (4, 15))   # first active day Nov 15 – Apr 15 inclusive
 TIERS = (("notable", 75), ("rare", 90), ("very rare", 97))
 EXCLUDE_SEASON = 2025     # "without 2025–26"
-CUT_DIFF = 1.0            # inches: mark a resort when a cut moves more than this without 2025–26
 FLAG_DAYS = 3             # calendar days before the first and after the last active day read for the flag
 PLAIN = re.compile(r"^(\d+(\.\d*)?|\.\d+)$")
 DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
@@ -203,24 +206,31 @@ def cuts_for(cycles):
 
 
 def label(total, cycles):
-    """very rare / rare / notable / common from total's own percentile against the ranked set's totals;
-    "unavailable" for an empty set. Matches the cuts for a member of the set; between members the cuts are
-    descriptive only (PR 77 review: 15" against 6..14 plus 20 ranks p90, though the rare cut is 20")."""
+    """The tier name ("very rare" / "rare" / "notable" / "common") from total's own percentile against the ranked
+    set's totals, given only for a tier that has a cut in that set; "unavailable" for an empty set. A total that
+    reaches a tier's percentile in a set with no cut for it (it sits above every member) gets the highest tier
+    that has a cut, or "common" if none: n = 1 gives only "common"; 16 distinct totals give at most "rare"; 17
+    give "very rare" (PR 77 review of 01219a8, error 4). Matches the cuts for a member of the set; between
+    members the cuts are descriptive only (15" against 6..14 plus 20 ranks p90, though the rare cut is 20")."""
     p = rank(total, cycles)
     if p is None:
         return "unavailable"
-    for name, cut in reversed(TIERS):
-        if p >= cut:
+    cuts = cuts_for(cycles)
+    for name, thr in reversed(TIERS):
+        if p >= thr and cuts[name] is not None:
             return name
     return "common"
 
 
+def ranked_split(cycles, seasons):
+    """(ranked, excluded for gaps): cycles of 6.0"+ starting Nov 15 – Apr 15 in the given seasons."""
+    cand = [c for c in cycles if c["season"] in seasons and c["total"] >= RANK_MIN and in_window(c["first"])]
+    return [c for c in cand if c["gaps_inside"] <= 1], [c for c in cand if c["gaps_inside"] > 1]
+
+
 def summarise(cycles, seasons):
     """Aggregates for one resort over the given season start years."""
-    cyc = [c for c in cycles if c["season"] in seasons]
-    cand = [c for c in cyc if c["total"] >= RANK_MIN and in_window(c["first"])]
-    excluded = [c for c in cand if c["gaps_inside"] > 1]
-    ranked = [c for c in cand if c["gaps_inside"] <= 1]
+    ranked, excluded = ranked_split(cycles, seasons)
     totals = [c["total"] for c in ranked]
     cuts = cuts_for(totals)
     at_or_above = {n: (sum(t >= v for t in totals) if v is not None else 0) for n, v in cuts.items()}
@@ -248,16 +258,19 @@ def summarise(cycles, seasons):
     }
 
 
-def cut_moves(a, b):
-    """{"moved": tiers whose cut differs by more than CUT_DIFF, "only_in_one": tiers with a cut in one set only}."""
-    out = {"moved": [], "only_in_one": []}
+def tier_changes(a, b):
+    """Compare two ranked sets' totals (all seasons, without 2025–26) by tier (RARITY.md §5: "if they differ by a
+    tier, say so"). {"label_differs": tiers whose cut in one set gets a different label() against the other set
+    than against its own, "only_in_one": tiers with a cut in one set only}. Replaces the 1.0" cut-move rule
+    (PR 77 review of 01219a8, error 1)."""
+    ca, cb = cuts_for(a), cuts_for(b)
+    out = {"label_differs": [], "only_in_one": []}
     for name, _ in TIERS:
-        x, y = a["cuts"][name], b["cuts"][name]
+        x, y = ca[name], cb[name]
         if (x is None) != (y is None):
             out["only_in_one"].append(name)
-        elif x is not None and abs(round(x * 10000) - round(y * 10000)) > round(CUT_DIFF * 10000):
-            # integer ten-thousandths: 8.3 - 7.3 is 1.0000000000000009 in floats (PR 77 review)
-            out["moved"].append(name)
+        elif x is not None and (label(x, a) != label(x, b) or label(y, b) != label(y, a)):
+            out["label_differs"].append(name)
     return out
 
 
@@ -269,9 +282,12 @@ def build(paths, today):
     for res in sorted(days):
         cycles = cycles_for(days[res])
         complete = {season_of(d) for d, (k, _) in days[res].items() if k != GAP and season_of(d) < current}
+        without = complete - {EXCLUDE_SEASON}
         all_s = summarise(cycles, complete)
-        wo = summarise(cycles, complete - {EXCLUDE_SEASON})
-        result[res] = {"all": all_s, "without_2025_26": wo, "cuts_differ": cut_moves(all_s, wo)}
+        wo = summarise(cycles, without)
+        diff = tier_changes([c["total"] for c in ranked_split(cycles, complete)[0]],
+                            [c["total"] for c in ranked_split(cycles, without)[0]])
+        result[res] = {"all": all_s, "without_2025_26": wo, "cuts_differ": diff}
     return result
 
 
@@ -290,12 +306,15 @@ def fmt_cut(x):
 def write_md(result, names, today):
     L = ["# Resort-snow cycle rarity", "",
          "Definition: `pipeline/RARITY.md` §5 and its \"Fixed before the first run (Dec 20 2026)\". Aggregates only: "
-         "no daily rows, single cycles, or any cycle's dates or total.", "",
+         "no daily rows and no cycle's dates. Each cut and season median below is one cycle's total (a median over "
+         "an even number of seasons is the mean of two), with no date or other detail; on a small set the very-rare "
+         "cut is often the resort's largest cycle on record.", "",
          f"Run date: {today.isoformat()}  ", f"Inputs: {', '.join(names)}", ""]
     for res, r in result.items():
         L.append(f"## {res}")
-        if r["cuts_differ"]["moved"]:
-            L.append(f"**Cut moves more than 1.0\" without 2025{DASH}26:** {', '.join(r['cuts_differ']['moved'])}.")
+        if r["cuts_differ"]["label_differs"]:
+            L.append(f"**A cut changes tier without 2025{DASH}26 (it gets a different label against the other set; "
+                     f"both sets' cuts below):** {', '.join(r['cuts_differ']['label_differs'])}.")
         if r["cuts_differ"]["only_in_one"]:
             L.append(f"**Cut exists in only one of the two sets (all seasons / without 2025{DASH}26):** "
                      f"{', '.join(r['cuts_differ']['only_in_one'])}.")
@@ -329,8 +348,28 @@ def refuse_private(out):
         raise SystemExit(f"refused: --out {out} is inside a directory named private")
 
 
+def run_counts(paths):
+    """Default-run stdout lines (the --check category counts for unreadable dates and `estimated` values) and the
+    names of files with no report morning (every row a gap: unreadable date, not "no", or unreadable snow)."""
+    rows, _ = read_rows(paths)
+    bad_date = sum(parse_date(r["date"]) is None for r in rows)
+    est = Counter(est_category(r["estimated"]) for r in rows)
+    lines = ["estimated values by category: " + ", ".join(f"{c} {est[c]}" for c in EST_CATS),
+             f"rows with an unreadable date: {bad_date}"]
+    all_gap = []
+    for p in paths:
+        frows, _ = read_rows([p])
+        if not any(parse_date(r["date"]) is not None and classify_row(r)[0] != GAP for r in frows):
+            all_gap.append(pathlib.Path(p).name)
+    return lines, all_gap
+
+
 def run(paths, out, today):
     refuse_private(out)
+    lines, all_gap = run_counts(paths)
+    print("\n".join(lines))
+    if all_gap:
+        raise SystemExit(f"stopped: every row is a gap (no report morning) in {', '.join(all_gap)}; nothing written")
     result = build(paths, today)
     names = [pathlib.Path(p).name for p in paths]
     o = pathlib.Path(out)
@@ -372,7 +411,8 @@ def check(paths):
     rows, headers = read_rows(paths)
     L = []
     for name, head in headers.items():
-        L.append(f"columns {name}: {', '.join(head)}")
+        extra = sum(h not in COLUMNS for h in head)   # header cells are never echoed (PR 77 review of 01219a8)
+        L.append(f"columns {name}: {', '.join(COLUMNS)}; {extra} other column(s)")
     per_resort = Counter(r["resort"].strip() for r in rows)
     L.append("rows per resort:")
     L += [f"  {res}: {n}" for res, n in sorted(per_resort.items())]
