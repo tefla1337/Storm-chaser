@@ -14,12 +14,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       is not shown clean elsewhere, see the page's weakness 9); that reading is merged (PR 92).** §9 step 2 (S1, PR 93) has
       run (`bigday/`, cbe0906): **Jackson Hole lead 2 passed (A) on the resort headline; Grand Targhee lead 2 failed
       (B) and is closed, its evidence going to the odds decision.** The reading (`research/backtest.md`, "Step 2: the
-      correction test (S1)") is in review (full, Mode C). **Nothing in a brief changes.** What remains: (1) Aybars's
-      call on that reading's proposals 1 and 2: the one `working` card for Jackson's headline, or first a shadow number
-      logged beside the brief (the analyst's recommendation; either is its own PR, with a method-version bump for the
-      card); (2) if the shadow row is chosen, `sc-builder`: the `SCAN.md` line and the scorer's headline row, full
-      review, before the next lead-2 Jackson morning with NBM at 6" to under 12" (Wed Dec 23 is the first that could
-      qualify); (3) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
+      correction test (S1)") is merged (PR 94). Aybars chose the shadow number first (Dec 21, `DECISIONS.md`): the
+      shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
+      is in review (full), to merge before Wed Dec 23, the first morning that could qualify. No card, no method-version
+      bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
@@ -97,6 +95,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
+- [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
+      counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
+      20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
 - [ ] **~Jan 10 2027 (scheduled):** monthly playbook review, run as the first monthly rules run (`pipeline/REVIEW.md`,
       "Monthly rules run"; the 8th's `rules` output, then its PR on the 10th): promote / demote / prune per the ladder, size
       limits, `decide.md` one page. Candidates: "Split or northern-track troughs" (3 seasons) → trusted?;
