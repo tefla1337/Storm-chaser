@@ -261,3 +261,30 @@ The report-morning, gap-morning, season, complete-season, percentile, cut, label
 and `--check` rules of "Fixed before the first run" are unchanged. These rules were fixed before any windowed
 result was read. Known limit carried from the climo lane: a storm close behind a bigger one can come back as a
 smaller window holding its tail (`IMPROVE.md`, "Back-to-back storms may leave tail windows").
+
+### Added: percentile marks and gap naming (Dec 21 2026; for Aybars's yes, fixed before the run)
+Aybars asked for the percentile itself (Dec 17), and three cuts can't give it. This adds to the output (rule 9) and
+changes no window, ranked set, percentile, cut, tier or label. Known when it was fixed, from the Dec 20 table: Alta's
+sets hold about 49 to 93 windows and other resorts fewer, and the 7-day gap shares were Grand Targhee 39%, A-Basin
+37%, Aspen Highlands 23%, Copper 21% (the last two about a fifth at 5 days too). No decile had been computed.
+1. **Marks:** p10, p20 … p90 and p95, per resort, window length and season set, each by the cut rule above (the
+   smallest member whose own percentile, ties half, is at or above it; "none" when no member is). p90 is the rare cut.
+2. **Minimum set: 40 windows;** a smaller set prints its cuts and no marks. The sampling error of a percentile is about
+   √(p(1−p)/n): at the 90th it is 5 points, half a decile, at n = 36, rounded up to 40. At 40 it is 4.7 points at the
+   90th and 7.9 at the 50th, four windows sit between deciles, and p95 rests on 2 windows with no ties. Storms bunch
+   within seasons, so the real error is larger. When p95 rests on fewer than 3 windows the table calls it a rough mark.
+3. **What this publishes:** each mark is one window's total, no date. A set goes from at most 5 inch figures (three cuts,
+   two medians) to at most 14; at n = 40 the marks and cuts can be 12 of the 40 totals. Still no daily rows and no
+   listing of windows, but it shows the shape of each set, which the cuts did not.
+4. **Reading a forecast total:** the percentile is among that resort's 6"+ windows of that length, not all days. Take
+   the highest mark the total reaches and the next one up: "between about the 80th and 90th percentile". Never an
+   interpolated single figure: the set's error is about as wide as the step between marks. Less than 1" under the next
+   mark (resorts report in whole inches): "just under the 90th-percentile mark". At or above the highest mark
+   printed: "at or above the 95th percentile"; under p10: "below about the 10th percentile"; under 6.0": below the
+   table's floor, no percentile. "About" because a total at a mark is at least that percentile, but one under it can already reach it, by
+   up to half the tie at the next smaller total (0.8 points at n = 64 with no tie).
+5. **Gap naming:** the top of the page names every resort and window length whose skipped share (rule 2 above, all
+   complete seasons) is above 15%; exactly 15% is not named. Reason: if every storm lost to gaps were bigger than the
+   rare cut, a share s lost puts that cut at 90 × (1 − s) in the full record. That falls below the notable line, 75, at
+   s above 16.7%, rounded down to 15%. It assumes storms are lost at the same rate as windows. The four shares above
+   were known and all exceed it.

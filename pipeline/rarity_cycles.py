@@ -6,6 +6,10 @@ Reads the private resort daily-snow files (columns resort, date, snow_in, estima
 aggregates: never a daily row or any window's dates. Each published cut and season median is one window's total
 (a median over an even number of seasons is the mean of two), with no date or other detail; on a small set the
 very-rare cut is often the resort's largest window on record. Resort names are the one file value published.
+Percentile marks (RARITY.md §5, "Added: percentile marks and gap naming") publish more than that: for each set of 40
+or more windows, ten marks (p10 to p90 and p95), each again one window's total with no date. The p90 mark is the rare
+cut, so a set goes from at most 5 inch figures (3 cuts, 2 medians) to at most 14; on a set of 40 the marks and
+cuts can be 12 of its 40 window totals.
 Standard library only; runs on native Windows Python (pathlib, utf-8 with or without a BOM, no shell calls).
 
   python pipeline/rarity_cycles.py --check --inputs private/resort_daily_snow.csv private/resort_daily_snow_wy_ut.csv
@@ -35,6 +39,9 @@ RANK_MIN = 6.0            # inches: smallest window total in the ranked set
 RANK_DATES = ((11, 15), (4, 15))   # a ranked window's first day falls Nov 15 – Apr 15 inclusive
 TIERS = (("notable", 75), ("rare", 90), ("very rare", 97))
 EXCLUDE_SEASON = 2025     # "without 2025–26"
+MARKS = (10, 20, 30, 40, 50, 60, 70, 80, 90, 95)   # percentile marks, printed only for a set of MARKS_MIN_N or more
+MARKS_MIN_N = 40          # why 40 and why 15: RARITY.md §5, "Added: percentile marks and gap naming"
+GAP_NAME_PCT = 15         # a window length whose gap-skipped share is above this is named at the top of the page
 PLAIN = re.compile(r"^(\d+(\.\d*)?|\.\d+)$")
 DATE_LIKE = re.compile(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
 REPORT, GAP = "report", "gap"
@@ -237,6 +244,14 @@ def cuts_for(totals):
     return {name: cut_for(p, totals) for name, p in TIERS}
 
 
+def marks_for(totals):
+    """{"p10": inches, ... "p95": inches} by cut_for, or None for a set under MARKS_MIN_N. A total at or above a mark
+    has at least that percentile; a total under it can still reach it by up to half a tie (RARITY.md §5)."""
+    if len(totals) < MARKS_MIN_N:
+        return None
+    return {f"p{p}": cut_for(p, totals) for p in MARKS}
+
+
 def label(total, totals):
     """The tier name ("very rare" / "rare" / "notable" / "common") from total's own percentile against the ranked
     set's totals, given only for a tier that has a cut in that set; "unavailable" for an empty set. A total that
@@ -264,6 +279,7 @@ def summarise(windows, seasons, skips=(0, 0)):
     rk = ranked(windows, seasons)
     totals = [w["total"] for w in rk]
     cuts = cuts_for(totals)
+    marks = marks_for(totals)
     at_or_above = {n: (sum(t >= v for t in totals) if v is not None else 0) for n, v in cuts.items()}
     per_season = defaultdict(list)
     for w in rk:
@@ -279,6 +295,8 @@ def summarise(windows, seasons, skips=(0, 0)):
         "cuts": cuts,
         "at_or_above": at_or_above,
         "very_rare_rests_on": at_or_above["very rare"],
+        "percentile_marks": marks,
+        "p95_rests_on": sum(t >= marks["p95"] for t in totals) if marks and marks["p95"] is not None else None,
         "season_check_seasons": len(checked),
         "season_check_left_out": [season_name(s) for s in sorted(seasons) if s not in checked],
         "median_best": float(statistics.median(best)) if best else None,
@@ -324,6 +342,18 @@ def build(paths, today):
     return result
 
 
+def gap_named(result):
+    """[(resort, "3-day"|"5-day"|"7-day", share in percent)] for every resort and window length whose all-seasons
+    gap-skipped share is above GAP_NAME_PCT (exactly at it is not named)."""
+    out = []
+    for res, per_w in result.items():
+        for wkey, r in per_w.items():
+            k, n = r["all"]["skipped_for_gaps"], r["all"]["windows_considered"]
+            if 100 * k > GAP_NAME_PCT * n:
+                out.append((res, wkey, 100 * k / n))
+    return out
+
+
 # ---------- output ----------
 
 def fmt(x, unit='"'):
@@ -346,7 +376,17 @@ def write_md(result, names, today):
          "window's dates. Each cut and season median below is one window's total (a median over an even number of "
          "seasons is the mean of two), with no date or other detail; on a small set the very-rare cut is often the "
          "resort's largest window on record.", "",
+         f"Percentile marks (p10 to p90 and p95; `pipeline/RARITY.md` §5, \"Added: percentile marks and gap naming\") are "
+         f"printed for a set of {MARKS_MIN_N} or more windows. Each is also one window's total, with no date, so a set "
+         f"with marks publishes up to 14 inch figures where it published up to 5; on a set of {MARKS_MIN_N} the marks and cuts "
+         "can be 12 of its window totals. The percentile is among that resort's ranked windows (6.0\" or more), not all "
+         "days. A total at or above a mark is at least at that percentile; one just under it may already reach it.", "",
          f"Run date: {today.isoformat()}  ", f"Inputs: {', '.join(names)}", ""]
+    L.append(f"**Gap share above {GAP_NAME_PCT}%** (windows skipped for gaps, all complete seasons; the marks and tiers "
+             "there are less sure):")
+    named = gap_named(result)
+    L += [f"- {res}, {wkey}: {share:.1f}%" for res, wkey, share in named] or ["- none"]
+    L.append("")
     for res, per_w in result.items():
         L.append(f"## {res}")
         L.append("")
@@ -372,6 +412,15 @@ def write_md(result, names, today):
                 L.append(f"- The very-rare tier rests on {vr} window{'s' if vr != 1 else ''}.")
                 if vr < 3:
                     L.append("- **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.")
+                pm = s["percentile_marks"]
+                if pm is None:
+                    L.append(f"- Percentile marks: not printed (fewer than {MARKS_MIN_N} windows).")
+                else:
+                    L.append("- Percentile marks: " + "; ".join(
+                        f"{name} {'none' if v is None else fmt(v)}" for name, v in pm.items()))
+                    if s["p95_rests_on"] is not None and s["p95_rests_on"] < 3:
+                        L.append(f"- The p95 mark rests on {s['p95_rests_on']} "
+                                 f"window{'s' if s['p95_rests_on'] != 1 else ''}; treat it as a rough mark.")
                 L.append(f"- Season check ({s['season_check_seasons']} seasons with 3+ ranked windows): median best "
                          f"{fmt(s['median_best'])}, median third-best {fmt(s['median_third_best'])}")
                 if s["season_check_left_out"]:
@@ -415,7 +464,10 @@ def run(paths, out, today):
     o.mkdir(parents=True, exist_ok=True)
     (o / "resort_windows.md").write_text(write_md(result, names, today), encoding="utf-8")
     doc = {"definition": "pipeline/RARITY.md §5, \"Changed again: fixed windows\"", "run_date": today.isoformat(),
-           "inputs": names, "windows": list(WINDOWS), "resorts": result}
+           "inputs": names, "windows": list(WINDOWS), "percentile_marks_min_n": MARKS_MIN_N,
+           "gap_share_above_pct": GAP_NAME_PCT,
+           "gap_share_named": [{"resort": res, "window": w, "share_pct": round(x, 1)} for res, w, x in gap_named(result)],
+           "resorts": result}
     (o / "resort_windows.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 
