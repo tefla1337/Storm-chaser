@@ -1885,3 +1885,65 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 3. **Scorer output, small, its own PR:** print the per-season counts and block counts beside each pooled cell in
    `blend_score.py` and `leadtime_score.py`, so the next season check is the scorer's and can be rerun; the same
    change the short-range scorer needs (`IMPROVE.md`). The definitions used here are in "How the bar was applied".
+
+## Likely band and odds, graded on rows already logged (Dec 21 2026)
+
+What this checks: whether the likely band and the odds of 6", 12" and 18" that briefs now show (`playbook/method.md`
+§4, PR 74) are honest, using forecast rows that already exist. The band and odds add no log columns, so they are
+recomputed from each row's low, most likely and high. No new forecasts and no new replays. Script:
+`pipeline/band_score.py`.
+
+### Definitions and reading rules (fixed before any result was computed; not changed after)
+
+**Pools, never pooled with each other.**
+- **Live:** `live/forecasts.csv`, source `system`, rows with `snow_lo` and `snow_hi` (rows from Dec 15 2026). Truth is
+  the scorer's own: `score_forecasts.snow_obs` at the site's primary resort in `pipeline/obs.json`, summed over
+  `snow_from`..`snow_to`, counted only when every morning is a verified resort report (`verified_report`). A row whose
+  window has not ended or is not verified is "not yet graded" and counted as such.
+- **Batch 1:** `replay-data` `replay/forecasts.csv` (frozen 12d0b84; read at 87c4f41), **main set only** (36
+  replays). The 12 "surprise" replays were drawn because a big day followed, so their outcomes are selected; they are
+  printed beside as counts, never in a rate.
+- **Batch 2:** `replay-data` `batch2/forecasts.csv` (frozen 0dc4344; read at 87c4f41, the file unchanged), all 60.
+- Replay truth: the private resort record (`private/`, resort reports with `estimated = no`, site names as
+  `replay.py` `RESORT_NAME`), summed over the row's report mornings; a row with any morning missing is "not graded".
+  Only aggregates leave the PC.
+
+**When the shape applies.** Exactly the brief's condition: `0 < snow_lo < snow_ml < snow_hi` as logged. Every other
+row is "band and odds n/a", counted by reason (most likely 0; low 0 with most likely above 0; a tie; a missing
+number). n/a rows are never graded for the band or odds; how many of them verified at 6"+ is printed as a count.
+
+**Band.** As the brief shows it: low = ml × (lo ÷ ml)^0.53 and high = ml × (hi ÷ ml)^0.53, each rounded to whole
+inches, halves up. A hit is band low ≤ report ≤ band high (inclusive). Target: 50% inside, 25% below, 25% above.
+
+**Odds.** Lines exactly as the brief shows them: 6", 12", 18", plus 24" when the high end is 24" or more; a line under
+half the most likely or over 1.5 × the high end is dropped. The stated chance is §4's: z from the side the line is
+on, chance = 1 − Φ(z), rounded to the nearest 5%, held to 5–95%. A line verifies when the report is at or above it.
+
+**Units and intervals.** The independent unit is the replay (batches) and the site's report window,
+`site + snow_from + snow_to` (live: later issues of the same window are the same unit). Intervals are 90%: 10,000
+bootstrap resamples of units with replacement, seed 20261221, the 5th and 95th percentiles by nearest rank.
+
+**Minimum counts.** A cell under 20 graded rows prints counts only. A share or a label needs 30+ graded rows from
+10+ units; 20–29 rows, or fewer than 10 units, print the share as a description with no label.
+
+**Labels (descriptions, never findings).**
+- Band: "too narrow" when the interval's top is under 50%; "too wide" when its bottom is over 50%; otherwise
+  "consistent with 50%". Below and above shares are printed beside, no label.
+- Odds, per line (6", 12", 18"; 24" alone) and all lines together: the observed share minus the mean stated chance.
+  "Overstated" when the interval of that difference is wholly below 0; "understated" when wholly above; otherwise
+  "consistent". A table by stated chance (5–20%, 25–45%, 50%, 55–75%, 80–95%) is printed as counts, no label.
+- Brier score of the stated odds beside the Brier score of the pool's own observed share for that line (a
+  reference that has seen the answers, so it favours the reference): a description.
+- Nothing here is a finding under `ROADMAP.md` §3: the replay forecaster recognised most storms, and there is no
+  season-by-season check. A label can support a proposal to Aybars; it changes no rule by itself.
+
+**Sensitivity (description).** Batch 2 is printed again on replays whose leak form says not recognized and that are
+not in-sample (`replay.py` `sens_keep`, as the batch 2 reading). Batch 1 is printed again on replays whose leak form
+says `recognised = no`.
+
+**Independence, stated before reading.** The 0.53 exponent is the normal quartile-to-decile ratio (0.674 ÷ 1.282 =
+0.526), not fitted to any rows, and the odds use the same shape with no fitted number. But batch 1's coverage was in
+front of the decision to add the band (PR 74 cites it), so batch 1 is not independent of the choice to use the rule.
+Batch 2's forecasts were made with a playbook that already held §4 (pb-33247b4 includes PR 74), so the forecaster
+could see how its low and high would be turned into a band; batch 2 is independent of the rule's design, not of the
+rule. Live rows are the only unseen test and are expected to be too few to read.
