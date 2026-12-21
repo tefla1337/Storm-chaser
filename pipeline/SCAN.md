@@ -395,9 +395,8 @@ and say how close the match is.
    `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
    "The week in one picture", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
    as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
-   run it again. If it fails, leave the section out, say so in Data gaps and send the brief. The final message (step 8)
-   can't show it: put the link `https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/<date>.md#the-week-in-one-picture`
-   there instead of the `<picture>` line. The afternoon look doesn't redraw it: it is the morning's call, as issued.
+   run it again. If it fails, leave the section out, say so in Data gaps and send the brief. The afternoon look
+   doesn't redraw it: it is the morning's call, as issued.
    **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
@@ -513,11 +512,12 @@ and say how close the match is.
    scan does it.
 6. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json` and
-   the day's `live/experts.csv` rows.
+7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two
+   `live/briefs/<date>.*.svg` files and the day's `live/experts.csv` rows.
 8. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
    (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
-   its bold opening sentences (Aybars gets it as a phone notification every day). The file carries the same
+   its bold opening sentences (Aybars gets it as a phone notification every day), then, when there is a picture, one
+   line `[The week in one picture](<that link>#the-week-in-one-picture)`; never paste the `<picture>` line here. The file carries the same
    link under its title.
 
 ## Afternoon second look (17:17 MT)

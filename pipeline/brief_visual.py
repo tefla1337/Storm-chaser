@@ -28,8 +28,8 @@ import band_score as bs  # noqa: E402
 SITES = {"CLN": ("Alta", ""), "JHRV": ("Jackson", "Rendezvous Bowl"), "GTFM": ("Targhee", ""),
          "STORM": ("Steamboat", "summit"), "CABTP": ("Winter Park", ""), "SCEC2": ("A-Basin", ""),
          "CO070": ("Copper", ""), "SMASS": ("Snowmass", "")}
-THEMES = {"light": {"bg": "#ffffff", "ink": "#191919", "dim": "#5f5f5f", "grid": "#dcdcdc", "blue": "#257de0"},
-          "dark": {"bg": "#191919", "ink": "#efefef", "dim": "#a8a8a8", "grid": "#3a3a3a", "blue": "#338ced"}}
+THEMES = {"light": {"bg": "#ffffff", "ink": "#191919", "dim": "#5f5f5f", "grid": "#dcdcdc", "blue": "#257de0", "tail": 0.42},
+          "dark": {"bg": "#191919", "ink": "#efefef", "dim": "#a8a8a8", "grid": "#3a3a3a", "blue": "#338ced", "tail": 0.6}}
 W, PAD, NAME_W = 390, 10, 92
 SHADE_MAX = 0.55          # share of blue at 100%: the text on top keeps its contrast in both themes
 
@@ -78,9 +78,12 @@ def lanes(cs):
 
 
 def spread(lo, ml, hi, x):
-    """Label x positions for the three amounts under a bar, the outer two pushed off the middle one if they'd touch."""
+    """Label x positions for the three amounts under a bar: the outer two pushed off the middle one if they'd touch,
+    and the whole set moved right if that would push the low one past zero, into the resort's name."""
     w = [3.3 * len(bs.inch(v)) + 2 for v in (lo, ml, hi)]
-    return min(x(lo), x(ml) - w[0] - w[1]), x(ml), max(x(hi), x(ml) + w[1] + w[2])
+    a = max(min(x(lo), x(ml) - w[0] - w[1]), x(0))
+    b = max(x(ml), a + w[0] + w[1])
+    return a, b, max(x(hi), b + w[1] + w[2])
 
 
 class Svg:
@@ -122,18 +125,18 @@ def week(s, cs, issued, y):
     x0 = PAD + NAME_W
     cw = (W - PAD - x0) / n
     s.text(PAD, y + 18, "Week at a glance", 16, weight=700)
-    s.text(PAD, y + 35, 'Best number, inches. Stronger blue = better odds of 6"+ (the %).', 11.5, "dim")
+    s.text(PAD, y + 35, 'Most likely, inches. Stronger blue = better odds of 6"+ (%).', 11.5, "dim")
     s.text(PAD, y + 62, "Morning report:", 11, "dim")
     for i in range(n):
         d = first + dt.timedelta(i)
-        s.text(x0 + cw * (i + 0.5), y + 54, d.strftime("%a"), 12 if cw >= 34 else 10, anchor="middle", weight=600)
+        s.text(x0 + cw * (i + 0.5), y + 54, d.strftime("%a")[:3 if cw >= 26 else 2], 12 if cw >= 34 else 10, anchor="middle", weight=600)
         s.text(x0 + cw * (i + 0.5), y + 67, str(d.day), 11, "dim", "middle")
     y += 74
     for site, row in lanes(cs):
         s.name(site, y + 23, y + 16)
         for i in range(n):          # an empty day is a dot: no amount was called, which is not a forecast of zero
             d = first + dt.timedelta(i)
-            if not any(c["first"] <= d <= c["last"] for c in row):
+            if not any(c["site"] == site and c["first"] <= d <= c["last"] for c in cs):
                 s.text(x0 + cw * (i + 0.5), y + 22, "·", 13, "dim", "middle")
         for c in row:
             a = (c["first"] - first).days
@@ -156,9 +159,9 @@ def bars(s, cs, y):
     x = lambda v: x0 + (x1 - x0) * v / top
     cells = ((6.0, W - PAD - 74), (12.0, W - PAD - 36))
     s.text(PAD, y + 18, "Bust risk and upside", 16, weight=700)
-    s.text(PAD, y + 35, "Left end = bust side: set so 1 in 10 lands below it.", 11.5, "dim")
-    s.text(PAD, y + 49, "Right end = upside: set so 1 in 10 lands above it.", 11.5, "dim")
-    s.text(PAD, y + 63, "Thick bar = likely (an even chance). Line = best number.", 11.5, "dim")
+    s.text(PAD, y + 35, "Left end = bust side: we aim for 1 in 10 below it.", 11.5, "dim")
+    s.text(PAD, y + 49, "Right end = upside: we aim for 1 in 10 above it.", 11.5, "dim")
+    s.text(PAD, y + 63, "Thick bar = likely (about even odds). Line = most likely.", 11.5, "dim")
     halo = f' stroke="{s.t["bg"]}" stroke-width="4" paint-order="stroke"'     # keeps the numbers clear of the grid
     y += 76
     for first, last in sorted({(c["first"], c["last"]) for c in cs}):
@@ -179,7 +182,7 @@ def bars(s, cs, y):
             s.name(c["site"], y + 19, y + 14)
             lo, ml, hi = c["lo"], c["ml"], c["hi"]
             if None not in (lo, hi):
-                s.rect(x(lo), y + 9, max(x(hi) - x(lo), 2), 6, mix(s.t["bg"], s.t["blue"], 0.42))
+                s.rect(x(lo), y + 9, max(x(hi) - x(lo), 2), 6, mix(s.t["bg"], s.t["blue"], s.t["tail"]))
             if c["ok"]:
                 b0, b1 = bs.band(lo, ml, hi)
                 s.rect(x(b0), y + 5, max(x(b1) - x(b0), 2), 14, s.t["blue"])
@@ -189,6 +192,9 @@ def bars(s, cs, y):
             if None not in (lo, ml, hi):
                 for px, v, bold in zip(spread(lo, ml, hi, x), (lo, ml, hi), (400, 700, 400)):
                     s.text(px, y + 34, bs.inch(v), 11, anchor="middle", weight=bold, extra=halo)
+            elif None not in (lo, hi):
+                for v in (lo, hi):
+                    s.text(x(v), y + 34, bs.inch(v), 11, anchor="middle", extra=halo)
             for t, cx in cells:
                 p, txt = odds(c, t)
                 s.odds_cell(cx, y + 3, 36, 26, p)
@@ -206,7 +212,7 @@ def alt(cs, issued):
         name = " ".join(x for x in SITES.get(c["site"], (c["site"], "")) if x)
         rng = "–".join("?" if v is None else bs.inch(v) for v in (c["lo"], c["hi"]))
         best = "?" if c["ml"] is None else bs.inch(c["ml"])
-        return (f'{name}, {bs.window_label(c["first"], c["last"])}: {rng} in, best {best}, '
+        return (f'{name}, {bs.window_label(c["first"], c["last"])}: {rng} in, most likely {best}, '
                 f'6+ {odds(c, 6.0)[1]}, 12+ {odds(c, 12.0)[1]}')
     return f"Snow forecast issued {issued}. " + "; ".join(map(one, cs)) + "."
 

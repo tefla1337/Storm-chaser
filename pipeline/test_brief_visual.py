@@ -75,9 +75,22 @@ def test_overlapping_windows_get_their_own_row():
     assert [len(r) for _, r in v.lanes(v.calls(rows(raw), DAY))] == [2, 1]
 
 
-def test_labels_never_touch():
-    lo, ml, hi = v.spread(5, 6, 7, lambda x: 6.5 * x)
-    assert ml - lo >= 8 and hi - ml >= 8
+def test_labels_never_touch_or_reach_the_name():
+    for amounts in ((5, 6, 7), (0, 0, 3), (0, 1, 2)):
+        lo, ml, hi = v.spread(*amounts, lambda x: 6.5 * x)
+        assert ml - lo >= 8 and hi - ml >= 8 and lo >= 0, amounts
+
+
+def test_a_day_called_on_another_row_gets_no_dot():
+    raw = [RAW[2], "2026-12-20,CLN,2026-12-22,2026-12-23,5,system,2,9,2026-12-23,2026-12-24"]
+    got = texts(v.draw(v.calls(rows(raw), DAY), dt.date.fromisoformat(DAY), "light"))
+    assert got.count("·") == 2 * 2                    # Dec 21 and 25 are uncalled, on each of the two rows
+
+
+def test_missing_most_likely_still_shows_the_ends():
+    raw = ["2026-12-20,CLN,2026-12-21,2026-12-22,,system,4,11,2026-12-22,2026-12-23"]
+    got = texts(v.draw(v.calls(rows(raw), DAY), dt.date.fromisoformat(DAY), "light"))
+    assert "4" in got and "11" in got and "?" in got
 
 
 def test_cli_writes_both_themes_and_a_quiet_day_writes_nothing():
