@@ -5,12 +5,13 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Next build job: correct the big-day under-call** (Aybars, Dec 21: "def a priority tho"; `IMPROVE.md`, "[accuracy]
-      The three biggest days so far were all called at about half of what fell"). The honest test starts from days the
-      forecast called big (condition on the forecast, not on what fell: picking days that turned out big makes almost any
-      forecast look low). Batch 1's replay saw the method and NBM both under-call 6"+ and 12"+, and batch 2's fitted formula
-      was no better than NBM, so a simple correction has to beat NBM on a held-out check. Order: a written design reviewed
-      first (full review, ChatGPT), then Aybars's PC (resort snow history in `private/`), then the run.
+- [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
+      here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
+      of what fell"). The honest test starts from days the forecast called big (condition on the forecast, not on what
+      fell: picking days that turned out big makes almost any forecast look low). Batch 1's replay saw the method and NBM
+      both under-called 6"+, ours also 12"+ (`research/backtest.md`, "Replay (blind, batch 1)"), and batch 2's fitted
+      formula was no better than NBM, so a simple correction has to beat NBM on a held-out check. Order: a written design
+      reviewed first (full review, ChatGPT), then Aybars's PC (resort snow history in `private/`), then the run.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 - [ ] (Found Dec 20, PR 79 review) Nine other `pipeline/test_*.py` files may hold fixed dates that age out the way

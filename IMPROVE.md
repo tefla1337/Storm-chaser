@@ -11,18 +11,18 @@ process, advocate.
 ## Open
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
-  NBM was low on all three too. Batch 1's replay saw the method and NBM both under-call 6"+ and 12"+ (`research/backtest.md`,
-  "Replay"); batch 2's fitted formula was no better than NBM (PR 83). n=3, a pattern, not a rule; a low bias on big days is
-  the costly direction. Aybars (Dec 21): the next build priority. Plan: `TODO.md` "Next working session", first line.
+  NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line. n=3, a pattern,
+  not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
+  in `TODO.md` is Claude's placement on that basis.
   Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.
   Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
   for that day. (Claude review, Dec 20; updated Dec 21)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
-  fixed in PR 86 (pending merge). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
+  fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
 - [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** 3 runs cancelled in `Fetch
-  SNOTEL` Dec 14–17 with no error line (`get_json`'s 120 s socket timeout never trips on a trickle); 6 of the last 60 `obs`
-  runs were cancelled through Dec 21 01:10Z (step not checked for the newer three). Proposal (light review): a hard total
+  SNOTEL` Dec 14–17 with no error line (`get_json`'s 120 s socket timeout never trips on a trickle); 6 of 55 `obs`
+  runs (all since Dec 11) were cancelled through Dec 21 01:10Z, all six in `Fetch SNOTEL`. Proposal (light review): a hard total
   deadline per request (e.g. a thread, give up after 90 s) and print the station, so a hang becomes a logged retry. (Claude, Dec 17)
 - [process] **Verifications still depend on someone remembering to schedule them (third time: Dec 12, 13, 20).**
   Proposal: the scan's write step adds the `TODO.md` verify line whenever it opens or names a call (one sentence in
@@ -78,16 +78,23 @@ process, advocate.
   of bytes); RRFS f56 (a same-run day 2) not read; the gauge clocks get no full 24 h in a run's first 24 h; whether a
   resort point sits in its stake's cell is unknown. (Claude, Dec 16; merged Dec 21)
 - [gap] **Aspen station save: built Dec 16; nothing scored until positions, heights and clock are sourced** (`TODO.md`
-  Fri Dec 18, past due). For the HRRR scorer's design: define which of the stored 3x3 cells stands for the upper mountain
+  Fri Dec 18, past due). Clock: "Last refreshed 09:05" matched 16:05 UTC (MST); whether it shifts to MDT in March is not
+  stated. Also open: whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group are what the morning report
+  uses. For the HRRR scorer's design: define which of the stored 3x3 cells stands for the upper mountain
   (the model cell sits 215–494 m below 7 of 10 resort points) before results are read. (Claude, Dec 16)
 - [build] **RRFS save and RRFS/HRRR scorecard rows: open points** (the save has run in Actions, e.g. run 50726297510, and
   the obs job's `runs-<season>` checkout runs). Save: watch the steep test on a long heavy storm; a real-chart fixture for
   the borrowed-width case; re-read charts stored `unverified` and `refused` after a reader fix; Snowmass's plume point is
   ~1.9 km from `flow.json`'s; scoring only verified rows may bias against heavy charts (count who fails first); floor
-  ~-0.0013" zeros at zero; `queue: max` could replace `merge_rrfs`. Rows: cutoffs sit 2–4 h from posting times; no snow
+  ~-0.0013" zeros at zero; `queue: max` could replace `merge_rrfs`; 06z Dec 14 Storm Peak: one plume member ends 0.015" below
+  every NOAA member (stored unverified; if it recurs, Utah's totals may not be NOAA's 0-60 h run totals); legend guard: a
+  legend not in the upper-left is read as the mean line (synthetic), so no legend box found = unverified, and an
+  accumulation's hourly mean must never fall. Rows: cutoffs sit 2–4 h from posting times; no snow
   rows at Targhee, Copper, Snowmass, Winter Park until their report times are confirmed (Winter Park's 4 pm clear from Dec 15);
   stakes have no positions except Alta; Snowmass grid heights not stored; Nov 26's HRRR backfill must score before ~Jan 10
-  (`TODO.md` item 2). Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
+  (`TODO.md` item 2). Deferred from PR 25's review: an overnight window from hourly SNOTEL to match the 8 pm decision; a
+  run listing fewer members scored as the mean of that smaller set; RRFS saved at each gauge's own point (`research/PLAN.md`
+  §6), not only the site point. Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not
   measured). When the backtest recomputes the cuts, compare them with and without windows ending at the minimum spacing.
   (Claude, Dec 15)
@@ -120,7 +127,9 @@ process, advocate.
   plume cycle it used; decide at the Jan 3 afternoon-look review whether Utah plume news waits for the morning. (review Dec 13)
 - [process] **Check independent review value Jan 10** (`TODO.md`): unique findings, fixes and decisions changed against
   duplicate work. (Claude, Dec 13; ChatGPT, 2026-12-13)
-- [accuracy] **NBM baseline: late recovery and duplicates** (ChatGPT, 2026-12-13). A late-restored NBM file leaves a valid
+- [accuracy] **NBM baseline: first live pair, late recovery and duplicates** (ChatGPT, 2026-12-13). Still open: Claude to
+  verify the first live matched NBM pair (snapshot ID and hourly total against the issue record, frozen baseline and
+  ledger; the Dec 13 shifted baselines can't show a live match). A late-restored NBM file leaves a valid
   pair out (reproduced locally; PR #2 closed unmerged): proposed fix, one ledger revision when the original exact baseline
   first appears. Exact duplicate forecasts were counted twice (synthetic): check the ledger key now dedupes them. Lead 0
   sits in no lead slice since PR 51.
@@ -156,12 +165,13 @@ where they belong: memory, a site file, ROADMAP).
 - None open (Dec 21).
 
 ## Done
-History is in the git log; entries before Dec 15 were cut on Dec 21.
+History is in the git log; older entries were pruned on Dec 21.
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
   dated actions to `TODO.md`, loose ends merged, done or superseded items closed below.
-- Dec 21: [process] Full-review PRs 80–82 went out as `Self:` → Aybars merged 80 and 81 on his decision card with
-  ChatGPT out of usage (`DECISIONS.md` Dec 20); 82 was the packet scrub; batch 2 is read and the formula dropped (PR 83),
-  so a re-review changes nothing. Rule stands: `Self:` only when Aybars asks or ChatGPT is out, said in the PR body.
+- Dec 21: [process] Full-review PRs 64, 73 and 80–82 went out as `Self:` → Aybars merged 80 and 81 on his decision card
+  (`DECISIONS.md` Dec 20); 82 was the packet scrub; batch 2 is read and the formula dropped (PR 83), so a re-review
+  changes nothing. 64 (expert scoring) and 73 (revision lock) merged Dec 18 and are not re-reviewed (Claude's call).
+  Rule stands (`CLAUDE.md`): Mode C only if ChatGPT reviews pause or Aybars asks.
 - Dec 21: [accuracy] Batch 1 replay ("method added nothing over NBM") → superseded by batch 2's reading (PR 83); its
   big-day under-call is carried in the open big-day item.
 - Dec 21: [accuracy] Batch 2's 2024-25 replays had T1 = 0 by construction → the reading printed that season's T1 line
