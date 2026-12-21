@@ -1862,7 +1862,9 @@ def run_records(d, flags):
                                          note=note, season=sc)
                     lab = label_of(c["rows"], c["units"], c.get("ci"))
                     rec["label"] = lab
-                    verdict.append({"cell": f"{scope} {lk}", "label": lab, "season_passes": sc["passes"]})
+                    # under 20 rows the season result is withheld here too (counts only): None prints "unavailable"
+                    verdict.append({"cell": f"{scope} {lk}", "label": lab,
+                                    "season_passes": sc["passes"] if "median" in c else None})
                 else:
                     rec, _ = cell_record("A", "archive raw NBM", scope, lk, cell, "2022-23 to 2025-26", items,
                                          note=note)
@@ -1923,6 +1925,9 @@ def other_records(pool, set_, rows, note):
     return out
 
 
+SEASON_WORD = {True: "passes", False: "fails", None: "unavailable"}
+
+
 def run_summary(recs, verdict, outcome, named, unranged, b_out):
     L = [f"# Big-day under-call: the diagnosis ({DIAG_VERSION})", "",
          "research/PLAN.md §9 step 1. Aggregates only: no row, date, residual or observed amount; a cell under 20 rows "
@@ -1940,7 +1945,7 @@ def run_summary(recs, verdict, outcome, named, unranged, b_out):
           "Jackson's Bowl and headline lines print side by side with no label. " + COMPARE_DROPPED, "",
           "## Verdict cells (pool A, B6, five sites, two leads)", "",
           "| cell | label | season check |", "|---|---|---|"]
-    L += [f"| {c['cell']} | {c['label']} | {'passes' if c['season_passes'] else 'fails'} |" for c in verdict]
+    L += [f"| {c['cell']} | {c['label']} | {SEASON_WORD[c['season_passes']]} |" for c in verdict]
     head = ("| scope | lead | cell | rows | units | N offset | median Q (90%) | mean Q | R ≥ F | median R − F (in) | "
             "Q p10 / p25 / p75 / p90 | reaching bar | label | season check | note |")
     groups = []

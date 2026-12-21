@@ -815,6 +815,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check(len(verd) == 10 and all(bool(r["season_check"]) == (int(r["rows"]) >= 20) for r in verd)
           and other_lab <= {"description", "counts only"},
           "diagnose: labels only on pool A's B6 cells at the five verdict sites and two leads (ten cells)")
+    vrows = {r["scope"] + " " + r["lead"]: int(r["rows"]) for r in verd}
+    vline = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\S+ lead \d) \| [^|]+ \| (\w+) \|$", summ, re.M)}
+    check(len(vline) == 10 and any(n < 20 for n in vrows.values())
+          and all((vline[k] == "unavailable") == (n < 20) for k, n in vrows.items()),
+          "diagnose: the summary's verdict table shows no season result for a cell under 20 rows (unavailable, "
+          "not fails)")
     check("## Outcome (pool A): 4" in summ, "diagnose: the thin fixture (one season, no label) names outcome 4")
     one_season = [r for r in cells if r["set"] == "archive raw NBM, one season (description)"]
     full_of = {(r["scope"], r["lead"], r["cell"]): r["rows"] for r in cells if r["set"] == "archive raw NBM"}
