@@ -385,6 +385,9 @@ and say how close the match is.
    as the last line of the Jackson section; it moves no number, range or odds of ours and no row we log. If it prints
    nothing, the brief says nothing about it; if its message says no 06z run was stored, name that in Data gaps. What it
    computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow".
+   **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
+   `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
+   line unchanged; never work them out by hand. It prints the report mornings each line covers.
    **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
@@ -401,9 +404,9 @@ and say how close the match is.
    - **Sources with discretion:** name a source when it matters (they disagree, one is notable, or
      they all agree), not as a bracket after every number. Plain words for models ("the European
      ensemble", "the Blend"), no codes.
-   - **Snow amounts: range, most likely, likely band and odds** of 6", 12" and 18"+, worked out by the rule in
-     `playbook/method.md` §4 (Aybars, Dec 20 2026), e.g. "Tue + Wed combined: 11–30", most likely 18", likely
-     14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%." Name the window the odds cover; "n/a" when the rule's
+   - **Snow amounts: range, most likely, likely band and odds** of 6", 12" and 18"+, by the rule in
+     `playbook/method.md` §4 (Aybars, Dec 20 2026) as `band_score.py --issued` prints it (above), e.g. "Tue + Wed
+     combined: 11–30", most likely 18", likely 14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%." Name the window the odds cover; "n/a" when the rule's
      0 < low < most likely < high doesn't hold. The log row stays as it is (`snow_ml`, `snow_lo`, `snow_hi`).
    - **Explain the thinking:** why I sit where I do vs OpenSnow, NWS and the models; what I'm unsure of.
    - No verdict line for its own sake; say "this is the trip" only when the setup earns it.

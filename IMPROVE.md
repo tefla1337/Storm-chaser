@@ -29,13 +29,6 @@ process, advocate.
   scope word (only, site-specific, no cell) is checked against every lead and cell the run printed"; (2) deferred from PR
   92: `diagnose` prints lead 2 beside lead 1 per site, and the S1 PR carries only S1's fit and held-out check (trim the
   reading's proposal 3). Full review for (1), with the next `REVIEW.md` edit. (Claude, Dec 21)
-- [accuracy] **The brief works out the band and odds by hand, so what Aybars reads is not checked against the rule.**
-  Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
-  normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
-  `lines`), and the grading assumes the brief printed exactly that. A slip in a hand-worked tail chance would go unseen,
-  and every brief carries up to eight sites. One already has: the Dec 20 brief's A-Basin line (3–12", most likely 7")
-  left out the 18" line, which sits at exactly 1.5× the high end and should show (5%) (ChatGPT, PR 85). Proposal: give `band_score.py` a one-line mode (`--brief LO ML HI`, printing
-  the band and odds text) and have the scan call it; full review, since it touches `SCAN.md`. (Claude, Dec 21)
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
   NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line; the test's
@@ -211,6 +204,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 21: [accuracy] The brief worked out the band and odds by hand (Dec 20 A-Basin left out 18" 5%) → the scan pastes `python3 pipeline/band_score.py --issued <today>` (`pipeline/SCAN.md` Write; branch `build/brief-odds-by-code`).
 - Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
