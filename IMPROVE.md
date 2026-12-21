@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
+  diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
+  alone; the lead-2 cells (pooled 6" to under 12" at 1.12, Alta 1.26, above lead 1 at 6 of 7 sites) were on the same page
+  and were caught only by the Mode C reviewer. Proposal: (1) add to the author checklist in `pipeline/REVIEW.md`: "every
+  scope word (only, site-specific, no cell) is checked against every lead and cell the run printed"; (2) deferred from PR
+  92: `diagnose` prints lead 2 beside lead 1 per site, and the S1 PR carries only S1's fit and held-out check (trim the
+  reading's proposal 3). Full review for (1), with the next `REVIEW.md` edit. (Claude, Dec 21)
 - [accuracy] **The brief works out the band and odds by hand, so what Aybars reads is not checked against the rule.**
   Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
   normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
@@ -19,7 +26,16 @@ process, advocate.
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
   NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line; the test's
-  design is `research/PLAN.md` §9. n=3, a pattern,
+  design is `research/PLAN.md` §9. Its diagnosis ran Dec 21 (`research/backtest.md`, "Big-day under-call"; in review):
+  outcome 2, a site-specific under-call on archive NBM at Jackson Hole lead 2 and Grand Targhee lead 2 (resort
+  headline), which are not the sites of these three days. "Site-specific" is §9's label, not a showing that lead 2 is
+  clean elsewhere. It does not explain them: no Alta cell is labelled low, but Alta is not clean at lead 2 (lead 1, 6"
+  to under 12": 0.94 [0.80, 1.09], 66 rows, 48 blocks; lead 2: 1.26 [1.05, 1.38], 92 rows, 41 blocks, not separable,
+  season check fails with 2 of 4 seasons under 1.00; all sites pooled at lead 2: 1.12 [1.04, 1.23], 543 rows, 122
+  blocks; lead 2 above lead 1 at 6 of the 7 sites that print both); Steamboat's
+  mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
+  archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.
+  n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
   Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.

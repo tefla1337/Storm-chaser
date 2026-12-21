@@ -9,9 +9,12 @@ item when it's done (CLAUDE.md, "One home per fact").
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only
       shape check, then a diagnosis with outcomes named in advance; a correction only if a site-specific under-call
-      shows). **Design merged (PR 90); the code (`formula_fit.py diagnose`, step 1) is in review.** Then Aybars's PC
-      (resort snow history in `private/`) for `diagnose --check`, posted on the PR, and the run after ChatGPT has read
-      the check, in §9's order of work.
+      shows). **Design and code merged (PRs 90, 91); the run is done (`replay-data` `bigday/`, 0c3cf00) and named
+      §9's outcome 2 ("A site-specific under-call": two cells low, Jackson Hole lead 2 and Grand Targhee lead 2; lead 2
+      is not shown clean elsewhere, see the page's weakness 9); the reading
+      (`research/backtest.md`, "Big-day under-call") is in review. Nothing in a brief changes.** Next, §9 step 2:
+      `sc-builder` adds S1's fit and held-out check for those two cells only (full review), then the run on Aybars's
+      PC (resort snow history in `private/`) and its reading. A pass supports one `working` rule-card proposal.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
