@@ -7,12 +7,14 @@ time); a GO only on its best day and a superseded GO not at all; SKIP per named 
 incomplete negative waiting and then unscorable; WATCH states; the primary and in-day grades; headline and all-resorts
 counts apart; Tiers 1-2 floor only; worth; answers asked, waiting and missing; skied without a call; missed days in three
 states; units; the thin line and the shares; the spot-check draw, counts and command; bad rows listed, never a crash;
-the empty log's one line; and the rest of the scorecard unchanged by the section."""
+the empty log's one line; the snow since the lifts closed (read, shown beside the 24 h, in no grade); and the rest of the scorecard unchanged by the section."""
 import contextlib
 import datetime as dt
 import hashlib
 import io
+import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -21,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
 
 HEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,did,where,worth,note\n"
-REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h\n"
+REP_HEAD = "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close\n"   # rep() rows are shorter: older rows
 CHECK_HEAD = "checked,morning,resort,row_24h,page,page_24h,result,writer,note\n"
 SLUG = {"CLN": "alta", "JHRV": "jacksonhole-rendezvous-bowl", "GTFM": "grandtarghee", "STORM": "steamboat-summit",
         "CABTP": "winterpark", "SCEC2": "arapahoebasin", "CO070": "copper", "SMASS": "snowmass"}
@@ -304,6 +306,47 @@ sys.argv, sf.spot_check_cmd = ["score_forecasts.py", "--spot-check", "2026-12-22
 sf.main()
 sys.argv, sf.spot_check_cmd = argv, real
 check(seen == [["2026-12-22"]], "the flag runs the draw, not the scorer")
+
+# ---------------------------------------------------------------- snow since the lifts closed (Dec 21)
+def since(day, site, snow, close, **kw):
+    return rep(day, site, snow, **kw).rstrip("\n") + f",{close}\n"
+
+
+key = lambda site, day: (SLUG[site], D(day))  # noqa: E731
+L = call("12-22 10:00", "Colorado", "STORM", "12-24", "12-24", "12-24", "GO", alt="SMASS") + call("12-22 10:00", "Utah", "CLN", "12-24", "12-24", "12-24", "GO", tier=2) \
+    + did("12-26", "Colorado", "12-26", "skied", "SMASS", 4) + call("12-22 10:00", "Colorado", "", "12-28", "12-28", "", "SKIP")
+vals = [("12-24", "STORM", 9, 2.5), ("12-24", "SMASS", 4, ""), ("12-24", "CLN", 8, 0), ("12-25", "STORM", 3, 3), ("12-26", "SMASS", 7, 6.5),
+        ("12-28", "CABTP", 6, 1)]
+r, t = score(L, "".join(since(*v) for v in vals))
+r0, t0 = score(L, "".join(rep(*v[:3]) for v in vals))
+got = sf.load_reported(MAIN)
+check(got[key("STORM", "12-24")]["since_close"] is None and got[key("STORM", "12-24")]["snow"] == 9, "a row without the column reads as before, since-close None")
+check("STORM 9\" (2.5\" since lifts closed): right (with in-day snow: 12\": right)" in t and "SMASS 4\": wrong" in t,
+      "a graded morning prints the since-close number beside its 24 h, none where it is blank, none in the in-day sum")
+check("CLN 8\" (0\" since lifts closed): 6\" floor met" in t, "a printed 0 is a number, not a blank")
+check("Morning report 7\" (6.5\" since lifts closed) made" in t and "missed day: 2026-12-28, CABTP 6\" (1\" since lifts closed)" in t,
+      "shown on the skied-no-call and missed-day lines too")
+note = "- \"Since lifts closed\" is the resort's own number"
+strip = lambda x: re.sub(r' \([\d.]+" since lifts closed\)', "", "\n".join(y for y in x.split("\n") if not y.startswith(note)))  # noqa: E731
+check(note in t and note not in t0 and strip(t) == t0 != t and {k: v for k, v in r.items() if k != "since"} == {k: v for k, v in r0.items() if k != "since"},
+      "it changes no grade, count or other line (STORM is right on 9\" though 2.5\" fell since the close)")
+_, t = score(L, since("12-24", "STORM", 9, 2.5, kind="history"))
+check("since lifts closed" not in t, "not shown on a morning whose 24 h is not graded")
+for bad in ("-1", "nan", "all"):
+    score("", since("12-24", "STORM", 9, bad))
+    check(sf.load_reported(MAIN)[key("STORM", "12-24")] == dict(got[key("STORM", "12-24")]), f"since-close {bad!r} is no number; the 24 h stands")
+score("", since("12-24", "STORM", 9, 2.5) + since("12-24", "STORM", "", 2.5))
+check(sf.load_reported(MAIN)[key("STORM", "12-24")]["since_close"] is None, "a correction that blanks the 24 h blanks it too")
+(MAIN / "live/reported.csv").write_text(REP_HEAD.replace(",snow_since_close", "") + rep("12-24", "STORM", 9), encoding="utf-8")
+check(sf.load_reported(MAIN)[key("STORM", "12-24")] == got[key("STORM", "12-24")], "a file from before the column parses the same")
+
+REAL = HERE.parent
+rows = sf.csv_rows(REAL / "live/reported.csv")
+stakes = {x["slug"]: x.get("since_close", "") for xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].values() for x in xs}
+check(list(rows[0])[-1] == "snow_since_close" and all(stakes.values()), "live/reported.csv ends in the column; obs.json says for every stake whether its source prints the number")
+logged = [x for x in rows if x["snow_since_close"]]
+check(logged and all(stakes[x["resort"]].startswith("Read, logged") and sf.num(x["snow_since_close"]) is not None for x in logged),
+      "logged only for stakes obs.json lists as read, and always a number")
 
 # ---------------------------------------------------------------- the scorecard
 def card(obs, stub=None):

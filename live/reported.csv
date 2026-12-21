@@ -13,7 +13,11 @@
 # swe_24h: inches of water the same stake reported for the same 24 h, where it reports water (the avalanche
 # center's plots at Jackson: the sheet's SWE column, a preliminary estimate). Blank elsewhere. Scored against
 # pw_* in forecasts.csv only for a stake with "water": true in pipeline/obs.json.
-morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h
+# snow_since_close: inches the source itself says fell since the lifts closed the day before, to the same morning
+# report (part of snow_24h). Only as the source prints it (which do, and the hours: pipeline/obs.json "since_close");
+# blank where it gives none, a printed 0 is 0; never subtracted, summed or estimated. From Dec 21 2026; shorter
+# rows have none. A correction row repeats it. Shown on the scorecard's Decision log, never graded or counted.
+morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close
 2026-12-12,alta,8,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,snowbird,5,history,,,,2026-12-14,from the Dec 14 brief table
 2026-12-12,jacksonhole,6,history,,,,2026-12-14,from the Dec 14 brief table
@@ -156,3 +160,6 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-21,jacksonhole-raymer,0.1,reported,48,,5:00am,2026-12-21,BTAC 5AM-5AM sheet Raymer 9360 (density 10%),report,0.01
 2026-12-21,steamboat-summit,0,reported,31,17,5:00am,2026-12-21,Steamboat Daily Message (no new-snow line; summit base 31),report,
 2026-12-21,steamboat-mid,0,reported,18,17,5:00am,2026-12-21,Steamboat Daily Message (no new-snow line; mid base 18),report,
+2026-12-15,steamboat-summit,8,reported,38,11,5:00am,2026-12-21,Steamboat Daily Message (6 since close); same row again to fill snow_since_close,report,,6
+2026-12-15,steamboat-mid,5.5,reported,22,11,5:00am,2026-12-21,Steamboat Daily Message (3.5 since close); same row again to fill snow_since_close,report,,3.5
+2026-12-16,steamboat-summit,9,reported,41,14,5:00am,2026-12-21,Steamboat Daily Message (8.5 since close); same row again to fill snow_since_close,report,,8.5

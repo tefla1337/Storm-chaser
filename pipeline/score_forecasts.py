@@ -563,13 +563,15 @@ definition above and no forecasts.csv row.
     site the final call names (site and each alt_sites code) is graded, whether he went or not (Dec 21).
     Primary grade: the report morning D at that resort's scored stake (obs.json "reports", primary entry), his
     "snow on the morning report" (Dec 21). The stake's number is its 24 h to the report, so it also holds any snow
-    from lift hours on D-1; no overnight-only number is kept. Counted only when verified_report (kind reported,
+    from lift hours on D-1. Where the source also states the snow since the lifts closed (live/reported.csv,
+    snow_since_close; Dec 21) it is printed beside the 24 h in the lines that name the stake, as a description: it
+    is in no grade, count or definition here. Counted only when verified_report (kind reported,
     window report), waiting SNOW_GRACE days, then unscorable, as for snow rows.
     Secondary grade, "with in-day snow" (Dec 21): the same test on morning D plus morning D+1 at the same stake (the
     snow of ski day D lands in D+1's report), both verified_report, else waiting / unscorable as above. D+1's report
     also holds the evening and night after D, so this is an upper bound on the snow of ski day D, and is read as
-    one, unless the stake records an in-day or "since lifts closed" number (live/reported.csv keeps only the 24 h
-    today). Printed beside the primary, never in place of it.
+    one: no in-day number is kept, and a stake's snow_since_close is never subtracted from it. Printed beside the
+    primary, never in place of it.
     Headline grade ("weighed more", Dec 21; no numeric weights): one per final call. Where an answer row says he
     skied one of the named resorts (where = its code) on the day graded, that resort's grade is the headline and is
     listed first; otherwise the first-named resort's (site). A region-wide SKIP's one grade is its headline. Every
@@ -889,8 +891,9 @@ def stakes_apart(a, b):
 
 
 def load_reported(main_dir):
-    """(resort, morning) -> {"snow", "kind", "window", "swe"}. Append-only file; the last row for a key wins,
-    including a correction with a blank or invalid snow value: that morning then has no report (snow None)."""
+    """(resort, morning) -> {"snow", "kind", "window", "swe", "since_close"}. Append-only file; the last row for a key wins,
+    including a correction with a blank or invalid snow value: that morning then has no report (snow None).
+    "since_close" = snow_since_close, None where blank or the row is older than the column: shown, never scored."""
     p = main_dir / "live" / "reported.csv"
     out = {}
     if not p.exists():
@@ -904,7 +907,8 @@ def load_reported(main_dir):
                 continue
             out[(r["resort"].strip(), day)] = {"snow": v, "kind": (r.get("kind") or "").strip().lower(),
                                                "window": (r.get("window") or "").strip().lower(),
-                                               "swe": num(r.get("swe_24h")) if v is not None else None}
+                                               "swe": num(r.get("swe_24h")) if v is not None else None,
+                                               "since_close": num(r.get("snow_since_close")) if v is not None else None}
     return out
 
 
@@ -3247,7 +3251,9 @@ def score_decisions(main_dir, now):
             did = {a["did"] for (_, d_), a in said.items() if d_ == day}
             missed.append({"key": ("Colorado", day), "made": made,
                            "state": "skied anyway" if "skied" in did else "not skied" if did else "unknown"})
-    return {"calls": calls, "days": days, "late": late, "gone": gone, "nocall": nocall, "missed": missed, "bad": bad,
+    since = {(s, day): rep["since_close"] for (slug, day), rep in reported.items() for s in resorts
+             if resorts[s] == slug and rep["since_close"] is not None}
+    return {"since": since, "calls": calls, "days": days, "late": late, "gone": gone, "nocall": nocall, "missed": missed, "bad": bad,
             "old": old, "replaced": replaced, "today": today,
             "asked": {"answered": [x["key"] for x, ok in asked if ok],
                       "waiting": [x["key"] for x, ok in asked if not ok and 0 < (today - x["key"][1]).days < DLOG_MISSING],
@@ -3269,11 +3275,17 @@ def dlog_answer_text(a):
     return f" Skied {a['where'] or '(where not given)'}, worth {a['worth'] or '—'} ({worth_word(a['worth'])})."
 
 
-def dlog_day_line(x):
+def dlog_since(since, site, day):
+    """The stake's own since-lifts-closed snow, beside its 24 h: a description, never graded (header)."""
+    v = since.get((site, day.isoformat()))
+    return "" if v is None else f" ({v:g}\" since lifts closed)"
+
+
+def dlog_day_line(x, since):
     c, (region, day) = x["c"], x["key"]
     word = dict(zip(("made", "under"), dlog_words(c)))
-    show = lambda g: ("" if g[1] is None else f"{g[1]:g}\": ") + word.get(g[0], g[0])  # noqa: E731
-    cells = [f"{s or 'any scored site'} {show(p)} (with in-day snow: {show(q)})" for s, p, q in x["grades"]]
+    show = lambda g, more="": ("" if g[1] is None else f"{g[1]:g}\"{more}: ") + word.get(g[0], g[0])  # noqa: E731
+    cells = [f"{s or 'any scored site'} {show(p, dlog_since(since, s, day))} (with in-day snow: {show(q)})" for s, p, q in x["grades"]]
     if cells:
         cells[0] = "headline " + cells[0]
     return (f"- {day} {region} {c['call']}, tier {c['tier']} (issued {c['at'].astimezone(MT):%Y-%m-%d %H:%M}): "
@@ -3335,16 +3347,20 @@ def decision_section(main_dir, now):
                       ("Tier 3, call by call", [x for x in r["days"] if x["c"]["tier"] == "3"])):
         xs = sorted((x for x in xs if x["grades"] or x["answer"]), key=lambda x: x["key"][::-1])
         if xs:
-            out += ["", f"### {title}"] + [dlog_day_line(x) for x in xs]
+            out += ["", f"### {title}"] + [dlog_day_line(x, r["since"]) for x in xs]
     out += [""] + [f"- skied, no call: {x['key'][1]} {x['key'][0]}." + (
-        " Morning report {}, with in-day snow {}.".format(*("{}{}".format("" if v is None else f"{v:g}\" ", {"under": "not made"}.get(s, s))
-                                                           for s, v in x["grade"])) if x["grade"] else " Not a scored site.")
+        " Morning report {}, with in-day snow {}.".format(*("{}{}".format(
+            "" if v is None else f"{v:g}\"{more} ", {"under": "not made"}.get(s, s))
+            for (s, v), more in zip(x["grade"], (dlog_since(r["since"], x["answer"]["where"], x["key"][1]), "")))) if x["grade"] else " Not a scored site.")
         + dlog_answer_text(x["answer"]) for x in r["nocall"]]
-    out += [f"- missed day: {x['key'][1]}, " + ", ".join(f"{s} {v:g}\"" for s, v in x["made"]) + f": {x['state']}." for x in r["missed"]]
+    out += [f"- missed day: {x['key'][1]}, " + ", ".join(f"{s} {v:g}\"{dlog_since(r['since'], s, x['key'][1])}" for s, v in x["made"]) + f": {x['state']}." for x in r["missed"]]
     out += [f"- no answer after {DLOG_MISSING} days: {day} {region}." for region, day in a["missing"]]
     out += [f"- superseded GO, not graded (a newer row holds its day): {dlog_call_text(c)}." for c in r["gone"]]
     out += [f"- after the cutoff, not graded for {', '.join(map(str, days))}: {dlog_call_text(c)}." for c, days in r["late"]]
     out += [f"- replaced by a later answer: {x['from']} {x['region']}.{dlog_answer_text(x)}" for x in r["replaced"]]
+    if any("\" since lifts closed)" in x for x in out):
+        out.append("- \"Since lifts closed\" is the resort's own number, part of the 24 h beside it (`live/reported.csv`, "
+                   "`snow_since_close`): a description, in no grade or count.")
     text = lambda x: ",".join(v for k, v in x.items() if k != "note").rstrip(",")  # noqa: E731
     out += [f"- not counted (issued before {DLOG_START}): `{text(x)}`." for x in r["old"]]
     out += [f"- unreadable, holds no day: `{text(x)}`: {why}." for x, why in r["bad"]]
