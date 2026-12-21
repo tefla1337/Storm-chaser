@@ -14,10 +14,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       reviewed first (full review, ChatGPT), then Aybars's PC (resort snow history in `private/`), then the run.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
-- [ ] (Found Dec 20, PR 79 review) Nine other `pipeline/test_*.py` files may hold fixed dates that age out the way
-      PR 79's did (a baked-in date passing a prune or freshness window); check each, pin the clock or build dates from
-      today, as a light-review plumbing PR.
-
 ## Dated
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
