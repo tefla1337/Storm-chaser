@@ -10,10 +10,6 @@ item when it's done (CLAUDE.md, "One home per fact").
       (`fetch_nbm.py` takes them over prev→morning); the Dec 19 brief quoted Monday's gusts as Tuesday's. And
       AIGEFS has been stuck on 12z Dec 16 since then with nothing in `sites_missing`: find out why and flag a stale model run in the manifest.
 
-- [ ] (Found Dec 20, PR 79 review) Nine other `pipeline/test_*.py` files may hold fixed dates that age out the way
-      PR 79's did (a baked-in date passing a prune or freshness window); check each, pin the clock or build dates from
-      today, as a light-review plumbing PR.
-
 ## Dated
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
       and gates in `research/PLAN.md`; the next jobs, in the order Aybars approved (each code or findings
