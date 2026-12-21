@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **Batch 2 spent 60 forecaster sessions on comparisons the leak check then made unreadable.** Dec 20
+  (replay-data `batch2/score/summary.md`, 87c4f41): the leak forms say the storm was recognized on 40 of 60 replays and
+  the season guessed right on 58, so the sensitivity table is "not separable" (5 clusters) and no forecaster-side
+  number (T2, its range coverage, cut (c)) supports a finding. T1, the only cut that needs no leak check, uses no
+  forecaster session at all. Proposal: no further replay batch asks a forecaster question; if one is ever proposed,
+  run the leak form on 10 packets first and stop if more than a quarter are recognized. The forecaster is measured on
+  the live card only. (Claude, Dec 20)
 - [accuracy] **Batch 2's formula is raw NBM on every 2024-25 replay, so T1 there is 0 by construction.** Dec 20
   (formula-v1 freeze, replay-data 90379ed): fitted without 2024-25, F2 beat F0 by 3.8% on left-out error, under the
   5% bar, so the set `minus-2024-25` stays at F0 while the other three sets pick F2 (5.2 to 5.6%). Those replays
