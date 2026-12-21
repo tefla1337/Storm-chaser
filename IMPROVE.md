@@ -9,14 +9,11 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [process] **Batch 2 spent 60 forecaster sessions on comparisons the leak check then made unreadable.** Dec 20
-  (replay-data `batch2/score/summary.md`, 87c4f41; `leak.csv`, `picks.csv`, `score/public.csv` recounted): the
-  sensitivity table drops `recognized` (40 of 60) and `in_sample` (38) replays (`season_named` decides nothing). Their
-  union is 52, leaving 8 replays, of which 6 hold a T2 3"+ row, in 5 clusters: "not separable", so no forecaster-side
-  number (T2, its range coverage, cut (c)) supports a finding. T1, the only cut that needs no leak check, uses no
-  forecaster session at all. Proposal: before any future replay batch asks a forecaster question, run the leak form on
-  10 packets and stop if more than a quarter are recognized or in-sample. Question for Aybars: drop replay forecaster
-  questions altogether and measure the forecaster on the live card only? (Claude, Dec 20; ChatGPT, Dec 21 recount)
+- [accuracy] **The batch 2 scorer prints coverage in whole percents where its "too narrow" label turns on a decimal.**
+  Dec 20 (replay-data `batch2/score/summary.md`, 87c4f41): the formula's range is labelled too narrow at "71% 90% [63%,
+  80%]"; the upper end is 79.6% (the reading's recount), so the label and the printed interval look at odds, and the
+  verdict rests on 0.4 of a point. Proposal: print coverage intervals to one decimal in `summary2`, light review, and
+  treat a label within a point of its bar as marginal in any reading. (Claude, Dec 20)
 - [accuracy] **Batch 2's formula is raw NBM on every 2024-25 replay, so T1 there is 0 by construction.** Dec 20
   (formula-v1 freeze, replay-data 90379ed): fitted without 2024-25, F2 beat F0 by 3.8% on left-out error, under the
   5% bar, so the set `minus-2024-25` stays at F0 while the other three sets pick F2 (5.2 to 5.6%). Those replays
@@ -516,6 +513,7 @@ Ask 2–3 per session at most, the most decision-relevant first. Remove when ans
 where they belong: memory, a site file, ROADMAP).
 
 ## Done
+- [process] Batch 2's 60 forecaster sessions gave no readable forecaster comparison (52 of 60 recognized or in-sample): Aybars set a 10-packet leak pre-check before any future replay (`DECISIONS.md`, Dec 20; trigger in `TODO.md` item F). (Claude, Dec 20; ChatGPT recount)
 - Dec 19: [process] Backlog over its cap → cap dropped, stale items pruned instead (Aybars, Dec 19).
 - Dec 19: [process] Same review depth for every PR → full/light review levels (PR 45, Dec 17).
 - Dec 19: [process] Two sessions revised PRs 31 and 32 at once (Dec 16) → `sc-revising` lock (PR 73).
