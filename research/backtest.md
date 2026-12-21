@@ -1954,8 +1954,13 @@ rule. Live rows are the only unseen test and are expected to be too few to read.
 batches. The odds run low: the report reached 6" more often than the brief's odds said, by about 10 to 14 points,
 in both batches. Live rows are far too few to read. No rule changes from this; proposals below.
 
-Run: `python pipeline/band_score.py --main . --rd <replay-data at 87c4f41> --resort private/… --resort private/…`.
-n is graded rows; units are replays (batches) and site report windows (live).
+Run: `python pipeline/band_score.py --main . --rd <replay-data at 87c4f41> --resort private/… --resort private/…
+--out <summary.md>`. Band n is graded rows; odds n is lines (a row gives up to four), and an odds cell's minimums
+count the rows that give a line, as the definitions say (fixed in review, PR 85; no replay label moves: a one-line
+cell has one line per row, and the all-lines labels rest on at least 64 rows (batch 1) and 146 (batch 2) that give a
+6" line; the sensitivity rows carry no label here). Units are replays
+(batches) and site report windows (live). These grade odds recomputed from each row's numbers, not the text a brief
+printed (the Dec 20 brief's A-Basin line, 3–12", most likely 7", left out the 18" line at exactly 1.5× the high end).
 
 **Which rows apply.** About half the replay rows get "band and odds n/a": batch 1 main set 117 of 184 graded rows
 (most likely 0: 75, low 0: 42), batch 2 152 of 313 (99, 53). Of those n/a rows, 4 (batch 1) and 1 (batch 2)
@@ -1979,15 +1984,18 @@ surprise set's 21 shape rows are left out (outcome-selected).
 | All lines | +8.3 [+2.2, +14.4]; n=142 (25): **understated** | +7.4 [+2.6, +12.2]; n=340 (47): **understated** |
 | All lines, sensitivity rows | +9.0 [+0.3, +18.0]; n=94 (19) | +9.0 [+4.2, +12.1]; n=44 (6): no label |
 
-Brier score of the stated odds against the pool's own observed share (a reference that saw the answers), all
-lines: batch 1 0.184 vs 0.224, batch 2 0.167 vs 0.228. By stated chance, all lines (reached of lines): batch 1
+Brier scores, all lines: withdrawn until a rerun on the private record. The first run scored the reference with one
+pooled share across lines, not each line's own share as defined (fixed in review, PR 85); separating 6" alone already
+moves batch 1's reference from 0.224 to 0.198 (ChatGPT's arithmetic from the counts above), against 0.184 for the
+stated odds. By stated chance, all lines (reached of lines): batch 1
 5–20% 16 of 83, 25–45% 11 of 27, 50% 5 of 10, 55–75% 11 of 17, 80–95% 5 of 5; batch 2 25 of 187, 37 of 76,
-15 of 20, 23 of 37, 19 of 20. Live: 6 lines from 5 windows, stated 16.7% on average, 1 reached: counts only.
+15 of 20, 23 of 37, 19 of 20. Live: 6 lines from 5 rows (5 windows), 1 reached: counts only.
 
 **Reading.** Both pools point the same way: inside the band a little over half the time, with misses about two
 to one above the band rather than below, and the odds of reaching a line short by about 7 to 8 points over all
-lines (10 to 14 at 6"). That is the same lean as the 80% range (batch 1's misses were mostly above the top): the
-shape is fine, the middle sits low. These are descriptions. The forecaster recognised most replayed storms
+lines (10 to 14 at 6"). That matches the 80% range's lean (batch 1's misses were mostly above the top). One
+explanation is a most likely number set low; spread, rounding to whole inches and the mix of storms could each give
+the same aggregate, and these tables cannot tell them apart: a hypothesis, not a reading. These are descriptions. The forecaster recognised most replayed storms
 (batch 1: 45 of 48 named the season, 11 said they recognised it; batch 2: 40 of 60 recognized), there is no
 season-by-season check, and batch 1 was in front of the decision to add the band. Batch 2 is independent of the rule's design (no number was
 fitted), not of the forecaster knowing the rule. The rows not recognized agree in direction but are few (batch 2: 6
@@ -2001,6 +2009,5 @@ Half the replay rows get no band or odds at all, so these numbers say nothing ab
 1. **Keep the band as it is.** Nothing here asks for a change.
 2. **Don't retune the odds on these rows.** A shift fitted to recognized replays would tune to memory. Instead,
    grade the live rows with this script at the first scorecard reading (`TODO.md` B) and decide there; if the live
-   6" line also runs 10+ points short on 30+ rows, the fix belongs in the most likely number, not in the odds formula.
-3. **Until then, the brief's "(est.)" carries the weight:** when the odds of 6" sit near a GO decision, read them as
-   probably a little low. A wording change to `method.md` §4 would be a full-review PR for Aybars's yes.
+   6" line also runs 10+ points short on 30+ rows, test where the shortfall comes from (most likely number, spread or
+   rounding) before changing anything.

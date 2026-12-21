@@ -13,7 +13,8 @@ process, advocate.
   Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
   normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
   `lines`), and the grading assumes the brief printed exactly that. A slip in a hand-worked tail chance would go unseen,
-  and every brief carries up to eight sites. Proposal: give `band_score.py` a one-line mode (`--brief LO ML HI`, printing
+  and every brief carries up to eight sites. One already has: the Dec 20 brief's A-Basin line (3–12", most likely 7")
+  left out the 18" line, which sits at exactly 1.5× the high end and should show (5%) (ChatGPT, PR 85). Proposal: give `band_score.py` a one-line mode (`--brief LO ML HI`, printing
   the band and odds text) and have the scan call it; full review, since it touches `SCAN.md`. (Claude, Dec 21)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** Dec 21 (branch
   `build/rarity-in-briefs`): the published table (`research-data` `rarity/resort_windows.md`) gives three cuts per

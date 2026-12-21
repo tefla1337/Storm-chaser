@@ -36,6 +36,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          Open there, light review: relabel table (d)'s p90 column (its proposal 1).
          Same reading: run `pipeline/band_score.py` on the live rows and set the band and odds lines beside the
          replay ones (`research/backtest.md`, "Likely band and odds, graded", proposal 2); decide any odds change there.
+         Before that, on Aybars's PC: rerun it on the replays to refresh the withdrawn all-lines Brier scores (PR 85).
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
          of that section (branch `research/event-count-rule`, full review). The pooled test for share cells is parked (Aybars, Dec 19);

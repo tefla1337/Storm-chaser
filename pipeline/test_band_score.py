@@ -56,12 +56,32 @@ def test_labels_need_rows_and_units():
 
 
 def test_odds_label_and_determinism():
-    items = [(i % 15, 0.8, i % 4 == 0) for i in range(60)]   # stated 80%, observed 25%
+    items = [(i % 15, i, 6.0, 0.8, i % 4 == 0) for i in range(60)]   # stated 80%, observed 25%
     c = b.odds_cell(items)
     assert c["label"] == "overstated" and abs(c["diff"] - (0.25 - 0.8)) < 1e-9
     assert b.odds_cell(items)["ci"] == c["ci"]
-    ok = [(i % 15, 0.5, i % 2 == 0) for i in range(60)]
+    ok = [(i % 15, i, 6.0, 0.5, i % 2 == 0) for i in range(60)]
     assert b.odds_cell(ok)["label"] == "consistent"
+
+
+def test_brier_reference_is_per_line():
+    # ChatGPT, PR 85: 6" reached 3 of 4, 12" reached 0 of 4. Pooled share .375 would give .234; per line it is
+    # (4 * .75 * .25 + 0) / 8 = .09375.
+    items = [(i, i, 6.0, 0.5, i < 3) for i in range(4)] + [(i, i, 12.0, 0.2, False) for i in range(4)]
+    c = b.odds_cell(items)
+    assert abs(c["brier_ref"] - 0.09375) < 1e-9
+    assert abs(b.odds_cell(items[:4])["brier_ref"] - 0.1875) < 1e-9   # one line alone: unchanged
+
+
+def test_odds_minimums_count_rows_not_lines():
+    # ChatGPT, PR 85: 10 rows from 10 units with three lines each is 30 lines but 10 rows: counts only, no label
+    items = [(u, u, t, 0.8, False) for u in range(10) for t in (6.0, 12.0, 18.0)]
+    c = b.odds_cell(items)
+    assert c["n"] == 30 and c["rows"] == 10 and c["size"] == "counts" and c["label"] == ""
+    line = b.odds_line("all lines", c)
+    assert "%" not in line and "10 rows" in line   # counts only: no stated share printed
+    many = [(u % 12, u, t, 0.8, False) for u in range(30) for t in (6.0, 12.0)]
+    assert b.odds_cell(many)["size"] == "label"
 
 
 def test_summary_has_no_row_amounts():

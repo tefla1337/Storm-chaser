@@ -14,7 +14,9 @@ committed (acb2778) before this script or any result. In short:
 - Lines 6/12/18 (+24 when hi >= 24), dropped under ml / 2 or over 1.5 * hi; chance = 1 - Phi(z) by side, rounded
   to 5%, held to 5-95%; a line verifies at report >= line.
 - Unit: the replay (batches); site + report window (live). 90% intervals: 10,000 unit resamples, seed 20261221.
-- Under 20 rows: counts only. A label needs 30+ rows from 10+ units; otherwise a share with no label.
+- Under 20 rows: counts only. A label needs 30+ rows from 10+ units; otherwise a share with no label. Rows are
+  forecast rows (an odds cell counts the rows that contribute a line, not the lines).
+- Brier reference: each line's own observed share in the pool, weighted by its line count in a mixed cell.
 """
 import argparse
 import csv
@@ -141,19 +143,23 @@ def band_cell(g):
 
 
 def odds_cell(items):
-    """items: [(unit, stated, verified)]."""
-    by = {}
-    for u, p, v in items:
+    """items: [(unit, row, line, stated, verified)]. The minimums count forecast rows, not lines; the Brier
+    reference is each line's own observed share, so a mixed-line cell weights each line by its line count."""
+    by, rows, per_t = {}, set(), {}
+    for u, r, t, p, v in items:
         by.setdefault(u, []).append((p, v))
+        rows.add(r)
+        per_t.setdefault(t, []).append(v)
     n = len(items)
-    c = {"n": n, "units": len(by), "size": size(n, len(by)), "ci": None, "label": ""}
+    c = {"n": n, "rows": len(rows), "units": len(by), "size": size(len(rows), len(by)), "ci": None, "label": "",
+         "reached": sum(v for *_, v in items)}
     if n:
-        c["stated"] = sum(p for _, p, _ in items) / n
-        c["observed"] = sum(v for _, _, v in items) / n
+        c["stated"] = sum(p for _, _, _, p, _ in items) / n
+        c["observed"] = c["reached"] / n
         c["diff"] = c["observed"] - c["stated"]
-        b = c["observed"]
-        c["brier"] = sum((p - v) ** 2 for _, p, v in items) / n
-        c["brier_ref"] = sum((b - v) ** 2 for _, _, v in items) / n
+        base = {t: sum(vs) / len(vs) for t, vs in per_t.items()}
+        c["brier"] = sum((p - v) ** 2 for _, _, _, p, v in items) / n
+        c["brier_ref"] = sum((base[t] - v) ** 2 for _, _, t, _, v in items) / n
     if c["size"] != "counts":
         c["ci"] = boot(by, lambda gs: sum(v - p for g_ in gs for p, v in g_) / sum(map(len, gs)))
     if c["size"] == "label" and c["ci"]:
@@ -162,13 +168,13 @@ def odds_cell(items):
 
 
 def odds_items(g, pick=lambda t: True):
-    return [(x["unit"], p, v) for x in g for t, p, v in x["lines"] if pick(t)]
+    return [(x["unit"], i, t, p, v) for i, x in enumerate(g) for t, p, v in x["lines"] if pick(t)]
 
 
 def bins_table(items):
     out = []
     for name, a, b in BINS:
-        xs = [(p, v) for _, p, v in items if a - 1e-9 <= p <= b + 1e-9]
+        xs = [(p, v) for _, _, _, p, v in items if a - 1e-9 <= p <= b + 1e-9]
         out.append((name, len(xs), sum(v for _, v in xs)))
     return out
 
@@ -256,9 +262,9 @@ def odds_line(name, c):
     if not c["n"]:
         return f"| {name} | no lines | | | | |"
     if c["size"] == "counts":
-        return (f"| {name} | {c['n']} lines ({c['units']} units) | stated {pct(c['stated'])} | "
-                f"{round(c['observed'] * c['n'])} verified | | counts only |")
-    return (f"| {name} | n={c['n']} ({c['units']} units) | {pct(c['stated'])} | {pct(c['observed'])} | "
+        return (f"| {name} | {c['n']} lines, {c['rows']} rows ({c['units']} units) | | "
+                f"{c['reached']} reached | | counts only |")
+    return (f"| {name} | {c['n']} lines, {c['rows']} rows ({c['units']} units) | {pct(c['stated'])} | {pct(c['observed'])} | "
             f"{100 * c['diff']:+.1f}{ci_txt(c['ci'], True)} | {c['label'] or 'description, no label'} "
             f"(Brier {c['brier']:.3f} vs {c['brier_ref']:.3f}) |")
 
