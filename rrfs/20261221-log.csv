@@ -24,5 +24,12 @@ run_utc,site,part,status,detail
 2026122112,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122112,*,A,fetch,requests=254 MB=115.1
 2026122112,*,A,done,"requests=254 MB=115.1 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026122112,CABTP,B,refused,time axis: 0 readable tick labels
+2026122112,CLN,B,refused,time axis: 0 readable tick labels
+2026122112,CO070,B,refused,time axis: 0 readable tick labels
+2026122112,JHRV,B,refused,time axis: 0 readable tick labels
+2026122112,SCEC2,B,refused,time axis: 0 readable tick labels
+2026122112,SMASS,B,refused,time axis: 0 readable tick labels
+2026122112,STORM,B,refused,time axis: 0 readable tick labels
 2026122112,*,H,fetch,requests=12 MB=6.6
 2026122112,*,H,done,"requests=12 MB=6.6 fetches=1 leads=1,23,24,25"
