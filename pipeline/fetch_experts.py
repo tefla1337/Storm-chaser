@@ -25,7 +25,8 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
   a month, so the day is unambiguous.
   When IEM is down (NWS_GIVE_UP requests in a row fail after their retries) the rest of its requests are
   skipped: at up to 3.5 min per dead request, seven would outlast the workflow step (Dec 21 2026). The next
-  run that reaches IEM catches up from each product's newest saved issue time.
+  normal run that reaches IEM catches up from each product's newest saved issue time (within max_back_days).
+  A --since backfill that gave up does not catch up by itself: dispatch it again with the same date.
   kind and has_long_term are rough tags read from the section headings, for finding things, not for scoring:
     kind (AFD): "update" when the title says UPDATE, a .UPDATE section is present, or the discussion section
       is carried over from an earlier issuance (".DISCUSSION, Issued <earlier time>...", Salt Lake City's
