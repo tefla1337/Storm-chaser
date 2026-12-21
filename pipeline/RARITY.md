@@ -245,7 +245,7 @@ by rule 7. What was decided ("Best 3-, 5- and 7-day totals"):
    before the first run", per W.
 6. **Season check, per W:** each season's best and third-best ranked window (seasons with 3+ ranked windows);
    the table gives the two medians and the season count.
-7. **Forecast use (documented, not wired):** a forecast cycle of 1–3 days is ranked against W = 3, 4–5 days
+7. **Forecast use (read by hand: the scan applies it to the published table, `pipeline/SCAN.md` Think, "Rarity"; no code calls `window_for()`):** a forecast cycle of 1–3 days is ranked against W = 3, 4–5 days
    against W = 5, 6–7 days against W = 7. A longer cycle is ranked by its best 7-day stretch against W = 7, and
    the brief gives the cycle's length beside the label.
 8. **Removed:** the storm-day threshold, the cycle's open and close rules, cycle gap exclusion and flagging, and

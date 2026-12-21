@@ -42,6 +42,8 @@ Dec 11). The sections below give the details for each rung.
     resort's report, or the NBM is beating us there, adjust today's call for it and say so in the live
     call. Ignore it until a slice has ~5 storms.
   - `climo` (weekly): `latest/climo.md`, only when something is at WATCH or higher (see Think)
+  - `research-data` (rerun by hand on Aybars's PC, not on a schedule): `rarity/resort_windows.md`, only when
+    something is at WATCH or higher (see Think, "Rarity"); its run date is at the top
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
   - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored until the Aspen item in `IMPROVE.md` is settled).
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
@@ -280,8 +282,31 @@ value and confidence, ski quality, then the chase call against the Colorado base
 so far. Apply the effort ladder (top of section 1). Rules are defaults, not vetoes: surface a
 possibly great storm as a WATCH rather than filter it out.
 
-**Rarity (for anything at WATCH or higher; Aybars, Dec 11):** a simple read of how rare the cycle is
-in an average season, ski quality first. From `latest/climo.md`: put the forecast in the same units
+**Rarity (for anything at WATCH or higher; Aybars, Dec 11, Dec 17 and Dec 20):** a simple read of how rare
+the cycle is in an average season, ski quality first. At a resort in the resort-window table the two parts
+come from two sources; say which is which.
+
+*How rare: resort snow* (the resorts in `research-data` `rarity/resort_windows.md`; definition and rule 7:
+`pipeline/RARITY.md` §5, "Changed again: fixed windows"). Take the forecast's most-likely total in the resort's
+report (`snow_ml`, the same inches as the forecast log). Pick the window by the forecast cycle's length: 1–3 days
+→ the 3-day table, 4–5 → 5-day, 6–7 → 7-day; a longer cycle uses its best 7-day stretch against the 7-day table,
+and the brief gives the cycle's length beside the label. Compare with that window's cuts under "all complete
+seasons" and say which marks (notable, rare, very rare) the total reaches. At or above a cut means at least that
+tier. Below a cut does not rule that tier out: a forecast is ranked by its own percentile, and between the cut and
+the next smaller window total it can already reach it (illustration on the Alta 5-day shape, Dec 20 run, n = 64: if
+all 58 smaller totals sit below 54.9", then 54.9" against the 55" rare cut ranks p90.6, rare). The table publishes cuts only, so say "just under the rare mark", never "not rare" or "not top 3%".
+The season check adds scale: at or above its median best, "at least the size of the median season's best 5-day
+stretch". Read `snow_lo`–`snow_hi` the same way, in words ("reaches the notable mark, the rare mark at the high end").
+**Stake mismatch:** the table counts each resort's headline, but `snow_ml` is our scored stake (`pipeline/obs.json`
+"reports"). Where they differ (Jackson: Rendezvous Bowl vs a headline that leans to the snowier plot; Steamboat:
+summit vs the mid-mountain headline), rank a headline forecast if the brief has one; otherwise call the read a proxy
+("about the rare mark, on our stake against the resort's headline record") and give no tier. Caveats, in words:
+- the all-seasons set warns the very-rare tier rests on fewer than 3 windows: call very rare a rough mark;
+- the table says a cut changes tier without 2025–26 and the forecast sits near that cut: note it lightly;
+- the table's "windows skipped for gaps" line shows a large share of that resort's windows lost to estimated or
+  missing days (Grand Targhee and Arapahoe Basin in the Dec 20 run): say its tier is less sure.
+
+*What kind of rare, and sites not in that table:* from `latest/climo.md`: put the forecast in the same units
 (Alta: light snow, i.e. snow at ≤10% density, over 3 or 7 days; other targets: cold new snow, i.e.
 settled-depth gain at the SNOTEL on days averaging ≤28 °F, roughly half the forecast upper-mountain
 inches in a cold storm), tier both the ski measure and water, and give one two-part label: how rare,
@@ -289,6 +314,12 @@ and what kind of rare (Aybars, Dec 11). E.g. "rare ski storm", "notable ski stor
 "very rare wet storm (ski quality common)". Never call a big wet storm common: it's rare, just the
 wrong kind. Forecast wind (P6) can knock the ski side down a tier. Don't estimate the chance it's
 the season's best: seasons vary too much for that to be checkable.
+At a resort in the resort-window table, its tier is the "how rare" and the climo tiers say only what kind (ski
+quality vs water, cold vs wet), e.g. "rare at Alta by resort snow; a cold, light-snow storm (water notable)".
+The two sets rank different populations, so their labels may not mean the same (open, `TODO.md`): resort snow stays
+the size reference. When the marks differ, name the measure and window separately (Alta-Collins light snow at Alta,
+SNOTEL cold new snow elsewhere, or water as applicable).
+Neither read is a trip threshold.
 
 **Lookalikes (agreed Dec 13; `cases/INDEX.md`).** Only for a region with a storm within ~7 days.
 Read that region's rows (not the whole file). Match the storm's phases on the left-hand columns:
@@ -378,8 +409,8 @@ and say how close the match is.
      go / I'd save the trip", with the reason, including what spending one of the season's few
      trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
    - **How rare, in conversation (Aybars, Dec 17; no fixed percentile bar):** for a storm worth talking about,
-     give the cycle's rarity at the resort (its percentile, `pipeline/RARITY.md` §5; until that table exists, the
-     climo tier) and think it through in words: what it means in this season so far (snowpack, what's already
+     give the cycle's rarity at the resort (the resort-window marks it reaches, read as in Think, "Rarity";
+     the climo tier where the resort isn't in that table) and think it through in words: what it means in this season so far (snowpack, what's already
      fallen, how many trips are left) and where we are in the season (early: plenty of chances left; late: fewer).
    - **Refundable bookings, casually:** when a Tier 1 or Tier 2 trip is in play, say whether now is a sensible
      time to hold a bed that cancels free, knowing how he travels (`chase-rules.md`: lodging, dog-friendly for

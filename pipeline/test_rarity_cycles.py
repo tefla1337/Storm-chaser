@@ -184,7 +184,7 @@ s1 = rc.summarise([win(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9
 ok(type(s1["median_best"]) is float and s1["median_best"] == 30.0, "h: odd-count medians are floats too")
 ok(s["season_check_left_out"] == ["2022\u201323"], "h: season with <3 listed as left out")
 
-# --- forecast use (rule 7, not wired) ---
+# --- forecast use (rule 7; no code calls window_for, the scan applies it by hand) ---
 ok([rc.window_for(n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 12)] == [3, 3, 3, 5, 5, 7, 7, 7, 7],
    "fc: 1-3 days -> W3, 4-5 -> W5, 6-7 -> W7, longer -> its best 7-day stretch against W7")
 try:
@@ -366,6 +366,13 @@ with tempfile.TemporaryDirectory() as t:
        and (t / "o4" / "resort_windows.md").exists(), "run: a good file prints counts and writes")
 ok(rc.fmt_cut(rc.cuts_for([10.0] * 100)["notable"]) == "none (no member reaches threshold)",
    "g: 100 identical totals: no cut, worded as no member reaching it")
+
+# A forecast just under a cut can already reach that tier (PR 84 review of 8caba08): synthetic, on the Alta 5-day shape, n = 64
+# with 6 windows at or above a 55" rare cut. 54.9" ranks 58/64 = p90.625, rare, so SCAN.md never reads "not rare"
+# off the cuts alone.
+A64 = [6.0 + 0.75 * i for i in range(58)] + [55.0, 56.0, 60.0, 65.0, 74.0, 80.0]
+ok(rc.cuts_for(A64)["rare"] == 55.0 and rc.rank(54.9, A64) == 90.625 and rc.label(54.9, A64) == "rare",
+   "g: just under the rare cut ranks rare (Alta 5-day shape)")
 
 if FAILS:
     print(f"rarity_cycles: {len(FAILS)} failed")

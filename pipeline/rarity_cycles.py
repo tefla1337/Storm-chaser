@@ -15,7 +15,8 @@ Standard library only; runs on native Windows Python (pathlib, utf-8 with or wit
 category counts to stdout, stops (nonzero, nothing written) when a file has no report morning, and otherwise
 writes resort_windows.md and resort_windows.json to --out, which may not sit inside any directory named "private".
 --today YYYY-MM-DD sets the run date (tests).
-rank(total, totals), label(total, totals) and window_for(days) are for the scan to use later; nothing calls them yet.
+rank(total, totals), label(total, totals) and window_for(days) mirror the rules; no code calls them. The scan reads
+the published table by hand (pipeline/SCAN.md Think, "Rarity").
 The script keeps its old name (rarity_cycles.py) so the run steps on Aybars's PC do not change.
 """
 import argparse
@@ -208,7 +209,7 @@ def gap_skips(days, W, seasons):
 def window_for(length_days):
     """Which window a forecast cycle is ranked against (RARITY.md §5, "Changed again: fixed windows", rule 7):
     1–3 days -> 3, 4–5 -> 5, 6 or more -> 7. A cycle longer than 7 days is ranked by its best 7-day stretch, and
-    the brief gives the cycle's length beside the label. Not wired: nothing calls it yet."""
+    the brief gives the cycle's length beside the label. No code calls it; the scan applies the rule by hand."""
     if length_days < 1:
         raise ValueError("a forecast cycle is at least 1 day")
     return 3 if length_days <= 3 else 5 if length_days <= 5 else 7

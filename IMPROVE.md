@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** Dec 21 (branch
+  `build/rarity-in-briefs`): the published table (`research-data` `rarity/resort_windows.md`) gives three cuts per
+  resort and window, so a brief can say "rare, top 10%" but not "about the 95th percentile", which is what Aybars
+  asked for on Dec 17 ("How rare, in conversation"). The gap check also shows Aspen Highlands and Copper losing about
+  a fifth of 5- and 7-day windows, close behind Targhee and A-Basin, but only those two are flagged. Proposal: at the
+  next rarity rerun, publish each resort's ranked totals as deciles (aggregates, no dates) so the brief can place a
+  forecast between cuts, and name every resort above a fixed gap share instead of two by name; full review, a
+  definition change for Aybars's yes. (Claude, Dec 21)
 - [accuracy] **The batch 2 scorer prints coverage in whole percents where its "too narrow" label turns on a decimal.**
   Dec 20 (replay-data `batch2/score/summary.md`, 87c4f41): the formula's range is labelled too narrow at "71% 90% [63%,
   80%]"; the upper end is 79.6% (the reading's recount), so the label and the printed interval look at odds, and the

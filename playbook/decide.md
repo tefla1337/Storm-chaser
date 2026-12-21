@@ -51,5 +51,5 @@ and say which rule you're overriding and why. Surfacing a maybe-great storm beat
 ## 6. Make the call
 Brief format (`method.md`): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
 window, what would change it, sources leaned on. Compare against the Colorado baseline and the
-season so far (`live/season-*.md`). At WATCH and up, add the two-part rarity read from the `climo`
-branch (how rare, and what kind: "rare ski storm" vs "rare wet storm, ski quality common"). Log it in `live/` if it could change a decision.
+season so far (`live/season-*.md`). At WATCH and up, add the two-part rarity read (`pipeline/SCAN.md`,
+"Rarity"): how rare from the resort-window table, what kind from `climo` ("rare ski storm" vs "rare wet storm"). Log it in `live/` if it could change a decision.
