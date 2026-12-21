@@ -1947,3 +1947,60 @@ front of the decision to add the band (PR 74 cites it), so batch 1 is not indepe
 Batch 2's forecasts were made with a playbook that already held §4 (pb-33247b4 includes PR 74), so the forecaster
 could see how its low and high would be turned into a band; batch 2 is independent of the rule's design, not of the
 rule. Live rows are the only unseen test and are expected to be too few to read.
+
+### Results (computed after acb2778; every statement is a description, none a finding)
+
+**What it changes for Aybars: nothing today.** The likely band behaves as an even-chance band on both replay
+batches. The odds run low: the report reached 6" more often than the brief's odds said, by about 10 to 14 points,
+in both batches. Live rows are far too few to read. No rule changes from this; proposals below.
+
+Run: `python pipeline/band_score.py --main . --rd <replay-data at 87c4f41> --resort private/… --resort private/…`.
+n is graded rows; units are replays (batches) and site report windows (live).
+
+**Which rows apply.** About half the replay rows get "band and odds n/a": batch 1 main set 117 of 184 graded rows
+(most likely 0: 75, low 0: 42), batch 2 152 of 313 (99, 53). Of those n/a rows, 4 (batch 1) and 1 (batch 2)
+reported 6"+. Shape rows graded: batch 1 67 (25 replays), batch 2 161 (47 replays), live 5 (5 windows); the
+surprise set's 21 shape rows are left out (outcome-selected).
+
+| Band, inside (90% interval) | Below | Above | Label |
+|---|---|---|---|
+| Batch 1: 56.7% [46.1, 68.0], n=67 (25) | 14.9% | 28.4% | consistent with 50% |
+| Batch 1, not recognised: 55.8% [42.1, 69.2], n=43 (19) | 16.3% | 27.9% | consistent with 50% |
+| Batch 2: 56.5% [50.0, 63.0], n=161 (47) | 13.7% | 29.8% | consistent with 50% |
+| Batch 2, not recognized and not in-sample: 63.6%, n=22 (6) | 4.5% | 31.8% | no label (6 units) |
+| Live: 3 of 5 (5 windows) | 1 | 1 | counts only |
+
+| Odds: observed − mean stated, points (90%) | Batch 1 (main) | Batch 2 |
+|---|---|---|
+| 6"+ | +10.3 [+0.8, +18.2]; 41.2% stated, 51.6% reached; n=64 (25): **understated** | +14.0 [+7.5, +20.6]; 38.7% → 52.7%; n=146 (45): **understated** |
+| 12"+ | +7.5 [−1.2, +17.2]; n=55 (24): consistent | +6.1 [+0.3, +11.8]; n=122 (44): **understated** |
+| 18"+ | +4.3 [−4.8, +15.9]; n=23 (16): no label | −4.6 [−10.1, +1.5]; n=60 (33): consistent |
+| 24"+ | no lines | 3 of 12 reached (10): counts only |
+| All lines | +8.3 [+2.2, +14.4]; n=142 (25): **understated** | +7.4 [+2.6, +12.2]; n=340 (47): **understated** |
+| All lines, sensitivity rows | +9.0 [+0.3, +18.0]; n=94 (19) | +9.0 [+4.2, +12.1]; n=44 (6): no label |
+
+Brier score of the stated odds against the pool's own observed share (a reference that saw the answers), all
+lines: batch 1 0.184 vs 0.224, batch 2 0.167 vs 0.228. By stated chance, all lines (reached of lines): batch 1
+5–20% 16 of 83, 25–45% 11 of 27, 50% 5 of 10, 55–75% 11 of 17, 80–95% 5 of 5; batch 2 25 of 187, 37 of 76,
+15 of 20, 23 of 37, 19 of 20. Live: 6 lines from 5 windows, stated 16.7% on average, 1 reached: counts only.
+
+**Reading.** Both pools point the same way: inside the band a little over half the time, with misses about two
+to one above the band rather than below, and the odds of reaching a line short by about 7 to 8 points over all
+lines (10 to 14 at 6"). That is the same lean as the 80% range (batch 1's misses were mostly above the top): the
+shape is fine, the middle sits low. These are descriptions. The forecaster recognised most replayed storms
+(batch 1: 45 of 48 named the season, 11 said they recognised it; batch 2: 40 of 60 recognized), there is no
+season-by-season check, and batch 1 was in front of the decision to add the band. Batch 2 is independent of the rule's design (no number was
+fitted), not of the forecaster knowing the rule. The rows not recognized agree in direction but are few (batch 2: 6
+replays).
+
+**Limits.** Replay rows are leads 1 and 2 (day 1, days 2–3) and resort headlines, not live stakes; live rows
+cover up to five days. The band is graded as the brief shows it, rounded to whole inches, which widens small bands.
+Half the replay rows get no band or odds at all, so these numbers say nothing about light or dry calls.
+
+### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
+1. **Keep the band as it is.** Nothing here asks for a change.
+2. **Don't retune the odds on these rows.** A shift fitted to recognized replays would tune to memory. Instead,
+   grade the live rows with this script at the first scorecard reading (`TODO.md` B) and decide there; if the live
+   6" line also runs 10+ points short on 30+ rows, the fix belongs in the most likely number, not in the odds formula.
+3. **Until then, the brief's "(est.)" carries the weight:** when the odds of 6" sit near a GO decision, read them as
+   probably a little low. A wording change to `method.md` §4 would be a full-review PR for Aybars's yes.

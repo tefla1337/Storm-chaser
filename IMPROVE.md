@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The brief works out the band and odds by hand, so what Aybars reads is not checked against the rule.**
+  Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
+  normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
+  `lines`), and the grading assumes the brief printed exactly that. A slip in a hand-worked tail chance would go unseen,
+  and every brief carries up to eight sites. Proposal: give `band_score.py` a one-line mode (`--brief LO ML HI`, printing
+  the band and odds text) and have the scan call it; full review, since it touches `SCAN.md`. (Claude, Dec 21)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** Dec 21 (branch
   `build/rarity-in-briefs`): the published table (`research-data` `rarity/resort_windows.md`) gives three cuts per
   resort and window, so a brief can say "rare, top 10%" but not "about the 95th percentile", which is what Aybars
