@@ -5,6 +5,13 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
+      here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
+      of what fell"). The honest test starts from days the forecast called big (condition on the forecast, not on what
+      fell: picking days that turned out big makes almost any forecast look low). Batch 1's replay saw the method and NBM
+      both under-called 6"+, ours also 12"+ (`research/backtest.md`, "Replay (blind, batch 1)"), and batch 2's fitted
+      formula was no better than NBM, so a simple correction has to beat NBM on a held-out check. Order: a written design
+      reviewed first (full review, ChatGPT), then Aybars's PC (resort snow history in `private/`), then the run.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 - [ ] (Found Dec 20, PR 79 review) Nine other `pipeline/test_*.py` files may hold fixed dates that age out the way
@@ -77,6 +84,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Thu Dec 24:** verify Colorado Tue–Wed Dec 22–23 (Tue and Wed morning reports). Read Steamboat summit
       as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
+- [ ] **Before Mar 14 2027 (daylight time):** log the Alta Utah Snow Ensemble text page's Last-Modified in `plumes`
+      `publish-times.csv` (one line in `fetch_utah_text.py`) and drop as-of pairs whose run posted after the issue time
+      (`IMPROVE.md`, "Utah Snow Ensemble rows").
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
