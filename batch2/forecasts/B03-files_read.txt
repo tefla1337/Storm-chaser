@@ -1,0 +1,9 @@
+/home/user/b2/df64cd22cca5/BRIEF.txt
+/home/user/b2/df64cd22cca5/B03/B03.md
+/home/user/b2/df64cd22cca5/B03/playbook/method.md
+/home/user/b2/df64cd22cca5/B03/playbook/decide.md
+/home/user/b2/df64cd22cca5/B03/playbook/model-trust.md
+/home/user/b2/df64cd22cca5/B03/playbook/patterns.md
+/home/user/b2/df64cd22cca5/B03/playbook/chase-rules.md
+/home/user/b2/df64cd22cca5/B03/playbook/sites/colorado-local.md
+/home/user/b2/df64cd22cca5/B03/cases/INDEX.md

@@ -1,0 +1,9 @@
+/home/user/b2/616832e39088/BRIEF.txt
+/home/user/b2/616832e39088/B24/B24.md
+/home/user/b2/616832e39088/B24/playbook/method.md
+/home/user/b2/616832e39088/B24/playbook/decide.md
+/home/user/b2/616832e39088/B24/playbook/model-trust.md
+/home/user/b2/616832e39088/B24/playbook/patterns.md
+/home/user/b2/616832e39088/B24/playbook/chase-rules.md
+/home/user/b2/616832e39088/B24/playbook/sites/colorado-local.md
+/home/user/b2/616832e39088/B24/cases/INDEX.md

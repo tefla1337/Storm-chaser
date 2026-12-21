@@ -1,0 +1,11 @@
+/home/user/b2/b93be3959926/BRIEF.txt
+/home/user/b2/b93be3959926/B59/B59.md
+/home/user/b2/b93be3959926/B59/playbook/method.md
+/home/user/b2/b93be3959926/B59/playbook/decide.md
+/home/user/b2/b93be3959926/B59/playbook/model-trust.md
+/home/user/b2/b93be3959926/B59/playbook/patterns.md
+/home/user/b2/b93be3959926/B59/playbook/chase-rules.md
+/home/user/b2/b93be3959926/B59/playbook/sites/alta-snowbird.md
+/home/user/b2/b93be3959926/B59/cases/INDEX.md
+/home/user/b2/b93be3959926/B59/cases/utah/utah-2017-02-06.md
+/home/user/b2/b93be3959926/B59/cases/utah/utah-2019-02-02.md

@@ -1,0 +1,9 @@
+/home/user/b2/7ab42d698350/BRIEF.txt
+/home/user/b2/7ab42d698350/B50/B50.md
+/home/user/b2/7ab42d698350/B50/playbook/method.md
+/home/user/b2/7ab42d698350/B50/playbook/decide.md
+/home/user/b2/7ab42d698350/B50/playbook/model-trust.md
+/home/user/b2/7ab42d698350/B50/playbook/patterns.md
+/home/user/b2/7ab42d698350/B50/playbook/chase-rules.md
+/home/user/b2/7ab42d698350/B50/playbook/sites/jackson.md
+/home/user/b2/7ab42d698350/B50/cases/INDEX.md

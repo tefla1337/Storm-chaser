@@ -1,0 +1,321 @@
+replay_id,issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,method,inputs
+B01,day 0,JHRV,day 1,day 1,0.2,0.0,0.6,12,medium,replay,cold wave in NW flow; HRRR and NBM 0.8-0.9in trend up; most water falls day 0 so gauge day 1 is the tail,7,19,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B01,day 0,JHRV,day 2,day 3,0.3,0.0,0.8,3.5,low,replay,light NW flow under building ridge; bowl runs low in WNW; IFS dry GEM wet,1,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B01,day 0,GTFM,day 1,day 1,0.3,0.1,0.7,11,medium,replay,HRRR 0.73in NBM 0.67in; SW flow at peak then NW tail favors Targhee,6,18,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B01,day 0,GTFM,day 2,day 3,0.4,0.1,1.1,6,low,replay,NW flow leftovers favor west side; GEM much wetter than IFS and HRRR,2,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B02,day 0,JHRV,day 1,day 1,0.1,0,0.3,9,medium,replay,trough passage day 0 afternoon peak; NBM 10.7in HRRR 0.9in water globals low; bowl ratio ~12-14:1; water mostly falls before midnight so gauge day 1 small,5,15,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B02,day 0,JHRV,day 2,day 3,0.1,0,0.3,1.5,medium,replay,tapering showers day 1 morning plus weak shortwave day 2; ridging day 3,0,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B02,day 0,GTFM,day 1,day 1,0.1,0,0.3,10,medium,replay,same trough; flow turns W-NW behind axis favors Targhee; NBM 9.2in HRRR 10-11in; 7 am report catches tail,5,16,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B02,day 0,GTFM,day 2,day 3,0.1,0,0.3,2,medium,replay,NW-flow leftovers day 1 plus weak shortwave day 2; lean above NBM 1.2in for orographic tail,0,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,STORM,day 1,day 1,0.2,0.0,0.4,0,medium,replay,wave arrives after the 5 am report; water falls during day 1; NW flow lean above NBM,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,STORM,day 2,day 3,0.05,0.0,0.2,3.5,medium,replay,all on day 2 morning; cold NW shortwave; summit ran above blend in lookalikes; day 3 dry,1,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,CABTP,day 1,day 1,0.1,0.0,0.3,0,medium,replay,dry through 5 am day 1; light snow late morning to evening day 1,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,CABTP,day 2,day 3,0.0,0.0,0.1,2.5,low,replay,all on day 2 morning; HRRR Berthoud 2.8 vs NBM 0.4; NW flow over-delivers here,0.5,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,SCEC2,day 1,day 1,0.15,0.0,0.3,0,medium,replay,dry through 5 am day 1; HRRR 0.2 at both gauges for day 1,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,SCEC2,day 2,day 3,0.0,0.0,0.1,3,medium,replay,all on day 2 morning; HRRR 3.3 NBM 1.9; cold high-ratio snow,1,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,CO070,day 1,day 1,0.1,0.0,0.2,0,medium,replay,dry through 5 am day 1; light snow during day 1,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,CO070,day 2,day 3,0.0,0.0,0.1,2,medium,replay,all on day 2 morning; HRRR 2.3 NBM 1.3,0.5,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,SMASS,day 1,day 1,0.05,0.0,0.2,0,medium,replay,dry; wave passes north; HRRR gives the gauges more than NBM,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B03,day 0,SMASS,day 2,day 3,0.0,0.0,0.1,0.5,medium,replay,fringe of a northern wave; NBM 0.1 HRRR 0.2; NWS 1-3 general,0,2.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B04,day 0,JHRV,day 1,day 1,0.0,0.0,0.2,6,medium,replay,AR tail day 0 dense 7-9:1 at 700mb -1C; ~0.7in water in window; gauge day 1 near dry as ridge builds,3,12,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B04,day 0,JHRV,day 2,day 3,0.9,0.4,1.8,3,low,replay,day 2 dry; warm-front wave from day 2 evening snow level ~8000 ft dense; onset timing sets day 3 report,0.5,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B04,day 0,GTFM,day 1,day 1,0.1,0.0,0.3,5,medium,replay,AR tail day 0 wet snow near 6-8:1 at 8800 ft; WSW flow favors east side; gauge day 1 near dry,2,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B04,day 0,GTFM,day 2,day 3,1.1,0.5,2.3,4,low,replay,day 2 dry; warm wave from day 2 evening; plot near the snow line so low ratio; timing risk,1,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,STORM,day 1,day 1,0.5,0.2,0.95,3,low,replay,closed low tracks south; HRRR cut to 2in NBM 4.7in; water is day-1 evening AR wave at Tower,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,STORM,day 2,day 3,1.4,0.7,2.4,15,medium,replay,AR shortwave W flow favors Park Range; NBM 18in HRRR 9-13in first night; mild so ~12:1,8,25,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,CABTP,day 1,day 1,0.15,0.03,0.35,3,low,replay,light showers fighting dry layer; HRRR 4in NBM 2in; mild dense,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,CABTP,day 2,day 3,0.4,0.15,0.8,5,low,replay,BOU quick 2-4in day-1 evening then weaker rounds; W flow not NW,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,SCEC2,day 1,day 1,0.15,0.03,0.35,3,low,replay,HRRR 5in globals 0.25in water NBM 1.7in; weak forcing,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,SCEC2,day 2,day 3,0.4,0.15,0.8,5,low,replay,2-4in with day-1 evening wave then light rounds,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,CO070,day 1,day 1,0.15,0.03,0.35,2,low,replay,NBM 1in HRRR 2in; least favored today,0.5,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,CO070,day 2,day 3,0.45,0.15,0.9,6,low,replay,W flow near Vail Pass does a bit better than Divide; NBM 6in HRRR 5in first night,3,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,SMASS,day 1,day 1,0.15,0.03,0.35,3,low,replay,HRRR steady 3.5in NBM 2.3in GJT 2-5in; stake window unconfirmed,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B05,day 0,SMASS,day 2,day 3,0.45,0.15,0.85,6,low,replay,GJT 3-6in central for wave 1 then lesser round; NBM 5.5in,2.5,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B06,day 0,JHRV,day 1,day 1,0.0,0.0,0.1,3,medium,replay,cold front day 0 snow ends by 11 pm; HRRR 0.24 in at ~13:1 trimmed for bowl; water day is after the storm,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B06,day 0,JHRV,day 2,day 3,0.6,0.2,1.2,2,low,replay,day 2 dry; fast front day 2 night ~2 in by day 3 report; water counts day 3 daytime onset of next storm,0,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B06,day 0,GTFM,day 1,day 1,0.0,0.0,0.1,5,medium,replay,W to NW flow favors Targhee; HRRR and NBM agree ~0.3 in and 4.5 in; water day is after the storm,2.5,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B06,day 0,GTFM,day 2,day 3,0.7,0.25,1.5,3.5,low,replay,day 2 dry; front day 2 night 3-4 in by 7 am day 3; water counts day 3 onset; GEM wet outlier is the upside,0.5,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,STORM,day 1,day 1,0.15,0,0.4,1,medium,replay,snow starts near midnight in north flow; HRRR near dry vs NBM p50 0.3,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,STORM,day 2,day 3,0.7,0.3,1.3,5,low,replay,day 2 showers ~1.5 plus onset of day 3 storm overnight; timing of onset is the swing,1.5,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,CABTP,day 1,day 1,0.2,0.1,0.5,0.5,medium,replay,only a few hours before report; bulk falls after 5 am,0,2,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,CABTP,day 2,day 3,0.3,0.1,0.7,3,medium,replay,day 1 daytime trough snow lands in day 2 report; HRRR 3 in vs NBM 1; no orographics,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,SCEC2,day 1,day 1,0.15,0,0.4,0,medium,replay,pre-dawn flurries only,0,1.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,SCEC2,day 2,day 3,0.3,0.1,0.6,2.5,medium,replay,day 1 daytime showers ~2 then little before day 3 report,0.5,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,CO070,day 1,day 1,0.1,0,0.3,0,medium,replay,pre-dawn flurries only,0,1.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,CO070,day 2,day 3,0.3,0.1,0.6,2.5,low,replay,HRRR and NBM light day 1; convective showers could beat; next wave starts late day 2 night,0.5,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,SMASS,day 1,day 1,0.05,0,0.2,0,medium,replay,dry until near dawn,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B07,day 0,SMASS,day 2,day 3,0.3,0.1,0.6,2,low,replay,spotty day 1 showers plus day 3 onset; stake window unconfirmed,0,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,STORM,day 1,day 1,0.3,0.1,0.6,2.5,medium,replay,lingering light snow today plus weak wave tonight; water is calendar day 1 showers; lean above NBM at summit,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,STORM,day 2,day 3,0.1,0,0.3,5,low,replay,cold unstable NW flow showers day 1 pm and night; HRRR and GFS above NBM; day 3 near dry,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,CABTP,day 1,day 1,0.2,0,0.4,1,medium,replay,trough exits; minor lingering snow; water is day 1 orographic showers,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,CABTP,day 2,day 3,0.05,0,0.2,3,low,replay,NW flow convective showers day 1 into early day 2; north-central can beat the blend; dry after,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,SCEC2,day 1,day 1,0.2,0,0.4,1,medium,replay,minor lingering snow today; water is day 1 showers,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,SCEC2,day 2,day 3,0.05,0,0.2,3,low,replay,NW flow showers day 1 pm; HRRR 6 in vs NBM 2 in; called between,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,CO070,day 1,day 1,0.15,0,0.4,1.5,low,replay,HRRR 06z puts a 5 in shower cell here today; NBM 1 in; wide range,0,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,CO070,day 2,day 3,0.05,0,0.2,2.5,low,replay,NW flow showers day 1 pm; placement uncertain; dry after,0.5,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,SMASS,day 1,day 1,0.1,0,0.3,1,low,replay,light lingering snow this morning; stake window unconfirmed,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B08,day 0,SMASS,day 2,day 3,0.05,0,0.2,2,low,replay,NW flow favors north not Elks; GJT 1 to 3 in; clear day 2,0.5,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,STORM,day 1,day 1,0.0,0.0,0.1,2,medium,replay,cold NW-flow showers today end by sunrise day 1; summit stake and high SLR lean above NBM 0.6in; water day is after shutoff,0,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,STORM,day 2,day 3,0.1,0.0,0.4,0,medium,replay,ridge and dry both mornings; water only if arctic front arrives before midnight day 3 (NBM evening 0.12 IFS faster),0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,CABTP,day 1,day 1,0.0,0.0,0.1,1,medium,replay,weak wave in N-NW flow BOU says an inch or so; HRRR 0.02-0.06 water at very high SLR,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,CABTP,day 2,day 3,0.1,0.0,0.4,0,medium,replay,dry mornings under ridge; water only from front onset late day 3 timing uncertain,0,0.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,SCEC2,day 1,day 1,0.0,0.0,0.1,0.5,medium,replay,flurries from weak wave; models 0.00-0.02 water; NW-flow fluff upside,0,2,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,SCEC2,day 2,day 3,0.05,0.0,0.3,0,medium,replay,dry mornings; water only from front onset evening day 3,0,0.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,CO070,day 1,day 1,0.0,0.0,0.1,0,medium,replay,weakest flow of the Divide sites (4-5 kt); flurries at most,0,1.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,CO070,day 2,day 3,0.05,0.0,0.3,0,medium,replay,dry mornings; water only from front onset evening day 3,0,0.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,SMASS,day 1,day 1,0.0,0.0,0.1,0,medium,replay,all guidance dry; stray shower on north-facing Elks only; stake window unconfirmed,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B09,day 0,SMASS,day 2,day 3,0.0,0.0,0.15,0,high,replay,dry under ridge; front reaches Elks after midnight day 3,0,0.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B10,day 0,JHRV,day 1,day 1,0,0,0,0,high,replay,record ridge; every model and NBM p90 dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B10,day 0,JHRV,day 2,day 3,0,0,0.1,0,medium,replay,dry day 2; weak moisture-starved front late day 2 into day 3; NBM p90 0.05 IFS 0.06; warm air high snow level,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B10,day 0,GTFM,day 1,day 1,0,0,0,0,high,replay,record ridge; every model and NBM p90 dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B10,day 0,GTFM,day 2,day 3,0,0,0.1,0,medium,replay,dry day 2; weak front from the NW late day 2 into day 3; west side slightly favored; a shower could leave a dusting,0,1.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B11,day 0,CLN,day 1,day 1,1.2,0.5,2.0,2,medium,replay,onset late evening; latest HRRR slower (1in) vs NBM 3in; water is calendar day 1 warm-advection NW flow,0,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B11,day 0,CLN,day 2,day 3,1.2,0.5,2.4,28,medium,replay,dense warm-advection snow then cold NW finish; HRRR 17in day 2 alone; NBM 35in; SLR ~9-11 then higher; upside if NW flow lingers,16,44,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B12,day 0,JHRV,day 1,day 1,0.7,0.4,1.1,2,medium,replay,lull day: morning NW showers then next wave after 11 pm; water is calendar day 1 onset of W-flow storm HRRR over NBM,0.5,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B12,day 0,JHRV,day 2,day 3,0.9,0.5,1.5,17,medium,replay,long W-flow Pacific feed under jet; NBM 16.6 in HRRR 16 in for day 2 alone; bowl ratio ~12:1 so water leaned high snow near NBM,10,29,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B12,day 0,GTFM,day 1,day 1,0.9,0.5,1.4,3,medium,replay,post-frontal NW showers favor Targhee plus 2 h of onset before 7 am; NBM 5.3 in looks high vs HRRR,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B12,day 0,GTFM,day 2,day 3,0.9,0.5,1.7,21,medium,replay,NBM 22 in HRRR 16 in day 2 alone GEM far wetter; lean high on orographic west side,13,34,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B13,day 0,CLN,day 1,day 1,0.5,0.2,1.0,5,medium,replay,light prefrontal SW then front near midnight; only ~4 h postfrontal before 4 am report; between HRRR 4.6 and NBM 7.6,2,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B13,day 0,CLN,day 2,day 3,0.1,0,0.4,9,low,replay,cold NW orographic day 1 daytime lands in day 2 report; lean above NBM 5.6 and HRRR 2; upside if NW flow lasts or lake band; nearly all on day 2,4,19,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B14,day 0,JHRV,day 1,day 1,0.6,0.3,1.0,9,medium,replay,first wave SW flow -9C; NBM 8in HRRR 12in; lull tonight; bowl ratio ~13:1,5,15,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B14,day 0,JHRV,day 2,day 3,1.5,0.8,2.4,20,medium,replay,moist westerly train; NBM 22in on 1.7in water; orographic lean vs bowl low ratio; day 3 warming,11,32,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B14,day 0,GTFM,day 1,day 1,0.6,0.3,1.0,8,medium,replay,NBM 6in HRRR 12in GEM wet; SW flow favors east side so middle of spread,4,14,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B14,day 0,GTFM,day 2,day 3,1.7,0.9,2.7,17,medium,replay,NBM 16in on 1.3in water; westerly orographic lean high; wide for wave timing,9,28,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B15,day 0,CLN,day 1,day 1,0.0,0.0,0.1,1,medium,replay,weak dry NW-flow shortwave today-tonight; CAMs near dry; 20:1 fluff upside in LCC per NWS,0,3.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B15,day 0,CLN,day 2,day 3,0.0,0.0,0.1,0,high,replay,cold dry continental air; all guidance zero; only a lingering flurry early day 1,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B16,day 0,JHRV,day 1,day 1,0.6,0.3,1.0,0.5,medium,replay,snow starts near or after report time; water is the day-1 frontal wave at Phillips Bench,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B16,day 0,JHRV,day 2,day 3,1.0,0.4,1.7,11,medium,replay,front day 1 lands in day-2 report ~7-8in then next trough onset ~3-4in; water mostly day 3,6,19,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B16,day 0,GTFM,day 1,day 1,0.5,0.2,0.9,0.5,medium,replay,snow starts near report time; water is the day-1 frontal wave,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B16,day 0,GTFM,day 2,day 3,0.9,0.4,1.7,10,low,replay,front ~6in plus trough onset to 7 am ~4in; upside if flow turns WNW,5,18,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B17,day 0,JHRV,day 1,day 1,0.5,0.2,1.0,14,medium,replay,cold front + jet streak peak 8pm-3am; snow window catches whole storm; water day only the after-midnight tail + showers,8,23,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B17,day 0,JHRV,day 2,day 3,0.1,0,0.35,4,low,replay,cold showery leftovers mostly day 1 daytime; ridge by day 3; HRRR above NBM,1,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B17,day 0,GTFM,day 1,day 1,0.6,0.2,1.1,13,medium,replay,same front; SW flow favors JHMR slightly but cold high ratio at Targhee; water day is post-midnight part,7,21,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B17,day 0,GTFM,day 2,day 3,0.1,0,0.4,5,low,replay,post-frontal W-NW showers favor Targhee; lean above NBM toward HRRR,1,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B18,day 0,JHRV,day 1,day 1,0,0,0,0,high,replay,dry ridge day; NBM HRRR and globals all zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B18,day 0,JHRV,day 2,day 3,0.1,0,0.4,1.5,low,replay,arctic front in north flow favors east of Divide; Tetons on the fringe; NBM 1.0in; cold fluff or a band is the upside,0,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B18,day 0,GTFM,day 1,day 1,0,0,0.1,0,high,replay,dry ridge day; all guidance zero; 0.1 top is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B18,day 0,GTFM,day 2,day 3,0.1,0,0.4,2,low,replay,arctic front in north flow; light fringe snow; NBM 1.3in; high ratio in arctic air or a frontal band is the upside,0,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,STORM,day 1,day 1,0.2,0,0.5,0,high,replay,dry to 5 am day 1; water is day-1 afternoon-evening onset ahead of front,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,STORM,day 2,day 3,0.9,0.4,1.6,12,medium,replay,closed low over NW Colorado favors Park Range; leaned above NBM 9.7 on HRRR and summit lookalikes,6,20,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,CABTP,day 1,day 1,0.1,0,0.3,0,high,replay,dry to 5 am day 1; light evening onset only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,CABTP,day 2,day 3,0.75,0.35,1.3,9,medium,replay,bulk day 2 daytime in cooling NW flow; NBM 9.4; family split on low track,4,16,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,SCEC2,day 1,day 1,0.1,0,0.25,0,high,replay,dry to 5 am day 1; light evening onset only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,SCEC2,day 2,day 3,0.6,0.25,1.1,7,medium,replay,NBM 6.4 nudged up for cold NW flow ratios; bulk day 2 daytime,3,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,CO070,day 1,day 1,0.05,0,0.2,0,high,replay,dry to 5 am day 1; little before midnight,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,CO070,day 2,day 3,0.4,0.15,0.8,5,medium,replay,NBM 3.7 lowest of the Divide sites; HRRR front wetter; modest upside,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,SMASS,day 1,day 1,0.1,0,0.3,0,high,replay,dry to 5 am day 1; prefrontal SW showers late day 1,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B19,day 0,SMASS,day 2,day 3,0.35,0.1,0.7,4,low,replay,south of best forcing; NBM 3.3 IFS wetter GEM drier; stake window unconfirmed,1.5,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B20,day 0,JHRV,day 1,day 1,0.2,0.0,0.5,2,low,replay,tail of warm windy W-flow storm; latest HRRR nearly dry vs NWS lingering snow; dense ~9:1,0,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B20,day 0,JHRV,day 2,day 3,0.0,0.0,0.2,3,medium,replay,all on day 2 report: weak cold front day 1 with cooling WNW flow; day 3 dry under ridge; water mostly falls on calendar day 1,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B20,day 0,GTFM,day 1,day 1,0.2,0.0,0.6,2,low,replay,lingering W-flow showers day 0; globals wetter than NBM and HRRR; front water lands calendar day 1,0,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B20,day 0,GTFM,day 2,day 3,0.0,0.0,0.2,3.5,medium,replay,front plus WNW orographic favors Targhee; lean above NBM 0.9in; GEM upside; day 3 dry,1,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B21,day 0,CLN,day 1,day 1,0.0,0.0,0.1,3,medium,replay,grazing shortwave front day 0 afternoon-evening; NBM 0.21in/2.7in HRRR 0.16in/2.0in NWS 1-3in; lean slightly high for LCC orographics; snow ends before midnight so day-1 gauge water near zero,1,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B21,day 0,CLN,day 2,day 3,0.0,0.0,0.05,0,high,replay,ridge rebuilds dry and warm; all guidance zero; only a stray flurry after the day-1 report,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,STORM,day 1,day 1,0.6,0.3,1.1,0,high,replay,dry before 5 am day 1; front water lands 11 am to midnight day 1 at Tower,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,STORM,day 2,day 3,0.6,0.25,1.2,14,medium,replay,front plus NW flow leftovers; NBM snow 15.7 HRRR 10 to 11; summit stake ran high in lookalikes,8,24,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,CABTP,day 1,day 1,0.25,0.1,0.5,0,high,replay,dry before 5 am day 1; NBM and HRRR 0.25 to 0.30 for the front,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,CABTP,day 2,day 3,0.2,0.05,0.45,5,medium,replay,fast front favors west of Divide; NW flow day 2 to 3 adds a little; BOU 4 to 8,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,SCEC2,day 1,day 1,0.3,0.1,0.55,0,high,replay,dry before 5 am day 1; HRRR 0.29 Grizzly 0.45 Loveland; NBM 0.30,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,SCEC2,day 2,day 3,0.2,0.05,0.4,5.5,medium,replay,NBM snow 6.0 HRRR 5.1; light NW flow showers after,2.5,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,CO070,day 1,day 1,0.3,0.1,0.55,0,high,replay,dry before 5 am day 1; HRRR 0.41 NBM 0.28,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,CO070,day 2,day 3,0.15,0,0.35,6,medium,replay,NBM snow 7.1 HRRR 5.6; little after the front,3,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,SMASS,day 1,day 1,0.35,0.15,0.65,0,high,replay,dry before 5 am day 1; HRRR 0.47 to 0.56 at gauges vs NBM 0.26,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B22,day 0,SMASS,day 2,day 3,0.1,0,0.3,4.5,low,replay,front ends early here; stake window unconfirmed (4 pm clear) so low side open,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,STORM,day 1,day 1,0.2,0.0,0.5,3,medium,replay,north edge of SW-flow front; NBM 4.4 HRRR 2.6 globals 0.14-0.26 water,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,STORM,day 2,day 3,0.2,0.0,0.5,3,low,replay,tail then cold NW shortwave day 2; lean above NBM 2.3 at summit,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,CABTP,day 1,day 1,0.2,0.1,0.5,3.5,medium,replay,NBM 3.3 HRRR 3.2; south of I-70 favored; GFS wet GEM dry,1.5,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,CABTP,day 2,day 3,0.2,0.0,0.5,4,low,replay,lingering light snow day 1 plus NW shortwave day 2; cold high ratio,1.5,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,SCEC2,day 1,day 1,0.2,0.1,0.5,4,medium,replay,NBM 4.8 HRRR 3.6 IFS 0.32 water,2,8,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,SCEC2,day 2,day 3,0.1,0.0,0.4,3,low,replay,NBM 2.3 HRRR 2.3 day 2; NW shortwave upside,1,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,CO070,day 1,day 1,0.3,0.1,0.5,5,medium,replay,NBM 6.4 HRRR 5.9 IFS 0.48; along I-70 south favored,2.5,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,CO070,day 2,day 3,0.1,0.0,0.3,3,low,replay,mostly day 1 daytime tail; NBM 3.7 HRRR 2.5,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,SMASS,day 1,day 1,0.4,0.2,0.8,6,medium,replay,central mtns favored; globals 0.6 water NBM 4.9 HRRR 5.7; stake window unsure,3,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B23,day 0,SMASS,day 2,day 3,0.05,0.0,0.2,5,low,replay,day 1 daytime snow lands in day 2 report; NBM 5.7 HRRR 4.0; dry after,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,STORM,day 1,day 1,0.4,0.1,0.8,3.5,medium,replay,NW-flow showers plus overnight wave; lean above NBM 3.1 at summit,1,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,STORM,day 2,day 3,1.1,0.3,2.0,7,low,replay,wave tail day 1 then warm moist NW surge from day 2 night; dense snow; GEM wet IFS dry,3,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,CABTP,day 1,day 1,0.05,0,0.2,1,medium,replay,light orographic showers; NW flow can beat NBM 0.5,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,CABTP,day 2,day 3,0.2,0,0.6,1.5,low,replay,mostly dry until onset late day 2 night; water mostly calendar day 3,0,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,SCEC2,day 1,day 1,0.05,0,0.2,1,medium,replay,light showers; NBM 1.4 HRRR 0.3,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,SCEC2,day 2,day 3,0.15,0,0.5,1.5,low,replay,little before day 3 morning; next wave timing uncertain,0,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,CO070,day 1,day 1,0,0,0.1,1,medium,replay,flurries; NBM 1.1 HRRR 0.5,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,CO070,day 2,day 3,0.1,0,0.4,1,low,replay,light; GEM wetter than IFS on day 3,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,SMASS,day 1,day 1,0,0,0.1,0,high,replay,dry under subsidence south of the flow,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B24,day 0,SMASS,day 2,day 3,0,0,0.2,0,medium,replay,moisture stays north; trace at most,0,2,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,STORM,day 1,day 1,0.1,0,0.4,8,medium,replay,day 0 trough passage in W-NW flow; NBM 7.5 HRRR 11.5; water mostly falls before midnight,4,13,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,STORM,day 2,day 3,0,0,0.2,1,medium,replay,flow turns NE-E and dries; leftovers only,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,CABTP,day 1,day 1,0.5,0.1,1.3,6,low,replay,day 0 showers then upslope onset; cut NBM 14 for lee-side wave and HRRR halving; Berthoud on crest gets spillover,2,13,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,CABTP,day 2,day 3,0.1,0,0.5,5,low,replay,deep NE upslope spillover day 1; downslope wave risk west of Divide; taper day 1 night,1,12,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,SCEC2,day 1,day 1,0.7,0.2,1.5,6,low,replay,under NBM 13.8 near HRRR 6.6; Loveland Basin gauge is east of crest so water held up,2,13,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,SCEC2,day 2,day 3,0.1,0,0.5,6,low,replay,upslope spillover day 1 daytime; NBM and HRRR both about 8; wind affected,1,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,CO070,day 1,day 1,0.1,0,0.5,4,medium,replay,day 0 showers and evening burst; NBM 6.7 HRRR 3.7,1,8,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,CO070,day 2,day 3,0,0,0.3,2,low,replay,models near dry; small spillover upside per past upslope cases,0,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,SMASS,day 1,day 1,0.2,0,0.6,4,low,replay,trough passage day 0; NBM 6 HRRR 2.4; stake window unconfirmed; Independence Pass may catch easterly spill,1,8,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B25,day 0,SMASS,day 2,day 3,0.1,0,0.4,1,low,replay,moisture shifts south of I-70; light showers at most,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,STORM,day 1,day 1,0,0,0.05,0,high,replay,strong ridge; every tool zero; hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,STORM,day 2,day 3,0,0,0.1,0,high,replay,weak sheared wave day 1 night to day 2; NBM p90 zero; flurry tail only,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,CABTP,day 1,day 1,0,0,0.05,0,high,replay,strong ridge; every tool zero; hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,CABTP,day 2,day 3,0,0,0.1,0,high,replay,weak wave day 2; NBM p90 0.01-0.03; flurry or dusting tail,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,SCEC2,day 1,day 1,0,0,0.05,0,high,replay,strong ridge; every tool zero; hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,SCEC2,day 2,day 3,0,0,0.1,0,high,replay,weak wave day 2; NBM p90 0.02-0.03; flurry or dusting tail,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,CO070,day 1,day 1,0,0,0.05,0,high,replay,strong ridge; every tool zero; hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,CO070,day 2,day 3,0,0,0.1,0,high,replay,weak wave day 2; NBM p90 0.01; flurry tail only,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,SMASS,day 1,day 1,0,0,0.05,0,high,replay,strong ridge; every tool zero; hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B26,day 0,SMASS,day 2,day 3,0,0,0.1,0,high,replay,southern moisture scoop day 2 mostly virga; GJT 20 pct measurable south; dusting tail,0,1,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B27,day 0,CLN,day 1,day 1,0,0,0,0,high,replay,ridge overhead; every model dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B27,day 0,CLN,day 2,day 3,0.30,0.05,0.90,2,low,replay,weak moist W-WNW orographic wave late day 2 into day 3; most falls after the day 3 report; lean above NBM 1.3in; dense snow,0,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B28,day 0,JHRV,day 1,day 1,0.2,0.0,0.5,0,high,replay,dry to 5 am day 1; snow starts day 1 midday so water is afternoon-evening only,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B28,day 0,JHRV,day 2,day 3,0.4,0.1,0.9,5,medium,replay,warm southern-track low ~10:1; NBM 4.4 HRRR 3-5 RIW 4-8; lean low on warm advection,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B28,day 0,GTFM,day 1,day 1,0.3,0.0,0.7,0,high,replay,dry to 7 am day 1; onset late morning day 1; HRRR wetter than NBM at the gauge,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B28,day 0,GTFM,day 2,day 3,0.45,0.1,1.1,6,medium,replay,NBM 7.5 HRRR 5-7; GEM 1.9 in water is the outlier upside; IFS-GFS low,2,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B29,day 0,CLN,day 1,day 1,0.05,0,0.2,3,medium,replay,dry digging trough; WAA then brief N flow turning NE downslope tonight; NBM 3in HRRR 2in NWS 2-6in; most falls day 0 so little water on calendar day 1,1,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B29,day 0,CLN,day 2,day 3,0,0,0.15,0.5,medium,replay,residual flurries early day 1 then moisture-starved Canadian shortwave; NWS 25pct chance of measurable in upper Cottonwoods; small cold-fluff upside,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B30,day 0,JHRV,day 1,day 1,0.2,0.0,0.4,0,high,replay,dry to 5 am day 1; front arrives day 1 evening so gauge catches onset only,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B30,day 0,JHRV,day 2,day 3,0.3,0.1,0.7,6,medium,replay,northerly cold front day 1 night; NBM 6 in HRRR 9 in; bowl SLR runs under blend,3,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B30,day 0,GTFM,day 1,day 1,0.2,0.0,0.5,0,high,replay,dry to day 1 morning; onset water before midnight only,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B30,day 0,GTFM,day 2,day 3,0.4,0.1,0.9,8,medium,replay,cold NW to N flow favors west side; lean above NBM 6.6 in; GEM wettest,4,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B31,day 0,CLN,day 1,day 1,0,0,0.05,0,high,replay,dry windy NW flow ahead of the front; every model zero,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B31,day 0,CLN,day 2,day 3,0.2,0,0.7,2.5,low,replay,day 2 afternoon-evening cold front with convective showers; NBM 0.16in/1.6in leaned up for weak NW-flow front in LCC; NWS calls it a dry front,0,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B32,day 0,CLN,day 1,day 1,0.00,0.00,0.10,0,high,replay,ridge and dry; only stray high-based showers day 0; weak front arrives after the windows close,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B32,day 0,CLN,day 2,day 3,1.10,0.40,2.20,4,medium,replay,day 2 morning near zero behind weak front; mild SW trough from day 2 evening; SLR about 8-10; most water falls after the day 3 report,1,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B33,day 0,CLN,day 1,day 1,0.55,0.2,1.1,5,medium,replay,decaying AR sags south this evening; warm dense snow ~9:1; under NBM 7.6 toward HRRR and WSW-flow LCC lookalike,2,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B33,day 0,CLN,day 2,day 3,0.55,0.1,1.3,8,low,replay,day 1 morning leftovers then warm SW wave on south edge of moisture; under NBM 14.7 on ratio and NWS downplay,3,16,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,STORM,day 1,day 1,0,0,0.1,0,high,replay,ridge day dry; showers hold off until after midnight day 1 night,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,STORM,day 2,day 3,1.2,0.6,2.0,8,medium,replay,WSW jet wave from early day 2; NBM 7.6in snow and ~1.35 water; dense and windy; summit can beat blend,4,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,CABTP,day 1,day 1,0,0,0.1,0,high,replay,ridge day dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,CABTP,day 2,day 3,0.55,0.2,1.0,5,medium,replay,SW flow shadows the Divide; NBM 5.3in; convective jet showers give upside; GEM much drier,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,SCEC2,day 1,day 1,0,0,0.1,0,high,replay,ridge day dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,SCEC2,day 2,day 3,0.55,0.2,1.0,5,medium,replay,SW flow shadows the Divide; NBM 5.6in; IFS wetter GEM drier,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,CO070,day 1,day 1,0,0,0.1,0,high,replay,ridge day dry,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,CO070,day 2,day 3,0.5,0.2,0.9,6,medium,replay,WSW flow a bit better here than the Divide; NBM 7.1in; low-reading gauge,3,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,SMASS,day 1,day 1,0,0,0.1,0,high,replay,ridge day dry; virga or a late evening shower possible,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B34,day 0,SMASS,day 2,day 3,0.85,0.4,1.5,7,medium,replay,weak AR in SW flow favors the Elks; leaned above NBM 5.0in; dense; stake window unconfirmed,3,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B35,day 0,JHRV,day 1,day 1,0,0,0.1,0,high,replay,dry ridge building; all guidance zero; hi allows gauge noise or a stray flurry,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B35,day 0,JHRV,day 2,day 3,0,0,0.1,0,high,replay,ridge and warming; NBM p90 zero through day 5; hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B35,day 0,GTFM,day 1,day 1,0,0,0.1,0,high,replay,dry ridge building; HRRR and NBM zero; hi allows gauge noise or a leftover flurry,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B35,day 0,GTFM,day 2,day 3,0,0,0.1,0,high,replay,ridge and warming; weak wave stays over Bighorns; hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,STORM,day 1,day 1,1.0,0.5,1.7,1.5,medium,replay,late warm onset HRRR 06z slower than NBM; bulk of water falls calendar day 1,0,4,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,STORM,day 2,day 3,0.9,0.35,1.6,13,medium,replay,main wave day 1 daytime dense then W-WNW turn plus second system day 2 night; summit runs above blend,6,21,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,CABTP,day 1,day 1,0.45,0.2,0.9,1,medium,replay,SW flow shadows the Divide; column saturates late,0,3,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,CABTP,day 2,day 3,0.3,0.05,0.8,5,low,replay,SW flow discount then WNW turn late day 1; light second wave,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,SCEC2,day 1,day 1,0.5,0.2,0.95,1.5,medium,replay,HRRR 06z near nil by 5 am vs NBM 3.7; split low,0,4,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,SCEC2,day 2,day 3,0.3,0.05,0.7,7,low,replay,day 1 daytime snow in warm air; high stake helps ratio,3,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,CO070,day 1,day 1,0.55,0.25,1.0,1.5,medium,replay,late onset; HRRR 1.1 vs NBM 3.1,0,4,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,CO070,day 2,day 3,0.25,0.05,0.6,7,low,replay,main wave day 1 morning to evening; small second wave,3,12,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,SMASS,day 1,day 1,1.0,0.5,1.7,2,medium,replay,Elks favored in SW plume; HRRR wet at gauges but low ratio at stake,0.5,5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B36,day 0,SMASS,day 2,day 3,0.3,0.05,0.7,7,low,replay,dense daytime snow day 1 on SE aspect; stake window unconfirmed,3,13,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B37,day 0,CLN,day 1,day 1,0.4,0.1,0.8,9,medium,replay,cold front evening day 0 lands in day-1 snow not day-1 water; NBM 0.80 and HRRR 0.90 water at ~11:1; gauge day is post-frontal showers only,5,16,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B37,day 0,CLN,day 2,day 3,0.6,0.2,1.2,10,low,replay,cold unstable W-NW showers under trough; NBM 0.78 water at ~14:1; lean a little above blend for LCC; convective so wide,4,19,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B38,day 0,JHRV,day 1,day 1,0.2,0.0,0.4,0,high,replay,snow starts near or after the 5 am report; water is the calendar-day front,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B38,day 0,JHRV,day 2,day 3,0.0,0.0,0.1,4,medium,replay,all of it in the day 2 report; cold light front NBM 4.3 HRRR 4.7; dry day 3,1.5,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B38,day 0,GTFM,day 1,day 1,0.3,0.1,0.5,0,medium,replay,7 am report may catch the first flakes; water is the calendar-day front,0,2,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B38,day 0,GTFM,day 2,day 3,0.0,0.0,0.2,6,medium,replay,all in the day 2 report; NW flow favors the west side; NBM 5.8 HRRR 4.7-6; dry day 3,2.5,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B39,day 0,JHRV,day 1,day 1,0.2,0.0,0.5,6,medium,replay,trough tonight; HRRR 6 NBM 8; bowl runs low in WNW; most water falls before midnight,3,11,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B39,day 0,JHRV,day 2,day 3,1.2,0.4,2.2,7,low,replay,lull day 1 then mild windy jet-forced banded snow from day 2 night; dense and wind-hit; NBM snow 8,2,15,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B39,day 0,GTFM,day 1,day 1,0.2,0.0,0.5,8,medium,replay,W-WNW favors Targhee; NBM 9.6 HRRR 5-8; gauge day mostly after the wave,4,13,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B39,day 0,GTFM,day 2,day 3,1.1,0.4,2.4,9,low,replay,westerly orographic help under strong jet; timing spread up to 24 h; GEM far wetter,3,18,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,STORM,day 1,day 1,0,0,0,0,high,replay,ridge dry all guidance zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,STORM,day 2,day 3,0.6,0.2,1.3,5,medium,replay,warm jet wave day 2 pm to night; Park Range favored; dense snow; band upside,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,CABTP,day 1,day 1,0,0,0,0,high,replay,ridge dry all guidance zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,CABTP,day 2,day 3,0.3,0.1,0.7,3,medium,replay,WNW orographic plus jet band chance day 2 evening; warm low ratio; windy,1,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,SCEC2,day 1,day 1,0,0,0,0,high,replay,ridge dry all guidance zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,SCEC2,day 2,day 3,0.25,0.1,0.6,3,medium,replay,WNW wave day 2 evening; NBM 0.25 in; band upside; windy,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,CO070,day 1,day 1,0,0,0,0,high,replay,ridge dry all guidance zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,CO070,day 2,day 3,0.2,0,0.5,2,medium,replay,southern edge of the wave; NBM 0.18 in; band upside only,0.5,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,SMASS,day 1,day 1,0,0,0,0,high,replay,ridge dry all guidance zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B40,day 0,SMASS,day 2,day 3,0.1,0,0.3,1,low,replay,south fringe of moisture; NBM 0.08 GEM 0.01 IFS 0.29; mostly missed,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B41,day 0,CLN,day 1,day 1,0.40,0.10,0.90,3,medium,replay,snow = weak day-0 morning wave in cold W flow; water = warm-advection onset day 1 afternoon-evening (timing sets it),1,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B41,day 0,CLN,day 2,day 3,0.60,0.30,1.30,16,medium,replay,dense warm-advection snow day 1 pm then cold front and W-NW orographic day 2; leaned above NBM 14.8 on cold-half and Dec lookalike,8,28,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,STORM,day 1,day 1,0.3,0.1,0.6,0,high,replay,dry to 5 am; snow starts day 1 morning so gauge day 1 catches it,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,STORM,day 2,day 3,0.3,0.1,0.7,8,medium,replay,cold W-NW flow; lean above NBM 6 in; summit has run high vs blend,4,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,CABTP,day 1,day 1,0.1,0,0.2,0,high,replay,dry to 5 am; light showers day 1 afternoon-evening,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,CABTP,day 2,day 3,0.3,0.1,0.6,5,medium,replay,fast shearing wave; NBM-IFS water 0.3-0.4 at cold ratio; GEM and upslope turn are downside,2,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,SCEC2,day 1,day 1,0.05,0,0.2,0,high,replay,dry to 5 am; little before midnight day 1,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,SCEC2,day 2,day 3,0.3,0.1,0.6,4,medium,replay,most falls day 2 daytime; HRRR light early; NBM-IFS 0.35-0.4 water,2,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,CO070,day 1,day 1,0.05,0,0.2,0,high,replay,dry to 5 am; little before midnight day 1,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,CO070,day 2,day 3,0.2,0.1,0.5,4,medium,replay,globals wetter than NBM here; gauge tends to catch less,2,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,SMASS,day 1,day 1,0.1,0,0.2,0,high,replay,dry to report; light snow from day 1 afternoon,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B42,day 0,SMASS,day 2,day 3,0.2,0.1,0.5,4,low,replay,HRRR 3 in by day 2 morning; stake window unconfirmed; IFS wetter day 3,1,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B43,day 0,CLN,day 1,day 1,0,0,0,0,high,replay,Ridge overhead; every model and NWS dry; 700 hPa near 0 C light wind,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B43,day 0,CLN,day 2,day 3,0,0,0.1,0,high,replay,Ridge holds through day 3; all guidance dry; 0.1 water top is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B44,day 0,CLN,day 1,day 1,0,0,0.1,0,high,replay,ridge holds; first piece grazes UT-ID border only; HRRR and NBM dry; main trough arrives late day 1,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B44,day 0,CLN,day 2,day 3,0.1,0,0.4,3,medium,replay,cold moisture-starved trough -11 to -13C NW flow; NBM 2in on 0.07-0.2in water; leaned above blend for cold LCC orographics high SLR; models trending down,0.5,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B45,day 0,JHRV,day 1,day 1,0.6,0.3,1.0,10,medium,replay,cold W flow front peak overnight; NBM 12.5 HRRR 15 trimmed for bowl low bias; water is post-midnight part only,6,16,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B45,day 0,JHRV,day 2,day 3,0.05,0,0.2,5,medium,replay,lingering day 1 morning snow then light showers; NBM 7 HRRR 5; gauge days nearly dry,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B45,day 0,GTFM,day 1,day 1,0.7,0.4,1.2,12,medium,replay,W flow orographic lean high on west side; NBM 9-10 HRRR 10-11 to 7 am,7,18,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B45,day 0,GTFM,day 2,day 3,0.1,0,0.3,5,medium,replay,leftover orographic showers day 1 then weak clipper day 2 night; NBM 5 HRRR 2,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B46,day 0,CLN,day 1,day 1,0.1,0,0.5,20,medium,replay,cold front late morning then NW orographic burst; HRRR 1.47in/21in NBM 1.91in; storm water falls on day 0 so day-1 gauge only gets showers,13,30,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B46,day 0,CLN,day 2,day 3,0.3,0.05,0.8,7,low,replay,leftover showers plus southern-track wave in cold air; NBM 6in HRRR 7in for day 2 alone; high ratio so small water can stack,2,15,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B47,day 0,CLN,day 1,day 1,0.10,0.00,0.40,7,medium,replay,closed low S flow showery; NBM 9.6in vs 12z HRRR ~5.5in; most water falls before midnight so gauge day 1 is the tail only,3,14,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B47,day 0,CLN,day 2,day 3,0.00,0.00,0.10,1,medium,replay,wrap-around N-flow showers day 1 then ridge and dry; NBM 0.7in HRRR 0.1in,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B48,day 0,CLN,day 1,day 1,0,0,0,0,high,replay,Rex block ridge over N Utah; every model dry; closed low showers stay in S Utah,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B48,day 0,CLN,day 2,day 3,0,0,0.1,0,high,replay,Warm dry ridge; only a weak wave late day 3 with NBM p90 0.13 water; snow level near 8000 ft,0,0.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B49,day 0,CLN,day 1,day 1,0,0,0,0,high,replay,ridge dry; every model and HRRR zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B49,day 0,CLN,day 2,day 3,0.4,0.1,1.0,2,low,replay,decaying front day 2 gives stake 0-7in by day 3 am; water runs to midnight day 3 so catches start of main front,0,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B50,day 0,JHRV,day 1,day 1,0,0,0.1,0,high,replay,flat ridge dry and warm; all guidance zero,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B50,day 0,JHRV,day 2,day 3,0.6,0.2,1.2,2,low,replay,prefrontal showers only by 5 am day 3; front and jet fall on day 3 daytime so water catches it but snow mostly lands on day 4 report; timing trending slower,0,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B50,day 0,GTFM,day 1,day 1,0,0,0.1,0,high,replay,flat ridge dry and warm; all guidance zero,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B50,day 0,GTFM,day 2,day 3,0.7,0.3,1.4,3,low,replay,light showers late day 1 to day 2 then front onset near the 7 am day 3 report; bulk of snow after the report; GEM and HRRR wetter than NBM,0,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,STORM,day 1,day 1,0.4,0.1,0.8,10,medium,replay,front retreats north second shot today; HRRR 12z 1.1 in vs NBM 0.46; summit runs high,5,17,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,STORM,day 2,day 3,0.1,0,0.4,5,low,replay,showery W flow tail mostly day 1 daytime; NBM 3.8 in snow lean up at summit,2,10,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,CABTP,day 1,day 1,0.1,0,0.3,5,medium,replay,lull then afternoon wave; NBM 5.1 HRRR 4.7; globals lower,2,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,CABTP,day 2,day 3,0.1,0,0.4,2,low,replay,light orographic and afternoon showers under weak ridge,0.5,5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,SCEC2,day 1,day 1,0.1,0,0.2,4,medium,replay,NBM 3.8 HRRR 5.9; afternoon convective wave,2,8,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,SCEC2,day 2,day 3,0.1,0,0.3,1.5,low,replay,scattered showers only,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,CO070,day 1,day 1,0.1,0,0.2,5,medium,replay,NBM 5.1 HRRR 6.7; evening burst then ends,2,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,CO070,day 2,day 3,0.1,0,0.3,1.5,low,replay,scattered showers only,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,SMASS,day 1,day 1,0.1,0,0.3,5,low,replay,front stalled over central mtns then lifts; NBM 7.5 vs HRRR 4.2; stake window unconfirmed,2,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B51,day 0,SMASS,day 2,day 3,0.1,0,0.2,1,low,replay,subsidence after trough lifts; near dry,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,STORM,day 1,day 1,0.8,0.3,1.7,2.5,low,replay,snow window is pre-plume showers plus after-midnight onset; water is the AR core day at Tower; plume axis may sit north,0.5,7,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,STORM,day 2,day 3,0.35,0.1,0.9,11,medium,replay,AR core and front in day 2 morning then post-frontal showers; summit stake has run above blend; downside if plume stays in Wyoming,5,20,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,CABTP,day 1,day 1,0.15,0,0.5,0,medium,replay,WSW flow shadowed; only flurries before day 1 morning; water from evening front,0,1.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,CABTP,day 2,day 3,0.25,0.05,0.7,5,low,replay,front day 1 night then unstable NW flow showers day 2 which favor Winter Park,2,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,SCEC2,day 1,day 1,0.1,0,0.4,0.5,medium,replay,light high-elevation showers only; WSW flow unfavorable,0,2,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,SCEC2,day 2,day 3,0.2,0.05,0.55,3.5,low,replay,frontal band day 1 night plus post-frontal NW showers day 2,1,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,CO070,day 1,day 1,0.1,0,0.35,0.5,medium,replay,light showers only; WSW flow unfavorable,0,2,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,CO070,day 2,day 3,0.15,0,0.5,3,low,replay,frontal band day 1 night plus post-frontal showers day 2,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,SMASS,day 1,day 1,0.1,0,0.4,0,medium,replay,dry until trough passes day 1 evening; Castle Peak not in packet; stake window unconfirmed,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B52,day 0,SMASS,day 2,day 3,0.2,0.05,0.5,4,low,replay,frontal waves day 1 night into central mountains then showers day 2; HRRR and GFS above NBM,1.5,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,STORM,day 1,day 1,0.6,0.3,1.1,11,medium,replay,moist W flow bands then trough tonight; NBM 15 HRRR 7-13; summit stake runs high,6,18,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,STORM,day 2,day 3,0.4,0.1,0.9,8,low,replay,NW flow leftovers day 1 then drying; next system onset late day 3 sets water top,4,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,CABTP,day 1,day 1,0.35,0.1,0.7,8,medium,replay,W flow plus afternoon squall bands; NBM 7.5 HRRR 4-12; BOU 10-15 under bands,4,14,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,CABTP,day 2,day 3,0.2,0,0.5,4,low,replay,shallow moist NW flow day 1 lean above NBM; dry day 2; next wave late day 3,1,8,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,SCEC2,day 1,day 1,0.3,0.1,0.6,6,medium,replay,NBM 6 HRRR 5-8; squall bands hit or miss,3,11,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,SCEC2,day 2,day 3,0.15,0,0.4,3.5,low,replay,NW flow showers day 1 HRRR above NBM; little after,1,7,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,CO070,day 1,day 1,0.25,0.1,0.5,5,medium,replay,NBM 5 HRRR 4; convective bands widen range,2,10,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,CO070,day 2,day 3,0.15,0,0.4,3,low,replay,light NW flow showers day 1 then dry,1,6,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,SMASS,day 1,day 1,0.15,0,0.4,3,low,replay,WSW flow least favored; trough axis tonight is the chance; NBM 1 HRRR 2-4; stake window unsure,1,6,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B53,day 0,SMASS,day 2,day 3,0.1,0,0.35,1,low,replay,mostly dry; next system late day 3 mainly after window,0,4,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B54,day 0,JHRV,day 1,day 1,0.1,0,0.3,0,high,replay,dry to 5 am; weak SW shortwave showers fall after the report so water only,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B54,day 0,JHRV,day 2,day 3,0.4,0.1,0.9,5,medium,replay,day-1 daytime shortwave 1-3in plus lead wave day 2; NBM 4.3in leaned slightly up for the bowl,2,11,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B54,day 0,GTFM,day 1,day 1,0.15,0,0.4,0,high,replay,dry to 7 am; HRRR 0.28 vs NBM 0.09 for day-1 daytime showers,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B54,day 0,GTFM,day 2,day 3,0.5,0.2,1.1,7,medium,replay,NBM 7in; IFS and GEM 0.5in water day 3; west side favored as flow turns,3,14,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,STORM,day 1,day 1,0,0,0.1,0,high,replay,dry ridge all guidance zero; water hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,STORM,day 2,day 3,0,0,0.1,0,high,replay,dry weak flow under Rex block no moisture; water hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,CABTP,day 1,day 1,0,0,0.1,0,high,replay,dry ridge all guidance zero; water hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,CABTP,day 2,day 3,0,0,0.1,0,high,replay,dry weak flow under Rex block no moisture; water hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,SCEC2,day 1,day 1,0,0,0.1,0,high,replay,dry ridge all guidance zero; water hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,SCEC2,day 2,day 3,0,0,0.1,0,high,replay,dry weak flow under Rex block no moisture; water hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,CO070,day 1,day 1,0,0,0.1,0,high,replay,dry ridge all guidance zero; water hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,CO070,day 2,day 3,0,0,0.1,0,high,replay,dry weak flow under Rex block no moisture; water hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,SMASS,day 1,day 1,0,0,0.1,0,high,replay,dry ridge all guidance zero; water hi is gauge noise only,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B55,day 0,SMASS,day 2,day 3,0,0,0.1,0,high,replay,dry weak flow under Rex block no moisture; water hi is gauge noise only,0,0,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B56,day 0,CLN,day 1,day 1,0.5,0.2,1.0,14,medium,replay,dense SW-flow day then cold front this evening; NW flow uptick only partly inside 4am report; between HRRR 11 and NBM 23,8,24,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B56,day 0,CLN,day 2,day 3,1.0,0.4,1.9,11,low,replay,NW-flow tail day 1 (lean above NBM) plus warm-advection onset day 2 into day 3; timing of next storm sets the top,5,22,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B57,day 0,CLN,day 1,day 1,0,0,0,0,high,replay,dry SW flow ahead of trough; NBM HRRR globals all zero,0,0,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B57,day 0,CLN,day 2,day 3,1.6,0.8,2.6,18,medium,replay,decaying AR in SW flow then strong cold front eve day 2; nearly all falls in day 3 morning window; NBM 1.8in water 19in snow; fast system so little NW-flow tail before 4am; slower front shifts snow to day 4 morning,9,28,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B58,day 0,JHRV,day 1,day 1,0.1,0,0.3,6,medium,replay,trough passage in light SW flow; most water falls before midnight so day-1 gauge is the tail only; snow from NBM 0.53 in with HRRR 12z upside,3,12,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B58,day 0,JHRV,day 2,day 3,0,0,0.1,0.5,high,replay,trough exits by midday day 1 then ridge and dry; only morning leftover showers,0,2,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B58,day 0,GTFM,day 1,day 1,0.05,0,0.3,4,low,replay,light southerly flow does not favor west side; HRRR dropped 5.2 to 2.0 in while NBM IFS GFS hold 0.45-0.7 in water,1.5,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B58,day 0,GTFM,day 2,day 3,0,0,0.1,0.5,high,replay,leftover showers day 1 morning then dry under building ridge,0,2.5,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B59,day 0,CLN,day 1,day 1,1.4,0.5,2.3,3,low,replay,AR onset late evening; newest HRRR delays start (0.1 in by 5 am) vs NBM 0.9; water is calendar day 1 main plume in WSW flow,0.5,9,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B59,day 0,CLN,day 2,day 3,1.1,0.2,2.4,19,low,replay,Day 2 morning carries the bulk at ~11:1 (HRRR 14 in / NBM 28); day 3 dense under 10:1 in warm advection; WSW-flow skunk risk and plume placement,8,34,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,STORM,day 1,day 1,0.3,0,0.7,0,medium,replay,warm AR tail; snow window dry in NBM and HRRR; water is day 1 pm-evening jet wave at Tower,0,1,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,STORM,day 2,day 3,0.9,0.4,1.6,4,low,replay,snow = day 1 eve wave + light orographic dense SLR; water adds day 3 evening front before midnight,1,9,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,CABTP,day 1,day 1,0.05,0,0.2,0,high,replay,dry through day 1 5 am; shallow moisture day 1 pm,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,CABTP,day 2,day 3,0.1,0,0.4,1,medium,replay,minimal W-flow showers day 1 night; front reaches I-70 near midnight day 3 so little water in window,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,SCEC2,day 1,day 1,0.05,0,0.2,0,high,replay,dry through day 1 5 am; shallow moisture day 1 pm,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,SCEC2,day 2,day 3,0.1,0,0.4,1,medium,replay,minimal W-flow showers day 1 night; front after window for snow,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,CO070,day 1,day 1,0.05,0,0.2,0,high,replay,dry through day 1 5 am; shallow moisture day 1 pm,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,CO070,day 2,day 3,0.1,0,0.4,1,medium,replay,minimal W-flow showers day 1 night; front after window for snow,0,3,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,SMASS,day 1,day 1,0,0,0.1,0,high,replay,jet core overhead but moisture stays north; warm,0,0.5,day 1,day 1,pb-33247b4+claude-fable-5-2,replay-v2
+B60,day 0,SMASS,day 2,day 3,0.1,0,0.3,0.5,medium,replay,few light showers; front arrives after midnight day 3,0,2,day 2,day 3,pb-33247b4+claude-fable-5-2,replay-v2

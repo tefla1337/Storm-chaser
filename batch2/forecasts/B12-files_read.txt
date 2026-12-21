@@ -1,0 +1,9 @@
+/home/user/b2/56d93d4c589b/BRIEF.txt
+/home/user/b2/56d93d4c589b/B12/B12.md
+/home/user/b2/56d93d4c589b/B12/playbook/method.md
+/home/user/b2/56d93d4c589b/B12/playbook/decide.md
+/home/user/b2/56d93d4c589b/B12/playbook/model-trust.md
+/home/user/b2/56d93d4c589b/B12/playbook/patterns.md
+/home/user/b2/56d93d4c589b/B12/playbook/chase-rules.md
+/home/user/b2/56d93d4c589b/B12/playbook/sites/jackson.md
+/home/user/b2/56d93d4c589b/B12/cases/INDEX.md

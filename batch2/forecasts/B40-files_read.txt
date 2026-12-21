@@ -1,0 +1,10 @@
+/home/user/b2/c01478708fff/BRIEF.txt
+/home/user/b2/c01478708fff/B40/B40.md
+/home/user/b2/c01478708fff/B40/playbook/method.md
+/home/user/b2/c01478708fff/B40/playbook/decide.md
+/home/user/b2/c01478708fff/B40/playbook/model-trust.md
+/home/user/b2/c01478708fff/B40/playbook/patterns.md
+/home/user/b2/c01478708fff/B40/playbook/chase-rules.md
+/home/user/b2/c01478708fff/B40/playbook/sites/colorado-local.md
+/home/user/b2/c01478708fff/B40/cases/INDEX.md
+/home/user/b2/c01478708fff/B40/cases/colorado/colorado-2024-12-27.md

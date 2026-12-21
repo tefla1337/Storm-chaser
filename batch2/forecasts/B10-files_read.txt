@@ -1,0 +1,10 @@
+/home/user/b2/f6209abfbe81/BRIEF.txt
+/home/user/b2/f6209abfbe81/B10/B10.md
+/home/user/b2/f6209abfbe81/B10/B10.json
+/home/user/b2/f6209abfbe81/B10/playbook/method.md
+/home/user/b2/f6209abfbe81/B10/playbook/decide.md
+/home/user/b2/f6209abfbe81/B10/playbook/model-trust.md
+/home/user/b2/f6209abfbe81/B10/playbook/patterns.md
+/home/user/b2/f6209abfbe81/B10/playbook/chase-rules.md
+/home/user/b2/f6209abfbe81/B10/playbook/sites/jackson.md
+/home/user/b2/f6209abfbe81/B10/cases/INDEX.md

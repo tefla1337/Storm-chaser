@@ -1,0 +1,9 @@
+/home/user/b2/30177a897cdb/BRIEF.txt
+/home/user/b2/30177a897cdb/B29/B29.md
+/home/user/b2/30177a897cdb/B29/playbook/method.md
+/home/user/b2/30177a897cdb/B29/playbook/decide.md
+/home/user/b2/30177a897cdb/B29/playbook/model-trust.md
+/home/user/b2/30177a897cdb/B29/playbook/patterns.md
+/home/user/b2/30177a897cdb/B29/playbook/chase-rules.md
+/home/user/b2/30177a897cdb/B29/playbook/sites/alta-snowbird.md
+/home/user/b2/30177a897cdb/B29/cases/INDEX.md

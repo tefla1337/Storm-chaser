@@ -1,0 +1,9 @@
+/home/user/b2/da65d96d10a7/BRIEF.txt
+/home/user/b2/da65d96d10a7/B23/B23.md
+/home/user/b2/da65d96d10a7/B23/playbook/method.md
+/home/user/b2/da65d96d10a7/B23/playbook/decide.md
+/home/user/b2/da65d96d10a7/B23/playbook/model-trust.md
+/home/user/b2/da65d96d10a7/B23/playbook/patterns.md
+/home/user/b2/da65d96d10a7/B23/playbook/chase-rules.md
+/home/user/b2/da65d96d10a7/B23/playbook/sites/colorado-local.md
+/home/user/b2/da65d96d10a7/B23/cases/INDEX.md
