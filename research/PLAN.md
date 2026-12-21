@@ -910,8 +910,8 @@ grid points. They set the prior and the shape check's bounds below.
   scores; and is any shortfall at the middle (a number a scale can fix) or only in the upper tail (spread, which belongs
   to the range and odds)?
 - **Step 0, shape (`diagnose --check`, counts only),** run and reviewed on the PR before any rate is computed. Per pool,
-  site, lead, season and cell: rows, blocks, rows per block (median, max), share of rows in each cell, gap rate by
-  reason. Bounds, chosen now: (1) pool A reproduces formula-v1's F0 table (lead 1: M 493 rows / 176 blocks, B6 335/155,
+  site, lead, season and cell: rows, blocks, rows per block (median, max), rows in each cell over all rows, gaps by
+  reason over rows due (numerator and denominator printed, never a ratio), and a yes or no per bound below. Bounds, chosen now: (1) pool A reproduces formula-v1's F0 table (lead 1: M 493 rows / 176 blocks, B6 335/155,
   B12 124/75; lead 2: 736/139, 543/122, 242/77) and its "Rows left out" table, and says yes or no to "pooled lead-1 B6
   median R/N rounds to 0.87"; a mismatch stops the run until explained. (2) B6 and B12 are 10.1% of lead-1 rows pooled
   (mine: 459 of 4,552); each counting season 4% to 20%, each verdict site 1% to 30%. (3) Gap rate under 40% per site,
@@ -923,8 +923,9 @@ grid points. They set the prior and the shape check's bounds below.
 - **Step 1, the diagnosis (`diagnose --reviewed`).** *Pools, never pooled with each other.* **A, archive raw NBM:** §8's
   rows exactly (site × issue day × lead 1 or 2; N the 06z snowfall, exact tiling or §8's offset, labelled; R the
   private record, no estimated or missing morning), 2022-23 to 2025-26; 2020-21 and 2021-22 a description. **B, live:**
-  `live/forecasts.csv`, source `system`, most likely as logged, truth as `band_score.py`'s live pool; leads 1, 2 to 3,
-  4 to 5. **C, replay:** batch 1 main set and batch 2 forecaster rows and batch 2's raw NBM rows, truth as `band_score.py`
+  `live/forecasts.csv`, source `system`, most likely as logged, truth as `band_score.py`'s live pool, which skips rows
+  with no snow range (the Dec 13 Steamboat 8 and Alta 4 rows): those are listed per row, public, never in a cell.
+  Leads 1, 2 to 3, 4 to 5, counted from issue day to the window's first morning; a multi-day window is labelled so. **C, replay:** batch 1 main set and batch 2 forecaster rows and batch 2's raw NBM rows, truth as `band_score.py`
   reads it; no surprise set; the leak caveat on every forecaster line, its sensitivity rows printed again.
 - *"Called big"* is read off the forecast alone, unrounded: **B6** = 6" to under 12", **B12** = 12"+, companion
   **M** = 3" to under 6" (two of the three live days). Edges are formula-v1's bands. Pool A's forecast is N; B's and
@@ -950,29 +951,33 @@ grid points. They set the prior and the shape check's bounds below.
   the same mornings (Steamboat mid; Raymer), per row (public). Whether the live code keeps compare stakes as scored truth
   is not checked; if not, the builder says so and the line is dropped.
 - **Outcomes, named now.** Pool A decides 1 to 4; B and C add 5 and 6, which never build anything.
-  1. *"No under-call once conditioned on the forecast":* no verdict cell is a low that passes the season check. No
-     number correction is built and step 2 does not run. The three live days and the replay "reported only" rows read
-     as selection on the outcome plus the upper tail of moderate and big calls; `IMPROVE.md`'s item is reworded so (its
-     interim brief line keeps its own six-day condition). The upper-tail prints go to the odds decision (below). The
-     published prior leans here at lead 1.
+  1. *"No material under-call where tested":* no verdict cell is a low that passes the season check, and at least
+     one cell rules a shortfall out (level or high: interval's top at or under 1.10). The conclusion names only those
+     cells; every other cell reads "not decided". No number correction is built there; step 2 does not run. Raw NBM
+     cannot settle why the live days missed: selection on the outcome and the upper tail stay hypotheses, and
+     `IMPROVE.md`'s item gains the ruled-out cells only (its interim brief line keeps its own six-day condition). The
+     upper-tail prints go to the odds decision (below). The published prior leans here at lead 1.
   2. *"A site-specific under-call":* one to four verdict cells low, season check passed. Step 2 runs on those only.
   3. *"Contradiction":* five or more lows, or a reproduction mismatch: the code is checked before anything else is read.
-  4. *"Not decided":* anything else. A description with counts and intervals; nothing built; the live card is next.
-  5. *"Our calls run lower than NBM's":* a forecaster median Q over 1.10 (B or C) where pool A's matching cells are
-     level or high. A description for the Jan 10 review with the leak caveat; the test is the live card's system
-     against NBM on 6"+ rows (batch 2's cut (c) did not fire).
+  4. *"Not decided":* anything else, including no cell labelled or none ruling a shortfall out. A description with
+     counts and intervals; nothing concluded or built; the live card is next.
+  5. *Our calls against NBM's:* separate calibration only (each pool's cells, no "ours lower"), since B, C and A are
+     different forecast-picked samples. A comparison needs paired calls (same site, target window and issue morning);
+     that test is the live card's system against NBM on 6"+ rows (batch 2's cut (c) did not fire). Leak caveat on C.
   6. *"A target gap":* Jackson's Bowl and headline lines, or Steamboat's live summit and mid, printed side by side, no
      label. To the site files at Jan 10; a correction against a stake waits for its history (Bowl: the clock; summit:
      none known).
 - **Step 2, only under outcome 2. One candidate, S1.** For a flagged site and lead: N' = N × (1 + (s − 1) × min(1,
-  (N − 3) ÷ 3)) for N of 3"+, N unchanged below; one s per flagged cell (one to four numbers), held in 1.0 to 2.0, fitted
+  (N − 3) ÷ 3)) for N of 3" to under 12", N unchanged outside; one s per flagged cell (one to four numbers), held in 1.0 to 2.0, fitted
   on that cell's M and B6 rows by absolute error on §8's grid. **Held-out check against raw NBM:** leave each counting
-  season out in turn; T = mean over blocks of |R − N'| minus |R − N| on its B6 rows, 90% block-resampled interval.
+  season out in turn, redoing the flag and the fit inside the fold (step 1's label and season check on the training
+  seasons only); a fold that does not flag the cell keeps raw NBM (N' = N) for its held-out season; T = mean over blocks of |R − N'| minus |R − N| on its B6 rows, 90% block-resampled interval.
   *Pass (A):* T's interval wholly below 0; no counting season's estimate above 0 (three or four count); on M rows T's
   interval not wholly above 0. *Fail (B):* T's interval holds 0 or lies above it: closed for that site and lead, and the
   evidence goes to the odds decision. *Not decided (C):* anything else, a description. Against the forecaster: batch 2's
   B6 rows at that site, printed with the leak caveat; no result needs it. **A pass** supports one proposal: a rule card
-  in `playbook/model-trust.md`'s site section ("when NBM calls 6"+ at <site>, start the most likely at s × NBM"),
+  in `playbook/model-trust.md`'s site section ("when NBM calls 6 to under 12" at <site>, lead <n>, start the most likely
+  at s × NBM"; silent at 12"+, where §9 builds no correction),
   `[backtest: n, research/backtest.md]`, `working` at most, rechecked live (`ROADMAP.md` §3), method version bumped;
   never a silent change. A headline pass does not carry to the Bowl or the summit; the card names the stake.
 - **Why S1 is not F2 again, and where it would be.** F2 put one curve per region on every row and was judged on all
@@ -1008,9 +1013,9 @@ grid points. They set the prior and the shape check's bounds below.
   B6, 12.00 B12; changing R never moves a row's cell; cell counts on a fixture equal `range_table`'s band counts; a site
   cell resamples its region's blocks; one seed, byte-identical output; a season of 9 rows or 2 blocks does not count,
   and three counting seasons with one under 1.00 fail; 19 rows print counts only, 39 rows or 19 blocks no label; a live
-  and a replay row on one site and morning stay in separate tables; no surprise-set row enters; no date pattern or
+  and a replay row on one site and morning stay in separate tables; ten unlabelled cells name outcome 4, not 1; no surprise-set row enters; no date pattern or
   private per-row value in the output; S1 (if built) is continuous at 3" and 6", keeps s in 1.0 to 2.0, never uses a
-  left-out season, and gives an unflagged cell no s.
+  left-out season (flag or fit), and gives an unflagged cell no s.
 - **Order of work after this merges** (one builder and one reviewer at a time; full review for code, check output and
   reading):
   1. `sc-builder` (Opus): `diagnose` (`--check` and the run) as a subcommand of `pipeline/formula_fit.py`, reusing its
