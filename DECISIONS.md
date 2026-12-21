@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- PR 99 (storm rarity percentiles) is reviewed internally (Mode C, a Claude reviewer on a different model from the author), not by ChatGPT (decision card "Who should review PR 99"); this PR only. → `pipeline/REVIEW.md` Mode C
 - PR 97 gets one more Claude revision for the "unknown" missed-day state and then merges (decision card "Add the one-line 'unknown' fix to PR 97, then merge it?"); this PR only. → `pipeline/score_forecasts.py` header "Decision log"
 - Decision log, how his answer is collected: the default stands, the next brief asks one line per GO/WATCH day, at most twice, and the reply is logged ("Default is fine"; PR 97 question 1). → `pipeline/score_forecasts.py` header "Decision log"
 - Decision log, which resorts are graded: every resort a call names, against the 6" bar, whether he went or not, with the ones he skied weighed more ("Each of them, regardless of whether I go, but ones I go to get weighed more"; PR 97 question 2). "Weighed more" is made concrete without numeric weights: the resort he skied gives the call's headline grade (else the first named), and headline and all-resorts grades are counted apart, never pooled. → `pipeline/score_forecasts.py` header "Decision log"

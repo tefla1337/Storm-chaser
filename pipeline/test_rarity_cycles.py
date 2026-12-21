@@ -374,6 +374,101 @@ A64 = [6.0 + 0.75 * i for i in range(58)] + [55.0, 56.0, 60.0, 65.0, 74.0, 80.0]
 ok(rc.cuts_for(A64)["rare"] == 55.0 and rc.rank(54.9, A64) == 90.625 and rc.label(54.9, A64) == "rare",
    "g: just under the rare cut ranks rare (Alta 5-day shape)")
 
+# --- percentile marks and gap naming (RARITY.md §5, "Added: percentile marks and gap naming", Dec 21) ---
+ok(rc.MARKS == (10, 20, 30, 40, 50, 60, 70, 80, 90, 95) and rc.MARKS_MIN_N == 40 and rc.GAP_NAME_PCT == 15,
+   "m: marks, minimum set and gap threshold as fixed in RARITY.md §5")
+S40 = [6.0 + x for x in range(40)]
+ok(rc.marks_for(S40[:39]) is None and rc.marks_for(S40) is not None, "m: 39 windows print no marks, 40 do")
+ok(rc.marks_for(S40) == {"p10": 10.0, "p20": 14.0, "p30": 18.0, "p40": 22.0, "p50": 26.0, "p60": 30.0, "p70": 34.0,
+                         "p80": 38.0, "p90": 42.0, "p95": 44.0}, f"m: marks on 6..45: {rc.marks_for(S40)}")
+ok(rc.marks_for([10.0] * 40)["p50"] == 10.0 and rc.marks_for([10.0] * 40)["p60"] is None,
+   "m: ties count half: 40 equal totals sit at p50, no higher mark")
+TIED = [6.0 + (i * i * 7 % 61) // 2 for i in range(64)]     # whole inches, many ties
+for name, S in (("tied", TIED), ("A64", A64), ("S40", S40)):
+    mk = rc.marks_for(S)
+    vs = [v for v in mk.values() if v is not None]
+    ok(vs == sorted(vs) and list(mk.values())[:len(vs)] == vs, f"m: {name}: marks never fall as p rises: {mk}")
+    ok(mk["p90"] == rc.cuts_for(S)["rare"], f"m: {name}: the p90 mark is the rare cut")
+    # the reading rule: at or above a mark is at least p; under it, less than p plus half the tie just below
+    for p in rc.MARKS:
+        v = mk[f"p{p}"]
+        if v is None:
+            continue
+        half = 50.0 * S.count(max([y for y in S if y < v], default=None)) / len(S)
+        for x in [z / 4 for z in range(20, 340)]:
+            r = rc.rank(x, S)
+            ok(r >= p if x >= v else r < p + half, f"m: {name}: {x} against p{p} = {v} ranks {r}")
+
+
+def page(per):
+    """A build()-shaped result for one resort per name: {name: (skipped, considered)}, same at every window."""
+    s0 = [win(2023, D(2023, 12, 1), x) for x in S40]
+    return {n: {f"{W}-day": {"all": rc.summarise(s0, {2023}, sk, with_marks=True), "without_2025_26": rc.summarise(s0[:39], {2023}, (99, 100)),
+                             "cuts_differ": {"label_differs": [], "only_in_one": []}} for W in rc.WINDOWS}
+            for n, sk in per.items()}
+
+
+pg = page({"Edge": (30, 200), "Over": (31, 200), "None": (0, 0)})
+ok(rc.gap_named(pg) == [("Over", f"{W}-day", 15.5) for W in rc.WINDOWS],
+   f"m: 15% exactly is not named, 15.5% is, by the all-seasons share: {rc.gap_named(pg)}")
+md = rc.write_md(pg, ["x.csv"], D(2026, 12, 20))
+ok("**Gap share above 15%**" in md and "- Over, 7-day: 15.5%" in md and "- Edge, " not in md, "m: page names the gap shares")
+ok("- none\n" in rc.write_md(page({"Edge": (30, 200)}), ["x.csv"], D(2026, 12, 20)), "m: no share above 15% -> none")
+ok('- Percentile marks: p10 10.0"; p20 14.0"' in md and 'p95 44.0"' in md
+   and "not printed" not in md, "m: page prints the marks")
+small = page({"Small": (0, 200)})
+for r in small["Small"].values():
+    r["all"] = rc.summarise([win(2023, D(2023, 12, 1), x) for x in S40[:39]], {2023}, with_marks=True)
+ok("- Percentile marks: not printed (fewer than 40 windows)." in rc.write_md(small, ["x.csv"], D(2026, 12, 20)),
+   "m: a small all-seasons set says why it has no marks")
+# the highest mark printed may be under p95 (the top five of 40 tied): the total there is at its own mark's
+# percentile, not the 95th (RARITY.md §5, Added, item 4)
+TOP5 = S40[:35] + [60.0] * 5
+ok(rc.marks_for(TOP5)["p95"] is None and rc.marks_for(TOP5)["p90"] == 60.0 and 90 <= rc.rank(60.0, TOP5) < 95,
+   "m: with p95 none, the top mark is p90 and the total there ranks under 95")
+ok("The p95 mark rests on 2 windows" in md, "m: p95 on fewer than 3 windows is called rough")
+ok("up to 19 inch figures" in md and "up to 10 without" in md and "19 of its 40 window totals" in md
+   and "most 19." in rc.__doc__ and "19 of its 40 window totals" in rc.__doc__,
+   "m: page header and docstring count the figures over both season sets")
+
+# the old figures are unchanged: a fixture run through main's script at 447074d (before the marks), values copied here
+OLD = {'3-day': {'all': [75, 49, 894, 24.0, 28.0, 30.0, 18, 10, 4, 29.0, 22.0],
+                 'without_2025_26': [63, 43, 745, 25.0, 28.0, 30.0, 15, 9, 3, 28.0, 22.0]},
+       '5-day': {'all': [75, 81, 882, 30.0, 33.0, 37.0, 19, 7, 3, 33.0, 30.0],
+                 'without_2025_26': [63, 71, 735, 30.0, 33.0, 39.0, 16, 6, 1, 32.0, 28.0]},
+       '7-day': {'all': [50, 113, 870, 31.0, 35.0, 39.0, 12, 5, 1, 33.0, 30.0],
+                 'without_2025_26': [42, 99, 725, 31.0, 35.0, 39.0, 9, 5, 1, 32.0, 28.0]}}
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    p = t / "f.csv"
+    fx = [r for y in range(2020, 2026) for r in rows_from("Gamma", D(y, 11, 1), [
+        ("yes", "3") if (i * 7 + y) % 53 == 0 else str((i * i * 31 + i * y) % 97 % 13 if (i // 4 + y) % 3 == 0 else 0)
+        for i in range(165)])]
+    p.write_text("resort,date,snow_in,estimated\n" + "".join(
+        f"{r['resort']},{r['date']},{r['snow_in']},{r['estimated']}\n" for r in fx), encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = rc.run([str(p)], str(t / "out"), D(2026, 12, 20))
+    for wk, sets in OLD.items():
+        for key, want in sets.items():
+            s = res["Gamma"][wk][key]
+            got = [s["n"], s["skipped_for_gaps"], s["windows_considered"], *s["cuts"].values(),
+                   *s["at_or_above"].values(), s["median_best"], s["median_third_best"]]
+            ok(got == want, f"m: {wk} {key}: figures as before the marks: {got}")
+    out = "".join((t / "out" / f).read_text(encoding="utf-8") for f in ("resort_windows.md", "resort_windows.json"))
+    ok(res["Gamma"]["3-day"]["all"]["percentile_marks"] and '"percentile_marks": {' in out, "m: fixture prints marks")
+    # marks for the all-seasons set only, in the page and the JSON, though the other set also has 40+ windows here
+    md, js = ((t / "out" / f).read_text(encoding="utf-8") for f in ("resort_windows.md", "resort_windows.json"))
+    for wk, r in json.loads(js)["resorts"]["Gamma"].items():
+        ok(r["all"]["percentile_marks"] and r["without_2025_26"]["n"] >= rc.MARKS_MIN_N
+           and not {"percentile_marks", "p95_rests_on"} & set(r["without_2025_26"]), f"m: {wk}: JSON marks, all seasons only")
+        sec = md.split(f"#### {wk}, without 2025")[1].split("\n#")[0]
+        ok("Season check" in sec and "ercentile mark" not in sec and "p95" not in sec, f"m: {wk}: page marks, all seasons only")
+        figs = [v for s in r.values() for k in ("cuts", "percentile_marks") for v in (s.get(k) or {}).values()] + \
+               [r[k][m] for k in ("all", "without_2025_26") for m in ("median_best", "median_third_best")]
+        ok(None not in figs and len(figs) - 1 == 19, f"m: {wk}: 19 inch figures over both sets (p90 is the rare cut)")
+    leaked = [r["date"] for r in fx if r["date"] in out and r["date"] != "2026-12-20"]
+    ok(not leaked and not rc.DATE_LIKE.search(out.replace("2026-12-20", "")), f"m: no dates in the output: {leaked[:3]}")
+
 if FAILS:
     print(f"rarity_cycles: {len(FAILS)} failed")
     sys.exit(1)
