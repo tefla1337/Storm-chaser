@@ -10,7 +10,8 @@ The archive dir is the checked-out `flow` branch. Layout:
   latest/trend.md              per site and day, all five ensembles: signal, water, change vs the runs
                                24 h and 48 h earlier, and a first-guess confidence
   runs/<model id>/<YYYYMMDDHH>.json   reduced numbers per run, for run-to-run comparisons
-  manifest.json                newest run per model, last check
+  manifest.json                newest run per model, last check, stale_runs (models whose newest
+                               stored run is past STALE_HOURS; also a warning line on summary/trend)
 
 What is computed (all at 700 hPa, from the raw ~25 km grid, 51 members incl. control):
   dir    ensemble-mean direction (unit-vector mean) and agreement R (0-1; 1 = every member same way)
@@ -89,14 +90,15 @@ def model_run(meta_id):
     return model_meta(meta_id)[0]
 
 
-def fetch_site(site, models, days):
+def fetch_site(site, models, days, past_days=0):
     """One request for the given models. Open-Meteo suffixes keys with the model only when
-    more than one model is requested."""
+    more than one model is requested. The response starts at 00 UTC today unless past_days is given."""
     q = {
         "latitude": site["lat"], "longitude": site["lon"],
         "hourly": ",".join(VARS),
         "models": ",".join(m["request"] for m in models),
         "forecast_days": days, "wind_speed_unit": "kn", "timezone": "GMT",
+        **({"past_days": past_days} if past_days else {}),
     }
     return get_json(f"{API}/v1/ensemble?{urllib.parse.urlencode(q)}")
 
@@ -392,13 +394,14 @@ def day_cell(steps, flag, site=None, model_id=None):
     return f"{head} · {compass(best['dir'])} {fmt_wind(best, flag)} kt{temp}"
 
 
-def render_summary(runs, cfg, dupes):
+def render_summary(runs, cfg, dupes, stale=()):
     labels = [m["label"] for m in cfg["models"]]
     newest = max((dt.datetime.strptime(r["run"], "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
                   for r in runs.values() if r), default=None)
     lines = ["# 700 hPa flow summary (lane B)", "",
              "Runs: " + "; ".join(f"{m['label']} ENS {run_desc(runs[m['id']])}"
                                   for m in cfg["models"]) + ".", "",
+             *([stale_line(stale), ""] if stale else []),
              "Each cell is the day's wettest 6 h step (MT): share of members wet, then 700 hPa "
              "direction, wind p10/p50/p90 kt and median °C at that step. \"dry\" = no step ≥20% wet; "
              "then the day's strongest median wind. Raw grid: timing, flow and agreement, not amounts. "
@@ -485,7 +488,7 @@ def family_cell(latest, code, d):
     return cell
 
 
-def render_trend(cfg, hist):
+def render_trend(cfg, hist, stale=()):
     """hist: {model id: {run: data}}. One table per site: days with a signal in any model."""
     labels = {m["id"]: m["label"] for m in cfg["models"]}
     latest = {mid: runs[max(runs)] for mid, runs in hist.items() if runs}
@@ -496,6 +499,7 @@ def render_trend(cfg, hist):
                + dt.timedelta(days=cfg.get("trend_days", 10))).astimezone(MT).date().isoformat()
     lines = ["# Trend and confidence (lane B, all ensembles)", "",
              "Latest runs: " + "; ".join(f"{labels[m]} {run_desc(r)}" for m, r in latest.items()) + ".", "",
+             *([stale_line(stale), ""] if stale else []),
              "Per MT day, for each target. **Signal** = share of members with measurable water that day "
              "(≥1 mm), averaged over the models (lowest–highest model). **Water** = median of the models' median daily "
              "water (lowest–highest model), raw ~25 km grid: compare runs and models, never use as a "
@@ -575,6 +579,46 @@ def render_trend(cfg, hist):
 
 # ---------- main ----------
 
+def past_days_for(inits, now):
+    """Days of past data the request needs so that every run's start hour is in the response.
+    Without it the response starts at 00 UTC today, and a run that lands after midnight UTC (AIGEFS 12z
+    lands ~23-24Z, its 18z the next morning) fails every site with "run time ... not in response" and is
+    dropped on every check until a run lands the same UTC day (AIGEFS stuck, Dec 19-21 2026)."""
+    return max([(now.date() - t.date()).days for t in inits] + [0])
+
+
+# Stale-run flag. A model's newest stored run older than this many hours at the check is flagged in the
+# manifest ("stale_runs") and on summary.md / trend.md. 6-hourly models land ~6-11 h after their start
+# time, so the newest run is normally under ~17 h old; 30 h means about four cycles in a row were lost.
+# WeatherNext 2 runs 00z/12z only and lands ~10 h after, so it is normally under ~22 h old: 36 h.
+STALE_HOURS = 30
+STALE_HOURS_BY_MODEL = {"google_weathernext2_ensemble": 36}
+
+
+def stale_runs(allruns, models, now):
+    """Models whose newest stored run is older than its limit, or that have no stored run at all."""
+    out = []
+    for m in models:
+        limit = STALE_HOURS_BY_MODEL.get(m["id"], STALE_HOURS)
+        r = allruns.get(m["id"])
+        run = dt.datetime.strptime(r["run"], "%Y%m%d%H").replace(tzinfo=dt.timezone.utc) if r else None
+        age = round((now - run).total_seconds() / 3600) if run else None
+        if run is None or age > limit:
+            out.append({"model": m["id"], "label": m["label"], "run": r["run"] if r else None,
+                        "age_h": age, "limit_h": limit})
+    return out
+
+
+def stale_line(stale):
+    """One warning line for the pages, or "" when every model is current."""
+    if not stale:
+        return ""
+    parts = [f"{x['label']} {run_label(x['run'])} ({x['age_h']} h old, limit {x['limit_h']} h)" if x["run"]
+             else f"{x['label']} (no stored run)" for x in stale]
+    return ("**Stale run: " + "; ".join(parts) + ". Newer runs of this model are not reaching the archive; "
+            "its numbers here are old.**")
+
+
 def load_latest(root, model_id):
     files = sorted((root / "runs" / model_id).glob("*.json"))
     return json.loads(files[-1].read_text()) if files else None
@@ -620,7 +664,7 @@ def main():
         if not want:
             continue
         suffix = {m["id"]: (f"_{m.get('suffix', m['id'])}" if len(want) > 1 else "") for m in want}
-        data = fetch_site(site, want, cfg["forecast_days"])
+        data = fetch_site(site, want, cfg["forecast_days"], past_days_for([todo[m["id"]] for m in want], now))
         time.sleep(2)
         if data and site.get("target_m") and data.get("elevation") is not None \
                 and abs(data["elevation"] - site["target_m"]) > 50:
@@ -680,6 +724,7 @@ def main():
                 cells.setdefault(tuple(g), []).append(site["code"])
                 break
     dupes = {c: [o for o in codes if o != c] for codes in cells.values() for c in codes if len(codes) > 1}
+    stale = stale_runs(allruns, models, now)
     if any(runs.values()):
         latest = root / "latest"
         latest.mkdir(parents=True, exist_ok=True)
@@ -689,8 +734,9 @@ def main():
         for site in cfg["sites"]:
             if all(r and site["code"] in r["sites"] for r in runs.values() if r):
                 (latest / f"{site['code']}.md").write_text(render_site(site, runs, tcfg, dupes.get(site["code"], [])))
-        (latest / "summary.md").write_text(render_summary(runs, tcfg, dupes))
-        (latest / "trend.md").write_text(render_trend(cfg, {m["id"]: load_history(root, m["id"]) for m in models}))
+        (latest / "summary.md").write_text(render_summary(runs, tcfg, dupes, stale))
+        (latest / "trend.md").write_text(render_trend(cfg, {m["id"]: load_history(root, m["id"]) for m in models},
+                                                      stale))
 
     manifest.update({
         "last_check": now.isoformat(timespec="minutes"),
@@ -699,6 +745,7 @@ def main():
         "flow_status": {m["id"]: {"run": r["run"], "fetched": r.get("fetched"), "patched": r.get("patched"),
                                   "own_until": r.get("own_until"), "sites_missing": r.get("missing", [])}
                         for m in models if (r := allruns[m["id"]])},
+        "stale_runs": [{k: x[k] for k in ("model", "run", "age_h", "limit_h")} for x in stale],
         "stored_this_check": sorted(k for k in todo if (root / "runs" / k / f"{new[k]['run']}.json").exists()),
         "sites": [s["code"] for s in cfg["sites"]],
     })

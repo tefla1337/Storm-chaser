@@ -127,7 +127,7 @@ with tempfile.TemporaryDirectory() as tmp:
     fail = {"JHRV"}
     calls = []
 
-    def site_data(site, models, days):
+    def site_data(site, models, days, past_days=0):
         calls.append(site["code"])
         if site["code"] in fail:
             return None
