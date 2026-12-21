@@ -9,14 +9,6 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [accuracy] **The Jackson headline shadow's live N is not shown to be the archive's N.** PR 95's review: Open-Meteo's
-  NBM `snowfall` is ASNOW (its source), but four things are unchecked: which grid cell Open-Meteo uses against the
-  archive's nearest NBM point to JHRV; how it spreads 6 h ASNOW totals (past 36 h) over its hourly values; whether its
-  `meta.json` run label can lead the data it serves; and whether S1's v4.1 to v4.3 result carries to NBM v5.x. The only
-  stored live day in the band, Dec 18 (before the start, not counted), had the shadow 4.2" further from the headline than
-  raw NBM (n = 1, no test; numbers in the `score_forecasts.py` header, "Start"). Proposal: on one stored 06z run, read
-  NOAA's NBM GRIB at the archive's point for the same hours and compare with the Open-Meteo fetch, hour by hour; if they
-  differ beyond rounding, say so in the shadow block before any reading. (Claude, Dec 21)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
