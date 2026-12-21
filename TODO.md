@@ -51,6 +51,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
+         **Status (Dec 21):** design in review, PR to come (branch `design/decision-log`; definitions in
+         `pipeline/score_forecasts.py`'s header, "Decision log", and `pipeline/SCAN.md` Write step 3; no code, no rows).
       F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batch 1 (36 + 12) run, scored
          and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Batch 2's test,
          its leak check and the combining formula are designed in `research/PLAN.md` §7 "Batch 2" and §8 (branch

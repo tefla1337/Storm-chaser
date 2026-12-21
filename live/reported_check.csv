@@ -1,0 +1,6 @@
+# Spot-check of live/reported.csv, 1 row in 10, against a second page (pipeline/score_forecasts.py header,
+# "Decision log", spot-check: which rows are drawn, which page, what is a mismatch). Append only. note: no commas.
+# checked: MT date of the check. morning, resort: the drawn row's key. row_24h: its snow_24h. page: the page read
+# (e.g. resort site, BTAC plot, Steamboat Daily Message, OpenSnow snow-report). page_24h: inches as shown there (cm
+# converted, x 0.3937). result: match|mismatch|unreadable. writer: <model>/<run> as in pipeline/SCAN.md "Method version".
+checked,morning,resort,row_24h,page,page_24h,result,writer,note
