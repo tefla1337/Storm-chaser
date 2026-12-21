@@ -1,0 +1,10 @@
+{
+ "files": {
+  "bounds.txt": "8e15a49b2ebfaf476dc799e73d4b1ad5b48f2c06b2e7b4197a4ff4cabf21d884",
+  "cells.csv": "efa003a9bff67afa3531f5789d852c8e895787bd308cc3c44161bcb77d199664",
+  "script.sha256": "a2f61a6aba87a108ba6c6e5053e657077307fad475f5ab5d6d677cef63100442",
+  "summary.md": "efb5cf2c068a7da76103aaa456b71fa203d287bff23b867c9348f0d25fccf1b9"
+ },
+ "outcome": 2,
+ "version": "bigday-v1"
+}

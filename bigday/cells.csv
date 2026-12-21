@@ -1,0 +1,366 @@
+pool,set,scope,lead,cell,seasons,rows,units,offset_rows,median_q,ci_lo,ci_hi,mean_q,share_r_at_or_over_f,median_r_minus_f_in,q10,q25,q75,q90,share_reaching_bar,label,season_counting,season_under,season_check,note
+A,archive raw NBM,CLN,lead 1,M,2022-23 to 2025-26,59,42,0,0.92,0.70,1.10,1.17,0.44,-0.33,0.00,0.39,1.65,2.65,0.36,description,,,,
+A,archive raw NBM,CLN,lead 1,B6,2022-23 to 2025-26,66,48,0,0.94,0.80,1.09,1.00,0.42,-0.63,0.42,0.64,1.28,1.61,0.70,not separable,4,4,fails,
+A,"archive raw NBM, one season (description)",CLN,lead 1,B6,2023-24,22,12,0,1.00,0.94,1.43,1.16,0.50,-0.00,0.70,0.87,1.46,1.63,0.86,description,,,,
+A,archive raw NBM,CLN,lead 1,B12,2022-23 to 2025-26,55,37,0,0.80,0.72,0.89,0.82,0.29,-3.54,0.43,0.54,1.05,1.24,0.67,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 1,B12,2022-23,21,15,0,0.87,0.71,1.09,0.94,0.43,-1.68,0.47,0.65,1.12,1.35,0.76,description,,,,
+A,archive raw NBM,CLN,lead 2,M,2022-23 to 2025-26,78,38,78,1.20,0.95,1.64,1.50,0.58,0.85,0.15,0.60,2.13,3.19,0.47,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,M,2022-23,25,8,25,1.68,1.03,2.08,1.82,0.68,3.24,0.32,0.70,2.37,3.84,0.56,description,,,,
+A,archive raw NBM,CLN,lead 2,B6,2022-23 to 2025-26,92,41,92,1.26,1.05,1.38,1.30,0.62,1.90,0.41,0.66,1.71,2.46,0.74,not separable,4,2,fails,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B6,2022-23,20,10,20,1.55,1.25,2.16,1.68,0.80,3.81,0.68,1.16,2.17,2.90,0.90,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B6,2023-24,28,11,28,1.46,1.14,1.81,1.51,0.79,4.09,0.64,1.09,1.86,2.56,0.86,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B6,2024-25,25,10,25,0.90,0.53,1.28,1.02,0.44,-1.10,0.16,0.43,1.36,1.76,0.60,description,,,,
+A,archive raw NBM,CLN,lead 2,B12,2022-23 to 2025-26,104,36,104,0.92,0.84,1.02,1.05,0.45,-1.83,0.53,0.72,1.36,1.64,0.82,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B12,2022-23,31,10,31,1.25,0.94,1.60,1.30,0.61,3.72,0.72,0.80,1.63,2.11,0.87,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B12,2023-24,25,8,25,0.90,0.83,1.36,1.03,0.40,-2.00,0.61,0.75,1.36,1.48,0.92,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B12,2024-25,28,9,28,0.84,0.67,1.00,0.92,0.39,-4.04,0.46,0.63,1.19,1.44,0.79,description,,,,
+A,"archive raw NBM, one season (description)",CLN,lead 2,B12,2025-26,20,9,20,0.83,0.54,1.09,0.86,0.35,-2.93,0.24,0.54,1.20,1.50,0.65,description,,,,
+A,archive raw NBM,JHRV,lead 1,M,2022-23 to 2025-26,63,39,0,1.42,1.28,1.62,1.54,0.75,1.98,0.58,0.97,1.90,2.60,0.63,description,,,,
+A,archive raw NBM,JHRV,lead 1,B6,2022-23 to 2025-26,54,37,0,1.08,0.89,1.29,1.14,0.56,0.65,0.61,0.81,1.44,1.61,0.87,not separable,3,1,fails,
+A,archive raw NBM,JHRV,lead 1,B12,2022-23 to 2025-26,16,10,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,JHRV,lead 2,M,2022-23 to 2025-26,88,37,27,1.70,1.42,1.99,1.83,0.80,2.89,0.69,1.11,2.44,3.17,0.67,description,,,,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,M,2022-23,32,9,12,1.75,1.39,2.04,1.83,0.81,3.00,0.94,1.23,2.28,3.09,0.72,description,,,,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,M,2023-24,23,10,6,1.46,1.15,2.50,1.91,0.78,1.57,0.61,1.08,2.91,3.50,0.57,description,,,,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,M,2024-25,21,10,7,1.73,1.13,2.05,1.75,0.76,3.09,0.52,1.13,2.22,2.82,0.67,description,,,,
+A,archive raw NBM,JHRV,lead 2,B6,2022-23 to 2025-26,83,32,19,1.52,1.32,1.76,1.60,0.80,4.80,0.70,1.14,2.07,2.33,0.90,low,4,0,passes,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,B6,2022-23,22,7,5,1.63,1.31,2.30,1.76,0.77,6.11,0.80,1.13,2.26,2.81,0.95,description,,,,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,B6,2024-25,22,9,6,1.55,1.31,1.95,1.57,0.82,4.89,0.65,1.26,2.08,2.24,0.91,description,,,,
+A,"archive raw NBM, one season (description)",JHRV,lead 2,B6,2025-26,23,8,5,1.47,1.08,1.78,1.43,0.78,3.58,0.66,1.08,1.96,2.10,0.87,description,,,,
+A,archive raw NBM,JHRV,lead 2,B12,2022-23 to 2025-26,38,16,2,1.16,1.04,1.39,1.25,0.71,2.39,0.70,0.91,1.54,1.85,0.92,description,,,,
+A,archive raw NBM,GTFM,lead 1,M,2022-23 to 2025-26,71,49,0,1.07,0.94,1.17,1.17,0.54,0.29,0.42,0.60,1.63,2.02,0.38,description,,,,
+A,"archive raw NBM, one season (description)",GTFM,lead 1,M,2022-23,20,14,0,1.00,0.63,1.38,1.16,0.50,-0.05,0.56,0.60,1.68,1.89,0.40,description,,,,
+A,archive raw NBM,GTFM,lead 1,B6,2022-23 to 2025-26,52,35,0,0.83,0.72,1.02,0.91,0.37,-1.59,0.43,0.61,1.15,1.32,0.65,not separable,2,2,fails,
+A,archive raw NBM,GTFM,lead 1,B12,2022-23 to 2025-26,11,9,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,GTFM,lead 2,M,2022-23 to 2025-26,78,38,78,1.12,0.87,1.34,1.29,0.54,0.49,0.36,0.67,1.74,2.43,0.44,description,,,,
+A,"archive raw NBM, one season (description)",GTFM,lead 2,M,2024-25,28,13,28,1.25,0.71,1.56,1.24,0.54,1.28,0.36,0.65,1.58,2.31,0.50,description,,,,
+A,archive raw NBM,GTFM,lead 2,B6,2022-23 to 2025-26,77,30,77,1.32,1.21,1.42,1.33,0.68,2.19,0.47,0.87,1.63,2.08,0.84,low,4,0,passes,
+A,"archive raw NBM, one season (description)",GTFM,lead 2,B6,2024-25,26,10,26,1.34,1.24,1.43,1.30,0.69,2.87,0.71,0.93,1.53,1.92,0.88,description,,,,
+A,"archive raw NBM, one season (description)",GTFM,lead 2,B6,2025-26,25,7,25,1.19,0.56,1.39,1.18,0.60,1.79,0.42,0.76,1.58,2.01,0.72,description,,,,
+A,archive raw NBM,GTFM,lead 2,B12,2022-23 to 2025-26,24,10,24,0.86,0.78,1.15,1.00,0.42,-1.91,0.45,0.67,1.40,1.69,0.62,description,,,,
+A,archive raw NBM,STORM,lead 1,M,2022-23 to 2025-26,79,51,0,0.74,0.65,0.96,0.93,0.34,-1.06,0.19,0.50,1.17,1.84,0.20,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 1,M,2022-23,28,17,0,0.95,0.59,1.15,0.96,0.43,-0.25,0.25,0.53,1.17,1.72,0.29,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 1,M,2024-25,24,13,0,0.67,0.45,0.98,0.76,0.29,-1.23,0.18,0.34,1.08,1.28,0.04,description,,,,
+A,archive raw NBM,STORM,lead 1,B6,2022-23 to 2025-26,71,48,0,0.77,0.64,0.83,0.76,0.23,-2.31,0.30,0.44,0.98,1.28,0.58,high,4,4,fails,
+A,"archive raw NBM, one season (description)",STORM,lead 1,B6,2022-23,23,11,0,0.78,0.65,0.84,0.80,0.26,-2.28,0.39,0.63,0.98,1.26,0.70,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 1,B6,2023-24,23,15,0,0.96,0.85,1.03,0.92,0.35,-0.31,0.33,0.64,1.16,1.44,0.70,description,,,,
+A,archive raw NBM,STORM,lead 1,B12,2022-23 to 2025-26,28,21,0,0.54,0.50,0.64,0.57,0.04,-6.92,0.38,0.46,0.65,0.78,0.25,description,,,,
+A,archive raw NBM,STORM,lead 2,M,2022-23 to 2025-26,113,47,22,0.94,0.85,1.05,1.14,0.42,-0.25,0.04,0.55,1.56,2.12,0.38,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,M,2022-23,35,13,6,1.11,0.90,1.56,1.26,0.54,0.51,0.46,0.64,1.87,2.12,0.46,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,M,2023-24,24,12,5,1.03,0.87,1.35,1.61,0.50,0.17,0.46,0.61,1.94,3.40,0.46,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,M,2024-25,25,10,6,0.84,0.68,1.11,1.08,0.36,-0.72,0.30,0.62,1.38,1.90,0.36,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,M,2025-26,29,12,5,0.68,0.14,0.91,0.67,0.28,-1.91,0.00,0.00,1.05,1.49,0.24,description,,,,
+A,archive raw NBM,STORM,lead 2,B6,2022-23 to 2025-26,107,40,28,0.85,0.72,1.04,0.93,0.44,-1.13,0.18,0.52,1.21,1.72,0.65,not separable,4,2,fails,
+A,"archive raw NBM, one season (description)",STORM,lead 2,B6,2022-23,33,11,11,1.05,0.90,1.24,1.01,0.61,0.52,0.27,0.59,1.25,1.70,0.76,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,B6,2023-24,25,11,8,1.06,0.87,1.21,1.13,0.52,0.59,0.37,0.69,1.36,1.77,0.76,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,B6,2024-25,28,10,7,0.66,0.51,0.77,0.69,0.21,-3.06,0.10,0.35,0.84,1.19,0.43,description,,,,
+A,"archive raw NBM, one season (description)",STORM,lead 2,B6,2025-26,21,8,2,0.71,0.56,1.03,0.87,0.38,-2.94,0.15,0.52,1.19,1.58,0.67,description,,,,
+A,archive raw NBM,STORM,lead 2,B12,2022-23 to 2025-26,51,23,5,0.74,0.59,0.80,0.74,0.18,-4.30,0.42,0.53,0.88,1.10,0.55,description,,,,
+A,archive raw NBM,CABTP,lead 1,M,2022-23 to 2025-26,50,37,0,1.23,1.01,1.28,1.20,0.62,0.86,0.38,0.66,1.50,2.00,0.36,description,,,,
+A,archive raw NBM,CABTP,lead 1,B6,2022-23 to 2025-26,25,19,0,1.15,0.82,1.25,1.09,0.64,0.90,0.35,0.62,1.37,1.73,0.72,description,,,,
+A,archive raw NBM,CABTP,lead 1,B12,2022-23 to 2025-26,4,4,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,CABTP,lead 2,M,2022-23 to 2025-26,110,45,31,1.09,0.80,1.34,1.27,0.51,0.43,0.28,0.50,1.81,2.43,0.45,description,,,,
+A,"archive raw NBM, one season (description)",CABTP,lead 2,M,2022-23,33,12,15,1.33,0.77,1.70,1.38,0.61,1.63,0.31,0.65,1.88,2.20,0.55,description,,,,
+A,"archive raw NBM, one season (description)",CABTP,lead 2,M,2023-24,24,12,5,1.09,0.72,1.87,1.38,0.50,0.38,0.32,0.64,1.93,2.77,0.46,description,,,,
+A,"archive raw NBM, one season (description)",CABTP,lead 2,M,2024-25,27,11,7,0.99,0.71,1.34,1.37,0.48,-0.04,0.19,0.51,2.13,2.69,0.44,description,,,,
+A,"archive raw NBM, one season (description)",CABTP,lead 2,M,2025-26,26,10,4,0.80,0.59,1.34,0.94,0.42,-0.80,0.27,0.34,1.39,1.72,0.31,description,,,,
+A,archive raw NBM,CABTP,lead 2,B6,2022-23 to 2025-26,56,28,17,0.98,0.85,1.20,1.15,0.48,-0.19,0.34,0.70,1.48,2.16,0.73,description,,,,
+A,"archive raw NBM, one season (description)",CABTP,lead 2,B6,2024-25,20,6,8,1.00,0.85,1.16,1.15,0.50,-0.00,0.31,0.84,1.28,2.23,0.80,description,,,,
+A,archive raw NBM,CABTP,lead 2,B12,2022-23 to 2025-26,9,8,3,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,SCEC2,lead 1,M,2022-23 to 2025-26,57,36,0,0.69,0.56,0.83,0.81,0.30,-1.39,0.25,0.40,1.08,1.60,0.19,description,,,,
+A,archive raw NBM,SCEC2,lead 1,B6,2022-23 to 2025-26,19,18,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,SCEC2,lead 1,B12,2022-23 to 2025-26,5,5,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,SCEC2,lead 2,M,2022-23 to 2025-26,86,41,24,0.75,0.70,1.00,1.01,0.38,-1.04,0.28,0.58,1.40,1.92,0.26,description,,,,
+A,"archive raw NBM, one season (description)",SCEC2,lead 2,M,2022-23,27,12,10,0.88,0.69,1.10,0.95,0.44,-0.53,0.36,0.63,1.16,1.70,0.22,description,,,,
+A,"archive raw NBM, one season (description)",SCEC2,lead 2,M,2024-25,22,10,6,0.74,0.56,1.51,1.21,0.41,-1.04,0.27,0.47,1.86,2.55,0.41,description,,,,
+A,"archive raw NBM, one season (description)",SCEC2,lead 2,M,2025-26,20,12,4,0.67,0.39,0.74,0.75,0.15,-1.50,0.20,0.38,0.77,1.51,0.15,description,,,,
+A,archive raw NBM,SCEC2,lead 2,B6,2022-23 to 2025-26,40,18,15,0.81,0.63,1.00,0.87,0.33,-1.71,0.32,0.47,1.03,1.64,0.60,none,2,2,fails,
+A,"archive raw NBM, one season (description)",SCEC2,lead 2,B6,2024-25,20,6,9,0.95,0.71,1.12,0.96,0.35,-0.37,0.46,0.68,1.02,1.71,0.70,description,,,,
+A,archive raw NBM,SCEC2,lead 2,B12,2022-23 to 2025-26,4,4,1,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,CO070,lead 1,M,2022-23 to 2025-26,58,39,0,0.95,0.81,1.29,1.06,0.43,-0.19,0.35,0.62,1.54,1.77,0.36,description,,,,
+A,archive raw NBM,CO070,lead 1,B6,2022-23 to 2025-26,26,23,0,0.82,0.73,1.10,0.90,0.42,-1.24,0.35,0.59,1.15,1.48,0.58,description,,,,
+A,archive raw NBM,CO070,lead 1,B12,2022-23 to 2025-26,3,3,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,CO070,lead 2,M,2022-23 to 2025-26,97,38,23,1.00,0.86,1.16,1.15,0.49,-0.00,0.38,0.63,1.63,2.12,0.39,description,,,,
+A,"archive raw NBM, one season (description)",CO070,lead 2,M,2022-23,28,10,10,1.16,0.94,1.31,1.22,0.61,0.69,0.51,0.64,1.80,2.14,0.43,description,,,,
+A,"archive raw NBM, one season (description)",CO070,lead 2,M,2023-24,20,8,4,0.88,0.75,0.99,1.07,0.35,-0.66,0.57,0.69,1.51,1.76,0.30,description,,,,
+A,"archive raw NBM, one season (description)",CO070,lead 2,M,2024-25,23,8,4,1.09,0.45,1.75,1.33,0.57,0.34,0.28,0.56,1.95,2.60,0.48,description,,,,
+A,"archive raw NBM, one season (description)",CO070,lead 2,M,2025-26,26,12,5,0.95,0.67,1.21,0.97,0.42,-0.23,0.31,0.59,1.29,1.54,0.35,description,,,,
+A,archive raw NBM,CO070,lead 2,B6,2022-23 to 2025-26,48,22,14,1.06,0.86,1.19,1.08,0.56,0.54,0.51,0.76,1.38,1.55,0.79,description,,,,
+A,archive raw NBM,CO070,lead 2,B12,2022-23 to 2025-26,7,6,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,SMASS,lead 1,M,2022-23 to 2025-26,56,39,0,1.22,1.18,1.43,1.29,0.73,1.11,0.58,0.98,1.57,2.01,0.41,description,,,,
+A,"archive raw NBM, one season (description)",SMASS,lead 1,M,2022-23,21,15,0,1.20,1.02,1.43,1.22,0.67,0.83,0.33,0.77,1.53,1.72,0.29,description,,,,
+A,archive raw NBM,SMASS,lead 1,B6,2022-23 to 2025-26,22,19,0,1.08,0.92,1.34,1.10,0.59,0.66,0.65,0.81,1.41,1.54,0.77,description,,,,
+A,archive raw NBM,SMASS,lead 1,B12,2022-23 to 2025-26,2,2,0,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,SMASS,lead 2,M,2022-23 to 2025-26,86,37,19,1.57,1.47,1.84,1.76,0.84,2.61,0.79,1.16,2.39,2.87,0.70,description,,,,
+A,"archive raw NBM, one season (description)",SMASS,lead 2,M,2022-23,35,12,8,1.43,1.24,1.68,1.59,0.77,1.81,0.74,1.05,2.16,2.74,0.60,description,,,,
+A,"archive raw NBM, one season (description)",SMASS,lead 2,M,2023-24,20,11,6,1.75,1.25,2.43,1.95,0.95,3.26,1.08,1.24,2.50,2.97,0.75,description,,,,
+A,archive raw NBM,SMASS,lead 2,B6,2022-23 to 2025-26,40,26,14,1.26,1.03,1.62,1.31,0.65,1.75,0.56,0.77,1.84,2.09,0.72,description,,,,
+A,archive raw NBM,SMASS,lead 2,B12,2022-23 to 2025-26,5,4,1,,,,,,,,,,,,counts only,,,,
+A,archive raw NBM,Utah,lead 1,M,2022-23 to 2025-26,59,42,0,0.92,0.70,1.10,1.17,0.44,-0.33,0.00,0.39,1.65,2.65,0.36,description,,,,
+A,archive raw NBM,Utah,lead 1,B6,2022-23 to 2025-26,66,48,0,0.94,0.80,1.09,1.00,0.42,-0.63,0.42,0.64,1.28,1.61,0.70,description,,,,
+A,archive raw NBM,Utah,lead 1,B12,2022-23 to 2025-26,55,37,0,0.80,0.72,0.89,0.82,0.29,-3.54,0.43,0.54,1.05,1.24,0.67,description,,,,
+A,archive raw NBM,Utah,lead 2,M,2022-23 to 2025-26,78,38,78,1.20,0.95,1.64,1.50,0.58,0.85,0.15,0.60,2.13,3.19,0.47,description,,,,
+A,archive raw NBM,Utah,lead 2,B6,2022-23 to 2025-26,92,41,92,1.26,1.05,1.38,1.30,0.62,1.90,0.41,0.66,1.71,2.46,0.74,description,,,,
+A,archive raw NBM,Utah,lead 2,B12,2022-23 to 2025-26,104,36,104,0.92,0.84,1.02,1.05,0.45,-1.83,0.53,0.72,1.36,1.64,0.82,description,,,,
+A,archive raw NBM,Jackson,lead 1,M,2022-23 to 2025-26,134,61,0,1.22,1.08,1.40,1.34,0.63,1.06,0.45,0.79,1.71,2.39,0.50,description,,,,
+A,archive raw NBM,Jackson,lead 1,B6,2022-23 to 2025-26,106,47,0,0.92,0.83,1.10,1.03,0.46,-0.68,0.47,0.69,1.30,1.56,0.76,description,,,,
+A,archive raw NBM,Jackson,lead 1,B12,2022-23 to 2025-26,27,13,0,0.83,0.72,0.94,0.92,0.30,-2.31,0.51,0.69,1.10,1.51,0.59,description,,,,
+A,archive raw NBM,Jackson,lead 2,M,2022-23 to 2025-26,166,47,105,1.39,1.22,1.58,1.57,0.67,1.74,0.49,0.89,2.11,3.03,0.56,description,,,,
+A,archive raw NBM,Jackson,lead 2,B6,2022-23 to 2025-26,160,34,96,1.42,1.31,1.52,1.47,0.74,3.29,0.56,1.00,1.93,2.26,0.88,description,,,,
+A,archive raw NBM,Jackson,lead 2,B12,2022-23 to 2025-26,62,16,26,1.12,0.89,1.33,1.15,0.60,1.84,0.59,0.79,1.50,1.81,0.81,description,,,,
+A,archive raw NBM,Colorado,lead 1,M,2022-23 to 2025-26,300,73,0,0.97,0.87,1.09,1.05,0.47,-0.11,0.28,0.57,1.41,1.88,0.30,description,,,,
+A,archive raw NBM,Colorado,lead 1,B6,2022-23 to 2025-26,163,60,0,0.83,0.76,0.96,0.88,0.37,-1.37,0.32,0.53,1.17,1.46,0.61,description,,,,
+A,archive raw NBM,Colorado,lead 1,B12,2022-23 to 2025-26,42,25,0,0.59,0.52,0.68,0.67,0.19,-5.98,0.38,0.47,0.76,1.09,0.36,description,,,,
+A,archive raw NBM,Colorado,lead 2,M,2022-23 to 2025-26,492,54,119,1.08,0.96,1.18,1.26,0.52,0.34,0.30,0.63,1.76,2.43,0.43,description,,,,
+A,archive raw NBM,Colorado,lead 2,B6,2022-23 to 2025-26,291,47,88,0.97,0.85,1.05,1.04,0.48,-0.28,0.31,0.61,1.36,1.89,0.69,description,,,,
+A,archive raw NBM,Colorado,lead 2,B12,2022-23 to 2025-26,76,25,10,0.80,0.74,0.90,0.85,0.32,-2.98,0.41,0.56,1.11,1.34,0.61,description,,,,
+A,archive raw NBM,all,lead 1,M,2022-23 to 2025-26,493,176,0,1.02,0.95,1.12,1.14,0.51,0.12,0.29,0.60,1.52,2.07,0.36,description,,,,
+A,archive raw NBM,all,lead 1,B6,2022-23 to 2025-26,335,155,0,0.87,0.83,0.96,0.95,0.41,-1.02,0.39,0.62,1.25,1.54,0.67,description,,,,
+A,archive raw NBM,all,lead 1,B12,2022-23 to 2025-26,124,75,0,0.73,0.67,0.82,0.79,0.26,-4.31,0.39,0.52,1.02,1.21,0.55,description,,,,
+A,archive raw NBM,all,lead 2,M,2022-23 to 2025-26,736,139,302,1.17,1.08,1.25,1.36,0.56,0.67,0.30,0.66,1.90,2.67,0.46,description,,,,
+A,archive raw NBM,all,lead 2,B6,2022-23 to 2025-26,543,122,276,1.12,1.04,1.23,1.21,0.58,0.99,0.36,0.69,1.58,2.15,0.76,description,,,,
+A,archive raw NBM,all,lead 2,B12,2022-23 to 2025-26,242,77,140,0.91,0.86,1.01,1.01,0.45,-1.75,0.46,0.68,1.29,1.64,0.75,description,,,,
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 1,M,2022-23 to 2025-26,61,39,0,1.40,1.18,1.52,1.40,0.67,1.67,0.44,0.82,1.90,2.26,0.51,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 1,M,2022-23 to 2025-26,61,39,0,1.43,1.29,1.63,1.55,0.75,1.98,0.58,1.02,1.92,2.60,0.64,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 1,B6,2022-23 to 2025-26,54,37,0,0.96,0.82,1.12,1.03,0.46,-0.37,0.36,0.68,1.29,1.61,0.74,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 1,B6,2022-23 to 2025-26,54,37,0,1.08,0.89,1.29,1.14,0.56,0.65,0.61,0.81,1.44,1.61,0.87,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 1,B12,2022-23 to 2025-26,16,10,0,,,,,,,,,,,,counts only,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 1,B12,2022-23 to 2025-26,16,10,0,,,,,,,,,,,,counts only,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 2,M,2022-23 to 2025-26,85,36,27,1.61,1.46,1.72,1.71,0.74,2.38,0.63,0.99,2.23,3.02,0.62,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 2,M,2022-23 to 2025-26,85,36,27,1.66,1.39,1.93,1.79,0.79,2.65,0.68,1.10,2.38,3.13,0.66,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 2,B6,2022-23 to 2025-26,81,32,19,1.38,1.22,1.62,1.49,0.73,3.50,0.46,0.99,1.99,2.43,0.88,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 2,B6,2022-23 to 2025-26,81,32,19,1.56,1.33,1.77,1.61,0.80,4.82,0.77,1.21,2.08,2.33,0.90,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, Rendezvous Bowl target",JHRV,lead 2,B12,2022-23 to 2025-26,37,16,2,1.03,0.86,1.32,1.13,0.51,0.36,0.62,0.79,1.39,1.77,0.81,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM, headline on the Bowl's rows",JHRV,lead 2,B12,2022-23 to 2025-26,37,16,2,1.17,1.04,1.39,1.26,0.73,2.63,0.70,0.94,1.54,1.85,0.92,description,,,,target gap (outcome 6): Bowl and headline on the same rows
+A,"archive raw NBM (older NBM, description)",CLN,lead 1,M,2020-21 and 2021-22,29,22,0,0.73,0.58,0.87,0.88,0.24,-1.15,0.16,0.33,0.94,2.02,0.21,description,,,,
+A,"archive raw NBM (older NBM, description)",CLN,lead 1,B6,2020-21 and 2021-22,26,19,0,0.82,0.50,1.12,0.90,0.38,-1.28,0.26,0.31,1.34,1.78,0.54,description,,,,
+A,"archive raw NBM (older NBM, description)",CLN,lead 1,B12,2020-21 and 2021-22,15,10,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CLN,lead 2,M,2020-21 and 2021-22,48,26,48,1.36,0.88,1.74,1.43,0.52,1.44,0.00,0.65,2.19,2.85,0.46,description,,,,
+A,"archive raw NBM (older NBM, description)",CLN,lead 2,B6,2020-21 and 2021-22,28,18,28,1.31,1.24,1.78,1.59,0.82,2.52,0.63,1.04,2.02,2.36,0.86,description,,,,
+A,"archive raw NBM (older NBM, description)",CLN,lead 2,B12,2020-21 and 2021-22,22,9,22,1.33,0.97,1.57,1.24,0.64,4.43,0.43,0.73,1.64,2.03,0.77,description,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 1,M,2020-21 and 2021-22,28,19,0,1.10,0.92,1.60,1.45,0.61,0.53,0.64,0.89,1.95,2.72,0.50,description,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 1,B6,2020-21 and 2021-22,26,15,0,1.19,1.00,1.61,1.44,0.65,1.64,0.87,0.96,1.85,2.21,1.00,description,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 1,B12,2020-21 and 2021-22,4,4,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 2,M,2020-21 and 2021-22,39,19,14,1.47,1.25,1.76,1.60,0.72,2.12,0.70,0.92,1.98,3.06,0.62,description,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 2,B6,2020-21 and 2021-22,44,13,2,1.66,1.11,1.86,1.73,0.77,4.22,0.79,1.03,2.21,3.10,0.91,description,,,,
+A,"archive raw NBM (older NBM, description)",JHRV,lead 2,B12,2020-21 and 2021-22,9,4,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 1,M,2020-21 and 2021-22,34,28,0,0.99,0.79,1.29,1.19,0.50,-0.03,0.35,0.73,1.48,1.72,0.35,description,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 1,B6,2020-21 and 2021-22,35,18,0,0.98,0.78,1.01,0.97,0.43,-0.20,0.50,0.62,1.20,1.49,0.74,description,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 1,B12,2020-21 and 2021-22,5,3,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 2,M,2020-21 and 2021-22,57,24,57,1.32,1.02,1.54,1.38,0.65,1.65,0.25,0.77,1.97,2.49,0.51,description,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 2,B6,2020-21 and 2021-22,46,14,46,1.39,1.00,1.63,1.46,0.65,3.38,0.67,0.90,2.07,2.39,0.91,description,,,,
+A,"archive raw NBM (older NBM, description)",GTFM,lead 2,B12,2020-21 and 2021-22,11,3,11,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 1,M,2020-21 and 2021-22,46,25,0,0.68,0.49,0.85,0.70,0.30,-1.30,0.00,0.31,1.05,1.42,0.13,description,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 1,B6,2020-21 and 2021-22,32,17,0,0.71,0.64,0.85,0.72,0.22,-2.67,0.24,0.54,0.88,1.14,0.66,description,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 1,B12,2020-21 and 2021-22,7,5,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 2,M,2020-21 and 2021-22,49,27,14,1.05,0.84,1.29,1.11,0.51,0.28,0.00,0.57,1.59,2.14,0.43,description,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 2,B6,2020-21 and 2021-22,36,17,2,0.95,0.78,1.05,0.98,0.39,-0.50,0.54,0.71,1.14,1.44,0.81,description,,,,
+A,"archive raw NBM (older NBM, description)",STORM,lead 2,B12,2020-21 and 2021-22,15,6,1,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 1,M,2020-21 and 2021-22,26,16,0,1.14,0.59,1.24,1.08,0.54,0.50,0.11,0.54,1.25,2.21,0.23,description,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 1,B6,2020-21 and 2021-22,8,6,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 1,B12,2020-21 and 2021-22,1,1,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 2,M,2020-21 and 2021-22,50,22,17,1.45,0.94,1.75,1.43,0.60,1.98,0.00,0.64,2.15,2.66,0.50,description,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 2,B6,2020-21 and 2021-22,14,9,4,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CABTP,lead 2,B12,2020-21 and 2021-22,3,2,2,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 1,M,2020-21 and 2021-22,36,26,0,0.72,0.51,0.81,0.77,0.28,-1.20,0.26,0.43,1.03,1.49,0.17,description,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 1,B6,2020-21 and 2021-22,11,7,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 1,B12,2020-21 and 2021-22,1,1,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 2,M,2020-21 and 2021-22,51,26,13,0.79,0.62,1.09,0.95,0.39,-1.08,0.26,0.43,1.52,1.98,0.29,description,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 2,B6,2020-21 and 2021-22,18,11,5,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SCEC2,lead 2,B12,2020-21 and 2021-22,3,2,2,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 1,M,2020-21 and 2021-22,24,17,0,0.93,0.75,1.04,0.98,0.38,-0.23,0.55,0.73,1.14,1.63,0.17,description,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 1,B6,2020-21 and 2021-22,5,4,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 1,B12,2020-21 and 2021-22,1,1,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 2,M,2020-21 and 2021-22,47,18,13,1.07,0.83,1.28,1.08,0.53,0.41,0.30,0.60,1.40,1.85,0.21,description,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 2,B6,2020-21 and 2021-22,15,9,4,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",CO070,lead 2,B12,2020-21 and 2021-22,1,1,1,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 1,M,2020-21 and 2021-22,22,17,0,1.41,1.19,1.63,1.36,0.73,1.96,0.71,1.00,1.79,1.96,0.64,description,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 1,B6,2020-21 and 2021-22,14,8,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 1,B12,2020-21 and 2021-22,2,1,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 2,M,2020-21 and 2021-22,54,23,15,1.39,1.21,1.57,1.47,0.70,2.09,0.40,0.91,2.04,2.37,0.61,description,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 2,B6,2020-21 and 2021-22,20,11,5,1.86,1.50,2.01,1.76,0.85,7.62,0.97,1.41,2.10,2.51,0.95,description,,,,
+A,"archive raw NBM (older NBM, description)",SMASS,lead 2,B12,2020-21 and 2021-22,6,3,1,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 1,M,2020-21 and 2021-22,29,22,0,0.73,0.58,0.87,0.88,0.24,-1.15,0.16,0.33,0.94,2.02,0.21,description,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 1,B6,2020-21 and 2021-22,26,19,0,0.82,0.50,1.12,0.90,0.38,-1.28,0.26,0.31,1.34,1.78,0.54,description,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 1,B12,2020-21 and 2021-22,15,10,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 2,M,2020-21 and 2021-22,48,26,48,1.36,0.88,1.74,1.43,0.52,1.44,0.00,0.65,2.19,2.85,0.46,description,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 2,B6,2020-21 and 2021-22,28,18,28,1.31,1.24,1.78,1.59,0.82,2.52,0.63,1.04,2.02,2.36,0.86,description,,,,
+A,"archive raw NBM (older NBM, description)",Utah,lead 2,B12,2020-21 and 2021-22,22,9,22,1.33,0.97,1.57,1.24,0.64,4.43,0.43,0.73,1.64,2.03,0.77,description,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 1,M,2020-21 and 2021-22,62,34,0,1.06,0.92,1.28,1.31,0.55,0.27,0.43,0.79,1.60,2.66,0.42,description,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 1,B6,2020-21 and 2021-22,61,21,0,1.02,0.98,1.12,1.17,0.52,0.14,0.57,0.80,1.40,1.91,0.85,description,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 1,B12,2020-21 and 2021-22,9,6,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 2,M,2020-21 and 2021-22,96,26,71,1.42,1.25,1.59,1.47,0.68,1.82,0.57,0.83,1.98,2.55,0.55,description,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 2,B6,2020-21 and 2021-22,90,15,48,1.43,1.07,1.84,1.59,0.71,3.86,0.75,0.97,2.19,2.51,0.91,description,,,,
+A,"archive raw NBM (older NBM, description)",Jackson,lead 2,B12,2020-21 and 2021-22,20,4,11,1.48,1.30,1.63,1.43,0.80,6.91,0.65,1.07,1.70,2.17,0.90,description,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 1,M,2020-21 and 2021-22,154,38,0,0.86,0.71,0.99,0.92,0.41,-0.59,0.19,0.49,1.25,1.69,0.23,description,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 1,B6,2020-21 and 2021-22,70,22,0,0.76,0.73,0.86,0.85,0.27,-1.85,0.27,0.61,1.02,1.41,0.69,description,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 1,B12,2020-21 and 2021-22,12,6,0,,,,,,,,,,,,counts only,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 2,M,2020-21 and 2021-22,251,35,72,1.17,0.93,1.31,1.21,0.55,0.71,0.22,0.61,1.72,2.26,0.41,description,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 2,B6,2020-21 and 2021-22,103,21,20,1.06,0.97,1.15,1.21,0.52,0.48,0.54,0.80,1.61,2.05,0.82,description,,,,
+A,"archive raw NBM (older NBM, description)",Colorado,lead 2,B12,2020-21 and 2021-22,28,7,7,0.94,0.85,1.14,0.99,0.46,-0.95,0.57,0.71,1.21,1.39,0.61,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 1,M,2020-21 and 2021-22,245,94,0,0.90,0.83,0.98,1.01,0.42,-0.41,0.21,0.54,1.30,1.83,0.28,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 1,B6,2020-21 and 2021-22,157,62,0,0.89,0.81,0.99,0.98,0.39,-0.95,0.31,0.62,1.24,1.65,0.73,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 1,B12,2020-21 and 2021-22,36,22,0,0.81,0.69,0.97,0.82,0.31,-2.67,0.38,0.54,1.08,1.33,0.58,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 2,M,2020-21 and 2021-22,395,87,191,1.25,1.07,1.35,1.30,0.58,0.93,0.21,0.68,1.85,2.47,0.45,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 2,B6,2020-21 and 2021-22,221,54,96,1.25,1.10,1.37,1.41,0.64,1.70,0.59,0.86,1.86,2.36,0.86,description,,,,
+A,"archive raw NBM (older NBM, description)",all,lead 2,B12,2020-21 and 2021-22,70,20,40,1.18,1.07,1.33,1.19,0.61,2.57,0.56,0.81,1.55,1.98,0.74,description,,,,
+B,live (source system),STORM,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,
+B,live (source system),CABTP,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,
+B,live (source system),SCEC2,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,
+B,live (source system),CO070,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,
+B,live (source system),all,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,
+C,batch 1 forecaster (main set),CLN,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CLN,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CLN,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CLN,lead 2 (2 mornings),M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CLN,lead 2 (2 mornings),B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CLN,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),JHRV,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),JHRV,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),JHRV,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),JHRV,lead 2 (2 mornings),M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),JHRV,lead 2 (2 mornings),B6,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),GTFM,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),GTFM,lead 1,B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),GTFM,lead 2 (2 mornings),M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),GTFM,lead 2 (2 mornings),B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),GTFM,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),STORM,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),STORM,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),STORM,lead 2 (2 mornings),M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),STORM,lead 2 (2 mornings),B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),STORM,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CABTP,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CABTP,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CABTP,lead 2 (2 mornings),M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),SCEC2,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),SCEC2,lead 2 (2 mornings),M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CO070,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CO070,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),CO070,lead 2 (2 mornings),M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),SMASS,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),SMASS,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 1,M,,13,9,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 1,B6,,14,6,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 2 (2 mornings),M,,21,10,0,1.20,0.75,1.80,1.32,0.52,1.00,0.50,0.75,2.00,2.36,0.48,description,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 2 (2 mornings),B6,,11,8,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 1 forecaster (main set),all,lead 2 (2 mornings),B12,,3,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 2 (2 mornings),M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CLN,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",JHRV,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",JHRV,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",JHRV,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",JHRV,lead 2 (2 mornings),M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",JHRV,lead 2 (2 mornings),B6,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",GTFM,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",GTFM,lead 1,B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",GTFM,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",GTFM,lead 2 (2 mornings),B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",GTFM,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",STORM,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",STORM,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",STORM,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",STORM,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CABTP,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",SCEC2,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",CO070,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 1,M,,9,7,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 1,B6,,6,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 2 (2 mornings),M,,12,7,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 2 (2 mornings),B6,,9,7,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 1 forecaster (main set), sensitivity rows",all,lead 2 (2 mornings),B12,,3,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 1,M,,6,6,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 2 (2 mornings),M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 2 (2 mornings),B6,,5,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CLN,lead 2 (2 mornings),B12,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 1,B6,,6,6,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 2 (2 mornings),M,,8,8,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 2 (2 mornings),B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,JHRV,lead 2 (2 mornings),B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 1,B6,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 2 (2 mornings),M,,5,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 2 (2 mornings),B6,,6,6,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,GTFM,lead 2 (2 mornings),B12,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,STORM,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,STORM,lead 1,B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,STORM,lead 2 (2 mornings),M,,7,7,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,STORM,lead 2 (2 mornings),B6,,5,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,STORM,lead 2 (2 mornings),B12,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CABTP,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CABTP,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CABTP,lead 2 (2 mornings),M,,12,12,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CABTP,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SCEC2,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SCEC2,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SCEC2,lead 2 (2 mornings),M,,10,10,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SCEC2,lead 2 (2 mornings),B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CO070,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CO070,lead 2 (2 mornings),M,,5,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,CO070,lead 2 (2 mornings),B6,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SMASS,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SMASS,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SMASS,lead 2 (2 mornings),M,,5,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,SMASS,lead 2 (2 mornings),B6,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,all,lead 1,M,,27,14,0,1.00,1.00,1.25,1.18,0.70,0.00,0.59,0.78,1.38,1.80,0.26,description,,,,leak caveat
+C,batch 2 forecaster,all,lead 1,B6,,20,12,0,1.11,1.00,1.20,1.24,0.75,1.00,0.67,0.97,1.51,2.03,0.90,description,,,,leak caveat
+C,batch 2 forecaster,all,lead 1,B12,,6,5,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 forecaster,all,lead 2 (2 mornings),M,,54,22,0,1.00,0.83,1.20,1.27,0.63,0.00,0.40,0.75,1.80,2.18,0.44,description,,,,leak caveat
+C,batch 2 forecaster,all,lead 2 (2 mornings),B6,,30,18,0,1.27,1.00,1.50,1.21,0.67,2.00,0.44,0.74,1.64,2.13,0.70,description,,,,leak caveat
+C,batch 2 forecaster,all,lead 2 (2 mornings),B12,,12,9,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",CLN,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",JHRV,lead 1,B6,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",GTFM,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",STORM,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",STORM,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",STORM,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",CABTP,lead 2 (2 mornings),M,,3,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",SCEC2,lead 2 (2 mornings),M,,2,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",SCEC2,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",CO070,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",CO070,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",SMASS,lead 2 (2 mornings),M,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",SMASS,lead 2 (2 mornings),B6,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",all,lead 1,B6,,4,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",all,lead 2 (2 mornings),M,,8,3,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",all,lead 2 (2 mornings),B6,,4,2,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,"batch 2 forecaster, sensitivity rows",all,lead 2 (2 mornings),B12,,1,1,0,,,,,,,,,,,,counts only,,,,leak caveat
+C,batch 2 raw NBM,CLN,lead 1,M,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,CLN,lead 1,B6,,5,5,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,CLN,lead 1,B12,,2,2,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 1,M,,2,2,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 1,B6,,3,3,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 1,B12,,3,3,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 2 (2 mornings),M,,3,3,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 2 (2 mornings),B6,,4,4,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,JHRV,lead 2 (2 mornings),B12,,2,2,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,GTFM,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,GTFM,lead 1,B6,,5,5,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,GTFM,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 1,M,,4,4,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 2 (2 mornings),M,,5,5,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 2 (2 mornings),B6,,5,5,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,STORM,lead 2 (2 mornings),B12,,2,2,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,SCEC2,lead 1,M,,3,3,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,SCEC2,lead 1,B6,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,SCEC2,lead 1,B12,,1,1,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,SCEC2,lead 2 (2 mornings),M,,4,4,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,SCEC2,lead 2 (2 mornings),B6,,2,2,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 1,M,,13,10,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 1,B6,,15,12,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 1,B12,,8,6,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 2 (2 mornings),M,,12,11,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 2 (2 mornings),B6,,11,9,0,,,,,,,,,,,,counts only,,,,
+C,batch 2 raw NBM,all,lead 2 (2 mornings),B12,,4,3,0,,,,,,,,,,,,counts only,,,,

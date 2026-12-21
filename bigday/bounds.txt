@@ -1,0 +1,136 @@
+(1) F0 table, lead 1 M: rows 493 blocks 176 here; published 493 / 176: yes
+(1) F0 table, lead 1 B6: rows 335 blocks 155 here; published 335 / 155: yes
+(1) F0 table, lead 1 B12: rows 124 blocks 75 here; published 124 / 75: yes
+(1) F0 table, lead 2 M: rows 736 blocks 139 here; published 736 / 139: yes
+(1) F0 table, lead 2 B6: rows 543 blocks 122 here; published 543 / 122: yes
+(1) F0 table, lead 2 B12: rows 242 blocks 77 here; published 242 / 77: yes
+(1) "Rows left out" table equals formula/summary.md's (8 lines here, 8 published, 0 differing): yes
+(1) pooled lead-1 B6 median R/N rounds to 0.87: yes
+(2) lead-1 B6 + B12 rows, pooled: 459 of 4552 here; 459 of 4552 published: yes
+(2) lead 1, 2022-23: B6 + B12 114 of 1099 rows, within 4% to 20%: yes
+(2) lead 1, 2023-24: B6 + B12 114 of 1095 rows, within 4% to 20%: yes
+(2) lead 1, 2024-25: B6 + B12 134 of 1186 rows, within 4% to 20%: yes
+(2) lead 1, 2025-26: B6 + B12 97 of 1172 rows, within 4% to 20%: yes
+(2) lead 1, CLN: B6 + B12 121 of 598 rows, within 1% to 30%: yes
+(2) lead 1, JHRV: B6 + B12 70 of 564 rows, within 1% to 30%: yes
+(2) lead 1, GTFM: B6 + B12 63 of 486 rows, within 1% to 30%: yes
+(2) lead 1, STORM: B6 + B12 99 of 576 rows, within 1% to 30%: yes
+(2) lead 1, SCEC2: B6 + B12 24 of 546 rows, within 1% to 30%: yes
+(3) 2022-23 CLN lead 1: gaps 2 of 152 rows due, under 40%: yes
+(3) 2022-23 CLN lead 2: gaps 3 of 134 rows due, under 40%: yes
+(3) 2022-23 JHRV lead 1: gaps 15 of 152 rows due, under 40%: yes
+(3) 2022-23 JHRV lead 2: gaps 16 of 134 rows due, under 40%: yes
+(3) 2022-23 GTFM lead 1: gaps 58 of 152 rows due (excepted): yes
+(3) 2022-23 GTFM lead 2: gaps 83 of 134 rows due (excepted): yes
+(3) 2022-23 STORM lead 1: gaps 7 of 152 rows due, under 40%: yes
+(3) 2022-23 STORM lead 2: gaps 8 of 134 rows due, under 40%: yes
+(3) 2022-23 CABTP lead 1: gaps 1 of 152 rows due, under 40%: yes
+(3) 2022-23 CABTP lead 2: gaps 2 of 134 rows due, under 40%: yes
+(3) 2022-23 SCEC2 lead 1: gaps 22 of 152 rows due, under 40%: yes
+(3) 2022-23 SCEC2 lead 2: gaps 31 of 134 rows due, under 40%: yes
+(3) 2022-23 CO070 lead 1: gaps 7 of 152 rows due, under 40%: yes
+(3) 2022-23 CO070 lead 2: gaps 13 of 134 rows due, under 40%: yes
+(3) 2022-23 SMASS lead 1: gaps 5 of 152 rows due, under 40%: yes
+(3) 2022-23 SMASS lead 2: gaps 7 of 134 rows due, under 40%: yes
+(3) 2023-24 CLN lead 1: gaps 7 of 153 rows due, under 40%: yes
+(3) 2023-24 CLN lead 2: gaps 7 of 152 rows due, under 40%: yes
+(3) 2023-24 JHRV lead 1: gaps 9 of 153 rows due, under 40%: yes
+(3) 2023-24 JHRV lead 2: gaps 10 of 152 rows due, under 40%: yes
+(3) 2023-24 GTFM lead 1: gaps 56 of 153 rows due (excepted): yes
+(3) 2023-24 GTFM lead 2: gaps 85 of 152 rows due (excepted): yes
+(3) 2023-24 STORM lead 1: gaps 6 of 153 rows due, under 40%: yes
+(3) 2023-24 STORM lead 2: gaps 6 of 152 rows due, under 40%: yes
+(3) 2023-24 CABTP lead 1: gaps 1 of 153 rows due, under 40%: yes
+(3) 2023-24 CABTP lead 2: gaps 2 of 152 rows due, under 40%: yes
+(3) 2023-24 SCEC2 lead 1: gaps 37 of 153 rows due, under 40%: yes
+(3) 2023-24 SCEC2 lead 2: gaps 67 of 152 rows due, under 40%: NO
+(3) 2023-24 CO070 lead 1: gaps 1 of 153 rows due, under 40%: yes
+(3) 2023-24 CO070 lead 2: gaps 2 of 152 rows due, under 40%: yes
+(3) 2023-24 SMASS lead 1: gaps 12 of 153 rows due, under 40%: yes
+(3) 2023-24 SMASS lead 2: gaps 12 of 152 rows due, under 40%: yes
+(3) 2024-25 CLN lead 1: gaps 1 of 152 rows due, under 40%: yes
+(3) 2024-25 CLN lead 2: gaps 2 of 151 rows due, under 40%: yes
+(3) 2024-25 JHRV lead 1: gaps 10 of 152 rows due, under 40%: yes
+(3) 2024-25 JHRV lead 2: gaps 15 of 151 rows due, under 40%: yes
+(3) 2024-25 GTFM lead 1: gaps 3 of 152 rows due (excepted): yes
+(3) 2024-25 GTFM lead 2: gaps 4 of 151 rows due (excepted): yes
+(3) 2024-25 STORM lead 1: gaps 6 of 152 rows due, under 40%: yes
+(3) 2024-25 STORM lead 2: gaps 7 of 151 rows due, under 40%: yes
+(3) 2024-25 CABTP lead 1: gaps 0 of 152 rows due, under 40%: yes
+(3) 2024-25 CABTP lead 2: gaps 0 of 151 rows due, under 40%: yes
+(3) 2024-25 SCEC2 lead 1: gaps 3 of 152 rows due, under 40%: yes
+(3) 2024-25 SCEC2 lead 2: gaps 6 of 151 rows due, under 40%: yes
+(3) 2024-25 CO070 lead 1: gaps 0 of 152 rows due, under 40%: yes
+(3) 2024-25 CO070 lead 2: gaps 0 of 151 rows due, under 40%: yes
+(3) 2024-25 SMASS lead 1: gaps 7 of 152 rows due, under 40%: yes
+(3) 2024-25 SMASS lead 2: gaps 7 of 151 rows due, under 40%: yes
+(3) 2025-26 CLN lead 1: gaps 1 of 152 rows due, under 40%: yes
+(3) 2025-26 CLN lead 2: gaps 2 of 151 rows due, under 40%: yes
+(3) 2025-26 JHRV lead 1: gaps 11 of 152 rows due, under 40%: yes
+(3) 2025-26 JHRV lead 2: gaps 14 of 151 rows due, under 40%: yes
+(3) 2025-26 GTFM lead 1: gaps 6 of 152 rows due (excepted): yes
+(3) 2025-26 GTFM lead 2: gaps 9 of 151 rows due (excepted): yes
+(3) 2025-26 STORM lead 1: gaps 14 of 152 rows due, under 40%: yes
+(3) 2025-26 STORM lead 2: gaps 15 of 151 rows due, under 40%: yes
+(3) 2025-26 CABTP lead 1: gaps 0 of 152 rows due, under 40%: yes
+(3) 2025-26 CABTP lead 2: gaps 0 of 151 rows due, under 40%: yes
+(3) 2025-26 SCEC2 lead 1: gaps 1 of 152 rows due, under 40%: yes
+(3) 2025-26 SCEC2 lead 2: gaps 1 of 151 rows due, under 40%: yes
+(3) 2025-26 CO070 lead 1: gaps 0 of 152 rows due, under 40%: yes
+(3) 2025-26 CO070 lead 2: gaps 0 of 151 rows due, under 40%: yes
+(3) 2025-26 SMASS lead 1: gaps 11 of 152 rows due, under 40%: yes
+(3) 2025-26 SMASS lead 2: gaps 13 of 151 rows due, under 40%: yes
+(3) 2020-21 CLN lead 1: gaps 0 of 151 rows due, under 40%: yes
+(3) 2020-21 CLN lead 2: gaps 0 of 150 rows due, under 40%: yes
+(3) 2020-21 JHRV lead 1: gaps 15 of 151 rows due, under 40%: yes
+(3) 2020-21 JHRV lead 2: gaps 18 of 150 rows due, under 40%: yes
+(3) 2020-21 GTFM lead 1: gaps 11 of 151 rows due (excepted): yes
+(3) 2020-21 GTFM lead 2: gaps 14 of 150 rows due (excepted): yes
+(3) 2020-21 STORM lead 1: gaps 16 of 151 rows due, under 40%: yes
+(3) 2020-21 STORM lead 2: gaps 21 of 150 rows due, under 40%: yes
+(3) 2020-21 CABTP lead 1: gaps 12 of 151 rows due, under 40%: yes
+(3) 2020-21 CABTP lead 2: gaps 15 of 150 rows due, under 40%: yes
+(3) 2020-21 SCEC2 lead 1: gaps 7 of 151 rows due, under 40%: yes
+(3) 2020-21 SCEC2 lead 2: gaps 14 of 150 rows due, under 40%: yes
+(3) 2020-21 CO070 lead 1: gaps 34 of 151 rows due, under 40%: yes
+(3) 2020-21 CO070 lead 2: gaps 58 of 150 rows due, under 40%: yes
+(3) 2020-21 SMASS lead 1: gaps 11 of 151 rows due, under 40%: yes
+(3) 2020-21 SMASS lead 2: gaps 16 of 150 rows due, under 40%: yes
+(3) 2021-22 CLN lead 1: gaps 0 of 152 rows due, under 40%: yes
+(3) 2021-22 CLN lead 2: gaps 0 of 151 rows due, under 40%: yes
+(3) 2021-22 JHRV lead 1: gaps 16 of 152 rows due, under 40%: yes
+(3) 2021-22 JHRV lead 2: gaps 19 of 151 rows due, under 40%: yes
+(3) 2021-22 GTFM lead 1: gaps 15 of 152 rows due (excepted): yes
+(3) 2021-22 GTFM lead 2: gaps 20 of 151 rows due (excepted): yes
+(3) 2021-22 STORM lead 1: gaps 14 of 152 rows due, under 40%: yes
+(3) 2021-22 STORM lead 2: gaps 17 of 151 rows due, under 40%: yes
+(3) 2021-22 CABTP lead 1: gaps 1 of 152 rows due, under 40%: yes
+(3) 2021-22 CABTP lead 2: gaps 2 of 151 rows due, under 40%: yes
+(3) 2021-22 SCEC2 lead 1: gaps 4 of 152 rows due, under 40%: yes
+(3) 2021-22 SCEC2 lead 2: gaps 6 of 151 rows due, under 40%: yes
+(3) 2021-22 CO070 lead 1: gaps 16 of 152 rows due, under 40%: yes
+(3) 2021-22 CO070 lead 2: gaps 29 of 151 rows due, under 40%: yes
+(3) 2021-22 SMASS lead 1: gaps 7 of 152 rows due, under 40%: yes
+(3) 2021-22 SMASS lead 2: gaps 9 of 151 rows due, under 40%: yes
+(3) CLN lead 1, 2022-23 to 2025-26: B6 gaps 2 of 68 due; all rows 11 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) CLN lead 2, 2022-23 to 2025-26: B6 gaps 3 of 95 due; all rows 14 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) JHRV lead 1, 2022-23 to 2025-26: B6 gaps 0 of 54 due; all rows 45 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) JHRV lead 2, 2022-23 to 2025-26: B6 gaps 3 of 86 due; all rows 55 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) GTFM lead 1, 2022-23 to 2025-26: B6 gaps 10 of 62 due; all rows 123 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) GTFM lead 2, 2022-23 to 2025-26: B6 gaps 27 of 104 due; all rows 181 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) STORM lead 1, 2022-23 to 2025-26: B6 gaps 2 of 73 due; all rows 33 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) STORM lead 2, 2022-23 to 2025-26: B6 gaps 1 of 108 due; all rows 36 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) CABTP lead 1, 2022-23 to 2025-26: B6 gaps 0 of 25 due; all rows 2 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) CABTP lead 2, 2022-23 to 2025-26: B6 gaps 0 of 56 due; all rows 4 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) SCEC2 lead 1, 2022-23 to 2025-26: B6 gaps 1 of 20 due; all rows 63 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) SCEC2 lead 2, 2022-23 to 2025-26: B6 gaps 9 of 49 due; all rows 105 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) CO070 lead 1, 2022-23 to 2025-26: B6 gaps 0 of 26 due; all rows 8 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) CO070 lead 2, 2022-23 to 2025-26: B6 gaps 2 of 50 due; all rows 15 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) SMASS lead 1, 2022-23 to 2025-26: B6 gaps 0 of 22 due; all rows 35 of 609; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(3) SMASS lead 2, 2022-23 to 2025-26: B6 gaps 1 of 41 due; all rows 39 of 588; B6 15+ points above ("estimated mornings may be the big ones"): yes
+(4) lead 1: largest B6 block 8 rows; none over 15: yes
+(4) lead 2: largest B6 block 20 rows; none over 15: NO
+(5) batch 1 main set rows with most likely 6"+ and a report: 30; 30 expected: yes
+(5) batch 2 forecaster rows with most likely 6"+ and a report: 68; at least 37: yes
+(6) Jackson lead 1: Rendezvous Bowl record on 560 of 564 pool A rows (80%+; else its target line is counts only): yes
+(6) Jackson lead 2: Rendezvous Bowl record on 525 of 533 pool A rows (80%+; else its target line is counts only): yes
