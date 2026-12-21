@@ -2293,3 +2293,221 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
    outcome 2 fires", and it fired. The archive rows stop at D+3, so this result does not reach a Jackson call made
    further out than that. An amendment needs a new row builder and a design PR; I would wait for step 2's result
    before asking for it. Bears on when a Jackson trip can lean on a corrected number.
+
+### Step 2: the correction test (S1) at Jackson Hole and Grand Targhee, lead 2 (PLAN §9 "Step 2"; first reading, Dec 21 2026)
+Rules: `research/PLAN.md` §9 "Step 2", fixed in PR 90 (74f5637) before any result and not changed since (mine: no diff
+in `PLAN.md` from 74f5637 to fd89181); code PR 93 (fd89181). What ran: `pipeline/formula_fit.py diagnose --reviewed
+--s1` at main fd89181 (blob 21ada0e, sha256 `8360679a073aeb919234a93119a117d74f4c3c8d404bd57d2babea7dc507787f`),
+research-data 5840c45. Output: `replay-data` `bigday/` at cbe0906: `s1.md` (sha256
+`8ae0a6c8d73c8ae8b60d3f11a3f18c56d1a664874e9e568dc641f9b0d38608e3`), `s1.csv`, `s1_script.sha256`, `check_s1.txt`
+(counts-only fold sizes). `manifest.json` there lists nine files; all nine hash to it, and the script at fd89181 hashes
+to `s1_script.sha256` (mine). **Every number below is `s1.md`'s at cbe0906 unless marked "mine"**; step-1 numbers are
+`summary.md`'s or `cells.csv`'s at 0c3cf00, unchanged at cbe0906. Nothing here uses the private record.
+**S1** scales NBM up at one site and lead: N' = N × s for N of 6" to under 12", ramping from N × 1 at 3" to N × s at
+6", N unchanged under 3" and at 12"+. One s per cell, held in 1.0 to 2.0, fitted by absolute error on the cell's M and
+B6 rows. **The held-out check** leaves each counting season out in turn, redoes step 1's flag and the fit on the other
+seasons, and applies that fold's s to the left-out season (raw NBM if the fold does not flag the cell). **T** = the
+change in absolute error on left-out B6 rows, |R − N'| minus |R − N|, in inches, averaged within a block and then over
+blocks, with a 90% interval from 10,000 block resamples. Below 0 means S1 was closer than raw NBM. **Pass (A):** T's
+interval wholly below 0, no counting season's estimate above 0, and on M rows T's interval not wholly above 0. **Fail
+(B):** T's interval holds 0 or lies above it. **Not decided (C):** anything else. S1 ran on the two cells step 1
+flagged (their M and B6 rows) and at no other site or lead.
+
+#### What this means for Aybars
+- **Nothing in a brief changes with this PR.** No number, range, odds line, rule card or method version moves.
+- **Jackson Hole passed (A), with limits that matter (next heading).** The site is Jackson Hole; the stake is the
+  resort headline; the lead is 2 (the 06z NBM on day D, for the report mornings D+2 and D+3 added together); the
+  band is NBM 6" to under 12" for that two-morning total, with the ramp from 3" to 6". Full-set s = 1.55 (fitted on 171
+  M and B6 rows); the four folds' s were 1.50, 1.55, 1.55 and 1.70, and all four folds flagged the cell. On left-out
+  seasons S1 was closer than raw NBM by 1.28" on average: **T = −1.28" [−2.23, −0.30]** (83 rows, 32 blocks; T is in
+  inches of two-morning snow). In plain words: on the old NBM, in seasons the scale had not seen, raising a 6" to
+  under 12" two-morning call by about half brought it closer to what the resort's headline reported.
+- **Worked example (arithmetic, not a forecast; mine):** an NBM two-morning total of 8.0" becomes 8.0 × 1.55 = 12.4".
+  With the folds' s it is 12.0" to 13.6". A 4.5" call sits halfway up the ramp: 4.5 × (1 + 0.55 × 0.5) = 5.7".
+- **Grand Targhee failed (B). §9: "closed for that site and lead, and the evidence goes to the odds decision."** Its
+  T was −0.08" [−0.59, 0.44] (77 rows, 30 blocks): the interval holds 0. Full-set s = 1.30 (155 M and B6 rows); 3 of
+  4 folds flagged. No Targhee correction is built or proposed. Its lead-2 median still ran low in step 1; what closes
+  is the idea that one scale fixes it.
+- **What the pass allows, by §9:** one proposal, a `working` rule card for Jackson Hole's headline at lead 2, rechecked
+  live. It is proposal 1 below, for Aybars's yes in a later PR. I recommend logging it as a shadow number first, not
+  adopting it now (proposal 2), mainly because the brief's Jackson number is for Rendezvous Bowl, which this result
+  does not reach.
+- **The three biggest live days (Steamboat summit twice, Alta once) are still not explained.** S1 tested no Alta or
+  Steamboat cell.
+
+#### What the Jackson pass is, and what it is not (`ROADMAP.md` §3; §9)
+- **Finding (backtest):** at Jackson Hole, lead 2, NBM 6" to under 12", against the resort headline, S1 was closer
+  than raw NBM on left-out seasons (T above; four seasons count; none with an estimate above 0 by the script's count).
+  Under `ROADMAP.md` §3 that can lift one card to **`working` at most**, tagged `[backtest: n, research/backtest.md]`,
+  never to trusted. §3 calls the season check a consistency check on seasons already read; the unseen test is live.
+- **It is not:** the Rendezvous Bowl stake the live card scores (§9: a headline pass does not carry to the Bowl);
+  lead 1 (Jackson's lead-1 B6 cell was not separable, 1.08 [0.89, 1.29], 54 rows, 37 blocks); 12"+ (S1 leaves it
+  alone); Grand Targhee; any lead past 2; a test on today's NBM (archive v4.1 to v4.3, briefs read v5.x); a test
+  against our own calls (batch 2's forecaster has 3 B6 rows with a report here, in 3 storm clusters: counts only).
+- **Everything else under this heading and the next is a description.**
+
+#### Weaknesses of the pass (read beside it; none is resolved here)
+1. **The test leans toward a pass (`IMPROVE.md`; argued, not simulated).** A cell reaches step 2 only if every
+   counting season's median Q on its B6 rows was at or above 1.00. So each left-out season was already known to run
+   above NBM when the cell was chosen. The fold redoes the flag and the fit without that season, but the choice of
+   cell used it. T's interval does not account for this. Two cells were tested and one passed. Against the lean being
+   total: Targhee was chosen the same way and failed.
+2. **A pass does not show the effect is Jackson's own (step 1, weakness 9).** Lead-2 B6 medians ran above lead-1 ones
+   at 6 of the 7 sites that print both, and the pooled lead-2 B6 median is 1.12 [1.04, 1.23] (543 rows, 122 blocks). A
+   Jackson-only scale may be fitting part of a wider lead-2 effect. Pointing to the stake instead: Jackson's M cells
+   ran above NBM at both leads (lead 1: 1.42 [1.28, 1.62], 63 rows, 39 blocks; lead 2: 1.70 [1.42, 1.99], 88, 37), and
+   the same storms did not pass at Targhee (item 7). This run cannot say which.
+3. **Offset rows.** 19 of the 83 B6 rows use NBM periods that do not end on the report hour (64 tile exactly; mine).
+   T is not printed for the two groups apart.
+4. **Blocks, not rows.** 83 rows come from 32 blocks, 7 to 9 blocks a left-out season. Each fold's training cell was
+   60 to 67 B6 rows from 23 to 25 blocks.
+5. **One of the four season lines is counts only.** Printed: 2022-23 −0.95" (22 rows, 7 blocks), 2024-25 −1.99" (22, 9),
+   2025-26 −1.17" (23, 8), each a point estimate with no interval. 2023-24 has 16 rows in 8 blocks and prints no
+   value; the script counts it as not above 0. Its sign can be checked from the published lines, since T is a mean
+   over blocks: the total and the three printed seasons leave a 2023-24 estimate below 0 (mine; the value is left out
+   here because the line is under the 20-row print floor).
+6. **The M-row line is a guard, not a result.** T on left-out M rows was −0.36" [−0.70, −0.02] (88 rows, 37 blocks).
+   §9 asks only that it not lie wholly above 0. It does not make the 3" to 6" ramp a finding.
+7. **Targhee failed on largely the same storms.** The two cells share at least 28 of the region's 34 lead-2 B6 blocks
+   (step 1, weakness 2). **What that implies:** the pass is about Jackson's headline against its NBM point, not about
+   those storms being under-forecast across the range, and it gives nothing to carry to Targhee or the Bowl. A low
+   median that passes the season check did not guarantee a closer number. **What it does not imply:** that the Jackson
+   pass is wrong. The stakes differ; Targhee's rows are all on offset windows and it lost 27 of 104 rows to estimated or
+   missing mornings; its step-1 median was lower (1.32 against 1.52). Nor that Targhee is level.
+8. **The mixed fold at Targhee, and which edge applied (`IMPROVE.md`'s three).** With 2024-25 left out, Targhee's
+   training cell (51 rows, 20 blocks, exactly at the block bar and meeting it) read "not separable", so that fold was
+   not flagged and its season kept raw NBM: T is 0.00" for 2024-25 (26 rows, 10 blocks) by construction, not by
+   measurement. Without 2024-25 the other three seasons did not label the cell low. The zero pulls the pooled T
+   toward 0. On the three flagged folds alone the mean is about −0.12" (51 rows, 20 blocks; mine, the pooled T times 30 over 20, no
+   interval). The flagged 2025-26 fold went the wrong way, +0.40" (25 rows, 7 blocks); 2022-23 and 2023-24 are counts
+   only (14 rows in 6 blocks, 12 in 7), about −0.40" together (26 rows, 13 blocks; mine, from the block-weighted
+   lines). A pass was not available either way: one counting season's estimate is above 0. Without the zero the letter
+   could at most have been C in place of B. I report B as §9 words it. The other two edges did not apply: no flagged
+   fold's fit stayed at 1.0 (1.30 to 1.35), and four seasons count in both cells. "A mixed cell can read A" did not
+   apply either: the only A had 4 of 4 folds flagged.
+9. **The scale stops dead at 12" (mine, arithmetic).** With s = 1.55 an NBM call of 11.9" becomes 18.4" and a call
+   of 12.0" stays 12.0"; every call from 7.75" up lands above 12". §9 built it so (no 12"+ correction). Step 1's
+   description at Jackson lead 2, 12"+, is 1.16 [1.04, 1.39] (38 rows, 16 blocks, no label): above NBM there too, by
+   less. A card would carry this step.
+10. **Live, at the Bowl, the sign has been the other way so far.** `playbook/model-trust.md`'s "to track" note and
+   `live/jackson-2026-12-25.md` record the Blend's snow running high at the Rendezvous Bowl plot in Dec 2026 (one
+   cycle, NBM v5.x, a different stake: not a test of this result, and no counted Jackson row is on the scorecard yet).
+   On the archive the Bowl line was lower than the headline on the same rows: 1.38 [1.22, 1.62] against 1.56 [1.33,
+   1.77] (81 rows, 32 blocks; a description, the Bowl's clock matched once in three).
+
+#### Table D4: S1's folds and T (`s1.md`; fold sizes equal `check_s1.txt`). T in inches; below 0 = S1 closer than raw NBM
+| Cell (stake) | Season left out | Left-out B6 rows / blocks | Left-out M rows / blocks | Training B6 rows / blocks | Training label | Flagged | s | T, that season |
+|---|---|---|---|---|---|---|---|---|
+| Jackson Hole lead 2 (headline) | 2022-23 | 22 / 7 | 32 / 9 | 61 / 25 | low | yes | 1.50 | −0.95 |
+| | 2023-24 | 16 / 8 | 23 / 10 | 67 / 24 | low | yes | 1.55 | counts only |
+| | 2024-25 | 22 / 9 | 21 / 10 | 61 / 23 | low | yes | 1.55 | −1.99 |
+| | 2025-26 | 23 / 8 | 12 / 8 | 60 / 24 | low | yes | 1.70 | −1.17 |
+| | **all four** | **83 / 32** | 88 / 37 | | | 4 of 4 | full set 1.55 | **−1.28 [−2.23, −0.30]; M rows −0.36 [−0.70, −0.02]; A** |
+| Grand Targhee lead 2 | 2022-23 | 14 / 6 | 15 / 8 | 63 / 24 | low | yes | 1.35 | counts only |
+| | 2023-24 | 12 / 7 | 18 / 8 | 65 / 23 | low | yes | 1.30 | counts only |
+| | 2024-25 | 26 / 10 | 28 / 13 | 51 / 20 | not separable | no | none (raw NBM kept) | 0.00 by construction |
+| | 2025-26 | 25 / 7 | 17 / 9 | 52 / 23 | low | yes | 1.35 | +0.40 |
+| | **all four** | **77 / 30** | 78 / 38 | | | 3 of 4 | full set 1.30 | **−0.08 [−0.59, 0.44]; M rows 0.04 [−0.06, 0.13]; B** |
+
+Every fold's training season check printed "passes"; the Targhee fold was unflagged on its label alone. The fold
+sizes equal the ones PR 93's reviewer predicted from step 1's counts before the run, in every number (mine: 48
+compared; where that review lists 101 fit rows for the unflagged fold, `check_s1.txt` agrees and `s1.csv` prints 0
+because no fit was made). Against the forecaster at Targhee: 6 batch 2 B6 rows with a report, in 6 storm clusters,
+counts only.
+
+#### Hand-off to the odds decision (§9, Fail; `DECISIONS.md` Dec 21). Nothing is retuned
+- **Targhee lead 2 moves from "the number" to the odds.** Step 1's prints for that cell stand as the evidence: median
+  Q 1.32 [1.21, 1.42], 75th and 90th percentile Q 1.63 and 2.08, report reached 6" on 0.84 of the rows (77 rows, 30
+  blocks). A single scale was not closer on left-out seasons, so what is left there is spread, which belongs to the
+  range and the 6" line.
+- **Jackson Hole lead 2 stays with the number, for the headline only,** and only as a proposal (below).
+- These are raw NBM on resort records, not the brief's odds on the brief's calls. The odds decision still waits for
+  the first scorecard reading (`TODO.md` B).
+
+#### What this can and cannot support
+- **Can:** one `working` card proposal naming Jackson Hole, the headline, lead 2 and NBM 6" to under 12", with a live
+  recheck. That S1 is closed at Grand Targhee lead 2.
+- **Cannot:** any change to a brief today. Any number for Rendezvous Bowl. Any correction at lead 1, at 12"+, past
+  lead 2, at Targhee, at Alta or in Colorado. That the Jackson effect is local, or that it carries to NBM v5.x. That
+  Targhee's NBM is level. Anything about our calls against NBM's.
+
+#### What looked wrong (none changes a result)
+1. **The first S1 commit's manifest was wrong and is corrected.** `replay-data` 4cf7f40 carried a `manifest.json` that
+   hashed a CRLF working copy of `check.txt`. cbe0906 replaces it after a rerun on the published bytes and adds
+   `check_s1.txt`. Between the two commits only `manifest.json` differs (mine, `git diff --stat`), so `s1.md`, `s1.csv`
+   and `s1_script.sha256` are byte-identical; at cbe0906 all nine listed hashes match the committed files (mine).
+2. **A thin season line can be recovered from the lines beside it.** T is a mean over blocks and block counts are
+   printed, so a counts-only season follows from the total and the other seasons (weaknesses 5 and 8). It is an error
+   difference, not a report, so no observed amount is exposed; but the 20-row print floor does not hide it.
+3. **The folder holds two script hashes.** `script.sha256` is step 1's script (main 10aa86c) and `s1_script.sha256`
+   is step 2's (fd89181). Step 1's four files were not regenerated; the S1 code asserts that its full-set flag equals
+   step 1's verdict. Correct, and easy to misread.
+4. **`s1.md` gives no block count for the 171 and 155 fit rows,** so the full-set s has rows only.
+5. **When a cell reads B with mixed folds, `s1.md` does not print T on the flagged folds alone.** Weakness 8's −0.12"
+   is my arithmetic and has no interval.
+6. **Cosmetic:** `s1.csv` prints `fit_rows` 0 for the unflagged fold where `check_s1.txt` counts 101 training rows.
+
+#### Against the page's earlier statements (listed for rewording, none applied)
+- **Step 1, "What follows by §9" and the hand-off's "pending step 2":** step 2 has run. Jackson Hole lead 2 passed on
+  the headline; Targhee lead 2 failed and goes to the odds.
+- **Step 1, "No rule card is proposed":** true of step 1; one is proposed below.
+- **Step 1, proposal 2's note** said the thinnest fold (Targhee without 2024-25, 51 rows, 20 blocks) would keep raw NBM
+  if it lost a block. It kept all 20 blocks and still kept raw NBM, because its label was "not separable". The counts
+  were right; the reason was not the one foreseen.
+- **Step 1, proposal 4** (confirm Targhee's headline plot "before any Targhee card"): no Targhee card can follow from
+  §9 now. The `obs.json` note still wants fixing.
+- **Step 1, weakness 9's closing line** ("a step-2 pass would not show the effect is local") stands, and is weakness 2
+  here.
+
+#### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
+1. **The one card §9 allows, for Aybars's yes in a later PR (not applied; no playbook, `SCAN.md` or method-version
+   edit here).** Exact text, for `playbook/model-trust.md`, "Tetons":
+   ```
+   ### NBM two mornings out at Jackson Hole (resort headline)
+   **Rule:** when the 06z NBM puts 6" to under 12" on the two report mornings after next at Jackson Hole, start the most likely for the resort headline at 1.55 × NBM.  **Status:** working (backtest only; no live cell yet)
+   **When:** issued on day D for mornings D+2 and D+3 added together; from 3" to 6" the scale ramps from 1.0 to 1.55; silent under 3" and at 12"+. Headline only: not Rendezvous Bowl (the scored stake), not the next morning, not Grand Targhee.  **Do:** give the scaled headline number beside the Bowl call, labelled; the Bowl call does not move.
+   **Evidence:** `[backtest: n=83 rows in 32 storm blocks, four seasons, NBM v4.1–4.3, research/backtest.md]`  **Against:** the same scale failed at Grand Targhee on mostly the same storms; the test leans toward a pass; the Blend's snow ran high at the Bowl in Dec 2026 (jackson-2026-12-16).  **Reviewed:** 2026-12-21
+   ```
+   - **Method version:** adding a card is a change to a Rule, When, Do and Status line in `model-trust.md`, so
+     `pipeline/SCAN.md` "Method version" bumps `m1` to `m2` in the commit that adds it, even though no logged amount
+     changes (the logged Jackson amount is the Bowl's). That splits the scorecard's groups for no changed number: a
+     cost of adopting now.
+   - **Live recheck (`ROADMAP.md` §3):** no scorecard slice fits today. The nearest, "lead 2-3" inside the 3"+ slice,
+     is our call on the Bowl over mixed windows; the headline (`jacksonhole` in `live/reported.csv`) is logged but never
+     scored. The recheck cell has to be built: one row per issue day D on which the 06z NBM's total for mornings D+2
+     and D+3 at Jackson is 6" to under 12", scored against the headline, T as defined above. Read at each monthly
+     review: counts only on Jan 10 2027; at 20 rows with T above 0 the card drops to description (§3); on Apr 30 2027
+     it is read as a description whatever the count. The archive gave about 21 such rows and 8 blocks a season
+     (mine: 83 and 32 over four seasons), so 20 live rows this season is unlikely before spring.
+   - **The first live case, the Dec 25 Jackson call, does not qualify as logged.** `live/jackson-2026-12-25.md`'s rows
+     are for Rendezvous Bowl, three mornings (Dec 25 to 27), issued four to six days ahead. A qualifying row would be
+     issued Wed Dec 23 for the Fri and Sat reports (then Thu Dec 24 for Sat and Sun), from that day's 06z NBM, against
+     the headline, and only if NBM's two-morning total is 6" to under 12". The Dec 21 brief's NBM read for Fri and Sat
+     adds to 8.7" (mine: 3.1 + 5.6, a 16z run), so a row is possible. Whether the archive's NBM point is the cell the
+     brief reads was not checked.
+2. **My recommendation: log it as a shadow number first; do not adopt the card now.** Bears on the headline number
+   Aybars sees two to three days before a Jackson trip, which is when he commits. Reasons to hold the card: the brief's
+   Jackson call is for the Bowl, so the card has no logged amount to move and its only effect today would be the
+   version bump; the test leans toward a pass and one of two cells failed; at the Bowl the live sign has been the other
+   way; archive and live NBM differ. Reasons not to wait: the result is clean on its own terms (4 of 4 folds, interval
+   top −0.30", no season above 0), a chase is judged on the resort's official snowfall (`DECISIONS.md`, Dec 16), which
+   at Jackson is this headline, and a low call is the costly direction. The shadow gives him the number without
+   changing a scored call: on a qualifying morning the brief adds one labelled line ("backtest scale, headline: N ×
+   1.55 = X; not the Bowl call") and the row above is logged and scored. That needs a `SCAN.md` line and a scorer
+   change, so it is its own PR with full review and his yes. The card goes in, as `working`, at the first monthly
+   review where the live cell holds 20 rows with T at or below 0; with T above 0 it is closed. Waiting with no shadow
+   row would leave the result with no live test at all.
+3. **Grand Targhee lead 2: closed, as §9 words it.** No card, no shadow row. Bears on a Targhee day inside a Jackson
+   trip: read NBM there as it is, with the tail prints for the odds.
+4. **Carry the Targhee evidence and step 1's tail columns to the first scorecard reading (`TODO.md` B).** Bears on the
+   6" odds line. No retune before live rows.
+5. **The step at 12" (weakness 9) is a design question for Aybars before any card.** Bears on a Jackson call near
+   12": the scaled number and the unscaled one cross there. §9 allows no other candidate; a taper would be a new design
+   PR. I would not ask for one before live rows.
+6. **Leads 3 and later (step 1, proposal 8):** still a question, not answered here. The pass reaches D+3 at most. I
+   would wait for live rows before asking for the row builder. Bears on when a Jackson trip can lean on this.
+7. **For the builder, with the shadow-row PR if it happens (prints that decide nothing, to be labelled post hoc):** T
+   on exact-tiled and offset rows apart; T on flagged folds alone when folds are mixed; blocks for the fit rows; a
+   ruling on whether block-weighted lines may give away a counts-only season. Bears on how far the pass can be trusted.
+8. **Jan 10 playbook review:** the Bowl and headline lines side by side still go to the Jackson site file as a
+   description (step 1, proposal 7). Bears on reading a headline number against the Bowl stake.

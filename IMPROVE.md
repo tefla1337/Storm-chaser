@@ -48,6 +48,10 @@ process, advocate.
   blocks; lead 2 above lead 1 at 6 of the 7 sites that print both); Steamboat's
   mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
   archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.
+  §9's correction test (S1) ran Dec 21 on those two cells only (same page, "Step 2"; in review): Jackson Hole lead 2
+  passed on the headline (T −1.28" [−2.23, −0.30], 83 rows, 32 blocks; a `working` card is proposed, not applied) and
+  Grand Targhee lead 2 failed (−0.08" [−0.59, 0.44], 77 rows, 30 blocks; closed). It tested no Alta or Steamboat cell,
+  so the three days here are still unexplained.
   n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.

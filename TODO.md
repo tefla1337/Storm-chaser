@@ -11,11 +11,15 @@ item when it's done (CLAUDE.md, "One home per fact").
       shape check, then a diagnosis with outcomes named in advance; a correction only if a site-specific under-call
       shows). **Design and code merged (PRs 90, 91); the run is done (`replay-data` `bigday/`, 0c3cf00) and named
       §9's outcome 2 ("A site-specific under-call": two cells low, Jackson Hole lead 2 and Grand Targhee lead 2; lead 2
-      is not shown clean elsewhere, see the page's weakness 9); the reading
-      (`research/backtest.md`, "Big-day under-call") is in review. Nothing in a brief changes.** §9 step 2: S1's fit and
-      held-out check is coded (`formula_fit.py diagnose --reviewed --s1 --out OUT`, branch `claude/bigday-s1-1`) and in
-      review (full); after merge, `--check --s1` then the run on Aybars's PC (resort snow history in `private/`) into
-      `bigday/`, and its reading. A pass supports one `working` rule-card proposal.
+      is not shown clean elsewhere, see the page's weakness 9); that reading is merged (PR 92).** §9 step 2 (S1, PR 93) has
+      run (`bigday/`, cbe0906): **Jackson Hole lead 2 passed (A) on the resort headline; Grand Targhee lead 2 failed
+      (B) and is closed, its evidence going to the odds decision.** The reading (`research/backtest.md`, "Step 2: the
+      correction test (S1)") is in review (full, Mode C). **Nothing in a brief changes.** What remains: (1) Aybars's
+      call on that reading's proposals 1 and 2: the one `working` card for Jackson's headline, or first a shadow number
+      logged beside the brief (the analyst's recommendation; either is its own PR, with a method-version bump for the
+      card); (2) if the shadow row is chosen, `sc-builder`: the `SCAN.md` line and the scorer's headline row, full
+      review, before the next lead-2 Jackson morning with NBM at 6" to under 12" (Wed Dec 23 is the first that could
+      qualify); (3) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
