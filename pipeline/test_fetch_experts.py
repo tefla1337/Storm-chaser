@@ -152,6 +152,28 @@ try:
     assert any(r["pil"] == "AFDRIW" for r in rows(os.path.join(tmp2, "nws", "index.csv")))
     shutil.rmtree(tmp2)
 
+    # IEM down: give up after NWS_GIVE_UP failed requests in a row; the blogs, read first, are still saved
+    tmp4 = tempfile.mkdtemp()
+    failing.add("retrieve.py")
+    calls.clear()
+    assert fx.run(CFG, tmp4, now=NOW) == 1
+    assert sum("retrieve.py" in c for c in calls) == fx.NWS_GIVE_UP == 2
+    assert "retrieve.py" not in calls[0] and "retrieve.py" not in calls[1]
+    assert all(os.path.exists(os.path.join(tmp4, d, "index.csv")) for d in ("jim", "seth"))
+    failing.clear()
+    # ... and the next run that reaches IEM saves everything missed
+    assert fx.run(CFG, tmp4, now=NOW + dt.timedelta(hours=5)) == 0
+    assert len(rows(os.path.join(tmp4, "nws", "index.csv"))) == 7
+    # failures that are not in a row don't stop the run
+    tmp5 = tempfile.mkdtemp()
+    failing.update({"pil=AFDSLC", "pil=AFDPIH"})
+    calls.clear()
+    assert fx.run(CFG, tmp5, now=NOW) == 1
+    assert sum("retrieve.py" in c for c in calls) == len(ncfg["pils"])
+    failing.clear()
+    shutil.rmtree(tmp4)
+    shutil.rmtree(tmp5)
+
     # a run cut short (kill or exception at the 4th product's request) still leaves one row per saved file,
     # and a file saved with no row (stopped between writing it and its row) is indexed by the next run
     def all_files(d):

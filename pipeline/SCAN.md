@@ -436,6 +436,16 @@ and say how close the match is.
    morning after the last named report morning (not `storm_window`, which may be storm days), once that
    morning's reports are in (§1 logs station lines "while a storm … is falling, and the morning after")
    (Aybars, Dec 21).
+   **Decision log (`live/decisions.csv`; TODO.md item D; from the day this section merges, before
+   any grading code).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
+   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days).
+   Every brief from the day after a GO or WATCH final call's asked-about day, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
+   its questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last
+   ask?" Thursday's brief asks the last question alone if nothing was asked that week. The session that gets his reply (a chat, or the next scan reading it) appends one `did` row per day; a
+   chat that can't push leaves it in the project memory file for the next scan to copy. No reply, no row.
+   **Spot-check:** after appending today's `live/reported.csv` rows, check each drawn row on its second page and
+   append the result to `live/reported_check.csv`; a mismatch also gets an `IMPROVE.md` item that day. Draw, pages
+   and what counts as a mismatch: `pipeline/score_forecasts.py` header, "Decision log". Neither is a method bump.
 4. **Forecast log (`live/forecasts.csv`, append only):** one row per site per storm window you gave
    an amount for today, whatever the amount and whatever the call (GO, WATCH, SKIP or none), Tier 3
    included (Aybars, Dec 17: every forecast is scored; was ≥ 0.15" or WATCH). Window = calendar days MT starting tomorrow or later; water in inches at

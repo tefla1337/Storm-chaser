@@ -23,6 +23,10 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
   `max_back_days` back, to today; with --since, from that date (backfill; IEM keeps the history). The
   header gives day-of-month and time only; the date comes from the request window, which is shorter than
   a month, so the day is unambiguous.
+  When IEM is down (NWS_GIVE_UP requests in a row fail after their retries) the rest of its requests are
+  skipped: at up to 3.5 min per dead request, seven would outlast the workflow step (Dec 21 2026). The next
+  normal run that reaches IEM catches up from each product's newest saved issue time (within max_back_days).
+  A --since backfill that gave up does not catch up by itself: dispatch it again with the same date.
   kind and has_long_term are rough tags read from the section headings, for finding things, not for scoring:
     kind (AFD): "update" when the title says UPDATE, a .UPDATE section is present, or the discussion section
       is carried over from an earlier issuance (".DISCUSSION, Issued <earlier time>...", Salt Lake City's
@@ -42,6 +46,8 @@ Seth Linden, Seth's Weather Report (copyrighted: links and dates only, no post t
   date like "Dec 16, 2026"). One row per post URL, for posts dated from `max_back_days` back (or --since).
   The page gives a date, not a time.
 
+Order: the two blogs first, then NWS, so an IEM outage cannot stop the blog indexes.
+
 Exit status: 0 when every source was read, 1 when any failed (what the others saved is still written, and
 the workflow publishes it). Prints a one-line count per source.
 """
@@ -60,6 +66,7 @@ from html.parser import HTMLParser
 
 UA = "storm-chaser expert archive (github.com/tefla1337/Storm-chaser); hourly at most, ~9 requests"
 SLEEP = time.sleep  # tests replace it
+NWS_GIVE_UP = 2  # failed NWS requests in a row before the rest are skipped this run
 NWS_COLS = ["issued_utc", "pil", "office", "kind", "has_long_term", "bytes", "path", "fetched_utc"]
 JIM_COLS = ["published_utc", "updated_utc", "title", "url", "labels", "fetched_utc"]
 SETH_COLS = ["posted_date", "title", "url", "fetched_utc"]
@@ -242,7 +249,7 @@ def run_nws(cfg, out, now, since):
         print(f"  nws: indexed {len(orphans)} saved file(s) that had no index row")
         append_index(index, NWS_COLS, orphans)
         rows += orphans
-    total, ok, first = 0, True, True
+    total, ok, first, dead = 0, True, True, 0
     for pil in cfg["pils"]:
         for sdate, edate in nws_chunks(rows, pil, now, since, cfg):
             if not first:
@@ -254,7 +261,12 @@ def run_nws(cfg, out, now, since):
             if raw is None:
                 print(f"  nws {pil} {sdate}..{edate}: fetch failed")
                 ok = False
+                dead += 1
+                if dead >= NWS_GIVE_UP:
+                    print(f"  nws: {dead} requests in a row failed; skipping the rest this run")
+                    return total, False
                 continue
+            dead = 0
             new_rows = []
             for text in split_products(raw.decode("latin-1")):
                 head = parse_header(text, sdate, edate)
@@ -400,7 +412,7 @@ def run_seth(cfg, out, now, since):
 def run(cfg, out, now=None, since=None):
     now = now or dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0)
     ok_all = True
-    for name, fn in (("nws", run_nws), ("jim", run_jim), ("seth", run_seth)):
+    for name, fn in (("jim", run_jim), ("seth", run_seth), ("nws", run_nws)):
         if name not in cfg:
             continue
         try:
