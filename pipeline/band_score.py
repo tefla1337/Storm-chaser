@@ -199,7 +199,10 @@ def load_live(main):
             tot, _, prov, why = sf.snow_obs(resort, reported, first, last)
             obs = tot if why is None and sf.verified_report(prov) else None
         out.append({"unit": (r["site"].strip(), first, last), "lo": sf.num(r["snow_lo"]), "ml": sf.num(r["snow_ml"]),
-                    "hi": sf.num(r["snow_hi"]), "obs": obs})
+                    "hi": sf.num(r["snow_hi"]), "obs": obs,
+                    # read by formula_fit.py diagnose (PLAN §9 pool B): the lead from the issue day
+                    "site": r["site"].strip(), "lead": (first - sf.d(r["issued"])).days,
+                    "mornings": (last - first).days + 1})
     return out
 
 
@@ -217,7 +220,9 @@ def load_replay(rows_csv, picks_csv, resort, keep=None):
         obs = [resort.get((rp.RESORT_NAME[r["site"]], a + dt.timedelta(n))) for n in range((b - a).days + 1)]
         out.append({"unit": rid, "set": p["set"], "lo": rp.nnum(r.get("snow_lo")), "ml": rp.nnum(r.get("snow_ml")),
                     "hi": rp.nnum(r.get("snow_hi")), "obs": None if None in obs else sum(obs),
-                    "keep": keep(rid) if keep else True})
+                    "keep": keep(rid) if keep else True,
+                    # read by formula_fit.py diagnose (PLAN §9 pool C)
+                    "site": r["site"], "lead": (a - p["day"]).days, "mornings": (b - a).days + 1})
     return out
 
 

@@ -509,4 +509,364 @@ with tempfile.TemporaryDirectory() as tmp:
     check(len(ar) == 4 and {x["form"] for x in ar} == {"formula", "F0"} and all(0.05 <= o <= 0.95 for o in odds),
           "apply (CLI): formula and F0 rows, odds within 5 to 95%")
 
+# ================================================================ diagnose (PLAN §9, "Tests before any result is read")
+# Synthetic rows, archive, private record, live file and replay-data folder only; S1 is not built, so its tests are not
+# here.
+check(ff.cell_of(2.99) is None and ff.cell_of(3.00) == "M" and ff.cell_of(5.99) == "M" and ff.cell_of(6.00) == "B6"
+      and ff.cell_of(11.99) == "B6" and ff.cell_of(12.00) == "B12" and ff.cell_of(40.0) == "B12",
+      "diagnose: edges 2.99 none, 3.00 and 5.99 M, 6.00 and 11.99 B6, 12.00 B12")
+
+# cell counts on a fixture equal range_table's band counts (P = N, bands not merged)
+big_rows = synth(seed=5, days=70)
+for x in big_rows:
+    x["cell"] = ff.cell_of(x["n_in"])
+tab = ff.range_table([(x["n_in"], x["R"], x["lead"], x["block"]) for x in big_rows])
+same_counts = True
+for lead in ff.LEADS:
+    for cell, band in (("M", "3-6"), ("B6", "6-12"), ("B12", "12+")):
+        e = tab["bands"][str(lead)][band]
+        xs = [x for x in big_rows if x["lead"] == lead and x["cell"] == cell]
+        same_counts &= (not e["short"] and e["members"] == [f"lead {lead} {band}"]
+                        and (len(xs), len({x["block"] for x in xs})) == (e["rows"], e["blocks"]))
+check(same_counts, "diagnose: cell counts (rows, blocks) on a fixture equal range_table's band counts")
+
+# a site cell resamples its region's blocks (§8's blocks: a day is wet if any site of the region is)
+mk = lambda site, day, n: {"site": site, "region": ff.REGION[site], "lead": 1, "day": dt.date(2024, 1, day),  # noqa: E731
+                           "season": "2023-24", "n_in": n, "n_exact": True, "R": 7.0, "cell": ff.cell_of(n)}
+reg = [mk("STORM", 1, 7.0), mk("CABTP", 1, 0.0), mk("STORM", 2, 0.5), mk("CABTP", 2, 5.0), mk("STORM", 3, 8.0),
+       mk("CABTP", 3, 0.0)]
+ff.assign_blocks(reg)
+its = [x for x in ff.a_items(reg) if x["site"] == "STORM" and x["cell"] == "B6"]
+check(len(its) == 2 and len({x["unit"] for x in its}) == 1 and its[0]["unit"].startswith("Colorado|"),
+      "diagnose: a site cell resamples its region's blocks (Steamboat's two B6 days, dry between at Steamboat but wet "
+      "at Winter Park, are one unit)")
+
+
+def items(n, blocks, q=1.0, season="2023-24", f=8.0):
+    return [{"F": f, "R": f * q, "unit": f"b{i % blocks}", "season": season, "offset": False} for i in range(n)]
+
+
+check(ff.label_of(19, 19, (1.3, 1.5)) == "counts only" and ff.label_of(39, 39, (1.3, 1.5)) == "none"
+      and ff.label_of(40, 19, (1.3, 1.5)) == "none" and ff.label_of(40, 20, (1.3, 1.5)) == "low"
+      and ff.label_of(40, 20, (0.5, 0.89)) == "high" and ff.label_of(40, 20, (0.9, 1.1)) == "level"
+      and ff.label_of(40, 20, (0.85, 1.2)) == "not separable" and ff.label_of(40, 20, (1.10, 1.4)) == "not separable",
+      "diagnose: 19 rows print counts only, 39 rows or 19 blocks no label; low above 1.10, high below 0.90, level inside")
+c19 = ff.cell_stats(items(19, 19), 6.0)
+c20 = ff.cell_stats(items(20, 20), 6.0)
+check(set(c19) == {"rows", "units", "offset"} and "median" in c20 and c20["ci"] is not None,
+      "diagnose: a cell under 20 rows gets counts only (no statistic is computed); at 20 the statistics print")
+sc_items = (items(10, 3, 1.2, "2022-23") + items(10, 3, 1.3, "2023-24") + items(10, 3, 1.25, "2024-25")
+            + items(9, 9, 0.5, "2025-26"))
+s_ok = ff.season_check(sc_items)
+s_blk = ff.season_check(sc_items[:30] + items(12, 2, 0.5, "2025-26"))
+s_bad = ff.season_check(items(10, 3, 1.2, "2022-23") + items(10, 3, 1.3, "2023-24") + items(10, 3, 0.95, "2024-25"))
+check(s_ok["passes"] and "2025-26" not in s_ok["counting"] and s_blk["passes"] and "2025-26" not in s_blk["counting"]
+      and not s_bad["passes"] and s_bad["under"] == ["2024-25"] and len(s_bad["counting"]) == 3,
+      "diagnose: a season of 9 rows or 2 blocks does not count; three counting seasons with one under 1.00 fail")
+check(not ff.season_check(items(10, 3, 1.2, "2022-23") + items(10, 3, 1.3, "2023-24"))["passes"],
+      "diagnose: two counting seasons cannot pass the season check")
+
+
+def vc(labels, passes=True):
+    return [{"cell": f"c{i}", "label": lab, "season_passes": passes} for i, lab in enumerate(labels)]
+
+
+check(ff.name_outcome(vc(["none"] * 10))[0] == 4 and ff.name_outcome(vc(["counts only"] * 10))[0] == 4
+      and ff.name_outcome(vc(["none"] * 5 + ["counts only"] * 5))[0] == 4,
+      "diagnose: ten unlabelled cells name outcome 4, not 1")
+check(ff.name_outcome(vc(["level"] + ["none"] * 9)) == (1, ["c0"])
+      and ff.name_outcome(vc(["high", "not separable"] + ["none"] * 8)) == (1, ["c0"])
+      and ff.name_outcome(vc(["not separable"] * 10))[0] == 4,
+      "diagnose: outcome 1 needs a cell ruling a shortfall out (level or high) and names only those cells")
+check(ff.name_outcome(vc(["low", "level"] + ["none"] * 8)) == (2, ["c0"])
+      and ff.name_outcome(vc(["low"] * 4 + ["none"] * 6))[0] == 2
+      and ff.name_outcome(vc(["low", "level"] + ["none"] * 8, passes=False)) == (1, ["c1"])
+      and ff.name_outcome(vc(["low"] + ["none"] * 9, passes=False))[0] == 4,
+      "diagnose: one to four lows passing the season check name outcome 2; a low failing it counts as no low")
+check(ff.name_outcome(vc(["low"] * 5 + ["none"] * 5))[0] == 3
+      and ff.name_outcome(vc(["level"] * 10), reproduced=False)[0] == 3,
+      "diagnose: five or more lows, or a reproduction mismatch, name outcome 3")
+five_lows = vc(["low"] * 5 + ["none"] * 5, passes=False)
+five_lows[0]["season_passes"] = True
+check(ff.name_outcome(five_lows) == (2, ["c0"]) and ff.name_outcome(vc(["low"] * 5 + ["none"] * 5, passes=False))[0] == 4
+      and ff.name_outcome(vc(["low"] * 5 + ["none"] * 5, passes=False) + vc(["level"]))[0] == 1,
+      "diagnose: a low counts only after the season check, for outcome 3's five too (five lows with one passing name "
+      "2; five with none passing and nothing ruled out name 4)")
+rec10, _ = ff.cell_record("A", "x", "ALTA", "lead 1", "B6", "", items(10, 3, 0.5), season=ff.season_check(items(10, 3, 0.5)))
+rec20, _ = ff.cell_record("A", "x", "ALTA", "lead 1", "B6", "", items(20, 5, 0.5), season=ff.season_check(items(20, 5, 0.5)))
+check(rec10["season_under"] == rec10["season_counting"] == rec10["season_check"] == "" and rec20["season_under"] == "1",
+      "diagnose: a cell under 20 rows prints no season result (a 10-row season under 1.00 would show its median's side)")
+check(ff.pct_in(0, 0, 1, 30) is None and ff.yes_no(None) == "unavailable" and ff.yes_no(False) == "NO",
+      "diagnose: a bound on 0 rows is unavailable, not yes")
+ct_due = [{"site": "CLN", "lead_key": "lead 1", "season": "2026-27", "cell": c, "R": r, "unit": u}
+          for c, r, u in ((None, 1.0, "u1"), (None, None, "u1"), ("B6", 7.0, "u2"), ("B6", None, "u3"))]
+ct = ff.count_table([x for x in ct_due if x["R"] is not None], ct_due, "units")
+check("CLN | lead 1 | 2026-27 | 4 (2) | B6 | 2 of 4 | 1 of 2 | 1 | 1 | 1: 1" in ct
+      and "all | lead 1 | all | 4 (2) | M | 0 of 4 | 0 of 0 | 0 | 0 | none" in ct,
+      "diagnose --check: pools B and C keep season, and each cell prints over all rows due (rows under 3\" included) "
+      "with its missing-truth count")
+units_ = {f"b{i}": [1.0 + (i % 7) / 10] for i in range(30)}
+check(ff.boot_median(units_) == ff.boot_median(units_), "diagnose: one seed, one interval")
+
+
+# ---------------------------------------------------------------- diagnose: a synthetic world on disk
+def synth_world(root, amounts_seed=1, bowl_every=1, sentinel=True):
+    """research-data (asnow 2023-24, rendezvous-bowl), main (obs.json, live files), private, replay-data."""
+    rng = random.Random(21)
+    rdw, mainw, privw, rpw = root / "rd", root / "main", root / "private", root / "replay"
+    days = [dt.date(2024, 1, 5) + i * D1 for i in range(50)]
+    mult = {(d_, s): rng.choice([0, 0, 0.5, 1, 1.5, 2, 2.5, 3, 4]) for d_ in days for s in ff.SITES}
+    arows = []
+    for d_ in days:
+        for site in ff.SITES:
+            for a_, b_ in sorted(ff.N_PERIODS, key=lambda p: (p[1], p[0])):
+                v = (b_ - a_) * 0.004 * mult[(d_, site)]
+                arows.append([d_.isoformat(), "06", site, a_, b_, b_ - a_, "", "", f"{v:.6f}", "m", "1.0"])
+    write_csv(rdw / "blend" / "asnow" / "2023-24.csv",
+              ["run_date", "cycle_utc", "site", "lead_start_h", "lead_end_h", "period_h", "valid_start", "valid_end",
+               "asnow", "units", "grid_km"], arows)
+    morn = sorted({d_ + i * D1 for d_ in days for i in range(4)})
+    write_csv(rdw / "rendezvous-bowl" / "rb_daily.csv", ["date", "bowl_in", "raymer_in", "midmtn_in", "base_in"],
+              [[m.isoformat(), str((m.day % 7) * 2) if i % bowl_every == 0 else "", "", "", ""]
+               for i, m in enumerate(morn)])
+    ra = random.Random(amounts_seed)
+    co, wu = [], []
+    for m in morn:
+        for site in ff.SITES:
+            name = ff.rp.RESORT_NAME[site]
+            est = "yes" if (m.day + len(name)) % 11 == 0 else "no"
+            amt = 777 if (sentinel and site == "CLN" and m == dt.date(2024, 1, 20)) else ra.randint(0, 16)
+            (wu if ff.REGION[site] in ("Utah", "Jackson") else co).append([name, m.isoformat(), str(amt), est])
+    write_csv(privw / "resort_daily_snow.csv", ["resort", "date", "snow_in", "estimated"], co)
+    write_csv(privw / "resort_daily_snow_wy_ut.csv", ["resort", "date", "snow_in", "estimated"], wu)
+    (mainw / "pipeline").mkdir(parents=True, exist_ok=True)
+    (mainw / "pipeline" / "obs.json").write_bytes((MAIN / "pipeline" / "obs.json").read_bytes())
+    (mainw / "live").mkdir(parents=True, exist_ok=True)
+    fc_head = ("issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,"
+               "snow_to,pw_ml,pw_lo,pw_hi,method,writer")
+    live_rows = ["2024-01-09,CLN,2024-01-09,2024-01-09,0.6,0.3,0.9,7,medium,system,x,4,11,2024-01-10,2024-01-10,,,,,",
+                 "2024-01-09,STORM,2024-01-09,2024-01-09,0.6,0.3,0.9,8,medium,system,x,,,2024-01-10,2024-01-10,,,,,"]
+    (mainw / "live" / "forecasts.csv").write_text("# synthetic\n" + fc_head + "\n" + "\n".join(live_rows) + "\n",
+                                                  encoding="utf-8")
+    (mainw / "live" / "reported.csv").write_text(
+        "# synthetic\nresort,morning,snow_24h,kind,window,swe_24h\nalta,2024-01-10,9,reported,report,\n",
+        encoding="utf-8")
+    pk_head = ["replay_id", "set", "region", "issue_date", "season", "stratum", "blend_p50_in", "blend_site",
+               "qmd_cycle", "core_cycle", "in_sample", "cases_excluded", "trigger"]
+    write_csv(rpw / "replay" / "picks.csv", pk_head,
+              [["R01", "main", "Utah", "2024-01-09", "2023-24", "storm", "", "", "06", "07", "no", "", ""],
+               ["R02", "main", "Colorado", "2024-01-20", "2023-24", "storm", "", "", "06", "07", "no", "", ""],
+               ["R03", "surprise", "Utah", "2024-01-25", "2023-24", "light", "", "", "06", "07", "no", "", ""]])
+    rf_head = ["replay_id", "issued", "site", "start", "end", "water_ml", "water_lo", "water_hi", "snow_ml", "conf",
+               "source", "note", "snow_lo", "snow_hi", "snow_from", "snow_to", "method", "inputs"]
+    rrow = lambda rid, site, ml, a_, b_: [rid, "day 0", site, f"day {a_ - 1}", f"day {b_ - 1}", "", "", "", ml,  # noqa: E731
+                                          "", "replay", "", "1", "20", f"day {a_}", f"day {b_}", "pb", "replay-v1"]
+    write_csv(rpw / "replay" / "forecasts.csv", rf_head,
+              [rrow("R01", "CLN", "7", 1, 1), rrow("R01", "CLN", "9", 2, 3), rrow("R02", "STORM", "6.5", 1, 1),
+               rrow("R02", "CABTP", "2", 1, 1), rrow("R03", "CLN", "13", 1, 1), rrow("R03", "CLN", "13", 2, 3)])
+    write_csv(rpw / "replay" / "leak" / "R01.csv", ["replay_id", "recognised"], [["R01", "no"]])
+    write_csv(rpw / "batch2" / "picks.csv", pk_head,
+              [["B01", "batch2", "Jackson", "2024-02-01", "2023-24", "storm", "", "", "06", "07", "no", "", ""],
+               ["B02", "batch2", "Utah", "2024-01-30", "2023-24", "storm", "", "", "06", "07", "yes", "", ""]])
+    b2 = []
+    for rid, sites in (("B01", ("JHRV", "GTFM")), ("B02", ("CLN",))):
+        for site in sites:
+            b2 += [rrow(rid, site, "8", 1, 1), rrow(rid, site, "12.5", 2, 3)]
+    write_csv(rpw / "batch2" / "forecasts.csv", rf_head, b2)
+    fr_head = ["replay_id", "site", "lead", "snow_from", "snow_to", "snow_ml", "snow_lo", "snow_hi", "source", "method",
+               "set", "rung", "nbm_pair", "n_offset_h", "clock_status", "f3_fallback", "band"]
+    frows, base = [], []
+    for rid, day0, sites in (("B01", dt.date(2024, 2, 1), ("JHRV", "GTFM")), ("B02", dt.date(2024, 1, 30), ("CLN",))):
+        for site in sites:
+            for lead, (a_, b_) in ((1, (1, 1)), (2, (2, 3))):
+                frows.append([rid, site, lead, f"day {a_}", f"day {b_}", "7", "3", "12", "replay-formula", "f",
+                              "minus-2023-24", "F2", "yes" if lead == 1 else "no", "0", "confirmed", "no", "6-12"])
+            for k in (1, 2, 3):
+                base.append([rid, "", day0.isoformat(), site, "snow_morning", (day0 + k * D1).isoformat(), "06", "",
+                             "", "", "0", "7.5", "", "", ""])
+    write_csv(rpw / "batch2" / "formula_rows.csv", fr_head, frows)
+    write_csv(rpw / "batch2" / "baseline.csv", ff.rp.BASE_COLS, base)
+    write_csv(rpw / "batch2" / "leak.csv", ff.rp.LEAK2_COLS,
+              [["B01", "", "", "", "nothing", "", "", ""], ["B02", "", "", "", "nothing", "", "", ""]])
+    return rdw, mainw, privw, rpw
+
+
+def diag_args(rdw, mainw, privw, rpw, **kw):
+    a = {"rd": str(rdw), "replay": str(rpw), "main": str(mainw), "private": str(privw), "check": False,
+         "reviewed": False, "out": None}
+    a.update(kw)
+    return type("A", (), a)()
+
+
+def publish_like(d, rpw):
+    """Write formula/summary.md's "Rows left out" as formula-v1 would have for this fixture."""
+    write_text_ = "# fit\n\n## Rows left out (counts)\n\n| season | reason | rows |\n|---|---|---|\n" + "".join(
+        f"| {s} | {r} | {n} |\n" for (s, r), n in sorted(d["why"].items())) + "\n## Set `all`\n"
+    (rpw / "formula").mkdir(parents=True, exist_ok=True)
+    (rpw / "formula" / "summary.md").write_text(write_text_, encoding="utf-8")
+
+
+def as_published(d):
+    """Point the bound (1) constants at the fixture, so the run goes past the reproduction stop."""
+    pub = {}
+    for lead in ff.LEADS:
+        pub[lead] = {}
+        for c in ff.CELL_NAMES:
+            xs = [x for x in d["fit"] if x["lead"] == lead and x["cell"] == c]
+            pub[lead][c] = (len(xs), len({x["block"] for x in xs}))
+    l1 = [x for x in d["fit"] if x["lead"] == 1]
+    b6 = [x["R"] / x["n_in"] for x in l1 if x["cell"] == "B6"]
+    return {"F0_PUBLISHED": pub, "F0_B6_MEDIAN": f"{ff.med(b6):.2f}",
+            "BIG_LEAD1": (sum(1 for x in l1 if x["cell"] in ("B6", "B12")), len(l1))}
+
+
+DATE_RE = re.compile(r"20\d\d-\d\d-\d\d")
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    rdw, mainw, privw, rpw = synth_world(tmp / "w1")
+    a0 = diag_args(rdw, mainw, privw, rpw)
+    d1 = ff.diag_data(a0, ff.read_reports(privw))
+    publish_like(d1, rpw)
+    d1 = ff.diag_data(a0, ff.read_reports(privw))
+
+    # refusals
+    def refused(**kw):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                ff.cmd_diagnose(diag_args(rdw, mainw, privw, rpw, **kw), stdout=io.StringIO())
+        except SystemExit:
+            return True
+        return False
+    check(refused() and refused(out=str(tmp / "x0")) and not (tmp / "x0").exists(),
+          "diagnose: the run refuses without --reviewed (nothing written)")
+    check(refused(check=True, private=str(tmp / "none")) and refused(reviewed=True, out=str(tmp / "x1"),
+                                                                     private=str(tmp / "none"))
+          and not (tmp / "x1").exists(), "diagnose: --check and the run both refuse without private/")
+    check(refused(check=True, reviewed=True, out=str(tmp / "x2")) and not (tmp / "x2").exists(),
+          "diagnose: one mode at a time")
+
+    # changing R never moves a row's cell
+    rdw2, mainw2, privw2, rpw2 = synth_world(tmp / "w2", amounts_seed=99)
+    publish_like(d1, rpw2)
+    d2 = ff.diag_data(diag_args(rdw2, mainw2, privw2, rpw2), ff.read_reports(privw2))
+    k1 = {(x["site"], x["day"], x["lead"]): x["cell"] for x in d1["due"]}
+    k2 = {(x["site"], x["day"], x["lead"]): x["cell"] for x in d2["due"]}
+    r_moved = any(x["R"] != y["R"] for x, y in zip(d1["fit"], d2["fit"]))
+    check(k1 == k2 and r_moved and any(v == "B6" for v in k1.values()) and any(v == "M" for v in k1.values()),
+          "diagnose: changing R never moves a row's cell (cells are set by the forecast alone)")
+
+    # --check: counts only, and the same counts whatever the amounts
+    def check_text(args):
+        buf = io.StringIO()
+        ff.cmd_diagnose(args, stdout=buf)
+        return buf.getvalue()
+    t1 = check_text(diag_args(rdw, mainw, privw, rpw, check=True))
+    t2 = check_text(diag_args(rdw2, mainw2, privw2, rpw2, check=True))
+    strip = lambda t: [x for x in t.splitlines() if "rounds to" not in x and not x.startswith(("Reproduction",  # noqa: E731
+                                                                                                  "Outside a bound"))]
+    check(strip(t1) == strip(t2) and "## Bounds" in t1 and "(6) Jackson lead 1" in t1,
+          "diagnose --check: the same output whatever the reported amounts (no statistic of R is printed), "
+          "apart from the bound (1) median's yes or no")
+    check(not re.search(r"\d\.\d", t1.replace(ff.F0_B6_MEDIAN, "")) and not DATE_RE.search(t1) and "777" not in t1
+          and not re.search(r"(?i)median q|mean q|90%|\[\d", t1),
+          "diagnose --check prints no quantile, mean, share or interval (no decimal number), no date, no amount")
+    check("Reproduction (bound 1): NO" in t1, "diagnose --check: the fixture does not reproduce formula-v1 (bound 1 "
+                                             "says no)")
+
+    # the run stops on a reproduction mismatch (outcome 3), then runs once the bounds are the fixture's
+    check(refused(reviewed=True, out=str(tmp / "o3"))
+          and "Outcome 3" in (tmp / "o3" / "summary.md").read_text(encoding="utf-8")
+          and sorted(p.name for p in (tmp / "o3").iterdir()) == ["summary.md"],
+          "diagnose: a reproduction mismatch stops the run (outcome 3; nothing else is computed)")
+    saved = {k: getattr(ff, k) for k in ("F0_PUBLISHED", "F0_B6_MEDIAN", "BIG_LEAD1")}
+    for k, v in as_published(d1).items():
+        setattr(ff, k, v)
+    t1b = check_text(diag_args(rdw, mainw, privw, rpw, check=True))
+    check("Reproduction (bound 1): yes" in t1b, "diagnose --check: bound 1 says yes when the counts and the left-out "
+                                               "table match")
+
+    def run_to(out):
+        with contextlib.redirect_stdout(io.StringIO()):
+            ff.cmd_diagnose(diag_args(rdw, mainw, privw, rpw, reviewed=True, out=str(out)), stdout=io.StringIO())
+    run_to(tmp / "o1")
+    run_to(tmp / "o2")
+    g1 = sorted(p.name for p in (tmp / "o1").iterdir())
+    check(g1 == ["bounds.txt", "cells.csv", "manifest.json", "script.sha256", "summary.md"]
+          and all((tmp / "o1" / p).read_bytes() == (tmp / "o2" / p).read_bytes() for p in g1),
+          "diagnose: one seed, byte-identical output (every file)")
+    man = json.loads((tmp / "o1" / "manifest.json").read_text(encoding="utf-8"))
+    check(set(man["files"]) == set(g1) - {"manifest.json"} and b"\r\n" not in (tmp / "o1" / "summary.md").read_bytes(),
+          "diagnose: a sha256 manifest of every file; files written with LF line ends")
+    summ = (tmp / "o1" / "summary.md").read_text(encoding="utf-8")
+    cells = list(csv.DictReader(open(tmp / "o1" / "cells.csv", encoding="utf-8")))
+    texts = summ + (tmp / "o1" / "cells.csv").read_text(encoding="utf-8") + (tmp / "o1" / "bounds.txt").read_text(
+        encoding="utf-8")
+    check(not DATE_RE.search(texts) and "777" not in texts,
+          "diagnose: no date pattern or private per-row value in the output (an Alta morning of 777\" never shows)")
+    thin_ok = all(r["median_q"] == "" and r["ci_lo"] == "" and r["q90"] == "" for r in cells if int(r["rows"]) < 20)
+    fat = [r for r in cells if int(r["rows"]) >= 20 and r["label"] != "counts only"]
+    check(thin_ok and fat and all(r["median_q"] and (r["ci_lo"] or int(r["units"]) < 2) for r in fat)
+          and any(r["ci_lo"] for r in fat),
+          "diagnose: a cell under 20 rows prints counts only; 20+ rows print the median Q and its interval (none from "
+          "one unit)")
+    verd = [r for r in cells if r["pool"] == "A" and r["set"] == "archive raw NBM" and r["cell"] == "B6"
+            and r["scope"] in ff.VERDICT_SITES]
+    other_lab = {r["label"] for r in cells if r not in verd}
+    check(len(verd) == 10 and all(bool(r["season_check"]) == (int(r["rows"]) >= 20) for r in verd)
+          and other_lab <= {"description", "counts only"},
+          "diagnose: labels only on pool A's B6 cells at the five verdict sites and two leads (ten cells)")
+    vrows = {r["scope"] + " " + r["lead"]: int(r["rows"]) for r in verd}
+    vline = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\S+ lead \d) \| [^|]+ \| (\w+) \|$", summ, re.M)}
+    check(len(vline) == 10 and any(n < 20 for n in vrows.values())
+          and all((vline[k] == "unavailable") == (n < 20) for k, n in vrows.items()),
+          "diagnose: the summary's verdict table shows no season result for a cell under 20 rows (unavailable, "
+          "not fails)")
+    check("## Outcome (pool A): 4" in summ, "diagnose: the thin fixture (one season, no label) names outcome 4")
+    one_season = [r for r in cells if r["set"] == "archive raw NBM, one season (description)"]
+    full_of = {(r["scope"], r["lead"], r["cell"]): r["rows"] for r in cells if r["set"] == "archive raw NBM"}
+    check(one_season and all(int(r["rows"]) >= 20 and r["seasons"] == "2023-24" and r["median_q"]
+                             and full_of[(r["scope"], r["lead"], r["cell"])] == r["rows"] for r in one_season),
+          "diagnose: a season with 20+ rows in a pool A site cell prints its own description")
+    by_set = {}
+    for r in cells:
+        if r["scope"] == "JHRV" and r["set"].startswith("archive raw NBM, "):
+            by_set.setdefault(r["set"], {})[(r["lead"], r["cell"])] = (r["rows"], r["units"])
+    check(by_set["archive raw NBM, headline on the Bowl's rows"] == by_set["archive raw NBM, Rendezvous Bowl target"],
+          "diagnose: Jackson's headline line beside the Bowl runs on exactly the Bowl's rows")
+    check(": unavailable" in t1 and "(3) 2020-21 CLN lead 1: gaps 0 of 0 rows due, under 40%: unavailable" in t1,
+          "diagnose --check: a gap check on 0 rows due says unavailable")
+
+    # pools: a live and a replay row on one site and morning stay in separate tables; no surprise-set row enters
+    live_cln = [r for r in cells if r["pool"] == "B" and r["scope"] == "CLN"]
+    b1_cln = [r for r in cells if r["pool"] == "C" and r["set"] == "batch 1 forecaster (main set)" and r["scope"] == "CLN"]
+    check([(r["lead"], r["cell"], r["rows"]) for r in live_cln] == [("lead 1", "B6", "1")]
+          and sum(int(r["rows"]) for r in b1_cln) == len([x for x in d1["C"]["batch 1 forecaster (main set)"][0]
+                                                          if x["site"] == "CLN"]),
+          "diagnose: a live and a replay row on one site and morning stay in separate tables")
+    c1 = d1["C"]["batch 1 forecaster (main set)"]
+    check(len(c1[1]) == 4 and not any(x["F"] == 13.0 for x in c1[1]),
+          "diagnose: no surprise-set row enters pool C (its 13\" rows are absent)")
+    check(any("data row 2: STORM" in line for line in summ.splitlines()) and ff.COMPARE_DROPPED in summ,
+          "diagnose: the live row with no snow range is listed (row number, no date), never in a cell; the compare-stake "
+          "line is dropped and says why")
+    nbm = d1["C"]["batch 2 raw NBM"][1]
+    check(sorted((x["site"], x["lead_key"]) for x in nbm) == [("CLN", "lead 1"), ("GTFM", "lead 1"), ("JHRV", "lead 1")],
+          "diagnose: batch 2's raw NBM rows are exact-tiling pairs only (offset lead-2 rows have no NBM value)")
+    check(all(ff.LEAK_CAVEAT.split(":")[0] in r["note"] for r in cells if r["pool"] == "C" and "forecaster" in r["set"])
+          and any("sensitivity rows" in r["set"] for r in cells),
+          "diagnose: the leak caveat is on every forecaster line, and its sensitivity rows print again")
+
+    # bound 6: a Bowl record on under 80% of Jackson's rows makes its target line counts only
+    rdw3, mainw3, privw3, rpw3 = synth_world(tmp / "w3", bowl_every=3)
+    publish_like(d1, rpw3)
+    with contextlib.redirect_stdout(io.StringIO()):
+        ff.cmd_diagnose(diag_args(rdw3, mainw3, privw3, rpw3, reviewed=True, out=str(tmp / "o4")), stdout=io.StringIO())
+    bowl_rows = [r for r in csv.DictReader(open(tmp / "o4" / "cells.csv", encoding="utf-8"))
+                 if r["set"].endswith("Rendezvous Bowl target")]
+    check(bowl_rows and all(r["label"] == "counts only" and "under 80%" in r["note"] for r in bowl_rows)
+          and all(r["label"] != "counts only" or int(r["rows"]) < 20 or r["note"] for r in bowl_rows),
+          "diagnose: Jackson's Bowl line is counts only when the Bowl record covers under 80% of its rows")
+    for k, v in saved.items():
+        setattr(ff, k, v)
+
 print("all checks passed")

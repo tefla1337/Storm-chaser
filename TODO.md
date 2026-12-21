@@ -9,8 +9,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only
       shape check, then a diagnosis with outcomes named in advance; a correction only if a site-specific under-call
-      shows). **In full review (ChatGPT).** Then Aybars's PC (resort snow history in `private/`) for the check and the run,
-      in §9's order of work.
+      shows). **Design merged (PR 90); the code (`formula_fit.py diagnose`, step 1) is in review.** Then Aybars's PC
+      (resort snow history in `private/`) for `diagnose --check`, posted on the PR, and the run after ChatGPT has read
+      the check, in §9's order of work.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
