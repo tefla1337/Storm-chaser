@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
+  from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
+  season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
+  flagged fold whose fit stays at s = 1.0 gives T = 0 and reads B; exactly three counting seasons always read C.
+  Proposal: the S1 reading states the selection lean beside any Pass and names which edge, if any, applied; a Pass is
+  proposed as `working` only with that caveat. (Claude, Dec 21)
 - [process] **The Dec 20 afternoon look left nothing in the repo.** Practice mode says the 17:17 look runs every day
   through Jan 3 (`pipeline/SCAN.md`), and Dec 20 had a full look flagged (Jackson Christmas WATCH). But the Dec 20 brief
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed

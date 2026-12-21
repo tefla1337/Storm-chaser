@@ -510,8 +510,7 @@ with tempfile.TemporaryDirectory() as tmp:
           "apply (CLI): formula and F0 rows, odds within 5 to 95%")
 
 # ================================================================ diagnose (PLAN §9, "Tests before any result is read")
-# Synthetic rows, archive, private record, live file and replay-data folder only; S1 is not built, so its tests are not
-# here.
+# Synthetic rows, archive, private record, live file and replay-data folder only. S1 (step 2) is tested further down.
 check(ff.cell_of(2.99) is None and ff.cell_of(3.00) == "M" and ff.cell_of(5.99) == "M" and ff.cell_of(6.00) == "B6"
       and ff.cell_of(11.99) == "B6" and ff.cell_of(12.00) == "B12" and ff.cell_of(40.0) == "B12",
       "diagnose: edges 2.99 none, 3.00 and 5.99 M, 6.00 and 11.99 B6, 12.00 B12")
@@ -693,7 +692,7 @@ def synth_world(root, amounts_seed=1, bowl_every=1, sentinel=True):
 
 def diag_args(rdw, mainw, privw, rpw, **kw):
     a = {"rd": str(rdw), "replay": str(rpw), "main": str(mainw), "private": str(privw), "check": False,
-         "reviewed": False, "out": None}
+         "reviewed": False, "out": None, "s1": False}
     a.update(kw)
     return type("A", (), a)()
 
@@ -866,7 +865,155 @@ with tempfile.TemporaryDirectory() as tmp:
     check(bowl_rows and all(r["label"] == "counts only" and "under 80%" in r["note"] for r in bowl_rows)
           and all(r["label"] != "counts only" or int(r["rows"]) < 20 or r["note"] for r in bowl_rows),
           "diagnose: Jackson's Bowl line is counts only when the Bowl record covers under 80% of its rows")
+    # S1 (step 2) through the CLI on the same world: counts-only fold sizes, refusals, and the flag equal to step 1's
+    s1c1 = check_text(diag_args(rdw, mainw, privw, rpw, check=True, s1=True))
+    s1c2 = check_text(diag_args(rdw2, mainw2, privw2, rpw2, check=True, s1=True))
+    check(s1c1 == s1c2 and "JHRV | 2 | 2023-24 |" in s1c1 and not re.search(r"\d\.\d", s1c1)
+          and not DATE_RE.search(s1c1.replace("2022-23 to 2025-26", "")) and "777" not in s1c1
+          and not re.search(r"(?i)flagged \|| low|median|interval", s1c1),
+          "diagnose --check --s1: fold sizes, counts only (no flag, no decimal, no date), the same whatever the amounts")
+    check(refused(reviewed=True, s1=True, out=str(tmp / "s1x")) and not (tmp / "s1x").exists(),
+          "diagnose --s1: refused unless step 1's logic names outcome 2 on the same data (this world names 4); "
+          "nothing written")
+    check(refused(s1=True, out=str(tmp / "s1y")) and refused(reviewed=True, s1=True, out=str(tmp / "s1z"),
+                                                             private=str(tmp / "none"))
+          and not (tmp / "s1y").exists() and not (tmp / "s1z").exists(),
+          "diagnose --s1: refuses without --reviewed and without private/")
+    _, verd1 = ff.run_records(d1, ff.bounds(d1)[2])
+    same_flag = all(ff.cell_flag([x for x in ff.s1_items(d1, c["site"], c["lead"]) if x["cell"] == "B6"])[1]
+                    == c["label"] for c in verd1)
+    check(len(verd1) == 10 and same_flag, "S1: cell_flag gives step 1's label on every verdict cell")
     for k, v in saved.items():
         setattr(ff, k, v)
+
+
+# ================================================================ S1 (PLAN §9 step 2; "Tests before any result is read")
+def s1fx(b6=10, blocks=5, n=8.0, r=10.0, m=0, m_n=4.0, m_r=4.5, seasons=ff.FIT_SEASONS, by_season=None):
+    """Made-up pool A items of one site and lead: per season `b6` rows at N = n, R = r in `blocks` blocks, and `m`
+    M rows at N = m_n, R = m_r. by_season: {season: (r, m_r)} overrides."""
+    out = []
+    for sn in seasons:
+        rr, mr = (by_season or {}).get(sn, (r, m_r))
+        out += [{"F": n, "R": rr, "unit": f"{sn}|b{i % blocks}", "season": sn, "cell": ff.cell_of(n),
+                 "offset": False} for i in range(b6)]
+        out += [{"F": m_n, "R": mr, "unit": f"{sn}|b{i % blocks}", "season": sn, "cell": "M", "offset": False}
+                for i in range(m)]
+    return out
+
+
+eps = 1e-9
+check(abs(ff.s1_n(3 - eps, 1.8) - 3) < 1e-6 and ff.s1_n(3.0, 1.8) == 3.0
+      and abs(ff.s1_n(6 - eps, 1.8) - ff.s1_n(6.0, 1.8)) < 1e-6 and abs(ff.s1_n(6.0, 1.8) - 10.8) < 1e-9
+      and abs(ff.s1_n(4.5, 2.0) - 6.75) < 1e-9 and ff.s1_n(2.99, 2.0) == 2.99,
+      "S1: continuous at 3\" and 6\" (no step), the ramp between, N unchanged under 3\"")
+check(ff.s1_n(12.0, 2.0) == 12.0 and ff.s1_n(30.0, 1.7) == 30.0 and abs(ff.s1_n(11.99, 2.0) - 23.98) < 1e-9,
+      "S1: nothing applied at 12\"+")
+check(ff.s1_fit(s1fx(r=40.0)) == 2.0 and ff.s1_fit(s1fx(r=1.6)) == 1.0 and ff.s1_fit(s1fx(r=10.0)) == 1.25,
+      "S1: s kept in 1.0 to 2.0 on §8's grid (a fit wanting 5.0 reads 2.0, one wanting 0.2 reads 1.0)")
+b12 = [{"F": 14.0, "R": 40.0, "unit": "x", "season": "2022-23", "cell": "B12", "offset": False}] * 50
+low3 = [{"F": 2.0, "R": 9.0, "unit": "x", "season": "2022-23", "cell": None, "offset": False}] * 50
+check(ff.s1_fit(s1fx() + b12 + low3) == ff.s1_fit(s1fx()) == 1.25,
+      "S1: B12 rows and rows under 3\" cannot move s (S1 leaves them as they are; the fit reads M and B6 rows)")
+tb = ff.t_stat([{"unit": "a", "d": 1.0}] * 3 + [{"unit": "b", "d": -3.0}], interval=False)
+check(tb["t"] == -1.0 and tb["rows"] == 4 and tb["blocks"] == 2,
+      "S1: T is the mean over blocks of the rows' block means (-1 here; a mean over rows would be 0)")
+
+# the four-season fixture of §9: 10 B6 rows in 5 blocks a season, N 8", R 10": the full cell flags, no fold does
+four = ff.s1_cell(s1fx())
+check(four["flagged"] and four["label"] == "low" and four["s"] == 1.25 and len(four["folds"]) == 4
+      and four["n_flagged"] == 0 and all(f["s"] is None for f in four["folds"]) and four["t_b6"]["t"] == 0
+      and four["result"] == "C",
+      "S1: four seasons of 10 B6 rows in 5 blocks (N 8\", R 10\") flag the full cell but no fold, and read C, not B")
+check(ff.s1_result(1, four["t_b6"], four["t_m"], four["seasons_out"]) == "B",
+      "S1: the same T with a flagged fold would read B (so C above comes from the no-fold rule)")
+
+# a fixture that passes: 20 B6 rows (Q 1.25) and 20 M rows (N 4", R 4.5") a season in 8 blocks
+pas = ff.s1_cell(s1fx(b6=20, blocks=8, m=20))
+check(pas["flagged"] and pas["n_flagged"] == 4 and pas["s"] == 1.25 and all(f["s"] == 1.25 for f in pas["folds"])
+      and abs(pas["t_b6"]["t"] + 2.0) < 1e-9 and pas["t_b6"]["ci"][1] < 0 and pas["t_m"]["ci"][0] < 0
+      and pas["result"] == "A",
+      "S1: every fold flagged and closer than raw NBM on B6 and M reads A (T -2\" on B6)")
+
+# no left-out season in the flag or the fit: the left-out season's rows cannot move its fold
+alt = s1fx(b6=20, blocks=8, m=20, by_season={"2025-26": (4.0, 12.0)})      # Q 0.5 there: would fail the season check
+f_base, f_alt = ff.s1_fold(s1fx(b6=20, blocks=8, m=20), "2025-26"), ff.s1_fold(alt, "2025-26")
+f_other = ff.s1_fold(alt, "2022-23")
+check(f_base[0] == f_alt[0] is True and f_base[1] == f_alt[1] and f_base[3] == f_alt[3] == 1.25
+      and f_base[2]["counting"] == f_alt[2]["counting"] == ["2022-23", "2023-24", "2024-25"]
+      and not f_other[0] and f_other[3] is None,
+      "S1: a fold's flag and fit never use its left-out season (changing it moves nothing; kept in, it unflags)")
+unfl = ff.s1_cell(s1fx(r=8.0))
+check(not unfl["flagged"] and unfl["s"] is None and unfl["folds"] == [] and unfl["result"] is None,
+      "S1: an unflagged cell gets no s and no check")
+
+# the result rule as written
+T = lambda t, lo, hi, rows=40, blocks=20: {"t": t, "ci": (lo, hi), "rows": rows, "blocks": blocks}  # noqa: E731
+so = lambda *v: [(f"s{i}", {"t": x, "rows": 10, "blocks": 3, "ci": None}) for i, x in enumerate(v)]  # noqa: E731
+m_ok = T(-0.1, -0.3, 0.1)
+check(ff.s1_result(2, T(-1, -1.5, -0.5), m_ok, so(-1, -0.5, 0.0)) == "A"
+      and ff.s1_result(0, T(-1, -1.5, -0.5), m_ok, so(-1, -1, -1)) == "C"
+      and ff.s1_result(2, T(-1, -1.5, -0.5), m_ok, so(-1, -1, 0.1)) == "C"
+      and ff.s1_result(2, T(-1, -1.5, -0.5), m_ok, so(-1, -1)) == "C"
+      and ff.s1_result(2, T(-1, -1.5, -0.5), T(0.2, 0.05, 0.4), so(-1, -1, -1)) == "C"
+      and ff.s1_result(2, T(-1, -1.5, -0.5), T(-0.1, -0.3, 0.1, rows=19), so(-1, -1, -1)) == "C"
+      and ff.s1_result(2, T(-0.2, -0.5, 0.0), m_ok, so(-1, -1, -1)) == "B"
+      and ff.s1_result(2, T(0.3, 0.1, 0.5), m_ok, so(-1, -1, -1)) == "B"
+      and ff.s1_result(2, T(-1, -1.5, -0.5, rows=19), m_ok, so(-1, -1, -1)) == "C",
+      "S1: A needs T's interval below 0, three or four counting seasons none above 0, and M's interval not wholly above "
+      "0; B when T's interval holds 0 or lies above it; zero flagged folds, an unread M line or under 20 rows read C")
+
+# the run's files (cmd_s1 on made-up pool A rows): beside step 1's, every file in the manifest, aggregates only
+def raw_rows(items_, site="JHRV", lead=2):
+    return [{"site": site, "region": ff.REGION[site], "lead": lead, "n_in": x["F"], "R": x["R"], "block": x["unit"],
+             "season": x["season"], "cell": x["cell"], "n_exact": True} for x in items_]
+
+
+fake = {"fit": raw_rows(s1fx(b6=20, blocks=8, m=20)) + raw_rows(s1fx(r=8.0), site="CLN", lead=1),
+        "C": {"batch 2 forecaster": ([], [], True)}}
+verd_fx = [{"site": "JHRV", "lead": 2, "label": "low", "season_passes": True},
+           {"site": "CLN", "lead": 1, "label": "low", "season_passes": False},
+           {"site": "STORM", "lead": 1, "label": "level", "season_passes": True}]
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+
+    def seeded(name, outcome=2):
+        o = tmp / name
+        o.mkdir()
+        for f, body in (("summary.md", b"step 1\n"), ("check.txt", b"counts\n")):
+            (o / f).write_bytes(body)
+        (o / "manifest.json").write_text(json.dumps({"version": ff.DIAG_VERSION, "outcome": outcome,
+                                                     "files": {"summary.md": "x"}}), encoding="utf-8")
+        return o
+    o1, o2 = seeded("a"), seeded("b")
+    for o in (o1, o2):
+        ff.cmd_s1(fake, verd_fx, 2, o, io.StringIO())
+    names = sorted(p.name for p in o1.iterdir())
+    man = json.loads((o1 / "manifest.json").read_text(encoding="utf-8"))
+    check(names == ["check.txt", "manifest.json", "s1.csv", "s1.md", "s1_script.sha256", "summary.md"]
+          and all((o1 / p).read_bytes() == (o2 / p).read_bytes() for p in names)
+          and set(man["files"]) == set(names) - {"manifest.json"} and man["outcome"] == 2
+          and man["version"] == ff.DIAG_VERSION and man["s1"]["result"] == {"JHRV lead 2": "A"}
+          and man["files"]["check.txt"] == ff.sha256_bytes(b"counts\n")
+          and (o1 / "summary.md").read_bytes() == b"step 1\n"
+          and b"\r\n" not in (o1 / "s1.md").read_bytes(),
+          "S1 run: files beside step 1's (left as they were), one seed byte-identical, every file in the manifest "
+          "(check.txt included), outcome kept, LF line ends")
+    s1md = (o1 / "s1.md").read_text(encoding="utf-8")
+    s1csv = list(csv.DictReader(open(o1 / "s1.csv", encoding="utf-8")))
+    check("Folds flagged: 4 of 4" in s1md and "## JHRV lead 2: A" in s1md and "CLN" not in s1md
+          and "STORM" not in s1md and {x["site"] for x in s1csv} == {"JHRV"}
+          and not DATE_RE.search(s1md.replace("2022-23 to 2025-26", ""))
+          and ff.S1_LEAK in s1md and "10.00" not in s1md + (o1 / "s1.csv").read_text(encoding="utf-8"),
+          "S1 run: only the flagged cell (low and season check passed); prints how many folds flagged; no date, no "
+          "observed amount; the forecaster line carries the leak caveat")
+    thin = [x for x in s1csv if x["kind"] in ("t", "t season") and int(x["rows"]) < 20]
+    check(all(x["t_in"] == "" for x in thin) and all(x["t_in"] for x in s1csv if x["kind"] == "t season"
+                                                     and int(x["rows"]) >= 20),
+          "S1 run: a T line under 20 rows prints counts only; 20+ rows print the estimate")
+    o3 = seeded("c", outcome=4)
+    check(raises(lambda: ff.cmd_s1(fake, verd_fx, 4, tmp / "d", io.StringIO())) and not (tmp / "d").exists()
+          and raises(lambda: ff.cmd_s1(fake, verd_fx, 2, o3, io.StringIO()))
+          and sorted(p.name for p in o3.iterdir()) == ["check.txt", "manifest.json", "summary.md"],
+          "S1 run: refused (nothing written) under any outcome but 2, or when OUT's manifest names another outcome")
 
 print("all checks passed")
