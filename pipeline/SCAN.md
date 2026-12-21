@@ -293,8 +293,8 @@ report (`snow_ml`, the same inches as the forecast log). Pick the window by the 
 and the brief gives the cycle's length beside the label. Compare with that window's cuts under "all complete
 seasons" and say which marks (notable, rare, very rare) the total reaches. At or above a cut means at least that
 tier. Below a cut does not rule that tier out: a forecast is ranked by its own percentile, and between the cut and
-the next smaller window total it can already reach it (Alta 5-day, Dec 20 run: 54.9" against a 55" rare cut ranks
-p90.6, rare). The table publishes cuts only, so say "just under the rare mark", never "not rare" or "not top 3%".
+the next smaller window total it can already reach it (illustration on the Alta 5-day shape, Dec 20 run, n = 64: if
+all 58 smaller totals sit below 54.9", then 54.9" against the 55" rare cut ranks p90.6, rare). The table publishes cuts only, so say "just under the rare mark", never "not rare" or "not top 3%".
 The season check adds scale: at or above its median best, "at least the size of the median season's best 5-day
 stretch". Read `snow_lo`–`snow_hi` the same way, in words ("reaches the notable mark, the rare mark at the high end").
 **Stake mismatch:** the table counts each resort's headline, but `snow_ml` is our scored stake (`pipeline/obs.json`
@@ -317,7 +317,8 @@ the season's best: seasons vary too much for that to be checkable.
 At a resort in the resort-window table, its tier is the "how rare" and the climo tiers say only what kind (ski
 quality vs water, cold vs wet), e.g. "rare at Alta by resort snow; a cold, light-snow storm (water notable)".
 The two sets rank different populations, so their labels may not mean the same (open, `TODO.md`): resort snow stays
-the size reference; if the climo tier differs by a tier or more, give it separately as what the SNOTEL measure shows.
+the size reference. When the marks differ, name the measure and window separately (Alta-Collins light snow at Alta,
+SNOTEL cold new snow elsewhere, or water as applicable).
 Neither read is a trip threshold.
 
 **Lookalikes (agreed Dec 13; `cases/INDEX.md`).** Only for a region with a storm within ~7 days.
