@@ -1936,6 +1936,8 @@ bootstrap resamples of units with replacement, seed 20261221, the 5th and 95th p
   reference that has seen the answers, so it favours the reference): a description.
 - Nothing here is a finding under `ROADMAP.md` §3: the replay forecaster recognised most storms, and there is no
   season-by-season check. A label can support a proposal to Aybars; it changes no rule by itself.
+  *Note (review, Dec 21):* "recognised most storms" was loose: the recall counts differ by batch and question
+  (Reading below). The rule above stands.
 
 **Sensitivity (description).** Batch 2 is printed again on replays whose leak form says not recognized and that are
 not in-sample (`replay.py` `sens_keep`, as the batch 2 reading). Batch 1 is printed again on replays whose leak form
@@ -1995,14 +1997,17 @@ stated odds. By stated chance, all lines (reached of lines): batch 1
 to one above the band rather than below, and the odds of reaching a line short by about 7 to 8 points over all
 lines (10 to 14 at 6"). That matches the 80% range's lean (batch 1's misses were mostly above the top). One
 explanation is a most likely number set low; spread, rounding to whole inches and the mix of storms could each give
-the same aggregate, and these tables cannot tell them apart: a hypothesis, not a reading. These are descriptions. The forecaster recognised most replayed storms
-(batch 1: 45 of 48 named the season, 11 said they recognised it; batch 2: 40 of 60 recognized), there is no
+the same aggregate, and these tables cannot tell them apart: a hypothesis, not a reading. These are descriptions. Recall was asked differently in each batch:
+in batch 1, 45 of 48 replays named the season but 11 of 48 said they recognised the period (8 of the 36 main-set
+replays used here); in batch 2, 40 of 60 were flagged recognized under a different question. There is no
 season-by-season check, and batch 1 was in front of the decision to add the band. Batch 2 is independent of the rule's design (no number was
 fitted), not of the forecaster knowing the rule. The rows not recognized agree in direction but are few (batch 2: 6
 replays).
 
 **Limits.** Replay rows are leads 1 and 2 (day 1, days 2–3) and resort headlines, not live stakes; live rows
-cover up to five days. The band is graded as the brief shows it, rounded to whole inches, which widens small bands.
+cover up to five days. The band is graded as the brief shows it, rounded to whole inches with endpoints
+counted as hits. Rounding can widen or narrow the interval (Dec 16 live: Steamboat 3.81–6.41" shows as 4–6", Snowmass
+1.39–2.89" as 1–3"), and inclusive endpoints raise coverage for whole-inch reports.
 Half the replay rows get no band or odds at all, so these numbers say nothing about light or dry calls.
 
 ### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
