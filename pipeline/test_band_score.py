@@ -90,6 +90,44 @@ def test_summary_has_no_row_amounts():
     assert "7.3" not in md
 
 
+def test_brief_text_abasin_shows_18():
+    # ChatGPT, PR 85: the Dec 20 brief's A-Basin line (3-12", most likely 7") left out 18", which sits at exactly
+    # 1.5x the high end and is kept by the rule ("over 1.5x" drops, "at" keeps)
+    assert b.brief_text(3, 7, 12) == 'likely 4–9". Odds (est.): 6"+ 60%, 12"+ 10%, 18"+ 5%.'
+    assert b.brief_text(11, 18, 30) == 'likely 14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%.'   # SCAN.md example
+
+
+def test_brief_text_na():
+    assert b.brief_text(0, 3, 8) == "band and odds n/a (low 0)."
+    assert b.brief_text(5, 5, 9) == "band and odds n/a (a tie or out of order)."
+    assert b.brief_text(None, 4, 9) == "band and odds n/a (a missing number)."
+
+
+def test_brief_cli():
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        b.main(["--brief", "3", "7", "12"])
+    assert buf.getvalue().strip().endswith('18"+ 5%.')
+
+
+def test_issued_lines_fixture():
+    head = "issued,site,start,end,snow_ml,source,snow_lo,snow_hi,snow_from,snow_to".split(",")
+    raw = ["2026-12-20,SCEC2,2026-12-21,2026-12-22,7,system,3,12,2026-12-22,2026-12-23",      # band
+           "2026-12-20,JHRV,2026-12-21,2026-12-22,3,system,0,8,2026-12-21,2026-12-21",        # n/a, one morning
+           "2026-12-20,CLN,2026-12-21,2026-12-22,16,nws,11,19,2026-12-22,2026-12-23",         # not ours
+           "2026-12-20,STORM,2026-12-21,2026-12-22,8,system,,,2026-12-22,2026-12-23",         # no snow range
+           "2026-12-19,CLN,2026-12-20,2026-12-21,16,system,10,30,2026-12-21,2026-12-22"]      # another day
+    rows = [dict(zip(head, x.split(","))) for x in raw]
+    out = b.issued_lines(rows, "2026-12-20", {"SCEC2": "arapahoebasin"})
+    assert out == ['SCEC2 (arapahoebasin), Tue + Wed combined (reports 2026-12-22..2026-12-23): 3–12", most likely 7", '
+                   'likely 4–9". Odds (est.): 6"+ 60%, 12"+ 10%, 18"+ 5%.',
+                   'JHRV, Mon (reports 2026-12-21..2026-12-21): 0–8", most likely 3", band and odds n/a (low 0).']
+    # the same rows the grader reads: the brief and the grade can't pick different rows
+    assert len(b.system_ranged(rows)) == 3
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):
