@@ -486,6 +486,10 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
 Jackson Hole headline shadow (Aybars, Dec 21 2026, "I pick this one, agree with rec": research/backtest.md, "Big-day
 under-call", step 2, proposal 2; DECISIONS.md). Written before any shadow row existed. It tests S1's Jackson scale live
 and is never a call: it changes no number, range or odds in a brief and no system row, and adopts no rule card.
+  Start: SHADOW_START (Dec 22 2026) is forward-only, from the first morning scan after this merges. Before the date was
+    fixed, the command was run on the stored fetches for Dec 15 to 21 (a 06z run is stored for Dec 17 to 21 only), and
+    Dec 18 would have qualified: N 7.7" (5.7 + 2.0), shadow 11.9", headline 2" over the two mornings (1 + 1, both
+    reported), so |R - S| - |R - N| = +4.2", against the shadow. It is before the start and is not counted.
   Row: source SHADOW_SOURCE ("shadow-jh155"), site JHRV, at most one per issue day D, written only by code
     (pipeline/jackson_shadow.py --write, run by the morning scan, SCAN.md Write step 1; it writes only for today's MT
     date). issued D; start = snow_from = D+2, end = snow_to = D+3; snow_ml = S below; note "nbm06z=<N> run=<YYYYMMDDHH>
@@ -495,14 +499,24 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     <YYYYMMDDHHMM>.json, fetch_nbm.py): the earliest whose "run" is D 06:00Z and which holds both mornings at JHRV.
     None stored: no row, and the command says so. Never another run in its place (05z, 07z, 00z).
     Where it differs from the archive N of research/PLAN.md §8 and §9 (formula_fit.py's rows):
-      run: the same cycle; the archive read NOAA's GRIB (ASNOW, deterministic), live is Open-Meteo's NBM `snowfall`
-        (how Open-Meteo derives it is not checked), labelled with Open-Meteo's meta.json run time read just before
-        the fetch, so a run landing mid-fetch would be mislabelled (not seen; not checked);
+      run: the same cycle and the same field; the archive read NOAA's GRIB (ASNOW, deterministic), live is
+        Open-Meteo's NBM `snowfall`, which is NOAA's ASNOW:surface (x100 to cm) read as 1 h accumulations to 36 h and
+        6 h accumulations beyond (open-meteo/open-meteo, Sources/App/Nbm/NbmVariableDownloadable.swift, main at
+        564ec0c, read Dec 21 2026); labelled with Open-Meteo's meta.json run time read just before the fetch, so a
+        run landing mid-fetch would be mislabelled (not seen; not checked);
       point: the archive used the NBM grid point nearest flow.json's JHRV coordinates (43.595, -110.87); live is
         Open-Meteo at the same coordinates, whose cell choice is its own (not checked to be the same cell);
       periods and clock: the archive tiles the headline's 24 h to 5 am MT exactly in standard time (6 h periods to
         12Z; daylight-time rows offset); live mornings are fetch_nbm's 24 h to 06:00 MT, one hour after the report
-        all season;
+        all season. N sums D+2 and D+3, so only its two outer edges move (standard time: 13Z D+1 to 13Z D+3, leads
+        31 to 79 h of the 06z run, against the archive's 12Z to 12Z): the start, at lead 31, is in ASNOW's hourly
+        range, so one whole hour of output (12Z to 13Z D+1) is left out; the end, at lead 79, falls inside the 78 to
+        84 h ASNOW period, so the hour added is whatever share of that 6 h total Open-Meteo puts in its first hour (a
+        sixth if spread evenly; how it spreads 6 h totals over hours is not checked);
+      rounding: band membership live is decided on N as logged (each morning rounded to 0.1" by fetch_nbm.py, the sum
+        rounded to 0.1"), where §9 read the archive N unrounded: at most about 0.1" at the 6" and 12" edges. Three of
+        the five stored 06z days before the start (Dec 17 to 21: 5.6, 7.7, 5.4, 5.8, 1.3") sat at 5.4 to 5.8", so the
+        edge will matter. The logic is unchanged;
       version: the archive's counting seasons are NBM v4.1 to v4.3; live is v5.x.
   Qualifies: SHADOW_LO (6.0) <= N < SHADOW_HI (12.0), S1's B6 band. Otherwise no row.
   S, the shadow number: shadow_number(N) = SHADOW_SCALE (1.55, S1's full-set s) x N, rounded to 0.001 only to drop
@@ -525,11 +539,19 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     20261221, nearest rank), as §9.
   Printed: counted rows, units, waiting and not-counted rows with reasons. Under SHADOW_ROWS (20) counted rows: counts
     only, no T and no error. From 20: T, its interval, and the word the reading rule would give.
-  Reading rule (fixed Dec 21 2026 before any row; the bar Aybars agreed, "adopted only if it holds on about 20 live
-    cases"): no value is read before 20 counted rows. It is read once, at the first monthly playbook review (about
-    the 10th) with 20+ counted rows: T at or below 0, reported with its interval, "holds" and supports proposing the
-    card (research/backtest.md, step 2, proposal 1) to Aybars; T above 0 closes the shadow (rows stop). The Jan 10 2027
-    review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
+  Reading rule (fixed Dec 21 2026 before any row). Aybars's words were "adopted only if it holds on about 20 live
+    cases"; what follows is a translation of them, and it is put to him at merge.
+    - The bar is 20 counted rows (issue days), not 20 storms. On the archive's ratio of rows to blocks (83 rows in 32
+      blocks, research/backtest.md, step 2) that is about 20 / (83 / 32) = 20 / 2.6 = 7.7, so roughly 8 storms: an
+      estimate, since live units are cut as in "Units" above and may run smaller.
+    - "Holds" is T at or below 0 as a point estimate. Its 90% interval is printed beside it and is not required to
+      exclude 0.
+    - "Holds" only supports PROPOSING the card (research/backtest.md, step 2, proposal 1) to Aybars; it never adopts
+      it. T above 0 closes the shadow (rows stop).
+    No value is read before 20 counted rows. It is read once, at the first monthly playbook review (about the 10th)
+    with 20+ counted rows. The Jan 10 2027 review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as
+    a description whatever the count (the archive gave about 21 qualifying rows a season, so 20 before spring is
+    unlikely).
 """
 import csv
 import datetime as dt
@@ -573,7 +595,7 @@ SHADOW_SITE, SHADOW_STAKE = "JHRV", "jacksonhole"
 SHADOW_SCALE, SHADOW_LO, SHADOW_HI = 1.55, 6.0, 12.0
 SHADOW_RUN_HOUR = 6                      # UTC cycle of the issue date; never another
 SHADOW_MORNINGS = (2, 3)                 # report mornings D+2 and D+3
-SHADOW_START = dt.date(2026, 12, 22)     # rows issued from the day after the decision count
+SHADOW_START = dt.date(2026, 12, 22)     # forward-only; Dec 18 seen before it was fixed, not counted (header, "Start")
 SHADOW_ROWS = 20                         # no value under it (the reading rule)
 SHADOW_LAST_READ = dt.date(2027, 4, 30)
 SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
@@ -3070,8 +3092,10 @@ def main():
     if shadow_rows:   # its own block, after the snow section's others (never takes the other scores down)
         try:
             snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
-        except Exception as e:
+        except Exception as e:   # said in the scorecard too, so the block never drops silently
             print(f"shadow scoring failed: {e!r}")
+            snow = snow[:-1] + ["### Jackson Hole headline shadow (a test, not a call)",
+                                f"Shadow scoring failed this run: {e!r} (Action log); no counts printed.", ""] + snow[-1:]
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "

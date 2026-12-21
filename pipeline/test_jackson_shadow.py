@@ -9,7 +9,8 @@ appear only on a qualifying morning, the line names the headline and says it is 
 and once a day; the scorer scores the row against the resort headline, not Rendezvous Bowl, keeps it out of every
 other output byte for byte, lists malformed rows with a reason, waits and then gives up on missing reports, counts
 only verified reports, prints counts only under 20 rows, and from 20 prints T over units (overlapping or touching
-mornings) with the word the reading rule gives; Apr 30 2027 prints a description under 20."""
+mornings) with the word the reading rule gives; Apr 30 2027 prints a description under 20; scoring that throws says
+so in the scorecard's shadow block."""
 import contextlib
 import datetime as dt
 import io
@@ -198,6 +199,18 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
     x = res["counted"][0]
     check(x["r"] == 18.0 and x["n"] == 8.0 and x["s"] == 12.4 and abs(x["d"] - ((18 - 12.4) - (18 - 8))) < 1e-9,
           "R is the headline (9 + 9 = 18), not Rendezvous Bowl (8); d = |R - S| - |R - N|")
+    real = sf.score_shadow
+
+    def boom(*_a, **_k):
+        raise RuntimeError("test failure")
+
+    sf.score_shadow = boom
+    try:
+        cf = score(b)
+    finally:
+        sf.score_shadow = real
+    check("### Jackson Hole headline shadow" in cf and "Shadow scoring failed this run: RuntimeError('test failure')" in cf
+          and strip_shadow(cf) == strip_shadow(cb), "shadow scoring that throws prints a one-line error in its block, the rest unchanged")
 
 HEADS = HEAD.strip().split(",")
 
