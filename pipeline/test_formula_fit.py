@@ -586,6 +586,25 @@ check(ff.name_outcome(vc(["low", "level"] + ["none"] * 8)) == (2, ["c0"])
 check(ff.name_outcome(vc(["low"] * 5 + ["none"] * 5))[0] == 3
       and ff.name_outcome(vc(["level"] * 10), reproduced=False)[0] == 3,
       "diagnose: five or more lows, or a reproduction mismatch, name outcome 3")
+five_lows = vc(["low"] * 5 + ["none"] * 5, passes=False)
+five_lows[0]["season_passes"] = True
+check(ff.name_outcome(five_lows) == (2, ["c0"]) and ff.name_outcome(vc(["low"] * 5 + ["none"] * 5, passes=False))[0] == 4
+      and ff.name_outcome(vc(["low"] * 5 + ["none"] * 5, passes=False) + vc(["level"]))[0] == 1,
+      "diagnose: a low counts only after the season check, for outcome 3's five too (five lows with one passing name "
+      "2; five with none passing and nothing ruled out name 4)")
+rec10, _ = ff.cell_record("A", "x", "ALTA", "lead 1", "B6", "", items(10, 3, 0.5), season=ff.season_check(items(10, 3, 0.5)))
+rec20, _ = ff.cell_record("A", "x", "ALTA", "lead 1", "B6", "", items(20, 5, 0.5), season=ff.season_check(items(20, 5, 0.5)))
+check(rec10["season_under"] == rec10["season_counting"] == rec10["season_check"] == "" and rec20["season_under"] == "1",
+      "diagnose: a cell under 20 rows prints no season result (a 10-row season under 1.00 would show its median's side)")
+check(ff.pct_in(0, 0, 1, 30) is None and ff.yes_no(None) == "unavailable" and ff.yes_no(False) == "NO",
+      "diagnose: a bound on 0 rows is unavailable, not yes")
+ct_due = [{"site": "CLN", "lead_key": "lead 1", "season": "2026-27", "cell": c, "R": r, "unit": u}
+          for c, r, u in ((None, 1.0, "u1"), (None, None, "u1"), ("B6", 7.0, "u2"), ("B6", None, "u3"))]
+ct = ff.count_table([x for x in ct_due if x["R"] is not None], ct_due, "units")
+check("CLN | lead 1 | 2026-27 | 4 (2) | B6 | 2 of 4 | 1 of 2 | 1 | 1 | 1: 1" in ct
+      and "all | lead 1 | all | 4 (2) | M | 0 of 4 | 0 of 0 | 0 | 0 | none" in ct,
+      "diagnose --check: pools B and C keep season, and each cell prints over all rows due (rows under 3\" included) "
+      "with its missing-truth count")
 units_ = {f"b{i}": [1.0 + (i % 7) / 10] for i in range(30)}
 check(ff.boot_median(units_) == ff.boot_median(units_), "diagnose: one seed, one interval")
 
@@ -793,9 +812,23 @@ with tempfile.TemporaryDirectory() as tmp:
     verd = [r for r in cells if r["pool"] == "A" and r["set"] == "archive raw NBM" and r["cell"] == "B6"
             and r["scope"] in ff.VERDICT_SITES]
     other_lab = {r["label"] for r in cells if r not in verd}
-    check(len(verd) == 10 and all(r["season_check"] for r in verd) and other_lab <= {"description", "counts only"},
+    check(len(verd) == 10 and all(bool(r["season_check"]) == (int(r["rows"]) >= 20) for r in verd)
+          and other_lab <= {"description", "counts only"},
           "diagnose: labels only on pool A's B6 cells at the five verdict sites and two leads (ten cells)")
     check("## Outcome (pool A): 4" in summ, "diagnose: the thin fixture (one season, no label) names outcome 4")
+    one_season = [r for r in cells if r["set"] == "archive raw NBM, one season (description)"]
+    full_of = {(r["scope"], r["lead"], r["cell"]): r["rows"] for r in cells if r["set"] == "archive raw NBM"}
+    check(one_season and all(int(r["rows"]) >= 20 and r["seasons"] == "2023-24" and r["median_q"]
+                             and full_of[(r["scope"], r["lead"], r["cell"])] == r["rows"] for r in one_season),
+          "diagnose: a season with 20+ rows in a pool A site cell prints its own description")
+    by_set = {}
+    for r in cells:
+        if r["scope"] == "JHRV" and r["set"].startswith("archive raw NBM, "):
+            by_set.setdefault(r["set"], {})[(r["lead"], r["cell"])] = (r["rows"], r["units"])
+    check(by_set["archive raw NBM, headline on the Bowl's rows"] == by_set["archive raw NBM, Rendezvous Bowl target"],
+          "diagnose: Jackson's headline line beside the Bowl runs on exactly the Bowl's rows")
+    check(": unavailable" in t1 and "(3) 2020-21 CLN lead 1: gaps 0 of 0 rows due, under 40%: unavailable" in t1,
+          "diagnose --check: a gap check on 0 rows due says unavailable")
 
     # pools: a live and a replay row on one site and morning stay in separate tables; no surprise-set row enters
     live_cln = [r for r in cells if r["pool"] == "B" and r["scope"] == "CLN"]
