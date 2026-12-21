@@ -15,6 +15,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 
 ## 2026-12-21
 - The daily scan adds a dated verify line to `TODO.md` whenever it opens or names a call ("Yes, add the follow up checks"). → `pipeline/SCAN.md`
+- Correcting the big-day under-call is a priority, not to be buried ("Correcting the big day under call is def a priority tho, so let's not bury that one too far"). Placing it first in `TODO.md` "Next working session" is Claude's reading of that, not his words. → `TODO.md` "Next working session"
 
 ## 2026-12-20
 - Replay batch 2 read "no better than NBM" (PR 83): the combining formula's number is dropped and it is not logged live as a shadow row; any future replay batch first runs the leak form on 10 packets and stops if more than a quarter are recognized or in-sample (decision card "Merge PR 83", option "Merge, no shadow row, pre-check"). → `research/backtest.md` "Replay (blind, batch 2)", `TODO.md` item F
