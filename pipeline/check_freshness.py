@@ -58,8 +58,10 @@ MIN_DISPATCHES, WINDOW_H = 6, 12
 #   AIGEFS: 3. Open-Meteo itself skips some of its cycles; no day in those logs shows all four, the best show three.
 CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 3,
            "google_weathernext2_ensemble": 2}
-# A UTC day is counted once it has been over for this long, 18 h after its 18z run started. Every run was saved
-# within 12.3 h of its start, except one the Dec 21 fix picked up late (18.3 h, a 12z run: 24 h by this rule).
+# A UTC day is counted once it has been over for this long, 18 h after its 18z run started. By the files'
+# `fetched` times through Dec 21 2026, every run was saved within 12.3 h of its start except four: one the Dec 21 fix
+# picked up late (18.3 h, a 12z run: 24 h by this rule) and three 00z runs of Dec 11-12, the archive's first two days
+# (WeatherNext 2 17.6 and 15.6 h, AIGEFS 15.6 h; a 00z run has 36 h by this rule).
 SETTLE_H = 12
 
 

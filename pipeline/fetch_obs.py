@@ -15,8 +15,9 @@ counting when snow settles or melts; small negative jitter is clamped to 0.
 Time limits (Dec 21 2026): a socket timeout only limits the wait for the next byte, so an answer that trickles in
 held the job until its 10-minute limit cancelled it. Each try now has REQUEST_S in all, and every request, retry
 and wait together has BUDGET_S (the rest of the job took 10 s or less through Dec 21). If the daily or the hourly
-request finally fails, nothing is written: each fills its own half of the page and snapshot, and a missing half
-would replace good numbers with blanks (Dec 20 2026 22:05Z). The station list only gives each station's UTC
+request finally fails, or its answer holds no reading (no daily PREC, no hourly SNWD), nothing is written: each
+fills its own half of the page and snapshot, and a missing half would replace good numbers with blanks (Dec 20 2026
+22:05Z). The station list only gives each station's UTC
 offset, -8 at all 11 stations (checked Dec 21 2026) and the default without it, so it is asked for last and may fail.
 """
 import datetime as dt
@@ -95,6 +96,11 @@ def series(payload, dur):
     return out
 
 
+def has_reading(data, el):
+    """True when any station in a series() result has a non-null value for element `el`."""
+    return any(p.get("value") is not None for st in data.values() for p in st.get(el, []))
+
+
 def to_utc(stamp, tz_hours):
     fmt = "%Y-%m-%d %H:%M" if " " in stamp else "%Y-%m-%d"
     return dt.datetime.strptime(stamp, fmt).replace(tzinfo=dt.timezone(dt.timedelta(hours=tz_hours))).astimezone(dt.timezone.utc)
@@ -153,11 +159,12 @@ def main():
     daily = series(get_json("data", dict(common, duration="DAILY",
                                          beginDate=str(today - dt.timedelta(days=16)), endDate=str(today)),
                             "DAILY data", end), "DAILY")
-    hourly = daily and series(get_json("data", dict(common, duration="HOURLY",
-                                                    beginDate=f"{today - dt.timedelta(days=8)} 00:00",
-                                                    endDate=f"{today} 23:00"), "HOURLY data", end), "HOURLY")
-    if not daily or not hourly:
-        print(f"::warning::fetch_obs: no {'HOURLY' if daily else 'DAILY'} data from AWDB; "
+    got_daily = has_reading(daily, "PREC")
+    hourly = series(get_json("data", dict(common, duration="HOURLY",
+                                          beginDate=f"{today - dt.timedelta(days=8)} 00:00",
+                                          endDate=f"{today} 23:00"), "HOURLY data", end), "HOURLY") if got_daily else {}
+    if not got_daily or not has_reading(hourly, "SNWD"):
+        print(f"::warning::fetch_obs: no {'HOURLY' if got_daily else 'DAILY'} data from AWDB; "
               "leaving the archive as it is", flush=True)
         return
     meta = get_json("stations", {"stationTriplets": ",".join(triplets), "returnForecastPointMetadata": "false",

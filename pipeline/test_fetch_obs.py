@@ -12,9 +12,10 @@ T = "766:UT:SNTL"
 CFG = {"sites": [{"code": "CLN", "for": "Alta", "stations": [{"triplet": T, "name": "Snowbird", "elev_ft": 9170}]}]}
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8)))   # one clock for every answer
 mode, hits = {}, []      # request name -> "ok" | "body" (trickles) | "head" (headers trickle) | "502" | "404" | "empty"
+                         # | "null" (every value null) | "no PREC" / "no SNWD" (the answer lacks that element)
 
 
-def answer(name):
+def answer(name, m="ok"):
     if name == "stations":
         return [{"stationTriplet": T, "dataTimeZone": -8.0}]
     if name == "HOURLY":
@@ -22,7 +23,8 @@ def answer(name):
     else:
         stamps = [str(NOW.date() - dt.timedelta(days=n)) for n in range(16, -1, -1)]
     return [{"stationTriplet": T, "data": [{"stationElement": {"elementCode": el},
-             "values": [{"date": s, "value": 20 + i / 10} for i, s in enumerate(stamps)]} for el in fo.ELEMENTS]}]
+             "values": [{"date": s, "value": None if m == "null" else 20 + i / 10} for i, s in enumerate(stamps)]}
+             for el in fo.ELEMENTS if m != f"no {el}"]}]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -45,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.send_response(200)
                 self.end_headers()
-                self.wfile.write(json.dumps([] if m == "empty" else answer(name)).encode())
+                self.wfile.write(json.dumps([] if m == "empty" else answer(name, m)).encode())
 
 
 srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -106,13 +108,14 @@ with tempfile.TemporaryDirectory() as tmp:
     snap = json.loads(next(v for k, v in good.items() if k.startswith("daily")))["stations"][T]
     assert snap["as_of"] and len(snap["daily_water"]) == 16 and snap["water_24h"] > 0
 
-    # DAILY or HOURLY lost while the others answer: the good page and snapshot stay, byte for byte
-    for name in ("DAILY", "HOURLY"):
-        for m in ("body", "502", "empty"):
+    # DAILY or HOURLY lost, or answered (200) without a usable reading, while the others answer:
+    # the good page and snapshot stay, byte for byte
+    for name, missing in (("DAILY", "no PREC"), ("HOURLY", "no SNWD")):
+        for m in ("body", "502", "empty", "null", missing):
             log, after = run(**{name: m})
             assert after == good, (name, m)
             assert f"no {name} data from AWDB; leaving the archive as it is" in log, log
-            assert m == "empty" or log.count(f"{name} data: try") == 3, log
+            assert m not in ("body", "502") or log.count(f"{name} data: try") == 3, log
 
     # the station list lost: same numbers as with it (every station is at the default offset, -8)
     log, after = run(stations="body")
