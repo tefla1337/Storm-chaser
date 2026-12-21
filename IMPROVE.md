@@ -15,6 +15,13 @@ process, advocate.
   flagged fold whose fit stays at s = 1.0 gives T = 0 and reads B; exactly three counting seasons always read C.
   Proposal: the S1 reading states the selection lean beside any Pass and names which edge, if any, applied; a Pass is
   proposed as `working` only with that caveat. (Claude, Dec 21)
+- [process] **The Dec 20 afternoon look left nothing in the repo.** Practice mode says the 17:17 look runs every day
+  through Jan 3 (`pipeline/SCAN.md`), and Dec 20 had a full look flagged (Jackson Christmas WATCH). But the Dec 20 brief
+  has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed
+  between the morning brief and the next morning (`git log`). Whether it didn't fire, failed to push or ran in a
+  session that never committed is unknown from here. Proposal: the morning scan checks for yesterday's afternoon update
+  and names a gap in data gaps (done by hand today); Aybars or the weekly review checks the scheduled task's run history
+  for Dec 20 17:17 MT. (Claude, Dec 21)
 - [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
   diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
   alone; the lead-2 cells (pooled 6" to under 12" at 1.12, Alta 1.26, above lead 1 at 6 of 7 sites) were on the same page
