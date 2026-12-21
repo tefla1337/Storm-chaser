@@ -19,7 +19,12 @@ process, advocate.
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
   NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line; the test's
-  design is `research/PLAN.md` §9. n=3, a pattern,
+  design is `research/PLAN.md` §9. Its diagnosis ran Dec 21 (`research/backtest.md`, "Big-day under-call"; in review):
+  outcome 2, a site-specific under-call on archive NBM at Jackson Hole lead 2 and Grand Targhee lead 2 (resort
+  headline), which are not the sites of these three days. It does not explain them: no Alta cell is low; Steamboat's
+  mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
+  archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.
+  n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
   Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.
