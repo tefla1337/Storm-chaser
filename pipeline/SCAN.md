@@ -433,8 +433,8 @@ and say how close the match is.
    (Aybars, Dec 21).
    **Decision log (`live/decisions.csv`; TODO.md item D; from the day this section merges, before
    any grading code).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
-   or window, append a `call` row in the same commit, before the ski day. Every brief after a GO or WATCH final call's
-   best day has reported, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
+   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days).
+   Every brief from the day after a GO or WATCH final call's asked-about day, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
    its questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last
    ask?" Thursday's brief asks the last question alone if nothing was asked that week. The session that gets his reply (a chat, or the next scan reading it) appends one `did` row per day; a
    chat that can't push leaves it in the project memory file for the next scan to copy. No reply, no row.
