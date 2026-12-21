@@ -586,7 +586,8 @@ definition above and no forecasts.csv row.
     call": its 6" grade at where (scored sites only) and its worth are printed in their own group, never in a call's.
     A 6"+ verified Colorado morning at any Colorado scored site with no Colorado GO or WATCH final call for that day
     is a "missed day" (counted per day, not per site; Colorado only: one-day Utah or Jackson trips are not flagged,
-    Dec 16), split into "skied anyway" (a did = skied row that day) and "not skied" (the missed opportunity).
+    Dec 16), split into "skied anyway" (a did = skied row that day), "not skied" (a did = not row; the only missed
+    opportunity) and "unknown" (no answer row; counted separately, never guessed).
   Units: a run of consecutive ski days in one region is one unit (a day with no final call or answer ends it), as
     the slices count storms; every count prints rows and units.
   Reading rule (the scorecard's, "Slices" and "First reading" above): groups are tier 3 GO, tier 3 SKIP, final WATCH,
@@ -594,7 +595,7 @@ definition above and no forecasts.csv row.
     shares as a description; reading size at READING_ROWS and READING_STORMS (30 rows, 30 units). The Jan 10 2027
     review reads counts only. First read at the scorecard's first reading (the first monthly review after the 6"+
     slice reaches reading size; else Apr 30 2027 as a description), in this order: (1) tier 3 GO, share that made
-    6"+; (2) tier 3 SKIP, share wrong; (3) missed days, count; (4) worth by call, and GO made / not made
+    6"+; (2) tier 3 SKIP, share wrong; (3) missed days, count per state; (4) worth by call, and GO made / not made
     against worth 4-5; (5) answers asked and missing. Every 6" line gives the headline count and the all-resorts
     count apart, never pooled, and the primary grade first with "with in-day snow" beside it, never in its place.
     Tiers 1-2 are listed call by call, never as a rate. Every statement is a DESCRIPTION (ROADMAP §3) at any count:
