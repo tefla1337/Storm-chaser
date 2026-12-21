@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- The reading of the big-day diagnosis gets an internal review (a Claude reviewer on a different model, Mode C), not ChatGPT ("Send this to an internal reviewer instead, im not sure this needs chat"); this PR only. Also Dec 21: PR 91 merged and its aggregate tables published to `replay-data` `bigday/` ("1. Merge 2. publish"). → `pipeline/REVIEW.md` Mode C, `research/backtest.md` "Big-day under-call"
 - Likely band and odds graded on logged rows (PR 85, "Merge"): the band stays as it is; the odds are not retuned on replay rows; the live rows are graded at the first scorecard reading and any odds change is decided there. → `research/backtest.md` "Likely band and odds, graded", `TODO.md` B
 - The daily scan adds a dated verify line to `TODO.md` whenever it opens or names a call ("Yes, add the follow up checks"). → `pipeline/SCAN.md`
 - Correcting the big-day under-call is a priority, not to be buried ("Correcting the big day under call is def a priority tho, so let's not bury that one too far"). Placing it first in `TODO.md` "Next working session" is Claude's reading of that, not his words. → `TODO.md` "Next working session"
