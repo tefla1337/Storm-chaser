@@ -13,6 +13,11 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-21
+- Likely band and odds graded on logged rows (PR 85, "Merge"): the band stays as it is; the odds are not retuned on replay rows; the live rows are graded at the first scorecard reading and any odds change is decided there. → `research/backtest.md` "Likely band and odds, graded", `TODO.md` B
+- The daily scan adds a dated verify line to `TODO.md` whenever it opens or names a call ("Yes, add the follow up checks"). → `pipeline/SCAN.md`
+- Correcting the big-day under-call is a priority, not to be buried ("Correcting the big day under call is def a priority tho, so let's not bury that one too far"). Placing it first in `TODO.md` "Next working session" is Claude's reading of that, not his words. → `TODO.md` "Next working session"
+
 ## 2026-12-20
 - Replay batch 2 read "no better than NBM" (PR 83): the combining formula's number is dropped and it is not logged live as a shadow row; any future replay batch first runs the leak form on 10 packets and stops if more than a quarter are recognized or in-sample (decision card "Merge PR 83", option "Merge, no shadow row, pre-check"). → `research/backtest.md` "Replay (blind, batch 2)", `TODO.md` item F
 - Replay batch 2 draw: Utah takes 3 picks from 2023-24, not 4 (only 3 fit 5 days apart); the floor is "at least 4 from 2023-24, or as many as fit 5 days apart", on the PR 81 reviewer's recommendation (decision card "Merge PRs 80 and 81, with Utah taking 3"). → `research/PLAN.md` §7 "Batch 2", Draw

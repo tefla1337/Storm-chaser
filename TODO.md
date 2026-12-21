@@ -5,14 +5,14 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
+- [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
+      here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
+      of what fell"). The honest test starts from days the forecast called big (condition on the forecast, not on what
+      fell: picking days that turned out big makes almost any forecast look low). Batch 1's replay saw the method and NBM
+      both under-called 6"+, ours also 12"+ (`research/backtest.md`, "Replay (blind, batch 1)"), and batch 2's fitted
+      formula was no better than NBM, so a simple correction has to beat NBM on a held-out check. Order: a written design
+      reviewed first (full review, ChatGPT), then Aybars's PC (resort snow history in `private/`), then the run.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
-- [ ] (Afternoon look, Dec 19) `flow` `latest/nbm.md`: label the Lo/Hi and Max gust columns as the 24 h ending 6 am
-      (`fetch_nbm.py` takes them over prev→morning); the Dec 19 brief quoted Monday's gusts as Tuesday's. And
-      AIGEFS has been stuck on 12z Dec 16 since then with nothing in `sites_missing`: find out why and flag a stale model run in the manifest.
-
-- [ ] (Found Dec 20, PR 79 review) Nine other `pipeline/test_*.py` files may hold fixed dates that age out the way
-      PR 79's did (a baked-in date passing a prune or freshness window); check each, pin the clock or build dates from
-      today, as a light-review plumbing PR.
 
 ## Dated
 - [ ] **Research month (to ~Jan 15), run from Claude Code** (`CLAUDE.md` "Where the work happens"): workstreams
@@ -36,7 +36,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          Open there, light review: relabel table (d)'s p90 column (its proposal 1).
          Same reading: run `pipeline/band_score.py` on the live rows and set the band and odds lines beside the
          replay ones (`research/backtest.md`, "Likely band and odds, graded", proposal 2); decide any odds change there.
-         Before that, on Aybars's PC: rerun it on the replays to refresh the withdrawn all-lines Brier scores (PR 85).
+         The replay rerun for the withdrawn all-lines Brier scores ran Dec 21 (no label moved; numbers in PR 85's last
+         Claude comment): copy them onto the page with the next edit to that section.
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
          of that section (branch `research/event-count-rule`, full review). The pooled test for share cells is parked (Aybars, Dec 19);
@@ -72,7 +73,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
-      7. Dec 22: raise the avalanche-center email again (draft exists).
+      7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
@@ -83,6 +84,9 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Thu Dec 24:** verify Colorado Tue–Wed Dec 22–23 (Tue and Wed morning reports). Read Steamboat summit
       as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
+- [ ] **Before Mar 14 2027 (daylight time):** log the Alta Utah Snow Ensemble text page's Last-Modified in `plumes`
+      `publish-times.csv` (one line in `fetch_utah_text.py`) and drop as-of pairs whose run posted after the issue time
+      (`IMPROVE.md`, "Utah Snow Ensemble rows").
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
@@ -120,6 +124,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## Waiting on Aybars
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
-  and the 5AM sheet are one series (drafted Dec 15; he said to raise it again later: ask at the Dec 22 check).
+  and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
+  it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.
