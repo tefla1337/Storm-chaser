@@ -2,6 +2,9 @@
 
 Usage: python pipeline/band_score.py --main MAIN --rd RD --resort private/resort_daily_snow.csv
            --resort private/resort_daily_snow_wy_ut.csv --out SUMMARY.md
+       python pipeline/band_score.py --brief LO ML HI         (the brief's band and odds text for one amount)
+       python pipeline/band_score.py --issued YYYY-MM-DD      (one line per `system` row issued that day with a snow
+                                                               range; the daily scan pastes these, pipeline/SCAN.md Write)
 MAIN = this repo; RD = a checkout of the replay-data branch (replay/, batch2/). The summary holds aggregates only;
 no row's reported amount is written anywhere (the resort record is private, CLAUDE.md).
 
@@ -179,19 +182,61 @@ def bins_table(items):
     return out
 
 
+# ------------------------------------------------------------------ the brief's text (SCAN.md Write)
+def inch(x):
+    return f"{x:g}"
+
+
+def brief_text(lo, ml, hi):
+    """The band and odds as the brief writes them, from band() and lines() only (no rule of its own)."""
+    why = na_reason(lo, ml, hi)
+    if why:
+        return f"band and odds n/a ({why})."
+    blo, bhi = band(lo, ml, hi)
+    odds = ", ".join(f'{t:.0f}"+ {round(100 * p)}%' for t, p in lines(lo, ml, hi))
+    return f'likely {blo}–{bhi}". Odds (est.): {odds or "no line in reach"}.'
+
+
+def window_label(first, last):
+    """'Tue', or 'Tue + Wed combined' for a multi-morning window (method.md §4, "Say the window")."""
+    days = [(first + dt.timedelta(n)).strftime("%a") for n in range((last - first).days + 1)]
+    return days[0] if len(days) == 1 else " + ".join(days) + " combined"
+
+
+def system_ranged(rows):
+    """`system` rows with a snow range: the rows the brief shows a band for and the grader grades."""
+    return [r for r in rows if (r.get("source") or "").strip() == "system" and (r.get("snow_lo") or "").strip()
+            and (r.get("snow_hi") or "").strip()]
+
+
+def read_forecasts(main):
+    with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
+        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
+
+
+def issued_lines(rows, issued, primary):
+    """One line per `system` row with a snow range issued that day: site, report mornings, range, band, odds."""
+    import score_forecasts as sf
+    out = []
+    for r in system_ranged(r for r in rows if (r.get("issued") or "").strip() == issued):
+        site = r["site"].strip()
+        first, last, _ = sf.snow_window(r)
+        lo, ml, hi = sf.num(r["snow_lo"]), sf.num(r["snow_ml"]), sf.num(r["snow_hi"])
+        rng = f'{inch(lo)}–{inch(hi)}", most likely {inch(ml)}"' if None not in (lo, ml, hi) else "range incomplete"
+        name = f"{site} ({primary[site]})" if site in primary else site
+        out.append(f"{name}, {window_label(first, last)} (reports {first}..{last}): {rng}, "
+                   f"{brief_text(lo, ml, hi)}")
+    return out
+
+
 # ------------------------------------------------------------------ loaders
 def load_live(main):
     import score_forecasts as sf
     main = pathlib.Path(main)
     primary, _, _ = sf.load_resorts(main)
     reported = sf.load_reported(main)
-    with (main / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
-        rows = list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
     out = []
-    for r in rows:
-        if (r.get("source") or "").strip() != "system" or not (r.get("snow_lo") or "").strip() \
-                or not (r.get("snow_hi") or "").strip():
-            continue
+    for r in system_ranged(read_forecasts(main)):
         first, last, _ = sf.snow_window(r)
         resort = primary.get(r["site"].strip())
         obs = None
@@ -314,11 +359,24 @@ def summary(live, b1, b1_surprise, b2):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--main", required=True)
-    ap.add_argument("--rd", required=True)
-    ap.add_argument("--resort", action="append", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--main")
+    ap.add_argument("--rd")
+    ap.add_argument("--resort", action="append")
+    ap.add_argument("--out")
+    ap.add_argument("--brief", nargs=3, type=float, metavar=("LO", "ML", "HI"))
+    ap.add_argument("--issued", metavar="YYYY-MM-DD")
     a = ap.parse_args(argv)
+    if a.brief:
+        print(brief_text(*a.brief))
+        return
+    if a.issued:
+        import score_forecasts as sf
+        main_dir = pathlib.Path(a.main or HERE.parent)
+        out = issued_lines(read_forecasts(main_dir), a.issued, sf.load_resorts(main_dir)[0])
+        print("\n".join(out) if out else f"no system rows with a snow range issued {a.issued}")
+        return
+    if not (a.main and a.rd and a.resort and a.out):
+        ap.error("grading needs --main, --rd, --resort and --out (or use --brief / --issued)")
     import replay as rp
     rd = pathlib.Path(a.rd)
     resort = rp.read_resort(a.resort)
