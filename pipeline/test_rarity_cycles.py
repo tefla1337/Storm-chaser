@@ -367,6 +367,13 @@ with tempfile.TemporaryDirectory() as t:
 ok(rc.fmt_cut(rc.cuts_for([10.0] * 100)["notable"]) == "none (no member reaches threshold)",
    "g: 100 identical totals: no cut, worded as no member reaching it")
 
+# A forecast just under a cut can already reach that tier (PR 84 review of 8caba08): Alta 5-day's shape, n = 64
+# with 6 windows at or above a 55" rare cut. 54.9" ranks 58/64 = p90.625, rare, so SCAN.md never reads "not rare"
+# off the cuts alone.
+A64 = [6.0 + 0.75 * i for i in range(58)] + [55.0, 56.0, 60.0, 65.0, 74.0, 80.0]
+ok(rc.cuts_for(A64)["rare"] == 55.0 and rc.rank(54.9, A64) == 90.625 and rc.label(54.9, A64) == "rare",
+   "g: just under the rare cut ranks rare (Alta 5-day shape)")
+
 if FAILS:
     print(f"rarity_cycles: {len(FAILS)} failed")
     sys.exit(1)
