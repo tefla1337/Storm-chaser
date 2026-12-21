@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- PR 99 (storm rarity percentiles) is reviewed internally (Mode C, a Claude reviewer on a different model from the author), not by ChatGPT (decision card "Who should review PR 99"); this PR only. → `pipeline/REVIEW.md` Mode C
 - PR 96 (brief band and odds from `band_score.py`) is reviewed internally (Mode C, a Claude reviewer on a different model from the author), not by ChatGPT (decision card "Who should review PR 96"); this PR only. → `pipeline/REVIEW.md` Mode C
 - The brief's likely band and odds come from `band_score.py`, not hand math (decision card "Odds by code, then decision log", after a step-back ranking). → `pipeline/SCAN.md` Write, `pipeline/band_score.py`
 - Jackson shadow, the bar for "about 20 live cases": 20 counted issue-day rows (roughly 8 storms, about one season), "holds" is T at or below 0 as a point estimate with its interval printed, and a pass only lets the card be proposed to him; a fail closes the test (PR 95 merged on "yes, proceed as outlined"). → `pipeline/score_forecasts.py` header "Jackson Hole headline shadow"
