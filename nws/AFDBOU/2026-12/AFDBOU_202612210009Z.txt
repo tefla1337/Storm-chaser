@@ -1,0 +1,170 @@
+FXUS65 KBOU 210009
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+509 PM MST Sun Dec 20 2026
+
+.KEY MESSAGES... 
+
+- Strong winds expected in the mountains and foothills Monday
+  morning and afternoon.
+
+- Windy with elevated to critical fire weather conditions Monday
+  for the plains. A Red Flag Warning is in effect for the Denver 
+  metro and the east central CO plains.
+ 
+- A winter system affects Colorado starting Monday night bringing
+  much colder air, banded snowfall for the high country, and 
+  potentially light snowfall for the plains.
+
+- Cold temperatures continue through Thursday, with below zero 
+  wind chills for much of the area Thursday morning. 
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 136 PM MST Sun Dec 20 2026
+
+The upper level trough currently off the coast of the Pacific 
+Northwest will approach the area tomorrow. Ahead of this system, 
+we'll see strong southwest winds move in aloft, bringing windy
+conditions to our area. The biggest uncertainty with Monday's 
+wind forecast is how far east into the foothills the strongest 
+winds will move. Looking at mountain wave potential, the global 
+models and the HRRR are telling slightly different stories. Global
+models have winds more SW and higher wind shear above mountain 
+top. The HRRR is a bit more WSW, with more minimal shear in the 
+layer above mountain top. Even with the slightly better looking 
+ingredients in the HRRR, conditions don't look good for mountain 
+wave amplification, which is why we're a bit skeptical of the HRRR
+gusts that show a more mountain wave looking propagation of the 
+strongest winds. Using an ingredients based approach to mountain 
+wave wind forecasting rather than looking purely at deterministic 
+models, it does not seem like this will be an event where the 
+strong winds amplify and push east out of the foothills. Current 
+thinking is elevations above 8000ft will see gusts around 60 to 
+70, with an occasional gust approaching 80mph. Confidence is the 
+lowest in gusts between 6000ft and 8000ft, where we're currently 
+forecasting gusts around 50 to 70mph. Wind gusts on the plains 
+will primarily be induced by mixing higher winds down to the 
+surface in the late morning and afternoon, with gusts generally 
+around 25 to 40mph and occasional gusts around 50mph. We could see
+the wind prone areas of CO-93 gust a bit higher than the rest of 
+the plains, with sporadic gusts approaching 60mph.
+
+Winds will start to weaken around sunset for the mountains and the 
+plains. A cold front will move through the forecast area Monday 
+evening. Behind the front we'll see breezy north winds with gusts 
+around 30 to 40mph on the plains and much colder air. Snow is 
+expected to start in our northern mountains late Monday afternoon 
+spreading south to the rest of our higher terrain Monday evening. 
+Snow will continue for the higher elevations for the overnight 
+period and much of Tuesday before tapering off Tuesday evening. 
+The highest snow totals are expected in our southern mountains, 
+including the Indian Peaks, Mosquito Range, and I-70 mountain 
+corridor. Most likely snow totals for this area is around 3 to 8 
+inches. For the northern mountains, we will see more overlap of 
+the stronger winds and snow, which could lead to travel impacts 
+from blowing snow. For the plains, snow could start as early as 
+late Tuesday evening, with the best chance for precipitation 
+Tuesday morning. Quite a few models are showing decent upslope 
+through about 700mb for the southern foothills and Palmer Divide. 
+This will definitely be something to watch along with the 
+potential for snow banding, both of which could lead to higher 
+snow totals than currently forecast. The Tuesday morning commute 
+could be hazardous for both the mountains and portions of the 
+plains.
+
+This system will bring much colder temperatures into the area for 
+Tuesday through early Thursday. Temperatures Wednesday afternoon 
+will struggle to reach into the upper 20s. These temperatures 
+combined with breezy northwest winds will keep apparent 
+temperatures below 15 degrees for the plains and below -10F for 
+much of the higher terrain throughout Wednesday afternoon. Winds 
+will strengthen in the mountains late Wednesday into early 
+Thursday, potentially leading to dangerously low wind chills in 
+the higher elevations the morning of Christmas Eve. Many of our 
+ski towns are currently forecast to reach -30F wind chills 
+Thursday morning, with wind chills decreasing as you go up in 
+elevation. The upper level trough and swath of much colder mid
+temperatures associated with it will move off to the east on 
+Thursday, allowing temperatures to rise to near-normal Thursday 
+afternoon. Mid level winds Thursday will start out strong from 
+the northwest, gradually turning more westerly as we go into early
+Friday. Cross barrier flow looks rather strong late Thursday into
+early Friday (~50kt), so we'll have to keep an eye on this time 
+period as we get closer.
+
+On Christmas, winds will weaken throughout the morning and 
+temperatures will be in the mid 40s to low 50s across the plains 
+in the afternoon. An approaching shortwave could lead to some 
+light mountain snow throughout the afternoon and evening Friday.
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Tuesday/...
+Issued at 509 PM MST Sun Dec 20 2026
+
+Main concern will be winds Monday, and then frontal passage late
+Monday evening with a subsequent chance of light snow after 06Z 
+Tuesday.
+
+We're starting out with light SE winds, which will turn more SSW
+02Z-04Z. We expect an enhanced drainage wind overnight with a few
+gusts to 20-22kts at KDEN. There is some uncertainty with timing
+of stronger winds Monday, but expect a modest increase with gusts
+to 25-28 kts developing from the SW 16Z-17Z, and then up to 35-38
+kts possible from about 240 degrees by 20Z, give or take an hour
+or two. It should also be noted there is a slight chance (<15%)
+that winds stay lighter through most of the day if a strange shear
+zone develops (hinted at by the Canadian model). KAPA should see a
+similar evolution while KBJC doesn't appear to have much
+enhancement from a mountain wave and thus should stay more
+southerly tonight, eventually switching to gusty W-SW 18Z-20Z
+Monday. Winds will decrease in intensity 23Z-01Z as mixing
+subsides and weak lift occurs ahead of the next disturbance. 
+
+A cold front is expected to arrive 04Z-06Z Tuesday, with cloud
+bases gradually lowering and a chance of light snow thereafter. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 136 PM MST Sun Dec 20 2026
+
+The Fire Weather Watch has been upgraded to a Red Flag Warning for
+Monday. Critical fire weather conditions are expected across
+eastern Boulder county, the urban corridor, and the plains to the
+east and southeast of Denver. Gusty winds will develop across the
+plains starting in the late morning and continuing through the 
+afternoon. Wind gusts will generally be around 25mph to 40mph, 
+with occasional gusts near 50mph for our more wind prone areas. 
+Relative humidity values will be around 12% to 18% in the RFW 
+area. There is potential for elevated to near-critical conditions 
+outside of the RFW tomorrow afternoon for snow free locations of 
+the Palmer Divide, foothills, southern Weld and Morgan counties. 
+The mountains and foothills will see stronger gusts generally 
+around 50 to 70mph with potential for stronger gusts in the 
+highest elevations of the northern Front Range. Relative humidity 
+values however are forecast to remain above 20% in the foothills 
+and above 35% above 9000ft. Winds will start to weaken and RH will
+begin to increase around sunset, bringing an end to the critical 
+fire weather conditons. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM Monday to 5 PM MST Tuesday for 
+COZ034.
+
+Red Flag Warning from 10 AM to 6 PM MST Monday for COZ239-240-
+245>247-249.
+
+&&
+
+$$
+
+DISCUSSION...AP
+AVIATION...20
+FIRE WEATHER...AP
