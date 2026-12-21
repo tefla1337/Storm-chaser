@@ -16,7 +16,16 @@ only (the loaders it reuses read CSV); no network.
                                                        block (PACKET_BLOCK_SCHEMA) and one frozen set only; refuses a
                                                        season that is not a batch 2 season exactly as written
                                                        ("2024-25"), and any set but the one lacking that season.
-RD = a checkout of research-data (blend/asnow, blend/core, backtest/prev, hrrr); MAIN = a checkout of this repo
+  diagnose --rd RD --replay RPD [--main MAIN] [--private DIR] (--check | --reviewed --out OUT)
+                                                       research/PLAN.md §9 (big-day under-call), steps 0 and 1.
+                                                       --check prints counts and a yes or no per bound only; the run
+                                                       writes aggregates, a sha256 manifest and the outcome to OUT
+                                                       (for replay-data bigday/). Both refuse without DIR's two files;
+                                                       the run refuses without --reviewed, and stops (outcome 3) when
+                                                       pool A does not reproduce formula-v1. RPD = a checkout of
+                                                       replay-data (formula/summary.md, replay/, batch2/). S1 (step 2)
+                                                       is not built.
+RD = a checkout of research-data (blend/asnow, blend/core, backtest/prev, hrrr, rendezvous-bowl); MAIN = a checkout of this repo
 (pipeline/obs.json, research/hrrr_points.json); DIR = the untracked private/ folder (CLAUDE.md): resort_daily_snow.csv
 and resort_daily_snow_wy_ut.csv, read with replay.read_resort (estimated=no is a report; anything else, or a blank,
 is not).
@@ -418,13 +427,14 @@ class HrrrCells:
 
 # ---------------------------------------------------------------- the archive and its rows
 class Archive:
-    def __init__(self, rd, main, seasons=FIT_SEASONS + DESC_SEASONS, hrrr=True):
+    def __init__(self, rd, main, seasons=FIT_SEASONS + DESC_SEASONS, hrrr=True, members=True):
+        """members False (diagnose, which reads N alone): no W, IFS, GEM or GFS is loaded; N is unchanged."""
         rd, main = pathlib.Path(rd), pathlib.Path(main)
         self.obs_cfg = json.loads((main / "pipeline" / "obs.json").read_text())
         self.clocks = {s: site_clock(self.obs_cfg, s) for s in SITES}
         self.asnow = load_asnow(rd, seasons)
-        self.core = rp.load_blend(rd, "core", seasons)
-        self.models = rp.load_models(rd / "backtest", SITES)
+        self.core = rp.load_blend(rd, "core", seasons) if members else {}
+        self.models = rp.load_models(rd / "backtest", SITES) if members else {}
         self.hrrr = HrrrCells(rd, main, seasons, self.obs_cfg) if hrrr else None
 
     def inputs(self, site, day, lead):
@@ -1277,6 +1287,707 @@ def cmd_apply(a):
     print(f"wrote {len(rows)} rows to {a.out}")
 
 
+# ================================================================ diagnose (research/PLAN.md §9, big-day under-call)
+# Fixed in PLAN §9 before any result; readings that are not literal are marked READ (listed in the PR):
+# READ 1: --check prints the largest block and the count of blocks of each size, not a median rows-per-block (the
+#   check's test forbids any quantile). READ 2: bound (2)'s season and site shares are read at lead 1 (as its pooled
+#   figure); "counting season" = each of the four fit seasons. READ 3: bound (3)'s gap rate is checked on all six
+#   seasons; a gap is a row with an N and no R; the B6 flag compares B6 with all rows per site and lead over the fit
+#   seasons. READ 4: a cell rules a shortfall out only when labelled level or high; outcome 3 counts every low label,
+#   season check or not. READ 5: the run stops (outcome 3, nothing else computed) when bound (1) fails. READ 6: the
+#   live compare-stake line is dropped (the live scorer never scores a compare stake). READ 7: pool B splits windows
+#   by their length as well as by lead group; pool C's clusters come from each batch's main-set picks only. READ 8:
+#   bound (5) counts forecaster rows with most likely 6"+ that have a report (truth as band_score reads it). READ 9:
+#   the season check prints counting seasons and how many fall under 1.00, never a season's own median.
+DIAG_VERSION = "bigday-v1"
+DIAG_FOLDER = "bigday"            # replay-data folder the run's aggregates go to (PLAN §9 order of work, step 3)
+DIAG_SEED, DIAG_BOOT = 20261221, 10000      # 90% interval: band_score.boot (nearest rank, 5th and 95th)
+CELLS = (("M", 3.0, 6.0, 6.0), ("B6", 6.0, 12.0, 6.0), ("B12", 12.0, math.inf, 12.0))   # name, from, under, bar
+CELL_NAMES = tuple(c[0] for c in CELLS)
+CELL_BAR = {c[0]: c[3] for c in CELLS}
+THIN_ROWS = 20                    # under 20 rows: counts only
+LABEL_ROWS, LABEL_BLOCKS = POOL_ROWS, POOL_BLOCKS          # a label needs §8's bar: 40 rows from 20 blocks
+LOW_ABOVE, HIGH_BELOW = 1.10, 0.90
+SEASON_FLOOR = 1.00
+SEASON_POOLED = 20                # ROADMAP §3: the pooled cell needs 20+ site-days
+VERDICT_SITES = rp.VERDICT_SITES  # Alta, Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin
+# bound (1): formula-v1's F0 table (set all, eight sites pooled) as PLAN §9 quotes it: rows, blocks
+F0_PUBLISHED = {1: {"M": (493, 176), "B6": (335, 155), "B12": (124, 75)},
+                2: {"M": (736, 139), "B6": (543, 122), "B12": (242, 77)}}
+F0_B6_MEDIAN = "0.87"
+BIG_LEAD1 = (459, 4552)           # bound (2): B6 + B12 rows of all lead-1 rows, pooled
+SEASON_SHARE_PCT, SITE_SHARE_PCT = (4, 20), (1, 30)
+GAP_MAX_PCT, GAP_EXEMPT, GAP_FLAG_POINTS = 40, ("GTFM",), 15
+GAP_FLAG = "estimated mornings may be the big ones"
+B6_BLOCK_MAX = 15
+POOL_C_B1_BIG, POOL_C_B2_BIG_MIN = 30, 37
+BOWL_MIN_PCT = 80
+LIVE_LEADS = (("1", 1, 1), ("2-3", 2, 3), ("4-5", 4, 5))
+LEFT_OUT_R = "a morning estimated or missing in the resort record"        # build_rows's reason (reproduced)
+GAP_EST = "a morning marked estimated (or no valid amount)"
+GAP_ABSENT = "a morning absent from the record"
+GAP_NO_TRUTH = "no truth (a morning not reported, or not a verified report)"
+LEAK_CAVEAT = ("leak caveat: the forecaster may remember a storm (PLAN §7 leak check); the sensitivity rows "
+               "(without recognized and in-sample replays) are printed again below")
+COMPARE_DROPPED = ("Steamboat summit against mid and Jackson's Rendezvous Bowl against Raymer on live rows: dropped. "
+                   "The live scorer shows a compare stake beside the scored one and never scores it "
+                   "(score_forecasts.py, \"Snow score\"), so it is not kept as scored truth (PLAN §9, \"Site against "
+                   "target\").")
+
+
+def cell_of(f):
+    """The cell a forecast puts a row in, read off the forecast alone, unrounded: M 3 to under 6, B6 6 to under 12,
+    B12 12+; None under 3."""
+    for name, lo, hi, _ in CELLS:
+        if lo <= f < hi:
+            return name
+    return None
+
+
+def report_gap(rep, site, day, lead):
+    """(R, None) or (None, reason): report_value's rule, with the reason a row has no R."""
+    keys = [(rp.RESORT_NAME[site], day + k * D1) for k in MORNINGS[lead]]
+    if any(k in rep and rep[k] is None for k in keys):
+        return None, GAP_EST
+    if any(k not in rep for k in keys):
+        return None, GAP_ABSENT
+    return math.fsum(rep[k] for k in keys), None
+
+
+def bowl_value(bowl, day, lead):
+    """The Rendezvous Bowl record (research-data rendezvous-bowl/rb_daily.csv, by report morning) over the row's
+    mornings, or None when a morning has no value."""
+    vals = [bowl.get(day + k * D1) for k in MORNINGS[lead]]
+    return None if any(v is None for v in vals) else math.fsum(vals)
+
+
+def pool_a(arch, rep, bowl):
+    """Pool A: §8's rows exactly. Returns (due, fit, desc, why): due = every row with an N (each with R or a gap
+    reason), fit and desc = the rows with R in 2022-23..2025-26 and in 2020-21..2021-22, blocks assigned on each as
+    formula-v1's fit assigned them; why = build_rows's "Rows left out" counts, reproduced."""
+    why = {}
+    due = build_rows(arch, FIT_SEASONS + DESC_SEASONS, None, why)
+    for x in due:
+        x["R"], x["gap"] = report_gap(rep, x["site"], x["day"], x["lead"])
+        if x["R"] is None:
+            k = (x["season"], LEFT_OUT_R)
+            why[k] = why.get(k, 0) + 1
+        x["R_bowl"] = bowl_value(bowl, x["day"], x["lead"]) if x["site"] == "JHRV" else None
+        x["cell"] = cell_of(x["n_in"])
+        x["block"] = None
+    fit = [x for x in due if x["R"] is not None and x["season"] in FIT_SEASONS]
+    desc = [x for x in due if x["R"] is not None and x["season"] in DESC_SEASONS]
+    assign_blocks(fit)
+    assign_blocks(desc)
+    return due, fit, desc, why
+
+
+def a_items(rows, target="R"):
+    """Pool A rows in the common shape: F = N, R, unit = §8's block (region and lead: a site cell resamples its
+    region's blocks)."""
+    return [{"site": x["site"], "region": x["region"], "lead_key": f"lead {x['lead']}", "lead": x["lead"],
+             "F": x["n_in"], "R": x[target], "unit": x["block"], "season": x["season"], "cell": x["cell"],
+             "offset": not x["n_exact"], "keep": True} for x in rows if x[target] is not None]
+
+
+def lead_key(lead, mornings, groups=None):
+    if groups:
+        g_ = next((n for n, a, b in groups if a <= lead <= b), None)
+        if g_ is None:
+            return None
+        name = f"lead {g_}"
+    else:
+        name = f"lead {lead}"
+    return name + (f" ({mornings} mornings)" if mornings > 1 else "")
+
+
+def pool_b(main):
+    """Pool B, live: band_score.load_live (source system, ranged rows; truth = verified reports at the primary stake).
+    Returns (rows with truth in the common shape, rows due, rows outside leads 1 to 5)."""
+    import band_score as bsc
+    rows, due, outside = [], [], 0
+    for x in bsc.load_live(main):
+        k = lead_key(x["lead"], x["mornings"], LIVE_LEADS)
+        if k is None:
+            outside += 1
+            continue
+        if x["ml"] is None or x["site"] not in SITES:
+            continue
+        y = {"site": x["site"], "region": REGION[x["site"]], "lead_key": k, "F": x["ml"], "R": x["obs"],
+             "unit": "|".join(str(u) for u in x["unit"]), "season": None, "cell": cell_of(x["ml"]),
+             "offset": False, "keep": True}
+        due.append(y)
+        if x["obs"] is not None:
+            rows.append(y)
+    return rows, due, outside
+
+
+def live_unranged(main):
+    """The live system rows band_score's live pool skips (no snow range): (data row number, site, lead, mornings,
+    most likely). Public rows, listed one by one and never in a cell; no date is printed."""
+    import score_forecasts as sf
+    out = []
+    with (pathlib.Path(main) / "live" / "forecasts.csv").open(encoding="utf-8") as fh:
+        data = [r for r in csv.DictReader(line for line in fh if line.strip() and not line.startswith("#"))]
+    for i, r in enumerate(data, 1):
+        if (r.get("source") or "").strip() != "system":
+            continue
+        if (r.get("snow_lo") or "").strip() and (r.get("snow_hi") or "").strip():
+            continue
+        first, last, _ = sf.snow_window(r)
+        out.append((i, r["site"].strip(), (first - sf.d(r["issued"])).days, (last - first).days + 1,
+                    sf.num(r.get("snow_ml"))))
+    return out
+
+
+def pool_c(rdp, resort):
+    """Pool C, replay: {set name: (rows with truth, rows due, leak)} for batch 1's main set (forecaster), batch 2's
+    forecaster and batch 2's raw NBM (§7's baseline as replay.assemble2 and replay.point read it: exact tiling only).
+    Truth as band_score.load_replay reads it. Units: §7 batch 2's storm clusters (replay.storm_clusters) of each
+    batch's own picks. No surprise-set pick or row enters."""
+    import band_score as bsc
+    rdp = pathlib.Path(rdp)
+    out = {}
+    p1 = [p for p in rp.read_picks(str(rdp / "replay" / "picks.csv")) if p["set"] == "main"]
+    p2 = rp.read_picks(str(rdp / "batch2" / "picks.csv"))
+    un1 = bsc.batch1_unrecognised(rdp / "replay" / "leak")
+    b1 = bsc.load_replay(str(rdp / "replay" / "forecasts.csv"), str(rdp / "replay" / "picks.csv"), resort,
+                         keep=lambda rid: rid in un1)
+    b2 = bsc.load_replay(str(rdp / "batch2" / "forecasts.csv"), str(rdp / "batch2" / "picks.csv"), resort,
+                         keep=bsc.batch2_keep(rdp))
+    asm = rp.assemble2(p2, rp.read_dicts(str(rdp / "batch2" / "forecasts.csv")),
+                       rp.read_dicts(str(rdp / "batch2" / "formula_rows.csv")),
+                       rp.read_dicts(str(rdp / "batch2" / "baseline.csv")), resort)
+    nbm = [{"unit": x["replay_id"], "site": x["site"], "lead": x["lead"], "mornings": len(MORNINGS[x["lead"]]),
+            "ml": rp.point(x, rp.NBM), "obs": x["obs"], "keep": True, "set": rp.SET2} for x in asm.values()]
+    main_ids = {p["replay_id"] for p in p1}
+    for name, xs, picks, leak in (("batch 1 forecaster (main set)", [x for x in b1 if x["set"] == "main"
+                                                                      and x["unit"] in main_ids], p1, True),
+                                  ("batch 2 forecaster", b2, p2, True),
+                                  ("batch 2 raw NBM", nbm, p2, False)):
+        cl = rp.storm_clusters(picks)
+        due, rows = [], []
+        for x in xs:
+            if x["ml"] is None or x["site"] not in SITES:
+                continue
+            y = {"site": x["site"], "region": REGION[x["site"]], "lead_key": lead_key(x["lead"], x["mornings"]),
+                 "F": x["ml"], "R": x["obs"], "unit": cl[x["unit"]], "season": None, "cell": cell_of(x["ml"]),
+                 "offset": False, "keep": x["keep"]}
+            due.append(y)
+            if x["obs"] is not None:
+                rows.append(y)
+        out[name] = (rows, due, leak)
+    return out
+
+
+# ---------------------------------------------------------------- diagnose: statistics
+def med(vals):
+    return bs.percentile(vals, 50)
+
+
+def boot_median(units):
+    """90% interval of the median Q: band_score.boot over the units (10,000 resamples, seed 20261221, nearest rank)."""
+    import band_score as bsc
+    return bsc.boot(units, lambda gs: med([v for g_ in gs for v in g_]), seed=DIAG_SEED, n=DIAG_BOOT)
+
+
+def cell_stats(items, bar):
+    """items: common-shape rows of one cell. Counts always; the statistics (Q = R / forecast) only at 20+ rows."""
+    units = {}
+    for x in items:
+        units.setdefault(x["unit"], []).append(x["R"] / x["F"])
+    c = {"rows": len(items), "units": len(units), "offset": sum(1 for x in items if x["offset"])}
+    if len(items) < THIN_ROWS:
+        return c
+    n = len(items)
+    qs = [x["R"] / x["F"] for x in items]
+    c.update(median=med(qs), ci=boot_median(units), mean=math.fsum(qs) / n,
+             at_or_over=sum(1 for x in items if x["R"] >= x["F"] - 1e-9) / n,
+             med_diff=med([x["R"] - x["F"] for x in items]),
+             pcts={q: bs.percentile(qs, q) for q in (10, 25, 75, 90)},
+             reach=sum(1 for x in items if x["R"] >= bar - 1e-9) / n)
+    return c
+
+
+def label_of(rows, units, ci):
+    """PLAN §9 labels (pool A B6 verdict cells only): low, high, level, not separable; none under the label bar."""
+    if rows < THIN_ROWS:
+        return "counts only"
+    if rows < LABEL_ROWS or units < LABEL_BLOCKS:
+        return "none"
+    if ci is None:
+        return "not separable"
+    lo, hi = ci
+    if lo > LOW_ABOVE:
+        return "low"
+    if hi < HIGH_BELOW:
+        return "high"
+    if lo >= HIGH_BELOW and hi <= LOW_ABOVE:
+        return "level"
+    return "not separable"
+
+
+def season_check(items):
+    """ROADMAP §3 on the median Q: a season counts with 10+ rows from 3+ blocks; passes with 20+ pooled rows, three
+    or more counting seasons and none under 1.00 (at most one when five or more count)."""
+    by = {}
+    for x in items:
+        by.setdefault(x["season"], []).append(x)
+    counting, under = [], []
+    for s in sorted(by):
+        xs = by[s]
+        if len(xs) >= COUNT_ROWS and len({x["unit"] for x in xs}) >= COUNT_BLOCKS:
+            counting.append(s)
+            if med([x["R"] / x["F"] for x in xs]) < SEASON_FLOOR:
+                under.append(s)
+    allowed = 1 if len(counting) >= 5 else 0
+    return {"counting": counting, "under": under, "rows_by_season": {s: len(v) for s, v in sorted(by.items())},
+            "passes": len(items) >= SEASON_POOLED and len(counting) >= 3 and len(under) <= allowed}
+
+
+def name_outcome(verdict, reproduced=True):
+    """PLAN §9 outcomes 1 to 4 from pool A's ten verdict cells: [{"cell", "label", "season_passes"}]. Returns
+    (outcome, cells named). READ: outcome 3 counts every low label (season check or not); a cell rules a shortfall
+    out only with the label level or high."""
+    lows = [c for c in verdict if c["label"] == "low"]
+    lows_ok = [c for c in lows if c["season_passes"]]
+    ruled = [c for c in verdict if c["label"] in ("level", "high")]
+    if not reproduced:
+        return 3, []
+    if len(lows) >= 5:
+        return 3, [c["cell"] for c in lows]
+    if 1 <= len(lows_ok) <= 4:
+        return 2, [c["cell"] for c in lows_ok]
+    if not lows_ok and ruled:
+        return 1, [c["cell"] for c in ruled]
+    return 4, []
+
+
+OUTCOME_TEXT = {
+    1: "No material under-call where tested (only the cells named; every other cell: not decided). No number "
+       "correction is built; step 2 does not run. The upper-tail prints go to the odds decision.",
+    2: "A site-specific under-call in the cells named (season check passed). Step 2 (S1) runs on those only, as a "
+       "later PR.",
+    3: "Contradiction: the code is checked before anything else is read.",
+    4: "Not decided: a description with counts and intervals; nothing concluded or built; the live card is next.",
+}
+
+
+# ---------------------------------------------------------------- diagnose: the data and the bounds
+def diag_data(a, rep):
+    rd, main = pathlib.Path(a.rd), pathlib.Path(a.main)
+    arch = Archive(rd, main, hrrr=False, members=False)
+    bowl = bs.load_rb(rd / "rendezvous-bowl" / "rb_daily.csv")
+    due, fit, desc, why = pool_a(arch, rep, bowl)
+    b_rows, b_due, b_out = pool_b(main)
+    return {"due": due, "fit": fit, "desc": desc, "why": why, "bowl_read": bool(bowl),
+            "B": (b_rows, b_due, b_out), "unranged": live_unranged(main), "C": pool_c(a.replay, rep),
+            "published": read_left_out(pathlib.Path(a.replay) / "formula" / "summary.md")}
+
+
+def read_left_out(path):
+    """formula-v1's "Rows left out" table from replay-data formula/summary.md: {(season, reason): rows}, or None."""
+    if not path.exists():
+        return None
+    out, on = {}, False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            on = line.strip() == "## Rows left out (counts)"
+            continue
+        if on and line.startswith("| ") and not line.startswith("| season") and not line.startswith("|---"):
+            parts = [p.strip() for p in line.strip().strip("|").split("|")]
+            if len(parts) == 3 and parts[2].isdigit():
+                out[(parts[0], parts[1])] = int(parts[2])
+    return out
+
+
+def pct_in(num, den, lo, hi):
+    """lo% <= num/den <= hi%, in integers (no ratio is formed)."""
+    return den > 0 and lo * den <= 100 * num <= hi * den
+
+
+def bounds(d):
+    """[(bound, text, yes)] for PLAN §9 step 0 bounds (1) to (6), plus the reproduction flag and the gap flags."""
+    fit, due = d["fit"], d["due"]
+    out = []
+    reproduced = True
+    for lead in LEADS:
+        for cell in CELL_NAMES:
+            xs = [x for x in fit if x["lead"] == lead and x["cell"] == cell]
+            got = (len(xs), len({x["block"] for x in xs}))
+            ok = got == F0_PUBLISHED[lead][cell]
+            reproduced &= ok
+            out.append(("1", f"F0 table, lead {lead} {cell}: rows {got[0]} blocks {got[1]} here; published "
+                             f"{F0_PUBLISHED[lead][cell][0]} / {F0_PUBLISHED[lead][cell][1]}", ok))
+    pub = d["published"]
+    here = {k: v for k, v in d["why"].items()}
+    ok = pub is not None and pub == here
+    reproduced &= ok
+    diff = "published table not found" if pub is None else \
+        f"{len(here)} lines here, {len(pub)} published, {len(set(here.items()) ^ set(pub.items()))} differing"
+    out.append(("1", f"\"Rows left out\" table equals formula/summary.md's ({diff})", ok))
+    b6 = [x["R"] / x["n_in"] for x in fit if x["lead"] == 1 and x["cell"] == "B6"]
+    ok = bool(b6) and f"{med(b6):.2f}" == F0_B6_MEDIAN
+    reproduced &= ok
+    out.append(("1", f"pooled lead-1 B6 median R/N rounds to {F0_B6_MEDIAN}", ok))
+    l1 = [x for x in fit if x["lead"] == 1]
+    big = lambda xs: sum(1 for x in xs if x["cell"] in ("B6", "B12"))  # noqa: E731
+    out.append(("2", f"lead-1 B6 + B12 rows, pooled: {big(l1)} of {len(l1)} here; {BIG_LEAD1[0]} of {BIG_LEAD1[1]} "
+                     "published", (big(l1), len(l1)) == BIG_LEAD1))
+    for s in FIT_SEASONS:
+        xs = [x for x in l1 if x["season"] == s]
+        out.append(("2", f"lead 1, {s}: B6 + B12 {big(xs)} of {len(xs)} rows, within {SEASON_SHARE_PCT[0]}% to "
+                         f"{SEASON_SHARE_PCT[1]}%", pct_in(big(xs), len(xs), *SEASON_SHARE_PCT)))
+    for site in VERDICT_SITES:
+        xs = [x for x in l1 if x["site"] == site]
+        out.append(("2", f"lead 1, {site}: B6 + B12 {big(xs)} of {len(xs)} rows, within {SITE_SHARE_PCT[0]}% to "
+                         f"{SITE_SHARE_PCT[1]}%", pct_in(big(xs), len(xs), *SITE_SHARE_PCT)))
+    for s in FIT_SEASONS + DESC_SEASONS:
+        for site in SITES:
+            for lead in LEADS:
+                xs = [x for x in due if x["season"] == s and x["site"] == site and x["lead"] == lead]
+                g_ = sum(1 for x in xs if x["R"] is None)
+                if site in GAP_EXEMPT:
+                    out.append(("3", f"{s} {site} lead {lead}: gaps {g_} of {len(xs)} rows due (excepted)", True))
+                    continue
+                out.append(("3", f"{s} {site} lead {lead}: gaps {g_} of {len(xs)} rows due, under {GAP_MAX_PCT}%",
+                            100 * g_ < GAP_MAX_PCT * len(xs) if xs else True))
+    flags = gap_flags(due)
+    for (site, lead), (gb, db, ga, da, flag) in sorted(flags.items(), key=lambda k: (SITES.index(k[0][0]), k[0][1])):
+        out.append(("3", f"{site} lead {lead}, {FIT_SEASONS[0]} to {FIT_SEASONS[-1]}: B6 gaps {gb} of {db} due; all "
+                         f"rows {ga} of {da}; B6 15+ points above (\"{GAP_FLAG}\")", not flag))
+    for lead in LEADS:
+        sizes = block_sizes([x for x in fit if x["lead"] == lead and x["cell"] == "B6"])
+        mx = max(sizes.values()) if sizes else 0
+        out.append(("4", f"lead {lead}: largest B6 block {mx} rows; none over {B6_BLOCK_MAX}", mx <= B6_BLOCK_MAX))
+    c = d["C"]
+    n1 = sum(1 for x in c["batch 1 forecaster (main set)"][0] if x["F"] >= 6)
+    n2 = sum(1 for x in c["batch 2 forecaster"][0] if x["F"] >= 6)
+    out.append(("5", f"batch 1 main set rows with most likely 6\"+ and a report: {n1}; {POOL_C_B1_BIG} expected",
+                n1 == POOL_C_B1_BIG))
+    out.append(("5", f"batch 2 forecaster rows with most likely 6\"+ and a report: {n2}; at least {POOL_C_B2_BIG_MIN}",
+                n2 >= POOL_C_B2_BIG_MIN))
+    for lead in LEADS:
+        num, den = bowl_cover(fit, lead)
+        out.append(("6", f"Jackson lead {lead}: Rendezvous Bowl record on {num} of {den} pool A rows "
+                         f"({BOWL_MIN_PCT}%+; else its target line is counts only)",
+                    den > 0 and 100 * num >= BOWL_MIN_PCT * den))
+    return out, reproduced, flags
+
+
+def bowl_cover(fit, lead):
+    xs = [x for x in fit if x["site"] == "JHRV" and x["lead"] == lead]
+    return sum(1 for x in xs if x["R_bowl"] is not None), len(xs)
+
+
+def gap_flags(due):
+    """{(site, lead): (B6 gaps, B6 due, all gaps, all due, flag)} over the fit seasons; flag = the B6 gap rate is 15+
+    points above the site's all-row rate (in integers)."""
+    out = {}
+    for site in SITES:
+        for lead in LEADS:
+            xs = [x for x in due if x["site"] == site and x["lead"] == lead and x["season"] in FIT_SEASONS]
+            b6 = [x for x in xs if x["cell"] == "B6"]
+            gb, db = sum(1 for x in b6 if x["R"] is None), len(b6)
+            ga, da = sum(1 for x in xs if x["R"] is None), len(xs)
+            flag = db > 0 and da > 0 and 100 * gb * da - 100 * ga * db >= GAP_FLAG_POINTS * db * da
+            out[(site, lead)] = (gb, db, ga, da, flag)
+    return out
+
+
+def block_sizes(xs, key="block"):
+    sizes = {}
+    for x in xs:
+        sizes[x[key]] = sizes.get(x[key], 0) + 1
+    return sizes
+
+
+def size_hist(sizes):
+    h = {}
+    for v in sizes.values():
+        h[v] = h.get(v, 0) + 1
+    return ", ".join(f"{k}: {h[k]}" for k in sorted(h)) or "none"
+
+
+# ---------------------------------------------------------------- diagnose --check (counts only)
+def check_lines(d):
+    """Step 0's print: numerators, denominators, counts and a yes or no per bound. No ratio, quantile, mean, share or
+    interval. READ: "rows per block (median, max)" prints the max and the count of blocks of each size (a median of
+    counts would be a quantile, which the check's test forbids)."""
+    bl, reproduced, flags = bounds(d)
+    L = [f"# diagnose --check ({DIAG_VERSION}; research/PLAN.md §9 step 0): counts only", "",
+         "Numerators, denominators, counts and a yes or no per bound; no ratio, quantile, mean, share or interval. "
+         "Pool A = §8's rows (N = NBM 06z snowfall, R = the private record); blocks = §8's (region and lead).", "",
+         "## Bounds", ""]
+    L += [f"- ({b}) {t}: {'yes' if ok else 'NO'}" for b, t, ok in bl]
+    outside = sorted({b for b, _, ok in bl if not ok})
+    L += ["", f"Reproduction (bound 1): {'yes' if reproduced else 'NO: the run stops until explained'}.",
+          f"Outside a bound: {', '.join('(' + b + ')' for b in outside) if outside else 'none'}"
+          + (" (named and reviewed before rates)." if outside else "."), ""]
+    L += ["## Pool A: rows by season, site and lead", "",
+          "season | site | lead | rows due (N) | rows (R) | gaps by reason | N offset rows | "
+          + " | ".join(f"{c} rows of all rows / blocks / largest block / gaps of due" for c in CELL_NAMES)]
+    rows_all = d["fit"] + d["desc"]
+    for s in FIT_SEASONS + DESC_SEASONS:
+        for site in SITES:
+            for lead in LEADS:
+                du = [x for x in d["due"] if x["season"] == s and x["site"] == site and x["lead"] == lead]
+                rs = [x for x in rows_all if x["season"] == s and x["site"] == site and x["lead"] == lead]
+                gaps = {}
+                for x in du:
+                    if x["gap"]:
+                        gaps[x["gap"]] = gaps.get(x["gap"], 0) + 1
+                parts = []
+                for c in CELL_NAMES:
+                    cr = [x for x in rs if x["cell"] == c]
+                    cd = [x for x in du if x["cell"] == c]
+                    sz = block_sizes(cr)
+                    parts.append(f"{len(cr)} of {len(rs)} / {len(sz)} / {max(sz.values()) if sz else 0} / "
+                                 f"{sum(1 for x in cd if x['R'] is None)} of {len(cd)}")
+                L.append(f"{s} | {site} | {lead} | {len(du)} | {len(rs)} | "
+                         + ("; ".join(f"{k} {v}" for k, v in sorted(gaps.items())) or "none") + f" | "
+                         f"{sum(1 for x in rs if not x['n_exact'])} | " + " | ".join(parts))
+    L += ["", "## Pool A: blocks of each size (rows per block: number of blocks)", ""]
+    for name, rs in (("2022-23 to 2025-26", d["fit"]), ("2020-21 and 2021-22 (description)", d["desc"])):
+        for lead in LEADS:
+            for c in CELL_NAMES:
+                L.append(f"{name} | lead {lead} | {c} | "
+                         + size_hist(block_sizes([x for x in rs if x["lead"] == lead and x["cell"] == c])))
+    L += ["", "## Pool A: rows without N, by reason (and rows with no R), as formula-v1's \"Rows left out\"", ""]
+    L += [f"{s} | {r} | {n}" for (s, r), n in sorted(d["why"].items())] or ["none"]
+    L += ["", "## Pool A: Jackson against the Rendezvous Bowl record", "",
+          f"Bowl record read: {'yes' if d['bowl_read'] else 'NO (file absent or empty)'}"]
+    for lead in LEADS:
+        num, den = bowl_cover(d["fit"], lead)
+        L.append(f"lead {lead}: Bowl on {num} of {den} rows; " + "; ".join(
+            f"{c} {sum(1 for x in d['fit'] if x['site'] == 'JHRV' and x['lead'] == lead and x['cell'] == c and x['R_bowl'] is not None)}"
+            f" of {sum(1 for x in d['fit'] if x['site'] == 'JHRV' and x['lead'] == lead and x['cell'] == c)}"
+            for c in CELL_NAMES))
+    b_rows, b_due, b_out = d["B"]
+    L += ["", "## Pool B: live (source system)", "",
+          f"Ranged rows due {len(b_due)}; with truth {len(b_rows)}; outside leads 1 to 5: {b_out}. "
+          f"Rows with no snow range (skipped by band_score's live pool; never in a cell): {len(d['unranged'])}.", ""]
+    L += count_table(b_rows, b_due, "site report windows")
+    L += ["", COMPARE_DROPPED]
+    for name, (rows, due_c, leak) in d["C"].items():
+        L += ["", f"## Pool C: {name}" + (f" ({LEAK_CAVEAT})" if leak else ""), "",
+              f"Rows with a most likely {len(due_c)}; with truth {len(rows)}.", ""]
+        L += count_table(rows, due_c, "storm clusters")
+        if leak:
+            keep = [x for x in rows if x["keep"]]
+            L += ["", f"Sensitivity rows: {len(keep)} of {len(rows)} with truth."]
+    return L
+
+
+def count_table(rows, due, unit_name):
+    L = [f"site | lead | cell | rows with truth of rows due | {unit_name} | largest unit (rows) | units of each size"]
+    for site in [s for s in SITES if any(x["site"] == s for x in due)] + ["all"]:
+        for lk in sorted({x["lead_key"] for x in due}):
+            for c in CELL_NAMES:
+                pick = lambda x: (site == "all" or x["site"] == site) and x["lead_key"] == lk and x["cell"] == c  # noqa: E731
+                rs, ds = [x for x in rows if pick(x)], [x for x in due if pick(x)]
+                if not ds:
+                    continue
+                sz = block_sizes(rs, "unit")
+                L.append(f"{site} | {lk} | {c} | {len(rs)} of {len(ds)} | {len(sz)} | "
+                         f"{max(sz.values()) if sz else 0} | {size_hist(sz)}")
+    return L
+
+
+# ---------------------------------------------------------------- diagnose --reviewed (the run)
+CELL_COLS = ["pool", "set", "scope", "lead", "cell", "seasons", "rows", "units", "offset_rows", "median_q", "ci_lo",
+             "ci_hi", "mean_q", "share_r_at_or_over_f", "median_r_minus_f_in", "q10", "q25", "q75", "q90",
+             "share_reaching_bar", "label", "season_counting", "season_under", "season_check", "note"]
+
+
+def f2(x):
+    return "" if x is None else f"{x:.2f}"
+
+
+def cell_record(pool, set_, scope, lk, cell, seasons, items, label=None, note="", season=None):
+    c = cell_stats(items, CELL_BAR[cell])
+    stats = "median" in c
+    lab = label if label is not None else ("counts only" if not stats else "description")
+    if not stats:
+        lab = "counts only"
+    ci = c.get("ci") or (None, None)
+    p = c.get("pcts", {})
+    rec = {"pool": pool, "set": set_, "scope": scope, "lead": lk, "cell": cell, "seasons": seasons,
+           "rows": c["rows"], "units": c["units"], "offset_rows": c["offset"], "median_q": f2(c.get("median")),
+           "ci_lo": f2(ci[0]), "ci_hi": f2(ci[1]), "mean_q": f2(c.get("mean")),
+           "share_r_at_or_over_f": f2(c.get("at_or_over")), "median_r_minus_f_in": f2(c.get("med_diff")),
+           "q10": f2(p.get(10)), "q25": f2(p.get(25)), "q75": f2(p.get(75)), "q90": f2(p.get(90)),
+           "share_reaching_bar": f2(c.get("reach")), "label": lab, "season_counting": "", "season_under": "",
+           "season_check": "", "note": note}
+    if season is not None:
+        rec["season_counting"] = str(len(season["counting"]))
+        rec["season_under"] = str(len(season["under"]))
+        rec["season_check"] = "passes" if season["passes"] else "fails"
+    return rec, c
+
+
+def scopes_a():
+    return [(s, lambda x, s=s: x["site"] == s) for s in SITES] + \
+        [(r, lambda x, r=r: x["region"] == r) for r in REGIONS] + [("all", lambda x: True)]
+
+
+def run_records(d, flags):
+    """Every cell of every pool as a record (aggregates only), and the ten verdict cells."""
+    recs, verdict = [], []
+    fit_items = a_items(d["fit"])
+    for scope, pred in scopes_a():
+        for lead in LEADS:
+            lk = f"lead {lead}"
+            for cell in CELL_NAMES:
+                items = [x for x in fit_items if pred(x) and x["lead"] == lead and x["cell"] == cell]
+                note = GAP_FLAG if scope in SITES and flags[(scope, lead)][4] else ""
+                if scope in VERDICT_SITES and cell == "B6":
+                    sc = season_check(items)
+                    rec, c = cell_record("A", "archive raw NBM", scope, lk, cell, "2022-23 to 2025-26", items,
+                                         note=note, season=sc)
+                    lab = label_of(c["rows"], c["units"], c.get("ci"))
+                    rec["label"] = lab
+                    verdict.append({"cell": f"{scope} {lk}", "label": lab, "season_passes": sc["passes"]})
+                else:
+                    rec, _ = cell_record("A", "archive raw NBM", scope, lk, cell, "2022-23 to 2025-26", items,
+                                         note=note)
+                recs.append(rec)
+    # Jackson against the Rendezvous Bowl record: the same rows, a description (its clock matched once in three)
+    bowl_items = a_items([x for x in d["fit"] if x["site"] == "JHRV"], target="R_bowl")
+    for lead in LEADS:
+        num, den = bowl_cover(d["fit"], lead)
+        thin = not (den > 0 and 100 * num >= BOWL_MIN_PCT * den)
+        for cell in CELL_NAMES:
+            items = [x for x in bowl_items if x["lead"] == lead and x["cell"] == cell]
+            if thin:
+                rec = {k: "" for k in CELL_COLS}
+                rec.update(pool="A", set="archive raw NBM, Rendezvous Bowl target", scope="JHRV", lead=f"lead {lead}",
+                           cell=cell, seasons="2022-23 to 2025-26", rows=len(items),
+                           units=len({x["unit"] for x in items}), offset_rows=sum(1 for x in items if x["offset"]),
+                           label="counts only", note=f"Bowl record on {num} of {den} rows (under {BOWL_MIN_PCT}%)")
+            else:
+                rec, _ = cell_record("A", "archive raw NBM, Rendezvous Bowl target", "JHRV", f"lead {lead}", cell,
+                                     "2022-23 to 2025-26", items, note="target gap (outcome 6): beside the headline")
+            recs.append(rec)
+    desc_items = a_items(d["desc"])
+    for scope, pred in scopes_a():
+        for lead in LEADS:
+            for cell in CELL_NAMES:
+                items = [x for x in desc_items if pred(x) and x["lead"] == lead and x["cell"] == cell]
+                rec, _ = cell_record("A", "archive raw NBM (older NBM, description)", scope, f"lead {lead}", cell,
+                                     "2020-21 and 2021-22", items)
+                recs.append(rec)
+    b_rows = d["B"][0]
+    recs += other_records("B", "live (source system)", b_rows, "")
+    for name, (rows, _, leak) in d["C"].items():
+        recs += other_records("C", name, rows, "leak caveat" if leak else "")
+        if leak:
+            recs += other_records("C", name + ", sensitivity rows", [x for x in rows if x["keep"]], "leak caveat")
+    return recs, verdict
+
+
+def other_records(pool, set_, rows, note):
+    out = []
+    for site in [s for s in SITES if any(x["site"] == s for x in rows)] + ["all"]:
+        for lk in sorted({x["lead_key"] for x in rows}):
+            for cell in CELL_NAMES:
+                items = [x for x in rows if (site == "all" or x["site"] == site) and x["lead_key"] == lk
+                         and x["cell"] == cell]
+                if items:
+                    out.append(cell_record(pool, set_, site, lk, cell, "", items, note=note)[0])
+    return out
+
+
+def run_summary(recs, verdict, outcome, named, unranged, b_out):
+    L = [f"# Big-day under-call: the diagnosis ({DIAG_VERSION})", "",
+         "research/PLAN.md §9 step 1. Aggregates only: no row, date, residual or observed amount; a cell under 20 rows "
+         "prints counts only. Q = report / forecast; the primary statistic is a cell's median Q with its 90% interval "
+         "(10,000 resamples of the cell's units, seed 20261221, nearest rank); the rest are descriptions. Units: pool A "
+         "§8's blocks (a site cell resamples its region's blocks), pool B site report windows, pool C §7 batch 2's "
+         "storm clusters. Pools are never pooled with each other; leads are never pooled.", "",
+         f"## Outcome (pool A): {outcome}", "", OUTCOME_TEXT[outcome]]
+    if named:
+        L.append("Cells: " + ", ".join(named) + ".")
+    if outcome == 1:
+        L.append("Every other verdict cell: not decided.")
+    L += ["", "Outcomes 5 and 6 build nothing: pool B and C cells below are calibration only, each pool on its own "
+          "(no \"ours lower\"; a comparison needs paired calls, the live card's system against NBM on 6\"+ rows); "
+          "Jackson's Bowl and headline lines print side by side with no label. " + COMPARE_DROPPED, "",
+          "## Verdict cells (pool A, B6, five sites, two leads)", "",
+          "| cell | label | season check |", "|---|---|---|"]
+    L += [f"| {c['cell']} | {c['label']} | {'passes' if c['season_passes'] else 'fails'} |" for c in verdict]
+    head = ("| scope | lead | cell | rows | units | N offset | median Q (90%) | mean Q | R ≥ F | median R − F (in) | "
+            "Q p10 / p25 / p75 / p90 | reaching bar | label | season check | note |")
+    groups = []
+    for r in recs:
+        k = (r["pool"], r["set"], r["seasons"])
+        if k not in groups:
+            groups.append(k)
+    for k in groups:
+        L += ["", f"## Pool {k[0]}: {k[1]}" + (f", {k[2]}" if k[2] else ""), "", head, "|---" * 15 + "|"]
+        for r in [r for r in recs if (r["pool"], r["set"], r["seasons"]) == k]:
+            if r["label"] == "counts only":
+                stats = "counts only | | | | | |"
+            else:
+                iv = f"[{r['ci_lo']}, {r['ci_hi']}]" if r["ci_lo"] else "(no interval: one unit)"
+                stats = (f"{r['median_q']} {iv} | {r['mean_q']} | {r['share_r_at_or_over_f']} | "
+                         f"{r['median_r_minus_f_in']} | {r['q10']} / {r['q25']} / {r['q75']} / {r['q90']} | "
+                         f"{r['share_reaching_bar']} |")
+            sc = (f"{r['season_check']} ({r['season_counting']} counting, {r['season_under']} under 1.00)"
+                  if r["season_check"] else "")
+            lab = r["label"] if r["label"] != "counts only" else ""
+            L.append(f"| {r['scope']} | {r['lead']} | {r['cell']} | {r['rows']} | {r['units']} | {r['offset_rows']} | "
+                     f"{stats} {lab} | {sc} | {r['note']} |")
+    L += ["", "## Live rows with no snow range (band_score's live pool skips them; public, never in a cell)", "",
+          f"Rows outside leads 1 to 5: {b_out}.", ""]
+    L += [f"- live/forecasts.csv data row {i}: {site}, lead {lead}, {m} morning{'s' if m > 1 else ''}, most likely "
+          f"{'' if ml is None else f'{ml:g}'}\"" for i, site, lead, m, ml in unranged] or ["- none"]
+    return "\n".join(L) + "\n"
+
+
+def write_text(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def cmd_diagnose(a, stdout=None):
+    stdout = stdout or sys.stdout
+    if a.check and a.reviewed:
+        raise SystemExit("refused: diagnose runs one mode at a time (--check, or --reviewed)")
+    if not a.check and not a.reviewed:
+        raise SystemExit("refused: the diagnosis needs --reviewed (research/PLAN.md §9; --check prints counts only)")
+    if a.reviewed and not a.out:
+        raise SystemExit("refused: the run needs --out")
+    rep = read_reports(a.private)
+    d = diag_data(a, rep)
+    if a.check:
+        print("\n".join(check_lines(d)), file=stdout)
+        return
+    bl, reproduced, flags = bounds(d)
+    out = pathlib.Path(a.out)
+    if not reproduced:
+        text = (f"# Big-day under-call ({DIAG_VERSION})\n\nOutcome 3: reproduction mismatch (bound 1). "
+                f"{OUTCOME_TEXT[3]} Nothing else is computed.\n")
+        write_text(out / "summary.md", text)
+        raise SystemExit("stopped: pool A does not reproduce formula-v1 (bound 1); outcome 3, nothing else computed")
+    recs, verdict = run_records(d, flags)
+    outcome, named = name_outcome(verdict, reproduced)
+    files = {"summary.md": run_summary(recs, verdict, outcome, named, d["unranged"], d["B"][2])}
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(CELL_COLS)
+    w.writerows([[r[k] for k in CELL_COLS] for r in recs])
+    files["cells.csv"] = buf.getvalue()
+    files["bounds.txt"] = "\n".join(f"({b}) {t}: {'yes' if ok else 'NO'}" for b, t, ok in bl) + "\n"
+    files["script.sha256"] = sha256_bytes(pathlib.Path(__file__).read_bytes()) + "  pipeline/formula_fit.py\n"
+    for name, text in files.items():
+        write_text(out / name, text)
+    man = {name: sha256_bytes(text.encode("utf-8")) for name, text in sorted(files.items())}
+    write_text(out / "manifest.json", dump({"version": DIAG_VERSION, "outcome": outcome, "files": man}))
+    print(f"wrote {len(files) + 1} files to {out}; outcome {outcome}", file=stdout)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1296,8 +2007,16 @@ def main(argv=None):
     p.add_argument("--coef", required=True)
     p.add_argument("--picks", required=True)
     p.add_argument("--out", required=True)
+    g_ = sub.add_parser("diagnose")
+    g_.add_argument("--rd", required=True)
+    g_.add_argument("--replay", required=True, help="a checkout of replay-data (formula/, replay/, batch2/)")
+    g_.add_argument("--main", default=str(HERE.parent))
+    g_.add_argument("--private", default=str(HERE.parent / "private"))
+    g_.add_argument("--check", action="store_true", help="step 0: counts only")
+    g_.add_argument("--reviewed", action="store_true", help="step 1: the diagnosis, after the check is reviewed")
+    g_.add_argument("--out", help=f"the run's output folder (for replay-data {DIAG_FOLDER}/)")
     a = ap.parse_args(argv)
-    {"coverage": cmd_coverage, "fit": cmd_fit, "apply": cmd_apply}[a.cmd](a)
+    {"coverage": cmd_coverage, "fit": cmd_fit, "apply": cmd_apply, "diagnose": cmd_diagnose}[a.cmd](a)
 
 
 if __name__ == "__main__":
