@@ -25,3 +25,12 @@ there. (2) B52's session was cut by a usage limit after it had written all three
 its files are kept as written (its brief is 318 words, over the 300 asked) and it was not rerun. (3) Several sessions
 report that the harness saved a truncated tool output under /root/.claude (their own packet or playbook text); none
 opened it. (4) Briefs name playbook case ids, which carry years; rows carry none.
+
+## Leak check (after the forecasts were frozen at 0dc4344, before any formula row or score)
+`leak.csv`: the filled form, one row per replay, in `leak-form`'s columns; `leak/<id>.csv` is each session's own file.
+60 separate claude-fable-5-2 sessions, Dec 21 2026 (UTC), brief `briefs/LEAK.txt` with PACKET and OUTFILE filled in
+and nothing added; each session's folder held only its packet's `.md`. `replay.read_leak2` joins all 60. Form counts
+(no outcome read): recall = character 40, nothing 20, amount 0; season guess equals the replay's season on 58.
+Clues the sessions named that the scrub did not remove (for the next packet build, not acted on here): "Feb 29" left
+in a SNOTEL table (B17, B54) and a 700 hPa table (B51) of packets whose D-2..D+7 holds no Feb 29; an unmasked "Sun"
+(B08); holiday names and product names ("Cold Weather Advisory", "Key Messages" format, ECMWF AIFS, RRFS).
