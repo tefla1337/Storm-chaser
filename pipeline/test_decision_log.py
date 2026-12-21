@@ -134,6 +134,8 @@ for at, final in (("12-23 04:59", "SKIP"), ("12-23 05:00", "GO")):
           "after the cutoff, not graded for 2026-12-23: Colorado SKIP" in t), "and the row not graded is shown as such")
 r, _ = score(call("12-23 20:00", "Colorado", "SMASS", "12-24", "12-24", "", "SKIP") + call("12-22 10:00", "Colorado", "SMASS", "12-24", "12-24", "12-24", "GO"))
 check(r["days"][0]["c"]["call"] == "SKIP", "the last call is the latest issued, not the last in the file")
+r, _ = score(GO23 + call("12-22 10:00", "Colorado", "SMASS", "12-23", "12-24", "", "SKIP"), both)
+check(r["days"][0]["c"]["call"] == "SKIP", "a corrected call row with the same issue time, appended later, wins")
 clocks = sf.report_clocks(MAIN)
 cut = lambda reg, day: sf.dlog_cutoff(reg, dt.date.fromisoformat(day), clocks)  # noqa: E731
 check(cut("Utah", "2026-12-24").hour == 11 and cut("Jackson", "2026-12-24").hour == 12 and cut("Colorado", "2026-12-24").hour == 12,
@@ -249,6 +251,8 @@ check([(m["key"][1].day, m["state"]) for m in r["missed"]] == [(23, "skied anywa
       "missed days: skied anyway, not skied, unknown; once a day, SKIP included, Colorado verified 6\"+ only")
 check("3 (2) [thin: counts only] not skied 1 (1), skied anyway 1 (1), unknown 1 (1)" in line(t, "- Missed days"), "counted per state")
 check(r["asked"]["missing"] == [], "an unanswered missed day is unknown, not a missing answer")
+r, _ = score(did("12-26", "Utah", "12-23", "skied", "CLN", 4) + did("12-26", "Jackson", "12-24", "not"), big)
+check([m["state"] for m in r["missed"]] == ["skied anyway", "not skied", "unknown"], "a missed day reads his answer from any region")
 r, _ = score(call("12-22 10:00", "Colorado", "SMASS", "12-23", "12-24", "12-23", "GO") + call("12-22 10:01", "Colorado", "SMASS", "12-25", "12-25", "", "WATCH"), big)
 check(not r["missed"], "a day a GO or WATCH holds is not missed, the GO's other days included")
 r, _ = score(call("12-23 09:00", "Colorado", "SMASS", "12-23", "12-23", "12-23", "GO"), big)
@@ -274,6 +278,8 @@ want = [x for x in names if int(hashlib.sha256(f"reported-check-v1|2026-12-22|{x
 raw = "".join(rep("12-22", x, 1) for x in names)
 score("", raw)
 check([x for _, x in sf.spot_draw(MAIN)] == want and 10 < len(want) < 30, "the draw is the header's sha256 rule")
+score("", raw + rep("12-22", want[0], 2))
+check([x for _, x in sf.spot_draw(MAIN)] == want, "a corrected reported.csv row is drawn once")
 score("", raw.replace("2026-12-22", "2026-12-20") + raw.replace(",reported,", ",history,") + raw.replace(",,,,2026-12-22,", ",,,,2026-12-23,"))
 check(sf.spot_draw(MAIN) == [], "never drawn: before Dec 21, not kind reported, or captured another day")
 ck = lambda x, res, m="2026-12-22": f"2026-12-22,{m},{x},1,page,1,{res},x-1/scan,\n"  # noqa: E731
@@ -317,5 +323,6 @@ full, _ = card(MAIN.parent / "o2")
 check(full[:len(base) - 1] == base[:-1] and full.count("## Decision log (GO / WATCH / SKIP, what he did, worth it)") == 1
       and full[len(base):len(base) + 1] == ["## Decision log (GO / WATCH / SKIP, what he did, worth it)"], "the section is added at the end; every line before it is unchanged")
 crash, said = card(MAIN.parent / "o3", lambda *a: 1 / 0)
-check(crash == base and "decision log scoring failed" in said, "a crash in the section never takes the scorecard down")
+check(crash == base[:-1] + ["", "The decision log section failed; see the Actions log.", ""]
+      and "decision log scoring failed" in said, "a crash in the section keeps the rest of the scorecard and says so in one line")
 print("all decision log checks passed")

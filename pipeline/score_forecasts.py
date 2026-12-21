@@ -592,6 +592,12 @@ definition above and no forecasts.csv row.
     opportunity) and "unknown" (no answer row; counted separately, never guessed).
   Units: a run of consecutive ski days in one region is one unit (a day with no final call or answer ends it), as
     the slices count storms; every count prints rows and units.
+  Counting choices: of two call rows with one issue time, the later in the file wins (an unreadable row holds no day, so
+    the older call stands); of two answers for one region and day, the last wins and the first is shown. An answer in
+    any region answers an asked-about or missed day ("skied" beats "not"). Missed days with no final call or answer
+    chain into units only with each other. A day before DLOG_START answered from that date on is "skied, no call".
+    Skied with no worth number is counted apart ("no number"). Worth is grouped for Tier 3 (and skied, no call) only;
+    Tiers 1-2 worth is listed call by call.
   Reading rule (the scorecard's, "Slices" and "First reading" above): groups are tier 3 GO, tier 3 SKIP, final WATCH,
     skied-no-call, missed days, worth by call. Under SLICE_THIN (20) rows a group prints counts only; from 20,
     shares as a description; reading size at READING_ROWS and READING_STORMS (30 rows, 30 units). The Jan 10 2027
@@ -3630,6 +3636,7 @@ def main():
         out += decision_section(main_dir, now)
     except Exception as e:  # never takes the other scores down
         print(f"decision log scoring failed: {e!r}")
+        out += ["", "The decision log section failed; see the Actions log."]
     (obs_dir / "latest" / "scorecard.md").write_text("\n".join(out) + "\n")
     print("\n".join(out[:16]))
 
