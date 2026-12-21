@@ -45,7 +45,7 @@ Dec 11). The sections below give the details for each rung.
   - `research-data` (rerun by hand on Aybars's PC, not on a schedule): `rarity/resort_windows.md`, only when
     something is at WATCH or higher (see Think, "Rarity"); its run date is at the top
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
-  - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored until the Aspen item in `IMPROVE.md` is settled).
+  - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored; `IMPROVE.md`, Aspen item).
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - Pattern discussions (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
@@ -77,7 +77,8 @@ Don't run the fetchers from the cloud shell instead: Open-Meteo resets connectio
 
 **Colorado by resort** (built-in browser, `opensnow.com/location/<slug>/snow-summary`, ~3,200
 characters each): `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen) whenever
-Colorado has snow in the next 5 days. Take the next-5-day total and the per-day lines. The per-day
+Colorado has snow in the next 5 days. Take the next-5-day total, the per-day lines and the "Daily Forecast"
+table (for the `opensnow-model` row, Write step 4). The per-day
 prose is machine-written and can oversell ("solid dump" on a 5" week): trust the numbers. Joel's
 regional range hides splits (Dec 11: "3–6" north" while Steamboat's point forecast was 4–8"), so
 the brief gives one line per resort.
@@ -480,14 +481,13 @@ and say how close the match is.
      cell height in `note`);
    - `steenburgh`: his Alta-Collins numbers (CLN only);
    - `linden`: Seth's numbers, only when he names a scored resort or its stake;
-   - `opensnow-model`: OpenSnow's per-resort `snow-summary` numbers (OpenSnow's model, not a forecaster; scored
-     in a block beside NBM, not with the experts). Rule (**window unconfirmed**, `IMPROVE.md`): the next-5-day
-     total read at the morning scan is `snow_ml` for report mornings issued+1..issued+5, no range, one row per
-     resort page read (no call of ours needed); no row from the per-day lines until their boundaries are
-     confirmed. That window is right only if the page's five days line up with those report mornings: unknown are
-     whether day 1 at the morning scan is today or tomorrow (an evening read, Dec 17, started tomorrow) and whether
-     a day is a calendar day or a report morning's 24 h; depending on which, the rows sit a morning early or late
-     (`IMPROVE.md`). Don't quote an `opensnow-model` score in a brief until then.
+   - `opensnow-model`: OpenSnow's per-resort numbers (OpenSnow's model, not a forecaster; scored in a block beside
+     NBM, not with the experts). One row per resort page read (no call of ours needed), for report mornings
+     issued+1..issued+5, made only by code: save the text of the `snow-summary` page's "Daily Forecast" table (first
+     day header on, at least five days) and append the row that
+     `python3 pipeline/opensnow_row.py <site code> < table.txt` prints, unchanged. If it refuses, no row; say so in
+     data gaps. Never the "Next 1-5 Days" total: it covers other hours, and the scorer counts no row without the
+     script's tag. What the number is and why: the script's header.
    Log it as stated: the middle of a range is `snow_ml` only when no most-likely is given; a zone-wide number or a
    different window gets no row, never a converted one. One row per source, site and window on each issue day.
    The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule

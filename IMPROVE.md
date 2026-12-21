@@ -81,10 +81,11 @@ process, advocate.
   90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
   overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
   scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18)
-- [accuracy] **OpenSnow's per-day boundaries: (a) settled, (b) open.** Day 1 at the morning scan is today (UTC date; reads
-  Dec 17, 18, 19). Still unknown: whether a page day is a calendar day or a report morning; if report mornings, `opensnow-model`
-  rows (issued+1..+5) are a morning late. Proposal: match two or three days of per-day lines against the next reports, then fix
-  the rule in SCAN.md Write step 4 before any `opensnow-model` score is quoted. (Claude, Dec 17–19)
+- [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
+  (1) Whether the page trims today's day period as it passes: compare one resort's first range in the morning scan and
+  the 5:17 pm look on a snowy day. (2) Whole-inch ranges lean high on light periods ("0-1" = 0.5): on Dec 21 Snowmass's
+  Mon–Fri half-days summed to 11", the page's own total was 10" and should also hold Sunday night. Proposal: print both
+  as a note at the first reading; change nothing before it. (Claude, Dec 21)
 - [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The text page's posting time is not logged (dated
   action in `TODO.md`, before Mar 14 2027), and the 24 h is a difference of cumulative percentiles, so no range is graded;
   storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
@@ -109,11 +110,13 @@ process, advocate.
   directory; no expected-run count per season; masked values not logged; unused 00z f24/f48 and out-of-season days (~15%
   of bytes); RRFS f56 (a same-run day 2) not read; the gauge clocks get no full 24 h in a run's first 24 h; whether a
   resort point sits in its stake's cell is unknown. (Claude, Dec 16; merged Dec 21)
-- [gap] **Aspen station save: built Dec 16; nothing scored until positions, heights and clock are sourced** (`TODO.md`
-  Fri Dec 18, past due). Clock: "Last refreshed 09:05" matched 16:05 UTC (MST); whether it shifts to MDT in March is not
-  stated. Also open: whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group are what the morning report
-  uses. For the HRRR scorer's design: define which of the stored 3x3 cells stands for the upper mountain
-  (the model cell sits 215–494 m below 7 of 10 resort points) before results are read. (Claude, Dec 16)
+- [gap] **Aspen station save: positions, heights and the winter clock are recorded; nothing is scored yet**
+  (`pipeline/aspen_stations.py` header, "Station facts"). Open: Cloud 9's columns have been empty in every stored hour
+  since Dec 15; Mid Alt's height is not printed anywhere we read; whether the page moves to MDT (`TODO.md`, Mar 2027);
+  whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group are what the morning report uses (compare
+  them with the reports on the next storm mornings). For the HRRR scorer's design: define which of the stored 3x3 cells
+  stands for the upper mountain (the model cell sits 215–494 m below 7 of 10 resort points) before results are read.
+  (Claude, Dec 16; updated Dec 21)
 - [build] **RRFS save and RRFS/HRRR scorecard rows: open points** (the save has run in Actions, e.g. run 50726297510, and
   the obs job's `runs-<season>` checkout runs). Save: watch the steep test on a long heavy storm; a real-chart fixture for
   the borrowed-width case; re-read charts stored `unverified` and `refused` after a reader fix; Snowmass's plume point is
@@ -123,8 +126,8 @@ process, advocate.
   legend not in the upper-left is read as the mean line (synthetic), so no legend box found = unverified, and an
   accumulation's hourly mean must never fall. Rows: cutoffs sit 2–4 h from posting times; no snow
   rows at Targhee, Copper, Snowmass, Winter Park until their report times are confirmed (Winter Park's 4 pm clear from Dec 15);
-  stakes have no positions except Alta; Snowmass grid heights not stored; Nov 26's HRRR backfill must score before ~Jan 10
-  (`TODO.md` item 2). Deferred from PR 25's review: an overnight window from hourly SNOTEL to match the 8 pm decision; a
+  stakes have no positions except Alta; Snowmass grid heights not stored. Deferred from PR 25's review: an
+  overnight window from hourly SNOTEL to match the 8 pm decision; a
   run listing fewer members scored as the mean of that smaller set; RRFS saved at each gauge's own point (`research/PLAN.md`
   §6), not only the site point. Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not
@@ -210,6 +213,8 @@ History is in the git log; older entries were pruned on Dec 21.
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
   dated actions to `TODO.md`, loose ends merged, done or superseded items closed below.
+- Dec 21: [accuracy] OpenSnow's page day against our report mornings → it runs 6 pm to 6 pm (OpenSnow's support pages); rows now
+  come from the half-day table by `pipeline/opensnow_row.py`, and rows made from the 5-day total never count.
 - Dec 21: [process] Full-review PRs 64, 73 and 80–82 went out as `Self:` → Aybars merged 80 and 81 on his decision card
   (`DECISIONS.md` Dec 20); 82 was the packet scrub; batch 2 is read and the formula dropped (PR 83), so a re-review
   changes nothing. 64 (expert scoring) and 73 (revision lock) merged Dec 18 and are not re-reviewed (Claude's call).

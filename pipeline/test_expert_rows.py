@@ -73,7 +73,8 @@ WATER = {"2026-12-15": 0.4, "2026-12-16": 0.3, "2026-12-17": 0.0}  # a storm at 
 
 
 def ex(source, ml, lo, hi, site="STORM", frm="2026-12-16", to="2026-12-17", issued="2026-12-14", start=None, end=None,
-       labels=",", note="x"):
+       labels=",", note=None):
+    note = note or ("half-days" if source == "opensnow-model" else "x")   # the tag the scorer asks for (last block)
     return row(issued, site, start or frm, end or to, ml, lo, hi, source, frm, to, water=("", "", ""), labels=labels,
                conf="", note=note)
 
@@ -374,5 +375,24 @@ with tempfile.TemporaryDirectory() as tmp:
           and "issued from 2026-12-18" in ex_sec,
           "the section says the pairs are not independent, and from when rows count")
 FakeNow.at = T19
+
+# ---------------------------------------------------------------- opensnow-model counts only with the half-days tag
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    late = dict(issued="2026-12-18", frm="2026-12-19", to="2026-12-19")
+    setup(t, SYS + ex("opensnow-model", 9, "", "", note="OpenSnow Next 1-5 Days (window unconfirmed)", **late)
+          + ex("opensnow-model", 5, "", "", note="half-days read 10:30 MT: 5", **late)
+          + ex("opensnow-model", 7, "", "", site="CLN", note="5-day total not half-days", **late))
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REPORTS + rep("2026-12-19", "steamboat", 6)
+          + rep("2026-12-19", "alta", 6))
+    s = run(t)
+    mod = card(t).split("### Outside models beside NBM")[1]
+    check([e["snow_ml"] for e in s if e["source"] == "opensnow-model"] == ["5"],
+          "a 5-day-total row never counts, and doesn't block a half-days row for the same day, site and mornings")
+    check(": 1 counted, 0 shown not counted, 0 waiting, 2 unscorable" in mod
+          and mod.count("not from opensnow_row.py: a 5-day page total covers other hours") == 2,
+          "rows without the tag at the start of the note are listed with the reason")
+    check(sum("opensnow-model" in x for x in (t / "obs/scores/snow_ledger.csv").read_text().splitlines()) == 1,
+          "and leave nothing in the snow ledger")
 
 print("all expert-row checks passed")

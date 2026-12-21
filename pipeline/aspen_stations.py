@@ -26,6 +26,24 @@ Merge key: (page, year, date, time, group, column, unit). An hour the page no lo
 A page whose layout differs from LAYOUT (table count, groups, columns, units, row width, date/time format)
 fails loudly: nothing stored for it, the other page is still saved, the job exits 1.
 
+Station facts (checked Dec 21 2026; nothing here is used by the code, and nothing is scored):
+  Record so far: 24 ok fetches per page, Dec 16 16:42Z to Dec 21 19:12Z, no failure and no gap line; 148 hours each.
+  Cloud 9: every cell of `Cloud 9` and `Cloud 9 7am` has been blank or "-" in all 148 hours, so there is no reading yet.
+  Positions: weather.aspensnowmass.com prints none. OpenSnow's pages (opensnow.com/location/snowmass/weather-stations
+  and .../aspenhighlands/weather-stations) list these; ground = USGS elevation at that point (epqs.nationalmap.gov).
+  That they are the same instruments as our groups is inferred from the names; no readings were compared.
+    group     OpenSnow name                     position              height printed  ground
+    Timbline  Snowmass Ski Area Timberline      39.1729, -106.9491    11,522 ft       11,471 ft
+    Mid Alt   SM Mid ALT                        39.1826, -106.9513    none ("0 ft")   10,398 ft
+    N.Woods   Aspen Highlands Nwoods            39.1297, -106.8706    11,800 ft       11,660 ft
+    Cloud 9   Aspen Highlands Ski Area Cld 9    39.1512, -106.8695    10,828 ft       10,812 ft
+  Two groups have a second listing with no height: "SM Timberline - TLS" 39.1728, -106.9492, and "AH Northwoods" 39.1292,
+  -106.8724 (ground 11,867 ft, 207 ft above the other). Which one feeds the resort's page is unknown. Cld 9 was seen
+  only in a web-search summary of OpenSnow pages, not on a page itself.
+  Clock: "Last refreshed" was the server's Last-Modified (UTC) minus 7 h in all 48 fetches, so the page is on MST in
+  winter. That the hourly rows use the same clock, and what happens in daylight time (TODO.md, Mar 2027), is not stated.
+  Open: whether `Timbline Snow` 24hr (06:00) and the `7am` groups are what the morning report uses.
+
 Polite reading: the public HTML pages only, a plain user agent naming the repo, no login, key or hidden data
 address, no redirect following; a block, redirect or challenge page is a logged failure. The workflow calls this
 at most about four times a day (throttle: skip while every page's last ok save is under --min-hours old).
@@ -93,8 +111,8 @@ weather.aspensnowmass.com `snowmass-summary.html` and `highlands-summary.html`, 
 only about 25 hours and keep no archive (Aybars, Dec 16 2026).
 
 **Raw, unverified station readings, as the resort's page prints them ("This equipment can, and does, produce
-inaccurate results from time to time"). Nothing here is scored.** The stations' positions and heights and the
-page's clock are not stated by the page and are not yet confirmed (`IMPROVE.md`, Aspen item).
+inaccurate results from time to time"). Nothing here is scored.** The page states neither the stations' positions
+and heights nor its clock; what is known from elsewhere is in the header of `pipeline/aspen_stations.py`.
 
 - `<page>-YYYY-MM.csv`: one row per printed date-time, station group and column; value as printed, empty =
   "-" or blank (missing). `year` is resolved from the fetch time; `date` and `time` are as printed; `tz` =
