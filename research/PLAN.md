@@ -971,8 +971,8 @@ grid points. They set the prior and the shape check's bounds below.
   (N − 3) ÷ 3)) for N of 3" to under 12", N unchanged outside; one s per flagged cell (one to four numbers), held in 1.0 to 2.0, fitted
   on that cell's M and B6 rows by absolute error on §8's grid. **Held-out check against raw NBM:** leave each counting
   season out in turn, redoing the flag and the fit inside the fold (step 1's label and season check on the training
-  seasons only); a fold that does not flag the cell keeps raw NBM (N' = N) for its held-out season; T = mean over blocks of |R − N'| minus |R − N| on its B6 rows, 90% block-resampled interval.
-  *Pass (A):* T's interval wholly below 0; no counting season's estimate above 0 (three or four count); on M rows T's
+  seasons only); a fold that does not flag the cell keeps raw NBM (N' = N) for its held-out season (mixed folds stay mixed), and the run prints how many folds flagged; T = mean over blocks of |R − N'| minus |R − N| on its B6 rows, 90% block-resampled interval.
+  *No fold flagged:* C below, never B (T is then 0 by construction; nothing was tested). *Pass (A):* T's interval wholly below 0; no counting season's estimate above 0 (three or four count); on M rows T's
   interval not wholly above 0. *Fail (B):* T's interval holds 0 or lies above it: closed for that site and lead, and the
   evidence goes to the odds decision. *Not decided (C):* anything else, a description. Against the forecaster: batch 2's
   B6 rows at that site, printed with the leak caveat; no result needs it. **A pass** supports one proposal: a rule card
@@ -989,7 +989,7 @@ grid points. They set the prior and the shape check's bounds below.
 - **Hand-off to the odds decision** (`DECISIONS.md` Dec 21; `research/backtest.md` "Likely band and odds, graded",
   proposal 2). That decision waits for the first scorecard reading and, if the live 6" line runs 10+ points short on
   30+ rows, asks whether the number, the spread or rounding is the cause. This section answers the number part for raw
-  NBM (outcome 1: not the number; outcome 2: the named sites) and hands over the upper-tail prints. It retunes no odds.
+  NBM (outcome 1: not the number, in the B6 cells it names only; outcome 2: the named sites) and hands over the upper-tail prints. It retunes no odds.
 - **Private data and replay.** `diagnose` runs only where `private/` is staged and refuses without `--reviewed`
   (`--check` prints counts only). Published: counts, cell quantiles and shares, intervals; no row, date, residual or
   observed amount; under 20 rows, counts. Pool B is public already. No new replay and no session: pool C reads frozen
@@ -1015,7 +1015,8 @@ grid points. They set the prior and the shape check's bounds below.
   and three counting seasons with one under 1.00 fail; 19 rows print counts only, 39 rows or 19 blocks no label; a live
   and a replay row on one site and morning stay in separate tables; ten unlabelled cells name outcome 4, not 1; no surprise-set row enters; no date pattern or
   private per-row value in the output; S1 (if built) is continuous at 3" and 6", keeps s in 1.0 to 2.0, never uses a
-  left-out season (flag or fit), and gives an unflagged cell no s.
+  left-out season (flag or fit), and gives an unflagged cell no s; four seasons of 10 B6 rows in 5 blocks each, all
+  N 8" and R 10", flag the full cell but no fold, and read C, not B.
 - **Order of work after this merges** (one builder and one reviewer at a time; full review for code, check output and
   reading):
   1. `sc-builder` (Opus): `diagnose` (`--check` and the run) as a subcommand of `pipeline/formula_fit.py`, reusing its
