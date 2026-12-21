@@ -502,10 +502,74 @@ process, advocate.
   fires on most questions while grids are re-issued every 3–6 h and a dispatch costs ~4.5 min; ~3 h would
   rarely change an answer. (3) Step 1's `sed` prints a site without the page's two legend lines. Proposal:
   take them together in a small PR if the page is used. (Claude, Dec 17)
+- [build] **Deferred from PRs 39 and 40 (merged Dec 17).** (1) Targhee: a 7 am archive window (the stored HRRR
+  hours end at 12Z; new machinery, Aybars's call); live RRFS snow rows at Targhee get a reason, not a score, in winter
+  (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
+  (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
+  design the "says less" check with the scorer fixes. (Claude, Dec 17)
+- [accuracy] **`ROADMAP.md` §3's season check: open points left from the re-read (the event-cell count is settled).**
+  **Dec 18:** Aybars adopted gauge-days and blocks with a 5-event floor (`DECISIONS.md`, `ROADMAP.md` §3); recount in
+  `research/backtest.md` Table S4: 11 of the 24 lead-time cells with 20 events on six seasons pass (Teton and Colorado
+  notable recall at 3, 5, 7 days; Colorado alerts at four leads; Utah alerts at L5 alone), and the floor was chosen
+  after the unfloored results were known, so it is a consistency check only. They pass the season step only: the
+  lead-time page fixes no pooled test for a share, so all stay descriptions until one is fixed first (ChatGPT, Dec 18,
+  PR 68 review). Still open below: the pooled test for a share (parked, Aybars Dec 19),
+  the range test's pooled step, and the per-season counts being a recount outside the scorers. History: item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
+  season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
+  events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
+  outright more than half the time at 3, 5 and 7 days; not Alta, where 2024–25 points the other way); counted by
+  10+ events, none. PR 41 deferred the check for this reason. Also open: the sign of a share (the re-read took the
+  side of one half the section's sentence names), how §3's six-season pool meets the range test's version-by-version
+  rule (raised in review; both readings are on the page, nine cells uncounted by season under the second, three of them unresolved until per_gauge.md's thin spans are recounted), and the
+  per-season counts are a recount outside the scorers.
+  Proposal: (event-cell form decided Dec 18) Aybars picks the range test's pooled reading; then print per-season counts from
+  `blend_score.py` and `leadtime_score.py` in one small PR, with the short-range scorer's item below. (Claude, Dec 17)
+- [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
+  (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
+  2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any
+  rerun is read, with §3's pooled cell as all scored seasons together (`DECISIONS.md`, Dec 17). (Claude, Dec 17)
+- [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
+  `latest/scorecard.md`, Dec 20 22:09Z): Steamboat summit 5 (3–8) → 9 reported (Dec 16) and 8 → 19 (Dec 15–17,
+  legacy row); Alta 4 → 8 (Dec 15–17, legacy row). The NBM was low on all three too (4.0, 5.2, 3.0). The four
+  in-range hits were all days of 4" or less; overall we tie the NBM (mean abs err 1.6 vs 1.5, n=5, one morning,
+  Colorado only). n=3 at two sites in one week: a pattern to watch, not a rule. The days he chases are the big ones,
+  so a low bias there is the costly direction (a missed WATCH). Proposal: no card yet; Tue–Wed Dec 22–23 at
+  Steamboat summit is the fourth case, read it at verification. Until six such days are scored, a brief that
+  calls 6"+ at Steamboat summit or Alta says in one line that the three biggest days so far ran about double
+  the call. Cost: one line in the brief. (Claude review, Dec 20)
+- [process] **Full-review PRs went out as `Self:` after self review was ended.** `DECISIONS.md` Dec 16: "self
+  review is no longer needed", Claude PRs are `[SC review] ChatGPT: …`; `pipeline/REVIEW.md` allows Mode C only
+  "where Aybars asks for it". PRs 64, 73, 80, 81 and 82 are titled `[SC review] Self:`, each marked full review
+  in its own body, and no `DECISIONS.md` line records him asking. 80 and 81 are the formula fit and the batch 2
+  scorer: the code that decides whether the method adds anything to the NBM. Proposal: ChatGPT reviews 80–82 as
+  merged, before batch 2's result is read; if Aybars did ask for Self on these, one `DECISIONS.md` line says so.
+  Cost: one ChatGPT review. (Claude review, Dec 20)
+- [process] **Verifications still depend on someone remembering to schedule them (third time).** Dec 12 and
+  Dec 13 (Done, below): no verification was scheduled for a live call. Dec 20: `live/jackson-2026-12-25` was open
+  with no verify date in the file or `TODO.md`, and Tue 12/22 in Colorado (the brief's pick, "Tuesday first
+  chair") had neither a `live/` file nor a date. Both dated in `TODO.md` in this review. Proposal: the scan's
+  write step adds the `TODO.md` verify line whenever it opens or names a call (one sentence in
+  `pipeline/SCAN.md`, Aybars's OK since it is the pipeline's design); lighter than a lint check. (Claude review, Dec 20)
+- [weight] **This file is ~60 KB and ~45 open items, read at the start of every working session.** About a
+  dozen are "deferred from PR N" build loose ends with no date or trigger (RRFS save, RRFS score, short-range
+  pull, NWS point page, PRs 39/40), each 5–20 lines; nothing was closed from them this week. The cap is gone
+  (`DECISIONS.md` Dec 19, prune instead), so pruning has to happen. Proposal: one light-review pass in Claude
+  Code cuts each loose-end item to one line with its trigger, moves anything dated to `TODO.md`, and drops the
+  ones whose lane has run clean since. Cost: one short session. (Claude review, Dec 20)
+- [build] **Run health, week of Dec 14–20.** Brief every day Dec 14–20, each leading with the call. The Dec 19
+  brief landed 14:02 MT (others ~10:20). No afternoon update for Dec 20 on `main` by 19:40 MT (17:17 look, daily
+  through Jan 3). The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged
+  (`TODO.md`, found Dec 19, still open). `TODO.md`'s Fri Dec 18 Aspen check is past due. `flow`, `plumes`, `obs`
+  fresh; `climo` Dec 15 (weekly, due Mon). Proposal: fix the stale-run flag first; it is the one that put a wrong
+  number in a brief. (Claude review, Dec 20)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
 where they belong: memory, a site file, ROADMAP).
+- (Dec 20 review) Did you ask for self review on PRs 80–82 (formula fit, batch 2 scorer, packet scrub)? If not,
+  should ChatGPT review them as merged before batch 2's result is read?
+- (Dec 20 review) Did you ski Steamboat on Wed 12/16 (9" at the summit against a 5" call)? How it skied would
+  make the first `[yours]` note for the season.
 
 ## Done
 - Dec 19: [process] Backlog over its cap → cap dropped, stale items pruned instead (Aybars, Dec 19).
@@ -562,29 +626,6 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Review 2026-12-13
 Dec 9–13 log (50 commits), briefs Dec 11–13, 3 live calls, scorecard (4 rows, 0 scored; Dec 11–13 storm predates logging), lane freshness (all fresh), cross-file consistency.
-- [build] **Deferred from PRs 39 and 40 (merged Dec 17).** (1) Targhee: a 7 am archive window (the stored HRRR
-  hours end at 12Z; new machinery, Aybars's call); live RRFS snow rows at Targhee get a reason, not a score, in winter
-  (14Z is not a stored hour); whether Targhee's headline number is the Chief Joseph plot is still unconfirmed.
-  (2) The "Inside 60 hours" evidence tag says "2025–26 agrees": re-read it season by season under `ROADMAP.md` §3;
-  design the "says less" check with the scorer fixes. (Claude, Dec 17)
-- [accuracy] **`ROADMAP.md` §3's season check: open points left from the re-read (the event-cell count is settled).**
-  **Dec 18:** Aybars adopted gauge-days and blocks with a 5-event floor (`DECISIONS.md`, `ROADMAP.md` §3); recount in
-  `research/backtest.md` Table S4: 11 of the 24 lead-time cells with 20 events on six seasons pass (Teton and Colorado
-  notable recall at 3, 5, 7 days; Colorado alerts at four leads; Utah alerts at L5 alone), and the floor was chosen
-  after the unfloored results were known, so it is a consistency check only. They pass the season step only: the
-  lead-time page fixes no pooled test for a share, so all stay descriptions until one is fixed first (ChatGPT, Dec 18,
-  PR 68 review). Still open below: the pooled test for a share (parked, Aybars Dec 19),
-  the range test's pooled step, and the per-season counts being a recount outside the scorers. History: item C's re-read, Dec 17 (`research/backtest.md`, last section, Table S3): §3 counts a
-  season at 10+ site-days from 3+ storm blocks; question 4's cells count events (3 to 12 a season). Counted by the
-  events' gauge-days and blocks, 16 of the 23 cells with 20 events pass (Teton and Colorado notable cycles missed
-  outright more than half the time at 3, 5 and 7 days; not Alta, where 2024–25 points the other way); counted by
-  10+ events, none. PR 41 deferred the check for this reason. Also open: the sign of a share (the re-read took the
-  side of one half the section's sentence names), how §3's six-season pool meets the range test's version-by-version
-  rule (raised in review; both readings are on the page, nine cells uncounted by season under the second, three of them unresolved until per_gauge.md's thin spans are recounted), and the
-  per-season counts are a recount outside the scorers.
-  Proposal: (event-cell form decided Dec 18) Aybars picks the range test's pooled reading; then print per-season counts from
-  `blend_score.py` and `leadtime_score.py` in one small PR, with the short-range scorer's item below. (Claude, Dec 17)
-- [build] **The short-range scorer still prints "reading:" from the two-span bar that `ROADMAP.md` §3 replaced
-  (deferred from PR 46, Dec 17).** Sections (b) and (e) of `hrrr_score.py` apply the old before-2025–26 plus
-  2025–26 test. Proposal: build the season-by-season check into the scorer in its own PR, reviewed before any
-  rerun is read, with §3's pooled cell as all scored seasons together (`DECISIONS.md`, Dec 17). (Claude, Dec 17)
+
+## Review 2026-12-20
+Dec 13–20 log (100 commits, PRs to #82), briefs Dec 14–20 (all present, all lead with the call), 4 live calls (3 verified, Jackson Dec 16 SKIP right at 18.0"), scorecard (5 scored, 80% in range, 1.6 vs NBM 1.5), short-range trial (1 storm window, Colorado Dec 14–16, 5 entries, RRFS only: RRFS mean ~3.4" vs ours 5" vs 9" at Steamboat summit, so no support for leaning on it there; too small to read, no Tier 1–2), lane freshness, review titles, cross-file consistency. Fixed: three open items filed under the Dec 13 review moved to Open; `REVIEW.md`'s 15-item cap removed (`DECISIONS.md` Dec 19); verify dates added to `TODO.md`. `PROJECT_INSTRUCTIONS.md` spot-checked against the Project's instructions (three distinctive lines match), not diffed in full.

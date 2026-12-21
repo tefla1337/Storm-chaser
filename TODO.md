@@ -4,7 +4,7 @@ Open actions only, each with a date or a trigger. Decisions live in `DECISIONS.m
 proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the git log. Delete an
 item when it's done (CLAUDE.md, "One home per fact").
 
-## Next working session (raise first, once Tue Dec 15's verification is in)
+## Next working session (raise first)
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 - [ ] (Afternoon look, Dec 19) `flow` `latest/nbm.md`: label the Lo/Hi and Max gust columns as the 24 h ending 6 am
       (`fetch_nbm.py` takes them over prev→morning); the Dec 19 brief quoted Monday's gusts as Tuesday's. And
@@ -70,6 +70,11 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).
+- [ ] **Mon Dec 21 (morning scan):** open `live/colorado-2026-12-22.md` from the brief's call before the front
+      (Tue 12/22 is the pick and had no `live/` file on Dec 20; `IMPROVE.md`, Dec 20 review).
+- [ ] **Thu Dec 24:** verify Colorado Tue–Wed Dec 22–23 (Tue and Wed morning reports). Read Steamboat summit
+      as the fourth big-day case (`IMPROVE.md`, "three biggest days").
+- [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Sun Jan 3 2027:** afternoon-look practice mode ends: ask Aybars whether to keep it daily (he's leaning
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
