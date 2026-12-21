@@ -1885,3 +1885,134 @@ High tails at Loveland Basin, Berthoud Summit and Grand Targhee by season: 1–3
 3. **Scorer output, small, its own PR:** print the per-season counts and block counts beside each pooled cell in
    `blend_score.py` and `leadtime_score.py`, so the next season check is the scorer's and can be rerun; the same
    change the short-range scorer needs (`IMPROVE.md`). The definitions used here are in "How the bar was applied".
+
+## Likely band and odds, graded on rows already logged (Dec 21 2026)
+
+What this checks: whether the likely band and the odds of 6", 12" and 18" that briefs now show (`playbook/method.md`
+§4, PR 74) are honest, using forecast rows that already exist. The band and odds add no log columns, so they are
+recomputed from each row's low, most likely and high. No new forecasts and no new replays. Script:
+`pipeline/band_score.py`.
+
+### Definitions and reading rules (fixed before any result was computed; not changed after)
+
+**Pools, never pooled with each other.**
+- **Live:** `live/forecasts.csv`, source `system`, rows with `snow_lo` and `snow_hi` (rows from Dec 15 2026). Truth is
+  the scorer's own: `score_forecasts.snow_obs` at the site's primary resort in `pipeline/obs.json`, summed over
+  `snow_from`..`snow_to`, counted only when every morning is a verified resort report (`verified_report`). A row whose
+  window has not ended or is not verified is "not yet graded" and counted as such.
+- **Batch 1:** `replay-data` `replay/forecasts.csv` (frozen 12d0b84; read at 87c4f41), **main set only** (36
+  replays). The 12 "surprise" replays were drawn because a big day followed, so their outcomes are selected; they are
+  printed beside as counts, never in a rate.
+- **Batch 2:** `replay-data` `batch2/forecasts.csv` (frozen 0dc4344; read at 87c4f41, the file unchanged), all 60.
+- Replay truth: the private resort record (`private/`, resort reports with `estimated = no`, site names as
+  `replay.py` `RESORT_NAME`), summed over the row's report mornings; a row with any morning missing is "not graded".
+  Only aggregates leave the PC.
+
+**When the shape applies.** Exactly the brief's condition: `0 < snow_lo < snow_ml < snow_hi` as logged. Every other
+row is "band and odds n/a", counted by reason (most likely 0; low 0 with most likely above 0; a tie; a missing
+number). n/a rows are never graded for the band or odds; how many of them verified at 6"+ is printed as a count.
+
+**Band.** As the brief shows it: low = ml × (lo ÷ ml)^0.53 and high = ml × (hi ÷ ml)^0.53, each rounded to whole
+inches, halves up. A hit is band low ≤ report ≤ band high (inclusive). Target: 50% inside, 25% below, 25% above.
+
+**Odds.** Lines exactly as the brief shows them: 6", 12", 18", plus 24" when the high end is 24" or more; a line under
+half the most likely or over 1.5 × the high end is dropped. The stated chance is §4's: z from the side the line is
+on, chance = 1 − Φ(z), rounded to the nearest 5%, held to 5–95%. A line verifies when the report is at or above it.
+
+**Units and intervals.** The independent unit is the replay (batches) and the site's report window,
+`site + snow_from + snow_to` (live: later issues of the same window are the same unit). Intervals are 90%: 10,000
+bootstrap resamples of units with replacement, seed 20261221, the 5th and 95th percentiles by nearest rank.
+
+**Minimum counts.** A cell under 20 graded rows prints counts only. A share or a label needs 30+ graded rows from
+10+ units; 20–29 rows, or fewer than 10 units, print the share as a description with no label.
+
+**Labels (descriptions, never findings).**
+- Band: "too narrow" when the interval's top is under 50%; "too wide" when its bottom is over 50%; otherwise
+  "consistent with 50%". Below and above shares are printed beside, no label.
+- Odds, per line (6", 12", 18"; 24" alone) and all lines together: the observed share minus the mean stated chance.
+  "Overstated" when the interval of that difference is wholly below 0; "understated" when wholly above; otherwise
+  "consistent". A table by stated chance (5–20%, 25–45%, 50%, 55–75%, 80–95%) is printed as counts, no label.
+- Brier score of the stated odds beside the Brier score of the pool's own observed share for that line (a
+  reference that has seen the answers, so it favours the reference): a description.
+- Nothing here is a finding under `ROADMAP.md` §3: the replay forecaster recognised most storms, and there is no
+  season-by-season check. A label can support a proposal to Aybars; it changes no rule by itself.
+  *Note (review, Dec 21):* "recognised most storms" was loose: the recall counts differ by batch and question
+  (Reading below). The rule above stands.
+
+**Sensitivity (description).** Batch 2 is printed again on replays whose leak form says not recognized and that are
+not in-sample (`replay.py` `sens_keep`, as the batch 2 reading). Batch 1 is printed again on replays whose leak form
+says `recognised = no`.
+
+**Independence, stated before reading.** The 0.53 exponent is the normal quartile-to-decile ratio (0.674 ÷ 1.282 =
+0.526), not fitted to any rows, and the odds use the same shape with no fitted number. But batch 1's coverage was in
+front of the decision to add the band (PR 74 cites it), so batch 1 is not independent of the choice to use the rule.
+Batch 2's forecasts were made with a playbook that already held §4 (pb-33247b4 includes PR 74), so the forecaster
+could see how its low and high would be turned into a band; batch 2 is independent of the rule's design, not of the
+rule. Live rows are the only unseen test and are expected to be too few to read.
+
+### Results (computed after acb2778; every statement is a description, none a finding)
+
+**What it changes for Aybars: nothing today.** The likely band behaves as an even-chance band on both replay
+batches. The odds run low: the report reached 6" more often than the brief's odds said, by about 10 to 14 points,
+in both batches. Live rows are far too few to read. No rule changes from this; proposals below.
+
+Run: `python pipeline/band_score.py --main . --rd <replay-data at 87c4f41> --resort private/… --resort private/…
+--out <summary.md>`. Band n is graded rows; odds n is lines (a row gives up to four), and an odds cell's minimums
+count the rows that give a line, as the definitions say (fixed in review, PR 85; no replay label moves: a one-line
+cell has one line per row, and the all-lines labels rest on at least 64 rows (batch 1) and 146 (batch 2) that give a
+6" line; the sensitivity rows carry no label here). Units are replays
+(batches) and site report windows (live). These grade odds recomputed from each row's numbers, not the text a brief
+printed (the Dec 20 brief's A-Basin line, 3–12", most likely 7", left out the 18" line at exactly 1.5× the high end).
+
+**Which rows apply.** About half the replay rows get "band and odds n/a": batch 1 main set 117 of 184 graded rows
+(most likely 0: 75, low 0: 42), batch 2 152 of 313 (99, 53). Of those n/a rows, 4 (batch 1) and 1 (batch 2)
+reported 6"+. Shape rows graded: batch 1 67 (25 replays), batch 2 161 (47 replays), live 5 (5 windows); the
+surprise set's 21 shape rows are left out (outcome-selected).
+
+| Band, inside (90% interval) | Below | Above | Label |
+|---|---|---|---|
+| Batch 1: 56.7% [46.1, 68.0], n=67 (25) | 14.9% | 28.4% | consistent with 50% |
+| Batch 1, not recognised: 55.8% [42.1, 69.2], n=43 (19) | 16.3% | 27.9% | consistent with 50% |
+| Batch 2: 56.5% [50.0, 63.0], n=161 (47) | 13.7% | 29.8% | consistent with 50% |
+| Batch 2, not recognized and not in-sample: 63.6%, n=22 (6) | 4.5% | 31.8% | no label (6 units) |
+| Live: 3 of 5 (5 windows) | 1 | 1 | counts only |
+
+| Odds: observed − mean stated, points (90%) | Batch 1 (main) | Batch 2 |
+|---|---|---|
+| 6"+ | +10.3 [+0.8, +18.2]; 41.2% stated, 51.6% reached; n=64 (25): **understated** | +14.0 [+7.5, +20.6]; 38.7% → 52.7%; n=146 (45): **understated** |
+| 12"+ | +7.5 [−1.2, +17.2]; n=55 (24): consistent | +6.1 [+0.3, +11.8]; n=122 (44): **understated** |
+| 18"+ | +4.3 [−4.8, +15.9]; n=23 (16): no label | −4.6 [−10.1, +1.5]; n=60 (33): consistent |
+| 24"+ | no lines | 3 of 12 reached (10): counts only |
+| All lines | +8.3 [+2.2, +14.4]; n=142 (25): **understated** | +7.4 [+2.6, +12.2]; n=340 (47): **understated** |
+| All lines, sensitivity rows | +9.0 [+0.3, +18.0]; n=94 (19) | +9.0 [+4.2, +12.1]; n=44 (6): no label |
+
+Brier scores, all lines: withdrawn until a rerun on the private record. The first run scored the reference with one
+pooled share across lines, not each line's own share as defined (fixed in review, PR 85); separating 6" alone already
+moves batch 1's reference from 0.224 to 0.198 (ChatGPT's arithmetic from the counts above), against 0.184 for the
+stated odds. By stated chance, all lines (reached of lines): batch 1
+5–20% 16 of 83, 25–45% 11 of 27, 50% 5 of 10, 55–75% 11 of 17, 80–95% 5 of 5; batch 2 25 of 187, 37 of 76,
+15 of 20, 23 of 37, 19 of 20. Live: 6 lines from 5 rows (5 windows), 1 reached: counts only.
+
+**Reading.** Both pools point the same way: inside the band a little over half the time, with misses about two
+to one above the band rather than below, and the odds of reaching a line short by about 7 to 8 points over all
+lines (10 to 14 at 6"). That matches the 80% range's lean (batch 1's misses were mostly above the top). One
+explanation is a most likely number set low; spread, rounding to whole inches and the mix of storms could each give
+the same aggregate, and these tables cannot tell them apart: a hypothesis, not a reading. These are descriptions. Recall was asked differently in each batch:
+in batch 1, 45 of 48 replays named the season but 11 of 48 said they recognised the period (8 of the 36 main-set
+replays used here); in batch 2, 40 of 60 were flagged recognized under a different question. There is no
+season-by-season check, and batch 1 was in front of the decision to add the band. Batch 2 is independent of the rule's design (no number was
+fitted), not of the forecaster knowing the rule. The rows not recognized agree in direction but are few (batch 2: 6
+replays).
+
+**Limits.** Replay rows are leads 1 and 2 (day 1, days 2–3) and resort headlines, not live stakes; live rows
+cover up to five days. The band is graded as the brief shows it, rounded to whole inches with endpoints
+counted as hits. Rounding can widen or narrow the interval (Dec 16 live: Steamboat 3.81–6.41" shows as 4–6", Snowmass
+1.39–2.89" as 1–3"), and inclusive endpoints raise coverage for whole-inch reports.
+Half the replay rows get no band or odds at all, so these numbers say nothing about light or dry calls.
+
+### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
+1. **Keep the band as it is.** Nothing here asks for a change.
+2. **Don't retune the odds on these rows.** A shift fitted to recognized replays would tune to memory. Instead,
+   grade the live rows with this script at the first scorecard reading (`TODO.md` B) and decide there; if the live
+   6" line also runs 10+ points short on 30+ rows, test where the shortfall comes from (most likely number, spread or
+   rounding) before changing anything.

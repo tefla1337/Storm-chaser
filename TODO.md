@@ -34,6 +34,10 @@ item when it's done (CLAUDE.md, "One home per fact").
          `blend/score/results/beside.md` and read in `research/backtest.md`, "Backtest beside the live card": at the
          first reading, set its Q1–Q2 lines beside the live ones, populations kept apart (that section's proposal 2).
          Open there, light review: relabel table (d)'s p90 column (its proposal 1).
+         Same reading: run `pipeline/band_score.py` on the live rows and set the band and odds lines beside the
+         replay ones (`research/backtest.md`, "Likely band and odds, graded", proposal 2); decide any odds change there.
+         The replay rerun for the withdrawn all-lines Brier scores ran Dec 21 (no label moved; numbers in PR 85's last
+         Claude comment): copy them onto the page with the next edit to that section.
       C. Season-by-season re-read of items 4 and 5: done Dec 17 (`research/backtest.md`, last section; branch `research/reread-season-check`, full
          review). Aybars set how §3 counts a season in a cell of events on Dec 18 (`DECISIONS.md`); recounted in Table S4
          of that section (branch `research/event-count-rule`, full review). The pooled test for share cells is parked (Aybars, Dec 19);

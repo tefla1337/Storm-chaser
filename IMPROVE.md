@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The brief works out the band and odds by hand, so what Aybars reads is not checked against the rule.**
+  Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
+  normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
+  `lines`), and the grading assumes the brief printed exactly that. A slip in a hand-worked tail chance would go unseen,
+  and every brief carries up to eight sites. One already has: the Dec 20 brief's A-Basin line (3–12", most likely 7")
+  left out the 18" line, which sits at exactly 1.5× the high end and should show (5%) (ChatGPT, PR 85). Proposal: give `band_score.py` a one-line mode (`--brief LO ML HI`, printing
+  the band and odds text) and have the scan call it; full review, since it touches `SCAN.md`. (Claude, Dec 21)
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
   NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line. n=3, a pattern,

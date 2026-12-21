@@ -1,0 +1,103 @@
+"""Tests for band_score.py (synthetic rows only). Run: python pipeline/test_band_score.py"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import band_score as b  # noqa: E402
+
+
+def test_method_example():
+    # playbook/method.md §4: 11-30", most likely 18" -> likely 14-24"; 12"+ 85%, 18"+ 50%, 24"+ 25%; 6" dropped (< 9)
+    assert b.band(11, 18, 30) == (14, 24)
+    assert b.lines(11, 18, 30) == [(12.0, 0.85), (18.0, 0.5), (24.0, 0.25)]
+
+
+def test_na_reasons():
+    assert b.na_reason(0, 0, 3) == "most likely 0"
+    assert b.na_reason(0, 4, 9) == "low 0"
+    assert b.na_reason(4, 4, 9) == "a tie or out of order"
+    assert b.na_reason(None, 4, 9) == "a missing number"
+    assert b.na_reason(2, 4, 9) is None
+
+
+def test_cap_and_drop():
+    # far above the high end: dropped over 1.5x hi; low lines capped at 95%
+    assert all(t <= 1.5 * 8 for t, _ in b.lines(2, 4, 8))
+    assert b.chance(6, 10, 12, 30) == 0.95
+    assert b.chance(30, 2, 3, 4) == 0.05
+
+
+def test_half_up():
+    assert b.half_up(2.5) == 3 and b.half_up(3.5) == 4 and b.half_up(2.49) == 2
+
+
+def test_grade_and_counts():
+    rows = [{"unit": "A", "lo": 11, "ml": 18, "hi": 30, "obs": 20},    # inside 14-24
+            {"unit": "A", "lo": 11, "ml": 18, "hi": 30, "obs": 30},    # above
+            {"unit": "B", "lo": 0, "ml": 3, "hi": 8, "obs": 7},        # n/a, 6"+
+            {"unit": "C", "lo": 2, "ml": 4, "hi": 9, "obs": None}]     # not graded
+    g = b.grade_rows(rows)
+    assert g["not_graded"] == 1 and g["na_graded"] == 1 and g["na_6in"] == 1 and g["na"] == {"low 0": 1}
+    assert [x["pos"] for x in g["graded"]] == ["inside", "above"]
+    c = b.band_cell(g["graded"])
+    assert c["size"] == "counts" and c["inside"] == 1 and c["above"] == 1
+    # the line verifies at report >= line
+    assert (18.0, 0.5, True) in g["graded"][1]["lines"] and (24.0, 0.25, False) in g["graded"][0]["lines"]
+
+
+def test_labels_need_rows_and_units():
+    narrow = [{"unit": i % 12, "pos": "inside" if i % 5 == 0 else "above", "lines": []} for i in range(40)]
+    c = b.band_cell(narrow)
+    assert c["size"] == "label" and c["label"] == "too narrow"
+    few_units = [dict(x, unit=x["unit"] % 5) for x in narrow]
+    assert b.band_cell(few_units)["size"] == "share" and b.band_cell(few_units)["label"] == ""
+    assert b.band_cell(narrow[:25])["size"] == "share"
+    assert b.band_cell(narrow[:19])["size"] == "counts"
+
+
+def test_odds_label_and_determinism():
+    items = [(i % 15, i, 6.0, 0.8, i % 4 == 0) for i in range(60)]   # stated 80%, observed 25%
+    c = b.odds_cell(items)
+    assert c["label"] == "overstated" and abs(c["diff"] - (0.25 - 0.8)) < 1e-9
+    assert b.odds_cell(items)["ci"] == c["ci"]
+    ok = [(i % 15, i, 6.0, 0.5, i % 2 == 0) for i in range(60)]
+    assert b.odds_cell(ok)["label"] == "consistent"
+
+
+def test_brier_reference_is_per_line():
+    # ChatGPT, PR 85: 6" reached 3 of 4, 12" reached 0 of 4. Pooled share .375 would give .234; per line it is
+    # (4 * .75 * .25 + 0) / 8 = .09375.
+    items = [(i, i, 6.0, 0.5, i < 3) for i in range(4)] + [(i, i, 12.0, 0.2, False) for i in range(4)]
+    c = b.odds_cell(items)
+    assert abs(c["brier_ref"] - 0.09375) < 1e-9
+    assert abs(b.odds_cell(items[:4])["brier_ref"] - 0.1875) < 1e-9   # one line alone: unchanged
+
+
+def test_odds_minimums_count_rows_not_lines():
+    # ChatGPT, PR 85: 10 rows from 10 units with three lines each is 30 lines but 10 rows: counts only, no label
+    items = [(u, u, t, 0.8, False) for u in range(10) for t in (6.0, 12.0, 18.0)]
+    c = b.odds_cell(items)
+    assert c["n"] == 30 and c["rows"] == 10 and c["size"] == "counts" and c["label"] == ""
+    line = b.odds_line("all lines", c)
+    assert "%" not in line and "10 rows" in line   # counts only: no stated share printed
+    many = [(u % 12, u, t, 0.8, False) for u in range(30) for t in (6.0, 12.0)]
+    assert b.odds_cell(many)["size"] == "label"
+
+
+def test_summary_has_no_row_amounts():
+    rows = [{"unit": f"R{i}", "set": "main", "lo": 3, "ml": 6, "hi": 12, "obs": 7.3, "keep": True} for i in range(3)]
+    md = b.summary([], rows, [], rows)
+    assert "7.3" not in md
+
+
+if __name__ == "__main__":
+    fails = 0
+    for name, f in sorted(globals().items()):
+        if name.startswith("test_") and callable(f):
+            try:
+                f()
+                print("ok  ", name)
+            except Exception as e:  # noqa: BLE001
+                fails += 1
+                print("FAIL", name, repr(e))
+    sys.exit(1 if fails else 0)
