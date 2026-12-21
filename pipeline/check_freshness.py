@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Two checks, either of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Four checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -21,11 +21,19 @@ GitHub's failed-run email):
    in any case after May 3 2027 (PR 51's Apr 30 fallback, read from the date). A quiet month needs no PR; a
    snapshot that is missing, unreadable or for another month fails. Until 2027-01-09 (the day
    after the first run) a `rules` branch that does not exist yet is reported "not started", not stale.
+4. Runs saved (Dec 21 2026): each ensemble model's runs in the season archive (runs-<season>, `runs/<model>/`),
+   counted by the UTC day the run started, against CADENCE; fails when a model was short on both of the last two
+   finished days. Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
+   runs were still being saved. A lost run cannot be fetched again, so only the last two finished days count: the
+   alarm clears after one full day. It cannot tell a run Open-Meteo never posted from one we failed to save.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
-import base64, json, subprocess, sys, time
+import base64, json, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from archive_storms import season_branch
 
 REPO = "tefla1337/Storm-chaser"
 # Data limits, hours since the job's own newest commit on its branch. flow and plumes are checked hourly
@@ -43,6 +51,16 @@ FIRST_READING_PR, FIRST_READING_BY = "First reading: scorecard slices", datetime
 # Timer: workflow_dispatch runs per workflow in the last 12 h. Hourly timer: ~12; scan alone: 0-2.
 TIMER_WORKFLOWS = ("flow.yml", "plumes.yml")
 MIN_DISPATCHES, WINDOW_H = 6, 12
+# Runs each model should add to the archive per UTC day. flow.json asks for 00/06/12/18z. Evidence: the "latest run"
+# lines of all 182 flow jobs Dec 11-21 2026 and the files on runs-2026-27.
+#   IFS, AIFS, GEFS: 4. Open-Meteo posted all four cycles on every day the hourly checks can show (Dec 17-20).
+#   WeatherNext 2: 2. It runs 00z and 12z only.
+#   AIGEFS: 3. Open-Meteo itself skips some of its cycles; no day in those logs shows all four, the best show three.
+CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05": 4, "ncep_aigefs025": 3,
+           "google_weathernext2_ensemble": 2}
+# A UTC day is counted once it has been over for this long, 18 h after its 18z run started. Every run was saved
+# within 12.3 h of its start, except one the Dec 21 fix picked up late (18.3 h, a 12z run: 24 h by this rule).
+SETTLE_H = 12
 
 
 def parse(ts):
@@ -125,6 +143,27 @@ def check_rules_pr(titles, now, candidates):
     return lines, (["rules PR"] if any(l.startswith("STOP") for l in lines) else [])
 
 
+def check_cadence(saved, now, cadence=CADENCE):
+    """saved: {model: [run stamps YYYYMMDDHH]}, or None if the archive is unreadable. A model missing from it saved
+    nothing. Days up to the archive's first run (a part day) are not counted. Returns (lines, short models)."""
+    if saved is None:
+        return ["STOP  runs saved: could not read the season archive"], ["runs saved"]
+    lines, short = [], []
+    first = min((s[:8] for m in cadence for s in saved.get(m, [])), default=None)
+    last = (now - timedelta(hours=SETTLE_H)).date() - timedelta(days=1)
+    days = [d for d in (last - timedelta(days=1), last) if first and f"{d:%Y%m%d}" > first]
+    if len(days) < 2:
+        return ["ok    runs saved: fewer than two finished days in the season archive yet"], []
+    for m, want in cadence.items():
+        hours = {d: sorted(s[8:] for s in set(saved.get(m, [])) if s[:8] == f"{d:%Y%m%d}") for d in days}
+        bad = all(len(h) < want for h in hours.values())
+        lines.append(f"{'SHORT' if bad else 'ok   '} runs saved {m}: " + ", ".join(
+            f"{d:%b %d} {len(h)} of {want} ({' '.join(x + 'z' for x in h) or 'none'})" for d, h in hours.items()))
+        if bad:
+            short.append(m)
+    return lines, short
+
+
 def gh(path, jq, tries=3):
     for i in range(tries):
         try:
@@ -180,13 +219,31 @@ def dispatches(wf, now):
     return int(out) if out and out.isdigit() else None
 
 
+def saved_runs(now):
+    """{model: [run stamps]} from this season's archive branch, or None if any part is unreadable. Read as git
+    trees: the contents API stops at 1,000 files, which a model with four runs a day passes in a season."""
+    branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
+    names = 'if .truncated then error("truncated") else .tree[].path end'
+    models = gh(f"repos/{REPO}/git/trees/{branch}:runs", names)
+    if models is None:
+        return None
+    out = {}
+    for m in set(CADENCE) & set(models.splitlines()):
+        files = gh(f"repos/{REPO}/git/trees/{branch}:runs/{m}", names)
+        if files is None:
+            return None
+        out[m] = re.findall(r"^(\d{10})\.json$", files, re.M)
+    return out
+
+
 def main():
     now = datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
     d_lines, stale = check({b: own_commit_date(b) for b in LIMITS_H}, now)
     p_lines, p_bad = check_rules_pr(pr_titles() if rules_pr_due(now) or now >= FIRST_READING_BY else [], now,
                                     rules_candidates(now) if rules_pr_due(now) else None)
-    print("\n".join(t_lines + d_lines + p_lines))
+    c_lines, short = check_cadence(saved_runs(now), now)
+    print("\n".join(t_lines + d_lines + p_lines + c_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -195,7 +252,11 @@ def main():
     if p_bad:
         print("\nNo monthly rules run PR this month though the run needed action, or no readable decision: check the scheduled Claude Code task on the 10th "
               "(pipeline/REVIEW.md, \"Monthly rules run\") and the rules branch.")
-    return 1 if (t_bad or stale or p_bad) else 0
+    if short:
+        print(f"\nRuns missing from the season archive two days running: {', '.join(short)}. In the flow workflow's logs, "
+              "compare each model's \"latest run\" with what was stored: \"dropped\" means our fetch lost it; a cycle "
+              "that never shows as latest was not posted by Open-Meteo.")
+    return 1 if (t_bad or stale or p_bad or short) else 0
 
 
 if __name__ == "__main__":

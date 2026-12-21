@@ -11,11 +11,19 @@ Layout on the `obs` branch:
 Source: NRCS AWDB REST API (wcc.sc.egov.usda.gov), public. Station depth is settled depth at the
 station, not the resort's base. New water = change in accumulated precipitation (PREC), which keeps
 counting when snow settles or melts; small negative jitter is clamped to 0.
+
+Time limits (Dec 21 2026): a socket timeout only limits the wait for the next byte, so an answer that trickles in
+held the job until its 10-minute limit cancelled it. Each try now has REQUEST_S in all, and every request, retry
+and wait together has BUDGET_S (the rest of the job took 10 s or less through Dec 21). If the daily or the hourly
+request finally fails, nothing is written: each fills its own half of the page and snapshot, and a missing half
+would replace good numbers with blanks (Dec 20 2026 22:05Z). The station list only gives each station's UTC
+offset, -8 at all 11 stations (checked Dec 21 2026) and the default without it, so it is asked for last and may fail.
 """
 import datetime as dt
 import json
 import pathlib
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -26,22 +34,54 @@ API = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1"
 UA = "storm-chaser obs (github.com/tefla1337/Storm-chaser); 3x daily, ~12 stations"
 MT = ZoneInfo("America/Denver")
 ELEMENTS = ("SNWD", "WTEQ", "PREC", "TOBS")
+REQUEST_S = 90   # one try, from connecting to the last byte (a whole fetch normally takes 5-50 s)
+BUDGET_S = 360   # all tries of all requests and the waits between them; obs.yml's job limit is 600 s
+RETRY_WAIT_S = 15
 
 
-def get_json(path, params, tries=3):
-    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
-    for i in range(tries):
+def within(seconds, fn):
+    """fn()'s result, or TimeoutError after `seconds` whatever fn is stuck on. The stuck call is left on a daemon
+    thread, which cannot keep the process from exiting."""
+    box = {}
+
+    def run():
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            print(f"  HTTP {e.code} {url[:160]}")
-            if e.code < 500 and e.code != 429:
-                return None
+            box["value"] = fn()
         except Exception as e:
-            print(f"  error {e} {url[:160]}")
-        time.sleep(15 * (i + 1))
+            box["error"] = e
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(seconds)
+    if "error" in box:
+        raise box["error"]
+    if "value" not in box:
+        raise TimeoutError(f"no complete answer in {seconds:.0f} s")
+    return box["value"]
+
+
+def get_json(path, params, what, end, tries=3):
+    """The parsed answer, or None. `what` names the request in the log; no try or wait goes past `end` (monotonic)."""
+    req = urllib.request.Request(f"{API}/{path}?{urllib.parse.urlencode(params)}",
+                                 headers={"User-Agent": UA, "Accept": "application/json"})
+
+    def fetch():
+        with urllib.request.urlopen(req, timeout=REQUEST_S) as r:
+            return json.load(r)
+
+    for i in range(tries):
+        left = end - time.monotonic()
+        if left <= 0:
+            print(f"  {what}: no time left for try {i + 1} of {tries}", flush=True)
+            return None
+        try:
+            return within(min(REQUEST_S, left), fetch)
+        except Exception as e:  # flush: a cancelled job loses buffered lines
+            print(f"  {what}: try {i + 1} of {tries} failed: {type(e).__name__}: {e}", flush=True)
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429:
+                return None
+        if i + 1 < tries:
+            time.sleep(max(0, min(RETRY_WAIT_S * (i + 1), end - time.monotonic())))
     return None
 
 
@@ -106,21 +146,24 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     triplets = [s["triplet"] for site in cfg["sites"] for s in site["stations"]]
 
-    meta = get_json("stations", {"stationTriplets": ",".join(triplets), "returnForecastPointMetadata": "false",
-                                 "returnReservoirMetadata": "false", "returnStationElements": "false"}) or []
-    tz = {m["stationTriplet"]: m.get("dataTimeZone", -8) for m in meta}
-
+    end = time.monotonic() + BUDGET_S
     today = now.astimezone(dt.timezone(dt.timedelta(hours=-8))).date()
     common = {"stationTriplets": ",".join(triplets), "elements": ",".join(ELEMENTS),
               "periodRef": "END", "returnFlags": "false"}
     daily = series(get_json("data", dict(common, duration="DAILY",
-                                         beginDate=str(today - dt.timedelta(days=16)), endDate=str(today))), "DAILY")
-    hourly = series(get_json("data", dict(common, duration="HOURLY",
-                                          beginDate=f"{today - dt.timedelta(days=8)} 00:00",
-                                          endDate=f"{today} 23:00")), "HOURLY")
-    if not daily and not hourly:
-        print("no data from AWDB; leaving the archive as it is")
+                                         beginDate=str(today - dt.timedelta(days=16)), endDate=str(today)),
+                            "DAILY data", end), "DAILY")
+    hourly = daily and series(get_json("data", dict(common, duration="HOURLY",
+                                                    beginDate=f"{today - dt.timedelta(days=8)} 00:00",
+                                                    endDate=f"{today} 23:00"), "HOURLY data", end), "HOURLY")
+    if not daily or not hourly:
+        print(f"::warning::fetch_obs: no {'HOURLY' if daily else 'DAILY'} data from AWDB; "
+              "leaving the archive as it is", flush=True)
         return
+    meta = get_json("stations", {"stationTriplets": ",".join(triplets), "returnForecastPointMetadata": "false",
+                                 "returnReservoirMetadata": "false", "returnStationElements": "false"},
+                    "stations", end) or []
+    tz = {m["stationTriplet"]: m.get("dataTimeZone", -8) for m in meta}
 
     snap = {"fetched": now.isoformat(timespec="minutes"), "stations": {}}
     for site in cfg["sites"]:
