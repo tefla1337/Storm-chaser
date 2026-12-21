@@ -44,10 +44,10 @@ jobs:
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" experts archive
 
       - name: Fetch new write-ups
-        timeout-minutes: 12
+        timeout-minutes: 12  # -u: messages reach the log even if the step is killed
         env:
           SINCE: ${{ github.event.inputs.since }}
-        run: python3 main/pipeline/fetch_experts.py main/pipeline/experts.json archive --since "$SINCE"
+        run: python3 -u main/pipeline/fetch_experts.py main/pipeline/experts.json archive --since "$SINCE"
 
       # Runs even if a source failed, so what the others saved is kept (the job still shows as failed).
       - name: Publish (append-only commit)
