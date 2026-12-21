@@ -68,6 +68,9 @@ avalanche center's 5AM–5AM sheet) it also scores water at that stake for the s
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
 Each row's method version and writer (Dec 17; `SCAN.md` "Method version") ride onto both ledgers, and the snow
 section counts rows by each. Tests: `python3 pipeline/test_forecast_labels.py`.
+**Decision log (Dec 21):** the same script grades `live/decisions.csv` and counts `live/reported_check.csv` in the scorecard's
+last section; `score_forecasts.py --spot-check [date]` prints a day's drawn rows, offline. Rules: its header,
+"Decision log". Tests: `python3 pipeline/test_decision_log.py`.
 Expert and outside-model rows (decided Dec 17; rows issued from Dec 18 count; what they hold: `SCAN.md` Write
 step 4, "Expert rows"; scoring rules: the script's header): `opensnow`, `nws`, `steenburgh` and `linden` rows each get a block, `opensnow-model` sits in a
 block beside NBM, each with our slices on its own rows (same status and first-reading rule); snow only, paired
