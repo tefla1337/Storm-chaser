@@ -24,9 +24,6 @@ process, advocate.
   SNOTEL` Dec 14–17 with no error line (`get_json`'s 120 s socket timeout never trips on a trickle); 6 of 55 `obs`
   runs (all since Dec 11) were cancelled through Dec 21 01:10Z, all six in `Fetch SNOTEL`. Proposal (light review): a hard total
   deadline per request (e.g. a thread, give up after 90 s) and print the station, so a hang becomes a logged retry. (Claude, Dec 17)
-- [process] **Verifications still depend on someone remembering to schedule them (third time: Dec 12, 13, 20).**
-  Proposal: the scan's write step adds the `TODO.md` verify line whenever it opens or names a call (one sentence in
-  `pipeline/SCAN.md`, Aybars's OK). (Claude review, Dec 20)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
   `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
   Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
@@ -158,6 +155,13 @@ process, advocate.
 - [accuracy] **`ROADMAP.md` §3 season check: open points.** The pooled test for share cells (parked, Aybars Dec 19); how
   the six-season pool meets the range test's version-by-version rule (Aybars picks); per-season counts are a recount
   outside the scorers: print them from `blend_score.py` and `leadtime_score.py` in one small PR. (Claude, Dec 17–18)
+- [process] **The flow fetcher dropped every late-landing ensemble run for days with no alarm.** PR 86 (merged
+  Dec 21, a4df046) found the ensemble request lacked `past_days`, so AIGEFS 12z/18z and IFS/AIFS 18z were dropped
+  from Dec 19 18z on, and `pipeline/README.md` documented "18z is usually missed" as normal; nothing showed in
+  `sites_missing` because a dropped run is never stored. PR 86's stale-run flag fires only when a model's newest
+  run is old, so a lane that skips some runs every day while saving others stays silent. Proposal: the freshness
+  check also counts runs saved per model per day against the expected cadence and flags a shortfall two days
+  running; light review. (Claude, Dec 21)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
@@ -166,6 +170,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
+  `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
   dated actions to `TODO.md`, loose ends merged, done or superseded items closed below.
 - Dec 21: [process] Full-review PRs 64, 73 and 80–82 went out as `Self:` → Aybars merged 80 and 81 on his decision card

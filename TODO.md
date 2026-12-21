@@ -69,7 +69,7 @@ item when it's done (CLAUDE.md, "One home per fact").
          next: Thanksgiving 2019 at Jackson, Feb 2020 Utah (wet), Nov 2020 Utah; candidate list is on
          `research-data` `harvest/candidates.md`, rebuilt from `climo` if lost); 1 in 5 spot-checked.
          Extraction spec v2 on 30 fresh discussions (Sonnet and Haiku against a Fable reference).
-      7. Dec 22: raise the avalanche-center email again (draft exists).
+      7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
@@ -120,6 +120,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## Waiting on Aybars
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
-  and the 5AM sheet are one series (drafted Dec 15; he said to raise it again later: ask at the Dec 22 check).
+  and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
+  it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.
 - Long range (weeks 2–4): low priority, after the build hold; lightest version first, a "Beyond 10 days"
   section in the weekly season note.

@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- The daily scan adds a dated verify line to `TODO.md` whenever it opens or names a call ("Yes, add the follow up checks"). → `pipeline/SCAN.md`
 - Correcting the big-day under-call is a priority, not to be buried ("Correcting the big day under call is def a priority tho, so let's not bury that one too far"). Placing it first in `TODO.md` "Next working session" is Claude's reading of that, not his words. → `TODO.md` "Next working session"
 
 ## 2026-12-20
