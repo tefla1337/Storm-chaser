@@ -1,0 +1,138 @@
+FXUS02 KWBC 210704
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+204 AM EST Mon Dec 21 2026
+
+Valid 12Z Thu Dec 24 2026 - 12Z Mon Dec 28 2026
+
+
+...Powerful winter storm continues to bring gusty winds into 
+Friday across much of the Great Lakes and Northeast, with 
+precipitation exiting the East Coast on Thursday...
+
+
+...Overview...
+
+Deep troughing over the East supporting a powerful winter storm 
+should push the cold front off the East Coast by Thursday, though 
+gusty winds continue to be an issue into Friday or even Saturday 
+for parts of the Great Lakes and Northeast with some lake effect 
+snow as well. Meanwhile out West, a couple of shortwaves will keep 
+conditions unsettled and wet across the Northwest. The first of 
+these shortwaves looks to amplify over the Central to Eastern U.S.,
+with potential for a Northeast low pressure by next Monday, but 
+with considerable uncertainty on placement, strength, and 
+precipitation distribution.
+
+
+...Guidance/Predictability Assessment...
+
+There is relatively good agreement on the large scale pattern 
+evolution through the medium range period (Thursday to Monday), but
+still a lot of uncertainty in the details of individual shortwaves
+and systems. The strong storm moving through the East on Thursday 
+shows better agreement in terms of cold front timing compared to 
+previous days, but still uncertainty on the placement of the 
+surface low near the Upper Great Lakes Thursday morning, which 
+would impact remaining snowfall across the Upper Midwest into 
+Thursday as well as wind strength. Precipitation should clear the 
+East Coast on Thursday, but still some question on how quickly the 
+cold air moves in and some rain/snow mix on the backside of the 
+precip shield. A general model compromise seems to work well for 
+this system at this point.
+
+A couple of shortwaves move into the West during the period, the 
+first around Thursday, and the second one on Saturday. Some minor 
+timing differences with these, but nothing out of the ordinary for 
+an extended range forecast. Its the first shortwave that looks to 
+amplify once it reaches the Plains on Saturday, becoming negatively
+tilted on Sunday with potential for a Northeast low pressure 
+system developing by Monday. There is a ton of uncertainty in the 
+details of the energy distribution within the broader trough, all 
+of which impacts exactly how and where any sort of low develops 
+near the Northeast coast. But nearly all of the deterministic/AI 
+solutions have a low, some stronger/more impactful than others, 
+with the ensemble means jumping on board as well. The WPC forecast 
+tended to lean heavier on the ECMWF/ECENS which have been most 
+consistent with placement the past couple of model runs, but given 
+this is a Day 7 forecast, it will change and will continue to be 
+monitored. Did lean a bit heavier than usual on the deterministic 
+solutions late period to get better system definition and strength 
+than the very weak ensemble means would suggest at this point. 
+
+
+...Weather/Hazards Highlights...
+
+A deep low near the Upper Great Lakes on Thursday morning will 
+bring widespread gusty winds across the Great Lakes region and into
+the Northeast, as well as some leftover snow bands on the backside
+across the Upper Midwest into early Thursday. Meanwhile, 
+widespread moderate to heavy rainfall will progress with the cold 
+front through the East, likely clearing the coast by late Thursday 
+or early Friday. Heavy rainfall is likely, but given the 
+progressive nature of the front, this should preclude any 
+widespread flash flooding threat. Lake effect snows will continue 
+into at least Friday behind this system with a mainly westerly flow
+over the Great Lakes. 
+
+The next trough reaches the Northwest early Thursday with a 
+frontal zone tracking south into northern California into Friday. 
+This will bring a round of moderate to locally heavy rainfall 
+across the Pacific Northwest with higher mountain snows in the 
+Cascades and northern Rockies Thursday, then into at least the 
+northern Sierra Nevada late Thursday night into Friday. There is a 
+brief respite under ridging on Friday ahead of the next deeper 
+trough arriving Saturday and possibly lingering over the Northwest 
+into Sunday, with another round of rain and mountain snows.
+
+Northeast surface low development early next week shows 
+significant uncertainty on precipitation type, amounts, and 
+distribution across the Northeast, but increasing potential for 
+another impactful system with rain, interior snow, and wind. 
+Forecasts will need to continue to be monitored with this system.
+
+Temperatures 20 to 30 degrees above normal will continue into 
+Thursday ahead of the strong cold front across the Northeast. Some 
+record highs are possible Thursday, with even more record high mins
+into Thursday morning. Rapid temperature decreases are expected 
+behind the front, with temperatures around 10 degrees below normal 
+over the southern states Thursday through Friday. This includes 
+mid-20s min temps in the Deep South Thursday night and perhaps 
+Friday night. Temperatures for the East and West should gradually 
+trend back towards normal as modestly above normal temps hold 
+Friday-Monday for the Central U.S. with a building upper ridge. 
+Temperatures remain around normal with the troughing shifting into 
+the Northwest.
+
+
+Santorelli
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+$$
