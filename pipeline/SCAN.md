@@ -293,7 +293,8 @@ report (`snow_ml`, the same inches as the forecast log). Pick the window by the 
 and the brief gives the cycle's length beside the label. **If that window's "all complete
 seasons" set prints percentile marks (p10 to p95), lead with the percentile** (`pipeline/RARITY.md` §5, "Added:
 percentile marks and gap naming", item 4): the highest mark the total reaches and the next one up, e.g. "between about
-the 80th and 90th percentile of Alta's 6"+ 5-day storms", never one interpolated figure. Then the tier: compare with that window's cuts under "all complete
+the 80th and 90th percentile of Alta's 6"+ 5-day storms", never one interpolated figure; at or above the highest mark printed, say "at or above"
+that mark's own percentile (not the 95th when p95 prints "none"). Then the tier: compare with that window's cuts under "all complete
 seasons" and say which marks (notable, rare, very rare) the total reaches. At or above a cut means at least that
 tier. Below a cut does not rule that tier out: a forecast is ranked by its own percentile, and between the cut and
 the next smaller window total it can already reach it (illustration on the Alta 5-day shape, Dec 20 run, n = 64: if

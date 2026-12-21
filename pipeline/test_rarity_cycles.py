@@ -403,7 +403,7 @@ for name, S in (("tied", TIED), ("A64", A64), ("S40", S40)):
 def page(per):
     """A build()-shaped result for one resort per name: {name: (skipped, considered)}, same at every window."""
     s0 = [win(2023, D(2023, 12, 1), x) for x in S40]
-    return {n: {f"{W}-day": {"all": rc.summarise(s0, {2023}, sk), "without_2025_26": rc.summarise(s0[:39], {2023}, (99, 100)),
+    return {n: {f"{W}-day": {"all": rc.summarise(s0, {2023}, sk, with_marks=True), "without_2025_26": rc.summarise(s0[:39], {2023}, (99, 100)),
                              "cuts_differ": {"label_differs": [], "only_in_one": []}} for W in rc.WINDOWS}
             for n, sk in per.items()}
 
@@ -415,9 +415,21 @@ md = rc.write_md(pg, ["x.csv"], D(2026, 12, 20))
 ok("**Gap share above 15%**" in md and "- Over, 7-day: 15.5%" in md and "- Edge, " not in md, "m: page names the gap shares")
 ok("- none\n" in rc.write_md(page({"Edge": (30, 200)}), ["x.csv"], D(2026, 12, 20)), "m: no share above 15% -> none")
 ok('- Percentile marks: p10 10.0"; p20 14.0"' in md and 'p95 44.0"' in md
-   and "- Percentile marks: not printed (fewer than 40 windows)." in md, "m: page prints the marks, or says why not")
+   and "not printed" not in md, "m: page prints the marks")
+small = page({"Small": (0, 200)})
+for r in small["Small"].values():
+    r["all"] = rc.summarise([win(2023, D(2023, 12, 1), x) for x in S40[:39]], {2023}, with_marks=True)
+ok("- Percentile marks: not printed (fewer than 40 windows)." in rc.write_md(small, ["x.csv"], D(2026, 12, 20)),
+   "m: a small all-seasons set says why it has no marks")
+# the highest mark printed may be under p95 (the top five of 40 tied): the total there is at its own mark's
+# percentile, not the 95th (RARITY.md §5, Added, item 4)
+TOP5 = S40[:35] + [60.0] * 5
+ok(rc.marks_for(TOP5)["p95"] is None and rc.marks_for(TOP5)["p90"] == 60.0 and 90 <= rc.rank(60.0, TOP5) < 95,
+   "m: with p95 none, the top mark is p90 and the total there ranks under 95")
 ok("The p95 mark rests on 2 windows" in md, "m: p95 on fewer than 3 windows is called rough")
-ok("up to 14 inch figures" in md and "at most 14" in rc.__doc__, "m: page header and docstring say how much more is published")
+ok("up to 19 inch figures" in md and "up to 10 without" in md and "19 of its 40 window totals" in md
+   and "most 19." in rc.__doc__ and "19 of its 40 window totals" in rc.__doc__,
+   "m: page header and docstring count the figures over both season sets")
 
 # the old figures are unchanged: a fixture run through main's script at 447074d (before the marks), values copied here
 OLD = {'3-day': {'all': [75, 49, 894, 24.0, 28.0, 30.0, 18, 10, 4, 29.0, 22.0],
@@ -444,6 +456,16 @@ with tempfile.TemporaryDirectory() as t:
             ok(got == want, f"m: {wk} {key}: figures as before the marks: {got}")
     out = "".join((t / "out" / f).read_text(encoding="utf-8") for f in ("resort_windows.md", "resort_windows.json"))
     ok(res["Gamma"]["3-day"]["all"]["percentile_marks"] and '"percentile_marks": {' in out, "m: fixture prints marks")
+    # marks for the all-seasons set only, in the page and the JSON, though the other set also has 40+ windows here
+    md, js = ((t / "out" / f).read_text(encoding="utf-8") for f in ("resort_windows.md", "resort_windows.json"))
+    for wk, r in json.loads(js)["resorts"]["Gamma"].items():
+        ok(r["all"]["percentile_marks"] and r["without_2025_26"]["n"] >= rc.MARKS_MIN_N
+           and not {"percentile_marks", "p95_rests_on"} & set(r["without_2025_26"]), f"m: {wk}: JSON marks, all seasons only")
+        sec = md.split(f"#### {wk}, without 2025")[1].split("\n#")[0]
+        ok("Season check" in sec and "ercentile mark" not in sec and "p95" not in sec, f"m: {wk}: page marks, all seasons only")
+        figs = [v for s in r.values() for k in ("cuts", "percentile_marks") for v in (s.get(k) or {}).values()] + \
+               [r[k][m] for k in ("all", "without_2025_26") for m in ("median_best", "median_third_best")]
+        ok(None not in figs and len(figs) - 1 == 19, f"m: {wk}: 19 inch figures over both sets (p90 is the rare cut)")
     leaked = [r["date"] for r in fx if r["date"] in out and r["date"] != "2026-12-20"]
     ok(not leaked and not rc.DATE_LIKE.search(out.replace("2026-12-20", "")), f"m: no dates in the output: {leaked[:3]}")
 
