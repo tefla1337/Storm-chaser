@@ -142,3 +142,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-20,jacksonhole-raymer,1.0,reported,47,,5:00am,2026-12-20,BTAC 5AM-5AM sheet Raymer 9360 (density blank),report,0.2
 2026-12-20,steamboat-summit,0,reported,32,17,5:00am,2026-12-20,Steamboat Daily Message (no new-snow line; summit base 32 vs 50 yesterday),report,
 2026-12-20,steamboat-mid,0,reported,19,17,5:00am,2026-12-20,Steamboat Daily Message (no new-snow line; mid base 19),report,
+2026-12-21,alta,0,reported,52,81,9:00am,2026-12-21,OpenSnow snow-report (front arriving; open % down from 93),report,
+2026-12-21,snowbird,0,reported,55,87,5:08am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,jacksonhole,1,reported,48,71,6:17am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,grandtarghee,1,reported,44,92,7:30am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,steamboat,0,reported,18,24,8:43am,2026-12-21,OpenSnow snow-report (mid-mountain),report,
+2026-12-21,winterpark,0,reported,20,32,5:06am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,arapahoebasin,0,reported,20,7,5:31am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,copper,0,reported,24,36,5:00am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,snowmass,0,reported,27,55,9:51am,2026-12-21,OpenSnow snow-report,report,
+2026-12-21,aspenhighlands,0,reported,33,88,9:30am,2026-12-21,OpenSnow snow-report (open % back to 88),report,
+2026-12-21,jacksonhole-rendezvous-bowl,1.0,reported,45,,5:00am,2026-12-21,BTAC 5AM-5AM sheet RBowl 9580 (density 12%),report,0.12
+2026-12-21,jacksonhole-raymer,0.1,reported,48,,5:00am,2026-12-21,BTAC 5AM-5AM sheet Raymer 9360 (density 10%),report,0.01
+2026-12-21,steamboat-summit,0,reported,31,17,5:00am,2026-12-21,Steamboat Daily Message (no new-snow line; summit base 31),report,
+2026-12-21,steamboat-mid,0,reported,18,17,5:00am,2026-12-21,Steamboat Daily Message (no new-snow line; mid base 18),report,

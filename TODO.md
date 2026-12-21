@@ -82,10 +82,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Fri Dec 18:** Aspen station save (`obs` `aspen/`): confirm a save every day with no gap lines in
       `aspen/log.csv`; then source the positions and heights of Timberline, Mid Alt, Cloud 9 and N.Woods and
       confirm the page's clock before anything is scored (`IMPROVE.md`).
-- [ ] **Mon Dec 21 (morning scan):** open `live/colorado-2026-12-22.md` from the brief's call before the front
-      (Tue 12/22 is the pick and had no `live/` file on Dec 20; `IMPROVE.md`, Dec 20 review).
-- [ ] **Thu Dec 24:** verify Colorado Tue–Wed Dec 22–23 (Tue and Wed morning reports). Read Steamboat summit
-      as the fourth big-day case (`IMPROVE.md`, "three biggest days").
+- [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
+      Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Before Mar 14 2027 (daylight time):** log the Alta Utah Snow Ensemble text page's Last-Modified in `plumes`
       `publish-times.csv` (one line in `fetch_utah_text.py`) and drop as-of pairs whose run posted after the issue time
