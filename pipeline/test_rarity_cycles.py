@@ -184,7 +184,7 @@ s1 = rc.summarise([win(2020, D(2021, 1, d), t) for d, t in ((1, 30), (5, 20), (9
 ok(type(s1["median_best"]) is float and s1["median_best"] == 30.0, "h: odd-count medians are floats too")
 ok(s["season_check_left_out"] == ["2022\u201323"], "h: season with <3 listed as left out")
 
-# --- forecast use (rule 7, not wired) ---
+# --- forecast use (rule 7; no code calls window_for, the scan applies it by hand) ---
 ok([rc.window_for(n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 12)] == [3, 3, 3, 5, 5, 7, 7, 7, 7],
    "fc: 1-3 days -> W3, 4-5 -> W5, 6-7 -> W7, longer -> its best 7-day stretch against W7")
 try:
