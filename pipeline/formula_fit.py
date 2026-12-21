@@ -16,15 +16,20 @@ only (the loaders it reuses read CSV); no network.
                                                        block (PACKET_BLOCK_SCHEMA) and one frozen set only; refuses a
                                                        season that is not a batch 2 season exactly as written
                                                        ("2024-25"), and any set but the one lacking that season.
-  diagnose --rd RD --replay RPD [--main MAIN] [--private DIR] (--check | --reviewed --out OUT)
-                                                       research/PLAN.md §9 (big-day under-call), steps 0 and 1.
+  diagnose --rd RD --replay RPD [--main MAIN] [--private DIR] (--check | --reviewed --out OUT) [--s1]
+                                                       research/PLAN.md §9 (big-day under-call), steps 0, 1 and 2.
                                                        --check prints counts and a yes or no per bound only; the run
                                                        writes aggregates, a sha256 manifest and the outcome to OUT
                                                        (for replay-data bigday/). Both refuse without DIR's two files;
                                                        the run refuses without --reviewed, and stops (outcome 3) when
                                                        pool A does not reproduce formula-v1. RPD = a checkout of
-                                                       replay-data (formula/summary.md, replay/, batch2/). S1 (step 2)
-                                                       is not built.
+                                                       replay-data (formula/summary.md, replay/, batch2/).
+                                                       With --s1 (step 2): --check --s1 prints S1's fold sizes (counts
+                                                       only, for the ten verdict cells, no flag); --reviewed --s1 --out
+                                                       OUT redoes step 1 on the same data, refuses unless it names
+                                                       outcome 2, fits S1 on the flagged cells and runs the held-out
+                                                       check, and writes s1.md, s1.csv and s1_script.sha256 beside
+                                                       step 1's files, rehashing every file in OUT into manifest.json.
 RD = a checkout of research-data (blend/asnow, blend/core, backtest/prev, hrrr, rendezvous-bowl); MAIN = a checkout of this repo
 (pipeline/obs.json, research/hrrr_points.json); DIR = the untracked private/ folder (CLAUDE.md): resort_daily_snow.csv
 and resort_daily_snow_wy_ut.csv, read with replay.read_resort (estimated=no is a report; anything else, or a blank,
@@ -1863,7 +1868,7 @@ def run_records(d, flags):
                     lab = label_of(c["rows"], c["units"], c.get("ci"))
                     rec["label"] = lab
                     # under 20 rows the season result is withheld here too (counts only): None prints "unavailable"
-                    verdict.append({"cell": f"{scope} {lk}", "label": lab,
+                    verdict.append({"cell": f"{scope} {lk}", "site": scope, "lead": lead, "label": lab,
                                     "season_passes": sc["passes"] if "median" in c else None})
                 else:
                     rec, _ = cell_record("A", "archive raw NBM", scope, lk, cell, "2022-23 to 2025-26", items,
@@ -1981,8 +1986,304 @@ def write_text(path, text):
         fh.write(text)
 
 
+# ================================================================ diagnose --s1 (research/PLAN.md §9 step 2, S1)
+# Fixed in PLAN §9 before any result ("Step 2, only under outcome 2. One candidate, S1"). Readings that are not literal
+# are marked READ S1-n (listed in the PR):
+# READ S1-1: "counting season" = a season that counts in step 1's season check on the full cell's B6 rows (10+ rows
+#   from 3+ blocks); only those are left out in turn. A season that does not count is never left out: its rows train
+#   every fold and give no held-out row.
+# READ S1-2: a fold's flag = that cell's own step-1 flag (label "low" from the same median-Q interval, seed and label
+#   bar, and the season check passing) computed on the fold's training rows only; the ten-cell outcome is not named
+#   again inside a fold.
+# READ S1-3: T = rows' differences averaged within a §8 block, then the plain mean over blocks (as §7's T averages
+#   within a replay first); 90% interval = band_score.boot over those blocks (10,000 resamples, seed 20261221).
+# READ S1-4: a season's estimate is the same statistic on that season's held-out B6 rows; "three or four count" =
+#   at least three seasons held out; an estimate of exactly 0 (a fold that kept raw NBM) is not above 0.
+# READ S1-5: the M-row condition is read on the held-out M rows with each fold's own s (raw NBM in an unflagged fold).
+#   Under 20 M rows, or no interval (one block), the condition cannot be read and the result is C, never A.
+# READ S1-6: B6's pooled T under 20 rows, or with no interval, prints counts only and reads C.
+# READ S1-7: the fit is §8's search (coord_search): grid 1.00 to 2.00 in 0.05 steps from s = 1.0, a tie keeps the
+#   current value, else the lowest; loss = sum of |R − N'| (fsum) over the training seasons' M and B6 rows of the
+#   site and lead (cells set by N). B12 rows and rows under 3" never enter the fit.
+# READ S1-8: the full-set s (all four fit seasons) is printed as the number a rule card would carry; the folds' s are
+#   the check's. The full set's flag must equal step 1's verdict (asserted).
+# READ S1-9: --s1 runs only when step 1's logic on the same data names outcome 2 (else refused, nothing written); a
+#   manifest.json already in OUT naming another outcome is refused too. A reproduction mismatch stops without writing
+#   (step 1's summary.md is never overwritten).
+# READ S1-10: manifest.json keeps step 1's version and outcome, hashes every file in OUT (check.txt included when it
+#   is there) and adds an "s1" block (version, result per cell).
+# READ S1-11: "Against the forecaster": batch 2's forecaster rows at the site and lead whose own most likely is in B6,
+#   counts only (rows, clusters, sensitivity rows) with the leak caveat; §9 names no statistic and no result needs it.
+S1_VERSION = "bigday-s1-v1"
+S1_FROM, S1_FULL, S1_UNDER = 3.0, 6.0, 12.0     # ramp from 3", full s from 6", nothing applied at 12"+
+S1_BOUNDS = (1.0, 2.0)
+S1_FIT_CELLS = ("M", "B6")
+S1_TEXT = {
+    "A": "Pass (A): T's interval wholly below 0, no counting season's estimate above 0 (three or four count), and on M "
+         "rows T's interval not wholly above 0. Supports one proposal: a `working` rule card in "
+         "playbook/model-trust.md's site section, naming the stake, rechecked live; never a silent change.",
+    "B": "Fail (B): T's interval holds 0 or lies above it. Closed for this site and lead; the evidence goes to the odds "
+         "decision.",
+    "C": "Not decided (C): a description.",
+}
+S1_LEAK = LEAK_CAVEAT.split(";")[0]      # the caveat without step 1's "printed again below"
+S1_COLS = ["kind", "site", "lead", "set", "rows", "blocks", "m_rows", "m_blocks", "fit_rows", "label", "season_check",
+           "flagged", "s", "t_in", "ci_lo", "ci_hi", "result", "note"]
+
+
+def s1_n(n, s):
+    """S1: N' = N × (1 + (s − 1) × min(1, (N − 3) ÷ 3)) for N of 3" to under 12"; N unchanged outside."""
+    if S1_FROM <= n < S1_UNDER:
+        return n * (1 + (s - 1) * min(1.0, (n - S1_FROM) / (S1_FULL - S1_FROM)))
+    return n
+
+
+def s1_fit(items):
+    """One s on the items' M and B6 rows (cells set by N), by absolute error on §8's grid, held in 1.0 to 2.0."""
+    rows = [x for x in items if x["cell"] in S1_FIT_CELLS]
+    if not rows:
+        return None
+    p, _ = coord_search(["s"], {"s": grid(*S1_BOUNDS)}, {"s": S1_BOUNDS[0]}, {"s": range(len(rows))},
+                        lambda i, q: abs(rows[i]["R"] - s1_n(rows[i]["F"], q["s"])))
+    return p["s"]
+
+
+def cell_flag(b6):
+    """Step 1's flag on one site and lead's B6 rows: (flagged, label, season check). Same statistics as run_records."""
+    c = cell_stats(b6, CELL_BAR["B6"])
+    lab = label_of(c["rows"], c["units"], c.get("ci"))
+    sc = season_check(b6)
+    return lab == "low" and sc["passes"], lab, sc
+
+
+def t_block_mean(groups):
+    return math.fsum(math.fsum(g_) / len(g_) for g_ in groups) / len(groups)
+
+
+def t_stat(rows, interval=True):
+    """T over rows carrying "d" (|R − N'| − |R − N|) and "unit": rows averaged within a block, then the mean over
+    blocks; 90% interval from block resamples. Counts always; the estimate and interval only at 20+ rows (printed),
+    the estimate alone with interval=False (the season condition)."""
+    units = {}
+    for x in rows:
+        units.setdefault(x["unit"], []).append(x["d"])
+    out = {"rows": len(rows), "blocks": len(units), "t": None, "ci": None}
+    if not units:
+        return out
+    out["t"] = t_block_mean(list(units.values()))
+    if interval and len(rows) >= THIN_ROWS:
+        import band_score as bsc
+        out["ci"] = bsc.boot(units, t_block_mean, seed=DIAG_SEED, n=DIAG_BOOT)
+    return out
+
+
+def s1_fold(items, season):
+    """One fold: (flagged, label, season check, s) from the rows of every season but `season` (training only); s is
+    None when the fold does not flag the cell (raw NBM is kept for the left-out season)."""
+    train = [x for x in items if x["season"] != season]
+    flagged, lab, sc = cell_flag([x for x in train if x["cell"] == "B6"])
+    return flagged, lab, sc, (s1_fit(train) if flagged else None)
+
+
+def s1_cell(items):
+    """S1 on one site and lead: items = pool A fit rows (a_items) of that site and lead, every cell. An unflagged cell
+    gets no s and no check. Else: the full set's s, then each counting season left out in turn, the flag and the fit
+    redone on the training seasons only; an unflagged fold keeps raw NBM for its season."""
+    b6 = [x for x in items if x["cell"] == "B6"]
+    flagged, lab, sc = cell_flag(b6)
+    res = {"flagged": flagged, "label": lab, "s": None, "fit_rows": 0, "folds": [], "seasons_out": [],
+           "not_out": sorted({x["season"] for x in b6} - set(sc["counting"])), "result": None}
+    if not flagged:
+        return res
+    res["s"] = s1_fit(items)
+    res["fit_rows"] = sum(1 for x in items if x["cell"] in S1_FIT_CELLS)
+    held = {"B6": [], "M": []}
+    for sn in sc["counting"]:
+        train = [x for x in items if x["season"] != sn]
+        test = [x for x in items if x["season"] == sn and x["cell"] in held]
+        tb6 = [x for x in train if x["cell"] == "B6"]
+        f_flag, f_lab, f_sc, s = s1_fold(items, sn)
+        for x in test:
+            np_ = s1_n(x["F"], s) if s is not None else x["F"]
+            held[x["cell"]].append({"unit": x["unit"], "season": sn, "d": abs(x["R"] - np_) - abs(x["R"] - x["F"])})
+        hb = [x for x in test if x["cell"] == "B6"]
+        hm = [x for x in test if x["cell"] == "M"]
+        res["folds"].append({"season": sn, "flagged": f_flag, "label": f_lab, "season_passes": f_sc["passes"], "s": s,
+                             "train_b6": (len(tb6), len({x["unit"] for x in tb6})),
+                             "fit_rows": sum(1 for x in train if x["cell"] in S1_FIT_CELLS) if f_flag else 0,
+                             "held_b6": (len(hb), len({x["unit"] for x in hb})),
+                             "held_m": (len(hm), len({x["unit"] for x in hm}))})
+    res["t_b6"] = t_stat(held["B6"])
+    res["t_m"] = t_stat(held["M"])
+    for sn in sc["counting"]:
+        st = t_stat([x for x in held["B6"] if x["season"] == sn], interval=False)
+        res["seasons_out"].append((sn, st))
+    res["n_flagged"] = sum(1 for f in res["folds"] if f["flagged"])
+    res["result"] = s1_result(res["n_flagged"], res["t_b6"], res["t_m"], res["seasons_out"])
+    return res
+
+
+def s1_result(n_flagged, t_b6, t_m, seasons_out):
+    """PLAN §9 step 2's A, B or C. No fold flagged: C, never B (T is 0 by construction; nothing was tested)."""
+    if n_flagged == 0:
+        return "C"
+    ci = t_b6["ci"]
+    if t_b6["rows"] < THIN_ROWS or ci is None:
+        return "C"
+    if ci[1] >= 0:                       # holds 0 or lies above it
+        return "B"
+    seasons_ok = len(seasons_out) >= 3 and all(st["t"] is not None and st["t"] <= 0 for _, st in seasons_out)
+    m_ok = t_m["rows"] >= THIN_ROWS and t_m["ci"] is not None and not t_m["ci"][0] > 0
+    return "A" if seasons_ok and m_ok else "C"
+
+
+def s1_items(d, site, lead):
+    return [x for x in a_items(d["fit"]) if x["site"] == site and x["lead"] == lead]
+
+
+def s1_check_lines(d):
+    """--check --s1: S1's fold sizes for the ten verdict cells, counts only (no flag, which needs rates)."""
+    L = [f"# diagnose --check --s1 ({S1_VERSION}; research/PLAN.md §9 step 2): counts only", "",
+         "Pool A rows (2022-23 to 2025-26) at each verdict site and lead; a season counts (and is left out in turn) "
+         f"with {COUNT_ROWS}+ B6 rows from {COUNT_BLOCKS}+ blocks. Whether a cell or a fold is flagged needs rates and "
+         "is not printed here.", "",
+         "site | lead | season left out | counts | held-out B6 rows / blocks | held-out M rows / blocks | training B6 "
+         "rows / blocks | training M + B6 rows (fit rows)"]
+    for site in VERDICT_SITES:
+        for lead in LEADS:
+            its = s1_items(d, site, lead)
+            for sn in FIT_SEASONS:
+                hb = [x for x in its if x["season"] == sn and x["cell"] == "B6"]
+                hm = [x for x in its if x["season"] == sn and x["cell"] == "M"]
+                tb = [x for x in its if x["season"] != sn and x["cell"] == "B6"]
+                counts = len(hb) >= COUNT_ROWS and len({x["unit"] for x in hb}) >= COUNT_BLOCKS
+                L.append(f"{site} | {lead} | {sn} | {'yes' if counts else 'no'} | {len(hb)} / "
+                         f"{len({x['unit'] for x in hb})} | {len(hm)} / {len({x['unit'] for x in hm})} | {len(tb)} / "
+                         f"{len({x['unit'] for x in tb})} | "
+                         f"{sum(1 for x in its if x['season'] != sn and x['cell'] in S1_FIT_CELLS)}")
+    return L
+
+
+def s1_forecaster(d, site, lead):
+    """READ S1-11: batch 2 forecaster rows at the site and lead in B6 by their own most likely, counts only."""
+    rows, _, _ = d["C"]["batch 2 forecaster"]
+    lk = lead_key(lead, len(MORNINGS[lead]))
+    xs = [x for x in rows if x["site"] == site and x["lead_key"] == lk and x["cell"] == "B6"]
+    return len(xs), len({x["unit"] for x in xs}), sum(1 for x in xs if x["keep"])
+
+
+def s1_records(site, lead, r, fc):
+    base = {k: "" for k in S1_COLS}
+    base.update(site=site, lead=f"lead {lead}")
+    recs = [dict(base, kind="cell", set="2022-23 to 2025-26", label=r["label"], flagged="yes" if r["flagged"] else "no",
+                 s=f2(r["s"]), fit_rows=r["fit_rows"], result=r["result"] or "",
+                 note=f"folds flagged {r['n_flagged']} of {len(r['folds'])}" if r["flagged"] else "not flagged: no s")]
+    for f in r["folds"]:
+        recs.append(dict(base, kind="fold", set=f"{f['season']} left out", rows=f["held_b6"][0], blocks=f["held_b6"][1],
+                         m_rows=f["held_m"][0], m_blocks=f["held_m"][1], fit_rows=f["fit_rows"], label=f["label"],
+                         season_check="passes" if f["season_passes"] else "fails",
+                         flagged="yes" if f["flagged"] else "no", s=f2(f["s"]),
+                         note=f"training B6 {f['train_b6'][0]} rows / {f['train_b6'][1]} blocks"
+                         + ("" if f["flagged"] else "; raw NBM kept for this season")))
+    for name, t in (("T, B6 held-out rows", r.get("t_b6")), ("T, M held-out rows", r.get("t_m"))):
+        if t is None:
+            continue
+        thin = t["rows"] < THIN_ROWS
+        ci = t["ci"] or (None, None)
+        recs.append(dict(base, kind="t", set=name, rows=t["rows"], blocks=t["blocks"],
+                         t_in="" if thin else f2(t["t"]), ci_lo="" if thin else f2(ci[0]),
+                         ci_hi="" if thin else f2(ci[1]), note="counts only" if thin else
+                         ("" if t["ci"] else "no interval: one block")))
+    for sn, st in r["seasons_out"]:
+        thin = st["rows"] < THIN_ROWS
+        recs.append(dict(base, kind="t season", set=sn, rows=st["rows"], blocks=st["blocks"],
+                         t_in="" if thin else f2(st["t"]), note="counts only" if thin else "description"))
+    if r["seasons_out"] and r["t_b6"]["rows"] >= THIN_ROWS:
+        above = sum(1 for _, st in r["seasons_out"] if st["t"] is not None and st["t"] > 0)
+        recs.append(dict(base, kind="season condition", set="counting seasons", rows=len(r["seasons_out"]),
+                         note=f"{above} with an estimate above 0"))
+    recs.append(dict(base, kind="forecaster", set="batch 2 forecaster, B6 by its own most likely", rows=fc[0],
+                     blocks=fc[1], note=f"storm clusters; sensitivity rows {fc[2]}; counts only; {S1_LEAK}"))
+    return recs
+
+
+def s1_summary(cells):
+    L = [f"# Big-day under-call: S1's fit and held-out check ({S1_VERSION})", "",
+         "research/PLAN.md §9 step 2, run because step 1's logic on the same data names outcome 2; the cells are the "
+         "ones it flags. Aggregates only: no row, date, residual or observed amount; under 20 rows, counts only.",
+         "S1: N' = N × (1 + (s − 1) × min(1, (N − 3) ÷ 3)) for N of 3\" to under 12\", N unchanged outside; one s per "
+         "flagged cell in 1.0 to 2.0 (§8's grid, 0.05 steps), fitted by absolute error on the cell's M and B6 rows.",
+         "Held-out check: each counting season left out in turn; the flag (step 1's label and season check) and the fit "
+         "redone on the training seasons only; a fold that does not flag the cell keeps raw NBM for its season. T = mean "
+         "over §8 blocks (rows averaged within a block) of |R − N'| minus |R − N| on held-out B6 rows, in inches; 90% "
+         "interval from 10,000 block resamples, seed 20261221. Negative T: S1 closer than raw NBM.", ""]
+    for site, lead, r, recs in cells:
+        L += [f"## {site} lead {lead}: {r['result']}", "", S1_TEXT[r["result"]], "",
+              f"Full set (2022-23 to 2025-26): s = {f2(r['s'])}, fitted on {r['fit_rows']} M and B6 rows. "
+              f"Folds flagged: {r['n_flagged']} of {len(r['folds'])}."
+              + (f" Seasons not left out (they do not count): {', '.join(r['not_out'])}." if r["not_out"] else ""), "",
+              "| season left out | held-out B6 rows / blocks | held-out M rows / blocks | training label | training "
+              "season check | flagged | s | note |", "|---|---|---|---|---|---|---|---|"]
+        L += [f"| {x['set']} | {x['rows']} / {x['blocks']} | {x['m_rows']} / {x['m_blocks']} | {x['label']} | "
+              f"{x['season_check']} | {x['flagged']} | {x['s'] or 'none'} | {x['note']} |"
+              for x in recs if x["kind"] == "fold"]
+        L.append("")
+        for x in recs:
+            if x["kind"] == "t":
+                val = "counts only" if x["note"] == "counts only" else (
+                    f"{x['t_in']} [{x['ci_lo']}, {x['ci_hi']}]" if x["ci_lo"] else f"{x['t_in']} ({x['note']})")
+                L.append(f"- {x['set']}: {val} ({x['rows']} rows, {x['blocks']} blocks)")
+            elif x["kind"] == "t season":
+                val = "counts only" if x["note"] == "counts only" else f"{x['t_in']} (description)"
+                L.append(f"- T by season, {x['set']}: {val} ({x['rows']} rows, {x['blocks']} blocks)")
+            elif x["kind"] == "season condition":
+                L.append(f"- Counting seasons left out: {x['rows']}; {x['note']}.")
+            elif x["kind"] == "forecaster":
+                L.append(f"- Against the forecaster ({x['set']}): {x['rows']} rows with a report in {x['blocks']} "
+                         f"{x['note']}.")
+        L.append("")
+    return "\n".join(L)
+
+
+def cmd_s1(d, verdict, outcome, out, stdout):
+    """--reviewed --s1: S1 on the cells step 1's logic flags on this data; files beside step 1's, manifest rehashed."""
+    if outcome != 2:
+        raise SystemExit(f"refused: step 1's logic names outcome {outcome} on this data; S1 runs only under outcome 2 "
+                         "(research/PLAN.md §9); nothing written")
+    man_path = out / "manifest.json"
+    old = json.loads(man_path.read_text(encoding="utf-8")) if man_path.exists() else None
+    if old is not None and old.get("outcome") != outcome:
+        raise SystemExit(f"refused: {man_path} names outcome {old.get('outcome')}, this run {outcome}; nothing written")
+    flagged = [(c["site"], c["lead"]) for c in verdict if c["label"] == "low" and c["season_passes"]]
+    cells, recs = [], []
+    for site, lead in flagged:
+        r = s1_cell(s1_items(d, site, lead))
+        if not r["flagged"]:
+            raise RuntimeError(f"S1: {site} lead {lead} is flagged by step 1 but not by cell_flag")
+        rs = s1_records(site, lead, r, s1_forecaster(d, site, lead))
+        cells.append((site, lead, r, rs))
+        recs += rs
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(S1_COLS)
+    w.writerows([[x[k] for k in S1_COLS] for x in recs])
+    files = {"s1.md": s1_summary(cells), "s1.csv": buf.getvalue(),
+             "s1_script.sha256": sha256_bytes(pathlib.Path(__file__).read_bytes()) + "  pipeline/formula_fit.py\n"}
+    for name, text in files.items():
+        write_text(out / name, text)
+    man = dict(old) if old is not None else {"version": DIAG_VERSION, "outcome": outcome}
+    man["files"] = {p.name: sha256_bytes(p.read_bytes()) for p in sorted(out.iterdir())
+                    if p.is_file() and p.name != "manifest.json"}
+    man["s1"] = {"version": S1_VERSION, "result": {f"{s} lead {ld}": r["result"] for s, ld, r, _ in cells}}
+    write_text(man_path, dump(man))
+    print(f"wrote {len(files)} S1 files to {out} and rehashed manifest.json; "
+          + "; ".join(f"{s} lead {ld}: {r['result']} ({r['n_flagged']} of {len(r['folds'])} folds flagged)"
+                      for s, ld, r, _ in cells), file=stdout)
+
+
 def cmd_diagnose(a, stdout=None):
     stdout = stdout or sys.stdout
+    s1 = getattr(a, "s1", False)
     if a.check and a.reviewed:
         raise SystemExit("refused: diagnose runs one mode at a time (--check, or --reviewed)")
     if not a.check and not a.reviewed:
@@ -1992,10 +2293,17 @@ def cmd_diagnose(a, stdout=None):
     rep = read_reports(a.private)
     d = diag_data(a, rep)
     if a.check:
-        print("\n".join(check_lines(d)), file=stdout)
+        print("\n".join(s1_check_lines(d) if s1 else check_lines(d)), file=stdout)
         return
     bl, reproduced, flags = bounds(d)
     out = pathlib.Path(a.out)
+    if not reproduced and s1:
+        raise SystemExit("stopped: pool A does not reproduce formula-v1 (bound 1); S1 not run, nothing written")
+    if s1:
+        _, verdict = run_records(d, flags)
+        outcome, _ = name_outcome(verdict, reproduced)
+        cmd_s1(d, verdict, outcome, out, stdout)
+        return
     if not reproduced:
         text = (f"# Big-day under-call ({DIAG_VERSION})\n\nOutcome 3: reproduction mismatch (bound 1). "
                 f"{OUTCOME_TEXT[3]} Nothing else is computed.\n")
@@ -2045,6 +2353,8 @@ def main(argv=None):
     g_.add_argument("--check", action="store_true", help="step 0: counts only")
     g_.add_argument("--reviewed", action="store_true", help="step 1: the diagnosis, after the check is reviewed")
     g_.add_argument("--out", help=f"the run's output folder (for replay-data {DIAG_FOLDER}/)")
+    g_.add_argument("--s1", action="store_true", help="step 2 (S1): with --check, fold sizes (counts only); with "
+                                                       "--reviewed --out, the fit and held-out check beside step 1")
     a = ap.parse_args(argv)
     {"coverage": cmd_coverage, "fit": cmd_fit, "apply": cmd_apply, "diagnose": cmd_diagnose}[a.cmd](a)
 
