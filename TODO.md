@@ -12,7 +12,7 @@ item when it's done (CLAUDE.md, "One home per fact").
       shows). **Design and code merged (PRs 90, 91); the run is done (`replay-data` `bigday/`, 0c3cf00) and named
       §9's outcome 2 ("A site-specific under-call": two cells low, Jackson Hole lead 2 and Grand Targhee lead 2; lead 2
       is not shown clean elsewhere, see the page's weakness 9); the reading
-      (`research/backtest.md`, "Big-day under-call") is in review. Nothing in a brief changes.** §9 step 2: S1's fit and
+      (`research/backtest.md`, "Big-day under-call") is merged (PR 92). Nothing in a brief changes.** §9 step 2: S1's fit and
       held-out check is coded (`formula_fit.py diagnose --reviewed --s1 --out OUT`, branch `claude/bigday-s1-1`) and in
       review (full); after merge, `--check --s1` then the run on Aybars's PC (resort snow history in `private/`) into
       `bigday/`, and its reading. A pass supports one `working` rule-card proposal.

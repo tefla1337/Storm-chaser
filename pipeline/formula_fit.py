@@ -29,7 +29,8 @@ only (the loaders it reuses read CSV); no network.
                                                        OUT redoes step 1 on the same data, refuses unless it names
                                                        outcome 2, fits S1 on the flagged cells and runs the held-out
                                                        check, and writes s1.md, s1.csv and s1_script.sha256 beside
-                                                       step 1's files, rehashing every file in OUT into manifest.json.
+                                                       step 1's files (refused unless they match step 1's
+                                                       manifest.json), rehashing every file in OUT into manifest.json.
 RD = a checkout of research-data (blend/asnow, blend/core, backtest/prev, hrrr, rendezvous-bowl); MAIN = a checkout of this repo
 (pipeline/obs.json, research/hrrr_points.json); DIR = the untracked private/ folder (CLAUDE.md): resort_daily_snow.csv
 and resort_daily_snow_wy_ut.csv, read with replay.read_resort (estimated=no is a report; anything else, or a blank,
@@ -2010,8 +2011,9 @@ def write_text(path, text):
 # READ S1-9: --s1 runs only when step 1's logic on the same data names outcome 2 (else refused, nothing written); a
 #   manifest.json already in OUT naming another outcome is refused too. A reproduction mismatch stops without writing
 #   (step 1's summary.md is never overwritten).
-# READ S1-10: manifest.json keeps step 1's version and outcome, hashes every file in OUT (check.txt included when it
-#   is there) and adds an "s1" block (version, result per cell).
+# READ S1-10: OUT must hold step 1's manifest.json (listing summary.md, version bigday-v1, outcome 2), and every file
+#   it lists (S1's own files aside) must match its hash, else refused, nothing written. manifest.json then keeps step
+#   1's version and outcome, hashes every file in OUT (check.txt included when it is there) and adds an "s1" block.
 # READ S1-11: "Against the forecaster": batch 2's forecaster rows at the site and lead whose own most likely is in B6,
 #   counts only (rows, clusters, sensitivity rows) with the leak caveat; §9 names no statistic and no result needs it.
 S1_VERSION = "bigday-s1-v1"
@@ -2027,6 +2029,7 @@ S1_TEXT = {
     "C": "Not decided (C): a description.",
 }
 S1_LEAK = LEAK_CAVEAT.split(";")[0]      # the caveat without step 1's "printed again below"
+S1_FILES = ("s1.md", "s1.csv", "s1_script.sha256")
 S1_COLS = ["kind", "site", "lead", "set", "rows", "blocks", "m_rows", "m_blocks", "fit_rows", "label", "season_check",
            "flagged", "s", "t_in", "ci_lo", "ci_hi", "result", "note"]
 
@@ -2119,22 +2122,42 @@ def s1_cell(items):
         st = t_stat([x for x in held["B6"] if x["season"] == sn], interval=False)
         res["seasons_out"].append((sn, st))
     res["n_flagged"] = sum(1 for f in res["folds"] if f["flagged"])
-    res["result"] = s1_result(res["n_flagged"], res["t_b6"], res["t_m"], res["seasons_out"])
+    res["result"], res["why"] = s1_decide(res["n_flagged"], res["t_b6"], res["t_m"], res["seasons_out"])
     return res
 
 
 def s1_result(n_flagged, t_b6, t_m, seasons_out):
     """PLAN §9 step 2's A, B or C. No fold flagged: C, never B (T is 0 by construction; nothing was tested)."""
+    return s1_decide(n_flagged, t_b6, t_m, seasons_out)[0]
+
+
+def s1_decide(n_flagged, t_b6, t_m, seasons_out):
+    """s1_result's letter and the condition that set it (printed in s1.md)."""
     if n_flagged == 0:
-        return "C"
+        return "C", "no fold flagged the cell, so nothing was applied to a held-out season"
     ci = t_b6["ci"]
-    if t_b6["rows"] < THIN_ROWS or ci is None:
-        return "C"
+    if t_b6["rows"] < THIN_ROWS:
+        return "C", f"under {THIN_ROWS} held-out B6 rows"
+    if ci is None:
+        return "C", "no interval on the held-out B6 rows (one block)"
     if ci[1] >= 0:                       # holds 0 or lies above it
-        return "B"
+        return "B", "T's interval on the held-out B6 rows holds 0 or lies above it"
     seasons_ok = len(seasons_out) >= 3 and all(st["t"] is not None and st["t"] <= 0 for _, st in seasons_out)
     m_ok = t_m["rows"] >= THIN_ROWS and t_m["ci"] is not None and not t_m["ci"][0] > 0
-    return "A" if seasons_ok and m_ok else "C"
+    if seasons_ok and m_ok:
+        return "A", ("T's interval on the held-out B6 rows lies below 0, no counting season's estimate is above 0 "
+                     f"({len(seasons_out)} count), and on M rows T's interval is not wholly above 0")
+    why = []
+    if len(seasons_out) < 3:
+        why.append(f"only {len(seasons_out)} counting season(s) held out (three or four needed)")
+    above = sum(1 for _, st in seasons_out if st["t"] is None or st["t"] > 0)
+    if above:
+        why.append(f"{above} counting season(s) with an estimate above 0")
+    if t_m["rows"] < THIN_ROWS or t_m["ci"] is None:
+        why.append(f"the M line cannot be read (under {THIN_ROWS} held-out M rows, or one block)")
+    elif t_m["ci"][0] > 0:
+        why.append("on M rows T's interval lies wholly above 0")
+    return "C", "T's interval on the held-out B6 rows lies below 0, but " + "; ".join(why)
 
 
 def s1_items(d, site, lead):
@@ -2219,6 +2242,7 @@ def s1_summary(cells):
          "interval from 10,000 block resamples, seed 20261221. Negative T: S1 closer than raw NBM.", ""]
     for site, lead, r, recs in cells:
         L += [f"## {site} lead {lead}: {r['result']}", "", S1_TEXT[r["result"]], "",
+              f"Why {r['result']}: {r['why']}.", "",
               f"Full set (2022-23 to 2025-26): s = {f2(r['s'])}, fitted on {r['fit_rows']} M and B6 rows. "
               f"Folds flagged: {r['n_flagged']} of {len(r['folds'])}."
               + (f" Seasons not left out (they do not count): {', '.join(r['not_out'])}." if r["not_out"] else ""), "",
@@ -2252,8 +2276,16 @@ def cmd_s1(d, verdict, outcome, out, stdout):
                          "(research/PLAN.md §9); nothing written")
     man_path = out / "manifest.json"
     old = json.loads(man_path.read_text(encoding="utf-8")) if man_path.exists() else None
-    if old is not None and old.get("outcome") != outcome:
-        raise SystemExit(f"refused: {man_path} names outcome {old.get('outcome')}, this run {outcome}; nothing written")
+    if old is None or "summary.md" not in (old.get("files") or {}):
+        raise SystemExit(f"refused: {out} holds no step-1 manifest (manifest.json listing summary.md); S1 writes beside "
+                         "step 1's files only; nothing written")
+    if old.get("version") != DIAG_VERSION or old.get("outcome") != outcome:
+        raise SystemExit(f"refused: {man_path} names {old.get('version')}, outcome {old.get('outcome')}; this run "
+                         f"{DIAG_VERSION}, outcome {outcome}; nothing written")
+    for name, h in sorted(old["files"].items()):          # step 1's files must be as its manifest hashed them
+        p = out / name
+        if name not in S1_FILES and (not p.is_file() or sha256_bytes(p.read_bytes()) != h):
+            raise SystemExit(f"refused: {p} is missing or differs from the hash in {man_path}; nothing written")
     flagged = [(c["site"], c["lead"]) for c in verdict if c["label"] == "low" and c["season_passes"]]
     cells, recs = [], []
     for site, lead in flagged:
@@ -2267,11 +2299,11 @@ def cmd_s1(d, verdict, outcome, out, stdout):
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(S1_COLS)
     w.writerows([[x[k] for k in S1_COLS] for x in recs])
-    files = {"s1.md": s1_summary(cells), "s1.csv": buf.getvalue(),
-             "s1_script.sha256": sha256_bytes(pathlib.Path(__file__).read_bytes()) + "  pipeline/formula_fit.py\n"}
+    files = dict(zip(S1_FILES, (s1_summary(cells), buf.getvalue(),
+                                sha256_bytes(pathlib.Path(__file__).read_bytes()) + "  pipeline/formula_fit.py\n")))
     for name, text in files.items():
         write_text(out / name, text)
-    man = dict(old) if old is not None else {"version": DIAG_VERSION, "outcome": outcome}
+    man = dict(old)
     man["files"] = {p.name: sha256_bytes(p.read_bytes()) for p in sorted(out.iterdir())
                     if p.is_file() and p.name != "manifest.json"}
     man["s1"] = {"version": S1_VERSION, "result": {f"{s} lead {ld}": r["result"] for s, ld, r, _ in cells}}

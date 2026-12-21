@@ -942,6 +942,22 @@ check(f_base[0] == f_alt[0] is True and f_base[1] == f_alt[1] and f_base[3] == f
       and f_base[2]["counting"] == f_alt[2]["counting"] == ["2022-23", "2023-24", "2024-25"]
       and not f_other[0] and f_other[3] is None,
       "S1: a fold's flag and fit never use its left-out season (changing it moves nothing; kept in, it unflags)")
+# a season that would move the fit if read: 2025-26 holds 90 B6 rows wanting s 1.75 and the cell's only M rows
+not25 = [s for s in ff.FIT_SEASONS if s != "2025-26"]
+lk = ff.s1_cell(s1fx(b6=20, blocks=8, seasons=not25) + s1fx(b6=90, blocks=8, r=14.0, m=20, seasons=("2025-26",)))
+f25 = next(f for f in lk["folds"] if f["season"] == "2025-26")
+check(lk["s"] == 1.75 and f25["flagged"] and f25["s"] == 1.25 and abs(lk["t_m"]["t"] + 1 / 3) < 1e-9,
+      "S1: a fold fits on its training seasons only (s 1.25 left out, 1.75 on all) and its held-out M rows get the "
+      "fold's s (T on M -1/3\"; the full-set s would give 0)")
+check(ff.s1_fit(s1fx(b6=10, m=100, m_r=6.0)) == 2.0
+      and ff.s1_fit([x for x in s1fx(b6=10, m=100, m_r=6.0) if x["cell"] == "B6"]) == 1.25,
+      "S1: the fit reads M rows as well as B6 (M rows here pull s to 2.0; B6 alone gives 1.25)")
+not22 = [s for s in ff.FIT_SEASONS if s != "2022-23"]
+nc = ff.s1_cell(s1fx(b6=5, seasons=("2022-23",)) + s1fx(b6=20, blocks=8, m=20, seasons=not22))
+check(nc["flagged"] and [f["season"] for f in nc["folds"]] == not22 and nc["not_out"] == ["2022-23"]
+      and [sn for sn, _ in nc["seasons_out"]] == not22 and nc["t_b6"]["rows"] == 60
+      and all(f["train_b6"][0] == 45 for f in nc["folds"]),
+      "S1: a season that does not count (5 B6 rows) is never left out; its rows train every fold")
 unfl = ff.s1_cell(s1fx(r=8.0))
 check(not unfl["flagged"] and unfl["s"] is None and unfl["folds"] == [] and unfl["result"] is None,
       "S1: an unflagged cell gets no s and no check")
@@ -961,6 +977,20 @@ check(ff.s1_result(2, T(-1, -1.5, -0.5), m_ok, so(-1, -0.5, 0.0)) == "A"
       and ff.s1_result(2, T(-1, -1.5, -0.5, rows=19), m_ok, so(-1, -1, -1)) == "C",
       "S1: A needs T's interval below 0, three or four counting seasons none above 0, and M's interval not wholly above "
       "0; B when T's interval holds 0 or lies above it; zero flagged folds, an unread M line or under 20 rows read C")
+why = lambda *a: ff.s1_decide(*a)[1]  # noqa: E731
+check(four["why"].startswith("no fold flagged")
+      and "under 20 held-out B6 rows" in why(2, T(-1, -1.5, -0.5, rows=19), m_ok, so(-1, -1, -1))
+      and why(2, T(-0.2, -0.5, 0.0), m_ok, so(-1, -1, -1)).startswith("T's interval on the held-out B6 rows holds 0")
+      and "only 2 counting season(s)" in why(2, T(-1, -1.5, -0.5), m_ok, so(-1, -1))
+      and "1 counting season(s) with an estimate above 0" in why(2, T(-1, -1.5, -0.5), m_ok, so(-1, -1, 0.1))
+      and "M line cannot be read" in why(2, T(-1, -1.5, -0.5), T(-0.1, -0.3, 0.1, rows=19), so(-1, -1, -1))
+      and "wholly above 0" in why(2, T(-1, -1.5, -0.5), T(0.2, 0.05, 0.4), so(-1, -1, -1))
+      and why(2, T(-1, -1.5, -0.5), m_ok, so(-1, -1, 0.0)).startswith("T's interval on the held-out B6 rows lies below")
+      and all(ff.s1_decide(*a)[0] == ff.s1_result(*a) for a in (
+          (0, T(-1, -1.5, -0.5), m_ok, so(-1, -1, -1)), (2, T(-1, -1.5, -0.5), m_ok, so(-1, -1, 0.1)),
+          (2, T(-0.2, -0.5, 0.0), m_ok, so(-1, -1, -1)), (2, T(-1, -1.5, -0.5), m_ok, so(-1, -1, 0.0)))),
+      "S1: the result names the condition that set it (no fold flagged, thin B6, interval holding 0, too few seasons, "
+      "a season above 0, an unread M line, M wholly above 0, or all three met)")
 
 # the run's files (cmd_s1 on made-up pool A rows): beside step 1's, every file in the manifest, aggregates only
 def raw_rows(items_, site="JHRV", lead=2):
@@ -968,28 +998,30 @@ def raw_rows(items_, site="JHRV", lead=2):
              "season": x["season"], "cell": x["cell"], "n_exact": True} for x in items_]
 
 
-fake = {"fit": raw_rows(s1fx(b6=20, blocks=8, m=20)) + raw_rows(s1fx(r=8.0), site="CLN", lead=1),
-        "C": {"batch 2 forecaster": ([], [], True)}}
+not23 = [s for s in ff.FIT_SEASONS if s != "2023-24"]       # 2023-24: 12 held-out B6 rows, a thin season line
+fake = {"fit": raw_rows(s1fx(b6=20, blocks=8, m=20, seasons=not23) + s1fx(b6=12, blocks=4, m=20, seasons=("2023-24",)))
+        + raw_rows(s1fx(r=8.0), site="CLN", lead=1), "C": {"batch 2 forecaster": ([], [], True)}}
 verd_fx = [{"site": "JHRV", "lead": 2, "label": "low", "season_passes": True},
            {"site": "CLN", "lead": 1, "label": "low", "season_passes": False},
            {"site": "STORM", "lead": 1, "label": "level", "season_passes": True}]
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
 
-    def seeded(name, outcome=2):
+    def seeded(name, outcome=2, version=ff.DIAG_VERSION):
         o = tmp / name
         o.mkdir()
-        for f, body in (("summary.md", b"step 1\n"), ("check.txt", b"counts\n")):
+        step1 = {"summary.md": b"step 1\n", "cells.csv": b"cells\n"}
+        for f, body in list(step1.items()) + [("check.txt", b"counts\n")]:      # check.txt: not in step 1's manifest
             (o / f).write_bytes(body)
-        (o / "manifest.json").write_text(json.dumps({"version": ff.DIAG_VERSION, "outcome": outcome,
-                                                     "files": {"summary.md": "x"}}), encoding="utf-8")
+        (o / "manifest.json").write_text(json.dumps({"version": version, "outcome": outcome, "files": {
+            f: ff.sha256_bytes(b) for f, b in step1.items()}}), encoding="utf-8")
         return o
     o1, o2 = seeded("a"), seeded("b")
     for o in (o1, o2):
         ff.cmd_s1(fake, verd_fx, 2, o, io.StringIO())
     names = sorted(p.name for p in o1.iterdir())
     man = json.loads((o1 / "manifest.json").read_text(encoding="utf-8"))
-    check(names == ["check.txt", "manifest.json", "s1.csv", "s1.md", "s1_script.sha256", "summary.md"]
+    check(names == ["cells.csv", "check.txt", "manifest.json", "s1.csv", "s1.md", "s1_script.sha256", "summary.md"]
           and all((o1 / p).read_bytes() == (o2 / p).read_bytes() for p in names)
           and set(man["files"]) == set(names) - {"manifest.json"} and man["outcome"] == 2
           and man["version"] == ff.DIAG_VERSION and man["s1"]["result"] == {"JHRV lead 2": "A"}
@@ -1001,19 +1033,44 @@ with tempfile.TemporaryDirectory() as tmp:
     s1md = (o1 / "s1.md").read_text(encoding="utf-8")
     s1csv = list(csv.DictReader(open(o1 / "s1.csv", encoding="utf-8")))
     check("Folds flagged: 4 of 4" in s1md and "## JHRV lead 2: A" in s1md and "CLN" not in s1md
-          and "STORM" not in s1md and {x["site"] for x in s1csv} == {"JHRV"}
+          and "STORM" not in s1md and {x["site"] for x in s1csv} == {"JHRV"} and "\nWhy A: " in s1md
           and not DATE_RE.search(s1md.replace("2022-23 to 2025-26", ""))
           and ff.S1_LEAK in s1md and "10.00" not in s1md + (o1 / "s1.csv").read_text(encoding="utf-8"),
           "S1 run: only the flagged cell (low and season check passed); prints how many folds flagged; no date, no "
           "observed amount; the forecaster line carries the leak caveat")
     thin = [x for x in s1csv if x["kind"] in ("t", "t season") and int(x["rows"]) < 20]
-    check(all(x["t_in"] == "" for x in thin) and all(x["t_in"] for x in s1csv if x["kind"] == "t season"
+    check([(x["kind"], x["set"]) for x in thin] == [("t season", "2023-24")]
+          and "T by season, 2023-24: counts only (12 rows, 4 blocks)" in s1md
+          and all(x["t_in"] == "" for x in thin) and all(x["t_in"] for x in s1csv if x["kind"] == "t season"
                                                      and int(x["rows"]) >= 20),
           "S1 run: a T line under 20 rows prints counts only; 20+ rows print the estimate")
     o3 = seeded("c", outcome=4)
     check(raises(lambda: ff.cmd_s1(fake, verd_fx, 4, tmp / "d", io.StringIO())) and not (tmp / "d").exists()
           and raises(lambda: ff.cmd_s1(fake, verd_fx, 2, o3, io.StringIO()))
-          and sorted(p.name for p in o3.iterdir()) == ["check.txt", "manifest.json", "summary.md"],
+          and sorted(p.name for p in o3.iterdir()) == ["cells.csv", "check.txt", "manifest.json", "summary.md"],
           "S1 run: refused (nothing written) under any outcome but 2, or when OUT's manifest names another outcome")
+    o4, o5, o6, o7, o8 = (seeded(n) for n in ("e", "f", "g", "h", "i"))
+    (o4 / "manifest.json").unlink()
+    (o5 / "summary.md").write_bytes(b"step 1, edited\n")
+    (o6 / "cells.csv").unlink()
+    o9 = seeded("j", version="bigday-v0")
+    o10 = tmp / "k"
+    o10.mkdir()
+    before = {o: sorted(p.name for p in o.iterdir()) for o in (o4, o5, o6, o9, o10)}
+    check(all(raises(lambda o=o: ff.cmd_s1(fake, verd_fx, 2, o, io.StringIO())) for o in before)
+          and all(sorted(p.name for p in o.iterdir()) == v for o, v in before.items())
+          and (o5 / "summary.md").read_bytes() == b"step 1, edited\n",
+          "S1 run: refused (nothing written) with no step-1 manifest, an empty OUT, a step-1 file edited or missing "
+          "since its manifest, or another version")
+    ff.cmd_s1(fake, verd_fx, 2, o7, io.StringIO())
+    first = {p.name: p.read_bytes() for p in o7.iterdir()}
+    ff.cmd_s1(fake, verd_fx, 2, o7, io.StringIO())
+    (o8 / "check.txt").write_bytes(b"counts, edited\n")
+    ff.cmd_s1(fake, verd_fx, 2, o8, io.StringIO())
+    check({p.name: p.read_bytes() for p in o7.iterdir()} == first
+          and json.loads((o8 / "manifest.json").read_text(encoding="utf-8"))["files"]["check.txt"]
+          == ff.sha256_bytes(b"counts, edited\n"),
+          "S1 run: a second run over its own files gives the same bytes; a file step 1's manifest does not list "
+          "(check.txt) is hashed as it stands")
 
 print("all checks passed")
