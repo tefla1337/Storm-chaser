@@ -380,6 +380,11 @@ and say how close the match is.
    and fetch time), the plume manifest's newest complete run, and any stale notice at the top of
    `alta.md`. For any input older than ~12 h or missing for a site, give its age and the decision it
    holds back (e.g. "no ECMWF for JHRV this cycle: Jackson Tuesday wind from GEFS/AIFS only").
+   **Jackson headline shadow** (Aybars, Dec 21 2026; a scored test, not the call): after appending today's rows and
+   before `issue_record.py`, run `python3 pipeline/jackson_shadow.py --write`. If it prints a line, paste it unchanged
+   as the last line of the Jackson section; it moves no number, range or odds of ours and no row we log. If it prints
+   nothing, the brief says nothing about it; if its message says no 06z run was stored, name that in Data gaps. What it
+   computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow".
    **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the

@@ -482,6 +482,54 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
   - They are never in a system tally, the blind block, the storms and final calls, the slices, the version lines,
     the latest scores table, the waiting and unscorable lists for our rows, or the "no forecast logged" list
     (source system only, as for blind rows).
+
+Jackson Hole headline shadow (Aybars, Dec 21 2026, "I pick this one, agree with rec": research/backtest.md, "Big-day
+under-call", step 2, proposal 2; DECISIONS.md). Written before any shadow row existed. It tests S1's Jackson scale live
+and is never a call: it changes no number, range or odds in a brief and no system row, and adopts no rule card.
+  Row: source SHADOW_SOURCE ("shadow-jh155"), site JHRV, at most one per issue day D, written only by code
+    (pipeline/jackson_shadow.py --write, run by the morning scan, SCAN.md Write step 1; it writes only for today's MT
+    date). issued D; start = snow_from = D+2, end = snow_to = D+3; snow_ml = S below; note "nbm06z=<N> run=<YYYYMMDDHH>
+    snapshot=<stem>"; every other field blank.
+  N, raw NBM: the 06z NBM run of UTC date D (D = the brief's MT date; the run starts 23:00 MST on D-1), its snow for the
+    ski mornings D+2 and D+3 at JHRV added and rounded to 0.1". Read from the flow lane's stored fetches (runs/nbm/
+    <YYYYMMDDHHMM>.json, fetch_nbm.py): the earliest whose "run" is D 06:00Z and which holds both mornings at JHRV.
+    None stored: no row, and the command says so. Never another run in its place (05z, 07z, 00z).
+    Where it differs from the archive N of research/PLAN.md §8 and §9 (formula_fit.py's rows):
+      run: the same cycle; the archive read NOAA's GRIB (ASNOW, deterministic), live is Open-Meteo's NBM `snowfall`
+        (how Open-Meteo derives it is not checked), labelled with Open-Meteo's meta.json run time read just before
+        the fetch, so a run landing mid-fetch would be mislabelled (not seen; not checked);
+      point: the archive used the NBM grid point nearest flow.json's JHRV coordinates (43.595, -110.87); live is
+        Open-Meteo at the same coordinates, whose cell choice is its own (not checked to be the same cell);
+      periods and clock: the archive tiles the headline's 24 h to 5 am MT exactly in standard time (6 h periods to
+        12Z; daylight-time rows offset); live mornings are fetch_nbm's 24 h to 06:00 MT, one hour after the report
+        all season;
+      version: the archive's counting seasons are NBM v4.1 to v4.3; live is v5.x.
+  Qualifies: SHADOW_LO (6.0) <= N < SHADOW_HI (12.0), S1's B6 band. Otherwise no row.
+  S, the shadow number: shadow_number(N) = SHADOW_SCALE (1.55, S1's full-set s) x N, rounded to 0.001 only to drop
+    float noise (N is in tenths). None outside the band: no ramp under 6", nothing at 12"+, no other lead.
+  R, truth: the resort headline (obs.json "reports", JHRV's "jacksonhole" entry: SHADOW_STAKE), not the Rendezvous
+    Bowl the system's Jackson rows score; live/reported.csv, both mornings summed; counted only when both are kind
+    reported on window report (verified_report). History fills and estimates never count.
+  Not counted, listed with the reason: issued before SHADOW_START; site not JHRV; mornings not D+2..D+3 or start..end
+    not equal to them; the note's N missing or outside the band, or snow_ml not shadow_number(N); a second row for the
+    same issue day (the first is kept). Mornings not all in: waiting for SNOW_GRACE days, then listed with the reason.
+  Kept apart: main() takes these rows out before anything else reads the log, so they get no water score, no snow
+    ledger, no NBM freeze and no place in any system tally, slice, version line, storm or "no forecast logged" list.
+    Nothing is ledgered: N, S and R all live on main, and the block is recomputed every run.
+  Units (PLAN §8's storm blocks, as nearly as the live rows allow): rows whose report mornings overlap or touch
+    (issue days at most two apart, chained) are one unit. §8 reads its blocks off N 1"+ on every day; the lane logs N
+    only on qualifying days, so a §8 block holding two qualifying rows three or more issue days apart is two units
+    here: more units than §8 would count, so an interval narrower than §8's.
+  T = the mean over units of each unit's mean of |R - S| - |R - N|, in inches; below 0 = the shadow was closer
+    (formula_fit.t_stat's T with S for N'). 90% interval: band_score.boot over the units (10,000 resamples, seed
+    20261221, nearest rank), as §9.
+  Printed: counted rows, units, waiting and not-counted rows with reasons. Under SHADOW_ROWS (20) counted rows: counts
+    only, no T and no error. From 20: T, its interval, and the word the reading rule would give.
+  Reading rule (fixed Dec 21 2026 before any row; the bar Aybars agreed, "adopted only if it holds on about 20 live
+    cases"): no value is read before 20 counted rows. It is read once, at the first monthly playbook review (about
+    the 10th) with 20+ counted rows: T at or below 0, reported with its interval, "holds" and supports proposing the
+    card (research/backtest.md, step 2, proposal 1) to Aybars; T above 0 closes the shadow (rows stop). The Jan 10 2027
+    review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
 """
 import csv
 import datetime as dt
@@ -514,11 +562,22 @@ VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (head
 EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
 MODEL_SOURCES = ("opensnow-model",)
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
-KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES   # any other source: listed unscorable, never scored (header)
+KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
 SOURCE_NAMES = {"opensnow": "OpenSnow Daily Snow author", "nws": "NWS point forecast",
                 "steenburgh": "Jim Steenburgh (Alta-Collins)", "linden": "Seth Linden",
                 "opensnow-model": "OpenSnow per-resort model (snow-summary)"}
+# Jackson Hole headline shadow (Dec 21 2026; header, "Jackson Hole headline shadow"): its own block, never ours.
+SHADOW_SOURCE = "shadow-jh155"
+SHADOW_SITE, SHADOW_STAKE = "JHRV", "jacksonhole"
+SHADOW_SCALE, SHADOW_LO, SHADOW_HI = 1.55, 6.0, 12.0
+SHADOW_RUN_HOUR = 6                      # UTC cycle of the issue date; never another
+SHADOW_MORNINGS = (2, 3)                 # report mornings D+2 and D+3
+SHADOW_START = dt.date(2026, 12, 22)     # rows issued from the day after the decision count
+SHADOW_ROWS = 20                         # no value under it (the reading rule)
+SHADOW_LAST_READ = dt.date(2027, 4, 30)
+SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
+SHADOW_NOTE_RE = re.compile(r"(?:^|\s)nbm06z=([0-9]+(?:\.[0-9]+)?)(?:\s|$)")
 
 
 def source_of(r):
@@ -527,6 +586,10 @@ def source_of(r):
 
 def is_compare(r):
     return source_of(r) in COMPARE_SOURCES
+
+
+def is_shadow(r):
+    return source_of(r) == SHADOW_SOURCE
 
 
 def unknown_source(r):
@@ -895,6 +958,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
+        if is_shadow(r):   # its own block, against the headline (header, "Jackson Hole headline shadow")
+            continue
         if unknown_source(r):   # never guessed into ours or an expert's block (header, "Expert and outside-model rows")
             unscorable.append((r, unknown_source(r)))
             continue
@@ -2693,6 +2758,157 @@ def no_row_line(name, notes):
             "; ".join(f"{v} {k}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])[:6]) + "."]
 
 
+# ---------------------------------------------------------------- Jackson Hole headline shadow (header)
+def shadow_number(n):
+    """S = 1.55 x N for 6.0 <= N < 12.0, else None (no ramp, nothing at 12"+). Rounded to 0.001: float noise only."""
+    if n is None or not SHADOW_LO <= n < SHADOW_HI:
+        return None
+    return round(SHADOW_SCALE * n, 3)
+
+
+def shadow_pick(snaps, issued):
+    """N for issue day `issued` from stored NBM fetches [(stem, data), ...]: the earliest fetch of the 06z run of that
+    UTC date holding both mornings at JHRV. Returns {"n", "mornings": [(iso, value), ...], "stem", "run"} or
+    {"reason"}; never another run."""
+    want = dt.datetime(issued.year, issued.month, issued.day, SHADOW_RUN_HOUR, tzinfo=dt.timezone.utc)
+    mornings = [(issued + dt.timedelta(k)).isoformat() for k in SHADOW_MORNINGS]
+    of_run, short = [], None
+    for stem, data in sorted(snaps, key=lambda x: x[0]):
+        try:
+            run = dt.datetime.fromisoformat((data or {}).get("run") or "")
+        except ValueError:
+            continue
+        if run.tzinfo is None or run != want:
+            continue
+        of_run.append(stem)
+        days = {x.get("morning"): x.get("snow_in") for x in
+                (((data.get("sites") or {}).get(SHADOW_SITE) or {}).get("days") or [])}
+        vals = [days.get(m) for m in mornings]
+        if any(v is None or num(v) is None for v in vals):
+            short = short or f"fetch {stem} of the {want:%Y%m%d%H}z run lacks {SHADOW_SITE} snow for {' or '.join(mornings)}"
+            continue
+        return {"n": round(sum(float(v) for v in vals), 1), "mornings": list(zip(mornings, map(float, vals))),
+                "stem": stem, "run": f"{want:%Y%m%d%H}"}
+    if not of_run:
+        return {"reason": f"no stored NBM fetch of the {want:%Y-%m-%d} 06z run (runs/nbm); no shadow row, never another run"}
+    return {"reason": short + "; no shadow row"}
+
+
+def shadow_row(issued, pick):
+    """The forecasts.csv row (a dict over FIELDS, SNOW_FIELDS, pw and labels) for a qualifying pick, else None."""
+    s = shadow_number(pick.get("n"))
+    if s is None:
+        return None
+    a, b = ((issued + dt.timedelta(k)).isoformat() for k in SHADOW_MORNINGS)
+    r = {k: "" for k in FIELDS + SNOW_FIELDS + list(PW) + VERSION_FIELDS}
+    r.update(issued=issued.isoformat(), site=SHADOW_SITE, start=a, end=b, snow_ml=f"{s:g}", source=SHADOW_SOURCE,
+             note=f"nbm06z={pick['n']:g} run={pick['run']} snapshot={pick['stem']}", snow_from=a, snow_to=b)
+    return r
+
+
+def shadow_line(issued, pick):
+    """The brief's one labelled line under Jackson on a qualifying morning, else None."""
+    s = shadow_number(pick.get("n"))
+    if s is None:
+        return None
+    days = " + ".join(f"{dt.date.fromisoformat(m):%a %m/%d} {v:.1f}\"" for m, v in pick["mornings"])
+    return (f"**Headline shadow (a scored test, not our call):** the Blend's {pick['run'][8:]}z run gives Jackson Hole "
+            f"{days} = {pick['n']:.1f}\" (24 h to 6 am each). Scaled by the backtest's {SHADOW_SCALE:g}: {s:.1f}\" for the "
+            f"resort's headline report, not Rendezvous Bowl. Our Jackson call above is unchanged.")
+
+
+def shadow_check(r, seen):
+    """(N, S, first, last) for a well-formed shadow row, or the reason it is not counted."""
+    try:
+        issued, first, last = d(r["issued"]), d(r.get("snow_from") or ""), d(r.get("snow_to") or "")
+    except ValueError:
+        return "dates do not parse"
+    m = SHADOW_NOTE_RE.search(r.get("note") or "")
+    n = float(m.group(1)) if m else None
+    ml = num(r.get("snow_ml"))
+    if issued < SHADOW_START:
+        return f"issued before {SHADOW_START}"
+    if r["site"].strip() != SHADOW_SITE:
+        return f"site {r['site']!r}, not {SHADOW_SITE}"
+    if (first, last) != tuple(issued + dt.timedelta(k) for k in SHADOW_MORNINGS) or \
+            (r["start"].strip(), r["end"].strip()) != (first.isoformat(), last.isoformat()):
+        return "mornings must be issued+2..issued+3, with start..end equal to them"
+    if shadow_number(n) is None:
+        return "no nbm06z=<N> in note, or N outside 6 to under 12"
+    if ml is None or abs(ml - shadow_number(n)) > 0.0005:
+        return f"snow_ml is not {SHADOW_SCALE:g} x N"
+    if issued in seen:
+        return "a second shadow row for this issue day; the first is kept"
+    seen.add(issued)
+    return n, shadow_number(n), first, last
+
+
+def shadow_units(xs):
+    """Unit ids: rows whose report mornings overlap or touch, chained, are one unit (header, "Units")."""
+    unit, end, k = {}, None, -1
+    for x in sorted(xs, key=lambda x: x["first"]):
+        if end is None or x["first"] > end + dt.timedelta(1):
+            k, end = k + 1, x["last"]
+        end = max(end, x["last"])
+        unit[id(x)] = k
+    return unit
+
+
+def score_shadow(rows, main_dir, now):
+    """{"counted", "waiting", "not_counted", "units", "t", "ci"}; T and its interval only from SHADOW_ROWS rows."""
+    reported, today = load_reported(main_dir), now.astimezone(MT).date()
+    counted, waiting, bad, seen = [], [], [], set()
+    for r in rows:
+        c = shadow_check(r, seen)
+        if isinstance(c, str):
+            bad.append((r, c))
+            continue
+        n, s, first, last = c
+        obs, _, prov, why = snow_obs(SHADOW_STAKE, reported, first, last) if last <= today else (None, {}, {}, "not yet reported")
+        if obs is not None and not verified_report(prov):
+            obs, why = None, f"not every morning a verified report (kind reported, window report): {sorted(prov.items())}"
+        if obs is None:
+            (waiting if (today - last).days <= SNOW_GRACE else bad).append((r, why))
+            continue
+        counted.append({"issued": r["issued"], "first": first, "last": last, "n": n, "s": s, "r": obs,
+                        "d": abs(obs - s) - abs(obs - n)})
+    unit = shadow_units(counted)
+    groups = {}
+    for x in counted:
+        groups.setdefault(unit[id(x)], []).append(x["d"])
+    out = {"counted": counted, "waiting": waiting, "not_counted": bad, "units": len(groups), "t": None, "ci": None}
+    if len(counted) >= SHADOW_ROWS or (counted and today >= SHADOW_LAST_READ):
+        import band_score as bsc
+        mean = lambda gs: math.fsum(math.fsum(g) / len(g) for g in gs) / len(gs)  # noqa: E731
+        out["t"] = mean(list(groups.values()))
+        out["ci"] = bsc.boot(groups, mean, seed=SHADOW_SEED, n=SHADOW_BOOT)
+    return out
+
+
+def shadow_section(res, today):
+    n, u = len(res["counted"]), res["units"]
+    L = ["### Jackson Hole headline shadow (a test, not a call)",
+         f"Source `{SHADOW_SOURCE}`: on issue days when the 06z NBM gives {SHADOW_LO:g} to under {SHADOW_HI:g}\" for "
+         f"Jackson's report mornings two and three days out, {SHADOW_SCALE:g} x that, scored against the resort headline "
+         f"(`{SHADOW_STAKE}`), not Rendezvous Bowl, beside raw NBM on the same row. Definitions and the reading rule: "
+         "this script's header, \"Jackson Hole headline shadow\".",
+         f"Counted rows: {n}; units (overlapping or touching mornings): {u}; waiting: {len(res['waiting'])}; "
+         f"not counted: {len(res['not_counted'])}."]
+    if res["t"] is None:
+        L.append(f"Counts only: no value is printed or read under {SHADOW_ROWS} counted rows (until {SHADOW_LAST_READ}).")
+    else:
+        ci = f"[{res['ci'][0]:+.2f}, {res['ci'][1]:+.2f}]" if res["ci"] else "[no interval: under two units]"
+        if n >= SHADOW_ROWS:
+            word = (f"by the rule fixed Dec 21 2026 this reads \"{'holds' if res['t'] <= 0 else 'closes the shadow'}\", "
+                    f"read once at the first monthly review with {SHADOW_ROWS}+ counted rows")
+        else:
+            word = f"a description only (under {SHADOW_ROWS} rows, read on {SHADOW_LAST_READ} whatever the count)"
+        L.append(f"T = {res['t']:+.2f}\" {ci}, 90% (mean over units of |R - shadow| - |R - NBM|; below 0 = shadow "
+                 f"closer): {word}.")
+    L += [f"- not counted: {r['issued']} {r['site']}: {why}" for r, why in res["not_counted"]]
+    return L + [""]
+
+
 def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
@@ -2705,6 +2921,8 @@ def main():
             for r in csv.DictReader(line for line in f if not line.startswith("#")):
                 if r.get("site") and r.get("start"):
                     rows.append(r)
+    # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
+    shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
 
     water, depth, site_of, src, last_day = load_obs(obs_dir)
     (obs_dir / "scores").mkdir(parents=True, exist_ok=True)
@@ -2849,6 +3067,11 @@ def main():
         snow = snow[:-1] + utah_section(utah) + snow[-1:]
     if fam:    # the two family means right after the pooled rows
         snow = snow[:-1] + sum((utah_section(fam, src) for src in UTAH_FAM.values()), []) + snow[-1:]
+    if shadow_rows:   # its own block, after the snow section's others (never takes the other scores down)
+        try:
+            snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
+        except Exception as e:
+            print(f"shadow scoring failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
