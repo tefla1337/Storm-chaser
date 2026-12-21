@@ -417,7 +417,11 @@ and say how close the match is.
      Tier 1), and what the cancellation deadline would force. A suggestion, not a rule.
 2. **`live/radar.md`**: append one line, `YYYY-MM-DD | UT … | WY … | CO … | action`.
 3. A storm reaching WATCH (or a change to an open call): open or update its `live/<region>-<date>.md`
-   from `live/_template.md` before the storm.
+   from `live/_template.md` before the storm. Whenever you open a `live/` call or name a GO or WATCH day,
+   add a line under "Dated" in `TODO.md` unless that file already has one: ``**<Day Mon DD>:** verify
+   `live/<file>` (<report mornings>; fallback <the day after>)``, dated the morning after the call window's
+   last day, when the last morning's reports are in (§1 logs station lines "while a storm … is falling, and
+   the morning after") (Aybars, Dec 21).
 4. **Forecast log (`live/forecasts.csv`, append only):** one row per site per storm window you gave
    an amount for today, whatever the amount and whatever the call (GO, WATCH, SKIP or none), Tier 3
    included (Aybars, Dec 17: every forecast is scored; was ≥ 0.15" or WATCH). Window = calendar days MT starting tomorrow or later; water in inches at

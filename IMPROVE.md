@@ -557,12 +557,6 @@ process, advocate.
   scorer: the code that decides whether the method adds anything to the NBM. Proposal: ChatGPT reviews 80–82 as
   merged, before batch 2's result is read; if Aybars did ask for Self on these, one `DECISIONS.md` line says so.
   Cost: one ChatGPT review. (Claude review, Dec 20)
-- [process] **Verifications still depend on someone remembering to schedule them (third time).** Dec 12 and
-  Dec 13 (Done, below): no verification was scheduled for a live call. Dec 20: `live/jackson-2026-12-25` was open
-  with no verify date in the file or `TODO.md`, and Tue 12/22 in Colorado (the brief's pick, "Tuesday first
-  chair") had neither a `live/` file nor a date. Both dated in `TODO.md` in this review. Proposal: the scan's
-  write step adds the `TODO.md` verify line whenever it opens or names a call (one sentence in
-  `pipeline/SCAN.md`, Aybars's OK since it is the pipeline's design); lighter than a lint check. (Claude review, Dec 20)
 - [weight] **This file is ~60 KB and ~45 open items, read at the start of every working session.** About a
   dozen are "deferred from PR N" build loose ends with no date or trigger (RRFS save, RRFS score, short-range
   pull, NWS point page, PRs 39/40), each 5–20 lines; nothing was closed from them this week. The cap is gone
@@ -575,6 +569,13 @@ process, advocate.
   (`TODO.md`, found Dec 19, still open). `TODO.md`'s Fri Dec 18 Aspen check is past due. `flow`, `plumes`, `obs`
   fresh; `climo` Dec 15 (weekly, due Mon). Proposal: fix the stale-run flag first; it is the one that put a wrong
   number in a brief. (Claude review, Dec 20)
+- [process] **The flow fetcher dropped every late-landing ensemble run for days with no alarm.** PR 86 (merged
+  Dec 21, a4df046) found the ensemble request lacked `past_days`, so AIGEFS 12z/18z and IFS/AIFS 18z were dropped
+  from Dec 19 18z on, and `pipeline/README.md` documented "18z is usually missed" as normal; nothing showed in
+  `sites_missing` because a dropped run is never stored. PR 86's stale-run flag fires only when a model's newest
+  run is old, so a lane that skips some runs every day while saving others stays silent. Proposal: the freshness
+  check also counts runs saved per model per day against the expected cadence and flags a shortfall two days
+  running; light review. (Claude, Dec 21)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
@@ -585,6 +586,7 @@ where they belong: memory, a site file, ROADMAP).
   make the first `[yours]` note for the season.
 
 ## Done
+- Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; branch `build/scan-verify-lines`, Aybars's yes Dec 21).
 - [process] Batch 2's 60 forecaster sessions gave no readable forecaster comparison (52 of 60 recognized or in-sample): Aybars set a 10-packet leak pre-check before any future replay (`DECISIONS.md`, Dec 20; trigger in `TODO.md` item F). (Claude, Dec 20; ChatGPT recount)
 - Dec 19: [process] Backlog over its cap → cap dropped, stale items pruned instead (Aybars, Dec 19).
 - Dec 19: [process] Same review depth for every PR → full/light review levels (PR 45, Dec 17).
