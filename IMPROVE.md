@@ -18,7 +18,8 @@ process, advocate.
   the band and odds text) and have the scan call it; full review, since it touches `SCAN.md`. (Claude, Dec 21)
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
-  NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line. n=3, a pattern,
+  NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line; the test's
+  design is `research/PLAN.md` §9. n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
   Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.

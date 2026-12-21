@@ -877,6 +877,158 @@ put on the range.
   7. Formula rows by `apply`; scoring where `private/` is staged (under an hour).
   8. `sc-analyst` (Fable): the reading in `research/backtest.md` (about 2 hours). About 20 to 24 worker hours in all.
 
+## 9. Big-day under-call (design fixed Dec 21 2026, before any result was computed)
+**Why (Aybars, Dec 21: a priority, "let's not bury that one too far"; `DECISIONS.md`).** The three biggest live days
+were called at about half of what fell (`IMPROVE.md`), and both replay batches had more "reported only" than "forecast
+only" rows at 6"+. Those rows are picked by what fell, which makes almost any forecast look low. This section asks from
+the other side: when a forecast called big, where did the report land? **Gate:** it can change the most likely number a
+brief gives when NBM calls 6"+ at a site (and through it a Colorado 6"+ day's call), and it supplies evidence to the
+odds decision at the first scorecard reading (`DECISIONS.md`, Dec 21). Next use: any 6"+ call at Steamboat summit or Alta
+(Tue–Wed Dec 22–23 at Steamboat is the fourth case, `TODO.md`), the Jan 10 playbook review, the Feb 12–21 SLC window.
+**Written from** §7, §8, the batch 1, batch 2, "beside the live card" and "Likely band and odds" sections of
+`research/backtest.md`, `IMPROVE.md`, `pipeline/obs.json`'s sites, file listings and the private files' column names (no
+value opened); no error, bias, rate or residual was computed. **Not blind to** these published aggregates: `replay-data`
+`formula/summary.md`, `README.md`, `coverage.txt` (first 40 lines), `pooling.csv` (header, first rows, r6 and r12 lines),
+`errors.csv` (first rows); `research-data` `blend/score/results/beside.md`, `blend/asnow/` headers and a stats file's
+grid points. They set the prior and the shape check's bounds below.
+- **Already published, conditioned on the forecast (the prior).** formula-v1's F0 table (`formula/summary.md`, set
+  `all`, 2022-23 to 2025-26, eight sites pooled) is raw NBM's R/N by band of N. N 6 to 12": median R/N 0.87 at lead 1
+  (335 rows, 155 blocks), 1.12 at lead 2 (543, 122). N 12"+: 0.73 (124, 75) and 0.91 (242, 77). At lead 1 the 75th and
+  90th percentiles were 1.25 and 1.54 (6 to 12") and 1.02 and 1.21 (12"+). F2's fitted curve read at two points (mine,
+  set `all`'s lead-1 k with its region's r6 and r12; a fitted median, not a measured bias): Alta, NBM 6" to about 7.4",
+  12" to about 9.1"; Steamboat's headline, 6" to about 3.8", 12" to about 7.2". At the bar, given the forecast's own
+  6"+ (batch 2 cut (b), paired rows; mine): the report reached 6" on 32 of 37 (forecaster), 31 of 36 (formula), 32 of
+  38 (NBM); batch 1's forecaster 21 of 30 (its "What this means"). Collins (`beside.md` table (c), lead 1): when the Blend's
+  water p50 reached 0.50", the stake reached 6" on 112 of 140. The three live days were calls of 5", 8" and 4"
+  (`IMPROVE.md`): only one was a call of 6"+; two were moderate calls that turned big.
+- **What is left, and the question.** F2 asked whether one curve per region, with a per-site scale at every amount,
+  lowers mean absolute error over all rows, dry days included, by 5%, and batch 2 asked whether it beat NBM on 3"+
+  rows. Neither printed where the report falls given a big call at each site, season by season; Jackson and
+  Steamboat were fitted to the headline, not the stakes the live card scores (Rendezvous Bowl, Steamboat summit:
+  `obs.json`); our own calls were not conditioned on. **The question:** when a forecast (raw NBM; our logged most likely)
+  puts a row at 6"+, where does the report fall against it, at each site, by season, on the stake the live card
+  scores; and is any shortfall at the middle (a number a scale can fix) or only in the upper tail (spread, which belongs
+  to the range and odds)?
+- **Step 0, shape (`diagnose --check`, counts only),** run and reviewed on the PR before any rate is computed. Per pool,
+  site, lead, season and cell: rows, blocks, rows per block (median, max), rows in each cell over all rows, gaps by
+  reason over rows due (numerator and denominator printed, never a ratio), and a yes or no per bound below. Bounds, chosen now: (1) pool A reproduces formula-v1's F0 table (lead 1: M 493 rows / 176 blocks, B6 335/155,
+  B12 124/75; lead 2: 736/139, 543/122, 242/77) and its "Rows left out" table, and says yes or no to "pooled lead-1 B6
+  median R/N rounds to 0.87"; a mismatch stops the run until explained. (2) B6 and B12 are 10.1% of lead-1 rows pooled
+  (mine: 459 of 4,552); each counting season 4% to 20%, each verdict site 1% to 30%. (3) Gap rate under 40% per site,
+  season and lead, Grand Targhee excepted (`coverage.txt`: 51 of 151 lead-2 rows reported in 2022-23); a cell is
+  set by N alone, so its gap rate is countable: a site whose B6 gap rate is 15+ points above its all-row rate carries
+  "estimated mornings may be the big ones". (4) No B6 block over 15 rows. (5) Pool C: batch 1 main set rows with most
+  likely 6"+ = 30 (batch 1: 21 + 9); batch 2 at least 37 (cut (b): 32 + 5, a subset). (6) Jackson's Bowl record on
+  80%+ of its pool A rows, else its target line is counts only. Outside a bound: named and reviewed before rates.
+- **Step 1, the diagnosis (`diagnose --reviewed`).** *Pools, never pooled with each other.* **A, archive raw NBM:** §8's
+  rows exactly (site × issue day × lead 1 or 2; N the 06z snowfall, exact tiling or §8's offset, labelled; R the
+  private record, no estimated or missing morning), 2022-23 to 2025-26; 2020-21 and 2021-22 a description. **B, live:**
+  `live/forecasts.csv`, source `system`, most likely as logged, truth as `band_score.py`'s live pool, which skips rows
+  with no snow range (the Dec 13 Steamboat 8 and Alta 4 rows): those are listed per row, public, never in a cell.
+  Leads 1, 2 to 3, 4 to 5, counted from issue day to the window's first morning; a multi-day window is labelled so. **C, replay:** batch 1 main set and batch 2 forecaster rows and batch 2's raw NBM rows, truth as `band_score.py`
+  reads it; no surprise set; the leak caveat on every forecaster line, its sensitivity rows printed again.
+- *"Called big"* is read off the forecast alone, unrounded: **B6** = 6" to under 12", **B12** = 12"+, companion
+  **M** = 3" to under 6" (two of the three live days). Edges are formula-v1's bands. Pool A's forecast is N; B's and
+  C's each row set's own most likely. No cell depends on R. Leads never pooled (lead 2 is two mornings).
+- *Statistic.* Q = R ÷ forecast. **Primary: a cell's median Q.** Beside, as descriptions: mean Q; share with R at or
+  over the forecast; median R minus forecast in inches; Q's 10th, 25th, 75th, 90th; share reaching the cell's bar (6",
+  12", 6" for M). Median because a brief's most likely is one (§8 "Loss"); NBM's number may aim nearer the mean, and with
+  a long upper tail a mean-right forecast has median Q under 1, so both print and the label reads the median.
+- *Units and intervals.* A: §8's blocks (region and lead; runs of days with N 1"+ at a site of the region, read off the
+  forecast); a site cell resamples its region's blocks. C: §7 batch 2's storm clusters. B: site report windows (PR 85).
+  90%, 10,000 resamples, seed 20261221, nearest rank.
+- *Labels, pool A B6 only, five verdict sites × two leads (ten cells).* Regions, all sites, B12, M, the beside sites and
+  pools B and C are descriptions. A label needs 40 rows from 20 blocks (§8's bar); 20 to 39 rows or under 20 blocks
+  print with none; under 20 rows, counts only. **Low:** the median Q's interval wholly above 1.10 (more than whole-inch
+  rounding: half an inch at 6" is 8%). **High:** wholly below 0.90. **Level:** wholly inside 0.90 to 1.10. Else **not
+  separable.** A low counts only with `ROADMAP.md` §3's season check on the median Q (10+ rows from 3+ blocks; three
+  seasons count; none under 1.00 when three or four count). Ten cells at 90%: about a 40% chance (mine, 1 − 0.95^10,
+  cells taken as independent) of one false low; the season check is the guard.
+- *Site against target.* **Alta:** the archive's target is the live one (Alta's report is the Collins plot, `obs.json`).
+  **Jackson:** pool A runs twice on the same rows, against the headline and against the Rendezvous Bowl record (§2); its
+  clock matched once in three, so the Bowl line is a description. **Steamboat:** the archive holds the mid-mountain
+  headline only; the summit exists live only. Pool B prints, on each live Steamboat and Jackson row, the compare stake on
+  the same mornings (Steamboat mid; Raymer), per row (public). Whether the live code keeps compare stakes as scored truth
+  is not checked; if not, the builder says so and the line is dropped.
+- **Outcomes, named now.** Pool A decides 1 to 4; B and C add 5 and 6, which never build anything.
+  1. *"No material under-call where tested":* no verdict cell is a low that passes the season check, and at least
+     one cell rules a shortfall out (level or high: interval's top at or under 1.10). The conclusion names only those
+     cells; every other cell reads "not decided". No number correction is built there; step 2 does not run. Raw NBM
+     cannot settle why the live days missed: selection on the outcome and the upper tail stay hypotheses, and
+     `IMPROVE.md`'s item gains the ruled-out cells only (its interim brief line keeps its own six-day condition). The
+     upper-tail prints go to the odds decision (below). The published prior leans here at lead 1.
+  2. *"A site-specific under-call":* one to four verdict cells low, season check passed. Step 2 runs on those only.
+  3. *"Contradiction":* five or more lows, or a reproduction mismatch: the code is checked before anything else is read.
+  4. *"Not decided":* anything else, including no cell labelled or none ruling a shortfall out. A description with
+     counts and intervals; nothing concluded or built; the live card is next.
+  5. *Our calls against NBM's:* separate calibration only (each pool's cells, no "ours lower"), since B, C and A are
+     different forecast-picked samples. A comparison needs paired calls (same site, target window and issue morning);
+     that test is the live card's system against NBM on 6"+ rows (batch 2's cut (c) did not fire). Leak caveat on C.
+  6. *"A target gap":* Jackson's Bowl and headline lines, or Steamboat's live summit and mid, printed side by side, no
+     label. To the site files at Jan 10; a correction against a stake waits for its history (Bowl: the clock; summit:
+     none known).
+- **Step 2, only under outcome 2. One candidate, S1.** For a flagged site and lead: N' = N × (1 + (s − 1) × min(1,
+  (N − 3) ÷ 3)) for N of 3" to under 12", N unchanged outside; one s per flagged cell (one to four numbers), held in 1.0 to 2.0, fitted
+  on that cell's M and B6 rows by absolute error on §8's grid. **Held-out check against raw NBM:** leave each counting
+  season out in turn, redoing the flag and the fit inside the fold (step 1's label and season check on the training
+  seasons only); a fold that does not flag the cell keeps raw NBM (N' = N) for its held-out season (mixed folds stay mixed), and the run prints how many folds flagged; T = mean over blocks of |R − N'| minus |R − N| on its B6 rows, 90% block-resampled interval.
+  *No fold flagged:* C below, never B (T is then 0 by construction; nothing was tested). *Pass (A):* T's interval wholly below 0; no counting season's estimate above 0 (three or four count); on M rows T's
+  interval not wholly above 0. *Fail (B):* T's interval holds 0 or lies above it: closed for that site and lead, and the
+  evidence goes to the odds decision. *Not decided (C):* anything else, a description. Against the forecaster: batch 2's
+  B6 rows at that site, printed with the leak caveat; no result needs it. **A pass** supports one proposal: a rule card
+  in `playbook/model-trust.md`'s site section ("when NBM calls 6 to under 12" at <site>, lead <n>, start the most likely
+  at s × NBM"; silent at 12"+, where §9 builds no correction),
+  `[backtest: n, research/backtest.md]`, `working` at most, rechecked live (`ROADMAP.md` §3), method version bumped;
+  never a silent change. A headline pass does not carry to the Bowl or the summit; the card names the stake.
+- **Why S1 is not F2 again, and where it would be.** F2 put one curve per region on every row and was judged on all
+  rows, where big calls are about one in ten (bound 2), so a site gap could be diluted twice. S1 runs only where step 1
+  found a site gap that survives the season check, and is judged on that site's big calls alone. Without outcome 2 it
+  has no cell, and fitting it anyway would be F2 with finer pooling: not run. At Alta it would sit near F2's Utah curve
+  (6" to about 7.4", above); what is new there is a held-out test on Alta's big calls, which batch 2's pooled T1 never
+  ran. Under outcomes 1, 3 and 4 the job ends at step 1, and a new correction needs a new idea.
+- **Hand-off to the odds decision** (`DECISIONS.md` Dec 21; `research/backtest.md` "Likely band and odds, graded",
+  proposal 2). That decision waits for the first scorecard reading and, if the live 6" line runs 10+ points short on
+  30+ rows, asks whether the number, the spread or rounding is the cause. This section answers the number part for raw
+  NBM (outcome 1: not the number, in the B6 cells it names only; outcome 2: the named sites) and hands over the upper-tail prints. It retunes no odds.
+- **Private data and replay.** `diagnose` runs only where `private/` is staged and refuses without `--reviewed`
+  (`--check` prints counts only). Published: counts, cell quantiles and shares, intervals; no row, date, residual or
+  observed amount; under 20 rows, counts. Pool B is public already. No new replay and no session: pool C reads frozen
+  rows, so the 10-packet leak pre-check (`DECISIONS.md`, Dec 20) is not triggered.
+- **Limits known now.** Archive NBM is v4.x (v4.1 to v4.3 in the counting seasons); briefs read v5.x, and only live rows
+  show whether a level or low carries over. Two of the three live days lie outside "called big". Jackson and Steamboat
+  are headlines; the Bowl's clock is unconfirmed; no summit history is known (not checked beyond §8 and `obs.json`). A
+  quarter of the record is estimated and left out (§8; bound 3). Alta and Targhee lead-2 rows are all offset
+  (`coverage.txt`). Q is unsteady near 3"; reports are whole inches. Seasons and NBM versions split alike. **Power is
+  unknown:** a verdict site's B6 cell holds about 40 lead-1 rows on average (mine: 335 over eight sites), at the label
+  bar, so several are likely to print no label.
+- **Rejected, for a reviewer to attack.** Any rate on rows picked by the report. F2 refitted with a loss that leans high
+  (§8: the cost belongs in the odds). Fitting on replay forecaster rows (memory) or live rows (the unseen test; too
+  few). A new replay batch (NBM is already in the archive on every day; the forecaster meets the same wall, batch 2
+  proposal 3). A 12"+ correction (124 lead-1 rows in 75 blocks, eight sites pooled). A multiplier from the three live
+  days. Mean Q as primary. A summit series made by scaling the headline. Leads 3+ (no row builder; a later amendment if
+  outcome 2 fires). Labelling M (a moderate-call scale is the everyday number F1 and F2 already tested; M goes to the
+  odds).
+- **Tests before any result is read:** `--check` prints no quantile, mean, share or interval, only counts and the yes or
+  no; the run refuses without `--reviewed`, both without `private/`; edges 2.99 none, 3.00 and 5.99 M, 6.00 and 11.99
+  B6, 12.00 B12; changing R never moves a row's cell; cell counts on a fixture equal `range_table`'s band counts; a site
+  cell resamples its region's blocks; one seed, byte-identical output; a season of 9 rows or 2 blocks does not count,
+  and three counting seasons with one under 1.00 fail; 19 rows print counts only, 39 rows or 19 blocks no label; a live
+  and a replay row on one site and morning stay in separate tables; ten unlabelled cells name outcome 4, not 1; no surprise-set row enters; no date pattern or
+  private per-row value in the output; S1 (if built) is continuous at 3" and 6", keeps s in 1.0 to 2.0, never uses a
+  left-out season (flag or fit), and gives an unflagged cell no s; four seasons of 10 B6 rows in 5 blocks each, all
+  N 8" and R 10", flag the full cell but no fold, and read C, not B.
+- **Order of work after this merges** (one builder and one reviewer at a time; full review for code, check output and
+  reading):
+  1. `sc-builder` (Opus): `diagnose` (`--check` and the run) as a subcommand of `pipeline/formula_fit.py`, reusing its
+     rows and blocks and `band_score.py`'s live and replay readers; tests in `pipeline/test_formula_fit.py`; no new file
+     (about 4 hours, 2 for review).
+  2. Coordinator on Aybars's PC: `diagnose --check`, posted on the PR; ChatGPT reads it against the bounds (under an hour
+     plus a review turn).
+  3. Coordinator: `diagnose --reviewed`, aggregates to `replay-data` (folder named in step 1's PR) with a sha256
+     manifest; `sc-analyst` (Fable): the reading in `research/backtest.md`, naming the outcome (about 2 hours).
+  4. Only under outcome 2: `sc-builder` adds S1's fit and check to the same subcommand (about 3 hours, 1 for review);
+     run on the PC; reading (about 1 hour). About 8 to 10 worker hours without step 2, 13 to 15 with.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -886,3 +1038,4 @@ put on the range.
 3. Added Dec 15: section 6's HRRR fetch (Opus, as a PR, reusing the Blend fetch's byte-range approach), then
    its scorer; the RRFS pull rides on the same code. After the range test and question 4's scorer.
 4. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
+5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
