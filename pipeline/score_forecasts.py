@@ -540,9 +540,9 @@ definition above and no forecasts.csv row.
     window, and again at every change of call, tier, site, best day or window (an unchanged repeat writes nothing).
     Only those three words make a row ("no trip", "verification only" do not). Columns: issued (MT date) and time
     (HH:MM MT); region (Utah, Jackson, Colorado as SLICE_REGION); site (the obs code of the pick, named first; blank
-    only on a region-wide SKIP); alt_sites (other codes named, space-separated, never graded); ski_from..ski_to (the
-    ski days the call covers); best_day (the day it says to ski; blank allowed at WATCH and SKIP); call; conf; tier
-    (1, 2, 3); method and writer (SCAN.md "Method version"). Calls issued before DLOG_START are not backfilled.
+    only on a region-wide SKIP); alt_sites (other codes named, space-separated; graded too, below); ski_from..ski_to
+    (the ski days the call covers); best_day (the day it says to ski; blank allowed at WATCH and SKIP); call; conf;
+    tier (1, 2, 3); method and writer (SCAN.md "Method version"). Calls issued before DLOG_START are not backfilled.
   Answer row (kind did), appended when his answer arrives (SCAN.md Write step 3), same columns: issued and time =
     when logged; region; ski_from = ski_to = the day; did (skied | not); where (obs code, or the resort's name if not
     a scored site); worth (1-5, his own number, blank if not skied); note; the rest blank. One per day asked about or
@@ -550,12 +550,25 @@ definition above and no forecasts.csv row.
     counted, never guessed or filled from a later brief's guess.
   Final call for a day D: the last call row for that region with D in ski_from..ski_to, issued before the scored
     stake's report time on D (obs.json "reports" report_mt; 05:00 MT where none). Later rows are shown, never graded.
-  The 6" grade (outcome; ROADMAP §1, Dec 17: worth the drive at 6"+ reported): the report morning D at the site's
-    scored stake (obs.json "reports", primary entry), counted only when verified_report (kind reported, window
-    report), waiting SNOW_GRACE days, then unscorable, as for snow rows. Snow falling during lift hours on D is in
-    D+1's report and is not credited; D+1 is printed beside the grade, never in it.
-    GO: right if its best_day (ski_from when blank) made 6"+, wrong if not.  SKIP: wrong if any morning in
-    ski_from..ski_to made 6"+ at its site (region-wide SKIP: at any of the region's scored sites), right if none did.
+  The 6" grade (outcome; ROADMAP §1, Dec 17: worth the drive at 6"+ reported), one per named resort: every scored
+    site the final call names (site and each alt_sites code) is graded, whether he went or not (Dec 21).
+    Primary grade: the report morning D at that resort's scored stake (obs.json "reports", primary entry), his
+    "snow on the morning report" (Dec 21). The stake's number is its 24 h to the report, so it also holds any snow
+    from lift hours on D-1; no overnight-only number is kept. Counted only when verified_report (kind reported,
+    window report), waiting SNOW_GRACE days, then unscorable, as for snow rows.
+    Secondary grade, "with in-day snow" (Dec 21): the same test on morning D plus morning D+1 at the same stake (the
+    snow of ski day D lands in D+1's report), both verified_report, else waiting / unscorable as above. D+1's report
+    also holds the evening and night after D, so this is an upper bound on the snow of ski day D, and is read as
+    one, unless the stake records an in-day or "since lifts closed" number (live/reported.csv keeps only the 24 h
+    today). Printed beside the primary, never in place of it.
+    Headline grade ("weighed more", Dec 21; no numeric weights): one per final call. Where an answer row says he
+    skied one of the named resorts (where = its code) on the day graded, that resort's grade is the headline and is
+    listed first; otherwise the first-named resort's (site). A region-wide SKIP's one grade is its headline. Every
+    named resort's grade is listed under the headline. Headline grades (one per call) and all-resorts grades (one
+    per named resort) are two separate counts, never pooled into one.
+    Per resort, primary and secondary alike: GO: right if its best_day (ski_from when blank) made 6"+, wrong if
+    not. SKIP: wrong if any morning in ski_from..ski_to made 6"+ at that resort (region-wide SKIP: at any of the
+    region's scored sites), right if none did.
     WATCH as the final call: not graded right or wrong; printed as made / not made ("unresolved WATCH").
     Tier 3: this is the grade. Tiers 1-2: printed as "6" floor met / not met" only, never right or wrong: their bar is
     relative (ROADMAP §1) and is judged in the live/ file's "Chase call: right / wrong" and by his worth.
@@ -573,10 +586,11 @@ definition above and no forecasts.csv row.
     review reads counts only. First read at the scorecard's first reading (the first monthly review after the 6"+
     slice reaches reading size; else Apr 30 2027 as a description), in this order: (1) tier 3 GO, share that made
     6"+; (2) tier 3 SKIP, share wrong; (3) missed days, count; (4) worth by call, and GO made / not made
-    against worth 4-5; (5) answers asked and missing. Tiers 1-2 are listed call by call, never as a rate. Every
-    statement is a DESCRIPTION (ROADMAP §3) at any count: calls choose their own days, days of one storm are not
-    independent, and missing answers need not be missing at random. No test is defined; one is a later, reviewed
-    change made before the rates it would read.
+    against worth 4-5; (5) answers asked and missing. Every 6" line gives the headline count and the all-resorts
+    count apart, never pooled, and the primary grade first with "with in-day snow" beside it, never in its place.
+    Tiers 1-2 are listed call by call, never as a rate. Every statement is a DESCRIPTION (ROADMAP §3) at any count:
+    calls choose their own days, days of one storm are not independent, and missing answers need not be missing at
+    random. No test is defined; one is a later, reviewed change made before the rates it would read.
   Spot-check of live/reported.csv (1 in 10; written to live/reported_check.csv, append only). Drawn: a row with
     kind reported, captured = morning, morning >= DLOG_START, where int(sha256("reported-check-v1|<morning>|
     <resort>").hexdigest()[:8], 16) % 10 == 0 (reproducible; on the 104 such rows on main
