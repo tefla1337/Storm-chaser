@@ -532,7 +532,8 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
 
 Decision log (Dec 21 2026; TODO.md research-month item D, ROADMAP.md §6 step 1). Fixed before any row was written.
-Rows start the day this design merges (DLOG_START); no code reads them yet (grading code is a later PR). It grades
+Rows start the day this design merged (DLOG_START, PR 97); rows issued earlier are shown as not counted. Graded by
+decision_section below, printed as the scorecard's last section. It grades
 what Aybars decides, not the amounts: each GO / WATCH / SKIP, what he did, and whether it was worth it. It changes no
 definition above and no forecasts.csv row.
   Call row (kind call), written at the call, before the ski day, by the session that makes it (SCAN.md Write step 3):
@@ -551,7 +552,8 @@ definition above and no forecasts.csv row.
     skied. No answer = no row. Asked-about days: a GO's best_day; a WATCH's best_day, or every day of its window
     when blank. Asks start in the first brief after the day (after he could have skied it); the dated briefs in
     live/briefs/ are the record of asks. An asked-about day with no answer row 7 days after it is "missing": counted,
-    never guessed or filled from a later brief's guess.
+    never guessed or filled from a later brief's guess. The check-in also names a "missed day" (below) and his answer
+    gets a row; with none, that day is "unknown" there, never "missing" here.
   Final call for a day D: the last call row for that region with D in ski_from..ski_to, issued before the region's
     cutoff on D: the earliest report_mt among the region's scored stakes (obs.json "reports"; 05:00 MT where none;
     Utah 04:00 MST, Jackson 05:00). Later rows are shown, never graded. Each call is graded only on the days it is
@@ -590,6 +592,12 @@ definition above and no forecasts.csv row.
     opportunity) and "unknown" (no answer row; counted separately, never guessed).
   Units: a run of consecutive ski days in one region is one unit (a day with no final call or answer ends it), as
     the slices count storms; every count prints rows and units.
+  Counting choices: of two call rows with one issue time, the later in the file wins (an unreadable row holds no day, so
+    the older call stands); of two answers for one region and day, the last wins and the first is shown. An answer in
+    any region answers an asked-about or missed day ("skied" beats "not"). Missed days with no final call or answer
+    chain into units only with each other. A day before DLOG_START answered from that date on is "skied, no call".
+    Skied with no worth number is counted apart ("no number"). Worth is grouped for Tier 3 (and skied, no call) only;
+    Tiers 1-2 worth is listed call by call.
   Reading rule (the scorecard's, "Slices" and "First reading" above): groups are tier 3 GO, tier 3 SKIP, final WATCH,
     skied-no-call, missed days, worth by call. Under SLICE_THIN (20) rows a group prints counts only; from 20,
     shares as a description; reading size at READING_ROWS and READING_STORMS (30 rows, 30 units). The Jan 10 2027
@@ -604,7 +612,8 @@ definition above and no forecasts.csv row.
   Spot-check of live/reported.csv (1 in 10; written to live/reported_check.csv, append only). Drawn: a row with
     kind reported, captured = morning, morning >= DLOG_START, where int(sha256("reported-check-v1|<morning>|
     <resort>").hexdigest()[:8], 16) % 10 == 0 (reproducible; on the 104 such rows on main
-    Dec 21, all before DLOG_START, it draws 8). Checked the
+    Dec 21, 90 of them before DLOG_START, it draws 8, one of them on Dec 21; `score_forecasts.py --spot-check` prints
+    a day's draw). Checked the
     same morning by the scan that wrote it (SCAN.md Write step 3), on a second page, a different page from the one
     the row was read from that shows the same stake, morning and 24 h window (the resort's own report; the avalanche
     center's plot for Rendezvous Bowl). With no such page (Steamboat summit: only the Daily Message gives it, and
@@ -617,6 +626,7 @@ definition above and no forecasts.csv row.
 """
 import csv
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -661,6 +671,13 @@ SHADOW_START = dt.date(2026, 12, 22)     # rows issued from the day after the de
 SHADOW_ROWS = 20                         # no value under it (the reading rule)
 SHADOW_LAST_READ = dt.date(2027, 4, 30)
 SHADOW_SEED, SHADOW_BOOT = 20261221, 10000
+# Decision log (header, "Decision log"): what he decided, never an amount.
+DLOG_START = dt.date(2026, 12, 21)       # the day PR 97 merged; rows issued earlier are not counted
+DLOG_CALLS = ("GO", "WATCH", "SKIP")
+DLOG_MISSING = 7                         # days after an asked-about day before no answer is "missing"
+DLOG_CUTOFF = "05:00"                    # MT, for a region with no report_mt
+DLOG_MAX_DAYS = 200                      # typo guard: a ski day further than this from its issue date is a bad date
+DLOG_CHECK = ("match", "mismatch", "unreadable", "unavailable")
 SHADOW_NOTE_RE = re.compile(r"(?:^|\s)nbm06z=([0-9]+(?:\.[0-9]+)?)(?:\s|$)")
 
 
@@ -2993,7 +3010,397 @@ def shadow_section(res, today):
     return L + [""]
 
 
+# ---------------------------------------------------------------- decision log (header, "Decision log")
+def csv_rows(path):
+    """A live/ csv's rows with every value a stripped string (short rows give ""); [] when there is no file."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", errors="replace") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if isinstance(k, str)}
+                for r in csv.DictReader(line for line in f if not line.startswith("#"))]
+
+
+def dlog_date(r, k):
+    try:
+        return d(r.get(k, ""))
+    except ValueError:
+        raise ValueError(f"bad date in {k}: {r.get(k, '')!r}")
+
+
+def dlog_site(code, region):
+    code = code.upper()
+    if code not in SLICE_REGION:
+        raise ValueError(f"unknown site {code!r}")
+    if SLICE_REGION[code] != region:
+        raise ValueError(f"site {code} is in {SLICE_REGION[code]}, not {region}")
+    return code
+
+
+def dlog_row(r, i):
+    """One decisions.csv row, read. Raises ValueError with the reason when it cannot be."""
+    out = {"i": i, "issued": dlog_date(r, "issued"), "region": r.get("region", ""), "writer": r.get("writer", "")}
+    try:
+        at = dt.datetime.strptime(r.get("time", ""), "%H:%M").time()
+    except ValueError:
+        raise ValueError(f"bad time {r.get('time', '')!r}")
+    out["at"] = dt.datetime.combine(out["issued"], at, MT).astimezone(dt.timezone.utc)
+    if out["region"] not in SLICE_REGION.values():
+        raise ValueError(f"unknown region {out['region']!r}")
+    a, b = out["from"], out["to"] = dlog_date(r, "ski_from"), dlog_date(r, "ski_to")
+    if a > b:
+        raise ValueError("ski_from is after ski_to")
+    if max(abs((x - out["issued"]).days) for x in (a, b)) > DLOG_MAX_DAYS:
+        raise ValueError(f"bad date: ski days over {DLOG_MAX_DAYS} days from the issue date")
+    if r.get("kind", "") == "did":
+        out.update(did=r.get("did", "").lower(), where=r.get("where", ""), worth=None)
+        if out["did"] not in ("skied", "not"):
+            raise ValueError(f"did is {r.get('did', '')!r}, not skied or not")
+        if a != b:
+            raise ValueError("an answer row covers one day (ski_from = ski_to)")
+        if a > out["issued"]:
+            raise ValueError("answer logged before the day")
+        if out["where"].upper() in SLICE_REGION:
+            out["where"] = dlog_site(out["where"], out["region"])
+        w = r.get("worth", "")
+        if w and (w not in ("1", "2", "3", "4", "5") or out["did"] == "not"):
+            raise ValueError(f"worth {w!r} on a day not skied" if out["did"] == "not" else f"worth {w!r} is not 1-5")
+        out["worth"] = int(w) if w else None
+        return out
+    out.update(call=r.get("call", "").upper(), tier=r.get("tier", ""))
+    if out["call"] not in DLOG_CALLS:
+        raise ValueError(f"unknown call {r.get('call', '')!r}")
+    if out["tier"] not in ("1", "2", "3"):
+        raise ValueError(f"tier {out['tier']!r} is not 1, 2 or 3")
+    first = r.get("site", "")
+    if not first and out["call"] != "SKIP":
+        raise ValueError(f"no site on a {out['call']}")
+    sites = ([first] if first else []) + r.get("alt_sites", "").split()
+    sites = list(dict.fromkeys(dlog_site(x, out["region"]) for x in sites))
+    out["sites"] = sites if first else []   # [] = region-wide SKIP
+    out["best"] = dlog_date(r, "best_day") if r.get("best_day", "") else None
+    if out["best"] and not a <= out["best"] <= b:
+        raise ValueError("best_day is outside ski_from..ski_to")
+    if out["call"] == "GO":
+        out["best"] = out["best"] or a
+    return out
+
+
+def load_decisions(main_dir):
+    """(calls, answers, unreadable [(row, why)], rows issued before DLOG_START)."""
+    calls, answers, bad, old = [], [], [], []
+    for i, r in enumerate(csv_rows(main_dir / "live" / "decisions.csv")):
+        try:
+            if dlog_date(r, "issued") < DLOG_START:
+                old.append(r)
+                continue
+            if r.get("kind") not in ("call", "did"):
+                raise ValueError(f"unknown kind {r.get('kind', '')!r}")
+            (calls if r["kind"] == "call" else answers).append(dlog_row(r, i))
+        except ValueError as e:
+            bad.append((r, str(e)))
+    return calls, answers, bad, old
+
+
+def dlog_cutoff(region, day, clocks):
+    """The earliest report_mt among the region's scored stakes on `day`, in UTC."""
+    ends = [report_window(day, clocks[s])[1] for s, reg in SLICE_REGION.items() if reg == region and clocks.get(s)]
+    return min(ends, default=report_window(day, DLOG_CUTOFF)[1])
+
+
+def dlog_finals(calls, clocks, now):
+    """({(region, day): final call} for days past their cutoff, [(call, days it came too late for)],
+    [GO rows whose best_day a newer row holds])."""
+    finals, late, today = {}, {}, now.astimezone(MT).date()
+
+    def last_for(region, day):
+        cut = dlog_cutoff(region, day, clocks)
+        cover = [c for c in calls if c["region"] == region and c["from"] <= day <= c["to"]]
+        ok = [c for c in cover if c["at"] < cut]
+        return max(ok, key=lambda c: (c["at"], c["i"]), default=None), [c for c in cover if c["at"] >= cut], cut
+
+    for region, day in sorted({(c["region"], c["from"] + dt.timedelta(n)) for c in calls
+                               for n in range((min(c["to"], today) - c["from"]).days + 1)}):
+        c, after, cut = last_for(region, day)
+        if cut > now:
+            continue
+        if c:
+            finals[(region, day)] = c
+        for x in after:
+            late.setdefault(x["i"], (x, []))[1].append(day)
+    gone = []
+    for c in calls:
+        if c["call"] == "GO":
+            holder, after, _ = last_for(c["region"], c["best"])
+            if holder is not c and c not in after:
+                gone.append(c)
+    return finals, list(late.values()), gone
+
+
+def dlog_state(site, day, extra, resorts, reported, today):
+    """(made | under | waiting | unscorable, inches) at the site's scored stake: morning `day` alone (extra 0, the
+    primary grade) or plus the next morning (extra 1, "with in-day snow")."""
+    last = day + dt.timedelta(extra)
+    obs = None
+    if site in resorts and last <= today:
+        obs, _, prov, _ = snow_obs(resorts[site], reported, day, last)
+        if obs is not None and not verified_report(prov):
+            obs = None
+    if obs is None:
+        return ("waiting" if (today - last).days <= SNOW_GRACE else "unscorable"), None
+    return ("made" if obs >= SLICE_BIG else "under"), obs
+
+
+def dlog_region_state(region, day, extra, resorts, reported, today):
+    """A region-wide SKIP's one test: made at any scored site; under only when every site is verified under."""
+    xs = [dlog_state(s, day, extra, resorts, reported, today) for s, reg in SLICE_REGION.items() if reg == region]
+    states = [s for s, _ in xs]
+    state = next((s for s in ("made", "waiting", "unscorable") if s in states), "under")
+    return state, max((v for _, v in xs if v is not None), default=None) if state in ("made", "under") else None
+
+
+def dlog_words(c):
+    """(word when 6"+ was made, word when verified under)."""
+    if c["tier"] != "3":   # relative bar: never right or wrong (header)
+        return "6\" floor met", "6\" floor not met"
+    return {"GO": ("right", "wrong"), "SKIP": ("wrong", "right"), "WATCH": ("made", "not made")}[c["call"]]
+
+
+def dlog_units(days, extra=()):
+    """(region, day) -> unit: consecutive days in one region that have a final call or an answer. `extra` days outside
+    that set (missed days nobody called or answered) chain only with each other."""
+    unit = {}
+    for group in (set(days), set(extra) - set(days)):
+        for reg, day in sorted(group):
+            prev = (reg, day - dt.timedelta(1))
+            unit[(reg, day)] = unit[prev] if prev in group else (reg, day)
+    return unit
+
+
+def dlog_n(keys, unit):
+    return f"{len(keys)} ({len({unit[k] for k in keys})})"
+
+
+def dlog_cell(parts, unit, rest=()):
+    """"n (units) [status] name n (units), ...": shares only from SLICE_THIN rows. parts / rest: (name, keys); rest
+    (waiting, unscorable) is counted apart and never in a share."""
+    keys = [k for _, ks in parts for k in ks]
+    rest = "".join(f"; {name} {dlog_n(ks, unit)}" for name, ks in rest if ks)
+    if not keys:
+        return "0" + rest
+    status = slice_status(len(keys), len({unit[k] for k in keys}), True)
+    share = (lambda ks: "") if len(keys) < SLICE_THIN else (lambda ks: f" = {pct(len(keys), len(ks))}")  # noqa: E731
+    return f"{dlog_n(keys, unit)} [{status}] " + ", ".join(f"{name} {dlog_n(ks, unit)}{share(ks)}" for name, ks in parts) + rest
+
+
+def dlog_grade_cell(items, words, unit):
+    """items: ((region, day), state)."""
+    of = lambda *s: [k for k, x in items if x in s]  # noqa: E731
+    parts = [(words[0], of("made")), (words[1], of("under"))]
+    if words[0] == "wrong":
+        parts.reverse()
+    return dlog_cell(parts, unit, [(s, of(s)) for s in ("waiting", "unscorable")])
+
+
+def worth_word(w):
+    return "no number" if w is None else "worth it" if w >= 4 else "even" if w == 3 else "not worth it"
+
+
+def score_decisions(main_dir, now):
+    """Everything decision_section prints, or None when live/decisions.csv has no rows."""
+    calls, answers, bad, old = load_decisions(main_dir)
+    if not (calls or answers or bad or old):
+        return None
+    today = now.astimezone(MT).date()
+    (resorts, _, _), reported = load_resorts(main_dir), load_reported(main_dir)
+    finals, late, gone = dlog_finals(calls, report_clocks(main_dir), now)
+    said, replaced = {}, []   # (region, day) -> his answer; the last row wins, as in live/reported.csv
+    for a in sorted(answers, key=lambda a: (a["at"], a["i"])):
+        k = (a["region"], a["from"])
+        if k in said:
+            replaced.append(said[k])
+        said[k] = a
+
+    def both(f, *where):
+        return [f(*where, extra, resorts, reported, today) for extra in (0, 1)]
+
+    days, asked = [], []
+    for (region, day), c in sorted(finals.items()):
+        a = said.get((region, day))
+        x = {"key": (region, day), "c": c, "answer": a, "grades": []}   # grades: (site or None, primary, in-day)
+        if c["call"] != "GO" or day == c["best"]:
+            x["grades"] = [(s, *both(dlog_state, s, day)) for s in c["sites"]] or \
+                          [(None, *both(dlog_region_state, region, day))]
+            if a and a["did"] == "skied":   # the resort he skied gives the headline grade
+                x["grades"].sort(key=lambda g: g[0] != a["where"])
+        days.append(x)
+        if c["call"] != "SKIP" and day == (c["best"] or day):
+            asked.append((x, any(d_ == day for _, d_ in said)))
+    nocall = [{"key": k, "answer": a, "grade": both(dlog_state, a["where"], k[1]) if a["where"] in SLICE_REGION else None}
+              for k, a in sorted(said.items()) if a["did"] == "skied" and k not in finals]
+    missed = []
+    for n in range((today - DLOG_START).days + 1):
+        day = DLOG_START + dt.timedelta(n)
+        made = [(s, v) for s, reg in SLICE_REGION.items() if reg == "Colorado"
+                for st_, v in [dlog_state(s, day, 0, resorts, reported, today)] if st_ == "made"]
+        c = finals.get(("Colorado", day))
+        if made and not (c and c["call"] in ("GO", "WATCH")):
+            did = {a["did"] for (_, d_), a in said.items() if d_ == day}
+            missed.append({"key": ("Colorado", day), "made": made,
+                           "state": "skied anyway" if "skied" in did else "not skied" if did else "unknown"})
+    return {"calls": calls, "days": days, "late": late, "gone": gone, "nocall": nocall, "missed": missed, "bad": bad,
+            "old": old, "replaced": replaced, "today": today,
+            "asked": {"answered": [x["key"] for x, ok in asked if ok],
+                      "waiting": [x["key"] for x, ok in asked if not ok and 0 < (today - x["key"][1]).days < DLOG_MISSING],
+                      "missing": [x["key"] for x, ok in asked if not ok and (today - x["key"][1]).days >= DLOG_MISSING]},
+            "unit": dlog_units(set(finals) | set(said), [m["key"] for m in missed])}
+
+
+def dlog_call_text(c):
+    best = f", best day {c['best']}" if c["best"] else ""
+    return (f"{c['region']} {c['call']} {' '.join(c['sites']) or 'region-wide'}, {c['from']}..{c['to']}{best}, tier {c['tier']}, "
+            f"issued {c['at'].astimezone(MT):%Y-%m-%d %H:%M}")
+
+
+def dlog_answer_text(a):
+    if not a:
+        return ""
+    if a["did"] == "not":
+        return " Not skied."
+    return f" Skied {a['where'] or '(where not given)'}, worth {a['worth'] or '—'} ({worth_word(a['worth'])})."
+
+
+def dlog_day_line(x):
+    c, (region, day) = x["c"], x["key"]
+    word = dict(zip(("made", "under"), dlog_words(c)))
+    show = lambda g: ("" if g[1] is None else f"{g[1]:g}\": ") + word.get(g[0], g[0])  # noqa: E731
+    cells = [f"{s or 'any scored site'} {show(p)} (with in-day snow: {show(q)})" for s, p, q in x["grades"]]
+    if cells:
+        cells[0] = "headline " + cells[0]
+    return (f"- {day} {region} {c['call']}, tier {c['tier']} (issued {c['at'].astimezone(MT):%Y-%m-%d %H:%M}): "
+            + ("; ".join(cells) or "not the GO's best day, not graded") + "." + dlog_answer_text(x["answer"]))
+
+
+def dlog_group_rows(title, xs, words, unit):
+    """The group's two table rows: headline (one per final call and day) and all resorts (one per named resort)."""
+    out = []
+    for name, pick in (("headline", lambda x: x["grades"][:1]), ("all resorts", lambda x: [g for g in x["grades"] if g[0]])):
+        cells = [dlog_grade_cell([(x["key"], g[j][0]) for x in xs for g in pick(x)], words, unit) for j in (1, 2)]
+        out.append(f"| {title} | {name} | " + " | ".join(cells) + " |")
+    return out
+
+
+def decision_section(main_dir, now):
+    """The scorecard's "Decision log" section. Definitions and the reading rule: header."""
+    out = ["", "## Decision log (GO / WATCH / SKIP, what he did, worth it)"]
+    r = score_decisions(main_dir, now)
+    if r is None:
+        return out + ["No calls or answers logged yet (`live/decisions.csv`)."] + spot_check_lines(main_dir)
+    unit = r["unit"]
+    graded = [x for x in r["days"] if x["grades"]]
+    t3 = {call: [x for x in graded if x["c"]["tier"] == "3" and x["c"]["call"] == call] for call in DLOG_CALLS}
+    out += [f"Definitions and the reading rule: `pipeline/score_forecasts.py` header, \"Decision log\". Rows issued from "
+            f"{DLOG_START}. Counts are rows (units), a unit being consecutive ski days in one region. Under {SLICE_THIN} "
+            "rows a group prints counts only; every number is a description at any count, and no share is read before the "
+            f"first reading (the Slices' date). Grade = {SLICE_BIG:g}\"+ at the resort's scored stake: the morning report "
+            "first, beside it the same with the next morning's report added (an upper bound on the ski day's own snow). "
+            "Headline (one per call and day) and all-resorts counts are never pooled; a region-wide SKIP names no resort, "
+            "so it is in the headline count only.", "",
+            "| Group | Count | Morning report | With in-day snow (upper bound) |", "|---|---|---|---|"]
+    for call, title in (("GO", "Tier 3 GO"), ("SKIP", "Tier 3 SKIP"), ("WATCH", "Final WATCH, tier 3 (unresolved)")):
+        out += dlog_group_rows(title, t3[call], dlog_words({"tier": "3", "call": call}), unit)
+    at = [x for x in r["nocall"] if x["grade"]]
+    out.append("| Skied, no call | resort skied | " + " | ".join(
+        dlog_grade_cell([(x["key"], x["grade"][j][0]) for x in at], ("made", "not made"), unit) for j in (0, 1)) + " |")
+
+    keys = lambda xs, ok: [x["key"] for x in xs if ok(x)]  # noqa: E731
+    out += ["", "- Missed days (a Colorado morning reported 6\"+ with no Colorado GO or WATCH): " + dlog_cell(
+        [(s, keys(r["missed"], lambda x: x["state"] == s)) for s in ("not skied", "skied anyway", "unknown")], unit) + "."]
+    skied = [x for x in r["days"] if x["answer"] and x["answer"]["did"] == "skied"]
+    groups = [(f"tier 3 {call}", [x for x in skied if x["c"]["tier"] == "3" and x["c"]["call"] == call]) for call in DLOG_CALLS]
+    for name, xs in groups + [("skied, no call", r["nocall"])]:
+        out.append(f"- Worth, {name}: " + dlog_cell(
+            [(w, keys(xs, lambda x: worth_word(x["answer"]["worth"]) == w)) for w in ("worth it", "even", "not worth it")], unit,
+            [("no number", keys(xs, lambda x: x["answer"]["worth"] is None))]) + ".")
+    rated = [x for x in t3["GO"] if x["answer"] and x["answer"]["worth"]]
+    for name, pick in (("headline", lambda x: x["grades"][:1]), ("all resorts", lambda x: x["grades"])):
+        cells = [dlog_cell([(f"{label} and worth {w}", [x["key"] for x in rated for g in pick(x)
+                                                       if g[j][0] == state and (x["answer"]["worth"] >= 4) == good])
+                            for state, label in (("made", "made"), ("under", "not made"))
+                            for w, good in (("4-5", True), ("1-3", False))], unit) for j in (1, 2)]
+        out.append(f"- Tier 3 GO against worth, {name}: morning report {cells[0]}. With in-day snow {cells[1]}.")
+    a = r["asked"]
+    out.append(f"- Asked-about days (GO and WATCH): {dlog_n(sum(a.values(), []), unit)}: "
+               + ", ".join(f"{k} {dlog_n(v, unit)}" for k, v in a.items()) + f" (missing = no answer after {DLOG_MISSING} days).")
+    for title, xs in (("Tiers 1-2, call by call (floor met or not, never right or wrong)", [x for x in r["days"] if x["c"]["tier"] != "3"]),
+                      ("Tier 3, call by call", [x for x in r["days"] if x["c"]["tier"] == "3"])):
+        xs = sorted((x for x in xs if x["grades"] or x["answer"]), key=lambda x: x["key"][::-1])
+        if xs:
+            out += ["", f"### {title}"] + [dlog_day_line(x) for x in xs]
+    out += [""] + [f"- skied, no call: {x['key'][1]} {x['key'][0]}." + (
+        " Morning report {}, with in-day snow {}.".format(*("{}{}".format("" if v is None else f"{v:g}\" ", {"under": "not made"}.get(s, s))
+                                                           for s, v in x["grade"])) if x["grade"] else " Not a scored site.")
+        + dlog_answer_text(x["answer"]) for x in r["nocall"]]
+    out += [f"- missed day: {x['key'][1]}, " + ", ".join(f"{s} {v:g}\"" for s, v in x["made"]) + f": {x['state']}." for x in r["missed"]]
+    out += [f"- no answer after {DLOG_MISSING} days: {day} {region}." for region, day in a["missing"]]
+    out += [f"- superseded GO, not graded (a newer row holds its day): {dlog_call_text(c)}." for c in r["gone"]]
+    out += [f"- after the cutoff, not graded for {', '.join(map(str, days))}: {dlog_call_text(c)}." for c, days in r["late"]]
+    out += [f"- replaced by a later answer: {x['from']} {x['region']}.{dlog_answer_text(x)}" for x in r["replaced"]]
+    text = lambda x: ",".join(v for k, v in x.items() if k != "note").rstrip(",")  # noqa: E731
+    out += [f"- not counted (issued before {DLOG_START}): `{text(x)}`." for x in r["old"]]
+    out += [f"- unreadable, holds no day: `{text(x)}`: {why}." for x, why in r["bad"]]
+    return out + spot_check_lines(main_dir)
+
+
+def spot_draw(main_dir, day=None):
+    """[(morning, resort)] of live/reported.csv drawn for the spot-check (header), for one morning or all of them."""
+    out = []
+    for r in csv_rows(main_dir / "live" / "reported.csv"):
+        k = (r.get("morning", ""), r.get("resort", ""))
+        try:
+            morning = d(k[0])
+        except ValueError:
+            continue
+        if (r.get("kind", "").lower() == "reported" and r.get("captured") == k[0] and morning >= DLOG_START
+                and day in (None, morning) and k not in out
+                and int(hashlib.sha256(f"reported-check-v1|{k[0]}|{k[1]}".encode()).hexdigest()[:8], 16) % 10 == 0):
+            out.append(k)
+    return out
+
+
+def spot_check_lines(main_dir):
+    """The spot-check's counts; nothing when no row is drawn and no check is logged."""
+    drawn, seen, bad = spot_draw(main_dir), {}, []
+    for r in csv_rows(main_dir / "live" / "reported_check.csv"):
+        k, res = (r.get("morning", ""), r.get("resort", "")), r.get("result", "").lower()
+        if res not in DLOG_CHECK:
+            bad.append((k, f"unknown result {res!r}"))
+        elif k not in drawn:
+            bad.append((k, "not a drawn row"))
+        else:
+            seen[k] = res   # append only: the last row wins
+    if not (drawn or bad):
+        return []
+    n = {x: sum(1 for v in seen.values() if v == x) for x in DLOG_CHECK}
+    checked = n["match"] + n["mismatch"]
+    share = f" = {pct(checked, n['mismatch'])}, a description" if checked >= SLICE_THIN else ""
+    none = [k for k in drawn if k not in seen]
+    return ["", f"Spot-check of `live/reported.csv` (1 row in 10): drawn {len(drawn)}; checked {checked}, mismatches "
+            f"{n['mismatch']}{share}; unreadable {n['unreadable']}; unavailable {n['unavailable']}; no check logged {len(none)}"
+            + (": " + ", ".join(" ".join(k) for k in none) if none else "") + "."] + \
+        [f"- check row not counted: {' '.join(k)}: {why}." for k, why in bad]
+
+
+def spot_check_cmd(argv, main_dir=pathlib.Path(__file__).resolve().parent.parent):
+    """`score_forecasts.py --spot-check [YYYY-MM-DD]`: the day's drawn rows (default today, MT). Reads only this clone."""
+    day = d(argv[0]) if argv else dt.datetime.now(dt.timezone.utc).astimezone(MT).date()
+    for r in spot_draw(main_dir, day):
+        print(" ".join(r))
+    print(f"{len(spot_draw(main_dir, day))} of {day}'s live/reported.csv rows drawn for the spot-check")
+
+
 def main():
+    if sys.argv[1:2] == ["--spot-check"]:
+        return spot_check_cmd(sys.argv[2:])
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
     runs_dir = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None   # RRFS rows (Dec 16)
@@ -3225,6 +3632,11 @@ def main():
         out += hrrr_notes(hrrr, rrfs, rows)
     out += ["", f"### Storms with no forecast logged (>= {MIN_STORM}\" water, last 30 days, since logging began)"]
     out += [f"- {s}: {a}..{b}, {t}\"" for s, a, b, t in missed] or ["- none"]
+    try:
+        out += decision_section(main_dir, now)
+    except Exception as e:  # never takes the other scores down
+        print(f"decision log scoring failed: {e!r}")
+        out += ["", "The decision log section failed; see the Actions log."]
     (obs_dir / "latest" / "scorecard.md").write_text("\n".join(out) + "\n")
     print("\n".join(out[:16]))
 
