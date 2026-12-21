@@ -142,6 +142,8 @@ def render(cfg, sites, results, run, fetched):
         "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
         "(6 am-4 pm). Snow uses the NBM's own snow ratio; water and snow are separate fields. "
         "No spread: this is the baseline, not the range.",
+        "**Only Lift-hrs snow is the named day.** Water, Snow, Lo/Hi, frz lvl and Max gust cover the 24 h "
+        "*before* that morning (6 am the previous day to 6 am): Tue's gust is Monday's day and Monday night.",
         "",
     ]
     for s in sites:
@@ -158,9 +160,11 @@ def render(cfg, sites, results, run, fetched):
             f"Cell {r['grid_elev_ft']:,} ft · next 5 mornings: {tot('water_in', 5, '.2f')}\" water, "
             f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: {tot('water_in', len(days), '.2f')}\" water, "
             f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
-        cols = [("Morning", None, None), ("Water", "water_in", 2), ("Snow", "snow_in", 1),
-                ("Lift-hrs snow", "snow_day_in", 1), ("Lo/Hi °F", "temps", None),
-                ("Min frz lvl ft", "fzl_min_ft", 0), ("Max gust mph", "gust_max_mph", 0)]
+        # Every column but Lift-hrs snow is the 24 h ending 6 am (reduce()); the headers say so, because a
+        # gust or high read as the named day's was quoted a day late (Dec 19 2026 brief).
+        cols = [("Morning", None, None), ("Water (prev 6a→6a)", "water_in", 2), ("Snow (prev 6a→6a)", "snow_in", 1),
+                ("Lift-hrs snow (6a-4p)", "snow_day_in", 1), ("Lo/Hi °F (prev 6a→6a)", "temps", None),
+                ("Min frz lvl ft (prev 6a→6a)", "fzl_min_ft", 0), ("Max gust mph (prev 6a→6a)", "gust_max_mph", 0)]
         keep = [c for c in cols if c[1] in (None, "temps") or any(x[c[1]] is not None for x in days)]
         lines.append("| " + " | ".join(c[0] for c in keep) + " |")
         lines.append("|" + "---|" * len(keep))
