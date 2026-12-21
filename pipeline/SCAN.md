@@ -104,7 +104,8 @@ an entry is wrong or still unconfirmed, fix it there.
 **Snow since the lifts closed** (`snow_since_close`, the last column): the source's own number, blank when it prints
 none; never subtracted, summed or estimated. Read today for the two Steamboat stakes (below) and `jacksonhole`: the
 resort's `https://www.jacksonhole.com/mountain-report` (built-in browser), "Snow Totals", check its "Updated" date is
-today, row OVERNIGHT, Summit value. Other resorts: blank, and why (`obs.json` `since_close`).
+today (empty or another day: blank, even if the page shows 0), row OVERNIGHT, Summit value.
+Other resorts: blank, and why (`obs.json` `since_close`).
 Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
 row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
 **Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Read them here (built-in
@@ -120,7 +121,8 @@ browser, one JS call each after the page loads; checked Dec 14 2026, details in 
 - **Steamboat:** `https://www.steamboat.com/the-mountain/mountain-report`, the Daily Message ("snow report
   from 5am"): "At Mid Mountain, we've had N new inches … past 24 hours" and "At the Summit, we've had N new
   inches … past 24 hours". Check its date is today. The tiles show mid-mountain only. When it also says how much
-  of that fell since close, log each stake's figure as `snow_since_close`; no such words, blank.
+  of that fell since close, log each stake's figure as `snow_since_close`; "all since close" means that stake's 24 h
+  figure and "none since close" means 0; any other wording, or none, blank.
 If a page fails and only an automated station's rolling 24 h is on hand, log that with `window` =
 `rolling-10am`: it is shown, not scored, because five hours can move snow from one ski day to the next. In the brief, **Steamboat always gets both numbers**,
 summit and mid-mountain (a poor mid-mountain number means an elevation-driven storm, which matters even

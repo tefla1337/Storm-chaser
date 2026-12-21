@@ -332,9 +332,11 @@ check(note in t and note not in t0 and strip(t) == t0 != t and {k: v for k, v in
       "it changes no grade, count or other line (STORM is right on 9\" though 2.5\" fell since the close)")
 _, t = score(L, since("12-24", "STORM", 9, 2.5, kind="history"))
 check("since lifts closed" not in t, "not shown on a morning whose 24 h is not graded")
-for bad in ("-1", "nan", "all"):
+for bad in ("-1", "nan", "all", "9.5"):
     score("", since("12-24", "STORM", 9, bad))
     check(sf.load_reported(MAIN)[key("STORM", "12-24")] == dict(got[key("STORM", "12-24")]), f"since-close {bad!r} is no number; the 24 h stands")
+_, t = score(L, since("12-24", "STORM", 9, 9))
+check("STORM 9\" (9\" since lifts closed)" in t, "equal to its 24 h is shown; only a larger one is not")
 score("", since("12-24", "STORM", 9, 2.5) + since("12-24", "STORM", "", 2.5))
 check(sf.load_reported(MAIN)[key("STORM", "12-24")]["since_close"] is None, "a correction that blanks the 24 h blanks it too")
 (MAIN / "live/reported.csv").write_text(REP_HEAD.replace(",snow_since_close", "") + rep("12-24", "STORM", 9), encoding="utf-8")

@@ -200,8 +200,9 @@ process, advocate.
 - [accuracy] **The 6" grade counts yesterday's lift-hours snow; his priority is what fell after the lifts closed.** Aybars
   (Dec 21): snow on the morning report, "after lifts closed the day before but before lifts started the next day". The
   Decision log's 6" grade uses each stake's 24 h to the report. Steamboat summit's own split: Dec 15, 8" with 6" since
-  close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither would change side of 6"; n = 2 at one stake, so how often it
-  would is unknown. `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
+  close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
+  on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
+  `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
   Steamboat summit so far; Alta, Grand Targhee and Copper need their hours settled first (`pipeline/obs.json`
   `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
   rule (count needed, what would move it, what a stake with no such number does) written before those mornings are

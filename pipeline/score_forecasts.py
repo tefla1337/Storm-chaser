@@ -565,7 +565,8 @@ definition above and no forecasts.csv row.
     "snow on the morning report" (Dec 21). The stake's number is its 24 h to the report, so it also holds any snow
     from lift hours on D-1. Where the source also states the snow since the lifts closed (live/reported.csv,
     snow_since_close; Dec 21) it is printed beside the 24 h in the lines that name the stake, as a description: it
-    is in no grade, count or definition here. Counted only when verified_report (kind reported,
+    is in no grade, count or definition here; one larger than its 24 h is
+    treated as unreadable and not shown. Counted only when verified_report (kind reported,
     window report), waiting SNOW_GRACE days, then unscorable, as for snow rows.
     Secondary grade, "with in-day snow" (Dec 21): the same test on morning D plus morning D+1 at the same stake (the
     snow of ski day D lands in D+1's report), both verified_report, else waiting / unscorable as above. D+1's report
@@ -905,10 +906,11 @@ def load_reported(main_dir):
                 day = d(r["morning"]).isoformat()
             except Exception:
                 continue
+            close = num(r.get("snow_since_close")) if v is not None else None
             out[(r["resort"].strip(), day)] = {"snow": v, "kind": (r.get("kind") or "").strip().lower(),
                                                "window": (r.get("window") or "").strip().lower(),
                                                "swe": num(r.get("swe_24h")) if v is not None else None,
-                                               "since_close": num(r.get("snow_since_close")) if v is not None else None}
+                                               "since_close": close if close is not None and close <= v else None}
     return out
 
 
