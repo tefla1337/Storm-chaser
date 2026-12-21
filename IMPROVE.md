@@ -39,7 +39,7 @@ process, advocate.
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** Scorecard (`obs`
   `latest/scorecard.md`, Dec 20): Steamboat summit 5 → 9 (Dec 16) and 8 → 19 (Dec 15–17); Alta 4 → 8 (Dec 15–17); the
   NBM was low on all three too. Replay evidence and plan: `TODO.md` "Next working session", first line; the test's
-  design is `research/PLAN.md` §9. Its diagnosis ran Dec 21 (`research/backtest.md`, "Big-day under-call"; in review):
+  design is `research/PLAN.md` §9. Its diagnosis ran Dec 21 (`research/backtest.md`, "Big-day under-call"; merged, PR 92):
   outcome 2, a site-specific under-call on archive NBM at Jackson Hole lead 2 and Grand Targhee lead 2 (resort
   headline), which are not the sites of these three days. "Site-specific" is §9's label, not a showing that lead 2 is
   clean elsewhere. It does not explain them: no Alta cell is labelled low, but Alta is not clean at lead 2 (lead 1, 6"
