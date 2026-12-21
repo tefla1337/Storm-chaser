@@ -9,6 +9,13 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
+  diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
+  alone; the lead-2 cells (pooled 6" to under 12" at 1.12, Alta 1.26, above lead 1 at 6 of 7 sites) were on the same page
+  and were caught only by the Mode C reviewer. Proposal: (1) add to the author checklist in `pipeline/REVIEW.md`: "every
+  scope word (only, site-specific, no cell) is checked against every lead and cell the run printed"; (2) deferred from PR
+  92: `diagnose` prints lead 2 beside lead 1 per site, and the S1 PR carries only S1's fit and held-out check (trim the
+  reading's proposal 3). Full review for (1), with the next `REVIEW.md` edit. (Claude, Dec 21)
 - [accuracy] **The brief works out the band and odds by hand, so what Aybars reads is not checked against the rule.**
   Dec 21 (likely band and odds grading): `pipeline/SCAN.md` Write has the scan compute §4's band, z-scores and
   normal tail chances itself each morning; `pipeline/band_score.py` now holds the same rule as tested code (`band`,
