@@ -1,0 +1,27 @@
+kind,site,lead,set,rows,blocks,m_rows,m_blocks,fit_rows,label,season_check,flagged,s,t_in,ci_lo,ci_hi,result,note
+cell,JHRV,lead 2,2022-23 to 2025-26,,,,,171,low,,yes,1.55,,,,A,folds flagged 4 of 4
+fold,JHRV,lead 2,2022-23 left out,22,7,32,9,117,low,passes,yes,1.50,,,,,training B6 61 rows / 25 blocks
+fold,JHRV,lead 2,2023-24 left out,16,8,23,10,132,low,passes,yes,1.55,,,,,training B6 67 rows / 24 blocks
+fold,JHRV,lead 2,2024-25 left out,22,9,21,10,128,low,passes,yes,1.55,,,,,training B6 61 rows / 23 blocks
+fold,JHRV,lead 2,2025-26 left out,23,8,12,8,136,low,passes,yes,1.70,,,,,training B6 60 rows / 24 blocks
+t,JHRV,lead 2,"T, B6 held-out rows",83,32,,,,,,,,-1.28,-2.23,-0.30,,
+t,JHRV,lead 2,"T, M held-out rows",88,37,,,,,,,,-0.36,-0.70,-0.02,,
+t season,JHRV,lead 2,2022-23,22,7,,,,,,,,-0.95,,,,description
+t season,JHRV,lead 2,2023-24,16,8,,,,,,,,,,,,counts only
+t season,JHRV,lead 2,2024-25,22,9,,,,,,,,-1.99,,,,description
+t season,JHRV,lead 2,2025-26,23,8,,,,,,,,-1.17,,,,description
+season condition,JHRV,lead 2,counting seasons,4,,,,,,,,,,,,,0 with an estimate above 0
+forecaster,JHRV,lead 2,"batch 2 forecaster, B6 by its own most likely",3,3,,,,,,,,,,,,storm clusters; sensitivity rows 0; counts only; leak caveat: the forecaster may remember a storm (PLAN §7 leak check)
+cell,GTFM,lead 2,2022-23 to 2025-26,,,,,155,low,,yes,1.30,,,,B,folds flagged 3 of 4
+fold,GTFM,lead 2,2022-23 left out,14,6,15,8,126,low,passes,yes,1.35,,,,,training B6 63 rows / 24 blocks
+fold,GTFM,lead 2,2023-24 left out,12,7,18,8,125,low,passes,yes,1.30,,,,,training B6 65 rows / 23 blocks
+fold,GTFM,lead 2,2024-25 left out,26,10,28,13,0,not separable,passes,no,,,,,,training B6 51 rows / 20 blocks; raw NBM kept for this season
+fold,GTFM,lead 2,2025-26 left out,25,7,17,9,113,low,passes,yes,1.35,,,,,training B6 52 rows / 23 blocks
+t,GTFM,lead 2,"T, B6 held-out rows",77,30,,,,,,,,-0.08,-0.59,0.44,,
+t,GTFM,lead 2,"T, M held-out rows",78,38,,,,,,,,0.04,-0.06,0.13,,
+t season,GTFM,lead 2,2022-23,14,6,,,,,,,,,,,,counts only
+t season,GTFM,lead 2,2023-24,12,7,,,,,,,,,,,,counts only
+t season,GTFM,lead 2,2024-25,26,10,,,,,,,,0.00,,,,description
+t season,GTFM,lead 2,2025-26,25,7,,,,,,,,0.40,,,,description
+season condition,GTFM,lead 2,counting seasons,4,,,,,,,,,,,,,1 with an estimate above 0
+forecaster,GTFM,lead 2,"batch 2 forecaster, B6 by its own most likely",6,6,,,,,,,,,,,,storm clusters; sensitivity rows 0; counts only; leak caveat: the forecaster may remember a storm (PLAN §7 leak check)
