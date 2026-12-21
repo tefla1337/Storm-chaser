@@ -1191,6 +1191,315 @@ seven 12"+ rows are two-morning sums (not printed: §7): reported only 4 (1 in r
    off on 8 and closer on 5 (rescore; above it, closer 8 and further 5), and at Alta it sat a mean 1.5" under NBM on lead-1 mornings
    (12 rows). If batch 2 repeats it under the fixed test, the playbook is pulling big days down.
 
+## Replay (blind, batch 2): the combining formula, our forecaster and raw NBM on 60 past issue days (PLAN §7 "Batch 2", §8 step 8; first reading, Dec 20 2026)
+Rules: `research/PLAN.md` §7 "Batch 2" and §8, fixed before the draw, any fit or any batch 2 row, and not changed
+here. **Unlike batch 1, this batch runs a test, with one primary statistic named in advance (T1).** What ran: 60
+replays (20 per region; 11 storm, 6 light, 3 dry each; 2023-24 holds 11, 2024-25 25, 2025-26 24; mine, `picks.csv`),
+320 rows, four row sets on the same rows: the forecaster (`claude-fable-5-2`, playbook at main 33247b4, packet
+`replay-v2`, one fresh session per replay), raw NBM (the 06z run's own snowfall), the formula (`formula-v1`, written
+by script from each frozen packet's block with the coefficient set that never saw the row's season) and F0 (raw NBM
+carrying the formula's range table, for the range cut only). Order on `replay-data`: formula frozen 90379ed (manifest
+sha256 `38d7a141b69176657b934bff5408c4b2afe1cd809db096e051e260effdc43dbb`), draw 64da468, packets c829977, session
+briefs 04ef731, forecasts 0dc4344, leak forms 403298b, formula rows bcb5da7, NBM baseline 8600860, score 87c4f41
+(`batch2/score/summary.md`, `public.csv`); scorer `pipeline/replay.py` at main 33247b4. **Every number below is the
+scorer's summary at 87c4f41 unless marked "mine"** (my recount, with its source; none uses the private record).
+**T** = one forecast's absolute error minus the other's, in inches, averaged within a replay, replays weighted to
+batch 2's eligible days, with a 90% interval from 10,000 resamples of storm clusters (issue days within 2 days,
+chained). Below 0 means the first-named forecast was closer. **T1** = formula against raw NBM; **T2** = formula
+against the forecaster. **A slice** (3"+, 6"+) holds a row if the report or either of the two compared numbers
+reached the amount. **Verdict sites:** Alta, Jackson Hole, Grand Targhee, Steamboat, Arapahoe Basin (Jackson Hole and
+Steamboat on the resort headline); Winter Park, Snowmass and Copper are printed beside and enter no verdict. **A
+pair** is a row where NBM's snowfall periods end exactly on the report hour. All of it is on archive NBM v4.1 to
+v4.3 and a thin packet (no experts, ensembles, plumes or NWS point forecast).
+
+### What this means for Aybars
+- **Nothing in a brief changes, and the formula's number is dropped.** The corrected-NBM number was no closer to
+  the resort reports than NBM's own snowfall: T1 +0.06" [−0.21, +0.34] on 81 rows in 29 storm clusters. The plan
+  named this outcome in advance as result 2, "no better than NBM" (the interval holds 0 and sits within half an inch
+  of it, half an inch being a whole-inch report's rounding), and says what follows: the formula's number is dropped.
+  It was not shown *worse* than NBM either; the two are the same within about a third of an inch.
+- **Nearly half of that test was a forced tie, and you should know it.** For the 2024-25 replays the fit that left
+  2024-25 out chose rung F0, which is raw NBM, so on those rows the formula *is* NBM (35 of the 81 rows, 18 of 42
+  replays). That is the recipe the plan set (§8: rungs may differ between sets, and "the formula" is the recipe), so
+  the result stands as named. In the two seasons where the formula's number did differ, its estimate fell on NBM's
+  side of 0 both times, with intervals that hold 0. Nothing here points to an edge the tie hid.
+- **The range table is not taken either.** The formula's range was too narrow by the plan's rule (71% of reports
+  inside, interval [63%, 80%], upper end 79.6% unrounded; mine). NBM with the table's range (F0) held 77% [69%, 84%],
+  not too narrow, but both table ranges scored worse than the forecaster's own range on the paired interval score.
+  The plan's condition for "take the brief's range from the table" needs both; neither table meets it.
+- **On these rows the forecaster's number was closer than the formula's, and its ranges held about as stated
+  (84% [78%, 90%]). Neither can be called clean.** A separate memory check on each packet said it recalled the
+  character of the scored days in 40 of 60 replays and guessed the season right in 58 of 60. Only 6 replays with
+  slice rows are free of both flags (5 clusters), too few to compare. The plan names no finding in the forecaster's
+  favour, and none is claimed here: these are numbers from a test the model may partly have remembered the answers
+  to. The live scorecard is the only place this can be seen cleanly.
+- **Your priority, narrower ranges that are still honest (`DECISIONS.md`, Dec 20): this batch offers no route to
+  it.** The table's ranges were wider than the forecaster's on the same rows (median width 10.3" and 10.7" against
+  8.3", 118 rows; mine, from the forecast files) and held the report less often. The forecaster's ranges were not
+  shown too narrow, which is not the same as shown right, and the memory caveat applies to them too.
+- **The standing answer you gave on the evening of Dec 19 does not trigger.** You said yes to logging the formula as
+  a scored model row beside the brief *if the batch read "not decided"* (`DECISIONS.md`, Dec 20). It read "no better
+  than NBM", which the plan answers with "dropped". Whether to log it anyway is a new question (proposal 2).
+
+### Table B1: the primary and its checks (`summary.md`, 87c4f41). T in inches, 90% interval; below 0 = the first-named was closer
+| Comparison | Slice | T [90% interval] | Rows / replays / clusters |
+|---|---|---|---|
+| **T1, formula against raw NBM (primary)** | 3"+ union, paired rows | **+0.06 [−0.21, +0.34]** | 81 / 42 / 29 |
+| T1 | 6"+ union, paired rows | +0.17 [−0.22, +0.56] | 52 / 32 / 23 |
+| T2, formula against forecaster | 3"+ union | +0.65 [+0.21, +1.21] | 118 / 49 / 32 |
+| T2 | 6"+ union | +1.02 [+0.46, +1.74] | 78 / 40 / 27 |
+| T1, season 2023-24 | 3"+ | +0.16 [−0.90, +1.41] | 15 / 8 / 5 |
+| T1, season 2024-25 (formula = raw NBM) | 3"+ | +0.00 [−0.00, +0.00] | 35 / 18 / 11 |
+| T1, season 2025-26 | 3"+ | +0.09 [−0.42, +0.52] | 31 / 16 / 13 |
+| T2 without recognized and in_sample replays | 3"+ and 6"+ | not separable | 5 clusters (under 20) |
+
+- **Result 2, checked against the plan's wording, not only the scorer's label.** Result 1 needs T1's interval
+  wholly below 0: it is not (upper end +0.34). Result 2 needs T1's interval to hold 0 or lie above it, and to lie
+  wholly above −0.5": [−0.21, +0.34] does both. `result_label` in the scorer tests exactly that (upper end at or
+  above 0, lower end above −0.5). So the scorer's line, "Result 2: no better than NBM", is the plan's result 2.
+- **What result 2 means under the plan:** "The formula's number is dropped; F0's range is still read (cut a)." It
+  is not result 3, so no practical reading is printed, and the one step result 3 allowed (the scored shadow row) is
+  not what the plan attaches to this outcome.
+- **Season check (`ROADMAP.md` §3, as §7 words it for T1): does not pass,** and only result 1 needed it. All
+  three seasons count (2023-24 with 15 rows from 5 clusters); none is below 0.
+- **Row counts, for scale only (mine, `public.csv` flags; rows, not the plan's statistic):** of the 81 T1 rows the
+  formula was closer on 19, NBM on 31, and 31 tie. Outside 2024-25 (46 rows, no ties): 18 against 28. In the 6"+
+  slice (52 rows): 8 against 20, 24 ties.
+
+### The 2024-25 rows: what was tested (a fact about the test, not a defence of the formula)
+- **Three of the four coefficient sets chose rung F2; the set without 2024-25 chose F0** (`formula/summary.md`,
+  90379ed: there F2's pooled left-out error was 3.8% under F0's, 1.645" against 1.711", short of the 5% bar; in the
+  other sets 5.2% to 5.6%). §8 fixed this in advance: "Rungs may differ between sets, which is reported; 'the
+  formula' in §7 is this recipe." So every 2024-25 replay's formula row is NBM's number with the table's range (132
+  of the 320 formula rows are rung F0; mine, `formula_rows.csv`).
+- **What it does to T1.** 35 of 81 slice rows (18 of 42 replays, 11 of 29 clusters) contribute a difference of
+  zero. They cannot show the formula better or worse; they pull T toward 0 and narrow its interval. The plan's own
+  power note said result 2 "needs its lower end within half an inch of 0 and may be out of reach". It was reached,
+  with the forced ties helping. T1 on the 46 rows where the formula differs is not printed pooled and cannot be
+  computed from the public files; by season it is +0.16" [−0.90, +1.41] and +0.09" [−0.42, +0.52]. The 2023-24
+  interval alone reaches past −0.5".
+- **What that does not license:** "the formula was not really tested", or a rerun with F2 forced on 2024-25. The
+  recipe was the thing under test, and a recipe that hands back raw NBM for one season in three is part of what
+  "no better than NBM" describes. The set a live brief would use (`all`) is F2; it was never scored on rows it had
+  not seen, by design.
+- **The size the fit itself promised was small.** On the fit rows F2's left-out error was 1.636" against F0's
+  1.726" (set `all`, every row, dry days included): about a tenth of an inch. T1's interval is about ±0.3" wide, so
+  this batch could not have seen an edge of that size; it can say any edge on these rows is under half an inch.
+
+### Table B2: cut (a), ranges (secondary; `summary.md`). Coverage = report inside the range, stated as about 80%. "Too narrow" = coverage interval wholly below 80%. Interval score: paired against the forecaster, 3"+ union, 118 rows / 49 replays / 32 clusters; above 0 = the table range scored worse
+| Row set | Coverage, rows its own most likely put at 3"+ | Rows / replays / clusters | In the three-way 3"+ union (84 rows, 29 clusters; lowered by membership) | Interval score against the forecaster |
+|---|---|---|---|---|
+| Forecaster | 84% [78%, 90%] | 105 / 48 / 31 | 85% [77%, 92%] | (the reference) |
+| Formula | 71% [63%, 80%]; **too narrow** | 91 / 43 / 28 | 75% [66%, 83%] | +3.85" [+1.60, +6.73] |
+| F0 (raw NBM, table range) | 77% [69%, 84%] | 88 / 43 / 28 | 81% [73%, 89%] | +3.56" [+1.48, +6.27] |
+
+- **The plan's condition for a range proposal:** "A table range that is not too narrow and whose interval-score T
+  lies wholly below 0 supports a proposal to take the brief's range from the table." Formula: fails both (too
+  narrow; interval score wholly above 0). F0: not too narrow, but its interval score is wholly above 0, so it fails
+  the second. **Not met for either; no range proposal follows.**
+- **"Too narrow" for the formula is at the margin.** The printed upper end is 80% by rounding. My recount with the
+  scorer's own `stat` on the public hit flags and the formula's own numbers gives 71.2% [62.6%, 79.6%] on the same
+  91 rows, 43 replays and 28 clusters: under 80% by four tenths of a point, so the label is the rule's, narrowly. Raw
+  counts (mine, unweighted): formula 64 of 91, F0 68 of 88, forecaster 87 of 105.
+- **The forecaster's range was not too narrow** (interval [78%, 90%] holds 80%). The plan defines no "shown right",
+  and the leak check below applies to this number.
+- **Width, forecast files only (mine):** on the 118 T2 rows the median range width was 8.3" for the forecaster,
+  10.3" for the formula and 10.7" for F0 (means 9.8", 11.4", 11.7"). The table was wider and held less often.
+- **Not tested here:** the table's odds of 6", 12" and 18"+, and its likely band (25th to 75th). No cut scores
+  them, so nothing above says they hold or fail.
+
+### Cut (b): 6"+ and 12"+ membership, three-way union (a description; needs an NBM pair, so no Alta or Targhee lead-2 row and no lead-2 row in daylight time)
+- **6"+ (53 rows): forecaster both 32, forecast only 5, reported only 14; formula 31 / 5 / 15; NBM 32 / 6 / 14.**
+  The three are alike. Each reached 6" on about two thirds of the rows the resort reported at 6"+ (32, 31 and 32 of
+  46; mine, both plus reported only). The slice takes rows from either side, so "reported only" outnumbering
+  "forecast only" is what batch 1 saw too and is not a bias by itself.
+- **12"+ (22 rows; never graded): forecaster 8 / 3 / 9, formula 9 / 2 / 8, NBM 10 / 2 / 7.** Thin; no finding.
+- The formula's big-day terms (r6, r12) did not change the membership counts against NBM's.
+
+### Cut (c): the forecaster's move off NBM, 6"+ paired rows (T = forecaster against NBM)
+- **Where its number was 0.5"+ under NBM's: T −0.22" [−1.56, +1.00]; 24 rows, 17 replays, 12 clusters.**
+- **Where 0.5"+ over: T −0.97" [−1.56, −0.33]; 17 rows, 14 replays, 13 clusters.**
+- **What the plan lets this say.** It names one finding only: "the playbook pulls big days down", and only if the
+  under group's interval is wholly above 0. It holds 0, with the estimate on the forecaster's side. **Not claimable:
+  that the playbook pulls big days down.** Batch 1's pointer (further off on 8 of 13 rows when under NBM) did not
+  repeat under the fixed test, so the cold arm the plan kept as "the follow-up if cut (c) fires" is not called for.
+- **The over group's interval is wholly below 0** (the forecaster was closer than NBM where it went above it). The
+  plan names no finding for that group, so this is a description. It is also the cut where memory would show first:
+  a session that recalls "a big cycle" would raise its number on exactly these rows. That is a possibility the leak
+  check cannot rule out, not something shown. The sensitivity table holds 2 rows in each group.
+
+### Table B3: cut (d), seasons, regions, leads and sites, 3"+ slices (descriptions; `summary.md`). Cell: T [interval], rows / clusters
+| Cut | T1, formula against NBM | T2, formula against forecaster |
+|---|---|---|
+| Season 2023-24 | +0.16 [−0.90, +1.41], 15 / 5 | +0.83 [+0.24, +1.53], 22 / 6 |
+| Season 2024-25 (formula = raw NBM) | +0.00 [−0.00, +0.00], 35 / 11 | +0.79 [+0.00, +2.03], 51 / 13 |
+| Season 2025-26 | +0.09 [−0.42, +0.52], 31 / 13 | +0.40 [−0.17, +1.00], 45 / 13 |
+| Utah (Alta only) | +0.16 [−0.35, +0.61], 10 / 10 | +1.77 [+0.16, +3.71], 22 / 14 |
+| Jackson | −0.27 [−0.71, +0.08], 34 / 16 | +0.00 [−0.50, +0.43], 51 / 18 |
+| Colorado (Steamboat, Arapahoe Basin) | +0.36 [−0.02, +0.78], 37 / 16 | +0.58 [+0.10, +1.02], 45 / 17 |
+| Lead 1 (one morning) | +0.19 [−0.15, +0.55], 43 / 22 | +0.66 [+0.12, +1.31], 44 / 22 |
+| Lead 2 (two mornings summed) | −0.07 [−0.35, +0.18], 38 / 20 | +0.91 [+0.31, +1.68], 74 / 31 |
+| Jackson Hole (headline) | −0.17 [−0.66, +0.26], 25 / 16 | +0.30 [−0.22, +0.80], 27 / 17 |
+| Grand Targhee | −0.39 [−1.24, +0.20], 9 / 9 | −0.35 [−1.07, +0.24], 24 / 16 |
+| Steamboat (headline) | +0.45 [+0.03, +0.86], 21 / 15 | +0.98 [+0.22, +1.66], 25 / 17 |
+| Arapahoe Basin | +0.37 [−0.15, +1.16], 16 / 13 | +0.09 [−0.23, +0.42], 20 / 15 |
+| *Beside:* Winter Park | no rows | +0.13 [−0.28, +0.53], 20 / 14 |
+| *Beside:* Snowmass | no rows | −0.28 [−1.03, +0.55], 16 / 12 |
+| *Beside:* Copper | no rows | +0.44 [+0.08, +0.79], 18 / 14 |
+
+- **These are descriptions by the plan; none is a finding and none supports a site rule.**
+- **Steamboat's T1 interval is wholly above 0** (NBM closer than the formula; 21 rows, 15 clusters). It is one of
+  twelve T1 intervals in this table, and at 90% about one in ten would exclude 0 by chance alone (my arithmetic).
+  Steamboat is scored on the headline, and the fitted scale there pulls NBM down (k 0.75 and 0.80 at lead 1 in the
+  two F2 sets used; `formula/summary.md`). A pointer for the live card, no more.
+- **Regions point two ways on T1:** the estimate is on the formula's side at Jackson (both Teton sites) and on
+  NBM's in Colorado and Utah; every regional interval holds 0. That is no direction.
+- **T2 leans to the forecaster in most cells** (not at Targhee or Snowmass; level at Jackson as a region). In
+  2024-25, where the formula is raw NBM, T2 is in effect the forecaster against NBM's number on every scorable row:
+  +0.79" [+0.00, +2.03], lower end at zero as printed. Leak caveat as below.
+- **Alta's T1 rows are lead 1 only** (10 rows), Grand Targhee's too (9): their lead-2 mornings have no exact pair.
+- **Storms and replay units apart:** T1 holds 42 replays in 29 clusters, T2 49 in 32. The plan's arithmetic expected
+  about 37 paired storms at 3"+; clusters chain across regions, so the two counts are not the same thing.
+
+### Leak check (forecaster cuts only; NBM and the formula cannot remember a storm, so T1 needs none)
+- **The form's counts (`summary.md`; `batch2/leak.csv`, 403298b):** all 60 forms joined. `recognized` (an amount or
+  the character of days 1 to 3 from memory) = **40 of 60**: character 40, nothing 20, amount 0. `season_named`
+  (logged, decides nothing) = **58 of 60**. `in_sample` = 38 of 60 (mine, `picks.csv`). Recognized or in_sample: 52;
+  neither: 8 replays, of which 6 hold a 3"+ slice row, in 5 clusters (mine).
+- **Sensitivity table: T2 "not separable" at 3"+ and at 6"+** (5 clusters, under the 20 the plan requires). The
+  other lines it prints rest on the same 6 replays or fewer (forecaster coverage 10 rows; interval scores 16 rows;
+  cut (c) 2 rows a group): thin, and by the plan the table "can remove a reading, never make one".
+- **Exactly what the plan allows, then.** (1) Its primary sample is all replays (§7), so T2, the forecaster's
+  coverage, the interval scores and cut (c) are stated above as computed. (2) The sensitivity table could have
+  removed any of them and could not be read: it removes nothing and clears nothing. (3) The plan names no result
+  that a forecaster-favouring number can make: T2 above 0 only blocks result 1 (already failed on T1), cut (a) can
+  support a proposal only *for* a table range, cut (c) only names the under-group finding. **So no statement that
+  the forecaster is better than the formula, than NBM, or calibrated, is a finding of this batch.** They are
+  descriptions on replays two thirds of which a same-model session says it recalled the character of.
+- **What the unflagged group looks like, for what 17 replays are worth (mine, `public.csv`; unweighted rows, decides
+  nothing):** on the 3"+ T2 rows the forecaster was closer than the formula on 50 of 77 rows in recognized replays
+  (32 replays) and on 23 of 41 in the others (17 replays). By `in_sample`: 46 of 77 against 27 of 41. A smaller
+  lean where nothing was recalled; not a test, and rows share storms.
+- **Guess within 20% of the D+1 to D+3 report at the stratifier's site (a description): leak session 20 of 58,
+  forecaster 16 of 58.** The memory-check session, with the packet and no playbook, was at least as close as the
+  forecaster. In batch 1 the same comparison was 12 of 31 against 13 of 33 (my recount there). Both readings fit:
+  that the packet alone gets this close, or that memory helps both sessions.
+- **Against batch 1: 7 of 48 there, 40 of 60 here, and the two are not like for like.** Batch 1's 7 is my later
+  reading of free-text lines from sessions asked to name the year and the storm. Batch 2's sessions filled a form
+  that asks directly what they recall of days 1 to 3 and offers "character" as one of three answers. A form that
+  asks gets more yeses; the model and seasons are otherwise the same. Season guessed right: 45 of 48 then, 58 of 60
+  now, after the added scrubs. The year is still not hidden.
+- **How firm is "recalled the character"?** It is the model's own report. Of the 40, 6 are high confidence, 24
+  medium, 10 low (mine). Many are a dry spell or a cold front that the packet itself shows. One (B56) "recalled"
+  the storm of a winter six years from the true one; one (B46) says its impression "could be confabulated from the
+  packet". In the other direction, the form's "amount 0" understates: six recall texts give a rough cycle total in
+  feet (B05, B12, B14, B25, B57, B59; my reading), filed as "character" because no per-day figure was recalled.
+  Whether those totals are right is not checked here (it would need the private record). So 40 of 60 is neither a
+  floor nor a ceiling on what was remembered.
+
+### What this batch can and cannot support
+- **Can:** result 2 as the plan names it, on archive NBM v4.1 to v4.3: the formula's most likely number was no
+  closer than NBM's own snowfall at the five verdict sites, leads 1 and 2, 3"+ slice, within half an inch. That
+  the formula's range was too narrow by the plan's rule, and that neither table range meets the condition for a
+  range proposal. That cut (c)'s named finding did not fire.
+- **Cannot:** that the formula is worse than NBM (the interval holds 0). That no correction of NBM can help (one
+  recipe, v4.x, three seasons, and the live set was not the one scored). That the forecaster beats the formula or
+  NBM, or that its ranges are right (no named finding; leak not separable). Anything at Winter Park, Snowmass or
+  Copper against NBM (no pair). Any site, region or season rule (descriptions). Water (not in batch 2's tables).
+  GO/WATCH/SKIP (logged, not scored). Any lead past 3. Anything about a live brief, which reads NBM v5.x, experts,
+  ensembles and the NWS point forecast.
+- **No rule card is proposed.** `[backtest]` evidence could lift a card to `working` at most, and only result 1
+  carried a proposal.
+
+### Limits
+- **Archive NBM is v4.1 to v4.3; briefs read v5.x.** A "no better" on the old NBM does not say what a correction
+  fitted to v5.x would do; only live rows can.
+- **A thin packet,** thinner than a brief; `replay-v2` adds NBM's own snowfall, which batch 1's packets lacked, so
+  batch 1 and batch 2 forecaster numbers are not one series.
+- **Headline sites.** Jackson Hole and Steamboat are fitted and scored on the resort headline, not Rendezvous Bowl
+  or the summit stake (46 of the 81 T1 rows; mine).
+- **The 100 no-pair mornings** (`baseline_left_out.csv`, 8600860): at the verdict sites, NBM's periods do not end on
+  the report hour on 100 mornings (Alta 40, Grand Targhee 40, Jackson Hole 8, Steamboat 6, Arapahoe Basin 6), which
+  leaves 50 of the 200 verdict-site rows without a pair (mine: every Alta and Targhee lead-2 row, and ten lead-2
+  rows from March issue days in daylight time). So T1 is every lead-1 row plus lead 2 at three sites. The other 180
+  left-out mornings are the three beside sites (no confirmed report clock).
+- **Six verdict-site rows are unscorable** (a morning not reported: Grand Targhee 5, Arapahoe Basin 1; mine).
+- **2023-24 is its last weeks only:** 50 of the 507 eligible days, 11 replays, 15 T1 rows from 5 clusters.
+- **Weights are to batch 2's own eligible days (507), not §7's 894,** a reading the scorer's header marks as its own.
+- **B52's session was cut by a usage limit** after writing its three files and before its final message; its rows
+  are kept as written and it was not rerun (`batch2/README.md`). It is one of the eight unflagged replays.
+- **Scrub gaps the leak sessions named** (README; not acted on): "Feb 29" left in a SNOTEL history table (B17, B54)
+  and a 700 hPa table (B51), which gives the leap year away; an unmasked "Sun" (B08); holiday names; product names
+  that date a discussion ("Cold Weather Advisory", the "Key Messages" format, ECMWF AIFS, RRFS).
+- **Same-disk note** (README): a clone of main and a checkout of `replay-data` sat outside the session folders; no
+  session lists a read there. Self-reported file lists, as in batch 1.
+- **One model, one playbook version, partly written from these seasons;** rows share storms (hence clusters).
+
+### What looked wrong (none changes the result)
+1. **The 2024-25 T1 line prints "+0.00 [−0.00, +0.00]", not an exact zero,** and `public.csv` marks 4 of its 35
+   rows as not tied (NBM closer 3, formula 1). Cause (mine, forecast files only): the formula row's N and the
+   baseline's NBM are rounded in two places and differ by 0.01" on those rows (on 9 of the 150 paired verdict-site
+   rows in all, never by more). The four flags are rounding, not a contest.
+2. **Coverage prints to whole percents where the label turns on the decimal** (formula upper end 79.6%, printed
+   80%, labelled too narrow). The label is right; the print invites a challenge.
+3. **The leak form has no place for a rough total,** so six of them sit under "character" and "amount" reads 0.
+4. **B56 is `recognized` on a memory of the wrong winter.** The flag follows the form as defined.
+5. **Leak forms were committed five minutes after the forecasts** (0dc4344 at 01:31Z, 403298b at 01:36Z, Dec 21).
+   The README says the 60 leak sessions ran after the freeze; sixty sessions in five minutes is possible only in
+   parallel. A leak session never sees a forecast, so no score depends on it, but the order claim rests on the
+   coordinator's word, not on the timestamps. Worth one line from the coordinator.
+6. **The scorer's header still calls the Utah 2023-24 floor amendment "pending Aybars's yes";** `DECISIONS.md`
+   (Dec 20) has the yes. A stale comment.
+7. **No pooled forecaster-against-NBM line is printed,** the comparison batch 1 led with. The plan did not ask for
+   one, so its absence is the design, but batch 1's "level" statement cannot be set beside a batch 2 number.
+8. **Nothing private is printed:** `public.csv` holds flags only, no amount and no error (checked: 18 columns).
+
+### Against the page's earlier statements (listed for rewording, none applied)
+- **Batch 1, "On snow, the method and the raw NBM came out level (description)":** batch 2 prints no like-for-like
+  pooled line. What it does print leans to the forecaster (cut (c), both groups' estimates; T2 in 2024-25, where the
+  formula is NBM), on a packet that now carries NBM's snowfall and with the leak caveat. Reword to: level in batch
+  1; not retested like for like in batch 2.
+- **Batch 1, "The ranges ... where it snowed they held less often than stated ... the direction is the thing to
+  test in batch 2":** tested, and not repeated. The forecaster's range was not too narrow (84% [78%, 90%] on its
+  own 3"+ rows; 85% [77%, 92%] in the union slice, against batch 1's 71% in its union slice at eight sites). Leak
+  caveat; five sites, not eight.
+- **Batch 1, "Big days were under-called, by us and by NBM alike":** the same shape here for all three row sets
+  (reported only 14 to 15 against forecast only 5 to 6 of 53), with the same caution about a two-sided slice. The
+  formula's big-day terms did not move it.
+- **Batch 1, "The year-hiding did not work":** still true after the added scrubs (58 of 60).
+- **Batch 1, proposal 8 and the Table R2 bullet on moving under NBM ("If batch 2 repeats it under the fixed test,
+  the playbook is pulling big days down"):** it did not repeat. Under group T −0.22" [−1.56, +1.00].
+- **Batch 1, proposal 5 ("fit the formula on the archive, test it in the replay") and "Not enough to fit a
+  combining formula":** done as proposed; the test's answer is result 2.
+- **Batch 1, the site lumps (Jackson Hole ours closer, Alta NBM closer):** no forecaster-against-NBM line by site
+  is printed here, so neither is confirmed or contradicted.
+- **"Backtest beside the live card", NBM's middle number reaching 6" on 29% of 6"+ mornings a day out:** here NBM's
+  snowfall reached 6" on 32 of 46 reported 6"+ rows (mine, above). Not like for like (that was six seasons of
+  single mornings from a water number at 12:1; these are union rows that include two-morning sums, from a
+  storm-heavy draw). No rewording; noted so the two are not read as one rate.
+
+### Proposals (nothing edited outside this page and `TODO.md` item F)
+1. **No change to any brief, range, rule card or NBM's weight.** Under result 2 the formula's number is dropped as
+   a starting point, and neither table range is taken (cut a). `formula-v1` stays frozen on `replay-data` as the
+   record of what was tested.
+2. **A question for Aybars, not answered here: log the formula live anyway?** His yes (`DECISIONS.md`, Dec 20)
+   covered "not decided" only. For: the archive is NBM v4.x and briefs read v5.x, and only live rows can show
+   whether a fitted scale carries over; the cost is one scored model row that changes no number in a brief. Against:
+   the plan answered this outcome with "dropped" before any result; the fit's own promised gain was about a tenth
+   of an inch; a row nobody acts on is weight on the scorecard. My recommendation is to follow the plan and not log
+   it.
+3. **No batch 3 of this design.** The plan asked for none before a result, and the forecaster's side cannot be
+   made leak-free on seasons the model has seen: a third batch would meet the same wall. The forecaster's record
+   against NBM and its range coverage are for the live card's first reading (`TODO.md` B).
+4. **If the replay is ever rerun,** fix the scrub gaps the README lists (Feb 29 in history tables, "Sun", holiday
+   and product names) and give the leak form a fourth answer for a rough total.
+5. **Scorer prints, small and post hoc (descriptions that decide nothing; chosen after the result, and labelled
+   so):** T1 on the rows whose set's rung is not F0; a pooled forecaster-against-NBM line; one decimal on a coverage
+   interval end when a label turns on it; the stale "pending" comment.
+6. **For the ~Jan 10 playbook review:** this section adds no `[backtest]` tag to any card. The one pointer worth
+   carrying to the live card is Steamboat (NBM closer than the scaled-down formula on the headline; 21 rows).
+7. **Coordinator: one line confirming the leak sessions started after 0dc4344** (what looked wrong, item 5).
+
 ## Backtest beside the live card: the scorecard's slices on six seasons of the Blend (first run, Dec 17 2026)
 `blend_score.py beside … --reviewed` at main 96fe0ff; output: `research-data` `blend/score/results/beside.md` (1d22bde).
 Rules fixed before any slice was computed, and not changed here: `pipeline/score_forecasts.py` header, "Slices" and "First

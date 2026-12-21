@@ -45,7 +45,11 @@ item when it's done (CLAUDE.md, "One home per fact").
          and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Batch 2's test,
          its leak check and the combining formula are designed in `research/PLAN.md` §7 "Batch 2" and §8 (branch
          `research/formula-design`, full review, no fit run). **Done Dec 20:** §8 steps 1 to 5 (formula-v1 frozen at replay-data 90379ed;
-         draw 64da468; packets c829977). **Next:** step 6, the 60 forecast and 60 leak sessions, on Aybars's yes.
+         draw 64da468; packets c829977), steps 6 and 7 (forecasts 0dc4344, leak forms 403298b, score 87c4f41) and step 8, the
+         reading (`research/backtest.md`, "Replay (blind, batch 2)"; full review): result 2, "no better than NBM", so the
+         formula's number is dropped and no table range is taken. **Open:** the reading's review; Aybars's answer on
+         logging the formula live anyway (its proposal 2; his Dec 19 yes covered "not decided" only); the coordinator's
+         line on the leak sessions' start time (its proposal 7).
       2. ~~HRRR rows and the same-day baseline~~ merged Dec 16 (PR 32); backfill from Nov 25 ran Dec 16 (Actions
          run 49916854232, success). **Check the first live part H save and scorecard** (Dec 17) before relying on
          the comparison; the backfill must be scored before ~Jan 10 for Nov 26 (`IMPROVE.md`, RRFS rows item (8)).
