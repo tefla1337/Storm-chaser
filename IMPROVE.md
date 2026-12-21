@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
+  from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
+  season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
+  flagged fold whose fit stays at s = 1.0 gives T = 0 and reads B; exactly three counting seasons always read C.
+  Proposal: the S1 reading states the selection lean beside any Pass and names which edge, if any, applied; a Pass is
+  proposed as `working` only with that caveat. (Claude, Dec 21)
 - [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
   diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
   alone; the lead-2 cells (pooled 6" to under 12" at 1.12, Alta 1.26, above lead 1 at 6 of 7 sites) were on the same page
