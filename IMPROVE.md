@@ -9,6 +9,11 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **The brief's picture is mostly wide boxes, so "week at a glance" can't say which morning is the powder
+  day.** On Dec 21 all 8 amounts were 2- or 3-morning totals (`live/forecasts.csv`), while the text did split them in
+  words ("about 70% of its snow is down by opening" at Snowmass). The picture shows totals as totals and splits nothing.
+  Proposal: Aybars says whether he wants single-morning rows for the next two mornings; that changes what a row means
+  (`pipeline/SCAN.md` Write step 4, a method bump), so it is its own change, not part of the picture. (Claude, Dec 21)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a

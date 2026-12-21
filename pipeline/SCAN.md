@@ -349,6 +349,9 @@ and say how close the match is.
    **Two or three plain sentences: the most important thing today** (phone banner = first line).
    A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict.
 
+   ## The week in one picture
+   The line `brief_visual.py` prints ("Picture by code" below). No ranged amount today: leave the section out.
+
    ## The big picture
    Prose, 2–4 paragraphs: what the pattern is doing and why, what comes after, the phases of
    the next real storm. Say how confident you are *relative to normal for that lead time*, and why.
@@ -388,6 +391,13 @@ and say how close the match is.
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
    line unchanged; never work them out by hand. It prints the report mornings each line covers.
+   **Picture by code** (Aybars, Dec 21 2026): right after `band_score.py --issued`, run
+   `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
+   "The week in one picture", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
+   as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
+   run it again. If it fails, leave the section out, say so in Data gaps and send the brief. The final message (step 8)
+   can't show it: put the link `https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/<date>.md#the-week-in-one-picture`
+   there instead of the `<picture>` line. The afternoon look doesn't redraw it: it is the morning's call, as issued.
    **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
