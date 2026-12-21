@@ -1,0 +1,79 @@
+{
+ "id": "colorado-2026-12-22",
+ "meta": {
+  "region": "colorado",
+  "codes": [
+   "CABTP",
+   "CO070",
+   "SCEC2",
+   "SMASS",
+   "STORM"
+  ],
+  "logged": "2026-12-21",
+  "window": [
+   "2026-12-21",
+   "2026-12-23"
+  ]
+ },
+ "files": [
+  "ens/2026122100/CABTP.png",
+  "ens/2026122100/CO070.png",
+  "ens/2026122100/SCEC2.png",
+  "ens/2026122100/SMASS.png",
+  "ens/2026122100/STORM.png",
+  "flow/ecmwf_aifs025_ensemble/2026122100.json",
+  "flow/ecmwf_aifs025_ensemble/2026122106.json",
+  "flow/ecmwf_ifs025_ensemble/2026122100.json",
+  "flow/ecmwf_ifs025_ensemble/2026122106.json",
+  "flow/google_weathernext2_ensemble/2026122100.json",
+  "flow/ncep_aigefs025/2026122100.json",
+  "flow/ncep_aigefs025/2026122106.json",
+  "flow/ncep_gefs05/2026122100.json",
+  "flow/ncep_gefs05/2026122106.json",
+  "flow/nws/202612210020.json",
+  "flow/nws/202612211217.json",
+  "rrfs/2026122106/CABTP.png",
+  "rrfs/2026122106/CO070.png",
+  "rrfs/2026122106/SCEC2.png",
+  "rrfs/2026122106/SMASS.png",
+  "rrfs/2026122106/STORM.png",
+  "rrfs/2026122112/CABTP.png",
+  "rrfs/2026122112/SMASS.png"
+ ],
+ "why": {
+  "ens/2026122100/CABTP.png": "issued",
+  "ens/2026122100/CO070.png": "issued",
+  "ens/2026122100/SCEC2.png": "issued",
+  "ens/2026122100/SMASS.png": "issued",
+  "ens/2026122100/STORM.png": "issued",
+  "flow/ecmwf_aifs025_ensemble/2026122100.json": "cycle",
+  "flow/ecmwf_aifs025_ensemble/2026122106.json": "issued",
+  "flow/ecmwf_ifs025_ensemble/2026122100.json": "cycle",
+  "flow/ecmwf_ifs025_ensemble/2026122106.json": "issued",
+  "flow/google_weathernext2_ensemble/2026122100.json": "issued",
+  "flow/ncep_aigefs025/2026122100.json": "cycle",
+  "flow/ncep_aigefs025/2026122106.json": "issued",
+  "flow/ncep_gefs05/2026122100.json": "cycle",
+  "flow/ncep_gefs05/2026122106.json": "issued",
+  "flow/nws/202612210020.json": "cycle",
+  "flow/nws/202612211217.json": "cycle",
+  "rrfs/2026122106/CABTP.png": "cycle",
+  "rrfs/2026122106/CO070.png": "cycle",
+  "rrfs/2026122106/SCEC2.png": "cycle",
+  "rrfs/2026122106/SMASS.png": "cycle",
+  "rrfs/2026122106/STORM.png": "cycle",
+  "rrfs/2026122112/CABTP.png": "cited",
+  "rrfs/2026122112/SMASS.png": "cited"
+ },
+ "cited_missing": [],
+ "waiting_for_complete_run": [],
+ "rule": {
+  "cited": "runs named on a `runs:` line in the live file",
+  "issued": "runs named in a brief's issue record",
+  "cycle": {
+   "ens": "00z daily; 12z from 72 h before the window",
+   "rrfs": "[6, 18]z from 60 h before the window",
+   "flow": "[0, 12]z cycles, all models, all sites"
+  }
+ }
+}
