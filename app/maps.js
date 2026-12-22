@@ -41,7 +41,7 @@ const VIEWS = {
 const LAYERS = {
   track: {
     name: "Storm track",
-    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain. Black lines are sea-level pressure (L and H mark the storm and high centers). Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain (freezing rain and sleet show as rain). Black lines are sea-level pressure, lightly smoothed; L and H mark the centers. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -333,9 +333,10 @@ const PLACES = [
   ["Colorado", -106.2, 39.6, 12, "left"],
 ];
 
-function places(ctx, to) {
+function places(ctx, to, w) {
   for (const [n, lo, la, dx, al] of PLACES) {
     const [x, y] = to(lo, la);
+    const under = x > w - 90;
     ctx.beginPath();
     ctx.arc(x, y, 5, 0, 7);
     ctx.fillStyle = "#c81673";
@@ -343,7 +344,8 @@ function places(ctx, to) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#fff";
     ctx.stroke();
-    label(ctx, n, x + dx, y, { size: 14, fill: "#17132b", halo: "#fff", align: al });
+    if (under) label(ctx, n, w - 6, y + 17, { size: 14, fill: "#17132b", halo: "#fff", align: "right" });
+    else label(ctx, n, x + dx, y, { size: 14, fill: "#17132b", halo: "#fff", align: al });
   }
 }
 /* The storm track map: water by type, sea-level pressure and thickness from one ECMWF run. Returns what drawFlow returns. */
@@ -438,7 +440,8 @@ async function drawTrack(cv, view, k, t) {
   draw(F.msl, 940, 1060, 4, iso);
   for (const [kind, lo, la, hpa] of F.c) {
     const [x, y] = to(lo, la);
-    if (x < 24 || x > w - 24 || y < 76 || y > h - 30) continue;
+    /* Keep clear of the time box, which on a phone sits above the map instead of on it. */
+    if (x < 24 || x > w - 24 || y < 18 || y > h - 30 || (innerWidth > 560 && x < 320 && y < 76)) continue;
     const color = kind === "L" ? "#c2342b" : "#2457c5";
     seen.push([x, y], [x, y + 20]);
     label(ctx, kind, x, y, { size: 28, weight: 800, fill: color, halo: "#fff", w: 6 });
@@ -450,7 +453,7 @@ async function drawTrack(cv, view, k, t) {
   }
   tag(F.msl, 940, 1060, 4, view === "west" ? [-120, -108, -100] : [-146, -128, -112, -100], iso);
   tag(F.thick, 4800, 5940, 60, view === "west" ? [-116, -103] : [-138, -120, -104], cold);
-  places(ctx, to);
+  places(ctx, to, w);
   return {
     time: new Date(Date.parse(g.run) + F.h * 36e5),
     hour: F.h,
@@ -551,7 +554,7 @@ async function drawFlow(cv, layer, k, at0) {
           }
         }
     }
-  places(ctx, to);
+  places(ctx, to, w);
   return {
     time: t,
     hour,

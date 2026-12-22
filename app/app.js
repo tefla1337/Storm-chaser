@@ -208,9 +208,13 @@
         try {
           const track = layer === "track";
           now = await (track ? drawTrack(cv, view, +sl.value, want) : drawFlow(cv, layer, +sl.value, want));
-          want = null;
           sl.max = now.count - 1;
-          sl.value = now.k;
+          sl.disabled = false;
+          /* Unless something was tapped while this was drawing: then its own time or slider number goes next. */
+          if (!again) {
+            want = null;
+            sl.value = now.k;
+          }
           const t = now.time,
             h = now.hour;
           wh.innerHTML = `${track ? "6 hours to " : ""}${mt(t, { weekday: track ? "short" : "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })}<small>${h ? `${h < 24 ? `${h} hours` : h === 24 ? "1 day" : `${g(h / 24)} days`} after the ${mt(now.run, { weekday: "short", hour: "numeric" })} run` : "Start of the run"}. Mountain Time</small>`;
@@ -265,7 +269,7 @@
         (b) =>
           (b.onclick = () => {
             layer = b.dataset.layer;
-            want = now && +now.time;
+            want = now ? +now.time : Date.now();
             el.querySelectorAll("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", x === b));
             draw();
           }),
@@ -293,7 +297,7 @@
       names.map((k) => [k, LAYERS[k]]),
       layer,
     )}</div><div class="map"><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas><div class="when"></div></div>
-    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" aria-label="Forecast time"></div><div class="chips views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="key"></div><div class="key rain"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" disabled aria-label="Forecast time"></div><div class="chips views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="key"></div><div class="key rain"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   /* ---- pages ---- */
