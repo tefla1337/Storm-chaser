@@ -18,6 +18,13 @@ Usage:
         also adds section 10 ("Short range against NBM") to paired.md; only after its step 0 was reviewed. Without --nbm
         the four files are as before.
 
+    hrrr_score.py nbm-same-shape <data_dir> <out_dir> --resorts F1 F2
+        PLAN section 10, "The same-time rerun", step 0: writes nbm-same-shape.md (counts only; no closeness and no tie
+        count). `coverage` prints the same section in coverage.md where <data_dir> holds blend/asnow1h.
+    hrrr_score.py score ... --reviewed --nbm-same
+        also adds "Short range against NBM, same time" to paired.md; only after that step 0 was reviewed. Refused while a
+        run-day of the four seasons is neither stored whole nor named in the missing list.
+
 "Design before results": `score` refuses to run without --reviewed (as backtest_score.py and blend_score.py).
 `coverage` never sets a forecast beside an observation in what it writes.
 
@@ -28,6 +35,7 @@ Usage:
     backtest/obs/snotel_daily.csv, alta_collins_daily.csv        (question 1's gauges; the climo lane's Collins cache)
     blend/core/<season>.csv, *-stats.json                          (the Blend's lead 1 for (b); blend_score.py)
     blend/asnow/<season>.csv                                       (section 10's N: NBM's snowfall, 06z run, metres)
+    blend/asnow1h/<00|12|18>z/<season>.csv, -missing.csv, -stats.json   (the rerun's N': the same field, 1 h periods, by run)
     quicklook/stations.csv                                         (gauge positions for the co-located label)
 --resorts: the private resort daily-snow files (private/resort_daily_snow.csv, resort_daily_snow_wy_ut.csv:
 resort, date = report morning, snow_in, estimated). Never copied, never printed by row. Without them the resort
@@ -82,6 +90,14 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     gap rate is over mornings with a report and H (and quiet, in a quiet view); reasons out are in the order report, H,
     not quiet, N; under 20 blocks at either cell puts a cell on step 0's list; no outcome is read unless the
     Colorado pool holds all three resorts.
+  Short range against NBM, same time (PLAN section 10, "The same-time rerun", fixed Dec 22 2026 before any same-time value
+    was set beside a report; the same_* functions): N' is NBM's run of H's own start hour at H's own point, X' = (H + N') / 2;
+    inside the code the members keep the letters H, N and X. Not in the plan's words, chosen here: "survives" needs the
+    same member to pass again, not only the same cell and pair; the eight first-reading passes are the published ones
+    (SAME_FIRST), checked against a rebuild; (a)'s rows need the report, N' and N, not H, its cuts are on either of N' and N
+    and its blocks are drawn from those three; where H and X' pass in one night window at different cuts, X' against H is
+    read at 3"+; (c) prints for W1, W2-quiet and W3; any cell, season or big-day group under NBM_MIN_PRINT rows prints its
+    count only, votes and shares included; a stored row whose run hour or valid hours do not fit its lead is refused.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
     estimated, gauge correction, Alta Feb 13-18 2021 on the check line), then the forecast's (run before the first
@@ -1206,10 +1222,10 @@ def _ff():
     return formula_fit
 
 
-def nbm_records(series, recs, T, asnow, first_run=FIRST_RUN):
+def nbm_records(series, recs, T, asnow, first_run=FIRST_RUN, names=NBM_READ + NBM_DESC):
     """The records of build_records at the section's series, each with H and N (or the reason) per window and, decided at the
     rule's cell from forecasts only, whether the morning is quiet (section 6) and the day is quiet (W3)."""
-    by = {s["name"]: s for s in series if s["name"] in NBM_READ + NBM_DESC and eve_series(s)}
+    by = {s["name"]: s for s in series if s["name"] in names and eve_series(s)}
     qm, qd, out, nval = quiet_mornings(recs), {}, [], {}
     for r in recs:
         s = by.get(r["series"])
@@ -1637,6 +1653,541 @@ def nbm_md(nd):
     return "\n".join(out) + "\n"
 
 
+# ---------------------------------------------------------------- short range against NBM, same time (PLAN section 10, the rerun)
+SAME_DESC = NBM_DESC + ("Snowbird", "Aspen Highlands")         # the last two have an N' point now
+SAME_CYCLES = ("00", "12", "18")
+SAME_LAST_H = 24                           # no window reads past f24
+SAME_VIEWS = (   # as NBM_VIEWS
+    ("W1", "W1", "all", True, "W1, morning before (12Z of the day before to the report; both from the 12z run): all mornings"),
+    ("W2-quiet", "W2", "quiet", True, "W2, eve (18Z to the report; both from the 18z run): quiet mornings"),
+    ("W2-all", "W2", "all", False, "W2, eve: all mornings (a description: the report's first 6 or 7 h are in neither forecast)"),
+    ("W3", "W3", "quiet day", True, "W3, overnight (00Z to the report; both from the 00z run of the report's date): quiet days"),
+)
+SAME_GAP_MAX = 0.05
+SAME_NIGHT = ("W3", POOL_CO, 'either says 3"+')                 # the night-before cell, both pairs
+SAME_SHOW = {"H": "H", "N": "N′", "X": "X′"}
+SAME_REFUSED = "refused"
+SURVIVES, SECOND_LOOK = "survives a same-time, same-place NBM", "shown on a second look at the same storms"
+# The first reading's passes, all X against N for X (research/backtest.md, "Short range against NBM", "What reaches the bar").
+SAME_FIRST = tuple((v, t, f'either says {c}"+') for v, t, c in (
+    ("W1", "Alta-Collins (stake) snow", 3), ("W1", "Alta-Collins (stake) snow", 6), ("W1", "Jackson Hole", 3), ("W1", "Steamboat", 3),
+    ("W2-quiet", "Alta-Collins (stake) snow", 3), ("W2-quiet", "Steamboat", 3), ("W2-quiet", "Steamboat", 6), ("W2-quiet", POOL_CO, 3)))
+SAME_OUTCOMES = {
+    1: ("NBM closer", "Proposal: a morning-before Colorado amount leans on NBM; no shadow line for the average for the morning "
+        "before; HRRR stays for timing."),
+    2: ("HRRR closer", "Proposal: a scored shadow line for HRRR's number on the live card."),
+    3: ("The average closer", "Proposal: a scored shadow line for the average on the live card, not a rule."),
+    4: ("NBM closer than one of them", "No change."),
+    5: ("Shown the night before or at eve only", "No primary cell passes. Proposal: a scored shadow line for the member that passed, "
+        "scored only on forecasts issued from the run hour of the window that passed."),
+    6: ("Not shown", "For the Colorado pool, no gain over an NBM of the same hour and place is shown, and no Colorado shadow line is "
+        "proposed. This does not say the three are equal."),
+}
+SAME_NOTE = (
+    "H = HRRR's snowfall; N′ = NBM's deterministic snowfall from the run that starts when H's does, the exact 1 h periods from "
+    "f01 that tile the window, summed at the one grid point nearest the resort point H uses (`research/nbm_points.json`); "
+    "X′ = (H + N′) / 2, never fitted. A row exists only where the report, H and N′ all exist; \"either says\" is H or N′. A window is 1 h shorter where "
+    "the report ends at 11Z (daylight time, Collins all year). \"Same time\" is the same run hour, not the same input: NBM is "
+    "normally built from model runs older than its own hour and holds some HRRR.")
+
+
+def same_load(root, points):
+    """N' as stored: {"vals": {(cycle, run date): {(point, h): metres | None | SAME_REFUSED}}, "named": {(cycle, run date):
+    {(h or None, point or None)}}, "grid", "asked"}, for the reading seasons and `points` only, or None where nothing is
+    stored. The period (h-1, h) is keyed by h. A row is refused unless its run hour is its folder's and its valid hours are
+    the run's plus its leads. named: the missing list's periods (None = all of them)."""
+    vals, named, grid, asked, base = {}, {}, {}, {}, pathlib.Path(root) / "blend" / "asnow1h"
+    for cyc in SAME_CYCLES:
+        for y in NBM_SEASONS:
+            f = base / f"{cyc}z" / f"{season_name(y)}.csv"
+            if f.exists():
+                with f.open(newline="") as fh:
+                    for r in csv.DictReader(fh):
+                        if r["site"] not in points:
+                            continue
+                        if r["units"] != "m":
+                            raise ValueError(f"{f}: asnow units {r['units']!r}, expected m")
+                        day, a, h = dt.date.fromisoformat(r["run_date"]), int(r["lead_start_h"]), int(r["lead_end_h"])
+                        run = dt.datetime(day.year, day.month, day.day, int(cyc))
+                        at = [f"{run + dt.timedelta(hours=x):%Y-%m-%dT%HZ}" for x in (h - 1, h)]
+                        ok = (r["cycle_utc"], a, r["valid_start"], r["valid_end"]) == (cyc, h - 1, *at)
+                        v = SAME_REFUSED if not ok else float(r["asnow"]) if r["asnow"] != "" else None
+                        e = vals.setdefault((cyc, day), {})
+                        if e.setdefault((r["site"], h), v) != v:
+                            raise ValueError(f"{f}: {day} f{h:02d} {r['site']} is stored twice with different values")
+            f = base / f"{cyc}z" / f"{season_name(y)}-missing.csv"
+            if f.exists():
+                with f.open(newline="") as fh:
+                    for r in csv.DictReader(fh):
+                        named.setdefault((cyc, dt.date.fromisoformat(r["run_date"])), set()).add(
+                            (int(r["lead_end_h"]) if r["lead_end_h"] else None, r["site"] or None))
+            f = base / f"{cyc}z" / f"{season_name(y)}-stats.json"
+            if f.exists():
+                st = json.loads(f.read_text(encoding="utf-8"))
+                for p in points:
+                    if p in st.get("grid_points", {}):
+                        grid.setdefault(p, set()).add((st["grid_points"][p]["lat"], st["grid_points"][p]["lon"]))
+                    if p in st.get("points", {}):
+                        asked.setdefault(p, set()).add(tuple(st["points"][p]))
+    return {"vals": vals, "named": named, "grid": grid, "asked": asked, "points": set(points)} if vals else None
+
+
+def same_value(store, point, end, window):
+    """(inches, None) or (None, reason): N' over one window of the report ending at `end`: the run H's window starts with."""
+    kind = NBM_H[window]
+    run, a, b = hf.forecast_window(end, kind) if kind in WINDOWS else eve_span(end, kind)
+    key = f"{run:%H}", run.date()
+    e = store["vals"].get(key)
+    if e is None:
+        return None, "no N′: run not stored, " + ("named in the missing list" if key in store["named"] else "in neither the data nor the missing list")
+    v = [e.get((point, h)) for h in range(a + 1, b + 1)]
+    if SAME_REFUSED in v:
+        return None, "no N′: a stored row's run hour or valid hours do not fit"
+    if any(x is None for x in v):
+        return None, "no N′: a 1 h period is missing"
+    return math.fsum(v) * _ff().M_TO_IN, None
+
+
+def same_km(root, series, store):
+    """[(title, point, km from the point to N's grid point, {cell name: km from H's cell to it}, warning)] per series."""
+    if not store:
+        return []
+    pts = {p["code"]: p for p in json.loads((HERE.parent / "research" / "hrrr_points.json").read_text(encoding="utf-8"))["points"]}
+    ll = {}
+    for f in sorted((root / "hrrr").glob("points-*.csv")):
+        for k, r in read_points(f).items():
+            ll[k] = float(r["cell_lat"]), float(r["cell_lon"])
+    out = []
+    for title, mem, pooled, _ in same_groups(series):
+        if pooled:
+            continue
+        s, p = mem[0], pts[mem[0]["point"]]
+        g, warn = store["grid"].get(s["point"], set()), []
+        if store["asked"].get(s["point"], set()) - {(p["lat"], p["lon"])}:
+            warn.append("N′ was asked for at another point than H")
+        if len(g) != 1:
+            warn.append(f"{len(g) or 'no'} N′ grid points in the stats files")
+            out.append((title, s["point"], None, {}, "; ".join(warn)))
+            continue
+        g = next(iter(g))
+        out.append((title, s["point"], hf.haversine_km(p["lat"], p["lon"], *g),
+                    {c: hf.haversine_km(*ll[s["point"], *s["cells"][c]], *g) for c, _ in series_cells(s)}, "; ".join(warn)))
+    return out
+
+
+def same_groups(series):
+    """nbm_groups, plus Snowbird and Aspen Highlands as descriptions."""
+    by = {s["name"]: s for s in series if eve_series(s)}
+    return nbm_groups(series) + [(n, [by[n]], False, False) for n in SAME_DESC if n in by and n not in NBM_DESC]
+
+
+def same_build(series, recs, T, asnow, store, km=(), first_run=FIRST_RUN):
+    """The rerun's records: the reading seasons only, H and the quiet flags as nbm_records gives them, "N" = N' and "N06" =
+    the first reading's N (None at Snowbird and Highlands, which had no point)."""
+    point = {s["name"]: s["point"] for s in series}
+    out, seen = [], {}
+    for r in nbm_records(series, [r for r in recs if r["season"] in NBM_SEASONS], T, asnow, first_run, NBM_READ + SAME_DESC):
+        key = r["series"], r["day"]
+        if key not in seen:
+            end = obs_end(r["kind"], r["day"])
+            seen[key] = {w: same_value(store, point[r["series"]], end, w) for w in NBM_H}
+        out.append(dict(r, N={w: v[0] for w, v in seen[key].items()}, why_N={w: v[1] for w, v in seen[key].items()},
+                        N06=r["N"] if r["series"] in NBM_READ + NBM_DESC else dict.fromkeys(NBM_H)))
+    return {"recs": out, "groups": same_groups(series), "km": list(km), "calendar": same_calendar(store)}
+
+
+def same_calendar(store):
+    """One row per season and cycle, Nov 1 to Apr 30: run-days in the calendar, stored whole (every point, f01 to f24), named
+    (whatever is not stored is in the missing list), and the dates left: absent (no row at all) or short."""
+    import blend_archive_fetch as baf
+    out = []
+    for y in NBM_SEASONS:
+        for cyc in SAME_CYCLES:
+            c = {"season": season_name(y), "cycle": cyc, "days": 0, "whole": 0, "named": 0, "absent": [], "short": [], "refused": 0}
+            for d in baf.season_days(season_name(y)):
+                e, nm = store["vals"].get((cyc, d), {}), store["named"].get((cyc, d), set())
+                gone = [(p, h) for p in store["points"] for h in range(1, SAME_LAST_H + 1) if e.get((p, h)) in (None, SAME_REFUSED)]
+                c["days"] += 1
+                c["refused"] += sum(1 for v in e.values() if v == SAME_REFUSED)
+                if not gone:
+                    c["whole"] += 1
+                elif all({(None, None), (h, None), (h, p)} & nm for p, h in gone):
+                    c["named"] += 1
+                else:
+                    c["short" if e else "absent"].append(d)
+            out.append(c)
+    return out
+
+
+def same_unaccounted(nd):
+    return sum(len(c["absent"]) + len(c["short"]) for c in nd["calendar"])
+
+
+def day_ranges(days):
+    out = []
+    for d in sorted(days):
+        if out and d - out[-1][1] == DAY:
+            out[-1][1] = d
+        else:
+            out.append([d, d])
+    return ", ".join(f"{a}" if a == b else f"{a} to {b}" for a, b in out)
+
+
+def same_calendar_lines(nd):
+    out = ["| season | run | run-days, Nov 1 to Apr 30 | stored whole | named in the missing list | in neither | stored in part, not named | rows refused |",
+           "|---|---|---|---|---|---|---|---|"]
+    out += [f"| {c['season']} | {c['cycle']}z | {c['days']} | {c['whole']} | {c['named']} | {len(c['absent'])} | {len(c['short'])} | {c['refused']} |"
+            for c in nd["calendar"]]
+    return out
+
+
+def same_km_lines(nd):
+    out = ["Both are asked for at the same point; each reads its own grid (HRRR's rule cell is chosen by height, so the nearest "
+           "cell is the like-for-like one):", "",
+           "| series | point | point to N′'s grid point, km | H's rule cell to it, km | H's nearest cell to it, km |", "|---|---|---|---|---|"]
+    for t, p, k, c, warn in nd["km"]:
+        x = [f"{v:.1f}" if v is not None else "–" for v in (k, c.get("scored"), c.get("nearest", c.get("scored")))]
+        out.append(f"| {t} | {p} | {' | '.join(x)} |" + (f" **{warn}**" if warn else ""))
+    return out
+
+
+def same_reach(nd):
+    """{(view key, series, cut): [why it cannot pass]} for the reading cells that cannot: under 20 blocks in all, or under
+    three seasons of 10+ site-days from 3+ blocks, at either cell. Counts only."""
+    out = {}
+    for v in SAME_VIEWS:
+        for title, mem, _, reading in nd["groups"]:
+            for lab, cut in NBM_CUTS if v[3] and reading else ():
+                if cut is None:
+                    continue
+                why = set()
+                for cname, _ in series_cells(mem[0]):
+                    rows = nbm_rows(nd["recs"], v, {m["name"] for m in mem}, cname)
+                    bmap, rs = nbm_blocks(rows), nbm_cut(rows, cut)
+                    if len({bmap[r["day"]] for r in rs}) < MIN_BLOCKS_PRE:
+                        why.add("under 20 blocks")
+                    sea = [[r for r in rs if r["season"] == y] for y in NBM_SEASONS]
+                    if sum(1 for q in sea if len(q) >= SEASON_MIN_N and len({bmap[r["day"]] for r in q}) >= SEASON_MIN_BLOCKS) < SEASONS_COUNT:
+                        why.add("under three counting seasons")
+                if why:
+                    out[v[0], title, lab] = sorted(why)
+    return out
+
+
+def same_shape_lines(nd):
+    """Step 0 of the rerun: counts only. Which forecast was closer, and ties, are neither computed nor printed."""
+    out = ["## Short range against NBM, same time: shape (`research/PLAN.md` section 10, \"The same-time rerun\", step 0; counts only)", "",
+           SAME_NOTE, "", "No closeness and no tie count is computed here. Cuts are by forecast (either of H or N′); blocks are "
+           "section 6's, drawn on each view's all-days table from the report, H and N′.", "", "### Stored run-days against the calendar", "",
+           *same_calendar_lines(nd), "", "### Where each is read", "", *same_km_lines(nd), ""]
+    bounds = []
+    for c in nd["calendar"]:
+        for k, what in (("absent", "in neither the data nor the missing list"), ("short", "stored in part, the rest not named")):
+            if c[k]:
+                bounds.append(f"{c['season']} {c['cycle']}z: {len(c[k])} run-days {what}: {day_ranges(c[k])}")
+        if c["refused"]:
+            bounds.append(f"{c['season']} {c['cycle']}z: {c['refused']} rows refused (run hour or valid hours do not fit)")
+    bounds += [f"{t}: {w}" for t, _, _, _, w in nd["km"] if w]
+    for v in SAME_VIEWS:
+        out += [f"### {v[4]}", "", "Rows (blocks) at the rule's cell [nearest cell]; reasons out at the rule's cell, first reason only.", "",
+                "| series | season | " + " | ".join(c[0] for c in NBM_CUTS) + " | N′ gaps of H's rows | out, by first reason |",
+                "|---|---|" + "---|" * (len(NBM_CUTS) + 2)]
+        for title, mem, _, _ in nd["groups"]:
+            names, data = {m["name"] for m in mem}, []
+            for cname, _ in series_cells(mem[0]):
+                rows = nbm_rows(nd["recs"], v, names, cname)
+                have = {(r["series"], r["day"]) for r in nd["recs"] if r["series"] in names and r["cell"] == cname and r["obs"] is not None
+                        and r["H"][v[1]] is not None and r["quiet"][v[2]] is True}
+                data.append((cname, rows, nbm_blocks(rows), have))
+            for lab, ys in [(season_name(y), (y,)) for y in NBM_SEASONS] + [(f"**{NBM_SPAN}**", NBM_SEASONS)]:
+                cells = []
+                for _, cut in NBM_CUTS:
+                    t = []
+                    for _, rows, bmap, _ in data:
+                        rs = [r for r in nbm_cut(rows, cut) if r["season"] in ys]
+                        t.append(f"{len(rs)} ({len({bmap[r['day']] for r in rs})})")
+                    cells.append(t[0] + (f" [{t[1]}]" if len(t) > 1 else ""))
+                why = {}
+                for r in nd["recs"]:
+                    if r["series"] in names and r["cell"] == "scored" and r["season"] in ys:
+                        x = nbm_out(r, v)
+                        if x:
+                            why[x] = why.get(x, 0) + 1
+                gap = sum(n for k, n in why.items() if k.startswith("no N′:"))
+                hn = [sum(1 for _, d in have if bs.season_of(d) in ys) for *_, have in data]
+                if len(ys) == 1:
+                    if hn[0] and gap / hn[0] >= SAME_GAP_MAX:
+                        bounds.append(f"{v[0]}, {title}, {lab}: N′ is missing on {gap} of H's {hn[0]} rows (5% or more)")
+                    for (cname, rows, _, _), m in zip(data, hn):
+                        n = sum(1 for r in rows if r["season"] in ys)
+                        if n > m:
+                            bounds.append(f"{v[0]}, {title}, {lab}, {cname}: {n} rows, over the {m} H alone gives")
+                out.append(f"| {title} | {lab} | " + " | ".join(cells) + f" | {f'{gap} of {hn[0]} ({100 * gap / hn[0]:.0f}%)' if hn[0] else '–'} | "
+                           + ("; ".join(f"{k}: {n}" for k, n in sorted(why.items())) or "none") + " |")
+        out.append("")
+    few = same_reach(nd)
+    out += ["### Bounds", "", "Every run-day stored whole or named; N′ missing on under 5% of H's rows per season and window; no all-days "
+            "table with more rows than H alone gives; both asked for at the same point.", ""] + ([f"- **OUTSIDE:** {b}" for b in bounds] or ["All inside."])
+    out += ["", "### Reading cells that cannot pass (under 20 blocks in all, or under three seasons with 10+ site-days from 3+ blocks, at either cell)", ""]
+    out += [f"- {v}, {t}, {c}: {' and '.join(w)} (both pairs)" for (v, t, c), w in few.items()] or ["None."]
+    n = sum(4 for v in SAME_VIEWS for g in nd["groups"] if v[3] and g[3])
+    out += ["", f"Reading cells: {n} ({2 * len(few)} of them on this list)."]
+    return out
+
+
+def same_labels(key, pair, win, rows_by_cell):
+    """A pass's labels: the evidence label, then the bias label per cell where the pattern holds. No age or place label."""
+    first = key in SAME_FIRST and tuple(pair) == ("X", "N") and win == "X"
+    return [SURVIVES if first else SECOND_LOOK] + [f"bias: {b} ({clab})" for clab, rows in rows_by_cell for b in [nbm_bias(rows, pair, win)] if b]
+
+
+def same_evaluate(nd):
+    """As nbm_evaluate, for the rerun's views, groups and labels."""
+    out = {}
+    for v in SAME_VIEWS:
+        for title, mem, pooled, reading in nd["groups"]:
+            data = []
+            for cname, clab in series_cells(mem[0]):
+                rows = nbm_rows(nd["recs"], v, {m["name"] for m in mem}, cname)
+                data.append((clab, rows, nbm_blocks(rows)))
+            for lab, cut in NBM_CUTS:
+                key, rb = (v[0], title, lab), [(clab, nbm_cut(rows, cut)) for clab, rows, _ in data]
+                tests = {p: [nbm_test(rs, p, bmap, pooled) for (_, rs), (_, _, bmap) in zip(rb, data)] for p in NBM_PAIRS}
+                rd = v[3] and reading and cut is not None
+                win = {p: nbm_winner(tests[p]) if rd else None for p in NBM_PAIRS[:2]}
+                out[key] = {"rows": rb, "tests": tests, "reading": rd, "win": win,
+                            "labels": {p: same_labels(key, p, w, rb) for p, w in win.items() if w}}
+    return out
+
+
+def same_outcome(h_n, x_n, x_h_favours, night_pass):
+    """The rerun's ordered list, 1 to 6 as SAME_OUTCOMES: section 10's conditions (nbm_outcome) with "HRRR closer" and "the
+    average closer" numbered the other way round. night_pass: H or X' passes against N' in the W3 or the W2-quiet Colorado
+    pool, either cut."""
+    return {2: 3, 3: 2}.get(k := nbm_outcome(h_n, x_n, x_h_favours, night_pass), k)
+
+
+def same_member(ev, vk):
+    """(the member whose shadow line outcome 5 proposes for one night window's Colorado pool, or None; why): the one that
+    passed at either cut; both: X', unless X' against H favours H, read at the cut where both passed (3"+ first; 3"+ if none)."""
+    cells = [ev[vk, POOL_CO, lab] for lab, cut in NBM_CUTS if cut is not None and (vk, POOL_CO, lab) in ev]
+    got = [{w for w in c["win"].values() if w in ("H", "X")} for c in cells]
+    m = set().union(*got)
+    if len(m) < 2:
+        return next(iter(m), None), "the member that passed"
+    i = next((i for i, g in enumerate(got) if len(g) == 2), 0)
+    f = nbm_favours(cells[i]["tests"][NBM_PAIRS[2]], NBM_PAIRS[2])
+    at = [lab for lab, cut in NBM_CUTS if cut is not None][i]
+    return ("H" if f == "H" else "X"), f"both passed; X′ against H favours {SAME_SHOW.get(f, 'neither at both cells')}, {at}"
+
+
+def same_pass_text(x):
+    (vk, title, lab), (a, b), w, labels = x
+    return f"{vk}, {title}, {lab}, {SAME_SHOW[a]} against {SAME_SHOW[b]}: **{SAME_SHOW[w]} closer** [{'; '.join(labels)}]"
+
+
+def same_shares(s, p):
+    if s["n"] < NBM_MIN_PRINT:
+        return "–"
+    return ", ".join(f"{k} {100 * s[c] / s['n']:.0f}%" for k, c in ((SAME_SHOW[p[0]], "a"), (SAME_SHOW[p[1]], "b"), ("tie", "tie")))
+
+
+def same_votes(tests):
+    """Block votes at the rule's cell [nearest cell]; a cell under NBM_MIN_PRINT rows gives its count only."""
+    t = [f"{q['all4']['va']}/{q['all4']['vb']}" if q["all4"]["n"] >= NBM_MIN_PRINT else "–" for q in tests]
+    return t[0] + (f" [{t[1]}]" if len(t) > 1 else "")
+
+
+def same_counts(rows_by_cell):
+    """Rows of the reading seasons at the rule's cell [nearest cell]."""
+    n = [sum(1 for r in rows if r["season"] in NBM_SEASONS) for _, rows in rows_by_cell]
+    return f"{n[0]}" + (f" [{n[1]}]" if len(n) > 1 else "")
+
+
+def same_outcome_lines(ev):
+    c = ev.get(NBM_PRIMARY)
+    if c is None or not c["reading"]:
+        return ["**Not read:** the Colorado pool needs Steamboat, Arapahoe Basin and Copper Mountain (`--resorts`)."]
+    hn, xn, xh = NBM_PAIRS
+    passes = nbm_passes(ev)
+    night = [x for x in passes if x[0][0] in ("W2-quiet", "W3") and x[2] in ("H", "X")]
+    fav = nbm_favours(c["tests"][xh], xh)
+    k = same_outcome(c["win"][hn], c["win"][xn], fav, any(x[0][1] == POOL_CO for x in night))
+    name, text = SAME_OUTCOMES[k]
+    show = f"favours {SAME_SHOW[fav] if fav else 'neither at both cells'}" if min(t["all4"]["n"] for t in c["tests"][xh]) >= NBM_MIN_PRINT else "too few rows"
+    out = [f"**Outcome {k}: \"{name}\".** {text}", "", "A proposal for Aybars; it edits no brief or card. Labels print beside an outcome and never "
+           "change which fires.", "", "Primary cells (W1, Colorado pool, either says 3\"+), the forecast made the morning before:", ""]
+
+    def line(key, p):
+        q = ev[key]
+        w = q["win"][p]
+        return f"- {SAME_SHOW[p[0]]} against {SAME_SHOW[p[1]]}: " + (same_pass_text((key, p, w, q["labels"][p])) if w else "no pass")
+    out += [line(NBM_PRIMARY, p) for p in (hn, xn)] + [f"- X′ against H (a sign, not a test): {show}"]
+    out += ["", "Night-before cell (W3, Colorado pool, either says 3\"+; storms under way before 00Z are left out):", ""]
+    out += [line(SAME_NIGHT, p) for p in (hn, xn)]
+    if k == 3:
+        out += ["", f"Hidden by the first match: N′ {'passed' if c['win'][hn] == 'N' else 'did not pass'} against H in the primary cell."]
+    if k in (1, 4):
+        out += ["", "Hidden by the first match: H or X′ in W2-quiet or W3: " + ("; ".join(map(same_pass_text, night)) or "no pass") + "."]
+    if k == 5:
+        out += ["", "Shadow line proposed, each window on its own run hour:", ""]
+        for vk, z, what in (("W2-quiet", "18z", "18Z"), ("W3", "00z", "00Z")):
+            m, why = same_member(ev, vk)
+            if m:
+                out.append(f"- {vk}: {SAME_SHOW[m]} ({why}), scored only on forecasts issued from the {z} runs; it was tested only on mornings with "
+                           f"no storm forecast to be under way before {what}. "
+                           + "; ".join(same_pass_text(x) for x in night if x[0][0] == vk and x[0][1] == POOL_CO))
+    if k == 6:
+        site = [x for x in passes if x[0][1] != POOL_CO]
+        gone = [key for key in SAME_FIRST if key[1] != POOL_CO and key in ev and ev[key]["win"][xn] != "X"]
+        out += ["", "Not covered by this outcome, site cells that passed: " + ("; ".join(map(same_pass_text, site)) or "none") + ". Site cells that "
+                "passed in the first reading (X against N) and no longer do: " + ("; ".join(", ".join(g) for g in gone) or "none") + ".",
+                "", NBM_POWER, "", "Site-days closer in the primary cells: " + "; ".join(
+                    f"{SAME_SHOW[p[0]]} against {SAME_SHOW[p[1]]}, {clab}, n={t['all4']['n']}: {same_shares(t['all4'], p)}"
+                    for p in (hn, xn) for (clab, _), t in zip(c["rows"], c["tests"][p])) + "."]
+    return out
+
+
+def same_pair_lines(c):
+    out = ["| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does "
+           "not count) | pass rule at this cell |", "|---|---|---|---|---|---|---|---|---|"]
+    for lab, x in c:
+        for p in NBM_PAIRS:
+            for (clab, rows), t in zip(x["rows"], x["tests"][p]):
+                s, few = t["all4"], t["all4"]["n"] < NBM_MIN_PRINT
+                sea = "; ".join(f"{season_name(y)} " + (f"{q['va']}/{q['vb']} " if q["n"] >= NBM_MIN_PRINT else "") +
+                                f"({q['n']}; {q['blocks']}){'' if y in t['counts'] else ' x'}" for y, q in t["seasons"].items() if y in NBM_SEASONS)
+                res = ("description" if not x["reading"] or p not in x["win"]
+                       else f"met, {SAME_SHOW[t['win']]} closer" if t["win"] else f"not met: {t['why']}")
+                out.append(f"| {lab} | {SAME_SHOW[p[0]]} against {SAME_SHOW[p[1]]} | {clab} | {s['n']}{' thin' if s['n'] < MIN_N else ''} "
+                           f"({sum(1 for r in rows if r['end_h'] == 11)}) | {same_shares(s, p)} | {s['blocks']}"
+                           + (" | – | " if few else f" ({s['va']} / {s['vb']}) | {s['p']:.3g} | ") + f"{sea} | {res} |")
+    return out
+
+
+def same_member_lines(c):
+    out = ["| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |", "|---|---|---|---|---|"]
+    for lab, x in c:
+        for clab, rs in x["rows"]:
+            if len(rs) < NBM_MIN_PRINT:
+                out.append(f"| {lab} | {clab} | {len(rs)} | – | – |")
+                continue
+            o, t = [r["obs"] for r in rs], []
+            for m in "HNX":
+                f = [r[m] for r in rs]
+                e = [a - b for a, b in zip(f, o)]
+                t.append(f"{SAME_SHOW[m]} {statistics.fmean(f):.1f}, {statistics.fmean(e):+.1f}, {statistics.median(map(abs, e)):.1f}, {fmt(spearman(f, o))}")
+            out.append(f"| {lab} | {clab} | {len(rs)} | {statistics.fmean(o):.1f} | {'; '.join(t)} |")
+    return out
+
+
+def same_given_lines(x, vk, pooled):
+    """(c): what was reported given what each member said, all days, and the big-day shares; a group under NBM_MIN_PRINT rows
+    prints its count only."""
+    cols = [(NBM_SPAN, lambda r: True), (season_name(STRESS), lambda r: r["season"] == STRESS)]
+
+    def big(rs):
+        if len(rs) < NBM_MIN_PRINT:
+            return f"n={len(rs)}"
+        said, rep = ([r for r in rs if r[k] >= SAID_BIG - 1e-9] for k in ("fc_in", "obs_in"))
+        def part(g, tests):  # noqa: E306
+            if len(g) < NBM_MIN_PRINT:
+                return f"n={len(g)}"
+            return f"n={len(g)}{' thin' if thin_cell(g, pooled) else ''}: " + ", ".join(
+                f"{w} {100 * k / len(g):.0f}% ({k})" for w, k in ((w, sum(map(f, g))) for w, f in tests))
+        return ("said 6\"+ " + part(said, (("reported 6\"+", lambda r: r["obs_in"] >= SAID_BIG - 1e-9), ("reported under 3\"", lambda r: r["obs_in"] < BUST_UNDER - 1e-9)))
+                + "; reported 6\"+ " + part(rep, (("said under 3\"", lambda r: r["fc_in"] < BUST_UNDER - 1e-9),)))
+    out = []
+    for clab, rows in x["rows"]:
+        for m in "HNX":
+            rs = [dict(r, fc_in=r[m], obs_in=r["obs"]) for r in rows]
+            out += [f"{SAME_SHOW[m]} on {vk}'s rows ({clab}), a description:", "", "| forecast bin | " + " | ".join(c[0] for c in cols) + " | status |",
+                    "|---|" + "---|" * (len(cols) + 1)]
+            for b in SNOW_BIN_LABELS:
+                g = [[r for r in rs if snow_bin(r["fc_in"]) == b and c[1](r)] for c in cols]
+                st = "thin" if thin_cell(g[0], pooled) else "2025-26 thin" if thin_cell(g[1], pooled) else "20+ rows, 2025-26 not thin"
+                out.append(f"| {b} | " + " | ".join(cell_text(q, pooled) if len(q) >= NBM_MIN_PRINT or not q else f"n={len(q)}" for q in g) + f" | {st} |")
+            out += ["| big days | " + " | ".join(big([r for r in rs if c[1](r)]) for c in cols) + " | |", ""]
+    return out
+
+
+def same_fresh_lines(nd):
+    """(a): N' against N (the 06z run at its old point), on rows with the report and both; no P and no pass."""
+    out = ["### (a) N′ against the first reading's N (a description: what a fresher, better-placed NBM is worth by itself)", "",
+           "N is the 06z run at the `flow.json` point. Rows hold the report, N′ and N, whether or not H exists; cuts and blocks are drawn from "
+           "these two. Neither depends on H's cell. Snowbird and Aspen Highlands had no N.", "",
+           "| window | series | cut | site-days | mean error N′ | mean error N | median abs error N′ | median abs error N | block votes N′ / N |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for v in SAME_VIEWS:
+        for title, mem, _, _ in nd["groups"]:
+            names = {m["name"] for m in mem}
+            if not names <= set(NBM_READ + NBM_DESC):
+                continue
+            its = [{"day": r["day"], "obs": r["obs"], "a": r["N"][v[1]], "b": r["N06"][v[1]], "step": r["step"]} for r in nd["recs"]
+                   if r["series"] in names and r["cell"] == "scored" and r["obs"] is not None and r["quiet"][v[2]] is True
+                   and r["N"][v[1]] is not None and r["N06"][v[1]] is not None]
+            bmap = blocks(its, WET["asnow"])
+            for lab, cut in NBM_CUTS:
+                q = [i for i in its if cut is None or max(i["a"], i["b"]) >= cut - 1e-9]
+                s = stats_on(q, bmap)
+                out.append(f"| {v[0]} | {title} | {lab.replace('either says', 'N′ or N says')} | {s['n']} | " + (
+                    f"{s['mean_a']:+.1f} | {s['mean_b']:+.1f} | {s['mae_a']:.1f} | {s['mae_b']:.1f} | {s['va']} / {s['vb']} |"
+                    if s["n"] >= NBM_MIN_PRINT else "– | – | – | – | – |"))
+    return out
+
+
+def same_first_lines(ev, first):
+    """(b): the first reading's eight passes, the same cell now, with both row counts; first: its cells, rebuilt here."""
+    xn = NBM_PAIRS[1]
+    got = {(k, p, w) for k, p, w, _ in nbm_passes(first)}
+    want = {(k, xn, "X") for k in SAME_FIRST}
+    out = ["### (b) The eight cells that passed in the first reading (X against N), now", "",
+           "Rows at the rule's cell [nearest cell]. The rows differ because the cut now uses N′, so a cell can change because its days did.", "",
+           "| cell | rows then | votes then, X / N | rows now | votes now, X′ / N′ | now |", "|---|---|---|---|---|---|"]
+    for k in SAME_FIRST:
+        a, b = first.get(k), ev.get(k)
+        w = b["win"][xn] if b else None
+        out.append(f"| {', '.join(k)} | " + (f"{same_counts(a['rows'])} | {same_votes(a['tests'][xn])}" if a else "– | –") + " | "
+                   + (f"{same_counts(b['rows'])} | {same_votes(b['tests'][xn])} | {f'{SAME_SHOW[w]} closer' if w else 'no longer passes'}" if b else "– | – | not built")
+                   + " |")
+    return out + ["", "The first reading, rebuilt here, passes the same eight cells." if got == want else
+                  f"**WARNING:** the first reading, rebuilt here, does not pass the eight published cells ({len(got & want)} of them, and {len(got - want)} "
+                  "others). The labels follow the published eight."]
+
+
+def same_md(nd, first_nd):
+    """The rerun's section of paired.md. first_nd: the first reading's nbm_build, for its rows and passes."""
+    ev, first = same_evaluate(nd), nbm_evaluate(first_nd)
+    few, passes = same_reach(nd), nbm_passes(ev)
+    tried = [k for k, c in ev.items() if c["reading"] for _ in c["win"]]
+    out = ["## Short range against NBM, same time: HRRR (H), the same hour's NBM at the same point (N′) and their average (X′) (PLAN section 10, the rerun)", "",
+           SAME_NOTE + " **A second look on the first reading's storms, not a fresh test:** no pass here is an independent confirmation; the live "
+           "card is the unseen test. Where H is closer than N′, X′ is too: the two pairs against N′ are not independent chances.", "",
+           *same_km_lines(nd), "", *same_calendar_lines(nd), "",
+           f"Pass rule: {NBM_SPAN} together 20+ site-days, 20+ non-tied blocks, exact two-sided P under 0.05 (a pool also 20 distinct dates), at the "
+           "rule's cell and the nearest; at least three seasons count (10+ site-days from 3+ blocks) and none of them votes the other way. "
+           f"Anything less is a description, as are all days, X′ against H, W2 on all mornings, {', '.join(SAME_DESC)}. Every pass carries \"{SURVIVES}\" "
+           f"(X passed that cell against the older N) or \"{SECOND_LOOK}\". A bias label (says less, says more) supports \"this number sat "
+           "nearer on these days\", not \"this model knows more\".", "", NBM_POWER, "", "### Outcome", "", *same_outcome_lines(ev), "",
+           "### Cells tried and passed", "",
+           f"Passed {len(passes)} of {len(tried)} reading cells tried; of the {len([k for k in tried if k not in few])} that could pass (20 blocks and three "
+           f"counting seasons), {len([x for x in passes if x[0] not in few])}. At 5% about four of 72 would pass by chance (cells share storms and the "
+           "two pairs move together, so they are not independent).", ""]
+    out += [f"- {same_pass_text(x)}" for x in passes] + ["", *same_first_lines(ev, first), "", *same_fresh_lines(nd), ""]
+    for v in SAME_VIEWS:
+        out += [f"### {v[4]}", ""]
+        for title, _, pooled, _ in nd["groups"]:
+            c = [(lab, ev[v[0], title, lab]) for lab, _ in NBM_CUTS]
+            out += [f"#### Same time, {v[0]}: {title}", "", "Rows now, and in the first reading (rule's cell [nearest]): " + "; ".join(
+                f"{lab} {same_counts(x['rows'])}, " + (same_counts(first[v[0], title, lab]["rows"]) if (v[0], title, lab) in first else "not in it")
+                for lab, x in c) + ".", "", *same_pair_lines(c), "", *same_member_lines(c), ""]
+            if v[3]:
+                if v[0] != "W1":
+                    out += ["The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.", ""]
+                out += same_given_lines(c[0][1], v[0], pooled)
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------- RRFS: a description only
 RRFS_SOURCES = [   # (file label, first run, observation-day span or None for "to two days after the last run", head)
     ("retro-2024", hf.SOURCES["rrfs_retro"]["first_run"], RETRO_DAYS,
@@ -1834,7 +2385,7 @@ def pairing_labels(root, series, core):
     return labels
 
 
-def load_everything(root, resort_paths, nbm=False):
+def load_everything(root, resort_paths, nbm=False, same=False):
     obs_cfg = json.loads((HERE / "obs.json").read_text(encoding="utf-8"))
     hpoints = json.loads((HERE.parent / "research" / "hrrr_points.json").read_text(encoding="utf-8"))
     points = load_points(sorted((root / "hrrr").glob("points-*.csv")))
@@ -1860,7 +2411,9 @@ def load_everything(root, resort_paths, nbm=False):
                            for k, v in r["why_fc"].items()}
             rrecs.append(r)
     asnow = _ff().load_asnow(root, [season_name(y) for y in HRRR_SEASONS]) if nbm else {}
-    return {"nbm": nbm_build(series, recs, T, asnow) if asnow else None, "series": series, "recs": recs, "rrecs": rrecs, "core": core, "ctab": ctab, "ctab_r": ctab_r,
+    store = same_load(root, {s["point"] for s in series if s["name"] in NBM_READ + SAME_DESC}) if same else None
+    return {"same": same_build(series, recs, T, asnow, store, same_km(root, series, store)) if store else None,
+            "nbm": nbm_build(series, recs, T, asnow) if asnow else None, "series": series, "recs": recs, "rrecs": rrecs, "core": core, "ctab": ctab, "ctab_r": ctab_r,
             "labels": pairing_labels(root, series, core), "resorts_given": bool(resorts)}
 
 
@@ -1899,6 +2452,8 @@ def coverage_md(d, b, e, reports, v=()):
     out += block_count_lines(b, e, v) + [""]
     if d["nbm"]:
         out += nbm_shape_lines(d["nbm"]) + [""]
+    if d["same"]:
+        out += same_shape_lines(d["same"]) + [""]
     for _, _, _, head in RRFS_SOURCES:
         out += coverage_lines([r for r in d["rrecs"] if r["period"] == head], d["series"], f"RRFS: {head}", split=False) + [""]
     out += ["## Tables built in memory (not written by `coverage`)", "", "| file | characters |", "|---|---|"]
@@ -1909,21 +2464,37 @@ def coverage_md(d, b, e, reports, v=()):
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Short-range scorer (research/PLAN.md section 6, Scorer design)")
-    ap.add_argument("cmd", choices=["coverage", "nbm-shape", "score"])
+    ap.add_argument("cmd", choices=["coverage", "nbm-shape", "nbm-same-shape", "score"])
     ap.add_argument("data")
     ap.add_argument("out")
     ap.add_argument("--reviewed", action="store_true")
     ap.add_argument("--resorts", nargs="*", default=[])
     ap.add_argument("--private-out")
     ap.add_argument("--nbm", action="store_true", help="score: add section 10 to paired.md (only after its step 0 was reviewed)")
+    ap.add_argument("--nbm-same", action="store_true", help="score: add section 10's same-time rerun to paired.md (only after its step 0 was reviewed)")
     a = ap.parse_args(argv)
     if a.cmd == "score" and not a.reviewed:
         sys.exit("score refused: pass --reviewed only after the scoring code has been reviewed (design before results)")
     priv_dir = check_private_out(a.private_out, (a.data, a.out)) if a.private_out else None
-    d = load_everything(pathlib.Path(a.data), a.resorts, nbm=a.nbm or a.cmd != "score")
+    d = load_everything(pathlib.Path(a.data), a.resorts, nbm=a.nbm or a.nbm_same or a.cmd != "score",
+                        same=a.nbm_same or a.cmd in ("coverage", "nbm-same-shape"))
     if (a.nbm or a.cmd == "nbm-shape") and not d["nbm"]:
         sys.exit(f"no NBM snowfall under {a.data}/blend/asnow: section 10 cannot be built")
+    if (a.nbm_same or a.cmd == "nbm-same-shape") and not d["same"]:
+        sys.exit(f"no NBM 1 h snowfall under {a.data}/blend/asnow1h: section 10's same-time rerun cannot be built")
+    if a.cmd == "score" and a.nbm_same:
+        if not d["nbm"]:
+            sys.exit(f"no NBM snowfall under {a.data}/blend/asnow: the first reading's rows, set beside the rerun's, cannot be built")
+        left = same_unaccounted(d["same"])
+        if left:
+            sys.exit(f"score --nbm-same refused: {left} run-days of {NBM_SPAN} are neither stored whole nor named in the missing "
+                     "list (research/PLAN.md section 10; nbm-same-shape lists them)")
     out = pathlib.Path(a.out)
+    if a.cmd == "nbm-same-shape":          # step 0 of the rerun: as below, no closeness
+        text = "# Short range against NBM, same time: step 0\n\n" + "\n".join(same_shape_lines(d["same"])) + "\n"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "nbm-same-shape.md").write_text(text, encoding="utf-8")
+        return text
     if a.cmd == "nbm-shape":               # step 0: no table of section 6 or 10 is built, so no closeness is computed
         text = "# Short range against NBM, step 0\n\n" + "\n".join(nbm_shape_lines(d["nbm"])) + "\n"
         out.mkdir(parents=True, exist_ok=True)
@@ -1932,6 +2503,8 @@ def main(argv=None):
     reports, priv, b, e, v = build_reports(d)
     if a.cmd == "score" and a.nbm:
         reports["paired.md"] += "\n" + nbm_md(d["nbm"])
+    if a.cmd == "score" and a.nbm_same:
+        reports["paired.md"] += "\n" + same_md(d["same"], d["nbm"])
     out.mkdir(parents=True, exist_ok=True)
     if a.cmd == "coverage":
         text = coverage_md(d, b, e, reports, v)
