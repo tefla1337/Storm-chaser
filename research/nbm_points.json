@@ -1,0 +1,22 @@
+[
+ {"code": "CLN-STAKE", "lat": 40.577, "lon": -111.638, "name": "Alta-Collins study plot", "src": "research/hrrr_points.json"},
+ {"code": "R-ALTA", "lat": 40.577, "lon": -111.638, "name": "Alta", "src": "research/hrrr_points.json"},
+ {"code": "R-SNOWBIRD", "lat": 40.56645, "lon": -111.65258, "name": "Snowbird", "src": "research/hrrr_points.json"},
+ {"code": "R-JACKSON", "lat": 43.595, "lon": -110.87, "name": "Jackson Hole", "src": "research/hrrr_points.json"},
+ {"code": "R-TARGHEE", "lat": 43.787, "lon": -110.934, "name": "Grand Targhee", "src": "research/hrrr_points.json"},
+ {"code": "R-STEAMBOAT", "lat": 40.455, "lon": -106.744, "name": "Steamboat", "src": "research/hrrr_points.json"},
+ {"code": "R-SNOWMASS", "lat": 39.19, "lon": -106.95, "name": "Aspen Snowmass", "src": "research/hrrr_points.json"},
+ {"code": "R-SNOWMASS-PLUME", "lat": 39.173, "lon": -106.953, "name": "Aspen Snowmass (Utah plume point)", "src": "research/hrrr_points.json"},
+ {"code": "R-WINTERPARK", "lat": 39.87293, "lon": -105.786, "name": "Winter Park", "src": "research/hrrr_points.json"},
+ {"code": "R-ABASIN", "lat": 39.6287, "lon": -105.87581, "name": "Arapahoe Basin", "src": "research/hrrr_points.json"},
+ {"code": "R-COPPER", "lat": 39.47859, "lon": -106.16511, "name": "Copper Mountain", "src": "research/hrrr_points.json"},
+ {"code": "R-HIGHLANDS", "lat": 39.15136, "lon": -106.86619, "name": "Aspen Highlands", "src": "research/hrrr_points.json"},
+ {"code": "CLN", "lat": 40.577, "lon": -111.638, "name": "Alta-Collins", "src": "pipeline/flow.json"},
+ {"code": "JHRV", "lat": 43.595, "lon": -110.87, "name": "JHMR-Rendezvous Bowl", "src": "pipeline/flow.json"},
+ {"code": "GTFM", "lat": 43.787, "lon": -110.934, "name": "Freds Mt", "src": "pipeline/flow.json"},
+ {"code": "STORM", "lat": 40.455, "lon": -106.744, "name": "Storm Peak Lab", "src": "pipeline/flow.json"},
+ {"code": "CABTP", "lat": 39.798, "lon": -105.777, "name": "Berthoud Pass", "src": "pipeline/flow.json"},
+ {"code": "SCEC2", "lat": 39.68, "lon": -105.91, "name": "E Eisenhower Tunnel", "src": "pipeline/flow.json"},
+ {"code": "CO070", "lat": 39.531, "lon": -106.216, "name": "Vail Pass", "src": "pipeline/flow.json"},
+ {"code": "SMASS", "lat": 39.19, "lon": -106.95, "name": "Snowmass Cirque", "src": "pipeline/flow.json"}
+]
