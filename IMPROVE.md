@@ -148,7 +148,7 @@ process, advocate.
   (Claude, Dec 16; updated Dec 21)
 - [build] **RRFS save and RRFS/HRRR scorecard rows: open points** (the save has run in Actions, e.g. run 50726297510, and
   the obs job's `runs-<season>` checkout runs). Save: watch the steep test on a long heavy storm; a real-chart fixture for
-  the borrowed-width case; re-read charts stored `unverified` and `refused` after a reader fix; Snowmass's plume point is
+  the borrowed-width case; Snowmass's plume point is
   ~1.9 km from `flow.json`'s; scoring only verified rows may bias against heavy charts (count who fails first); floor
   ~-0.0013" zeros at zero; `queue: max` could replace `merge_rrfs`; 06z Dec 14 Storm Peak: one plume member ends 0.015" below
   every NOAA member (stored unverified; if it recurs, Utah's totals may not be NOAA's 0-60 h run totals); legend guard: a
@@ -159,6 +159,14 @@ process, advocate.
   overnight window from hourly SNOTEL to match the 8 pm decision; a
   run listing fewer members scored as the mean of that smaller set; RRFS saved at each gauge's own point (`research/PLAN.md`
   §6), not only the site point. Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
+- [accuracy] **RRFS evening windows need NOAA's 18Z and 00Z hours, which part A of the save does not keep** (`CLOCK_HOURS`
+  in `rrfs_save.py`: 06-08Z and 11-13Z only). The Utah charts do hold every hour, so an evening total from the picture works
+  today; one from NOAA's numbers does not. Adding the two hours means about a third more download a day (~420 MB now)
+  and refetching past runs. Proposal: do it only if the brief picture ends up using evening-to-evening RRFS totals.
+  Also from this job: the reader's tests used mid-December charts only, so dates from the 20th on were never tried, nor January (both Utah readers would
+  have lost "Jan" labels next);
+  8 of the 126 charts of Dec 17 12z to Dec 21 18z still miss the 2.5 px tolerance, by up to 0.010" (4 of them Jackson; left
+  unverified, tolerance unchanged): count them again at the Jan 3 trial review. (Claude, Dec 22)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not
   measured). When the backtest recomputes the cuts, compare them with and without windows ending at the minimum spacing.
   (Claude, Dec 15)
