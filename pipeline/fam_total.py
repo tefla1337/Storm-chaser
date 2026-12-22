@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Print the Utah Snow Ensemble's two family means for a site and its report mornings, from the saved pixel readings.
+
+  python3 pipeline/fam_total.py SITE FIRST LAST [--runs DIR]     e.g. JHRV 2026-12-25 2026-12-27
+Run by the scan (pipeline/SCAN.md, Always, "Plume images, last"). SITE: a code in utah_fam_read.SITES. Writes nothing and
+never pools the families. Input: utah/<name>-fam/<run>.json (utah_fam_read.py) on runs-<season>, taken with a sparse
+clone of only those files into a temporary folder (as obs.yml does), or a checkout given with --runs.
+
+- Window: snow from 12Z (5 am MST) the day before FIRST to 12Z on LAST, nws_rows.needed's edges; one part per morning.
+- Run: the newest saved one that holds both ends and gives at least one family a figure. A newer one passed over is named
+  with its reason. Older than STALE_H: marked STALE; older than MAX_AGE_H: refused. Only runs already read are seen: once
+  the next one should have posted (12 h later, POST_H after its start), a line says it may be up, unread. No fetch of it.
+- Earlier runs: the same totals from each saved run back to the first at least 24 h older, so a change since yesterday
+  compares the same mornings. A change is printed only when neither total is a range; otherwise both are, without one.
+- A step counts only if utah_fam_read.plausible passes it, as in the scorer (at Alta, against the same run's text page).
+  A step with no reading gives that family no figure for a window that needs it. Nothing is interpolated.
+- Overlap (the lines hide each other and both families carry the visible line's value). One line is visible, so if one
+  family's own readings rule the value out, it is the other's own. A family whose line may be the hidden one is within T px
+  of the value, not below its own earlier readings and not above its own later ones (a running total can't fall). Its
+  total prints as the range that allows, with no single figure: nothing here says where in the range the line is. When both
+  families' totals are ranges that overlap, the brief line says they can't be told apart.
+  (Dec 22 2026, 112 saved readings: the clear readings ruled the shared value out at 117 steps, each time for ECMWF, never
+  GEFS, by at most 11.5 px where T is 15.)
+- A refusal prints its reason on stderr and exits 1: then there is no figure.
+"""
+import argparse
+import datetime as dt
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import nws_rows as nr  # noqa: E402
+import utah_fam_read as uf  # noqa: E402
+
+NAMES = {"ecmwf": "European", "gefs": "American"}
+STALE_H = 30      # a daily 00z run is 17 h old at the morning scan and 24 h at the afternoon look
+MAX_AGE_H = 48
+POST_H = 11       # a run's pictures normally post 11-12 h after its start, sometimes 16 (plumes publish-times.csv, Dec 2026)
+MST = dt.timezone(dt.timedelta(hours=-7))
+CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
+
+
+def clock(t):
+    return f"{t.astimezone(MST):%a %-m/%-d %-I %p}".replace("AM", "am").replace("PM", "pm")
+
+
+def run_time(run):
+    return dt.datetime.strptime(run + "+0000", "%Y%m%d%H%z")
+
+
+def fetch(name, day, into):
+    """Only this site's readings (and Alta's text runs) of day's season branch, checked out in `into`."""
+    branch = nr.season_branch(day).replace("storms-", "runs-", 1)
+    url = (nr.js.git("remote", "get-url", "origin") or "").strip()
+    for cmd in (["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, str(into)],
+                ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json", "/utah/alta/*.json"],
+                ["-C", str(into), "checkout", "-q"]):
+        r = subprocess.run(["git", *cmd], capture_output=True, text=True)
+        if r.returncode:
+            raise ValueError(f"could not fetch {branch}: {(r.stderr.strip().splitlines() or ['git failed'])[-1]}")
+
+
+def edge(j, chk, f, t):
+    """(least, most) of family f's running total at t (header, Overlap); ValueError if it has none."""
+    if t == run_time(j["run"]):
+        return 0.0, 0.0
+    key, o = f"{t:%Y-%m-%dT%H:%MZ}", next(x for x in NAMES if x != f)
+    i = j["times"].index(key)
+    v, ok, why = j[f][i], chk[f][key][0] is not None, chk[f][key][1]
+    shared = j["flags"][f][i] == "overlap"
+    if not ok and not (shared and why.startswith(CONTRADICTED)):
+        raise ValueError(f"no reading at {clock(t)} ({why})")
+    if not shared or (ok and chk[o][key][0] is None and chk[o][key][1].startswith(CONTRADICTED)):
+        return v, v
+    own = [(n, chk[f][k][0]) for n, k in enumerate(j["times"]) if j["flags"][f][n] != "overlap" and chk[f][k][0] is not None]
+    off = max(j["T"].values()) * j["in_per_px"]
+    lo, hi = max([0.0, v - off] + [x for n, x in own if n < i]), min([v + off] + [x for n, x in own if n > i])
+    if lo > hi + uf.TOL_PX * j["in_per_px"]:
+        raise ValueError(f"the two lines hide each other at {clock(t)} and its own readings either side disagree")
+    return min(lo, hi), hi
+
+
+def change(a, b):
+    return max(0.0, b[0] - a[1]), max(0.0, b[1] - a[0])
+
+
+def ranged(x):
+    return f"{x[0]:.1f}" != f"{x[1]:.1f}"
+
+
+def read_run(runs, site, run, ends):
+    """{"j", family: {"total", "days", "note"} or {"why"}} for one saved run; ValueError if it gives neither family."""
+    name, t0 = uf.SITES[site], run_time(run)
+    try:
+        j = json.loads((runs / "utah" / f"{name}-fam" / f"{run}.json").read_text())
+        if j["run"] != run:
+            raise ValueError("the file names another run")
+        if j["status"] != "read":
+            raise ValueError(f"picture refused: {j['reason']}")
+        if ends[0] < t0:
+            raise ValueError(f"it began after the window starts ({clock(ends[0])})")
+        for t in (ends[0], ends[-1]):
+            if t != t0 and f"{t:%Y-%m-%dT%H:%MZ}" not in j["times"]:
+                raise ValueError(f"its chart ends {clock(run_time(run) + dt.timedelta(hours=6 * len(j['times'])))}, before {clock(t)}")
+        text = None
+        if site in uf.TEXT_SITES:
+            p = runs / "utah" / name / f"{run}.json"
+            text = json.loads(p.read_text()) if p.exists() else {}
+            if text.get("run") != run:
+                raise ValueError("no text run for the pooled Min-Max check")
+        chk, out = {f: uf.plausible(j, text, f) for f in NAMES}, {"j": j}
+    except (KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
+        raise ValueError(f"unreadable file ({type(e).__name__})") from None
+    for f in NAMES:
+        got = []
+        for t in ends:
+            try:
+                got.append(edge(j, chk, f, t))
+            except ValueError as e:
+                got.append(e)
+        bad = [x for x in (got[0], got[-1]) if isinstance(x, ValueError)]
+        if bad:
+            out[f] = {"why": str(bad[0])}
+            continue
+        hid = [t for t, x in ((ends[0], got[0]), (ends[-1], got[-1])) if x[0] < x[1]]
+        total, note = change(got[0], got[-1]), ""
+        if hid:
+            # what subtracting the two printed readings by hand gives: named when it is outside the range
+            raw = [0.0 if t == t0 else j[f][j["times"].index(f"{t:%Y-%m-%dT%H:%MZ}")] for t in (ends[0], ends[-1])]
+            plain = raw[1] - raw[0]
+            note = f'the two lines hide each other at {" and ".join(map(clock, hid))}'
+            if not round(total[0], 1) <= round(plain, 1) <= round(total[1], 1):
+                note += f'. The bare subtraction, {plain:.1f}", is ruled out by its own clear readings'
+        out[f] = {"total": total, "note": note,
+                  "days": [None if isinstance(a, ValueError) or isinstance(b, ValueError) else change(a, b)
+                           for a, b in zip(got, got[1:])]}
+    if all("why" in out[f] for f in NAMES):
+        raise ValueError("; ".join(f"{NAMES[f]}: {out[f]['why']}" for f in NAMES))
+    return out
+
+
+def span(x):
+    return f'{x[0]:.1f} to {x[1]:.1f}"' if ranged(x) else f'{x[0]:.1f}"'
+
+
+def words(r):
+    """A family's amount in the brief's words: whole inches from 3" up; a range where the lines hide each other
+    (to the tenth when whole inches would hide it)."""
+    if "why" in r:
+        return "no figure"
+    lo, hi = (f"{x:.0f}" if r["total"][0] >= 3 else f"{x:.1f}" for x in r["total"])
+    return f'{lo} to {hi}"' if lo != hi else span(r["total"]) if ranged(r["total"]) else f'{lo}"'
+
+
+def brief(r):
+    text, (e, g) = f"European ensemble {words(r['ecmwf'])}, American {words(r['gefs'])}", (r[f].get("total") for f in NAMES)
+    if e and g and ranged(e) and ranged(g) and round(max(e[0], g[0]), 1) < round(min(e[1], g[1]), 1):
+        text += "; the two lines overlap, so the families can't be told apart"
+    return text
+
+
+def versus(old, new):
+    """An earlier run's total beside the used run's, with the change only when neither is a range."""
+    if "why" in old:
+        return "no figure"
+    if "why" in new:
+        return span(old["total"])
+    if ranged(old["total"]) or ranged(new["total"]):
+        return f"{span(old['total'])}, now {span(new['total'])} (a range: no change in inches can be read)"
+    return f"{span(old['total'])}, now {new['total'][0] - old['total'][0]:+.1f}"
+
+
+def report(runs, site, first, last, now):
+    """The lines to print; ValueError with the reason when there is no figure."""
+    if site not in uf.SITES:
+        raise ValueError(f"no family readings for this site (only {', '.join(uf.SITES)})")
+    if last < first:
+        raise ValueError("the last morning is before the first")
+    ends = nr.needed(first, last)[::4] + [nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+    saved = [p.stem for p in (runs / "utah" / f"{uf.SITES[site]}-fam").glob("*.json") if run_time(p.stem) <= now]
+    if not saved:
+        raise ValueError("no saved run")
+    used, lines, passed = None, [], []
+    for run in sorted(saved, reverse=True):
+        age = (now - run_time(run)).total_seconds() / 3600
+        if used is None and age > MAX_AGE_H:
+            raise ValueError("; ".join(passed + [f"the newest other saved run, {run[8:]}z {run[4:6]}/{run[6:8]}, is {age:.0f} h old: too old"]))
+        label = f"{run[8:]}z {run_time(run):%a %-m/%-d}"
+        try:
+            r = read_run(runs, site, run, ends)
+        except ValueError as e:
+            passed.append(f"run {label} not used: {e}")
+            if used:
+                lines.append(f"    {label}: no figure ({e})")
+        else:
+            pt = "{lat} {lon}".format(**r["j"]["title"])
+            if used is None:
+                used, at, t_used = r, pt, run_time(run)
+                stale = f"STALE, {age:.0f} h old" if age > STALE_H else f"started {age:.0f} h ago"
+                lines += [*("  NOT THE NEWEST RUN: " + x for x in passed),
+                          f"  run {label} ({stale}); grid point {pt}; 1 px = {r['j']['in_per_px']:.2f}\""]
+                nxt = run_time(max(saved)) + dt.timedelta(hours=12)
+                if now - nxt >= dt.timedelta(hours=POST_H):
+                    lines.append(f"  A NEWER RUN MAY BE UP: {nxt:%Hz %a %-m/%-d} should have posted on `plumes` but is not read yet; "
+                                 "these figures are not from its picture")
+                for f, n in NAMES.items():
+                    if "why" in r[f]:
+                        lines.append(f"  {n}: NO FIGURE, {r[f]['why']}")
+                        continue
+                    days = ", ".join(f"{t.astimezone(MST):%a %-m/%-d} " + ("no reading" if d is None else span(d))
+                                     for t, d in zip(ends[1:], r[f]["days"]))
+                    lines.append(f"  {n}: {span(r[f]['total'])}. By report morning: {days}"
+                                 + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
+                lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
+                lines.append("  Same mornings, earlier runs:")
+                continue
+            lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
+                + ("" if pt == at else f"; read at another point ({pt})"))
+        if used and t_used - run_time(run) >= dt.timedelta(hours=24):
+            break
+    if used is None:
+        raise ValueError("; ".join(passed))
+    if lines[-1].endswith("earlier runs:"):
+        lines.append("    none saved")
+    return [f"{site} report mornings {first}..{last}: snow {clock(ends[0])} to {clock(ends[-1])} MST, "
+            "Utah Snow Ensemble family means (pixel reading, unverified)", *lines]
+
+
+def main(argv=None, now=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("site", metavar="SITE")
+    ap.add_argument("first", metavar="FIRST", type=dt.date.fromisoformat, help="first report morning, YYYY-MM-DD")
+    ap.add_argument("last", metavar="LAST", type=dt.date.fromisoformat, help="last report morning")
+    ap.add_argument("--runs", type=pathlib.Path, help="a runs-<season> checkout instead of origin")
+    a = ap.parse_args(argv)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            if not a.runs and a.site in uf.SITES:
+                fetch(uf.SITES[a.site], now.astimezone(MST).date(), pathlib.Path(tmp))
+            print("\n".join(report(a.runs or pathlib.Path(tmp), a.site, a.first, a.last, now)))
+    except ValueError as e:
+        print(f"no family total, {a.site} report mornings {a.first}..{a.last}: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
