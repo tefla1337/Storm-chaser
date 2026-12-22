@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Alta's own two records differ enough to flip a small weather lean.** *Evidence:* the cold-morning index in `research/backtest.md`, "Alta against Snowbird", is 1.07 with
+  Alta's report and 0.94 with the Collins stake's daily record, on the same mornings. *Proposal:* any Alta result under about 10% is checked with both before it is worded as a lean. (Claude, Dec 22)
 - [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
   Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
   mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to

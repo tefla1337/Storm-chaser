@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """When do Alta and Snowbird report different snow? Rules: research/PLAN.md section 13 (fixed before any result).
 
-Usage: alta_snowbird.py <research-data checkout> [--private DIR]     prints the tables (markdown); writes nothing
+Usage: alta_snowbird.py <research-data checkout> [--private DIR] [--after]     prints the tables (markdown); writes nothing
 
 Reads private/resort_daily_snow_wy_ut.csv, backtest/l0_700/CLN_*.csv and backtest/obs/ (Collins stake, SNOTEL).
 Prints counts, averages and indexes, never a day's amount.
@@ -238,9 +238,37 @@ def kind_lines(rows, wrows, n=N_BOOT):
     return out
 
 
+def after_lines(rows, wrows, stake_snow):
+    """Added after the results were seen: descriptions only, they change no outcome."""
+    out = ["| Mornings averaging | Mornings | Within 1\" | 3\"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta |", "|---|---|---|---|---|"]
+    for lab, lo, hi in (('1" to under 3"', 2, 6), ('3" to under 6"', 6, 12), ('6" to under 12"', 12, 24), ('12"+', 24, 999)):
+        rs = [r for r in rows if lo <= r["a"] + r["s"] < hi]
+        up, dn = sum(r["a"] - r["s"] >= 3 for r in rs), sum(r["s"] - r["a"] >= 3 for r in rs)
+        near = sum(abs(r["a"] - r["s"]) <= 1 for r in rs)
+        out.append(f"| {lab} | {len(rs)} | {near} | {up + dn} ({up} / {dn}) | {sum(r['s'] for r in rs) / sum(r['a'] for r in rs):.2f} |")
+    big = [r for r in rows if abs(r["a"] - r["s"]) >= 3]
+    tot = storm_totals(rows)
+    kept = sum(abs(tot[r["storm"]][0] - tot[r["storm"]][1]) >= 3 and (tot[r["storm"]][0] > tot[r["storm"]][1]) == (r["a"] > r["s"]) for r in big)
+    c = corr([(r["a"], r["s"]) for r in rows])
+    out += ["", f'Of the {len(big)} mornings 3"+ apart, {kept} are in a storm whose totals are still 3"+ apart the same way.',
+            f"Same-morning correlation of the two reports: {c:.2f} ({len(rows)} mornings).", "",
+            "Storms with a real difference, by the flow of their snowiest morning (2021-22 on):"]
+    diff = [t for t, v in tot.items() if real(*v[:2])]
+    for t in diff:
+        rs = [r for r in wrows if r["storm"] == t]
+        if rs:
+            top = max(rs, key=lambda r: r["a"] + r["s"])
+            out.append(f"- {'Alta' if tot[t][0] > tot[t][1] else 'Snowbird'} more: {bs.dir_bin(top['wd'])}, {bs.temp_bin(top['t'])}, {bs.speed_bin(top['ws'])}")
+    swap = [{**r, "a": stake_snow[r["day"] - D1]} for r in wrows if r["day"] - D1 in stake_snow]
+    out += ["", f"Index with the Collins stake's own daily snow for Alta's report ({len(swap)} mornings): "
+            + "; ".join(f"{k} {index_of(tally(swap, k)):.2f}" for k in KINDS if "mornings" not in k)]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
+    ap.add_argument("--after", action="store_true", help="also print the descriptions added after the results were seen")
     ap.add_argument("--private", default=str(HERE.parent / "private"))
     a = ap.parse_args(argv)
     bt = pathlib.Path(a.data) / "backtest"
@@ -255,6 +283,8 @@ def main(argv=None):
     print("\n".join(often_lines(rows)), "\n")
     print(f"Mornings with wind: {len(wrows)}; with both waters: {len(water)}\n")
     print("\n".join(kind_lines(wrows, water)))
+    if a.after:
+        print("\n" + "\n".join(after_lines(rows, wrows, {d: v[0] for d, v in bs.load_alta(bt).items()})))
 
 
 if __name__ == "__main__":

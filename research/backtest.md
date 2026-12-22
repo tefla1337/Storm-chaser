@@ -2889,3 +2889,61 @@ Either model says 3"+ overnight, 67 [66] nights, 37 [36] storms, mean 8.3" on th
 here when it or NBM called for 3"+ overnight (two winters)". A note, not a correction. (2) You asked to go to three winters if two proved too thin,
 and they did. The third needs 2024-25 board numbers we do not have; the proposal is to leave that email on the back burner (`IMPROVE.md`, "More Alta
 winters"). **This changes nothing today.** The line "no brief says HRRR or the average beats NBM" holds.
+
+## Alta against Snowbird: when do they get different snow? (PLAN §13; Dec 22 2026)
+**What it changes for Aybars: nothing in how we forecast. Expect the same snow at both, and pick between them on terrain, wind holds and the road, not on
+a forecast difference.** No kind of weather tested was shown to favor one side. Rules fixed at 53c6db8, before the two records were set beside each other; ten kinds tried, none shown, one lead.
+Both numbers are the resorts' own reports from one stake each. Run: `pipeline/alta_snowbird.py DATA --after`.
+
+**1. How often and how much (description).** Over six winters the two total within 2% of each other. In 93 storms averaging 4"+, the totals were 1" apart in the
+middle storm and 6"+ apart in one in ten; 9 of 93 met the rule for a real difference, 4 for Alta and 5 for Snowbird.
+
+| Winter | Mornings 1"+ | 3"+ apart (Alta / Snowbird more) | Storms 4"+ | Real difference (Alta / Snowbird more) | Snowbird per inch at Alta |
+|---|---|---|---|---|---|
+| 2020-21 | 42 | 6 (1 / 5) | 12 | 4 (1 / 3) | 1.11 |
+| 2021-22 | 48 | 4 (0 / 4) | 12 | 0 (0 / 0) | 1.00 |
+| 2022-23 | 79 | 12 (9 / 3) | 25 | 1 (1 / 0) | 0.97 |
+| 2023-24 | 67 | 18 (13 / 5) | 16 | 0 (0 / 0) | 0.93 |
+| 2024-25 | 62 | 7 (4 / 3) | 15 | 1 (0 / 1) | 1.00 |
+| 2025-26 | 34 | 7 (4 / 3) | 13 | 3 (2 / 1) | 1.00 |
+| All | 332 | 54 (31 / 23) | 93 | 9 (4 / 5) | 0.98 |
+
+By size of morning (table and count added after the results were seen):
+
+| Mornings averaging | Mornings | Within 1" | 3"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta |
+|---|---|---|---|---|
+| 1" to under 3" | 94 | 74 | 10 (8 / 2) | 0.82 |
+| 3" to under 6" | 76 | 57 | 10 (6 / 4) | 0.96 |
+| 6" to under 12" | 87 | 59 | 17 (7 / 10) | 1.00 |
+| 12"+ | 75 | 46 | 17 (10 / 7) | 1.00 |
+
+- On mornings averaging 6"+ (n=162), 105 were within 1" and 34, about one in five, were 3"+ apart: 17 for each resort.
+- Those gaps are mostly not the clock: 40 of the 54 mornings 3"+ apart sit in a storm whose totals are still 3"+ apart the same way.
+- February 2021 is out (Snowbird's dates fit Alta's a day off; the week around Alta's known bad days). Three mornings of 332 look like a missed report.
+
+**2. Which weather (290 mornings, five winters).** Over 1.00 leans Snowbird, under leans Alta.
+
+| Kind | Mornings / storms | Index | 95% | 99.5% | No missed reports | Water | Winters | Outcome |
+|---|---|---|---|---|---|---|---|---|
+| S-SW (160-240) | 87 / 53 | 0.97 | 0.91 to 1.03 | 0.88 to 1.06 | 0.98 | 0.93 | 21-22 1.02, 22-23 0.98, 23-24 0.95, 24-25 0.97, 25-26 0.94 | not shown |
+| WSW-W (240-280) | 86 / 54 | 0.98 | 0.92 to 1.05 | 0.89 to 1.08 | 0.98 | 1.05 | 21-22 0.92, 22-23 0.94, 23-24 1.00, 24-25 0.97, 25-26 1.12 | not shown |
+| NW (280-320) | 77 / 58 | 1.02 | 0.97 to 1.08 | 0.94 to 1.11 | 1.02 | 0.95 | 21-22 1.11, 22-23 1.02, 23-24 1.02, 24-25 1.12, 25-26 0.81 | not shown |
+| N (320-40) | 38 / 30 | 1.05 | 0.98 to 1.12 | 0.94 to 1.16 | 1.04 | 1.11 | 21-22 0.88, 22-23 1.11, 23-24 1.04, 24-25 0.95 | not shown |
+| under -10 C | 105 / 57 | 1.07 | 1.01 to 1.16 | 0.98 to 1.20 | 1.08 | 1.07 | 21-22 1.10, 22-23 0.95, 23-24 1.19, 24-25 1.15 | not shown |
+| -10 to -5 C | 117 / 64 | 0.95 | 0.88 to 1.01 | 0.86 to 1.04 | 0.94 | 0.97 | 21-22 0.97, 22-23 1.05, 23-24 0.87, 24-25 0.94, 25-26 0.84 | not shown |
+| over -5 C | 68 / 52 | 0.96 | 0.89 to 1.01 | 0.86 to 1.04 | 0.95 | 0.95 | 21-22 0.90, 22-23 1.02, 23-24 0.97, 24-25 0.89, 25-26 0.96 | not shown |
+| wind 20 kt+ | 114 / 66 | 0.95 | 0.89 to 1.01 | 0.87 to 1.03 | 0.94 | 0.96 | 21-22 0.94, 22-23 1.00, 23-24 0.96, 24-25 1.02, 25-26 0.79 | not shown |
+| front passed | 47 / 44 | 0.99 | 0.93 to 1.06 | 0.90 to 1.10 | 0.99 | 0.92 | 21-22 0.91, 22-23 1.00, 23-24 1.10, 24-25 0.95, 25-26 1.02 | not shown |
+| 6"+ mornings | 151 / 73 | 1.18 | 1.05 to 1.30 | 1.00 to 1.35 | 1.12 | 0.81 | 21-22 1.16, 22-23 1.28, 23-24 1.07, 24-25 1.17, 25-26 1.15 | lead |
+
+- **Direction, wind speed, a front passing: not shown.** Every 95% range sits between 0.89 and 1.12, so a lean of more than about an eighth in any of them is unlikely. Smaller ones are possible.
+- **North flow (n=38 mornings, 30 storms):** the playbook's one-case note that shallow northerly flow favors Snowbird points the same way here (1.05, water 1.11) but is not shown.
+- **Cold (n=105):** 1.07, under the 10% bar, though clear of 1.00 at 95%. It turns to 0.94 when Alta's report is replaced by the Collins stake's daily record (after the look), so it hangs on which Alta number is used.
+- **6"+ mornings, the lead, is about small mornings.** Snowbird reports 0.82" per inch at Alta on mornings averaging under 3", and 1.00 from 6" up. Water goes the other way (0.81). It does not say Snowbird gets more in big storms.
+- **The real-difference storms share no pattern:** the five with wind are Alta W, W, W; Snowbird NW, SW. Too few to read.
+
+**What this cannot see.** Two stakes, not two mountains: Mineral Basin or upper Alta could differ. Snowbird's stake place and hour are unconfirmed. Lake bands and flow below
+700 mb are invisible to one wind point. The wind is what happened, not a forecast.
+
+**Proposals.** (1) The web app names both resorts under one forecast and shows each one's own report afterwards; no separate Snowbird number until something supports one.
+(2) No more digging here unless a season's storms add up to more: 9 real differences in six winters is too few to explain.
