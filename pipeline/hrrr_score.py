@@ -111,7 +111,9 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     the plan says); all nights and afternoon snow leave out mornings whose quiet-day flag is unknown; afternoon snow is
     decided at the rule's cell, as storm nights are; a vote that goes to or from a tie between D_H and D_N counts as
     changed; the noise rule is not read on under NBM_MIN_PRINT rows; blocks stay those of D under every other daytime
-    estimate; gaps are counted over storm nights with a report and O_H; no given-the-forecast table prints (none is asked for).
+    estimate; gaps are counted over storm nights with a report and O_H; no given-the-forecast table prints (none is asked for);
+    means built from reports print from STORM_MIN_VALUES rows, not five (PR 131 review: two means over 5 and 6 rows give the
+    sixth report); the power line prints this page's own counts, not the design review's looser 135 on 91.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
     estimated, gauge correction, Alta Feb 13-18 2021 on the check line), then the forecast's (run before the first
@@ -2083,11 +2085,11 @@ def same_pair_lines(c, show=SAME_SHOW):
     return out
 
 
-def same_member_lines(c, show=SAME_SHOW):
+def same_member_lines(c, show=SAME_SHOW, least=NBM_MIN_PRINT):
     out = ["| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |", "|---|---|---|---|---|"]
     for lab, x in c:
         for clab, rs in x["rows"]:
-            if len(rs) < NBM_MIN_PRINT:
+            if len(rs) < least:
                 out.append(f"| {lab} | {clab} | {len(rs)} | – | – |")
                 continue
             o, t = [r["obs"] for r in rs], []
@@ -2229,8 +2231,9 @@ STORM_OUTCOMES = {
     4: ("NBM closer than one of them", "No change."),
     5: ("Not shown", "For the Colorado pool on storm nights, no gain over the same hour's NBM is shown. This does not say the three are equal."),
 }
-STORM_POWER = ("The primary cell holds at most 135 site-mornings on 91 dates before a report is asked for (the design reviewer's count, nearest "
-               "cell), so a modest edge is unlikely to show.")
+STORM_POWER = "The primary cell holds {} before a report is asked for, so a modest edge is unlikely to show."
+STORM_MIN_VALUES = 20                      # means built from reports print from this many rows: at 0.1" two such means over nearly the
+#                                            same rows can no longer be subtracted to give one private report (at 5 or 6 rows they could)
 STORM_NOTE = (
     "O_H and O_N = HRRR's and N′'s snowfall from 00Z to the report, both from the 00z run (the rerun's W3 members). D = one estimate of "
     "the snow from 12Z to 00Z before it, the mean of D_H (HRRR: 12z run f00 to f06, 00z run f18 to f24, at the cell being scored) and D_N "
@@ -2490,7 +2493,20 @@ def storm_refused(ev):
             for (_, title, lab), c in ev.items() for p, (w, lost) in c["refused"].items()]
 
 
-def storm_outcome_lines(ev):
+def storm_power(nd):
+    """The power line with this page's own counts: the primary cell's rows and dates before a report is asked for."""
+    vk, title, lab = STORM_PRIMARY
+    mem = next((m for t, m, _, _ in nd["groups"] if t == title), None)
+    if mem is None:
+        return ""
+    got = []
+    for cname, clab in series_cells(mem[0]):
+        rs = storm_cut(storm_rows(nd["recs"], vk, {m["name"] for m in mem}, cname, report=False), dict(STORM_CUTS)[lab])
+        got.append(f"{len(rs)} site-mornings on {len({r['day'] for r in rs})} dates ({clab})")
+    return " " + STORM_POWER.format(" and ".join(got))
+
+
+def storm_outcome_lines(ev, power=""):
     c = ev.get(STORM_PRIMARY)
     if c is None or not c["reading"]:
         return ["**Not read:** the Colorado pool needs Steamboat, Arapahoe Basin and Copper Mountain (`--resorts`)."]
@@ -2516,7 +2532,7 @@ def storm_outcome_lines(ev):
     if k == 5:
         site = [x for x in nbm_passes(ev) if x[0][1] != POOL_CO]
         out += ["", "Not covered by this outcome, site cells that passed: " + ("; ".join(map(storm_pass_text, site)) or "none") + ".",
-                "", NBM_POWER + " " + STORM_POWER, "", "Site-days closer in the primary cells: " + "; ".join(
+                "", NBM_POWER + power, "", "Site-days closer in the primary cells: " + "; ".join(
                     f"{STORM_SHOW[p[0]]} against {STORM_SHOW[p[1]]}, {clab}, n={t['all4']['n']}: {same_shares(t['all4'], p, STORM_SHOW)}"
                     for p in (hn, xn) for (clab, _), t in zip(c["rows"], c["tests"][p])) + "."]
     return out
@@ -2543,7 +2559,7 @@ def storm_day_lines(c):
             left = [r["obs"] - r["D"] for r in rs]
             out.append(f"| {lab} | {clab} | {len(rs)} | " + (
                 f"{statistics.fmean(left):+.1f} | " + ", ".join(f"{statistics.fmean(r[k] for r in rs):.1f}" for k in ("OH", "ON", "OX"))
-                + f" | {100 * sum(v < -1e-9 for v in left) / len(left):.0f}% |" if len(rs) >= NBM_MIN_PRINT else "– | – | – |"))
+                + f" | {100 * sum(v < -1e-9 for v in left) / len(left):.0f}% |" if len(rs) >= STORM_MIN_VALUES else "– | – | – |"))
     return out + [""] + [f"- **{lab}: {n}.**" for lab, x in c for n in [storm_noise(x["rows"])] if n]
 
 
@@ -2582,7 +2598,7 @@ def storm_md(nd):
            "same winner holds more non-tied block votes at both cells with D_H alone and with D_N alone. The guard does not cover a bias the two estimates "
            "share; for that the pairs also print with 0.75 × D and 1.25 × D (a description, never a pass). Anything less is a description, as are every night "
            f"without a cut, X∗ against H∗, afternoon snow, all nights, {', '.join(SAME_DESC)}. The bias label is read on the overnight means against the "
-           "mean of (report − D).", "", NBM_POWER + " " + STORM_POWER, "", "### Outcome", "", *storm_outcome_lines(ev), "", "### Cells tried and passed", "",
+           "mean of (report − D).", "", NBM_POWER + storm_power(nd), "", "### Outcome", "", *storm_outcome_lines(ev, storm_power(nd)), "", "### Cells tried and passed", "",
            f"Passed {len(passes)} of {len(tried)} reading cells tried; of the {len([k for k in tried if k not in few])} that could pass (20 blocks and three "
            f"counting seasons), {len([x for x in passes if x[0] not in few])}. Refused by the D guard: {len(refused)}. At 5% about one of 24 would pass by "
            "chance (cells share storms and the two pairs move together, so they are not independent).", ""]
@@ -2592,7 +2608,7 @@ def storm_md(nd):
         for title, _, _, _ in nd["groups"]:
             c = [(lab, ev[vk, title, lab]) for lab, _ in STORM_CUTS]
             out += [f"#### {head.split(' (')[0]}: {title}", "", *same_pair_lines(c, STORM_SHOW), "", *storm_day_lines(c), "", *storm_guard_lines(c), "",
-                    "Totals (D plus the overnight number) against the report:", "", *same_member_lines(c, STORM_SHOW), ""]
+                    "Totals (D plus the overnight number) against the report:", "", *same_member_lines(c, STORM_SHOW, STORM_MIN_VALUES), ""]
     return "\n".join(out) + "\n"
 
 

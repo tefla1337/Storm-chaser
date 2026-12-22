@@ -161,7 +161,7 @@ def pool(wins, **k):
 
 
 def text(recs):
-    return "\n".join(hs.storm_outcome_lines(ev(recs)))
+    return "\n".join(hs.storm_outcome_lines(ev(recs), hs.storm_power(nd(recs))))
 
 
 # 5. The cut reads the overnight number, not the total; blocks keep every storm night and a quiet day ends a run.
@@ -277,7 +277,7 @@ check(sum(len(c["win"]) for c in cells.values()) == 24 and {k[0] for k in cells}
 o = {1: text(pool(nine, left=4.0)), 4: text(pool(nine)), 2: text(pool(four, left=4.0)), 3: text(pool(four, oh=2.0)), 5: text(pool({2022: (3, 3)}) + storms("Jackson Hole", four))}
 check(all(f"**Outcome {k}: \"{hs.STORM_OUTCOMES[k][0]}\"" in x for k, x in o.items()) and "about 7 pm MST" in o[1] and "storm nights only" in o[2] and "favours H∗" in o[2], "the outcomes by name")
 check("Hidden by the first match: N∗ did not pass against H∗" in o[3] and "Hidden" not in o[2] + o[1], "the average closer: whether N∗ passed against H∗")
-check("site cells that passed: Jackson Hole" in o[5] and "one time in five" in o[5] and "135 site-mornings on 91 dates" in o[5] and "not say the three are equal" in o[5], "not shown: site passes and the power line")
+check("site cells that passed: Jackson Hole" in o[5] and "one time in five" in o[5] and "site-mornings on" in o[5] and "before a report is asked for" in o[5] and "135" not in o[5] and "not say the three are equal" in o[5], "not shown: site passes and the power line")
 check("Not read" in "\n".join(hs.storm_outcome_lines(hs.storm_evaluate(dict(nd(pool(four)), groups=hs.same_groups(ALL[2:4]))))), "no outcome from a pool missing a resort")
 quiet_too = ev(pool(four, night="quiet") + storms("Jackson Hole", four))
 check(quiet_too[hs.STORM_PRIMARY]["win"] == {HN: None, XN: None} and quiet_too["all", hs.POOL_CO, C3]["tests"][HN][0]["win"] == "H" and not quiet_too["all", hs.POOL_CO, C3]["reading"],
@@ -288,10 +288,13 @@ recs = [x for i in range(6) for x in nrec("Jackson Hole", D(2023, 12, 1) + 2 * i
 c = [(C3, ev(recs)["storm", "Jackson Hole", C3])]
 g = [ln for ln in hs.storm_guard_lines(c) if "| H∗ / N∗ | rule's" in ln][0]
 check(g.endswith("| 6/0 | 4/2 | 6/0 | 0/6 | 6/0 | 2, 2 | – |"), "votes with D, D_H, D_N, 0.75 D and 1.25 D, and the two rows and blocks that change between D_H and D_N")
-recs = [x for i in range(5) for x in nrec("Jackson Hole", D(2023, 12, 1) + 2 * i * DAY, 4.0, 8.0, -1.0 if i < 2 else 3.0)]
+recs = [x for i in range(20) for x in nrec("Jackson Hole", D(2023, 12, 1) + 2 * i * DAY, 4.0, 8.0, -1.0 if i < 8 else 3.0)]
 g = hs.storm_day_lines([(C3, ev(recs)["storm", "Jackson Hole", C3])])[2]
-check(g == f"| {C3} | rule's cell | 5 | +1.4 | 4.0, 8.0, 6.0 | 40% |", "the mean of report − D beside the overnight means, and the share of rows below zero")
+check(g == f"| {C3} | rule's cell | 20 | +1.4 | 4.0, 8.0, 6.0 | 40% |", "the mean of report − D beside the overnight means, and the share of rows below zero")
 check(near(statistics.fmean(r["obs"] for r in recs), 6.4), "(the reports there average 6.4\")")
+c19 = [(C3, ev([r for r in recs if r["day"] != D(2023, 12, 1)])["storm", "Jackson Hole", C3])]
+body = "\n".join(hs.storm_day_lines(c19)[2:] + hs.same_member_lines(c19, hs.STORM_SHOW, hs.STORM_MIN_VALUES)[2:])
+check(set(re.findall(r"\d+(?:\.\d+)?", body.replace(C3, ""))) == {"19"}, "19 rows: no mean built from a report prints, so none can be subtracted from the 20-row one")
 
 
 # ================================================================ the CLI, on a tiny synthetic data dir
