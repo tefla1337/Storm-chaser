@@ -1,0 +1,111 @@
+FXUS65 KSLC 221219
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+519 AM MST Tue Dec 22 2026
+
+.KEY MESSAGES...
+
+- Snow showers will develop across much of northern, central and
+  southwest Utah throughout the day today. Lake enhanced snow is 
+  likely during this timeframe, mainly impacting portions of Salt 
+  Lake and Utah Counties where locally heavy snow is possible. 
+
+- The very cold airmass behind the cold front will bring some of 
+  the coldest temperatures the forecast area has seen in multiple 
+  years Wednesday morning. Temperatures will run 10-15F below 
+  normal, with wind chills to as low as -30F in the northern Utah 
+  mountains. 
+
+- High pressure will bring drier conditions for much of the latter
+  half of the week, with temperatures returning to near seasonal
+  normals for Christmas Eve and Christmas Day.
+
+&&
+
+.DISCUSSION, Issued 921 PM MST Mon Dec 21 2026...
+
+A broad Pacific Northwest trough has settled over the Great Basin
+this evening, with the associated cold over far southeastern 
+Utah. Earlier snow, primarily focused along the frontal boundary, 
+has diminished significantly, and the forecast area will see a 
+lull in precipitation during the overnight hours with lows just 
+below seasonal normals given ample cloud cover.
+
+As the center of the trough makes its way into the state tomorrow
+morning, snow will redevelop. Across the area, accumulations will
+mostly be on the light side and focused over the higher terrain.
+However, the major exception to this will be for areas to the
+southeast of the Great Salt Lake as well as Utah Lake. 
+
+Given the large temperature difference between the lake and the 
+rather cold airmass overhead, confidence is high in the 
+development of lake effect/lake enhanced snow. As seen in previous
+events, there could be large differences in accumulations over 
+small areas, and it will be hard to pinpoint the precise locations
+of the best locations. It should also be noted that given the 
+cold temperatures in place, even light snow will be sticking to 
+area road ways and could cause travel difficulties. Have held off 
+on any winter weather headlines given uncertainty in the potential
+placement of snow bands. 
+
+Precipitation will taper off Tuesday evening as the trough exits
+the area, allowing for clearing Tuesday night into Wednesday
+morning. Temperatures will plummet to some of the coldest values
+the area has seen in a few years, with lows in the lower to mid
+teens in the west desert and along the Wasatch Front, into the
+single digits for other outlying valleys, and even in the lower
+20s for the lower southern Utah valleys. Wind chills in the
+mountains will get dangerously cold, with wind chills as low -30F
+in some locations. This will have impacts for unsheltered
+populations, those without adequate heating, and those working or
+recreating in the mountains. 
+
+High pressure is expected to quickly moving into the area for
+Wednesday and Christmas Eve, and temperatures will become rapidly
+less cold. By Thursday afternoon, maxes are expected to run near
+or just above seasonal normals with conditions staying dry.
+There is still some potential for a weak storm system to move over
+the top of the ridge on Christmas Day, bringing some potential of
+generally light snow for northern Utah. Another grazing system may
+move through late in the upcoming weekend, with conditions
+otherwise staying dry.
+
+
+
+&&
+
+.AVIATION...
+
+KSLC...Intermittent snow showers reducing VIS into the IFR
+category will impact the terminal through this evening. The most 
+likely window for these showers and reduced conditions are through
+14Z this morning, then again this afternoon during the 20-24Z
+timeframe. Away from these showers VFR conditions are expected
+with CIGS below 5 kft, with northwest winds becoming established
+by 15Z and continuing through the remainder of the day. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Dense fog reducing VIS near
+or below 1/4SM will persist at KCDC through mid morning before
+conditions improve. Otherwise intermittent snow showers reducing
+VIS into the IFR category will be possible at all TAF sites  
+excluding KSGU through the day today. Away from these showers CIGS
+below 6000 feet will result in mountain obscurations. Fog will be
+possible tonight at any sites where skies clear, most likely 
+KCDC. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Traphagan
+AVIATION...Seaman
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
