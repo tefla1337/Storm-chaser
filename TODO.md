@@ -51,7 +51,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       D. Next after B (moved up Dec 17, `ROADMAP.md` §6): a GO/WATCH/SKIP log with what Aybars did and a 1–5
          "worth it", scored against the same 6" bar, and a 1-in-10 spot-check of
          `live/reported.csv` against the resorts' pages.
-         **Status (Dec 21):** design merged (PR 97), rows start with the next brief, grading code is the next PR (definitions in
+         **Status (Dec 21):** design merged (PR 97), rows start with the next brief; grading code built (branch
+         `build/decision-log-grading`, full review): the scorecard's "Decision log" section (definitions in
          `pipeline/score_forecasts.py`'s header, "Decision log", and `pipeline/SCAN.md` Write step 3).
       F. **Blind replay of the forecaster** (`research/PLAN.md` §7, Aybars Dec 17): batch 1 (36 + 12) run, scored
          and read (`research/backtest.md`, "Replay"; PR 63): a description, no test. Rescored (d423dcb) and read. Batch 2's test,
@@ -118,8 +119,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
       (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`),
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
-- [ ] **Pending from Dec 18:** `archive700` (Actions run 50341589684) was dispatched 16:45Z for `jackson-2026-12-16`
-      and finished 17:00Z (success); copy `archive700.json` to `cases/` and rebuild the index (not done yet).
 
 ## When it comes up
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often

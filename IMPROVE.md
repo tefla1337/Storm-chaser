@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **The `experts` archive cannot reach IEM; NWS afternoon text has no branch path to log against.** Every
+  `experts` run from 21:21Z Dec 21 on failed (`Network is unreachable` to mesonet.agron.iastate.edu, then "could not push
+  to experts after 4 tries"); the branch's newest commit is 12:18Z, and the cloud shell gets connection resets from IEM
+  too (morning and afternoon looks, Dec 21). api.weather.gov answered at once from the cloud shell (`/products/types/AFD/
+  locations/<WFO>`), which is how the Dec 21 afternoon look read BOU, GJT, RIW and SLC. The expert-log rule needs the
+  branch path as `ref`, so that afternoon's four discussions have no `live/experts.csv` rows. Proposal: the `experts`
+  fetcher falls back to api.weather.gov when IEM fails (same text, public domain; store under the same path scheme with
+  the product's issuance time), and the scans backfill rows once the paths exist. (Claude, Dec 21)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -192,6 +200,16 @@ process, advocate.
 - [accuracy] **`ROADMAP.md` §3 season check: open points.** The pooled test for share cells (parked, Aybars Dec 19); how
   the six-season pool meets the range test's version-by-version rule (Aybars picks); per-season counts are a recount
   outside the scorers: print them from `blend_score.py` and `leadtime_score.py` in one small PR. (Claude, Dec 17–18)
+- [accuracy] **The 6" grade counts yesterday's lift-hours snow; his priority is what fell after the lifts closed.** Aybars
+  (Dec 21): snow on the morning report, "after lifts closed the day before but before lifts started the next day". The
+  Decision log's 6" grade uses each stake's 24 h to the report. Steamboat summit's own split: Dec 15, 8" with 6" since
+  close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
+  on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
+  `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
+  Steamboat summit so far; Alta, Grand Targhee and Copper need their hours settled first (`pipeline/obs.json`
+  `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
+  rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
+  read. (Claude, Dec 21)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

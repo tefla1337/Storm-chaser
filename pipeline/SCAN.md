@@ -101,6 +101,11 @@ add it from the history panel with `kind` = `history` (shown beside the call, ne
 To correct a value, append a new row (the last one wins). What each resort's number measures (which
 stake, how high, which hours) is written down in `pipeline/obs.json` "reports": when a storm day shows
 an entry is wrong or still unconfirmed, fix it there.
+**Snow since the lifts closed** (`snow_since_close`, the last column): the source's own number, blank when it prints
+none; never subtracted, summed or estimated. Read today for the two Steamboat stakes (below) and `jacksonhole`: the
+resort's `https://www.jacksonhole.com/mountain-report` (built-in browser), "Snow Totals", check its "Updated" date is
+today (empty or another day: blank, even if the page shows 0), row OVERNIGHT, Summit value.
+Other resorts: blank, and why (`obs.json` `since_close`).
 Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
 row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
 **Steamboat** `steamboat-summit` (forecast and score this one) and `steamboat-mid`. Read them here (built-in
@@ -115,7 +120,9 @@ browser, one JS call each after the page loads; checked Dec 14 2026, details in 
   open call for the wind check. Past mornings: the page's "Previous" button steps the date back a day.
 - **Steamboat:** `https://www.steamboat.com/the-mountain/mountain-report`, the Daily Message ("snow report
   from 5am"): "At Mid Mountain, we've had N new inches … past 24 hours" and "At the Summit, we've had N new
-  inches … past 24 hours". Check its date is today. The tiles show mid-mountain only.
+  inches … past 24 hours". Check its date is today. The tiles show mid-mountain only. When it also says how much
+  of that fell since close, log each stake's figure as `snow_since_close`; "all since close" means that stake's 24 h
+  figure and "none since close" means 0; any other wording, or none, blank.
 If a page fails and only an automated station's rolling 24 h is on hand, log that with `window` =
 `rolling-10am`: it is shown, not scored, because five hours can move snow from one ski day to the next. In the brief, **Steamboat always gets both numbers**,
 summit and mid-mountain (a poor mid-mountain number means an elevation-driven storm, which matters even
@@ -437,14 +444,16 @@ and say how close the match is.
    morning after the last named report morning (not `storm_window`, which may be storm days), once that
    morning's reports are in (§1 logs station lines "while a storm … is falling, and the morning after")
    (Aybars, Dec 21).
-   **Decision log (`live/decisions.csv`; TODO.md item D; from the day this section merges, before
-   any grading code).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
+   **Decision log (`live/decisions.csv`; TODO.md item D; from Dec 21 2026).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
    or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days).
    Every brief from the day after a GO or WATCH final call's asked-about day, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
    its questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last
-   ask?" Thursday's brief asks the last question alone if nothing was asked that week. The session that gets his reply (a chat, or the next scan reading it) appends one `did` row per day; a
+   ask?" When yesterday, or a day since the last ask, was a verified 6"+ Colorado morning at a scored stake with no
+   Colorado GO or WATCH, that line's last question names it too ("… including <day>, <n>" at <resort>?"): still one line,
+   no extra question, and his answer for that day gets its `did` row. Thursday's brief asks the last question alone if nothing was asked that week. The session that gets his reply (a chat, or the next scan reading it) appends one `did` row per day; a
    chat that can't push leaves it in the project memory file for the next scan to copy. No reply, no row.
-   **Spot-check:** after appending today's `live/reported.csv` rows, check each drawn row on its second page and
+   **Spot-check:** after appending today's `live/reported.csv` rows, run
+   `python3 pipeline/score_forecasts.py --spot-check` (prints today's drawn rows), check each on its second page and
    append the result to `live/reported_check.csv`; a mismatch also gets an `IMPROVE.md` item that day. Draw, pages
    and what counts as a mismatch: `pipeline/score_forecasts.py` header, "Decision log". Neither is a method bump.
 4. **Forecast log (`live/forecasts.csv`, append only):** one row per site per storm window you gave

@@ -1,5 +1,5 @@
 # Decision log: each GO / WATCH / SKIP, what Aybars did, and whether it was worth it (TODO.md item D; ROADMAP.md §6).
-# Rows from the day the design merges; no code grades them yet. Definitions, grading and the reading rule:
+# Rows from Dec 21 2026, graded on the scorecard ("Decision log"). Definitions, grading and the reading rule:
 # pipeline/score_forecasts.py's header, "Decision log"; when rows are written: pipeline/SCAN.md Write step 3.
 # Append only; never edit old rows. note: no commas.
 # kind call: written at the call, before the ski day; a new row at every change of call, tier, site, best day or window.
