@@ -7,7 +7,7 @@ Usage (run by .github/workflows/research-backtest.yml on branch research/backtes
         adds earlier SNOTEL seasons (start years, e.g. 2020 2022) to obs/snotel_daily.csv (blend_score.py)
     backtest_fetch.py fetch-l0 <flow.json> <backtest_dir> <first season> <last season> <site,site,...>
         lead-0 700 hPa only, for the seasons and sites named (flow_claims.py: 2021 2022 CLN,JHRV,CABTP = 6 requests);
-        files already there are skipped, and it exits 1 while any is missing or short, so a rerun resumes
+        complete files are skipped, short ones are asked for again, and it exits 1 while any is missing or short
 
 Writes into <backtest_dir> (the `backtest/` folder of the research-data branch) and skips whatever is
 already there, so a run stopped by HTTP 429 or the budget resumes on the next run:
@@ -450,31 +450,43 @@ def extend_snotel(obs_cfg, root, first, last, log, tries=4):
 L0_MIN_SHARE = 0.95   # share of a season's hours a fetch-l0 file must hold in full
 
 
+def l0_hours(f, y):
+    """(hours with temperature, speed and direction all there, hours the season has) of a lead-0 file; 0 if there is none."""
+    a, b = season_range(y)
+    want = ((b - a).days + 1) * 24
+    if not f.exists():
+        return 0, want
+    with f.open() as fh:
+        return len({r["time"] for r in csv.DictReader(fh) if all(r[k] for k in ("t", "ws", "wd"))}), want
+
+
 def fetch_l0_only(flow, root, first, last, codes, log):
-    """fetch_l0 for the named seasons and sites and nothing else. Returns the files still missing or short. A file with
-    no complete hour is removed: "file exists" is the resume test, so an empty answer must not count as done."""
+    """fetch_l0 for the named seasons and sites and nothing else. Returns the files still missing or short. fetch_l0's
+    resume test is "file exists", so a short file is removed, before the pull and after it: a rerun asks for it again."""
     sites = {s["code"]: s for s in flow["sites"]}
     left = []
-    todo = [(c, y) for y in range(first, last + 1) for c in codes]
+    todo = [(c, y, root / "l0_700" / f"{c}_{y}.csv") for y in range(first, last + 1) for c in codes]
+
+    def short(f, y):
+        full, want = l0_hours(f, y)
+        return full < L0_MIN_SHARE * want
+    for _, y, f in todo:
+        if f.exists() and short(f, y):
+            f.unlink()
     try:
-        for c, y in todo:
+        for c, y, _ in todo:
             fetch_l0(sites[c], y, root, log)
     except (RateLimited, Budget) as e:
         log.append(f"- l0: stopped early ({type(e).__name__}); the next run resumes")
-    for c, y in todo:
-        f = root / "l0_700" / f"{c}_{y}.csv"
+    for c, y, f in todo:
         if not f.exists():
             left.append(f"{f.name}: missing")
             continue
-        with f.open() as fh:
-            full = sum(all(r[k] != "" for k in ("t", "ws", "wd")) for r in csv.DictReader(fh))
-        a, b = season_range(y)
-        want = ((b - a).days + 1) * 24
+        full, want = l0_hours(f, y)
         log.append(f"- l0 {c} {y}: {full} of {want} hours")
-        if full < L0_MIN_SHARE * want:
+        if short(f, y):
             left.append(f"{f.name}: {full} of {want} hours")
-            if not full:
-                f.unlink()
+            f.unlink()
     return left
 
 

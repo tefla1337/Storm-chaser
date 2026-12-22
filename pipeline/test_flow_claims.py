@@ -6,7 +6,9 @@ import csv
 import datetime as dt
 import io
 import json
+import math
 import pathlib
+import random
 import re
 import sys
 import tempfile
@@ -55,8 +57,10 @@ check([(c["dir"], c["t_max"], c["side"]) for c in fc.CLAIMS.values()] ==
 # --- the report's hours
 h = fc.report_hours("CLN", dt.date(2024, 4, 10))
 check(len(h) == 24 and h[-1] == dt.datetime(2024, 4, 10, 11, tzinfo=UTC), "Alta's hours end 11Z in April too (standard time)")
-check(fc.report_hours("JHRV", dt.date(2024, 1, 10))[-1].hour == 12 and fc.report_hours("JHRV", dt.date(2024, 4, 10))[-1].hour == 11,
-      "the Bowl's hours end 12Z in January and 11Z in April")
+check([fc.report_hours(s, dt.date(2024, m, 10))[-1].hour for s in ("JHRV", fc.ALT) for m in (1, 4)] == [18, 18, 12, 11],
+      "the Bowl's main window ends 11 am MST all winter, its other one 5 am local")
+check(fc.report_hours("JHRV", dt.date(2024, 1, 10))[0] - dt.timedelta(hours=1) - dt.datetime(2024, 1, 9, 6, tzinfo=UTC) == dt.timedelta(hours=12),
+      "the 06z run starts 12 h before the Bowl's main window opens")
 
 # --- storms come from NBM's call alone
 d0 = dt.date(2024, 1, 1)
@@ -71,7 +75,7 @@ def storms(w, r):
 a = storms(lambda s, d: wind(300), lambda s, d: 3.0)
 check(len(a) == 5 and [a.index(x) for x in a] == [0, 0, 2, 3, 3], 'a storm is a run of mornings with NBM at 1"+: a drier morning or a missing forecast ends it')
 check(a == storms(lambda s, d: None, lambda s, d: None), "reports and wind never change a storm")
-both = fc.build_rows(lambda s, d: calls.get(d) if s != "CABTP" else None, lambda s, d: None, lambda s, d: None, seasons=(2023,))
+both = fc.build_rows(lambda s, d: calls.get(d) if s in ("CLN", "JHRV") else None, lambda s, d: None, lambda s, d: None, seasons=(2023,))
 check(len({x["storm"] for x in both}) == 6, "each site has its own storms")
 
 
@@ -198,14 +202,96 @@ check([fc.outcome(dict(far=f, raw=w, checks=k), s) for f, w, k, s in (
     == ["fail", "pass", "relative only", "not shown", "fail", "pass", "relative only"], "one outcome for each combination, first match wins")
 r = result(winters("A1", miss=1.5, claim_days=2))
 check(r["ladder"] and not result(winters("A1", miss=1.5))["ladder"], "the ladder's own bar (10+ days in three winters) is told apart from a pass")
+rows = [x for y in fc.SEASONS if y != 2025 for x in winter("A1", y, 7, miss=1.8, claim_days=2)]
+last = [x for x in winter("A1", 2025, 4, miss=0.5, claim_days=3)]
+r = result(rows + last + [dict(x, storm=x["storm"] + "x") for x in last if fc.cell("A1", x["wind"]) == "other"])
+check(r["outcome"] == "pass" and 2025 not in r["seasons"] and not r["ladder"],
+      "a winter of 12 claim days from 4 storms pointing the other way takes the ladder's yes away, though it is too few storms to block a pass")
+
+# --- rules set after the review: the storm check, 3"+, the cold comparison, the Bowl's other window
+def skewed(claim, seed):
+    """No flow effect at all; reports skewed as snow is (many small, a few very large)."""
+    rng = random.Random(seed)
+    rows = winters(claim, wob=0.0)
+    for x in rows:
+        x["R"] = x["n"] * rng.lognormvariate(-0.32, 0.8)
+    return fc.split(rows, claim, fc.MAIN)
+
+
+def share_yes(side):
+    yes_ = 0
+    for i in range(300):
+        c, o = skewed("A1", i)
+        k, m = fc.votes(c, o, side)
+        yes_ += 2 * k > m
+    return yes_ / 300
+
+
+low, high = share_yes(1), share_yes(-1)
+check(abs(low - high) < 0.12 and 0.3 < low < 0.6 and 0.3 < high < 0.6,
+      f"with no effect and skewed reports the storm check says yes about as often for too low ({low:.2f}) as for too high ({high:.2f})")
+one_c = [{"n": 2.0, "storm": "c", "R": r_} for r_ in (1.8, 1.8, 0.5)] + [{"n": 2.0, "storm": "d", "R": 1.8}]
+odd = [{"n": 2.0, "storm": i, "R": r_} for i, r_ in enumerate([1.0] * 11 + [7.0] * 4)]
+k, m = fc.votes(one_c, odd, 1)
+check(abs(k - 5 / 3) < 1e-9 and m == 2 and fc.index(one_c, odd) < 1,
+      "days are held to the middle other-flow day, not to the average, and a storm has one vote however many its days")
+
+
+def small_carry(big_storms):
+    """Small calls beat the others by a lot; the claim's 3"+ calls fall short of theirs."""
+    rows = [x for y in fc.SEASONS for x in winter("A1", y, 12, n=(2.0,), miss=2.5, wob=0.05)]
+    for y in fc.SEASONS:
+        for x in winter("A1", y, big_storms, n=(4.0,), miss=0.9, wob=0.0):
+            rows.append(dict(x, storm=x["storm"] + "big"))
+    return rows
+
+
+r, few_big = result(small_carry(3)), result(small_carry(2))
+check([k for k, v in r["checks"].items() if not v] == ['3"+ calls'] and r["big"] < 1 and r["outcome"] == "not shown",
+      '3"+ calls on the wrong side of 1.00 block a pass, from 12 storms')
+check(few_big["big"] is None and few_big["outcome"] == "pass" and fc.CUT2_STORMS == 10, 'from 8 storms the 3"+ figure is not worked out and blocks nothing')
+
+
+def with_cold(per, f):
+    """A real miss on cold northwest days, and cold days in other flows where f times the call fell."""
+    rows = winters("A1", miss=1.5)
+    for y in fc.SEASONS:
+        rows += [dict(x, storm=x["storm"] + "cold", wind=wind(100, -14.0), R=x["n"] * f) for x in winter("A1", y, per)
+                 if fc.cell("A1", x["wind"]) == "claim"]
+    return [x if x["storm"].endswith("cold") or fc.cell("A1", x["wind"]) == "claim" else dict(x, wind=wind(100, -5.0)) for x in rows]
+
+
+r = result(with_cold(5, 1.7))
+check([k for k, v in r["checks"].items() if not v] == ["cold comparison"] and r["cold"][2] == 20 and r["outcome"] == "not shown",
+      "A1: when 20 cold storms in other flows run as far over the usual, the pass is blocked")
+check(result(with_cold(4, 1.7))["outcome"] == "pass", "A1: 16 cold storms are too few to block")
+check(result(with_cold(5, 1.0))["outcome"] == "pass", "A1: cold days in other flows that are no different do not block")
+check("cold comparison" not in result(winters("A3", miss=0.6), "A3")["checks"], "only A1 has a cold comparison")
+
+
+def bowl(alt_miss, per=7):
+    return winters("J1", miss=1.5) + [dict(x, site=fc.ALT) for x in winters("J1", per=per, miss=alt_miss)]
+
+
+check(result(bowl(1.2), "J1")["outcome"] == "pass", "J1 passes when both windows point the same way")
+r = result(bowl(0.9), "J1")
+check([k for k, v in r["checks"].items() if not v] == ["other window"] and r["outcome"] == "not shown", "J1: the 5 am window pointing the other way blocks")
+r = result(bowl(1.5, per=4), "J1")
+check(r["alt"] is None and r["outcome"] == "not shown", "J1: a 5 am window with under 20 claim storms cannot confirm, so no pass")
+check(result([dict(x, site=fc.ALT if x["site"] == "JHRV" else "JHRV") for x in bowl(1.0)], "J1")["outcome"] == "fail",
+      "J1: a strong 5 am window never lifts a main window that shows nothing")
 
 # --- the pages
 sites = {"A1": 1.5, "J1": 1.5, "W1": 1.0}
 rows = [x for cl, m in sites.items() for x in winters(cl, per=3 if cl == "W1" else 7, miss=m, base=1.037)]
+rows += [dict(x, site=fc.ALT) for x in rows if x["site"] == "JHRV"]
 page = "\n".join(fc.score_lines(rows, 200))
 check("Claims tried: 4." in page and "## J1: pass" in page and "## W1: too thin" in page, "the page says claims tried, too thin and passed")
 check("Index" not in page.split("## W1")[1] and "per inch" not in page.split("## W1")[1], "a claim that is too thin prints counts only")
 check(not re.search(r"\d{4}-\d{2}-\d{2}", page), "no date in the score page")
+a1 = page.split("## A1")[1].split("## ")[0]
+check(a1.startswith(": pass") and "cold or the direction does it is not separated" in a1 and "this flow" not in a1 and "northwest flow" not in page,
+      "an A1 pass is worded as cold northwest days, never as a flow effect")
 
 
 # --- from files: right run, right point, right report; `counts` never sees an amount
@@ -216,13 +302,13 @@ def put(root, path, header, rows):
         csv.writer(fh).writerows([header, *rows])
 
 
-def tree(root, amount=4.0):
+def tree(root, amount=4.0, hours=4400):
     M = dt.date(2024, 1, 10)
     run = M - D1
     z = lambda cyc, hh: f"{dt.datetime(run.year, run.month, run.day, cyc) + dt.timedelta(hours=hh):%Y-%m-%dT%HZ}"  # noqa: E731
     head = ["run_date", "cycle_utc", "site", "lead_start_h", "lead_end_h", "period_h", "valid_start", "valid_end", "asnow", "units", "grid_km"]
     in_ = 1 / fc.ff.M_TO_IN
-    six = {"CLN": range(6, 30), "JHRV": range(7, 31), "CABTP": range(1, 37)}
+    six = {"CLN": range(6, 30), "JHRV": range(13, 37), "CABTP": range(1, 37)}
     put(root, "blend/asnow/2023-24.csv", head, [
         [run, "06", s, h_ - 1, h_, 1, z(6, h_ - 1), z(6, h_), (0.25 if h_ in six[s] else 9) * in_, "m", 1]
         for s in six for h_ in range(1, 37)] + [
@@ -234,19 +320,19 @@ def tree(root, amount=4.0):
     put(root, "backtest/obs/alta_collins_daily.csv", ["date", "new_snow", "new_water", "density"], [[run, amount, 1, 1], [M, 77, 1, 1]])
     put(root, "rendezvous-bowl/rb_daily.csv", ["date", "bowl_in"], [[run, 77], [M, amount + 1]])
     put(root, "priv/resort_daily_snow.csv", ["resort", "date", "snow_in", "estimated"], [["Winter Park", M, amount + 2, "no"]])
-    for s in fc.CLOCK:
+    for s in ("CLN", "JHRV", "CABTP"):
         for y in fc.SEASONS:
-            put(root, f"backtest/l0_700/{s}_{y}.csv", ["time", "t", "ws", "wd"], [] if y != 2023 else [
-                [f"{dt.datetime(2024, 1, 9) + dt.timedelta(hours=i):%Y-%m-%dT%H:%M}", -12, 20, 310] for i in range(48)])
+            put(root, f"backtest/l0_700/{s}_{y}.csv", ["time", "t", "ws", "wd"], [
+                [f"{dt.datetime(y, 11, 1) + dt.timedelta(hours=i):%Y-%m-%dT%H:%M}", -12, 20, 310] for i in range(hours)])
 
 
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
     tree(root)
     got = {x["site"]: x for x in fc.load(root, root / "priv", amounts=True)}
-    check({s: round(x["n"], 3) for s, x in got.items()} == {"CLN": 6.0, "JHRV": 6.0, "CABTP": 12.0},
+    check({s: round(x["n"], 3) for s, x in got.items()} == {"CLN": 6.0, "JHRV": 6.0, fc.ALT: 58.5, "CABTP": 12.0},
           "NBM's call covers exactly the report's hours, and Winter Park's is read at the resort, not Berthoud")
-    check({s: x["R"] for s, x in got.items()} == {"CLN": 4.0, "JHRV": 5.0, "CABTP": 6.0},
+    check({s: x["R"] for s, x in got.items()} == {"CLN": 4.0, "JHRV": 5.0, fc.ALT: 5.0, "CABTP": 6.0},
           "Alta's report is the row of the day before; the Bowl's and Winter Park's are the morning's own")
     check(all(round(x["wind"]["wd"]) == 310 for x in got.values()) and got["CLN"]["day"] == dt.date(2024, 1, 10), "wind over the same morning")
     check(all(x["R"] is True for x in fc.load(root, root / "priv", amounts=False)), "`counts` is told only that a report exists")
@@ -264,7 +350,14 @@ with tempfile.TemporaryDirectory() as tmp:
     with contextlib.redirect_stdout(io.StringIO()):
         fc.main(["score", tmp, out, "--reviewed", "--private", str(root / "priv")])
     check((root / "out/flow-claims.md").read_text().count(": too thin\n") == 4, "score runs from the files and writes its page")
-    (root / "backtest/l0_700/CLN_2021.csv").unlink()
+    f = root / "backtest/l0_700/CLN_2021.csv"
+    lines = f.read_text().splitlines()
+    want = bf.l0_hours(f, 2021)[1]
+    for keep, ok in ((math.ceil(0.95 * want), True), (math.ceil(0.95 * want) - 1, False)):
+        f.write_text("\n".join(lines[:keep + 1] + [x.split(",")[0] + ",,," for x in lines[keep + 1:]]) + "\n")
+        check((fc.wind_files_missing(root) == []) is ok, f"a wind file with {keep} of {want} full hours is {'enough' if ok else 'short'}")
+    check(refused(["score", tmp, out, "--reviewed", "--private", str(root / "priv")], "CLN_2021.csv (4149 of 4368 hours)"), "score refuses a short wind file")
+    f.unlink()
     check(refused(["score", tmp, out, "--reviewed", "--private", str(root / "priv")], "CLN_2021.csv"), "score refuses while a wind file is missing")
     check(refused(["counts", tmp, "--private", tmp], "private resort record"), "refused without the private record")
 
@@ -273,15 +366,15 @@ flow = {"sites": [{"code": c, "lat": 1.0, "lon": 1.0} for c in ("CLN", "JHRV", "
 calls_made, real_get = [], bf.get
 
 
-def fake_get(fail_after=99, blank=()):
+def fake_get(fail_after=99, blank={}):  # noqa: B006
     def get(url, params):
         if len(calls_made) >= fail_after:
             raise bf.RateLimited("limit")
         calls_made.append((url, params["start_date"]))
         a, b = (dt.date.fromisoformat(params[k]) for k in ("start_date", "end_date"))
         n = ((b - a).days + 1) * 24
-        v = None if len(calls_made) in blank else 1.0
-        return {"hourly": {"time": [str(i) for i in range(n)], **{k: [v] * n for k in params["hourly"].split(",")}}}
+        full = blank.get(len(calls_made), n)   # {request number: hours that hold a value}
+        return {"hourly": {"time": [str(i) for i in range(n)], **{k: [1.0] * full + [None] * (n - full) for k in params["hourly"].split(",")}}}
     return get
 
 
@@ -291,13 +384,21 @@ with tempfile.TemporaryDirectory() as tmp:
     bf.get = fake_get(fail_after=4)
     left = bf.fetch_l0_only(flow, root, 2021, 2022, SITES, [])
     check(left == ["JHRV_2022.csv: missing", "CABTP_2022.csv: missing"], "stopped by the daily limit: what is left is named")
-    bf.get = fake_get(blank=(6,))
+    bf.get = fake_get(blank={6: 0})
     left = bf.fetch_l0_only(flow, root, 2021, 2022, SITES, [])
     check(len(calls_made) == 6 and {u for u, _ in calls_made} == {bf.HIST}, "a rerun asks only for what is missing: 6 requests in all, 700 hPa only")
     check(left == ["CABTP_2022.csv: 0 of 4368 hours"] and not (root / "l0_700/CABTP_2022.csv").exists(),
           "an empty answer is reported and not kept as done")
     bf.get = fake_get()
     check(bf.fetch_l0_only(flow, root, 2021, 2022, SITES, []) == [] and len(calls_made) == 7, "complete after the next run")
+    short = root / "l0_700/CLN_2021.csv"
+    short.write_text("time,t,ws,wd\n" + "".join(f"{i},1,1,1\n" for i in range(2184)))
+    bf.get = fake_get(blank={8: 2184})
+    left = bf.fetch_l0_only(flow, root, 2021, 2022, SITES, [])
+    check(len(calls_made) == 8 and left == ["CLN_2021.csv: 2184 of 4368 hours"] and not short.exists(),
+          "a short file already there is asked for again, and a short answer is named and not kept")
+    bf.get = fake_get()
+    check(bf.fetch_l0_only(flow, root, 2021, 2022, SITES, []) == [] and len(calls_made) == 9, "the rerun fetches only that one")
     (root / "flow.json").write_text(json.dumps(flow))
     argv, sys.argv = sys.argv, ["x", "fetch-l0", str(root / "flow.json"), tmp, "2021", "2022", ",".join(SITES)]
     try:
@@ -306,7 +407,7 @@ with tempfile.TemporaryDirectory() as tmp:
     except SystemExit as e:
         code = e.code
     sys.argv = argv
-    check(code == 0 and len(calls_made) == 7 and "700 hPa only" in (root / "fetch-log.md").read_text(), "the command exits 0 when all is there, and logs")
+    check(code == 0 and len(calls_made) == 9 and "700 hPa only" in (root / "fetch-log.md").read_text(), "the command exits 0 when all is there, and logs")
 bf.get = real_get
 
 steps = (HERE.parent / ".github/workflows/research-backtest.yml").read_text().split("      - name: ")[1:]
