@@ -1508,9 +1508,10 @@ def membership(x, t):
     return "both" if f and o else "forecast_only" if f else "reported_only" if o else ""
 
 
+# No column of either public file may be built from a private report's value: beside the published ranges, a row's hit,
+# slice, membership or closer flag can pin the amount (Dec 22 2026). Those are in the private file and the summary.
 PUBLIC_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "recognized", "leak_guess_within_20pct",
-               "in_sample", "counted", "unscorable_reason", "snow_hit", "slice_6in", "slice_3in", "slice_12in",
-               "membership_6in", "membership_3in", "membership_12in", "lead_slice", "closer_than_nbm",
+               "in_sample", "counted", "unscorable_reason", "lead_slice",
                "obs_snow_single_morning_6in_plus", "water_hit", "nbm_water_hit_single_day"]
 PRIVATE_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "snow_from", "snow_to", "snow_ml", "snow_lo",
                 "snow_hi", "obs_snow", "blend_snow", "err", "blend_err", "hit", "closer", "start", "end",
@@ -1534,11 +1535,7 @@ def public_obs(x, stakes=None):
 def public_row(x, stakes=None):
     c = x["counted"]
     return [x["replay_id"], x["site"], x["lead"], x["set"], x["stratum"], x["season"], yn(x["recognized"]),
-            x["leak_guess"], yn(x["in_sample"]), yn(c), x["reason"], yn(x.get("hit")) if c else "",
-            *[yn(in_amount_slice(x, t)) if c else "" for t in (SLICE_BIG, SLICE_WET, SLICE_HUGE)],
-            *[membership(x, t) if c else "" for t in (SLICE_BIG, SLICE_WET, SLICE_HUGE)],
-            (lead_slice(x["lead"]) or "") if c else "",
-            ("tie" if x.get("closer") is None and x.get("blend_err") is not None else yn(x.get("closer"))) if c else "",
+            x["leak_guess"], yn(x["in_sample"]), yn(c), x["reason"], (lead_slice(x["lead"]) or "") if c else "",
             public_obs(x, stakes),
             yn(x.get("water_hit")) if x["water_counted"] else "", yn(x.get("blend_water_hit")) if x["water_counted"] else ""]
 
@@ -2623,29 +2620,15 @@ def summary2(rows, picks, shares_rows, leak, resort, notes=()):
     return "\n".join(out) + "\n"
 
 
-PUBLIC2_COLS = ["replay_id", "site", "lead", "region", "season", "stratum", "verdict_site", "reported",
-                "t1_pair", "t1_union_3in", "t1_union_6in", "t2_union_3in", "t2_union_6in", "closer_t1", "closer_t2",
-                "forecaster_hit", "formula_hit", "f0_hit"]
+PUBLIC2_COLS = ["replay_id", "site", "lead", "region", "season", "stratum", "verdict_site", "reported", "t1_pair"]
 PRIVATE2_COLS = ["replay_id", "site", "lead", "obs", "nbm", "forecaster_ml", "forecaster_lo", "forecaster_hi",
                  "formula_ml", "formula_lo", "formula_hi", "formula_nbm_pair", "f0_ml", "f0_lo", "f0_hi"]
 
 
 def public2_row(x):
-    """Per-row public result: slice membership, which side was closer and hits; no amount, no error."""
-    def ins(names, t):
-        return yn(x["obs"] is not None and None not in [point(x, n) for n in names]
-                  and (x["obs"] >= t or any(point(x, n) >= t for n in names)))
-
-    def closer(a, b):
-        if x["obs"] is None or point(x, a) is None or point(x, b) is None:
-            return ""
-        dd = pair_d(x, a, b)
-        return "tie" if dd == 0 else (a if dd < 0 else b)
+    """Per-row public result: where a row belongs and whether it was reported; nothing built from the amount."""
     return [x["replay_id"], x["site"], x["lead"], x["region"], x["season"], x["stratum"], yn(x["site"] in VERDICT_SITES),
-            yn(x["obs"] is not None), yn(point(x, NBM) is not None and x[FORMULA] is not None),
-            ins((FORMULA, NBM), 3.0), ins((FORMULA, NBM), 6.0), ins((FORMULA, FC), 3.0), ins((FORMULA, FC), 6.0),
-            closer(FORMULA, NBM), closer(FORMULA, FC),
-            *[yn(hit(x, n) == 1.0) if x["obs"] is not None and ranged(x, n) else "" for n in (FC, FORMULA, F0)]]
+            yn(x["obs"] is not None), yn(point(x, NBM) is not None and x[FORMULA] is not None)]
 
 
 def private2_row(x):

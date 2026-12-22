@@ -491,7 +491,8 @@ check("**T1**" in sm and "**Result " in sm and "supports taking" not in sm and "
       "result label, cuts, the sensitivity table (pending while a form is not joined), the leak lines")
 check(len(pub_) == 6 and set(pub_[0]) == set(r.PUBLIC2_COLS) and not any("." in v for x in pub_ for v in x.values()
                                                                         if v not in ("",)),
-      "public rows carry flags and membership only: no amount (no decimal anywhere)")
+      "public rows carry no amount (no decimal anywhere)")
+check(not any(k in c for c in r.PUBLIC2_COLS for k in ("hit", "closer", "union")), "nor any flag built from the reported amount")
 check("T is weighted to batch 2's eligible days" in sm and "2023-24 counts for the season check: no" in sm
       and "every Alta and Grand Targhee lead-2 row" in sm,
       "the summary says T is weighted to batch 2's eligible days, whether 2023-24 counts, and which rows cut (b) cannot hold")

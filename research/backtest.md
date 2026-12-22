@@ -1452,7 +1452,7 @@ v4.3 and a thin packet (no experts, ensembles, plumes or NWS point forecast).
    (Dec 20) has the yes. A stale comment.
 7. **No pooled forecaster-against-NBM line is printed,** the comparison batch 1 led with. The plan did not ask for
    one, so its absence is the design, but batch 1's "level" statement cannot be set beside a batch 2 number.
-8. **Nothing private is printed:** `public.csv` holds flags only, no amount and no error (checked: 18 columns).
+8. `public.csv` held flags only, no amount and no error (18 columns); flags built from a report were removed Dec 22 2026 (`research/PLAN.md` §7).
 
 ### Against the page's earlier statements (listed for rewording, none applied)
 - **Batch 1, "On snow, the method and the raw NBM came out level (description)":** batch 2 prints no like-for-like

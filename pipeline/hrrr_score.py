@@ -113,9 +113,9 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     changed; the noise rule is not read on under NBM_MIN_PRINT rows; blocks stay those of D under every other daytime
     estimate; gaps are counted over storm nights with a report and O_H; no given-the-forecast table prints (none is asked for);
     means built from reports print from STORM_MIN_VALUES rows, not five; the power line prints this page's own counts, not the design review's looser 135 on 91.
-  Private reports in sections 10's three readings (PR 131 review): a mean, median, percentile or correlation built from a private
+  Private reports (PR 131 review; every section since Dec 22 2026): a mean, median, percentile or correlation built from a private
     resort's reports is withheld from the public page at every row count (counts, votes, shares, P and labels stay; the public
-    stake prints whole). The whole page is written as paired-full.md to --private-out only.
+    stake prints whole). The whole pages are written as snow-full.md and paired-full.md to --private-out only.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
     estimated, gauge correction, Alta Feb 13-18 2021 on the check line), then the forecast's (run before the first
@@ -611,7 +611,7 @@ def season_cols():
             [(season_name(y), (lambda r, y=y: r["season"] == y)) for y in HRRR_SEASONS if y < STRESS])
 
 
-def binned_table(rows, var, pooled=False):
+def binned_table(rows, var, pooled=False, private=False):
     """Rows of one (series or pool, cell, window): one line per forecast bin, the season columns and the bias reading."""
     labels, fn = bins_for(var)
     cols = season_cols()
@@ -620,7 +620,7 @@ def binned_table(rows, var, pooled=False):
     for b in labels:
         rb = [r for r in rows if fn(r["fc_in"]) == b]
         readings[b] = bias_reading([r for r in rb if r["season"] < STRESS], [r for r in rb if r["season"] >= STRESS], pooled)
-        out.append(f"| {b} | " + " | ".join(cell_text([r for r in rb if c[1](r)], pooled) for c in cols) + f" | {readings[b]} |")
+        out.append(f"| {b} | " + " | ".join((hide_cell if private else cell_text)([r for r in rb if c[1](r)], pooled) for c in cols) + f" | {readings[b]} |")
     return out, readings
 
 
@@ -737,7 +737,30 @@ def fmt(x, nd=2):
     return "–" if x is None else f"{x:+.{nd}f}"
 
 
-def compare_lines(res, a_name, b_name, nd=2, pooled=False):
+WITHHELD = "withheld (private reports)"
+PUBLIC_STAKE = "Alta-Collins (stake) snow"                 # the only snow series here whose daily values are public
+_HIDE = re.compile("\u27e6([^\u27e6\u27e7]*)\u27e7")          # marks a value built from private reports until the page is written
+
+
+def hide(text, sites):
+    """`text`, a value built from reports, marked to be withheld unless every report is the public stake's."""
+    return text if set(sites) == {PUBLIC_STAKE} else f"\u27e6{text}\u27e7"
+
+
+def hide_cell(rs, pooled):
+    """cell_text with its count kept and the rest under hide()."""
+    if not rs:
+        return "none"
+    n, rest = cell_text(rs, pooled).split(": ", 1)
+    return f"{n}: " + hide(rest, (r.get("site") for r in rs))
+
+
+def page(text, full=False):
+    """The page as published (marked values withheld), or whole for --private-out."""
+    return _HIDE.sub(r"\1" if full else WITHHELD, text)
+
+
+def compare_lines(res, a_name, b_name, nd=2, pooled=False, private=False):
     out = [f"| subset | span | site-days | {a_name} closer | {b_name} closer | tie | mean error {a_name} | mean error "
            f"{b_name} | median abs error {a_name} | median abs error {b_name} | blocks (non-tied votes {a_name} / "
            f"{b_name}) | P (blocks) |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -754,8 +777,8 @@ def compare_lines(res, a_name, b_name, nd=2, pooled=False):
                 return fmt(m, nd) + (" (within the step)" if within else "")
             thin = " thin" if n < MIN_N else (f" thin: {s['dates']} distinct dates" if pooled and s["dates"] < MIN_DATES else "")
             out.append(f"| {lab} | {head} | {n}{thin} | {pct(s['a'])} | {pct(s['b'])} | "
-                       f"{pct(s['tie'])} | {mark(s['mean_a'])} | {mark(s['mean_b'])} | {fmt(s['mae_a'], nd)} | "
-                       f"{fmt(s['mae_b'], nd)} | {s['blocks']} ({s['va']} / {s['vb']}) | {s['p']:.3g} |")
+                       f"{pct(s['tie'])} | " + hide(f"{mark(s['mean_a'])} | {mark(s['mean_b'])} | {fmt(s['mae_a'], nd)} | "
+                       f"{fmt(s['mae_b'], nd)}", () if private else (PUBLIC_STAKE,)) + f" | {s['blocks']} ({s['va']} / {s['vb']}) | {s['p']:.3g} |")
     out.append("")
     def named(t):
         return t.replace("reading: a closer", f"reading: {a_name} closer").replace("reading: b closer", f"reading: {b_name} closer")
@@ -948,7 +971,7 @@ def fc_only_line(series, recs):
     return out
 
 
-def snow_md(series, recs):
+def snow_md(series, recs, full=False):
     out = ["# Short range, snow: HRRR's snowfall (ASNOW) against the Collins stake and the resorts' own reports", ""]
     out += [x for n in HEAD_NOTES for x in (n, "")]
     out += ["Resorts: the private set's report mornings (a value and `estimated` = no only; findings carry counts). "
@@ -979,12 +1002,12 @@ def snow_md(series, recs):
             for cname, clab in series_cells(s0):
                 rows = scored([r for r in recs if r["series"] in names and r["cell"] == cname], w)
                 out += [f"### {window_head(s0, w)} ({clab})", ""]
-                t, rd = binned_table(rows, "asnow", pooled)
+                t, rd = binned_table(rows, "asnow", pooled, private=names != {PUBLIC_STAKE})
                 out += t + [""] + big_day_line(rows, pooled) + [""]
                 by_cell.append((cname, rd))
             if s0["kind"] in ("resort", "collins"):
                 out += readings_note(by_cell) + [""]
-    return "\n".join(out) + "\n"
+    return page("\n".join(out) + "\n", full)
 
 
 def b_comparisons(series, recs, core):
@@ -1114,12 +1137,12 @@ def eve_md(eve_items):
         out += [f"### {title}: eve against {partner}'s same hours", ""]
         for lab in labs:
             out += [f"#### {lab}", ""]
-            out += compare_lines(res[id(x)][lab], "eve", partner, 1, meta["pooled"]) + [""]
+            out += compare_lines(res[id(x)][lab], "eve", partner, 1, meta["pooled"], meta["group"] != PUBLIC_STAKE) + [""]
         out += [agreement_line(agree), ""]
     return out
 
 
-def paired_md(b_items, e_items, labels, eve_items=()):
+def paired_md(b_items, e_items, labels, eve_items=(), full=False):
     out = ["# Short range, paired comparisons", "",
            "Same site-days, every member present (a pair missing one member is dropped from both sides). Shares of "
            "site-days closer (at a 0.1\" gauge a forecast is closer only if closer at both ends of the reading's step, "
@@ -1165,13 +1188,13 @@ def paired_md(b_items, e_items, labels, eve_items=()):
         if kind == "snow":
             for lab in labs:
                 out += [f"#### {lab}", ""]
-                out += compare_lines(res[id(x)][lab], "first24", "long", 1, meta["pooled"]) + [""]
+                out += compare_lines(res[id(x)][lab], "first24", "long", 1, meta["pooled"], meta["group"] != PUBLIC_STAKE) + [""]
                 out += [said_big_line(items[lab], meta["pooled"]), ""]
         else:
             out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "short", "long") + [""]
     if eve_items:
         out += eve_md(eve_items)
-    return "\n".join(out) + "\n"
+    return page("\n".join(out) + "\n", full)
 
 
 # ---------------------------------------------------------------- short range against NBM (PLAN section 10)
@@ -1602,26 +1625,6 @@ def nbm_pair_lines(c, pooled):
 
 NBM_MIN_PRINT = 5   # under this many rows a cell prints its count only: one or a few private reports could be read
                     # back from a mean set beside public forecasts (PR 115 review)
-
-
-WITHHELD = "withheld (private reports)"
-_HIDE = re.compile("\u27e6([^\u27e6\u27e7]*)\u27e7")          # marks a value built from private reports until the page is written
-
-
-def hide(text, sites):
-    """`text`, a value built from reports, marked to be withheld unless every report is the public stake's."""
-    return text if set(sites) == {"Alta-Collins (stake) snow"} else f"\u27e6{text}\u27e7"
-
-
-def hide_cell(rs, pooled):
-    """cell_text with its count kept and the rest under hide()."""
-    n, rest = cell_text(rs, pooled).split(": ", 1)
-    return f"{n}: " + hide(rest, (r.get("site") for r in rs))
-
-
-def page(text, full=False):
-    """The page as published (marked values withheld), or whole for --private-out."""
-    return _HIDE.sub(r"\1" if full else WITHHELD, text)
 
 
 def nbm_member_lines(c):
@@ -2963,7 +2966,10 @@ def main(argv=None):
         sections.append(lambda full: same_md(d["same"], d["nbm"], full))
     if storm:
         sections.append(lambda full: storm_md(d["storm"], full))
-    whole = "\n".join([reports["paired.md"], *(f(True) for f in sections)]) if sections and priv_dir else None
+    whole = {}
+    if priv_dir and a.cmd == "score" and d["resorts_given"]:
+        whole = {"snow-full.md": snow_md(d["series"], d["recs"], full=True),
+                 "paired-full.md": "\n".join([paired_md(b, e, d["labels"], v, full=True), *(f(True) for f in sections)])}
     if sections:
         reports["paired.md"] = "\n".join([reports["paired.md"], *(f(False) for f in sections)])
     out.mkdir(parents=True, exist_ok=True)
@@ -2973,9 +2979,9 @@ def main(argv=None):
         return text
     for name, text in reports.items():
         (out / name).write_text(text, encoding="utf-8")
-    if whole:
+    for name, text in whole.items():
         priv_dir.mkdir(parents=True, exist_ok=True)
-        (priv_dir / "paired-full.md").write_text(whole, encoding="utf-8")
+        (priv_dir / name).write_text(text, encoding="utf-8")
     if priv_dir and priv:
         priv_dir.mkdir(parents=True, exist_ok=True)
         (priv_dir / "rrfs_resort_days.md").write_text(priv, encoding="utf-8")

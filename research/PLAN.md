@@ -662,7 +662,8 @@ batch.
 plus `replay_id`, `stratum`, `recognized`, `in_sample`), never to `live/forecasts.csv`. `source` = replay;
 `method` = `pb-<main short SHA the playbook was copied from>+<model ID>`, e.g. `pb-e5adcfb+claude-fable-5-2`, and
 `inputs` = `replay-v1` (the packet spec above). A scorecard table beside the live one is a later PR. The
-private record stays private: committed per-row results carry hit/miss, slice membership and closer-or-not;
+private record stays private: committed per-row results carry no flag built from a private report (hit/miss, slice
+membership and closer-or-not were published until Dec 22 2026: beside a published range they can pin the amount);
 an observed amount appears only for a single report morning already public in `stakes/` (6"+), never for a D+2 to
 D+3 sum (a sum beside a public day gives away the private one); errors are published only as aggregates.
 

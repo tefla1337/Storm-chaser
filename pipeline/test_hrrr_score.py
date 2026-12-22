@@ -10,6 +10,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -641,17 +642,26 @@ with tempfile.TemporaryDirectory() as tmp:
             gate = "refused" in str(e)
         hs.main(["score", str(root), str(out / "s"), "--reviewed", "--resorts", str(rfile), "--private-out", str(priv)])
     files = sorted(p.name for p in (out / "s").iterdir())
-    snow = (out / "s" / "snow.md").read_text(encoding="utf-8")
+    snow_pub, paired_pub = ((out / "s" / f).read_text(encoding="utf-8") for f in ("snow.md", "paired.md"))
+    snow = (priv / "snow-full.md").read_text(encoding="utf-8")
     check("| Snowbird (SNOTEL) | scored | first24 | 6 / 0 |" in cov and "| Copper Mountain | scored | long | 6 / 0 |" in cov
           and "| Copper Mountain | nearest | long | 6 / 0 |" in cov and (out / "coverage.md").exists()
           and not (out / "water.md").exists(),
           "coverage counts scored site-days per series, cell and window and writes only coverage.md")
     check(gate and files == ["paired.md", "rrfs.md", "snow.md", "water.md"] and not (priv / "rrfs_resort_days.md").exists(),
           "score refuses without --reviewed; with it writes the four reports (no RRFS resort days here, so no private file)")
+    cop = lambda t: t.split("## Copper Mountain\n")[1].split("\n## ")[0]  # noqa: E731
+    check("n=6 **thin**: fc mean" in cop(snow) and "obs mean" not in cop(snow_pub) and f"n=6 **thin**: {hs.WITHHELD}" in cop(snow_pub)
+          and "obs mean" not in snow_pub.split("## Pool: Colorado")[1] and "\u27e6" not in snow_pub + paired_pub + snow,
+          "the public snow page keeps a private resort's counts and withholds its means and percentiles; the private copy is whole")
+    stat = re.compile(r"\| [+-]\d+\.\d( \(within the step\))? \| [+-]\d")
+    secs = [x for x in paired_pub.split("\n### ")[1:] if x.startswith(("Copper Mountain (rule", "Copper Mountain (near", "Pool"))]
+    check(len(secs) >= 8 and not any(stat.search(x) for x in secs) and all(hs.WITHHELD in x for x in secs),
+          "so do (e) and the night-before pairs, at both cells and in the pool")
     check("Pool: Colorado (Copper Mountain)" in snow and "n=6 **thin**: fc mean 5.67" in snow
           and "n=6 **thin**: fc mean 4.72" in snow,
           "the resort is scored at the rule's cell (0,-1: 6 mm of snow an hour, 144 mm = 5.67\") and at the nearest (4.72\")")
-    paired = (out / "s" / "paired.md").read_text(encoding="utf-8")
+    paired = (priv / "paired-full.md").read_text(encoding="utf-8")
     sec = paired.split("### Copper Mountain (nearest cell): eve against first24's same hours")[1].split("\n### ")[0]
     check("| Copper Mountain | scored | eve (available, not scored) | 6 / 0 |" in cov
           and "| Copper Mountain | scored | first24 morning (available, not scored) | 6 / 0 |" in cov
