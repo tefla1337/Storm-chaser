@@ -8,7 +8,7 @@ on origin/flow, runs-<season> and research-data (fetch those first). Writes DIR/
 Where each number comes from, so the page can never disagree with the brief:
 - Our forecast: live/forecasts.csv through brief_visual.calls(); band and odds by band_score.py. The newest issue day's
   calls with a report morning still to come (Mountain Time), the afternoon update included.
-- GO / WATCH: live/decisions.csv, each region's newest call whose last ski day isn't over.
+- GO / WATCH: live/decisions.csv, each day's newest call for its region, until the last ski day is over.
 - Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
 - Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
@@ -174,17 +174,30 @@ def our_calls(main, today):
 
 
 def decisions(main, today):
-    """Each region's calls still ahead. The log gets a new row at every change of call or window, so a later row replaces the
-    earlier ones of its region and tier whose ski days it overlaps."""
-    out = {}
+    """Each region's calls still ahead. The log's own rule (score_forecasts.py, "Decision log"): a row holds its days until a newer
+    row for the region covers them, whatever the tier. So every day belongs to its newest row, and a row shows once per unbroken
+    run of days it still holds."""
+    held = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
-        if r["kind"] != "call" or not key or (r["ski_to"] or r["ski_from"] or "") < today.isoformat():
-            continue
-        out[key] = [x for x in out.get(key, []) if x["tier"] != r["tier"] or x["from"] > r["ski_to"] or x["to"] < r["ski_from"]] + [{
-            "call": r["call"], "site": r["site"], "alt": r["alt_sites"].split(), "from": r["ski_from"], "to": r["ski_to"],
-            "best": r["best_day"], "conf": r["conf"], "tier": r["tier"], "issued": r["issued"], "time": r["time"]}]
-    return {k: sorted(v, key=lambda x: x["from"]) for k, v in out.items()}
+        if r["kind"] == "call" and key and r["ski_from"]:
+            a, b = (dt.date.fromisoformat(r[c] or r["ski_from"]) for c in ("ski_from", "ski_to"))
+            for n in range((b - a).days + 1):
+                held.setdefault(key, {})[a + dt.timedelta(days=n)] = r
+    out = {}
+    for key, days in held.items():
+        runs = []
+        for d in sorted(days):
+            if runs and runs[-1][0] is days[d] and runs[-1][2] == d - dt.timedelta(days=1):
+                runs[-1][2] = d
+            else:
+                runs.append([days[d], d, d])
+        got = [{"call": r["call"], "site": r["site"], "alt": r["alt_sites"].split(), "from": a.isoformat(), "to": b.isoformat(),
+                "best": r["best_day"] if a.isoformat() <= r["best_day"] <= b.isoformat() else "", "conf": r["conf"], "tier": r["tier"],
+                "issued": r["issued"], "time": r["time"]} for r, a, b in runs if b >= today]
+        if got:
+            out[key] = got
+    return out
 
 
 def experts(main, now):

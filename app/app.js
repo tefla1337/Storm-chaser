@@ -134,19 +134,21 @@
   };
 
   /* ---- shared pieces ---- */
-  const call = (r) => (D.decisions[r] || [])[0];
+  /* Every call still standing for a region, GO first and SKIP last, so an early SKIP can't hide a later GO. */
+  const calls = (r) => [...(D.decisions[r] || [])].sort((a, b) => "GWS".indexOf(a.call[0]) - "GWS".indexOf(b.call[0]) || (a.from < b.from ? -1 : 1));
   const sign = (c) => `<span class="sign ${c ? esc(c.call) : "none"}">${c ? esc(c.call) : "No call"}</span>`;
   const range = (a, b) =>
     a === b ? `${wd(a)} ${md(a)}` : `${wd(a)} to ${wd(b)}, ${md(a)}–${day(a).getMonth() === day(b).getMonth() ? num(b) : md(b)}`;
   const code = (c) => D.sites[c]?.name || c;
-  function callText(r) {
-    const c = call(r),
-      s = D.regions[r].sites
-        .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...k })))
-        .sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : b.ml - a.ml));
+  function callText(r, c) {
+    const s = D.regions[r].sites
+      .flatMap((x) => D.sites[x].calls.map((k) => ({ x, ...k })))
+      .sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : b.ml - a.ml));
     /* An amount goes beside a call only if it is for the same days (reports run to the morning after), and the same resort if one is named. */
     const top = c ? s.find((k) => (!c.site || k.x === c.site) && k.last >= c.from && k.first <= plus(c.to || c.from, 1)) : s[0];
-    const amt = top ? `${code(top.x)}: most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}` : "No snow range logged";
+    const amt = top
+      ? `${code(top.x)}: most likely ${g(top.ml)}", ${g(top.lo)}–${g(top.hi)}" for the ${top.dates}${top.issued !== D.issued ? ` (${wd(top.issued)}'s call)` : ""}`
+      : "No snow range logged";
     return c
       ? [
           `${c.site ? code(c.site) : "Every resort"}, ${c.best ? range(c.best, c.best) : range(c.from, c.to || c.from)}`,
@@ -273,10 +275,12 @@
       [head, rest] = sentence((b.pmLead || b.lead).replace(/\*\*/g, "").trim()),
       more = rest;
     const R = Object.keys(D.regions)
-      .map((r) => {
-        const [a, c] = callText(r);
-        return `<a href="#${r}">${sign(call(r))}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(c)}</small></span></a>`;
-      })
+      .flatMap((r) =>
+        (calls(r).length ? calls(r) : [undefined]).map((c) => {
+          const [a, b] = callText(r, c);
+          return `<a href="#${r}">${sign(c)}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(b)}</small></span></a>`;
+        }),
+      )
       .join("");
     return `<section class="band hero"><div><h1>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a></p>${more ? `<p>${esc(more)}</p>` : ""}<div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", "shape", false)}</div></section>
@@ -340,8 +344,8 @@
 
   function state(r) {
     const R = D.regions[r],
-      c = call(r),
-      [a, b] = callText(r),
+      [c, ...more] = calls(r),
+      [a, b] = callText(r, c),
       w = D.brief.regions[r],
       sites = R.sites.filter((x) => x !== "GTFM");
     const cards = sites
@@ -352,6 +356,14 @@
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
     });
     return `<section class="band"><div class="row" style="gap:16px;align-items:flex-start;flex-wrap:nowrap">${sign(c)}<div><h1>${esc(R.name)}</h1><p class="sub" style="margin-bottom:0"><strong>${esc(a)}.</strong> ${esc(b)}</p></div></div>
+    ${
+      more.length
+        ? `<div class="calls">${more
+            .map((x) => [x, callText(r, x)])
+            .map(([x, [p, q]]) => `<div>${sign(x)}<span><b>${esc(p)}</b><small>${esc(q)}</small></span></div>`)
+            .join("")}</div>`
+        : ""
+    }
     ${cards.length ? `<div class="cards">${cards.map(([x, k]) => card(x, k)).join("")}</div><p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the card names an earlier day. The pale bar is the range, the dark bar the likely part, the pink line the most likely. Odds are estimates.</p>` : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`}</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors are the National Blend of Models (NBM), not our forecast. A number beside a resort is our most likely call. Yellow lines are the resort boundaries. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
   <section class="band"><h2>Resort detail</h2><br><div class="tabs scroll" role="tablist">${R.sites.map((x) => `<button role="tab" data-site="${x}">${esc(D.sites[x].name)}</button>`).join("")}</div><div id="resort"></div></section>

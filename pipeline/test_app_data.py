@@ -78,12 +78,24 @@ def test_newest_decision_per_window_and_none_past():
                   + "2026-12-19,am,x,Jackson,call,2,GO,JHRV,,2026-12-20,2026-12-21,,low\n"
                   + "2026-12-21,am,x,Jackson,skied,2,GO,JHRV,,2026-12-25,2026-12-26,,low\n")
     got = ad.decisions(d, NOW.date())
-    # a changed window replaces the call it overlaps; another tier's call stands
+    # a day belongs to its newest row, whatever the tier; an older row keeps the days nothing newer covers
     d = temp_main(decisions=head
                   + "2026-12-21,17:32,x,Jackson,call,2,WATCH,JHRV,,2026-12-25,2026-12-26,,low\n"
                   + "2026-12-21,17:32,x,Jackson,call,1,WATCH,JHRV,,2026-12-26,2026-12-30,,low\n"
                   + "2026-12-22,10:55,x,Jackson,call,2,SKIP,JHRV,,2026-12-25,2026-12-27,,medium\n")
     assert [(x["call"], x["tier"], x["to"]) for x in ad.decisions(d, NOW.date())["wyoming"]] == [("SKIP", "2", "2026-12-27"), ("WATCH", "1", "2026-12-30")]
+    row = lambda tier, call, a, b, best="": f"2026-12-21,17:32,x,Jackson,call,{tier},{call},JHRV,,{a},{b},{best},low\n"
+    seen = lambda *r, day=NOW.date(): [(x["call"], x["from"][8:], x["to"][8:], x["best"][8:])
+                                       for x in ad.decisions(temp_main(decisions=head + "".join(r)), day).get("wyoming", [])]
+    # the window moves a day and its dropped day gets a SKIP (SCAN.md Write step 3): both stand
+    assert seen(row(2, "WATCH", "2026-12-25", "2026-12-26"), row(2, "GO", "2026-12-26", "2026-12-27", "2026-12-26"),
+                row(2, "SKIP", "2026-12-25", "2026-12-25")) == [("SKIP", "25", "25", ""), ("GO", "26", "27", "26")]
+    # a new tier on the same days is a change of call, not a second call
+    assert seen(row(2, "WATCH", "2026-12-25", "2026-12-27"), row(1, "GO", "2026-12-25", "2026-12-27")) == [("GO", "25", "27", "")]
+    # a newer row inside an older window splits it; a replaced call doesn't come back once the newer one is over
+    split = row(2, "WATCH", "2026-12-25", "2026-12-27", "2026-12-26"), row(2, "SKIP", "2026-12-26", "2026-12-26")
+    assert seen(*split) == [("WATCH", "25", "25", ""), ("SKIP", "26", "26", ""), ("WATCH", "27", "27", "")]
+    assert seen(row(2, "WATCH", "2026-12-23", "2026-12-24"), row(2, "SKIP", "2026-12-23", "2026-12-24"), day=dt.date(2026, 12, 25)) == []
     assert list(got) == ["colorado"] and len(got["colorado"]) == 1
     assert got["colorado"][0]["call"] == "GO" and got["colorado"][0]["alt"] == ["SMASS", "STORM"]
 
