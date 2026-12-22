@@ -109,9 +109,11 @@ To correct a value, append a new row (the last one wins). What each resort's num
 stake, how high, which hours) is written down in `pipeline/obs.json` "reports": when a storm day shows
 an entry is wrong or still unconfirmed, fix it there.
 **Snow since the lifts closed** (`snow_since_close`, the last column): the source's own number, blank when it prints
-none; never subtracted, summed or estimated. Read today for the two Steamboat stakes (below) and `jacksonhole`: the
+none; never subtracted, summed or estimated. Read today for the two Steamboat stakes (below), `jacksonhole` and `copper`. `jacksonhole`: the
 resort's `https://www.jacksonhole.com/mountain-report` (built-in browser), "Snow Totals", check its "Updated" date is
 today (empty or another day: blank, even if the page shows 0), row OVERNIGHT, Summit value.
+`copper`: `https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report`, tile "Overnight"; if it won't load, the
+feed's `overnight_amount` (address: `obs.json`). Only if the report's date is today, else blank.
 Other resorts: blank, and why (`obs.json` `since_close`).
 Two sites are scored on a stake Aybars named, not the headline (Dec 14), so log those too, each as its own
 row: **Jackson** `jacksonhole-rendezvous-bowl` (forecast and score this one) and `jacksonhole-raymer`;
