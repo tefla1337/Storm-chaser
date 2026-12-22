@@ -18,8 +18,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is in review (full), to merge before Wed Dec 23, the first morning that could qualify. No card, no method-version
       bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
-- [ ] **Score the Utah RRFS beside NBM and HRRR** (`research/PLAN.md` §11): build it and fill Dec 14 on. Then the looks:
-      the first 10th of a month with 30+ storms (likely Mar 10 or Apr 10), and Apr 30. Nothing is read before.
+- [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
+      30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
