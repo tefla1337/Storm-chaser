@@ -32,9 +32,12 @@ process, advocate.
   (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
   sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
   the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
-  past NWS grid at those points is stored; (4) water: Winter Park's gauge (Berthoud Summit) is by the plume site, so its NBM
-  water is now read ~8 km from the gauge, and its Blend rows leave the RRFS same-day pairing. Proposal: (1) first, then
-  decide with Aybars whether NBM water is also kept at the plume site. (Claude, Dec 22)
+  past NWS grid at those points is stored; (4) water: NBM water at
+  the three is scored on a second read at the plume site (`gauge_check`), but only Winter Park's gauge is by that point
+  (Berthoud Summit 0.6 km, resort 7.7). Copper's gauge is nearer the resort (1.3 km, plume site 6.0), and Arapahoe Basin's two
+  split (Grizzly Peak 5.1 and 2.0 km, Loveland Basin 0.9 and 5.6), so neither is in the co-located RRFS pairing and Copper's
+  water cell uses the farther read. Proposal: (1) first; then decide from the scorecard's "NBM water at two points" whether
+  Copper's water should be scored on the resort read. (Claude, Dec 22)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread

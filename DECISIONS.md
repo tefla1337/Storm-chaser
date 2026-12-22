@@ -14,7 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
-- The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). Not yet built. → `TODO.md` (Jan 10), `pipeline/score_forecasts.py` when built
+- The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). → `pipeline/score_forecasts.py` header "Moved away from NBM", `TODO.md` (Jan 10)
 - A Utah Snow Ensemble run counts for Alta only if it is shown to have been posted by 10:00 MT on the issue date; if not shown, the pair is dropped, never replaced by an older run (Claude's proposal; decision card "Merge PR 116, so Utah ensemble runs count only if posted by 10 am?", option "Merge PR 116", Dec 21 evening MT). → `pipeline/score_forecasts.py` header "Posting check"
 
 ## 2026-12-21
@@ -25,6 +25,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
   commit; best and avoid days every day; each call's reasoning once, no question asked a third time, "NBM" for "the Blend",
   an avalanche line at every Tier 3 GO; matching Project instructions. Briefs are not shortened. → `pipeline/SCAN.md` Write, `pipeline/brief_check.py`,
   `pipeline/score_forecasts.py` header "Single-morning calls", `playbook/model-trust.md`, `PROJECT_INSTRUCTIONS.md`
+- NBM is also still read at the plume sites of Copper, Arapahoe Basin and Winter Park, for checking its water against the SNOTEL gauges only; the resort read stays the forecast number ("Merge but we should also probably keep the gauge at least for a parallel verification point", 9:47 pm MT). → `pipeline/fetch_nbm.py`, `pipeline/score_forecasts.py` header "Gauge check"
 - NBM and NWS point forecasts for Copper, Arapahoe Basin and Winter Park are read at the resort, not at the plume sites 6 to 8 km away ("Def fix the nvm forecast points from copper Abasin and winter park"). → `pipeline/flow.json`, `pipeline/fetch_nbm.py`, `pipeline/fetch_nws.py`
 - The daily brief and the afternoon update get a picture of our own forecast: one full-width range bar per resort with the 6"/12"/18"/24" odds under it and its trend, to show "upside potential" vs bust risk at a glance. It replaces the "D on top, C below" card pick the same day (the week grid shaded by 6"+ odds told him too little). → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write and Afternoon
 - In that picture our own forecast comes first; a model chart waits, short range first, then the Utah Snow Ensemble ("just mark down what we would need"). → `TODO.md` item G

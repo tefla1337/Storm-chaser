@@ -31,8 +31,9 @@ Dec 11). The sections below give the details for each rung.
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (NBM by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
-    a 6 h table through day 3, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
-    and plume pages use (each page names its point), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
+    6 h table through day 3, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
+    and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
+    `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
@@ -689,7 +690,7 @@ of method or model splits the scores instead of mixing into them. The scorer pri
     card changed.
   - `m4`, from 2026-12-22 (the merge commit of the PR that added `fcst_point` to `pipeline/flow.json`; correct the date
     if it merges later): the NBM and NWS numbers read (§1) for Copper, A-Basin and Winter Park are at the resort, not at
-    the plume site 6 to 8 km off. No rule card changed.
+    the plume site 6 to 8 km off. No rule card changed. (The later `gauge_check` read is no bump: only the scorer uses it.)
   - `m5`, from 2026-12-22 (the merge commit of the PR that added `pipeline/brief_check.py`; correct the date if it merges
     later): single-morning rows for day trips (Write step 4) and a new card, "NBM calling 6" to under 12" the day before"
     (`model-trust.md`). No existing card's Rule, When, Do or Status changed.
