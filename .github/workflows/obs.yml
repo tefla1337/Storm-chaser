@@ -53,8 +53,21 @@ jobs:
             echo "dir=" >> "$GITHUB_OUTPUT"
           fi
 
+      # When each Alta Utah Snow Ensemble text run posted (Dec 22 2026): one file of the plumes branch, no pictures. A
+      # failed checkout leaves the argument empty: the scorer then leaves out the rows it can't check and says so.
+      - name: Check out the plumes posting log (read only)
+        id: posts
+        run: |
+          if git clone -q --depth 1 --filter=blob:none --sparse --branch plumes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" posts \
+             && git -C posts sparse-checkout set --no-cone '/publish-times.csv' && [ -f posts/publish-times.csv ]; then
+            echo "file=posts/publish-times.csv" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::plumes publish-times.csv not read; the Utah Snow Ensemble rows that need it are left out this run"
+            echo "file=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Score logged forecasts (no Claude usage)
-        run: python3 main/pipeline/score_forecasts.py main archive flow "${{ steps.rrfs.outputs.dir }}" || echo "scoring failed; obs still published"
+        run: python3 main/pipeline/score_forecasts.py main archive flow "${{ steps.rrfs.outputs.dir }}" "${{ steps.posts.outputs.file }}" || echo "scoring failed; obs still published"
 
       - name: Publish (single commit, rolling window)
         run: |
