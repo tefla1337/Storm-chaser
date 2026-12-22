@@ -2652,13 +2652,17 @@ shown, the morning before or the night before, for HRRR or for the average. This
 
 - **Morning before:** the average meets the block test at the nearest cell only, as in the first reading (36/27 [43/18]
   then); the rule needs both cells. Median miss on these days, HRRR / NBM / average: 2.2 / 1.9 / 1.9" [2.0 / 2.0 / 1.8"].
-- **Night before:** nothing, and the lean is gone. Against the older NBM this cell read 28/12 [30/10] for the average
+- **Night before:** no pass, and most of the earlier lean is gone. Against the older NBM this cell read 28/12 [30/10] for the average
   (a description then); against the same hour's NBM it reads 18/20 [22/16]. Median miss: 1.7 / 1.4 / 1.5" [1.7 / 1.4 /
   1.3"]. It is a thin cell (42 blocks; quiet days only, storms under way before 00Z left out), so it could not show a
   modest edge; it shows no sign of one for HRRR, whose votes sit behind NBM's at both cells (a sign, not a test).
 - **HRRR alone passes nowhere**, in any window, series or cut, as in the first reading.
+- **Inside the pool (description):** the morning-before lean to the average is Steamboat's (42/20 [47/17]). At Arapahoe
+  Basin and Copper the average shows no lean over NBM (21/38 [26/32]; 28/25 [27/25]), and HRRR alone sat farther than NBM
+  (17/42 [19/39]; 22/34 [23/33]); at Arapahoe Basin HRRR runs +1.9" [+1.1"] high against NBM's +0.2" [+0.3"]. Not a pass
+  for NBM there: 2025-26 votes the other way at the nearest cell.
 
-**What the first reading's gain was made of (descriptions, no test).** The newer NBM run at the resort point sat nearer
+**The newer NBM against the older one (descriptions, no test; different rows from the tables above).** The newer NBM run at the resort point sat nearer
 than the older run at the old point by itself: Colorado pool, 3"+ days, block votes 42/23 the morning before, 44/22 at
 eve and 27/14 overnight; median miss 2.1 against 2.5", 1.8 against 2.2" and 1.4 against 2.0". Six of the eight cells
 where the average passed against the older NBM no longer pass, including all four eve cells:
@@ -2670,12 +2674,15 @@ where the average passed against the older NBM no longer pass, including all fou
 | W1, Collins stake, 6"+ | 40/16 [38/18] | 31/17 [31/16] | no longer passes |
 | W1, Jackson Hole, 3"+ | 35/18 [35/17] | 34/21 [36/18] | no longer passes (meets the test at the nearest cell only) |
 | W2-quiet, Collins stake, 3"+ | 47/16 [46/16] | 34/24 [31/26] | no longer passes |
-| W2-quiet, Steamboat, 3"+ | 44/21 [47/15] | 40/24 [43/20] | no longer passes |
+| W2-quiet, Steamboat, 3"+ | 44/21 [47/15] | 40/24 [43/20] | no longer passes (meets the test at the nearest cell only) |
 | W2-quiet, Steamboat, 6"+ | 26/12 [27/10] | 21/13 [22/11] | no longer passes |
-| W2-quiet, Colorado pool, 3"+ | 44/23 [50/21] | 38/27 [44/24] | no longer passes |
+| W2-quiet, Colorado pool, 3"+ | 44/23 [50/21] | 38/27 [44/24] | no longer passes (meets the test at the nearest cell only) |
 
-**The two site cells that pass, not covered by the outcome.** Two of 72 cells tried (of 32 that could pass); about four
-of 72 would pass by chance at 5%, so the count alone does not rule chance out. Both passed in the first reading too.
+**The two site cells that pass, not covered by the outcome.** Two of 72 cells tried (of 32 that could pass); at 5% one
+or two of those 32 would pass by chance before the two-cell and season checks, so the count alone does not rule chance
+out. Both passed in the first reading too. Both lean heavily on 2025-26 (13/1 for the average at each, rule's cell);
+on the other three seasons neither meets the block test at both cells (Collins 26/15 [25/14], Steamboat 29/19 [34/16];
+the reviewer's count; three seasons also have less power).
 - **Collins stake, morning before, 3"+ days:** the average sits nearer than NBM (39/16 [37/16]; median miss HRRR 3.3,
   NBM 3.0, average 2.7" [2.9 / 3.2 / 2.5"]). HRRR runs low there (mean error -2.2") and NBM slightly high (+0.5"); the
   average lands between. No bias label fires.
@@ -2689,14 +2696,18 @@ to 12" the mean report was 6.5" against a mean forecast of 8.3"; at 12"+ said, 1
 
 **Limits.** The same storms as the first reading, so nothing here is new evidence for a cell that leaned before. The
 overnight window is quiet days only and thin. "Same time" is the same run hour, not the same inputs (NBM is normally
-built from older model runs and holds some HRRR). Our own call is not tested. The resort set is private, a quarter of it
+built from older model runs and holds some HRRR). Our own call is not tested. All four seasons are NBM v4.x; the live NBM is v5.x
+(`research/PLAN.md` §1), which this does not test. The resort set is private, a quarter of it
 estimated and left out; Jackson and Steamboat are headline numbers. Power is low: "not shown" was the likely result even
 for a real, modest edge.
 
 **Proposals for Aybars (nothing here edits a brief or a card).**
 1. **By the outcome: no Colorado shadow line for the average, and no rule.** For a Colorado number decided the night
-   before, the archive gives no reason to move off the newest NBM toward HRRR or the average.
-2. **Beyond the outcome, from the descriptions: how fresh and where NBM is read mattered more than which model.** The
+   before, on days when no storm is under way by 5 pm, the archive does not show that moving off the newest NBM toward
+   HRRR or the average helps (68 [64] site-days, too few to show a modest edge). Nights with snow already falling were
+   not tested.
+2. **Beyond the outcome, from the descriptions: a newer NBM run, read at the resort, sat nearer than the older one by
+   itself. Age and place are not separated, and this is not shown to matter more than adding HRRR.** The
    live NBM lane already reads the resort points (PR 119). Worth checking at the Jan 3 short-range review: which NBM
    run the evening brief's number actually comes from, and how old it is when the brief is written.
 3. **Beyond the outcome, from the two site passes: a scored shadow line for the average at Alta (Collins) and Steamboat
