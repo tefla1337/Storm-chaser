@@ -35,7 +35,9 @@ GitHub's failed-run email):
 6. Short-range save (Dec 22 2026): the newest complete NBM run and the newest complete HRRR run in shortrange/ on
    runs-<season> (shortrange_save.py; complete = every hour it keeps, at every site and point) must each have started at
    most SHORTRANGE_LIMIT_H ago. A folder that does not exist yet is "not started" until SHORTRANGE_STARTS and fails after
-   it; the save's first run writes it, within about an hour of the merge. Off once the save's season is over.
+   it; the save's first run writes it, within about an hour of the merge. Once the save's last run (18z on its last date)
+   is SHORTRANGE_LIMIT_H old, ages stop growing: a run that close to the end stays ok, an older one stays STALE. Off after
+   the 14th day past that date.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -229,7 +231,8 @@ def check_charts(log, now):
 
 def check_shortrange(rows, now, limit=SHORTRANGE_LIMIT_H):
     """rows: dicts of the newest shortrange/ day files, NOT_STARTED if the folder does not exist, None if unreadable.
-    Returns (lines, failing models). A run that misses any hour, site or point the save keeps does not count."""
+    Returns (lines, failing models). A run that misses any hour, site or point the save keeps does not count.
+    Ages are measured no later than `limit` after the start of the save's last run (srs.LAST 18z)."""
     if rows is None:
         return ["STOP  short-range save: could not read shortrange/ on the season archive"], ["short-range save"]
     if rows == NOT_STARTED:
@@ -240,6 +243,8 @@ def check_shortrange(rows, now, limit=SHORTRANGE_LIMIT_H):
     for r in rows:
         held.setdefault((r["model"], r["run_utc"]), set()).add(
             (r["site"], r["point"], int(r["lead_start_h"]), int(r["lead_end_h"])))
+    last_run = datetime(srs.LAST.year, srs.LAST.month, srs.LAST.day, 18, tzinfo=timezone.utc)
+    at = min(now, last_run + timedelta(hours=limit))
     lines, bad = [], []
     for model in ("nbm", "hrrr"):
         done = [run for (m, run), have in held.items() if m == model and have >= {
@@ -249,7 +254,7 @@ def check_shortrange(rows, now, limit=SHORTRANGE_LIMIT_H):
             bad.append(model)
             continue
         when = datetime.strptime(max(done), "%Y%m%d%H").replace(tzinfo=timezone.utc)
-        age = (now - when).total_seconds() / 3600
+        age = (at - when).total_seconds() / 3600
         ok = age <= limit
         lines.append(f"{'ok   ' if ok else 'STALE'} short-range save {model}: newest complete run {max(done)}, "
                      f"started {age:.1f} h ago (limit {limit} h)")
@@ -259,8 +264,9 @@ def check_shortrange(rows, now, limit=SHORTRANGE_LIMIT_H):
 
 
 def shortrange_wanted(now):
-    """False from the second day after the save's last run date (a save that dies on the last day still shows)."""
-    return now.date() <= srs.LAST + timedelta(days=1)
+    """True through 14 days after the save's last run date, when look 2 can last wait for a missing hour (a save that
+    stopped short of the end keeps showing until then); False after."""
+    return now.date() <= srs.LAST + timedelta(days=14)
 
 
 def gh(path, jq, tries=3):

@@ -187,8 +187,13 @@ lines, bad = check_shortrange(NOT_STARTED, parse("2026-12-24T23:59:00Z"))
 assert bad == [] and "not started" in lines[0]
 assert srbad(NOT_STARTED, "2026-12-25T00:00:00Z") == ["short-range save"]
 assert srbad([], "2026-12-22T04:40:00Z") == ["nbm", "hrrr"] and srbad(None, "2026-12-22T04:40:00Z") == ["short-range save"]
-# the save's last run date is Apr 30 2027: checked through May 1, off after
-assert shortrange_wanted(parse("2027-05-01T16:40:00Z")) and not shortrange_wanted(parse("2027-05-02T04:40:00Z"))
+# the save's last run is Apr 30 2027 18z: ages stop growing 24 h after it, so a complete one stays ok and an older one
+# stays STALE; checked through May 14, off after
+for when in ("2027-05-01T18:01:00Z", "2027-05-01T23:50:00Z", "2027-05-10T12:00:00Z"):
+    assert srbad(sr(["2027043018"]), when) == [], when
+for when in ("2027-05-01T18:01:00Z", "2027-05-10T12:00:00Z"):
+    assert srbad(sr(["2027043012"]), when) == ["nbm", "hrrr"], when
+assert shortrange_wanted(parse("2027-05-14T23:59:00Z")) and not shortrange_wanted(parse("2027-05-15T00:00:00Z"))
 # reading the branch: folder missing is told from branch unreadable, and only the newest day files are read
 real_gh, asked = cf.gh, []
 

@@ -96,7 +96,7 @@ was `fetched` more than 26 h ago or its time cannot be read (the job publishes e
 PR exists after the 12th (from Jan 2027) in a month whose snapshot needed action (or a `First reading: scorecard slices` PR when it says due, and from May 4 2027), or when an ensemble model
 saved fewer runs than its cadence to `runs-<season>` on both of the last two finished UTC days (4 a day for IFS, AIFS and GEFS,
 3 for AIGEFS, 2 for WeatherNext 2; evidence beside `CADENCE` in the script; it clears after one full day), or when fewer than half the Utah RRFS charts verified in each of the last two runs read, or none was read for 54 h, or when the newest complete NBM
-or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or that folder is missing ("not started" until Dec 25 2026; off after May 1 2027). Each cron-job.org
+or HRRR run in `shortrange/` on `runs-<season>` started more than 24 h ago, or that folder is missing ("not started" until Dec 25 2026; after the save's last run, Apr 30 18z, ages stop at 24 h past it; off after May 14 2027). Each cron-job.org
 job's History page shows every dispatch and GitHub's answer (204 = accepted).
 
 **Data-branch guard (Dec 14):** `flow`, `obs`, `plumes` and `climo` are each one force-pushed commit, rebuilt from
