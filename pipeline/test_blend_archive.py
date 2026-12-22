@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for blend_archive_fetch.py on synthetic inputs. No network, no pygrib, no pytest needed.
+"""Checks for blend_archive_fetch.py on synthetic inputs. No network, no pygrib, no pytest needed (numpy is).
 Run from anywhere: python3 pipeline/test_blend_archive.py   (exits 1 on the first failure)"""
 import datetime as dt
 import pathlib
@@ -422,6 +422,240 @@ def test_asnow_date_range():
         finally:
             b.fetch_asnow_day = orig
         assert calls == [dt.date(2025, 12, 9) + dt.timedelta(days=k) for k in range(7)], calls
+
+
+# ---------------------------------------------------------------- asnow1h (chosen cycles, 1 h periods, a points file)
+NOW = dt.datetime(2024, 2, 17, 3)  # the clock the asnow1h tests run at
+
+
+class HourlyBucket(AsnowBucket):
+    """As AsnowBucket, with whole runs absent (gone: (YYYYMMDD, cycle)); any record read must be a 1 h one."""
+
+    def __init__(self, gone=(), **kw):
+        super().__init__(**kw)
+        self.gone = set(gone)
+
+    def __call__(self, req):
+        url = req.full_url
+        if (url.split("blend.")[1][:8], url.split("/")[-3]) in self.gone:
+            self.calls.append(url)
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        data = super().__call__(req)
+        if not url.endswith(".idx"):
+            a, z = map(int, data.decode().split("-"))
+            assert z - a == 1, "only 1 h periods are read"
+        return data
+
+    def grib(self):
+        return [u for u in self.calls if not u.endswith(".idx")]
+
+
+def hourly_decoder(msg, run, a, z, grid):
+    assert msg.decode() == f"{a}-{z}"
+    grid.points = {s["code"]: {"km": 1.0, "lat": 1.0, "lon": 2.0} for s in grid.sites}
+    return {s["code"]: z / 1000 + run.hour / 1e5 for s in grid.sites}
+
+
+def run_1h(d, bucket, *extra, cmd="fetch", points=SITES, now=NOW):
+    """Run the command line in folder d against a fake bucket at a fixed clock; returns what it printed."""
+    import contextlib
+    import io
+    import json
+    pts = pathlib.Path(d) / "points.json"
+    pts.write_text(json.dumps(points))
+    oc, od, on = b.Client, b.asnow_decode, b.utcnow
+    b.Client = lambda threads=2: oc(threads=threads, retries=1, opener=bucket)
+    b.asnow_decode, b.utcnow = hourly_decoder, lambda: now
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            b.main([cmd, *(["--product", "asnow1h", "--data", d] if cmd == "fetch" else []), "--points", str(pts), *extra])
+    finally:
+        b.Client, b.asnow_decode, b.utcnow = oc, od, on
+    return out.getvalue()
+
+
+def files_1h(d):
+    root = pathlib.Path(d) / "blend"
+    return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def rejects(fn, *exc):
+    try:
+        fn()
+    except exc:
+        return True
+    return False
+
+
+def test_1h_periods_and_runs():
+    """Periods follow the max lead whatever the cycle; runs come from a season, a cut season or a plain range, and
+    none that has not started yet."""
+    assert b.hourly_periods(3) == ((0, 1), (1, 2), (2, 3))
+    assert len(b.hourly_periods(24)) == 24 and b.hourly_periods(36)[-1] == (35, 36)
+    assert rejects(lambda: b.hourly_periods(37), ValueError) and rejects(lambda: b.hourly_periods(0), ValueError)
+    assert b.parse_cycles("00,12, 18") == ["00", "12", "18"]
+    for bad in ("", "24", "6", "12,12"):
+        assert rejects(lambda: b.parse_cycles(bad), ValueError), bad
+    late = dt.datetime(2030, 1, 1)
+    full = b.select_runs(["18", "00"], season="2023-24", now=late)
+    assert len(full) == 182 * 2 and full[:2] == [("2023-24", dt.date(2023, 11, 1), "00"), ("2023-24", dt.date(2023, 11, 1), "18")]
+    assert len(b.select_runs(["12"], season="2023-24", first="2024-04-29", last="2024-05-09", now=late)) == 2
+    live = b.select_runs(["06", "12"], first="2026-12-14", now=dt.datetime(2026, 12, 16, 8))
+    assert [(d.day, c) for _, d, c in live] == [(14, "06"), (14, "12"), (15, "06"), (15, "12"), (16, "06")], live
+    assert {s for s, _, _ in live} == {"2026-27"}
+    assert b.season_of(dt.date(2026, 10, 5)) == "2026-27" and b.season_of(dt.date(2027, 4, 30)) == "2026-27"
+    assert rejects(lambda: b.select_runs(["12"], now=late), ValueError)
+
+
+def test_1h_points_file():
+    """research/nbm_points.json is exactly what its two homes give: HRRR's resort and stake points, then flow.json's."""
+    import json
+    read = lambda *p: json.loads(HERE.parent.joinpath(*p).read_text(encoding="utf-8"))  # noqa: E731
+    built = b.build_points(read("research", "hrrr_points.json"), read("pipeline", "flow.json"))
+    f = HERE.parent / "research" / "nbm_points.json"
+    assert f.read_text(encoding="utf-8") == b.points_text(built), "run: python3 pipeline/blend_archive_fetch.py points"
+    pts = b.load_points(f)
+    assert len(pts) == 20 and [p["code"] for p in pts[-8:]] == [s["code"] for s in read("pipeline", "flow.json")["sites"]]
+    assert sum(p["code"].startswith("R-") for p in pts) == 11 and "CLN-STAKE" in {p["code"] for p in pts}
+    with tempfile.TemporaryDirectory() as d:
+        dup = pathlib.Path(d) / "p.json"
+        dup.write_text(json.dumps([SITES[0], SITES[0]]))
+        assert rejects(lambda: b.load_points(dup), ValueError)
+
+
+def test_1h_nearest_grid_point():
+    """A point is read at the nearest grid point, and the distance to it is in the row."""
+    import numpy as np
+
+    class Msg(dict):
+        def latlons(self):
+            return np.array([[40.0, 40.0], [40.1, 40.1]]), np.array([[248.0, 249.0], [248.0, 249.0]])
+    msg = Msg(Nx=2, Ny=2, latitudeOfFirstGridPointInDegrees=40.0, longitudeOfFirstGridPointInDegrees=248.0)
+    grid = b.Grid([{"code": "P", "lat": 40.09, "lon": -111.0}])
+    field = np.array([[1.0, 2.0], [3.0, 4.0]])
+
+    def dec(m, run, a, z, g):
+        return {c: float(field[p["ij"]]) for c, p in g.locate(msg).items()}
+    _, cyc, _, rows, _ = b.fetch_asnow_day(asnow_client(HourlyBucket()), DAY, grid, dec, "18", ((0, 1),))
+    assert rows == [["2024-02-15", "18", "P", "0", "1", "1", "2024-02-15T18Z", "2024-02-15T19Z", "4.000000", "m", "1.11"]], rows
+
+
+def test_1h_missing_run_counted_not_replaced():
+    """A missing 12z run is a no_run line in 12z's files; no other cycle's rows are filed there, nothing is filled."""
+    with tempfile.TemporaryDirectory() as d:
+        bucket = HourlyBucket(gone={("20240215", "12")})
+        run_1h(d, bucket, "--cycles", "00,12", "--max-lead", "3", "--first", "2024-02-15", "--last", "2024-02-16")
+        f = files_1h(d)
+        assert set(f) == {f"asnow1h/{c}z/2023-24{x}" for c in ("00", "12") for x in (".csv", "-log.csv", "-missing.csv", "-stats.json")}
+        rows = [r.split(",") for r in f["asnow1h/12z/2023-24.csv"].decode().splitlines()[1:]]
+        assert len(rows) == 3 * 2 and {(r[0], r[1]) for r in rows} == {("2024-02-16", "12")}, rows
+        assert f["asnow1h/12z/2023-24-missing.csv"].decode().splitlines()[1:] == ["2024-02-15,no_run,,,"]
+        assert f["asnow1h/12z/2023-24-log.csv"].decode().splitlines()[1:] == ["2024-02-15,gap,,no_run 1"]
+        assert len(f["asnow1h/00z/2023-24.csv"].decode().splitlines()) == 1 + 2 * 3 * 2
+        assert f["asnow1h/00z/2023-24-missing.csv"].decode().splitlines()[1:] == []
+
+
+def test_1h_rerun():
+    """A complete run is not asked for again and an unchanged rerun writes nothing; a missing one is retried; only the
+    lacking periods are read; a retry never removes a row; the result is the same as one clean pull."""
+    sel = ("--cycles", "12", "--first", "2024-02-15", "--last", "2024-02-16")
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as clean:
+        run_1h(d, HourlyBucket(gone={("20240215", "12")}, no_file={3}), *sel, "--max-lead", "3")
+        before = files_1h(d)
+        same = HourlyBucket(gone={("20240215", "12")}, no_file={3})
+        run_1h(d, same, *sel, "--max-lead", "3")
+        assert files_1h(d) == before and same.grib() == [] and len(same.calls) == 3 + 1, same.calls
+        full = HourlyBucket()
+        run_1h(d, full, *sel, "--max-lead", "3")
+        assert len(full.calls) == 2 * 3 + 2 * 1, full.calls  # the whole missing run, one hour of the other
+        done = files_1h(d)
+        again = HourlyBucket()
+        run_1h(d, again, *sel, "--max-lead", "3")
+        assert again.calls == [] and files_1h(d) == done
+        run_1h(d, HourlyBucket(gone={("20240215", "12"), ("20240216", "12")}), *sel, "--max-lead", "5")
+        name = "asnow1h/12z/2023-24"
+        assert files_1h(d)[name + ".csv"] == done[name + ".csv"]
+        assert files_1h(d)[name + "-missing.csv"].decode().splitlines()[1] == "2024-02-15,no_file,3,4,"
+        run_1h(d, HourlyBucket(), *sel, "--max-lead", "5")
+        run_1h(clean, HourlyBucket(), *sel, "--max-lead", "5")
+        for x in (".csv", "-log.csv", "-missing.csv"):
+            assert files_1h(d)[name + x] == files_1h(clean)[name + x], x
+        extra = HourlyBucket()  # a new point is read for the stored days; a moved one is refused
+        run_1h(d, extra, *sel, "--max-lead", "5", points=SITES + [{"code": "CCC", "lat": 41.0, "lon": -111.0}])
+        assert len(extra.grib()) == 10 and len(files_1h(d)[name + ".csv"].splitlines()) == 1 + 2 * 5 * 3
+        assert rejects(lambda: run_1h(d, HourlyBucket(), *sel, points=[{**SITES[0], "lat": 40.1}]), SystemExit)
+
+
+def test_1h_size_reads_no_grib():
+    """size asks for .idx files only, and its requests and bytes are those of the fetch it describes."""
+    sel = ("--cycles", "00,12", "--max-lead", "6", "--first", "2024-02-15", "--last", "2024-02-16")
+    kw = {"gone": {("20240215", "12")}, "drop": {(4, 5)}}
+    seen = []
+
+    class Fixed(HourlyBucket):  # record bytes as long as the .idx says
+        def __call__(self, req):
+            data = super().__call__(req)
+            r = req.get_header("Range")
+            if r:
+                a, z = map(int, r.split("=")[1].split("-"))
+                seen.append(z - a + 1)
+            else:
+                seen.append(len(data))
+            return data
+    with tempfile.TemporaryDirectory() as d:
+        bucket = HourlyBucket(**kw)
+        text = run_1h(d, bucket, *sel, cmd="size")
+        assert bucket.grib() == [] and len(bucket.calls) == 4 * 6 and not (pathlib.Path(d) / "blend").exists()
+        real = Fixed(**kw)
+        run_1h(d, real, *sel)
+        assert f"total: 4 runs, {len(real.calls)} requests, {sum(seen) / 1e9:.2f} GB" in text, (text, len(real.calls), sum(seen))
+        assert "2024-02-15 12z no_run\n" in text and "2024-02-16 12z no_record f005\n" in text, text
+        got = b.size_run(asnow_client(HourlyBucket()), DAY, "00", b.hourly_periods(2))
+        idx = sum(len(asnow_idx("2024021500", h)) for h in (1, 2))
+        assert got["requests"] == 4 and got["bytes"] == idx + (10 ** 7 - 13) + (10 ** 7 - 10023), got
+        few = HourlyBucket()
+        text = run_1h(d, few, "--cycles", "12", "--max-lead", "2", "--season", "2022-23", "--sample", "3", cmd="size")
+        assert len(few.calls) == 3 * 2 and "total: 181 runs, 724 requests" in text and "estimate" in text, text
+    assert b.sample_days(range(10), 0) == list(range(10)) and b.sample_days(range(9), 3) == [1, 4, 7]
+
+
+def test_1h_leaves_other_products_alone():
+    """The new files are not read as another product's: blend_score's one-site-list check still passes, and the
+    README is unchanged but for the new section. The other products refuse asnow1h's options."""
+    import json
+    import blend_score
+    with tempfile.TemporaryDirectory() as d:
+        s = b.Store(d, "core", "2023-24")
+        s.stats["grid_points"] = {"AAA": {"km": 1.0, "lat": 40.0, "lon": -111.0}}
+        s.write()
+        b.main(["readme", "--data", d])
+        old, gp = files_1h(d)["README.md"].decode(), blend_score.grid_points(pathlib.Path(d))
+        run_1h(d, HourlyBucket(), "--cycles", "12", "--max-lead", "2", "--first", "2024-02-15")
+        b.main(["readme", "--data", d])
+        assert blend_score.grid_points(pathlib.Path(d)) == gp and set(gp) == {"AAA"}
+        new = files_1h(d)["README.md"].decode()
+        assert new.startswith(old) and "## `asnow1h/" in new and "| 12z | 2023-24 | 2 | 0 | 0 | 8 | 8 |" in new, new[len(old):]
+        flow = pathlib.Path(d) / "flow.json"
+        flow.write_text(json.dumps({"sites": SITES}))
+        import contextlib
+        import io
+        with contextlib.redirect_stderr(io.StringIO()):
+            for bad in (["--season", "2023-24", "--sites", str(flow), "--cycles", "12"], ["--sites", str(flow)], ["--season", "2023-24"]):
+                assert rejects(lambda: b.main(["fetch", "--product", "asnow", "--data", d, *bad]), SystemExit), bad
+
+
+def test_1h_failures():
+    """A run that errors is not stored; when every run errors the command exits non-zero."""
+    def broken(req):
+        raise urllib.error.HTTPError(req.full_url, 503, "Slow Down", {}, None)
+    with tempfile.TemporaryDirectory() as d:
+        sleep, b.time.sleep = b.time.sleep, lambda *_: None
+        try:
+            assert rejects(lambda: run_1h(d, broken, "--cycles", "12", "--max-lead", "2", "--first", "2024-02-15"), SystemExit)
+        finally:
+            b.time.sleep = sleep
+        assert not (pathlib.Path(d) / "blend").exists()
 
 
 def test_existing_products_unchanged():

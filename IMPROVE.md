@@ -14,12 +14,16 @@ process, advocate.
   no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
   morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
   numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
-- [accuracy] **NBM is read 6 to 8 km from three Colorado resorts, and nothing printed says so.** `pipeline/flow.json`'s points
-  for Copper (CO070, Vail Pass, 7.3 km), Arapahoe Basin (SCEC2, Eisenhower Tunnel east portal, 6.4 km) and Winter Park (CABTP,
-  Berthoud Pass, 8.4 km) are not the resorts; `grid_km` measures to those points, so it reads under 1.5 km (PR 113 review;
-  `research-data` `hrrr-score/nbm-shape.md`). Every NBM number a brief or the scorecard sets beside those resorts' reports is
-  for another spot. Proposal: print the distance wherever NBM is paired with a resort report, and decide with Aybars whether
-  the live NBM lane should read the resort points (the HRRR points in `research/hrrr_points.json`). (Claude, Dec 22)
+- [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
+  Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
+  (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
+  plume site; the Utah RRFS plume is drawn there and can't move, so add the resort as a second saved point, as `SMASS-plume` is;
+  (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
+  sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
+  the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
+  past NWS grid at those points is stored; (4) water: Winter Park's gauge (Berthoud Summit) is by the plume site, so its NBM
+  water is now read ~8 km from the gauge, and its Blend rows leave the RRFS same-day pairing. Proposal: (1) first, then
+  decide with Aybars whether NBM water is also kept at the plume site. (Claude, Dec 22)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
