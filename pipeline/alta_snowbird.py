@@ -240,12 +240,17 @@ def kind_lines(rows, wrows, n=N_BOOT):
 
 def after_lines(rows, wrows, stake_snow):
     """Added after the results were seen: descriptions only, they change no outcome."""
-    out = ["| Mornings averaging | Mornings | Within 1\" | 3\"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta |", "|---|---|---|---|---|"]
+    share = lambda rs: f"{sum(r['s'] for r in rs) / sum(r['a'] for r in rs):.2f}"  # noqa: E731
+    out = ["| Mornings averaging | Mornings | Within 1\" | 3\"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta | ... without missed reports |", "|---|---|---|---|---|---|"]
     for lab, lo, hi in (('1" to under 3"', 2, 6), ('3" to under 6"', 6, 12), ('6" to under 12"', 12, 24), ('12"+', 24, 999)):
         rs = [r for r in rows if lo <= r["a"] + r["s"] < hi]
         up, dn = sum(r["a"] - r["s"] >= 3 for r in rs), sum(r["s"] - r["a"] >= 3 for r in rs)
         near = sum(abs(r["a"] - r["s"]) <= 1 for r in rs)
-        out.append(f"| {lab} | {len(rs)} | {near} | {up + dn} ({up} / {dn}) | {sum(r['s'] for r in rs) / sum(r['a'] for r in rs):.2f} |")
+        out.append(f"| {lab} | {len(rs)} | {near} | {up + dn} ({up} / {dn}) | {share(rs)} | {share([r for r in rs if not missed(r)])} |")
+    clean = [r for r in rows if not missed(r)]
+    ct = [v for v in storm_totals(clean).values() if v[0] + v[1] >= 8]
+    out += ["", f'Without missed reports: {len(clean)} mornings, {sum(abs(r["a"] - r["s"]) >= 3 for r in clean)} of them 3"+ apart, '
+            f"Snowbird {share(clean)} per inch at Alta; {len(ct)} storms 4\"+, {sum(real(*v[:2]) for v in ct)} with a real difference."]
     big = [r for r in rows if abs(r["a"] - r["s"]) >= 3]
     tot = storm_totals(rows)
     kept = sum(abs(tot[r["storm"]][0] - tot[r["storm"]][1]) >= 3 and (tot[r["storm"]][0] > tot[r["storm"]][1]) == (r["a"] > r["s"]) for r in big)

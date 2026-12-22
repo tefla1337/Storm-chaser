@@ -2891,8 +2891,8 @@ and they did. The third needs 2024-25 board numbers we do not have; the proposal
 winters"). **This changes nothing today.** The line "no brief says HRRR or the average beats NBM" holds.
 
 ## Alta against Snowbird: when do they get different snow? (PLAN §13; Dec 22 2026)
-**What it changes for Aybars: nothing in how we forecast. Expect the same snow at both, and pick between them on terrain, wind holds and the road, not on
-a forecast difference.** No kind of weather tested was shown to favor one side. Rules fixed at 53c6db8, before the two records were set beside each other; ten kinds tried, none shown, one lead.
+**What it changes for Aybars: nothing in how we forecast. The two usually report about the same, though one morning in six they are 3"+ apart, and we found nothing
+that says ahead of time which way. So pick between them on terrain, wind holds and the road.** No kind of weather tested was shown to favor one side. Rules fixed at 53c6db8, before the two records were set beside each other; ten kinds tried, none shown, one lead.
 Both numbers are the resorts' own reports from one stake each. Run: `pipeline/alta_snowbird.py DATA --after`.
 
 **1. How often and how much (description).** Over six winters the two total within 2% of each other. In 93 storms averaging 4"+, the totals were 1" apart in the
@@ -2910,18 +2910,20 @@ middle storm and 6"+ apart in one in ten; 9 of 93 met the rule for a real differ
 
 By size of morning (table and count added after the results were seen):
 
-| Mornings averaging | Mornings | Within 1" | 3"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta |
-|---|---|---|---|---|
-| 1" to under 3" | 94 | 74 | 10 (8 / 2) | 0.82 |
-| 3" to under 6" | 76 | 57 | 10 (6 / 4) | 0.96 |
-| 6" to under 12" | 87 | 59 | 17 (7 / 10) | 1.00 |
-| 12"+ | 75 | 46 | 17 (10 / 7) | 1.00 |
+| Mornings averaging | Mornings | Within 1" | 3"+ apart (Alta / Snowbird more) | Snowbird per inch at Alta | ... without missed reports |
+|---|---|---|---|---|---|
+| 1" to under 3" | 94 | 74 | 10 (8 / 2) | 0.82 | 0.90 |
+| 3" to under 6" | 76 | 57 | 10 (6 / 4) | 0.96 | 0.96 |
+| 6" to under 12" | 87 | 59 | 17 (7 / 10) | 1.00 | 1.00 |
+| 12"+ | 75 | 46 | 17 (10 / 7) | 1.00 | 1.00 |
 
 - On mornings averaging 6"+ (n=162), 105 were within 1" and 34, about one in five, were 3"+ apart: 17 for each resort.
 - Those gaps are mostly not the clock: 40 of the 54 mornings 3"+ apart sit in a storm whose totals are still 3"+ apart the same way.
-- February 2021 is out (Snowbird's dates fit Alta's a day off; the week around Alta's known bad days). Three mornings of 332 look like a missed report.
+- February 2021 is out by the slipped-dates rule. The fault is on Alta's side: its known bad days (Feb 13 to 18) are what trip the rule. Dropping only those days would give 345 mornings and 97 storms, 11
+  of them real differences (5 Alta, 6 Snowbird; the reviewer's count).
+- Three mornings of 332 look like a missed report, all at Snowbird. Without them: 329 mornings, 51 of them 3"+ apart, Snowbird 0.99" per inch at Alta, and the same 9 storms of 93.
 
-**2. Which weather (290 mornings, five winters).** Over 1.00 leans Snowbird, under leans Alta.
+**2. Which weather (290 mornings, five winters; a test by §13's rules, with no finding).** Over 1.00 leans Snowbird, under leans Alta.
 
 | Kind | Mornings / storms | Index | 95% | 99.5% | No missed reports | Water | Winters | Outcome |
 |---|---|---|---|---|---|---|---|---|
@@ -2936,10 +2938,11 @@ By size of morning (table and count added after the results were seen):
 | front passed | 47 / 44 | 0.99 | 0.93 to 1.06 | 0.90 to 1.10 | 0.99 | 0.92 | 21-22 0.91, 22-23 1.00, 23-24 1.10, 24-25 0.95, 25-26 1.02 | not shown |
 | 6"+ mornings | 151 / 73 | 1.18 | 1.05 to 1.30 | 1.00 to 1.35 | 1.12 | 0.81 | 21-22 1.16, 22-23 1.28, 23-24 1.07, 24-25 1.17, 25-26 1.15 | lead |
 
-- **Direction, wind speed, a front passing: not shown.** Every 95% range sits between 0.89 and 1.12, so a lean of more than about an eighth in any of them is unlikely. Smaller ones are possible.
+- **Direction, wind speed, a front passing: not shown.** Every 95% range sits between 0.89 and 1.12, so on these reports a lean of more than about an eighth in any of these is unlikely; smaller ones are possible.
+  The ranges do not cover which Alta number is used: with the Collins stake's daily record (after the look), "front passed" goes from 0.99 to 1.08.
 - **North flow (n=38 mornings, 30 storms):** the playbook's one-case note that shallow northerly flow favors Snowbird points the same way here (1.05, water 1.11) but is not shown.
 - **Cold (n=105):** 1.07, under the 10% bar, though clear of 1.00 at 95%. It turns to 0.94 when Alta's report is replaced by the Collins stake's daily record (after the look), so it hangs on which Alta number is used.
-- **6"+ mornings, the lead, is about small mornings.** Snowbird reports 0.82" per inch at Alta on mornings averaging under 3", and 1.00 from 6" up. Water goes the other way (0.81). It does not say Snowbird gets more in big storms.
+- **6"+ mornings, the lead, is about small mornings.** Snowbird reports 0.82" per inch at Alta on mornings averaging under 3" (0.90 without missed reports), and 1.00 from 6" up. Water goes the other way (0.81). It does not say Snowbird gets more in big storms.
 - **The real-difference storms share no pattern:** the five with wind are Alta W, W, W; Snowbird NW, SW. Too few to read.
 
 **What this cannot see.** Two stakes, not two mountains: Mineral Basin or upper Alta could differ. Snowbird's stake place and hour are unconfirmed. Lake bands and flow below
