@@ -62,10 +62,12 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **The SNOTEL fetch sometimes hangs until the obs job's 10-minute limit cancels it.** 3 runs cancelled in `Fetch
-  SNOTEL` Dec 14–17 with no error line (`get_json`'s 120 s socket timeout never trips on a trickle); 6 of 55 `obs`
-  runs (all since Dec 11) were cancelled through Dec 21 01:10Z, all six in `Fetch SNOTEL`. Proposal (light review): a hard total
-  deadline per request (e.g. a thread, give up after 90 s) and print the station, so a hang becomes a logged retry. (Claude, Dec 17)
+- [build] **A SNOTEL outage would not trip the freshness check.** When the fetch gets no data, `fetch_obs.py` leaves the
+  observations as they are and exits 0 so the scorer still runs; the job then commits, and `check_freshness.py` reads that
+  commit's time as fresh. Only a warning in the job log and the "Fetched" time on `obs.md` show it. Proposal: the
+  freshness check also reads the newest snapshot's `fetched` time on `obs`; light review. (Claude, Dec 21) Deferred from PR
+  103's review: the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run
+  on alternate days; 90 s a try may cut off a slow but complete answer.
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
   `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
   Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
@@ -198,13 +200,6 @@ process, advocate.
 - [accuracy] **`ROADMAP.md` §3 season check: open points.** The pooled test for share cells (parked, Aybars Dec 19); how
   the six-season pool meets the range test's version-by-version rule (Aybars picks); per-season counts are a recount
   outside the scorers: print them from `blend_score.py` and `leadtime_score.py` in one small PR. (Claude, Dec 17–18)
-- [process] **The flow fetcher dropped every late-landing ensemble run for days with no alarm.** PR 86 (merged
-  Dec 21, a4df046) found the ensemble request lacked `past_days`, so AIGEFS 12z/18z and IFS/AIFS 18z were dropped
-  from Dec 19 18z on, and `pipeline/README.md` documented "18z is usually missed" as normal; nothing showed in
-  `sites_missing` because a dropped run is never stored. PR 86's stale-run flag fires only when a model's newest
-  run is old, so a lane that skips some runs every day while saving others stays silent. Proposal: the freshness
-  check also counts runs saved per model per day against the expected cadence and flags a shortfall two days
-  running; light review. (Claude, Dec 21)
 - [accuracy] **The 6" grade counts yesterday's lift-hours snow; his priority is what fell after the lifts closed.** Aybars
   (Dec 21): snow on the morning report, "after lifts closed the day before but before lifts started the next day". The
   Decision log's 6" grade uses each stake's 24 h to the report. Steamboat summit's own split: Dec 15, 8" with 6" since
@@ -223,6 +218,10 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 21: [build] SNOTEL fetch hung until the job limit (6 of 60 runs) → 90 s a try, 6 minutes in all, logged by request; a lost
+  daily or hourly request no longer blanks good observations, as it did Dec 20 22:05Z (`pipeline/fetch_obs.py`).
+- Dec 21: [process] Late ensemble runs dropped with no alarm → `check_freshness.py` counts runs saved per model per day.
+- Dec 21: [build] Test dates that could age out (after PR 79) → every test file passes with the clock 3 to 400 days ahead; nothing to fix.
 - Dec 21: [accuracy] The brief worked out the band and odds by hand (Dec 20 A-Basin left out 18" 5%) → the scan pastes `python3 pipeline/band_score.py --issued <today>` (`pipeline/SCAN.md` Write; branch `build/brief-odds-by-code`).
 - Dec 21: [process] Verifications depended on someone remembering to schedule them → the scan's write step adds the
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
