@@ -324,6 +324,8 @@ process, advocate.
   to April 2024 only (University of Utah Hive), so it meets same-hour HRRR and NBM in two seasons, 2022-23 and 2023-24:
   too few for a reading (§10 needs three), enough to check the storm-nights test's daytime estimate at Alta (PR 128).
   The 2024-25 and 2025-26 boards, from the university or Alta, would make it a test of its own. (Claude, Dec 22)
+- [accuracy] **Alta's own two records differ enough to flip a small weather lean.** *Evidence:* the cold-morning index in `research/backtest.md`, "Alta against Snowbird", is 1.07 with
+  Alta's report and 0.94 with the Collins stake's daily record, on the same mornings. *Proposal:* any Alta result under about 10% is checked with both before it is worded as a lean. (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
