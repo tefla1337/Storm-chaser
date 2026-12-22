@@ -10,6 +10,10 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Wind claims at one mountain have used up the archive.** *Evidence:* of six claims tried on 2021-26, one passed, one was too thin; a real 25% miss would have
+  passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §14), 7 to 21 for A1 (§12). Each round costs a design, a scorer and a review for an answer that is usually "not shown". *Proposal:*
+  no new single-site wind claim unless its counts and invented-report power are worked out first and a 25% miss passes at least half the time; spend the effort on this winter's v5 rows. (Claude, Dec 22)
+
 - [accuracy] **The brief's ensemble family amounts between two mornings are read by eye, and Jackson's Christmas ones were wrong.**
   *Evidence:* the American family for reports Dec 25-27 was logged as 10", 11.5" and 12" on Dec 20, 21 and 22; the saved pixel readings give
   13.4", 14.4" and 17.6". On Dec 22 the snow was put in the wrong day (Sunday to Monday logged ~9", was 4.8"). Dec 22's SKIP cited "both

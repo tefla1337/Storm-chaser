@@ -1793,6 +1793,7 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 **What a pass allows:** a proposal to Aybars, as in §12. No multiplier; nothing in `playbook/` changes here.
 **Built in** `pipeline/flow_claims_alta2.py`: `counts` (never handed an amount) and `score`, which refuses without `--reviewed`. Tests: `pipeline/test_flow_claims_alta2.py`, invented data.
 **Order of work:** (1) this design and the code reviewed; (2) `score --reviewed`; (3) the reading, `research/backtest.md`, "Two more Alta flow claims".
+**Done Dec 22:** scored at 4238d17; A2 not shown; A4 NBM too high on the day, not over whole storms.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -1807,4 +1808,4 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
-9. Added Dec 22: §14's two more Alta flow claims (design and code reviewed first, then the score and its reading).
+9. Done Dec 22: §14's two more Alta flow claims (`research/backtest.md`, "Two more Alta flow claims").
