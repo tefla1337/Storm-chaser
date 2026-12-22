@@ -12,3 +12,4 @@
 kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,did,where,worth,note
 call,2026-12-21,17:32,Colorado,CABTP,SMASS,2026-12-22,2026-12-22,2026-12-22,GO,medium,3,m1,opus-5.5/afternoon,,,,afternoon look: lean Winter Park over Snowmass; row added 17:42 MT (the look wrote none)
 call,2026-12-21,17:32,Jackson,JHRV,,2026-12-25,2026-12-26,,WATCH,low,2,m1,opus-5.5/afternoon,,,,Christmas; decide Tue 12/22 morning; row added 17:42 MT (the look wrote none)
+call,2026-12-22,10:55,Jackson,JHRV,,2026-12-25,2026-12-27,,SKIP,medium,2,m5,opus-5.5/scan,,,,Christmas Tier 2 trip saved: ~12in at the bowl Fri-Sun and ~15in Dec 25-28 vs the 18-20in bar; warm-up Mon-Tue after; Dec 30-Jan 4 the better target
