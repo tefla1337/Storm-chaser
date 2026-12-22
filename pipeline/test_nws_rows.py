@@ -6,6 +6,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -139,7 +140,7 @@ def test_total_needs_no_row_and_writes_nothing():
 
 
 def test_refuses_stale_and_missing():
-    old = snap("202612211711", grid("2026-12-21T12:00", ALTA, update="2026-12-21T02:00:00+00:00"))
+    old = snap("202612211621", grid("2026-12-21T12:00", ALTA, update="2026-12-21T02:00:00+00:00"))
     assert refused([old]) == "grid is STALE (15 h old)"                    # 15 h 28 min: over the 15 h limit
     assert n.window([old], "CLN", D22, D23, NOW.replace(minute=0)), "15 h exactly is not over it"
     now_partial = snap("202612211721", grid("2026-12-21T18:00", ALTA))
@@ -177,6 +178,120 @@ def test_write_appends_once_and_dry_run_does_not():
     r = list(csv.DictReader(text.splitlines()[1:]))[-1]
     assert (r["snow_ml"], r["snow_lo"], r["snow_hi"], r["water_ml"], r["conf"], r["writer"]) == ("13.1", "", "", "", "", "")
     assert "," not in r["note"] and r["note"].startswith(sf.GRID_STEPS)
+
+def test_a_grid_fetched_after_the_read_never_counts():
+    later = snap("202612211817", grid("2026-12-21T12:00", [9.0] * 16))
+    assert n.window([GOOD, later], "CLN", D22, D23, NOW)[0] == "13.1", "a later fetch never replaces the one held then"
+    assert refused([later]) == "no stored grid for this site", "nor fills a gap"
+    same_minute = snap("202612211728", grid("2026-12-21T12:00", [9.0] * 16))
+    assert n.window([GOOD, same_minute], "CLN", D22, D23, NOW.replace(second=59))[0] == "13.1"
+    assert n.window([GOOD, same_minute], "CLN", D22, D23, NOW.replace(minute=29))[0] == "72.0"
+
+
+TEXT = line("nws", note="NWS SLC point text today 6-10")
+DEC21 = dt.date(2026, 12, 21)
+MADE = dt.datetime(2026, 12, 22, 3, 0, tzinfo=UTC)
+
+
+def test_rebuild_makes_the_row_the_rule_gave_at_issue():
+    later = snap("202612220117", grid("2026-12-21T12:00", [9.0] * 16, update="2026-12-22T01:00:00+00:00"))
+    out, why = n.rebuild(log(line(), TEXT), [GOOD, later], DEC21, NOW, MADE)
+    ml, note = n.window([GOOD], "CLN", D22, D23, NOW)
+    normal = n.rows(log(line()), [GOOD], NOW)[0]
+    assert not why and len(out) == 1 and {**out[0], "note": note} == normal[0], "same row as the scan would have logged"
+    assert out[0]["issued"] == "2026-12-21" and out[0]["snow_ml"] == ml == "13.1"
+    assert out[0]["note"] == (f"{note}; rebuilt 2026-12-22T03:00Z as of the brief's issue 2026-12-21T17:28:00Z from grids "
+                              "fetched by then; replaces a text-period sum"), out[0]["note"]
+    assert sf.is_rebuilt(out[0]) and not sf.is_rebuilt(normal[0]) and "," not in out[0]["note"]
+
+
+def test_rebuild_refuses_and_skips():
+    def go(*lines, snaps=(GOOD,), day=DEC21):
+        return n.rebuild(log(*lines), list(snaps), day, NOW, MADE)
+    assert go(TEXT, line("nws", note="grid-steps x").replace("opus-5.5/scan", "")) == ([], []), "already rebuilt, and a tagged row is not a refusal"
+    assert go(line())[0] == [], "only windows an nws row was logged for"
+    assert go(line("nws", issued="2026-12-20"))[0] == [], "only that day's rows"
+    out, why = go(TEXT.replace("/scan", "/afternoon"))
+    assert out == [] and "written by opus-5.5/afternoon" in why[0]
+    out, why = go(TEXT, snaps=[snap("202612211817", GOOD[1]["sites"]["CLN"])])
+    assert out == [] and why == ["not rebuilt, 2026-12-21 CLN 2026-12-22..2026-12-23: no stored grid for this site"]
+    assert "holds every step" in go(line("nws", a="2026-12-25", b="2026-12-26"))[1][0]
+    for day in (dt.date(2026, 12, 17), D22):
+        try:
+            go(line("nws", issued=day.isoformat()), day=day)
+        except ValueError as e:
+            assert "not one of the days" in str(e)
+        else:
+            raise AssertionError(f"{day} was rebuilt")
+
+
+def test_rebuild_reads_the_issue_record_and_appends_once():
+    real = n.LOG
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "runs/nws").mkdir(parents=True)
+        (t / "briefs").mkdir()
+        (t / "runs/nws/202612211711.json").write_text(json.dumps(GOOD[1]))
+        (t / "runs/nws/202612211817.json").write_text(json.dumps(snap("", grid("2026-12-21T12:00", [9.0] * 16))[1]))
+        rec = t / "briefs/2026-12-21.inputs.json"
+        n.LOG = t / "forecasts.csv"
+        before = "# c\n" + HEAD + "\n" + line() + "\n" + TEXT + "\n"
+        n.LOG.write_text(before)
+
+        def run(*args):
+            e = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(e):
+                try:
+                    return n.main(["--flow", str(t), "--rebuild", "2026-12-21", *args], now=MADE), e.getvalue()
+                except SystemExit as x:
+                    return x.code, e.getvalue()
+        try:
+            code, err = run("--write")
+            assert code == 2 and "no issue record" in err
+            rec.write_text(json.dumps({"issued_utc": "2026-12-22T17:28:27Z"}))
+            code, err = run("--write")
+            assert code == 2 and "written on another day" in err
+            rec.write_text(json.dumps({"issued_utc": "2026-12-21T17:28:27Z"}))
+            for args in ((), ("--write",), ("--write",)):
+                assert run(*args)[0] == 0
+                assert n.LOG.read_text().startswith(before), "the original is never edited"
+                assert n.LOG.read_text().count(",nws,") == (2 if args else 1)
+        finally:
+            n.LOG = real
+        r = list(csv.DictReader((t / "forecasts.csv").read_text().splitlines()[1:]))[-1]
+    assert (r["issued"], r["snow_ml"], r["snow_lo"], r["writer"]) == ("2026-12-21", "13.1", "", "")
+    assert "as of the brief's issue 2026-12-21T17:28:27Z" in r["note"]
+
+
+def test_origin_rebuild_reads_flow_and_the_season_archive():
+    real, seen = n.js.snaps_from_origin, []
+
+    def fake(day, lane, branch="flow"):
+        seen.append((day, lane, branch))
+        return [("202612211017", "archive only")] if branch != "flow" else [GOOD]
+    n.js.snaps_from_origin = fake
+    try:
+        assert dict(n.snaps_as_of(NOW)) == {"202612211017": "archive only", GOOD[0]: GOOD[1]}
+    finally:
+        n.js.snaps_from_origin = real
+    assert sorted(seen) == [(DEC21, "nws", "flow"), (DEC21, "nws", "runs-2026-27")]
+
+
+def test_every_rebuilt_row_in_the_real_log():
+    """Offline: each names a fetch made by its brief's recorded instant, adds up, and stands beside an uncounted original."""
+    xs = [r for r in csv.DictReader(x for x in n.LOG.read_text(encoding="utf-8").splitlines() if not x.startswith("#"))
+          if r["source"] == "nws"]
+    key = lambda r: (r["issued"], r["site"], r["snow_from"], r["snow_to"])  # noqa: E731
+    old = {key(r) for r in xs if sf.rebuilt_day(dt.date.fromisoformat(r["issued"])) and not r["note"].startswith(sf.GRID_STEPS)}
+    new = [r for r in xs if sf.is_rebuilt(r)]
+    assert len({key(r) for r in new}) == len(new) and {key(r) for r in new} == old
+    for r in new:
+        asof = n.issue_instant(dt.date.fromisoformat(r["issued"]))
+        assert f"as of the brief's issue {asof:%Y-%m-%dT%H:%M:%SZ} " in r["note"], r
+        assert n.fetched_by(re.search(r"; fetch (\d{12})Z; ", r["note"])[1], asof), r
+        steps = re.search(r"; steps ([\d. ]+);", r["note"])[1].split()
+        a, b = (dt.date.fromisoformat(r[k]) for k in ("snow_from", "snow_to"))
+        assert len(steps) == len(n.needed(a, b)) and f"{sum(map(float, steps)):.1f}" == r["snow_ml"], r
 
 
 if __name__ == "__main__":

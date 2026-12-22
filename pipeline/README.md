@@ -77,7 +77,8 @@ step 4, "Expert rows"; scoring rules: the script's header): `opensnow`, `nws`, `
 block beside NBM, each with our slices on its own rows (same status and first-reading rule); snow only, paired
 with our row, never in our tallies or slices. `opensnow-model` rows are printed by `opensnow_row.py` from the page's Daily
 Forecast table (definition: its header). `nws` rows are made by `nws_rows.py --write` from the stored NWS grids' 6 h
-steps, the whole ~7 days (definition: its header); `--total SITE FIRST LAST` only prints one. Tests: `python3 pipeline/test_expert_rows.py`, `test_opensnow_row.py`, `test_nws_rows.py`.
+steps, the whole ~7 days (definition: its header); `--total SITE FIRST LAST` only prints one; `--rebuild DAY` (by hand, once, Dec 21) remade the Dec 18-21 rows that added up
+text periods, as of each brief's issue, from `flow` and `runs-<season>`. Tests: `python3 pipeline/test_expert_rows.py`, `test_opensnow_row.py`, `test_nws_rows.py`.
 
 **External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
 of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of
@@ -89,7 +90,8 @@ read/write) expires Dec 12 2027; it lives only in cron-job.org.
 **How to tell a job has stopped:** the `Data freshness check` workflow (`check_freshness.py`) fails, with
 GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
 the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`), 26 h
-(`obs`), 30 h (`experts`) or 35 days (`rules`; "not started" until Jan 9 2027), or when no `Monthly rules run YYYY-MM`
+(`obs`), 30 h (`experts`) or 35 days (`rules`; "not started" until Jan 9 2027), or when the newest SNOTEL snapshot on `obs`
+was `fetched` more than 26 h ago or its time cannot be read (the job publishes even with no data), or when no `Monthly rules run YYYY-MM`
 PR exists after the 12th (from Jan 2027) in a month whose snapshot needed action (or a `First reading: scorecard slices` PR when it says due, and from May 4 2027), or when an ensemble model
 saved fewer runs than its cadence to `runs-<season>` on both of the last two finished UTC days (4 a day for IFS, AIFS and GEFS,
 3 for AIGEFS, 2 for WeatherNext 2; evidence beside `CADENCE` in the script; it clears after one full day). Each cron-job.org
