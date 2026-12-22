@@ -280,9 +280,9 @@ process, advocate.
   `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
   rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
   read. (Claude, Dec 21)
-- [build] **The Utah RRFS test (PR 123) has three loose ends.** (1) `shortrange_save.yml` and the page step in `obs.yml` have
-  never run on GitHub: check the first run of each after the merge. (2) NBM's hourly snow is read by two fetchers,
-  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (3) Of the five
+- [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
+  (1) NBM's hourly snow is read by two fetchers,
+  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) Of the five
   test stakes only Steamboat's summit logs overnight snow, so "inside 12 hours" (`research/PLAN.md` §11) cannot be tested
   elsewhere. Proposal: log the overnight number each morning at all five wherever the resort prints one (the hours to
   settle first: the 6" grade item above). (Claude, Dec 22)
