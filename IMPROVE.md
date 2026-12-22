@@ -13,6 +13,11 @@ process, advocate.
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
+- [process] **The scan writes clock times it has not reached yet.** The Dec 22 brief was committed at 10:23 MT, but its Jackson SKIP in
+  `live/decisions.csv` says 10:55 and its road line says "~10:45 am (COtrip)". No grade moves today. It matters because a call's time decides
+  whether it beat the region's cutoff and which of two same-day calls is the later one, so a guessed time could file a morning call after the
+  afternoon's. Proposal: the scan takes `time` from `date`, and `pipeline/brief_check.py` prints MISS for a decisions row issued today with a time
+  later than now. The Dec 22 row stays as written (append only). (Claude, Dec 22)
 - [process] **The Tier 3 GO avalanche line (Dec 21) has no readable source in the scan.** *Evidence:* first GO under the rule, Dec 22: avalanche.state.co.us is a map-only page (its text has no zone ratings) and a guessed `api-proxy` products URL returned 404, so the brief said "unavailable" and `brief_check.py` flagged it. *Proposal:* in a working session, find the CAIC forecast feed the map loads (network panel), record the URL and one zone read in `pipeline/SCAN.md` §1 "At WATCH or higher", and test it from the built-in browser. Also: Claude in Chrome did not answer (Seth's Facebook unread, Dec 22); his site's newest post is Dec 18. (Claude, Dec 22)
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
   by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
