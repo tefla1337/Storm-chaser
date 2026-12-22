@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Snowmass is a day-trip pick only when it is going to be really good: "not worth the drive unless its going to be *really* good. That's a long day trip." The number for "really good" is still his to set. → `playbook/chase-rules.md` "Snowmass day trips"
 - A day-trip GO may rest on snow that falls while the lifts run, called a "storm day", with the brief saying the morning report will read low ("Yes, this is allowed, understanding the timing is important for me, though"). Leaving at noon is "fairly typical for a weekday ski" for him, so the timing is given before and after noon (Claude's way of doing it). → `playbook/chase-rules.md` "Storm days"
 - GEFS and ECMWF rows read from the Utah snow charts count only if that resort's chart is shown to have been up by 10:00 MT on the issue date, as for the Alta text rows (Claude's proposal; "got it. Merge it", PR 141). → `pipeline/score_forecasts.py` header, "Utah Snow Ensemble family means"
 - The daily scan's instructions are split now, not at the January review: the steps stay in `pipeline/SCAN.md`, the reasons and history move to a file the scan doesn't read, and no step changes (decision card "Split the daily scan's instructions next, so it skips fewer steps?", option "Start now"). → `pipeline/SCAN.md`, `pipeline/SCAN-NOTES.md`

@@ -14,7 +14,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 6. [Short-range trial](#short-range-guidance-trial): provisional call first, then the products.
 7. [Blind second forecast](#blind-second-forecast-tier-12-at-commit-only), before our own call.
 8. [Think](#2-think): [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes).
-9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert rows](#expert-rows), [expert-log rows](#expert-log); then [timing rows](#when-it-falls) (scaled from the logged total) and the [trial entry](#after-reading).
+9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total) and the [trial entry](#after-reading).
 10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
 11. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**, "Did you ski" line, **[spot-check](#spot-check)**.
 12. [The brief](#write-step-1-the-brief), with its [writing rules](#rules-for-the-writing) and a [Days line](#days-line) per region; [radar line](#write-step-2-radar-line).

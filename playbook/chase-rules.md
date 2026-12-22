@@ -33,6 +33,11 @@ A day-trip GO may rest on snow that falls while the lifts run (Aybars, Dec 22 20
   (Claude's default, not his words).
 - The grade is unchanged: the morning report first, the in-day snow beside it.
 
+## Snowmass day trips (Tier 3) `[yours]`
+Not worth the drive unless it is going to be really good: it is a long day trip (Aybars, Dec 22 2026). So a close call goes to Winter Park,
+Copper or A-Basin, and Snowmass is not named as the pick or the alternative for a day trip on a small edge. The number for "really good" is his to set
+(asked Dec 22); until then, say why the day clears it.
+
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
 2. **Too big:** so much snow and wind that terrain or roads stay closed while there.
