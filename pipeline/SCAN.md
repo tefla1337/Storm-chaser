@@ -31,7 +31,7 @@ Dec 11). The sections below give the details for each rung.
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (NBM by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
-    72 h table, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
+    a 6 h table through day 3, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
     and plume pages use (each page names its point), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
@@ -299,8 +299,9 @@ possibly great storm as a WATCH rather than filter it out.
 
 **An NWS total over several periods** comes only from the grid's 6 h steps, never from adding text periods (they print
 some steps twice). For any stored site and report mornings, before any row exists, out to about 7 days:
-`python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total. A
-single period may still be quoted as printed.
+`python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total. Late in the
+day it may add a second line, NOT THE NEWEST GRID, with the newer grid's PARTIAL total: quote the first with its issue
+time, and the partial only as partial. A single period may still be quoted as printed.
 
 **Rarity (for anything at WATCH or higher; Aybars, Dec 11, Dec 17 and Dec 20):** a simple read of how rare
 the cycle is in an average season, ski quality first. At a resort in the resort-window table the two parts
@@ -452,7 +453,8 @@ and say how close the match is.
      and it moves no number.
    - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6"").
    - **Days line, every region, every day** (Aybars, Dec 17 and 21): the next 3 days from the saved NWS page (`latest/nws.md`:
-     sky %, temperature, gusts, snow), then days 4–7 in words from its text periods. Name the best days and the ones to avoid,
+     sky %, temperature, gusts, snow), then days 4–7 in words from its text periods. Those carry no gusts: a "best" day there
+     either gives NBM's (`latest/nbm.md`, Max gust, in the *next* morning's row) or says "wind not checked". Name the best days and the ones to avoid,
      and why (sun, flat light, wind, cold). Flat light is our inference from sky % and snow: say "likely". It is a ski-day
      read, not a chase call. Colorado's is for the resorts its section names that day; with none, Winter Park (Berthoud point)
      for I-70, plus any place that clearly differs.
@@ -512,9 +514,9 @@ and say how close the match is.
    of morning D alone, the number the 6" grade reads: `source` = `system-day`, `start` = `end` = `snow_from` = `snow_to` =
    D, `snow_ml`, `snow_lo`, `snow_hi` set by judgment like any amount, water and `pw` blank, `method` and `writer` as below. Its
    most likely can't exceed that of a total holding the same morning. If our window is that one morning already, the
-   `system` row is this number: no second row. In the brief it stands beside the storm total ("Tuesday morning's report
-   alone: 1–5", most likely 2", …", from its `band_score.py` line). That report also counts lift hours of D−1: if a real share
-   falls then, say so. Snow while the lifts run on D goes in words, with its source, when a short-range read exists; no
+   `system` row is this number: no second row. In the brief it stands beside the storm total ("Saturday morning's report
+   alone: 8–20", most likely 13", …", from its `band_score.py` line). That report also counts lift hours of D−1 ("may count" where
+   `obs.json` calls its hours unconfirmed): if a real share falls then, say so. Snow while the lifts run on D goes in words, with its source, when a short-range read exists; no
    logged number. Scored apart, never in our tallies: `score_forecasts.py` header, "Single-morning calls".
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
    and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m5,fable-5.2/scan`: a row
@@ -528,7 +530,7 @@ and say how close the match is.
    - `opensnow`: the Daily Snow author's stated range for that resort (author in `note`);
    - `nws`: the NWS grid's own 6 h snow steps over the same mornings, made only by code: after the day's own rows are
      appended and before `issue_record.py`, run `python3 pipeline/nws_rows.py --write`. It appends one row per site and
-     window we called today, the most likely only, from the whole stored grid (about 7 days, not the page's 72 h). For a
+     window we called today, the most likely only, from the whole stored grid (about 7 days, not only the page's table). For a
      window it refuses, no row; copy its "no nws row, …" line into data gaps. Never add
      up the text periods: they print some steps twice, and the scorer counts no row without the script's tag. What the
      number is, what it misses and why: the script's header;
@@ -605,9 +607,11 @@ For either look, append trial results for qualifying windows even if unchanged. 
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
 same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
 one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
-rule, and a Tier 3 best day its single-morning rows (Write step 4). If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
+rule, and a Tier 3 best day its single-morning rows (Write step 4): one for each resort the call newly names, and none for
+a number that didn't change. If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
 `/afternoon`), and after appending any row, run Write's **Band and odds by code** step and paste that
-row's line (the last one for its site and window); don't rerun `issue_record.py`. Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
+row's line (the last one for its site and window); don't rerun `issue_record.py`. A window with an `nws` row from the morning
+gets no second one, on purpose: the first row of the day is the one graded (PR 107). Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
 opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (the day's newest calls and what moved since the
 morning; if it fails, leave it out and say so). Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon`
 as in Write step 7 (a miss you can't fix is named in the update). Finish with one more line,

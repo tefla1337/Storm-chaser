@@ -34,17 +34,17 @@ On the avalanche center's 5 am sheet the summit had extreme wind.
 - Avalanche (CAIC, Vail and Summit): considerable, wind slab.
 - Road check (CDOT, I-70 and US-40): at this evening's look.
 
-**Days:** best Tue; avoid Thu (gusts 55 mph).
+**Days:** best Tue; avoid Thu (gusts 55 mph); Fri to Mon cloudy.
 
 ## Utah (Alta/Snowbird)
 - **Tue + Wed reports: 0–3", most likely 1", band and odds n/a.**
 
-**Days:** best Wed (sun).
+**Days:** best Wed (sun); Sat cloudy.
 
 ## Jackson (JHMR · Targhee)
 Quiet.
 
-**Days:** best Wed (sun).
+**Days:** best Wed (sun); Sat cloudy.
 
 ## On the radar
 - **Tue 12/29 · Colorado (Tier 3): GO.** See Colorado.
@@ -70,17 +70,18 @@ UPDATE = f"""
 - **Jackson:** still a WATCH.
 - **Utah:** no change.
 """
-FHEAD = "issued,site,start,end,snow_ml,source,note,snow_lo,snow_hi,snow_from,snow_to,writer\n"
+FHEAD = "issued,site,start,end,snow_ml,source,note,snow_lo,snow_hi,snow_from,snow_to,method,writer\n"
+M = bc.current_method()
 ROWS = """2026-12-28,CABTP,2026-12-29,2026-12-30,9,system,,5,15,2026-12-29,2026-12-30,m/scan
 2026-12-28,CABTP,2026-12-29,2026-12-29,7,system-day,,4,12,2026-12-29,2026-12-29,m/scan
 2026-12-28,CLN,2026-12-29,2026-12-30,1,system,,0,3,2026-12-29,2026-12-30,m/scan
 2026-12-28,CABTP,2026-12-29,2026-12-30,8,nws,grid-steps x,,,2026-12-29,2026-12-30,m/scan
 2026-12-28,CLN,2026-12-29,2026-12-30,1,nws,grid-steps x,,,2026-12-29,2026-12-30,m/scan
-"""
-PMROW = "2026-12-28,CABTP,2026-12-29,2026-12-30,10,system,,5,16,2026-12-29,2026-12-30,m/afternoon\n"
+""".replace(",m/", f",{M},m/")
+PMROW = f"2026-12-28,CABTP,2026-12-29,2026-12-30,10,system,,5,16,2026-12-29,2026-12-30,{M},m/afternoon\n"
 DHEAD = "kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,did,where,worth,note\n"
-CALLS = """call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,m4,m/scan,,,,
-call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,m4,m/scan,,,,
+CALLS = f"""call,2026-12-28,10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,{M},m/scan,,,,
+call,2026-12-27,10:30,Jackson,JHRV,,2027-01-02,2027-01-03,,WATCH,low,2,{M},m/scan,,,,
 """
 FILES = {
     "live/briefs/2026-12-28.md": BRIEF, "live/briefs/2026-12-27.md": "x\n\n## Afternoon update\nok\n",
@@ -133,7 +134,7 @@ def test_complete_day_passes():
 
 def test_layout():
     one('no "## The big picture" section', (B, "## The big picture", "The picture"))
-    one('Utah: no "Days:" line', (B, "**Days:** best Wed (sun).\n\n## Jackson", "Fine.\n\n## Jackson"))
+    one('Utah: no "Days:" line', (B, "**Days:** best Wed (sun); Sat cloudy.\n\n## Jackson", "Fine.\n\n## Jackson"))
     one('no "Moved the call"', (B, "Moved the call:", "Moved:"))
     one("no GitHub link", (B, LINK, "link"))
     one("picture line", (B, PIC.format(""), "none"))
@@ -162,7 +163,7 @@ def test_decisions():
     one("BY HAND: radar", (B, "· Utah:** quiet.", "· Utah:** a SKIP."))
     one("BY HAND: radar", (B, "Jan 2–3 · Jackson", "Next weekend · Jackson"))
     out = run(FILES, (D, "10:30,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO", "17:40,Colorado,CABTP,,2026-12-29,2026-12-29,2026-12-29,GO"),
-              (D, "medium,3,m4,m/scan", "medium,3,m4,m/afternoon"))
+              (D, f"medium,3,{M},m/scan", f"medium,3,{M},m/afternoon"))
     assert out == ["MISS: radar says GO for Colorado 2026-12-29..2026-12-29, no live/decisions.csv row says so"], out
     one("update says SKIP for Jackson", (B, "still a WATCH", "now a SKIP"), files=PM, pm=True)
     one("BY HAND", (B, "**Still a GO;", "**Still a GO, Jackson a SKIP;"), files=PM, pm=True)
@@ -239,6 +240,70 @@ def test_broken_input_is_never_a_pass():
     assert any("check failed" in x for x in out), out
 
 
+# The dry run of Dec 21's brief (PR 120): its opening, on its rows.
+DRY = ("**GO (Tier 3) for Tuesday 12/29 in Colorado. For depth at first chair it's Snowmass: about 7\" on Tuesday morning's 5 am "
+       "report, out of ~11\" for the storm. On I-70 it's Winter Park, and it's an afternoon day: only about 3\" on Tuesday's "
+       "report out of ~9\", with the rest falling while the lifts run and into the evening. Christmas at Jackson stays a low "
+       "WATCH, trimmed to ~11\" (5–22\") at Rendezvous Bowl, and I lean harder toward saving the trip. We decide tomorrow.**")
+DRY_PM = ("**Tuesday is still a GO, but I now lean Winter Park over Snowmass. Winter Park's snow moved earlier: about 4\" on "
+          "Tuesday's 5 am report (this morning I had ~3\"), out of ~9\" for the storm. Snowmass still has about 7\" on that report, "
+          "out of ~11\" (down 1\"). A 3\" edge at first chair isn't worth 3½ hours each way on tonight's roads.**")
+AM = [("SMASS", "7,4,11"), ("SMASS", "11,6,17"), ("CABTP", "3,1,6"), ("CABTP", "9,5,15"), ("JHRV", "11,5,22")]
+
+
+def opening(text, rows=AM, afternoon=()):
+    """What the opening check alone prints for this opening on these (site, "ml,lo,hi") rows."""
+    c = bc.Check.__new__(bc.Check)
+    c.text, c.out = "# Brief\nlink\n\n" + text + "\n\n## Next\n**99\"**", []
+    c.all_rows = [{"site": s, "source": "system", **dict(zip(("snow_ml", "snow_lo", "snow_hi"), v.split(",")))}
+                  for s, v in [*rows, *afternoon]]
+    c.opening()
+    return c.out
+
+
+def test_opening():
+    assert opening(DRY) == [] and opening(DRY_PM, afternoon=[("CABTP", "4,2,7")]) == []
+    assert opening(DRY.replace('about 7"', 'about 9"')) == ['MISS: the opening says 9" for Snowmass, no row logged today has it']
+    assert opening(DRY.replace('~11" for', '~14" for')) == ['MISS: the opening says 14" for Snowmass, no row logged today has it']
+    assert opening(DRY.replace("5–22", "5–24")) == ['MISS: the opening says 5–24" for Jackson, no row logged today has it']
+    assert opening(DRY_PM)[0].startswith('MISS: the opening says 4" for Winter Park')              # no afternoon row behind it
+    # it can't tell: someone else's number, a range's end, no resort beside it, a resort with no row. One line for all.
+    for text in ('**The NWS grid has 14" at Snowmass.**', '**Snowmass 17" on the high side.**', '**About 14" is coming.**',
+                 '**Copper about 14".**'):
+        out = opening(text)
+        assert len(out) == 1 and out[0].startswith("CHECK BY HAND: the opening's"), (text, out)
+    assert opening('**Snowmass is the same: about 14".**')[0].startswith("MISS")                    # "same" is not Sam
+    assert opening('**Snowmass is up 2", 6"+ is likely, and 7" at Snowmass is a 4" edge.**') == []  # changes and thresholds
+    one('MISS: the opening says 20" for Winter Park', (B, "Tuesday at Winter Park.", 'Tuesday at Winter Park (~20").'))
+
+
+def test_days_4_to_7():
+    one("BY HAND: Utah", (B, "**Days:** best Wed (sun); Sat cloudy.\n\n## Jackson", "**Days:** best Wed (sun).\n\n## Jackson"))
+    one("no day from Fri to Mon", (B, "; Fri to Mon cloudy", ""))
+    one('Colorado: no "Days:" line', (B, "best Tue; avoid Thu (gusts 55 mph); Fri to Mon cloudy.", ""))
+    for said in ("\n- **Friday to Monday:** gray.", " then Jan 2 is best.", " the weekend looks gray.", " days 4–7 gray."):
+        assert run(FILES, (B, "; Fri to Mon cloudy.", "." + said)) == [], said
+
+
+def test_report_alone():
+    one('does not say "report alone"', (B, "Tuesday morning's report alone:", "Tuesday:"))
+
+
+def test_avalanche_unavailable():
+    one("BY HAND: GO in Colorado: its avalanche line says unavailable", (B, "considerable, wind slab", "unavailable"))
+    assert run({**PM, B: PM[B].replace("considerable, wind slab", "unavailable").replace(
+        "  - Roads (CDOT", "  - Avalanche (CAIC): moderate, wind slab.\n  - Roads (CDOT")}, pm=True) == []   # read by the afternoon
+
+
+def test_method():
+    out = run(FILES, (F, f"2026-12-29,{M},m/scan", "2026-12-29,m1,m/scan"))
+    assert out == [f"MISS: 1 of today's row(s) have method m1; SCAN.md's current version is {M}"], out
+    one("method blank", (D, f"medium,3,{M},", "medium,3,,"))
+    assert run(FILES, (D, f"low,2,{M},", "low,2,m1,")) == []                    # yesterday's call keeps its own
+    morning = {**PM, F: FILES[F].replace(f",{M},", ",m1,") + PMROW}
+    assert not any("method" in x for x in run(morning, pm=True))                # the afternoon answers for its own rows
+
+
 def test_real_dec_21():
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
@@ -249,6 +314,7 @@ def test_real_dec_21():
             with contextlib.redirect_stdout(buf):
                 assert bc.main(["--issued", "2026-12-21", "--main", str(t)] + pm) == 1
             out = buf.getvalue()
+            assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
             assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out
             assert ("Winter Park: no system-day row" in out) == bool(pm), out     # the morning logged no GO row at all
             assert ("radar says GO for Colorado" in out) != bool(pm), out

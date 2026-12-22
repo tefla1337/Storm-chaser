@@ -9,6 +9,11 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
+  the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
+  storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
+  (D plus D+1) is printed beside it and never replaces it. Proposal: Aybars decides whether a Tier 3 GO may rest on snow
+  falling while the lifts run. No rule changed. (Claude, Dec 21)
 - [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
   Dec 11, about 63 KB now.
   Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an

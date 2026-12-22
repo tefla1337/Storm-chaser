@@ -5,8 +5,9 @@ Reads the repo's files only: no network, writes nothing. Prints one line per pro
 exits 0. "MISS" = a step was skipped or doesn't match. "CHECK BY HAND" = the files can't settle it, so a person or the scan
 must look; it is never counted as a pass. It says nothing about whether a forecast is right, and never blocks a brief.
 
-Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, a "Days" line per region, footer lines and
-the picture; each amount's band and odds as band_score.py makes them, and no ranged amount without a row; a decisions.csv
+Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, a "Days" line per region with a word on days
+4-7, footer lines and the picture; the bold opening's amounts against the day's rows; each amount's band and odds as
+band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; a system-day row where Write step 4 asks for one; `nws` rows; TODO's
 verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
@@ -35,6 +36,12 @@ MON = "(" + "|".join(MONTHS) + r")[a-z]*\.? "
 DATES = re.compile(rf"(?:{MON}(\d+)|(\d+)/(\d+))(?:\s*[–-]\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(?:(?:{MON})?(\d+)(?![\d/])|(\d+)/(\d+)))?")
 RATING = r"\b(?:low|moderate|considerable|high|extreme|no rating|unavailable)\b"
 ASK = re.compile(r"\bDid you ski\b[^?]*\?", re.I)   # SCAN.md Write step 3's check-in names a past call; it makes none
+NUM = r"\d+(?:\.\d+)?"
+AMOUNT = re.compile(rf'({NUM})(?:\s*[–-]\s*({NUM}))?"(?!\+)')
+CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:\w+\s+)?(?:edge|more|less|deeper|higher|lower)\b")
+# words that make an amount in the opening someone else's, or not this forecast
+OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
+                    r"mark|base)\b", re.I)
 CENTER = {"Colorado": "CAIC", "Utah": "UAC", "Jackson": "Bridger-Teton|BTAC"}
 
 
@@ -51,6 +58,23 @@ def sections(text):
 
 def body(secs, name):
     return next((b for h, b in secs.items() if h.startswith(name)), None)
+
+
+def current_method():
+    """The method version SCAN.md calls current (its "Method version")."""
+    return re.search(r"`method`: current `(m\d+)`", (HERE / "SCAN.md").read_text(encoding="utf-8")).group(1)
+
+
+def opening(text):
+    """The bold sentences that open a brief or an update: the first paragraph holding any."""
+    p = next((x for x in re.split(r"\n\s*\n", text.split("\n## ")[0]) if "**" in x), "")
+    return " ".join(re.findall(r"\*\*(.+?)\*\*", p, re.S))
+
+
+def days_text(text):
+    """A region's "Days" line with the bullets under it, "" when there is none."""
+    m = re.search(r"(?m)^[-* ]*Days\b[^:\n]*:", text or "")
+    return re.split(r"\n\s*\n", text[m.start():])[0] if m else ""
 
 
 def blocks(text):
@@ -134,8 +158,16 @@ class Check:
                 if body(self.secs, name) is None:
                     self.miss(f'no "## {name}" section')
             for name in REGIONS:
-                if not re.search(r"(?m)^[-* ]*Days\b[^:\n]*:", body(self.secs, name) or ""):
+                days = days_text(body(self.secs, name))
+                if not re.search(r"\w", days.partition(":")[2]):
                     self.miss(f'{name}: no "Days:" line (best and avoid days)')
+                    continue
+                late = [self.issued + dt.timedelta(n) for n in range(4, 8)]
+                words = [x for d in late[:3] for x in (d.strftime("%A"), d.strftime("%a"))]     # day 7 has today's name
+                words += [f"{d.month}/{d.day}" for d in late] + [f"{MONTHS[d.month - 1]} {d.day}" for d in late] + ["next week", "[Dd]ays 4"]
+                words += ["weekend"] if any(d.weekday() > 4 for d in late) else []
+                if not re.search(rf"\b(?:{'|'.join(words)})\b", days):
+                    self.hand(f'{name}: its "Days" line names no day from {late[0]:%a} to {late[-1]:%a} (days 4-7)')
             for name in FOOTER:
                 if name not in self.morning:
                     self.miss(f'footer: no "{name.rstrip(":")}"')
@@ -145,6 +177,40 @@ class Check:
         if bs.system_ranged(self.rows) and not (f'srcset="{stem}.dark.svg"' in self.text and all(
                 (self.main / "live" / "briefs" / f"{stem}.{t}.svg").exists() for t in ("light", "dark"))):
             self.miss("the picture line or its two .svg files are missing (brief_visual.py)")
+
+    def opening(self):
+        """The bold opening's amounts, each against the rows of the resort it stands beside."""
+        by, sites = {}, {n: s for s, n in NAMES.items()} | {"Rendezvous Bowl": "JHRV", "Mary Jane": "CABTP"}
+        for r in bs.system_ranged(self.all_rows, ("system", sf.DAY_SOURCE)):
+            by.setdefault(r["site"].strip(), []).append([sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi")])
+        name, unsure = re.compile(r"\b(?:" + "|".join(sites) + r")\b"), []
+        near = lambda a, b: b is not None and abs(a - b) <= 0.5
+        for s in re.split(r"(?<=[.!?])\s+", opening(self.text)):
+            for m in AMOUNT.finditer(s):
+                a, b = (float(x) if x else None for x in m.groups())
+                before, after = s[:m.start()], s[m.end():]
+                if re.search(CHANGE[0], before, re.I) or (b is None and re.match(CHANGE[1], after, re.I)):
+                    continue
+                at = re.match(rf"\s+(?:at|for|in)\s+(?:the\s+)?({name.pattern})", after)
+                named = [at.group(1)] if at else name.findall(before)[-1:]
+                rows = by.get(sites[named[0]], []) if named else sum(by.values(), [])
+                if any(near(a, lo) and near(b, hi) for lo, _, hi in rows) if b is not None else any(near(a, ml) for _, ml, _ in rows):
+                    continue
+                if named and rows and not OTHERS.search(s) and not (b is None and any(near(a, x) for r in rows for x in r)):
+                    self.miss(f'the opening says {m.group(0)} for {named[0]}, no row logged today has it')
+                else:
+                    unsure.append(m.group(0) + (f" ({named[0]})" if named else ""))
+        if unsure:
+            self.hand(f"the opening's {', '.join(unsure)}: not a most likely or range in today's rows; ours, or someone else's number?")
+
+    def method(self):
+        now, old = current_method(), Counter()
+        for r in [r for r in self.all_rows if sf.source_of(r) in ("system", "blind", sf.DAY_SOURCE)] + [
+                c for c in self.log if c["issued"] == self.day]:
+            if (not self.pm or is_pm(r)) and (r.get("method") or "").strip() != now:
+                old[(r.get("method") or "").strip() or "blank"] += 1
+        for label, n in sorted(old.items()):
+            self.miss(f"{n} of today's row(s) have method {label}; SCAN.md's current version is {now}")
 
     def amounts(self):
         rows = [r for r in bs.system_ranged(self.rows, ("system", sf.DAY_SOURCE)) if not self.pm or is_pm(r)]
@@ -168,6 +234,8 @@ class Check:
             here = [x for b in (blocks(src) if self.pm else src.split("\n")) for x in b.split("\n")
                     if name in x or (alone and (not self.pm or region in b))]
             if sum(norm(x).count(want) for x in here) >= need[(site, want)]:
+                if sf.is_day(r) and not any(want in norm(x) and re.search(r"\balone\b", x) for x in here):
+                    self.miss(f'{what}: its line does not say "report alone", so it reads as a storm total')
                 continue
             if want in norm(self.text):
                 self.hand(f"{what}: its band and odds are in the text, but not clearly beside {name}")
@@ -293,6 +361,8 @@ class Check:
             lines = [x for x in norm(text.replace("\n", "¶")).split("¶") if re.search(rf"avalanche\b(?![ -]cent)[^.]*{RATING}", x, re.I)]
             if not lines:
                 self.miss(f"GO in {region}: no avalanche line (danger and top problem, {CENTER[region].split('|')[0]})")
+            elif all(re.search(r"\bunavailable\b", x, re.I) for x in lines):
+                self.hand(f"GO in {region}: its avalanche line says unavailable; read it now, or tell him where to look")
             elif not any(re.search(CENTER[region], x) for x in lines):
                 self.hand(f"GO in {region}: is its avalanche line from {CENTER[region].split('|')[0]}?")
             here = self.update if self.pm else text
@@ -314,7 +384,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.amounts, self.decisions, self.single_morning, self.nws, self.open_calls, self.go_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.single_morning, self.nws, self.open_calls, self.go_lines,
                   self.files):
             try:
                 f()

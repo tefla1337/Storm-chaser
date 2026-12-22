@@ -197,6 +197,16 @@ with tempfile.TemporaryDirectory() as t:
     assert man["status"] == "ok" and man["sites_missing"] == ["XX"]
 
 
+# the page's table holds the next 3 full days at both looks (SCAN.md Write, "Days line"): text periods carry no gusts
+for day in (dt.date(2026, 12, 21), dt.date(2027, 3, 20)):          # standard and daylight time
+    for clock in (dt.time(9), dt.time(10, 30), dt.time(17, 17)):
+        at = dt.datetime.combine(day, clock, F.MT).astimezone(dt.timezone.utc)
+        start = at.replace(hour=at.hour // 6 * 6, minute=0)        # the step under way
+        rows = [dict(r0, t=(start + dt.timedelta(hours=6 * i)).strftime("%Y-%m-%dT%H:%MZ"), gust_mph=100 + i) for i in range(32)]
+        page = F.render(CFG, [SITE], {"CLN": dict(d, rows=rows, fetched=at.isoformat())}, at)
+        last = F.parse_time(rows[page.count("\n| ") - 2]["t"]) + dt.timedelta(hours=6)       # end of the last row; one header row
+        assert last >= dt.datetime.combine(day + dt.timedelta(4), dt.time(0), F.MT), (day, clock, last)
+
 # 7. fetch_site and get_json: retry on 5xx, stored cell when the point lookup fails
 class Resp(io.BytesIO):
     def __enter__(self):

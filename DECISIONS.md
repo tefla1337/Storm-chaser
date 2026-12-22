@@ -18,6 +18,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - A Utah Snow Ensemble run counts for Alta only if it is shown to have been posted by 10:00 MT on the issue date; if not shown, the pair is dropped, never replaced by an older run (Claude's proposal; decision card "Merge PR 116, so Utah ensemble runs count only if posted by 10 am?", option "Merge PR 116", Dec 21 evening MT). → `pipeline/score_forecasts.py` header "Posting check"
 
 ## 2026-12-21
+- Before he is asked to merge a change, it is run on a real recent case and he is told what happened, every time ("Shouldn't we try it as a retest on today's brief to verify everything is working?"; "That's the type of shit I need us to be doing proactively every time"). → `pipeline/REVIEW.md` "Which review a PR gets"
 - Six changes to the daily brief ("All six", decision card "Which daily brief changes should I make?"): a single-morning number for day trips, scored apart; the backtest's NBM
   result and the "three biggest days" line in the steps, as context with no correction; a check for skipped steps before the
   commit; best and avoid days every day; each call's reasoning once, no question asked a third time, "NBM" for "the Blend",

@@ -11,7 +11,8 @@ stored grids (runs/nws/*.json, written by fetch_nws.py) from origin, or from a c
 A total for any stored site and report mornings, with no row of ours needed (SCAN.md §2; live questions in a chat):
   python3 pipeline/nws_rows.py --total SITE FIRST LAST     e.g. --total JHRV 2026-12-25 2026-12-27
 prints the same number and note by the same rules, reads no forecast log and writes nothing; a refusal prints its reason
-on stderr and exits 1.
+on stderr and exits 1. When a newer grid is stored but does not hold the whole window (its first steps are over), a second line says so and
+gives that grid's total for the steps still to come, marked PARTIAL. No row is ever made from it.
 
 Rebuild of the text-period rows (once, by hand; never by the scan):
   python3 pipeline/nws_rows.py --rebuild DAY [DAY ...] [--write]
@@ -50,7 +51,7 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
   once, same fetches), the value was the same in 113 of 122, but in only 6 of the 9 that held 1"+; the other three fell.
   A changed value may be a new total or only what is left: the grid doesn't say, so such a row can read low. Its note
   carries IN_STEP; how that mark is read: score_forecasts.py's header, "Expert and outside-model rows".
-- The whole stored grid is used, not only the 72 h on latest/nws.md. Checked on the 114 fetches stored Dec 17-22 2026 (293
+- The whole stored grid is used, not only the steps on latest/nws.md. Checked on the 114 fetches stored Dec 17-22 2026 (293
   site issues, all four offices): no blank step before a site's last snow step, which held all its 6 hours; no zero on a
   step at 30 F or colder with 0.03"+ of water; median snow-to-water ratios 14-16 past 72 h, 13-16 inside it (Riverton moved
   most, 13 to 16). In the API's own grids (all 8 sites, one read, Dec 21) every snow value after the step under way was issued
@@ -104,8 +105,9 @@ def fetched_by(stem, now):
     return dt.datetime.strptime(stem + "+0000", "%Y%m%d%H%M%z") + dt.timedelta(minutes=1) <= now
 
 
-def window(snaps, site, first, last, now):
-    """(snow_ml, note) for one site and its report mornings at `now` (UTC); ValueError with the reason if no row."""
+def pick(snaps, site, first, last, now):
+    """(fetch stem, grid, its value for each step) for one site and its report mornings at `now` (UTC); ValueError with
+    the reason if there is none."""
     if last < first:
         raise ValueError("the last morning is before the first")
     steps = needed(first, last)
@@ -126,11 +128,37 @@ def window(snaps, site, first, last, now):
         have = {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"]}
         xs = [have.get(t) for t in steps]
         if None not in xs:
-            cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"
-            mark = f"; {IN_STEP}" if fn.parse_time(g["update"]) >= steps[0] else ""
-            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}{sf.point_text(g) and f'; point {sf.point_text(g)}'}; "
-                                      f"fetch {stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
+            return stem, g, xs
     raise ValueError(why)
+
+
+def window(snaps, site, first, last, now):
+    """(snow_ml, note) from pick()'s grid; ValueError with the reason if no row."""
+    steps = needed(first, last)
+    stem, g, xs = pick(snaps, site, first, last, now)
+    cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"
+    mark = f"; {IN_STEP}" if fn.parse_time(g["update"]) >= steps[0] else ""
+    return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}{sf.point_text(g) and f'; point {sf.point_text(g)}'}; "
+                              f"fetch {stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
+
+
+def newer_line(snaps, site, first, last, now):
+    """For --total only: when a newer issue than pick()'s grid is stored, the line that says so, with that grid's total for
+    the steps it still holds (partial, never a row); None when pick() used the newest."""
+    _, used, xs = pick(snaps, site, first, last, now)
+    new = max(((s, d["sites"][site]) for s, d in snaps if (d.get("sites") or {}).get(site) and fetched_by(s, now)),
+              key=lambda s: s[0])[1]
+    if fn.parse_time(new["update"]) <= fn.parse_time(used["update"]):
+        return None
+    steps, have = needed(first, last), {fn.parse_time(r["t"]): r["snow_in"] for r in new["rows"]}
+    left = [t for t in steps if t >= min(have, default=steps[-1] + dt.timedelta(hours=6))]
+    vals = [have.get(t) for t in left]
+    head = (f"  NOT THE NEWEST GRID: that total is from the {fn.mt(used['update'])} issue. The {fn.mt(new['update'])} issue "
+            "does not hold the whole window")
+    if not left or None in vals:
+        return head + ", nor every step still to come: no partial total."
+    return (f'{head}. PARTIAL, its last {len(left)} of {len(steps)} steps, from {fn.mt(left[0].isoformat())}: {sum(vals):.1f}" '
+            f'(steps {" ".join(f"{x:g}" for x in vals)}); the older grid has {sum(xs[-len(left):]):.1f}" for those steps.')
 
 
 def rows(log_rows, snaps, now):
@@ -239,6 +267,9 @@ def main(argv=None, now=None):
             print(f"no NWS total, {what}: {e}", file=sys.stderr)
             return 1
         print(f'{what}: {ml}" ({note})')
+        newer = newer_line(snaps, a.total[0], first, last, now)
+        if newer:
+            print(newer)
         return 0
     lines = [ln for ln in LOG.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
     head = next(csv.reader(lines[:1]))
