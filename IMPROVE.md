@@ -284,8 +284,14 @@ process, advocate.
   (1) NBM's hourly snow is read by two fetchers,
   `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) Of the five
   test stakes only Steamboat's summit logs overnight snow, so "inside 12 hours" (`research/PLAN.md` §11) cannot be tested
-  elsewhere. Proposal: log the overnight number each morning at all five wherever the resort prints one (the hours to
-  settle first: the 6" grade item above). (Claude, Dec 22)
+  elsewhere. Checked Dec 22, ~5:25 am MT: **Copper** prints it and says what it is ("5" falling since the lifts closed
+  yesterday", tile Overnight 5, 24 h 7); its page's data feed holds the last 10 reports with both numbers. **A-Basin's** page
+  shows none, but its feed has a mid-mountain "SinceLiftsClosed" field, 0 with a 24 h of 0: see on a snowy morning if it is kept up.
+  **Alta's** "12 hours" carries an hourly stamp (05:00) and matched the hourly sensor sums, so it is the sensor's 5 pm to 5 am, not
+  the 4 am board. **Rendezvous Bowl** has none; only the resort's headline does. Proposal: log Copper, with Dec 13 to 22 filled
+  from its feed; watch A-Basin; leave Alta out until its 12 h is compared with the 4 am board. And Alta's manual 4 pm to 4 am
+  snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
+  RRFS cannot (no archive). (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
