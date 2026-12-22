@@ -151,6 +151,7 @@ Aybars, Dec 17 and 21.
 ### Write step 3: open calls and the decision log
 - Verify line in `TODO.md`: Aybars, Dec 21. It waits for that morning's reports because §1 logs station lines "while a storm … is falling, and the morning after".
 - Decision log: from Dec 21 2026; `TODO.md` item D.
+- Rows from chats: on Dec 22 a chat moved the pick from Winter Park to Copper before the lifts opened and wrote no row; the fallback then covered only his answers.
 
 ### Write step 4: forecast log
 - Every forecast is scored, whatever the call: Aybars, Dec 17. Before that a row was due only at ≥ 0.15" or WATCH.
@@ -211,7 +212,7 @@ The GitHub link: Aybars, Dec 14.
   - `m5`, from 2026-12-22 (the merge commit of the PR that added `pipeline/brief_check.py`; correct the date if it merges
     later): single-morning rows for day trips (Write step 4) and a new card, "NBM calling 6" to under 12" the day before"
     (`model-trust.md`). No existing card's Rule, When, Do or Status changed.
-  - `m6`, from 2026-12-23 (the merge commit of the PR that added `pipeline/fam_total.py`; correct the date if it merges
+  - `m6`, from 2026-12-22 (the merge commit of the PR that added `pipeline/fam_total.py`; correct the date if it merges
     later): the Utah Snow Ensemble's family amounts between two mornings (§1) come from the saved pixel readings, not from
     the picture by eye. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook

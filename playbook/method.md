@@ -101,7 +101,7 @@ Decision stages by lead time (tier notice needs in `decide.md`):
 ## 7. Log it
 Every call that could change a decision goes in `live/` before the storm, using the
 template, and gets verified after. Lessons go back into the playbook with their evidence
-tag updated.
+tag updated. A GO / WATCH / SKIP also gets its row in `live/decisions.csv` (a chat: `PROJECT_INSTRUCTIONS.md`; a scan: `pipeline/SCAN.md` Write step 3).
 
 ## Live questions (sky tonight, snow tomorrow, the NWS forecast)
 Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 16 2026):

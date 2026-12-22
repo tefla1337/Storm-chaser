@@ -2,7 +2,8 @@
 # Rows from Dec 21 2026, graded on the scorecard ("Decision log"). Definitions, grading and the reading rule:
 # pipeline/score_forecasts.py's header, "Decision log"; when rows are written: pipeline/SCAN.md Write step 3.
 # Append only; never edit old rows. note: no commas.
-# kind call: written at the call, before the ski day; a new row at every change of call, tier, site, best day or window.
+# kind call: written at the call, before the ski day; a new row at every change of call, tier, site, best day or window,
+#   or a named alternative added or dropped on purpose.
 #   issued/time: MT date and HH:MM. region: Utah|Jackson|Colorado. site: obs code of the pick (blank only on a
 #   region-wide SKIP). alt_sites: other codes named, space-separated. ski_from..ski_to: ski days covered. best_day:
 #   the day it says to ski. call: GO|WATCH|SKIP. conf: low|medium|high. tier: 1|2|3. method, writer: SCAN.md
