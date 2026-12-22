@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
+
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
   old file and a cold dry run of the Dec 22 scan. Two ways: (1) COMMIT is 2–3 days, but 1–3 in Lookalikes; (2) Lookalikes is for a
   storm within ~7 days, then has a 7–10 day rule; (3) Seth is read for Colorado at a signal 3–10 days out (effort ladder), or with snow in
