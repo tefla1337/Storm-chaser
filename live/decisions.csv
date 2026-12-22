@@ -1,5 +1,5 @@
 # Decision log: each GO / WATCH / SKIP, what Aybars did, and whether it was worth it (TODO.md item D; ROADMAP.md §6).
-# Rows from the day the design merges; no code grades them yet. Definitions, grading and the reading rule:
+# Rows from Dec 21 2026, graded on the scorecard ("Decision log"). Definitions, grading and the reading rule:
 # pipeline/score_forecasts.py's header, "Decision log"; when rows are written: pipeline/SCAN.md Write step 3.
 # Append only; never edit old rows. note: no commas.
 # kind call: written at the call, before the ski day; a new row at every change of call, tier, site, best day or window.
@@ -10,3 +10,5 @@
 # kind did: his answer. issued/time = when logged; ski_from = ski_to = the day; did: skied|not; where: obs code or the
 #   resort's name; worth: 1-5 (his number; blank if not skied). No answer = no row (counted missing, never guessed).
 kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,did,where,worth,note
+call,2026-12-21,17:32,Colorado,CABTP,SMASS,2026-12-22,2026-12-22,2026-12-22,GO,medium,3,m1,opus-5.5/afternoon,,,,afternoon look: lean Winter Park over Snowmass; row added 17:42 MT (the look wrote none)
+call,2026-12-21,17:32,Jackson,JHRV,,2026-12-25,2026-12-26,,WATCH,low,2,m1,opus-5.5/afternoon,,,,Christmas; decide Tue 12/22 morning; row added 17:42 MT (the look wrote none)

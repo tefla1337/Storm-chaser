@@ -14,7 +14,10 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
-- The daily brief gets a picture: week at a glance on top (best number by resort and morning, shaded by the odds of 6"+), range bars with the 6"+ and 12"+ odds below (decision card "D on top, C below"); its job is to show "upside potential" vs bust risk at a glance. → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write
+- The daily brief and the afternoon update get a picture of our own forecast: one full-width range bar per resort with the 6"/12"/18"/24" odds under it and the trend since yesterday beside it, to show "upside potential" vs bust risk at a glance. It replaces the "D on top, C below" card pick the same day (the week grid shaded by 6"+ odds told him too little). → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write and Afternoon
+- In that picture our own forecast comes first; a model chart waits, short range first, then the Utah Snow Ensemble ("just mark down what we would need"). → `TODO.md` item G
+- The brief's check-in also names a 6"+ Colorado morning that had no GO or WATCH, in the same single line with no extra question; extends "Default is fine" (decision card "Merge PR 101", option "Merge once tidied"). → `pipeline/SCAN.md` Write step 3
+- New PRs get internal review only (Mode C, a Claude reviewer on a different model from the author) for 48 hours from Dec 21 3:49 pm MT ("I want to work with internal review only for the next 48 hours"). → `pipeline/REVIEW.md` Mode C
 - PR 99 (storm rarity percentiles) is reviewed internally (Mode C, a Claude reviewer on a different model from the author), not by ChatGPT (decision card "Who should review PR 99"); this PR only. → `pipeline/REVIEW.md` Mode C
 - PR 97 gets one more Claude revision for the "unknown" missed-day state and then merges (decision card "Add the one-line 'unknown' fix to PR 97, then merge it?"); this PR only. → `pipeline/score_forecasts.py` header "Decision log"
 - Decision log, how his answer is collected: the default stands, the next brief asks one line per GO/WATCH day, at most twice, and the reply is logged ("Default is fine"; PR 97 question 1). → `pipeline/score_forecasts.py` header "Decision log"

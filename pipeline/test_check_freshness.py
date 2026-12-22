@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Tests for check_freshness.py (run: python3 pipeline/test_check_freshness.py)."""
-import os, sys
+import json, os, sys
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(__file__))
-from check_freshness import check, check_timer, check_rules_pr, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES, NOT_STARTED
+from check_freshness import (check, check_timer, check_rules_pr, check_cadence, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
+                             NOT_STARTED, CADENCE)
 
 now = parse("2026-12-17T16:00:00Z")
 fresh = {b: now - timedelta(hours=1) for b in LIMITS_H}
@@ -83,4 +84,45 @@ assert check_rules_pr([], parse("2027-05-04T00:00:00Z"), None)[1] == ["rules PR"
 assert check_rules_pr([fr], parse("2027-05-04T00:00:00Z"), None)[1] == []
 assert check_rules_pr([], parse("2027-05-13T00:00:00Z"), may)[1] == ["rules PR"]
 assert check_rules_pr([fr], parse("2027-05-13T00:00:00Z"), may)[1] == []
+
+# runs saved per model per day: the cadence covers exactly the fetcher's models and never asks for more cycles than it does
+cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flow.json")))
+assert set(CADENCE) == {m["id"] for m in cfg["models"]} and max(CADENCE.values()) == len(cfg["run_hours_utc"])
+IFS, AIG, WN2 = "ecmwf_ifs025_ensemble", "ncep_aigefs025", "google_weathernext2_ensemble"
+
+
+def archive(days, **lost):
+    """Every cycle of every model on these December days, except lost={model: {day: [hours]}}."""
+    return {m: [f"202612{d:02d}{h}" for d in days for h in (("00", "12") if m == WN2 else ("00", "06", "12", "18"))
+                if h not in lost.get(m, {}).get(d, [])] for m in CADENCE}
+
+
+def short(saved, now):
+    return check_cadence(saved, parse(now))[1]
+
+
+full, late = range(10, 20), "2026-12-20T12:00:00Z"       # late: the first moment Dec 19 counts
+assert short(archive(full), late) == []
+# the Dec 2026 fault: 18z dropped every day while 00/06/12z were saved; one short day alone is not an alarm
+assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), late) == [IFS]
+assert short(archive(full, **{IFS: {19: ["00", "06", "12", "18"]}}), late) == []
+assert short(archive(full, **{IFS: {17: ["18"], 19: ["18"]}}), late) == []
+# a day is not counted until 18 h after its 18z: runs not yet due are never missing
+assert short(archive(full, **{IFS: {18: ["18"], 19: ["18"]}}), "2026-12-20T11:59:00Z") == []
+assert short(archive(range(10, 21)) | {IFS: archive(full)[IFS]}, "2026-12-21T11:59:00Z") == []
+# old gaps clear after one full day
+gap = {IFS: {d: ["18"] for d in range(10, 19)}}
+assert short(archive(full, **gap), "2026-12-19T12:00:00Z") == [IFS] and short(archive(full, **gap), late) == []
+# AIGEFS may miss one cycle a day (Open-Meteo skips some), not two
+assert short(archive(full, **{AIG: {18: ["00"], 19: ["18"]}}), late) == []
+assert short(archive(full, **{AIG: {18: ["00", "18"], 19: ["12", "18"]}}), late) == [AIG]
+assert short(archive(full, **{WN2: {18: ["12"], 19: ["00"]}}), late) == [WN2]
+# before the archive began, and on its part first day, nothing is missing
+assert short(archive([18, 19]), late) == [] and short({}, late) == []
+assert short(archive([17, 18, 19], **{IFS: {17: ["00"]}}), late) == []
+# a model the archive has never held is short once others have two full days; an unreadable archive fails
+none = {m: s for m, s in archive([17, 18, 19]).items() if m != AIG}
+lines, bad = check_cadence(none, parse(late))
+assert bad == [AIG] and any("Dec 19 0 of 3 (none)" in l for l in lines)
+assert check_cadence(None, parse(late))[1] == ["runs saved"]
 print("check_freshness: all tests passed")
