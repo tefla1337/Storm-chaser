@@ -1,0 +1,161 @@
+FXUS65 KBOU 221754
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1054 AM MST Tue Dec 22 2026
+
+.KEY MESSAGES... 
+
+- Mountain snow leading to difficult travel through this morning.
+  Lighter snow expected for lower elevations and the foothills
+  today.
+
+- Potential for another round of light snow for the lower
+  elevations and southern foothills overnight Tuesday.
+ 
+- Much colder through Thursday morning, with breezy conditions
+  leading to especially frigid wind chills Thursday AM.
+
+- Turning milder Christmas Eve into Christmas, with gusty winds in
+  the mountains. Thursday has the potential for the strongest wind
+  gusts.
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1104 PM MST Mon Dec 21 2026
+
+The gusty winds from earlier on Monday slackened a few hours ago.
+Current observations show the front through most of the Denver 
+metro at this hour. The gusty winds are lagging behind the initial
+front with a second surge still expected to sweep through 
+bringing a brief period of gusty north winds for the area 
+overnight. 
+
+Strong 700 mb frontogenesis associated with the front and QG lift
+has helped to produce some banded snowfall in the high country 
+this evening. Current radar shows the main band of snow in the 
+mountains mainly along and north of I-70 as well as another band 
+in southern Park county. Note that the upper-level trough has been
+slow to push east this evening with the more widespread snow 
+still in western CO. Travel impacts remain possible for the 
+mountains, including the I-70 mountain corridor, through about 
+late morning Tuesday. We expect snowfall chances to increase for 
+the urban corridor and the eastern plains starting around sunrise 
+or a few hours thereafter. One potential limiting factor is the 
+lack of moisture shown in cross sections. QPF has been slightly 
+lowered from the previous forecast package through Tuesday 
+afternoon for the majority of the area. Any light snowfall could 
+cause minor issues for the Tuesday morning commute through about 
+midday, particularly for western sections of the Denver metro. 
+Light snowfall should then spread southward through the day. 
+
+The latest trends are for a substantial amount of QG lift to 
+remain over southern portions of our area through early Wednesday 
+morning. Additionally, another front pushes through the area 
+turning winds to be northerly. Somewhat deep upslope and perhaps a
+small uptick in moisture looks possible behind the front. These 
+ingredients could help bring some additional light snowfall 
+accumulations to the far southern Denver metro, southern 
+foothills, and the Palmer Divide on Tuesday night. Snowfall 
+amounts of a trace to 2 inches still look likely for much of the 
+Denver metro based on ensemble guidance. Any additional snowfall 
+in the mountains after Tuesday morning is expected to be south of 
+a line from the Gore Range to the Indian Peaks/RMNP. The Winter 
+Weather Advisory in the mountains was left unchanged where an 
+additional 3 to 6 inches remains possible. The southern foothills 
+and Palmer Divide (also under a Winter Weather Advisory) have the 
+aforementioned favored ingredients to get a lighter 2nd round of 
+snowfall bringing event totals of around 3 to 5 inches. Timing for
+these locations has been slightly pushed back- closer to midday 
+Tuesday- for the first round of snow with another potential round 
+of snow late Tuesday into early Wednesday. Temperatures on Tuesday
+afternoon will only reach the low to mid 30s- a big departure 
+from this past weekend's weather.
+
+Both Tuesday night and Wednesday night will be quite chilly. 
+Temperatures for Tuesday night are likely to drop into the upper 
+single digits to low teens on the plains with lows of -20 to -5 F 
+for the mountains. The coldest day of the season is still on track
+for Wednesday behind the secondary front and continued cold air 
+advection. Highs are forecast to only rise into the 20s for the 
+plains and ranging from -10 F to 10 F for most of the high 
+country. Some light snow showers are possible in the mountains on 
+Wednesday with minimal accumulation. Wednesday night's lows look 
+even a few degrees colder than Tuesday night's. As Thursday 
+morning comes closer into focus, wind chills are trending even 
+colder due to gusty winds with the potential for apparent 
+temperatures of -20 F to even -35 F in the high country. There 
+does look to be some cloud cover on Wednesday night in the high 
+country, so temperatures may stay up a bit compared to if there 
+were no clouds. Any slight trend towards colder apparent 
+temperatures could necessitate the need for an Extreme Cold 
+Warning in the high country. Even on the plains, apparent 
+temperatures are forecast to drop to near zero or even slightly 
+lower than that by Thursday morning. 
+
+Northerly flow aloft increases late in the day on Wednesday with 
+flow turning more westerly (cross-barrier) by Thursday and into 
+Friday. Winds could become gusty for the mountains and eastern 
+plains on Wednesday afternoon. The GFS, in particular, raises some
+concern for the high wind potential on Thursday with strong 
+pressure differences across the state as well as cross sections 
+hinting at the possibility of a mountain-top stable layer. This 
+will be a period to continue to monitor in the coming days. If 
+strong winds can mix down to the surface, the Front Range 
+mountains, foothills, and adjacent plains would see the strongest 
+gusts. Regardless, we expect breezy conditions through this 
+stretch of the forecast period. 
+
+Thursday brings warming conditions with temperatures back to 
+seasonable levels under modest ridging. Friday through Monday are 
+forecast to have zonal flow aloft. Some fluctuations in high 
+temperatures look possible during this stretch, but the plains 
+looks to reach the mid-to-upper 40s each afternoon. A shortwave 
+likely brings light snow to the mountains late Friday and 
+potentially through Saturday. We only expect light snow 
+accumulations with minimal impacts at this time.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Wednesday/...
+Issued at 1040 AM MST Tue Dec 22 2026
+
+With dry air mass at the lower levels, snow has tapered off at DEN
+and BJC and likely won't see additional snow showers this
+afternoon. At APA, due to weak upslope flow, light snow showers
+have continued, but expect snow showers to gradually decrease as
+we get into the afternoon hours. Ceilings of 6,000 - 8,000 ft AGL
+are expected this afternoon (lower for APA with snow showers, but
+should improve after precipitation ends). 
+
+Models are in good agreement of northeast winds prevailing for
+DEN this afternoon, with a more light and variable wind component
+for BJC and APA. There could be a period of northwest winds at
+DEN, but if that does occur, expect it to be brief before winds
+return to the northeast. A second frontal surge is progged to
+arrive arrive around 06Z-07Z, which will bring breezy northerly
+winds. This could also bring additional snow showers overnight
+tonight. However, given how dry we are at the low levels, only
+think there is a 20% chance for DEN (higher confidence for BJC and
+possibly APA due to favorable upslope flow). Ceilings could lower
+as low as 4,000- 6,000 ft AGL with any snow shower. 
+
+If snow does occur, expect precipitation to end by 12Z with dry
+conditions prevailing for Wednesday. Winds will transition to the
+northwest by the mid-morning hours, with gusty northwest winds
+expected throughout the afternoon.  
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 5 PM MST this afternoon for COZ034-
+036-037.
+
+&&
+
+$$
+
+DISCUSSION...MV
+AVIATION...MAI

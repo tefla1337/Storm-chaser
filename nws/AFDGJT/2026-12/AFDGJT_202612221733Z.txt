@@ -1,0 +1,122 @@
+FXUS65 KGJT 221733
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1033 AM MST Tue Dec 22 2026
+
+.KEY MESSAGES...
+
+- Winter weather impacts are expected to continue through
+  Tuesday. Hazardous travel conditions from slippery, snow-
+  covered roads combine with blowing snow to reduce visibility
+  at times. Post frontal winds will remain strong across the
+  Four Corners Tuesday afternoon.
+
+- The lowest temperatures of the season thus far are expected by
+  midweek, especially during the early hours Wednesday and
+  Thursday when temperatures are forecast to drop well below
+  zero in the higher elevation river valleys and basins.
+
+- More seasonable conditions return for the holiday weekend,
+  with the possibility of ice jam releases along area rivers.
+
+&&
+
+.DISCUSSION...
+Issued at 1037 PM MST Mon Dec 21 2026
+
+WINTER WEATHER IMPACTS CONTINUE THROUGH TUESDAY:
+
+Temperatures are plummeting behind this cold front with 20s in 
+the northeast Utah and northwest Colorado valleys late this 
+evening. We are still seeing temperatures above freezing out 
+ahead of the front but expect temperatures to fall well below 
+freezing for much of the area overnight as this cold front moves
+through with best snowfall occurring along the frontal 
+boundary. The central and southern Colorado mountains still are 
+favored for the higher snowfall accumulations with totals in the
+4 to 10 inch range, even though amounts came down a bit with 
+the latest model guidance. Winter Weather Advisories are on 
+track with snow and blowing snow and colder temperatures 
+resulting in hazardous travel impacts through the Tuesday 
+morning commute. Much colder air mass arrives behind this front 
+as H7 temps plummet into the -10C to -15C range by Tuesday 
+morning with a light northerly flow. Even though snowfall rates 
+lessen overall by Tuesday morning, we could see continued 
+orographic snowfall in the Uncompahgre Gorge of the northwest 
+San Juans from Ouray up to Red Mountain Pass as this is a very 
+favorable setup for the efficient dendritic snow to pile up. 
+Advisories are still on track but this area could see locally 
+higher amounts if this light northerly flow sets up just right.
+
+As the backside of the trough moves overhead Tuesday, 
+orographic snowfall will continue over the mountains but 
+additional accumulations will be lighter than seen overnight 
+with this cold front as QG dynamic forcing is maximized tonight.
+The flow will shift to northwest by Tuesday afternoon with a 
+bit of a tighter gradient across the Four Corners, which is a 
+typical favorable setup for strong winds for this area. Went 
+ahead and issued a Wind Advisory for the southeast Utah and 
+southwest Colorado valleys near the Four Corners for wind gusts 
+up to 50 mph on Tuesday from 10 am until 8 pm MST. High 
+temperatures on Tuesday will be quite a bit colder by about 20 
+to 25 degrees from today's highs, sitting 5 to 10 degrees below 
+normal for the valleys and 10 to 20 degrees below normal for the
+mountains. 
+
+TEMPERATURES PLUNGE BY MID WEEK: 
+
+Wednesday and Thursday morning lows will likely be the coldest 
+temperatures most places have seen this season. Guidance 
+continues to point towards morning lows well below zero for much
+of the high country. Adjusted our typical cold pool locations, 
+such as the Upper Yampa, Eagle, Taylor, and Upper Gunnison River
+valleys by lowering morning lows down even further towards the 
+NBM 10th percentile, as conditions will be favorable for those 
+cold pools to overperform, especially in areas of fresh snow 
+cover. Keep in mind, that the apparent ("feels like") 
+temperature is showing values of 15 to 20 degrees below zero in 
+most cold pool areas. Cold weather highlights may be necessary 
+over the coming days, especially Wednesday night, so continue to
+stay tuned to the forecast for updates. 
+
+CHRISTMAS WEEKEND OUTLOOK:
+
+Beyond Thursday, zonal flow will help to moderate temperatures 
+heading into the holiday weekend. Pulses of shortwave energy 
+could produce periods of light snow over the northern and 
+central Colorado mountains from time to time, but widespread 
+winter weather impacts do not look likely at this time. Warming 
+temperatures will increase the potential for ice jam releases on
+area rivers as early as Friday with conditions remaining 
+favorable through the weekend.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1033 AM MST Tue Dec 22 2026
+
+Snow continues to be reported across many mountain TAF sites this 
+morning and will persist into the afternoon hours for some 
+terminals. As a result, MVFR to IFR conditions are expected to 
+linger, with lowered ceilings keeping ILS breakpoints in play for 
+much of the day. Conditions are forecast to gradually improve around 
+00Z. Outside of precipitation impacts, gusty winds of 25 to 35 knots 
+will be possible particularly across the Four Corners region.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory until 5 PM MST this afternoon for 
+     COZ009-010-012-017>019.
+     Wind Advisory until 8 PM MST this evening for COZ021-022.
+UT...Wind Advisory until 8 PM MST this evening for UTZ022.
+
+&&
+
+$$
+
+DISCUSSION...MDA/BS
+AVIATION...TGJT
