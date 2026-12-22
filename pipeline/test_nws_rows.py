@@ -147,6 +147,9 @@ def test_total_says_when_a_newer_grid_is_partial():
     got = go(GOOD, late)
     assert "NOT THE NEWEST GRID: that total is from the Mon 12/21 08:02 MT issue. The Mon 12/21 14:01 MT issue" in got
     assert 'PARTIAL, its last 7 of 8 steps, from Mon 12/21 11:00 MT: 10.0"' in got and got.endswith('has 9.3" for those steps.')
+    assert "(steps 3 1 0.5 2 2 1 0.5; issued inside its first step, so that step may hold only what is left); the older" in got
+    before = go(GOOD, snap("202612212221", dict(new, update="2026-12-21T17:59:00+00:00")))
+    assert "steps 3 1 0.5 2 2 1 0.5); the older" in before and n.IN_STEP not in before        # issued before that step began
     assert n.window([GOOD, late], "CLN", D22, D23, NOW.replace(hour=23)) == n.window([GOOD], "CLN", D22, D23, NOW), "the row's own number holds"
     assert go(GOOD, late, a=D23) is None                                    # the newest grid holds this window: it was used
     same = dict(new, update=GOOD[1]["sites"]["CLN"]["update"])

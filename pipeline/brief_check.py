@@ -6,7 +6,8 @@ exits 0. "MISS" = a step was skipped or doesn't match. "CHECK BY HAND" = the fil
 must look; it is never counted as a pass. It says nothing about whether a forecast is right, and never blocks a brief.
 
 Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, a "Days" line per region with a word on days
-4-7, footer lines and the picture; the bold opening's amounts against the day's rows; each amount's band and odds as
+4-7, footer lines and the picture; the bold opening's amounts against the day's rows (MISS only when
+clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
 call behind each GO, WATCH or SKIP in "On the radar"; a system-day row where Write step 4 asks for one; `nws` rows; TODO's
 verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
@@ -39,9 +40,21 @@ ASK = re.compile(r"\bDid you ski\b[^?]*\?", re.I)   # SCAN.md Write step 3's che
 NUM = r"\d+(?:\.\d+)?"
 AMOUNT = re.compile(rf'({NUM})(?:\s*[–-]\s*({NUM}))?"(?!\+)')
 CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:\w+\s+)?(?:edge|more|less|deeper|higher|lower)\b")
-# words that make an amount in the opening someone else's, or not this forecast
+# The opening check: amounts that plainly aren't a snow call, skipped (before, after): water, a rate, the number it moved from.
+# '20" (water ~1.4")' and '20" water-rich snow' are snow: the amount is water only when "water" itself follows it
+NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
+            r"\s*(?:of\s+)?(?:liquid|water|SWE)\b(?!-|[\s:~]*(?:(?:of|is|at|near|about)\s+)?~?\d)|\s*(?:/|per\s|an?\s)\s*(?:hour|hr|h)\b")
+MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
+# and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
-                    r"mark|base)\b", re.I)
+                    r"mark|base|short-range|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|(?<!lifts )runs?|\d+z|"
+                    r"so far|already|last night)\b", re.I)
+# ... a threshold or an earlier number just before it (not "up to": that is how a raised call is written), or a part of the storm just after it
+UNCLEAR = (r"\b(?:your|from|was|were|had|than|over|under|least|against|versus|vs\.?)\s+(?:about\s+)?~?$",
+           r"\s+(?:more\s+)?(?:(?:will|should|could|may)\s+)?(?:falls?|falling|comes?|coming|arrives?|lands?|left|while|during|overnight|tonight)\b")
+# ... or a capitalized word beside it that isn't one of these: another place, a model, a person
+PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?|" + "|".join(MONTHS) + r"|January|December|Christmas|New|Year|Eve|Day|I|GO|WATCH|SKIP|"
+                   r"The|It|About|Most|MT|Hole|Springs")
 CENTER = {"Colorado": "CAIC", "Utah": "UAC", "Jackson": "Bridger-Teton|BTAC"}
 
 
@@ -191,12 +204,23 @@ class Check:
                 before, after = s[:m.start()], s[m.end():]
                 if re.search(CHANGE[0], before, re.I) or (b is None and re.match(CHANGE[1], after, re.I)):
                     continue
+                if re.search(NOT_SNOW[0], before, re.I) or re.match(NOT_SNOW[1], after, re.I) or (
+                        b is None and (re.search(MOVED_FROM[0], before, re.I) or re.match(MOVED_FROM[1], after))):
+                    continue
                 at = re.match(rf"\s+(?:at|for|in)\s+(?:the\s+)?({name.pattern})", after)
                 named = [at.group(1)] if at else name.findall(before)[-1:]
                 rows = by.get(sites[named[0]], []) if named else sum(by.values(), [])
                 if any(near(a, lo) and near(b, hi) for lo, _, hi in rows) if b is not None else any(near(a, ml) for _, ml, _ in rows):
                     continue
-                if named and rows and not OTHERS.search(s) and not (b is None and any(near(a, x) for r in rows for x in r)):
+                # is it clearly this resort's, and ours? look from its name to the end of the amount's own clause
+                clause = re.split(rf'[,;:.()—]|\b(?:and|or|but)\b|{AMOUNT.pattern}', after)[0].replace(at.group(1) if at else "\0", "")
+                beside = clause if at or not named else before[before.rindex(named[0]) + len(named[0]):] + " " + clause
+                group = set(name.findall(AMOUNT.split(before)[-1])) - set(named)      # "Winter Park and Snowmass ~9" and ~11""
+                unclear = (OTHERS.search(s) or re.search(UNCLEAR[0], before, re.I) or re.match(UNCLEAR[1], after, re.I)
+                           or not all(PLAIN.fullmatch(w) for w in re.findall(r"\b[A-Z][\w-]*", beside))
+                           or (b is None and any(near(a, x) for r in rows for x in r))
+                           or any(near(a, x) for n in group for r in by.get(sites[n], []) for x in r))
+                if named and rows and not unclear:
                     self.miss(f'the opening says {m.group(0)} for {named[0]}, no row logged today has it')
                 else:
                     unsure.append(m.group(0) + (f" ({named[0]})" if named else ""))
