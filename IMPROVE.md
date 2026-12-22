@@ -23,10 +23,15 @@ process, advocate.
   Colorado sites 6.44", hourly 6.15", six-hour 3.66") and the six-hour ones at 37 to 72 h (1.69", six-hour 1.75"). **The feed part rests on
   one storm, Dec 21 to 22.** Snowfall splits far less: six-hour 0.89 to 0.92 of hourly at the resorts, 0.93 to 0.97 last season. Two to
   three days out in Colorado, six-hour NBM gave 0.65 of gauge water (0.80 last season); a fall beyond GFS's own is not shown. No NOAA
-  explanation found. *Proposal:* feed unchanged for now; (1) recheck the feed on ten more storms (`runs-2026-27` keeps the runs), first
-  look at the Jan 10 review; (2) if it holds, mark on `latest/nbm.md` where the water changes, and don't read a rise in NBM water across
-  36 h as a trend; (3) any new NBM fetch names the record it reads; scorecard NBM water past 36 h is six-hour water too, so
-  it is not compared with the nearer leads or the v4 backtests without saying so. (Claude, Dec 22)
+  explanation found. *Done Dec 22:* `latest/nbm.md` leaves out NBM water past
+  36 h of the run and gives no several-day water totals (`DECISIONS.md`). NOAA's hourly files end at 48 h, and NBM's 24 h mean was no
+  stand-in 2 to 3 days out (share of gauge water: Colorado 1.11, Alta 1.43, Jackson 1.60). The feed's snow past 36 h is NBM's own
+  six-hour snowfall, not worked out from the water (32 site-days of one run, all within 0.6"). The jump on
+  this week's two storm mornings (Dec 22, 23; five Colorado sites, runs at 37 to 59 h against 36 h or less): water 1.30" to 1.49" and 0.90"
+  to 0.88" while NBM's snow fell 25.0" to 23.5" and 13.0" to 10.4", so water per inch of snow rose about 22% both times. *Proposal, still open:* (1) recheck the feed on
+  ten more storms (`runs-2026-27` keeps the runs), first look at the Jan 10 review; if the two waters agree again, put the later
+  water back; (2) any new NBM fetch names the record it reads; the scorecard still compares us with NBM water past 36 h, now with
+  a line saying it runs low: decide at Jan 10 whether to drop those pairs. (Claude, Dec 22)
 - [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
   storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
   P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low

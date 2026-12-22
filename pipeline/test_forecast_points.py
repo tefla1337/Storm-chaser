@@ -135,7 +135,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def counted(url, *a, **k):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         if "latitude" not in q:
-            return None
+            return {"last_run_initialisation_time": dt.datetime.now(UTC).timestamp()}   # the model run's time
         at = (float(q["latitude"][0]), float(q["longitude"][0]))
         reads.append(at)
         d = answers(url)

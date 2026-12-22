@@ -30,7 +30,9 @@ Dec 11). The sections below give the details for each rung.
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (NBM by ski morning: the baseline the NWS and forecasters adjust from;
-    snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
+    snow carries the NBM's own snow ratio; its water is given only within 36 h of the run, and a "–" after that is not a
+    dry day: for later days quote NBM's snow alone and take water from the ensembles, never from an older page, the stored
+    runs or NBM's snow divided by a ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
     6 h table through day 3, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
     and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
     `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
