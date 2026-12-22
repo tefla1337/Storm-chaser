@@ -12,6 +12,7 @@ Definitions and reading rules: research/backtest.md, "Likely band and odds, grad
 committed (acb2778) before this script or any result. In short:
 - Pools never pooled: live (`live/forecasts.csv`, source system, ranged rows, verified reports at the primary
   resort), batch 1 (main set only; surprise counted beside) and batch 2 (all 60).
+- A same-day revision (score_forecasts.py header, "Same-day revisions") is not a second live row: the first is graded.
 - The shape applies only when 0 < lo < ml < hi; other rows are "n/a" by reason and never graded.
 - Band = ml * (end / ml) ** 0.53, rounded half up; a hit is band low <= report <= band high.
 - Lines 6/12/18 (+24 when hi >= 24), dropped under ml / 2 or over 1.5 * hi; chance = 1 - Phi(z) by side, rounded
@@ -218,14 +219,20 @@ def issued_lines(rows, issued, primary):
     """One line per `system` row with a snow range issued that day: site, report mornings, range, band, odds."""
     import score_forecasts as sf
     out = []
-    for r in system_ranged(r for r in rows if (r.get("issued") or "").strip() == issued):
+    today = system_ranged(r for r in rows if (r.get("issued") or "").strip() == issued)
+    revs = sf.same_day_revisions(today)
+    last_of = {first: i for i, first in revs.items()}   # each revised call's first row -> its last row
+    for i, r in enumerate(today):
         site = r["site"].strip()
         first, last, _ = sf.snow_window(r)
         lo, ml, hi = sf.num(r["snow_lo"]), sf.num(r["snow_ml"]), sf.num(r["snow_hi"])
         rng = f'{inch(lo)}–{inch(hi)}", most likely {inch(ml)}"' if None not in (lo, ml, hi) else "range incomplete"
         name = f"{site} ({primary[site]})" if site in primary else site
+        cur = last_of.get(revs.get(i, i))   # None: this call was not revised
+        mark = ("" if cur is None else " [current number: revised today, replaces the earlier line for this window]"
+                if i == cur else " [replaced later today: don't use]")
         out.append(f"{name}, {window_label(first, last)} (reports {first}..{last}): {rng}, "
-                   f"{brief_text(lo, ml, hi)}")
+                   f"{brief_text(lo, ml, hi)}{mark}")
     return out
 
 
@@ -236,7 +243,9 @@ def load_live(main):
     primary, _, _ = sf.load_resorts(main)
     reported = sf.load_reported(main)
     out = []
-    for r in system_ranged(read_forecasts(main)):
+    rows = read_forecasts(main)
+    revs = sf.same_day_revisions(rows)
+    for r in system_ranged(r for i, r in enumerate(rows) if i not in revs):
         first, last, _ = sf.snow_window(r)
         resort = primary.get(r["site"].strip())
         obs = None

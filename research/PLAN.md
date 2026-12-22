@@ -925,6 +925,8 @@ grid points. They set the prior and the shape check's bounds below.
   private record, no estimated or missing morning), 2022-23 to 2025-26; 2020-21 and 2021-22 a description. **B, live:**
   `live/forecasts.csv`, source `system`, most likely as logged, truth as `band_score.py`'s live pool, which skips rows
   with no snow range (the Dec 13 Steamboat 8 and Alta 4 rows): those are listed per row, public, never in a cell.
+  *(Since Dec 22 2026 that pool also leaves out same-day revisions, in no cell and not listed: `pipeline/score_forecasts.py`
+  header, "Same-day revisions". No graded row changed.)*
   Leads 1, 2 to 3, 4 to 5, counted from issue day to the window's first morning; a multi-day window is labelled so. **C, replay:** batch 1 main set and batch 2 forecaster rows and batch 2's raw NBM rows, truth as `band_score.py`
   reads it; no surprise set; the leak caveat on every forecaster line, its sensitivity rows printed again.
 - *"Called big"* is read off the forecast alone, unrounded: **B6** = 6" to under 12", **B12** = 12"+, companion

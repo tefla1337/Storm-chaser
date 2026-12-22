@@ -8,7 +8,8 @@ revision and nothing else does, an estimated correction invalidates and a valid 
 fills and other accumulation windows shown but never counted, provenance changes at the same value,
 per-storm final calls, the water note, NBM snow only while the issued snapshot matches, the real
 steamboat-summit mapping, the water score unchanged by the snow columns, and a blind row never
-counting as the system's coverage in the "no forecast logged" list."""
+counting as the system's coverage in the "no forecast logged" list. Same-day revisions (Dec 22): a pair, a triple, a
+changed window, a blind row, a first row with a missing number, and an unreported window."""
 import contextlib
 import csv
 import datetime as dt
@@ -594,5 +595,93 @@ with tempfile.TemporaryDirectory() as tmp:  # end to end: the scorecard shows th
           and "**backtest: the Blend (model only, not our call)**" in c
           and c.index("### Backtest beside the live card") > c.index("### Slices"),
           "the scorecard links the backtest beside the live slices, each side labelled by source")
+
+
+# ---------------------------------------------------------------- same-day revisions (scorer header, Dec 22 2026)
+def called(ml, lo, hi, source="system", water="0.30,0.15,0.55", start="2026-12-15", frm="2026-12-16", to="2026-12-16"):
+    return f"2026-12-14,STORM,{start},2026-12-16,{water},{ml},medium,{source},t,{lo},{hi},{frm},{to}\n"
+
+
+FIRST = called(5, 3, 8)
+REV = called(9, 7, 12, water="0.80,0.60,1.00")   # both the snow and the water range miss
+SIX = rep("2026-12-16", "steamboat", 6) + rep("2026-12-17", "steamboat", 1)
+
+
+def revised(rows, reported=SIX):
+    with tempfile.TemporaryDirectory() as tmp_:
+        t_ = pathlib.Path(tmp_)
+        setup(t_, rows=rows, reported=reported)
+        s_ = run(t_)
+        with (t_ / "obs/scores/scored.csv").open() as f:
+            return s_, card(t_), list(csv.DictReader(f)), ledger(t_)
+
+
+def pair_cells(c_):
+    """The revision table's one line, or None when the card has no such block."""
+    if "### Same-day revisions" not in c_:
+        return None
+    return [x.strip() for x in c_.split("### Same-day revisions")[1].split("|---|\n")[1].split("\n")[0].strip("|").split("|")]
+
+
+s, c, w, led = revised(FIRST + REV)
+check("| Snow: every row | 1 | 100% |" in c and "| Snow: STORM (steamboat) | 1 | 100% |" in c
+      and "| Snow: confidence medium | 1 |" in c, "a same-day pair counts once in snow, on the first row")
+check("| All | 1 (1 storms) | 100% |" in c and "Rows logged: 2, 1 of them same-day revisions, not in the counts that follow; scored: 1;" in c,
+      "and once in water")
+check([x["counted"] for x in s] == ["True", "False"] and [x["same_day_revision"] for x in s] == ["False", "True"]
+      and [x["same_day_revision"] for x in w] == ["False", "True"], "both score files keep the revision and mark it")
+check("| Snow: storms (final call each) | 1 | 0% |" in c and "of those are scored: 0 of 1 in range" in c,
+      "the storm's final call is still the latest row, snow and water")
+check("1 of those are scored and counted (1 a same-day revision, counted in this line only)." in c
+      and "counted in this line only" not in revised(FIRST)[1], "and the card says that final call is a revision")
+check(s[0]["water"] == "" and s[1]["water"] == "water also over-forecast", "a revision's water note reads its own water call")
+check(len(led) == 1, "one ledger row for the pair (the report is the same)")
+check(pair_cells(c) == ["1", "1", "thin: counts only"] + ["—"] * 4, "one pair, one storm, counts only under SLICE_THIN")
+check(pair_cells(revised(FIRST)[1]) is None and "same-day revisions" not in revised(FIRST)[1], "no revision, no block")
+
+thin, sf.SLICE_THIN = sf.SLICE_THIN, 1
+c = revised(FIRST + REV + called(6, 4, 9))[1]
+check("| Snow: every row | 1 | 100% |" in c and pair_cells(c) == ["1", "1", "description", "1", "0", "0", "-1.0"]
+      and "2 revised row(s) logged on 1 call(s)" in c, "a triple is one pair: the first row against the last revision")
+check(pair_cells(revised(FIRST + REV)[1])[3:] == ["0", "1", "0", "+2.0"], "the first row closer: change above 0")
+check(pair_cells(revised(FIRST + called(7, 4, 9))[1])[3:] == ["0", "0", "1", "+0.0"], "equal errors are a tie")
+sf.SLICE_THIN = thin
+
+c = revised(FIRST + called(9, 7, 12, start="2026-12-16"))[1]
+check("| Snow: every row | 2 |" in c and "| All | 2 (1 storms) |" in c and pair_cells(c) is None,
+      "a changed window is a separate, counted row")
+check("| Snow: storms (final call each) | 1 | 0% |" in c and "counted in this line only" not in c,
+      "whose storm's snow final call is the later line of the same day (9, not 5), end to end")
+c = revised(FIRST + called(9, 5, 12, to="2026-12-17"))[1]
+check("| Snow: every row | 2 |" in c and pair_cells(c) is None, "so are changed report mornings on the same window")
+c = revised(FIRST + called(9, 7, 12, source="blind") + called(6, 4, 9, source="blind"))[1]
+check("| Snow: every row | 1 | 100% |" in c and "| Snow: blind second forecaster | 1 | 0% |" in c
+      and "| Blind second forecaster | 1 (" in c and pair_cells(c) is None,
+      "sources never pair with each other; a blind revision is not counted either and gets no table")
+c = revised(called("", 3, 8) + REV)[1]
+check("No ranged snow forecasts scored yet." in c and pair_cells(c)[0] == "0" and "| All | 1 (1 storms) |" in c,
+      "a first row with no snow number is not replaced by its revision")
+c = revised(called(5, "", 8) + REV)[1]
+check("No ranged snow forecasts scored yet." in c and pair_cells(c)[0] == "0", "nor one with half a range")
+start0, sf.EXPERT_START = sf.EXPERT_START, dt.date(2026, 12, 1)
+c = revised(FIRST + REV + called(5, "", "", source="linden", water=",,", start="2026-12-16"))[1]
+SETH = called(8, "", "", source="linden", water=",,", start="2026-12-16")
+check("n=1: 1.0 vs ours 1.0" in c and "(several: the first logged)" in c and "| Snow: every row | 1 | 100% |" in c,
+      "an expert row pairs with our first row for the day, not the revision (5 - 6, not 9 - 6)")
+check("n=1: 2.0 vs ours 1.0" in revised(FIRST + REV + called(6, 4, 9) + SETH)[1]
+      and "n=1: 2.0 vs ours 1.0" in revised(FIRST + SETH + REV)[1],
+      "with two revisions too, and wherever the expert row sits in the file")
+check("n=1: 2.0 vs ours 1.0" in revised(FIRST + called(9, 7, 12, start="2026-12-16") + SETH)[1],
+      "a second row with other start..end days but the same mornings: still the first")
+c = revised(called("", 3, 8) + REV + SETH)[1]
+check("no pairs" in c and "vs ours" not in c.split("(`linden`)")[1], "a first row with no snow number leaves the expert row unpaired")
+c = revised(called("", 3, 8) + called(9, 7, 12, start="2026-12-16") + SETH)[1]
+check("| Snow: every row | 1 |" in c and "vs ours" not in c.split("(`linden`)")[1],
+      "also when the later row is a counted call of its own: no row stands in for the first")
+sf.EXPERT_START = start0
+tie = [{"site": "X", "source": "system", "issued": "2026-12-14", "a": dt.date(2026, 12, 16), "b": dt.date(2026, 12, 16), "_i": i} for i in (4, 7)]
+check(sf.final_calls(tie, "a", "b")[1][0]["_i"] == 7, "two rows issued the same day: the later line is the final call")
+c = revised(FIRST + REV, reported="")[1]
+check(c.count("- 2026-12-14 STORM 2026-12-16..2026-12-16: no steamboat report") == 1, "a pair waits once")
 
 print("all checks passed")

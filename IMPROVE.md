@@ -15,6 +15,18 @@ process, advocate.
   `research-data` `hrrr-score/nbm-shape.md`). Every NBM number a brief or the scorecard sets beside those resorts' reports is
   for another spot. Proposal: print the distance wherever NBM is paired with a resort report, and decide with Aybars whether
   the live NBM lane should read the resort points (the HRRR points in `research/hrrr_points.json`). (Claude, Dec 22)
+- [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
+  "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
+  at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
+  the resort's cams page before any Winter Park row is graded by the hour. (Claude, Dec 21)
+- [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
+  (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
+  two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;
+  by code the frozen NBM snow holds one set of mornings per key, so one row can lose its NBM pair. No real row does it
+  yet (119 logged rows, Dec 21), but an afternoon look that shifts only the mornings would. Expert and model rows are
+  safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
+  `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
+  own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -60,12 +72,10 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **A SNOTEL outage would not trip the freshness check.** When the fetch gets no data, `fetch_obs.py` leaves the
-  observations as they are and exits 0 so the scorer still runs; the job then commits, and `check_freshness.py` reads that
-  commit's time as fresh. Only a warning in the job log and the "Fetched" time on `obs.md` show it. Proposal: the
-  freshness check also reads the newest snapshot's `fetched` time on `obs`; light review. (Claude, Dec 21) Deferred from PR
-  103's review: the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run
-  on alternate days; 90 s a try may cut off a slow but complete answer.
+- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
+  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
+  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
+  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
   `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
   Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
@@ -109,8 +119,10 @@ process, advocate.
   the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
   Proposal: note both at the first reading; change nothing before it. Deferred from PR 104's review: a scorer check on
   the ten ranges and window, a read-hour cap, tying the table text to the site code. (Claude, Dec 21)
-- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The text page's posting time is not logged (dated
-  action in `TODO.md`, before Mar 14 2027), and the 24 h is a difference of cumulative percentiles, so no range is graded;
+- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The scorer assumes the text posts with the
+  pictures; it can lag them (the Dec 18 12z text was still absent 93 min after its picture's Last-Modified). New runs' times are
+  logged (`alta-text`, `publish-times.csv`) but the scorer does not read them yet (`TODO.md`, before Mar 14 2027). Runs
+  before the log have only bounds, from superseded `plumes` commits that GitHub may delete. And the 24 h is a difference of cumulative percentiles, so no range is graded;
   storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
@@ -142,7 +154,7 @@ process, advocate.
   (Claude, Dec 16; updated Dec 21)
 - [build] **RRFS save and RRFS/HRRR scorecard rows: open points** (the save has run in Actions, e.g. run 50726297510, and
   the obs job's `runs-<season>` checkout runs). Save: watch the steep test on a long heavy storm; a real-chart fixture for
-  the borrowed-width case; re-read charts stored `unverified` and `refused` after a reader fix; Snowmass's plume point is
+  the borrowed-width case; Snowmass's plume point is
   ~1.9 km from `flow.json`'s; scoring only verified rows may bias against heavy charts (count who fails first); floor
   ~-0.0013" zeros at zero; `queue: max` could replace `merge_rrfs`; 06z Dec 14 Storm Peak: one plume member ends 0.015" below
   every NOAA member (stored unverified; if it recurs, Utah's totals may not be NOAA's 0-60 h run totals); legend guard: a
@@ -153,6 +165,14 @@ process, advocate.
   overnight window from hourly SNOTEL to match the 8 pm decision; a
   run listing fewer members scored as the mean of that smaller set; RRFS saved at each gauge's own point (`research/PLAN.md`
   §6), not only the site point. Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
+- [accuracy] **RRFS evening windows need NOAA's 18Z and 00Z hours, which part A of the save does not keep** (`CLOCK_HOURS`
+  in `rrfs_save.py`: 06-08Z and 11-13Z only). The Utah charts do hold every hour, so an evening total from the picture works
+  today; one from NOAA's numbers does not. Adding the two hours means about a third more download a day (~420 MB now)
+  and refetching past runs. Proposal: do it only if the brief picture ends up using evening-to-evening RRFS totals.
+  Also from this job: the reader's tests used mid-December charts only, so dates from the 20th on were never tried, nor January (both Utah readers would
+  have lost "Jan" labels next);
+  8 of the 126 charts of Dec 17 12z to Dec 21 18z still miss the 2.5 px tolerance, by up to 0.010" (4 of them Jackson; left
+  unverified, tolerance unchanged): count them again at the Jan 3 trial review. (Claude, Dec 22)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not
   measured). When the backtest recomputes the cuts, compare them with and without windows ending at the minimum spacing.
   (Claude, Dec 15)

@@ -10,11 +10,13 @@ Layout on the `plumes` branch:
   text/lake/<YYYYMMDDHH>.txt    raw lake-effect guidance, one per GFS run
   latest/alta.md                the newest Alta run, short: totals by day, wet 6 h steps, run-to-run trend
   latest/lake-effect.md         hours with a lake-effect probability, from the newest GFS run
+  publish-times.csv             fetch_plumes.py's log; one row here per new Alta run, product "alta-text" (log_post)
 
 The Alta page is the 82-member Utah Snow Ensemble (51 ECMWF + 31 GEFS) at the nearest 800 m grid
 point to Alta-Collins (9,416 ft). It does not split ECMWF from GEFS members: the plume images do.
 """
 import datetime as dt
+import email.utils
 import html
 import json
 import pathlib
@@ -35,9 +37,10 @@ ROWS = ["Min", "P10", "P25", "P50", "P75", "P90", "Max"]
 
 
 def get(url):
+    """(page text, the server's Last-Modified header or None)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60, context=utah_ssl.context()) as r:
-        return r.read().decode("utf-8", "replace")
+        return r.read().decode("utf-8", "replace"), r.headers.get("Last-Modified")
 
 
 def clean(cell):
@@ -231,6 +234,26 @@ def prune(folder, suffix, now):
             f.unlink()
 
 
+def log_post(root, run, last_modified, fetched):
+    """Append one Alta text run to publish-times.csv in fetch_plumes.py's columns, as product "alta-text" (the
+    pictures are "ens"; the text can post well after them). The first row for a run is kept: a re-post adds nothing.
+    No or an unreadable Last-Modified leaves that cell blank. Never raises: the log must not cost us the data."""
+    try:
+        try:
+            posted = email.utils.parsedate_to_datetime(last_modified).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        except (TypeError, ValueError):
+            posted = ""
+        log = root / "publish-times.csv"
+        old = log.read_text() if log.exists() else ""
+        if any(ln.startswith(f"alta-text,{run},") for ln in old.splitlines()):
+            return
+        header = "" if old else "product,run,first_last_modified,first_fetched,sites_at_first_seen\n"
+        with log.open("a") as f:
+            f.write(f"{header}alta-text,{run},{posted},{fetched.isoformat(timespec='minutes')},1\n")
+    except Exception as e:
+        print(f"::warning::Alta text: posting time of run {run} not logged: {e}")
+
+
 def main():
     root = pathlib.Path(sys.argv[1])
     now = dt.datetime.now(dt.timezone.utc)
@@ -241,10 +264,15 @@ def main():
     alta_dir.mkdir(parents=True, exist_ok=True)
     failed = None
     try:
-        cur = parse_alta(get(ALTA_URL))
+        text, last_modified = get(ALTA_URL)
+        fetched = dt.datetime.now(dt.timezone.utc)
+        cur = parse_alta(text)
         path = alta_dir / f"{cur['run']}.json"
-        print(f"Alta text: run {cur['run']} ({'already archived' if path.exists() else 'new'})")
+        new = not path.exists()
+        print(f"Alta text: run {cur['run']} ({'new' if new else 'already archived'})")
         path.write_text(json.dumps(cur, separators=(",", ":")) + "\n")
+        if new:  # a run archived before this log began gets no row: its first fetch time is not known here
+            log_post(root, cur["run"], last_modified, fetched)
     except Exception as e:
         failed = str(e)[:120]
         print(f"Alta text: failed: {e}")
@@ -265,7 +293,7 @@ def main():
     lake_dir = root / "text" / "lake"
     lake_dir.mkdir(parents=True, exist_ok=True)
     try:
-        text = get(LAKE_URL)
+        text, _ = get(LAKE_URL)
         rc = lake_run(text)
         if not rc:
             raise ValueError("no GFS run line")

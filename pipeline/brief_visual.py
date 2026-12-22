@@ -1,0 +1,314 @@
+"""Draw the brief's picture of our own forecast from the rows already logged (Aybars, Dec 21 2026; pipeline/SCAN.md).
+
+Usage: python3 pipeline/brief_visual.py --issued YYYY-MM-DD [--afternoon] [--main MAIN] [--out DIR]
+Writes DIR/YYYY-MM-DD.light.svg and .dark.svg (with --afternoon, YYYY-MM-DD-pm.*; default live/briefs/) and prints
+the one line to paste in the brief. Standard library only; 390 units wide, so it reads on a phone.
+
+It makes no number of its own. One card per call, by report window, most snow first:
+- Rows: band_score.system_ranged(), the ones `band_score.py --issued` prints. A site and window logged twice in a day
+  (the afternoon look logs a changed call again, `writer` ending "/afternoon") shows the newest row; without
+  --afternoon, afternoon rows are left out, so a morning picture can be redrawn later unchanged.
+- Bar: thin = the range (snow_lo to snow_hi, both printed), thick = the likely band, line = most likely (the big
+  number). Boxes: the odds of 6", 12", 18" and 24" (24" only when the high end reaches it, none past 1.5x the high
+  end: method.md §4). A line under half the most likely, which the text leaves out, is shown: same chance(). Where the
+  shape doesn't apply the card says so and draws the range only.
+- Trend, under the bar: the most likely for the same site and report mornings at every look that logged one, "am" for
+  the morning brief and "pm" for the afternoon update, which logs a call only when it changes it; the newest TREND_N.
+  Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
+  the big number is since the last call of an earlier day, named when that wasn't yesterday.
+- Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
+"""
+import argparse
+import datetime as dt
+import json
+import math
+import pathlib
+import sys
+from html import escape
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import band_score as bs  # noqa: E402
+
+NAMES = {"CLN": "Alta", "JHRV": "Jackson", "GTFM": "Targhee", "STORM": "Steamboat", "CABTP": "Winter Park",
+         "SCEC2": "A-Basin", "CO070": "Copper", "SMASS": "Snowmass"}
+STAKES = {site: f'{x["stake"]}, {x["stake_ft"]:,} ft'
+          for site, xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].items()
+          for x in xs if x["primary"]}
+THEMES = {
+    "light": {"bg": "#ffffff", "card": "#f4f6f8", "ink": "#191919", "dim": "#5f5f5f", "grid": "#dcdcdc",
+              "blue": "#257de0", "tail": 0.40, "on_blue": "#ffffff", "odds": "#00a37f",
+              "up": "#1a66bd", "down": "#b8480f"},
+    "dark": {"bg": "#191919", "card": "#222427", "ink": "#efefef", "dim": "#a8a8a8", "grid": "#3d3d3d",
+             "blue": "#338ced", "tail": 0.60, "on_blue": "#10233a", "odds": "#00a888",
+             "up": "#6fb0f5", "down": "#f2925c"}}
+W, PAD, X0, X1 = 390, 10, 34, 346
+CARD, TREND, GAP = 72, 48, 6           # a card's height, its trend row's, the space between cards
+TREND_N = 7
+
+
+def is_pm(r):
+    return (r.get("writer") or "").strip().endswith("/afternoon")
+
+
+def calls(rows, issued, afternoon=False):
+    """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
+    day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then}."""
+    import score_forecasts as sf
+    seen = {}
+    for r in bs.system_ranged(rows):
+        day = (r.get("issued") or "").strip()
+        if day > issued or (day == issued and is_pm(r) and not afternoon):
+            continue
+        first, last, _ = sf.snow_window(r)
+        lo, ml, hi = (sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))
+        seen.setdefault((r["site"].strip(), first, last), []).append((day, is_pm(r), lo, ml, hi))
+    out = []
+    for (site, first, last), xs in seen.items():
+        today = [x for x in xs if x[0] == issued]
+        if not today:
+            continue
+        _, _, lo, ml, hi = today[-1]
+        looks = {(x[0], x[1]): x[3] for x in xs if x[3] is not None}        # a look's last row wins
+        out.append({"site": site, "first": first, "last": last, "lo": lo, "ml": ml, "hi": hi,
+                    "ok": bs.na_reason(lo, ml, hi) is None, "trend": [(*k, v) for k, v in sorted(looks.items())],
+                    "am": next((x[2:] for x in reversed(today) if not x[1]), None)})
+    return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
+
+
+def odds(c):
+    """[(line, chance)] for the boxes; [] where §4's shape doesn't apply."""
+    if not c["ok"]:
+        return []
+    ts = [t for t in bs.LINES if t <= 1.5 * c["hi"]] + ([bs.LINE24] if c["hi"] >= bs.LINE24 else [])
+    return [(t, bs.chance(t, c["lo"], c["ml"], c["hi"])) for t in ts]
+
+
+def change(c, issued):
+    """(inches since the last earlier-day call, its weekday if that wasn't yesterday), or None when new."""
+    before = [(day, ml) for day, _, ml in c["trend"] if day < issued.isoformat()]
+    if not before or c["ml"] is None:
+        return None
+    day, ml = before[-1]
+    then = dt.date.fromisoformat(day)
+    return round(c["ml"] - ml, 2), "" if (issued - then).days == 1 else then.strftime("%a")
+
+
+def mix(a, b, w):
+    """Hex colour w of the way from a to b."""
+    pa, pb = (([int(x[i:i + 2], 16) for i in (1, 3, 5)]) for x in (a, b))
+    return "#" + "".join(f"{round(p + (q - p) * w):02x}" for p, q in zip(pa, pb))
+
+
+def window_text(first, last):
+    """('Mon to Wed morning', 'Dec 22–23 morning reports'): when the snow falls, since a morning's report counts the day
+    before it, then the reports that count it."""
+    n = (last - first).days
+    head = f'{(first - dt.timedelta(1)).strftime("%a")} to {last.strftime("%a")} morning'
+    dates = f'{first.strftime("%b")} {first.day}'
+    if n:
+        dates += "–" + ("" if last.month == first.month else last.strftime("%b ")) + str(last.day)
+    return head, dates + (" morning reports" if n else " morning report")
+
+
+class Svg:
+    def __init__(self, theme):
+        self.t, self.parts = THEMES[theme], []
+
+    def text(self, x, y, s, size=12, fill="ink", anchor="start", weight=400, halo=False):
+        extra = f' stroke="{self.t["card"]}" stroke-width="4" paint-order="stroke"' if halo else ""
+        self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{self.t[fill]}" '
+                          f'text-anchor="{anchor}" font-weight="{weight}"{extra}>{escape(s, quote=False)}</text>')
+
+    def rect(self, x, y, w, h, fill, r=3):
+        self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 2):.1f}" height="{h:.1f}" rx="{r}" '
+                          f'fill="{self.t.get(fill, fill)}"/>')
+
+    def path(self, d, stroke, w=1.0):
+        self.parts.append(f'<path d="{d}" fill="none" stroke="{self.t[stroke]}" stroke-width="{w}" '
+                          'stroke-linejoin="round" stroke-linecap="round"/>')
+
+    def done(self, h, label):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h:.0f}" width="{W}" height="{h:.0f}" '
+                f'role="img" aria-label="{escape(label)}" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\','
+                f'Roboto,Helvetica,Arial,sans-serif">\n<rect width="{W}" height="{h:.0f}" rx="8" fill="{self.t["bg"]}"/>\n'
+                + "\n".join(self.parts) + "\n</svg>\n")
+
+
+def key(s, y):
+    s.rect(PAD, y, W - 2 * PAD, 94, "card", 6)
+    for x, a, end in ((22, "start", "low"), (W - 22, "end", "high")):
+        s.text(x, y + 26, f"our {end}", 10.5, "ink", a)
+    s.rect(74, y + 18, 242, 8, mix(s.t["card"], s.t["blue"], s.t["tail"]), 4)
+    s.rect(130, y + 13, 120, 18, "blue")
+    s.rect(182.5, y + 9, 5, 26, "card", 1)
+    s.rect(183.5, y + 9, 3, 26, "ink", 1)
+    s.text(102, y + 12, "bust side", 10.5, "dim", "middle")
+    s.text(283, y + 12, "upside", 10.5, "dim", "middle")
+    s.text(156, y + 26, "likely", 10.5, "on_blue", "middle", 600)
+    s.text(185, y + 44, "most likely", 9.5, "dim", "middle")
+    s.rect(22, y + 52, 62, 14, mix(s.t["card"], s.t["odds"], 0.5))
+    s.text(53, y + 63, '6"+ 80%', 10.5, anchor="middle", weight=700)
+    s.text(90, y + 63, '= an 80% chance of 6 inches or more', 10.5, "dim")
+    s.text(22, y + 77, "Trend: am = morning brief, pm = afternoon update if it", 10.5, "dim")
+    s.text(22, y + 89, "changed. Newest global runs: usually 06z am, 12z pm.", 10.5, "dim")
+
+
+def trend(s, c, y):
+    """The call at each look, oldest first: a dot, its inches above and the look it came from below."""
+    pts = c["trend"][-TREND_N:]
+    vs = [v for *_, v in pts]
+    mid, k = (min(vs) + max(vs)) / 2, 12 / max(max(vs) - min(vs), 4)        # at most 12 units tall, 3 an inch
+    xy = [(42 + 306 * i / (len(vs) - 1), y + 20 - (v - mid) * k) for i, v in enumerate(vs)]
+    s.path("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in xy), "dim", 1.6)
+    for i, ((a, b), (day, pm, v)) in enumerate(zip(xy, pts)):
+        now = i == len(pts) - 1
+        s.parts.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{s.t["ink" if now else "dim"]}"/>')
+        s.text(a, b - 6, f"{bs.inch(v)}", 10.5, "ink" if now else "dim", "middle", 700 if now else 400, halo=True)
+        s.text(a, y + 39, f'{dt.date.fromisoformat(day).strftime("%a")} {"pm" if pm else "am"}', 9.5,
+               "ink" if now else "dim", "middle", 600 if now else 400)
+
+
+def height(c):
+    return CARD + (TREND if len(c["trend"]) > 1 else 0)
+
+
+def card(s, c, issued, x, top, y):
+    t = s.t
+    s.rect(PAD, y, W - 2 * PAD, height(c), "card", 6)
+    name = NAMES.get(c["site"], c["site"])
+    best = "?" if c["ml"] is None else f'{bs.inch(c["ml"])}"'
+    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{t["ink"]}">{escape(name)}'
+                   f'<tspan dx="6" font-size="10.5" font-weight="400" fill="{t["dim"]}">{STAKES.get(c["site"], "")}'
+                   '</tspan></text>')
+    s.text(W - 18, y + 22, best, 20, anchor="end", weight=700)
+    ch = change(c, issued)
+    word, fill = "new", "dim"
+    if ch:
+        diff, day = ch
+        word = "same" if diff == 0 else f'{"▲" if diff > 0 else "▼"} {bs.inch(abs(diff))}"'
+        word += f" vs {day}" if day else ""
+        fill = "dim" if diff == 0 else "up" if diff > 0 else "down"
+    s.text(W - 18 - 11.5 * len(best) - 6, y + 20, word, 12, fill, "end", 700)
+    if len(c["trend"]) > 1:
+        s.path(f"M22 {y + CARD + 1}H{W - 22}", "grid")
+        trend(s, c, y + CARD + 4)
+    for v in range(6, top + 1, 6):
+        s.path(f"M{x(v):.1f} {y + 32}V{y + 68}", "grid")
+    lo, ml, hi, by = c["lo"], c["ml"], c["hi"], y + 32
+    s.rect(x(lo), by + 3, x(hi) - x(lo), 8, mix(t["card"], t["blue"], t["tail"]), 4)
+    if c["ok"]:
+        b0, b1 = bs.band(lo, ml, hi)
+        s.rect(x(b0), by - 1, x(b1) - x(b0), 16, "blue", 4)
+    if ml is not None:
+        s.rect(x(ml) - 2.5, by - 4, 5, 22, "card", 1)
+        s.rect(x(ml) - 1.5, by - 4, 3, 22, "ink", 1)
+    s.text(max(x(lo) - 5, 11 + 7.4 * len(bs.inch(lo))), by + 11.5, bs.inch(lo), 12.5, anchor="end", weight=600, halo=True)
+    s.text(x(hi) + 5, by + 11.5, f'{bs.inch(hi)}"', 12.5, weight=600, halo=True)
+    if not c["ok"]:
+        s.text(22, y + 64, "Likely band and odds n/a for this range.", 10.5, "dim", halo=True)
+    wide = x(6) - x(0) >= 51                    # room for the line's name in the box; else it heads the section
+    for line, p in odds(c):
+        a, b = x(line), x(line + 6)
+        s.rect(a + 1, y + 53, b - a - 2, 14, mix(t["card"], t["odds"], 0.06 + 0.55 * p))
+        s.text((a + b) / 2, y + 64, (f'{line:.0f}"+ ' if wide else "") + f"{round(100 * p)}%",
+               10.5 if wide and top <= 30 else 9.5, anchor="middle", weight=700 if p >= 0.5 else 400)
+
+
+def since_morning(c):
+    """'11" → 10"', or the range when only that moved."""
+    if c["am"] is None:
+        return "new call"
+    lo, ml, hi = c["am"]
+    if ml == c["ml"]:
+        return f'range {bs.inch(lo)}–{bs.inch(hi)}" → {bs.inch(c["lo"])}–{bs.inch(c["hi"])}"'
+    return " → ".join("?" if v is None else f'{bs.inch(v)}"' for v in (ml, c["ml"]))
+
+
+def draw(cs, issued, theme, afternoon=False):
+    s = Svg(theme)
+    # room for the 24"+ box whenever it is drawn, and for the largest high end
+    top = max([24] + [6 * math.ceil(c["hi"] / 6) for c in cs] + [30 for c in cs if c["hi"] >= bs.LINE24])
+    x = lambda v: X0 + (X1 - X0) * v / top
+    s.text(PAD, 25, "Our snow forecast", 19, weight=700)
+    s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
+           11, "dim", "end")
+    key(s, 38)
+    y = 152
+    yday = (issued - dt.timedelta(1)).strftime("%a")
+    for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
+        head, dates = window_text(*win)
+        s.text(PAD, y + 8, f"Snow from {head}", 15, weight=700)
+        s.text(PAD, y + 23, dates, 11, "dim")
+        s.text(W - 18, y + 23, f"change since {yday}", 11, "dim", "end")
+        if x(6) - x(0) < 51:
+            y += 14
+            for t in bs.LINES + (bs.LINE24,):
+                s.text((x(t) + x(t + 6)) / 2, y + 23, f'{t:.0f}"+', 9.5, "dim", "middle")
+        y += 30
+        for c in (c for c in cs if (c["first"], c["last"]) == win):
+            card(s, c, issued, x, top, y)
+            y += height(c) + GAP
+        y += 16
+    if afternoon:
+        y += 6
+        s.text(PAD, y + 2, "Since this morning's brief", 15, weight=700)
+        y += 20
+        moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])]
+        for c in moved:
+            head = window_text(c["first"], c["last"])[0].removesuffix(" morning")
+            s.text(22, y, f'{NAMES.get(c["site"], c["site"])}, {head}', 12)
+            s.text(218, y, since_morning(c), 12, weight=600)
+            if c["am"] and None not in (c["am"][1], c["ml"]) and c["am"][1] != c["ml"]:
+                up = c["ml"] > c["am"][1]
+                s.text(W - 18, y, "▲" if up else "▼", 12, "up" if up else "down", "end")
+            y += 18
+        s.text(22, y, "Every other logged call held." if moved else "Every logged call held.", 12, "dim")
+        y += 22
+    s.text(PAD, y, "Low and high are our judgment, aiming for 1 in 10 to land beyond each.", 10.5, "dim")
+    y += 14
+    s.text(PAD, y, "Likely (about an even chance) and the odds are worked out from them.", 10.5, "dim")
+    return s.done(y + 14, alt(cs, issued, afternoon))
+
+
+def alt(cs, issued, afternoon=False):
+    """The picture in words, for a screen reader or when the image doesn't load."""
+    def one(c):
+        name = NAMES.get(c["site"], c["site"])
+        name += f' ({STAKES[c["site"]]})' if c["site"] in STAKES else ""
+        ch = change(c, issued)
+        moved = "new" if ch is None else f'{ch[0]:+g} since {ch[1] or "yesterday"}' if ch[0] else "no change"
+        chances = ", ".join(f"{t:.0f}+ {round(100 * p)}%" for t, p in odds(c)) or "odds n/a"
+        best = "?" if c["ml"] is None else bs.inch(c["ml"])
+        return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
+                f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
+    text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
+    moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])] if afternoon else []
+    if moved:
+        text += " Since this morning's brief: " + "; ".join(
+            f'{NAMES.get(c["site"], c["site"])} {bs.window_label(c["first"], c["last"])} {since_morning(c)}' for c in moved) + "."
+    return text
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--issued", required=True, metavar="YYYY-MM-DD")
+    ap.add_argument("--afternoon", action="store_true")
+    ap.add_argument("--main", default=str(HERE.parent))
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    issued = dt.date.fromisoformat(a.issued)
+    cs = calls(bs.read_forecasts(a.main), a.issued, a.afternoon)
+    if not cs:
+        print(f"no picture: no system rows with a snow range issued {a.issued}")
+        return
+    out = pathlib.Path(a.out or pathlib.Path(a.main) / "live" / "briefs")
+    stem = f'{issued}{"-pm" if a.afternoon else ""}'
+    for theme in THEMES:
+        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon), encoding="utf-8", newline="\n")
+    print(f'<picture><source media="(prefers-color-scheme: dark)" srcset="{stem}.dark.svg">'
+          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon))}"></picture>')
+
+
+if __name__ == "__main__":
+    main()

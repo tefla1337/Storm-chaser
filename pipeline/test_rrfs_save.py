@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks for rrfs_save.py. No network. Part A uses real .idx files and a real bucket listing (fixtures) with a
-fake bucket and a stub decoder; part B reads four real Utah plume pictures (fixtures: the originals with the
+fake bucket and a stub decoder; part B reads real Utah plume pictures (fixtures: the originals with the
 four lower panels blanked to keep them small; the reader uses only the top two). Needs numpy, Pillow and
 tesseract. Run from anywhere: python3 pipeline/test_rrfs_save.py   (exits 1 on the first failure)
 
@@ -445,9 +445,55 @@ with tempfile.TemporaryDirectory() as t:
           and "dry chart" in st.log("2026121606")[-1]["detail"], "re-read stores the new reading, labelled dry")
     check(len([x for x in st.rows("2026121606") if x["part"] == "B"]) == len(rows), "re-read replaces the unit whole")
     check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "skipped", "a verified chart is not re-read")
+    st.put("2026121606", "B", "CLN", [], [("CLN", "refused", "time axis: 0 readable tick labels")])
+    check(r.unread_charts(st, [("2026121606", "CLN")]) == ["2026121606 CLN refused: time axis: 0 readable tick labels"],
+          "a refused chart is named in the save's warning")
+    check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later) == "skipped"
+          and r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "done"
+          and [x["status"] for x in st.log("2026121606") if x["part"] == "B"] == ["verified"]
+          and r.unread_charts(st, [("2026121606", "CLN")]) == [], "a refused chart is re-read with the flag")
     (pl / "rrfs" / "2026121606" / "CLN.png").unlink()
     st.put("2026121606", "B", "CLN", [], [("CLN", "unverified", "x")])
     check(r.do_part_b(st, pl, DRY, "CLN", LL["CLN"], later, reread=True) == "absent", "no picture: history kept")
+
+# --- dates from the 20th on, and the logo (Dec 22 2026). Alta 18z Dec 21: tesseract read its labels as "50-Dec",
+# "52-Dec", so every chart was refused; and the grey "Y" of the logo reaches the last columns of the water panel, where it
+# passed as a member ending at 2.644". Values taken by hand from the pixels 3 px inside the right frame: water axis 0" at
+# row 617, 3.0" at row 120, lines at rows 431.7, 469.6, 493.4, 526.4 and the mean centred on 481.3; snow axis 0" at row 617,
+# 17.5" at row 207, lines at 222, 307.7, 348.6, 414.3 and the mean centred on 323.7 (two more touch the mean's edges).
+D21 = dt.datetime(2026, 12, 21, 18)
+rd = r.read_plume(FIX / "2026122118_CLN.png", D21, "CLN", LL["CLN"])
+pw, ps = rd["panels"]["apcp"], rd["panels"]["snow_utah"]
+check((pw["first_h"], pw["last_h"], ps["last_h"]) == (0, 60, 60), f"Dec 21-24 labels read: {pw['last_h']} {ps['last_h']}")
+for p, mean, ends in ((pw, 481.3, [431.7, 469.6, 493.4, 526.4]), (ps, 323.7, [222.0, 307.7, 348.6, 414.3])):
+    got = [px for px, _ in p["ends"]]
+    check(len(got) == len(ends) and all(abs(g - e) <= 1 for g, e in zip(got, ends)), f"Dec 21 ends {got} vs {ends}")
+    check(abs(p["mean"][60][0] - mean) <= 1, f"Dec 21 mean row {p['mean'][60][0]} vs {mean}")
+ok, why = r.self_check(rd, part_a, "2026122118", "CLN")
+check(ok, f"Dec 21 Alta verifies against NOAA: {why}")
+with tempfile.TemporaryDirectory() as t:
+    from PIL import Image as _I
+    import numpy as _np
+    # an unread first or last label refuses the chart: it must not pass as a shorter one (Dec 17-19 2026)
+    base = _np.asarray(_I.open(FIX / "2026122118_CLN.png").convert("RGB"))
+    f0 = r.find_frames(base.astype(int))[0]
+    for x, what in ((f0[2], "last"), (f0[0], "first")):
+        a = base.copy()
+        a[f0[3] + 26:f0[3] + 49, x - 14:x + 10] = 255   # part of the date rubbed out; the hour stays
+        _I.fromarray(a).save(f"{t}/cut.png")
+        try:
+            r.read_plume(f"{t}/cut.png", D21, "CLN", LL["CLN"])
+            check(False, f"a chart with its {what} date label unread was accepted")
+        except r.Refused as e:
+            check("first or last label" in str(e), f"{what} label unread: {e}")
+
+# --- dates the season has not reached yet (review of PR 112): letters that hang below the line ("Jan", "May", "Apr") were
+# cut off. Drawn labels (matplotlib, the chart's font and size, digits on row 48 as on the real charts), one 85x60 tile each.
+from PIL import Image as _Im  # noqa: E402
+drawn = _Im.open(FIX / "date_labels_drawn.png").convert("RGB")
+for i, want in enumerate("01-Jan 05-Jan 11-Jan 20-Jan 31-Jan 05-Feb 22-Feb 04-Apr 13-Apr 27-Apr 05-May 21-May 05-Nov".split()):
+    got = r.read_date_label(drawn.crop((0, 60 * i, 85, 60 * i + 60)), 42, 0, dt.datetime(2027, 1, 1))
+    check(got == want, f"drawn date label {want} read as {got!r}")
 
 # --- review of PR 24: a run ending as heavy snow starts. A real Alta chart (06z Dec 15) with the snow panel
 # blanked from 2 h into its rise, so the only clear columns are steep: they measure 30-42 px, not the line's 9.

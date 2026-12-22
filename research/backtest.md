@@ -1899,7 +1899,9 @@ recomputed from each row's low, most likely and high. No new forecasts and no ne
 - **Live:** `live/forecasts.csv`, source `system`, rows with `snow_lo` and `snow_hi` (rows from Dec 15 2026). Truth is
   the scorer's own: `score_forecasts.snow_obs` at the site's primary resort in `pipeline/obs.json`, summed over
   `snow_from`..`snow_to`, counted only when every morning is a verified resort report (`verified_report`). A row whose
-  window has not ended or is not verified is "not yet graded" and counted as such.
+  window has not ended or is not verified is "not yet graded" and counted as such. *(Since Dec 22 2026 a same-day
+  revision is not a second live row: the first row is graded; `pipeline/score_forecasts.py` header, "Same-day
+  revisions". No graded row changed.)*
 - **Batch 1:** `replay-data` `replay/forecasts.csv` (frozen 12d0b84; read at 87c4f41), **main set only** (36
   replays). The 12 "surprise" replays were drawn because a big day followed, so their outcomes are selected; they are
   printed beside as counts, never in a rate.
