@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **NBM is read 6 to 8 km from three Colorado resorts, and nothing printed says so.** `pipeline/flow.json`'s points
+  for Copper (CO070, Vail Pass, 7.3 km), Arapahoe Basin (SCEC2, Eisenhower Tunnel east portal, 6.4 km) and Winter Park (CABTP,
+  Berthoud Pass, 8.4 km) are not the resorts; `grid_km` measures to those points, so it reads under 1.5 km (PR 113 review;
+  `research-data` `hrrr-score/nbm-shape.md`). Every NBM number a brief or the scorecard sets beside those resorts' reports is
+  for another spot. Proposal: print the distance wherever NBM is paired with a resort report, and decide with Aybars whether
+  the live NBM lane should read the resort points (the HRRR points in `research/hrrr_points.json`). (Claude, Dec 22)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread

@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-22
+- The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). Not yet built. → `TODO.md` (Jan 10), `pipeline/score_forecasts.py` when built
+
 ## 2026-12-21
 - The daily brief and the afternoon update get a picture of our own forecast: one full-width range bar per resort with the 6"/12"/18"/24" odds under it and its trend, to show "upside potential" vs bust risk at a glance. It replaces the "D on top, C below" card pick the same day (the week grid shaded by 6"+ odds told him too little). → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write and Afternoon
 - In that picture our own forecast comes first; a model chart waits, short range first, then the Utah Snow Ensemble ("just mark down what we would need"). → `TODO.md` item G
