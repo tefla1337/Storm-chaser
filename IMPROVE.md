@@ -14,10 +14,13 @@ process, advocate.
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them.
-- [accuracy] **The brief read Jackson's American ensemble too low on Dec 22.** *Evidence:* it gave "~12"" at the bowl for the Dec 25–27 reports; the saved
-  reading of the same 00z chart, and the chart itself, go from 5.4" to 23.1" between 5 am Dec 24 and 5 am Dec 27, about 18" (European about 8", as it said).
-  It helped hold the call at 12". *Proposal:* where the `runs-<season>` branch has the `utah/<site>-fam` reading, the scan quotes that over the report
-  mornings instead of reading the picture by eye. (Claude, Dec 22)
+- [accuracy] **The brief's ensemble family amounts between two mornings are read by eye, and Jackson's Christmas ones were wrong.**
+  *Evidence:* the American family for reports Dec 25-27 was logged as 10", 11.5" and 12" on Dec 20, 21 and 22; the saved pixel readings give
+  13.4", 14.4" and 17.6". On Dec 22 the snow was put in the wrong day (Sunday to Monday logged ~9", was 4.8"). Dec 22's SKIP cited "both
+  families at 8-12""; they were at 8" and 18". Totals by one morning were read well at Alta (27 vs 27.1). The saved readings were on
+  `runs-2026-27` five hours before the brief, unread by the scan. *Proposal:* a command that prints both families for given report mornings, and a
+  scan step that quotes it (branch `build/family-totals`). (Claude, Dec 22)
+
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
