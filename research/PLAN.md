@@ -1160,7 +1160,7 @@ block votes at both cells (a sign, not a test).
 snowfall from the 12z, 18z and 00z runs, the hours of W1, W2 and W3, read **at the resort points HRRR uses**, the same
 seasons; sized first with the fetch's index-only count. One pull removes both the age and the place handicap. W3 never
 decides an outcome; it is printed so that pull can be weighed.
-Built, not run: `pipeline/blend_archive_fetch.py --product asnow1h`, points `research/nbm_points.json`; its `size` command sizes a pull (definition: the script's header).
+Built in PR 122 and dispatched Dec 22 2026: `pipeline/blend_archive_fetch.py --product asnow1h`, points `research/nbm_points.json`; its `size` command sizes a pull (definition: the script's header).
 
 **The same-time rerun (design fixed Dec 22 2026, after the first reading and before any same-time value was set beside
 a report).** For this rerun only, this block replaces §10's statements that W3 is never a reading and never decides an
@@ -1170,10 +1170,10 @@ from the first list, so cite them by name. Aybars chose the pull on Dec 22 (four
 stored in all three cycles or named with its reason. A failed run is not in `-missing.csv`, so step 0 counts stored
 run-days against the calendar (2023-01-10 18z failed and needs a rerun). **Not blind to** the first reading (`research/backtest.md`, "Short range against NBM":
 outcome 5; X passed against the older N in eight cells, H in none; all three ran high on the bigger Colorado days; W3's description leaned
-toward X at the cell now named (Colorado pool 3"+, X/N 28/12 [30/10]; Collins 29/5); X was nearer than N at Collins,
+toward X at the cell now named (Colorado pool 3"+, X/N 28/12 [30/10]), and at Collins 3"+ (29/5); X was nearer than N at Collins,
 Jackson and Steamboat and in the eve pool; HRRR was the less biased at Steamboat and Jackson; X's rank correlation was
 above N's in every W1 and W2-quiet table). So this is a second look on the same storms with the two handicaps removed,
-not a fresh test. Every pass carries one of two labels, printed with the cell and used in any wording the outcome
+not a fresh test. Every pass carries one of two evidence labels (beside the bias label where it applies), printed with the cell and used in any wording the outcome
 proposes: **"survives a same-time, same-place NBM"** if that cell and pair passed in the first reading; otherwise
 **"shown on a second look at the same storms"**. Neither is an independent confirmation; the live card is the unseen
 test. Of the pull, only its request counts, byte counts and missing lists (empty, which does not show a season is
@@ -1217,7 +1217,8 @@ complete) were seen when this was written.
   5. *"Shown the night before or at eve only":* no primary cell passes, and H or X′ passes against N′ in the W3 or the
      W2-quiet Colorado pool, either cut. Proposal: a scored shadow line for the member that passed (both pairs: X′, unless X′
      against H favours H), scored only on forecasts issued from the run hour of the window that passed (18z for W2, 00z
-     for W3), with the storms-under-way limit stated.
+     for W3), with the storms-under-way limit stated. If both windows pass, each window's member is chosen and scored
+     separately on its own run hour.
   6. *"Not shown":* none of the above. For the **Colorado pool**, no gain over an NBM of the same hour and place is
      shown, and no Colorado shadow line is proposed. The site cells that passed or stopped passing are listed beside it
      (description b) and are not covered by this outcome. The power line above is printed and the three are not called
