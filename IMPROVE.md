@@ -10,9 +10,6 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
-  1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
-  Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
   by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
   Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04

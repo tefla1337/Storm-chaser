@@ -1668,7 +1668,7 @@ flow job caught, with the time each was fetched. `flow_claims.py log` only reads
 
 - **Rows:** each Alta (Collins) report morning from Dec 12 2026 to Apr 15 2027, once the archive holds a file fetched after that morning's cutoff. Rows through Dec 22 are marked
   "before the log" and never count: we had seen those results. Dec 23 on count; that morning's 24 h had begun, and its forecast had been seen, when this was written.
-- **Cutoff: 4:00 am MST the day before the report,** when the stake's 24 h starts. Only files fetched by then count (a run whose missing sites were filled in later is dated by the later fetch).
+- **Cutoff: 4:00 am MST the day before the report,** when the stake's 24 h starts. Only files fetched by then count (a run whose missing sites were filled in later is dated by the later fetch; one with no run time is not used).
   Of those, the newest NBM run and the newest IFS ENS run, each its latest fetch; an older one never fills in for a gap in it. No file, or a run over 24 h old at the cutoff: blank, with the reason.
 - **NBM's call:** the snow the file gives for that morning, to 0.1". It covers the 24 h to 6 am Mountain time, not the stake's 4 am to 4 am MST: two hours late in standard time, one hour in daylight time.
 - **Forecast flow:** the five 6-hourly steps from 12Z the day before to 12Z that morning (5 am to 5 am MST, an hour later than the stake's day), the first and last at half weight. Direction: vector mean of
