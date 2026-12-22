@@ -49,8 +49,9 @@ Dec 11). The sections below give the details for each rung.
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - Pattern discussions (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
-- IEM down: read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only,
-  so an earlier full one comes from the `experts` branch `nws/`). Never take discussion text from api.weather.gov: it drops
+- IEM down: read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only;
+  an earlier full one is on the `experts` branch, `nws/index.csv` sorted by `issued_utc`; not there: use the newest saved
+  and say so in data gaps). Never take discussion text from api.weather.gov: it drops
   long dashes, so "2–4 inches" can read "24 inches" (`fetch_experts.py` header).
 - OpenSnow, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan),
   `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
