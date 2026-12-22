@@ -39,6 +39,8 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
 ## Terrain opening after storms
 General order: see "Terrain opens in order" in `chase-rules.md`. All `[yours]` unless tagged
 (interview, Dec 12 2026).
+- **Lift holds:** a hold for avalanche work on a storm morning is routine and not by itself a reason to switch resorts, so name a time to
+  wait until. A wind hold or a closure for the day is different, and can be a reason to go elsewhere. `[prior]` (seen once: `live/colorado-2026-12-22.md`)
 - **A-Basin:** front side first (Black Mountain, Lenawee), then Pali shortly after (his main
   target); Zuma takes a while; the East Wall usually waits until late season for coverage.
 - **Copper:** front side first. The race is for **Sierra** (his favorite; slow lift, but the corral

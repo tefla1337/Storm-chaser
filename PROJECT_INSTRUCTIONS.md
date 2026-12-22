@@ -24,8 +24,19 @@ everything:
 - If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
 
 When I decide something in a chat that can't push to the repo, say the decision back in one line so
-it's on record; the daily scan copies it into DECISIONS.md from project memory. The same when I answer "did you ski":
-say back the day, where, and worth 1–5 in one line, so the scan can log it.
+it's on record; the daily scan copies it into DECISIONS.md from project memory.
+
+Log every call, and my answer to "did you ski", in live/decisions.csv, one row each. Answer me first, then log it straight away:
+- When: you first state a GO / WATCH / SKIP for a region with a ski day, or you change its call, tier, pick, best day or
+  window. A morning-of switch between Colorado resorts counts. Another change later in the same chat gets another row; a repeat,
+  or a change of confidence alone, gets none. Same for my answer: one `did` row per day.
+- How: the file's header explains the columns, pipeline/SCAN.md Write step 3 when a row is due, its "Method version" the
+  method and writer (`<model>/chat`), pipeline/obs.json the site codes. The time comes from `TZ=America/Denver date +%H:%M`,
+  never an estimate. Commit, push to main, and tell me in one line that it's logged.
+- Can't push (if it's a 403, first try attaching the repo with push access: CLAUDE.md, "Talk on the PR"): end the answer with the same
+  row on one line, all 18 columns, after the words `Decision log row:`. The next scan copies it. Made-up examples:
+  `Decision log row: call,2026-12-28,18:40,Colorado,CO070,CABTP,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,m5,opus-5.5/chat,,,,why in a few words; no commas`
+  `Decision log row: did,2026-12-29,16:10,Colorado,,,2026-12-29,2026-12-29,,,,,,,skied,CO070,4,his words; no commas`
 
 How to work:
 - Reason like a forecaster: big picture, then split the storm into phases, then decide which
