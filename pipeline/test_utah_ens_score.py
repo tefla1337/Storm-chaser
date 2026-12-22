@@ -11,9 +11,12 @@ issue time, on the issue date, the cutoff minute); counted only on verified repo
 nothing, a corrected report invalidates, a withdrawn report time invalidates); the slices (median or report, 12"+
 never graded, leads, statistics from SLICE_THIN rows, the source label); nothing without utah/ runs; and the posting
 check (Dec 22): in time, late, on the instant, blank Last-Modified, bounds only, no information, unreadable log or
-bounds, daylight time, a ledgered row invalidated and restored, a rerun quiet, and the obs job passing the log."""
+bounds, daylight time, a ledgered row invalidated and restored, a rerun quiet, and the obs job passing the log; a log
+that lost a scored run's row withholds it (never invalidates); and main() handing its 5th argument to both lanes."""
+import contextlib
 import csv
 import datetime as dt
+import io
 import json
 import pathlib
 import sys
@@ -170,7 +173,7 @@ HEAD = "product,run,first_last_modified,first_fetched,sites_at_first_seen\n"
 def verdict(lm=None, fetched=None, bound=None, issue=ISS, run=RUN):
     row = lm is not None or fetched is not None
     return sf.utah_unposted(run, issue, {"log": {run: (lm, fetched)} if row else {},
-                                         "bounds": {run: bound} if bound else {}, "problems": []})
+                                         "bounds": {run: bound} if bound else {}, "checks": {}, "problems": []})
 
 
 late_f = Z(2026, 12, 20, 18, 41)
@@ -340,10 +343,22 @@ with tempfile.TemporaryDirectory() as t:
     u = score(posts(t, POSTED))
     check(runs_of(u) == {"2026122000", "2026122100"} and [x["reason"] for x in ledger(t)[n1:]] == ["restored"] * len(inv),
           "a log that shows the run in time again restores the rows")
-    n2 = len(ledger(t))
+    # a readable log that lost rows: only the header left, then only one run's row gone
+    n2, live = len(ledger(t)), len(u["scored"])
     u = score(posts(t, {}), t / "nobounds.csv")
-    check(not u["scored"] and len(ledger(t)) > n2 and all("not shown" in x["reason"] for x in ledger(t)[n2:]),
-          "a readable log without the run, and no bound: rows invalidated as not shown")
+    check(not u["scored"] and not u["built"] and len(ledger(t)) == n2 and u["gone"] == live
+          and any(f"LOST ROWS: {live} rows scored before" in x for x in sf.utah_section(u)),
+          "only the header left in the log: scored rows withheld and counted on the card, the ledger not touched")
+    u = score(posts(t, {"2026122000": POSTED["2026122000"]}), t / "nobounds.csv")
+    check(runs_of(u) == {"2026122000"} and len(ledger(t)) == n2 and u["gone"] == len(inv),
+          "one scored run gone from the log: its rows withheld, the other run's rows counted as before")
+    u = score(posts(t, POSTED), t / "nobounds.csv")
+    check(len(u["scored"]) == live and len(ledger(t)) == n2 and not u["gone"]
+          and not any("LOST ROWS" in x for x in sf.utah_section(u)), "the rows back in the log: counted again, no ledger line")
+    write(t / "tight.csv", "run,latest_utc\n2026122100,2026-12-21T17:30Z\n")
+    u = score(posts(t, {"2026122000": POSTED["2026122000"]}), t / "tight.csv")
+    check(len(ledger(t)) == n2 + len(inv) and not u["gone"] and all("not shown" in x["reason"] for x in ledger(t)[n2:]),
+          "no log row but a bound after the instant: a time on file, so the rows are invalidated as not shown")
     score(posts(t, POSTED))
     (t / "runs/utah/alta/2026122000.json").write_text("{")      # its file breaks: no pair is built for it any more
     score(posts(t, {**POSTED, "2026122000": "2026-12-20T17:30Z"}))
@@ -353,6 +368,45 @@ with tempfile.TemporaryDirectory() as t:
 yml = (HERE.parent / ".github/workflows/obs.yml").read_text()
 check('main archive flow "${{ steps.rrfs.outputs.dir }}" "${{ steps.posts.outputs.file }}"' in yml
       and "file=posts/publish-times.csv" in yml and "--branch plumes" in yml, "the obs job hands the scorer the plumes posting log")
+
+# main() end to end, by the clock: yesterday's report, the 00z run of the day before it, the log as 5th argument
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    M = dt.datetime.now(UTC).astimezone(sf.MT).date() - dt.timedelta(1)
+    rt = dt.datetime.combine(M - dt.timedelta(1), dt.time(0), UTC)
+    rid = f"{rt:%Y%m%d%H}"
+    setup(t, {rid: {M: (2.0, 5.0, 9.0)}}, f"{M},alta,7,reported,,,,{M},,report,\n")
+    fam_t = [f"{rt + dt.timedelta(hours=6 * i):%Y-%m-%dT%H:%MZ}" for i in range(1, 41)]
+    write(t / f"runs/utah/alta-fam/{rid}.json", json.dumps({
+        "run": rid, "status": "read", "in_per_px": 0.2, "times": fam_t, "gefs": [0.0] * 5 + [5.0] * 35, "ecmwf": [0.0] * 5 + [5.0] * 35,
+        "flags": {"gefs": [""] * 40, "ecmwf": [""] * 40}}))
+    (t / "flow").mkdir()
+    write(t / "none.csv", "run,latest_utc,pictures_utc\n")
+    real_bounds, sf.UTAH_BOUNDS = sf.UTAH_BOUNDS, t / "none.csv"      # the runs of Dec 11-21 2026 have a bound
+
+    def run_main(name, *fifth):
+        """{"ens": .., "fam": ..}: how many rows each ledger holds after main() with these arguments; and the card."""
+        ob = t / name
+        (ob / "daily").mkdir(parents=True)
+        sys.argv = ["x", str(t / "main"), str(ob), str(t / "flow"), str(t / "runs"), *fifth]
+        with contextlib.redirect_stdout(io.StringIO()):
+            sf.main()
+        n = {k: len(list(csv.DictReader(p.open()))) if (p := ob / f"scores/utah_{k}_ledger.csv").exists() else 0
+             for k in ("ens", "fam")}
+        return n, (ob / "latest/scorecard.md").read_text()
+
+    log = HEAD + "".join(f"{p},{rid},{rt + dt.timedelta(hours=12):%Y-%m-%dT%H:%MZ},,1\n" for p in ("alta-text", "ens-CLN"))
+    write(t / "log.csv", log)
+    n, card = run_main("with", str(t / "log.csv"))
+    check(n == {"ens": 1, "fam": 2} and "COULD NOT READ" not in card,
+          "main(): the 5th argument reaches the pooled rows and both family means")
+    for name, fifth in (("empty", [""]), ("absent", [])):
+        n, card = run_main(name, *fifth)
+        check(n == {"ens": 0, "fam": 0} and card.count("COULD NOT READ plumes publish-times.csv") == 3,
+              f"main(): 5th argument {name}: nothing scored without a posting time, and all three cards say why")
+    write(t / "log.csv", log.replace("ens-CLN", "ens-JHRV"))
+    check(run_main("other", str(t / "log.csv"))[0] == {"ens": 1, "fam": 0}, "main(): each lane reads its own rows of the log")
+    sf.UTAH_BOUNDS = real_bounds
 
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)

@@ -8,7 +8,12 @@ The archive dir is the checked-out `plumes` branch. Layout:
   rrfs/<YYYYMMDDHH>/<CODE>.png    RRFS ensemble plumes, only for sites listed in rrfs_sites
   manifest.json                   latest run per product, per-site status, last check time
   publish-times.csv               when each run first appeared (server Last-Modified, our fetch time);
-                                  never pruned, to learn when 12z runs post (or don't)
+                                  never pruned, to learn when 12z runs post (or don't). Product "ens" / "rrfs": one
+                                  row per run at the first check that saw it: the EARLIEST site's Last-Modified, the
+                                  clock at that check's START, the number of sites it got (the same when a lost row is
+                                  rebuilt from the manifest: sites fetched at a later check are left out). Product "ens-<CODE>" (Dec 22
+                                  2026): one row per run and site: that picture's Last-Modified and the clock once it had
+                                  arrived (blank if fetched before these rows began). Read by score_forecasts.py ("Posting check")
 
 Runs show up at uneven times (on Dec 11 2026 only 00z ensemble runs existed, posted ~11 UTC),
 so each check tries the newest few candidate runs and keeps whatever exists. Runs older than
@@ -76,6 +81,14 @@ def fetch(url):
     return None, None
 
 
+def posted_at(entry):
+    """A picture's Last-Modified as UTC; None if there is none or it is no date (the log must not cost us a check)."""
+    try:
+        return email.utils.parsedate_to_datetime(entry.get("last_modified")).astimezone(dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
 def main():
     cfg = json.loads(pathlib.Path(sys.argv[1]).read_text())
     root = pathlib.Path(sys.argv[2])
@@ -119,7 +132,8 @@ def main():
                     rdir.mkdir(parents=True, exist_ok=True)
                     (rdir / f"{code}.png").write_bytes(body)
                     entry[code] = {"fetched": now.isoformat(timespec="minutes"),
-                                   "last_modified": lastmod, "bytes": len(body)}
+                                   "last_modified": lastmod, "bytes": len(body),
+                                   "arrived": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
                     new_files += 1
                     done_sites.add(code)
                     print(f"  + {product} {rc} {code}")
@@ -156,10 +170,16 @@ def main():
     for product, pman in manifest["products"].items():
         for rc, entry in pman["runs"].items():
             if entry and f"{product},{rc}" not in seen:
-                lm = sorted(email.utils.parsedate_to_datetime(e["last_modified"]).astimezone(dt.timezone.utc)
-                            for e in entry.values() if e.get("last_modified"))
+                start = min(e["fetched"] for e in entry.values())
+                first_check = [e for e in entry.values() if e["fetched"] == start]   # a rebuilt row: not the later sites
+                lm = sorted(t for t in map(posted_at, first_check) if t)
                 first = lm[0].strftime("%Y-%m-%dT%H:%MZ") if lm else ""
-                rows.append(f"{product},{rc},{first},{min(e['fetched'] for e in entry.values())},{len(entry)}")
+                rows.append(f"{product},{rc},{first},{start},{len(first_check)}")
+            for code, e in sorted(entry.items()) if product == "ens" else []:   # each site's own times (header)
+                if f"ens-{code},{rc}" not in seen:
+                    t = posted_at(e)
+                    rows.append(f"ens-{code},{rc},{t:%Y-%m-%dT%H:%MZ},{e.get('arrived', '')},1" if t else
+                                f"ens-{code},{rc},,{e.get('arrived', '')},1")
     if rows:
         header = "" if log.exists() else "product,run,first_last_modified,first_fetched,sites_at_first_seen\n"
         with log.open("a") as f:

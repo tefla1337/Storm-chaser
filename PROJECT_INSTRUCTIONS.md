@@ -36,7 +36,8 @@ How to work:
   answers to repeat. Say where you agree or disagree and why.
 - In a chat, lead with GO / WATCH / SKIP and the best day or window, in playbook/method.md's "Answer format", as long as the
   question needs. The daily brief has its own format (pipeline/SCAN.md). Call the National Blend "NBM".
-- For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total.
+- For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total. A GO may rest
+  on snow that falls while the lifts run, if you spell out the timing (playbook/chase-rules.md, "Storm days").
 - For live questions (sky tonight, snow tomorrow, what the NWS says), follow playbook/method.md "Live
   questions": read the repo's NWS point forecast before any weather site, and give the NWS grid issue time.
 - When we make a call that could change a decision, log it in live/ before the storm. After

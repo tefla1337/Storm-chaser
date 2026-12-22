@@ -24,6 +24,15 @@ in older text means Alta/Snowbird and Jackson.
 | Alta / Snowbird | ~8 hr |
 | Jackson | ~8–9 hr |
 
+## Storm days (Tier 3) `[yours]`
+A day-trip GO may rest on snow that falls while the lifts run (Aybars, Dec 22 2026). Timing decides it:
+- Call it a **storm day** and say the morning report will read low.
+- Say when it falls, with the hourly source and run: how much by first chair, from first chair to noon and after noon,
+  and when it snows hardest. He often leaves around noon on a weekday, so snow after noon counts there only if he plans to stay.
+- No hourly read, or the hourly sources split on whether it comes before he'd leave: WATCH, and name what would settle it
+  (Claude's default, not his words).
+- The grade is unchanged: the morning report first, the in-day snow beside it.
+
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
 2. **Too big:** so much snow and wind that terrain or roads stay closed while there.

@@ -53,7 +53,7 @@ jobs:
             echo "dir=" >> "$GITHUB_OUTPUT"
           fi
 
-      # When each Alta Utah Snow Ensemble text run posted (Dec 22 2026): one file of the plumes branch, no pictures. A
+      # When each Utah Snow Ensemble text run and plume picture posted (Dec 22 2026): one file of the plumes branch, no pictures. A
       # failed checkout leaves the argument empty: the scorer then leaves out the rows it can't check and says so.
       - name: Check out the plumes posting log (read only)
         id: posts
