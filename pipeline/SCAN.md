@@ -45,10 +45,14 @@ Dec 11). The sections below give the details for each rung.
   - `research-data` (rerun by hand on Aybars's PC, not on a schedule): `rarity/resort_windows.md`, only when
     something is at WATCH or higher (see Think, "Rarity"); its run date is at the top
   - `plumes`: `latest/alta.md`, `manifest.json` (newest complete run)
-  - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored until the Aspen item in `IMPROVE.md` is settled).
+  - Not read by the scan: `obs` `aspen/` (Aspen station pages, raw and unscored; `IMPROVE.md`, Aspen item).
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - Pattern discussions (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
+- IEM down: read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only;
+  an earlier full one is on the `experts` branch, `nws/index.csv` sorted by `issued_utc`; not there: use the newest saved
+  and say so in data gaps). Never take discussion text from api.weather.gov: it drops
+  long dashes, so "2–4 inches" can read "24 inches" (`fetch_experts.py` header).
 - OpenSnow, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan),
   `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - Jim Steenburgh's blog: only if there's a post in the last 3 days.
@@ -77,7 +81,8 @@ Don't run the fetchers from the cloud shell instead: Open-Meteo resets connectio
 
 **Colorado by resort** (built-in browser, `opensnow.com/location/<slug>/snow-summary`, ~3,200
 characters each): `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen) whenever
-Colorado has snow in the next 5 days. Take the next-5-day total and the per-day lines. The per-day
+Colorado has snow in the next 5 days. Take the next-5-day total, the per-day lines and the "Daily Forecast"
+table (for the `opensnow-model` row, Write step 4). The per-day
 prose is machine-written and can oversell ("solid dump" on a 5" week): trust the numbers. Joel's
 regional range hides splits (Dec 11: "3–6" north" while Steamboat's point forecast was 4–8"), so
 the brief gives one line per resort.
@@ -290,6 +295,11 @@ value and confidence, ski quality, then the chase call against the Colorado base
 so far. Apply the effort ladder (top of section 1). Rules are defaults, not vetoes: surface a
 possibly great storm as a WATCH rather than filter it out.
 
+**An NWS total over several periods** comes only from the grid's 6 h steps, never from adding text periods (they print
+some steps twice). For any stored site and report mornings, before any row exists, out to about 7 days:
+`python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total. A
+single period may still be quoted as printed.
+
 **Rarity (for anything at WATCH or higher; Aybars, Dec 11, Dec 17 and Dec 20):** a simple read of how rare
 the cycle is in an average season, ski quality first. At a resort in the resort-window table the two parts
 come from two sources; say which is which.
@@ -412,6 +422,7 @@ and say how close the match is.
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
      number and from when to when.
+   - **An NWS total over several periods** follows §2's rule: quote what `nws_rows.py` prints, with its grid issue time.
    - **Reported snow = what the resort reports**, read from OpenSnow's `location/<slug>/snow-report`
      ("reported by the resort"; per-day history under "Show Snowfall History"). Not experts' recaps
      (secondhand), not SNOTEL. SNOTEL and Alta-Collins stay for scoring and the `live/` files.
@@ -475,7 +486,7 @@ and say how close the match is.
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
-   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m1,fable-5.2/scan`: a row
+   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m3,fable-5.2/scan`: a row
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
    **Expert rows (Aybars, Dec 17 2026: score the experts against the resort reports like our own rows, Seth
    included, and track OpenSnow's per-resort model numbers; rows count from issue date Dec 18 2026, `EXPERT_START`
@@ -484,22 +495,26 @@ and say how close the match is.
    `snow_ml` and `snow_lo`–`snow_hi`; water and `conf` blank; `start`..`end` = `snow_from`..`snow_to` (keeps the
    scorer's key, issued|site|start|end|source, one per row); `method` and `writer` optional. `source`:
    - `opensnow`: the Daily Snow author's stated range for that resort (author in `note`);
-   - `nws`: the point forecast's snow summed over the same mornings (`flow` `latest/nws.md`; grid issue time and
-     cell height in `note`);
+   - `nws`: the NWS grid's own 6 h snow steps over the same mornings, made only by code: after the day's own rows are
+     appended and before `issue_record.py`, run `python3 pipeline/nws_rows.py --write`. It appends one row per site and
+     window we called today, the most likely only, from the whole stored grid (about 7 days, not the page's 72 h). For a
+     window it refuses, no row; put its reason in data gaps. Never add
+     up the text periods: they print some steps twice, and the scorer counts no row without the script's tag. What the
+     number is, what it misses and why: the script's header;
    - `steenburgh`: his Alta-Collins numbers (CLN only);
    - `linden`: Seth's numbers, only when he names a scored resort or its stake;
-   - `opensnow-model`: OpenSnow's per-resort `snow-summary` numbers (OpenSnow's model, not a forecaster; scored
-     in a block beside NBM, not with the experts). Rule (**window unconfirmed**, `IMPROVE.md`): the next-5-day
-     total read at the morning scan is `snow_ml` for report mornings issued+1..issued+5, no range, one row per
-     resort page read (no call of ours needed); no row from the per-day lines until their boundaries are
-     confirmed. That window is right only if the page's five days line up with those report mornings: unknown are
-     whether day 1 at the morning scan is today or tomorrow (an evening read, Dec 17, started tomorrow) and whether
-     a day is a calendar day or a report morning's 24 h; depending on which, the rows sit a morning early or late
-     (`IMPROVE.md`). Don't quote an `opensnow-model` score in a brief until then.
+   - `opensnow-model`: OpenSnow's per-resort numbers (OpenSnow's model, not a forecaster; scored in a block beside
+     NBM, not with the experts). One row per resort page read (no call of ours needed), for report mornings
+     issued+1..issued+5, made only by code: save the text of the `snow-summary` page's "Daily Forecast" table (first
+     day header on, at least five days) and append the row that
+     `python3 pipeline/opensnow_row.py <site code> < table.txt` prints, unchanged. If it refuses, no row; say so in
+     data gaps. Never the "Next 1-5 Days" total: it covers other hours, and the scorer counts no row without the
+     script's tag. What the number is and why: the script's header. Quote no `opensnow-model` score in a brief
+     before the first scorecard reading.
    Log it as stated: the middle of a range is `snow_ml` only when no most-likely is given; a zone-wide number or a
    different window gets no row, never a converted one. One row per source, site and window on each issue day.
    The `opensnow`, `steenburgh` and `linden` rows are copied from that day's expert-log rows that meet this rule
-   (the `nws` rows still come from the point forecast; the discussions' numbers are zone-wide and stay in the log
+   (the `nws` rows come from the grid, above; the discussions' numbers are zone-wide and stay in the log
    only). How they are scored (one-sided bounds, pairing with our row, our slices on each source's own rows, kept
    out of our tallies and slices): the header of
    `pipeline/score_forecasts.py`.
@@ -554,7 +569,10 @@ were in; if one isn't, say so rather than waiting.
 
 For either look, append trial results for qualifying windows even if unchanged. Update today's
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
-same GitHub link to today's brief file (Aybars, Dec 14).
+same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
+one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
+rule, and after appending any `live/forecasts.csv` row, run Write's **Band and odds by code** step and paste that
+row's line (the last one for its site and window); don't rerun `issue_record.py`.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
@@ -593,7 +611,8 @@ scored (Aybars, Dec 17 2026). Scoring goes through the rows in Write step 4, "Ex
   carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`), and `issued_utc` is the same row's. Not
   on the branch yet: dispatch `experts` and wait for the row. `url` is IEM's own permalink for that product
   (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the
-  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes.
+  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes. IEM down: use the
+  path's time in the link and say so in `note`.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept
   whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo
   only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never
@@ -604,7 +623,7 @@ scored (Aybars, Dec 17 2026). Scoring goes through the rows in Write step 4, "Ex
 ## Method version
 Aybars, Dec 17 2026: every row in `live/forecasts.csv` says which method made it and who wrote it, so a change
 of method or model splits the scores instead of mixing into them. The scorer prints counted rows by both.
-- **`method`: current `m1`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
+- **`method`: current `m3`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
   the commit that reaches `main` with a change to how a logged amount is made: a rule card's Rule, When or
   Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or
   `forecasters/`; or this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row
@@ -620,6 +639,11 @@ of method or model splits the scores instead of mixing into them. The scorer pri
 - **Log** (one line per version, newest last):
   - `m1`, from 2026-12-17: the method on `main` at `55ec73c` (the PR that added this section changed no
     playbook file and no amount). Blank labels print as "before versioning" on rows issued before it, "unlabelled" after.
+  - `m2`, from 2026-12-22 (PR 104's merge commit; correct the date if it merges later): the scan reads OpenSnow's Daily
+    Forecast table (§1), and an `opensnow-model` row is built from it (Write step 4). No rule card changed.
+  - `m3`, from 2026-12-22 (the merge commit of the PR that added `pipeline/nws_rows.py`; correct the date if it merges
+    later): an NWS total (§2) and an `nws` row (Write step 4) come from the grid's 6 h steps, not the text periods. No rule
+    card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 

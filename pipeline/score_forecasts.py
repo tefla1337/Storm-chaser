@@ -471,12 +471,31 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     every morning is a verified report (the system rule without the "both bounds" part).
   - Start (EXPERT_START, 2026-12-18, the day this scoring merged): an expert or model row issued before it is
     listed unscorable ("before expert scoring began"), so rows backfilled later, with outcomes known, never count.
+    One exception, and only this one (Aybars, Dec 21 2026, asked for the old rows to be fixed, for "a background of
+    training data to train on that is reliable"; that the fixed rows also count here is Claude's proposal): the as-of rebuild of the text-period nws rows issued Dec 18-21 2026 (REBUILT_DAYS) by pipeline/nws_rows.py --rebuild.
+    Such a row counts because nobody chose a number in it: the rule was fixed before any nws row was scored, it reads only
+    grids fetched by the brief's recorded issue instant, and it covers every one of those rows or says why not. It was
+    appended before the last report morning of any of their windows. Its note says REBUILT, when and as of what instant.
+    A rebuilt row issued on any other day is listed unscorable. No other source has a rebuild: a value typed or
+    recovered later never counts.
   - Lead: an expert or model row counts only if its first report morning is after its issue day (snow_from >=
     issued + 1); one on or before the issue day is listed unscorable (that morning's report is already out when
     the row is written). System rows have no such check in code, but their written rule allows no same-day window
     (live/forecasts.csv header, "start >= issued + 1"; SCAN.md Write step 4, "starting tomorrow or later"), so
     there is no same-day exception to mirror. (A system row with lead 0 would count in "every row" and in no lead
     slice; the real log has none, Dec 18.)
+  - An opensnow-model row counts only when its note starts with HALF_DAYS, the tag pipeline/opensnow_row.py writes (what
+    the number is and why: that script's header). Rows without it hold the page's 5-day total, which covers other hours
+    than the mornings they name: listed unscorable, whatever their issue date, and they take no ledger key.
+  - An nws row counts only when its note starts with GRID_STEPS, the tag pipeline/nws_rows.py writes (what the number is
+    and why: that script's header). Rows without it (issued Dec 18-21 2026) add up text periods, which count some 6 h
+    steps twice: listed unscorable the same way. PR 105 chose not to rebuild them; Aybars's Dec 21 decision above
+    supersedes that: the rebuilt rows stand beside them, and the originals stay uncounted.
+    Reading rule (fixed Dec 21 2026, before any nws row was scored): a row whose note says "issued inside its first
+    step" (nws_rows.IN_STEP) may read low. The first reading quotes all counted nws rows together and shows the split
+    by that mark beside it, read from the notes, as a description only; no row is ever dropped because of it.
+    Rebuilt rows are read the same way: the nws block says how many of its rows were rebuilt and gives them and the rows
+    made on their issue day a line each under "every row"; the slices take both.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
   - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
@@ -687,6 +706,12 @@ VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (head
 # Expert and outside-model rows (Dec 17 2026; header, "Expert and outside-model rows"): snow only, never ours.
 EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
 MODEL_SOURCES = ("opensnow-model",)
+MODEL_LEAN = ("Built from the page's printed whole-inch ranges (their midpoints, summed), so it leans high: not OpenSnow's exact "
+              "forecast.")   # printed in the opensnow-model block; why: pipeline/opensnow_row.py header
+HALF_DAYS = "half-days"   # an opensnow-model row's note starts with this, or it never counts (header)
+GRID_STEPS = "grid-steps"   # the same for an nws row (header)
+REBUILT = "rebuilt"         # in an nws row's note when nws_rows.py --rebuild made it after its issue day (header)
+REBUILT_DAYS = (dt.date(2026, 12, 18), dt.date(2026, 12, 21))   # the only issue days such a row may have
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
 KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
@@ -715,6 +740,15 @@ SHADOW_NOTE_RE = re.compile(r"(?:^|\s)nbm06z=([0-9]+(?:\.[0-9]+)?)(?:\s|$)")
 
 def source_of(r):
     return (r.get("source") or "system").strip() or "system"
+
+
+def is_rebuilt(r):
+    """An nws row made after its issue day by nws_rows.py --rebuild (header, "Start")."""
+    return source_of(r) == "nws" and f"; {REBUILT} " in (r.get("note") or "")
+
+
+def rebuilt_day(day):
+    return REBUILT_DAYS[0] <= day <= REBUILT_DAYS[1]
 
 
 def is_compare(r):
@@ -1141,6 +1175,12 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
                 why = "first report morning on or before the issue day (already reported); snow_from must be issued + 1 or later"
             elif lo_ is not None and hi_ is not None and lo_ > hi_:
                 why = "snow_lo above snow_hi"
+            elif source_of(r) == "opensnow-model" and not (r.get("note") or "").startswith(HALF_DAYS):
+                why = "not from opensnow_row.py: a 5-day page total covers other hours than these report mornings"
+            elif source_of(r) == "nws" and not (r.get("note") or "").startswith(GRID_STEPS):
+                why = "not from nws_rows.py: summed text periods count some 6 h steps twice"
+            elif is_rebuilt(r) and not rebuilt_day(d(r["issued"])):
+                why = f"rebuilt after its issue day: only the rows issued {REBUILT_DAYS[0]} to {REBUILT_DAYS[1]} may be"
             elif key in seen_compare:
                 why = "repeats an earlier row's issued, site, mornings and source; the first row is the one scored"
             if why:
@@ -1642,9 +1682,18 @@ def compare_lines(scored, waiting, unscorable):
             shown = [x for x in scored if source_of(x) == src and not x["counted"]]
             out += ["", f"**{SOURCE_NAMES[src]} (`{src}`)**: {len(xs)} counted, {len(shown)} shown not counted, "
                     f"{len(w)} waiting, {len(u)} unscorable."]
+            if src == "opensnow-model":
+                out += ["", MODEL_LEAN]
+            if any(is_rebuilt(r) for r in xs + w):
+                out += ["", f"Rebuilt by `pipeline/nws_rows.py` after their issue day, as of the brief's issue, from grids fetched by "
+                        f"then: {sum(map(is_rebuilt, xs))} of the {len(xs)} counted, {sum(map(is_rebuilt, w))} of the "
+                        f"{len(w)} waiting."]
             if not xs:
                 continue
             out += head + [compare_block("every row", xs)]
+            if any(map(is_rebuilt, xs)):
+                out += [compare_block("rebuilt as of issue", [x for x in xs if is_rebuilt(x)]),
+                        compare_block("made on the issue day", [x for x in xs if not is_rebuilt(x)])]
             for site in sorted({x["site"] for x in xs}):
                 ys = [x for x in xs if x["site"] == site]
                 out.append(compare_block(f"{site} ({ys[0]['resort']})", ys))

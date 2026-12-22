@@ -17,14 +17,6 @@ process, advocate.
   safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
   `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
   own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
-- [build] **The `experts` archive cannot reach IEM; NWS afternoon text has no branch path to log against.** Every
-  `experts` run from 21:21Z Dec 21 on failed (`Network is unreachable` to mesonet.agron.iastate.edu, then "could not push
-  to experts after 4 tries"); the branch's newest commit is 12:18Z, and the cloud shell gets connection resets from IEM
-  too (morning and afternoon looks, Dec 21). api.weather.gov answered at once from the cloud shell (`/products/types/AFD/
-  locations/<WFO>`), which is how the Dec 21 afternoon look read BOU, GJT, RIW and SLC. The expert-log rule needs the
-  branch path as `ref`, so that afternoon's four discussions have no `live/experts.csv` rows. Proposal: the `experts`
-  fetcher falls back to api.weather.gov when IEM fails (same text, public domain; store under the same path scheme with
-  the product's issuance time), and the scans backfill rows once the paths exist. (Claude, Dec 21)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -82,13 +74,28 @@ process, advocate.
   Proposal: at the next rarity rerun publish deciles per resort (aggregates, no dates) and name every resort above a fixed
   gap share; full review, a definition change for Aybars's yes. (Claude, Dec 21) Status Dec 21: code, definition and scan
   wording built (`pipeline/RARITY.md` §5, "Added: percentile marks and gap naming"); closes when the table is rerun and published.
+- [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
+  from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
+  (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
+  number the scan derives by hand (a sum, a window, a unit change) gets one check against the raw data before a brief quotes
+  it, and the weekly review names any that has not had one. (Claude, Dec 21)
 - [process] **A definition can pass review on synthetic data and still fail on the first real run** (PR 77: three ChatGPT
   rounds and a blind review on made-up data, then the unit changed twice after real results). Proposal: any definition on
   private or new data gets a "shape" step in its `--check` (counts only: share of active days, gap rate, event lengths,
   with a sanity bound written first) before review closes. (Claude, Dec 20)
-- [accuracy] **`nws` rows summed from the point forecast's text periods can double-count a storm's first hours** (Dec 20,
-  Alta: text periods sum 14–26" against ~12.6" from the grid's 6-h steps). Proposal: build the `nws` row in code from the
-  grid's 6-h steps in `flow` `latest/nws.md` (steps ending inside the report window). (Claude, Dec 20)
+- [accuracy] **`nws` grid rows: a step re-issued while under way may hold only what is left** (`pipeline/nws_rows.py` header).
+  Of nine 1"+ steps re-issued that way Dec 17–21, three fell. The rows carry a mark; how it is read is fixed in
+  `score_forecasts.py`'s header. Proposal: settle from more re-issued 1"+ steps whether a changed value is a new total or
+  the remainder. Deferred from PR 105's review: `method` and `writer` on `nws` rows (blank now); the range of days NWS
+  offices must edit snow for today (the header cites 2008's 48 h). (Claude, Dec 21)
+- [accuracy] **Our own calls of Dec 17-21 leaned on NWS totals summed from text periods, which ran high.** Most of the 40 `system`
+  rows issued those days (33 to 40, by how a mention is counted) name such a total in their note, and each brief's "Moved the call" line gives one as a reason for at
+  least one change (Alta ~16 to ~18" on Dec 18; Steamboat, Winter Park and A-Basin up 1" on Dec 19; Jackson's Christmas 9 to
+  12" on Dec 20), always beside other reasons, so the share can't be measured. No row is changed: they are the calls as made.
+  The 20 NWS amounts in `live/experts.csv` are quoted from discussions, not summed. Proposal: say this beside those rows'
+  first reading, and keep them out of any fit that uses our own call as an input. Reading the 30 rebuilt `nws` rows (PR 110's review): 25 cover
+  the same two mornings (Dec 22-23), so count storms, not rows; two issued Dec 21 (Snowmass Dec 22-23, Jackson Dec 25-27) are
+  the morning's grid paired with our afternoon call. (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole
@@ -99,10 +106,11 @@ process, advocate.
   90 of 396 steps were overlap, 7 ECMWF overlap values were later read lower. Proposal: once rows are counted, compare
   overlap and non-overlap errors; if they differ, read the hidden line from its free edge or leave overlap rows out. OCR
   scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18)
-- [accuracy] **OpenSnow's per-day boundaries: (a) settled, (b) open.** Day 1 at the morning scan is today (UTC date; reads
-  Dec 17, 18, 19). Still unknown: whether a page day is a calendar day or a report morning; if report mornings, `opensnow-model`
-  rows (issued+1..+5) are a morning late. Proposal: match two or three days of per-day lines against the next reports, then fix
-  the rule in SCAN.md Write step 4 before any `opensnow-model` score is quoted. (Claude, Dec 17–19)
+- [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
+  (1) Whether the page trims today's day period as it passes: compare one resort's first range in the morning scan and
+  the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
+  Proposal: note both at the first reading; change nothing before it. Deferred from PR 104's review: a scorer check on
+  the ten ranges and window, a read-hour cap, tying the table text to the site code. (Claude, Dec 21)
 - [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The text page's posting time is not logged (dated
   action in `TODO.md`, before Mar 14 2027), and the 24 h is a difference of cumulative percentiles, so no range is graded;
   storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
@@ -127,11 +135,13 @@ process, advocate.
   directory; no expected-run count per season; masked values not logged; unused 00z f24/f48 and out-of-season days (~15%
   of bytes); RRFS f56 (a same-run day 2) not read; the gauge clocks get no full 24 h in a run's first 24 h; whether a
   resort point sits in its stake's cell is unknown. (Claude, Dec 16; merged Dec 21)
-- [gap] **Aspen station save: built Dec 16; nothing scored until positions, heights and clock are sourced** (`TODO.md`
-  Fri Dec 18, past due). Clock: "Last refreshed 09:05" matched 16:05 UTC (MST); whether it shifts to MDT in March is not
-  stated. Also open: whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group are what the morning report
-  uses. For the HRRR scorer's design: define which of the stored 3x3 cells stands for the upper mountain
-  (the model cell sits 215–494 m below 7 of 10 resort points) before results are read. (Claude, Dec 16)
+- [gap] **Aspen station save: positions, heights and the winter clock are recorded; nothing is scored yet**
+  (`pipeline/aspen_stations.py` header, "Station facts"). Open: Cloud 9's columns have been empty in every stored hour
+  since Dec 15; Mid Alt's height is not printed anywhere we read; whether the page moves to MDT (`TODO.md`, Mar 2027);
+  whether the Snowmass 06:00 24 h block and the Highlands 07:00 "7am" group are what the morning report uses (compare
+  them with the reports on the next storm mornings). For the HRRR scorer's design: define which of the stored 3x3 cells
+  stands for the upper mountain (the model cell sits 215–494 m below 7 of 10 resort points) before results are read.
+  (Claude, Dec 16; updated Dec 21)
 - [build] **RRFS save and RRFS/HRRR scorecard rows: open points** (the save has run in Actions, e.g. run 50726297510, and
   the obs job's `runs-<season>` checkout runs). Save: watch the steep test on a long heavy storm; a real-chart fixture for
   the borrowed-width case; re-read charts stored `unverified` and `refused` after a reader fix; Snowmass's plume point is
@@ -141,8 +151,8 @@ process, advocate.
   legend not in the upper-left is read as the mean line (synthetic), so no legend box found = unverified, and an
   accumulation's hourly mean must never fall. Rows: cutoffs sit 2–4 h from posting times; no snow
   rows at Targhee, Copper, Snowmass, Winter Park until their report times are confirmed (Winter Park's 4 pm clear from Dec 15);
-  stakes have no positions except Alta; Snowmass grid heights not stored; Nov 26's HRRR backfill must score before ~Jan 10
-  (`TODO.md` item 2). Deferred from PR 25's review: an overnight window from hourly SNOTEL to match the 8 pm decision; a
+  stakes have no positions except Alta; Snowmass grid heights not stored. Deferred from PR 25's review: an
+  overnight window from hourly SNOTEL to match the 8 pm decision; a
   run listing fewer members scored as the mean of that smaller set; RRFS saved at each gauge's own point (`research/PLAN.md`
   §6), not only the site point. Review at the Jan 3 trial review. (Claude, Dec 15–16; merged Dec 21)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not
@@ -226,6 +236,10 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [build] IEM outage (~16Z Dec 21 to ~01Z Dec 22) stopped the `experts` archive → nothing lost (all 18 missed products
+  saved at 01:17Z); blogs read first (PR 98); newest NWS text now falls back to the NWS raw-text server, not
+  api.weather.gov as first proposed, because that drops dashes ("2-4" can read "24"; `fetch_experts.py` header); the four
+  Dec 21 afternoon discussions added late to `live/experts.csv`.
 - Dec 21: [build] SNOTEL fetch hung until the job limit (6 of 60 runs) → 90 s a try, 6 minutes in all, logged by request; a lost
   daily or hourly request no longer blanks good observations, as it did Dec 20 22:05Z (`pipeline/fetch_obs.py`).
 - Dec 21: [process] Late ensemble runs dropped with no alarm → `check_freshness.py` counts runs saved per model per day.
@@ -235,6 +249,8 @@ History is in the git log; older entries were pruned on Dec 21.
   `TODO.md` verify line (`pipeline/SCAN.md` §3 step 3; PR 89, Aybars's yes Dec 21).
 - Dec 21: [weight] File ~68 KB, 53 open items, read every session → pruned in one pass (branch `build/improve-trim`):
   dated actions to `TODO.md`, loose ends merged, done or superseded items closed below.
+- Dec 21: [accuracy] OpenSnow's page day against our report mornings → it runs 6 pm to 6 pm (OpenSnow's support pages); rows now
+  come from the half-day table by `pipeline/opensnow_row.py`, and rows made from the 5-day total never count.
 - Dec 21: [process] Full-review PRs 64, 73 and 80–82 went out as `Self:` → Aybars merged 80 and 81 on his decision card
   (`DECISIONS.md` Dec 20); 82 was the packet scrub; batch 2 is read and the formula dropped (PR 83), so a re-review
   changes nothing. 64 (expert scoring) and 73 (revision lock) merged Dec 18 and are not re-reviewed (Claude's call).
