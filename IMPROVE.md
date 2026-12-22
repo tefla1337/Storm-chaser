@@ -10,6 +10,16 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
+  by the hour and in six-hour totals. In v4.3 the two agreed; since v5.0 (May 5 2026) the six-hour totals run lower. On this season's
+  storms, same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.54 / 0.91 (9 days, about 115 gauges), Alta 0.65 / 0.98
+  (15 days), Jackson 0.69 / 1.10 (11 days). The brief's feed (Open-Meteo, `pipeline/fetch_nbm.py`) matches the hourly amounts inside
+  36 h (Colorado sites 6.44", hourly 6.15", six-hour 3.66") and the six-hour ones at 37 to 72 h (1.69", six-hour 1.75"). **Only a few
+  storms are behind the feed part (runs of Dec 15 to 21).** Snowfall is barely touched: six-hour 0.89 to 0.92 of hourly at the resorts,
+  0.93 to 0.97 last season. Two to three days out, extra dryness against the gauges is not shown (Colorado, 19 days). No NOAA
+  explanation found. *Proposal:* feed unchanged for now; (1) recheck the feed on ten more storms at the Jan 10 review; (2) if it holds,
+  mark on `latest/nbm.md` where the water changes, and don't read a rise in NBM water across 36 h as a trend; (3) any new NBM fetch
+  names the record it reads, and the v4 backtests' six-hour water is not compared with v5's. (Claude, Dec 22)
 - **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
   Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
