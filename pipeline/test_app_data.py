@@ -161,6 +161,9 @@ def test_radar_bullets_become_rows_or_stay_as_they_are():
         ("Tue 12/22", "Colorado", "Tier 3", "GO", "under way"), ("Sat 12/26", "Steamboat", "Tier 3", "", "possible soft refresh"),
         ("Dec 24–26", "Jackson", "Tier 2 (or Tier 1) heads-up", "", ""), ("~Dec 31", "Colorado (and maybe Jackson)", "", "", "")], got
     assert got[1]["text"] == '~5" summit.' and (got[2]["text"], got[2]["ask"]) == ("a storm.", "is it free?")
+    later = ad.radar("- **Dec 25–27 · Jackson, Tier 2 heads-up (rising): still WATCH, low.** Cold.")[0]
+    assert (later["where"], later["tier"], later["call"], later["status"]) == ("Jackson", "Tier 2 heads-up (rising)", "WATCH", "low")
+    assert ad.radar("Before.\n- **a · b:** c") is None and ad.radar("- **a · b:** c\n\nAfter.") is None
     assert ad.radar("- plain words\n") is None and ad.radar("") is None
     for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md"))[-5:]:         # no word of a real bullet goes missing
         text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
@@ -173,7 +176,7 @@ def test_overview_drops_off_when_it_is_old():
     d = temp_main()
     (d / "live" / "overview.md").write_text("intro\n\n## Overall (2026-12-22)\nFine.\n\n## AI and regular European (2026-12-21, run 2026-12-21T12:00Z)\nClose.\n")
     day = dt.date(2026, 12, 22)
-    assert ad.overview(d, day, "2026-12-22") == {"overall": "Fine.", "ai": "Close.", "aiDay": "2026-12-21", "aiRun": "2026-12-21T12:00Z"}
+    assert ad.overview(d, day, "2026-12-22") == {"overall": "Fine.", "pm": False, "ai": "Close.", "aiDay": "2026-12-21", "aiRun": "2026-12-21T12:00Z"}
     assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 

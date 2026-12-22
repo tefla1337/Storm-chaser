@@ -14,6 +14,12 @@ process, advocate.
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app. *Dec 22, second look:* the paragraphs he asked for (`live/overview.md`) add a daily writing step to a scan that already skips some; if they are missing or just repeat the brief by Jan 10, drop them.
+- [accuracy] **The brief read Jackson's American ensemble too low on Dec 22.** *Evidence:* it gave "~12"" at the bowl for the Dec 25–27 reports; the saved
+  reading of the same 00z chart, and the chart itself, go from 5.4" to 23.1" between 5 am Dec 24 and 5 am Dec 27, about 18" (European about 8", as it said).
+  It helped hold the call at 12". *Proposal:* where the `runs-<season>` branch has the `utah/<site>-fam` reading, the scan quotes that over the report
+  mornings instead of reading the picture by eye. (Claude, Dec 22)
+- [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
+
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
   old file and a cold dry run of the Dec 22 scan. Two ways: (1) COMMIT is 2–3 days, but 1–3 in Lookalikes; (2) Lookalikes is for a
   storm within ~7 days, then has a 7–10 day rule; (3) Seth is read for Colorado at a signal 3–10 days out (effort ladder), or with snow in
@@ -326,6 +332,8 @@ process, advocate.
   to April 2024 only (University of Utah Hive), so it meets same-hour HRRR and NBM in two seasons, 2022-23 and 2023-24:
   too few for a reading (§10 needs three), enough to check the storm-nights test's daytime estimate at Alta (PR 128).
   The 2024-25 and 2025-26 boards, from the university or Alta, would make it a test of its own. (Claude, Dec 22)
+- [accuracy] **Alta's own two records differ enough to flip a small weather lean.** *Evidence:* the cold-morning index in `research/backtest.md`, "Alta against Snowbird", is 1.07 with
+  Alta's report and 0.94 with the Collins stake's daily record, on the same mornings. *Proposal:* any Alta result under about 10% is checked with both before it is worded as a lean. (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go

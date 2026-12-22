@@ -316,7 +316,13 @@
   function today() {
     const b = D.brief,
       [head, rest] = sentence((b.pmLead || b.lead).replace(/\*\*/g, "").trim()),
-      more = D.overview.overall ? markdown(D.overview.overall) : rest ? `<p>${esc(rest)}</p>` : "";
+      /* An afternoon update's own words come before the morning's overview, never under its headline unmarked. */
+      own = rest ? `<p>${esc(rest)}</p>` : "",
+      more = !D.overview.overall
+        ? own
+        : b.pmLead && !D.overview.pm
+          ? `${own}<h3>This morning's overview</h3>${markdown(D.overview.overall)}`
+          : markdown(D.overview.overall);
     const R = Object.keys(D.regions)
       .flatMap((r) =>
         (calls(r).length ? calls(r) : [undefined]).map((c) => {
@@ -455,6 +461,12 @@
       ticks = Array.from({ length: Math.floor(max / stepOf(max)) + 1 }, (_, i) => i * stepOf(max)),
       notes = [];
     if (k.alone) notes.push(`${wd(k.alone.day)}'s report alone: most likely ${g(k.alone.ml)}", ${g(k.alone.lo)}–${g(k.alone.hi)}"`);
+    if (s.fell.also) {
+      const own = s.fell.also.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last);
+      notes.push(
+        `One forecast for both. ${own.length ? `Snowbird has reported ${g(own.reduce((t, x) => t + x.in, 0))}" so far. ` : ""}The two usually end within an inch or so of each other; about one 6" morning in five they differ by 3" or more, either way`,
+      );
+    }
     if (mark && (k.band || [0, k.hi])[1] >= mark.notable) notes.push(`${g(mark.notable)}" or more would be a notable ${span}-day storm here`);
     const falls = D.timing
       .filter((t) => t.site === c && t.day >= k.first && t.day <= k.last)
@@ -463,7 +475,7 @@
         return `<div class="wide"><p class="small">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts)</p><div class="odds falls">${part.join("")}</div></div>`;
       })
       .join("");
-    return `<article class="sr"><div class="who"><h3>${esc(s.name)}</h3><small>${esc(s.fell.stake)}, ${s.fell.ft.toLocaleString("en-US")} ft</small></div>
+    return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.ft.toLocaleString("en-US")} ft</small></div>
     <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
     <div class="plot" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
     <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
@@ -632,6 +644,8 @@
         h = q.length >> 1;
       return q.length % 2 ? q[h] : (q[h - 1] + q[h]) / 2;
     };
+  /* The forecast made at Alta's Collins stake is for Snowbird too. */
+  const both = (s) => (s.fell.also ? `${s.name} and ${s.fell.also.name}` : s.name);
   function sameMornings(sites, ours, a, b, map) {
     const n = (day(b) - day(a)) / 864e5 + 1,
       sum = (s, k) => {
@@ -660,13 +674,14 @@
       rows = sites
         .map((s) => ({ s, nbm: map.at(s), us: mine(s), nws: sum(s, "nws"), ec: fam(s, "ecmwf"), am: fam(s, "gefs") }))
         .sort((p, q) => q.nbm - p.nbm),
-      bird =
-        sites[0].code === "CLN"
-          ? `<tr><td>Snowbird</td><td class="n">${rows[0].us}</td><td class="n">${cell(map.at({ code: "SNOWBIRD" }))}</td>${'<td class="n"><span>as Alta</span></td>'.repeat(3)}</tr>`
-          : "",
+      split = sites.flatMap((s) =>
+        s.calls
+          .filter((k) => k.first <= b && k.last >= a && (k.first < a || k.last > b))
+          .map((k) => `Our ${g(k.ml)}" for ${both(s)} is for ${md(k.first)}–${num(k.last)}`),
+      ),
       gone = rows.some((x) => x.nws == null || !x.ec || !x.am);
-    return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl us"><thead><tr><th></th><th class="n">Our call</th><th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.s.name)}</td><td class="n">${x.us}</td><td class="n">${cell(x.nbm)}</td><td class="n">${cell(x.nws)}</td><td class="n">${x.ec ? cell(...x.ec) : "n/a"}</td><td class="n">${x.am ? cell(...x.am) : "n/a"}</td></tr>`).join("")}${bird}</tbody></table></div>
-    <p class="small">${bird ? "Snowbird has its own NBM number. The other columns are made for Alta's Collins stake and stand for both. " : ""}Bold is our own call. "Models" under a number means the brief wrote none for those mornings, so it is the middle of the four models, or NBM where fewer than three have the day. TR–1" is a trace to an inch. European and American are member averages from the Utah Snow Ensemble charts; ≈ is good to about an inch.${gone ? " n/a: that source doesn't reach these mornings, or its chart couldn't be read." : ""}</p>`;
+    return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl us"><thead><tr><th></th><th class="n">Our call</th><th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(both(x.s))}</td><td class="n">${x.us}</td><td class="n">${cell(x.nbm)}</td><td class="n">${cell(x.nws)}</td><td class="n">${x.ec ? cell(...x.ec) : "n/a"}</td><td class="n">${x.am ? cell(...x.am) : "n/a"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small">Bold is our own call. "Models" under a number means we have no call for exactly those mornings, so it is the middle of the four models, or NBM where fewer than three have the day.${split.length ? ` ${split.join(". ")}. A call isn't split into single mornings.` : ""} TR–1" is a trace to an inch. European and American are member averages from the Utah Snow Ensemble charts; ≈ is good to about an inch.${gone ? " n/a: that source doesn't reach these mornings, or its chart couldn't be read." : ""}</p>`;
   }
 
   /* ---- one resort ---- */
@@ -731,7 +746,7 @@
       : "<p>No current NWS grid.</p>"
   }</div>
   <div class="block"><h3>Wind aloft, day by day</h3><p class="small">European ensemble near 10,000 ft (700 mb) at 11 am: the letters say where it comes from, the arrow where it goes. It is the regional flow, not a summit reading.${stand ? ` The model's ground is higher than this level at ${esc(s.name)}, so this is read at ${esc(D.sites[stand].name)}.` : ""}</p>${flow.length ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${flow.length},minmax(48px,1fr))"><span class="r"></span>${flow.map((x) => `<span class="d ${[0, 6].includes(day(mtDay(x.t)).getDay()) ? "we" : ""}">${wd(mtDay(x.t))}<br>${num(mtDay(x.t))}</span>`).join("")}<span class="r">From</span>${flow.map((x) => `<span data-tip="${esc(`<b>${comp(x.dir)}</b>${Math.round(x.agree * 100)}% agreement between members`)}" style="${x.agree < 0.7 ? "opacity:.45" : ""}">${arrow(x.dir)}<br>${comp(x.dir)}</span>`).join("")}<span class="r">Speed</span>${flow.map((x) => `<span style="${ramp(Math.min(100, x.kt[1] * 2))}">${x.kt[1]} kt</span>`).join("")}<span class="r">Temp</span>${flow.map((x) => `<span>${Math.round(x.c[1])} °C</span>`).join("")}</div></div><p class="small">Faded arrows: the members don't agree on the direction.</p>` : "<p>No current run.</p>"}</div>
-  <div class="block"><h3>What fell</h3><p class="small">Reported each morning at the ${esc(F.stake)} stake.${F.base ? ` Base ${g(F.base)}"${F.open ? `, ${g(F.open)}% open` : ""} on ${md(F.asOf)}.` : ""} ${g(total)}" over the last ${F.days.length} reports.</p><svg id="fell" height="130"></svg></div>
+  <div class="block"><h3>What fell</h3><p class="small">Reported each morning at the ${esc(F.stake)} stake.${F.base ? ` Base ${g(F.base)}"${F.open ? `, ${g(F.open)}% open` : ""} on ${md(F.asOf)}.` : ""} ${g(total)}" over the last ${F.days.length} reports.${F.also ? ` ${esc(F.also.name)}: ${g(F.also.days.reduce((t, x) => t + (x.in || 0), 0))}" over its last ${F.also.days.length}.` : ""}</p><svg id="fell" height="130"></svg></div>
   <ul class="links">${D.runs.utah?.[c] ? `<li><a href="${esc(utahChart(c))}">${esc(s.name)} on the Utah Snow Ensemble</a></li>` : ""}<li><a href="https://opensnow.com/location/${{ SCEC2: "arapahoebasin", CABTP: "winterpark", CO070: "copper", SMASS: "snowmass", STORM: "steamboat", CLN: "alta", JHRV: "jacksonhole", GTFM: "grandtarghee" }[c]}/snow-summary">${esc(s.name)} on OpenSnow</a></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&amp;lon=${s.lon}">${esc(s.name)} on weather.gov</a></li></ul>`;
     const charts = () => {
       models(M, used);

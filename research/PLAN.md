@@ -1690,6 +1690,38 @@ a run used in it was patched later (`fetch_flow.py` filling in a missing site re
 
 Under 10 flagged storms: counts only. That reading is not built yet.
 
+## 13. When do Alta and Snowbird get different snow? (rules fixed Dec 22 2026, before the two records were set beside each other)
+**Why (Aybars, Dec 22).** "There are enough occasions where they differ that we should include both (and thats also likely an area to
+research--what situations alta and snowbird will get different results)." A small first look. **Gate:** which of the two to ski on a Utah
+trip, and whether the web app may lean one above the other; next use is any Utah trip this winter. **Seen before the rules were fixed:** how many
+mornings each kind of weather holds, and the playbook's case notes (one says shallow northerly flow favors Snowbird). No difference had been worked out.
+
+**What is compared.** Both resorts' own 24 h reports for the same morning (private record, reported mornings only, never an estimated one), Nov 15 to Apr 15.
+Alta's is the Collins stake, 4 am to 4 am MST; Snowbird's is a mid-mountain stake, about 5:30 am, place unconfirmed.
+- **Different hours:** a day's gap can be the clock. So "how often" is answered on whole storms: consecutive mornings with the two averaging 1"+.
+- **Different stakes and habits:** one may read higher all winter. So "which weather" asks whether Snowbird's share *moves* with the weather, against the same winter's other days.
+- **Slipped dates:** a month (5+ mornings averaging 1"+) where Snowbird matches Alta's day before or after better than the same day is dropped, and named.
+  Alta's Feb 13 to 18 2021 is dropped (`stakes/README.md`: it disagrees with the stake).
+- **Missed reports:** a morning with 0 at one and 5"+ at the other stays in; every result is also worked out without those.
+
+**1. How often and how much** (winters 2020-21 to 2025-26). A **real difference** is a storm averaging 4"+ whose totals are 4"+ apart *and* apart by a quarter or more of their average.
+For single mornings: 3"+ apart (whole-inch rounding alone can make 1"). Counts, not a test.
+
+**2. Which weather** (2021-22 to 2025-26, where the archived 700 mb wind exists; the mean over the report's 24 h, as §12). Mornings averaging 1"+. Ten kinds, no others:
+direction S-SW (160 to 240 deg), WSW-W (240 to 280), NW (280 to 320), N (320 to 40); temperature under -10 C, -10 to -5, over -5; wind 20 kt+;
+a front (first 6 h from 180 to 260, last 6 h from 280 to 360); 6"+ mornings.
+**Index:** Snowbird's snow on those mornings, divided by Alta's times that winter's Snowbird-to-Alta ratio on its *other* mornings. Over 1.00 leans Snowbird, under leans Alta.
+Range from redrawing whole storms, 10,000 times, seed 20261222.
+- **Shown:** 20+ storms of that kind and 20+ without; the range at 99.5% (5% split over ten) clears 1.00; 10%+ off; at most one winter with 5+ such storms points the other way;
+  still 5%+ off without missed reports; and **water agrees:** the same index on gauge water (Snowbird SNOTEL against the Collins stake's water) falls on the same side.
+- **A lead, not a finding:** 10%+ off and clear of 1.00 at plain 95%, but short of the rest. One in ten kinds would do half of this by luck.
+- **Not shown:** anything else. Never worded as "no difference".
+A "shown" result allows one proposal to Aybars. Nothing in `playbook/` changes here.
+
+**Weak spots.** Kinds overlap (northwest days are cold), so a result names a package. Snowbird's gauge sits lower than its stake, and its day ends about 1 am MST, not 4. The wind is
+what happened, not a forecast. One 700 mb point serves both resorts: lake bands and shallow flow below it are invisible.
+**Built in** `pipeline/alta_snowbird.py`; tests `pipeline/test_alta_snowbird.py`, invented data.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed

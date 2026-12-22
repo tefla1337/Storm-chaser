@@ -69,8 +69,7 @@ NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/
 UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
 NORMAL = pathlib.Path(__file__).resolve().parents[1] / "app" / "assets" / "normal500.json"
-MORE = {"SNOWBIRD": {"lat": 40.56914, "lon": -111.65852}}        # its snow station (obs.json), for the map and table only: no call is made there
-SITES = MORE | {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
+SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
 
 
 def get(url, span=None, tries=4):

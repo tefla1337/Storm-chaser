@@ -147,16 +147,16 @@ def brief(main):
 
 
 def overview(main, today, day):
-    """live/overview.md: {"overall", "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
+    """live/overview.md: {"overall", "pm" (rewritten in the afternoon), "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
     two European ensembles for two days (the page dates them). None where there is nothing current."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
-        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+))?\)", h)
+        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+)|(, afternoon))?\)", h)
         if h and not m:
             raise ValueError(f"heading not understood: {h}")
         if m and m[1] == "Overall" and m[2] == day:
-            out["overall"] = text
+            out |= {"overall": text, "pm": bool(m[4])}
         elif m and m[1] != "Overall" and 0 <= (today - dt.date.fromisoformat(m[2])).days <= 2:
             out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
     return out
@@ -166,15 +166,20 @@ def radar(text):
     """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
     None if any bullet is written another way: the page then shows the section as it stands."""
     out = []
-    for b in re.split(r"^- ", text, flags=re.M)[1:]:
+    first, *bullets = re.split(r"^- ", text, flags=re.M)
+    if first.strip():
+        return None
+    for b in bullets:
+        if re.search(r"\n\s*\n\s*\S", b):           # a paragraph after the list
+            return None
         m = re.match(r"\*\*(.+?) · (.+?)\*\*(.*)", re.sub(r"\s+", " ", b).strip())
         if not m:
             return None
         where, _, status = m[2].partition(":")
-        t = re.fullmatch(r"(.+?),? \(?(Tier \d[^)]*(?:\(.*?\))?[^)]*)\)?", where)
-        call = re.match(r"(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
+        t = re.fullmatch(r"(.+?)(?:, (Tier \d.*)| \((Tier \d[^)]*)\))", where)
+        call = re.match(r"(?:still )?(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
         rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
-        out.append({"when": m[1], "where": t[1] if t else where, "tier": t[2] if t else "", "call": call[1] if call else "",
+        out.append({"when": m[1], "where": t[1] if t else where, "tier": (t[2] or t[3]) if t else "", "call": call[1] if call else "",
                     "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
     return out or None
 
@@ -315,7 +320,7 @@ def models(git, runs, now, problems, maps):
             head["nbm"] = {"run": fresh(when(j["run"]), 36)}
             for c, v in j["sites"].items():
                 for f, x in zip(j["frames"], v):
-                    if c in SITES and f["morning"] > today.isoformat():     # the map file also has Snowbird, which has no other sources
+                    if f["morning"] > today.isoformat():
                         put(c, f["morning"], nbm=x)
 
     def nbm_temps():
@@ -409,7 +414,7 @@ def models(git, runs, now, problems, maps):
 
 # ------------------------------------------------------------------ what fell
 def fell(main, today):
-    last, out = {}, {}
+    last, out, also = {}, {}, {"CLN": ("Snowbird", "snowbird")}       # the forecast made at Alta is for both; each reports its own snow
     for r in rows(main / "live" / "reported.csv"):
         last[r["resort"], r["morning"]] = r
     num = lambda x: float(x) if x not in (None, "") else None
@@ -419,6 +424,7 @@ def fell(main, today):
         got = [{"d": d, "in": num(last[stake["slug"], d]["snow_24h"])} for d in days if (stake["slug"], d) in last]
         base = next((last[HEADLINE[c], d] for d in reversed(days) if (HEADLINE[c], d) in last and last[HEADLINE[c], d]["base"]), None)
         out[c] = {"stake": stake["stake"], "ft": stake["stake_ft"], "days": got,
+                  "also": also.get(c) and {"name": also[c][0], "days": [{"d": d, "in": num(last[also[c][1], d]["snow_24h"])} for d in days if (also[c][1], d) in last]},
                   "base": base and num(base["base"]), "open": base and num(base["pct_open"]), "asOf": base and base["morning"]}
     return out
 
