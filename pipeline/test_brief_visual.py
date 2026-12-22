@@ -43,7 +43,8 @@ def test_newest_row_and_morning_mode():
 def test_trend_same_mornings_only():
     c = one(row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="18"),
             row(issued="2026-12-20", ml="19", writer="m/afternoon"), row())
-    assert c["then"] == [("2026-12-19", 14), ("2026-12-20", 19)] and bv.change(c, DAY) == (-3, "")
+    assert c["trend"] == [("2026-12-19", False, 14), ("2026-12-20", False, 18),
+                                                        ("2026-12-20", True, 19), ("2026-12-21", False, 16)] and bv.change(c, DAY) == (-3, "")
     assert bv.change(one(row(issued="2026-12-18", ml="15"), row()), DAY) == (1, "Fri")
     c = [c for c in bv.calls([row(issued="2026-12-20", last="2026-12-24"), row()], "2026-12-21")]
     assert len(c) == 1 and bv.change(c[0], DAY) is None                 # other mornings are another forecast
@@ -62,35 +63,15 @@ def test_window_text():
     assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Thu–Sun total", "Dec 31–Jan 3 morning reports")
 
 
-DCOLS = ("kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,"
-         "did,where,worth,note").split(",")
+def test_trend_labels():
+    svg = bv.draw(bv.calls([row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="19", writer="m/afternoon"),
+                            row()], "2026-12-21"), DAY, "light")
+    assert re.findall(r">(\w{3} [ap]m)<", svg) == ["Sat am", "Sun pm", "Mon am"]
+    assert "Mon am<" not in bv.draw(bv.calls([row()], "2026-12-21"), DAY, "light")     # one call is no trend
 
 
-def decision(root, *rows):
-    (root / "live").mkdir(exist_ok=True)
-    with open(root / "live" / "decisions.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, DCOLS, restval="")
-        w.writeheader()
-        for r in rows:
-            w.writerow({"kind": "call", "issued": "2026-12-21", "time": "05:30", "region": "Jackson", "site": "JHRV",
-                        "ski_from": "2026-12-26", "ski_to": "2026-12-27", "conf": "low", "tier": "2", "method": "m1",
-                        "writer": "m/scan", **r})
-
-
-def test_tags():
-    cs = bv.calls([row("JHRV", first="2026-12-25", last="2026-12-27"), row("JHRV")], "2026-12-21")
-    key = ("JHRV", dt.date(2026, 12, 25), dt.date(2026, 12, 27))
-    with tempfile.TemporaryDirectory() as d:
-        d = pathlib.Path(d)
-        decision(d, {"call": "WATCH"})
-        assert bv.tags(d, "2026-12-21", cs) == {key: "WATCH"}           # not the window it doesn't reach
-        decision(d, {"call": "WATCH"}, {"call": "GO", "time": "16:30", "writer": "m/afternoon"})
-        assert bv.tags(d, "2026-12-21", cs) == {key: "WATCH"}
-        assert bv.tags(d, "2026-12-21", cs, True) == {key: "GO"}
-        decision(d, {"call": "GO"}, {"call": "SKIP", "time": "16:30", "site": ""})
-        assert bv.tags(d, "2026-12-21", cs) == {}                       # a newer SKIP takes the tag away
-        decision(d, {"call": "GO", "site": "GTFM"})
-        assert bv.tags(d, "2026-12-21", cs) == {}                       # only the resort the call picks
+def test_every_site_has_a_name_and_stake():
+    assert set(bv.NAMES) == set(bv.STAKES)
 
 
 def test_draws_every_shape():
@@ -99,18 +80,18 @@ def test_draws_every_shape():
             row("GTFM", writer="m/afternoon")]
     cs = bv.calls(rows, "2026-12-21", True)
     for theme in bv.THEMES:
-        svg = bv.draw(cs, {("JHRV", dt.date(2026, 12, 31), dt.date(2027, 1, 2)): "WATCH"}, DAY, theme, True)
+        svg = bv.draw(cs, DAY, theme, True)
         doc = xml.dom.minidom.parseString(svg)
         assert "None" not in svg and "nan" not in svg
         xs = [float(t.getAttribute("x")) for t in doc.getElementsByTagName("text")]
         assert 0 <= min(xs) and max(xs) <= bv.W
-        for t in ("NEWSITE", "WATCH", "Likely band and odds n/a", "new call", "Thu + Fri + Sat total"):
+        for t in ("NEWSITE", "Rendezvous Bowl, 9,580 ft", "Likely band and odds n/a", "new call", "Thu + Fri + Sat total"):
             assert t in svg, t
-    assert "Since this morning" not in bv.draw(cs, {}, DAY, "light")
+    assert "Since this morning" not in bv.draw(cs, DAY, "light")
 
 
 def test_bar_ends_on_scale():
-    svg = bv.draw(bv.calls([row()], "2026-12-21"), {}, DAY, "light")
+    svg = bv.draw(bv.calls([row()], "2026-12-21"), DAY, "light")
     x = lambda v: bv.X0 + (bv.X1 - bv.X0) * v / 30                      # a 24"+ box needs room to 30
     b0, b1 = bs.band(10, 16, 30)
     for a, b in ((10, 30), (b0, b1)):

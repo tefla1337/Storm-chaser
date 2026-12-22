@@ -12,13 +12,15 @@ It makes no number of its own. One card per call, by report window, most snow fi
   number). Boxes: the odds of 6", 12", 18" and 24" (24" only when the high end reaches it, none past 1.5x the high
   end: method.md §4). A line under half the most likely, which the text leaves out, is shown: same chance(). Where the
   shape doesn't apply the card says so and draws the range only.
-- Trend: change in the most likely since the last call issued on an earlier day for the same site and report mornings
-  (its weekday is named when that wasn't yesterday), and a line of each day's last call, today's morning call too.
-  Other mornings are never compared: "new" means these exact mornings had no earlier call.
-- GO / WATCH: the newest `live/decisions.csv` call holding a ski day in the window, on the resort it picks.
+- Trend, under the bar: the most likely for the same site and report mornings at every look that logged one, "am" for
+  the morning brief and "pm" for the afternoon update, which logs a call only when it changes it; the newest TREND_N.
+  Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
+  the big number is since the last call of an earlier day, named when that wasn't yesterday.
+- Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
 import datetime as dt
+import json
 import math
 import pathlib
 import sys
@@ -28,19 +30,20 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
 
-# Name, and the stake where it isn't the headline.
-SITES = {"CLN": ("Alta", ""), "JHRV": ("Jackson", "Rendezvous Bowl"), "GTFM": ("Targhee", ""),
-         "STORM": ("Steamboat", "summit"), "CABTP": ("Winter Park", ""), "SCEC2": ("A-Basin", ""),
-         "CO070": ("Copper", ""), "SMASS": ("Snowmass", "")}
+NAMES = {"CLN": "Alta", "JHRV": "Jackson", "GTFM": "Targhee", "STORM": "Steamboat", "CABTP": "Winter Park",
+         "SCEC2": "A-Basin", "CO070": "Copper", "SMASS": "Snowmass"}
+STAKES = {site: f'{x["stake"]}, {x["stake_ft"]:,} ft'
+          for site, xs in json.loads((HERE / "obs.json").read_text(encoding="utf-8"))["reports"].items()
+          for x in xs if x["primary"]}
 THEMES = {
     "light": {"bg": "#ffffff", "card": "#f4f6f8", "ink": "#191919", "dim": "#5f5f5f", "grid": "#dcdcdc",
-              "blue": "#257de0", "tail": 0.40, "on_blue": "#ffffff", "odds": "#00a37f", "go": "#007a5e",
-              "on_go": "#ffffff", "up": "#1a66bd", "down": "#b8480f"},
+              "blue": "#257de0", "tail": 0.40, "on_blue": "#ffffff", "odds": "#00a37f",
+              "up": "#1a66bd", "down": "#b8480f"},
     "dark": {"bg": "#191919", "card": "#222427", "ink": "#efefef", "dim": "#a8a8a8", "grid": "#3d3d3d",
-             "blue": "#338ced", "tail": 0.60, "on_blue": "#10233a", "odds": "#00a888", "go": "#00a888",
-             "on_go": "#06251f", "up": "#6fb0f5", "down": "#f2925c"}}
+             "blue": "#338ced", "tail": 0.60, "on_blue": "#10233a", "odds": "#00a888",
+             "up": "#6fb0f5", "down": "#f2925c"}}
 W, PAD, X0, X1 = 390, 10, 34, 346
-CARD, GAP = 72, 6
+CARD, TREND, GAP = 72, 48, 6           # a card's height, its trend row's, the space between cards
 TREND_N = 7
 
 
@@ -49,8 +52,8 @@ def is_pm(r):
 
 
 def calls(rows, issued, afternoon=False):
-    """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, then: [(issue day, most
-    likely)] of each earlier day's last call, am: this morning's (lo, ml, hi), None if not called then}."""
+    """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
+    day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then}."""
     import score_forecasts as sf
     seen = {}
     for r in bs.system_ranged(rows):
@@ -66,30 +69,11 @@ def calls(rows, issued, afternoon=False):
         if not today:
             continue
         _, _, lo, ml, hi = today[-1]
-        before = {x[0]: x[3] for x in xs if x[0] < issued and x[3] is not None}     # a day's last call wins
+        looks = {(x[0], x[1]): x[3] for x in xs if x[3] is not None}        # a look's last row wins
         out.append({"site": site, "first": first, "last": last, "lo": lo, "ml": ml, "hi": hi,
-                    "ok": bs.na_reason(lo, ml, hi) is None, "then": sorted(before.items()),
+                    "ok": bs.na_reason(lo, ml, hi) is None, "trend": [(*k, v) for k, v in sorted(looks.items())],
                     "am": next((x[2:] for x in reversed(today) if not x[1]), None)})
     return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
-
-
-def tags(main_dir, issued, cs, afternoon=False):
-    """{(site, first, last): "GO" | "WATCH"} from the decision log: on each ski day of a window the region's newest
-    call holds, and it tags the resort it picks (GO before WATCH)."""
-    import score_forecasts as sf
-    log = [c for c in sf.load_decisions(pathlib.Path(main_dir))[0]
-           if c["at"].astimezone(sf.MT).date().isoformat() <= issued
-           and (afternoon or not (is_pm(c) and c["at"].astimezone(sf.MT).date().isoformat() == issued))]
-    out = {}
-    for c in cs:
-        for n in range((c["last"] - c["first"]).days + 1):
-            day = c["first"] + dt.timedelta(n)
-            held = [x for x in log if x["region"] == sf.SLICE_REGION.get(c["site"]) and x["from"] <= day <= x["to"]]
-            x = max(held, key=lambda x: (x["at"], x["i"]), default=None)
-            if x and x["sites"][:1] == [c["site"]] and x["call"] in ("GO", "WATCH"):
-                k = (c["site"], c["first"], c["last"])
-                out[k] = "GO" if "GO" in (x["call"], out.get(k)) else "WATCH"
-    return out
 
 
 def odds(c):
@@ -102,9 +86,10 @@ def odds(c):
 
 def change(c, issued):
     """(inches since the last earlier-day call, its weekday if that wasn't yesterday), or None when new."""
-    if not c["then"] or c["ml"] is None:
+    before = [(day, ml) for day, _, ml in c["trend"] if day < issued.isoformat()]
+    if not before or c["ml"] is None:
         return None
-    day, ml = c["then"][-1]
+    day, ml = before[-1]
     then = dt.date.fromisoformat(day)
     return round(c["ml"] - ml, 2), "" if (issued - then).days == 1 else then.strftime("%a")
 
@@ -153,7 +138,7 @@ class Svg:
 
 
 def key(s, y):
-    s.rect(PAD, y, W - 2 * PAD, 46, "card", 6)
+    s.rect(PAD, y, W - 2 * PAD, 78, "card", 6)
     for x, a in ((22, "start"), (W - 22, "end")):
         s.text(x, y + 20, "1 in 10", 10.5, "dim", a)
         s.text(x, y + 33, "below" if a == "start" else "above", 10.5, "dim", a)
@@ -165,43 +150,49 @@ def key(s, y):
     s.text(287, y + 12, "upside", 10.5, "dim", "middle")
     s.text(156, y + 26, "likely", 10.5, "on_blue", "middle", 600)
     s.text(185, y + 44, "most likely", 9.5, "dim", "middle")
+    s.text(22, y + 58, "Trend line: am = morning brief (mostly 06z runs),", 10.5, "dim")
+    s.text(22, y + 71, "pm = afternoon update, only when it changed (12z runs)", 10.5, "dim")
 
 
-def trend(s, c, issued, y):
-    ch = change(c, issued)
-    if ch is None:
-        s.text(W - 18, y + 20, "new", 12, "dim", "end", 600)
-        return
-    diff, day = ch
-    word = "same" if diff == 0 else f'{"▲" if diff > 0 else "▼"} {bs.inch(abs(diff))}"'
-    s.text(W - 18, y + 20, word, 12.5, "dim" if diff == 0 else "up" if diff > 0 else "down", "end", 700)
-    if day:
-        s.text(W - 18, y + 30, f"since {day}", 9, "dim", "end")
-    am = c["am"] and c["am"][1]
-    vs = [v for _, v in c["then"]] + ([am] if am is not None and am != c["ml"] else []) + [c["ml"]]
-    vs = vs[-TREND_N:]
-    mid, k = (min(vs) + max(vs)) / 2, min(3.2, 15 / max(max(vs) - min(vs), 1))
-    pts = [(276 + 50 * i / (len(vs) - 1), y + 16 - (v - mid) * k) for i, v in enumerate(vs)]
-    s.path("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in pts), "dim", 1.6)
-    s.parts.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3" fill="{s.t["ink"]}"/>')
+def trend(s, c, y):
+    """The call at each look, oldest first: a dot, its inches above and the look it came from below."""
+    pts = c["trend"][-TREND_N:]
+    vs = [v for *_, v in pts]
+    mid, k = (min(vs) + max(vs)) / 2, 12 / max(max(vs) - min(vs), 4)        # at most 12 units tall, 3 an inch
+    xy = [(42 + 306 * i / (len(vs) - 1), y + 20 - (v - mid) * k) for i, v in enumerate(vs)]
+    s.path("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in xy), "dim", 1.6)
+    for i, ((a, b), (day, pm, v)) in enumerate(zip(xy, pts)):
+        now = i == len(pts) - 1
+        s.parts.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{s.t["ink" if now else "dim"]}"/>')
+        s.text(a, b - 6, f"{bs.inch(v)}", 10.5, "ink" if now else "dim", "middle", 700 if now else 400, halo=True)
+        s.text(a, y + 39, f'{dt.date.fromisoformat(day).strftime("%a")} {"pm" if pm else "am"}', 9.5,
+               "ink" if now else "dim", "middle", 600 if now else 400)
 
 
-def card(s, c, tag, issued, x, top, y):
+def height(c):
+    return CARD + (TREND if len(c["trend"]) > 1 else 0)
+
+
+def card(s, c, issued, x, top, y):
     t = s.t
-    s.rect(PAD, y, W - 2 * PAD, CARD, "card", 6)
-    name, stake = SITES.get(c["site"], (c["site"], ""))
+    s.rect(PAD, y, W - 2 * PAD, height(c), "card", 6)
+    name = NAMES.get(c["site"], c["site"])
     best = "?" if c["ml"] is None else f'{bs.inch(c["ml"])}"'
-    left, right = 22 + 8.4 * len(name) + 4, 262 - 11.5 * len(best) - 4      # widths estimated: nothing here measures text
-    tag_w = {"GO": 30, "WATCH": 45}.get(tag, 0)
-    s.text(22, y + 20, name, 14.5, weight=700)
-    if stake and left + 5.9 * len(stake) + tag_w <= right:
-        s.text(left, y + 20, stake, 10.5, "dim")
-        left += 5.9 * len(stake) + 3
-    if tag:
-        s.rect(left, y + 7, tag_w, 17, "go" if tag == "GO" else "grid", 8)
-        s.text(left + tag_w / 2, y + 19.3, tag, 10, "on_go" if tag == "GO" else "ink", "middle", 700)
-    s.text(262, y + 22, best, 20, anchor="end", weight=700)
-    trend(s, c, issued, y)
+    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{t["ink"]}">{escape(name)}'
+                   f'<tspan dx="6" font-size="10.5" font-weight="400" fill="{t["dim"]}">{STAKES.get(c["site"], "")}'
+                   '</tspan></text>')
+    s.text(W - 18, y + 22, best, 20, anchor="end", weight=700)
+    ch = change(c, issued)
+    word, fill = "new", "dim"
+    if ch:
+        diff, day = ch
+        word = "same" if diff == 0 else f'{"▲" if diff > 0 else "▼"} {bs.inch(abs(diff))}"'
+        word += f" vs {day}" if day else ""
+        fill = "dim" if diff == 0 else "up" if diff > 0 else "down"
+    s.text(W - 18 - 11.5 * len(best) - 6, y + 20, word, 12, fill, "end", 700)
+    if len(c["trend"]) > 1:
+        s.path(f"M22 {y + CARD + 1}H{W - 22}", "grid")
+        trend(s, c, y + CARD + 4)
     for v in range(6, top + 1, 6):
         s.path(f"M{x(v):.1f} {y + 32}V{y + 68}", "grid")
     lo, ml, hi, by = c["lo"], c["ml"], c["hi"], y + 32
@@ -234,7 +225,7 @@ def since_morning(c):
     return " → ".join("?" if v is None else f'{bs.inch(v)}"' for v in (ml, c["ml"]))
 
 
-def draw(cs, tag, issued, theme, afternoon=False):
+def draw(cs, issued, theme, afternoon=False):
     s = Svg(theme)
     # room for the 24"+ box whenever it is drawn, and for the largest high end
     top = max([24] + [6 * math.ceil(c["hi"] / 6) for c in cs] + [30 for c in cs if c["hi"] >= bs.LINE24])
@@ -243,7 +234,7 @@ def draw(cs, tag, issued, theme, afternoon=False):
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
     key(s, 38)
-    y = 104
+    y = 136
     yday = (issued - dt.timedelta(1)).strftime("%a")
     for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
         head, dates = window_text(*win)
@@ -256,8 +247,8 @@ def draw(cs, tag, issued, theme, afternoon=False):
                 s.text((x(t) + x(t + 6)) / 2, y + 23, f'{t:.0f}"+', 9.5, "dim", "middle")
         y += 30
         for c in (c for c in cs if (c["first"], c["last"]) == win):
-            card(s, c, tag.get((c["site"], *win)), issued, x, top, y)
-            y += CARD + GAP
+            card(s, c, issued, x, top, y)
+            y += height(c) + GAP
         y += 16
     if afternoon:
         y += 6
@@ -266,7 +257,7 @@ def draw(cs, tag, issued, theme, afternoon=False):
         moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])]
         for c in moved:
             head = window_text(c["first"], c["last"])[0].removesuffix(" total")
-            s.text(22, y, f'{SITES.get(c["site"], (c["site"],))[0]}, {head}', 12)
+            s.text(22, y, f'{NAMES.get(c["site"], c["site"])}, {head}', 12)
             s.text(200, y, since_morning(c), 12, weight=600)
             if c["am"] and None not in (c["am"][1], c["ml"]) and c["am"][1] != c["ml"]:
                 up = c["ml"] > c["am"][1]
@@ -275,19 +266,19 @@ def draw(cs, tag, issued, theme, afternoon=False):
         s.text(22, y, "Everything else held." if moved else "Every call held.", 12, "dim")
         y += 22
     s.text(PAD, y, "1 in 10 is what the ends aim for; odds are estimates from each range.", 10.5, "dim")
-    return s.done(y + 14, alt(cs, tag, issued, afternoon))
+    return s.done(y + 14, alt(cs, issued, afternoon))
 
 
-def alt(cs, tag, issued, afternoon=False):
+def alt(cs, issued, afternoon=False):
     """The picture in words, for a screen reader or when the image doesn't load."""
     def one(c):
-        name = " ".join(v for v in SITES.get(c["site"], (c["site"], "")) if v)
-        k = (c["site"], c["first"], c["last"])
+        name = NAMES.get(c["site"], c["site"])
+        name += f' ({STAKES[c["site"]]})' if c["site"] in STAKES else ""
         ch = change(c, issued)
         moved = "new" if ch is None else f'{ch[0]:+g} since {ch[1] or "yesterday"}' if ch[0] else "no change"
         chances = ", ".join(f"{t:.0f}+ {round(100 * p)}%" for t, p in odds(c)) or "odds n/a"
         best = "?" if c["ml"] is None else bs.inch(c["ml"])
-        return (f'{name}{f" ({tag[k]})" if k in tag else ""}, {bs.window_label(c["first"], c["last"])}: '
+        return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
                 f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
     return f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
 
@@ -304,13 +295,12 @@ def main(argv=None):
     if not cs:
         print(f"no picture: no system rows with a snow range issued {a.issued}")
         return
-    tag = tags(a.main, a.issued, cs, a.afternoon)
     out = pathlib.Path(a.out or pathlib.Path(a.main) / "live" / "briefs")
     stem = f'{issued}{"-pm" if a.afternoon else ""}'
     for theme in THEMES:
-        (out / f"{stem}.{theme}.svg").write_text(draw(cs, tag, issued, theme, a.afternoon), encoding="utf-8", newline="\n")
+        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon), encoding="utf-8", newline="\n")
     print(f'<picture><source media="(prefers-color-scheme: dark)" srcset="{stem}.dark.svg">'
-          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, tag, issued, a.afternoon))}"></picture>')
+          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon))}"></picture>')
 
 
 if __name__ == "__main__":

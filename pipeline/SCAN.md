@@ -405,8 +405,7 @@ and say how close the match is.
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
    line unchanged; never work them out by hand. It prints the report mornings each line covers.
-   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows and any `live/decisions.csv` call row
-   (step 3) are in, since it takes its GO and WATCH tags from the latter, run
+   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows are in, run
    `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
    "Our snow forecast", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
    as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
