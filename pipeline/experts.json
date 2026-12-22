@@ -4,6 +4,16 @@
     "_note": "Every issuance of each product, whole text, from the IEM AFOS archive (one request per product per chunk). NWS text is public domain.",
     "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py",
     "pils": ["AFDSLC", "AFDRIW", "AFDPIH", "AFDBOU", "AFDGJT", "PMDEPD", "PMDMRD"],
+    "_fallback_note": "Used only for a product IEM did not give: the NWS raw-text server, newest issuance only (why, and why not api.weather.gov: fetch_experts.py's header).",
+    "fallback": {
+      "AFDSLC": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus65.kslc.afd.slc.txt",
+      "AFDRIW": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus65.kriw.afd.riw.txt",
+      "AFDPIH": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus65.kpih.afd.pih.txt",
+      "AFDBOU": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus65.kbou.afd.bou.txt",
+      "AFDGJT": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus65.kgjt.afd.gjt.txt",
+      "PMDEPD": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus02.kwbc.pmd.epd.txt",
+      "PMDMRD": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
+    },
     "overlap_days": 1,
     "max_back_days": 10,
     "chunk_days": 14
