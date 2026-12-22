@@ -1235,6 +1235,65 @@ complete) were seen when this was written.
   among the 72; the outcome list returns one outcome for every combination of passes.
   **Done when:** `research/backtest.md` has "Short range against NBM, same time" with counts and one of the six outcomes.
 
+**Storm nights: the night before with snow already falling (design fixed Dec 22 2026, before any value of this kind was
+set beside a report).** Aybars, Dec 22, on the rerun's quiet-days-only night-before cell: "Wouldn't we also want to test
+with snow falling at 5pm? Why wouldn't we?" The rerun left those nights out because the truth is one 24 h report while a
+00z run (5 pm MST) covers its last 12 h: the snow that fell by day is in the report and in neither forecast. This block
+adds that daytime snow to both members alike, so only the overnight number differs. No new pull: every value is held.
+**Not blind to** the first reading and the rerun (`research/backtest.md`): the same mornings, scored from the 12z runs,
+leaned to the average in the Colorado pool (38/24 [44/19], no pass) through Steamboat, not at Arapahoe Basin or Copper;
+W2 on all mornings was printed as a description. So a pass here is "shown on a second look at the same storms".
+- **Night.** O_H and O_N = the rerun's W3 members, unchanged: HRRR's and N′'s snowfall 00Z d+1 to E, both from the 00z run
+  of d+1.
+- **Day.** D = one estimate of the snow from 12Z d to 00Z d+1, the mean of two built only from runs in hand by 5 pm MST:
+  D_H = HRRR's 12z run of d, f00 to f06, plus its 00z run of d, f18 to f24 (the scorer's "first24 morning" and "short
+  evening" spans; HRRR's 18z run is not stored at f06), at the cell being scored; D_N = NBM's 12z run of d, f01 to f06,
+  plus its 18z run of d, f01 to f06. A missing piece gives no row. Where E is 11Z the report's first hour (11Z to 12Z d)
+  is in no member, as in W1; labelled.
+- **Members.** H* = D + O_H; N* = D + O_N; X* = D + (O_H + O_N) ÷ 2. All three hold the same D, so a pair is decided by
+  which overnight number is nearer to (report − D).
+- **What an error in D does, stated before any result.** Random error in D pushes every vote toward a coin flip: a true
+  edge is harder to show, none is created. A **bias** in D does tilt the test: if D is too low, the member with more
+  overnight snow is favoured; if too high, the one with less. D itself holds HRRR and NBM in equal parts so that it leans
+  to neither model's habit; it is not an observation. Guard: every pair is also run with D_H alone and with D_N alone,
+  and a pass must keep the same winner (more non-tied block votes at both cells) under both. The page prints the mean of
+  (report − D) beside each member's mean overnight snow, and the bias label is read on those means: the winner has the
+  smaller overnight mean and the mean of (report − D) is below both ("says less"), or the larger and above both ("says
+  more").
+- **Which mornings.** *Storm nights* = mornings where the rerun's quiet-day flag is known and false (0.5" or more forecast
+  before 00Z, by §10's rule): exactly the mornings its W3 left out. Decided from forecasts, at the rule's cell, used at
+  both cells. Beside, as descriptions: *falling at 5 pm* (the 18Z to 00Z part of D is 0.5" or more), and *all nights*
+  (storm nights and quiet days together, each with its D).
+- **Cuts,** on the overnight number, the one being decided on: either O_H or O_N says 3"+; either says 6"+; all storm
+  nights as a description. Blocks are drawn once per window on its all-storm-nights table, as before.
+- **Series, seasons, statistics, pass rule:** §10's and the rerun's, unchanged, plus the D guard above. **Reading cells:**
+  six series × two cuts × two pairs (H* and X* against N*) = 24 (about one would pass by chance at 5%, not independent).
+  **Primary:** Colorado pool, either says 3"+ overnight, both pairs. X* against H* is a sign, not a test.
+- **Step 0, shape (counts and forecasts only; checked before any closeness).** Rows and blocks per cell; storm nights plus
+  quiet days plus unknown mornings add up to the rerun's W3 candidates; gaps by reason, under 5% of O_H's rows per
+  season; cells that cannot pass; and, forecast against forecast only, how far D_H and D_N sit apart (mean and median
+  absolute difference, per series) next to how far O_H and O_N sit apart. If the first is larger than the second in the
+  primary cell, the page says beside the outcome that the daytime uncertainty is larger than the difference tested. No
+  number built from a report prints. Outside a bound: explained on the PR before step 1.
+- **Outcomes, on the primary cells, first match wins; each a proposal for Aybars, none edits a brief or card.**
+  1. *"NBM closer":* N* passes against H* and against X*. A Colorado number decided at 5 pm with snow falling leans on NBM.
+  2. *"HRRR closer":* H* passes against N*, and X* does not pass or X* against H* favours H*. Proposal: a scored shadow
+     line for daytime snow so far plus HRRR's overnight number, storm nights only.
+  3. *"The average closer":* X* passes against N* and 2 does not hold. Proposal: the same line for the average.
+  4. *"NBM closer than one of them":* N* passes against one of H* and X* only. No change; the page says which.
+  5. *"Not shown":* none of the above. For the Colorado pool on storm nights, no gain over the same hour's NBM is shown;
+     this does not say the three are equal. Site passes are listed beside it and not covered.
+- **What it cannot say.** At 5 pm on the real evening he would have the resort's own report of the day so far, which is
+  better than D; none is in the archive. So this tests the overnight number, not the total a skier would work out that
+  evening. Limits of the rerun carry over (same storms, NBM v4.x, private headline reports, low power).
+- **Built in** `pipeline/hrrr_score.py` (`nbm-storm-shape`; `score --nbm-storm`, its own section of `paired.md`; earlier
+  sections unchanged byte for byte), tests first: D's four pieces read the right run, hours and point, in standard and
+  daylight time and at Collins; the same D enters all three members; a missing piece drops the row; a morning is in
+  exactly one of storm nights, quiet days and unknown; the cut reads the overnight number, not the total; a pass that flips
+  under D_H or D_N is refused and says so; the bias label reads report − D; shape prints nothing built from a report;
+  cells under five rows print a count only; one outcome for every combination of passes.
+  **Done when:** `research/backtest.md` has "Short range against NBM, storm nights" with counts and one of the five outcomes.
+
 **RRFS.** No winter of RRFS exists to backtest: the Jan 8 to Feb 8 2024 retrospective is read (§6: 32 days, no winner
 established), NOAA's operational archive starts Aug 12 2026 and our save Oct 1 2026. The test is live, and today it is
 thin: the scorecard scores `rrfs-model` and `hrrr-model` on 7 to 8 report mornings a site, but its same-day snow pair

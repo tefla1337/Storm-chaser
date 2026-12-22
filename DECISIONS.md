@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- The night-before short-range test also covers nights with snow already falling at 5 pm ("Wouldn't we also want to test with snow falling at 5pm?"). → `research/PLAN.md` §10, "Storm nights"
 - Same-time NBM pull accepted, four seasons, 2022-23 to 2025-26: NBM's 1 h snowfall from the 00z, 12z and 18z runs to f024 at the resort points (decision cards: "Merge, and pull same-time NBM", then "Four seasons (2022-23 on)"). Dispatched Dec 22 after PR 122's review. → `research/PLAN.md` §10 ("The same-time rerun"), `pipeline/blend_archive_fetch.py`
 - Scoring the Utah RRFS ensemble is a high priority, to see if it helps our forecast. → `research/PLAN.md` §11
 - The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). → `pipeline/score_forecasts.py` header "Moved away from NBM", `TODO.md` (Jan 10)
