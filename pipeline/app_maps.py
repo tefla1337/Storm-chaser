@@ -267,6 +267,11 @@ def usual(t):
     return (c[j][:, k] * (1 - q) + c[j][:, k + 1] * q) * (1 - p) + (c[j + 1][:, k] * (1 - q) + c[j + 1][:, k + 1] * q) * p
 
 
+def cell(p):
+    """[row, column] of the FLOW grid nearest a point."""
+    return round(FLOW["n"] - p["lat"]), round(p["lon"] - FLOW["w"])
+
+
 def compare(phys, ai, sp, sa, norm):
     """One day of compare.json from two mean heights, their spreads and the normal, all on the FLOW grid (header)."""
     import numpy as np
@@ -290,7 +295,7 @@ def compare(phys, ai, sp, sa, norm):
 
 
 def flow_ai(out, now, force):
-    phys = {k: json.loads((out / f"flow-{k}.json").read_text()) for k in ("height", "spread")}
+    phys = {k: json.loads((out / f"flow-{k}.json").read_text()) for k in ("height", "spread", "wet")}
     run = dt.datetime.strptime(phys["height"]["run"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     if old_run(out / "compare.json") == iso(run) and not force:
         print("ai: already has", iso(run))
@@ -309,7 +314,9 @@ def flow_ai(out, now, force):
             frames["wet"].append({"h": h, "b": pack8(wet, 1)})
         t = run + dt.timedelta(hours=h)
         if h:
-            days.append({"h": h, "t": iso(t), **compare(unpack(phys["height"], at[h]), z, unpack(phys["spread"], at[h]), s, usual(t))})
+            k = next(i for i, f in enumerate(phys["wet"]["frames"]) if f["h"] == h)
+            days.append({"h": h, "t": iso(t), **compare(unpack(phys["height"], at[h]), z, unpack(phys["spread"], at[h]), s, usual(t)),
+                         "wet": {c: [round(float(g[cell(SITES[c])])) for g in (unpack(phys["wet"], k), wet)] for c in ("CLN", "JHRV", "CABTP")}})
     head = {k: phys["height"][k] for k in ("run", "w", "n", "dx", "dy", "nx", "ny")} | {"made": iso(now)}
     for k, f in frames.items():
         (out / f"flow-ai-{k}.json").write_text(json.dumps({**head, "delta": k == "height", "frames": f}, separators=(",", ":")))

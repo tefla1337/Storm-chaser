@@ -390,7 +390,20 @@
     el.innerHTML = `${lines.map((v) => `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v ? "line" : "dim"})"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}${v ? " m" : ""}</text>`).join("")}
     ${c.days.map((d, i) => (d.clear ? `<rect x="${x(i) - 5}" width="10" y="${y(Math.max(...d.west))}" height="${Math.max(1, Math.abs(y(d.west[0]) - y(d.west[1])))}" fill="var(--soft)"/>` : "")).join("")}
     <path d="${path(0)}" fill="none" stroke="var(--indigo)" stroke-width="3" stroke-linejoin="round"/><path d="${path(1)}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>
-    ${c.days.map((d, i) => `<text x="${x(i)}" y="232" text-anchor="middle">${w < 46 ? num(d.t.slice(0, 10)) : md(d.t.slice(0, 10))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(`<b>${wd(d.t.slice(0, 10))} ${md(d.t.slice(0, 10))}, 5 am</b>Regular: ${m(d.west[0])}<br>AI: ${m(d.west[1])}<br>${d.clear ? "A real gap between the two averages" : "Too close to call apart"}<br>Pattern match ${d.match}`)}"/>`).join("")}
+    ${c.days
+      .map(
+        (d, i) =>
+          `<text x="${x(i)}" y="232" text-anchor="middle">${w < 46 ? num(d.t.slice(0, 10)) : md(d.t.slice(0, 10))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(
+            `<b>${wd(d.t.slice(0, 10))} ${md(d.t.slice(0, 10))}, 5 am</b>Regular: ${m(d.west[0])}<br>AI: ${m(d.west[1])}<br>${d.clear ? "A real gap between the two averages" : "Too close to call apart"}<br>Pattern match ${d.match}${Object.entries(
+              d.wet || {},
+            )
+              .map(
+                ([s, [p, q]], j) => `${j ? "" : '<br>Members with 0.2" of water by then, in 24 h (regular, AI)'}<br>${D.sites[s].name} ${p}%, ${q}%`,
+              )
+              .join("")}`,
+          )}"/>`,
+      )
+      .join("")}
     <text x="${L - 6}" y="256" text-anchor="end">Match</text>
     <g transform="translate(${L} 286)"><line x1="0" x2="28" y1="-4" y2="-4" stroke="var(--indigo)" stroke-width="3"/><text x="36" y="0">Regular ensemble</text><line x1="166" x2="194" y1="-4" y2="-4" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"/><text x="202" y="0">AI ensemble</text></g>`;
     $("#versusRun").textContent =
@@ -868,7 +881,7 @@
         R = D.runs;
       $("#foot").innerHTML =
         `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
-      <p>Storm track and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged or smoothed, cropped and drawn. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
+      <p>Storm track and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged or smoothed, cropped and drawn. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
       addEventListener("hashchange", route);
       document.addEventListener("visibilitychange", async () => {
         if (document.hidden || Date.now() - Date.parse(D.made) < 36e5) return;
