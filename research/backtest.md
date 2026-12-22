@@ -2717,7 +2717,7 @@ for a real, modest edge.
 
 ## Short range against NBM, storm nights: the night before with snow already falling (PLAN §10, "Storm nights"; Dec 22 2026)
 
-**For Aybars:** nothing changes in how to read a brief. On evenings when it is already snowing, averaging HRRR and NBM for the overnight snow came out slightly
+**For Aybars:** nothing changes in how to read a brief. On days HRRR already had snowing, with 3"+ more forecast overnight, averaging HRRR and NBM for the overnight snow came out slightly
 nearer than NBM alone, mostly at Steamboat, and part or all of that may come from how the daytime snow was estimated. Worth tracking live; not a reason to
 trust the average over NBM.
 
