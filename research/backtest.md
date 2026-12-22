@@ -605,7 +605,7 @@ The scorer still prints the retired two-span bar (before 2025–26, then 2025–
   30 h older: Jackson, Arapahoe Basin, Copper and the Colorado pool over all days, and Jackson on 3"+ days (53/27, P=0.005, n=93
   [50/25, 0.005, n=89]; no season the other way). Against the run 18 h older: Copper and the Colorado pool over all days. The
   edge is small: Colorado pool against long, all days, eve closer on 31% of site-days, long on 22%, tie 47% (n=1,993); on 3"+
-  days 61% against 39%, median miss 1.47" against 2.42" (n=269).
+  days 61% against 39%, median miss 1.5" against 2.4" (n=269).
 - **At the Collins stake nothing is established against any of the three runs** *(description)*: nearest to it is long over
   all days, 116/90, P=0.08 [113/86, 0.065], n=693; on 3"+ days 50/39 [45/35], n=96 [90].
 - **"Closer" cannot be separated from "says less".** Eve forecast less snow than every older run in all 66 printed comparisons
@@ -2039,10 +2039,12 @@ level: wholly inside; else not separable; a label needs 40 rows from 20 blocks, 
 check). Everything else on this page is a description: regions, all sites, B12, M, Winter Park, Copper and Snowmass,
 single seasons, the older-NBM seasons, pools B and C. "Reached 6"" is the share of a cell's rows whose report was 6"+.
 
+*Q values print to one decimal since Dec 22 2026 (the reports are private); every label was read before rounding, so "wholly above 1.00" and the like are the unrounded reading.*
+
 ### What this means for Aybars
 - **Nothing in a brief changes with this PR.** The run names outcome 2 as §9 words it, "A site-specific under-call":
-  two of the ten verdict cells are low and pass the season check, **Jackson Hole lead 2** (median Q 1.52 [1.32, 1.76],
-  83 rows in 32 blocks) and **Grand Targhee lead 2** (1.32 [1.21, 1.42], 77 rows in 30 blocks). In plain words: on the
+  two of the ten verdict cells are low and pass the season check, **Jackson Hole lead 2** (median Q 1.5 [1.3, 1.8],
+  83 rows in 32 blocks) and **Grand Targhee lead 2** (1.3 [1.2, 1.4], 77 rows in 30 blocks). In plain words: on the
   old NBM, when its 06z run put 6" to under 12" on the two mornings after next at those two resorts, the resort's
   two-morning total came in about a third to a half above it overall; by the script's season check, no season's
   median fell under 1.00 (four seasons counting at each; three of the eight season medians are not published).
@@ -2051,13 +2053,13 @@ single seasons, the older-NBM seasons, pools B and C. "Reached 6"" is the share 
   `playbook/model-trust.md` for that site, lead and stake, rechecked live. Until that test is run and read, a brief
   says nothing new about Jackson or Targhee. A fail closes it for that site and lead.
 - **The three biggest live days (Steamboat summit twice, Alta once): this run does not explain them.** No Alta cell
-  and no Steamboat cell is low. Alta, next morning: NBM's 6" to under 12" calls had median Q 0.94 [0.80, 1.09] (66 rows,
-  48 blocks, not separable) and its 3" to under 6" calls 0.92 [0.70, 1.10] (59 rows, 42 blocks, a description).
-  Alta, two mornings (lead 2), is not clean: 1.26 [1.05, 1.38] (92 rows, 41 blocks, all on offset windows), wholly
+  and no Steamboat cell is low. Alta, next morning: NBM's 6" to under 12" calls had median Q 0.9 [0.8, 1.1] (66 rows,
+  48 blocks, not separable) and its 3" to under 6" calls 0.9 [0.7, 1.1] (59 rows, 42 blocks, a description).
+  Alta, two mornings (lead 2), is not clean: 1.3 [1.1, 1.4] (92 rows, 41 blocks, all on offset windows), wholly
   above 1.00 but not above the 1.10 low bar, so "not separable", and its season check printed "fails" (4 counting, 2
   under 1.00). That is neither a low nor a level; it bears on a two-morning Alta call (the Feb SLC window).
   Steamboat's archive record is the mid-mountain headline, where NBM's next-morning 6" to under 12" calls ran above the
-  report (0.77 [0.64, 0.83], 71 rows, 48 blocks, labelled high). The summit stake has no archive history, so nothing
+  report (0.8 [0.6, 0.8], 71 rows, 48 blocks, labelled high). The summit stake has no archive history, so nothing
   here speaks to it. Two of the three live days were calls under 6" (5" and 4"), which is cell M, not "called big";
   and two of the three (the Alta 4" and the Steamboat 8") were three-morning windows logged without a range, which sit
   in no cell at all (mine, `live/forecasts.csv` and `summary.md`'s list). §9 does not let this run say why those days
@@ -2066,15 +2068,15 @@ single seasons, the older-NBM seasons, pools B and C. "Reached 6"" is the share 
   report is not rare. At Alta the report reached 6" on 36% of the 59 next-morning M rows; on Steamboat's headline, 20%
   of 79. Those go to the odds decision at the first scorecard reading (below). No odds are retuned here.
 - **No next-morning (lead 1) cell is low anywhere.** Pooled over the eight sites, NBM's lead-1 calls ran at or above
-  the reports as the call grew: median Q 1.02 [0.95, 1.12] for M (493 rows, 176 blocks), 0.87 [0.83, 0.96] for B6
-  (335, 155), 0.73 [0.67, 0.82] for 12"+ (124, 75). These are descriptions, and at lead 1 they are the opposite of a
+  the reports as the call grew: median Q 1.0 [1.0, 1.1] for M (493 rows, 176 blocks), 0.9 [0.8, 1.0] for B6
+  (335, 155), 0.7 [0.7, 0.8] for 12"+ (124, 75). These are descriptions, and at lead 1 they are the opposite of a
   general NBM under-call when NBM itself calls big. **Lead 2 is different and is not clean outside Jackson and
-  Targhee:** pooled, its B6 median is 1.12 [1.04, 1.23] (543 rows, 122 blocks) and its M median 1.17 [1.08, 1.25] (736,
+  Targhee:** pooled, its B6 median is 1.1 [1.0, 1.2] (543 rows, 122 blocks) and its M median 1.2 [1.1, 1.2] (736,
   139), both wholly above 1.00, and the lead-2 B6 median is above the lead-1 one at 6 of the 7 sites that print both
   (mine; weakness 9 below, with what points the other way).
-- **Colorado, site by site.** Steamboat lead 1 is high (above); lead 2 is not separable (0.85 [0.72, 1.04], 107 rows,
+- **Colorado, site by site.** Steamboat lead 1 is high (above); lead 2 is not separable (0.9 [0.7, 1.0], 107 rows,
   40 blocks). A-Basin lead 1 has 19 rows, counts only; lead 2 has 40 rows in 18 blocks, under the block bar, so no
-  label (0.81 [0.63, 1.00]). Winter Park, Copper and Snowmass are descriptions only (Table D3); none is a verdict site.
+  label (0.8 [0.6, 1.0]). Winter Park, Copper and Snowmass are descriptions only (Table D3); none is a verdict site.
 - **Before leaning on the Jackson and Targhee result, read "What weakens the two low cells" below.** Both are two-morning
   sums, both are the same storms, Targhee's rows all use a shifted NBM window, and Jackson's is the resort headline,
   not the Rendezvous Bowl stake the live card scores. "Site-specific" is §9's name for the outcome (one to four cells
@@ -2083,22 +2085,22 @@ single seasons, the older-NBM seasons, pools B and C. "Reached 6"" is the share 
 ### Table D1: the ten verdict cells (pool A, B6; the only labelled cells). The season check gates a low only; its column is the script's print
 | Site (stake) | Lead | Rows / blocks (offset rows) | Median Q [90%] | Label | Season check, as printed | Q 75th / 90th | Reached 6" |
 |---|---|---|---|---|---|---|---|
-| Alta (Collins plot) | 1 | 66 / 48 (0) | 0.94 [0.80, 1.09] | not separable | fails (4 counting, 4 under 1.00) | 1.28 / 1.61 | 0.70 |
-| Alta | 2 | 92 / 41 (92) | 1.26 [1.05, 1.38] | not separable | fails (4 counting, 2 under 1.00) | 1.71 / 2.46 | 0.74 |
-| Jackson Hole (headline) | 1 | 54 / 37 (0) | 1.08 [0.89, 1.29] | not separable | fails (3 counting, 1 under 1.00) | 1.44 / 1.61 | 0.87 |
-| **Jackson Hole (headline)** | **2** | 83 / 32 (19) | **1.52 [1.32, 1.76]** | **low** | passes (4 counting, 0 under 1.00) | 2.07 / 2.33 | 0.90 |
-| Grand Targhee | 1 | 52 / 35 (0) | 0.83 [0.72, 1.02] | not separable | fails (2 counting, 2 under 1.00) | 1.15 / 1.32 | 0.65 |
-| **Grand Targhee** | **2** | 77 / 30 (77) | **1.32 [1.21, 1.42]** | **low** | passes (4 counting, 0 under 1.00) | 1.63 / 2.08 | 0.84 |
-| Steamboat (mid-mountain headline) | 1 | 71 / 48 (0) | 0.77 [0.64, 0.83] | high | fails (4 counting, 4 under 1.00) | 0.98 / 1.28 | 0.58 |
-| Steamboat | 2 | 107 / 40 (28) | 0.85 [0.72, 1.04] | not separable | fails (4 counting, 2 under 1.00) | 1.21 / 1.72 | 0.65 |
+| Alta (Collins plot) | 1 | 66 / 48 (0) | 0.9 [0.8, 1.1] | not separable | fails (4 counting, 4 under 1.00) | 1.3 / 1.6 | 0.70 |
+| Alta | 2 | 92 / 41 (92) | 1.3 [1.1, 1.4] | not separable | fails (4 counting, 2 under 1.00) | 1.7 / 2.5 | 0.74 |
+| Jackson Hole (headline) | 1 | 54 / 37 (0) | 1.1 [0.9, 1.3] | not separable | fails (3 counting, 1 under 1.00) | 1.4 / 1.6 | 0.87 |
+| **Jackson Hole (headline)** | **2** | 83 / 32 (19) | **1.5 [1.3, 1.8]** | **low** | passes (4 counting, 0 under 1.00) | 2.1 / 2.3 | 0.90 |
+| Grand Targhee | 1 | 52 / 35 (0) | 0.8 [0.7, 1.0] | not separable | fails (2 counting, 2 under 1.00) | 1.2 / 1.3 | 0.65 |
+| **Grand Targhee** | **2** | 77 / 30 (77) | **1.3 [1.2, 1.4]** | **low** | passes (4 counting, 0 under 1.00) | 1.6 / 2.1 | 0.84 |
+| Steamboat (mid-mountain headline) | 1 | 71 / 48 (0) | 0.8 [0.6, 0.8] | high | fails (4 counting, 4 under 1.00) | 1.0 / 1.3 | 0.58 |
+| Steamboat | 2 | 107 / 40 (28) | 0.9 [0.7, 1.0] | not separable | fails (4 counting, 2 under 1.00) | 1.2 / 1.7 | 0.65 |
 | Arapahoe Basin | 1 | 19 / 18 (0) | counts only | none | unavailable | | |
-| Arapahoe Basin | 2 | 40 / 18 (15) | 0.81 [0.63, 1.00] | no label (18 blocks) | fails (2 counting, 2 under 1.00) | 1.03 / 1.64 | 0.60 |
+| Arapahoe Basin | 2 | 40 / 18 (15) | 0.8 [0.6, 1.0] | no label (18 blocks) | fails (2 counting, 2 under 1.00) | 1.0 / 1.6 | 0.60 |
 
 - **The two lows are the finding (`ROADMAP.md` §3, as the script reports the season check).** Each has 40+ rows from
   20+ blocks, an interval wholly above 1.10, four seasons counting and none under 1.00. Published single-season
-  medians (20+ rows only; descriptions): Jackson 2022-23 1.63 [1.31, 2.30] (22 rows, 7 blocks), 2024-25 1.55 [1.31,
-  1.95] (22, 9), 2025-26 1.47 [1.08, 1.78] (23, 8); Targhee 2024-25 1.34 [1.24, 1.43] (26, 10), 2025-26 1.19 [0.56,
-  1.39] (25, 7). The other three season medians are under 20 rows and not printed (weakness 6 below).
+  medians (20+ rows only; descriptions): Jackson 2022-23 1.6 [1.3, 2.3] (22 rows, 7 blocks), 2024-25 1.5 [1.3,
+  2.0] (22, 9), 2025-26 1.5 [1.1, 1.8] (23, 8); Targhee 2024-25 1.3 [1.2, 1.4] (26, 10), 2025-26 1.2 [0.6,
+  1.4] (25, 7). The other three season medians are under 20 rows and not printed (weakness 6 below).
 - **"Not separable" is not "level".** No cell is labelled level. Six cells are not separable, one prints no label and
   one prints counts only: in those eight this run decides nothing, in either direction.
 - **The high at Steamboat lead 1 gets §9's treatment and no more.** §9 lets a high rule a shortfall out in that cell
@@ -2112,43 +2114,43 @@ single seasons, the older-NBM seasons, pools B and C. "Reached 6"" is the share 
 ### Table D2: the M cells at the same sites (NBM 3" to under 6"; descriptions, no label). Two of the three live days were calls in this band
 | Site | Lead | Rows / blocks | Median Q [90%] | Q 75th / 90th | Reached 6" |
 |---|---|---|---|---|---|
-| Alta | 1 | 59 / 42 | 0.92 [0.70, 1.10] | 1.65 / 2.65 | 0.36 |
-| Alta | 2 | 78 / 38 | 1.20 [0.95, 1.64] | 2.13 / 3.19 | 0.47 |
-| Jackson Hole (headline) | 1 | 63 / 39 | 1.42 [1.28, 1.62] | 1.90 / 2.60 | 0.63 |
-| Jackson Hole (headline) | 2 | 88 / 37 | 1.70 [1.42, 1.99] | 2.44 / 3.17 | 0.67 |
-| Grand Targhee | 1 | 71 / 49 | 1.07 [0.94, 1.17] | 1.63 / 2.02 | 0.38 |
-| Grand Targhee | 2 | 78 / 38 | 1.12 [0.87, 1.34] | 1.74 / 2.43 | 0.44 |
-| Steamboat (headline) | 1 | 79 / 51 | 0.74 [0.65, 0.96] | 1.17 / 1.84 | 0.20 |
-| Steamboat (headline) | 2 | 113 / 47 | 0.94 [0.85, 1.05] | 1.56 / 2.12 | 0.38 |
-| Arapahoe Basin | 1 | 57 / 36 | 0.69 [0.56, 0.83] | 1.08 / 1.60 | 0.19 |
-| Arapahoe Basin | 2 | 86 / 41 | 0.75 [0.70, 1.00] | 1.40 / 1.92 | 0.26 |
+| Alta | 1 | 59 / 42 | 0.9 [0.7, 1.1] | 1.6 / 2.7 | 0.36 |
+| Alta | 2 | 78 / 38 | 1.2 [0.9, 1.6] | 2.1 / 3.2 | 0.47 |
+| Jackson Hole (headline) | 1 | 63 / 39 | 1.4 [1.3, 1.6] | 1.9 / 2.6 | 0.63 |
+| Jackson Hole (headline) | 2 | 88 / 37 | 1.7 [1.4, 2.0] | 2.4 / 3.2 | 0.67 |
+| Grand Targhee | 1 | 71 / 49 | 1.1 [0.9, 1.2] | 1.6 / 2.0 | 0.38 |
+| Grand Targhee | 2 | 78 / 38 | 1.1 [0.9, 1.3] | 1.7 / 2.4 | 0.44 |
+| Steamboat (headline) | 1 | 79 / 51 | 0.7 [0.6, 1.0] | 1.2 / 1.8 | 0.20 |
+| Steamboat (headline) | 2 | 113 / 47 | 0.9 [0.9, 1.1] | 1.6 / 2.1 | 0.38 |
+| Arapahoe Basin | 1 | 57 / 36 | 0.7 [0.6, 0.8] | 1.1 / 1.6 | 0.19 |
+| Arapahoe Basin | 2 | 86 / 41 | 0.7 [0.7, 1.0] | 1.4 / 1.9 | 0.26 |
 
 ### Table D3: the three beside sites, B6 (assumed 5 am report clock; descriptions, in no verdict)
 | Site | Lead | Rows / blocks | Median Q [90%] | Reached 6" |
 |---|---|---|---|---|
-| Winter Park | 1 | 25 / 19 | 1.15 [0.82, 1.25] | 0.72 |
-| Winter Park | 2 | 56 / 28 | 0.98 [0.85, 1.20] | 0.73 |
-| Copper | 1 | 26 / 23 | 0.82 [0.73, 1.10] | 0.58 |
-| Copper | 2 | 48 / 22 | 1.06 [0.86, 1.19] | 0.79 |
-| Snowmass | 1 | 22 / 19 | 1.08 [0.92, 1.34] | 0.77 |
-| Snowmass | 2 | 40 / 26 | 1.26 [1.03, 1.62] | 0.72 |
+| Winter Park | 1 | 25 / 19 | 1.1 [0.8, 1.3] | 0.72 |
+| Winter Park | 2 | 56 / 28 | 1.0 [0.9, 1.2] | 0.73 |
+| Copper | 1 | 26 / 23 | 0.8 [0.7, 1.1] | 0.58 |
+| Copper | 2 | 48 / 22 | 1.1 [0.9, 1.2] | 0.79 |
+| Snowmass | 1 | 22 / 19 | 1.1 [0.9, 1.3] | 0.77 |
+| Snowmass | 2 | 40 / 26 | 1.3 [1.0, 1.6] | 0.72 |
 
-Other descriptions, each with its n. Snowmass M ran above NBM at both leads (1.22 [1.18, 1.43], 56 rows, 39 blocks;
-1.57 [1.47, 1.84], 86, 37). All sites, lead 2: M 1.17 [1.08, 1.25] (736, 139), B6 1.12 [1.04, 1.23] (543, 122), B12 0.91
-[0.86, 1.01] (242, 77). B12 at lead 1: Alta 0.80 [0.72, 0.89] (55, 37; reached 12" on 0.67), Steamboat headline 0.54
-[0.50, 0.64] (28, 21; reached 12" on 0.25); Jackson, Targhee and every other Colorado site under 20 rows, counts only.
+Other descriptions, each with its n. Snowmass M ran above NBM at both leads (1.2 [1.2, 1.4], 56 rows, 39 blocks;
+1.6 [1.5, 1.8], 86, 37). All sites, lead 2: M 1.2 [1.1, 1.2] (736, 139), B6 1.1 [1.0, 1.2] (543, 122), B12 0.9
+[0.9, 1.0] (242, 77). B12 at lead 1: Alta 0.8 [0.7, 0.9] (55, 37; reached 12" on 0.67), Steamboat headline 0.5
+[0.5, 0.6] (28, 21; reached 12" on 0.25); Jackson, Targhee and every other Colorado site under 20 rows, counts only.
 The older-NBM seasons (2020-21 and 2021-22, descriptions, under 20 blocks each) point the same way at the two flagged
-cells: Jackson lead 2 B6 1.66 [1.11, 1.86] (44 rows, 13 blocks), Targhee 1.39 [1.00, 1.63] (46, 14); and at Steamboat
-lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
+cells: Jackson lead 2 B6 1.7 [1.1, 1.9] (44 rows, 13 blocks), Targhee 1.4 [1.0, 1.6] (46, 14); and at Steamboat
+lead 1 B6, 0.7 [0.6, 0.8] (32, 17).
 
 ### What weakens the two low cells (for the reviewer; none is resolved here)
 1. **Both are lead 2: two mornings added together.** A 6" to under 12" two-morning total is a lighter call per day than
    the same amount in one morning, and neighbouring lead-2 rows share a morning. At lead 1 neither site is low:
-   Jackson 1.08 [0.89, 1.29] (54 rows, 37 blocks), Targhee 0.83 [0.72, 1.02] (52, 35), whose interval leans the other way.
+   Jackson 1.1 [0.9, 1.3] (54 rows, 37 blocks), Targhee 0.8 [0.7, 1.0] (52, 35), whose interval leans the other way.
 2. **The two cells are largely the same storms.** A site cell resamples its region's blocks. The Jackson region's
    lead-2 B6 cell has 34 blocks; Jackson Hole has rows in 32 and Targhee in 30, so at least 28 are shared (mine: 32 +
    30 − 34). Read it as one regional signal seen at two resorts, not two independent results. The region line is a
-   description: 1.42 [1.31, 1.52], 160 rows, 34 blocks.
+   description: 1.4 [1.3, 1.5], 160 rows, 34 blocks.
 3. **Units are blocks, not rows.** 83 rows from 32 blocks and 77 from 30 are about 2.6 rows a block (mine). Bound (4)
    was outside: the largest lead-2 B6 block holds 20 rows, and there are two of them among 122 blocks and 543 rows
    (ChatGPT ruled proceed; the bootstrap resamples whole blocks). Neither 20-row block can be in the Jackson region,
@@ -2156,11 +2158,11 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
    `check.txt` season lines; it assumes a block sits inside one season, which the unit counts adding up across seasons
    supports). Row counts are still not independent power.
 4. **Offset NBM windows.** All 77 of Targhee's rows use NBM periods that do not end on the report hour (§8: two hours
-   early at Targhee's lead 2), against 0 of 52 at lead 1, so the swing from 0.83 to 1.32 at Targhee comes with a change
+   early at Targhee's lead 2), against 0 of 52 at lead 1, so the swing from 0.8 to 1.3 at Targhee comes with a change
    of window as well as of lead. At Jackson 19 of 83 rows are offset and 64 tile exactly (mine: 83 − 19). No median is
    printed for exact and offset rows apart.
 5. **Jackson's low is on the resort headline.** The same test against the Rendezvous Bowl record, on the 81 of the 83
-   rows that have one, gives 1.38 [1.22, 1.62] (32 blocks) beside the headline's 1.56 [1.33, 1.77] on those rows.
+   rows that have one, gives 1.4 [1.2, 1.6] (32 blocks) beside the headline's 1.6 [1.3, 1.8] on those rows.
    That is outcome 6's side-by-side line, a description with no label: the Bowl record's clock matched once in three
    (§9). A step-2 pass would name the headline and would not carry to the Bowl.
 6. **Targhee's record.** Its lead-2 B6 cell lost 27 of 104 rows due to estimated or missing mornings (Jackson: 3 of
@@ -2176,15 +2178,15 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
    tell a site effect from a version effect. Only live rows show whether it carries over.
 9. **Lead 2 runs above lead 1 at most sites, so the two lows may be the largest part of a lead-2-wide shift, not
    something special to Jackson and Targhee (descriptions; this run tested no lead against another).** The lead-2 B6
-   median is above the lead-1 median at 6 of the 7 sites that print both: Alta 0.94 to 1.26, Jackson 1.08 to 1.52,
-   Targhee 0.83 to 1.32, Steamboat 0.77 to 0.85, Copper 0.82 to 1.06, Snowmass 1.08 to 1.26; Winter Park goes the other
-   way, 1.15 to 0.98; A-Basin's lead 1 is counts only (mine, `cells.csv`; rows and blocks in Tables D1 and D3). In M it
-   is 7 of 8, Winter Park again the exception (mine). Pooled lead 2: B6 1.12 [1.04, 1.23] (543 rows, 122 blocks) and M
-   1.17 [1.08, 1.25] (736, 139), both wholly above 1.00. Alta lead 2 B6 is 1.26 [1.05, 1.38] (92, 41): wholly above
-   1.00, short of the 1.10 bar, season check "fails" with two of four seasons under 1.00 (published: 2022-23 1.55
-   [1.25, 2.16], 20 rows, 10 blocks; 2023-24 1.46 [1.14, 1.81], 28, 11; 2024-25 0.90 [0.53, 1.28], 25, 10; 2025-26 has
-   19 rows and is not printed). **Against a general lead-2 under-call:** Colorado's pooled lead-2 B6 is 0.97 [0.85,
-   1.05] (291, 47), Steamboat's 0.85 and A-Basin's 0.81 sit under 1, and pooled lead-2 B12 is 0.91 [0.86, 1.01] (242,
+   median is above the lead-1 median at 6 of the 7 sites that print both: Alta 0.9 to 1.3, Jackson 1.1 to 1.5,
+   Targhee 0.8 to 1.3, Steamboat 0.8 to 0.9, Copper 0.8 to 1.1, Snowmass 1.1 to 1.3; Winter Park goes the other
+   way, 1.1 to 1.0; A-Basin's lead 1 is counts only (mine, `cells.csv`; rows and blocks in Tables D1 and D3). In M it
+   is 7 of 8, Winter Park again the exception (mine). Pooled lead 2: B6 1.1 [1.0, 1.2] (543 rows, 122 blocks) and M
+   1.2 [1.1, 1.2] (736, 139), both wholly above 1.00. Alta lead 2 B6 is 1.3 [1.1, 1.4] (92, 41): wholly above
+   1.00, short of the 1.10 bar, season check "fails" with two of four seasons under 1.00 (published: 2022-23 1.6
+   [1.3, 2.2], 20 rows, 10 blocks; 2023-24 1.5 [1.1, 1.8], 28, 11; 2024-25 0.9 [0.5, 1.3], 25, 10; 2025-26 has
+   19 rows and is not printed). **Against a general lead-2 under-call:** Colorado's pooled lead-2 B6 is 1.0 [0.9,
+   1.1] (291, 47), Steamboat's 0.9 and A-Basin's 0.8 sit under 1, and pooled lead-2 B12 is 0.9 [0.9, 1.0] (242,
    77). **Why this run cannot say which:** the seven sites are not seven independent draws (two share the Jackson
    region's blocks, four Colorado's); the two leads' intervals overlap at every site but Jackson and Targhee (mine);
    and lead and window change together (276 of the 543 pooled lead-2 B6 rows are offset, all 92 of Alta's, none at
@@ -2194,12 +2196,12 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
 ### Hand-off to the odds decision (§9; `DECISIONS.md` Dec 21; "Likely band and odds, graded", proposal 2). Nothing is retuned
 - **The number part, for raw NBM.** Named sites, as §9 words outcome 2: Jackson Hole lead 2 and Grand Targhee lead 2,
   where the middle ran low (pending step 2). **Ruled out as "not the number": one B6 cell, Steamboat lead 1 on the
-  mid-mountain headline** (high; interval top 0.83). No cell is level. Three more cells have an interval top at or
-  under 1.10 without a level or high label (Alta lead 1 1.09, Targhee lead 1 1.02, Steamboat lead 2 1.04; mine). I
+  mid-mountain headline** (high; interval top 0.8). No cell is level. Three more cells have an interval top at or
+  under 1.10 without a level or high label (Alta lead 1, Targhee lead 1, Steamboat lead 2; mine). I
   read §9's "level or high" as the label, so they stay "not decided"; the reviewer may read it by the interval.
 - **The upper-tail prints** are the last two columns of Tables D1 and D2. Even where the middle was not low the
-  report often reached the bar: Alta lead 1 B6 reached 6" on 0.70 of 66 rows with a 90th-percentile Q of 1.61;
-  Steamboat lead 1 B6, the high cell, on 0.58 of 71. In M cells the 90th-percentile Q runs from 1.60 to 3.19, and
+  report often reached the bar: Alta lead 1 B6 reached 6" on 0.70 of 66 rows with a 90th-percentile Q of 1.6;
+  Steamboat lead 1 B6, the high cell, on 0.58 of 71. In M cells the 90th-percentile Q runs from 1.6 to 3.2, and
   the share reaching 6" from 0.19 (A-Basin lead 1, 57 rows) to 0.67 (Jackson lead 2, 88 rows).
 - These are raw NBM on resort records, not the brief's odds on the brief's calls. They say where NBM's own number
   left room above it; whether the brief's 6" line is short is for the live rows.
@@ -2210,11 +2212,11 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
   live scorer shows a compare stake and never scores it, so §9's per-row lines (Steamboat summit against mid,
   Rendezvous Bowl against Raymer) were dropped, as §9 directs.
 - **Pool C, batch 1 forecaster (main set; leak caveat: the forecaster may have remembered the storm).** One cell
-  reaches 20 rows: all sites, lead 2, M, 1.20 [0.75, 1.80], 21 rows in 10 storm clusters. Its sensitivity rows (the
+  reaches 20 rows: all sites, lead 2, M, 1.2 [0.8, 1.8], 21 rows in 10 storm clusters. Its sensitivity rows (the
   leak check's, as the script prints them again): 12 rows in 7 clusters, counts only. Every other cell is counts only.
-- **Pool C, batch 2 forecaster (leak caveat as above), all sites.** Lead 1 M 1.00 [1.00, 1.25] (27 rows, 14 clusters;
-  no sensitivity row); lead 1 B6 1.11 [1.00, 1.20] (20, 12; reached 6" 0.90; sensitivity 4 rows, 2 clusters, counts
-  only); lead 2 M 1.00 [0.83, 1.20] (54, 22; sensitivity 8 rows, 3 clusters, counts only); lead 2 B6 1.27 [1.00, 1.50]
+- **Pool C, batch 2 forecaster (leak caveat as above), all sites.** Lead 1 M 1.0 [1.0, 1.2] (27 rows, 14 clusters;
+  no sensitivity row); lead 1 B6 1.1 [1.0, 1.2] (20, 12; reached 6" 0.90; sensitivity 4 rows, 2 clusters, counts
+  only); lead 2 M 1.0 [0.8, 1.2] (54, 22; sensitivity 8 rows, 3 clusters, counts only); lead 2 B6 1.3 [1.0, 1.5]
   (30, 18; reached 6" 0.70; sensitivity 4 rows, 2 clusters, counts only). No site cell reaches 20 rows.
 - **Pool C, batch 2 raw NBM:** every cell under 20 rows, counts only.
 - A comparison of our calls with NBM's needs paired calls on the same site, window and issue morning (§9, outcome 5):
@@ -2253,9 +2255,9 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
 
 ### Against the page's earlier statements (listed for rewording, none applied)
 - **Batch 1 and batch 2, "Big days were under-called, by us and by NBM alike":** those rows were picked by what
-  fell. Picked by NBM's own call, the pooled lead-1 B6 and B12 medians sit under 1 (0.87 and 0.73, above). At lead 2
-  that does not hold for B6: pooled 1.12 [1.04, 1.23] (543 rows, 122 blocks) and Alta 1.26 [1.05, 1.38] (92, 41; not
-  separable, season check fails), both wholly above 1.00, with pooled B12 at 0.91 [0.86, 1.01] (242, 77). The two
+  fell. Picked by NBM's own call, the pooled lead-1 B6 and B12 medians sit under 1 (0.9 and 0.7, above). At lead 2
+  that does not hold for B6: pooled 1.1 [1.0, 1.2] (543 rows, 122 blocks) and Alta 1.3 [1.1, 1.4] (92, 41; not
+  separable, season check fails), both wholly above 1.00, with pooled B12 at 0.9 [0.9, 1.0] (242, 77). The two
   cells labelled low are Jackson and Targhee lead 2 on the headline; "site-specific" is §9's label for that count of
   cells, and lead 2 is not shown clean elsewhere (weakness 9). Reword to "on rows picked by the report"; the two
   views do not contradict each other at lead 1, and at lead 2 the forecast-picked view also leans low for B6.
@@ -2263,11 +2265,11 @@ lead 1 B6, 0.71 [0.64, 0.85] (32, 17).
   tell them apart"):** still true for the forecaster's odds, which this run did not grade. For raw NBM the number part
   now has the answer in the hand-off above, cell by cell.
 - **Batch 2, proposal 6 (Steamboat: NBM closer than the scaled-down formula, 21 rows):** not contradicted. NBM's
-  lead-1 B6 calls ran above the headline here (0.77), and a larger cut was not closer there. No rewording.
+  lead-1 B6 calls ran above the headline here (0.8), and a larger cut was not closer there. No rewording.
 - **§9's own prior ("the published prior leans [to outcome 1] at lead 1"):** it held at lead 1 (no low; one high).
-  Outcome 2 came from lead 2, which the prior did not speak to beyond the pooled 1.12.
+  Outcome 2 came from lead 2, which the prior did not speak to beyond the pooled 1.1.
 - **formula-v1's F0 table:** reproduced exactly (bound 1: all six row and block counts, the "Rows left out" table,
-  and 0.87). No rewording.
+  and 0.9). No rewording.
 
 ### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
 1. **No change to any brief, range, odds line or rule card.** Bears on every 6"+ call: none moves on this reading.
@@ -2345,7 +2347,7 @@ flagged (their M and B6 rows) and at no other site or lead.
   Under `ROADMAP.md` §3 that can lift one card to **`working` at most**, tagged `[backtest: n, research/backtest.md]`,
   never to trusted. §3 calls the season check a consistency check on seasons already read; the unseen test is live.
 - **It is not:** the Rendezvous Bowl stake the live card scores (§9: a headline pass does not carry to the Bowl);
-  lead 1 (Jackson's lead-1 B6 cell was not separable, 1.08 [0.89, 1.29], 54 rows, 37 blocks); 12"+ (S1 leaves it
+  lead 1 (Jackson's lead-1 B6 cell was not separable, 1.1 [0.9, 1.3], 54 rows, 37 blocks); 12"+ (S1 leaves it
   alone); Grand Targhee; any lead past 2; a test on today's NBM (archive v4.1 to v4.3, briefs read v5.x); a test
   against our own calls (batch 2's forecaster has 3 B6 rows with a report here, in 3 storm clusters: counts only).
 - **Everything else under this heading and the next is a description.**
@@ -2357,14 +2359,14 @@ flagged (their M and B6 rows) and at no other site or lead.
    cell used it. T's interval does not account for this. Two cells were tested and one passed. Against the lean being
    total: Targhee was chosen the same way and failed. One description from outside the choice bears on it: the
    older-NBM seasons (2020-21 and 2021-22), which no flag, season check, fit or fold used, read the same way on raw NBM
-   at this cell, median Q 1.66 [1.11, 1.86] (44 rows, 13 blocks; `cells.csv`; under 20 blocks, no label). That is
+   at this cell, median Q 1.7 [1.1, 1.9] (44 rows, 13 blocks; `cells.csv`; under 20 blocks, no label). That is
    NBM's bias on an older version in two more seasons, not S1 and not T: it speaks to whether the low median was an
-   accident of the four seasons that chose the cell, and to nothing more. Targhee's older seasons read 1.39 [1.00,
-   1.63] (46 rows, 14 blocks) and S1 still failed there, so a low older median does not predict a pass.
+   accident of the four seasons that chose the cell, and to nothing more. Targhee's older seasons read 1.4 [1.0,
+   1.6] (46 rows, 14 blocks) and S1 still failed there, so a low older median does not predict a pass.
 2. **A pass does not show the effect is Jackson's own (step 1, weakness 9).** Lead-2 B6 medians ran above lead-1 ones
-   at 6 of the 7 sites that print both, and the pooled lead-2 B6 median is 1.12 [1.04, 1.23] (543 rows, 122 blocks). A
+   at 6 of the 7 sites that print both, and the pooled lead-2 B6 median is 1.1 [1.0, 1.2] (543 rows, 122 blocks). A
    Jackson-only scale may be fitting part of a wider lead-2 effect. Pointing to the stake instead: Jackson's M cells
-   ran above NBM at both leads (lead 1: 1.42 [1.28, 1.62], 63 rows, 39 blocks; lead 2: 1.70 [1.42, 1.99], 88, 37), and
+   ran above NBM at both leads (lead 1: 1.4 [1.3, 1.6], 63 rows, 39 blocks; lead 2: 1.7 [1.4, 2.0], 88, 37), and
    the same storms did not pass at Targhee (item 7). This run cannot say which.
 3. **Offset rows.** 19 of the 83 B6 rows use NBM periods that do not end on the report hour (64 tile exactly; mine).
    T is not printed for the two groups apart.
@@ -2383,7 +2385,7 @@ flagged (their M and B6 rows) and at no other site or lead.
    those storms being under-forecast across the range, and it gives nothing to carry to Targhee or the Bowl. A low
    median that passes the season check did not guarantee a closer number. **What it does not imply:** that the Jackson
    pass is wrong. The stakes differ; Targhee's rows are all on offset windows and it lost 27 of 104 rows to estimated or
-   missing mornings; its step-1 median was lower (1.32 against 1.52). Nor that Targhee is level.
+   missing mornings; its step-1 median was lower (1.3 against 1.5). Nor that Targhee is level.
 8. **The mixed fold at Targhee, and which edge applied (`IMPROVE.md`'s three).** With 2024-25 left out, Targhee's
    training cell (51 rows, 20 blocks, exactly at the block bar and meeting it) read "not separable", so that fold was
    not flagged and its season kept raw NBM: T is 0.00" for 2024-25 (26 rows, 10 blocks) by construction, not by
@@ -2397,14 +2399,14 @@ flagged (their M and B6 rows) and at no other site or lead.
    apply either: the only A had 4 of 4 folds flagged.
 9. **The scale stops dead at 12" (mine, arithmetic).** With s = 1.55 an NBM call of 11.9" becomes 18.4" and a call
    of 12.0" stays 12.0"; every call from 7.75" up lands above 12". §9 built it so (no 12"+ correction). Step 1's
-   description at Jackson lead 2, 12"+, is 1.16 [1.04, 1.39] (38 rows, 16 blocks, no label): above NBM there too, by
+   description at Jackson lead 2, 12"+, is 1.2 [1.0, 1.4] (38 rows, 16 blocks, no label): above NBM there too, by
    less. A card would carry this step, and, with the ramp left out (proposal 1), a second one at 6": a call of 5.9"
    stays 5.9" and a call of 6.0" becomes 9.3" (mine).
 10. **Live, at the Bowl, the sign has been the other way so far.** `playbook/model-trust.md`'s "to track" note and
    `live/jackson-2026-12-25.md` record the Blend's snow running high at the Rendezvous Bowl plot in Dec 2026 (one
    cycle, NBM v5.x, a different stake: not a test of this result, and no counted Jackson row is on the scorecard yet).
-   On the archive the Bowl line was lower than the headline on the same rows: 1.38 [1.22, 1.62] against 1.56 [1.33,
-   1.77] (81 rows, 32 blocks; a description, the Bowl's clock matched once in three).
+   On the archive the Bowl line was lower than the headline on the same rows: 1.4 [1.2, 1.6] against 1.6 [1.3,
+   1.8] (81 rows, 32 blocks; a description, the Bowl's clock matched once in three).
 
 #### Table D4: S1's folds and T (`s1.md`; fold sizes equal `check_s1.txt`). T in inches; below 0 = S1 closer than raw NBM
 | Cell (stake) | Season left out | Left-out B6 rows / blocks | Left-out M rows / blocks | Training B6 rows / blocks | Training label | Flagged | s | T, that season |
@@ -2428,7 +2430,7 @@ counts only.
 
 #### Hand-off to the odds decision (§9, Fail; `DECISIONS.md` Dec 21). Nothing is retuned
 - **Targhee lead 2 moves from "the number" to the odds.** Step 1's prints for that cell stand as the evidence: median
-  Q 1.32 [1.21, 1.42], 75th and 90th percentile Q 1.63 and 2.08, report reached 6" on 0.84 of the rows (77 rows, 30
+  Q 1.3 [1.2, 1.4], 75th and 90th percentile Q 1.6 and 2.1, report reached 6" on 0.84 of the rows (77 rows, 30
   blocks). A single scale was not closer on left-out seasons, so what is left there is spread, which belongs to the
   range and the 6" line.
 - **Jackson Hole lead 2 stays with the number, for the headline only,** and only as a proposal (below).

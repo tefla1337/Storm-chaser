@@ -353,8 +353,8 @@ check(r.public_obs(a) == "" and r.public_obs(a, {}) == "" and r.public_obs(a, {"
       and r.public_obs(a, {"Alta": {dt.date(2025, 1, 3): 8.0}}) == "" and r.public_obs(a, {"Snowbird": {dt.date(2025, 1, 2): 8.0}}) == ""
       and r.public_row(a)[r.PUBLIC_COLS.index("obs_snow_single_morning_6in_plus")] == "",
       "public row: a 6\"+ morning is shown only on an exact resort, morning and amount match in the public stakes file")
-check(pub[r.PUBLIC_COLS.index("recognized")] == "yes" and pub[r.PUBLIC_COLS.index("leak_guess_within_20pct")] == "no",
-      "public row carries recognized and the guess column apart")
+check(pub[r.PUBLIC_COLS.index("recognized")] == "yes" and "leak_guess_within_20pct" not in r.PUBLIC_COLS,
+      "public row carries recognized, not the guess column (built from the report)")
 check(not any(k in c for c in r.PUBLIC_COLS for k in ("snow_hit", "slice_", "membership", "closer"))
       and r.public_row(dict(b, obs_snow=0.0, hit=False, closer=True), stk) == r.public_row(b, stk), "no public column changes with a private amount under 6\"")
 check(len(pub) == len(r.PUBLIC_COLS) and len(r.private_row(a)) == len(r.PRIVATE_COLS), "row widths match headers")

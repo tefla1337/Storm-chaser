@@ -611,7 +611,7 @@ def season_cols():
             [(season_name(y), (lambda r, y=y: r["season"] == y)) for y in HRRR_SEASONS if y < STRESS])
 
 
-def binned_table(rows, var, pooled=False, private=False):
+def binned_table(rows, var, pooled=False, private=True):
     """Rows of one (series or pool, cell, window): one line per forecast bin, the season columns and the bias reading."""
     labels, fn = bins_for(var)
     cols = season_cols()
@@ -760,7 +760,7 @@ def page(text, full=False):
     return _HIDE.sub(r"\1" if full else WITHHELD, text)
 
 
-def compare_lines(res, a_name, b_name, nd=2, pooled=False, private=False):
+def compare_lines(res, a_name, b_name, nd=2, pooled=False, private=True):
     out = [f"| subset | span | site-days | {a_name} closer | {b_name} closer | tie | mean error {a_name} | mean error "
            f"{b_name} | median abs error {a_name} | median abs error {b_name} | blocks (non-tied votes {a_name} / "
            f"{b_name}) | P (blocks) |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -938,7 +938,7 @@ def water_md(series, recs):
             for cname, clab in series_cells(s):
                 rows = scored([r for r in recs if r["series"] == s["name"] and r["cell"] == cname], w)
                 out += [f"### {window_head(s, w)} ({clab})", ""]
-                t, rd = binned_table(rows, "apcp")
+                t, rd = binned_table(rows, "apcp", private=False)
                 out += t + [""]
                 by_cell.append((cname, rd))
             if s["kind"] == "collins":
@@ -1161,7 +1161,7 @@ def paired_md(b_items, e_items, labels, eve_items=(), full=False):
     for name, items in b_items:
         text, allowed = labels.get(name, ("pairing unknown: printed for completeness, not for a finding", False))
         out += [f"### {name}: {text}", ""]
-        out += compare_lines(b_verdicts(compare(items, WET["apcp"], SUBSETS_WATER), allowed), "HRRR", "Blend") + [""]
+        out += compare_lines(b_verdicts(compare(items, WET["apcp"], SUBSETS_WATER), allowed), "HRRR", "Blend", private=False) + [""]
     out += ["## (e) Day 1 against day 2", "",
             "Resorts and Collins, snow: first24 (12z run of the day before the report) against long (12z run two days "
             "before): the 24 h pair (resort mornings in standard time, f00-f24 against f24-f48), the 23 h pair "
@@ -1191,7 +1191,7 @@ def paired_md(b_items, e_items, labels, eve_items=(), full=False):
                 out += compare_lines(res[id(x)][lab], "first24", "long", 1, meta["pooled"], meta["group"] != PUBLIC_STAKE) + [""]
                 out += [said_big_line(items[lab], meta["pooled"]), ""]
         else:
-            out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "short", "long") + [""]
+            out += compare_lines(compare(items, WET["apcp"], SUBSETS_WATER), "short", "long", private=False) + [""]
     if eve_items:
         out += eve_md(eve_items)
     return page("\n".join(out) + "\n", full)

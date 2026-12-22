@@ -1816,12 +1816,17 @@ def count_table(rows, due, unit_name):
 
 # ---------------------------------------------------------------- diagnose --reviewed (the run)
 CELL_COLS = ["pool", "set", "scope", "lead", "cell", "seasons", "rows", "units", "offset_rows", "median_q", "ci_lo",
-             "ci_hi", "mean_q", "share_r_at_or_over_f", "median_r_minus_f_in", "q10", "q25", "q75", "q90",
+             "ci_hi", "mean_q", "share_r_at_or_over_f", "q10", "q25", "q75", "q90",
              "share_reaching_bar", "label", "season_counting", "season_under", "season_check", "note"]
 
 
 def f2(x):
     return "" if x is None else f"{x:.2f}"
+
+
+def f1(x):
+    """A Q statistic as published: one decimal. Coarse on purpose: the reports are private."""
+    return "" if x is None else f"{x:.1f}"
 
 
 def cell_record(pool, set_, scope, lk, cell, seasons, items, label=None, note="", season=None):
@@ -1833,10 +1838,10 @@ def cell_record(pool, set_, scope, lk, cell, seasons, items, label=None, note=""
     ci = c.get("ci") or (None, None)
     p = c.get("pcts", {})
     rec = {"pool": pool, "set": set_, "scope": scope, "lead": lk, "cell": cell, "seasons": seasons,
-           "rows": c["rows"], "units": c["units"], "offset_rows": c["offset"], "median_q": f2(c.get("median")),
-           "ci_lo": f2(ci[0]), "ci_hi": f2(ci[1]), "mean_q": f2(c.get("mean")),
-           "share_r_at_or_over_f": f2(c.get("at_or_over")), "median_r_minus_f_in": f2(c.get("med_diff")),
-           "q10": f2(p.get(10)), "q25": f2(p.get(25)), "q75": f2(p.get(75)), "q90": f2(p.get(90)),
+           "rows": c["rows"], "units": c["units"], "offset_rows": c["offset"], "median_q": f1(c.get("median")),
+           "ci_lo": f1(ci[0]), "ci_hi": f1(ci[1]), "mean_q": f1(c.get("mean")),
+           "share_r_at_or_over_f": f2(c.get("at_or_over")),
+           "q10": f1(p.get(10)), "q25": f1(p.get(25)), "q75": f1(p.get(75)), "q90": f1(p.get(90)),
            "share_reaching_bar": f2(c.get("reach")), "label": lab, "season_counting": "", "season_under": "",
            "season_check": "", "note": note}
     if season is not None and stats:      # under 20 rows the cell prints counts only, season check included
@@ -1937,7 +1942,7 @@ def run_summary(recs, verdict, outcome, named, unranged, b_out):
     L = [f"# Big-day under-call: the diagnosis ({DIAG_VERSION})", "",
          "research/PLAN.md §9 step 1. Aggregates only: no row, date, residual or observed amount; a cell under 20 rows "
          "prints counts only. Q = report / forecast; the primary statistic is a cell's median Q with its 90% interval "
-         "(10,000 resamples of the cell's units, seed 20261221, nearest rank); the rest are descriptions. Units: pool A "
+         "(10,000 resamples of the cell's units, seed 20261221, nearest rank); the rest are descriptions. Q prints to one decimal; labels were read before rounding. Units: pool A "
          "§8's blocks (a site cell resamples its region's blocks), pool B site report windows, pool C §7 batch 2's "
          "storm clusters. Pools are never pooled with each other; leads are never pooled.", "",
          f"## Outcome (pool A): {outcome}", "", OUTCOME_TEXT[outcome]]
@@ -1951,7 +1956,7 @@ def run_summary(recs, verdict, outcome, named, unranged, b_out):
           "## Verdict cells (pool A, B6, five sites, two leads)", "",
           "| cell | label | season check |", "|---|---|---|"]
     L += [f"| {c['cell']} | {c['label']} | {SEASON_WORD[c['season_passes']]} |" for c in verdict]
-    head = ("| scope | lead | cell | rows | units | N offset | median Q (90%) | mean Q | R ≥ F | median R − F (in) | "
+    head = ("| scope | lead | cell | rows | units | N offset | median Q (90%) | mean Q | R ≥ F | "
             "Q p10 / p25 / p75 / p90 | reaching bar | label | season check | note |")
     groups = []
     for r in recs:
@@ -1959,14 +1964,14 @@ def run_summary(recs, verdict, outcome, named, unranged, b_out):
         if k not in groups:
             groups.append(k)
     for k in groups:
-        L += ["", f"## Pool {k[0]}: {k[1]}" + (f", {k[2]}" if k[2] else ""), "", head, "|---" * 15 + "|"]
+        L += ["", f"## Pool {k[0]}: {k[1]}" + (f", {k[2]}" if k[2] else ""), "", head, "|---" * 14 + "|"]
         for r in [r for r in recs if (r["pool"], r["set"], r["seasons"]) == k]:
             if r["label"] == "counts only":
-                stats = "counts only | | | | | |"
+                stats = "counts only | | | | |"
             else:
                 iv = f"[{r['ci_lo']}, {r['ci_hi']}]" if r["ci_lo"] else "(no interval: one unit)"
                 stats = (f"{r['median_q']} {iv} | {r['mean_q']} | {r['share_r_at_or_over_f']} | "
-                         f"{r['median_r_minus_f_in']} | {r['q10']} / {r['q25']} / {r['q75']} / {r['q90']} | "
+                         f"{r['q10']} / {r['q25']} / {r['q75']} / {r['q90']} | "
                          f"{r['share_reaching_bar']} |")
             sc = (f"{r['season_check']} ({r['season_counting']} counting, {r['season_under']} under 1.00)"
                   if r["season_check"] else "")

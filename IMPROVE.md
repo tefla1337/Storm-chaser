@@ -71,8 +71,8 @@ process, advocate.
   outcome 2, a site-specific under-call on archive NBM at Jackson Hole lead 2 and Grand Targhee lead 2 (resort
   headline), which are not the sites of these three days. "Site-specific" is §9's label, not a showing that lead 2 is
   clean elsewhere. It does not explain them: no Alta cell is labelled low, but Alta is not clean at lead 2 (lead 1, 6"
-  to under 12": 0.94 [0.80, 1.09], 66 rows, 48 blocks; lead 2: 1.26 [1.05, 1.38], 92 rows, 41 blocks, not separable,
-  season check fails with 2 of 4 seasons under 1.00; all sites pooled at lead 2: 1.12 [1.04, 1.23], 543 rows, 122
+  to under 12": 0.9 [0.8, 1.1], 66 rows, 48 blocks; lead 2: 1.3 [1.1, 1.4], 92 rows, 41 blocks, not separable,
+  season check fails with 2 of 4 seasons under 1.00; all sites pooled at lead 2: 1.1 [1.0, 1.2], 543 rows, 122
   blocks; lead 2 above lead 1 at 6 of the 7 sites that print both); Steamboat's
   mid-mountain headline at lead 1 rules a shortfall out when NBM calls 6" to under 12", and the summit stake has no
   archive history; two of the three were calls under 6". Selection on what fell and the upper tail stay hypotheses.

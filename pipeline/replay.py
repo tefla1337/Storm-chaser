@@ -1510,7 +1510,7 @@ def membership(x, t):
 
 # No column of either public file may be built from a private report's value: beside the published ranges, a row's hit,
 # slice, membership or closer flag can pin the amount (Dec 22 2026). Those are in the private file and the summary.
-PUBLIC_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "recognized", "leak_guess_within_20pct",
+PUBLIC_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "recognized",
                "in_sample", "counted", "unscorable_reason", "lead_slice",
                "obs_snow_single_morning_6in_plus", "water_hit", "nbm_water_hit_single_day"]
 PRIVATE_COLS = ["replay_id", "site", "lead", "set", "stratum", "season", "snow_from", "snow_to", "snow_ml", "snow_lo",
@@ -1535,7 +1535,7 @@ def public_obs(x, stakes=None):
 def public_row(x, stakes=None):
     c = x["counted"]
     return [x["replay_id"], x["site"], x["lead"], x["set"], x["stratum"], x["season"], yn(x["recognized"]),
-            x["leak_guess"], yn(x["in_sample"]), yn(c), x["reason"], (lead_slice(x["lead"]) or "") if c else "",
+            yn(x["in_sample"]), yn(c), x["reason"], (lead_slice(x["lead"]) or "") if c else "",
             public_obs(x, stakes),
             yn(x.get("water_hit")) if x["water_counted"] else "", yn(x.get("blend_water_hit")) if x["water_counted"] else ""]
 
