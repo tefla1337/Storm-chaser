@@ -136,7 +136,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def counted(url, *a, **k):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         if "latitude" not in q:
-            return None
+            return {"last_run_initialisation_time": dt.datetime.now(UTC).timestamp()}   # the model run's time
         at = (float(q["latitude"][0]), float(q["longitude"][0]))
         reads.append(at)
         d = answers(url)
@@ -301,7 +301,9 @@ with tempfile.TemporaryDirectory() as tmp:
     src = "utah-ens-gefs-mean"
     fam = sf.score_utah_stores([(src, {"CO070": recs}, sf.fam_value)], 0, t / "flow", t / "main", t / "obs",
                                dt.datetime(2026, 12, 23, 18, tzinfo=UTC), "utah_fam_ledger.csv", "fam.csv",
-                               sf.UTAH_LEDGER + ["flag", "nbm_point"])
+                               sf.UTAH_LEDGER + ["flag", "nbm_point"],
+                               {"CO070": {"log": {r: (None, sf.rrfs_run_time(r)) for r in recs}, "bounds": {}, "checks": {},
+                                          "problems": []}})
     got = {(x["run"], x["nbm_point"], x["nbm_old_point"]) for x in fam["scored"]}
     check(got == {("2026121800", "", True), ("2026122000", "39.47859 -106.16511", False)},
           "Utah family means: the NBM beside a row keeps its point in the ledger")

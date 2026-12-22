@@ -30,7 +30,9 @@ Dec 11). The sections below give the details for each rung.
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (NBM by ski morning: the baseline the NWS and forecasters adjust from;
-    snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
+    snow carries the NBM's own snow ratio; its water is given only within 36 h of the run, and a "–" after that is not a
+    dry day: for later days quote NBM's snow alone and take water from the ensembles, never from an older page, the stored
+    runs or NBM's snow divided by a ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
     6 h table through day 3, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
     and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
     `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
@@ -506,7 +508,7 @@ and say how close the match is.
    morning's reports are in (§1 logs station lines "while a storm … is falling, and the morning after")
    (Aybars, Dec 21).
    **Decision log (`live/decisions.csv`; TODO.md item D; from Dec 21 2026).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
-   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days).
+   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days); `time` comes from `TZ=America/Denver date +%H:%M`, never an estimate.
    Every brief from the day after a GO or WATCH final call's asked-about day, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
    its questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last
    ask?" When yesterday, or a day since the last ask, was a verified 6"+ Colorado morning at a scored stake with no

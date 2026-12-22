@@ -17,6 +17,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -682,6 +683,35 @@ check("| Snow: every row | 1 |" in c and "vs ours" not in c.split("(`linden`)")[
 sf.EXPERT_START = start0
 tie = [{"site": "X", "source": "system", "issued": "2026-12-14", "a": dt.date(2026, 12, 16), "b": dt.date(2026, 12, 16), "_i": i} for i in (4, 7)]
 check(sf.final_calls(tie, "a", "b")[1][0]["_i"] == 7, "two rows issued the same day: the later line is the final call")
+
+# ---------------------------------------------------------------- the water final call needs water (Dec 22 2026)
+def water_finals(rows):
+    """'N have a final call; K of those are scored: H of K in range' from the water section, as (N, K, H)."""
+    c_ = revised(rows)[1]
+    m_ = re.search(r"(\d+) have a final call \(the last row issued before the storm's first day that covers all of it and has "
+                   r"all three water numbers\); (\d+) of those are scored: (\d+) of (\d+) in range", c_)
+    assert m_ and m_.group(2) == m_.group(4), c_
+    return tuple(int(x) for x in m_.groups()[:3]), c_
+
+
+EARLY = FIRST.replace("2026-12-14,STORM", "2026-12-13,STORM")
+got, c = water_finals(FIRST + called(9, 7, 12, water=",,"))
+check(got == (1, 1, 1) and "| Snow: storms (final call each) | 1 | 0% |" in c,
+      "a snow-only same-day revision: the storm keeps its water final call (1 of 1), and the revision is its snow final call")
+check(water_finals(EARLY + called(9, 7, 12, water=",,"))[0] == (1, 1, 1), "so does a snow-only row on a later day")
+for junk in ("0.80,x,1.00", "0.80,-1,1.00", "0.80,0.60,", "nan,0.60,1.00"):
+    check(water_finals(EARLY + called(9, 7, 12, water=junk))[0] == (1, 1, 1), f"a later row with water {junk} is not the water final call")
+check(water_finals(EARLY + REV)[0] == (1, 1, 0) and water_finals(FIRST + REV)[0] == (1, 1, 0),
+      "a later row with all three numbers still is, though it misses")
+check(water_finals(EARLY + REV + called(9, 7, 12, water=",,"))[0] == (1, 1, 0), "with a third, snow-only row: the last water number, not the first")
+got, c = water_finals(called(5, 3, 8, water=",,") + called(9, 7, 12, water="x,0.60,1.00") + called(5, 3, 8, start="2026-12-16"))
+check(got == (0, 0, 0) and "Storms: 1 " in c, "no usable row that covers the storm: no water final call, and a narrower water row doesn't step in")
+check(water_finals(FIRST + called(9, 7, 12, water=",,").replace("2026-12-15,2026-12-16,", "2026-12-15,2026-12-17,"))[0] == (0, 0, 0),
+      "a snow-only row with a longer window makes the storm longer, so the shorter water row no longer covers it (header)")
+got, c = water_finals(FIRST + called("", "", "", water="0.80,0.60,1.00"))
+check(got == (1, 1, 0) and "| Snow: storms (final call each) | 1 | 100% |" in c,
+      "the mirror: a water-only later row is the water final call and leaves the snow final call alone")
+
 c = revised(FIRST + REV, reported="")[1]
 check(c.count("- 2026-12-14 STORM 2026-12-16..2026-12-16: no steamboat report") == 1, "a pair waits once")
 

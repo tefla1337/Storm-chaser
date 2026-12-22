@@ -4,7 +4,7 @@
 Run by .github/workflows/flow.yml after fetch_flow.py. Usage: fetch_nbm.py <flow.json> <archive_dir>
 Sites come from flow.json; settings from its "nbm" block. Writes into the `flow` branch checkout:
   latest/nbm.md                  per site: ski-morning table (24 h to 6 am MT, lift hours 6 am-4 pm),
-                                 plus 5- and 10-day totals; one table per site, ~3k tokens in all
+                                 plus 5- and 10-day snow totals; one table per site, ~3k tokens in all
   runs/nbm/<YYYYMMDDHHMM>.json   reduced numbers per fetch (7 days), for run-to-run checks
 
 Why: the NBM is the blend the NWS point forecasts start from, so it's the baseline that forecasters
@@ -18,6 +18,14 @@ plot). The page names the point and the cell's elevation; each stored run keeps 
 A site with a fcst_point is also read at its plume site, for checking NBM water against SNOTEL and beside RRFS and
 HRRR only (Aybars, Dec 21 2026): stored under the site's `gauge_check` (same shape as the site: days, hourly_water,
 point; null when that read failed), one line on the page. It is never the site's number.
+
+NBM water is given only for a morning whose every hour is within `hourly_water_h` (36 h) of the run (Aybars, Dec 22 2026).
+Up to 36 h Open-Meteo reads NBM's hourly amounts; past it, NBM's three- and six-hour totals, which have run well under the
+hourly ones since NBM v5.0 (May 2026), so the same storm seemed to grow as it came inside 36 h. A later morning's water is
+blank in the page and in the stored `days`, and there are no several-day water totals. NOAA's hourly files end at 48 h and its
+24 h mean ran too wet at Alta and Jackson, so nothing takes its place. An unknown run blanks all water. Snow is NBM's own field,
+not worked out from its water, and stays for every morning (its six-hour amounts run about 10% under the hourly).
+`hourly_water` in runs/ still holds every hour as fetched, for the scorer: past 36 h of the run it is the lower kind.
 
 A water or snow sum is only given when every hour of its window is present; a gap leaves it blank
 rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into the flow branch's
@@ -111,7 +119,8 @@ def periods(now_mt, n):
     return [first + dt.timedelta(days=i) for i in range(n)]
 
 
-def reduce(d, now_mt, n_days):
+def reduce(d, now_mt, n_days, water_to):
+    """water_to: the last hour (aware) whose water is NBM's hourly amount; None = the run is unknown, so no water is given."""
     h = d["hourly"]
     # Requested in GMT and converted here: Open-Meteo's local times use one fixed offset for the whole
     # response, which is an hour off across a DST change (audit F-12).
@@ -143,7 +152,7 @@ def reduce(d, now_mt, n_days):
         gust = pick("wind_gusts_10m", prev, morning)
         rows.append({
             "morning": morning.strftime("%Y-%m-%d"),
-            "water_in": total("precipitation", prev, morning, 2),
+            "water_in": total("precipitation", prev, morning, 2) if water_to and morning <= water_to else None,
             "snow_in": total("snowfall", prev, morning, 1),
             "snow_day_in": total("snowfall", morning, lifts, 1) if hours(morning, lifts) >= 10 else None,
             "t_lo_f": round(min(temps)) if temps else None,
@@ -183,6 +192,9 @@ def render(cfg, sites, results, run, fetched):
         "Rows are ski mornings: **24 h to 6 am MT** (overnight + previous day), then **lift hours** "
         "(6 am-4 pm). Snow uses the NBM's own snow ratio; water and snow are separate fields. "
         "No spread: this is the baseline, not the range.",
+        f"**Water is given only for mornings within {cfg['hourly_water_h']} h of the run; \"–\" after that is not a dry day.** Past "
+        "there NBM's water comes in longer totals that run low, so a storm would seem to grow as it got closer. Read later days "
+        "by snow here, and take their water from the ensembles.",
         "**Only Lift-hrs snow is the named day.** Water, Snow, Lo/Hi, frz lvl and Max gust cover the 24 h "
         "*before* that morning (6 am the previous day to 6 am): Tue's gust is Monday's day and Monday night.",
         "",
@@ -198,8 +210,8 @@ def render(cfg, sites, results, run, fetched):
             xs = [x[k] for x in days[:n]]
             return "–" if any(v is None for v in xs) else format(sum(xs), f)
         lines.append(
-            f"Cell {r['grid_elev_ft']:,} ft, {read_at(s)} · next 5 mornings: {tot('water_in', 5, '.2f')}\" water, "
-            f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: {tot('water_in', len(days), '.2f')}\" water, "
+            f"Cell {r['grid_elev_ft']:,} ft, {read_at(s)} · next 5 mornings: "
+            f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: "
             f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
         # Every column but Lift-hrs snow is the 24 h ending 6 am (reduce()); the headers say so, because a
         # gust or high read as the named day's was quoted a day late (Dec 19 2026 brief).
@@ -240,9 +252,10 @@ def set_status(root, status):
     mpath.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
 
 
-def stored(d, now, cfg, point):
+def stored(d, now, cfg, point, run):
     """One read as kept in runs/nbm."""
-    return {**reduce(d, now.astimezone(MT), cfg["mornings"]), "point": point,
+    water_to = run + dt.timedelta(hours=cfg["hourly_water_h"]) if run else None
+    return {**reduce(d, now.astimezone(MT), cfg["mornings"], water_to), "point": point,
             # Hourly water in UTC, kept in runs/ only, so the scorer can sum the Blend over exactly the
             # forecast's own window (audit F-08). Value at hour t covers the hour ending at t.
             "hourly_water": {"t0": d["hourly"]["time"][0] + "Z", "in": d["hourly"].get("precipitation")}}
@@ -259,7 +272,7 @@ def main():
     for s in sites:
         d = fetch(s, cfg)
         if d:
-            results[s["code"]] = stored(d, now, cfg, point_of(s))
+            results[s["code"]] = stored(d, now, cfg, point_of(s), run)
             print(f"  NBM {s['code']}: {len(results[s['code']]['days'])} mornings")
         else:
             print(f"  NBM {s['code']}: no data")
@@ -267,7 +280,7 @@ def main():
     for s in sites:
         if s.get("fcst_point") and s["code"] in results:
             d = fetch(s, cfg, plume_point(s), tries=1, timeout=20)
-            results[s["code"]]["gauge_check"] = stored(d, now, cfg, plume_point(s)) if d else None
+            results[s["code"]]["gauge_check"] = stored(d, now, cfg, plume_point(s), run) if d else None
             print(f"  NBM {s['code']} gauge check at {s['name']}: {'ok' if d else 'no data'}")
     missing = [s["code"] for s in sites if s["code"] not in results]
     set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,

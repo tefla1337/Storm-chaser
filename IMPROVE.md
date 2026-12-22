@@ -14,14 +14,17 @@ process, advocate.
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app.
-- [process] **The scan writes clock times it has not reached yet.** The Dec 22 brief was committed at 10:23 MT, but its Jackson SKIP in
-  `live/decisions.csv` says 10:55 and its road line says "~10:45 am (COtrip)". No grade moves today. It matters because a call's time decides
-  whether it beat the region's cutoff and which of two same-day calls is the later one, so a guessed time could file a morning call after the
-  afternoon's. Proposal: the scan takes `time` from `date`, and `pipeline/brief_check.py` prints MISS for a decisions row issued today with a time
-  later than now. The Dec 22 row stays as written (append only). (Claude, Dec 22)
-- [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
-  1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
-  Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
+- [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
+  Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
+  mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to
+  append the `call` row at once, or, when it can't push, to say the call back in one fixed line (region, day, resort, call, confidence, time); the next scan copies that line, marked as added
+  late. (Claude, Dec 22)
+- [accuracy] **"Go elsewhere if the lift goes on hold" is too quick a switch on a storm morning.** *Evidence:* that chat said to leave Copper for Winter Park if Sierra went on hold. Sierra was held for avalanche
+  work at 8:55 am and posted open at 9:56, on a day he rated 4/5. One day. *Proposal:* tell a routine morning hold, which `playbook/sites/colorado-local.md` already expects, from a wind hold or a closure for the
+  day, and name a time to wait until. The same chat could not get HRRR and did not read the avalanche forecast; `pipeline/avalanche.py` now prints the second. (Claude, Dec 22)
+- [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
+  every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
+  that the log's hit rate is for what was known when the stake's day began, not for a later brief.
 - [process] **Seth's Facebook went unread on Dec 22: Claude in Chrome did not answer.** *Evidence:* the Dec 22 brief's data gaps; his site's
   newest post is Dec 18. *Proposal:* retry at the next scan; if it fails again, ask Aybars to check the extension. (Claude, Dec 22)
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
@@ -32,10 +35,15 @@ process, advocate.
   Colorado sites 6.44", hourly 6.15", six-hour 3.66") and the six-hour ones at 37 to 72 h (1.69", six-hour 1.75"). **The feed part rests on
   one storm, Dec 21 to 22.** Snowfall splits far less: six-hour 0.89 to 0.92 of hourly at the resorts, 0.93 to 0.97 last season. Two to
   three days out in Colorado, six-hour NBM gave 0.65 of gauge water (0.80 last season); a fall beyond GFS's own is not shown. No NOAA
-  explanation found. *Proposal:* feed unchanged for now; (1) recheck the feed on ten more storms (`runs-2026-27` keeps the runs), first
-  look at the Jan 10 review; (2) if it holds, mark on `latest/nbm.md` where the water changes, and don't read a rise in NBM water across
-  36 h as a trend; (3) any new NBM fetch names the record it reads; scorecard NBM water past 36 h is six-hour water too, so
-  it is not compared with the nearer leads or the v4 backtests without saying so. (Claude, Dec 22)
+  explanation found. *Done Dec 22:* `latest/nbm.md` leaves out NBM water past
+  36 h of the run and gives no several-day water totals (`DECISIONS.md`). NOAA's hourly files end at 48 h, and NBM's 24 h mean was no
+  stand-in 2 to 3 days out (share of gauge water: Colorado 1.11, Alta 1.43, Jackson 1.60). The feed's snow past 36 h is NBM's own
+  six-hour snowfall, not worked out from the water (32 site-days of one run, all within 0.6"). The jump on
+  this week's two storm mornings (Dec 22, 23; five Colorado sites, runs at 37 to 59 h against 36 h or less): water 1.30" to 1.49" and 0.90"
+  to 0.88" while NBM's snow fell 25.0" to 23.5" and 13.0" to 10.4", so water per inch of snow rose about 22% both times. *Proposal, still open:* (1) recheck the feed on
+  ten more storms (`runs-2026-27` keeps the runs), first look at the Jan 10 review; if the two waters agree again, put the later
+  water back; (2) any new NBM fetch names the record it reads; the scorecard still compares us with NBM water past 36 h, now with
+  a line saying it runs low: decide at Jan 10 whether to drop those pairs. (Claude, Dec 22)
 - [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
   storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
   P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
@@ -49,16 +57,6 @@ process, advocate.
   the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
   owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
-- [accuracy] **A snow-only same-day revision takes the storm's water final call away.** A storm's final call is its latest row
-  (`final_calls`, `pipeline/score_forecasts.py`). When that row is an afternoon revision with a snow call and blank water, it has
-  no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
-  morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
-  numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
-- [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
-  the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
-  storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
-  (D plus D+1) is printed beside it and never replaces it. Proposal: Aybars decides whether a Tier 3 GO may rest on snow
-  falling while the lifts run. No rule changed. (Claude, Dec 21)
 - [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
   Dec 11, about 63 KB now.
   Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
@@ -172,16 +170,16 @@ process, advocate.
   the page is up by then is untested. Once some runs are logged, look for one absent at a good fetch after its
   Last-Modified. (2) We keep a run's numbers as first copied, not as first posted: a re-post in between would score
   the later numbers (none seen in the 16 runs before the log). (3) The 24 h is a difference of cumulative percentiles, so no range is
-  graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) a readable log
-  that has lost its `alta-text` rows would invalidate every scored row since Dec 22: store the deciding time in the
-  ledger, or withhold when a run logged before has no row; (5) say in the header that "posted" is the page's time, which can
-  be before our own fetch; (6) no test covers the scorer's 5th argument in `main()`; (7) the evidence behind
-  `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
-- [accuracy] **Family-mean rows have no posting check.** The scorer assumes a plume picture was up by 10:00 MT. By the `ens`
-  rows of `publish-times.csv` that held for all eleven 00z runs of Dec 9–21 at 10:00 MST, but two posted 10 and 24 min past
-  16 h (Dec 12, Dec 16), which is late in daylight time. The logged time is the first site's picture, not each site's.
-  Proposal, before Mar 14 2027: the same check on `ens` rows, logging the last site's time too; until then the
-  family and pooled rows cover different mornings, so don't compare their scores. Aybars decides. (Claude, Dec 22)
+  graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) the evidence behind
+  the text times in `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
+- [accuracy] **Family-mean rows: what the posting check leaves open.** A pair counts only if that site's
+  picture is shown up by 10:00 MT (`score_forecasts.py` header, "Utah Snow Ensemble family means"). Left: (1) pooled and family
+  rows still cover different mornings, since the text posts later than the pictures and its older times are loose bounds
+  (Dec 13 and 16 00z count for the family rows only): compare them only on (morning, lead) pairs both have; the card
+  builds no such table. (2) From Mar 14 2027 a run posted 16–17 h after its start is late, as two of the twelve 00z runs of Dec 9–22 were. (3) At
+  Alta the Min-Max check may use text posted after the instant; it can drop a value, never change one.
+  (4) While a lost or unreadable log withholds rows (pooled too), a corrected or withdrawn report is not ledgered until the log is
+  back; the card shows those rows as out of the counts. (Claude, Dec 22)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
   moved `current m…` (add only if a miss is seen); (3) a label added later reaches no ledger (note only). (Claude, Dec 17)
@@ -326,6 +324,9 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
+- Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").
+- Dec 22: [process] Scan logged clock times it hadn't reached → `time` comes from `date`; `brief_check.py` prints MISS for a later one.
 - Dec 22: [process] Tier 3 GO avalanche line had no readable source → `pipeline/avalanche.py` reads avalanche.org's public map feed
   (all three centers; tomorrow's danger and the top problem from CAIC and Bridger-Teton only); the scan and the afternoon look paste its line.
 - Dec 22: [advocate] Brief gave a rarity tier but no percentile → marks p10–p95 and gap shares above 15% published (PR 99; `research-data` `rarity/`).

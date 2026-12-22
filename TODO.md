@@ -137,8 +137,10 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
 
-- [ ] **When Aybars picks up the flow claims again:** his calls on "Four flow claims", proposals 1 (cold northwest at Alta as a named
-      reason) and 2 (log the forecast wind beside NBM before the snow falls); then the next claims from the list, W1 when more winters are in.
+- [ ] **When Aybars picks up the flow claims again:** the next claims from the list (`research/backtest.md`, "Four flow claims", proposal 4),
+      and W1 when more winters are in.
+- [ ] **Fri Apr 16 2027:** read Alta's forecast-wind log for the season (`flow_claims.py log` on `runs-2026-27`) by the rule in
+      `research/PLAN.md` §12, "Forecast-wind log"; a description only. The reading's code and this winter's archived 700 mb wind come first.
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column

@@ -62,7 +62,7 @@ times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(
 pr = [0.02] * 72
 pr[20] = None
 nbm = fn.reduce({"hourly": {"time": times, "precipitation": pr, "snowfall": [0.2] * 72,
-                            "temperature_2m": [20] * 72}}, dt.datetime(2026, 12, 13, 12, tzinfo=mt), 2)
+                            "temperature_2m": [20] * 72}}, dt.datetime(2026, 12, 13, 12, tzinfo=mt), 2, t0 + dt.timedelta(days=9))
 check(nbm["days"][0]["water_in"] is None and nbm["days"][0]["snow_in"] == 4.8 and nbm["days"][1]["water_in"] == 0.48,
       "F-11 NBM: a missing hour blanks that morning's water, not the next one's")
 
@@ -306,7 +306,7 @@ check(pg.count("| Fri 03/19 18 |") == 1 and pg.count("| Sat 03/20 18 |") == 1,
       "F-12 Alta daily rows still appear after the DST change (18 MDT = 00 UTC)")
 t0 = dt.datetime(2027, 3, 12, 7, tzinfo=dt.timezone.utc)
 times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(96)]
-nb = fn.reduce({"hourly": {"time": times, "precipitation": [0.01] * 96}}, dt.datetime(2027, 3, 13, 5, tzinfo=mt), 2)
+nb = fn.reduce({"hourly": {"time": times, "precipitation": [0.01] * 96}}, dt.datetime(2027, 3, 13, 5, tzinfo=mt), 2, t0 + dt.timedelta(days=9))
 check(nb["days"][0]["morning"] == "2027-03-13" and nb["days"][1]["water_in"] == 0.23,
       "F-12 NBM ski morning across spring-forward is a 23-hour day (0.23\"), and isn't dropped")
 
