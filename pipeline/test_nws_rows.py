@@ -81,7 +81,7 @@ def test_12z_is_the_nearest_step_edge_at_every_stated_stake():
 
 def test_uses_the_whole_grid_and_refuses_missing_or_blank_steps():
     d25, d26 = dt.date(2026, 12, 25), dt.date(2026, 12, 26)
-    assert n.window([GOOD], "CLN", d25, d25, NOW)[0] == "36.0"             # past the page's 72 h (12 steps)
+    assert n.window([GOOD], "CLN", d25, d25, NOW)[0] == "36.0"             # the grid's last four steps
     assert n.window([GOOD], "CLN", D22, d25, NOW)[0] == "49.3"             # to the grid's last step
     assert "holds every step" in refused([GOOD], b=d26)                    # one morning past the end
     ends_blank = snap("202612211711", grid("2026-12-21T12:00", ALTA[:-1] + [None]))   # as the last stored row often is
@@ -137,6 +137,35 @@ def test_total_needs_no_row_and_writes_nothing():
             assert not n.LOG.exists()
         finally:
             n.LOG = real
+
+
+def test_total_says_when_a_newer_grid_is_partial():
+    def go(*snaps, now=NOW.replace(hour=23), a=D22, b=D23):
+        return n.newer_line(list(snaps), "CLN", a, b, now)
+    new = grid("2026-12-21T18:00", [3.0, 1.0, 0.5, 2.0, 2.0, 1.0, 0.5, 0.0], update="2026-12-21T21:01:00+00:00")
+    late = snap("202612212221", new)
+    got = go(GOOD, late)
+    assert "NOT THE NEWEST GRID: that total is from the Mon 12/21 08:02 MT issue. The Mon 12/21 14:01 MT issue" in got
+    assert 'PARTIAL, its last 7 of 8 steps, from Mon 12/21 11:00 MT: 10.0"' in got and got.endswith('has 9.3" for those steps.')
+    assert "(steps 3 1 0.5 2 2 1 0.5; issued inside its first step, so that step may hold only what is left); the older" in got
+    before = go(GOOD, snap("202612212221", dict(new, update="2026-12-21T17:59:00+00:00")))
+    assert "steps 3 1 0.5 2 2 1 0.5); the older" in before and n.IN_STEP not in before        # issued before that step began
+    assert n.window([GOOD, late], "CLN", D22, D23, NOW.replace(hour=23)) == n.window([GOOD], "CLN", D22, D23, NOW), "the row's own number holds"
+    assert go(GOOD, late, a=D23) is None                                    # the newest grid holds this window: it was used
+    same = dict(new, update=GOOD[1]["sites"]["CLN"]["update"])
+    assert go(GOOD, snap("202612212221", same)) is None                     # fetched later, the same issue
+    assert go(GOOD, late, now=NOW) is None                                  # not fetched yet at this read
+    hole = snap("202612212221", dict(new, rows=[r for i, r in enumerate(new["rows"]) if i != 3]))
+    assert "no partial total" in go(GOOD, hole)
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "runs/nws").mkdir(parents=True)
+        for stem, data in (GOOD, late):
+            (t / f"runs/nws/{stem}.json").write_text(json.dumps(data))
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            n.main(["--flow", str(t), "--total", "CLN", "2026-12-22", "2026-12-23"], now=NOW.replace(hour=23))
+    assert o.getvalue().startswith('CLN report mornings 2026-12-22..2026-12-23: 13.1" (') and "PARTIAL" in o.getvalue().split("\n")[1]
 
 
 def test_refuses_stale_and_missing():

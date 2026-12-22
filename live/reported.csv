@@ -165,3 +165,10 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-15,steamboat-mid,5.5,reported,22,11,5:00am,2026-12-21,Steamboat Daily Message (3.5 since close); same row again to fill snow_since_close,report,,3.5
 2026-12-16,steamboat-summit,9,reported,41,14,5:00am,2026-12-21,Steamboat Daily Message (8.5 since close); same row again to fill snow_since_close,report,,8.5
 2026-12-16,steamboat-mid,5,reported,23,14,5:00am,2026-12-21,Steamboat Daily Message (all since close); same row again to fill snow_since_close,report,,5
+2026-12-15,copper,2,reported,22,14,5:00am,2026-12-22,OpenSnow snow-report (verification run); same row again to fill snow_since_close (overnight_amount 2 in Copper's own report feed),report,,2
+2026-12-16,copper,3,reported,25,19,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 3 in Copper's own report feed),report,,3
+2026-12-17,copper,0,reported,24,20,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
+2026-12-18,copper,0,reported,24,24,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
+2026-12-19,copper,0,reported,24,27,5:02am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
+2026-12-20,copper,0,reported,24,27,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
+2026-12-21,copper,0,reported,24,36,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0

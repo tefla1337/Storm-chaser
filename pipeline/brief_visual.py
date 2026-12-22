@@ -16,6 +16,9 @@ It makes no number of its own. One card per call, by report window, most snow fi
   the morning brief and "pm" for the afternoon update, which logs a call only when it changes it; the newest TREND_N.
   Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
   the big number is since the last call of an earlier day, named when that wasn't yesterday.
+- Single morning: a card whose mornings include one of the same look's `system-day` rows (score_forecasts.py header,
+  "Single-morning calls") gets one text line with that report alone, the newest row; its change since the morning is
+  listed at the foot like the others.
 - When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
   to the half inch, darker for more snow, above the key because they need none. Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
@@ -47,6 +50,7 @@ THEMES = {
              "up": "#6fb0f5", "down": "#f2925c"}}
 W, PAD, X0, X1 = 390, 10, 34, 346
 CARD, TREND, GAP = 72, 48, 6           # a card's height, its trend row's, the space between cards
+ALONE = 17                             # the single-morning line's height
 TREND_N = 7
 
 
@@ -56,7 +60,8 @@ def is_pm(r):
 
 def calls(rows, issued, afternoon=False):
     """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
-    day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then}."""
+    day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then,
+    alone: {day, lo, ml, hi, am} of the newest single-morning row inside the window, or None}."""
     import score_forecasts as sf
     seen = {}
     for r in bs.system_ranged(rows):
@@ -66,6 +71,18 @@ def calls(rows, issued, afternoon=False):
         first, last, _ = sf.snow_window(r)
         lo, ml, hi = (sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))
         seen.setdefault((r["site"].strip(), first, last), []).append((day, is_pm(r), lo, ml, hi))
+    days = [r for r in bs.system_ranged(rows, (sf.DAY_SOURCE,)) if (r.get("issued") or "").strip() == issued
+            and (afternoon or not is_pm(r)) and not sf.day_problem(r)]
+
+    def alone(site, first, last):
+        mine = [(sf.d(r["snow_from"]), is_pm(r), *(sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))) for r in days
+                if r["site"].strip() == site and first < last and first <= sf.d(r["snow_from"]) <= last]
+        if not mine:
+            return None
+        day, _, lo, ml, hi = mine[-1]
+        return {"day": day, "lo": lo, "ml": ml, "hi": hi,
+                "am": next((x[2:] for x in reversed(mine) if x[0] == day and not x[1]), None)}
+
     out = []
     for (site, first, last), xs in seen.items():
         today = [x for x in xs if x[0] == issued]
@@ -75,7 +92,7 @@ def calls(rows, issued, afternoon=False):
         looks = {(x[0], x[1]): x[3] for x in xs if x[3] is not None}        # a look's last row wins
         out.append({"site": site, "first": first, "last": last, "lo": lo, "ml": ml, "hi": hi,
                     "ok": bs.na_reason(lo, ml, hi) is None, "trend": [(*k, v) for k, v in sorted(looks.items())],
-                    "am": next((x[2:] for x in reversed(today) if not x[1]), None)})
+                    "am": next((x[2:] for x in reversed(today) if not x[1]), None), "alone": alone(site, first, last)})
     return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
 
 
@@ -234,7 +251,15 @@ def title(s, site, y):
 
 
 def height(c):
-    return CARD + (TREND if len(c["trend"]) > 1 else 0)
+    return CARD + (ALONE if c["alone"] else 0) + (TREND if len(c["trend"]) > 1 else 0)
+
+
+def alone_text(o):
+    """'Tue report alone: 2–7", most likely 4", 6"+ 20%': the single-morning call on a card."""
+    why = bs.na_reason(o["lo"], o["ml"], o["hi"])
+    six = "odds n/a" if why else '6"+ out of reach' if 6 > 1.5 * o["hi"] else f'6"+ {round(100 * bs.chance(6, o["lo"], o["ml"], o["hi"]))}%'
+    return (f'{o["day"].strftime("%a")} report alone: {bs.inch(o["lo"])}–{bs.inch(o["hi"])}", most likely '
+            f'{bs.inch(o["ml"])}", {six}')
 
 
 def card(s, c, issued, x, top, y):
@@ -252,8 +277,9 @@ def card(s, c, issued, x, top, y):
         fill = "dim" if diff == 0 else "up" if diff > 0 else "down"
     s.text(W - 18 - 11.5 * len(best) - 6, y + 20, word, 12, fill, "end", 700)
     if len(c["trend"]) > 1:
-        s.path(f"M22 {y + CARD + 1}H{W - 22}", "grid")
-        trend(s, c, y + CARD + 4)
+        under = y + CARD + (ALONE if c["alone"] else 0)
+        s.path(f"M22 {under + 1}H{W - 22}", "grid")
+        trend(s, c, under + 4)
     for v in range(6, top + 1, 6):
         s.path(f"M{x(v):.1f} {y + 32}V{y + 68}", "grid")
     lo, ml, hi, by = c["lo"], c["ml"], c["hi"], y + 32
@@ -268,6 +294,8 @@ def card(s, c, issued, x, top, y):
     s.text(x(hi) + 5, by + 11.5, f'{bs.inch(hi)}"', 12.5, weight=600, halo=True)
     if not c["ok"]:
         s.text(22, y + 64, "Likely band and odds n/a for this range.", 10.5, "dim", halo=True)
+    if c["alone"]:
+        s.text(22, y + CARD + 11, alone_text(c["alone"]), 11.5, weight=600)
     wide = x(6) - x(0) >= 51                    # room for the line's name in the box; else it heads the section
     for line, p in odds(c):
         a, b = x(line), x(line + 6)
@@ -284,6 +312,19 @@ def since_morning(c):
     if ml == c["ml"]:
         return f'range {bs.inch(lo)}–{bs.inch(hi)}" → {bs.inch(c["lo"])}–{bs.inch(c["hi"])}"'
     return " → ".join("?" if v is None else f'{bs.inch(v)}"' for v in (ml, c["ml"]))
+
+
+def moves(cs):
+    """[(name, window words, call)] of what changed since the morning: each card's call, then its single morning."""
+    out = []
+    for c in cs:
+        name = NAMES.get(c["site"], c["site"])
+        if c["am"] != (c["lo"], c["ml"], c["hi"]):
+            out.append((name, None, c))
+        o = c["alone"]
+        if o and o["am"] != (o["lo"], o["ml"], o["hi"]):
+            out.append((name, f'{o["day"].strftime("%a")} report alone', o))
+    return out
 
 
 def draw(cs, issued, theme, afternoon=False, ds=()):
@@ -316,10 +357,10 @@ def draw(cs, issued, theme, afternoon=False, ds=()):
         y += 6
         s.text(PAD, y + 2, "Since this morning's brief", 15, weight=700)
         y += 20
-        moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])]
-        for c in moved:
-            head = window_text(c["first"], c["last"])[0].removesuffix(" morning")
-            s.text(22, y, f'{NAMES.get(c["site"], c["site"])}, {head}', 12)
+        moved = moves(cs)
+        for name, words, c in moved:
+            head = words or window_text(c["first"], c["last"])[0].removesuffix(" morning")
+            s.text(22, y, f"{name}, {head}", 12)
             s.text(218, y, since_morning(c), 12, weight=600)
             if c["am"] and None not in (c["am"][1], c["ml"]) and c["am"][1] != c["ml"]:
                 up = c["ml"] > c["am"][1]
@@ -343,15 +384,16 @@ def alt(cs, issued, afternoon=False, ds=()):
         chances = ", ".join(f"{t:.0f}+ {round(100 * p)}%" for t, p in odds(c)) or "odds n/a"
         best = "?" if c["ml"] is None else bs.inch(c["ml"])
         return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
-                f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
+                f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}'
+                + (f'; {alone_text(c["alone"])}'.replace('"', "") if c["alone"] else ""))
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
     for d in ds:
         text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
                  + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
-    moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])] if afternoon else []
+    moved = moves(cs) if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(
-            f'{NAMES.get(c["site"], c["site"])} {bs.window_label(c["first"], c["last"])} {since_morning(c)}' for c in moved) + "."
+            f'{name} {words or bs.window_label(c["first"], c["last"])} {since_morning(c)}' for name, words, c in moved) + "."
     return text
 
 

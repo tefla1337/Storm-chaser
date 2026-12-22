@@ -349,6 +349,14 @@ check(list(rows[0])[-1] == "snow_since_close" and all(stakes.values()), "live/re
 logged = [x for x in rows if x["snow_since_close"]]
 check(logged and all(stakes[x["resort"]].startswith("Read, logged") and sf.num(x["snow_since_close"]) is not None for x in logged),
       "logged only for stakes obs.json lists as read, and always a number")
+check(all(sf.num(x["snow_since_close"]) <= sf.num(x["snow_24h"]) for x in logged), "never more than the 24 h it is part of (the scorer would drop it)")
+before = {}
+for x in rows:
+    k = (x["morning"], x["resort"])
+    if "to fill snow_since_close" in x["note"]:
+        same = lambda y: {c: v or "" for c, v in y.items() if c not in ("captured", "note", "snow_since_close")}  # noqa: E731
+        check(k in before and same(x) == same(before[k]) and x["snow_since_close"], f"{k}: a row added to fill the column repeats every other value of the row it replaces")
+    before[k] = x
 
 # ---------------------------------------------------------------- the scorecard
 def card(obs, stub=None):

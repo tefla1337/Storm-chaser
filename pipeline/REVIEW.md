@@ -40,8 +40,9 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
 - **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that
   should be cut?
 - **Consistency.** Check the "One home per fact" table in CLAUDE.md: any fact restated outside its home
-  (tiers, clock times, counts, decisions)? Is `TODO.md` open actions only? Does `PROJECT_INSTRUCTIONS.md`
-  match the Project instructions you were given? Delete second copies; don't update them.
+  (tiers, clock times, counts, decisions)? Is `TODO.md` open actions only? Does `playbook/decide.md`
+  still open by sending Project chats to `PROJECT_INSTRUCTIONS.md`? Do the Project instructions you were given still tell
+  a chat to read `decide.md`? (Older pasted text is expected.) Delete second copies; don't update them.
 
 ## Write
 1. Fix small, clearly-correct things yourself (typos, stale TODO lines, broken references, an
@@ -92,6 +93,8 @@ reviewer checks that line first and moves a light PR to full if any line of the 
   the author fixes errors once; the coordinator merges when the tests pass and no error is open. Until a
   `tests` workflow runs on PRs (`TODO.md` A), the reviewer runs `pipeline/test_*.py` at the head and posts the
   exit codes.
+- **Dry run first, both levels (Aybars, Dec 21 2026):** before he is asked to merge, the change is run on a real recent case
+  and the PR says what happened; for a change to the scan or the brief, that is a full dry run of the latest brief.
 - **Bundle:** a run, its reading and the `TODO.md`/`IMPROVE.md` update go in one PR, not three.
 - **Author checklist for findings wording (before asking for review).** Cuts most second rounds:
   1. Every number has its n beside it (site-days and independent storms where they differ).

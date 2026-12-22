@@ -58,7 +58,7 @@ gives has three parts, all from the same call:
   the range and most likely as called and write "band and odds n/a"; don't force the shape.
 - **Say the window.** The odds are for the whole logged window (`start`–`end`); a multi-day call's odds say so
   ("Tue + Wed combined") and do not answer whether one morning clears a line. Single-morning odds come only
-  from a single-morning call.
+  from a single-morning call: a day trip gets one (`pipeline/SCAN.md` Write step 4, "Single-morning number").
 - Written as: "Alta, Tue + Wed combined: 11–30", most likely 18", likely 14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%."
   The band and odds add no judgment and no log columns: they follow from `snow_ml`, `snow_lo` and `snow_hi`, so
   they can be scored from the rows already logged. They do not narrow the range: in the blind replay (batch 1)
@@ -125,8 +125,9 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    `python3 pipeline/nws_rows.py --total CLN 2026-12-22 2026-12-23` (site, first and last report morning; it fetches the
    `flow` data itself and writes nothing) and quote that.
 
-## Brief format
-Lead with the decision. Keep it short.
+## Answer format
+The daily brief and the afternoon update follow `pipeline/SCAN.md` (Write; "Afternoon second look"), not this block. A chat
+answer about a storm leads with the decision and is as long as the question needs:
 
 ```
 REGION — dates — GO / WATCH / SKIP (confidence)

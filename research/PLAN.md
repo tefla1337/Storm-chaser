@@ -1432,10 +1432,13 @@ has about 45. Power: if the mix truly wins 60% of storms, a pass is unlikely thi
 Until then a brief may show the chart but gives it no fixed weight from this test (`playbook/model-trust.md` stands).
 
 **The night before ("inside of 12 hours").** Only a report that starts when the lifts close can test the 18z run (00z starts after the lifts close, so
-no report matches it). Steamboat's
-summit prints one (`snow_since_close`), on some mornings; Jackson's is for its headline, not the scored plot. Those mornings are a
-description: hours 23Z to 12Z in standard time and 22Z to 11Z in daylight time (lift close is 3 to 4 pm, so up to 1 h is missed), 18z run, U, N and H. No reading: one site cannot
-reach the count. Charts of every run are kept, so other resorts can be scored back to the day their overnight hours are confirmed.
+no report matches it). Two scored stakes print one (`snow_since_close`): **Steamboat's summit**, on some mornings, and **Copper**, every morning.
+Jackson's is for its headline, not the scored plot. Their mornings from Dec 15 are a
+description: hours 23Z to 12Z in standard time and 22Z to 11Z in daylight time, 18z run, U, N and H. Steamboat's lift close is 3 to 4 pm, so up to 1 h is missed;
+Copper does not say which close it counts from (its lifts close from 2:30 to 4 pm), so up to 1.5 h. A morning counts whenever the report prints the
+number, dry ones (a printed 0) included; Copper prints its zeros, so its line holds more dry nights than Steamboat's. One line per site, then all. No reading, whatever the count.
+*Copper was added Dec 22 2026, before any look and before any of its nights was set beside a forecast.* Charts of every run are kept, so another resort
+can be scored back to the day its overnight hours are known, but it joins only when it is named here.
 
 **What is saved, and nothing is lost meanwhile.** Charts and NOAA's RRFS are saved since Dec 14. N and H are new files on
 `runs-<season>` (`shortrange/<YYYYMMDD>.csv`: run, model, site, point, lead start and end, inches), append-only, about 40 MB of
