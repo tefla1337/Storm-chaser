@@ -103,9 +103,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
-- [ ] **Before Mar 14 2027 (daylight time):** decide the as-of rule for Alta Utah Snow Ensemble text runs that posted
-      after the issue time and drop those pairs in `score_forecasts.py`, reading the `alta-text` rows of `plumes`
-      `publish-times.csv`; say what happens to runs with no row or a blank time (`IMPROVE.md`, "Utah Snow Ensemble rows").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).

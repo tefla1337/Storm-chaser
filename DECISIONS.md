@@ -15,6 +15,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 
 ## 2026-12-22
 - The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). Not yet built. → `TODO.md` (Jan 10), `pipeline/score_forecasts.py` when built
+- A Utah Snow Ensemble run counts for Alta only if it is shown to have been posted by 10:00 MT on the issue date; if not shown, the pair is dropped, never replaced by an older run (Claude's proposal; decision card "Merge PR 116, so Utah ensemble runs count only if posted by 10 am?", option "Merge PR 116", Dec 21 evening MT). → `pipeline/score_forecasts.py` header "Posting check"
 
 ## 2026-12-21
 - The daily brief and the afternoon update get a picture of our own forecast: one full-width range bar per resort with the 6"/12"/18"/24" odds under it and its trend, to show "upside potential" vs bust risk at a glance. It replaces the "D on top, C below" card pick the same day (the week grid shaded by 6"+ odds told him too little). → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write and Afternoon
