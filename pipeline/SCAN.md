@@ -553,7 +553,9 @@ were in; if one isn't, say so rather than waiting.
 
 For either look, append trial results for qualifying windows even if unchanged. Update today's
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
-same GitHub link to today's brief file (Aybars, Dec 14).
+same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
+one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
+rule, and any corrected `live/forecasts.csv` row is followed by Write's **Band and odds by code** step.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
