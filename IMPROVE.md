@@ -10,6 +10,11 @@ process, advocate.
 
 ## Open
 
+- [process] **The scan writes clock times it has not reached yet.** The Dec 22 brief was committed at 10:23 MT, but its Jackson SKIP in
+  `live/decisions.csv` says 10:55 and its road line says "~10:45 am (COtrip)". No grade moves today. It matters because a call's time decides
+  whether it beat the region's cutoff and which of two same-day calls is the later one, so a guessed time could file a morning call after the
+  afternoon's. Proposal: the scan takes `time` from `date`, and `pipeline/brief_check.py` prints MISS for a decisions row issued today with a time
+  later than now. The Dec 22 row stays as written (append only). (Claude, Dec 22)
 - [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
   1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
   Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
