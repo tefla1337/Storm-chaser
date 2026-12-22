@@ -164,7 +164,7 @@ def cln(first, snow, **kw):
 
 
 CLN_AT = {"lat": 40.577, "lon": -111.638}
-check(nr.window([("202612231200", cln(12, 1.0)), ("202612231900", cln(18, 2.0, point=CLN_AT))], "CLN", D24, D24, at_noon)[0] == 4.0,
+check(nr.window([("202612231200", cln(12, 1.0)), ("202612231900", cln(18, 2.0, point=CLN_AT))], "CLN", D24, D24, at_noon)[0] == "4.0",
       "nws row: at an unmoved site an older grid without a point is still the fall-back")
 
 # ---------- 4b. the scorecard ----------
