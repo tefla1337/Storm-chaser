@@ -76,7 +76,7 @@ step 4, "Expert rows"; scoring rules: the script's header): `opensnow`, `nws`, `
 block beside NBM, each with our slices on its own rows (same status and first-reading rule); snow only, paired
 with our row, never in our tallies or slices. `opensnow-model` rows are printed by `opensnow_row.py` from the page's Daily
 Forecast table (definition: its header). `nws` rows are made by `nws_rows.py --write` from the stored NWS grids' 6 h
-steps (definition: its header). Tests: `python3 pipeline/test_expert_rows.py`, `test_opensnow_row.py`, `test_nws_rows.py`.
+steps, the whole ~7 days (definition: its header). Tests: `python3 pipeline/test_expert_rows.py`, `test_opensnow_row.py`, `test_nws_rows.py`.
 
 **External trigger (Dec 12; widened Dec 17):** GitHub fires few scheduled runs on this repo (Dec 14-17: `flow` 6
 of ~72 hourly crons, `obs` 5 of 9), so cron-job.org (Aybars's account) dispatches the jobs that matter, on top of

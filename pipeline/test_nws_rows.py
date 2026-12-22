@@ -77,10 +77,13 @@ def test_12z_is_the_nearest_step_edge_at_every_stated_stake():
         f"the header's stake clocks: {off}"
 
 
-def test_refuses_past_72_h_and_blank_steps():
-    d24, d25 = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
-    assert n.window([GOOD], "CLN", D22, d24, NOW)[0] == "13.3"             # issued+3: the last step on the page
-    assert "holds every step" in refused([GOOD], b=d25)                    # later steps are in the file, not used
+def test_uses_the_whole_grid_and_refuses_missing_or_blank_steps():
+    d25, d26 = dt.date(2026, 12, 25), dt.date(2026, 12, 26)
+    assert n.window([GOOD], "CLN", d25, d25, NOW)[0] == "36.0"             # past the page's 72 h (12 steps)
+    assert n.window([GOOD], "CLN", D22, d25, NOW)[0] == "49.3"             # to the grid's last step
+    assert "holds every step" in refused([GOOD], b=d26)                    # one morning past the end
+    ends_blank = snap("202612211711", grid("2026-12-21T12:00", ALTA[:-1] + [None]))   # as the last stored row often is
+    assert "holds every step" in refused([ends_blank], a=d25, b=d25)
     assert "holds every step" in refused([snap("202612211711", grid("2026-12-21T12:00", [3.8, None] + ALTA[2:]))])
 
 

@@ -26,9 +26,15 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
   last issue inside a step repeated the value from before it in 113 of 122 site-steps, but in only 6 of the 9 that held
   1"+; the other three fell. A changed value may be a new total or only what is left: the grid doesn't say, so such a
   row can read low.
-- Refused: a window that runs past the grid's first `page_steps` steps (flow.json "nws"; the 72 h on latest/nws.md, so
-  report mornings up to issued+3), or a blank step in it; no stored grid for the site; a grid issued more than
-  `stale_hours` before the read.
+- The whole stored grid is used, not only the 72 h on latest/nws.md. Checked on the 114 fetches stored Dec 17-22 2026 (293
+  site issues, all four offices): no blank step before a site's last snow step, which held all its 6 hours; no zero on a
+  step at 30 F or colder with 0.03"+ of water; median snow-to-water ratios 14-16 past 72 h, 13-16 inside it (Riverton moved
+  most, 13 to 16). In the API's own grids (all 8 sites, one read, Dec 21) every snow value after the step under way was issued
+  for its own 6 h, to the last. Past 72 h neighbouring steps more often repeat the same snow and water (two to
+  four in a row): coarser timing, not padding.
+- Refused: a missing or blank step in the window, so one that runs past the grid's last whole snow step (6 to 8 days out:
+  report mornings to issued+7 in 902 of 912 stored site grids, issued+6 in the rest); no stored grid for the site; a grid
+  issued more than `stale_hours` before the read.
 - The note starts with score_forecasts.GRID_STEPS, then issue time, cell height, the fetch used and the steps, so a row
   can be recomputed. The scorer counts an `nws` row only with that tag (its header, "Expert and outside-model rows").
 """
@@ -68,7 +74,7 @@ def window(snaps, site, first, last, now):
                 why = f"grid is STALE ({age:.0f} h old)"
             break
         why = "no current grid holds every step of these mornings"
-        have = {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"][:CFG["page_steps"]]}
+        have = {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"]}
         xs = [have.get(t) for t in needed(first, last)]
         if None not in xs:
             cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"

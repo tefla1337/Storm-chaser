@@ -405,6 +405,8 @@ and say how close the match is.
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
      number and from when to when.
+   - **An NWS total over several periods** comes from the grid's 6 h steps (the `nws` row `nws_rows.py` prints, step 4),
+     never from adding text periods; a single period may still be quoted as printed.
    - **Reported snow = what the resort reports**, read from OpenSnow's `location/<slug>/snow-report`
      ("reported by the resort"; per-day history under "Show Snowfall History"). Not experts' recaps
      (secondhand), not SNOTEL. SNOTEL and Alta-Collins stay for scoring and the `live/` files.
@@ -479,7 +481,8 @@ and say how close the match is.
    - `opensnow`: the Daily Snow author's stated range for that resort (author in `note`);
    - `nws`: the NWS grid's own 6 h snow steps over the same mornings, made only by code: after the day's own rows are
      appended and before `issue_record.py`, run `python3 pipeline/nws_rows.py --write`. It appends one row per site and
-     window we called today, the most likely only. For a window it refuses, no row; put its reason in data gaps. Never add
+     window we called today, the most likely only, from the whole stored grid (about 7 days, not the page's 72 h). For a
+     window it refuses, no row; put its reason in data gaps. Never add
      up the text periods: they print some steps twice, and the scorer counts no row without the script's tag. What the
      number is, what it misses and why: the script's header;
    - `steenburgh`: his Alta-Collins numbers (CLN only);
