@@ -435,6 +435,8 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
     const f = decode(g, i, g.scale);
     for (let p = 0; p < sum.length; p++) sum[p] += f[p];
   }
+  /* a resort's label is its own NBM cell, not the smoothed map */
+  const own = (s) => use.reduce((t, i) => t + g.sites[s.code][i], 0);
   const cell = (g.e - g.w) / g.nx,
     top = mer(g.n),
     val = (lo, my) => at(sum, g.nx, g.ny, Math.max(0, (lo - g.w) / cell - 0.5), Math.max(0, (top - my) / cell - 0.5));
@@ -487,13 +489,13 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
       dx = side * 10;
     spot(x, y, 5);
     label(ctx, s.name, x + dx, side ? y - 9 : y - 34, { size: big ? 16 : 14, align: al, fill: "#fff", halo: "#17132b", w: 5 });
-    label(
-      ctx,
-      c ? `Us ${c.lo}–${c.hi}"  NBM ${inch(val(s.lon, mer(s.lat)))}"` : `NBM ${inch(val(s.lon, mer(s.lat)))}"`,
-      x + dx,
-      side ? y + 9 : y - 16,
-      { size: big ? 15 : 13, align: al, fill: "#fff", halo: "#17132b", w: 5 },
-    );
+    label(ctx, c ? `Us ${c.lo}–${c.hi}"  NBM ${inch(own(s))}"` : `NBM ${inch(own(s))}"`, x + dx, side ? y + 9 : y - 16, {
+      size: big ? 15 : 13,
+      align: al,
+      fill: "#fff",
+      halo: "#17132b",
+      w: 5,
+    });
   }
-  return { read: (x, y) => val(v.w + x / k, mer(v.n) - y / k), at: (s) => val(s.lon, mer(s.lat)) };
+  return { read: (x, y) => val(v.w + x / k, mer(v.n) - y / k), at: own };
 }

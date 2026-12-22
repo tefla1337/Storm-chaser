@@ -96,17 +96,39 @@ def test_experts_keep_the_newest_post_of_48_hours():
     assert got["big"][0]["exact"] is False and got["big"][0]["posted"] == "2026-12-22T14:00Z"
 
 
-def test_a_morning_with_a_missing_end_is_left_out():
-    t = [ad.iso(dt.datetime(2026, 12, 22, 0, tzinfo=ad.UTC) + dt.timedelta(hours=12 * k)) for k in range(8)]
-    j = {"times": t, "gefs": [0, 1, 2, 4.04, 5, None, 7, 8], "ecmwf": [0, 1, 1, 1, 1, 0.9]}
-    assert ad.fam_mornings(j) == {"2026-12-23": {"gefs": 3.0, "ecmwf": 0}, "2026-12-24": {"ecmwf": 0}}
+def fam(gefs, ecmwf, over=()):
+    t = [ad.iso(dt.datetime(2026, 12, 22, 0, tzinfo=ad.UTC) + dt.timedelta(hours=12 * k)) for k in range(len(gefs))]
+    flags = ["overlap" if k in over else "" for k in range(len(gefs))]
+    return ad.fam_cum({"times": t, "gefs": gefs, "ecmwf": ecmwf, "flags": {"gefs": flags, "ecmwf": flags}, "in_per_px": .1, "y_range": [0, 20]}, None)
+
+
+def test_utah_mornings_leave_out_what_the_scorer_would_refuse():
+    # 12Z steps are 1, 3, 5, 7. A missing end, and a fall below an earlier step, each cost the mornings that touch them.
+    cum = fam([0, 1, 2, 4.04, 5, None, 7, 8], [0, 1, 1, 3, 3, 2, 4, 5])
+    assert ad.fam_mornings(cum) == {"2026-12-23": {"gefs": 3.0, "ecmwf": 2}}
+    assert set(cum["ecmwf"]) == {"2026-12-22", "2026-12-23", "2026-12-25"}
+
+
+def test_overlapping_lines_are_one_number_marked_as_such():
+    got = ad.fam_mornings(fam([0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 4.5, 5], over=(1, 2, 3)))
+    assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
+
+
+def test_old_model_runs_are_named_not_shown():
+    d = pathlib.Path(tempfile.mkdtemp())
+    for k in ad.REGIONS:
+        (d / f"snow-{k}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z", "frames": [{"morning": "2026-12-23"}], "sites": {"CLN": [3.0]}}))
+    (d / "flow.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
+    data = ad.build(ROOT, NoGit(), NOW, d)
+    why = {p["what"]: p["why"] for p in data["problems"]}
+    assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
 
 def test_missing_models_are_named_and_the_real_log_still_reads():
     data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()))
     named = [p["what"] for p in data["problems"]]
     assert not set(named) & set(ad.OURS), named
-    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah"} <= set(named)
+    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map"} <= set(named)
     assert data["brief"]["lead"] and data["brief"]["picture"] and all(s["fell"]["stake"] and s["mornings"] == [] for s in data["sites"].values())
     json.dumps(data)
 

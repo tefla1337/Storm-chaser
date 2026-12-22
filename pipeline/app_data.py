@@ -11,8 +11,9 @@ Where each number comes from, so the page can never disagree with the brief:
 - GO / WATCH: live/decisions.csv, each region's newest call whose last ski day isn't over.
 - Words: the newest live/briefs/<day>.md, split at its own headings. Nothing is rewritten.
 - Forecasters: live/experts.csv, our short summary and the link of each forecaster's newest post, 48 h back.
-- Models by report morning: NBM (flow runs/nbm, 6 am to 6 am MT), the NWS grid (nws_rows.pick, 5 am to 5 am MST) and the
-  Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, 5 am to 5 am MST). A morning with a missing step is left out.
+- Models by report morning, all 5 am to 5 am MST: NBM (app_maps.py's "sites", the same numbers as the snowfall map's labels), the
+  NWS grid (nws_rows.pick) and the Utah Snow Ensemble's two family means (runs-<season> utah/<site>-fam, only steps that pass
+  utah_fam_read.plausible(), as the scorer reads them; where the two lines overlap only the visible one is read: `about`, `one`). A morning with a missing end is left out. NBM's low, high and gust: flow runs/nbm, 6 am to 6 am MT.
 - Next 60 h by the hour: the RRFS ensemble's mean snow, from the Utah chart as saved (rrfs/<day>.csv, part B, `verified` only).
 - Wind, temperature: the NWS grid's 6 h steps. 700 hPa flow: IFS ensemble (flow runs/), hidden where it is under the model's ground.
 - Days with snow in the models: share of members with 1 mm+ of water per day (flow runs/), five ensembles, raw grid: timing, not amounts.
@@ -37,6 +38,7 @@ import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import nws_rows as nr  # noqa: E402
 from archive_storms import season_branch  # noqa: E402
+from utah_fam_read import plausible  # noqa: E402
 
 MT, UTC = ZoneInfo("America/Denver"), dt.timezone.utc
 ROOT = HERE.parent
@@ -196,24 +198,35 @@ def experts(main, now):
 
 
 # ------------------------------------------------------------------ models
-def fam_mornings(j):
-    """Report morning -> 24 h inches (12Z to 12Z) per family, from cumulative means; a missing end leaves it out."""
-    t = {x: i for i, x in enumerate(j["times"])}
+def fam_cum(j, text):
+    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only. text: the same run's
+    pooled Min-Max tables where the site has them (Alta), else None."""
     out = {}
     for fam in ("gefs", "ecmwf"):
-        v = j.get(fam) or []
-        for x, i in t.items():
-            e = when(x)
-            if e.hour != 12:
-                continue
-            k = t.get(iso(e - dt.timedelta(hours=24)))
-            if k is None or i >= len(v) or v[i] is None or v[k] is None:
-                continue
-            out.setdefault(e.date().isoformat(), {})[fam] = r1(max(0, v[i] - v[k]))
+        ok = plausible(j, text, fam)
+        out[fam] = {x[:10]: [ok[x][0], flag == "overlap"] for x, flag in zip(j["times"], j["flags"][fam])
+                    if when(x).hour == 12 and ok[x][0] is not None}
     return out
 
 
-def models(git, runs, now, problems):
+def fam_mornings(cum):
+    """Report morning -> {gefs, ecmwf, about, one}: the 24 h inches (12Z to 12Z) per family; a missing end leaves it out.
+    about: a line was overlapped at an end, so that number is good to about a line's width. one: at both ends, so only one line was read."""
+    out = {}
+    for fam, v in cum.items():
+        for day, (x, over) in v.items():
+            was = v.get((dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat())
+            if was:
+                d = out.setdefault(day, {})
+                d[fam] = r1(max(0, x - was[0]))
+                if over or was[1]:
+                    d["about"] = True
+                if fam == "ecmwf" and "gefs" in d and over and was[1]:
+                    d["one"] = True
+    return out
+
+
+def models(git, runs, now, problems, maps):
     out, head = {c: {"mornings": {}} for c in SITES}, {}
     today = now.astimezone(MT).date()
 
@@ -226,13 +239,27 @@ def models(git, runs, now, problems):
     def put(code, day, **kv):
         out[code]["mornings"].setdefault(day, {}).update(kv)
 
+    def fresh(run, hours):
+        if now - run > dt.timedelta(hours=hours):
+            raise ValueError(f"newest run is {iso(run)}")
+        return iso(run)
+
     def nbm():
+        for k in REGIONS:
+            j = json.loads((maps / f"snow-{k}.json").read_text())
+            head["nbm"] = {"run": fresh(when(j["run"]), 36)}
+            for c, v in j["sites"].items():
+                for f, x in zip(j["frames"], v):
+                    if f["morning"] > today.isoformat():
+                        put(c, f["morning"], nbm=x)
+
+    def nbm_temps():
         j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[-1]))
-        head["nbm"] = {"run": iso(when(j["run"])), "fetched": iso(when(j["fetched"]))}
+        fresh(when(j["run"]), 36)
         for c, s in j["sites"].items():
             for d in s["days"]:
                 if d["morning"] > today.isoformat():
-                    put(c, d["morning"], nbm=d["snow_in"], nbmLift=d["snow_day_in"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"], water=d["water_in"])
+                    put(c, d["morning"], lo=d["t_lo_f"], hi=d["t_hi_f"], gust=d["gust_max_mph"])
 
     def nws():
         paths = git.newest("flow", "runs/nws", 12)
@@ -265,8 +292,13 @@ def models(git, runs, now, problems):
                 run = dt.datetime.strptime(j["run"], "%Y%m%d%H").replace(tzinfo=UTC)
                 if now - run > dt.timedelta(hours=48):
                     break
+                try:
+                    text = json.loads(git.read(runs, f"utah/alta/{j['run']}.json")) if c == "CLN" else None
+                except subprocess.CalledProcessError:
+                    break                   # no table to check this reading against
                 head["utah"][c] = iso(run)
-                for day, v in fam_mornings(j).items():
+                out[c]["cum"] = fam_cum(j, text)
+                for day, v in fam_mornings(out[c]["cum"]).items():
                     if day > today.isoformat():
                         put(c, day, **v)
                 break
@@ -294,7 +326,7 @@ def models(git, runs, now, problems):
         for mid, label in ENSEMBLES:
             j = json.loads(git.read("flow", git.newest("flow", f"runs/{mid}")[-1]))
             run = dt.datetime.strptime(j["run"], "%Y%m%d%H").replace(tzinfo=UTC)
-            head["ens"][label] = iso(run)
+            head["ens"][label] = fresh(run, 48)
             for c, s in j["sites"].items():
                 days = {d: round(100 * v["p_wet"]) for d, v in s["days"].items() if d >= today.isoformat() and v["hours"] >= 23 and v["p_wet"] is not None}
                 out[c].setdefault("wet", {})[label] = days
@@ -303,7 +335,7 @@ def models(git, runs, now, problems):
                     out[c]["flow"] = [{"t": x["valid"], "dir": x["dir"], "agree": x["agree"], "kt": x["wind"], "c": x["temp"]}
                                       for x in s["steps"] if when(x["valid"]) >= now - dt.timedelta(hours=6) and x["dir"] is not None and (x.get("z700") or 0) >= ground]
 
-    for name, f in (("NBM by resort", nbm), ("NWS grid", nws), ("Utah Snow Ensemble", utah), ("Short-range ensemble", rrfs), ("Ensembles", ensembles)):
+    for name, f in (("NBM by resort", nbm), ("NBM temperature and gusts", nbm_temps), ("NWS grid", nws), ("Utah Snow Ensemble", utah), ("Short-range ensemble", rrfs), ("Ensembles", ensembles)):
         part(name, f)
     for c in out:
         out[c]["mornings"] = [{"d": d, **v} for d, v in sorted(out[c]["mornings"].items())]
@@ -355,7 +387,13 @@ def build(main, git, now, maps):
             data["snow"][k] = {"run": j["run"], "mornings": [f["morning"] for f in j["frames"] if f["morning"] > today.isoformat()]}
         except (OSError, ValueError, KeyError) as e:
             problems.append({"what": f"snow map, {REGIONS[k]['name']}", "why": str(e)[:200]})
-    m, data["runs"] = models(git, runs, now, problems)
+    try:
+        run = when(json.loads((maps / "flow.json").read_text())["run"])
+        if now - run > dt.timedelta(hours=36):
+            problems.append({"what": "a flow map from the last 36 hours", "why": f"newest run is {iso(run)}"})
+    except (OSError, ValueError, KeyError) as e:
+        problems.append({"what": "flow map", "why": str(e)[:200]})
+    m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
     data["issued"] = issued
     data["sites"] = {c: {"name": bv.NAMES[c], "full": FULL[c], "lat": (SITES[c].get("fcst_point") or SITES[c])["lat"],

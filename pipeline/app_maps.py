@@ -14,7 +14,8 @@ the Google mirror. The newest 00z or 12z run whose 15-day file is posted (06z an
   wet     share of members with 5 mm (0.2") or more of water in the 24 h ending then, % (first frame: hour 24)
 DIR/snow-<region>.json: NBM snowfall (ASNOW, the blend's own snow ratio), inches per report morning: the four 6 h periods
 from 12Z to 12Z (5 am to 5 am MST), read from the newest 00/06/12/18z run that is posted through the last hour (hours of the
-current day that are already past come from the run that started them), resampled from its 2.5 km grid. It is the NBM, not our forecast: the page says so on the map.
+current day that are already past come from the run that started them), resampled from its 2.5 km grid. "sites" holds each resort's own number per morning: the NBM cell nearest its point (flow.json,
+`fcst_point` where it has one), not the resampled map. It is the NBM, not our forecast: the page says so on the map.
 
 Grid format: {"w","n","dx","dy","nx","ny", "frames":[{...,"b":base64}]}; row by row from the north-west. Bytes are
 value / scale; "delta" layers store each row's first value, then differences (int16, little-endian). 255 = no value.
@@ -45,6 +46,7 @@ EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
 UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
+SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
 
 
 def get(url, span=None, tries=4):
@@ -207,6 +209,12 @@ def weights(lat, lon, r):
     return ids, ws
 
 
+def nearest(lat, lon, p):
+    """Flat index of the grid cell nearest a point."""
+    import numpy as np
+    return int(np.argmin((lat - p["lat"]) ** 2 + ((lon - p["lon"]) * math.cos(math.radians(p["lat"]))) ** 2))
+
+
 def asnow_span(run, f):
     """Byte span of the 6 h ASNOW ending at forecast hour f, or None if the file isn't there."""
     b = get(NBM.format(d=run, f=f) + ".idx")
@@ -257,13 +265,15 @@ def snow(out, now, force):
         return get(NBM.format(d=p[0], f=p[1]), span)
     with cf.ThreadPoolExecutor(6) as ex:
         raw = dict(zip(periods, ex.map(one, periods)))
-    grid, val = None, {}
+    grid, val, at = None, {}, {}
     for p, b in raw.items():
         v, lat, lon, g = grib(b)
         if dt.datetime(g.year, g.month, g.day, g.hour, tzinfo=UTC) != p[0]:
             raise ValueError(f"NBM {iso(p[0])} f{p[1]} is from another run")
         if grid is None:
             grid = {k: weights(lat, lon, r) for k, r in REGIONS.items()}
+            cells = {c: nearest(lat, lon, q) for c, q in SITES.items()}
+        at[p] = {c: float(v.ravel()[i]) * 39.3701 for c, i in cells.items()}
         val[p] = {k: (v.ravel()[ids] * w).sum(1) * 39.3701 for k, (ids, w) in grid.items()}
     for k, r in REGIONS.items():
         nx, ny, step = shape(r)
@@ -271,7 +281,8 @@ def snow(out, now, force):
                   for day, ps in days]
         (out / f"snow-{k}.json").write_text(json.dumps(
             {"run": iso(run), "made": iso(now), "merc": True, "w": r["w"], "e": r["e"], "s": r["s"], "n": r["n"], "nx": nx, "ny": ny,
-             "scale": SNOW_SCALE, "source": "NOAA National Blend of Models", "frames": frames}, separators=(",", ":")))
+             "scale": SNOW_SCALE, "sites": {c: [round(sum(at[p][c] for p in ps), 1) for _, ps in days] for c, q in SITES.items()
+                                            if r["w"] < q["lon"] < r["e"] and r["s"] < q["lat"] < r["n"]}, "source": "NOAA National Blend of Models", "frames": frames}, separators=(",", ":")))
     print("snow: wrote", iso(run), "mornings", days[0][0], "to", days[-1][0])
 
 

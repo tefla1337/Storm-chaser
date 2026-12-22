@@ -68,6 +68,9 @@ def test_resampling_keeps_place_and_amount():
     f = lambda v: (v.ravel()[ids] * ws).sum(1).reshape(ny, nx)
     assert np.allclose(f(np.full(la.shape, 3.0)), 3)
     assert f(la)[0, 0] > f(la)[-1, 0] and abs(f(la)[0].mean() - 41) < .03       # north first
+    p = {"lat": 40.5, "lon": -111.5}
+    k = am.nearest(la, lo, p)
+    assert abs(la.ravel()[k] - 40.5) < .012 and abs(lo.ravel()[k] + 111.5) < .015
     assert abs(f(lo)[:, 0].mean() + 112) < .03 and abs(f(lo)[:, -1].mean() + 111) < .03
 
 
