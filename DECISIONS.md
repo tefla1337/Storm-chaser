@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- When the evening update changes a forecast, the scorecard grades the morning number; the evening change is shown apart, in its own table (decision card "Grade the morning number when the evening update changes a forecast", option "Yes, merge once tests pass"; PR 107). → `pipeline/score_forecasts.py` header "Same-day revisions"
 - The brief's check-in also names a 6"+ Colorado morning that had no GO or WATCH, in the same single line with no extra question; extends "Default is fine" (decision card "Merge PR 101", option "Merge once tidied"). → `pipeline/SCAN.md` Write step 3
 - New PRs get internal review only (Mode C, a Claude reviewer on a different model from the author) for 48 hours from Dec 21 3:49 pm MT ("I want to work with internal review only for the next 48 hours"). → `pipeline/REVIEW.md` Mode C
 - PR 99 (storm rarity percentiles) is reviewed internally (Mode C, a Claude reviewer on a different model from the author), not by ChatGPT (decision card "Who should review PR 99"); this PR only. → `pipeline/REVIEW.md` Mode C
