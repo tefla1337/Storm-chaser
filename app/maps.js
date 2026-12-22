@@ -378,36 +378,22 @@ async function drawFlow(cv, layer, k) {
   };
 }
 
-/* Snow maps: other places to name, for scale. */
-const NEAR = {
+/* Snow maps: towns to get your bearings by, with the side their name goes on. */
+const TOWNS = {
   colorado: [
-    ["Vail", -106.36, 39.61, -1],
-    ["Breckenridge", -106.08, 39.48, 1],
-    ["Crested Butte", -106.96, 38.9],
-    ["Monarch", -106.33, 38.51],
-    ["Telluride", -107.83, 37.92],
-    ["Wolf Creek", -106.8, 37.47],
-    ["Purgatory", -107.83, 37.62],
-    ["Cameron Pass", -105.89, 40.52],
-    ["Denver", -104.99, 39.74],
+    ["Denver", -104.99, 39.74, -1],
+    ["Fort Collins", -105.08, 40.585, -1],
+    ["Grand Junction", -108.55, 39.064, 1],
+    ["Durango", -107.88, 37.275, 1],
   ],
   utah: [
-    ["Park City", -111.53, 40.63, 1],
-    ["Snowbasin", -111.86, 41.21],
-    ["Powder Mtn", -111.78, 41.38],
-    ["Sundance", -111.58, 40.38],
     ["Salt Lake City", -111.89, 40.76, -1],
+    ["Park City", -111.5, 40.646, 1],
+    ["Provo", -111.66, 40.234, 1],
   ],
-  wyoming: [
-    ["Teton Pass", -110.955, 43.497, -1],
-    ["Jackson", -110.76, 43.48, 1],
-    ["Grand Teton", -110.8, 43.74, 1],
-    ["Driggs", -111.11, 43.72, -1],
-    ["Togwotee Pass", -110.07, 43.75],
-  ],
+  wyoming: [["Driggs", -111.11, 43.723, -1]],
 };
 const CLOSE = { w: -107.75, e: -104.85, s: 38.75, n: 40.85 };
-const SIDE = { CABTP: 0, SCEC2: 1, CO070: -1, GTFM: 0 };
 
 async function drawSnow(cv, region, first, last, ours, sites, close) {
   const [g, lines, pic] = await Promise.all([
@@ -451,52 +437,44 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
     ctx.globalCompositeOperation = "source-over";
   }
   const L = lines.regions[region];
+  const big = w > 520;
   polylines(ctx, L.lakes, to, "#22304a", 1);
-  polylines(ctx, L.counties || [], to, "#17132bd9", 1);
-  polylines(ctx, L.states, to, "#fff", 1.6);
-  polylines(ctx, L.roads, to, "#fff", 3.4);
-  polylines(ctx, L.roads, to, "#c0392b", 1.8);
-  const big = w > 520,
-    inch = (x) => (x < 0.5 ? "0" : String(Math.round(x)));
-  const spot = (x, y, r) => {
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 7);
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#17132b";
-    ctx.stroke();
-  };
-  for (const [n, lo, la, side = 0] of NEAR[region]) {
+  polylines(ctx, L.counties, to, "#17132ba0", big ? 3.4 : 2.6);
+  polylines(ctx, L.counties, to, "#fffffff0", big ? 1.6 : 1.2);
+  polylines(ctx, L.states, to, "#17132b", 5);
+  polylines(ctx, L.states, to, "#fff", 3);
+  polylines(ctx, L.roads, to, "#17132b", big ? 4.6 : 3.6);
+  polylines(ctx, L.roads, to, "#ef4b3b", big ? 3 : 2.2);
+  polylines(ctx, L.resorts, to, "#17132b", big ? 5 : 4);
+  polylines(ctx, L.resorts, to, "#ffe14d", big ? 2.4 : 2);
+  for (const [n, lo, la, side] of TOWNS[region]) {
     const [x, y] = to(lo, la);
-    if (x < 24 || x > w - 24 || y < 24 || y > h - 24) continue;
-    if (!big && ["Breckenridge", "Grand Teton"].includes(n)) continue;
-    spot(x, y, 2.5);
-    const s = `${n} ${inch(val(lo, mer(la)))}`;
-    label(ctx, s, x + side * 7, side ? y : y - 12, {
-      size: big ? 13 : 12,
-      weight: 600,
-      align: side > 0 ? "left" : side < 0 ? "right" : "center",
-      fill: "#f1eff8",
-      halo: "#17132bd0",
-      w: 3.5,
-    });
+    if (x < 24 || x > w - 24 || y < 24 || y > h - 24 || (!big && n === "Park City")) continue;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(x - 5, y - 5, 10, 10);
+    ctx.fillStyle = "#17132b";
+    ctx.fillRect(x - 3.5, y - 3.5, 7, 7);
+    label(ctx, n, x + side * 10, y + 1, { size: 14, weight: 600, align: side > 0 ? "left" : "right", fill: "#17132b", halo: "#ffffffe6" });
   }
+  /* One line per resort, beside its outline: the name, and our most likely amount if we made a call for exactly these mornings. */
+  const size = big ? 18 : 15,
+    tall = size + 14;
   for (const s of sites) {
     const [x, y] = to(s.lon, s.lat),
-      side = SIDE[s.code] ?? (big || s.code !== "JHRV" ? 0 : 1),
-      al = side > 0 ? "left" : side < 0 ? "right" : "center",
       c = ours[s.code],
-      dx = side * 10;
-    spot(x, y, 5);
-    label(ctx, s.name, x + dx, side ? y - 9 : y - 34, { size: big ? 16 : 14, align: al, fill: "#fff", halo: "#17132b", w: 5 });
-    label(ctx, c ? `Us ${c.lo}–${c.hi}"  NBM ${inch(own(s))}"` : `NBM ${inch(own(s))}"`, x + dx, side ? y + 9 : y - 16, {
-      size: big ? 15 : 13,
-      align: al,
-      fill: "#fff",
-      halo: "#17132b",
-      w: 5,
-    });
+      text = c ? `${s.name}  ${+c.ml.toFixed(1)}"` : s.name;
+    ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+    const wide = ctx.measureText(text).width + 18,
+      left = (!big && s.code === "CO070") || x + 20 + wide > w - 4,
+      bx = left ? x - 20 - wide : x + 20;
+    ctx.fillStyle = "#17132be6";
+    ctx.beginPath();
+    ctx.roundRect(bx, y - tall / 2, wide, tall, 6);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, bx + 9, y + 1.5);
   }
   return { read: (x, y) => val(v.w + x / k, mer(v.n) - y / k), at: own };
 }

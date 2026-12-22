@@ -34,7 +34,8 @@ TILE = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 
 @functools.lru_cache(None)
 def get(url):
-    with urllib.request.urlopen(url, timeout=120) as r:
+    # OpenSkiMap refuses urllib's own name, so say plainly what this is
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "map-asset-builder/1.0"}), timeout=120) as r:
         return r.read()
 
 
@@ -100,6 +101,28 @@ def counties(r):
     return [[round(v, 3) for q in l.simplify(.002).coords for v in q] for l in getattr(got, "geoms", [got]) if l.length > .02]
 
 
+SKI = "https://tiles.openskimap.org/geojson/ski_areas.geojson"
+RESORTS = {"colorado": ("Aspen Snowmass", "Copper Mountain", "Arapahoe Basin", "Steamboat Ski Resort", "Winter Park Resort"),
+           "utah": ("Alta Ski Area", "Snowbird"), "wyoming": ("Jackson Hole", "Grand Targhee")}
+
+
+def resorts(k):
+    """Resort boundaries as [lon, lat, ...] rings (needs shapely): OpenStreetMap data (ODbL) by way of OpenSkiMap. The page has to
+    credit "(c) OpenStreetMap contributors". Mapped by volunteers: good to look at, not a legal or patrol boundary."""
+    from shapely.geometry import box, shape
+    r = REGIONS[k]
+    b, got = box(r["w"], r["s"], r["e"], r["n"]), {}
+    for f in json.loads(get(SKI))["features"]:
+        n = f["properties"].get("name") or ""
+        name = next((x for x in RESORTS[k] if n.startswith(x)), None)
+        if name and f["geometry"]["type"] != "Point" and (g := shape(f["geometry"])).intersects(b):
+            if name not in got or g.area > got[name].area:
+                got[name] = g
+    if len(got) != len(RESORTS[k]):
+        raise ValueError(f"{k}: found only {sorted(got)}")
+    return [[round(v, 4) for q in p.exterior.simplify(.0003).coords for v in q[:2]] for g in got.values() for p in getattr(g, "geoms", [g])]
+
+
 def outline(out):
     f = (FLOW["w"], FLOW["e"], FLOW["s"], FLOW["n"])
     res = {"flow": lines("ne_50m_coastline", f, 0.06) + lines("ne_50m_admin_0_boundary_lines_land", f, 0.06),
@@ -111,7 +134,7 @@ def outline(out):
             "states": lines("ne_10m_admin_1_states_provinces_lines", box, 0.002),
             "roads": lines("ne_10m_roads", box, 0.002, lambda p: "Interstate" in str(p.get("level"))),
             "lakes": lines("ne_10m_lakes", box, 0.002) + lines("ne_10m_lakes_north_america", box, 0.002),
-            "counties": counties(r)}
+            "counties": counties(r), "resorts": resorts(k)}
     (out / "outline.json").write_text(json.dumps(res, separators=(",", ":")))
     print("outline", {k: len(v) for k, v in res.items()})
 
