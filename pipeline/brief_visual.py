@@ -16,9 +16,12 @@ It makes no number of its own. One card per call, by report window, most snow fi
   the morning brief and "pm" for the afternoon update, which logs a call only when it changes it; the newest TREND_N.
   Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
   the big number is since the last call of an earlier day, named when that wasn't yesterday.
+- When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
+  darker for more snow. Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import math
@@ -170,14 +173,31 @@ def trend(s, c, y):
 
 
 def days(rows, issued, afternoon=False):
-    """The day's "when it falls" rows (live/timing.csv; what the hours mean is in its header): the newest per site and
-    ski day, as {site, day, inches: [before first chair, lifts running, after close]}, by day, most by last chair first."""
+    """The day's "when it falls" rows: the newest per site and ski day still ahead, as {site, day, inches: [one per
+    FALLS]}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
     seen = {}
     for r in rows:
-        if r["issued"].strip() == issued and (afternoon or not is_pm(r)):
-            seen[r["site"].strip(), r["ski_day"].strip()] = [float(r[k]) for k in ("before_chair", "lift_hours", "after_close")]
-    out = [{"site": k[0], "day": dt.date.fromisoformat(k[1]), "inches": v} for k, v in seen.items()]
+        if (r.get("issued") or "").strip() != issued or (is_pm(r) and not afternoon):
+            continue
+        try:
+            site, day = r["site"].strip(), dt.date.fromisoformat(r["ski_day"].strip())
+            inches = [float(r[k]) for k in ("before_chair", "lift_hours", "after_close")]
+            if not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
+                raise ValueError("needs a basis, three amounts and a ski day after the issue day")
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
+            print(f"live/timing.csv row not drawn ({e}): {r}", file=sys.stderr)
+            continue
+        seen[site, day] = inches
+    out = [{"site": site, "day": day, "inches": v} for (site, day), v in seen.items()]
     return sorted(out, key=lambda d: (d["day"], -sum(d["inches"][:2]), d["site"]))
+
+
+def read_timing(main_dir):
+    path = pathlib.Path(main_dir) / "live" / "timing.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
 
 
 FALLS = ("before first chair", "lifts running", "after close")
@@ -305,10 +325,10 @@ def draw(cs, issued, theme, afternoon=False, ds=()):
     s.text(PAD, y, "Low and high are our judgment, aiming for 1 in 10 to land beyond each.", 10.5, "dim")
     y += 14
     s.text(PAD, y, "Likely (about an even chance) and the odds are worked out from them.", 10.5, "dim")
-    return s.done(y + 14, alt(cs, issued, afternoon))
+    return s.done(y + 14, alt(cs, issued, afternoon, ds))
 
 
-def alt(cs, issued, afternoon=False):
+def alt(cs, issued, afternoon=False, ds=()):
     """The picture in words, for a screen reader or when the image doesn't load."""
     def one(c):
         name = NAMES.get(c["site"], c["site"])
@@ -320,6 +340,9 @@ def alt(cs, issued, afternoon=False):
         return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
                 f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
+    for d in ds:
+        text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
+                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
     moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])] if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(
@@ -339,12 +362,13 @@ def main(argv=None):
     if not cs:
         print(f"no picture: no system rows with a snow range issued {a.issued}")
         return
+    ds = days(read_timing(a.main), a.issued, a.afternoon)
     out = pathlib.Path(a.out or pathlib.Path(a.main) / "live" / "briefs")
     stem = f'{issued}{"-pm" if a.afternoon else ""}'
     for theme in THEMES:
-        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon), encoding="utf-8", newline="\n")
+        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon, ds), encoding="utf-8", newline="\n")
     print(f'<picture><source media="(prefers-color-scheme: dark)" srcset="{stem}.dark.svg">'
-          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon))}"></picture>')
+          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon, ds))}"></picture>')
 
 
 if __name__ == "__main__":

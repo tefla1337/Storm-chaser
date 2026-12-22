@@ -99,11 +99,6 @@ item when it's done (CLAUDE.md, "One home per fact").
             rule for a "missing" start value when the total is near zero, and a run-time label, because the 12z run is
             often not posted by the afternoon look.
          3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
-      H. **"When it falls" strip in the brief's picture** (Aybars, Dec 21: what matters for day trips): inches before first
-         chair, while the lifts run, and after, for the Tier 3 candidates inside about 60 h. We log report-window
-         totals only, so timing first needs a logged number: fix the definition (hours per resort, the columns, how
-         it adds up to the total) before the drawing. The scan already reads the timing from the RRFS; the Utah
-         chart rows (G.1) hold every hour the split needs. Grading is thin: only Steamboat and Jackson's headline print snow since the lifts closed.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).

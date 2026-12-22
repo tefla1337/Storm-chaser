@@ -272,6 +272,15 @@ the call” line for material changes. An afternoon update never edits
 the morning row or its issue record: a revised number is appended to `live/forecasts.csv` as a new row, and the scorer
 counts the first row and shows the revision beside it (`score_forecasts.py` header, "Same-day revisions").
 
+**When it falls** (Aybars, Dec 21 2026: fine that it is rough "as long as it's still based on some decent reasoning").
+At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose hourly timing this run read
+(the RRFS plume, HRRR, or the NWS or NBM hourly or 6 h amounts), append one row to `live/timing.csv` (hours and columns:
+its header). The split's shape comes from that timing; its size comes from our own number, so the blocks that fall inside
+a logged total's mornings never add up to more than its most likely. When the sources disagree on timing, weigh them as
+above and say which one set it. `basis` names the source, run and hourly numbers used. No hourly timing read: no row,
+and no guess from the storm total. The brief's words on first chair and lift hours use the same three numbers. A changed
+split at the afternoon look is a new row. `brief_visual.py` draws it.
+
 **RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
 (`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean against SNOTEL water for the station
 day, a night-before and a morning-of run), and `rrfs-model` (NOAA snowfall mean) and `rrfs-utah` (the plume's mean
@@ -415,7 +424,7 @@ and say how close the match is.
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
    line unchanged; never work them out by hand. It prints the report mornings each line covers.
-   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows are in, run
+   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` and any `live/timing.csv` rows are in, run
    `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
    "Our snow forecast", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
    as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
