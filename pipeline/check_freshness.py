@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Four checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Five checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -28,10 +28,14 @@ GitHub's failed-run email):
    finished days. Checks 1 and 2 stayed green while every 18z run was dropped through Dec 20 2026, because other
    runs were still being saved. A lost run cannot be fetched again, so only the last two finished days count: the
    alarm clears after one full day. It cannot tell a run Open-Meteo never posted from one we failed to save.
+5. Utah charts (Dec 22 2026): the RRFS plume pictures rrfs_save.py reads (its log, rrfs/<YYYYMMDD>-log.csv on
+   runs-<season>). Fails when fewer than half the charts verified in each of the last two runs read, or when no run of
+   the last CHART_QUIET_H hours has been read. From Dec 17 to 21 2026 no chart verified while the save job stayed green;
+   the pictures are kept 4 days, so after that a misread chart cannot be read again. Off when plumes.json fetches no RRFS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
-import base64, json, re, subprocess, sys, time
+import base64, csv, io, json, pathlib, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -70,6 +74,11 @@ CADENCE = {"ecmwf_ifs025_ensemble": 4, "ecmwf_aifs025_ensemble": 4, "ncep_gefs05
 # picked up late (18.3 h, a 12z run: 24 h by this rule) and three 00z runs of Dec 11-12, the archive's first two days
 # (WeatherNext 2 17.6 and 15.6 h, AIGEFS 15.6 h; a 00z run has 36 h by this rule).
 SETTLE_H = 12
+
+# A chart is read once NOAA's numbers for its run are in, at the latest 48 h after the run starts
+# (rrfs_save.FINAL_AGE_H), by a job that runs every hour or so.
+CHART_QUIET_H = 54
+CHART_LOG_DAYS = 5   # further back than CHART_QUIET_H, so a run held up by NOAA is still compared with the one before
 
 
 def parse(ts):
@@ -184,6 +193,28 @@ def check_cadence(saved, now, cadence=CADENCE):
     return lines, short
 
 
+def check_charts(log, now):
+    """log: rows (dicts run_utc, site, part, status, detail) of the last days' rrfs logs, or None if unreadable.
+    Returns (lines, failing). A run counts once any chart of it was read (verified, unverified or refused)."""
+    if log is None:
+        return ["STOP  Utah charts: could not read the RRFS save's log"], ["Utah charts"]
+    runs = {}
+    for r in log:
+        if r["part"] == "B" and r["status"] in ("verified", "unverified", "refused"):
+            runs.setdefault(r["run_utc"], []).append(r)
+    last = sorted(runs)[-2:]
+    if not last or last[-1] < f"{now - timedelta(hours=CHART_QUIET_H):%Y%m%d%H}":
+        return [f"STOP  Utah charts: none read from any run of the last {CHART_QUIET_H} h"], ["Utah charts"]
+    good = {run: sum(r["status"] == "verified" for r in runs[run]) for run in last}
+    bad = len(last) == 2 and all(2 * good[run] < len(runs[run]) for run in last)
+    line = f"{'STOP ' if bad else 'ok   '} Utah charts: " + ", ".join(
+        f"{run} {good[run]} of {len(runs[run])} verified" for run in last)
+    if bad:
+        why = next(r for r in runs[last[-1]] if r["status"] != "verified")
+        line += f" (e.g. {why['site']} {why['status']}: {why['detail']})"
+    return [line], (["Utah charts"] if bad else [])
+
+
 def gh(path, jq, tries=3):
     for i in range(tries):
         try:
@@ -271,6 +302,31 @@ def saved_runs(now):
     return out
 
 
+def chart_log(now):
+    """The rrfs log rows of the last CHART_LOG_DAYS days from this season's archive branch, or None if unreadable."""
+    branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
+    names = gh(f"repos/{REPO}/git/trees/{branch}:rrfs", ".tree[].path")
+    if names is None:
+        return None
+    rows, first = [], now.date() - timedelta(days=CHART_LOG_DAYS)
+    for d in (first + timedelta(days=i) for i in range((now.date() - first).days + 1)):
+        name = f"{d:%Y%m%d}-log.csv"
+        if name not in names.splitlines():
+            continue
+        out = gh(f"repos/{REPO}/contents/rrfs/{name}?ref={branch}", ".content")
+        if not out:
+            return None
+        rows += csv.DictReader(io.StringIO(base64.b64decode(out).decode()))
+    return rows
+
+
+def charts_wanted(cfg, now):
+    """False when plumes.json fetches no RRFS pictures (no sites, or past rrfs_until)."""
+    until = cfg.get("rrfs_until")
+    today = now.astimezone(ZoneInfo("America/Denver")).date().isoformat()
+    return bool(cfg.get("rrfs_sites")) and not (until and today > until)
+
+
 def main(now=None):
     now = now or datetime.now(timezone.utc)
     t_lines, t_bad = check_timer({wf: dispatches(wf, now) for wf in TIMER_WORKFLOWS})
@@ -279,7 +335,10 @@ def main(now=None):
     p_lines, p_bad = check_rules_pr(pr_titles() if rules_pr_due(now) or now >= FIRST_READING_BY else [], now,
                                     rules_candidates(now) if rules_pr_due(now) else None)
     c_lines, short = check_cadence(saved_runs(now), now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines))
+    cfg = json.loads((pathlib.Path(__file__).resolve().parent / "plumes.json").read_text())
+    u_lines, u_bad = (check_charts(chart_log(now), now) if charts_wanted(cfg, now)
+                      else (["ok    Utah charts: RRFS pictures are not fetched (plumes.json)"], []))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -295,7 +354,11 @@ def main(now=None):
         print(f"\nRuns missing from the season archive two days running: {', '.join(short)}. In the flow workflow's logs, "
               "compare each model's \"latest run\" with what was stored: \"dropped\" means our fetch lost it; a cycle "
               "that never shows as latest was not posted by Open-Meteo.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short) else 0
+    if u_bad:
+        print("\nThe Utah RRFS charts are not being read. The reasons are in rrfs/<date>-log.csv on the runs-<season> branch. "
+              "The pictures stay on `plumes` for 4 days only: copy them first, fix the reader (pipeline/rrfs_save.py), "
+              "then dispatch rrfs_save.yml with reread_unverified.")
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad) else 0
 
 
 if __name__ == "__main__":

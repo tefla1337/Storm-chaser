@@ -11,7 +11,7 @@ name: RRFS save (NOAA members + Utah plume read)
 # Part H (Dec 16 2026): HRRR at the same points, in the same files (header PART H); every check and every dated
 # dispatch does it too, so one dispatch with from/to backfills it (done RRFS runs cost nothing).
 # Backfill: dispatch with from/to dates; a rerun resumes; --reopen-gaps (input) retries old gaps once;
-# reread_unverified reads again the charts stored unverified while their pictures exist (4 days).
+# reread_unverified reads again the charts stored unverified or refused while their pictures exist (4 days).
 # Concurrency: automatic runs share one group (a newer one may replace a pending one; each is idempotent); every
 # dispatch gets a group of its own, so nothing automatic can cancel a queued backfill. Runs that overlap are
 # safe (publish folds units together on a conflict), but two backfills over the same dates download twice.
@@ -32,7 +32,7 @@ on:
         required: false
         default: ""
       reread_unverified:
-        description: "Read again every chart stored unverified whose picture is still on plumes (after a reader fix)"
+        description: "Read again every chart stored unverified or refused whose picture is still on plumes (after a reader fix)"
         type: boolean
         required: false
         default: false
