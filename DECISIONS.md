@@ -14,7 +14,11 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Alta's measured nights (4 pm to 4 am board) may be read on two winters, an exception to the three-season rule, because the data is so much better there; go to three if two prove statistically too thin. The email asking Jim Steenburgh for the later winters goes on the back burner if Claude thinks that fits. → `research/PLAN.md` §10, "Measured nights at Alta"
+<<<<<<< HEAD
 - Tables worked out from the private resort files (averages, percentiles, hit flags) are published as they are, with nothing withheld or rounded for privacy: getting back to the original numbers is too many steps removed to matter. The raw files in `private/` still stay out of the repo. Withholding taken back out of PR 131, PR 132 closed. → `pipeline/hrrr_score.py`, `research-data`, `replay-data`
+=======
+>>>>>>> origin/main
 - The night-before short-range test gets a storm-nights version: nights with snow forecast before 5 pm, the daytime snow estimated from models and added to every member alike (his question: "Wouldn't we also want to test with snow falling at 5pm? Why wouldn't we?"). Design first; not yet run. → `research/PLAN.md` §10, "Storm nights"
 - The storm-rarity table with percentile marks is published, exact numbers, no rounding ("Merge, rerun and publish", Dec 21; on reading back single days from it: "The privacy really doesn't matter here… I don't want to change anything that we're doing in relation to it", Dec 22). The daily resort rows themselves stay in `private/`. → `research-data` `rarity/`, `pipeline/RARITY.md` §5
 - Copper's own overnight snow (since the lifts closed) is logged each morning, from Dec 15 on (PR 130 merged on Aybars's yes). → `pipeline/obs.json`, `pipeline/SCAN.md`
