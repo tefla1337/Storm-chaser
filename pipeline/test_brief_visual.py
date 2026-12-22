@@ -63,6 +63,32 @@ def test_window_text():
     assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Wed to Sun morning", "Dec 31–Jan 3 morning reports")
 
 
+def timing(site="CABTP", before="4", lifts="2", after="1.5", day="2026-12-22", basis="RRFS 18z", writer="m/scan"):
+    return {"issued": "2026-12-21", "site": site, "ski_day": day, "before_chair": before, "lift_hours": lifts,
+            "after_close": after, "basis": basis, "method": "m1", "writer": writer}
+
+
+def test_when_it_falls():
+    rows = [timing(), timing("SMASS", "6.5"), timing(before="5", writer="m/afternoon")]
+    got = [(d["site"], d["inches"][0]) for d in bv.days(rows, "2026-12-21")]
+    assert got == [("SMASS", 6.5), ("CABTP", 4)]                        # most by last chair first; no afternoon row yet
+    assert dict((d["site"], d["inches"][0]) for d in bv.days(rows, "2026-12-21", True))["CABTP"] == 5
+    with contextlib.redirect_stderr(io.StringIO()) as err:
+        bad = [timing(basis=""), timing(before=""), timing(after="-1"), timing(before="nan"), timing(day="2026-12-21"),
+               timing(day="Tue"), timing("WPARK"), {**timing(writer="m1"), None: ["m/afternoon"]}, timing(before="inf"), {"issued": "2026-12-21", "site": "CABTP"}]
+        assert bv.days(bad, "2026-12-21") == []
+    assert err.getvalue().count("not drawn") == len(bad)
+    assert bv.days([timing(before="2.66667")], "2026-12-21")[0]["inches"][0] == 2.5
+    cs = bv.calls([row()], "2026-12-21")
+    svg = bv.draw(cs, DAY, "dark", ds=bv.days(rows, "2026-12-21"))
+    xml.dom.minidom.parseString(svg)
+    assert "When it falls: Tue Dec 22" in svg and "~6.5" in svg and "about 6.5 in before first chair" in svg
+    assert "When it falls" not in bv.draw(cs, DAY, "dark")
+    with (pathlib.Path(bv.HERE).parent / "live" / "timing.csv").open(encoding="utf-8") as fh:
+        head = next(line for line in fh if not line.startswith("#")).strip().split(",")
+    assert head == list(timing())                                       # the real file has the columns read here
+
+
 def test_trend_labels():
     svg = bv.draw(bv.calls([row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="19", writer="m/afternoon"),
                             row()], "2026-12-21"), DAY, "light")

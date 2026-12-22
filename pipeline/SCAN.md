@@ -32,7 +32,8 @@ Dec 11). The sections below give the details for each rung.
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
     72 h table, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
-    and plume pages use (each page names its point), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
+    and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
+    `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
@@ -273,6 +274,26 @@ the call” line for material changes. An afternoon update never edits
 the morning row or its issue record: a revised number is appended to `live/forecasts.csv` as a new row, and the scorer
 counts the first row and shows the revision beside it (`score_forecasts.py` header, "Same-day revisions").
 
+**When it falls** (Aybars, Dec 21 2026: fine that it is rough "as long as it's still based on some decent reasoning").
+At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose timing this run read hour by
+hour (the RRFS plume or HRRR), append one row to `live/timing.csv` (hours and columns: its header). NWS or NBM 6 h steps
+end at 5 and 11 am MST, so they check a split but can't make one: neither says what fell by 9 am.
+1. Read the source's snow in each block, and its total over the report mornings of our logged total that holds the day
+   (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the
+   run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by
+   `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. Hours before the run started
+   come from the previous run. If the run ends before a block does, use a longer one.
+2. Factor = our most likely ÷ that total. Multiply all three blocks by it, the parts outside those mornings too, and round
+   to the half inch. The shape is the source's, the size is ours.
+3. If the factor is below 0.5 or above 2, the source is telling another story: use the next hourly source, or write no row.
+   With no logged total for the day, write no row.
+4. Move a block off that result only for a named reason (e.g. HRRR brings the burst in three hours later).
+5. `basis`: source, run, its three blocks and total, the factor, any reason from step 4.
+For two ski days in a row, the first day's after close is the second day's before first chair: same number. When the
+afternoon look changes the total or the timing, it writes a new row. No hourly read: no row, and no guess from the storm
+total. The brief's words on first chair and lift hours use the same numbers. `brief_visual.py` draws the row and names any
+it refuses: fix that row's typing with a new one.
+
 **RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
 (`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean against SNOTEL water for the station
 day, a night-before and a morning-of run), and `rrfs-model` (NOAA snowfall mean) and `rrfs-utah` (the plume's mean
@@ -416,7 +437,7 @@ and say how close the match is.
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
    line unchanged; never work them out by hand. It prints the report mornings each line covers.
-   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows are in, run
+   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` and any `live/timing.csv` rows are in, run
    `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
    "Our snow forecast", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
    as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
@@ -662,7 +683,7 @@ of method or model splits the scores instead of mixing into them. The scorer pri
     card changed.
   - `m4`, from 2026-12-22 (the merge commit of the PR that added `fcst_point` to `pipeline/flow.json`; correct the date
     if it merges later): the NBM and NWS numbers read (§1) for Copper, A-Basin and Winter Park are at the resort, not at
-    the plume site 6 to 8 km off. No rule card changed.
+    the plume site 6 to 8 km off. No rule card changed. (The later `gauge_check` read is no bump: only the scorer uses it.)
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 
