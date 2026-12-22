@@ -34,6 +34,7 @@
   "flow/google_weathernext2_ensemble/2026122012.json",
   "flow/google_weathernext2_ensemble/2026122100.json",
   "flow/google_weathernext2_ensemble/2026122112.json",
+  "flow/google_weathernext2_ensemble/2026122200.json",
   "flow/ncep_aigefs025/2026122006.json",
   "flow/ncep_aigefs025/2026122012.json",
   "flow/ncep_aigefs025/2026122100.json",
@@ -48,7 +49,8 @@
   "flow/ncep_gefs05/2026122112.json",
   "flow/nws/202612210020.json",
   "flow/nws/202612211217.json",
-  "flow/nws/202612220017.json"
+  "flow/nws/202612220017.json",
+  "rrfs/2026122206/JHRV.png"
  ],
  "why": {
   "ens/2026122000/GTFM.png": "issued",
@@ -72,6 +74,7 @@
   "flow/google_weathernext2_ensemble/2026122012.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122100.json": "cycle",
   "flow/google_weathernext2_ensemble/2026122112.json": "cycle",
+  "flow/google_weathernext2_ensemble/2026122200.json": "cycle",
   "flow/ncep_aigefs025/2026122006.json": "issued",
   "flow/ncep_aigefs025/2026122012.json": "cycle",
   "flow/ncep_aigefs025/2026122100.json": "cycle",
@@ -86,7 +89,8 @@
   "flow/ncep_gefs05/2026122112.json": "cycle",
   "flow/nws/202612210020.json": "cycle",
   "flow/nws/202612211217.json": "cycle",
-  "flow/nws/202612220017.json": "cycle"
+  "flow/nws/202612220017.json": "cycle",
+  "rrfs/2026122206/JHRV.png": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
