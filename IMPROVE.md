@@ -17,6 +17,10 @@ process, advocate.
   branch path as `ref`, so that afternoon's four discussions have no `live/experts.csv` rows. Proposal: the `experts`
   fetcher falls back to api.weather.gov when IEM fails (same text, public domain; store under the same path scheme with
   the product's issuance time), and the scans backfill rows once the paths exist. (Claude, Dec 21)
+  Update Dec 22: IEM was down for everyone (~16Z Dec 21 to ~01Z Dec 22) and is back. The 01:17Z run saved all 18 missed
+  products; the five offices' AFDs match api.weather.gov with none missing. No push failed: the "4 tries" line was the
+  script's own text in the log. PR 98: blogs are read first and a dead IEM is dropped after 2 requests. Still open: the
+  api.weather.gov fallback, and the Dec 21 afternoon rows in `live/experts.csv` (BOU, GJT, RIW, SLC paths now exist).
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
