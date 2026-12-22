@@ -2802,11 +2802,13 @@ Either model says 3"+ overnight, 67 [66] nights, 37 [36] storms, mean 8.3" on th
 | median miss | 2.5" [2.7"] | 2.2" [2.2"] | 2.0" [2.2"] |
 
 - **HRRR's low lean is mostly not news.** 49 [48] of the nights are the storm nights above, where it was already seen (-2.2" [-2.6"]). The 18 other nights
-  lean the same way, less (-1.0" [-1.3"]). A few big misses add to it: without the three largest it is -1.4" [-1.7"] (looked at after the result).
-- **Low on average is not farther on a given night.** HRRR won as many storms as it lost. NBM is near zero on average because its highs and lows cancel; its
-  typical miss is about 2" too.
-- **Too thin to name a winner.** 30 to 32 storms were not ties, fewer than the 36 the plan guessed. "No pass" means too few to tell, never equal.
+  lean the same way, less (-1.0" [-1.3"]; a sign only). HRRR was under the board on 46 of 67 nights [47 of 66]. A few big misses add to it: without the three largest it is -1.4" [-1.7"] (looked at after the result).
+- **Low on average did not make HRRR farther on a given night.** It was nearer than NBM in 19 storms to 12 [16 to 15] and on 36 nights to 31 [33 to 33];
+  neither split is a pass. NBM is near zero on average because its highs and lows cancel; its typical miss is about 2" too.
+- **Too thin to name a winner.** 30 or 31 storms were not ties in the tests against NBM, fewer than the 36 the plan guessed. "No pass" means too few to tell, never equal.
 - **This is a second look:** both winters had been scored with an estimated daytime. NBM here is v4.x; the live one is v5.x.
 
-**Proposals (Aybars decides; none edits a brief or card):** (1) the proposed Alta shadow line prints HRRR's lean beside its number: "HRRR has run about 2" low here
-on 3"+ nights, two winters". A note, not a correction. (2) More winters go on the back burner: `IMPROVE.md`, "More Alta winters". The line "no brief says HRRR or the average beats NBM" holds.
+**Proposals (Aybars decides; none edits a brief or card):** (1) the proposed Alta shadow line prints HRRR's lean beside its number: "HRRR has run about 2" low
+here when it or NBM called for 3"+ overnight (two winters)". A note, not a correction. (2) You asked to go to three winters if two proved too thin,
+and they did. The third needs 2024-25 board numbers we do not have; the proposal is to leave that email on the back burner (`IMPROVE.md`, "More Alta
+winters"). **This changes nothing today.** The line "no brief says HRRR or the average beats NBM" holds.
