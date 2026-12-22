@@ -1,6 +1,7 @@
 """Tests for brief_check.py: python3 pipeline/test_brief_check.py (no network; exits 1 on a failure).
 One complete day passes; each test breaks one thing and expects exactly that line. The real Dec 21 files come last."""
 import contextlib
+import datetime as dt
 import io
 import pathlib
 import shutil
@@ -96,7 +97,14 @@ FILES.update({f"live/briefs/2026-12-28{s}.{t}.svg": "" for s in ("", "-pm") for 
 B, F, D = "live/briefs/2026-12-28.md", "live/forecasts.csv", "live/decisions.csv"
 
 
-def run(files=FILES, *edits, pm=False, day="2026-12-28"):
+def mt(day, clock):
+    return dt.datetime.fromisoformat(f"{day}T{clock}").replace(tzinfo=bc.sf.MT)
+
+
+NOW = mt("2026-12-28", "18:00")   # never the real clock: these rows are "today" on the real Dec 28
+
+
+def run(files=FILES, *edits, pm=False, day="2026-12-28", now=NOW):
     """The lines brief_check prints on FILES after edits [(file, old, new)]; new None deletes the file."""
     files = dict(files)
     for name, old, new in edits:
@@ -112,7 +120,7 @@ def run(files=FILES, *edits, pm=False, day="2026-12-28"):
             p.write_text(text, encoding="utf-8")
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            code = bc.main(["--issued", day, "--main", t] + (["--afternoon"] if pm else []))
+            code = bc.main(["--issued", day, "--main", t] + (["--afternoon"] if pm else []), now=now)
         out = buf.getvalue().strip().split("\n")
         assert code == (0 if out[0].endswith("all checks passed") else 1), out
         return [] if code == 0 else out
@@ -357,6 +365,32 @@ def test_method():
     assert not any("method" in x for x in run(morning, pm=True))                # the afternoon answers for its own rows
 
 
+def test_times():
+    one("Colorado GO: time 10:30 is later than now (10:29 MT)", now=mt("2026-12-28", "10:29:59"))
+    assert run(now=mt("2026-12-28", "10:30")) == []                             # its own minute is not later
+    one("time 10:30 is later than now (10:29 MT)", files=PM, pm=True, now=mt("2026-12-28", "10:29"))
+    one("is later than now (10:29 MT)", now=dt.datetime(2026, 12, 28, 17, 29, tzinfo=dt.timezone.utc))   # read in MT
+    for now in (mt("2026-12-29", "00:05"), mt("2026-12-27", "09:00")):          # another day: never judged by this clock
+        assert run(now=now) == [], now
+    for bad in ("", "~10:45", "25:10", "10:30 am"):
+        for now in (NOW, mt("2026-12-30", "08:00")):
+            one(f"Colorado GO: time {bad!r} is not HH:MM", (D, "2026-12-28,10:30", f"2026-12-28,{bad}"), now=now)
+    did = f"did,2026-12-28,{{}},Colorado,,,2026-12-27,2026-12-27,,,,,{M},m/scan,not,,,\n"
+    one("Colorado did: time 19:00 is later", files={**FILES, D: FILES[D] + did.format("19:00")})
+    assert run({**FILES, D: FILES[D] + did.format("17:59")}) == []
+
+
+def test_real_dec_22():
+    """The Jackson SKIP logged at 10:55 in a brief committed at 10:23 MT."""
+    for clock, found in (("10:23", True), ("10:55", False)):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            bc.main(["--issued", "2026-12-22"], now=mt("2026-12-22", clock))
+        out = buf.getvalue()
+        assert ("MISS: live/decisions.csv, Jackson SKIP: time 10:55 is later than now (10:23 MT)" in out) == found, out
+        assert "check failed" not in out and "can't read" not in out, out
+
+
 def test_real_dec_21():
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
@@ -365,7 +399,7 @@ def test_real_dec_21():
         for pm in ([], ["--afternoon"]):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
-                assert bc.main(["--issued", "2026-12-21", "--main", str(t)] + pm) == 1
+                assert bc.main(["--issued", "2026-12-21", "--main", str(t)] + pm, now=mt("2026-12-22", "10:23")) == 1
             out = buf.getvalue()
             assert ('the opening says 2" for Winter Park' in out) != bool(pm), out   # a real amount with no row behind it
             assert "MISS: GO in Colorado: no avalanche line" in out and "check failed" not in out, out

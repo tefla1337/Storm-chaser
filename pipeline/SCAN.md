@@ -506,7 +506,7 @@ and say how close the match is.
    morning's reports are in (§1 logs station lines "while a storm … is falling, and the morning after")
    (Aybars, Dec 21).
    **Decision log (`live/decisions.csv`; TODO.md item D; from Dec 21 2026).** Whenever the brief or a chat first states, or changes, a GO, WATCH or SKIP for a region with a ski day
-   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days).
+   or window, append a `call` row in the same commit, before the ski day (a moved window also writes its dropped days); `time` comes from `TZ=America/Denver date +%H:%M`, never an estimate.
    Every brief from the day after a GO or WATCH final call's asked-about day, until he answers or twice asked, carries one line in "On the radar" (it counts as one of
    its questions): "Did you ski <day> (<call>, <site>)? Where, and worth it 1–5? Any other ski days since the last
    ask?" When yesterday, or a day since the last ask, was a verified 6"+ Colorado morning at a scored stake with no

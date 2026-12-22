@@ -9,7 +9,7 @@ Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, 
 4-7, footer lines and the picture; the bold opening's amounts against the day's rows (MISS only when
 clearly our call for a named resort); each amount's band and odds as
 band_score.py makes them ("report alone" beside a single morning's), and no ranged amount without a row; the current method label; a decisions.csv
-call behind each GO, WATCH or SKIP in "On the radar"; a system-day row where Write step 4 asks for one; `nws` rows; TODO's
+call behind each GO, WATCH or SKIP in "On the radar"; no decisions.csv row of today timed later than now (MT); a system-day row where Write step 4 asks for one; `nws` rows; TODO's
 verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
 "Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
 """
@@ -118,7 +118,8 @@ def days_of(text, issued):
 
 
 class Check:
-    def __init__(self, main, issued, pm):
+    def __init__(self, main, issued, pm, now=None):
+        self.now = (now or dt.datetime.now(sf.MT)).astimezone(sf.MT)   # now: a test's clock
         self.main, self.issued, self.pm, self.out = pathlib.Path(main), dt.date.fromisoformat(issued), pm, []
         self.day = issued
         text = self.brief(self.issued)
@@ -133,6 +134,7 @@ class Check:
         self.all_rows = rows
         with (self.main / "live" / "decisions.csv").open(encoding="utf-8") as fh:
             log = list(csv.DictReader(x for x in fh if x.strip() and not x.startswith("#")))
+        self.logged_today = [c for c in log if c["issued"] == issued]
         log = [c for c in log if c["kind"] == "call" and c["issued"] <= issued
                and (pm or c["issued"] < issued or not is_pm(c))]
         self.log = sorted(log, key=lambda c: (c["issued"], c["time"]))   # stable: the later line wins a tie
@@ -293,6 +295,18 @@ class Check:
             elif not all(hit):
                 self.hand(f"radar says {word} for {reg[0]} {days[0]}..{days[-1]}, live/decisions.csv holds only some of those days")
 
+    def times(self):
+        """Each decisions.csv row issued on the checked date: a readable time, and not one still to come if that is today."""
+        for c in self.logged_today:
+            what, said = f"live/decisions.csv, {c['region']} {c['call'] or c['kind']}", (c["time"] or "").strip()
+            try:
+                at = dt.datetime.strptime(said, "%H:%M").time()   # as the scorer reads it
+            except ValueError:
+                self.miss(f"{what}: time {said!r} is not HH:MM")
+                continue
+            if self.issued == self.now.date() and at > self.now.time():
+                self.miss(f"{what}: time {said} is later than now ({self.now:%H:%M} MT)")
+
     def decisions_pm(self):
         unclear, covered = [], set()
         for b in blocks(self.update):
@@ -408,7 +422,7 @@ class Check:
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.single_morning, self.nws, self.open_calls, self.go_lines,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.single_morning, self.nws, self.open_calls, self.go_lines,
                   self.files):
             try:
                 f()
@@ -417,14 +431,14 @@ class Check:
         return self.out
 
 
-def main(argv=None):
+def main(argv=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--issued", required=True, metavar="YYYY-MM-DD")
     ap.add_argument("--afternoon", action="store_true")
     ap.add_argument("--main", default=str(HERE.parent))
     a = ap.parse_args(argv)
     try:
-        out = Check(a.main, a.issued, a.afternoon).run()
+        out = Check(a.main, a.issued, a.afternoon, now).run()
     except Exception as e:  # noqa: BLE001
         out = [f"MISS: can't read the files: {e!r}"]
     look = "afternoon update" if a.afternoon else "morning brief"

@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- If an evening update changes only the snow, the storm's water is still graded, on the last water number logged before the storm (decision card, "Yes, use the last water number"). → `pipeline/score_forecasts.py` header, "Water final call"
 - A forecast cold northwest day at Alta (280 to 340 deg, -10 C or colder at 700 mb) may be named in briefs as a reason to go above NBM, with no multiplier, and the forecast wind is logged beside NBM's call before the snow falls (decision card, "Merge, use it, and log it"). No change for the southwest Alta or west Jackson claims. → `playbook/model-trust.md` "Cold NW flow, Little Cottonwood", `research/PLAN.md` §12
 - Test the four flow-pattern claims (Alta cold northwest, Alta southwest, Jackson west, Winter Park northwest) against past storms first; more of the claims later ("let's test the 4, and then we can come back to more of the claims"; decision card, "Test the four"). → `research/PLAN.md` §12, `research/backtest.md` "Four flow claims"
 - Alta's measured nights (4 pm to 4 am board) may be read on two winters, an exception to the three-season rule, because the data is so much better there; go to three if two prove statistically too thin. The email asking Jim Steenburgh for the later winters goes on the back burner if Claude thinks that fits. → `research/PLAN.md` §10, "Measured nights at Alta"

@@ -10,11 +10,6 @@ process, advocate.
 
 ## Open
 
-- [process] **The scan writes clock times it has not reached yet.** The Dec 22 brief was committed at 10:23 MT, but its Jackson SKIP in
-  `live/decisions.csv` says 10:55 and its road line says "~10:45 am (COtrip)". No grade moves today. It matters because a call's time decides
-  whether it beat the region's cutoff and which of two same-day calls is the later one, so a guessed time could file a morning call after the
-  afternoon's. Proposal: the scan takes `time` from `date`, and `pipeline/brief_check.py` prints MISS for a decisions row issued today with a time
-  later than now. The Dec 22 row stays as written (append only). (Claude, Dec 22)
 - [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
   1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
   Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
@@ -45,11 +40,6 @@ process, advocate.
   the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
   owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
-- [accuracy] **A snow-only same-day revision takes the storm's water final call away.** A storm's final call is its latest row
-  (`final_calls`, `pipeline/score_forecasts.py`). When that row is an afternoon revision with a snow call and blank water, it has
-  no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
-  morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
-  numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
 - [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
   the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
   storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
@@ -322,6 +312,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").
+- Dec 22: [process] Scan logged clock times it hadn't reached → `time` comes from `date`; `brief_check.py` prints MISS for a later one.
 - Dec 22: [process] Tier 3 GO avalanche line had no readable source → `pipeline/avalanche.py` reads avalanche.org's public map feed
   (all three centers; tomorrow's danger and the top problem from CAIC and Bridger-Teton only); the scan and the afternoon look paste its line.
 - Dec 22: [advocate] Brief gave a rarity tier but no percentile → marks p10–p95 and gap shares above 15% published (PR 99; `research-data` `rarity/`).
