@@ -1,0 +1,92 @@
+FXUS65 KPIH 211952
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1252 PM MST Mon Dec 21 2026
+
+.KEY MESSAGES...
+
+- Strong cold front is blasting through East Idaho with gusty
+  winds, snow, and a drop in temperatures.
+
+- Winter Weather Advisories and Wind Advisories remain in effect
+  through the afternoon.
+
+- Holiday Travel Watch (Christmas Eve–Weekend): A couple of
+  storm systems starting Christmas Eve will bring increasing
+  chances for rain or snow through Christmas Day and next
+  weekend. Exact details remain uncertain, so monitor forecasts
+  for holiday travel plans.
+
+&&
+
+.DISCUSSION...
+Issued at 1252 PM MST Mon Dec 21 2026
+
+A strong cold front is quickly progressing through the region today 
+bringing much colder temperatures compared to the previous few days. 
+Light precipitation is ongoing in the Southeast Highlands, but is 
+expected to diminish through the afternoon. A WINTER WEATHER 
+ADVISORY remains in effect until 8pm MST for the eastern Highlands, 
+where lingering snow showers and gusty winds will continue to lead 
+to travel issues. Widespread gusty winds around 35 to 45 mph are 
+anticipated through the afternoon in the wake of the front. To 
+account for this a WIND ADVISORY remains in effect until 2pm MST. 
+Heading into the evening and overnight wrap around moisture from the 
+passing system will generate snow showers beginning in the Central 
+Mountains, and by early morning Tuesday snow showers will spread 
+into the most areas of the CWA. Localized travel impacts are 
+possible with these passing showers. Amounts appear light with less 
+than an inch for valley locations and 1 to 2 inches for the Central 
+Mountains and Eastern Highlands. 
+
+On Wednesday upper level ridging will progress over the region. 
+Temperatures will remain on the colder side with highs in the 20s 
+and lows in the teens, with single digits for the higher elevations. 
+Temperatures are expected to become more seasonal on Thursday as the 
+upper level flow shifts to a more zonal-southwesterly orientation. 
+The next chance for widespread precipitation is expected to arrive 
+sometime Thursday night into the Holiday. Some variability in 
+guidance on overall timing and amounts are present, but the 
+expectation is that most precip will fall as snow and amounts to be 
+on the lighter side. Travel impacts are possible especially if 
+trends begin to favor a stronger system, so stay tuned to future 
+updates as we progress into the active travel week.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z TUESDAY/...
+Issued at 1052 AM MST Mon Dec 21 2026
+
+Wind expected to slacken around 21/21Z but still stay elevated
+in the Snake River plain at something closer to 15G25KT or
+10G20KT. KSUN should see the return of slope-valley wind up to
+10KT and KDIJ turn to the south and remain around 10KT. 
+
+Skies should partially clear, with CIGs becoming unlimited in
+the early afternoon to at least the mid-evening. A weak trough
+kicks up a precipitation threat at KBYI and KSUN this evening,
+with marginal VFR for CIG and VSBY at KSUN possible and marginal
+VFR for CIG at KBYI. KIDA and KPIH should be solid VFR until
+22/13Z when this weak trough produces some marginal VFR for CIG
+and some VCSH. 
+
+Finally, KDIJ will have the most problems tonight. By 22/07Z
+SHSN returns, producing marginal VFR for CIG and VSBY which
+becomes more and more likely, then by 22/13Z IFR due to VSBY in
+SHSN BR.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 2 PM MST this afternoon for IDZ051>058.
+Winter Weather Advisory until 8 PM MST this evening for 
+IDZ060>066.
+
+&&
+
+$$
+
+DISCUSSION...Bramblett/McKaughan
+AVIATION...Messick

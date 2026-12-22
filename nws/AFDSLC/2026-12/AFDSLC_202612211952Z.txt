@@ -1,0 +1,152 @@
+FXUS65 KSLC 211952
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1252 PM MST Mon Dec 21 2026
+
+.KEY MESSAGES...
+
+- A strong cold front will traverse through the remainder of
+  central and southern Utah through the afternoon and early
+  evening, bringing moderate to occasionally heavy snowfall. 
+  Accumulating snowfall across the higher terrain will result in 
+  winter driving conditions along all mountain routes throughout 
+  the day today. 
+
+- A lull in snowfall is expected this evening into tonight, with
+  additional snow developing late tonight through Tuesday. Lake
+  enhanced snow is likely during this timeframe, mainly impacting
+  portions of Salt Lake and Utah Counties.  
+
+- A very cold airmass moves in behind the cold front bringing 
+  some of the coldest temperatures the forecast area has seen in 
+  multiple years Wednesday morning. Temperatures will run 10-15F 
+  below normal, with wind chills to as low as -30F in the northern
+  Utah mountains. 
+
+&&
+
+.DISCUSSION...The progression of a strong cold frontal boundary is
+well underway this morning, and is currently located along a line
+extending from central Millard County northeastward through
+central Duchesne County. On the Wasatch Front, the cold front
+initially outran the upper level dynamics, which allowed for a
+delayed onset of snowfall. However, as better dynamics align with
+this boundary as it progresses southward through the remainder of
+the afternoon and early evening, an expanded area of moderate to
+isolated heavy snowfall can be anticipated right along, and
+behind, the frontal boundary. 
+
+Though temperatures are currently above freezing south of the 
+frontal boundary, the strength of the cold front will bring 
+rapidly dropping temperatures which will help to quickly 
+transition precipitation type over to snow. As such, rapidly 
+dropping temperatures may allow for quick accumulations of snow on
+untreated roadways, bringing potentially rapid onset of winter 
+driving conditions. With current model guidance supportive of 
+~0.15-0.25in of precipitation and snow-to- liquid ratios rising 
+quickly to around 15:1, accumulations of 2-4 inches of snowfall 
+can be anticipated along the I-15 corridor from Fillmore southward
+through Cedar City, particularly on unpaved surfaces. 
+
+As this cold front exits the forecast area tonight and the parent
+shortwave trough departs southeast, overall large scale lifting
+mechanisms will cease across the area and help to bring a brief
+break in areawide snowfall. This break in precipitation will occur
+from north to south, with precipitation along the Wasatch Front
+ending mid- to late-afternoon today, then into the Cedar City area
+late this evening.
+
+Phase two of this large scale storm system is expected to push
+through the area starting early Tuesday morning as a shortwave
+trough rotates through the broad-scale longwave trough overhead.
+The large scale trough has acted to introduce much colder
+temperatures over the region while this secondary shortwave trough
+will introduce another influx of moisture alongside large scale
+support for ascent. As such, another round of snowfall is expected
+for the majority of Utah's mountains. In northern Utah, even
+colder temperatures will be introduced overhead which will help to
+destabilize the atmosphere. This, paired with relatively warm
+temperatures over the Great Salt Lake and aligned northwesterly
+flow, will bring strong potential for lake effect snowfall in the 
+Salt Lake Valley and northern Utah Valley from Tuesday morning
+through late Tuesday evening. With model support for 0.1-0.25in of
+SWE and current SLRs around 17:1-18:1, total snowfall potential
+looks to be around 2 to 4 inches for the aforementioned areas.
+These lake effect snow showers are likely to bring a greater
+impact, largely due to the already cold surface/ soil
+temperatures.
+
+This whole system departs the region through the day on Wednesday,
+allowing conditions to quickly stabilize as a ridge of high 
+pressure builds into the eastern Great Basin. This ridge of high 
+pressure will help to bring largely clear skies through much of 
+Thursday, however, a series of ejecting shortwave troughs from a 
+deeper longwave trough in the east Pacific is anticipated to 
+track through the northern Rockies/ northern Great Basin region 
+through the later half of the week/ over the weekend. There is 
+some uncertainty on just how robust this shortwave energy becomes,
+and how far south it progresses. In general, active weather
+bringing cooler and wetter conditions is expected to resume 
+across the northern half of the forecast area late Thursday
+forward, with these conditions being generally less favored in
+southern Utah. 
+
+
+&&
+
+.AVIATION...
+
+KSLC...A band of snow along a cold front passing through northern
+Utah is gradually tapering off in intensity early this afternoon,
+with IFR/MVFR conditions expected to become VFR after 19z. Dry 
+conditions prevail overnight before increasing cold northwesterly 
+flow Tuesday morning results in the development of a lake-enhanced
+snow band developing after around 15z. This band will bring 
+periods of IFR/LIFR CIGS/VIS through around 19z -- note that any 
+minor shift in the orientation of this band could minimize impact 
+to the terminal. Winds remain generally light out of the northwest
+through Tuesday morning, with increasing gusts after 21z Tue.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A snowband accompanying a cold 
+front passage is currently tracking through northern Utah and 
+southwest Wyoming early this afternoon. Conditions across these 
+areas will gradually improve through around 21-22z, with VFR 
+conditions developing for most terminals through the remainder of 
+the day. The front is expected to pick up intensity as it tracks 
+through central and southern Utah this afternoon, which will result 
+in IFR to LIFR conditions mainly for KCDC through roughly 21-02z. 
+This band quickly tapers off as it approaches the AZ border late 
+this afternoon. Winds across much of northern Utah and southwest 
+Wyoming will prevail out of the northwest into Tuesday, with 
+southwesterly winds across southern and eastern Utah switching 
+northwesterly behind the frontal passage this afternoon.
+
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 2 PM MST this afternoon for UTZ102-
+     104>106.
+
+     Winter Weather Advisory until 5 PM MST this afternoon for UTZ108-
+     110>113-117.
+
+     Winter Weather Advisory until 8 PM MST this evening for UTZ116-
+     122.
+
+     Winter Weather Advisory until 10 PM MST this evening for UTZ125.
+
+     Wind Advisory until 5 PM MST this afternoon for UTZ128-130-131.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Webber
+AVIATION...Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

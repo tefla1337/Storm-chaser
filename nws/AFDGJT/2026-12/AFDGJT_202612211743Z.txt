@@ -1,0 +1,119 @@
+FXUS65 KGJT 211743
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1043 AM MST Mon Dec 21 2026
+
+.KEY MESSAGES...
+
+- Winter weather impacts are expected this afternoon through
+  Tuesday. Hazardous travel conditions from slippery, snow-
+  covered roads combine with blowing snow to reduce visibility
+  at times.
+
+- The lowest temperatures of the season thus far are expected by
+  midweek, especially during the early hours Wednesday and
+  Thursday when temperatures are forecast to drop well below
+  zero in the higher elevation river valleys and basins.
+
+- More seasonable conditions return for the holiday weekend,
+  with the possibility of ice jam releases along area rivers.
+
+&&
+
+.DISCUSSION...
+Issued at 941 AM MST Mon Dec 21 2026
+
+WINTER WEATHER IMPACTS EXPECTED THROUGH TUESDAY:
+
+A deep upper-level trough and accompanying strong cold front will 
+move across the region from this afternoon into Tuesday, bringing 
+widespread snowfall and gusty winds. While southwesterly flow is 
+keeping daytime highs above normal today, conditions will shift 
+sharply once the front passes this evening. 
+
+Wind gusts of up to 50 mph are possible this afternoon and evening, 
+creating the threat of blowing snow and reduced visibility during 
+the Monday evening commute. Although the system has somewhat limited 
+moisture to work with, most of the central and southern Colorado 
+mountains can still expect 5 to 10 inches of snow, with locally 
+higher totals possible. The latest forecast also reflects expanded 
+coverage and increased snowfall amounts for several areas, including 
+the Grand Mesa, the Uncompahgre Plateau, and both the central and 
+southern Divide mountains.  
+
+Together, these conditions will make travel hazardous from this 
+afternoon into Tuesday morning, as slippery, snow-covered roads 
+combine with blowing snow to reduce visibility to less than a mile 
+at times. Plan accordingly and use caution if traveling during this 
+window. Beyond Tuesday morning, light snow will linger over the 
+higher terrain, with accumulations on the lighter side. 
+
+The aforementioned gusty winds will be most prominent this afternoon 
+ahead of the frontal passage. Most valley locations across eastern 
+Utah and western Colorado have a high likelihood (80% chance) 
+of seeing gusts exceeding 45 mph. Winds will generally subside 
+behind the front, but a strong push of cold air and ample 
+forcing could introduce the risk of snow squalls and banded 
+snowfall across western Colorado. 
+
+TEMPERATURES PLUNGE BY MID WEEK:
+ 
+Wednesday and Thursday morning lows will likely be the coldest 
+temperatures most places have seen this season. Guidance continues 
+to point towards morning lows well below zero for much of the high 
+country. Additionally, in our typical cold pool locations, such as 
+the Upper Yampa, Eagle, Taylor, and Upper Gunnison River valleys, I 
+bumped morning lows down even further towards the NBM 10th 
+percentile, as conditions will be favorable for those cold pools to 
+overperform, so to speak. Keep in mind, that the apparent 
+("feels like") temperature is showing values of 15 to 20 degrees
+below zero in most cold pool areas. Cold weather highlights may
+be necessary over the coming days, so continue to stay tuned to
+the forecast for updates. 
+
+CHRISTMAS WEEKEND OUTLOOK:
+
+Beyond Thursday, zonal flow will help to moderate temperatures 
+heading into the holiday weekend. Pulses of shortwave energy could 
+produce periods of light snow over the northern and central Colorado 
+mountains from time to time, but widespread winter weather impacts 
+do not look likely at this time. Warming temperatures will increase 
+the potential for ice jam releases on area rivers as early as Friday 
+with conditions remaining favorable through the weekend.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z TUESDAY/...
+Issued at 1024 AM MST Mon Dec 21 2026
+
+Winds will begin increasing to 10-20 kt with gusts up to 45 kt through
+the rest of the afternoon. Mid and upper level clouds have 
+begun to spread across the region ahead of the strong cold front
+that will sweep across the region from northwest to southeast 
+today. MVFR and IFR conditions develop this afternoon as a line
+of snow showers and strong gusty winds lower visibility and
+ceilings. Low clouds and fog are expected to persist into 
+Tuesday morning. We expect to see KASE, KEGE, and KRIL drop
+below ILS breakpoints in the next 3 hours with IFR/LIFR
+prevailing after 06z. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Wind Advisory until 5 PM MST this afternoon for COZ001-002.
+     Flash Flood Watch until 6 PM MST this evening for COZ008-010.
+     Wind Advisory until 8 PM MST this evening for COZ008-011-014-
+     020-021.
+     Winter Weather Advisory from 5 PM this afternoon to 5 PM MST 
+     Tuesday for COZ009-010-012-017>019.
+UT...Wind Advisory until 8 PM MST this evening for UTZ022-027-029.
+
+&&
+
+$$
+
+DISCUSSION...BS
+AVIATION...TGJT

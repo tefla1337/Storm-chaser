@@ -1,0 +1,143 @@
+FXUS65 KBOU 212051
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+151 PM MST Mon Dec 21 2026
+
+.KEY MESSAGES... 
+
+- Gusty winds this afternoon will weaken quickly after sunset.
+
+- Mountain snow to lead to difficult travel this evening through
+  Tue morning. Lighter snow expected for lower elevations, with
+  localized Tue morning commute impacts.
+ 
+- Much colder Tuesday through Thursday morning, with breezy
+  conditions leading to especially low wind chills Wednesday.
+
+- Turning milder Christmas Eve into Christmas, with breezy winds
+  in the mountains.
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1154 AM MST Mon Dec 21 2026
+
+Daytime mixing is finally supporting some tongues of breezier
+conditions across the lower elevations, though not without some
+sheltering. The peak has passed for our higher elevations, with
+the strongest gusts now lowering into the 45-60 mph range. The
+High Wind Warning has thus been cancelled for our northern
+foothills. With widespread humidity in the 12-18% range, the Red
+Flag Warnings across the plains and metro region remain on track.
+Winds regionwide will slacken considerably after sunset as the
+boundary layer decouples, but this will be shortlived in the
+plains given the arrival of a robust cold front late this evening.
+
+In the mountains, a few pre-frontal snow showers are already in
+place across the higher terrain, with a rapid uptick in snow
+expected this evening with the arrival of our cold front. Strong
+mid-level frontogenesis and ample QG lift support banded snowfall
+overnight into Tuesday morning, and with the DGZ depth nearing
+5,000 ft at times, snow ratios are likely to hover in the 15:1 to
+20:1 range during the bulk of the snowfall. Given the banding
+potential, there's some uncertainty in the location of the
+heaviest totals, but if one or two of these align with the I-70
+corridor it would make for especially complicated travel 
+conditions Tuesday morning. Have upped expected snowfall totals
+within our I-70 mountain corridor Advisory area to 5-10" given 
+the above parameters, with the understanding that location of 
+banding will strongly dictate whether certain spots fall closer to
+the lower or upper end of that range. Meanwhile, the front will
+sweep through the lower elevations tonight, bringing around a 
+40-degree temperature drop in 12 hours. The extent of low-level
+moisture is mixed in model cross-sections, and wind directions are
+not supportive of much upslope component outside of the southern
+foothills and Palmer Divide, so only a dusting to ~1.5" is 
+forecast for the majority of the Denver metro. Even then, the 
+timing of potential snow (generally coincident with the morning 
+rush hour) may lead to a slick and slow commute for many. With 
+enough of a NE component, there's a distinct "boom" scenario for 
+the southern foothills which, though low confidence, supported an 
+expansion of the Winter Weather Advisory with 3-7" accumulation 
+potential and morning commute impacts.
+
+Snow showers look to taper off Tuesday afternoon, although
+isolated to scattered light showers should continue mainly for
+areas along/south of I-70 in the mountains and near the Palmer
+Divide. As the surface low closes off to our southwest, a backdoor
+cold front will bring another enhancement of northerly flow late
+Tuesday into early Wednesday to the plains, and reinforce the cold
+airmass. A few model solutions suggest a slower progression of
+this low and thus a more favorable upslope pattern for the
+southern foothills and Palmer Divide, which could provide for a
+resurgence of snow showers in these areas Tuesday night.
+
+The cold temperatures and, after a brief lull Tuesday, the return
+of breezy conditions will dominate the picture midweek. Lows will
+bottom out Tuesday and Wednesday nights in the lower teens and
+single digits across the plains, and well below zero in our
+mountains, with notably colder wind chill values. Strong north
+winds Wednesday over the plains (gusts 40-50 mph) will make it
+feel particularly cold, with high firmly below freezing even in
+the afternoon. Strengthening high pressure west of the Rockies 
+will promote a significant increase in pressure gradients starting
+Wednesday and peaking Thursday, generating windy conditions in our
+mountains and making for particularly unpleasant wind chills for 
+the higher elevations, below -25 to -40F, along with a few light
+orographic snow showers Wednesday.
+
+Above-freezing temperatures return Christmas Eve with a more
+downlope/subsident pattern in place, and highs look to return to
+near or even slightly above normal come Christmas Day. Looking
+ahead at this weekend, strengthening zonal flow beneath a hefty
+jet could allow for increased moisture advection into the high
+country and return of some snow showers beginning late Friday,
+with largely dry conditions favored elsewhere.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Tuesday/...
+Issued at 1038 AM MST Mon Dec 21 2026
+
+There is uncertainty in the wind speed forecast through the day,
+especially for KDEN and KBJC. Decided to TEMPO the stronger gusts  
+for both terminals to account for this uncertainty. Higher 
+confidence exists for KAPA where we expect ~G35 KT through most of
+the day. Winds will die down as sunset approaches for all the 
+terminals with a southwesterly flow continuing. Recent guidance 
+has slightly delayed the arrival of the NNE winds with the cold 
+front tonight, but the front could arrive anytime between 5-7z. 
+Expect gusty NNE winds 25-30 KTS at KDEN and KAPA, and slighter 
+lighter winds at KBJC due to anticyclonically turning winds. 
+Behind the front lower ceilings will move in with lower scattered 
+clouds and a BKN layer around 7000-8000 ft in the overnight hours.
+
+By 10-11z, a 50% chance of light snow will bring a further drop 
+in ceilings down to 4000-6000 ft for the sites. Visibility should
+drop between 3-5SM with any heavier snowfall. We currently have 
+more confidence in light snow continuing for KBJC and KAPA Tuesday
+afternoon since they should see continuous upslope flow. KDEN may
+miss out on this potential, so a PROB30 is in place for now. 
+Expect winds tomorrow to continue a NNE flow for KDEN and KAPA 
+while KBJC may be a touch more northeasterly. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM this afternoon to 5 PM MST 
+Tuesday for COZ034.
+
+Winter Weather Advisory from 2 AM to 5 PM MST Tuesday for COZ036-
+037.
+
+Red Flag Warning until 6 PM MST this evening for COZ239-240-
+244>247-249.
+
+&&
+
+$$
+
+DISCUSSION...BRQ
+AVIATION...Schnell

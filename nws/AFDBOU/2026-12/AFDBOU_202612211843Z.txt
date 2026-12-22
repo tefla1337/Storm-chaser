@@ -1,0 +1,226 @@
+FXUS65 KBOU 211843
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1143 AM MST Mon Dec 21 2026
+
+.KEY MESSAGES... 
+
+- Strong winds of 50-80 mph are expected in the mountains and
+  foothills this morning and afternoon. Strongest gusts are
+  expected over the higher terrain of Boulder and Larimer
+  counties.
+
+- Windy (30-50 mph gusts) with elevated to critical fire weather
+  conditions today for the plains. A Red Flag Warning is in 
+  effect for the Denver metro and the east central CO plains.
+ 
+- A winter system affects Colorado starting tonight bringing much
+  colder air, banded snowfall for the high country, and light 
+  snowfall for the plains.
+
+- Cold temperatures continue through Thursday, with below zero 
+  wind chills for much of the area Thursday morning. 
+
+&&
+
+.UPDATE...
+Issued at 1006 AM MST Mon Dec 21 2026
+
+We're near the peak of the wind event for our foothills as of this
+writing, and are seeing the axis of strongest gusts begin to 
+shift more firmly east of the Peak-to-Peak Highway. Despite clear
+evidence of a stable layer in ACARS soundings earlier this 
+morning, the latest available are beginning to show some erosion 
+of that inversion. Wind profiles from Table Mountain indicate 
+winds remain true southwest near ridgetops, with positive wind 
+shear in place in the overtopping 100-200mb, thereby limiting 
+mountain wave enhancement. Peak gusts in the warned area have 
+ranged from 50-65 mph, and we anticipate little if any additional 
+strengthening. With this in mind, with evaluate trends over the 
+coming 1-3 hours and determine whether we can cancel the High Wind
+Warning early for our northern foothills.
+
+Many of the lower elevations have unsurprisingly remained quite
+sheltered thus far, but daytime mixing will support development of
+gusty winds shortly. Suspect most areas will stay closer to the
+30-40 mph range for peak gusts, with any stronger gusts being
+quite localized. Regardless, no changes planned to the current Red
+Flag Warnings, with humidity falling near or below criteria.
+
+UPDATE Issued at 253 AM MST Mon Dec 21 2026
+
+Have decided to issue a High Wind Warning for the nrn foothills 
+this morning through early this afternoon. Although the overall 
+setup isn't a classic high wind pattern, it's hard to ignore Hi 
+Res data which has been showing an axis of strong winds, across 
+Boulder and Larimer counties, later this morning thru the early 
+aftn hours. Wind gusts up to 80 mph will be possible in some areas
+mainly above 7000 feet.
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 1126 PM MST Sun Dec 20 2026
+
+Water vapor imagery shows an upper-level trough starting to move 
+into the western US at this hour. This trough will lead to several
+changes in our weather starting in the next few hours. There have
+only been minor changes to the wind forecast over the past 12-24 
+hours. If anything, there has been a slight increase in modeled W 
+to WSW 500-700 mb layer winds with the potential of 65-70 kts as 
+well as slightly less speed shear than in previous forecasts. 
+While the jet dynamics look to be rather messy, there could be a 
+brief few hour window of enhanced subsidence. Putting this all 
+together... the strongest winds are forecast to be in the early-
+to-mid morning Monday for the northern Front Range mountains and 
+higher foothills (Clear Creek and Gilpin counties and the highest 
+elevations of northern Jefferson, Boulder, and Larimer counties). 
+The gusty winds should then spread into the lower foothills and 
+plains by mid-to-late morning and into the early afternoon. A 
+short-fuse High Wind Warning could be needed for the highest 
+elevations on Monday if wind gusts do end up being on par with 
+what the 00z suite of high-resolution models are showing. We 
+remain hesitant about the areal extent of any wind gusts exceeding
+75 mph at this time. This is still expected to be a brute-force 
+wind event with little to no mountain wave amplification. 
+
+We remain most confident about locations above 8000 feet 
+(including the Peak to Peak highway) for the potential of wind 
+gusts of 60-75 mph or perhaps a bit stronger than that. 
+Uncertainty still remains for locations between 6000 to 8000 feet 
+as to just how strong the wind gusts could reach- our current 
+forecast calls for wind gusts of 50-70 mph in these locations. 
+Typically wind-prone areas along CO-93 and the southern foothills 
+could have wind gusts approaching 55-60 mph. Across the rest of 
+the plains, we expect wind gusts of 30-50 mph. In addition, from 
+the late morning and through much of the afternoon, relative 
+humidity values are forecast to dip into the teens for most of the
+Denver metro and east Central CO plains. The Red Flag Warning has
+been expanded to include Morgan County. See the Fire Weather 
+Discussion for more details. Monday is expected to be the last 
+well-above normal day this week with temperatures topping out in 
+the 60s once again.
+
+The well-advertised strong cold front pushes into our northwest 
+counties by mid-afternoon Monday bringing another round of breezy 
+winds. Banded snowfall with briefly heavy (blowing) snow is 
+expected to accompany the front due to strong 700 mb frontogenesis
+and steep lapse rates. This could cause difficult travel 
+conditions in the mountains including the I-70 mountain corridor 
+from late afternoon Monday through early Tuesday. SBCAPE continues
+to look rather unimpressive, so the risk for snow squalls is low.
+The front will then push onto the plains on Monday evening into 
+early Tuesday bringing the potential for light snowfall. A trace 
+to 2 inches of snowfall remains the forecast for most of the 
+Denver metro with snowfall of only up to one inch at most for the 
+eastern plains. Cross-sections show 2-3 km deep northeast/east 
+upslope flow for a good portion of the day on Tuesday following 
+the front. Western portions of the Denver metro are most favored 
+in this flow regime, so these areas could see slightly higher 
+snowfall totals. Recent guidance also shows the potential for QG 
+lift to continue for the area through the day on Tuesday. Thus, we
+have nudged up PoPs and QPF for Tuesday afternoon. The central 
+and southern high country is forecast to see 3-8 inches of snow 
+with some isolated higher amounts up to about 10 inches possible. 
+The Park Range will likely fall just shy of advisory criteria 
+with 2-4 inches expected there. The Winter Weather Advisory was 
+left unchanged from the previous package. High temperatures on 
+Tuesday will be near freezing for much of the urban corridor and 
+in the mid 30s for the rest of the plains. In the high country, 
+highs are forecast to mainly be in the single digits and teens.
+
+Wednesday will be the coldest day of the year so far with high 
+temperatures stuck in the 20s for the plains and ranging from -10 
+F to 10 F for most of the high country. Both Wednesday and 
+Thursday mornings will be quite chilly with lows in the upper 
+single digits to teens for the plains and from near zero to -20 F 
+for the high country including the high mountain valleys, which 
+could see the coldest readings. While this is still a few days 
+out, there is increasing confidence of gusty winds starting late 
+Wednesday and lasting through at least early Friday morning. These
+gusty winds could cause apparent temperatures in the high country
+to dip to near -30 F. There is rather strong agreement that flow 
+aloft will increase on Thursday through early Friday along with a
+strong pressure difference from GJT-DEN. This is likely to 
+translate into another period of high wind potential in the high 
+country and potential spreading into the adjacent plains.
+
+Brief ridging builds into the area on Thursday warming highs to 
+near-seasonable. Flow then should turn zonal on Friday with highs
+on the plains looking to warm into the mid to upper 40s. A 
+shortwave in the flow brings the next chance for light snow in the
+high country from Friday afternoon through early Saturday. 
+Ensemble guidance starts to diverge by Saturday with the potential
+for high temperatures to drop back to seasonable levels behind a 
+cold front.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Tuesday/...
+Issued at 1038 AM MST Mon Dec 21 2026
+
+There is uncertainty in the wind speed forecast through the day,
+especially for KDEN and KBJC. Decided to TEMPO the stronger gusts  
+for both terminals to account for this uncertainty. Higher 
+confidence exists for KAPA where we expect ~G35 KT through most of
+the day. Winds will die down as sunset approaches for all the 
+terminals with a southwesterly flow continuing. Recent guidance 
+has slightly delayed the arrival of the NNE winds with the cold 
+front tonight, but the front could arrive anytime between 5-7z. 
+Expect gusty NNE winds 25-30 KTS at KDEN and KAPA, and slighter 
+lighter winds at KBJC due to anticyclonically turning winds. 
+Behind the front lower ceilings will move in with lower scattered 
+clouds and a BKN layer around 7000-8000 ft in the overnight hours.
+
+By 10-11z, a 50% chance of light snow will bring a further drop 
+in ceilings down to 4000-6000 ft for the sites. Visibility should
+drop between 3-5SM with any heavier snowfall. We currently have 
+more confidence in light snow continuing for KBJC and KAPA Tuesday
+afternoon since they should see continuous upslope flow. KDEN may
+miss out on this potential, so a PROB30 is in place for now. 
+Expect winds tomorrow to continue a NNE flow for KDEN and KAPA 
+while KBJC may be a touch more northeasterly. 
+
+&&
+
+.FIRE WEATHER...
+Issued at 1126 PM MST Sun Dec 20 2026
+
+The Red Flag Warning was expanded to include Morgan County. 
+Relative humidity is forecast to drop as low as 13% with wind 
+gusts up to 40 mph in Morgan County. The rest of the Red Flag 
+Warning was left unchanged with the potential for wind gusts up to
+50 mph (or slightly stronger for far western portions of the 
+warning area). Relative humidity is forecast to drop to between 
+12% and 18% while the warning is in effect. Locations adjacent to 
+the watch- Weld County in particular- should have elevated to 
+near-critical fire weather conditions, but RH is likely to remain 
+just above 15%. Winds are forecast to lessen in the late afternoon
+to below thresholds. Elsewhere, gusty winds of 50-75 mph with 
+isolated higher wind gusts are forecast for the Front Range 
+mountains and foothills. Winds look to increase once again late 
+Wednesday through early Friday with the potential for at least 
+elevated fire weather concerns for the northern plains on Thursday
+afternoon.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM this afternoon to 5 PM MST 
+Tuesday for COZ034.
+
+High Wind Warning until 2 PM MST this afternoon for COZ035.
+
+Red Flag Warning until 6 PM MST this evening for COZ239-240-
+244>247-249.
+
+&&
+
+$$
+
+UPDATE...BRQ
+DISCUSSION...MV
+AVIATION...Schnell
+FIRE WEATHER...MV
