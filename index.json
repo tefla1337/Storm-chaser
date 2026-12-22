@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T22:11+00:00",
- "mb": 76.2,
+ "updated": "2026-12-22T23:11+00:00",
+ "mb": 78.7,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -137,6 +137,7 @@
   "flow/google_weathernext2_ensemble/2026122100.json": "d6b12c1067fefb41",
   "flow/google_weathernext2_ensemble/2026122112.json": "bdd27524c912f13a",
   "flow/google_weathernext2_ensemble/2026122200.json": "139e7573dcac051d",
+  "flow/google_weathernext2_ensemble/2026122212.json": "24799155c7180e94",
   "flow/ncep_aigefs025/2026121200.json": "d96b0e250de3c7b3",
   "flow/ncep_aigefs025/2026121212.json": "4ce2e69a1b90a88f",
   "flow/ncep_aigefs025/2026121300.json": "5849702e84df197d",
@@ -223,6 +224,12 @@
   "rrfs/2026122206/SCEC2.png": "6e390299736d8fad",
   "rrfs/2026122206/SMASS.png": "2243a9db862814ce",
   "rrfs/2026122206/STORM.png": "8502b146127c6b7f",
+  "rrfs/2026122218/CABTP.png": "9b48e928109aba0d",
+  "rrfs/2026122218/CO070.png": "27e5943081f75516",
+  "rrfs/2026122218/JHRV.png": "be3c459d8fc89c36",
+  "rrfs/2026122218/SCEC2.png": "2291eb0c68a3a824",
+  "rrfs/2026122218/SMASS.png": "8157fd3246f0468d",
+  "rrfs/2026122218/STORM.png": "70e8a32ee9fffc71",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -802,6 +809,7 @@
     "flow/google_weathernext2_ensemble/2026122100.json",
     "flow/google_weathernext2_ensemble/2026122112.json",
     "flow/google_weathernext2_ensemble/2026122200.json",
+    "flow/google_weathernext2_ensemble/2026122212.json",
     "flow/ncep_aigefs025/2026122006.json",
     "flow/ncep_aigefs025/2026122012.json",
     "flow/ncep_aigefs025/2026122100.json",
@@ -821,7 +829,8 @@
     "flow/nws/202612211217.json",
     "flow/nws/202612220017.json",
     "flow/nws/202612221217.json",
-    "rrfs/2026122206/JHRV.png"
+    "rrfs/2026122206/JHRV.png",
+    "rrfs/2026122218/JHRV.png"
    ],
    "why": {
     "ens/2026122000/GTFM.png": "issued",
@@ -852,6 +861,7 @@
     "flow/google_weathernext2_ensemble/2026122100.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122112.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122200.json": "cycle",
+    "flow/google_weathernext2_ensemble/2026122212.json": "cycle",
     "flow/ncep_aigefs025/2026122006.json": "issued",
     "flow/ncep_aigefs025/2026122012.json": "cycle",
     "flow/ncep_aigefs025/2026122100.json": "cycle",
@@ -871,7 +881,8 @@
     "flow/nws/202612211217.json": "cycle",
     "flow/nws/202612220017.json": "cycle",
     "flow/nws/202612221217.json": "cycle",
-    "rrfs/2026122206/JHRV.png": "cycle"
+    "rrfs/2026122206/JHRV.png": "cycle",
+    "rrfs/2026122218/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -917,6 +928,7 @@
     "flow/google_weathernext2_ensemble/2026122100.json",
     "flow/google_weathernext2_ensemble/2026122112.json",
     "flow/google_weathernext2_ensemble/2026122200.json",
+    "flow/google_weathernext2_ensemble/2026122212.json",
     "flow/ncep_aigefs025/2026122100.json",
     "flow/ncep_aigefs025/2026122106.json",
     "flow/ncep_aigefs025/2026122112.json",
@@ -947,7 +959,12 @@
     "rrfs/2026122206/CO070.png",
     "rrfs/2026122206/SCEC2.png",
     "rrfs/2026122206/SMASS.png",
-    "rrfs/2026122206/STORM.png"
+    "rrfs/2026122206/STORM.png",
+    "rrfs/2026122218/CABTP.png",
+    "rrfs/2026122218/CO070.png",
+    "rrfs/2026122218/SCEC2.png",
+    "rrfs/2026122218/SMASS.png",
+    "rrfs/2026122218/STORM.png"
    ],
    "why": {
     "ens/2026122100/CABTP.png": "issued",
@@ -974,6 +991,7 @@
     "flow/google_weathernext2_ensemble/2026122100.json": "issued",
     "flow/google_weathernext2_ensemble/2026122112.json": "cycle",
     "flow/google_weathernext2_ensemble/2026122200.json": "cycle",
+    "flow/google_weathernext2_ensemble/2026122212.json": "cycle",
     "flow/ncep_aigefs025/2026122100.json": "cycle",
     "flow/ncep_aigefs025/2026122106.json": "issued",
     "flow/ncep_aigefs025/2026122112.json": "cycle",
@@ -1004,7 +1022,12 @@
     "rrfs/2026122206/CO070.png": "cycle",
     "rrfs/2026122206/SCEC2.png": "cycle",
     "rrfs/2026122206/SMASS.png": "cycle",
-    "rrfs/2026122206/STORM.png": "cycle"
+    "rrfs/2026122206/STORM.png": "cycle",
+    "rrfs/2026122218/CABTP.png": "cycle",
+    "rrfs/2026122218/CO070.png": "cycle",
+    "rrfs/2026122218/SCEC2.png": "cycle",
+    "rrfs/2026122218/SMASS.png": "cycle",
+    "rrfs/2026122218/STORM.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
