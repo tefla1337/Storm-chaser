@@ -99,15 +99,30 @@ def test_pressure_centers_are_found_once_and_not_at_the_edge():
 def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
     out = pathlib.Path(tempfile.mkdtemp())
     (out / "flow.json").write_text('{"run": "last good"}')
-    real = am.flow, am.track, am.snow
+    real = am.flow, am.flow_ai, am.track, am.snow
     try:
         done = []
-        am.flow, am.track, am.snow = lambda *a: 1 / 0, lambda *a: done.append(0), lambda *a: done.append(1)
+        am.flow, am.flow_ai, am.track, am.snow = (lambda *a: 1 / 0,) + tuple(lambda *a, n=n: done.append(n) for n in range(3))
         with contextlib.redirect_stderr(io.StringIO()) as err:
             assert am.main(["--out", str(out)]) == 1
     finally:
-        am.flow, am.track, am.snow = real
-    assert done == [0, 1] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
+        am.flow, am.flow_ai, am.track, am.snow = real
+    assert done == [0, 1, 2] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
+
+
+def test_two_ensembles_compared():
+    f = am.FLOW
+    lat = np.arange(f["n"], f["s"] - 1e-6, -1.)[:, None]
+    lon = np.arange(f["w"], f["e"] + 1e-6, 1.)[None]
+    dip = lambda at: 5600 - 150 * np.exp(-((lon - at) / 8) ** 2 - ((lat - 43) / 10) ** 2)
+    norm, one = np.full((lat.size, lon.size), 5600.), np.full((lat.size, lon.size), 20.)
+    same = am.compare(dip(-130), dip(-130), one, one, norm)
+    assert same["match"] == 100 and same["low"] == [130, 130] and not same["clear"]
+    east = am.compare(dip(-130), dip(-122), one, one, norm)
+    assert east["low"] == [130, 122] and east["west"][1] < east["west"][0] < 0 and east["clear"] and east["match"] < 90
+    # a few meters is not called a difference, however little the members spread; no trough, no longitude
+    near = am.compare(norm + lat / 9, norm + lat / 9 - 10 * np.exp(-((lon + 115) / 8) ** 2), one * 0, one * 0, norm)
+    assert not near["clear"] and near["low"] == [None, None]
 
 
 if __name__ == "__main__":

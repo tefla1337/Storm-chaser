@@ -142,8 +142,41 @@ def brief(main):
     rec = path.with_name(path.stem + ".inputs.json")
     issued = json.loads(rec.read_text(encoding="utf-8")).get("issued_utc") if rec.exists() else None
     return {"day": path.stem, "issued": issued, "url": f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{path.name}",
-            "lead": lead(s[""]), "pmLead": lead(pm), "picture": pick("The big picture"), "radar": pick("On the radar"),
+            "lead": lead(s[""]), "pmLead": lead(pm), "picture": pick("The big picture"), "radar": pick("On the radar"), "rows": radar(pick("On the radar")),
             "fell": pick("What fell"), "regions": {k: {"am": pick(r["heading"]), "pm": region_part(pm, r["heading"])} for k, r in REGIONS.items()}}
+
+
+def overview(main, today, day):
+    """live/overview.md: {"overall", "ai", "aiDay", "aiRun"}. The overall text only on the day of the brief it restates, the notes on the
+    two European ensembles for two days (the page dates them). None where there is nothing current."""
+    p = main / "live" / "overview.md"
+    out = {"overall": None, "ai": None}
+    for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
+        m = re.fullmatch(r"(Overall|AI and regular European) \((\d{4}-\d\d-\d\d)(?:, run (\S+))?\)", h)
+        if h and not m:
+            raise ValueError(f"heading not understood: {h}")
+        if m and m[1] == "Overall" and m[2] == day:
+            out["overall"] = text
+        elif m and m[1] != "Overall" and 0 <= (today - dt.date.fromisoformat(m[2])).days <= 2:
+            out |= {"ai": text, "aiDay": m[2], "aiRun": m[3]}
+    return out
+
+
+def radar(text):
+    """The brief's "On the radar" bullets, `**when · where (Tier n): status** the rest`, taken apart so the page can set them as rows.
+    None if any bullet is written another way: the page then shows the section as it stands."""
+    out = []
+    for b in re.split(r"^- ", text, flags=re.M)[1:]:
+        m = re.match(r"\*\*(.+?) · (.+?)\*\*(.*)", re.sub(r"\s+", " ", b).strip())
+        if not m:
+            return None
+        where, _, status = m[2].partition(":")
+        t = re.fullmatch(r"(.+?),? \(?(Tier \d[^)]*(?:\(.*?\))?[^)]*)\)?", where)
+        call = re.match(r"(GO|WATCH|SKIP)\b[ ,.]*(.*)", status.strip())
+        rest, _, ask = re.sub(r"\*\*((?:Question|Still open)[^*]*?):?\*\*:?", "\0", m[3], count=1).partition("\0")
+        out.append({"when": m[1], "where": t[1] if t else where, "tier": t[2] if t else "", "call": call[1] if call else "",
+                    "status": (call[2] if call else status.strip()).rstrip("."), "text": rest.strip(" ,"), "ask": ask.strip()})
+    return out or None
 
 
 def our_calls(main, today):
@@ -220,13 +253,24 @@ def experts(main, now):
 
 # ------------------------------------------------------------------ models
 def fam_cum(j, text):
-    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only. text: the same run's
+    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only (or pinned to an inch by the steps around). text: the same run's
     pooled Min-Max tables where the site has them (Alta), else None."""
     out = {}
     for fam in ("gefs", "ecmwf"):
         ok = plausible(j, text, fam)
-        out[fam] = {x[:10]: [ok[x][0], flag == "overlap"] for x, flag in zip(j["times"], j["flags"][fam])
-                    if when(x).hour == 12 and ok[x][0] is not None}
+        good = [(i, ok[x][0]) for i, x in enumerate(j["times"]) if ok[x][0] is not None]
+        out[fam] = {}
+        for i, (x, flag) in enumerate(zip(j["times"], j["flags"][fam])):
+            if when(x).hour != 12:
+                continue
+            v, about = ok[x][0], flag == "overlap"
+            if v is None:
+                # A running total never falls, so a refused step lies between its accepted neighbours: used where they pin it to an inch
+                lo, hi = [q for k, q in good if k < i][-1:], [q for k, q in good if k > i][:1]
+                if lo and hi and abs(hi[0] - lo[0]) <= 1:
+                    v, about = round((lo[0] + hi[0]) / 2, 2), True
+            if v is not None:
+                out[fam][x[:10]] = [v, about]
     return out
 
 
@@ -271,7 +315,7 @@ def models(git, runs, now, problems, maps):
             head["nbm"] = {"run": fresh(when(j["run"]), 36)}
             for c, v in j["sites"].items():
                 for f, x in zip(j["frames"], v):
-                    if f["morning"] > today.isoformat():
+                    if c in SITES and f["morning"] > today.isoformat():     # the map file also has Snowbird, which has no other sources
                         put(c, f["morning"], nbm=x)
 
     def nbm_temps():
@@ -396,6 +440,7 @@ def build(main, git, now, maps):
             data[key] = empty
             problems.append({"what": key, "why": f"{type(e).__name__}: {e}"[:200]})
     part("brief", lambda: brief(main), None)
+    part("overview", lambda: overview(main, today, (data["brief"] or {}).get("day")), {"overall": None, "ai": None})
     part("calls", lambda: our_calls(main, today), (None, {}, []))
     part("decisions", lambda: decisions(main, today), {})
     part("experts", lambda: experts(main, now), {})
@@ -408,8 +453,8 @@ def build(main, git, now, maps):
             data["snow"][k] = {"run": j["run"], "mornings": [f["morning"] for f in j["frames"] if f["morning"] > today.isoformat()]}
         except (OSError, ValueError, KeyError) as e:
             problems.append({"what": f"snow map, {REGIONS[k]['name']}", "why": str(e)[:200]})
-    for name in ("flow", "track"):
-        what = {"flow": "flow map", "track": "storm track map"}[name]
+    for name in ("flow", "track", "compare"):
+        what = {"flow": "flow map", "track": "storm track map", "compare": "European AI ensemble"}[name]
         try:
             run = when(json.loads((maps / f"{name}.json").read_text())["run"])
             if name == "track":

@@ -35,6 +35,7 @@ const SNOWY = [
     [1.5, "#083a2c"],
   ];
 const VIEWS = {
+  near: { name: "Our resorts", lon: -109, lat: 41.2, w: 0.205, h: 0.165 },
   west: { name: "The West", lon: -112.5, lat: 40.5, w: 0.42, h: 0.34 },
   wide: { name: "Pacific to Plains", lon: -122, lat: 41, w: 0.62, h: 0.5 },
 };
@@ -114,6 +115,26 @@ const LAYERS = {
     key: ["<30 m", "30", "50", "75", "100", "130", "165+"],
   },
 };
+
+LAYERS.diff = {
+  name: "AI against physics",
+  unit: "m",
+  file: null,
+  says: "European AI ensemble minus the regular European ensemble, same run and hour. Blue: the AI has lower heights there, so more trough. Orange: higher, so more ridge. Solid lines are the regular ensemble, dashed lines the AI. Where the dashed line sits east of the solid one along a trough, the AI brings it in sooner.",
+  stops: [
+    [-1e9, "#08306b"],
+    [-120, "#1f5aa6"],
+    [-80, "#5f9bd0"],
+    [-50, "#a9cbe4"],
+    [-25, null],
+    [25, "#f8cfae"],
+    [50, "#ee9f62"],
+    [80, "#cf6a2c"],
+    [120, "#8a3b10"],
+  ],
+  key: ["-120", "-80", "-50", "-25", "same", "+25", "+50", "+80", "+120"],
+};
+const MODELS = { phys: { name: "European ensemble", file: "flow-" }, ai: { name: "European AI ensemble (AIFS)", file: "flow-ai-" } };
 
 const cache = {};
 const getJSON = (u) =>
@@ -327,26 +348,126 @@ function contourLines(v, nx, ny, z) {
   }
   return out;
 }
+/* Resorts: name, lon, lat. Colorado's sit too close for a name beside each dot, so their names stand in a column with lines. */
 const PLACES = [
-  ["Alta", -111.64, 40.58, -12, "right"],
-  ["Jackson", -110.87, 43.6, -12, "right"],
-  ["Colorado", -106.2, 39.6, 12, "left"],
-];
+    ["Alta", -111.638, 40.585],
+    ["Jackson", -110.87, 43.595],
+  ],
+  COLORADO = [
+    ["Steamboat", -106.744, 40.455],
+    ["Winter Park", -105.786, 39.873],
+    ["A-Basin", -105.876, 39.629],
+    ["Copper", -106.165, 39.479],
+    ["Snowmass", -106.95, 39.19],
+  ];
 
-function places(ctx, to, w) {
-  for (const [n, lo, la, dx, al] of PLACES) {
+/* each: name every Colorado resort, or only mark them and write "Colorado resorts" once. Returns the space the names take. */
+function places(ctx, to, w, each) {
+  const dot = (x, y, r) => {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 7);
+      ctx.fillStyle = "#c81673";
+      ctx.fill();
+      ctx.lineWidth = r > 4 ? 2 : 1.2;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke();
+    },
+    look = { fill: "#17132b", halo: "#fff" },
+    size = w > 520 ? 14 : 12,
+    P = COLORADO.map(([n, lo, la]) => [n, ...to(lo, la)]);
+  for (const [n, lo, la] of PLACES) {
     const [x, y] = to(lo, la);
-    const under = al === "left" && x > w - 90;
-    ctx.beginPath();
-    ctx.arc(x, y, 5, 0, 7);
-    ctx.fillStyle = "#c81673";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#fff";
-    ctx.stroke();
-    if (under) label(ctx, n, w - 6, y + 17, { size: 14, fill: "#17132b", halo: "#fff", align: "right" });
-    else label(ctx, n, x + dx, y, { size: 14, fill: "#17132b", halo: "#fff", align: al });
+    dot(x, y, 5);
+    label(ctx, n, x - 11, y, { size, align: "right", ...look });
   }
+  const edge = Math.max(...P.map((p) => p[1])),
+    mid = P.reduce((t, p) => t + p[2], 0) / P.length,
+    left = edge + 22;
+  ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+  /* On a phone's widest view the names would lie on the dots, so there they are named once, as a group. */
+  each &&= left + Math.max(...P.map((p) => ctx.measureText(p[0]).width)) + 4 < w;
+  if (each) {
+    P.forEach(([n, x, y], i) => {
+      const ty = mid + (i - 2) * (size + 3);
+      for (const [c, lw] of [
+        ["#fff", 3],
+        ["#c81673", 1.3],
+      ]) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(left - 4, ty);
+        ctx.strokeStyle = c;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      }
+      label(ctx, n, left, ty, { size, align: "left", ...look });
+    });
+  } else if (edge > w - 130) label(ctx, "Colorado resorts", w - 6, mid + 20, { size, align: "right", ...look });
+  else label(ctx, "Colorado resorts", edge + 10, mid, { size, align: "left", ...look });
+  for (const [, x, y] of P) dot(x, y, each ? 4 : 3);
+}
+/* Where the names above go, so that map numbers keep off them. */
+const placeRoom = (to) => [
+  ...PLACES.flatMap(([, lo, la]) => {
+    const [x, y] = to(lo, la);
+    return [
+      [x, y],
+      [x - 36, y],
+    ];
+  }),
+  ...COLORADO.flatMap(([, lo, la], i) => {
+    const [x, y] = to(lo, la),
+      [ex] = to(-105.786, 39.873),
+      [, m] = to(-106.3, 39.725);
+    return [
+      [x, y],
+      [ex + 40, m + (i - 2) * 16],
+      [ex + 80, m + (i - 2) * 16],
+    ];
+  }),
+];
+/* Shaded relief under a Lambert map: every canvas pixel reads the Web Mercator picture at its own place. */
+const terrain = (name) =>
+  (cache["t" + name] ||= new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = () => ok(null);
+    i.src = `assets/terrain-${name}.webp`;
+  }));
+async function relief(w, h, lonlat, box) {
+  const pic = await terrain("track");
+  if (!pic) return null;
+  const px = (cache.reliefPx ||= (() => {
+    const c = document.createElement("canvas");
+    c.width = pic.width;
+    c.height = pic.height;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.drawImage(pic, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data,
+      g = new Uint8Array(d.length / 4);
+    for (let i = 0; i < g.length; i++) g[i] = d[4 * i];
+    return g;
+  })());
+  const mer = (la) => Math.asinh(Math.tan((la * Math.PI) / 180)),
+    d = Math.min(2, devicePixelRatio || 1),
+    c = document.createElement("canvas");
+  c.width = Math.round(w * d);
+  c.height = Math.round(h * d);
+  const im = new ImageData(c.width, c.height),
+    top = mer(box.n),
+    kx = pic.width / (box.e - box.w),
+    ky = pic.height / (top - mer(box.s));
+  for (let y = 0, p = 0; y < c.height; y++)
+    for (let x = 0; x < c.width; x++, p += 4) {
+      const [lo, la] = lonlat(x / d, y / d),
+        i = Math.round((lo - box.w) * kx),
+        j = Math.round((top - mer(la)) * ky),
+        v = i >= 0 && j >= 0 && i < pic.width && j < pic.height ? px[j * pic.width + i] : 128;
+      im.data[p] = im.data[p + 1] = im.data[p + 2] = v;
+      im.data[p + 3] = 255;
+    }
+  c.getContext("2d").putImageData(im, 0, 0);
+  return c;
 }
 /* The storm track map: water by type, sea-level pressure and thickness from one ECMWF run. Returns what drawFlow returns. */
 async function drawTrack(cv, view, k, t) {
@@ -378,10 +499,11 @@ async function drawTrack(cv, view, k, t) {
     const [x, y] = P.to(lon, lat);
     return [w / 2 + x * S, h / 2 - y * S];
   };
-  const grid = (x, y) => {
-    const [lo, la] = P.from((x - w / 2) / S, (h / 2 - y) / S);
-    return [(lo - g.w) / g.step, (g.n - la) / g.step];
-  };
+  const lonlat = (x, y) => P.from((x - w / 2) / S, (h / 2 - y) / S),
+    grid = (x, y) => {
+      const [lo, la] = lonlat(x, y);
+      return [(lo - g.w) / g.step, (g.n - la) / g.step];
+    };
   /* Pixel -> grid position, kept until the canvas changes size or view. */
   const W = Math.ceil(w);
   if (cv.track?.id !== view + w) {
@@ -389,10 +511,11 @@ async function drawTrack(cv, view, k, t) {
       gx = new Float32Array(n),
       gy = new Float32Array(n);
     for (let p = 0; p < n; p++) [gx[p], gy[p]] = grid(p % W, (p / W) | 0);
-    cv.track = { id: view + w, gx, gy };
+    const box = { w: g.w, n: g.n, e: g.w + (g.nx - 1) * g.step, s: g.n - (g.ny - 1) * g.step };
+    cv.track = { id: view + w, gx, gy, hills: await relief(w, h, lonlat, box) };
   }
-  const { gx, gy } = cv.track;
-  ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
+  const { gx, gy, hills } = cv.track;
+  ctx.fillStyle = isDark() ? "#c9c6d4" : "#eae8ef";
   ctx.fillRect(0, 0, w, h);
   const wetAt = (a, b) => at(F.wet, g.nx, g.ny, a, b),
     snowy = (a, b) => at(F.snow, g.nx, g.ny, a, b) >= 0.5;
@@ -405,8 +528,16 @@ async function drawTrack(cv, view, k, t) {
         q = wetAt(gx[p], gy[p]);
       return q >= 0.01 && snowy(gx[p], gy[p]) === type ? q : NaN;
     });
-  polylines(ctx, lines.flowStates, to, "#5d5875b0", 0.9);
-  polylines(ctx, lines.flow, to, "#2a2540", 1.2);
+  if (hills) {
+    ctx.globalCompositeOperation = "hard-light";
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(hills, 0, 0, w, h);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+  polylines(ctx, lines.flowStates, to, "#fffc", 3);
+  polylines(ctx, lines.flowStates, to, "#4a4563", 1.2);
+  polylines(ctx, lines.flow, to, "#2a2540", 1.4);
   const px = (x, y) => to(g.w + x * g.step, g.n - y * g.step),
     seen = [];
   const draw = (z, lo, hi, step, look) => {
@@ -447,13 +578,10 @@ async function drawTrack(cv, view, k, t) {
     label(ctx, kind, x, y, { size: 28, weight: 800, fill: color, halo: "#fff", w: 6 });
     label(ctx, String(hpa), x, y + 21, { size: 13, fill: color, halo: "#fff" });
   }
-  for (const [, lo, la, dx] of PLACES) {
-    const [x, y] = to(lo, la);
-    seen.push([x, y], [x + 3 * dx, y]);
-  }
-  tag(F.msl, 940, 1060, 4, view === "west" ? [-120, -108, -100] : [-146, -128, -112, -100], iso);
-  tag(F.thick, 4800, 5940, 60, view === "west" ? [-116, -103] : [-138, -120, -104], cold);
-  places(ctx, to, w);
+  seen.push(...placeRoom(to));
+  tag(F.msl, 940, 1060, 4, { near: [-114, -108.5, -103], west: [-120, -108, -100], wide: [-146, -128, -112, -100] }[view], iso);
+  tag(F.thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
+  places(ctx, to, w, true);
   return {
     time: new Date(Date.parse(g.run) + F.h * 36e5),
     hour: F.h,
@@ -472,11 +600,13 @@ async function drawTrack(cv, view, k, t) {
 }
 
 /* The flow map: canvas, layer name, frame number (or the time to show) -> draws it. Returns read(x, y), the pointer's text. */
-async function drawFlow(cv, layer, k, at0) {
+async function drawFlow(cv, layer, k, at0, model = "phys") {
   const L = LAYERS[layer],
-    [g, extra, normal, lines] = await Promise.all([
-      getJSON("data/flow-height.json"),
-      L.file ? getJSON(`data/flow-${L.file}.json`) : null,
+    base = `data/${MODELS[model].file}`,
+    [g, extra, other, normal, lines] = await Promise.all([
+      getJSON(layer === "diff" ? "data/flow-ai-height.json" : base + "height.json"),
+      L.file ? getJSON(`${base}${L.file}.json`) : null,
+      layer === "diff" ? getJSON("data/flow-height.json") : null,
       getJSON("assets/normal500.json"),
       getJSON("assets/outline.json"),
     ]);
@@ -519,7 +649,19 @@ async function drawFlow(cv, layer, k, at0) {
   const usualAt = (x, y) => at(usual, normal.nx, normal.ny, (x + g.w - normal.w) / 2.5, (normal.n - g.n + y) / 2.5);
   let ek = extra ? extra.frames.findIndex((q) => q.h >= hour) : -1;
   const ev = ek >= 0 ? decode(extra, ek) : null;
-  const val = extra ? (x, y) => at(ev, extra.nx, extra.ny, x, y) : (x, y) => heightAt(x, y) - usualAt(x, y);
+  /* AI against physics: g is the AI ensemble, z2 the regular one at the same hour of the same run */
+  let z2 = null;
+  if (other) {
+    const q = other.run === g.run ? other.frames.find((f) => f.h === hour) : null;
+    if (!q) throw Error("the two ensembles are from different runs");
+    z2 = q.fine ||= finer(decode(other, other.frames.indexOf(q)), other.nx, other.ny);
+  }
+  const physAt = (x, y) => at(z2.v, z2.nx, z2.ny, 2 * x, 2 * y);
+  const val = extra
+    ? (x, y) => at(ev, extra.nx, extra.ny, x, y)
+    : z2
+      ? (x, y) => heightAt(x, y) - physAt(x, y)
+      : (x, y) => heightAt(x, y) - usualAt(x, y);
   ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
   ctx.fillRect(0, 0, w, h);
   paint(ctx, w, h, L.stops, (x, y) => {
@@ -529,22 +671,29 @@ async function drawFlow(cv, layer, k, at0) {
   polylines(ctx, lines.flowStates, to, "#5d587580", 0.7);
   polylines(ctx, lines.flow, to, "#2a2540", 1);
   const px = (gx, gy) => to(g.w + gx / 2, g.n - gy / 2);
-  for (let lev = 4800; lev <= 6000; lev += 60) {
-    ctx.beginPath();
-    contour(z.v, z.nx, z.ny, lev, (a, b, c, d) => {
-      ctx.moveTo(...px(a, b));
-      ctx.lineTo(...px(c, d));
-    });
-    ctx.strokeStyle = "#17132bd9";
-    ctx.lineWidth = lev === 5400 || lev === 5700 ? 2.4 : 1.1;
-    ctx.stroke();
+  for (const [q, color, dash] of z2
+    ? [
+        [z2, "#17132b", []],
+        [z, "#c81673", [7, 5]],
+      ]
+    : [[z, "#17132bd9", []]]) {
+    ctx.setLineDash(dash);
+    for (let lev = 4800; lev <= 6000; lev += z2 ? 120 : 60) {
+      ctx.beginPath();
+      for (const l of contourLines(q.v, q.nx, q.ny, lev)) l.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...px(...p)));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = z2 ? 1.8 : lev === 5400 || lev === 5700 ? 2.4 : 1.1;
+      ctx.stroke();
+    }
   }
+  ctx.setLineDash([]);
+  const zl = z2 || z;
   const seen = [];
   for (const lon of [-150, -132, -98])
     for (let j = 0; j < z.ny - 1; j++) {
       const i = (lon - g.w) * 2,
-        a = z.v[j * z.nx + i],
-        b = z.v[(j + 1) * z.nx + i];
+        a = zl.v[j * z.nx + i],
+        b = zl.v[(j + 1) * z.nx + i];
       for (let lev = 4800; lev <= 6000; lev += 120)
         if (a < lev !== b < lev) {
           const [x, y] = px(i, j + (lev - a) / (b - a));
@@ -554,7 +703,7 @@ async function drawFlow(cv, layer, k, at0) {
           }
         }
     }
-  places(ctx, to, w);
+  places(ctx, to, w, false);
   return {
     time: t,
     hour,
@@ -568,6 +717,8 @@ async function drawFlow(cv, layer, k, at0) {
         H = heightAt(a, b),
         v = val(a, b),
         off = Math.round(H - usualAt(a, b));
+      if (z2 && H === H)
+        return `<b>AI ${Math.abs(Math.round(v))} m ${v < 0 ? "lower" : "higher"}</b>AI ${Math.round(H / 10)} dam, regular ensemble ${Math.round(physAt(a, b) / 10)}`;
       return H !== H
         ? null
         : `<b>${Math.round(H / 10)} dam</b>${Math.abs(off)} m ${off < 0 ? "below" : "above"} normal${extra && v === v ? `<br>${L.name}: ${Math.round(v)} ${L.unit}` : ""}`;
@@ -590,21 +741,21 @@ const TOWNS = {
   ],
   wyoming: [["Driggs", -111.11, 43.723, -1]],
 };
-const CLOSE = { w: -107.75, e: -104.85, s: 38.75, n: 40.85 };
+const CLOSE = { colorado: { w: -107.75, e: -104.85, s: 38.75, n: 40.85 }, utah: { w: -112.2, e: -111.2, s: 40.43, n: 41.32 } };
+/* Labels on the Utah map, four of them within ten miles: where each resort is, then how far its label sits from it (in label heights
+   down, and which side). CLN carries our Alta/Snowbird number. The others are for the map only. */
+const WASATCH = [
+  ["Alta", -111.6335, 40.583, 1, 1.15, "CLN"],
+  ["Snowbird", -111.657, 40.5715, -1, 0.5],
+  ["Brighton", -111.586, 40.5985, 1, -0.05],
+  ["Solitude", -111.592, 40.62, -1, -1.6],
+  ["Snowbasin", -111.857, 41.21, 1, 0],
+];
 
 async function drawSnow(cv, region, first, last, ours, sites, close) {
-  const [g, lines, pic] = await Promise.all([
-    getJSON(`data/snow-${region}.json`),
-    getJSON("assets/outline.json"),
-    (cache["t" + region] ||= new Promise((ok) => {
-      const i = new Image();
-      i.onload = () => ok(i);
-      i.onerror = () => ok(null);
-      i.src = `assets/terrain-${region}.webp`;
-    })),
-  ]);
+  const [g, lines, pic] = await Promise.all([getJSON(`data/snow-${region}.json`), getJSON("assets/outline.json"), terrain(region)]);
   const mer = (la) => (Math.asinh(Math.tan((la * Math.PI) / 180)) * 180) / Math.PI,
-    v = region === "colorado" && close ? CLOSE : g;
+    v = (close && CLOSE[region]) || g;
   const w = cv.clientWidth,
     W = v.e - v.w,
     H = mer(v.n) - mer(v.s),
@@ -656,14 +807,25 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
   /* One line per resort, beside its outline: the name, and our most likely amount if we made a call for exactly these mornings. */
   const size = big ? 18 : 15,
     tall = size + 14;
-  for (const s of sites) {
-    const [x, y] = to(s.lon, s.lat),
+  const names = region === "utah" ? WASATCH.map(([name, lon, lat, side, down, code]) => ({ name, lon, lat, side, down, code })) : sites;
+  for (const s of names) {
+    const [x, at0] = to(s.lon, s.lat),
+      y = at0 + (s.down || 0) * (tall + 4),
       c = ours[s.code],
       text = c ? `${s.name}  ${+c.ml.toFixed(1)}"` : s.name;
     ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
     const wide = ctx.measureText(text).width + 18,
-      left = (!big && s.code === "CO070") || x + 20 + wide > w - 4,
-      bx = left ? x - 20 - wide : x + 20;
+      left = s.side ? s.side < 0 : (!big && s.code === "CO070") || x + 20 + wide > w - 4,
+      off = s.side ? (big ? 58 : 34) : 20,
+      bx = left ? x - off - wide : x + off;
+    if (s.side) {
+      ctx.beginPath();
+      ctx.moveTo(x, at0);
+      ctx.lineTo(left ? bx + wide : bx, y);
+      ctx.strokeStyle = "#17132b";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
     ctx.fillStyle = "#17132be6";
     ctx.beginPath();
     ctx.roundRect(bx, y - tall / 2, wide, tall, 6);

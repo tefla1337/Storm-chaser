@@ -9,7 +9,7 @@ Needs numpy, Pillow, shapely, scipy (for netCDF 3/4 reading: netCDF4) and networ
                  (NOAA PSL, NCEP/NCAR Reanalysis 1), so the flow map can show ridges and troughs as a difference
                  from normal. The forecast is ECMWF's; the two systems differ by a few metres, far below what is drawn.
 - terrain-<region>.webp  shaded relief for each map in app_maps.REGIONS (AWS terrain tiles), in Web Mercator, so
-                 app.js can lay the snow grid straight over it.
+                 app.js can lay the snow grid straight over it. terrain-track.webp: the same under the storm track map (sea flat).
 """
 import argparse
 import concurrent.futures as cf
@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from app_maps import FLOW, REGIONS  # noqa: E402
+from app_maps import FLOW, REGIONS, TRACK  # noqa: E402
 
 NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 LTM = "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/pressure/hgt.mon.ltm.1991-2020.nc"
@@ -103,7 +103,7 @@ def counties(r):
 
 SKI = "https://tiles.openskimap.org/geojson/ski_areas.geojson"
 RESORTS = {"colorado": ("Aspen Snowmass", "Copper Mountain", "Arapahoe Basin", "Steamboat Ski Resort", "Winter Park Resort"),
-           "utah": ("Alta Ski Area", "Snowbird"), "wyoming": ("Jackson Hole", "Grand Targhee")}
+           "utah": ("Alta Ski Area", "Snowbird", "Solitude Mountain Resort", "Brighton Resort", "Snowbasin Resort"), "wyoming": ("Jackson Hole", "Grand Targhee")}
 
 
 def resorts(k):
@@ -160,7 +160,9 @@ def normal(out):
 
 def terrain(out):
     from PIL import Image
-    for k, r in REGIONS.items():
+    for k, r in {**REGIONS, "track": {**TRACK, "tile_zoom": 6}}.items():
+        if (out / f"terrain-{k}.webp").exists():
+            continue                            # delete a picture to make it again
         z = r["tile_zoom"]
         n = 256 * 2 ** z
         px = lambda lon, lat: ((lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
@@ -177,9 +179,11 @@ def terrain(out):
                 big[(b - ty[0]) * 256:(b - ty[0] + 1) * 256, (a - tx[0]) * 256:(a - tx[0] + 1) * 256] = t
         oy, ox = ty[0] * 256, tx[0] * 256
         el = big[round(y0 - oy):round(y1 - oy), round(x0 - ox):round(x1 - ox)]
+        if k == "track":
+            el = np.maximum(el, 0)
         res = 156543 * math.cos(math.radians((r["n"] + r["s"]) / 2)) / 2 ** z
         gy, gx = np.gradient(el, res)
-        ex_ = 2.2
+        ex_ = 7 if k == "track" else 2.2       # a slope looks flatter the bigger the pixel
         sl, az, alt = np.arctan(ex_ * np.hypot(gx, gy)), math.radians(315), math.radians(45)
         asp = np.arctan2(gy, -gx)
         hs = np.clip(math.sin(alt) * np.cos(sl) + math.cos(alt) * np.sin(sl) * np.cos((math.pi / 2 - az) - asp), 0, 1)

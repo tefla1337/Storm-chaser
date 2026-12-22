@@ -4,6 +4,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -137,10 +138,13 @@ def fam(gefs, ecmwf, over=()):
 
 
 def test_utah_mornings_leave_out_what_the_scorer_would_refuse():
-    # 12Z steps are 1, 3, 5, 7. A missing end, and a fall below an earlier step, each cost the mornings that touch them.
-    cum = fam([0, 1, 2, 4.04, 5, None, 7, 8], [0, 1, 1, 3, 3, 2, 4, 5])
+    # 12Z steps are 1, 3, 5, 7. A missing end, and a fall below an earlier step, each cost the mornings that touch them,
+    cum = fam([0, 1, 2, 4.04, 5, None, 7, 8], [0, 1, 1, 3, 3, 2, 5, 6])
     assert ad.fam_mornings(cum) == {"2026-12-23": {"gefs": 3.0, "ecmwf": 2}}
     assert set(cum["ecmwf"]) == {"2026-12-22", "2026-12-23", "2026-12-25"}
+    # unless the steps on both sides pin it to an inch: Copper's European line, Dec 27 2026
+    cum = fam([0, 1, 2, 4, 5, 6, 7, 8], [0, 1, 1, 3, 3, 2.5, 3.6, 5])
+    assert cum["ecmwf"]["2026-12-24"] == [3.3, True] and ad.fam_mornings(cum)["2026-12-24"] == {"gefs": 2, "ecmwf": .3, "about": True}
 
 
 def test_overlapping_lines_are_one_number_marked_as_such():
@@ -148,11 +152,37 @@ def test_overlapping_lines_are_one_number_marked_as_such():
     assert got == {"2026-12-23": {"gefs": 3, "ecmwf": 3, "about": True, "one": True}, "2026-12-24": {"gefs": 2, "ecmwf": 1, "about": True}}
 
 
+def test_radar_bullets_become_rows_or_stay_as_they_are():
+    got = ad.radar("""- **Tue 12/22 · Colorado (Tier 3): GO, under way.** Winter Park, ~6". Verify Thursday.
+- **Sat 12/26 · Steamboat (Tier 3): possible soft refresh**, ~5" summit.
+- **Dec 24–26 · Jackson, Tier 2 (or Tier 1) heads-up:** a storm. **Question:** is it free?
+- **~Dec 31 · Colorado (and maybe Jackson):** the next storm""")
+    assert [(r["when"], r["where"], r["tier"], r["call"], r["status"]) for r in got] == [
+        ("Tue 12/22", "Colorado", "Tier 3", "GO", "under way"), ("Sat 12/26", "Steamboat", "Tier 3", "", "possible soft refresh"),
+        ("Dec 24–26", "Jackson", "Tier 2 (or Tier 1) heads-up", "", ""), ("~Dec 31", "Colorado (and maybe Jackson)", "", "", "")], got
+    assert got[1]["text"] == '~5" summit.' and (got[2]["text"], got[2]["ask"]) == ("a storm.", "is it free?")
+    assert ad.radar("- plain words\n") is None and ad.radar("") is None
+    for p in sorted((ROOT / "live" / "briefs").glob("2026-12-??.md"))[-5:]:         # no word of a real bullet goes missing
+        text = ad.sections(p.read_text(encoding="utf-8")).get("On the radar", "")
+        rows = ad.radar(text)
+        words = lambda t: set(re.findall(r"[\w'’~–/°]+", t)) - {"Question", "Still", "open", "from", "Thursday"}
+        assert rows and words(text) <= words(" ".join(v for r in rows for v in r.values())), p
+
+
+def test_overview_drops_off_when_it_is_old():
+    d = temp_main()
+    (d / "live" / "overview.md").write_text("intro\n\n## Overall (2026-12-22)\nFine.\n\n## AI and regular European (2026-12-21, run 2026-12-21T12:00Z)\nClose.\n")
+    day = dt.date(2026, 12, 22)
+    assert ad.overview(d, day, "2026-12-22") == {"overall": "Fine.", "ai": "Close.", "aiDay": "2026-12-21", "aiRun": "2026-12-21T12:00Z"}
+    assert ad.overview(d, dt.date(2026, 12, 24), "2026-12-24") == {"overall": None, "ai": None}
+    assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
+
+
 def test_old_model_runs_are_named_not_shown():
     d = pathlib.Path(tempfile.mkdtemp())
     for k in ad.REGIONS:
         (d / f"snow-{k}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z", "frames": [{"morning": "2026-12-23"}], "sites": {"CLN": [3.0]}}))
-    for name in ("flow", "track"):
+    for name in ("flow", "track", "compare"):
         (d / f"{name}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
     data = ad.build(ROOT, NoGit(), NOW, d)
     why = {p["what"]: p["why"] for p in data["problems"]}
@@ -163,7 +193,7 @@ def test_missing_models_are_named_and_the_real_log_still_reads():
     data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()))
     named = [p["what"] for p in data["problems"]]
     assert not set(named) & set(ad.OURS), named
-    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map", "storm track map"} <= set(named)
+    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map", "storm track map", "European AI ensemble"} <= set(named)
     assert data["brief"]["lead"] and data["brief"]["picture"] and all(s["fell"]["stake"] and s["mornings"] == [] for s in data["sites"].values())
     json.dumps(data)
 

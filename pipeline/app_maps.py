@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Map data for the web app: the European ensemble's large-scale flow, and NBM snowfall around our resorts.
 
-Usage: python3 pipeline/app_maps.py --out DIR [--only flow|track|snow] [--force]      (needs numpy and pygrib)
+Usage: python3 pipeline/app_maps.py --out DIR [--only flow|ai|track|snow] [--force]      (needs numpy and pygrib)
 Run by .github/workflows/app.yml. Writes small number grids, never pictures; app/app.js draws them. A file whose run is
 already the newest is left alone, so an hourly check costs a few index requests. Each part writes its files only once
 everything it needs has been read: a failed part leaves the last good files, and the page prints each run's age.
@@ -12,6 +12,15 @@ the Google mirror. The newest 00z or 12z run whose 15-day file is posted (06z an
   spread  standard deviation of the members' 500 hPa height, m
   jet     ensemble-mean 250 hPa wind speed, kt
   wet     share of members with 5 mm (0.2") or more of water in the 24 h ending then, % (first frame: hour 24)
+DIR/flow-ai-<layer>.json: the same four layers from ECMWF's AI ensemble (AIFS ENS, 51 members, open data, CC BY 4.0), every 24 h,
+always the same run as flow.json so the two can be compared. ECMWF posts no 500 hPa mean for it: mean and spread are ours, from
+the 51 members (about 0.75 GB read a run, nothing kept).
+DIR/compare.json: AI minus physics for each of those days ("days"), for the page and for the scan's commentary:
+  match   how alike the two patterns are, 0-100: correlation of their departures from normal, 170 W-100 W, 25-60 N, area weighted
+  west    average 500 hPa height over the West (125-104 W, 36-49 N) against normal, m: [physics, AI]
+  clear   true where the West's gap is more than twice its sampling error (each spread / sqrt 51, both ensembles)
+  low     where the deepest departure below normal sits, degrees W, 165-95 W, averaged over 36-50 N: [physics, AI]; null where nothing
+          is 30 m or more below normal
 DIR/track.json: the storm track, from ECMWF's single high-resolution run (IFS, not the ensemble; open data, CC BY 4.0), newest
 00z or 12z run posted to hour 360, every 6 h. Each frame has
   b   one byte a point (0.25 degree): the water that fell in the 6 h ending then, as round(80 * sqrt(inches)), at most 127, plus
@@ -53,11 +62,15 @@ REGIONS = {
 }
 MORNINGS = 10
 EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-ep"
+ECAI = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/aifs-ens/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-{t}"
+AI_HOURS = list(range(0, 361, 24))
 EC1 = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/oper/{d:%Y%m%d%H}0000-{f}h-oper-fc"
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
 UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
-SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
+NORMAL = pathlib.Path(__file__).resolve().parents[1] / "app" / "assets" / "normal500.json"
+MORE = {"SNOWBIRD": {"lat": 40.56914, "lon": -111.65852}}        # its snow station (obs.json), for the map and table only: no call is made there
+SITES = MORE | {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
 
 
 def get(url, span=None, tries=4):
@@ -187,6 +200,121 @@ def flow(out, now, force):
         (out / f"flow-{name}.json").write_text(json.dumps({**head, "delta": name == "height", "frames": frames[name]}, separators=(",", ":")))
     (out / "flow.json").write_text(json.dumps({**head, "hours": FLOW_HOURS, "source": "ECMWF IFS ensemble, open data, CC BY 4.0"}))
     print("flow: wrote", iso(run))
+
+
+# ------------------------------------------------------------------ AI ensemble beside the physics one
+def ai_step(run, h):
+    """One hour of AIFS ENS -> (hour, 500 hPa mean, spread, 250 hPa wind in kt, wet share or None) on the FLOW grid."""
+    import numpy as np
+    spans = []
+    for t in ("cf", "pf"):
+        base = ECAI.format(d=run, f=h, t=t)
+        for line in (get(base + ".index") or b"").decode().splitlines():
+            r = json.loads(line)
+            if r["param"] == "z" and r.get("levelist") == "500":
+                spans.append((base + ".grib2", (r["_offset"], r["_offset"] + r["_length"] - 1)))
+    if len(spans) != 51:
+        raise RuntimeError(f"AIFS hour {h}: {len(spans)} of 51 members")
+
+    def field(b):
+        v, lat, lon, g = grib(b)
+        if dt.datetime(g.year, g.month, g.day, g.hour, tzinfo=UTC) != run or g.endStep != h:
+            raise ValueError(f"AIFS hour {h}: a field from another run or hour")
+        return crop(v, lat, lon)
+    with cf.ThreadPoolExecutor(8) as ex:
+        z = np.stack([field(b) for b in ex.map(lambda s: get(*s), spans)]) / 9.80665
+    f, more = 240 if h <= 240 else 360, {}
+    base = ECAI.format(d=run, f=f, t="ep")
+    index = [json.loads(x) for x in (get(base + ".index") or b"").decode().splitlines()]
+    # The file is three joined together and its index starts again from 0 at each (seen Dec 22 2026), so count the lengths instead
+    end = 0
+    for r in index:
+        at, end = end, end + r["_length"]
+        k = {("ws", "250", "em", str(h)): "jet", (WET, None, "ep", f"{h - 24}-{h}"): "wet"}.get((r["param"], r.get("levelist"), r["type"], r["step"]))
+        if k:
+            b = get(base + ".grib2", (at, end - 1))
+            if b[:4] != b"GRIB" or b[-4:] != b"7777":
+                raise ValueError(f"AIFS hour {h}: {r['param']} is not where the index says")
+            if (name := grib(b)[3].shortName) != r["param"]:
+                raise ValueError(f"AIFS hour {h}: found {name}, wanted {r['param']}")
+            more[k] = field(b)
+    if "jet" not in more or ("wet" not in more and h):
+        raise RuntimeError(f"AIFS hour {h}: no wind or water shares")
+    return h, z.mean(0), z.std(0), more["jet"] * 1.943844, more.get("wet")
+
+
+def unpack(g, k):
+    """Frame k of a packed grid (dict as written) -> array, as app/maps.js reads it."""
+    import numpy as np
+    b = base64.b64decode(g["frames"][k]["b"])
+    if g.get("delta"):
+        return np.cumsum(np.frombuffer(b, "<i2").reshape(g["ny"], g["nx"]), axis=1).astype("f8")
+    return np.frombuffer(b, "u1").reshape(g["ny"], g["nx"]).astype("f8")
+
+
+def usual(t):
+    """1991-2020 average 500 hPa height on the FLOW grid for time t, between mid-months, as app/maps.js does it."""
+    import numpy as np
+    n = json.loads(NORMAL.read_text())
+    m = t.month - 1 + (t.day - 15) / 30.4
+    i, f = math.floor(m), m - math.floor(m)
+    a, b = (np.array(n["months"][(i + k) % 12], "f8").reshape(n["ny"], n["nx"]) for k in (0, 1))
+    c = a + (b - a) * f
+    y = (n["n"] - np.arange(FLOW["n"], FLOW["s"] - 1e-6, -1.)) / 2.5
+    x = (np.arange(FLOW["w"], FLOW["e"] + 1e-6, 1.) - n["w"]) / 2.5
+    j, k = np.clip(y.astype(int), 0, n["ny"] - 2), np.clip(x.astype(int), 0, n["nx"] - 2)
+    p, q = (y - j)[:, None], (x - k)[None]
+    return (c[j][:, k] * (1 - q) + c[j][:, k + 1] * q) * (1 - p) + (c[j + 1][:, k] * (1 - q) + c[j + 1][:, k + 1] * q) * p
+
+
+def compare(phys, ai, sp, sa, norm):
+    """One day of compare.json from two mean heights, their spreads and the normal, all on the FLOW grid (header)."""
+    import numpy as np
+    lat = np.arange(FLOW["n"], FLOW["s"] - 1e-6, -1.)[:, None] * np.ones(phys.shape[1])
+    lon = np.arange(FLOW["w"], FLOW["e"] + 1e-6, 1.)[None] * np.ones(phys.shape)
+    w = np.cos(np.radians(lat))
+    a, b = phys - norm, ai - norm
+    m = (lon >= -170) & (lon <= -100) & (lat >= 25) & (lat <= 60)
+    u, v = (x[m] - np.average(x[m], weights=w[m]) for x in (a, b))
+    r = (w[m] * u * v).sum() / math.sqrt((w[m] * u * u).sum() * (w[m] * v * v).sum())
+    q = (lon >= -125) & (lon <= -104) & (lat >= 36) & (lat <= 49)
+    west = [float(np.average(x[q], weights=w[q])) for x in (a, b)]
+    # members move together across the box, so its sampling error is taken as large as one point's
+    err = math.sqrt(sum(float(np.average(s[q] ** 2, weights=w[q])) for s in (sp, sa)) / 51)
+    low = []
+    rowsel, col = (lat[:, 0] >= 36) & (lat[:, 0] <= 50), (lon[0] >= -165) & (lon[0] <= -95)
+    for x in (a, b):
+        band = x[rowsel][:, col].mean(0)
+        low.append(int(-lon[0][col][int(band.argmin())]) if band.min() <= -30 else None)
+    return {"match": max(0, round(100 * r)), "west": [round(x) for x in west], "clear": abs(west[1] - west[0]) > max(15, 2 * err), "low": low}
+
+
+def flow_ai(out, now, force):
+    phys = {k: json.loads((out / f"flow-{k}.json").read_text()) for k in ("height", "spread")}
+    run = dt.datetime.strptime(phys["height"]["run"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+    if old_run(out / "compare.json") == iso(run) and not force:
+        print("ai: already has", iso(run))
+        return
+    with cf.ProcessPoolExecutor(4) as ex:
+        got = [f.result() for f in [ex.submit(ai_step, run, h) for h in AI_HOURS]]
+    frames, days = {k: [] for k in ("height", "spread", "jet", "wet")}, []
+    at = {f["h"]: i for i, f in enumerate(phys["height"]["frames"])}
+    for h, z, s, jet, wet in got:
+        if not 4300 < z.min() < z.max() < 6100:
+            raise ValueError(f"AIFS 500 hPa height out of range at {h} h")
+        frames["height"].append({"h": h, "b": pack_delta(z)})
+        frames["spread"].append({"h": h, "b": pack8(s, 1)})
+        frames["jet"].append({"h": h, "b": pack8(jet, 1)})
+        if wet is not None:
+            frames["wet"].append({"h": h, "b": pack8(wet, 1)})
+        t = run + dt.timedelta(hours=h)
+        if h:
+            days.append({"h": h, "t": iso(t), **compare(unpack(phys["height"], at[h]), z, unpack(phys["spread"], at[h]), s, usual(t))})
+    head = {k: phys["height"][k] for k in ("run", "w", "n", "dx", "dy", "nx", "ny")} | {"made": iso(now)}
+    for k, f in frames.items():
+        (out / f"flow-ai-{k}.json").write_text(json.dumps({**head, "delta": k == "height", "frames": f}, separators=(",", ":")))
+    (out / "compare.json").write_text(json.dumps({"run": iso(run), "made": iso(now), "days": days}, separators=(",", ":")))
+    print("ai: wrote", iso(run))
 
 
 # ------------------------------------------------------------------ storm track
@@ -384,13 +512,13 @@ def snow(out, now, force):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--only", choices=("flow", "track", "snow"))
+    ap.add_argument("--only", choices=("flow", "ai", "track", "snow"))
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     bad, now = [], dt.datetime.now(UTC)
-    for name, f in (("flow", flow), ("track", track), ("snow", snow)):
+    for name, f in (("flow", flow), ("ai", flow_ai), ("track", track), ("snow", snow)):
         if a.only in (None, name):
             try:
                 f(out, now, a.force)
