@@ -1201,7 +1201,8 @@ the existing RRFS rows use. The Utah chart posts about 5 h after the run, about 
 **So this is a morning-before forecast, not a night-before one:** no single later run covers a 24 h report. At the
 05:00 sites in standard time it is also later than the morning brief usually has: the 12z chart lands as the scan runs, 5 h
 into the 24 h, so there a pass speaks for the afternoon look. The same table from the 06z run (f07 to f30), the one the morning
-brief does have, is printed for those sites as a description. A missing run or hour gives no row, never an older run.
+brief does have, is printed as a description, on the
+main table's site-mornings where the 06z U, N and H also exist. A missing run or hour gives no row, never an older run.
 
 **Sites.** Alta (Collins), Jackson (Rendezvous Bowl), Steamboat (summit), Arapahoe Basin, Copper: the primary stake in `obs.json`,
 on a counted report. Winter Park and Snowmass have no confirmed report clock and join, from that day on, when one is entered.
@@ -1220,7 +1221,8 @@ ones (a wet chart may be likelier to fail).
 
 **Votes.** A storm is a run of consecutive mornings in one region (Utah, Jackson, Colorado) on each of which any member that
 exists (U, N or H at the resort point) says 3"+ at one of its sites. Unlike the scorecard's storms, reports play no part. **Runs are
-drawn before incomplete rows are dropped**, so a lost chart never splits a storm in two; a storm with no complete row casts no vote.
+drawn before incomplete rows are dropped**, so a lost chart splits a storm only when it alone would have said 3"+ that morning; a storm with no selected row (complete, and
+3"+ itself) casts no vote.
 Each storm casts one vote per pair, the majority of its selected rows that are not tied; "closer" is the smaller absolute error,
 unrounded; an even split is no vote.
 **Joined count.** One weather system can vote in two regions (Nov 1 to Dec 22: 27 region storms, 13 runs of dates), so the P below is
@@ -1237,10 +1239,11 @@ median absolute error, mean forecast and mean report, by region.
 **Limits to carry.** U and H are read from a run's first hour in standard time at the 05:00 sites and from hour 6 elsewhere, so they may
 differ by site and season (§10); NBM already takes in HRRR, so H and N are not independent.
 
-**When it is read, and what counts.** Until a look is due, the page prints counts only: rows, storms, and rows lost by reason.
-No error, vote or tie count. Two looks, no more:
-- **Look 1:** the first 10th of a month (reports through the 9th) with 30+ storms that have a complete row.
-- **Look 2:** Apr 30 2027, whatever the count. If look 1 is not reached before then, this is the only look.
+**When it is read, and what counts.** Until a look is due, the page prints counts (rows, storms, rows lost by reason) and the forecast
+means named above, no more. No error, vote or tie count. Two looks, no more:
+- **Look 1:** the first 10th of a month (reports through the 9th) with 30+ storms that have a selected row; a storm still going
+  counts with its rows so far.
+- **Look 2:** Apr 30 2027 (reports through that morning), whatever the count. If look 1 is not reached before then, this is the only look.
 - **A pass of pair 1 at look 1, either way, is final** and fixes the outcome, pair 3's result at that look included; look 2 is then a
   description. Otherwise look 2 decides every pair.
 - **A pair passes** at a look with 20+ non-tied votes and exact two-sided P under 0.025 (half of 0.05, for two looks) and the
@@ -1253,7 +1256,7 @@ No error, vote or tie count. Two looks, no more:
 7, Jackson 10), about 15 a month; charts start on Dec 14, and some mornings lose a chart, a report or a tie. At 10 to 12
 usable storms a month, 30 come in about mid-March, so **the first look is likely the Mar 10 or Apr 10 review**, and look 2
 has about 45. Power: if the mix truly wins 60% of storms, a pass is unlikely this season (about 1 in 7 at 45 votes); at 70%, about 3 in 5; at
-80%, nearly certain. "Not shown" is therefore a likely answer even to a real, modest gain, and is never read as "no use".
+80%, nearly certain; the joined count can only lower these. "Not shown" is therefore a likely answer even to a real, modest gain, and is never read as "no use".
 
 **Outcomes, first match wins; each is a proposal to Aybars, none edits a brief.** Until pair 1 passes or look 2 is done there is none.
 1. *Pair 1 passes for UN.* Proposal: next-morning amounts at these sites start from UN, or from UHN if
@@ -1276,7 +1279,7 @@ downloads a day, refilled from NOAA's archive back to Dec 14; the storm of Dec 2
 **Built in** a new `pipeline/utah_rrfs_score.py` with its own page on `obs` (`latest/utah-rrfs.md`); it changes no existing row, table
 or ledger. **Tests first:** a January Copper morning sums N's hours f01 to f24 of the 12z run, a daylight-time one the 06z run's f06 to f29, Alta f06
 to f29; a missing hour, an unverified chart or an uncounted report drops the row from every member; membership does not change
-when the report does; a storm of win, tie, win is one vote; a storm with its middle chart lost is one vote; a joined tie blocks a pass; before a look the page holds no error or vote; on each look's date the outcome
+when the report does; a storm of win, tie, win is one vote; a storm with its middle chart lost, N still 3"+, is one vote; a joined tie blocks a pass; before a look the page holds no error or vote; on each look's date the outcome
 list returns one outcome for every combination of passes, and a look 1 pass is not undone at look 2.
 **Done when:** the outcome (pair 1's pass at look 1, or look 2) is written up in `research/backtest.md`, or Aybars drops it.
 
