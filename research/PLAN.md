@@ -1477,7 +1477,7 @@ the index of the *cold* other-flow days (-10 C or colder), both against the same
 other flows. **When it can block:** when the cold other-flow days come from 20+ storms in the test winters (the same 20 any comparison
 here needs). **What blocks:** 1.00 or less; the result is then "not shown". Above 1.00 it lifts nothing: the wording stays the package's.
 
-**Not blind to:** the three seasons' storm counts; the published, not-by-flow NBM results quoted in §8 to §10; the playbook cards
+**Not blind to:** the storm counts (three winters when the design was fixed, all five when the rules set after review were); the published, not-by-flow NBM results quoted in §8 to §10; the playbook cards
 behind the claims. No by-flow result was opened. No forecast was set beside a report.
 
 **What is compared.** One row is one site and one report morning, Nov 15 to Apr 15.
@@ -1495,7 +1495,7 @@ behind the claims. No by-flow result was opened. No forecast was set beside a re
   the same comparison days, so their results are not independent.
 - **Size cutoff: NBM says 1"+.** Chosen on NBM's call, never on what fell, and on counts alone: at 3"+ the Alta claims have 16 and 13
   storms in three winters, too few. In inches, not the 0.10" of water the first counts used, because the brief's number is snow. The same
-  figure at 3"+ is printed as a description.
+  figure at 3"+ is printed beside it and can block a pass (rule 3f).
 
 **The Bowl's hours (set after review).** Its source does not state them. Checked with reports and hourly gauge water only (gauge clock
 turned to MST, Nov 15 to Apr 15, 2021-22 to 2025-26): slide a 24 h window along the gauge and see where it matches the report best.
@@ -1551,18 +1551,42 @@ brings all its days, claim and other-flow alike.
 **Four claims together.** One in twenty is the usual allowance for a lucky pass. It is split four ways (5% ÷ 4 = 1.25% each) and stays split four
 ways however many turn out too thin. The page says claims tried, too thin and passed. A pass on one says nothing about the others.
 
-**What a pass allows: a proposal to Aybars, no more.** The proposal is that this flow may be named as a reason to go above NBM (below it, for A3)
+**What a pass allows: a proposal to Aybars, no more.** The proposal is that this flow (for A1, a cold northwest day) may be named as a reason to go above NBM (below it, for A3)
 at that site, under the card quoted above. No multiplier. The card would stay `expert`, with the result beside it; it
 could reach `working` only if it also meets `ROADMAP.md` §3's stricter winter bar (three winters of 10+ claim days from 3+ storms, none of *those* winters
-pointing the other way), which the page prints as yes or no. A3 cannot meet it whatever 2022-23 adds (8, 9 and 7 claim days in the other three). **Nothing in `playbook/` changes in this PR.**
+pointing the other way), which the page prints as yes or no. **Nothing in `playbook/` changes in this PR.**
 
-**What the counts say so far** (three winters; 2021-22 and 2022-23 wait for their wind). Claim storms: A1 20 (8, 9, 3), A3 18 (6, 7, 5), J1 29 (9, 11, 9),
-W1 9 (7, 2, 0). Other-flow storms: 49, 49, 52, 63. **W1 will be too thin whatever 2022-23 shows:** only one of its three winters counts so far, and three are needed. It stays in the count of
-four and waits for more winters. A1 needs 2022-23 to count (5+ storms); A3 needs two more storms from it.
-**How big a miss could be seen.** Tried on NBM's real calls and the real winds with *invented* reports, 2023-24 and 2024-25 standing in for
-the two missing winters, 400 tries a case, at two guesses of how scattered reports are. If the flow made no difference, about 1 in 100 passed or fewer. If snow
-beat the usual miss by half (index 1.5), A1 passed 5 to 9 times in 10, J1 6 to 9. By a quarter (1.25): A1 1 to 3 in 10, J1 2 to 5. So "not shown" is likely for a real but modest
-effect.
+**The counts (Dec 22, all winters' wind in, before any score).** Mornings / storms at NBM 1"+; the test is 2022-23 on.
+| | 2021-22 (check only) | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Test |
+|---|---|---|---|---|---|---|
+| A1 claim | 9 / 8 | 7 / 5 | 11 / 8 | 10 / 9 | 3 / 3 | 31 / 25 |
+| A3 claim | 10 / 8 | 17 / 15 | 8 / 6 | 9 / 7 | 7 / 5 | 41 / 33 |
+| A1 and A3, other flow | 21 / 12 | 47 / 20 | 37 / 18 | 33 / 19 | 22 / 12 | 139 / 69 |
+| A1, cold other flow | 7 / 5 | 20 / 13 | 8 / 6 | 3 / 3 | 1 / 1 | 32 / 23 |
+| J1 claim | 19 / 13 | 27 / 17 | 27 / 14 | 23 / 14 | 24 / 12 | 101 / 57 |
+| J1 other flow | 37 / 20 | 50 / 19 | 32 / 17 | 34 / 15 | 29 / 16 | 145 / 67 |
+| J1 claim, 5 am window | 26 / 16 | 23 / 14 | 20 / 9 | 24 / 11 | 21 / 9 | 88 / 43 |
+| J1 other flow, 5 am window | 25 / 16 | 49 / 23 | 39 / 18 | 32 / 17 | 31 / 17 | 151 / 75 |
+| W1 claim | none | 4 / 4 | 7 / 7 | 4 / 2 | 0 / 0 | 15 / 13 |
+| W1 other flow | none | 47 / 31 | 37 / 20 | 41 / 21 | 30 / 22 | 155 / 94 |
+
+- **Too thin: W1 only** (13 storms of 20, one winter that counts of three, 4 less-used storms of 5). It stays in the count of four and waits for more winters. A1, A3 and J1 are scored.
+- **What can block:** A1's cold comparison can (23 storms of 20), but 13 of the 23 are from 2022-23, so it is mostly one winter's word. At 3"+ all three can:
+  claim storms A1 18, A3 22, J1 39; other-flow 59, 59, 42. J1's 5 am window has enough to confirm or block.
+- **The ladder's winter bar** (10+ claim days in three winters) is out of reach for A1 (two winters) and A3 (one). Only J1 can meet it.
+
+**How big a miss could be seen.** Tried on NBM's real calls and the real winds of these winters with *invented* reports, all rules above in force, 400 tries a case, at two guesses of
+how scattered reports are (less / more).
+| Passes, in 100 | No effect | A quarter (index 1.25; A3 0.80) | Half (1.50; A3 0.67) |
+|---|---|---|---|
+| A1 | 0.5 / 0.5 | 21 / 7 | 70 / 24 |
+| A3 | 0.5 / 2.2 | 32 / 15 | 73 / 39 |
+| J1 | 0 / 0 | 39 / 16 | 88 / 46 |
+
+- So "not shown" is likely for a real but modest effect. A3's 2.2 is over its 1.25 share, so a bare A3 pass deserves some doubt.
+- **A1 on cold alone:** if NBM ran low on every cold day in any direction and flow did nothing, A1 still passes 15 / 6 times in 100 at a 25% miss and 28 / 9 at 40%. That is why its wording is the package's.
+- **Storm check (b) with no effect** says yes in 47 to 49 of 100 for "too low" and 47 for "too high" on A1's days; 40 to 41 and 52 to 54 on A3's; 46 to 60 and 40 to 54 on J1's. About a coin toss either way: it stops a result
+  carried by a few storms, and the range (a) does most of the work.
 
 **Known weak spots.**
 - **Rendezvous Bowl:** snow only, no water, and its 24 hours are inferred (above), good to a few hours. The archive is also "not yet shown to be the same series as the 5AM-5AM
@@ -1583,8 +1607,8 @@ Jackson and Winter Park they stand away from the stake). Trying nearby direction
 **Built in** `pipeline/flow_claims.py`: `counts` (no snow amount, ratio or error; it is never handed one) and `score`, which refuses without `--reviewed`
 and while a wind file is missing or short (under 95% of the season's hours, the fetch's own test; a short file is not kept, so a rerun asks again). The wind pull is a choice in `research-backtest.yml` ("flow-winds", 6 requests, resumable). Tests:
 `pipeline/test_flow_claims.py`, invented data only.
-**Order of work:** (1) this design and the code reviewed; (2) the wind pull; (3) `counts` again, all winters, naming what is too thin, read before
-any score; (4) `score --reviewed`; (5) the reading. **Done when:** `research/backtest.md` has "Four flow claims" with one result per claim.
+**Order of work:** (1) this design and the code reviewed; (2) the wind pull, done Dec 22; (3) `counts` again, all winters, naming what is too thin, done
+Dec 22 (above); (4) `score --reviewed`; (5) the reading. **Done when:** `research/backtest.md` has "Four flow claims" with one result per claim.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
