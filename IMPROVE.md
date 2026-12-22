@@ -276,22 +276,22 @@ process, advocate.
   close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
   on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
-  Steamboat summit so far; Alta, Grand Targhee and Copper need their hours settled first (`pipeline/obs.json`
+  Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
   `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
   rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
   read. (Claude, Dec 21)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
-  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) Of the five
-  test stakes only Steamboat's summit logs overnight snow, so "inside 12 hours" (`research/PLAN.md` §11) cannot be tested
-  elsewhere. Checked Dec 22, ~5:25 am MT: **Copper** prints it and says what it is ("5" falling since the lifts closed
-  yesterday", tile Overnight 5, 24 h 7); its page's data feed holds the last 10 reports with both numbers. **A-Basin's** page
-  shows none, but its feed has a mid-mountain "SinceLiftsClosed" field, 0 with a 24 h of 0: see on a snowy morning if it is kept up.
-  **Alta's** "12 hours" carries an hourly stamp (05:00) and matched the hourly sensor sums, so it is the sensor's 5 pm to 5 am, not
-  the 4 am board. **Rendezvous Bowl** has none; only the resort's headline does. Proposal: log Copper, with Dec 13 to 22 filled
-  from its feed; watch A-Basin; leave Alta out until its 12 h is compared with the 4 am board. And Alta's manual 4 pm to 4 am
-  snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
-  RRFS cannot (no archive). (Claude, Dec 22)
+  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"
+  (`research/PLAN.md` §11) can be described only where the scored stake logs overnight snow: Steamboat's summit and, from Dec 15,
+  Copper. Checked Dec 22 (details: `pipeline/obs.json` `since_close`): **A-Basin's** feed has a "SinceLiftsClosed" field that looks not kept
+  up: early that day 0 with a 24 h of 0 (the Dec 21 report), at 05:39 MST 0 with a 24 h of 3, on a night Copper had 5 of 7.
+  **Alta's** "12 hours" is consistent with the sensor's 5 pm to 5 am, not the 4 am board. **Rendezvous Bowl** has none. Proposal: read
+  A-Basin's field on the next snowy morning, then drop it if still 0; leave Alta out until its 12 h is compared with the 4 am board.
+  Alta's manual 4 pm to 4 am snow is public
+  to April 2024 only (University of Utah Hive), so it meets same-hour HRRR and NBM in two seasons, 2022-23 and 2023-24:
+  too few for a reading (§10 needs three), enough to check the storm-nights test's daytime estimate at Alta (PR 128).
+  The 2024-25 and 2025-26 boards, from the university or Alta, would make it a test of its own. (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
