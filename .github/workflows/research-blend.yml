@@ -8,6 +8,8 @@ name: Research Blend archive pull (one-off)
 # Politeness: 2 matrix jobs at a time x 2 download threads each = at most 4 downloads at once.
 # Dispatch (any branch holding this file, e.g. main): one product, a comma list of seasons and an optional date
 # range (first/last, YYYY-MM-DD), e.g. asnow 2025-26 2025-12-09..2025-12-15 to size a week before six seasons.
+# asnow1h (research/PLAN.md section 10, "The same-time pull") also takes cycles and max_lead, and reads the points of
+# research/nbm_points.json. Size it first: `blend_archive_fetch.py size`, run by hand. The other products ignore both inputs.
 on:
   push:
     branches: [research/blend-archive]
@@ -18,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       product:
-        description: "core, qmd or asnow"
+        description: "core, qmd, asnow or asnow1h"
         type: choice
-        options: [asnow, core, qmd]
+        options: [asnow, core, qmd, asnow1h]
         required: true
       seasons:
         description: "Comma list, e.g. 2025-26 or 2020-21,2021-22"
@@ -33,6 +35,14 @@ on:
         description: "Optional last run-day, YYYY-MM-DD"
         required: false
         default: ""
+      cycles:
+        description: "asnow1h only: comma list of run hours, e.g. 00,12,18"
+        required: false
+        default: ""
+      max_lead:
+        description: "asnow1h only: last hour read, 1 to 36"
+        required: false
+        default: "24"
 
 permissions:
   contents: write
@@ -49,6 +59,8 @@ jobs:
       months: ${{ steps.m.outputs.months }}
       first: ${{ steps.m.outputs.first }}
       last: ${{ steps.m.outputs.last }}
+      cycles: ${{ steps.m.outputs.cycles }}
+      max_lead: ${{ steps.m.outputs.max_lead }}
     steps:
       - uses: actions/checkout@v5
       - id: m
@@ -60,6 +72,8 @@ jobs:
           IN_SEASONS: ${{ inputs.seasons }}
           IN_FIRST: ${{ inputs.first }}
           IN_LAST: ${{ inputs.last }}
+          IN_CYCLES: ${{ inputs.cycles }}
+          IN_MAX_LEAD: ${{ inputs.max_lead }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import datetime, json, os, re
@@ -72,6 +86,11 @@ jobs:
                   if v:
                       datetime.date.fromisoformat(v)
                   r[k] = v
+              if os.environ["IN_PRODUCT"] == "asnow1h":
+                  r["cycles"] = os.environ["IN_CYCLES"].replace(" ", "")
+                  r["max_lead"] = os.environ["IN_MAX_LEAD"].strip()
+                  assert re.fullmatch(r"\d\d(,\d\d)*", r["cycles"]), "asnow1h needs cycles, e.g. 00,12,18"
+                  assert re.fullmatch(r"\d{1,2}", r["max_lead"]), r["max_lead"]
           else:
               r = json.load(open("research/blend_run.json"))
           inc = [{"product": p, "season": s} for p in r["products"] for s in r["seasons"]]
@@ -79,6 +98,8 @@ jobs:
           print("months=" + ",".join(r.get("months") or []))
           print("first=" + r.get("first", ""))
           print("last=" + r.get("last", ""))
+          print("cycles=" + r.get("cycles", ""))
+          print("max_lead=" + r.get("max_lead", ""))
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -106,10 +127,14 @@ jobs:
         run: |
           git -C data config user.name "research-blend"
           git -C data config user.email "actions@users.noreply.github.com"
+          where=(--sites main/pipeline/flow.json)
+          if [ "${{ matrix.product }}" = asnow1h ]; then
+            where=(--points main/research/nbm_points.json --cycles "${{ needs.plan.outputs.cycles }}" --max-lead "${{ needs.plan.outputs.max_lead }}")
+          fi
           python3 main/pipeline/blend_archive_fetch.py fetch --product ${{ matrix.product }} \
             --season ${{ matrix.season }} --months "${{ needs.plan.outputs.months }}" \
             --first "${{ needs.plan.outputs.first }}" --last "${{ needs.plan.outputs.last }}" \
-            --data data --sites main/pipeline/flow.json --threads 2 --batch-days 10 --max-minutes 320 \
+            --data data "${where[@]}" --threads 2 --batch-days 10 --max-minutes 320 \
             --run-id ${{ github.run_id }} --publish
 
   readme:
