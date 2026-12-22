@@ -14,12 +14,16 @@ process, advocate.
   for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
   day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number. *Dec 22:* first answer: he still opened WeatherBELL's European run for the storm track; now in the app.
-- **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
-  Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
+- [process] **The scan writes clock times it has not reached yet.** The Dec 22 brief was committed at 10:23 MT, but its Jackson SKIP in
+  `live/decisions.csv` says 10:55 and its road line says "~10:45 am (COtrip)". No grade moves today. It matters because a call's time decides
+  whether it beat the region's cutoff and which of two same-day calls is the later one, so a guessed time could file a morning call after the
+  afternoon's. Proposal: the scan takes `time` from `date`, and `pipeline/brief_check.py` prints MISS for a decisions row issued today with a time
+  later than now. The Dec 22 row stays as written (append only). (Claude, Dec 22)
 - [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
   1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
   Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
-- [process] **The Tier 3 GO avalanche line (Dec 21) has no readable source in the scan.** *Evidence:* first GO under the rule, Dec 22: avalanche.state.co.us is a map-only page (its text has no zone ratings) and a guessed `api-proxy` products URL returned 404, so the brief said "unavailable" and `brief_check.py` flagged it. *Proposal:* in a working session, find the CAIC forecast feed the map loads (network panel), record the URL and one zone read in `pipeline/SCAN.md` §1 "At WATCH or higher", and test it from the built-in browser. Also: Claude in Chrome did not answer (Seth's Facebook unread, Dec 22); his site's newest post is Dec 18. (Claude, Dec 22)
+- [process] **Seth's Facebook went unread on Dec 22: Claude in Chrome did not answer.** *Evidence:* the Dec 22 brief's data gaps; his site's
+  newest post is Dec 18. *Proposal:* retry at the next scan; if it fails again, ask Aybars to check the extension. (Claude, Dec 22)
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
   by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
   Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04
@@ -322,6 +326,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [process] Tier 3 GO avalanche line had no readable source → `pipeline/avalanche.py` reads avalanche.org's public map feed
+  (all three centers; tomorrow's danger and the top problem from CAIC and Bridger-Teton only); the scan and the afternoon look paste its line.
 - Dec 22: [advocate] Brief gave a rarity tier but no percentile → marks p10–p95 and gap shares above 15% published (PR 99; `research-data` `rarity/`).
 - Dec 22: [build] IEM outage (~16Z Dec 21 to ~01Z Dec 22) stopped the `experts` archive → nothing lost (all 18 missed products
   saved at 01:17Z); blogs read first (PR 98); newest NWS text now falls back to the NWS raw-text server, not

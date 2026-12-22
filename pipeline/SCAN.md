@@ -167,8 +167,9 @@ and a third of the larger): Raymer well above the bowl usually means wind in the
 - WeatherBell Member View & Mean, Total QPF, ECMWF ENS (`indiv_qpf`), for the WATCH site: are the
   members one cluster or two (hit vs miss)?
 - Avalanche centers at COMMIT / EXECUTE only, and **every Tier 3 GO counts** (CAIC): one line per zone as a closure
-  and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. In the brief: `Avalanche (CAIC, <zone>): <danger>, <top
-  problem>`, or `unavailable`.
+  and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. Paste the line `python3 pipeline/avalanche.py <site code>` prints,
+  unchanged: the danger with its valid period, tomorrow's danger and the top problem when the center's feed gives them (UAC's doesn't).
+  The rating that counts is the one for the ski day.
 - **Roads at COMMIT** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). For a
   Tier 1–2 trip at COMMIT, one line per planned route from the official source (UDOT for SR-210 and
   I-80, WYDOT for WY-22 Teton Pass, CDOT for I-70): status, time checked, next scheduled update.
@@ -619,6 +620,7 @@ only when the morning brief says yes (TODO.md).
   on what the 12z runs changed versus the morning, whether any call or radar date moved, which runs
   were in, and any pipeline problem seen. Target ~25–40k tokens; no OpenSnow or WeatherBell reads.
 - **Other flags:** the full look below.
+- Either look, a Tier 3 GO for tomorrow standing: run `avalanche.py` again and paste its line in the update.
 - Either look: the afternoon NWS discussions and any new expert post read get their expert-log rows
   (`scan` = afternoon; [Expert log](#expert-log)).
 

@@ -80,7 +80,7 @@ for code, s in SITES.items():
 fn.get_json, fw.get_json, ff.get_json = real_nbm, real_nws, real_flow
 users = {f.name for f in HERE.glob("*.py") if "fcst_point" in f.read_text() and not f.name.startswith("test_")}
 # app_maps.py and app_data.py (the web app) put the resort on the map and read NOAA's NBM there; their Utah and flow numbers don't use it.
-check(users == {"fetch_nbm.py", "fetch_nws.py", "score_forecasts.py", "app_maps.py", "app_data.py"},
+check(users == {"avalanche.py", "fetch_nbm.py", "fetch_nws.py", "score_forecasts.py", "app_maps.py", "app_data.py"},
       "no plume, flow, archive or replay reader looks at fcst_point")
 
 # ---------- 3. pages and stored runs ----------
