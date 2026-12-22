@@ -1537,10 +1537,10 @@ brings all its days, claim and other-flow alike.
    Counts are printed, no index. Decided by the counts run, before any score.
 2. **Fail:** the far end of the range (one-sided 95%) leaves no room for a 10% miss of the claimed kind: under 1.10 for "too low",
    over 0.90 for "too high". The claim is dropped as a reason.
-3. **Pass:** all of these hold. (a) The near end of the range is past 1.00, at one-sided 98.75%. (b) More than half the claim's storms
-   beat the *middle* other-flow storm on the claimed side: each storm is what fell over what was expected, and the line is the median of the other-flow
-   storms' own figures, not 1.00 (set after review: snow reports are skewed, most storms fall below an average even with no effect, so against 1.00 this check
-   waved "too high" claims through and held "too low" ones back). (c) No winter that counts points the other way. (d) The less-used winters point the claimed way.
+3. **Pass:** all of these hold. (a) The near end of the range is past 1.00, at one-sided 98.75%. (b) More than half the storm votes
+   are on the claimed side. Each claim storm has one vote, shared among its claim days; a day is held to the *median* other-flow day in the same band of
+   NBM's call, inches fell per inch called (set after review: snow reports are skewed, most days fall below an average even with no effect, so against
+   the average this check waved "too high" claims through and held "too low" ones back). (c) No winter that counts points the other way. (d) The less-used winters point the claimed way.
    (e) NBM's own miss in that flow is at least 10%: 1.10 inches or more fell per inch called for "too low", 0.90 or less for "too high".
    (f) At NBM 3"+, the index is not on the wrong side of 1.00, when it rests on 10+ claim storms and 10+ other-flow storms (set after review;
    the call this is for is 6" to under 12", and most storms here are small). Under 10 of either it is not worked out and blocks nothing.
