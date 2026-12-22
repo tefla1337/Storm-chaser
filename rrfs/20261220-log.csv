@@ -2,46 +2,46 @@ run_utc,site,part,status,detail
 2026122000,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122000,*,A,fetch,requests=308 MB=102.6
 2026122000,*,A,done,"requests=308 MB=102.6 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
-2026122000,CABTP,B,refused,time axis: 0 readable tick labels
-2026122000,CLN,B,refused,time axis: 0 readable tick labels
-2026122000,CO070,B,refused,time axis: 0 readable tick labels
-2026122000,JHRV,B,refused,time axis: 0 readable tick labels
-2026122000,SCEC2,B,refused,time axis: 0 readable tick labels
-2026122000,SMASS,B,refused,time axis: 0 readable tick labels
-2026122000,STORM,B,refused,time axis: 0 readable tick labels
+2026122000,CABTP,B,verified,"17 hours, worst 0.0035 in, tolerance 0.0151 in (2.5 px)"
+2026122000,CLN,B,verified,"17 hours, worst 0.0047 in, tolerance 0.0151 in (2.5 px)"
+2026122000,CO070,B,verified,"17 hours, worst 0.0038 in, tolerance 0.0151 in (2.5 px)"
+2026122000,JHRV,B,verified,"17 hours, worst 0.0075 in, tolerance 0.0151 in (2.5 px)"
+2026122000,SCEC2,B,verified,"17 hours, worst 0.0031 in, tolerance 0.0151 in (2.5 px)"
+2026122000,SMASS,B,verified,"17 hours, worst 0.0062 in, tolerance 0.0151 in (2.5 px)"
+2026122000,STORM,B,verified,"17 hours, worst 0.0096 in, tolerance 0.0151 in (2.5 px)"
 2026122006,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122006,*,A,fetch,requests=326 MB=106.4
 2026122006,*,A,done,"requests=326 MB=106.4 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
-2026122006,CABTP,B,refused,time axis: 0 readable tick labels
-2026122006,CLN,B,refused,time axis: 0 readable tick labels
-2026122006,CO070,B,refused,time axis: 0 readable tick labels
-2026122006,JHRV,B,refused,time axis: 0 readable tick labels
-2026122006,SCEC2,B,refused,time axis: 0 readable tick labels
-2026122006,SMASS,B,refused,time axis: 0 readable tick labels
-2026122006,STORM,B,refused,time axis: 0 readable tick labels
+2026122006,CABTP,B,verified,"18 hours, worst 0.0039 in, tolerance 0.0151 in (2.5 px)"
+2026122006,CLN,B,unverified,visible member ending 1.041 matches no NOAA member (nearest off 0.025)
+2026122006,CO070,B,verified,"18 hours, worst 0.0059 in, tolerance 0.0151 in (2.5 px)"
+2026122006,JHRV,B,verified,"18 hours, worst 0.0099 in, tolerance 0.0151 in (2.5 px)"
+2026122006,SCEC2,B,verified,"18 hours, worst 0.0022 in, tolerance 0.0151 in (2.5 px)"
+2026122006,SMASS,B,verified,"18 hours, worst 0.0026 in, tolerance 0.0151 in (2.5 px)"
+2026122006,STORM,B,verified,"18 hours, worst 0.0058 in, tolerance 0.0151 in (2.5 px)"
 2026122006,*,H,fetch,requests=24 MB=8.4
 2026122006,*,H,done,"requests=24 MB=8.4 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026122012,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122012,*,A,fetch,requests=254 MB=92.5
 2026122012,*,A,done,"requests=254 MB=92.5 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
-2026122012,CABTP,B,refused,time axis: 0 readable tick labels
-2026122012,CLN,B,refused,time axis: 0 readable tick labels
-2026122012,CO070,B,refused,time axis: 0 readable tick labels
-2026122012,JHRV,B,refused,time axis: 0 readable tick labels
-2026122012,SCEC2,B,refused,time axis: 0 readable tick labels
-2026122012,SMASS,B,refused,time axis: 0 readable tick labels
-2026122012,STORM,B,refused,time axis: 0 readable tick labels
+2026122012,CABTP,B,verified,"14 hours, worst 0.0048 in, tolerance 0.0151 in (2.5 px)"
+2026122012,CLN,B,verified,"14 hours, worst 0.0047 in, tolerance 0.0151 in (2.5 px)"
+2026122012,CO070,B,verified,"14 hours, worst 0.0081 in, tolerance 0.0151 in (2.5 px)"
+2026122012,JHRV,B,verified,"14 hours, worst 0.0119 in, tolerance 0.0151 in (2.5 px)"
+2026122012,SCEC2,B,verified,"14 hours, worst 0.0053 in, tolerance 0.0151 in (2.5 px)"
+2026122012,SMASS,B,verified,"14 hours, worst 0.0057 in, tolerance 0.0151 in (2.5 px)"
+2026122012,STORM,B,verified,"14 hours, worst 0.0043 in, tolerance 0.0151 in (2.5 px)"
 2026122012,*,H,fetch,requests=12 MB=4.8
 2026122012,*,H,done,"requests=12 MB=4.8 fetches=1 leads=1,23,24,25"
 2026122018,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122018,*,A,fetch,requests=236 MB=88.5
 2026122018,*,A,done,"requests=236 MB=88.5 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
-2026122018,CABTP,B,refused,time axis: 0 readable tick labels
-2026122018,CLN,B,refused,time axis: 0 readable tick labels
-2026122018,CO070,B,refused,time axis: 0 readable tick labels
-2026122018,JHRV,B,refused,time axis: 0 readable tick labels
-2026122018,SCEC2,B,refused,time axis: 0 readable tick labels
-2026122018,SMASS,B,refused,time axis: 0 readable tick labels
-2026122018,STORM,B,refused,time axis: 0 readable tick labels
+2026122018,CABTP,B,verified,"13 hours, worst 0.0066 in, tolerance 0.0151 in (2.5 px)"
+2026122018,CLN,B,verified,"13 hours, worst 0.0047 in, tolerance 0.0151 in (2.5 px)"
+2026122018,CO070,B,verified,"13 hours, worst 0.0028 in, tolerance 0.0151 in (2.5 px)"
+2026122018,JHRV,B,unverified,mean water at f018: picture 0.065 vs NOAA 0.050 (tolerance 0.0151)
+2026122018,SCEC2,B,verified,"13 hours, worst 0.0047 in, tolerance 0.0151 in (2.5 px)"
+2026122018,SMASS,B,verified,"12 hours, worst 0.0055 in, tolerance 0.0151 in (2.5 px)"
+2026122018,STORM,B,verified,"13 hours, worst 0.0050 in, tolerance 0.0151 in (2.5 px)"
 2026122018,*,H,fetch,requests=6 MB=3.0
 2026122018,*,H,done,"requests=6 MB=3.0 fetches=1 leads=14,38"

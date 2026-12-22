@@ -2,47 +2,47 @@ run_utc,site,part,status,detail
 2026121800,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121800,*,A,fetch,requests=308 MB=86.6
 2026121800,*,A,done,"requests=308 MB=86.6 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
-2026121800,CABTP,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121800,CLN,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121800,CO070,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121800,JHRV,B,unverified,part A lacks f042 for some member
-2026121800,SCEC2,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121800,SMASS,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121800,STORM,B,unverified,"part A lacks f042 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,CABTP,B,verified,"17 hours, worst 0.0018 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,CLN,B,verified,"17 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,CO070,B,verified,"17 hours, worst 0.0039 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,JHRV,B,verified,"17 hours, worst 0.0058 in, tolerance 0.0151 in (2.5 px)"
+2026121800,SCEC2,B,verified,"17 hours, worst 0.0038 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,SMASS,B,verified,"17 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121800,STORM,B,verified,"17 hours, worst 0.0043 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026121806,*,A,fetch,requests=312 MB=82.2
 2026121806,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121806,*,A,fetch,requests=23 MB=8.7
 2026121806,*,A,done,"requests=335 MB=90.9 fetches=2 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
-2026121806,CABTP,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121806,CLN,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121806,CO070,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121806,JHRV,B,unverified,part A lacks f036 for some member
-2026121806,SCEC2,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121806,SMASS,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121806,STORM,B,unverified,"part A lacks f036 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,CABTP,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,CLN,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,CO070,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,JHRV,B,verified,"18 hours, worst 0.0069 in, tolerance 0.0151 in (2.5 px)"
+2026121806,SCEC2,B,verified,"18 hours, worst 0.0017 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,SMASS,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121806,STORM,B,verified,"18 hours, worst 0.0043 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026121806,*,H,fetch,requests=24 MB=7.8
 2026121806,*,H,done,"requests=24 MB=7.8 fetches=1 leads=1,2,5,24,25,26,29,30"
 2026121812,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121812,*,A,fetch,requests=254 MB=77.2
 2026121812,*,A,done,"requests=254 MB=77.2 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
-2026121812,CABTP,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121812,CLN,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121812,CO070,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121812,JHRV,B,unverified,part A lacks f030 for some member
-2026121812,SCEC2,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121812,SMASS,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121812,STORM,B,unverified,"part A lacks f030 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,CABTP,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,CLN,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,CO070,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,JHRV,B,verified,"14 hours, worst 0.0090 in, tolerance 0.0151 in (2.5 px)"
+2026121812,SCEC2,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,SMASS,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121812,STORM,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026121812,*,H,fetch,requests=12 MB=4.4
 2026121812,*,H,done,"requests=12 MB=4.4 fetches=1 leads=1,23,24,25"
 2026121818,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026121818,*,A,fetch,requests=236 MB=71.9
 2026121818,*,A,done,"requests=236 MB=71.9 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
-2026121818,CABTP,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121818,CLN,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121818,CO070,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121818,JHRV,B,unverified,part A lacks f024 for some member
-2026121818,SCEC2,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121818,SMASS,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
-2026121818,STORM,B,unverified,"part A lacks f024 for some member; dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,CABTP,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,CLN,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,CO070,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,JHRV,B,verified,"13 hours, worst 0.0087 in, tolerance 0.0151 in (2.5 px)"
+2026121818,SCEC2,B,verified,"13 hours, worst 0.0017 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,SMASS,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026121818,STORM,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026121818,*,H,fetch,requests=6 MB=2.5
 2026121818,*,H,done,"requests=6 MB=2.5 fetches=1 leads=14,38"
