@@ -336,7 +336,7 @@ const PLACES = [
 function places(ctx, to, w) {
   for (const [n, lo, la, dx, al] of PLACES) {
     const [x, y] = to(lo, la);
-    const under = x > w - 90;
+    const under = al === "left" && x > w - 90;
     ctx.beginPath();
     ctx.arc(x, y, 5, 0, 7);
     ctx.fillStyle = "#c81673";
