@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
+  `research/backtest.md`, "Short range against NBM, same time": the morning before on 3"+ days, HRRR against NBM block votes 17/42
+  [19/39] at Arapahoe Basin and 22/34 [23/33] at Copper (a description; not a pass for NBM), and the Colorado pool's lean to the
+  HRRR + NBM average is Steamboat's alone. A newer NBM run at the resort also sat nearer than a 6 to 18 h older one by itself.
+  Proposal: at the Jan 3 short-range review, (1) log which NBM run each evening Colorado number comes from and its age when
+  the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
+  owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
+  as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
 - [accuracy] **A snow-only same-day revision takes the storm's water final call away.** A storm's final call is its latest row
   (`final_calls`, `pipeline/score_forecasts.py`). When that row is an afternoon revision with a snow call and blank water, it has
   no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
