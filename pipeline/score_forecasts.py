@@ -66,6 +66,14 @@ Forecast point (Aybars, Dec 21 2026). The NBM and NWS lanes read Copper, A-Basin
 (`fcst_point` in pipeline/flow.json); until that change they read them at the plume site, 6 to 8 km off. Those are two
 series, never one: a stored run names each site's `point` (none = the plume site), and a value whose point is not the
 site's fcst_point is at the "old point" (old_point()). No old value is rebuilt or dropped here.
+  Gauge check (Aybars, Dec 21 2026: "keep the gauge at least for a parallel verification point"). NBM runs stored since then
+    also hold those three sites read at the plume site (`gauge_check`, fetch_nbm.py). NBM WATER beside a row, and the
+    Blend rows of the same-day pairing, use that read (RRFS and HRRR are read there too); NBM SNOW beside a report always
+    uses the resort read. A `gauge_check` that is null or has a gap gives no value: the resort read never stands in. A run
+    with no `gauge_check` key is scored on its only read, as before. The point is frozen with the value, and a water cell
+    prints these pairs in a third part, "at the plume site (gauge check)". Resort-read water is scored beside it on the
+    same station days (source blend-resort, its own ledger keys): "NBM water at two points", a description, no test. The
+    plume site is not the nearer point to every gauge (Copper's is nearer the resort), so that table prints the distances.
   NBM beside a row (snow, water, experts, Utah family means): the point is frozen with the value (`point` in
     nbm_frozen.json and nbm_snow_frozen.json, `nbm_point` in utah_fam_ledger.csv). An "NBM" cell compares on the current
     point only; pairs at the old point follow in the same cell, apart, after "at the old NBM point". The newest-10
@@ -74,10 +82,8 @@ site's fcst_point is at the "old point" (old_point()). No old value is rebuilt o
     lane gave that day); their number is printed, they have their own line, and no site line holds both points. "Every
     row" and the slices pool sites, and there both points too.
   Blend water, same-day baseline: `point` in blend_day_ledger.csv is the site code at the plume site, "<site> at <lat>
-    <lon>" at a fcst_point. Only plume-site rows enter the pairing: RRFS and HRRR are still read there, and the pairing takes
+    <lon>" at a fcst_point (a gauge_check read is at the plume site: the site code). Only plume-site rows enter the pairing: RRFS and HRRR are still read there, and the pairing takes
     the RRFS point's distance to the gauge.
-  Water at SNOTEL is scored at the gauges, which did not move: at Winter Park the gauge (Berthoud Summit) is by the plume
-    site, so the resort-point NBM is the farther one there.
 
 Method and writer (Aybars, Dec 17 2026; definitions and the version log: pipeline/SCAN.md "Method version").
 Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forecasting method version) and
@@ -348,6 +354,8 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
     hrrr        HRRR's water (APCP) against SNOTEL water for one station day; night-before and morning-of.
     hrrr-model  HRRR's own snowfall (ASNOW) against the resort's report for one morning; latest-covering.
     blend       the Blend's water (the NBM lane's snapshots), for the same station days; water only.
+    blend-resort  the same at the resort, where the snapshot holds both reads ("Forecast point", gauge check); in no
+                pairing set, only in "NBM water at two points".
   HRRR: read from the RRFS save's part H (rrfs_save.py header, PART H; the same rrfs/*.csv files) and built by
   build_rrfs_rows itself, so the windows, the run each label picks (posting rule and cutoffs included), the
   stored-hour rule, the point (<CODE>) and the no-row rules are the RRFS rows' exactly: the HRRR row for a site,
@@ -366,7 +374,7 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
   (flow.json), the coordinates RRFS and HRRR are read nearest to; the Blend's cell is not stored. No Blend snow:
   the lane keeps snow only as 24 h to 06:00 MT, not a report clock (05:00 MT, 04:00 MST).
   Missing data, in short: a member with no row for a site-day is missing for that site-day; nothing is filled in.
-  Ledgers: scores/hrrr_ledger.csv (hrrr, hrrr-model) and scores/blend_day_ledger.csv (blend), append-only, the
+  Ledgers: scores/hrrr_ledger.csv (hrrr, hrrr-model) and scores/blend_day_ledger.csv (blend, blend-resort), append-only, the
   RRFS ledger's columns and rules; scores/scored_hrrr.csv and scores/scored_blend_day.csv hold the latest. None of
   these rows is a logged forecast: they never cover a storm in the "no forecast logged" list.
   Tables: HRRR gets its own table beside RRFS, laid out like it (co-located pairs only, HRRR's own point-to-gauge
@@ -836,11 +844,38 @@ def nws_old_point(points, r):
     return source_of(r) == "nws" and old_point(points, r["site"], m and m[1])
 
 
+def plume_points(main_dir):
+    """{site: "lat lon"} of the plume site of each site in fcst_points: where its gauge_check is read."""
+    try:
+        sites = json.loads((main_dir / "pipeline" / "flow.json").read_text())["sites"]
+    except Exception:
+        return {}
+    return {s["code"]: point_text({"point": s}) for s in sites if s.get("fcst_point")}
+
+
+def water_read(site):
+    """The part of a stored NBM site that water is scored on: its gauge_check where the run has the key (null = no
+    value, never the resort's), else the site itself."""
+    return (site["gauge_check"] or {}) if "gauge_check" in site else site
+
+
 def by_point(paired, cell):
-    """An NBM cell: cell(rows at the current point), then the old-point rows apart. Never one mean over both."""
+    """An NBM cell: cell(rows at the current point), then the gauge-check (water only) and old-point rows, each apart.
+    Never one mean over two of them."""
     old = [x for x in paired if x.get("nbm_old_point")]
-    new = [x for x in paired if not x.get("nbm_old_point")]
-    return (cell(new) if new else "no NBM pairs") + (f"; at the old NBM point: {cell(old)}" if old else "")
+    gauge = [x for x in paired if x.get("nbm_gauge_check")]
+    new = [x for x in paired if not x.get("nbm_old_point") and not x.get("nbm_gauge_check")]
+    parts = [cell(new)] if new else [] if gauge else ["no NBM pairs"]
+    return "; ".join(parts + ([f"at the plume site (gauge check): {cell(gauge)}"] if gauge else [])
+                     + ([f"at the old NBM point: {cell(old)}"] if old else []))
+
+
+def gauge_check_lines(xs):
+    """The legend for by_point's gauge-check part; nothing when no row has one."""
+    g = [x for x in xs if x.get("nbm_gauge_check")]
+    return ["", f"Gauge check: {len(g)} row(s) at {', '.join(sorted({x['site'] for x in g}))} are compared with NBM water read at "
+            "the plume site, where RRFS and HRRR are read, not at the resort. The resort read's water is beside it under "
+            "\"NBM water at two points\"; NBM snow is always the resort read."] if g else []
 
 
 def old_point_lines(xs):
@@ -988,9 +1023,10 @@ def issued_snapshot(rec):
     return stem if isinstance(stem, str) and len(stem) == 12 and stem.isdigit() else None
 
 
-def snapshot_point(flow_dir, stem, site):
-    """{"point": "lat lon"} of a site in a stored NBM run, or {} (header, "Forecast point"): frozen with its value."""
-    text = point_text(json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())["sites"][site])
+def snapshot_point(flow_dir, stem, site, read=lambda x: x):
+    """{"point": "lat lon"} of a site in a stored NBM run, or {} (header, "Forecast point"): frozen with its value.
+    read = water_read for a water value."""
+    text = point_text(read(json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())["sites"][site]))
     return {"point": text} if text else {}
 
 
@@ -1003,7 +1039,7 @@ def nbm_for(row, flow_dir, rec):
         data = json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())
     except Exception:
         return None
-    site = (data.get("sites", {}).get(row["site"]) or {})
+    site = water_read(data.get("sites", {}).get(row["site"]) or {})
     start, end = d(row["start"]), d(row["end"])
     hw = site.get("hourly_water")
     if hw and hw.get("in"):
@@ -2419,7 +2455,7 @@ def rrfs_notes(scored, built, notes, charts, store, pairs=None):
 # ---------------------------------------------------------------- HRRR rows and the same-day baseline (Dec 16 2026; header)
 HRRR_SCORER = "2026-12-16h1"
 HRRR_SOURCE = {"rrfs": "hrrr", "rrfs-model": "hrrr-model"}   # build_rrfs_rows' names -> HRRR's
-WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend")                 # scored against SNOTEL water; the rest against reports
+WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend", "blend-resort") # scored against SNOTEL water; the rest against reports
 PAIR_SETS = (("water", "night-before", ("rrfs", "hrrr")),
              ("water", "night-before", ("rrfs", "hrrr", "blend")),
              ("water", "night-before", ("rrfs", "hrrr", "blend", "system")),
@@ -2462,7 +2498,8 @@ def _fetched_after(snapshot, cut):
 
 def blend_rows(runs_dir, sites, first_day, water_last, points=()):
     """Blend water rows for station days (header): (rows, notes), rows shaped like build_rrfs_rows'. Days from
-    first_day (or the first snapshot's, if later) to water_last."""
+    first_day (or the first snapshot's, if later) to water_last. A site in points whose snapshot has a gauge_check gives
+    two: blend (read there, at the plume site) and blend-resort (header, "Forecast point")."""
     folder = pathlib.Path(runs_dir) / "runs" / "nbm"
     snaps = []
     for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
@@ -2501,22 +2538,26 @@ def blend_rows(runs_dir, sites, first_day, water_last, points=()):
             read(f)
             for site in sites:
                 data = None if cache[f] is None else (cache[f].get("sites") or {})
-                hw = ((data or {}).get(site) or {}).get("hourly_water") or {}
-                at = point_text((data or {}).get(site))
                 if data is None:
                     notes.append(("blend", site, day, label, f"snapshot {f.stem}: unreadable"))
                     continue
-                if not hw.get("in"):
-                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: no hourly water for the site"))
-                    continue
-                t0 = dt.datetime.fromisoformat(hw["t0"].replace("Z", "+00:00"))
-                vals = [v for i, v in enumerate(hw["in"]) if s < t0 + dt.timedelta(hours=i) <= e]
-                if len(vals) != 24 or any(v is None for v in vals):
-                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: {sum(v is not None for v in vals)} of 24 hours"))
-                    continue
-                rows.append({"source": "blend", "site": site, "day": day, "label": label, "run": f.stem, "s": s, "e": e,
-                             "value": round(sum(vals), 4), "members": "",
-                             "point": f"{site} at {at}" if site in points and at else site})
+                own = data.get(site) or {}
+                at = point_text(own)
+                reads = [("blend", own, f"{site} at {at}" if site in points and at else site)]
+                if site in points and "gauge_check" in own:
+                    reads = [("blend", water_read(own), site), ("blend-resort",) + reads[0][1:]]
+                for source, read_, point in reads:
+                    hw = read_.get("hourly_water") or {}
+                    if not hw.get("in"):
+                        notes.append((source, site, day, label, f"snapshot {f.stem}: no hourly water for the site"))
+                        continue
+                    t0 = dt.datetime.fromisoformat(hw["t0"].replace("Z", "+00:00"))
+                    vals = [v for i, v in enumerate(hw["in"]) if s < t0 + dt.timedelta(hours=i) <= e]
+                    if len(vals) != 24 or any(v is None for v in vals):
+                        notes.append((source, site, day, label, f"snapshot {f.stem}: {sum(v is not None for v in vals)} of 24 hours"))
+                        continue
+                    rows.append({"source": source, "site": site, "day": day, "label": label, "run": f.stem, "s": s, "e": e,
+                                 "value": round(sum(vals), 4), "members": "", "point": point})
         day += dt.timedelta(1)
     return rows, notes
 
@@ -2626,11 +2667,53 @@ def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
     scored = ledger_day_rows(built, sc / "hrrr_ledger.csv", sc / "scored_hrrr.csv", water, site_of, src, main_dir,
                              now, HRRR_SCORER)
     # A chosen snapshot without a usable value ("snapshot <name>: ..." notes) supersedes any older one's score.
-    void = {"|".join(["blend", n[1], n[2].isoformat(), n[3]]): n[4] for n in bnotes if n[4].startswith("snapshot ")}
+    void = {"|".join([n[0], n[1], n[2].isoformat(), n[3]]): n[4] for n in bnotes if n[4].startswith("snapshot ")}
     bscored = ledger_day_rows(bbuilt, sc / "blend_day_ledger.csv", sc / "scored_blend_day.csv", water, site_of, src,
                               main_dir, now, HRRR_SCORER, void)
     return {"scored": scored, "built": built, "notes": notes, "pairs": hpairs, "store": store,
-            "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes}
+            "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes, "reads": read_points(main_dir)}
+
+
+def read_points(main_dir):
+    """{site: (plume text, resort text)}: the name of each point a moved site's NBM is read at and its km to each gauge."""
+    try:
+        flow, obs = (json.loads((main_dir / "pipeline" / n).read_text())["sites"] for n in ("flow.json", "obs.json"))
+    except Exception:
+        return {}
+    gauges = {s["code"]: s["stations"] for s in obs}
+
+    def text(kind, p, site):
+        km = [f"{g['name']} {rrfs_km(p['lat'], p['lon'], g['lat'], g['lon']):.1f} km" for g in gauges.get(site, []) if g.get("lat")]
+        return f"{kind} ({p['name']}) | {', '.join(km) or 'not measured'}"
+    return {s["code"]: (text("plume site", s, s["code"]), text("resort", s["fcst_point"], s["code"]))
+            for s in flow if s.get("fcst_point")}
+
+
+def two_point_lines(bs, reads):
+    """NBM water at two points (header, "Gauge check"): station days with both reads of one snapshot, against the same
+    gauges. Nothing until there is one."""
+    resort = {(x["site"], x["day"], x["label"], x["run"]): x for x in bs if x["source"] == "blend-resort"}
+    if not resort:
+        return []
+    both = [(x, resort[k]) for x in bs if x["source"] == "blend" and x["point"] == x["site"]
+            for k in [(x["site"], x["day"], x["label"], x["run"])] if k in resort]
+    if not both:
+        return []
+    out = ["", "NBM water at two points, a parallel check and not a test: the same snapshot read at the plume site (the read "
+           "used above and in the pairing) and at the resort, each against the mean of the site's gauges on the same station "
+           "days. The nearer point differs by gauge.", "",
+           "| Site, run | Read at | Distance to its gauge(s) | Rows (days) | Mean abs err | Bias |", "|---|---|---|---|---|---|"]
+    for site in sorted({p["site"] for p, _ in both}):
+        for label in RRFS_LABELS:
+            xs = [b for b in both if b[0]["site"] == site and b[0]["label"] == label]
+            for i, where in enumerate(reads.get(site) or ("plume site | not measured", "resort | not measured")):
+                if xs:
+                    out.append("| {}, {} | {} | {} | {} | {} |".format(site, label, where, *rrfs_cell([b[i] for b in xs], 2)))
+    new = sorted((b for b in both if b[0]["label"] == "night-before"), key=lambda b: (b[0]["day"], b[0]["site"]))[-6:]
+    if new:
+        out += ["", "| Newest, night-before run | Site | NBM at the plume site | NBM at the resort | SNOTEL |", "|---|---|---|---|---|"]
+        out += [f"| {p['day']} | {p['site']} | {p['forecast']:.2f} | {r['forecast']:.2f} | {p['obs']:.2f} |" for p, r in new]
+    return out + [""]
 
 
 def system_day_calls(rows):
@@ -2712,13 +2795,15 @@ def hrrr_notes(h, rrfs, rows):
                 parts.append(f"{label} n={len(ys)} ({rrfs_days(ys)})" + (f" abs err {mae} bias {bias}" if isco and mae != "—" else ""))
             out.append(f"  - HRRR {srcname} {site}: " + ", ".join(parts) + f"; {txt}.")
         out += no_row_line(f"HRRR {srcname}", [x for x in h["notes"] if x[0] == srcname])
-    bs = h["bscored"]
+    bs = [x for x in h["bscored"] if x["source"] == "blend"]
     plume = [x for x in bs if x["point"] == x["site"]]   # header, "Forecast point"
-    out.append(f"- Blend (blend): rows built {len(h['bbuilt'])}, scored {len(bs)} ({rrfs_days(bs)}); read at the site's own "
+    out.append(f"- Blend (blend): rows built {sum(1 for x in h['bbuilt'] if x['source'] == 'blend')}, scored {len(bs)} ({rrfs_days(bs)}); read at the site's own "
                "coordinates (Open-Meteo), cell not stored, so it takes the RRFS pair's co-location in the pairing."
                + (f" {len(bs) - len(plume)} of them read at the resort, not where RRFS and HRRR are: left out of the pairing."
                   if len(bs) > len(plume) else ""))
-    out += no_row_line("Blend blend", h["bnotes"])
+    for srcname in ("blend", "blend-resort"):
+        out += no_row_line(f"Blend {srcname}", [n for n in h["bnotes"] if n[0] == srcname])
+    out += two_point_lines(h["bscored"], h.get("reads") or {})
     if rrfs:
         by = {"rrfs": [x for x in rrfs[0] if x["source"] == "rrfs"],
               "rrfs-model": [x for x in rrfs[0] if x["source"] == "rrfs-model"],
@@ -3844,7 +3929,7 @@ def main():
     latest = {}
     for e in ledger:
         latest[e["key"]] = e
-    new_entries, points = [], fcst_points(main_dir)
+    new_entries, points, plumes = [], fcst_points(main_dir), plume_points(main_dir)
 
     revs = same_day_revisions(rows)   # later rows for one call: scored, never counted (header, "Same-day revisions")
     scored, pending, unscorable, bad_revs = [], 0, [b for b in broken if not is_compare(b[0])], []
@@ -3863,7 +3948,7 @@ def main():
         if key not in frozen:
             v = nbm_for(r, flow_dir, rec)
             if v is not None:
-                frozen[key] = {"value": v[0], "method": v[1], "snapshot": v[2], **snapshot_point(flow_dir, v[2], r["site"])}
+                frozen[key] = {"value": v[0], "method": v[1], "snapshot": v[2], **snapshot_point(flow_dir, v[2], r["site"], water_read)}
         start, end = d(r["start"]), d(r["end"])
         stations = ((rec or {}).get("snotel") or {}).get(r["site"]) or sorted(
             t for t, s in site_of.items() if s == r["site"])
@@ -3896,6 +3981,7 @@ def main():
         o = float(prev["obs_water"])
         nbm = None if prev.get("nbm") in (None, "") else float(prev["nbm"])
         method = prev.get("nbm_method") or ""
+        gauge = nbm is not None and r["site"] in plumes and nb.get("point") == plumes[r["site"]]
         # Older scorers could freeze a substitute. Keep the audit trail but exclude it.
         if method == "matched" and (not prev.get("nbm_snapshot") or prev["nbm_snapshot"] != issued_snapshot(rec)):
             method = "unverified"
@@ -3906,7 +3992,8 @@ def main():
             "iscore": round(interval_score(lo, hi, o), 2),
             "nbm": nbm, "nbm_method": method,
             "nbm_err": None if nbm is None else round(nbm - o, 2),
-            "nbm_old_point": nbm is not None and old_point(points, r["site"], nb.get("point")),
+            "nbm_old_point": nbm is not None and not gauge and old_point(points, r["site"], nb.get("point")),
+            "nbm_gauge_check": gauge,
             "obs_depth_gain": depth_gain(prev["stations"].split(), depth, start, end),
         })
 
@@ -3928,7 +4015,7 @@ def main():
     snow_unscorable = broken + snow_unscorable
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
-                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision", "nbm_old_point"]
+                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision", "nbm_old_point", "nbm_gauge_check"]
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -4038,7 +4125,8 @@ def main():
         blind = [x for x in counted if x.get("source") == "blind"]
         if blind:
             out.append(block("Blind second forecaster", blind))
-        out += old_point_lines([x for x in counted if x["nbm_err"] is not None and x["nbm_method"] == "matched"])
+        with_nbm = [x for x in counted if x["nbm_err"] is not None and x["nbm_method"] == "matched"]
+        out += old_point_lines(with_nbm) + gauge_check_lines(with_nbm)
         # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
         logged = [{"_i": i, "site": r["site"], "source": "system", "issued": r["issued"],
                    "_a": d(r["start"]), "_b": d(r["end"])} for i, r in enumerate(rows) if r.get("source", "system") in ("", "system")]
@@ -4050,7 +4138,7 @@ def main():
         out += ["", "### Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
-            nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}{' (old point)' if x['nbm_old_point'] else ''}"
+            nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}{' (old point)' if x['nbm_old_point'] else ' (plume site)' if x['nbm_gauge_check'] else ''}"
             out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
                        f"| {x['obs_water']} | {nbt} | {'yes' if x['hit'] else 'no'} |")
     if unscorable or bad_revs:
