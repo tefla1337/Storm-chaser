@@ -284,10 +284,10 @@ Said 6"+ on these paired days, all seasons: first24 n=114, hit 90% (103), bust 1
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 542 | 34% | 28% | 38% | withheld (private reports) | 157 (63 / 47) | 0.152 |
-| all days | 2025-26 | 95 | 32% | 20% | 48% | withheld (private reports) | 27 (11 / 10) | 1 |
-| either says 3"+ | before 2025-26 | 175 | 55% | 45% | 0% | withheld (private reports) | 58 (27 / 18) | 0.233 |
-| either says 3"+ | 2025-26 | 24 | 71% | 29% | 0% | withheld (private reports) | 11 (8 / 3) | 0.227 |
+| all days | before 2025-26 | 542 | 34% | 28% | 38% | -0.3 | +0.1 | +0.1 | +0.3 | 157 (63 / 47) | 0.152 |
+| all days | 2025-26 | 95 | 32% | 20% | 48% | -0.4 | +0.1 | +0.0 | +0.0 | 27 (11 / 10) | 1 |
+| either says 3"+ | before 2025-26 | 175 | 55% | 45% | 0% | -0.2 | +0.9 | +2.8 | +3.7 | 58 (27 / 18) | 0.233 |
+| either says 3"+ | 2025-26 | 24 | 71% | 29% | 0% | -1.7 | +0.2 | +2.2 | +3.8 | 11 (8 / 3) | 0.227 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -298,10 +298,10 @@ Said 6"+ on these paired days, all seasons: first24 n=100, hit 87% (87), bust 2%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 170 | 36% | 21% | 43% | withheld (private reports) | 50 (24 / 15) | 0.2 |
-| all days | 2025-26 | 38 | 16% | 13% | 71% | withheld (private reports) | 5 (1 / 1) | 1 |
-| either says 3"+ | before 2025-26 | 58 | 66% | 34% | 0% | withheld (private reports) | 24 (15 / 8) | 0.21 |
-| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | withheld (private reports) | 2 (1 / 0) | 1 |
+| all days | before 2025-26 | 170 | 36% | 21% | 43% | -0.5 | -0.1 | +0.0 | +0.0 | 50 (24 / 15) | 0.2 |
+| all days | 2025-26 | 38 | 16% | 13% | 71% | -0.3 | -0.0 | +0.0 | +0.0 | 5 (1 / 1) | 1 |
+| either says 3"+ | before 2025-26 | 58 | 66% | 34% | 0% | -1.2 | +0.0 | +2.9 | +4.2 | 24 (15 / 8) | 0.21 |
+| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | -1.9 | +0.1 | +2.2 | +3.0 | 2 (1 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -312,10 +312,10 @@ Said 6"+ on these paired days, all seasons: first24 n=33, hit 88% (29), bust 3% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 712 | 34% | 27% | 39% | withheld (private reports) | 207 (87 / 62) | 0.0489 |
-| all days | 2025-26 | 133 | 27% | 18% | 55% | withheld (private reports) | 32 (12 / 11) | 1 |
-| either says 3"+ | before 2025-26 | 233 | 58% | 42% | 0% | withheld (private reports) | 82 (42 / 26) | 0.0681 |
-| either says 3"+ | 2025-26 | 29 | 69% | 31% | 0% | withheld (private reports) | 13 (9 / 3) | 0.146 |
+| all days | before 2025-26 | 712 | 34% | 27% | 39% | -0.4 | +0.0 | +0.1 | +0.2 | 207 (87 / 62) | 0.0489 |
+| all days | 2025-26 | 133 | 27% | 18% | 55% | -0.4 | +0.1 | +0.0 | +0.0 | 32 (12 / 11) | 1 |
+| either says 3"+ | before 2025-26 | 233 | 58% | 42% | 0% | -0.5 | +0.7 | +2.8 | +3.7 | 82 (42 / 26) | 0.0681 |
+| either says 3"+ | 2025-26 | 29 | 69% | 31% | 0% | -1.7 | +0.2 | +2.2 | +3.8 | 13 (9 / 3) | 0.146 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -328,10 +328,10 @@ Said 6"+ on these paired days, all seasons: first24 n=133, hit 87% (116), bust 2
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 527 | 41% | 34% | 25% | withheld (private reports) | 162 (72 / 57) | 0.218 |
-| all days | 2025-26 | 105 | 37% | 30% | 33% | withheld (private reports) | 30 (14 / 8) | 0.286 |
-| either says 3"+ | before 2025-26 | 194 | 56% | 44% | 0% | withheld (private reports) | 63 (29 / 25) | 0.683 |
-| either says 3"+ | 2025-26 | 40 | 50% | 50% | 0% | withheld (private reports) | 14 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 527 | 41% | 34% | 25% | -0.6 | -0.1 | +0.5 | +0.7 | 162 (72 / 57) | 0.218 |
+| all days | 2025-26 | 105 | 37% | 30% | 33% | +0.1 | +0.5 | +0.2 | +0.5 | 30 (14 / 8) | 0.286 |
+| either says 3"+ | before 2025-26 | 194 | 56% | 44% | 0% | -0.8 | +0.4 | +2.5 | +2.9 | 63 (29 / 25) | 0.683 |
+| either says 3"+ | 2025-26 | 40 | 50% | 50% | 0% | +0.7 | +1.3 | +1.8 | +2.1 | 14 (7 / 5) | 0.774 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -342,10 +342,10 @@ Said 6"+ on these paired days, all seasons: first24 n=106, hit 86% (91), bust 4%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 154 | 36% | 30% | 34% | withheld (private reports) | 55 (23 / 11) | 0.0576 |
-| all days | 2025-26 | 35 | 20% | 17% | 63% | withheld (private reports) | 9 (2 / 2) | 1 |
-| either says 3"+ | before 2025-26 | 45 | 53% | 47% | 0% | withheld (private reports) | 21 (10 / 7) | 0.629 |
-| either says 3"+ | 2025-26 | 6 thin | 17% | 83% | 0% | withheld (private reports) | 3 (1 / 2) | 1 |
+| all days | before 2025-26 | 154 | 36% | 30% | 34% | -0.3 | +0.2 | +0.1 | +0.3 | 55 (23 / 11) | 0.0576 |
+| all days | 2025-26 | 35 | 20% | 17% | 63% | -0.1 | -0.4 | +0.0 | +0.0 | 9 (2 / 2) | 1 |
+| either says 3"+ | before 2025-26 | 45 | 53% | 47% | 0% | -0.3 | +1.2 | +2.0 | +2.7 | 21 (10 / 7) | 0.629 |
+| either says 3"+ | 2025-26 | 6 thin | 17% | 83% | 0% | +0.5 | -0.6 | +2.9 | +2.0 | 3 (1 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -356,10 +356,10 @@ Said 6"+ on these paired days, all seasons: first24 n=17 thin, hit 71% (12), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 40% | 33% | 27% | withheld (private reports) | 217 (95 / 68) | 0.0414 |
-| all days | 2025-26 | 140 | 33% | 26% | 41% | withheld (private reports) | 39 (16 / 10) | 0.327 |
-| either says 3"+ | before 2025-26 | 239 | 55% | 45% | 0% | withheld (private reports) | 84 (39 / 32) | 0.477 |
-| either says 3"+ | 2025-26 | 46 | 46% | 54% | 0% | withheld (private reports) | 17 (8 / 7) | 1 |
+| all days | before 2025-26 | 681 | 40% | 33% | 27% | -0.5 | +0.0 | +0.4 | +0.6 | 217 (95 / 68) | 0.0414 |
+| all days | 2025-26 | 140 | 33% | 26% | 41% | +0.1 | +0.3 | +0.1 | +0.2 | 39 (16 / 10) | 0.327 |
+| either says 3"+ | before 2025-26 | 239 | 55% | 45% | 0% | -0.7 | +0.6 | +2.3 | +2.8 | 84 (39 / 32) | 0.477 |
+| either says 3"+ | 2025-26 | 46 | 46% | 54% | 0% | +0.6 | +1.0 | +1.9 | +2.1 | 17 (8 / 7) | 1 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -372,10 +372,10 @@ Said 6"+ on these paired days, all seasons: first24 n=123, hit 84% (103), bust 5
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 527 | 39% | 35% | 26% | withheld (private reports) | 166 (72 / 55) | 0.155 |
-| all days | 2025-26 | 105 | 39% | 29% | 32% | withheld (private reports) | 31 (13 / 9) | 0.523 |
-| either says 3"+ | before 2025-26 | 181 | 55% | 45% | 0% | withheld (private reports) | 63 (31 / 22) | 0.272 |
-| either says 3"+ | 2025-26 | 39 | 64% | 36% | 0% | withheld (private reports) | 13 (10 / 3) | 0.0923 |
+| all days | before 2025-26 | 527 | 39% | 35% | 26% | -0.8 | -0.3 | +0.5 | +0.7 | 166 (72 / 55) | 0.155 |
+| all days | 2025-26 | 105 | 39% | 29% | 32% | -0.2 | +0.2 | +0.2 | +0.2 | 31 (13 / 9) | 0.523 |
+| either says 3"+ | before 2025-26 | 181 | 55% | 45% | 0% | -1.3 | -0.1 | +2.2 | +3.0 | 63 (31 / 22) | 0.272 |
+| either says 3"+ | 2025-26 | 39 | 64% | 36% | 0% | -0.1 | +0.6 | +1.1 | +1.9 | 13 (10 / 3) | 0.0923 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -386,10 +386,10 @@ Said 6"+ on these paired days, all seasons: first24 n=100, hit 91% (91), bust 2%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 154 | 34% | 31% | 35% | withheld (private reports) | 55 (24 / 13) | 0.0989 |
-| all days | 2025-26 | 35 | 26% | 14% | 60% | withheld (private reports) | 9 (4 / 1) | 0.375 |
-| either says 3"+ | before 2025-26 | 43 | 56% | 44% | 0% | withheld (private reports) | 20 (11 / 5) | 0.21 |
-| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | withheld (private reports) | 3 (1 / 2) | 1 |
+| all days | before 2025-26 | 154 | 34% | 31% | 35% | -0.5 | -0.0 | +0.1 | +0.3 | 55 (24 / 13) | 0.0989 |
+| all days | 2025-26 | 35 | 26% | 14% | 60% | -0.2 | -0.4 | +0.0 | +0.0 | 9 (4 / 1) | 0.375 |
+| either says 3"+ | before 2025-26 | 43 | 56% | 44% | 0% | -1.0 | +0.4 | +1.6 | +2.4 | 20 (11 / 5) | 0.21 |
+| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | +0.4 | -0.8 | +3.0 | +2.2 | 3 (1 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -400,10 +400,10 @@ Said 6"+ on these paired days, all seasons: first24 n=15 thin, hit 80% (12), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 38% | 34% | 28% | withheld (private reports) | 221 (96 / 68) | 0.0347 |
-| all days | 2025-26 | 140 | 36% | 25% | 39% | withheld (private reports) | 40 (17 / 10) | 0.248 |
-| either says 3"+ | before 2025-26 | 224 | 55% | 45% | 0% | withheld (private reports) | 83 (42 / 27) | 0.0912 |
-| either says 3"+ | 2025-26 | 44 | 61% | 39% | 0% | withheld (private reports) | 16 (11 / 5) | 0.21 |
+| all days | before 2025-26 | 681 | 38% | 34% | 28% | -0.7 | -0.2 | +0.4 | +0.6 | 221 (96 / 68) | 0.0347 |
+| all days | 2025-26 | 140 | 36% | 25% | 39% | -0.2 | +0.0 | +0.1 | +0.1 | 40 (17 / 10) | 0.248 |
+| either says 3"+ | before 2025-26 | 224 | 55% | 45% | 0% | -1.2 | +0.0 | +2.1 | +2.8 | 83 (42 / 27) | 0.0912 |
+| either says 3"+ | 2025-26 | 44 | 61% | 39% | 0% | -0.0 | +0.5 | +1.4 | +2.0 | 16 (11 / 5) | 0.21 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -416,10 +416,10 @@ Said 6"+ on these paired days, all seasons: first24 n=115, hit 90% (103), bust 3
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 469 | 42% | 34% | 25% | withheld (private reports) | 169 (76 / 53) | 0.0523 |
-| all days | 2025-26 | 107 | 35% | 34% | 32% | withheld (private reports) | 36 (14 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 165 | 56% | 44% | 0% | withheld (private reports) | 66 (36 / 25) | 0.2 |
-| either says 3"+ | 2025-26 | 32 | 44% | 56% | 0% | withheld (private reports) | 13 (4 / 4) | 1 |
+| all days | before 2025-26 | 469 | 42% | 34% | 25% | -0.6 | -0.1 | +0.6 | +0.7 | 169 (76 / 53) | 0.0523 |
+| all days | 2025-26 | 107 | 35% | 34% | 32% | +0.1 | +0.2 | +0.2 | +0.1 | 36 (14 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 165 | 56% | 44% | 0% | -0.9 | +0.1 | +2.0 | +2.8 | 66 (36 / 25) | 0.2 |
+| either says 3"+ | 2025-26 | 32 | 44% | 56% | 0% | +0.6 | +0.7 | +2.1 | +1.8 | 13 (4 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -430,10 +430,10 @@ Said 6"+ on these paired days, all seasons: first24 n=81, hit 79% (64), bust 5% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 133 | 35% | 29% | 36% | withheld (private reports) | 53 (22 / 13) | 0.175 |
-| all days | 2025-26 | 38 | 24% | 18% | 58% | withheld (private reports) | 10 (5 / 4) | 1 |
-| either says 3"+ | before 2025-26 | 39 | 46% | 54% | 0% | withheld (private reports) | 20 (10 / 9) | 1 |
-| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | withheld (private reports) | 2 (0 / 1) | 1 |
+| all days | before 2025-26 | 133 | 35% | 29% | 36% | -0.5 | -0.1 | +0.3 | +0.2 | 53 (22 / 13) | 0.175 |
+| all days | 2025-26 | 38 | 24% | 18% | 58% | -0.3 | -0.4 | +0.0 | +0.0 | 10 (5 / 4) | 1 |
+| either says 3"+ | before 2025-26 | 39 | 46% | 54% | 0% | -0.4 | +0.8 | +2.5 | +2.6 | 20 (10 / 9) | 1 |
+| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | -1.7 | -1.9 | +1.6 | +3.0 | 2 (0 / 1) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -444,10 +444,10 @@ Said 6"+ on these paired days, all seasons: first24 n=15 thin, hit 53% (8), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 40% | 33% | 27% | withheld (private reports) | 222 (98 / 66) | 0.0152 |
-| all days | 2025-26 | 145 | 32% | 30% | 39% | withheld (private reports) | 46 (19 / 18) | 1 |
-| either says 3"+ | before 2025-26 | 204 | 54% | 46% | 0% | withheld (private reports) | 86 (46 / 34) | 0.219 |
-| either says 3"+ | 2025-26 | 37 | 43% | 57% | 0% | withheld (private reports) | 15 (4 / 5) | 1 |
+| all days | before 2025-26 | 602 | 40% | 33% | 27% | -0.6 | -0.1 | +0.5 | +0.6 | 222 (98 / 66) | 0.0152 |
+| all days | 2025-26 | 145 | 32% | 30% | 39% | -0.0 | +0.1 | +0.1 | +0.0 | 46 (19 / 18) | 1 |
+| either says 3"+ | before 2025-26 | 204 | 54% | 46% | 0% | -0.8 | +0.2 | +2.1 | +2.8 | 86 (46 / 34) | 0.219 |
+| either says 3"+ | 2025-26 | 37 | 43% | 57% | 0% | +0.3 | +0.3 | +2.0 | +1.9 | 15 (4 / 5) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -460,10 +460,10 @@ Said 6"+ on these paired days, all seasons: first24 n=96, hit 75% (72), bust 6% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 469 | 39% | 35% | 26% | withheld (private reports) | 171 (66 / 58) | 0.53 |
-| all days | 2025-26 | 107 | 38% | 27% | 35% | withheld (private reports) | 38 (18 / 13) | 0.473 |
-| either says 3"+ | before 2025-26 | 144 | 59% | 41% | 0% | withheld (private reports) | 61 (36 / 22) | 0.0869 |
-| either says 3"+ | 2025-26 | 29 | 55% | 45% | 0% | withheld (private reports) | 13 (8 / 5) | 0.581 |
+| all days | before 2025-26 | 469 | 39% | 35% | 26% | -0.9 | -0.6 | +0.5 | +0.6 | 171 (66 / 58) | 0.53 |
+| all days | 2025-26 | 107 | 38% | 27% | 35% | -0.3 | -0.2 | +0.1 | +0.2 | 38 (18 / 13) | 0.473 |
+| either says 3"+ | before 2025-26 | 144 | 59% | 41% | 0% | -1.6 | -0.8 | +2.4 | +2.6 | 61 (36 / 22) | 0.0869 |
+| either says 3"+ | 2025-26 | 29 | 55% | 45% | 0% | -0.2 | -0.4 | +1.5 | +1.6 | 13 (8 / 5) | 0.581 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -474,10 +474,10 @@ Said 6"+ on these paired days, all seasons: first24 n=61, hit 82% (50), bust 3% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 133 | 31% | 32% | 37% | withheld (private reports) | 51 (20 / 15) | 0.5 |
-| all days | 2025-26 | 38 | 16% | 21% | 63% | withheld (private reports) | 9 (1 / 5) | 0.219 |
-| either says 3"+ | before 2025-26 | 34 | 41% | 59% | 0% | withheld (private reports) | 18 (7 / 7) | 1 |
-| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | withheld (private reports) | 1 (1 / 0) | 1 |
+| all days | before 2025-26 | 133 | 31% | 32% | 37% | -0.7 | -0.4 | +0.2 | +0.4 | 51 (20 / 15) | 0.5 |
+| all days | 2025-26 | 38 | 16% | 21% | 63% | -0.5 | -0.6 | +0.0 | +0.0 | 9 (1 / 5) | 0.219 |
+| either says 3"+ | before 2025-26 | 34 | 41% | 59% | 0% | -0.6 | +0.4 | +2.9 | +2.4 | 18 (7 / 7) | 1 |
+| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | -0.2 | -1.8 | +0.8 | +2.2 | 1 (1 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -488,10 +488,10 @@ Said 6"+ on these paired days, all seasons: first24 n=13 thin, hit 54% (7), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 37% | 34% | 29% | withheld (private reports) | 222 (86 / 73) | 0.341 |
-| all days | 2025-26 | 145 | 32% | 26% | 42% | withheld (private reports) | 47 (19 / 18) | 1 |
-| either says 3"+ | before 2025-26 | 178 | 56% | 44% | 0% | withheld (private reports) | 79 (43 / 29) | 0.125 |
-| either says 3"+ | 2025-26 | 32 | 56% | 44% | 0% | withheld (private reports) | 14 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 602 | 37% | 34% | 29% | -0.9 | -0.5 | +0.4 | +0.5 | 222 (86 / 73) | 0.341 |
+| all days | 2025-26 | 145 | 32% | 26% | 42% | -0.3 | -0.3 | +0.0 | +0.0 | 47 (19 / 18) | 1 |
+| either says 3"+ | before 2025-26 | 178 | 56% | 44% | 0% | -1.4 | -0.5 | +2.4 | +2.5 | 79 (43 / 29) | 0.125 |
+| either says 3"+ | 2025-26 | 32 | 56% | 44% | 0% | -0.2 | -0.5 | +1.4 | +1.7 | 14 (9 / 5) | 0.424 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -504,10 +504,10 @@ Said 6"+ on these paired days, all seasons: first24 n=74, hit 77% (57), bust 5% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 538 | 38% | 31% | 31% | withheld (private reports) | 161 (59 / 43) | 0.137 |
-| all days | 2025-26 | 109 | 35% | 25% | 40% | withheld (private reports) | 36 (14 / 10) | 0.541 |
-| either says 3"+ | before 2025-26 | 190 | 56% | 44% | 0% | withheld (private reports) | 64 (30 / 20) | 0.203 |
-| either says 3"+ | 2025-26 | 23 | 70% | 26% | 4% | withheld (private reports) | 13 (8 / 3) | 0.227 |
+| all days | before 2025-26 | 538 | 38% | 31% | 31% | +0.1 | +0.6 | +0.3 | +0.4 | 161 (59 / 43) | 0.137 |
+| all days | 2025-26 | 109 | 35% | 25% | 40% | +0.2 | +0.5 | +0.0 | +0.1 | 36 (14 / 10) | 0.541 |
+| either says 3"+ | before 2025-26 | 190 | 56% | 44% | 0% | +0.9 | +1.9 | +2.3 | +2.9 | 64 (30 / 20) | 0.203 |
+| either says 3"+ | 2025-26 | 23 | 70% | 26% | 4% | +1.6 | +2.5 | +1.1 | +4.6 | 13 (8 / 3) | 0.227 |
 
 - all days: depends on the cell (rule's cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05); nearest cell: reading: first24 closer)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -518,10 +518,10 @@ Said 6"+ on these paired days, all seasons: first24 n=98, hit 74% (73), bust 7% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 162 | 35% | 28% | 36% | withheld (private reports) | 52 (24 / 16) | 0.268 |
-| all days | 2025-26 | 28 | 21% | 11% | 68% | withheld (private reports) | 7 (3 / 2) | 1 |
-| either says 3"+ | before 2025-26 | 41 | 63% | 37% | 0% | withheld (private reports) | 22 (11 / 6) | 0.332 |
-| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | withheld (private reports) | 1 (1 / 0) | 1 |
+| all days | before 2025-26 | 162 | 35% | 28% | 36% | +0.3 | +0.5 | +0.0 | +0.0 | 52 (24 / 16) | 0.268 |
+| all days | 2025-26 | 28 | 21% | 11% | 68% | +0.2 | +0.3 | +0.0 | +0.0 | 7 (3 / 2) | 1 |
+| either says 3"+ | before 2025-26 | 41 | 63% | 37% | 0% | +1.6 | +2.2 | +1.3 | +2.8 | 22 (11 / 6) | 0.332 |
+| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | +2.0 | +3.0 | +1.2 | +3.1 | 1 (1 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -532,10 +532,10 @@ Said 6"+ on these paired days, all seasons: first24 n=19 thin, hit 68% (13), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 37% | 31% | 32% | withheld (private reports) | 213 (83 / 59) | 0.0532 |
-| all days | 2025-26 | 137 | 32% | 22% | 46% | withheld (private reports) | 43 (17 / 12) | 0.458 |
-| either says 3"+ | before 2025-26 | 231 | 57% | 43% | 0% | withheld (private reports) | 86 (41 / 26) | 0.0864 |
-| either says 3"+ | 2025-26 | 26 | 69% | 27% | 4% | withheld (private reports) | 14 (9 / 3) | 0.146 |
+| all days | before 2025-26 | 700 | 37% | 31% | 32% | +0.2 | +0.6 | +0.2 | +0.3 | 213 (83 / 59) | 0.0532 |
+| all days | 2025-26 | 137 | 32% | 22% | 46% | +0.2 | +0.4 | +0.0 | +0.0 | 43 (17 / 12) | 0.458 |
+| either says 3"+ | before 2025-26 | 231 | 57% | 43% | 0% | +1.0 | +1.9 | +2.1 | +2.9 | 86 (41 / 26) | 0.0864 |
+| either says 3"+ | 2025-26 | 26 | 69% | 27% | 4% | +1.6 | +2.6 | +1.2 | +4.0 | 14 (9 / 3) | 0.146 |
 
 - all days: depends on the cell (rule's cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05); nearest cell: reading: first24 closer)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -548,10 +548,10 @@ Said 6"+ on these paired days, all seasons: first24 n=117, hit 74% (86), bust 7%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 538 | 37% | 31% | 32% | withheld (private reports) | 165 (68 / 44) | 0.0293 |
-| all days | 2025-26 | 109 | 37% | 24% | 39% | withheld (private reports) | 38 (17 / 9) | 0.169 |
-| either says 3"+ | before 2025-26 | 180 | 54% | 46% | 0% | withheld (private reports) | 65 (31 / 23) | 0.341 |
-| either says 3"+ | 2025-26 | 23 | 78% | 22% | 0% | withheld (private reports) | 13 (10 / 2) | 0.0386 |
+| all days | before 2025-26 | 538 | 37% | 31% | 32% | -0.1 | +0.2 | +0.3 | +0.5 | 165 (68 / 44) | 0.0293 |
+| all days | 2025-26 | 109 | 37% | 24% | 39% | -0.1 | +0.2 | +0.0 | +0.0 | 38 (17 / 9) | 0.169 |
+| either says 3"+ | before 2025-26 | 180 | 54% | 46% | 0% | +0.2 | +1.1 | +2.3 | +2.5 | 65 (31 / 23) | 0.341 |
+| either says 3"+ | 2025-26 | 23 | 78% | 22% | 0% | +0.5 | +1.6 | +1.0 | +3.3 | 13 (10 / 2) | 0.0386 |
 
 - all days: depends on the cell (rule's cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05); nearest cell: reading: first24 closer)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -562,10 +562,10 @@ Said 6"+ on these paired days, all seasons: first24 n=85, hit 76% (65), bust 7% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 162 | 35% | 26% | 40% | withheld (private reports) | 52 (21 / 14) | 0.311 |
-| all days | 2025-26 | 28 | 21% | 11% | 68% | withheld (private reports) | 7 (3 / 2) | 1 |
-| either says 3"+ | before 2025-26 | 39 | 69% | 31% | 0% | withheld (private reports) | 22 (13 / 5) | 0.0963 |
-| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | withheld (private reports) | 1 (1 / 0) | 1 |
+| all days | before 2025-26 | 162 | 35% | 26% | 40% | +0.1 | +0.3 | +0.0 | +0.0 | 52 (21 / 14) | 0.311 |
+| all days | 2025-26 | 28 | 21% | 11% | 68% | +0.1 | +0.2 | +0.0 | +0.0 | 7 (3 / 2) | 1 |
+| either says 3"+ | before 2025-26 | 39 | 69% | 31% | 0% | +0.9 | +1.5 | +1.5 | +3.0 | 22 (13 / 5) | 0.0963 |
+| either says 3"+ | 2025-26 | 3 thin | 67% | 33% | 0% | +1.2 | +2.1 | +1.1 | +1.9 | 1 (1 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -576,10 +576,10 @@ Said 6"+ on these paired days, all seasons: first24 n=17 thin, hit 71% (12), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 36% | 30% | 34% | withheld (private reports) | 217 (89 / 58) | 0.0131 |
-| all days | 2025-26 | 137 | 34% | 21% | 45% | withheld (private reports) | 45 (20 / 11) | 0.15 |
-| either says 3"+ | before 2025-26 | 219 | 57% | 43% | 0% | withheld (private reports) | 87 (44 / 28) | 0.0764 |
-| either says 3"+ | 2025-26 | 26 | 77% | 23% | 0% | withheld (private reports) | 14 (11 / 2) | 0.0225 |
+| all days | before 2025-26 | 700 | 36% | 30% | 34% | -0.1 | +0.2 | +0.2 | +0.3 | 217 (89 / 58) | 0.0131 |
+| all days | 2025-26 | 137 | 34% | 21% | 45% | -0.1 | +0.2 | +0.0 | +0.0 | 45 (20 / 11) | 0.15 |
+| either says 3"+ | before 2025-26 | 219 | 57% | 43% | 0% | +0.4 | +1.1 | +2.1 | +2.7 | 87 (44 / 28) | 0.0764 |
+| either says 3"+ | 2025-26 | 26 | 77% | 23% | 0% | +0.5 | +1.7 | +1.0 | +2.8 | 14 (11 / 2) | 0.0225 |
 
 - all days: depends on the cell (rule's cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05); nearest cell: reading: first24 closer)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -592,10 +592,10 @@ Said 6"+ on these paired days, all seasons: first24 n=102, hit 75% (77), bust 6%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 534 | 40% | 25% | 35% | withheld (private reports) | 182 (82 / 42) | 0.000416 |
-| all days | 2025-26 | 111 | 30% | 29% | 41% | withheld (private reports) | 37 (14 / 13) | 1 |
-| either says 3"+ | before 2025-26 | 139 | 63% | 37% | 0% | withheld (private reports) | 58 (31 / 18) | 0.0854 |
-| either says 3"+ | 2025-26 | 19 thin | 47% | 53% | 0% | withheld (private reports) | 13 (5 / 5) | 1 |
+| all days | before 2025-26 | 534 | 40% | 25% | 35% | +0.0 | +0.3 | +0.2 | +0.2 | 182 (82 / 42) | 0.000416 |
+| all days | 2025-26 | 111 | 30% | 29% | 41% | +0.1 | +0.2 | +0.0 | +0.0 | 37 (14 / 13) | 1 |
+| either says 3"+ | before 2025-26 | 139 | 63% | 37% | 0% | +1.2 | +2.0 | +2.1 | +2.5 | 58 (31 / 18) | 0.0854 |
+| either says 3"+ | 2025-26 | 19 thin | 47% | 53% | 0% | +1.2 | +1.6 | +3.0 | +3.2 | 13 (5 / 5) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -606,10 +606,10 @@ Said 6"+ on these paired days, all seasons: first24 n=67, hit 67% (45), bust 4% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 168 | 34% | 30% | 36% | withheld (private reports) | 54 (19 / 17) | 0.868 |
-| all days | 2025-26 | 29 | 21% | 7% | 72% | withheld (private reports) | 6 (4 / 1) | 0.375 |
-| either says 3"+ | before 2025-26 | 47 | 53% | 47% | 0% | withheld (private reports) | 22 (11 / 8) | 0.648 |
-| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | withheld (private reports) | 2 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 168 | 34% | 30% | 36% | +0.0 | -0.1 | +0.1 | +0.2 | 54 (19 / 17) | 0.868 |
+| all days | 2025-26 | 29 | 21% | 7% | 72% | -0.1 | +0.4 | +0.0 | +0.0 | 6 (4 / 1) | 0.375 |
+| either says 3"+ | before 2025-26 | 47 | 53% | 47% | 0% | +0.3 | +0.2 | +2.5 | +2.0 | 22 (11 / 8) | 0.648 |
+| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | -0.3 | +2.9 | +2.3 | +3.4 | 2 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -620,10 +620,10 @@ Said 6"+ on these paired days, all seasons: first24 n=21, hit 52% (11), bust 5% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 702 | 38% | 26% | 36% | withheld (private reports) | 236 (101 / 59) | 0.00112 |
-| all days | 2025-26 | 140 | 28% | 24% | 48% | withheld (private reports) | 43 (18 / 14) | 0.597 |
-| either says 3"+ | before 2025-26 | 186 | 60% | 40% | 0% | withheld (private reports) | 80 (42 / 26) | 0.0681 |
-| either says 3"+ | 2025-26 | 23 | 52% | 48% | 0% | withheld (private reports) | 15 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 702 | 38% | 26% | 36% | +0.0 | +0.2 | +0.1 | +0.2 | 236 (101 / 59) | 0.00112 |
+| all days | 2025-26 | 140 | 28% | 24% | 48% | +0.1 | +0.3 | +0.0 | +0.0 | 43 (18 / 14) | 0.597 |
+| either says 3"+ | before 2025-26 | 186 | 60% | 40% | 0% | +1.0 | +1.5 | +2.2 | +2.4 | 80 (42 / 26) | 0.0681 |
+| either says 3"+ | 2025-26 | 23 | 52% | 48% | 0% | +0.9 | +1.8 | +3.0 | +3.2 | 15 (7 / 5) | 0.774 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -636,10 +636,10 @@ Said 6"+ on these paired days, all seasons: first24 n=88, hit 64% (56), bust 5% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 562 | 37% | 31% | 31% | withheld (private reports) | 194 (82 / 56) | 0.0329 |
-| all days | 2025-26 | 113 | 36% | 24% | 40% | withheld (private reports) | 42 (19 / 10) | 0.136 |
-| either says 3"+ | before 2025-26 | 120 | 59% | 40% | 1% | withheld (private reports) | 60 (34 / 18) | 0.0365 |
-| either says 3"+ | 2025-26 | 20 | 75% | 25% | 0% | withheld (private reports) | 12 (8 / 2) | 0.109 |
+| all days | before 2025-26 | 562 | 37% | 31% | 31% | -0.5 | -0.4 | +0.2 | +0.3 | 194 (82 / 56) | 0.0329 |
+| all days | 2025-26 | 113 | 36% | 24% | 40% | -0.4 | -0.2 | +0.1 | +0.3 | 42 (19 / 10) | 0.136 |
+| either says 3"+ | before 2025-26 | 120 | 59% | 40% | 1% | -0.2 | +0.0 | +1.5 | +2.5 | 60 (34 / 18) | 0.0365 |
+| either says 3"+ | 2025-26 | 20 | 75% | 25% | 0% | -0.4 | +0.6 | +1.1 | +2.1 | 12 (8 / 2) | 0.109 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -650,10 +650,10 @@ Said 6"+ on these paired days, all seasons: first24 n=37, hit 70% (26), bust 11%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 172 | 35% | 30% | 35% | withheld (private reports) | 62 (23 / 18) | 0.533 |
-| all days | 2025-26 | 38 | 29% | 16% | 55% | withheld (private reports) | 12 (8 / 2) | 0.109 |
-| either says 3"+ | before 2025-26 | 36 | 53% | 47% | 0% | withheld (private reports) | 22 (10 / 8) | 0.815 |
-| either says 3"+ | 2025-26 | 3 thin | 100% | 0% | 0% | withheld (private reports) | 3 (3 / 0) | 0.25 |
+| all days | before 2025-26 | 172 | 35% | 30% | 35% | -0.5 | -0.1 | +0.1 | +0.1 | 62 (23 / 18) | 0.533 |
+| all days | 2025-26 | 38 | 29% | 16% | 55% | -0.2 | -0.4 | +0.0 | +0.0 | 12 (8 / 2) | 0.109 |
+| either says 3"+ | before 2025-26 | 36 | 53% | 47% | 0% | -1.2 | +0.5 | +2.9 | +3.2 | 22 (10 / 8) | 0.815 |
+| either says 3"+ | 2025-26 | 3 thin | 100% | 0% | 0% | +0.2 | -3.4 | +1.4 | +3.0 | 3 (3 / 0) | 0.25 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -664,10 +664,10 @@ Said 6"+ on these paired days, all seasons: first24 n=12 thin, hit 67% (8), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 37% | 31% | 32% | withheld (private reports) | 256 (105 / 74) | 0.0247 |
-| all days | 2025-26 | 151 | 34% | 22% | 44% | withheld (private reports) | 54 (27 / 12) | 0.0237 |
-| either says 3"+ | before 2025-26 | 156 | 58% | 42% | 1% | withheld (private reports) | 82 (44 / 26) | 0.0414 |
-| either says 3"+ | 2025-26 | 23 | 78% | 22% | 0% | withheld (private reports) | 15 (11 / 2) | 0.0225 |
+| all days | before 2025-26 | 734 | 37% | 31% | 32% | -0.5 | -0.3 | +0.2 | +0.3 | 256 (105 / 74) | 0.0247 |
+| all days | 2025-26 | 151 | 34% | 22% | 44% | -0.4 | -0.3 | +0.0 | +0.1 | 54 (27 / 12) | 0.0237 |
+| either says 3"+ | before 2025-26 | 156 | 58% | 42% | 1% | -0.4 | +0.1 | +2.1 | +2.6 | 82 (44 / 26) | 0.0414 |
+| either says 3"+ | 2025-26 | 23 | 78% | 22% | 0% | -0.3 | +0.1 | +1.1 | +2.4 | 15 (11 / 2) | 0.0225 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -680,10 +680,10 @@ Said 6"+ on these paired days, all seasons: first24 n=49, hit 69% (34), bust 10%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 562 | 37% | 28% | 35% | withheld (private reports) | 198 (82 / 49) | 0.00498 |
-| all days | 2025-26 | 113 | 35% | 25% | 40% | withheld (private reports) | 42 (16 / 11) | 0.442 |
-| either says 3"+ | before 2025-26 | 91 | 60% | 40% | 0% | withheld (private reports) | 51 (29 / 16) | 0.0725 |
-| either says 3"+ | 2025-26 | 15 thin | 60% | 40% | 0% | withheld (private reports) | 10 (4 / 5) | 1 |
+| all days | before 2025-26 | 562 | 37% | 28% | 35% | -0.8 | -0.7 | +0.2 | +0.3 | 198 (82 / 49) | 0.00498 |
+| all days | 2025-26 | 113 | 35% | 25% | 40% | -0.7 | -0.5 | +0.1 | +0.2 | 42 (16 / 11) | 0.442 |
+| either says 3"+ | before 2025-26 | 91 | 60% | 40% | 0% | -1.0 | -0.8 | +1.9 | +2.5 | 51 (29 / 16) | 0.0725 |
+| either says 3"+ | 2025-26 | 15 thin | 60% | 40% | 0% | -1.7 | -0.6 | +1.8 | +2.0 | 10 (4 / 5) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -694,10 +694,10 @@ Said 6"+ on these paired days, all seasons: first24 n=25, hit 72% (18), bust 16%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 172 | 33% | 26% | 41% | withheld (private reports) | 62 (27 / 18) | 0.233 |
-| all days | 2025-26 | 38 | 29% | 8% | 63% | withheld (private reports) | 10 (7 / 1) | 0.0703 |
-| either says 3"+ | before 2025-26 | 30 | 53% | 47% | 0% | withheld (private reports) | 19 (8 / 7) | 1 |
-| either says 3"+ | 2025-26 | 2 thin | 100% | 0% | 0% | withheld (private reports) | 2 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 172 | 33% | 26% | 41% | -0.9 | -0.5 | +0.0 | +0.1 | 62 (27 / 18) | 0.233 |
+| all days | 2025-26 | 38 | 29% | 8% | 63% | -0.4 | -0.5 | +0.0 | +0.0 | 10 (7 / 1) | 0.0703 |
+| either says 3"+ | before 2025-26 | 30 | 53% | 47% | 0% | -2.5 | -0.7 | +3.3 | +2.8 | 19 (8 / 7) | 1 |
+| either says 3"+ | 2025-26 | 2 thin | 100% | 0% | 0% | -3.0 | -6.8 | +3.0 | +6.8 | 2 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -708,10 +708,10 @@ Said 6"+ on these paired days, all seasons: first24 n=7 thin, hit 71% (5), bust 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 36% | 28% | 36% | withheld (private reports) | 260 (109 / 67) | 0.00191 |
-| all days | 2025-26 | 151 | 34% | 21% | 46% | withheld (private reports) | 52 (23 / 12) | 0.0895 |
-| either says 3"+ | before 2025-26 | 121 | 59% | 41% | 0% | withheld (private reports) | 70 (37 / 23) | 0.0925 |
-| either says 3"+ | 2025-26 | 17 thin | 65% | 35% | 0% | withheld (private reports) | 12 (6 / 5) | 1 |
+| all days | before 2025-26 | 734 | 36% | 28% | 36% | -0.8 | -0.7 | +0.1 | +0.2 | 260 (109 / 67) | 0.00191 |
+| all days | 2025-26 | 151 | 34% | 21% | 46% | -0.6 | -0.5 | +0.0 | +0.0 | 52 (23 / 12) | 0.0895 |
+| either says 3"+ | before 2025-26 | 121 | 59% | 41% | 0% | -1.4 | -0.8 | +2.3 | +2.6 | 70 (37 / 23) | 0.0925 |
+| either says 3"+ | 2025-26 | 17 thin | 65% | 35% | 0% | -1.9 | -1.4 | +2.1 | +2.3 | 12 (6 / 5) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -724,10 +724,10 @@ Said 6"+ on these paired days, all seasons: first24 n=32, hit 72% (23), bust 12%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 516 | 41% | 28% | 31% | withheld (private reports) | 211 (90 / 54) | 0.00339 |
-| all days | 2025-26 | 112 | 42% | 25% | 33% | withheld (private reports) | 44 (21 / 7) | 0.0125 |
-| either says 3"+ | before 2025-26 | 130 | 58% | 42% | 0% | withheld (private reports) | 68 (33 / 24) | 0.289 |
-| either says 3"+ | 2025-26 | 21 | 62% | 38% | 0% | withheld (private reports) | 13 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 516 | 41% | 28% | 31% | +0.3 | +0.4 | +0.2 | +0.3 | 211 (90 / 54) | 0.00339 |
+| all days | 2025-26 | 112 | 42% | 25% | 33% | +0.2 | +0.1 | +0.2 | +0.4 | 44 (21 / 7) | 0.0125 |
+| either says 3"+ | before 2025-26 | 130 | 58% | 42% | 0% | +1.6 | +1.7 | +2.2 | +2.4 | 68 (33 / 24) | 0.289 |
+| either says 3"+ | 2025-26 | 21 | 62% | 38% | 0% | +1.8 | +1.4 | +2.8 | +2.9 | 13 (6 / 3) | 0.508 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -738,10 +738,10 @@ Said 6"+ on these paired days, all seasons: first24 n=42, hit 43% (18), bust 14%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 150 | 37% | 32% | 31% | withheld (private reports) | 64 (25 / 20) | 0.551 |
-| all days | 2025-26 | 38 | 26% | 29% | 45% | withheld (private reports) | 10 (6 / 3) | 0.508 |
-| either says 3"+ | before 2025-26 | 41 | 61% | 39% | 0% | withheld (private reports) | 22 (12 / 5) | 0.143 |
-| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | withheld (private reports) | 3 (1 / 0) | 1 |
+| all days | before 2025-26 | 150 | 37% | 32% | 31% | +0.6 | +0.7 | +0.1 | +0.2 | 64 (25 / 20) | 0.551 |
+| all days | 2025-26 | 38 | 26% | 29% | 45% | +0.2 | +0.3 | +0.0 | +0.0 | 10 (6 / 3) | 0.508 |
+| either says 3"+ | before 2025-26 | 41 | 61% | 39% | 0% | +2.4 | +3.0 | +2.6 | +2.7 | 22 (12 / 5) | 0.143 |
+| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | +2.0 | +1.5 | +1.1 | +4.1 | 3 (1 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -752,10 +752,10 @@ Said 6"+ on these paired days, all seasons: first24 n=13 thin, hit 38% (5), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 40% | 29% | 31% | withheld (private reports) | 275 (115 / 74) | 0.00351 |
-| all days | 2025-26 | 150 | 38% | 26% | 36% | withheld (private reports) | 54 (27 / 10) | 0.00763 |
-| either says 3"+ | before 2025-26 | 171 | 59% | 41% | 0% | withheld (private reports) | 90 (45 / 29) | 0.0805 |
-| either says 3"+ | 2025-26 | 26 | 62% | 38% | 0% | withheld (private reports) | 16 (7 / 3) | 0.344 |
+| all days | before 2025-26 | 666 | 40% | 29% | 31% | +0.4 | +0.5 | +0.2 | +0.3 | 275 (115 / 74) | 0.00351 |
+| all days | 2025-26 | 150 | 38% | 26% | 36% | +0.2 | +0.2 | +0.1 | +0.2 | 54 (27 / 10) | 0.00763 |
+| either says 3"+ | before 2025-26 | 171 | 59% | 41% | 0% | +1.8 | +2.0 | +2.2 | +2.5 | 90 (45 / 29) | 0.0805 |
+| either says 3"+ | 2025-26 | 26 | 62% | 38% | 0% | +1.9 | +1.4 | +2.3 | +3.7 | 16 (7 / 3) | 0.344 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -768,10 +768,10 @@ Said 6"+ on these paired days, all seasons: first24 n=55, hit 42% (23), bust 16%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 516 | 40% | 27% | 33% | withheld (private reports) | 213 (92 / 54) | 0.00209 |
-| all days | 2025-26 | 112 | 39% | 26% | 35% | withheld (private reports) | 44 (21 / 11) | 0.11 |
-| either says 3"+ | before 2025-26 | 108 | 57% | 43% | 0% | withheld (private reports) | 58 (27 / 22) | 0.568 |
-| either says 3"+ | 2025-26 | 20 | 60% | 40% | 0% | withheld (private reports) | 12 (4 / 3) | 1 |
+| all days | before 2025-26 | 516 | 40% | 27% | 33% | +0.1 | +0.2 | +0.3 | +0.3 | 213 (92 / 54) | 0.00209 |
+| all days | 2025-26 | 112 | 39% | 26% | 35% | -0.1 | -0.1 | +0.2 | +0.2 | 44 (21 / 11) | 0.11 |
+| either says 3"+ | before 2025-26 | 108 | 57% | 43% | 0% | +1.0 | +1.2 | +2.0 | +2.2 | 58 (27 / 22) | 0.568 |
+| either says 3"+ | 2025-26 | 20 | 60% | 40% | 0% | +0.9 | +0.5 | +2.7 | +3.2 | 12 (4 / 3) | 1 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -782,10 +782,10 @@ Said 6"+ on these paired days, all seasons: first24 n=27, hit 56% (15), bust 7% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 150 | 35% | 31% | 34% | withheld (private reports) | 67 (26 / 23) | 0.775 |
-| all days | 2025-26 | 38 | 26% | 26% | 47% | withheld (private reports) | 10 (6 / 2) | 0.289 |
-| either says 3"+ | before 2025-26 | 35 | 54% | 46% | 0% | withheld (private reports) | 22 (11 / 6) | 0.332 |
-| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | withheld (private reports) | 3 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 150 | 35% | 31% | 34% | +0.2 | +0.3 | +0.1 | +0.2 | 67 (26 / 23) | 0.775 |
+| all days | 2025-26 | 38 | 26% | 26% | 47% | -0.0 | +0.1 | +0.0 | +0.0 | 10 (6 / 2) | 0.289 |
+| either says 3"+ | before 2025-26 | 35 | 54% | 46% | 0% | +1.4 | +2.1 | +2.2 | +2.3 | 22 (11 / 6) | 0.332 |
+| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | +1.1 | +0.0 | +1.2 | +3.1 | 3 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -796,10 +796,10 @@ Said 6"+ on these paired days, all seasons: first24 n=10 thin, hit 40% (4), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 39% | 28% | 33% | withheld (private reports) | 280 (118 / 77) | 0.00406 |
-| all days | 2025-26 | 150 | 36% | 26% | 38% | withheld (private reports) | 54 (27 / 13) | 0.0385 |
-| either says 3"+ | before 2025-26 | 143 | 57% | 43% | 0% | withheld (private reports) | 80 (38 / 28) | 0.268 |
-| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | withheld (private reports) | 15 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 666 | 39% | 28% | 33% | +0.1 | +0.2 | +0.2 | +0.3 | 280 (118 / 77) | 0.00406 |
+| all days | 2025-26 | 150 | 36% | 26% | 38% | -0.1 | -0.1 | +0.1 | +0.1 | 54 (27 / 13) | 0.0385 |
+| either says 3"+ | before 2025-26 | 143 | 57% | 43% | 0% | +1.1 | +1.4 | +2.0 | +2.2 | 80 (38 / 28) | 0.268 |
+| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | +0.9 | +0.4 | +2.5 | +3.2 | 15 (6 / 3) | 0.508 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -812,10 +812,10 @@ Said 6"+ on these paired days, all seasons: first24 n=37, hit 51% (19), bust 11%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 523 | 38% | 30% | 33% | withheld (private reports) | 208 (81 / 57) | 0.0498 |
-| all days | 2025-26 | 113 | 37% | 27% | 36% | withheld (private reports) | 48 (20 / 11) | 0.15 |
-| either says 3"+ | before 2025-26 | 126 | 51% | 49% | 0% | withheld (private reports) | 57 (26 / 22) | 0.665 |
-| either says 3"+ | 2025-26 | 17 thin | 65% | 35% | 0% | withheld (private reports) | 11 (8 / 2) | 0.109 |
+| all days | before 2025-26 | 523 | 38% | 30% | 33% | +0.1 | +0.2 | +0.2 | +0.3 | 208 (81 / 57) | 0.0498 |
+| all days | 2025-26 | 113 | 37% | 27% | 36% | -0.2 | +0.1 | +0.1 | +0.1 | 48 (20 / 11) | 0.15 |
+| either says 3"+ | before 2025-26 | 126 | 51% | 49% | 0% | +1.1 | +1.4 | +2.1 | +2.3 | 57 (26 / 22) | 0.665 |
+| either says 3"+ | 2025-26 | 17 thin | 65% | 35% | 0% | +0.4 | +1.8 | +2.3 | +2.5 | 11 (8 / 2) | 0.109 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -826,10 +826,10 @@ Said 6"+ on these paired days, all seasons: first24 n=47, hit 43% (20), bust 9% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 169 | 37% | 30% | 34% | withheld (private reports) | 58 (24 / 15) | 0.2 |
-| all days | 2025-26 | 38 | 32% | 16% | 53% | withheld (private reports) | 12 (5 / 2) | 0.453 |
-| either says 3"+ | before 2025-26 | 40 | 58% | 42% | 0% | withheld (private reports) | 22 (12 / 6) | 0.238 |
-| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | withheld (private reports) | 2 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 169 | 37% | 30% | 34% | +0.1 | +0.2 | +0.1 | +0.2 | 58 (24 / 15) | 0.2 |
+| all days | 2025-26 | 38 | 32% | 16% | 53% | -0.2 | -0.1 | +0.0 | +0.0 | 12 (5 / 2) | 0.453 |
+| either says 3"+ | before 2025-26 | 40 | 58% | 42% | 0% | +1.0 | +1.3 | +1.4 | +1.7 | 22 (12 / 6) | 0.238 |
+| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | -0.1 | -0.2 | +1.1 | +2.7 | 2 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -840,10 +840,10 @@ Said 6"+ on these paired days, all seasons: first24 n=12 thin, hit 42% (5), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 38% | 30% | 33% | withheld (private reports) | 266 (105 / 72) | 0.0159 |
-| all days | 2025-26 | 151 | 36% | 24% | 40% | withheld (private reports) | 60 (25 / 13) | 0.073 |
-| either says 3"+ | before 2025-26 | 166 | 52% | 48% | 0% | withheld (private reports) | 79 (38 / 28) | 0.268 |
-| either says 3"+ | 2025-26 | 21 | 67% | 33% | 0% | withheld (private reports) | 13 (10 / 2) | 0.0386 |
+| all days | before 2025-26 | 692 | 38% | 30% | 33% | +0.1 | +0.2 | +0.2 | +0.3 | 266 (105 / 72) | 0.0159 |
+| all days | 2025-26 | 151 | 36% | 24% | 40% | -0.2 | +0.1 | +0.0 | +0.0 | 60 (25 / 13) | 0.073 |
+| either says 3"+ | before 2025-26 | 166 | 52% | 48% | 0% | +1.1 | +1.4 | +2.0 | +2.1 | 79 (38 / 28) | 0.268 |
+| either says 3"+ | 2025-26 | 21 | 67% | 33% | 0% | +0.3 | +1.4 | +1.6 | +2.5 | 13 (10 / 2) | 0.0386 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -856,10 +856,10 @@ Said 6"+ on these paired days, all seasons: first24 n=59, hit 42% (25), bust 12%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 523 | 38% | 30% | 33% | withheld (private reports) | 208 (82 / 57) | 0.0414 |
-| all days | 2025-26 | 113 | 36% | 24% | 40% | withheld (private reports) | 48 (20 / 11) | 0.15 |
-| either says 3"+ | before 2025-26 | 117 | 52% | 48% | 0% | withheld (private reports) | 55 (25 / 22) | 0.771 |
-| either says 3"+ | 2025-26 | 17 thin | 76% | 24% | 0% | withheld (private reports) | 11 (8 / 1) | 0.0391 |
+| all days | before 2025-26 | 523 | 38% | 30% | 33% | -0.1 | -0.0 | +0.2 | +0.3 | 208 (82 / 57) | 0.0414 |
+| all days | 2025-26 | 113 | 36% | 24% | 40% | -0.3 | -0.0 | +0.0 | +0.1 | 48 (20 / 11) | 0.15 |
+| either says 3"+ | before 2025-26 | 117 | 52% | 48% | 0% | +0.4 | +0.8 | +2.0 | +2.0 | 55 (25 / 22) | 0.771 |
+| either says 3"+ | 2025-26 | 17 thin | 76% | 24% | 0% | -0.2 | +1.1 | +1.8 | +2.7 | 11 (8 / 1) | 0.0391 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -870,10 +870,10 @@ Said 6"+ on these paired days, all seasons: first24 n=37, hit 51% (19), bust 5% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 169 | 34% | 30% | 36% | withheld (private reports) | 58 (22 / 18) | 0.636 |
-| all days | 2025-26 | 38 | 26% | 18% | 55% | withheld (private reports) | 12 (6 / 3) | 0.508 |
-| either says 3"+ | before 2025-26 | 40 | 55% | 45% | 0% | withheld (private reports) | 22 (8 / 5) | 0.581 |
-| either says 3"+ | 2025-26 | 4 thin | 50% | 50% | 0% | withheld (private reports) | 2 (1 / 1) | 1 |
+| all days | before 2025-26 | 169 | 34% | 30% | 36% | -0.0 | +0.0 | +0.1 | +0.2 | 58 (22 / 18) | 0.636 |
+| all days | 2025-26 | 38 | 26% | 18% | 55% | -0.3 | -0.2 | +0.0 | +0.0 | 12 (6 / 3) | 0.508 |
+| either says 3"+ | before 2025-26 | 40 | 55% | 45% | 0% | +0.4 | +0.6 | +1.3 | +1.7 | 22 (8 / 5) | 0.581 |
+| either says 3"+ | 2025-26 | 4 thin | 50% | 50% | 0% | -0.9 | -1.0 | +1.2 | +1.7 | 2 (1 / 1) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -884,10 +884,10 @@ Said 6"+ on these paired days, all seasons: first24 n=6 thin, hit 33% (2), bust 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 37% | 30% | 33% | withheld (private reports) | 266 (104 / 75) | 0.0361 |
-| all days | 2025-26 | 151 | 34% | 23% | 44% | withheld (private reports) | 60 (26 / 14) | 0.0807 |
-| either says 3"+ | before 2025-26 | 157 | 53% | 47% | 0% | withheld (private reports) | 77 (33 / 27) | 0.519 |
-| either says 3"+ | 2025-26 | 21 | 71% | 29% | 0% | withheld (private reports) | 13 (9 / 2) | 0.0654 |
+| all days | before 2025-26 | 692 | 37% | 30% | 33% | -0.1 | +0.0 | +0.2 | +0.2 | 266 (104 / 75) | 0.0361 |
+| all days | 2025-26 | 151 | 34% | 23% | 44% | -0.3 | -0.1 | +0.0 | +0.0 | 60 (26 / 14) | 0.0807 |
+| either says 3"+ | before 2025-26 | 157 | 53% | 47% | 0% | +0.4 | +0.7 | +1.9 | +2.0 | 77 (33 / 27) | 0.519 |
+| either says 3"+ | 2025-26 | 21 | 71% | 29% | 0% | -0.3 | +0.7 | +1.7 | +2.7 | 13 (9 / 2) | 0.0654 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -900,10 +900,10 @@ Said 6"+ on these paired days, all seasons: first24 n=43, hit 49% (21), bust 9% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 491 | 41% | 26% | 32% | withheld (private reports) | 181 (74 / 49) | 0.03 |
-| all days | 2025-26 | 105 | 28% | 30% | 43% | withheld (private reports) | 36 (15 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 128 | 61% | 39% | 0% | withheld (private reports) | 56 (30 / 18) | 0.111 |
-| either says 3"+ | 2025-26 | 19 thin | 42% | 58% | 0% | withheld (private reports) | 13 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 491 | 41% | 26% | 32% | -0.1 | +0.1 | +0.2 | +0.3 | 181 (74 / 49) | 0.03 |
+| all days | 2025-26 | 105 | 28% | 30% | 43% | +0.2 | +0.4 | +0.0 | +0.0 | 36 (15 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 128 | 61% | 39% | 0% | +0.6 | +1.2 | +1.7 | +2.1 | 56 (30 / 18) | 0.111 |
+| either says 3"+ | 2025-26 | 19 thin | 42% | 58% | 0% | +1.3 | +2.6 | +2.4 | +2.1 | 13 (5 / 7) | 0.774 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -914,10 +914,10 @@ Said 6"+ on these paired days, all seasons: first24 n=51, hit 76% (39), bust 6% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 142 | 40% | 25% | 35% | withheld (private reports) | 47 (23 / 11) | 0.0576 |
-| all days | 2025-26 | 22 | 18% | 0% | 82% | withheld (private reports) | 4 (3 / 0) | 0.25 |
-| either says 3"+ | before 2025-26 | 40 | 60% | 40% | 0% | withheld (private reports) | 20 (11 / 6) | 0.332 |
-| either says 3"+ | 2025-26 | 0 thin | – | – | – | withheld (private reports) | 0 (0 / 0) | 1 |
+| all days | before 2025-26 | 142 | 40% | 25% | 35% | -0.0 | +0.0 | +0.2 | +0.5 | 47 (23 / 11) | 0.0576 |
+| all days | 2025-26 | 22 | 18% | 0% | 82% | -0.0 | +0.1 | +0.0 | +0.0 | 4 (3 / 0) | 0.25 |
+| either says 3"+ | before 2025-26 | 40 | 60% | 40% | 0% | +0.5 | +0.6 | +2.1 | +2.3 | 20 (11 / 6) | 0.332 |
+| either says 3"+ | 2025-26 | 0 thin | – | – | – | – | – | – | – | 0 (0 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -928,10 +928,10 @@ Said 6"+ on these paired days, all seasons: first24 n=17 thin, hit 59% (10), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 41% | 26% | 33% | withheld (private reports) | 228 (97 / 60) | 0.00392 |
-| all days | 2025-26 | 127 | 26% | 24% | 50% | withheld (private reports) | 40 (18 / 14) | 0.597 |
-| either says 3"+ | before 2025-26 | 168 | 61% | 39% | 0% | withheld (private reports) | 76 (41 / 24) | 0.0464 |
-| either says 3"+ | 2025-26 | 19 thin | 42% | 58% | 0% | withheld (private reports) | 13 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 633 | 41% | 26% | 33% | -0.1 | +0.1 | +0.2 | +0.3 | 228 (97 / 60) | 0.00392 |
+| all days | 2025-26 | 127 | 26% | 24% | 50% | +0.1 | +0.4 | +0.0 | +0.0 | 40 (18 / 14) | 0.597 |
+| either says 3"+ | before 2025-26 | 168 | 61% | 39% | 0% | +0.6 | +1.0 | +1.9 | +2.2 | 76 (41 / 24) | 0.0464 |
+| either says 3"+ | 2025-26 | 19 thin | 42% | 58% | 0% | +1.3 | +2.6 | +2.4 | +2.1 | 13 (5 / 7) | 0.774 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (2025-26 not on the same side of half)
@@ -944,10 +944,10 @@ Said 6"+ on these paired days, all seasons: first24 n=68, hit 72% (49), bust 9% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 491 | 38% | 28% | 34% | withheld (private reports) | 179 (72 / 46) | 0.021 |
-| all days | 2025-26 | 105 | 25% | 27% | 49% | withheld (private reports) | 32 (11 / 15) | 0.557 |
-| either says 3"+ | before 2025-26 | 107 | 58% | 42% | 0% | withheld (private reports) | 52 (24 / 18) | 0.441 |
-| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | withheld (private reports) | 12 (5 / 6) | 1 |
+| all days | before 2025-26 | 491 | 38% | 28% | 34% | -0.4 | -0.2 | +0.1 | +0.2 | 179 (72 / 46) | 0.021 |
+| all days | 2025-26 | 105 | 25% | 27% | 49% | -0.0 | +0.1 | +0.0 | +0.0 | 32 (11 / 15) | 0.557 |
+| either says 3"+ | before 2025-26 | 107 | 58% | 42% | 0% | -0.3 | +0.5 | +2.1 | +2.3 | 52 (24 / 18) | 0.441 |
+| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | +0.7 | +1.1 | +2.9 | +1.8 | 12 (5 / 6) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -958,10 +958,10 @@ Said 6"+ on these paired days, all seasons: first24 n=39, hit 79% (31), bust 8% 
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 142 | 36% | 26% | 38% | withheld (private reports) | 49 (21 / 12) | 0.163 |
-| all days | 2025-26 | 22 | 14% | 0% | 86% | withheld (private reports) | 4 (3 / 0) | 0.25 |
-| either says 3"+ | before 2025-26 | 31 | 55% | 45% | 0% | withheld (private reports) | 18 (8 / 6) | 0.791 |
-| either says 3"+ | 2025-26 | 0 thin | – | – | – | withheld (private reports) | 0 (0 / 0) | 1 |
+| all days | before 2025-26 | 142 | 36% | 26% | 38% | -0.5 | -0.5 | +0.2 | +0.4 | 49 (21 / 12) | 0.163 |
+| all days | 2025-26 | 22 | 14% | 0% | 86% | -0.0 | +0.1 | +0.0 | +0.0 | 4 (3 / 0) | 0.25 |
+| either says 3"+ | before 2025-26 | 31 | 55% | 45% | 0% | -0.5 | -0.8 | +2.1 | +2.7 | 18 (8 / 6) | 0.791 |
+| either says 3"+ | 2025-26 | 0 thin | – | – | – | – | – | – | – | 0 (0 / 0) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -972,10 +972,10 @@ Said 6"+ on these paired days, all seasons: first24 n=11 thin, hit 45% (5), bust
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 38% | 27% | 35% | withheld (private reports) | 228 (93 / 58) | 0.00548 |
-| all days | 2025-26 | 127 | 23% | 22% | 55% | withheld (private reports) | 36 (14 / 15) | 1 |
-| either says 3"+ | before 2025-26 | 138 | 57% | 43% | 0% | withheld (private reports) | 70 (32 / 24) | 0.35 |
-| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | withheld (private reports) | 12 (5 / 6) | 1 |
+| all days | before 2025-26 | 633 | 38% | 27% | 35% | -0.4 | -0.2 | +0.1 | +0.2 | 228 (93 / 58) | 0.00548 |
+| all days | 2025-26 | 127 | 23% | 22% | 55% | -0.0 | +0.1 | +0.0 | +0.0 | 36 (14 / 15) | 1 |
+| either says 3"+ | before 2025-26 | 138 | 57% | 43% | 0% | -0.4 | +0.2 | +2.1 | +2.4 | 70 (32 / 24) | 0.35 |
+| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | +0.7 | +1.1 | +2.9 | +1.8 | 12 (5 / 6) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -988,10 +988,10 @@ Said 6"+ on these paired days, all seasons: first24 n=50, hit 72% (36), bust 10%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 527 | 41% | 34% | 25% | withheld (private reports) | 162 (72 / 57) | 0.218 |
-| all days | 2025-26 | 105 | 37% | 30% | 33% | withheld (private reports) | 30 (14 / 8) | 0.286 |
-| either says 3"+ | before 2025-26 | 194 | 56% | 44% | 0% | withheld (private reports) | 63 (29 / 25) | 0.683 |
-| either says 3"+ | 2025-26 | 40 | 50% | 50% | 0% | withheld (private reports) | 14 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 527 | 41% | 34% | 25% | -0.6 | -0.1 | +0.5 | +0.7 | 162 (72 / 57) | 0.218 |
+| all days | 2025-26 | 105 | 37% | 30% | 33% | +0.1 | +0.5 | +0.2 | +0.5 | 30 (14 / 8) | 0.286 |
+| either says 3"+ | before 2025-26 | 194 | 56% | 44% | 0% | -0.8 | +0.4 | +2.5 | +2.9 | 63 (29 / 25) | 0.683 |
+| either says 3"+ | 2025-26 | 40 | 50% | 50% | 0% | +0.7 | +1.3 | +1.8 | +2.1 | 14 (7 / 5) | 0.774 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1002,10 +1002,10 @@ Said 6"+ on these paired days, all seasons: first24 n=106, hit 86% (91), bust 4%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 154 | 36% | 30% | 34% | withheld (private reports) | 55 (23 / 11) | 0.0576 |
-| all days | 2025-26 | 35 | 20% | 17% | 63% | withheld (private reports) | 9 (2 / 2) | 1 |
-| either says 3"+ | before 2025-26 | 45 | 53% | 47% | 0% | withheld (private reports) | 21 (10 / 7) | 0.629 |
-| either says 3"+ | 2025-26 | 6 thin | 17% | 83% | 0% | withheld (private reports) | 3 (1 / 2) | 1 |
+| all days | before 2025-26 | 154 | 36% | 30% | 34% | -0.3 | +0.2 | +0.1 | +0.3 | 55 (23 / 11) | 0.0576 |
+| all days | 2025-26 | 35 | 20% | 17% | 63% | -0.1 | -0.4 | +0.0 | +0.0 | 9 (2 / 2) | 1 |
+| either says 3"+ | before 2025-26 | 45 | 53% | 47% | 0% | -0.3 | +1.2 | +2.0 | +2.7 | 21 (10 / 7) | 0.629 |
+| either says 3"+ | 2025-26 | 6 thin | 17% | 83% | 0% | +0.5 | -0.6 | +2.9 | +2.0 | 3 (1 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1016,10 +1016,10 @@ Said 6"+ on these paired days, all seasons: first24 n=17 thin, hit 71% (12), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 40% | 33% | 27% | withheld (private reports) | 217 (95 / 68) | 0.0414 |
-| all days | 2025-26 | 140 | 33% | 26% | 41% | withheld (private reports) | 39 (16 / 10) | 0.327 |
-| either says 3"+ | before 2025-26 | 239 | 55% | 45% | 0% | withheld (private reports) | 84 (39 / 32) | 0.477 |
-| either says 3"+ | 2025-26 | 46 | 46% | 54% | 0% | withheld (private reports) | 17 (8 / 7) | 1 |
+| all days | before 2025-26 | 681 | 40% | 33% | 27% | -0.5 | +0.0 | +0.4 | +0.6 | 217 (95 / 68) | 0.0414 |
+| all days | 2025-26 | 140 | 33% | 26% | 41% | +0.1 | +0.3 | +0.1 | +0.2 | 39 (16 / 10) | 0.327 |
+| either says 3"+ | before 2025-26 | 239 | 55% | 45% | 0% | -0.7 | +0.6 | +2.3 | +2.8 | 84 (39 / 32) | 0.477 |
+| either says 3"+ | 2025-26 | 46 | 46% | 54% | 0% | +0.6 | +1.0 | +1.9 | +2.1 | 17 (8 / 7) | 1 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1032,10 +1032,10 @@ Said 6"+ on these paired days, all seasons: first24 n=123, hit 84% (103), bust 5
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 527 | 39% | 35% | 26% | withheld (private reports) | 166 (72 / 55) | 0.155 |
-| all days | 2025-26 | 105 | 39% | 29% | 32% | withheld (private reports) | 31 (13 / 9) | 0.523 |
-| either says 3"+ | before 2025-26 | 181 | 55% | 45% | 0% | withheld (private reports) | 63 (31 / 22) | 0.272 |
-| either says 3"+ | 2025-26 | 39 | 64% | 36% | 0% | withheld (private reports) | 13 (10 / 3) | 0.0923 |
+| all days | before 2025-26 | 527 | 39% | 35% | 26% | -0.8 | -0.3 | +0.5 | +0.7 | 166 (72 / 55) | 0.155 |
+| all days | 2025-26 | 105 | 39% | 29% | 32% | -0.2 | +0.2 | +0.2 | +0.2 | 31 (13 / 9) | 0.523 |
+| either says 3"+ | before 2025-26 | 181 | 55% | 45% | 0% | -1.3 | -0.1 | +2.2 | +3.0 | 63 (31 / 22) | 0.272 |
+| either says 3"+ | 2025-26 | 39 | 64% | 36% | 0% | -0.1 | +0.6 | +1.1 | +1.9 | 13 (10 / 3) | 0.0923 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1046,10 +1046,10 @@ Said 6"+ on these paired days, all seasons: first24 n=100, hit 91% (91), bust 2%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 154 | 34% | 31% | 35% | withheld (private reports) | 55 (24 / 13) | 0.0989 |
-| all days | 2025-26 | 35 | 26% | 14% | 60% | withheld (private reports) | 9 (4 / 1) | 0.375 |
-| either says 3"+ | before 2025-26 | 43 | 56% | 44% | 0% | withheld (private reports) | 20 (11 / 5) | 0.21 |
-| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | withheld (private reports) | 3 (1 / 2) | 1 |
+| all days | before 2025-26 | 154 | 34% | 31% | 35% | -0.5 | -0.0 | +0.1 | +0.3 | 55 (24 / 13) | 0.0989 |
+| all days | 2025-26 | 35 | 26% | 14% | 60% | -0.2 | -0.4 | +0.0 | +0.0 | 9 (4 / 1) | 0.375 |
+| either says 3"+ | before 2025-26 | 43 | 56% | 44% | 0% | -1.0 | +0.4 | +1.6 | +2.4 | 20 (11 / 5) | 0.21 |
+| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | +0.4 | -0.8 | +3.0 | +2.2 | 3 (1 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1060,10 +1060,10 @@ Said 6"+ on these paired days, all seasons: first24 n=15 thin, hit 80% (12), bus
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 38% | 34% | 28% | withheld (private reports) | 221 (96 / 68) | 0.0347 |
-| all days | 2025-26 | 140 | 36% | 25% | 39% | withheld (private reports) | 40 (17 / 10) | 0.248 |
-| either says 3"+ | before 2025-26 | 224 | 55% | 45% | 0% | withheld (private reports) | 83 (42 / 27) | 0.0912 |
-| either says 3"+ | 2025-26 | 44 | 61% | 39% | 0% | withheld (private reports) | 16 (11 / 5) | 0.21 |
+| all days | before 2025-26 | 681 | 38% | 34% | 28% | -0.7 | -0.2 | +0.4 | +0.6 | 221 (96 / 68) | 0.0347 |
+| all days | 2025-26 | 140 | 36% | 25% | 39% | -0.2 | +0.0 | +0.1 | +0.1 | 40 (17 / 10) | 0.248 |
+| either says 3"+ | before 2025-26 | 224 | 55% | 45% | 0% | -1.2 | +0.0 | +2.1 | +2.8 | 83 (42 / 27) | 0.0912 |
+| either says 3"+ | 2025-26 | 44 | 61% | 39% | 0% | -0.0 | +0.5 | +1.4 | +2.0 | 16 (11 / 5) | 0.21 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1076,10 +1076,10 @@ Said 6"+ on these paired days, all seasons: first24 n=115, hit 90% (103), bust 3
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1577 | 39% | 30% | 32% | withheld (private reports) | 174 (85 / 54) | 0.0107 |
-| all days | 2025-26 | 334 | 38% | 25% | 37% | withheld (private reports) | 38 (19 / 7) | 0.029 |
-| either says 3"+ | before 2025-26 | 446 | 55% | 45% | 0% | withheld (private reports) | 68 (38 / 22) | 0.0519 |
-| either says 3"+ | 2025-26 | 61 | 66% | 33% | 2% | withheld (private reports) | 13 (10 / 1) | 0.0117 |
+| all days | before 2025-26 | 1577 | 39% | 30% | 32% | +0.2 | +0.4 | +0.2 | +0.4 | 174 (85 / 54) | 0.0107 |
+| all days | 2025-26 | 334 | 38% | 25% | 37% | +0.1 | +0.2 | +0.1 | +0.2 | 38 (19 / 7) | 0.029 |
+| either says 3"+ | before 2025-26 | 446 | 55% | 45% | 0% | +1.1 | +1.7 | +2.2 | +2.6 | 68 (38 / 22) | 0.0519 |
+| either says 3"+ | 2025-26 | 61 | 66% | 33% | 2% | +1.3 | +2.0 | +1.7 | +3.8 | 13 (10 / 1) | 0.0117 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1090,10 +1090,10 @@ Said 6"+ on these paired days, all seasons: first24 n=187, hit 59% (111), bust 9
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 481 | 36% | 30% | 34% | withheld (private reports) | 53 (28 / 16) | 0.0961 |
-| all days | 2025-26 | 104 | 27% | 19% | 54% | withheld (private reports) | 12 (7 / 1) | 0.0703 |
-| either says 3"+ | before 2025-26 | 122 | 61% | 39% | 0% | withheld (private reports) | 22 (16 / 3) | 0.00443 |
-| either says 3"+ | 2025-26 | 12 thin | 67% | 33% | 0% | withheld (private reports) | 3 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 481 | 36% | 30% | 34% | +0.3 | +0.5 | +0.1 | +0.1 | 53 (28 / 16) | 0.0961 |
+| all days | 2025-26 | 104 | 27% | 19% | 54% | +0.0 | +0.1 | +0.0 | +0.0 | 12 (7 / 1) | 0.0703 |
+| either says 3"+ | before 2025-26 | 122 | 61% | 39% | 0% | +1.7 | +2.2 | +1.7 | +2.5 | 22 (16 / 3) | 0.00443 |
+| either says 3"+ | 2025-26 | 12 thin | 67% | 33% | 0% | +1.3 | +1.3 | +1.1 | +3.4 | 3 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1104,10 +1104,10 @@ Said 6"+ on these paired days, all seasons: first24 n=44, hit 52% (23), bust 16%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 38% | 30% | 32% | withheld (private reports) | 227 (113 / 70) | 0.00183 |
-| all days | 2025-26 | 438 | 35% | 24% | 41% | withheld (private reports) | 50 (26 / 8) | 0.00294 |
-| either says 3"+ | before 2025-26 | 568 | 56% | 44% | 0% | withheld (private reports) | 90 (54 / 25) | 0.00147 |
-| either says 3"+ | 2025-26 | 73 | 66% | 33% | 1% | withheld (private reports) | 16 (12 / 1) | 0.00342 |
+| all days | before 2025-26 | 2058 | 38% | 30% | 32% | +0.2 | +0.4 | +0.2 | +0.3 | 227 (113 / 70) | 0.00183 |
+| all days | 2025-26 | 438 | 35% | 24% | 41% | +0.0 | +0.2 | +0.0 | +0.0 | 50 (26 / 8) | 0.00294 |
+| either says 3"+ | before 2025-26 | 568 | 56% | 44% | 0% | +1.3 | +1.8 | +2.1 | +2.5 | 90 (54 / 25) | 0.00147 |
+| either says 3"+ | 2025-26 | 73 | 66% | 33% | 1% | +1.3 | +1.8 | +1.6 | +3.6 | 16 (12 / 1) | 0.00342 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: depends on the cell (rule's cell: reading: first24 closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05))
@@ -1120,10 +1120,10 @@ Said 6"+ on these paired days, all seasons: first24 n=231, hit 58% (134), bust 1
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1577 | 38% | 29% | 33% | withheld (private reports) | 180 (84 / 53) | 0.0101 |
-| all days | 2025-26 | 334 | 37% | 25% | 38% | withheld (private reports) | 38 (19 / 9) | 0.0872 |
-| either says 3"+ | before 2025-26 | 405 | 54% | 46% | 0% | withheld (private reports) | 65 (35 / 25) | 0.245 |
-| either says 3"+ | 2025-26 | 60 | 72% | 28% | 0% | withheld (private reports) | 12 (9 / 0) | 0.00391 |
+| all days | before 2025-26 | 1577 | 38% | 29% | 33% | -0.1 | +0.1 | +0.2 | +0.3 | 180 (84 / 53) | 0.0101 |
+| all days | 2025-26 | 334 | 37% | 25% | 38% | -0.2 | +0.0 | +0.1 | +0.1 | 38 (19 / 9) | 0.0872 |
+| either says 3"+ | before 2025-26 | 405 | 54% | 46% | 0% | +0.5 | +1.0 | +2.1 | +2.3 | 65 (35 / 25) | 0.245 |
+| either says 3"+ | 2025-26 | 60 | 72% | 28% | 0% | +0.4 | +1.1 | +1.8 | +2.8 | 12 (9 / 0) | 0.00391 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1134,10 +1134,10 @@ Said 6"+ on these paired days, all seasons: first24 n=149, hit 66% (99), bust 7%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 481 | 35% | 29% | 36% | withheld (private reports) | 56 (27 / 18) | 0.233 |
-| all days | 2025-26 | 104 | 25% | 19% | 56% | withheld (private reports) | 12 (8 / 1) | 0.0391 |
-| either says 3"+ | before 2025-26 | 114 | 60% | 40% | 0% | withheld (private reports) | 22 (11 / 5) | 0.21 |
-| either says 3"+ | 2025-26 | 11 thin | 64% | 36% | 0% | withheld (private reports) | 3 (2 / 0) | 0.5 |
+| all days | before 2025-26 | 481 | 35% | 29% | 36% | +0.1 | +0.2 | +0.0 | +0.1 | 56 (27 / 18) | 0.233 |
+| all days | 2025-26 | 104 | 25% | 19% | 56% | -0.1 | -0.0 | +0.0 | +0.0 | 12 (8 / 1) | 0.0391 |
+| either says 3"+ | before 2025-26 | 114 | 60% | 40% | 0% | +0.9 | +1.4 | +1.6 | +2.3 | 22 (11 / 5) | 0.21 |
+| either says 3"+ | 2025-26 | 11 thin | 64% | 36% | 0% | +0.4 | +0.2 | +1.1 | +2.4 | 3 (2 / 0) | 0.5 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1148,10 +1148,10 @@ Said 6"+ on these paired days, all seasons: first24 n=33, hit 55% (18), bust 12%
 
 | subset | span | site-days | first24 closer | long closer | tie | mean error first24 | mean error long | median abs error first24 | median abs error long | blocks (non-tied votes first24 / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 37% | 29% | 33% | withheld (private reports) | 236 (111 / 71) | 0.00372 |
-| all days | 2025-26 | 438 | 34% | 23% | 42% | withheld (private reports) | 50 (27 / 10) | 0.00763 |
-| either says 3"+ | before 2025-26 | 519 | 55% | 45% | 0% | withheld (private reports) | 87 (46 / 30) | 0.0846 |
-| either says 3"+ | 2025-26 | 71 | 70% | 30% | 0% | withheld (private reports) | 15 (11 / 0) | 0.000977 |
+| all days | before 2025-26 | 2058 | 37% | 29% | 33% | -0.0 | +0.2 | +0.2 | +0.3 | 236 (111 / 71) | 0.00372 |
+| all days | 2025-26 | 438 | 34% | 23% | 42% | -0.1 | +0.0 | +0.0 | +0.0 | 50 (27 / 10) | 0.00763 |
+| either says 3"+ | before 2025-26 | 519 | 55% | 45% | 0% | +0.6 | +1.1 | +2.0 | +2.3 | 87 (46 / 30) | 0.0846 |
+| either says 3"+ | 2025-26 | 71 | 70% | 30% | 0% | +0.4 | +1.0 | +1.7 | +2.7 | 15 (11 / 0) | 0.000977 |
 
 - all days: reading: first24 closer (holds at both cells)
 - either says 3"+: depends on the cell (rule's cell: reading: first24 closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05))
@@ -1516,10 +1516,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 546 | 24% | 18% | 58% | withheld (private reports) | 233 (87 / 73) | 0.304 |
-| all days | 2025-26 | 113 | 19% | 10% | 71% | withheld (private reports) | 33 (16 / 7) | 0.0931 |
-| either says 3"+ | before 2025-26 | 83 | 55% | 45% | 0% | withheld (private reports) | 77 (42 / 32) | 0.295 |
-| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | withheld (private reports) | 10 (5 / 5) | 1 |
+| all days | before 2025-26 | 546 | 24% | 18% | 58% | -0.2 | -0.2 | +0.0 | +0.0 | 233 (87 / 73) | 0.304 |
+| all days | 2025-26 | 113 | 19% | 10% | 71% | -0.1 | +0.1 | +0.0 | +0.0 | 33 (16 / 7) | 0.0931 |
+| either says 3"+ | before 2025-26 | 83 | 55% | 45% | 0% | +0.1 | +0.1 | +3.1 | +3.1 | 77 (42 / 32) | 0.295 |
+| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | +0.1 | +1.0 | +1.4 | +1.3 | 10 (5 / 5) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1528,10 +1528,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 713 | 30% | 25% | 45% | withheld (private reports) | 209 (72 / 58) | 0.254 |
-| all days | 2025-26 | 133 | 20% | 19% | 62% | withheld (private reports) | 34 (13 / 12) | 1 |
-| either says 3"+ | before 2025-26 | 176 | 49% | 50% | 1% | withheld (private reports) | 77 (34 / 29) | 0.615 |
-| either says 3"+ | 2025-26 | 19 thin | 32% | 68% | 0% | withheld (private reports) | 12 (4 / 7) | 0.549 |
+| all days | before 2025-26 | 713 | 30% | 25% | 45% | -1.1 | -0.9 | +0.0 | +0.0 | 209 (72 / 58) | 0.254 |
+| all days | 2025-26 | 133 | 20% | 19% | 62% | -1.0 | -0.7 | +0.0 | +0.0 | 34 (13 / 12) | 1 |
+| either says 3"+ | before 2025-26 | 176 | 49% | 50% | 1% | -2.1 | -1.5 | +3.9 | +3.7 | 77 (34 / 29) | 0.615 |
+| either says 3"+ | 2025-26 | 19 thin | 32% | 68% | 0% | -3.8 | -2.0 | +1.9 | +2.8 | 12 (4 / 7) | 0.549 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1544,10 +1544,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 546 | 24% | 21% | 55% | withheld (private reports) | 232 (87 / 75) | 0.388 |
-| all days | 2025-26 | 113 | 21% | 10% | 69% | withheld (private reports) | 31 (16 / 6) | 0.0525 |
-| either says 3"+ | before 2025-26 | 94 | 48% | 52% | 0% | withheld (private reports) | 84 (38 / 40) | 0.91 |
-| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | withheld (private reports) | 12 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 546 | 24% | 21% | 55% | -0.2 | -0.1 | +0.0 | +0.0 | 232 (87 / 75) | 0.388 |
+| all days | 2025-26 | 113 | 21% | 10% | 69% | -0.1 | +0.2 | +0.0 | +0.0 | 31 (16 / 6) | 0.0525 |
+| either says 3"+ | before 2025-26 | 94 | 48% | 52% | 0% | -0.2 | +0.6 | +3.0 | +3.0 | 84 (38 / 40) | 0.91 |
+| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | -0.3 | +1.3 | +1.4 | +3.3 | 12 (7 / 5) | 0.774 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1556,10 +1556,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 712 | 29% | 28% | 43% | withheld (private reports) | 211 (75 / 56) | 0.115 |
-| all days | 2025-26 | 133 | 23% | 15% | 62% | withheld (private reports) | 32 (14 / 7) | 0.189 |
-| either says 3"+ | before 2025-26 | 189 | 48% | 52% | 0% | withheld (private reports) | 81 (31 / 31) | 1 |
-| either says 3"+ | 2025-26 | 23 | 52% | 48% | 0% | withheld (private reports) | 14 (7 / 4) | 0.549 |
+| all days | before 2025-26 | 712 | 29% | 28% | 43% | -1.1 | -0.8 | +0.0 | +0.1 | 211 (75 / 56) | 0.115 |
+| all days | 2025-26 | 133 | 23% | 15% | 62% | -1.0 | -0.5 | +0.0 | +0.0 | 32 (14 / 7) | 0.189 |
+| either says 3"+ | before 2025-26 | 189 | 48% | 52% | 0% | -2.2 | -1.2 | +3.9 | +3.6 | 81 (31 / 31) | 1 |
+| either says 3"+ | 2025-26 | 23 | 52% | 48% | 0% | -3.6 | -0.9 | +1.9 | +4.2 | 14 (7 / 4) | 0.549 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1572,10 +1572,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 546 | 26% | 20% | 54% | withheld (private reports) | 232 (99 / 69) | 0.025 |
-| all days | 2025-26 | 113 | 19% | 12% | 69% | withheld (private reports) | 33 (14 / 8) | 0.286 |
-| either says 3"+ | before 2025-26 | 91 | 55% | 45% | 0% | withheld (private reports) | 82 (44 / 34) | 0.308 |
-| either says 3"+ | 2025-26 | 13 thin | 62% | 38% | 0% | withheld (private reports) | 12 (7 / 4) | 0.549 |
+| all days | before 2025-26 | 546 | 26% | 20% | 54% | -0.2 | -0.1 | +0.0 | +0.0 | 232 (99 / 69) | 0.025 |
+| all days | 2025-26 | 113 | 19% | 12% | 69% | -0.1 | +0.3 | +0.0 | +0.0 | 33 (14 / 8) | 0.286 |
+| either says 3"+ | before 2025-26 | 91 | 55% | 45% | 0% | -0.1 | +0.5 | +3.1 | +3.3 | 82 (44 / 34) | 0.308 |
+| either says 3"+ | 2025-26 | 13 thin | 62% | 38% | 0% | -0.2 | +2.1 | +1.1 | +3.2 | 12 (7 / 4) | 0.549 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1584,10 +1584,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 712 | 32% | 26% | 42% | withheld (private reports) | 205 (81 / 51) | 0.0113 |
-| all days | 2025-26 | 133 | 21% | 19% | 60% | withheld (private reports) | 32 (9 / 9) | 1 |
-| either says 3"+ | before 2025-26 | 192 | 56% | 44% | 0% | withheld (private reports) | 78 (37 / 26) | 0.207 |
-| either says 3"+ | 2025-26 | 24 | 46% | 54% | 0% | withheld (private reports) | 14 (4 / 6) | 0.754 |
+| all days | before 2025-26 | 712 | 32% | 26% | 42% | -1.1 | -0.7 | +0.0 | +0.1 | 205 (81 / 51) | 0.0113 |
+| all days | 2025-26 | 133 | 21% | 19% | 60% | -1.0 | -0.4 | +0.0 | +0.0 | 32 (9 / 9) | 1 |
+| either says 3"+ | before 2025-26 | 192 | 56% | 44% | 0% | -2.1 | -1.1 | +3.9 | +4.0 | 78 (37 / 26) | 0.207 |
+| either says 3"+ | 2025-26 | 24 | 46% | 54% | 0% | -3.5 | -0.3 | +1.8 | +3.9 | 14 (4 / 6) | 0.754 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1600,10 +1600,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 27% | 27% | 45% | withheld (private reports) | 241 (90 / 85) | 0.762 |
-| all days | 2025-26 | 109 | 19% | 25% | 56% | withheld (private reports) | 49 (16 / 22) | 0.418 |
-| either says 3"+ | before 2025-26 | 62 | 58% | 42% | 0% | withheld (private reports) | 57 (31 / 22) | 0.272 |
-| either says 3"+ | 2025-26 | 13 thin | 46% | 54% | 0% | withheld (private reports) | 13 (6 / 7) | 1 |
+| all days | before 2025-26 | 486 | 27% | 27% | 45% | -0.4 | -0.2 | +0.0 | +0.0 | 241 (90 / 85) | 0.762 |
+| all days | 2025-26 | 109 | 19% | 25% | 56% | -0.2 | -0.2 | +0.0 | +0.0 | 49 (16 / 22) | 0.418 |
+| either says 3"+ | before 2025-26 | 62 | 58% | 42% | 0% | -0.1 | +0.8 | +1.4 | +1.8 | 57 (31 / 22) | 0.272 |
+| either says 3"+ | 2025-26 | 13 thin | 46% | 54% | 0% | +0.3 | +0.5 | +1.4 | +1.3 | 13 (6 / 7) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1612,10 +1612,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 682 | 31% | 37% | 33% | withheld (private reports) | 222 (71 / 87) | 0.233 |
-| all days | 2025-26 | 140 | 22% | 33% | 45% | withheld (private reports) | 39 (9 / 19) | 0.0872 |
-| either says 3"+ | before 2025-26 | 171 | 45% | 55% | 0% | withheld (private reports) | 74 (30 / 35) | 0.62 |
-| either says 3"+ | 2025-26 | 31 | 45% | 55% | 0% | withheld (private reports) | 13 (3 / 7) | 0.344 |
+| all days | before 2025-26 | 682 | 31% | 37% | 33% | -1.3 | -1.0 | +0.4 | +0.4 | 222 (71 / 87) | 0.233 |
+| all days | 2025-26 | 140 | 22% | 33% | 45% | -0.6 | -0.4 | +0.0 | +0.0 | 39 (9 / 19) | 0.0872 |
+| either says 3"+ | before 2025-26 | 171 | 45% | 55% | 0% | -2.2 | -1.3 | +2.8 | +2.5 | 74 (30 / 35) | 0.62 |
+| either says 3"+ | 2025-26 | 31 | 45% | 55% | 0% | -0.5 | +0.2 | +2.1 | +2.1 | 13 (3 / 7) | 0.344 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1628,10 +1628,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 30% | 27% | 43% | withheld (private reports) | 242 (100 / 83) | 0.237 |
-| all days | 2025-26 | 109 | 24% | 19% | 57% | withheld (private reports) | 50 (21 / 17) | 0.627 |
-| either says 3"+ | before 2025-26 | 67 | 57% | 43% | 0% | withheld (private reports) | 62 (35 / 26) | 0.306 |
-| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | withheld (private reports) | 15 (10 / 4) | 0.18 |
+| all days | before 2025-26 | 486 | 30% | 27% | 43% | -0.4 | -0.1 | +0.0 | +0.0 | 242 (100 / 83) | 0.237 |
+| all days | 2025-26 | 109 | 24% | 19% | 57% | -0.2 | -0.1 | +0.0 | +0.0 | 50 (21 / 17) | 0.627 |
+| either says 3"+ | before 2025-26 | 67 | 57% | 43% | 0% | -0.6 | +0.8 | +1.7 | +2.1 | 62 (35 / 26) | 0.306 |
+| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | -0.2 | +0.7 | +1.7 | +2.2 | 15 (10 / 4) | 0.18 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1640,10 +1640,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 33% | 37% | 31% | withheld (private reports) | 222 (84 / 82) | 0.938 |
-| all days | 2025-26 | 140 | 27% | 28% | 45% | withheld (private reports) | 40 (12 / 15) | 0.701 |
-| either says 3"+ | before 2025-26 | 185 | 45% | 55% | 0% | withheld (private reports) | 69 (28 / 32) | 0.699 |
-| either says 3"+ | 2025-26 | 38 | 58% | 42% | 0% | withheld (private reports) | 16 (9 / 6) | 0.607 |
+| all days | before 2025-26 | 681 | 33% | 37% | 31% | -1.3 | -0.8 | +0.4 | +0.5 | 222 (84 / 82) | 0.938 |
+| all days | 2025-26 | 140 | 27% | 28% | 45% | -0.6 | -0.2 | +0.0 | +0.1 | 40 (12 / 15) | 0.701 |
+| either says 3"+ | before 2025-26 | 185 | 45% | 55% | 0% | -2.4 | -1.0 | +2.8 | +2.8 | 69 (28 / 32) | 0.699 |
+| either says 3"+ | 2025-26 | 38 | 58% | 42% | 0% | -0.9 | +0.3 | +2.1 | +2.1 | 16 (9 / 6) | 0.607 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1656,10 +1656,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 35% | 23% | 41% | withheld (private reports) | 239 (107 / 70) | 0.00665 |
-| all days | 2025-26 | 109 | 28% | 18% | 53% | withheld (private reports) | 50 (24 / 16) | 0.268 |
-| either says 3"+ | before 2025-26 | 74 | 66% | 34% | 0% | withheld (private reports) | 65 (42 / 20) | 0.00715 |
-| either says 3"+ | 2025-26 | 19 thin | 58% | 42% | 0% | withheld (private reports) | 18 (11 / 7) | 0.481 |
+| all days | before 2025-26 | 486 | 35% | 23% | 41% | -0.4 | -0.1 | +0.0 | +0.0 | 239 (107 / 70) | 0.00665 |
+| all days | 2025-26 | 109 | 28% | 18% | 53% | -0.2 | -0.0 | +0.0 | +0.0 | 50 (24 / 16) | 0.268 |
+| either says 3"+ | before 2025-26 | 74 | 66% | 34% | 0% | -0.6 | +1.0 | +1.4 | +2.5 | 65 (42 / 20) | 0.00715 |
+| either says 3"+ | 2025-26 | 19 thin | 58% | 42% | 0% | -0.3 | +0.9 | +1.4 | +1.9 | 18 (11 / 7) | 0.481 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
@@ -1668,10 +1668,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 37% | 33% | 30% | withheld (private reports) | 218 (91 / 71) | 0.135 |
-| all days | 2025-26 | 140 | 30% | 27% | 43% | withheld (private reports) | 40 (16 / 10) | 0.327 |
-| either says 3"+ | before 2025-26 | 188 | 53% | 47% | 0% | withheld (private reports) | 71 (38 / 26) | 0.169 |
-| either says 3"+ | 2025-26 | 41 | 54% | 44% | 2% | withheld (private reports) | 16 (10 / 2) | 0.0386 |
+| all days | before 2025-26 | 681 | 37% | 33% | 30% | -1.3 | -0.8 | +0.4 | +0.5 | 218 (91 / 71) | 0.135 |
+| all days | 2025-26 | 140 | 30% | 27% | 43% | -0.6 | -0.3 | +0.0 | +0.2 | 40 (16 / 10) | 0.327 |
+| either says 3"+ | before 2025-26 | 188 | 53% | 47% | 0% | -2.3 | -0.9 | +2.7 | +3.2 | 71 (38 / 26) | 0.169 |
+| either says 3"+ | 2025-26 | 41 | 54% | 44% | 2% | -0.9 | -0.0 | +2.1 | +2.0 | 16 (10 / 2) | 0.0386 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1684,10 +1684,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 27% | 26% | 47% | withheld (private reports) | 241 (92 / 86) | 0.708 |
-| all days | 2025-26 | 109 | 18% | 25% | 57% | withheld (private reports) | 49 (14 / 22) | 0.243 |
-| either says 3"+ | before 2025-26 | 55 | 49% | 51% | 0% | withheld (private reports) | 53 (26 / 26) | 1 |
-| either says 3"+ | 2025-26 | 13 thin | 31% | 69% | 0% | withheld (private reports) | 12 (3 / 8) | 0.227 |
+| all days | before 2025-26 | 486 | 27% | 26% | 47% | -0.5 | -0.3 | +0.0 | +0.0 | 241 (92 / 86) | 0.708 |
+| all days | 2025-26 | 109 | 18% | 25% | 57% | -0.3 | -0.3 | +0.0 | +0.0 | 49 (14 / 22) | 0.243 |
+| either says 3"+ | before 2025-26 | 55 | 49% | 51% | 0% | -0.7 | +0.2 | +1.4 | +1.9 | 53 (26 / 26) | 1 |
+| either says 3"+ | 2025-26 | 13 thin | 31% | 69% | 0% | -0.3 | -0.1 | +1.3 | +1.1 | 12 (3 / 8) | 0.227 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1696,10 +1696,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 682 | 30% | 36% | 34% | withheld (private reports) | 224 (76 / 84) | 0.58 |
-| all days | 2025-26 | 140 | 21% | 33% | 46% | withheld (private reports) | 40 (9 / 19) | 0.0872 |
-| either says 3"+ | before 2025-26 | 160 | 41% | 59% | 0% | withheld (private reports) | 71 (26 / 38) | 0.169 |
-| either says 3"+ | 2025-26 | 29 | 38% | 62% | 0% | withheld (private reports) | 13 (3 / 8) | 0.227 |
+| all days | before 2025-26 | 682 | 30% | 36% | 34% | -1.4 | -1.2 | +0.4 | +0.4 | 224 (76 / 84) | 0.58 |
+| all days | 2025-26 | 140 | 21% | 33% | 46% | -0.8 | -0.6 | +0.0 | +0.0 | 40 (9 / 19) | 0.0872 |
+| either says 3"+ | before 2025-26 | 160 | 41% | 59% | 0% | -2.9 | -2.0 | +2.8 | +2.5 | 71 (26 / 38) | 0.169 |
+| either says 3"+ | 2025-26 | 29 | 38% | 62% | 0% | -1.2 | -0.6 | +1.9 | +1.5 | 13 (3 / 8) | 0.227 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1712,10 +1712,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 31% | 25% | 43% | withheld (private reports) | 242 (100 / 76) | 0.0827 |
-| all days | 2025-26 | 109 | 25% | 18% | 57% | withheld (private reports) | 49 (22 / 16) | 0.418 |
-| either says 3"+ | before 2025-26 | 59 | 58% | 42% | 0% | withheld (private reports) | 57 (32 / 23) | 0.281 |
-| either says 3"+ | 2025-26 | 16 thin | 62% | 38% | 0% | withheld (private reports) | 15 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 486 | 31% | 25% | 43% | -0.5 | -0.2 | +0.0 | +0.0 | 242 (100 / 76) | 0.0827 |
+| all days | 2025-26 | 109 | 25% | 18% | 57% | -0.3 | -0.1 | +0.0 | +0.0 | 49 (22 / 16) | 0.418 |
+| either says 3"+ | before 2025-26 | 59 | 58% | 42% | 0% | -0.9 | +0.4 | +1.6 | +2.0 | 57 (32 / 23) | 0.281 |
+| either says 3"+ | 2025-26 | 16 thin | 62% | 38% | 0% | -0.6 | +0.3 | +1.4 | +1.7 | 15 (9 / 5) | 0.424 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1724,10 +1724,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 33% | 36% | 31% | withheld (private reports) | 224 (81 / 79) | 0.937 |
-| all days | 2025-26 | 140 | 27% | 28% | 45% | withheld (private reports) | 40 (14 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 169 | 43% | 57% | 0% | withheld (private reports) | 68 (22 / 34) | 0.141 |
-| either says 3"+ | 2025-26 | 36 | 53% | 47% | 0% | withheld (private reports) | 14 (7 / 6) | 1 |
+| all days | before 2025-26 | 681 | 33% | 36% | 31% | -1.4 | -1.0 | +0.4 | +0.6 | 224 (81 / 79) | 0.937 |
+| all days | 2025-26 | 140 | 27% | 28% | 45% | -0.8 | -0.4 | +0.0 | +0.0 | 40 (14 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 169 | 43% | 57% | 0% | -3.0 | -1.5 | +3.0 | +2.8 | 68 (22 / 34) | 0.141 |
+| either says 3"+ | 2025-26 | 36 | 53% | 47% | 0% | -1.5 | -0.3 | +1.9 | +1.6 | 14 (7 / 6) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1740,10 +1740,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 34% | 24% | 43% | withheld (private reports) | 240 (106 / 72) | 0.0132 |
-| all days | 2025-26 | 109 | 28% | 19% | 53% | withheld (private reports) | 50 (22 / 17) | 0.522 |
-| either says 3"+ | before 2025-26 | 70 | 69% | 31% | 0% | withheld (private reports) | 61 (40 / 17) | 0.0032 |
-| either says 3"+ | 2025-26 | 19 thin | 53% | 47% | 0% | withheld (private reports) | 18 (10 / 8) | 0.815 |
+| all days | before 2025-26 | 486 | 34% | 24% | 43% | -0.5 | -0.1 | +0.0 | +0.0 | 240 (106 / 72) | 0.0132 |
+| all days | 2025-26 | 109 | 28% | 19% | 53% | -0.3 | -0.1 | +0.0 | +0.0 | 50 (22 / 17) | 0.522 |
+| either says 3"+ | before 2025-26 | 70 | 69% | 31% | 0% | -0.9 | +0.8 | +1.4 | +2.8 | 61 (40 / 17) | 0.0032 |
+| either says 3"+ | 2025-26 | 19 thin | 53% | 47% | 0% | -0.7 | +0.6 | +1.3 | +2.0 | 18 (10 / 8) | 0.815 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
@@ -1752,10 +1752,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 36% | 33% | 31% | withheld (private reports) | 220 (93 / 70) | 0.0845 |
-| all days | 2025-26 | 140 | 29% | 29% | 42% | withheld (private reports) | 40 (13 / 11) | 0.839 |
-| either says 3"+ | before 2025-26 | 176 | 53% | 47% | 0% | withheld (private reports) | 71 (37 / 27) | 0.26 |
-| either says 3"+ | 2025-26 | 37 | 51% | 49% | 0% | withheld (private reports) | 15 (7 / 3) | 0.344 |
+| all days | before 2025-26 | 681 | 36% | 33% | 31% | -1.4 | -0.9 | +0.4 | +0.6 | 220 (93 / 70) | 0.0845 |
+| all days | 2025-26 | 140 | 29% | 29% | 42% | -0.8 | -0.5 | +0.0 | +0.1 | 40 (13 / 11) | 0.839 |
+| either says 3"+ | before 2025-26 | 176 | 53% | 47% | 0% | -2.9 | -1.5 | +2.6 | +3.1 | 71 (37 / 27) | 0.26 |
+| either says 3"+ | 2025-26 | 37 | 51% | 49% | 0% | -1.4 | -0.5 | +1.9 | +2.0 | 15 (7 / 3) | 0.344 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1768,10 +1768,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 24% | 27% | 48% | withheld (private reports) | 233 (75 / 87) | 0.388 |
-| all days | 2025-26 | 112 | 23% | 18% | 59% | withheld (private reports) | 48 (19 / 17) | 0.868 |
-| either says 3"+ | before 2025-26 | 50 | 54% | 46% | 0% | withheld (private reports) | 48 (25 / 21) | 0.659 |
-| either says 3"+ | 2025-26 | 8 thin | 62% | 38% | 0% | withheld (private reports) | 8 (5 / 3) | 0.727 |
+| all days | before 2025-26 | 430 | 24% | 27% | 48% | -0.5 | -0.4 | +0.0 | +0.0 | 233 (75 / 87) | 0.388 |
+| all days | 2025-26 | 112 | 23% | 18% | 59% | -0.1 | -0.1 | +0.0 | +0.0 | 48 (19 / 17) | 0.868 |
+| either says 3"+ | before 2025-26 | 50 | 54% | 46% | 0% | -0.6 | -0.2 | +2.3 | +2.3 | 48 (25 / 21) | 0.659 |
+| either says 3"+ | 2025-26 | 8 thin | 62% | 38% | 0% | +0.9 | +1.6 | +1.3 | +1.9 | 8 (5 / 3) | 0.727 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1780,10 +1780,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 603 | 30% | 35% | 35% | withheld (private reports) | 231 (70 / 85) | 0.261 |
-| all days | 2025-26 | 145 | 27% | 26% | 47% | withheld (private reports) | 43 (15 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 136 | 47% | 53% | 0% | withheld (private reports) | 72 (31 / 37) | 0.545 |
-| either says 3"+ | 2025-26 | 28 | 50% | 50% | 0% | withheld (private reports) | 13 (6 / 6) | 1 |
+| all days | before 2025-26 | 603 | 30% | 35% | 35% | -1.2 | -1.0 | +0.4 | +0.6 | 231 (70 / 85) | 0.261 |
+| all days | 2025-26 | 145 | 27% | 26% | 47% | -0.5 | -0.4 | +0.0 | +0.0 | 43 (15 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 136 | 47% | 53% | 0% | -1.9 | -1.3 | +2.6 | +2.5 | 72 (31 / 37) | 0.545 |
+| either says 3"+ | 2025-26 | 28 | 50% | 50% | 0% | -1.0 | -0.6 | +1.5 | +2.0 | 13 (6 / 6) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1796,10 +1796,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 29% | 28% | 43% | withheld (private reports) | 233 (87 / 86) | 1 |
-| all days | 2025-26 | 112 | 26% | 16% | 58% | withheld (private reports) | 46 (22 / 14) | 0.243 |
-| either says 3"+ | before 2025-26 | 57 | 54% | 46% | 0% | withheld (private reports) | 54 (28 / 24) | 0.678 |
-| either says 3"+ | 2025-26 | 9 thin | 56% | 44% | 0% | withheld (private reports) | 9 (5 / 4) | 1 |
+| all days | before 2025-26 | 430 | 29% | 28% | 43% | -0.5 | -0.3 | +0.0 | +0.0 | 233 (87 / 86) | 1 |
+| all days | 2025-26 | 112 | 26% | 16% | 58% | -0.1 | -0.0 | +0.0 | +0.0 | 46 (22 / 14) | 0.243 |
+| either says 3"+ | before 2025-26 | 57 | 54% | 46% | 0% | -0.7 | +0.0 | +2.3 | +2.8 | 54 (28 / 24) | 0.678 |
+| either says 3"+ | 2025-26 | 9 thin | 56% | 44% | 0% | +0.5 | +0.9 | +1.3 | +2.1 | 9 (5 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1808,10 +1808,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 34% | 35% | 31% | withheld (private reports) | 223 (83 / 78) | 0.753 |
-| all days | 2025-26 | 145 | 31% | 23% | 46% | withheld (private reports) | 43 (19 / 12) | 0.281 |
-| either says 3"+ | before 2025-26 | 146 | 49% | 51% | 0% | withheld (private reports) | 73 (31 / 31) | 1 |
-| either says 3"+ | 2025-26 | 31 | 52% | 48% | 0% | withheld (private reports) | 15 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 602 | 34% | 35% | 31% | -1.2 | -0.9 | +0.4 | +0.5 | 223 (83 / 78) | 0.753 |
+| all days | 2025-26 | 145 | 31% | 23% | 46% | -0.5 | -0.2 | +0.0 | +0.0 | 43 (19 / 12) | 0.281 |
+| either says 3"+ | before 2025-26 | 146 | 49% | 51% | 0% | -2.0 | -1.2 | +2.6 | +3.1 | 73 (31 / 31) | 1 |
+| either says 3"+ | 2025-26 | 31 | 52% | 48% | 0% | -1.1 | -0.3 | +1.7 | +1.4 | 15 (7 / 5) | 0.774 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1824,10 +1824,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 31% | 27% | 42% | withheld (private reports) | 233 (95 / 83) | 0.41 |
-| all days | 2025-26 | 112 | 30% | 18% | 52% | withheld (private reports) | 52 (27 / 17) | 0.174 |
-| either says 3"+ | before 2025-26 | 58 | 67% | 33% | 0% | withheld (private reports) | 55 (37 / 17) | 0.00907 |
-| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | withheld (private reports) | 11 (6 / 4) | 0.754 |
+| all days | before 2025-26 | 430 | 31% | 27% | 42% | -0.5 | -0.2 | +0.0 | +0.0 | 233 (95 / 83) | 0.41 |
+| all days | 2025-26 | 112 | 30% | 18% | 52% | -0.1 | +0.1 | +0.0 | +0.0 | 52 (27 / 17) | 0.174 |
+| either says 3"+ | before 2025-26 | 58 | 67% | 33% | 0% | -0.4 | +0.7 | +2.0 | +3.0 | 55 (37 / 17) | 0.00907 |
+| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | -0.1 | +0.9 | +1.9 | +2.1 | 11 (6 / 4) | 0.754 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -1836,10 +1836,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 37% | 33% | 30% | withheld (private reports) | 220 (88 / 74) | 0.307 |
-| all days | 2025-26 | 145 | 34% | 26% | 41% | withheld (private reports) | 46 (21 / 15) | 0.405 |
-| either says 3"+ | before 2025-26 | 150 | 62% | 38% | 0% | withheld (private reports) | 72 (42 / 25) | 0.0498 |
-| either says 3"+ | 2025-26 | 32 | 50% | 50% | 0% | withheld (private reports) | 16 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 602 | 37% | 33% | 30% | -1.2 | -0.8 | +0.4 | +0.6 | 220 (88 / 74) | 0.307 |
+| all days | 2025-26 | 145 | 34% | 26% | 41% | -0.5 | -0.4 | +0.0 | +0.0 | 46 (21 / 15) | 0.405 |
+| either says 3"+ | before 2025-26 | 150 | 62% | 38% | 0% | -2.0 | -0.9 | +2.5 | +3.2 | 72 (42 / 25) | 0.0498 |
+| either says 3"+ | 2025-26 | 32 | 50% | 50% | 0% | -1.2 | -1.1 | +1.8 | +2.3 | 16 (7 / 5) | 0.774 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1852,10 +1852,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 23% | 27% | 50% | withheld (private reports) | 233 (70 / 83) | 0.332 |
-| all days | 2025-26 | 112 | 21% | 17% | 62% | withheld (private reports) | 45 (17 / 16) | 1 |
-| either says 3"+ | before 2025-26 | 43 | 49% | 51% | 0% | withheld (private reports) | 42 (20 / 21) | 1 |
-| either says 3"+ | 2025-26 | 7 thin | 43% | 57% | 0% | withheld (private reports) | 7 (3 / 4) | 1 |
+| all days | before 2025-26 | 430 | 23% | 27% | 50% | -0.6 | -0.5 | +0.0 | +0.0 | 233 (70 / 83) | 0.332 |
+| all days | 2025-26 | 112 | 21% | 17% | 62% | -0.2 | -0.2 | +0.0 | +0.0 | 45 (17 / 16) | 1 |
+| either says 3"+ | before 2025-26 | 43 | 49% | 51% | 0% | -0.8 | -0.6 | +2.1 | +1.9 | 42 (20 / 21) | 1 |
+| either says 3"+ | 2025-26 | 7 thin | 43% | 57% | 0% | +0.4 | +0.9 | +1.7 | +0.8 | 7 (3 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1864,10 +1864,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 603 | 28% | 35% | 36% | withheld (private reports) | 229 (62 / 84) | 0.0819 |
-| all days | 2025-26 | 145 | 26% | 25% | 49% | withheld (private reports) | 43 (15 / 13) | 0.851 |
-| either says 3"+ | before 2025-26 | 119 | 43% | 57% | 0% | withheld (private reports) | 67 (23 / 40) | 0.043 |
-| either says 3"+ | 2025-26 | 22 | 45% | 55% | 0% | withheld (private reports) | 10 (4 / 5) | 1 |
+| all days | before 2025-26 | 603 | 28% | 35% | 36% | -1.4 | -1.3 | +0.5 | +0.5 | 229 (62 / 84) | 0.0819 |
+| all days | 2025-26 | 145 | 26% | 25% | 49% | -0.7 | -0.6 | +0.0 | +0.0 | 43 (15 / 13) | 0.851 |
+| either says 3"+ | before 2025-26 | 119 | 43% | 57% | 0% | -2.5 | -2.1 | +2.9 | +3.0 | 67 (23 / 40) | 0.043 |
+| either says 3"+ | 2025-26 | 22 | 45% | 55% | 0% | -1.9 | -1.4 | +2.0 | +1.9 | 10 (4 / 5) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1880,10 +1880,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 27% | 27% | 46% | withheld (private reports) | 230 (83 / 80) | 0.876 |
-| all days | 2025-26 | 112 | 25% | 12% | 63% | withheld (private reports) | 46 (21 / 9) | 0.0428 |
-| either says 3"+ | before 2025-26 | 51 | 55% | 45% | 0% | withheld (private reports) | 48 (25 / 21) | 0.659 |
-| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | withheld (private reports) | 8 (6 / 2) | 0.289 |
+| all days | before 2025-26 | 430 | 27% | 27% | 46% | -0.6 | -0.4 | +0.0 | +0.0 | 230 (83 / 80) | 0.876 |
+| all days | 2025-26 | 112 | 25% | 12% | 63% | -0.2 | -0.2 | +0.0 | +0.0 | 46 (21 / 9) | 0.0428 |
+| either says 3"+ | before 2025-26 | 51 | 55% | 45% | 0% | -1.3 | -0.8 | +2.1 | +2.2 | 48 (25 / 21) | 0.659 |
+| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | -0.0 | +0.5 | +1.7 | +2.4 | 8 (6 / 2) | 0.289 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1892,10 +1892,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 32% | 34% | 33% | withheld (private reports) | 220 (77 / 76) | 1 |
-| all days | 2025-26 | 145 | 29% | 21% | 50% | withheld (private reports) | 43 (17 / 9) | 0.169 |
-| either says 3"+ | before 2025-26 | 128 | 50% | 50% | 0% | withheld (private reports) | 68 (31 / 31) | 1 |
-| either says 3"+ | 2025-26 | 27 | 52% | 48% | 0% | withheld (private reports) | 13 (5 / 5) | 1 |
+| all days | before 2025-26 | 602 | 32% | 34% | 33% | -1.4 | -1.2 | +0.5 | +0.5 | 220 (77 / 76) | 1 |
+| all days | 2025-26 | 145 | 29% | 21% | 50% | -0.7 | -0.5 | +0.0 | +0.0 | 43 (17 / 9) | 0.169 |
+| either says 3"+ | before 2025-26 | 128 | 50% | 50% | 0% | -2.5 | -2.0 | +2.8 | +2.9 | 68 (31 / 31) | 1 |
+| either says 3"+ | 2025-26 | 27 | 52% | 48% | 0% | -2.0 | -1.3 | +2.3 | +2.2 | 13 (5 / 5) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1908,10 +1908,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 430 | 30% | 27% | 44% | withheld (private reports) | 234 (90 / 80) | 0.49 |
-| all days | 2025-26 | 112 | 29% | 15% | 56% | withheld (private reports) | 52 (26 / 14) | 0.0807 |
-| either says 3"+ | before 2025-26 | 53 | 66% | 34% | 0% | withheld (private reports) | 50 (33 / 16) | 0.0213 |
-| either says 3"+ | 2025-26 | 9 thin | 67% | 33% | 0% | withheld (private reports) | 9 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 430 | 30% | 27% | 44% | -0.6 | -0.4 | +0.0 | +0.0 | 234 (90 / 80) | 0.49 |
+| all days | 2025-26 | 112 | 29% | 15% | 56% | -0.2 | -0.1 | +0.0 | +0.0 | 52 (26 / 14) | 0.0807 |
+| either says 3"+ | before 2025-26 | 53 | 66% | 34% | 0% | -1.1 | -0.1 | +2.1 | +2.5 | 50 (33 / 16) | 0.0213 |
+| either says 3"+ | 2025-26 | 9 thin | 67% | 33% | 0% | +0.2 | +1.3 | +1.8 | +2.6 | 9 (6 / 3) | 0.508 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
@@ -1920,10 +1920,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 602 | 35% | 33% | 32% | withheld (private reports) | 220 (82 / 71) | 0.419 |
-| all days | 2025-26 | 145 | 34% | 22% | 44% | withheld (private reports) | 47 (22 / 12) | 0.121 |
-| either says 3"+ | before 2025-26 | 136 | 62% | 38% | 0% | withheld (private reports) | 68 (42 / 20) | 0.00715 |
-| either says 3"+ | 2025-26 | 25 | 56% | 44% | 0% | withheld (private reports) | 13 (8 / 5) | 0.581 |
+| all days | before 2025-26 | 602 | 35% | 33% | 32% | -1.4 | -1.1 | +0.5 | +0.5 | 220 (82 / 71) | 0.419 |
+| all days | 2025-26 | 145 | 34% | 22% | 44% | -0.7 | -0.6 | +0.0 | +0.0 | 47 (22 / 12) | 0.121 |
+| either says 3"+ | before 2025-26 | 136 | 62% | 38% | 0% | -2.5 | -1.7 | +2.7 | +3.4 | 68 (42 / 20) | 0.00715 |
+| either says 3"+ | 2025-26 | 25 | 56% | 44% | 0% | -1.6 | -1.7 | +1.8 | +2.8 | 13 (8 / 5) | 0.581 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1936,10 +1936,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 25% | 26% | 49% | withheld (private reports) | 246 (87 / 92) | 0.765 |
-| all days | 2025-26 | 112 | 17% | 20% | 63% | withheld (private reports) | 49 (14 / 15) | 1 |
-| either says 3"+ | before 2025-26 | 89 | 52% | 48% | 0% | withheld (private reports) | 75 (36 / 34) | 0.905 |
-| either says 3"+ | 2025-26 | 7 thin | 29% | 71% | 0% | withheld (private reports) | 7 (2 / 5) | 0.453 |
+| all days | before 2025-26 | 533 | 25% | 26% | 49% | -0.0 | +0.0 | +0.0 | +0.0 | 246 (87 / 92) | 0.765 |
+| all days | 2025-26 | 112 | 17% | 20% | 63% | -0.0 | -0.1 | +0.0 | +0.0 | 49 (14 / 15) | 1 |
+| either says 3"+ | before 2025-26 | 89 | 52% | 48% | 0% | +1.1 | +1.5 | +1.4 | +2.0 | 75 (36 / 34) | 0.905 |
+| either says 3"+ | 2025-26 | 7 thin | 29% | 71% | 0% | +2.0 | +1.2 | +2.8 | +1.2 | 7 (2 / 5) | 0.453 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1948,10 +1948,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 701 | 30% | 32% | 38% | withheld (private reports) | 225 (65 / 80) | 0.245 |
-| all days | 2025-26 | 137 | 25% | 23% | 52% | withheld (private reports) | 46 (13 / 11) | 0.839 |
-| either says 3"+ | before 2025-26 | 175 | 51% | 49% | 0% | withheld (private reports) | 81 (33 / 35) | 0.904 |
-| either says 3"+ | 2025-26 | 20 | 45% | 55% | 0% | withheld (private reports) | 12 (4 / 7) | 0.549 |
+| all days | before 2025-26 | 701 | 30% | 32% | 38% | -0.5 | -0.3 | +0.2 | +0.2 | 225 (65 / 80) | 0.245 |
+| all days | 2025-26 | 137 | 25% | 23% | 52% | -0.3 | -0.1 | +0.0 | +0.0 | 46 (13 / 11) | 0.839 |
+| either says 3"+ | before 2025-26 | 175 | 51% | 49% | 0% | -0.1 | +0.7 | +1.7 | +2.4 | 81 (33 / 35) | 0.904 |
+| either says 3"+ | 2025-26 | 20 | 45% | 55% | 0% | -0.3 | +0.8 | +2.7 | +1.5 | 12 (4 / 7) | 0.549 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1964,10 +1964,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 27% | 25% | 48% | withheld (private reports) | 247 (95 / 81) | 0.327 |
-| all days | 2025-26 | 112 | 20% | 16% | 64% | withheld (private reports) | 51 (18 / 13) | 0.473 |
-| either says 3"+ | before 2025-26 | 95 | 56% | 44% | 0% | withheld (private reports) | 79 (44 / 31) | 0.165 |
-| either says 3"+ | 2025-26 | 8 thin | 50% | 50% | 0% | withheld (private reports) | 8 (4 / 4) | 1 |
+| all days | before 2025-26 | 533 | 27% | 25% | 48% | -0.0 | +0.2 | +0.0 | +0.0 | 247 (95 / 81) | 0.327 |
+| all days | 2025-26 | 112 | 20% | 16% | 64% | -0.0 | -0.0 | +0.0 | +0.0 | 51 (18 / 13) | 0.473 |
+| either says 3"+ | before 2025-26 | 95 | 56% | 44% | 0% | +0.8 | +1.8 | +1.4 | +2.3 | 79 (44 / 31) | 0.165 |
+| either says 3"+ | 2025-26 | 8 thin | 50% | 50% | 0% | +2.0 | +1.3 | +2.5 | +0.5 | 8 (4 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -1976,10 +1976,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 32% | 32% | 37% | withheld (private reports) | 221 (68 / 71) | 0.865 |
-| all days | 2025-26 | 137 | 27% | 20% | 53% | withheld (private reports) | 50 (18 / 12) | 0.362 |
-| either says 3"+ | before 2025-26 | 187 | 53% | 47% | 0% | withheld (private reports) | 86 (41 / 39) | 0.911 |
-| either says 3"+ | 2025-26 | 20 | 60% | 40% | 0% | withheld (private reports) | 12 (7 / 5) | 0.774 |
+| all days | before 2025-26 | 700 | 32% | 32% | 37% | -0.5 | -0.1 | +0.2 | +0.3 | 221 (68 / 71) | 0.865 |
+| all days | 2025-26 | 137 | 27% | 20% | 53% | -0.3 | -0.2 | +0.0 | +0.0 | 50 (18 / 12) | 0.362 |
+| either says 3"+ | before 2025-26 | 187 | 53% | 47% | 0% | -0.1 | +0.9 | +1.7 | +2.3 | 86 (41 / 39) | 0.911 |
+| either says 3"+ | 2025-26 | 20 | 60% | 40% | 0% | +0.0 | +0.5 | +2.4 | +1.9 | 12 (7 / 5) | 0.774 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -1992,10 +1992,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 31% | 23% | 46% | withheld (private reports) | 251 (113 / 71) | 0.00241 |
-| all days | 2025-26 | 112 | 25% | 13% | 62% | withheld (private reports) | 50 (23 / 9) | 0.0201 |
-| either says 3"+ | before 2025-26 | 99 | 67% | 33% | 0% | withheld (private reports) | 83 (54 / 24) | 0.000901 |
-| either says 3"+ | 2025-26 | 11 thin | 64% | 36% | 0% | withheld (private reports) | 11 (7 / 4) | 0.549 |
+| all days | before 2025-26 | 533 | 31% | 23% | 46% | -0.0 | +0.3 | +0.0 | +0.0 | 251 (113 / 71) | 0.00241 |
+| all days | 2025-26 | 112 | 25% | 13% | 62% | -0.0 | +0.2 | +0.0 | +0.0 | 50 (23 / 9) | 0.0201 |
+| either says 3"+ | before 2025-26 | 99 | 67% | 33% | 0% | +0.7 | +2.0 | +1.2 | +2.6 | 83 (54 / 24) | 0.000901 |
+| either says 3"+ | 2025-26 | 11 thin | 64% | 36% | 0% | +1.1 | +3.3 | +1.5 | +3.2 | 11 (7 / 4) | 0.549 |
 
 - all days: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
@@ -2004,10 +2004,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 35% | 29% | 35% | withheld (private reports) | 217 (83 / 58) | 0.0429 |
-| all days | 2025-26 | 137 | 33% | 17% | 50% | withheld (private reports) | 46 (21 / 8) | 0.0241 |
-| either says 3"+ | before 2025-26 | 189 | 63% | 37% | 0% | withheld (private reports) | 83 (51 / 21) | 0.000535 |
-| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | withheld (private reports) | 14 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 700 | 35% | 29% | 35% | -0.5 | -0.1 | +0.2 | +0.3 | 217 (83 / 58) | 0.0429 |
+| all days | 2025-26 | 137 | 33% | 17% | 50% | -0.3 | +0.1 | +0.0 | +0.0 | 46 (21 / 8) | 0.0241 |
+| either says 3"+ | before 2025-26 | 189 | 63% | 37% | 0% | -0.3 | +0.9 | +1.6 | +3.0 | 83 (51 / 21) | 0.000535 |
+| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | -0.3 | +1.7 | +2.3 | +4.2 | 14 (9 / 5) | 0.424 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2020,10 +2020,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 25% | 24% | 51% | withheld (private reports) | 241 (89 / 84) | 0.761 |
-| all days | 2025-26 | 112 | 15% | 20% | 65% | withheld (private reports) | 47 (14 / 18) | 0.597 |
-| either says 3"+ | before 2025-26 | 80 | 54% | 46% | 0% | withheld (private reports) | 69 (36 / 30) | 0.539 |
-| either says 3"+ | 2025-26 | 6 thin | 0% | 100% | 0% | withheld (private reports) | 6 (0 / 6) | 0.0312 |
+| all days | before 2025-26 | 533 | 25% | 24% | 51% | -0.1 | -0.1 | +0.0 | +0.0 | 241 (89 / 84) | 0.761 |
+| all days | 2025-26 | 112 | 15% | 20% | 65% | -0.1 | -0.2 | +0.0 | +0.0 | 47 (14 / 18) | 0.597 |
+| either says 3"+ | before 2025-26 | 80 | 54% | 46% | 0% | +0.5 | +1.0 | +1.7 | +2.0 | 69 (36 / 30) | 0.539 |
+| either says 3"+ | 2025-26 | 6 thin | 0% | 100% | 0% | +1.9 | +0.4 | +2.5 | +0.3 | 6 (0 / 6) | 0.0312 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2032,10 +2032,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 701 | 29% | 32% | 39% | withheld (private reports) | 221 (67 / 79) | 0.363 |
-| all days | 2025-26 | 137 | 23% | 23% | 53% | withheld (private reports) | 44 (13 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 159 | 49% | 51% | 0% | withheld (private reports) | 78 (33 / 33) | 1 |
-| either says 3"+ | 2025-26 | 18 thin | 33% | 67% | 0% | withheld (private reports) | 11 (2 / 7) | 0.18 |
+| all days | before 2025-26 | 701 | 29% | 32% | 39% | -0.7 | -0.5 | +0.1 | +0.1 | 221 (67 / 79) | 0.363 |
+| all days | 2025-26 | 137 | 23% | 23% | 53% | -0.4 | -0.3 | +0.0 | +0.0 | 44 (13 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 159 | 49% | 51% | 0% | -0.8 | +0.1 | +2.2 | +2.4 | 78 (33 / 33) | 1 |
+| either says 3"+ | 2025-26 | 18 thin | 33% | 67% | 0% | -0.9 | -0.2 | +2.7 | +1.8 | 11 (2 / 7) | 0.18 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2048,10 +2048,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 26% | 24% | 50% | withheld (private reports) | 245 (95 / 82) | 0.367 |
-| all days | 2025-26 | 112 | 17% | 16% | 67% | withheld (private reports) | 51 (15 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 84 | 57% | 43% | 0% | withheld (private reports) | 71 (40 / 26) | 0.109 |
-| either says 3"+ | 2025-26 | 6 thin | 33% | 67% | 0% | withheld (private reports) | 6 (2 / 4) | 0.688 |
+| all days | before 2025-26 | 533 | 26% | 24% | 50% | -0.1 | +0.0 | +0.0 | +0.0 | 245 (95 / 82) | 0.367 |
+| all days | 2025-26 | 112 | 17% | 16% | 67% | -0.1 | -0.1 | +0.0 | +0.0 | 51 (15 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 84 | 57% | 43% | 0% | +0.3 | +1.3 | +1.8 | +2.1 | 71 (40 / 26) | 0.109 |
+| either says 3"+ | 2025-26 | 6 thin | 33% | 67% | 0% | +1.9 | +0.4 | +2.5 | +0.7 | 6 (2 / 4) | 0.688 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2060,10 +2060,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 30% | 32% | 38% | withheld (private reports) | 223 (67 / 76) | 0.504 |
-| all days | 2025-26 | 137 | 26% | 19% | 55% | withheld (private reports) | 48 (15 / 10) | 0.424 |
-| either says 3"+ | before 2025-26 | 166 | 52% | 48% | 0% | withheld (private reports) | 76 (34 / 32) | 0.902 |
-| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | withheld (private reports) | 11 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 700 | 30% | 32% | 38% | -0.7 | -0.4 | +0.2 | +0.2 | 223 (67 / 76) | 0.504 |
+| all days | 2025-26 | 137 | 26% | 19% | 55% | -0.4 | -0.3 | +0.0 | +0.0 | 48 (15 / 10) | 0.424 |
+| either says 3"+ | before 2025-26 | 166 | 52% | 48% | 0% | -0.8 | +0.3 | +2.1 | +2.4 | 76 (34 / 32) | 0.902 |
+| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | -0.9 | -0.6 | +2.7 | +2.7 | 11 (6 / 3) | 0.508 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2076,10 +2076,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 533 | 27% | 25% | 48% | withheld (private reports) | 249 (103 / 82) | 0.141 |
-| all days | 2025-26 | 112 | 25% | 12% | 62% | withheld (private reports) | 50 (23 / 9) | 0.0201 |
-| either says 3"+ | before 2025-26 | 87 | 61% | 39% | 0% | withheld (private reports) | 76 (46 / 29) | 0.0639 |
-| either says 3"+ | 2025-26 | 10 thin | 70% | 30% | 0% | withheld (private reports) | 10 (7 / 3) | 0.344 |
+| all days | before 2025-26 | 533 | 27% | 25% | 48% | -0.1 | +0.1 | +0.0 | +0.0 | 249 (103 / 82) | 0.141 |
+| all days | 2025-26 | 112 | 25% | 12% | 62% | -0.1 | +0.1 | +0.0 | +0.0 | 50 (23 / 9) | 0.0201 |
+| either says 3"+ | before 2025-26 | 87 | 61% | 39% | 0% | +0.3 | +1.6 | +1.7 | +2.8 | 76 (46 / 29) | 0.0639 |
+| either says 3"+ | 2025-26 | 10 thin | 70% | 30% | 0% | +1.1 | +3.1 | +1.5 | +2.5 | 10 (7 / 3) | 0.344 |
 
 - all days: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
@@ -2088,10 +2088,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 700 | 32% | 31% | 37% | withheld (private reports) | 219 (80 / 68) | 0.366 |
-| all days | 2025-26 | 137 | 31% | 17% | 52% | withheld (private reports) | 46 (21 / 8) | 0.0241 |
-| either says 3"+ | before 2025-26 | 168 | 59% | 41% | 0% | withheld (private reports) | 82 (43 / 28) | 0.0959 |
-| either says 3"+ | 2025-26 | 23 | 61% | 39% | 0% | withheld (private reports) | 14 (8 / 6) | 0.791 |
+| all days | before 2025-26 | 700 | 32% | 31% | 37% | -0.7 | -0.3 | +0.2 | +0.2 | 219 (80 / 68) | 0.366 |
+| all days | 2025-26 | 137 | 31% | 17% | 52% | -0.4 | -0.1 | +0.0 | +0.0 | 46 (21 / 8) | 0.0241 |
+| either says 3"+ | before 2025-26 | 168 | 59% | 41% | 0% | -0.7 | +0.4 | +1.9 | +2.8 | 82 (43 / 28) | 0.0959 |
+| either says 3"+ | 2025-26 | 23 | 61% | 39% | 0% | -0.9 | +0.9 | +2.2 | +3.1 | 14 (8 / 6) | 0.791 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2104,10 +2104,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 551 | 27% | 22% | 51% | withheld (private reports) | 256 (97 / 85) | 0.415 |
-| all days | 2025-26 | 122 | 16% | 20% | 65% | withheld (private reports) | 43 (14 / 17) | 0.72 |
-| either says 3"+ | before 2025-26 | 57 | 56% | 44% | 0% | withheld (private reports) | 51 (27 / 22) | 0.568 |
-| either says 3"+ | 2025-26 | 7 thin | 43% | 57% | 0% | withheld (private reports) | 7 (3 / 4) | 1 |
+| all days | before 2025-26 | 551 | 27% | 22% | 51% | -0.2 | -0.1 | +0.0 | +0.0 | 256 (97 / 85) | 0.415 |
+| all days | 2025-26 | 122 | 16% | 20% | 65% | -0.1 | -0.1 | +0.0 | +0.0 | 43 (14 / 17) | 0.72 |
+| either says 3"+ | before 2025-26 | 57 | 56% | 44% | 0% | +0.6 | +1.2 | +1.7 | +2.4 | 51 (27 / 22) | 0.568 |
+| either says 3"+ | 2025-26 | 7 thin | 43% | 57% | 0% | -1.3 | -0.6 | +1.6 | +3.0 | 7 (3 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2116,10 +2116,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 703 | 31% | 27% | 41% | withheld (private reports) | 239 (82 / 74) | 0.575 |
-| all days | 2025-26 | 140 | 19% | 24% | 58% | withheld (private reports) | 42 (13 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 138 | 54% | 46% | 0% | withheld (private reports) | 72 (35 / 30) | 0.62 |
-| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | withheld (private reports) | 12 (6 / 5) | 1 |
+| all days | before 2025-26 | 703 | 31% | 27% | 41% | -0.4 | -0.3 | +0.1 | +0.1 | 239 (82 / 74) | 0.575 |
+| all days | 2025-26 | 140 | 19% | 24% | 58% | -0.4 | -0.2 | +0.0 | +0.0 | 42 (13 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 138 | 54% | 46% | 0% | +0.1 | +0.4 | +2.2 | +2.7 | 72 (35 / 30) | 0.62 |
+| either says 3"+ | 2025-26 | 17 thin | 47% | 53% | 0% | -2.0 | -0.3 | +2.6 | +3.2 | 12 (6 / 5) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2132,10 +2132,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 551 | 30% | 21% | 49% | withheld (private reports) | 259 (115 / 77) | 0.00742 |
-| all days | 2025-26 | 122 | 20% | 17% | 62% | withheld (private reports) | 47 (20 / 16) | 0.618 |
-| either says 3"+ | before 2025-26 | 70 | 59% | 41% | 0% | withheld (private reports) | 61 (34 / 21) | 0.105 |
-| either says 3"+ | 2025-26 | 11 thin | 55% | 45% | 0% | withheld (private reports) | 11 (6 / 5) | 1 |
+| all days | before 2025-26 | 551 | 30% | 21% | 49% | -0.2 | -0.1 | +0.0 | +0.0 | 259 (115 / 77) | 0.00742 |
+| all days | 2025-26 | 122 | 20% | 17% | 62% | -0.1 | +0.0 | +0.0 | +0.0 | 47 (20 / 16) | 0.618 |
+| either says 3"+ | before 2025-26 | 70 | 59% | 41% | 0% | +0.2 | +1.0 | +1.9 | +2.3 | 61 (34 / 21) | 0.105 |
+| either says 3"+ | 2025-26 | 11 thin | 55% | 45% | 0% | -1.2 | +0.1 | +1.5 | +2.1 | 11 (6 / 5) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2144,10 +2144,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 702 | 34% | 27% | 39% | withheld (private reports) | 241 (103 / 67) | 0.00709 |
-| all days | 2025-26 | 140 | 25% | 20% | 55% | withheld (private reports) | 45 (17 / 15) | 0.86 |
-| either says 3"+ | before 2025-26 | 150 | 55% | 45% | 0% | withheld (private reports) | 74 (38 / 29) | 0.328 |
-| either says 3"+ | 2025-26 | 22 | 55% | 45% | 0% | withheld (private reports) | 13 (7 / 6) | 1 |
+| all days | before 2025-26 | 702 | 34% | 27% | 39% | -0.4 | -0.3 | +0.1 | +0.2 | 241 (103 / 67) | 0.00709 |
+| all days | 2025-26 | 140 | 25% | 20% | 55% | -0.4 | -0.1 | +0.0 | +0.0 | 45 (17 / 15) | 0.86 |
+| either says 3"+ | before 2025-26 | 150 | 55% | 45% | 0% | -0.0 | +0.6 | +2.2 | +2.4 | 74 (38 / 29) | 0.328 |
+| either says 3"+ | 2025-26 | 22 | 55% | 45% | 0% | -1.8 | -0.1 | +2.4 | +2.1 | 13 (7 / 6) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2160,10 +2160,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 551 | 30% | 22% | 48% | withheld (private reports) | 258 (105 / 80) | 0.0774 |
-| all days | 2025-26 | 122 | 25% | 16% | 59% | withheld (private reports) | 46 (21 / 12) | 0.163 |
-| either says 3"+ | before 2025-26 | 71 | 56% | 44% | 0% | withheld (private reports) | 62 (33 / 28) | 0.609 |
-| either says 3"+ | 2025-26 | 9 thin | 56% | 44% | 0% | withheld (private reports) | 9 (5 / 4) | 1 |
+| all days | before 2025-26 | 551 | 30% | 22% | 48% | -0.2 | -0.0 | +0.0 | +0.0 | 258 (105 / 80) | 0.0774 |
+| all days | 2025-26 | 122 | 25% | 16% | 59% | -0.1 | +0.1 | +0.0 | +0.0 | 46 (21 / 12) | 0.163 |
+| either says 3"+ | before 2025-26 | 71 | 56% | 44% | 0% | +0.1 | +1.0 | +1.8 | +2.4 | 62 (33 / 28) | 0.609 |
+| either says 3"+ | 2025-26 | 9 thin | 56% | 44% | 0% | -0.7 | +2.0 | +1.4 | +1.9 | 9 (5 / 4) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2172,10 +2172,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 702 | 34% | 27% | 38% | withheld (private reports) | 235 (94 / 65) | 0.0261 |
-| all days | 2025-26 | 140 | 30% | 18% | 52% | withheld (private reports) | 45 (19 / 10) | 0.136 |
-| either says 3"+ | before 2025-26 | 154 | 52% | 48% | 0% | withheld (private reports) | 73 (38 / 30) | 0.396 |
-| either says 3"+ | 2025-26 | 20 | 65% | 35% | 0% | withheld (private reports) | 14 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 702 | 34% | 27% | 38% | -0.4 | -0.2 | +0.1 | +0.2 | 235 (94 / 65) | 0.0261 |
+| all days | 2025-26 | 140 | 30% | 18% | 52% | -0.4 | -0.1 | +0.0 | +0.0 | 45 (19 / 10) | 0.136 |
+| either says 3"+ | before 2025-26 | 154 | 52% | 48% | 0% | -0.1 | +0.6 | +2.1 | +2.5 | 73 (38 / 30) | 0.396 |
+| either says 3"+ | 2025-26 | 20 | 65% | 35% | 0% | -1.7 | +0.2 | +2.4 | +3.2 | 14 (9 / 5) | 0.424 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2188,10 +2188,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 25% | 28% | 47% | withheld (private reports) | 274 (82 / 104) | 0.123 |
-| all days | 2025-26 | 133 | 21% | 21% | 58% | withheld (private reports) | 52 (16 / 17) | 1 |
-| either says 3"+ | before 2025-26 | 76 | 50% | 50% | 0% | withheld (private reports) | 64 (28 / 34) | 0.526 |
-| either says 3"+ | 2025-26 | 8 thin | 38% | 62% | 0% | withheld (private reports) | 8 (3 / 5) | 0.727 |
+| all days | before 2025-26 | 617 | 25% | 28% | 47% | -0.5 | -0.4 | +0.0 | +0.0 | 274 (82 / 104) | 0.123 |
+| all days | 2025-26 | 133 | 21% | 21% | 58% | -0.5 | -0.4 | +0.0 | +0.0 | 52 (16 / 17) | 1 |
+| either says 3"+ | before 2025-26 | 76 | 50% | 50% | 0% | -0.7 | -0.0 | +2.0 | +2.1 | 64 (28 / 34) | 0.526 |
+| either says 3"+ | 2025-26 | 8 thin | 38% | 62% | 0% | -1.9 | -0.8 | +2.1 | +1.5 | 8 (3 / 5) | 0.727 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2200,10 +2200,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 735 | 26% | 33% | 40% | withheld (private reports) | 261 (67 / 102) | 0.00872 |
-| all days | 2025-26 | 151 | 21% | 26% | 52% | withheld (private reports) | 52 (12 / 18) | 0.362 |
-| either says 3"+ | before 2025-26 | 120 | 52% | 48% | 0% | withheld (private reports) | 75 (31 / 33) | 0.901 |
-| either says 3"+ | 2025-26 | 15 thin | 47% | 53% | 0% | withheld (private reports) | 12 (6 / 5) | 1 |
+| all days | before 2025-26 | 735 | 26% | 33% | 40% | -0.8 | -0.7 | +0.1 | +0.2 | 261 (67 / 102) | 0.00872 |
+| all days | 2025-26 | 151 | 21% | 26% | 52% | -0.6 | -0.6 | +0.0 | +0.0 | 52 (12 / 18) | 0.362 |
+| either says 3"+ | before 2025-26 | 120 | 52% | 48% | 0% | -1.5 | -0.8 | +2.2 | +2.4 | 75 (31 / 33) | 0.901 |
+| either says 3"+ | 2025-26 | 15 thin | 47% | 53% | 0% | -2.1 | -1.7 | +2.2 | +1.7 | 12 (6 / 5) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2216,10 +2216,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 28% | 26% | 45% | withheld (private reports) | 271 (101 / 88) | 0.383 |
-| all days | 2025-26 | 133 | 26% | 17% | 58% | withheld (private reports) | 53 (20 / 12) | 0.215 |
-| either says 3"+ | before 2025-26 | 81 | 52% | 48% | 0% | withheld (private reports) | 70 (33 / 31) | 0.901 |
-| either says 3"+ | 2025-26 | 11 thin | 45% | 55% | 0% | withheld (private reports) | 10 (4 / 6) | 0.754 |
+| all days | before 2025-26 | 617 | 28% | 26% | 45% | -0.5 | -0.4 | +0.0 | +0.0 | 271 (101 / 88) | 0.383 |
+| all days | 2025-26 | 133 | 26% | 17% | 58% | -0.5 | -0.2 | +0.0 | +0.0 | 53 (20 / 12) | 0.215 |
+| either says 3"+ | before 2025-26 | 81 | 52% | 48% | 0% | -0.7 | +0.2 | +2.0 | +2.1 | 70 (33 / 31) | 0.901 |
+| either says 3"+ | 2025-26 | 11 thin | 45% | 55% | 0% | -1.7 | +1.2 | +2.0 | +1.9 | 10 (4 / 6) | 0.754 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2228,10 +2228,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 30% | 32% | 38% | withheld (private reports) | 251 (83 / 78) | 0.753 |
-| all days | 2025-26 | 151 | 26% | 22% | 52% | withheld (private reports) | 54 (16 / 15) | 1 |
-| either says 3"+ | before 2025-26 | 130 | 48% | 52% | 0% | withheld (private reports) | 75 (28 / 34) | 0.526 |
-| either says 3"+ | 2025-26 | 18 thin | 44% | 56% | 0% | withheld (private reports) | 13 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 734 | 30% | 32% | 38% | -0.8 | -0.6 | +0.1 | +0.2 | 251 (83 / 78) | 0.753 |
+| all days | 2025-26 | 151 | 26% | 22% | 52% | -0.6 | -0.4 | +0.0 | +0.0 | 54 (16 / 15) | 1 |
+| either says 3"+ | before 2025-26 | 130 | 48% | 52% | 0% | -1.4 | -0.6 | +2.1 | +2.1 | 75 (28 / 34) | 0.526 |
+| either says 3"+ | 2025-26 | 18 thin | 44% | 56% | 0% | -2.0 | -0.4 | +2.2 | +2.1 | 13 (5 / 7) | 0.774 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2244,10 +2244,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 31% | 25% | 44% | withheld (private reports) | 276 (110 / 84) | 0.0724 |
-| all days | 2025-26 | 133 | 29% | 17% | 55% | withheld (private reports) | 52 (23 / 10) | 0.0351 |
-| either says 3"+ | before 2025-26 | 79 | 59% | 41% | 0% | withheld (private reports) | 64 (35 / 24) | 0.193 |
-| either says 3"+ | 2025-26 | 11 thin | 73% | 27% | 0% | withheld (private reports) | 9 (6 / 2) | 0.289 |
+| all days | before 2025-26 | 617 | 31% | 25% | 44% | -0.5 | -0.3 | +0.0 | +0.0 | 276 (110 / 84) | 0.0724 |
+| all days | 2025-26 | 133 | 29% | 17% | 55% | -0.5 | -0.3 | +0.0 | +0.0 | 52 (23 / 10) | 0.0351 |
+| either says 3"+ | before 2025-26 | 79 | 59% | 41% | 0% | -0.8 | +0.2 | +2.0 | +2.6 | 64 (35 / 24) | 0.193 |
+| either says 3"+ | 2025-26 | 11 thin | 73% | 27% | 0% | -1.5 | +0.0 | +0.7 | +1.8 | 9 (6 / 2) | 0.289 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2256,10 +2256,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 33% | 30% | 37% | withheld (private reports) | 257 (99 / 81) | 0.205 |
-| all days | 2025-26 | 151 | 30% | 20% | 50% | withheld (private reports) | 52 (22 / 11) | 0.0801 |
-| either says 3"+ | before 2025-26 | 125 | 59% | 41% | 0% | withheld (private reports) | 73 (40 / 24) | 0.0599 |
-| either says 3"+ | 2025-26 | 19 thin | 74% | 26% | 0% | withheld (private reports) | 13 (9 / 2) | 0.0654 |
+| all days | before 2025-26 | 734 | 33% | 30% | 37% | -0.8 | -0.6 | +0.1 | +0.2 | 257 (99 / 81) | 0.205 |
+| all days | 2025-26 | 151 | 30% | 20% | 50% | -0.6 | -0.5 | +0.0 | +0.0 | 52 (22 / 11) | 0.0801 |
+| either says 3"+ | before 2025-26 | 125 | 59% | 41% | 0% | -1.6 | -0.7 | +2.1 | +2.9 | 73 (40 / 24) | 0.0599 |
+| either says 3"+ | 2025-26 | 19 thin | 74% | 26% | 0% | -1.7 | -0.9 | +2.0 | +2.2 | 13 (9 / 2) | 0.0654 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2272,10 +2272,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 23% | 27% | 50% | withheld (private reports) | 276 (84 / 104) | 0.166 |
-| all days | 2025-26 | 133 | 18% | 20% | 62% | withheld (private reports) | 52 (14 / 16) | 0.856 |
-| either says 3"+ | before 2025-26 | 48 | 54% | 46% | 0% | withheld (private reports) | 46 (24 / 22) | 0.883 |
-| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | withheld (private reports) | 5 (2 / 3) | 1 |
+| all days | before 2025-26 | 617 | 23% | 27% | 50% | -0.7 | -0.6 | +0.0 | +0.0 | 276 (84 / 104) | 0.166 |
+| all days | 2025-26 | 133 | 18% | 20% | 62% | -0.6 | -0.6 | +0.0 | +0.0 | 52 (14 / 16) | 0.856 |
+| either says 3"+ | before 2025-26 | 48 | 54% | 46% | 0% | -1.0 | -0.5 | +1.3 | +1.6 | 46 (24 / 22) | 0.883 |
+| either says 3"+ | 2025-26 | 5 thin | 40% | 60% | 0% | -3.3 | -3.2 | +3.2 | +2.9 | 5 (2 / 3) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2284,10 +2284,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 735 | 24% | 33% | 43% | withheld (private reports) | 264 (65 / 103) | 0.00417 |
-| all days | 2025-26 | 151 | 20% | 25% | 55% | withheld (private reports) | 52 (13 / 16) | 0.711 |
-| either says 3"+ | before 2025-26 | 81 | 51% | 49% | 0% | withheld (private reports) | 57 (26 / 25) | 1 |
-| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | withheld (private reports) | 8 (4 / 3) | 1 |
+| all days | before 2025-26 | 735 | 24% | 33% | 43% | -1.1 | -1.0 | +0.1 | +0.1 | 264 (65 / 103) | 0.00417 |
+| all days | 2025-26 | 151 | 20% | 25% | 55% | -0.8 | -0.8 | +0.0 | +0.0 | 52 (13 / 16) | 0.711 |
+| either says 3"+ | before 2025-26 | 81 | 51% | 49% | 0% | -2.2 | -1.6 | +2.1 | +2.1 | 57 (26 / 25) | 1 |
+| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | -3.3 | -3.5 | +3.1 | +2.9 | 8 (4 / 3) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2300,10 +2300,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 27% | 24% | 49% | withheld (private reports) | 272 (98 / 85) | 0.375 |
-| all days | 2025-26 | 133 | 20% | 17% | 62% | withheld (private reports) | 53 (17 / 14) | 0.72 |
-| either says 3"+ | before 2025-26 | 53 | 58% | 42% | 0% | withheld (private reports) | 50 (30 / 20) | 0.203 |
-| either says 3"+ | 2025-26 | 9 thin | 44% | 56% | 0% | withheld (private reports) | 8 (3 / 5) | 0.727 |
+| all days | before 2025-26 | 617 | 27% | 24% | 49% | -0.7 | -0.6 | +0.0 | +0.0 | 272 (98 / 85) | 0.375 |
+| all days | 2025-26 | 133 | 20% | 17% | 62% | -0.6 | -0.4 | +0.0 | +0.0 | 53 (17 / 14) | 0.72 |
+| either says 3"+ | before 2025-26 | 53 | 58% | 42% | 0% | -1.2 | -0.4 | +1.5 | +2.2 | 50 (30 / 20) | 0.203 |
+| either says 3"+ | 2025-26 | 9 thin | 44% | 56% | 0% | -2.3 | +0.4 | +2.5 | +2.8 | 8 (3 / 5) | 0.727 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2312,10 +2312,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 28% | 30% | 42% | withheld (private reports) | 254 (79 / 78) | 1 |
-| all days | 2025-26 | 151 | 22% | 22% | 56% | withheld (private reports) | 54 (15 / 17) | 0.86 |
-| either says 3"+ | before 2025-26 | 87 | 51% | 49% | 0% | withheld (private reports) | 60 (28 / 27) | 1 |
-| either says 3"+ | 2025-26 | 14 thin | 43% | 57% | 0% | withheld (private reports) | 10 (4 / 6) | 0.754 |
+| all days | before 2025-26 | 734 | 28% | 30% | 42% | -1.1 | -0.9 | +0.1 | +0.2 | 254 (79 / 78) | 1 |
+| all days | 2025-26 | 151 | 22% | 22% | 56% | -0.8 | -0.6 | +0.0 | +0.0 | 54 (15 / 17) | 0.86 |
+| either says 3"+ | before 2025-26 | 87 | 51% | 49% | 0% | -2.2 | -1.4 | +2.2 | +2.4 | 60 (28 / 27) | 1 |
+| either says 3"+ | 2025-26 | 14 thin | 43% | 57% | 0% | -2.7 | -1.3 | +2.9 | +2.9 | 10 (4 / 6) | 0.754 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2328,10 +2328,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 617 | 30% | 22% | 48% | withheld (private reports) | 275 (114 / 73) | 0.00333 |
-| all days | 2025-26 | 133 | 23% | 16% | 62% | withheld (private reports) | 52 (21 / 12) | 0.163 |
-| either says 3"+ | before 2025-26 | 61 | 62% | 38% | 0% | withheld (private reports) | 53 (32 / 19) | 0.0919 |
-| either says 3"+ | 2025-26 | 8 thin | 50% | 50% | 0% | withheld (private reports) | 7 (3 / 3) | 1 |
+| all days | before 2025-26 | 617 | 30% | 22% | 48% | -0.7 | -0.5 | +0.0 | +0.0 | 275 (114 / 73) | 0.00333 |
+| all days | 2025-26 | 133 | 23% | 16% | 62% | -0.6 | -0.5 | +0.0 | +0.0 | 52 (21 / 12) | 0.163 |
+| either says 3"+ | before 2025-26 | 61 | 62% | 38% | 0% | -1.4 | -0.1 | +1.4 | +2.4 | 53 (32 / 19) | 0.0919 |
+| either says 3"+ | 2025-26 | 8 thin | 50% | 50% | 0% | -2.1 | -0.8 | +1.7 | +2.1 | 7 (3 / 3) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2340,10 +2340,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 734 | 32% | 28% | 40% | withheld (private reports) | 260 (97 / 69) | 0.0358 |
-| all days | 2025-26 | 151 | 25% | 20% | 56% | withheld (private reports) | 52 (18 / 14) | 0.597 |
-| either says 3"+ | before 2025-26 | 93 | 60% | 40% | 0% | withheld (private reports) | 65 (39 / 22) | 0.0396 |
-| either says 3"+ | 2025-26 | 11 thin | 45% | 55% | 0% | withheld (private reports) | 8 (3 / 5) | 0.727 |
+| all days | before 2025-26 | 734 | 32% | 28% | 40% | -1.1 | -0.9 | +0.1 | +0.2 | 260 (97 / 69) | 0.0358 |
+| all days | 2025-26 | 151 | 25% | 20% | 56% | -0.8 | -0.7 | +0.0 | +0.0 | 52 (18 / 14) | 0.597 |
+| either says 3"+ | before 2025-26 | 93 | 60% | 40% | 0% | -2.2 | -1.2 | +1.9 | +2.8 | 65 (39 / 22) | 0.0396 |
+| either says 3"+ | 2025-26 | 11 thin | 45% | 55% | 0% | -2.5 | -1.7 | +2.9 | +1.9 | 8 (3 / 5) | 0.727 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2356,10 +2356,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 27% | 26% | 47% | withheld (private reports) | 289 (104 / 99) | 0.779 |
-| all days | 2025-26 | 127 | 24% | 25% | 50% | withheld (private reports) | 57 (20 / 21) | 1 |
-| either says 3"+ | before 2025-26 | 66 | 55% | 45% | 0% | withheld (private reports) | 60 (30 / 28) | 0.896 |
-| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | withheld (private reports) | 11 (6 / 5) | 1 |
+| all days | before 2025-26 | 537 | 27% | 26% | 47% | -0.0 | +0.1 | +0.0 | +0.0 | 289 (104 / 99) | 0.779 |
+| all days | 2025-26 | 127 | 24% | 25% | 50% | -0.1 | -0.0 | +0.0 | +0.0 | 57 (20 / 21) | 1 |
+| either says 3"+ | before 2025-26 | 66 | 55% | 45% | 0% | +1.2 | +1.7 | +1.8 | +2.1 | 60 (30 / 28) | 0.896 |
+| either says 3"+ | 2025-26 | 12 thin | 58% | 42% | 0% | +0.4 | +1.9 | +1.4 | +1.7 | 11 (6 / 5) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2368,10 +2368,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 667 | 33% | 29% | 38% | withheld (private reports) | 282 (98 / 88) | 0.509 |
-| all days | 2025-26 | 150 | 23% | 31% | 45% | withheld (private reports) | 56 (14 / 22) | 0.243 |
-| either says 3"+ | before 2025-26 | 121 | 60% | 40% | 0% | withheld (private reports) | 73 (39 / 24) | 0.0769 |
-| either says 3"+ | 2025-26 | 21 | 43% | 57% | 0% | withheld (private reports) | 14 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 667 | 33% | 29% | 38% | -0.1 | +0.1 | +0.1 | +0.2 | 282 (98 / 88) | 0.509 |
+| all days | 2025-26 | 150 | 23% | 31% | 45% | -0.3 | -0.1 | +0.1 | +0.0 | 56 (14 / 22) | 0.243 |
+| either says 3"+ | before 2025-26 | 121 | 60% | 40% | 0% | +0.9 | +1.5 | +1.7 | +2.1 | 73 (39 / 24) | 0.0769 |
+| either says 3"+ | 2025-26 | 21 | 43% | 57% | 0% | -0.0 | +1.3 | +2.3 | +1.8 | 14 (5 / 7) | 0.774 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2384,10 +2384,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 31% | 24% | 45% | withheld (private reports) | 291 (123 / 85) | 0.0101 |
-| all days | 2025-26 | 127 | 26% | 22% | 52% | withheld (private reports) | 62 (25 / 19) | 0.451 |
-| either says 3"+ | before 2025-26 | 72 | 56% | 44% | 0% | withheld (private reports) | 63 (33 / 27) | 0.519 |
-| either says 3"+ | 2025-26 | 14 thin | 71% | 29% | 0% | withheld (private reports) | 13 (9 / 4) | 0.267 |
+| all days | before 2025-26 | 537 | 31% | 24% | 45% | -0.0 | +0.1 | +0.0 | +0.0 | 291 (123 / 85) | 0.0101 |
+| all days | 2025-26 | 127 | 26% | 22% | 52% | -0.1 | +0.2 | +0.0 | +0.0 | 62 (25 / 19) | 0.451 |
+| either says 3"+ | before 2025-26 | 72 | 56% | 44% | 0% | +1.2 | +1.4 | +1.7 | +1.8 | 63 (33 / 27) | 0.519 |
+| either says 3"+ | 2025-26 | 14 thin | 71% | 29% | 0% | +0.5 | +3.0 | +1.3 | +3.8 | 13 (9 / 4) | 0.267 |
 
 - all days: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2396,10 +2396,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 36% | 27% | 36% | withheld (private reports) | 280 (111 / 74) | 0.00795 |
-| all days | 2025-26 | 150 | 28% | 25% | 47% | withheld (private reports) | 60 (20 / 16) | 0.618 |
-| either says 3"+ | before 2025-26 | 126 | 60% | 40% | 0% | withheld (private reports) | 78 (42 / 28) | 0.12 |
-| either says 3"+ | 2025-26 | 23 | 65% | 35% | 0% | withheld (private reports) | 15 (9 / 4) | 0.267 |
+| all days | before 2025-26 | 666 | 36% | 27% | 36% | -0.1 | +0.1 | +0.2 | +0.2 | 280 (111 / 74) | 0.00795 |
+| all days | 2025-26 | 150 | 28% | 25% | 47% | -0.3 | +0.1 | +0.1 | +0.0 | 60 (20 / 16) | 0.618 |
+| either says 3"+ | before 2025-26 | 126 | 60% | 40% | 0% | +0.9 | +1.4 | +1.6 | +2.1 | 78 (42 / 28) | 0.12 |
+| either says 3"+ | 2025-26 | 23 | 65% | 35% | 0% | +0.1 | +1.8 | +2.3 | +4.0 | 15 (9 / 4) | 0.267 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2412,10 +2412,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 32% | 25% | 43% | withheld (private reports) | 296 (120 / 88) | 0.0313 |
-| all days | 2025-26 | 127 | 26% | 24% | 50% | withheld (private reports) | 60 (25 / 18) | 0.36 |
-| either says 3"+ | before 2025-26 | 72 | 58% | 42% | 0% | withheld (private reports) | 62 (33 / 25) | 0.358 |
-| either says 3"+ | 2025-26 | 13 thin | 54% | 46% | 0% | withheld (private reports) | 13 (7 / 6) | 1 |
+| all days | before 2025-26 | 537 | 32% | 25% | 43% | -0.0 | +0.1 | +0.0 | +0.0 | 296 (120 / 88) | 0.0313 |
+| all days | 2025-26 | 127 | 26% | 24% | 50% | -0.1 | +0.0 | +0.0 | +0.0 | 60 (25 / 18) | 0.36 |
+| either says 3"+ | before 2025-26 | 72 | 58% | 42% | 0% | +1.2 | +1.5 | +1.5 | +2.2 | 62 (33 / 25) | 0.358 |
+| either says 3"+ | 2025-26 | 13 thin | 54% | 46% | 0% | +0.8 | +1.6 | +1.2 | +1.5 | 13 (7 / 6) | 1 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2424,10 +2424,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 36% | 29% | 35% | withheld (private reports) | 280 (111 / 76) | 0.0127 |
-| all days | 2025-26 | 150 | 31% | 25% | 44% | withheld (private reports) | 56 (22 / 14) | 0.243 |
-| either says 3"+ | before 2025-26 | 135 | 59% | 41% | 0% | withheld (private reports) | 80 (44 / 30) | 0.13 |
-| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | withheld (private reports) | 15 (8 / 5) | 0.581 |
+| all days | before 2025-26 | 666 | 36% | 29% | 35% | -0.1 | +0.1 | +0.2 | +0.2 | 280 (111 / 76) | 0.0127 |
+| all days | 2025-26 | 150 | 31% | 25% | 44% | -0.3 | -0.1 | +0.1 | +0.0 | 56 (22 / 14) | 0.243 |
+| either says 3"+ | before 2025-26 | 135 | 59% | 41% | 0% | +0.7 | +1.3 | +1.5 | +2.3 | 80 (44 / 30) | 0.13 |
+| either says 3"+ | 2025-26 | 24 | 62% | 38% | 0% | +0.2 | +0.8 | +2.0 | +3.5 | 15 (8 / 5) | 0.581 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2440,10 +2440,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 26% | 25% | 49% | withheld (private reports) | 286 (102 / 99) | 0.888 |
-| all days | 2025-26 | 127 | 25% | 21% | 54% | withheld (private reports) | 55 (20 / 15) | 0.5 |
-| either says 3"+ | before 2025-26 | 53 | 57% | 43% | 0% | withheld (private reports) | 48 (26 / 20) | 0.461 |
-| either says 3"+ | 2025-26 | 10 thin | 70% | 30% | 0% | withheld (private reports) | 10 (7 / 3) | 0.344 |
+| all days | before 2025-26 | 537 | 26% | 25% | 49% | -0.1 | -0.1 | +0.0 | +0.0 | 286 (102 / 99) | 0.888 |
+| all days | 2025-26 | 127 | 25% | 21% | 54% | -0.3 | -0.1 | +0.0 | +0.0 | 55 (20 / 15) | 0.5 |
+| either says 3"+ | before 2025-26 | 53 | 57% | 43% | 0% | +0.7 | +1.1 | +1.7 | +2.0 | 48 (26 / 20) | 0.461 |
+| either says 3"+ | 2025-26 | 10 thin | 70% | 30% | 0% | -0.2 | +1.3 | +1.4 | +2.8 | 10 (7 / 3) | 0.344 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2452,10 +2452,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 667 | 30% | 30% | 40% | withheld (private reports) | 283 (95 / 91) | 0.826 |
-| all days | 2025-26 | 150 | 24% | 28% | 48% | withheld (private reports) | 54 (14 / 16) | 0.856 |
-| either says 3"+ | before 2025-26 | 99 | 57% | 43% | 0% | withheld (private reports) | 65 (35 / 24) | 0.193 |
-| either says 3"+ | 2025-26 | 19 thin | 47% | 53% | 0% | withheld (private reports) | 14 (6 / 7) | 1 |
+| all days | before 2025-26 | 667 | 30% | 30% | 40% | -0.3 | -0.1 | +0.1 | +0.2 | 283 (95 / 91) | 0.826 |
+| all days | 2025-26 | 150 | 24% | 28% | 48% | -0.4 | -0.3 | +0.0 | +0.0 | 54 (14 / 16) | 0.856 |
+| either says 3"+ | before 2025-26 | 99 | 57% | 43% | 0% | +0.3 | +0.8 | +1.8 | +2.0 | 65 (35 / 24) | 0.193 |
+| either says 3"+ | 2025-26 | 19 thin | 47% | 53% | 0% | -0.7 | +0.4 | +2.6 | +2.3 | 14 (6 / 7) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2468,10 +2468,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 30% | 24% | 46% | withheld (private reports) | 290 (116 / 88) | 0.0584 |
-| all days | 2025-26 | 127 | 24% | 22% | 54% | withheld (private reports) | 60 (23 / 19) | 0.644 |
-| either says 3"+ | before 2025-26 | 57 | 60% | 39% | 2% | withheld (private reports) | 52 (31 / 20) | 0.161 |
-| either says 3"+ | 2025-26 | 12 thin | 83% | 17% | 0% | withheld (private reports) | 11 (9 / 2) | 0.0654 |
+| all days | before 2025-26 | 537 | 30% | 24% | 46% | -0.1 | -0.1 | +0.0 | +0.0 | 290 (116 / 88) | 0.0584 |
+| all days | 2025-26 | 127 | 24% | 22% | 54% | -0.3 | +0.0 | +0.0 | +0.0 | 60 (23 / 19) | 0.644 |
+| either says 3"+ | before 2025-26 | 57 | 60% | 39% | 2% | +0.7 | +0.8 | +1.6 | +1.3 | 52 (31 / 20) | 0.161 |
+| either says 3"+ | 2025-26 | 12 thin | 83% | 17% | 0% | -0.2 | +2.2 | +1.5 | +3.2 | 11 (9 / 2) | 0.0654 |
 
 - all days: depends on the cell (rule's cell: block test met, eve closer; nearest cell: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2480,10 +2480,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 33% | 29% | 38% | withheld (private reports) | 283 (108 / 82) | 0.0694 |
-| all days | 2025-26 | 150 | 26% | 25% | 49% | withheld (private reports) | 58 (20 / 16) | 0.618 |
-| either says 3"+ | before 2025-26 | 105 | 58% | 41% | 1% | withheld (private reports) | 68 (34 / 25) | 0.298 |
-| either says 3"+ | 2025-26 | 21 | 71% | 29% | 0% | withheld (private reports) | 14 (10 / 2) | 0.0386 |
+| all days | before 2025-26 | 666 | 33% | 29% | 38% | -0.3 | -0.1 | +0.1 | +0.2 | 283 (108 / 82) | 0.0694 |
+| all days | 2025-26 | 150 | 26% | 25% | 49% | -0.4 | -0.1 | +0.0 | +0.0 | 58 (20 / 16) | 0.618 |
+| either says 3"+ | before 2025-26 | 105 | 58% | 41% | 1% | +0.2 | +0.7 | +1.7 | +2.1 | 68 (34 / 25) | 0.298 |
+| either says 3"+ | 2025-26 | 21 | 71% | 29% | 0% | -0.6 | +0.8 | +2.3 | +3.2 | 14 (10 / 2) | 0.0386 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2496,10 +2496,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 537 | 31% | 23% | 46% | withheld (private reports) | 294 (118 / 80) | 0.00839 |
-| all days | 2025-26 | 127 | 24% | 21% | 54% | withheld (private reports) | 58 (24 / 16) | 0.268 |
-| either says 3"+ | before 2025-26 | 60 | 62% | 38% | 0% | withheld (private reports) | 53 (31 / 20) | 0.161 |
-| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | withheld (private reports) | 10 (5 / 5) | 1 |
+| all days | before 2025-26 | 537 | 31% | 23% | 46% | -0.1 | -0.1 | +0.0 | +0.0 | 294 (118 / 80) | 0.00839 |
+| all days | 2025-26 | 127 | 24% | 21% | 54% | -0.3 | -0.1 | +0.0 | +0.0 | 58 (24 / 16) | 0.268 |
+| either says 3"+ | before 2025-26 | 60 | 62% | 38% | 0% | +0.5 | +0.9 | +1.7 | +1.7 | 53 (31 / 20) | 0.161 |
+| either says 3"+ | 2025-26 | 10 thin | 50% | 50% | 0% | -0.0 | +0.9 | +0.8 | +2.6 | 10 (5 / 5) | 1 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2508,10 +2508,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 666 | 34% | 28% | 38% | withheld (private reports) | 284 (109 / 71) | 0.00567 |
-| all days | 2025-26 | 150 | 28% | 23% | 49% | withheld (private reports) | 56 (19 / 13) | 0.377 |
-| either says 3"+ | before 2025-26 | 112 | 56% | 44% | 0% | withheld (private reports) | 74 (39 / 29) | 0.275 |
-| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | withheld (private reports) | 13 (7 / 4) | 0.549 |
+| all days | before 2025-26 | 666 | 34% | 28% | 38% | -0.3 | -0.1 | +0.1 | +0.2 | 284 (109 / 71) | 0.00567 |
+| all days | 2025-26 | 150 | 28% | 23% | 49% | -0.4 | -0.3 | +0.0 | +0.1 | 56 (19 / 13) | 0.377 |
+| either says 3"+ | before 2025-26 | 112 | 56% | 44% | 0% | +0.1 | +0.6 | +1.7 | +1.8 | 74 (39 / 29) | 0.275 |
+| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | -0.3 | +0.1 | +2.5 | +3.2 | 13 (7 / 4) | 0.549 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2524,10 +2524,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 27% | 24% | 50% | withheld (private reports) | 271 (94 / 84) | 0.5 |
-| all days | 2025-26 | 128 | 22% | 23% | 55% | withheld (private reports) | 58 (17 / 21) | 0.627 |
-| either says 3"+ | before 2025-26 | 59 | 51% | 49% | 0% | withheld (private reports) | 50 (24 / 23) | 1 |
-| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | withheld (private reports) | 5 (3 / 2) | 1 |
+| all days | before 2025-26 | 556 | 27% | 24% | 50% | -0.2 | -0.1 | +0.0 | +0.0 | 271 (94 / 84) | 0.5 |
+| all days | 2025-26 | 128 | 22% | 23% | 55% | -0.2 | -0.1 | +0.0 | +0.0 | 58 (17 / 21) | 0.627 |
+| either says 3"+ | before 2025-26 | 59 | 51% | 49% | 0% | +0.4 | +1.0 | +1.8 | +2.1 | 50 (24 / 23) | 1 |
+| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | +0.4 | +2.1 | +1.0 | +2.3 | 5 (3 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2536,10 +2536,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 693 | 30% | 30% | 40% | withheld (private reports) | 263 (81 / 84) | 0.876 |
-| all days | 2025-26 | 151 | 25% | 26% | 50% | withheld (private reports) | 56 (17 / 18) | 1 |
-| either says 3"+ | before 2025-26 | 119 | 51% | 49% | 0% | withheld (private reports) | 66 (28 / 29) | 1 |
-| either says 3"+ | 2025-26 | 15 thin | 53% | 47% | 0% | withheld (private reports) | 11 (5 / 4) | 1 |
+| all days | before 2025-26 | 693 | 30% | 30% | 40% | -0.3 | -0.2 | +0.1 | +0.2 | 263 (81 / 84) | 0.876 |
+| all days | 2025-26 | 151 | 25% | 26% | 50% | -0.4 | -0.4 | +0.0 | +0.0 | 56 (17 / 18) | 1 |
+| either says 3"+ | before 2025-26 | 119 | 51% | 49% | 0% | -0.0 | +0.6 | +1.8 | +2.1 | 66 (28 / 29) | 1 |
+| either says 3"+ | 2025-26 | 15 thin | 53% | 47% | 0% | -0.9 | -0.5 | +1.7 | +2.4 | 11 (5 / 4) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2552,10 +2552,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 32% | 22% | 46% | withheld (private reports) | 272 (113 / 67) | 0.000751 |
-| all days | 2025-26 | 128 | 23% | 19% | 58% | withheld (private reports) | 63 (24 / 19) | 0.542 |
-| either says 3"+ | before 2025-26 | 59 | 46% | 54% | 0% | withheld (private reports) | 52 (23 / 26) | 0.775 |
-| either says 3"+ | 2025-26 | 7 thin | 71% | 29% | 0% | withheld (private reports) | 7 (5 / 2) | 0.453 |
+| all days | before 2025-26 | 556 | 32% | 22% | 46% | -0.2 | -0.1 | +0.0 | +0.0 | 272 (113 / 67) | 0.000751 |
+| all days | 2025-26 | 128 | 23% | 19% | 58% | -0.2 | +0.0 | +0.0 | +0.0 | 63 (24 / 19) | 0.542 |
+| either says 3"+ | before 2025-26 | 59 | 46% | 54% | 0% | +0.3 | +0.7 | +2.1 | +2.3 | 52 (23 / 26) | 0.775 |
+| either says 3"+ | 2025-26 | 7 thin | 71% | 29% | 0% | +0.4 | +2.7 | +1.7 | +2.0 | 7 (5 / 2) | 0.453 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2564,10 +2564,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 35% | 27% | 37% | withheld (private reports) | 261 (100 / 67) | 0.013 |
-| all days | 2025-26 | 151 | 28% | 21% | 52% | withheld (private reports) | 60 (24 / 14) | 0.143 |
-| either says 3"+ | before 2025-26 | 130 | 52% | 48% | 0% | withheld (private reports) | 67 (30 / 27) | 0.791 |
-| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | withheld (private reports) | 10 (7 / 2) | 0.18 |
+| all days | before 2025-26 | 692 | 35% | 27% | 37% | -0.3 | -0.2 | +0.1 | +0.2 | 261 (100 / 67) | 0.013 |
+| all days | 2025-26 | 151 | 28% | 21% | 52% | -0.4 | -0.2 | +0.0 | +0.0 | 60 (24 / 14) | 0.143 |
+| either says 3"+ | before 2025-26 | 130 | 52% | 48% | 0% | -0.2 | +0.5 | +1.8 | +2.2 | 67 (30 / 27) | 0.791 |
+| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | -0.5 | +0.6 | +1.7 | +3.0 | 10 (7 / 2) | 0.18 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2580,10 +2580,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 33% | 22% | 45% | withheld (private reports) | 279 (118 / 67) | 0.000218 |
-| all days | 2025-26 | 128 | 30% | 16% | 55% | withheld (private reports) | 64 (29 / 15) | 0.0488 |
-| either says 3"+ | before 2025-26 | 66 | 53% | 47% | 0% | withheld (private reports) | 55 (27 / 23) | 0.672 |
-| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | withheld (private reports) | 8 (6 / 2) | 0.289 |
+| all days | before 2025-26 | 556 | 33% | 22% | 45% | -0.2 | -0.0 | +0.0 | +0.0 | 279 (118 / 67) | 0.000218 |
+| all days | 2025-26 | 128 | 30% | 16% | 55% | -0.2 | +0.0 | +0.0 | +0.0 | 64 (29 / 15) | 0.0488 |
+| either says 3"+ | before 2025-26 | 66 | 53% | 47% | 0% | +0.4 | +1.3 | +1.7 | +2.1 | 55 (27 / 23) | 0.672 |
+| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | +0.4 | +2.4 | +1.3 | +3.4 | 8 (6 / 2) | 0.289 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2592,10 +2592,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 36% | 28% | 36% | withheld (private reports) | 267 (100 / 63) | 0.00466 |
-| all days | 2025-26 | 151 | 33% | 19% | 48% | withheld (private reports) | 60 (26 / 11) | 0.0201 |
-| either says 3"+ | before 2025-26 | 134 | 52% | 48% | 0% | withheld (private reports) | 73 (30 / 31) | 1 |
-| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | withheld (private reports) | 11 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 692 | 36% | 28% | 36% | -0.3 | -0.1 | +0.1 | +0.2 | 267 (100 / 63) | 0.00466 |
+| all days | 2025-26 | 151 | 33% | 19% | 48% | -0.4 | -0.2 | +0.0 | +0.0 | 60 (26 / 11) | 0.0201 |
+| either says 3"+ | before 2025-26 | 134 | 52% | 48% | 0% | -0.1 | +0.6 | +1.7 | +2.0 | 73 (30 / 31) | 1 |
+| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | -0.4 | +0.8 | +1.6 | +2.4 | 11 (6 / 3) | 0.508 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2608,10 +2608,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 25% | 25% | 50% | withheld (private reports) | 270 (86 / 91) | 0.764 |
-| all days | 2025-26 | 128 | 19% | 23% | 58% | withheld (private reports) | 56 (15 / 21) | 0.405 |
-| either says 3"+ | before 2025-26 | 52 | 54% | 46% | 0% | withheld (private reports) | 45 (24 / 19) | 0.542 |
-| either says 3"+ | 2025-26 | 4 thin | 50% | 50% | 0% | withheld (private reports) | 4 (2 / 2) | 1 |
+| all days | before 2025-26 | 556 | 25% | 25% | 50% | -0.3 | -0.2 | +0.0 | +0.0 | 270 (86 / 91) | 0.764 |
+| all days | 2025-26 | 128 | 19% | 23% | 58% | -0.3 | -0.2 | +0.0 | +0.0 | 56 (15 / 21) | 0.405 |
+| either says 3"+ | before 2025-26 | 52 | 54% | 46% | 0% | +0.1 | +0.6 | +2.1 | +2.1 | 45 (24 / 19) | 0.542 |
+| either says 3"+ | 2025-26 | 4 thin | 50% | 50% | 0% | -0.1 | +1.4 | +1.0 | +1.3 | 4 (2 / 2) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2620,10 +2620,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 693 | 28% | 32% | 41% | withheld (private reports) | 261 (69 / 91) | 0.0966 |
-| all days | 2025-26 | 151 | 21% | 27% | 52% | withheld (private reports) | 54 (14 / 19) | 0.487 |
-| either says 3"+ | before 2025-26 | 109 | 50% | 50% | 0% | withheld (private reports) | 64 (27 / 29) | 0.894 |
-| either says 3"+ | 2025-26 | 14 thin | 50% | 50% | 0% | withheld (private reports) | 11 (5 / 5) | 1 |
+| all days | before 2025-26 | 693 | 28% | 32% | 41% | -0.5 | -0.4 | +0.1 | +0.1 | 261 (69 / 91) | 0.0966 |
+| all days | 2025-26 | 151 | 21% | 27% | 52% | -0.5 | -0.5 | +0.0 | +0.0 | 54 (14 / 19) | 0.487 |
+| either says 3"+ | before 2025-26 | 109 | 50% | 50% | 0% | -0.4 | +0.0 | +1.7 | +1.9 | 64 (27 / 29) | 0.894 |
+| either says 3"+ | 2025-26 | 14 thin | 50% | 50% | 0% | -1.4 | -1.4 | +1.8 | +2.1 | 11 (5 / 5) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2636,10 +2636,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 31% | 22% | 47% | withheld (private reports) | 272 (109 / 71) | 0.00567 |
-| all days | 2025-26 | 128 | 26% | 16% | 58% | withheld (private reports) | 62 (26 / 16) | 0.164 |
-| either says 3"+ | before 2025-26 | 57 | 49% | 51% | 0% | withheld (private reports) | 49 (23 / 22) | 1 |
-| either says 3"+ | 2025-26 | 7 thin | 71% | 29% | 0% | withheld (private reports) | 7 (5 / 2) | 0.453 |
+| all days | before 2025-26 | 556 | 31% | 22% | 47% | -0.3 | -0.2 | +0.0 | +0.0 | 272 (109 / 71) | 0.00567 |
+| all days | 2025-26 | 128 | 26% | 16% | 58% | -0.3 | -0.0 | +0.0 | +0.0 | 62 (26 / 16) | 0.164 |
+| either says 3"+ | before 2025-26 | 57 | 49% | 51% | 0% | -0.1 | +0.3 | +2.1 | +2.2 | 49 (23 / 22) | 1 |
+| either says 3"+ | 2025-26 | 7 thin | 71% | 29% | 0% | -0.1 | +1.9 | +1.5 | +1.2 | 7 (5 / 2) | 0.453 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2648,10 +2648,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 34% | 28% | 38% | withheld (private reports) | 263 (96 / 69) | 0.0426 |
-| all days | 2025-26 | 151 | 30% | 19% | 52% | withheld (private reports) | 60 (26 / 11) | 0.0201 |
-| either says 3"+ | before 2025-26 | 119 | 50% | 50% | 0% | withheld (private reports) | 65 (29 / 29) | 1 |
-| either says 3"+ | 2025-26 | 15 thin | 67% | 33% | 0% | withheld (private reports) | 10 (6 / 2) | 0.289 |
+| all days | before 2025-26 | 692 | 34% | 28% | 38% | -0.5 | -0.3 | +0.1 | +0.2 | 263 (96 / 69) | 0.0426 |
+| all days | 2025-26 | 151 | 30% | 19% | 52% | -0.5 | -0.3 | +0.0 | +0.0 | 60 (26 / 11) | 0.0201 |
+| either says 3"+ | before 2025-26 | 119 | 50% | 50% | 0% | -0.5 | -0.0 | +1.7 | +1.8 | 65 (29 / 29) | 1 |
+| either says 3"+ | 2025-26 | 15 thin | 67% | 33% | 0% | -0.6 | +0.2 | +1.6 | +3.2 | 10 (6 / 2) | 0.289 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2664,10 +2664,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 556 | 32% | 22% | 46% | withheld (private reports) | 275 (114 / 68) | 0.000804 |
-| all days | 2025-26 | 128 | 27% | 16% | 57% | withheld (private reports) | 63 (28 / 15) | 0.066 |
-| either says 3"+ | before 2025-26 | 61 | 51% | 49% | 0% | withheld (private reports) | 51 (23 / 24) | 1 |
-| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | withheld (private reports) | 8 (6 / 2) | 0.289 |
+| all days | before 2025-26 | 556 | 32% | 22% | 46% | -0.3 | -0.1 | +0.0 | +0.0 | 275 (114 / 68) | 0.000804 |
+| all days | 2025-26 | 128 | 27% | 16% | 57% | -0.3 | -0.1 | +0.0 | +0.0 | 63 (28 / 15) | 0.066 |
+| either says 3"+ | before 2025-26 | 61 | 51% | 49% | 0% | +0.1 | +0.7 | +1.8 | +2.1 | 51 (23 / 24) | 1 |
+| either says 3"+ | 2025-26 | 8 thin | 75% | 25% | 0% | -0.0 | +1.8 | +1.0 | +2.6 | 8 (6 / 2) | 0.289 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2676,10 +2676,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 692 | 35% | 28% | 37% | withheld (private reports) | 265 (96 / 65) | 0.0178 |
-| all days | 2025-26 | 151 | 30% | 20% | 50% | withheld (private reports) | 60 (26 / 12) | 0.0336 |
-| either says 3"+ | before 2025-26 | 121 | 55% | 45% | 0% | withheld (private reports) | 69 (34 / 28) | 0.526 |
-| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | withheld (private reports) | 11 (6 / 3) | 0.508 |
+| all days | before 2025-26 | 692 | 35% | 28% | 37% | -0.5 | -0.3 | +0.1 | +0.2 | 265 (96 / 65) | 0.0178 |
+| all days | 2025-26 | 151 | 30% | 20% | 50% | -0.5 | -0.3 | +0.0 | +0.0 | 60 (26 / 12) | 0.0336 |
+| either says 3"+ | before 2025-26 | 121 | 55% | 45% | 0% | -0.4 | +0.1 | +1.7 | +1.9 | 69 (34 / 28) | 0.526 |
+| either says 3"+ | 2025-26 | 18 thin | 61% | 39% | 0% | -0.7 | +0.2 | +1.6 | +2.5 | 11 (6 / 3) | 0.508 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2692,10 +2692,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 28% | 25% | 48% | withheld (private reports) | 242 (89 / 79) | 0.488 |
-| all days | 2025-26 | 112 | 15% | 17% | 68% | withheld (private reports) | 35 (11 / 13) | 0.839 |
-| either says 3"+ | before 2025-26 | 52 | 48% | 52% | 0% | withheld (private reports) | 46 (21 / 23) | 0.88 |
-| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | withheld (private reports) | 4 (2 / 1) | 1 |
+| all days | before 2025-26 | 497 | 28% | 25% | 48% | -0.2 | -0.2 | +0.0 | +0.0 | 242 (89 / 79) | 0.488 |
+| all days | 2025-26 | 112 | 15% | 17% | 68% | -0.1 | -0.0 | +0.0 | +0.0 | 35 (11 / 13) | 0.839 |
+| either says 3"+ | before 2025-26 | 52 | 48% | 52% | 0% | +0.0 | +0.5 | +1.9 | +1.9 | 46 (21 / 23) | 0.88 |
+| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | +0.5 | +1.2 | +0.6 | +2.6 | 4 (2 / 1) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2704,10 +2704,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 32% | 30% | 38% | withheld (private reports) | 231 (80 / 68) | 0.366 |
-| all days | 2025-26 | 127 | 20% | 20% | 61% | withheld (private reports) | 35 (11 / 10) | 1 |
-| either says 3"+ | before 2025-26 | 121 | 52% | 48% | 0% | withheld (private reports) | 68 (35 / 27) | 0.374 |
-| either says 3"+ | 2025-26 | 13 thin | 77% | 23% | 0% | withheld (private reports) | 10 (8 / 1) | 0.0391 |
+| all days | before 2025-26 | 633 | 32% | 30% | 38% | -0.5 | -0.4 | +0.1 | +0.1 | 231 (80 / 68) | 0.366 |
+| all days | 2025-26 | 127 | 20% | 20% | 61% | -0.3 | -0.1 | +0.0 | +0.0 | 35 (11 / 10) | 1 |
+| either says 3"+ | before 2025-26 | 121 | 52% | 48% | 0% | -0.6 | -0.1 | +1.9 | +2.4 | 68 (35 / 27) | 0.374 |
+| either says 3"+ | 2025-26 | 13 thin | 77% | 23% | 0% | -0.8 | +0.4 | +0.7 | +2.6 | 10 (8 / 1) | 0.0391 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2720,10 +2720,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 31% | 23% | 46% | withheld (private reports) | 242 (101 / 65) | 0.00642 |
-| all days | 2025-26 | 112 | 21% | 16% | 62% | withheld (private reports) | 39 (18 / 12) | 0.362 |
-| either says 3"+ | before 2025-26 | 62 | 60% | 40% | 0% | withheld (private reports) | 54 (30 / 20) | 0.203 |
-| either says 3"+ | 2025-26 | 7 thin | 57% | 43% | 0% | withheld (private reports) | 6 (4 / 2) | 0.688 |
+| all days | before 2025-26 | 497 | 31% | 23% | 46% | -0.2 | -0.1 | +0.0 | +0.0 | 242 (101 / 65) | 0.00642 |
+| all days | 2025-26 | 112 | 21% | 16% | 62% | -0.1 | +0.1 | +0.0 | +0.0 | 39 (18 / 12) | 0.362 |
+| either says 3"+ | before 2025-26 | 62 | 60% | 40% | 0% | +0.1 | +0.6 | +1.8 | +2.3 | 54 (30 / 20) | 0.203 |
+| either says 3"+ | 2025-26 | 7 thin | 57% | 43% | 0% | +0.3 | +1.9 | +0.5 | +0.8 | 6 (4 / 2) | 0.688 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2732,10 +2732,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 36% | 27% | 37% | withheld (private reports) | 229 (94 / 58) | 0.00437 |
-| all days | 2025-26 | 127 | 27% | 17% | 56% | withheld (private reports) | 38 (17 / 8) | 0.108 |
-| either says 3"+ | before 2025-26 | 130 | 58% | 42% | 0% | withheld (private reports) | 66 (36 / 23) | 0.117 |
-| either says 3"+ | 2025-26 | 17 thin | 71% | 29% | 0% | withheld (private reports) | 11 (7 / 1) | 0.0703 |
+| all days | before 2025-26 | 633 | 36% | 27% | 37% | -0.5 | -0.3 | +0.1 | +0.2 | 229 (94 / 58) | 0.00437 |
+| all days | 2025-26 | 127 | 27% | 17% | 56% | -0.3 | +0.0 | +0.0 | +0.0 | 38 (17 / 8) | 0.108 |
+| either says 3"+ | before 2025-26 | 130 | 58% | 42% | 0% | -0.4 | +0.4 | +1.8 | +2.7 | 66 (36 / 23) | 0.117 |
+| either says 3"+ | 2025-26 | 17 thin | 71% | 29% | 0% | -0.7 | +1.0 | +0.6 | +2.6 | 11 (7 / 1) | 0.0703 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2748,10 +2748,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 33% | 22% | 45% | withheld (private reports) | 247 (105 / 67) | 0.00464 |
-| all days | 2025-26 | 112 | 21% | 17% | 62% | withheld (private reports) | 38 (16 / 11) | 0.442 |
-| either says 3"+ | before 2025-26 | 66 | 58% | 42% | 0% | withheld (private reports) | 59 (32 / 25) | 0.427 |
-| either says 3"+ | 2025-26 | 6 thin | 83% | 17% | 0% | withheld (private reports) | 5 (4 / 0) | 0.125 |
+| all days | before 2025-26 | 497 | 33% | 22% | 45% | -0.2 | -0.1 | +0.0 | +0.0 | 247 (105 / 67) | 0.00464 |
+| all days | 2025-26 | 112 | 21% | 17% | 62% | -0.1 | +0.1 | +0.0 | +0.0 | 38 (16 / 11) | 0.442 |
+| either says 3"+ | before 2025-26 | 66 | 58% | 42% | 0% | -0.3 | +0.5 | +1.7 | +2.1 | 59 (32 / 25) | 0.427 |
+| either says 3"+ | 2025-26 | 6 thin | 83% | 17% | 0% | +0.2 | +3.0 | +0.5 | +2.3 | 5 (4 / 0) | 0.125 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2760,10 +2760,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 38% | 26% | 36% | withheld (private reports) | 230 (95 / 53) | 0.000698 |
-| all days | 2025-26 | 127 | 24% | 20% | 56% | withheld (private reports) | 40 (14 / 10) | 0.541 |
-| either says 3"+ | before 2025-26 | 134 | 57% | 43% | 0% | withheld (private reports) | 68 (37 / 23) | 0.0925 |
-| either says 3"+ | 2025-26 | 15 thin | 67% | 33% | 0% | withheld (private reports) | 11 (7 / 2) | 0.18 |
+| all days | before 2025-26 | 633 | 38% | 26% | 36% | -0.5 | -0.3 | +0.1 | +0.3 | 230 (95 / 53) | 0.000698 |
+| all days | 2025-26 | 127 | 24% | 20% | 56% | -0.3 | +0.1 | +0.0 | +0.0 | 40 (14 / 10) | 0.541 |
+| either says 3"+ | before 2025-26 | 134 | 57% | 43% | 0% | -0.6 | +0.2 | +1.8 | +2.3 | 68 (37 / 23) | 0.0925 |
+| either says 3"+ | 2025-26 | 15 thin | 67% | 33% | 0% | -0.8 | +1.1 | +0.6 | +2.9 | 11 (7 / 2) | 0.18 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2776,10 +2776,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 25% | 22% | 53% | withheld (private reports) | 241 (85 / 75) | 0.477 |
-| all days | 2025-26 | 112 | 12% | 15% | 72% | withheld (private reports) | 34 (11 / 13) | 0.839 |
-| either says 3"+ | before 2025-26 | 41 | 51% | 49% | 0% | withheld (private reports) | 37 (17 / 16) | 1 |
-| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | withheld (private reports) | 4 (3 / 1) | 0.625 |
+| all days | before 2025-26 | 497 | 25% | 22% | 53% | -0.4 | -0.3 | +0.0 | +0.0 | 241 (85 / 75) | 0.477 |
+| all days | 2025-26 | 112 | 12% | 15% | 72% | -0.2 | -0.1 | +0.0 | +0.0 | 34 (11 / 13) | 0.839 |
+| either says 3"+ | before 2025-26 | 41 | 51% | 49% | 0% | -0.8 | -0.1 | +2.0 | +2.1 | 37 (17 / 16) | 1 |
+| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | +1.0 | +1.8 | +0.8 | +1.7 | 4 (3 / 1) | 0.625 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2788,10 +2788,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 30% | 28% | 43% | withheld (private reports) | 235 (78 / 67) | 0.406 |
-| all days | 2025-26 | 127 | 17% | 18% | 65% | withheld (private reports) | 35 (10 / 11) | 1 |
-| either says 3"+ | before 2025-26 | 97 | 52% | 48% | 0% | withheld (private reports) | 61 (30 / 25) | 0.59 |
-| either says 3"+ | 2025-26 | 12 thin | 75% | 25% | 0% | withheld (private reports) | 10 (8 / 2) | 0.109 |
+| all days | before 2025-26 | 633 | 30% | 28% | 43% | -0.7 | -0.6 | +0.1 | +0.1 | 235 (78 / 67) | 0.406 |
+| all days | 2025-26 | 127 | 17% | 18% | 65% | -0.4 | -0.2 | +0.0 | +0.0 | 35 (10 / 11) | 1 |
+| either says 3"+ | before 2025-26 | 97 | 52% | 48% | 0% | -1.3 | -0.8 | +2.5 | +2.4 | 61 (30 / 25) | 0.59 |
+| either says 3"+ | 2025-26 | 12 thin | 75% | 25% | 0% | -1.1 | +0.2 | +1.4 | +2.7 | 10 (8 / 2) | 0.109 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2804,10 +2804,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 28% | 23% | 50% | withheld (private reports) | 244 (97 / 76) | 0.128 |
-| all days | 2025-26 | 112 | 18% | 14% | 68% | withheld (private reports) | 36 (15 / 13) | 0.851 |
-| either says 3"+ | before 2025-26 | 47 | 53% | 47% | 0% | withheld (private reports) | 42 (21 / 19) | 0.875 |
-| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | withheld (private reports) | 4 (3 / 1) | 0.625 |
+| all days | before 2025-26 | 497 | 28% | 23% | 50% | -0.4 | -0.3 | +0.0 | +0.0 | 244 (97 / 76) | 0.128 |
+| all days | 2025-26 | 112 | 18% | 14% | 68% | -0.2 | -0.1 | +0.0 | +0.0 | 36 (15 / 13) | 0.851 |
+| either says 3"+ | before 2025-26 | 47 | 53% | 47% | 0% | -0.8 | -0.2 | +2.0 | +1.9 | 42 (21 / 19) | 0.875 |
+| either says 3"+ | 2025-26 | 4 thin | 75% | 25% | 0% | +1.0 | +1.2 | +0.8 | +1.8 | 4 (3 / 1) | 0.625 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2816,10 +2816,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 32% | 28% | 40% | withheld (private reports) | 236 (89 / 66) | 0.0769 |
-| all days | 2025-26 | 127 | 23% | 17% | 61% | withheld (private reports) | 34 (13 / 9) | 0.523 |
-| either says 3"+ | before 2025-26 | 106 | 55% | 45% | 0% | withheld (private reports) | 62 (33 / 23) | 0.229 |
-| either says 3"+ | 2025-26 | 12 thin | 75% | 25% | 0% | withheld (private reports) | 10 (8 / 2) | 0.109 |
+| all days | before 2025-26 | 633 | 32% | 28% | 40% | -0.7 | -0.6 | +0.1 | +0.1 | 236 (89 / 66) | 0.0769 |
+| all days | 2025-26 | 127 | 23% | 17% | 61% | -0.4 | -0.2 | +0.0 | +0.0 | 34 (13 / 9) | 0.523 |
+| either says 3"+ | before 2025-26 | 106 | 55% | 45% | 0% | -1.3 | -0.7 | +2.1 | +2.7 | 62 (33 / 23) | 0.229 |
+| either says 3"+ | 2025-26 | 12 thin | 75% | 25% | 0% | -1.1 | -0.3 | +1.4 | +2.1 | 10 (8 / 2) | 0.109 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2832,10 +2832,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 497 | 30% | 22% | 48% | withheld (private reports) | 245 (95 / 76) | 0.168 |
-| all days | 2025-26 | 112 | 15% | 16% | 69% | withheld (private reports) | 35 (11 / 13) | 0.839 |
-| either says 3"+ | before 2025-26 | 50 | 52% | 48% | 0% | withheld (private reports) | 46 (23 / 21) | 0.88 |
-| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | withheld (private reports) | 4 (2 / 1) | 1 |
+| all days | before 2025-26 | 497 | 30% | 22% | 48% | -0.4 | -0.3 | +0.0 | +0.0 | 245 (95 / 76) | 0.168 |
+| all days | 2025-26 | 112 | 15% | 16% | 69% | -0.2 | +0.0 | +0.0 | +0.0 | 35 (11 / 13) | 0.839 |
+| either says 3"+ | before 2025-26 | 50 | 52% | 48% | 0% | -1.0 | -0.1 | +2.0 | +1.8 | 46 (23 / 21) | 0.88 |
+| either says 3"+ | 2025-26 | 5 thin | 60% | 40% | 0% | -0.4 | +1.6 | +1.1 | +1.2 | 4 (2 / 1) | 1 |
 
 - all days: description (assumed 5 am clock, not confirmed in obs.json: no reading at this resort)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2844,10 +2844,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 633 | 35% | 27% | 39% | withheld (private reports) | 234 (91 / 59) | 0.0111 |
-| all days | 2025-26 | 127 | 20% | 19% | 61% | withheld (private reports) | 36 (11 / 13) | 0.839 |
-| either says 3"+ | before 2025-26 | 110 | 52% | 48% | 0% | withheld (private reports) | 63 (31 / 23) | 0.341 |
-| either says 3"+ | 2025-26 | 13 thin | 62% | 38% | 0% | withheld (private reports) | 9 (5 / 3) | 0.727 |
+| all days | before 2025-26 | 633 | 35% | 27% | 39% | -0.7 | -0.5 | +0.1 | +0.1 | 234 (91 / 59) | 0.0111 |
+| all days | 2025-26 | 127 | 20% | 19% | 61% | -0.4 | -0.2 | +0.0 | +0.0 | 36 (11 / 13) | 0.839 |
+| either says 3"+ | before 2025-26 | 110 | 52% | 48% | 0% | -1.4 | -0.6 | +2.4 | +2.6 | 63 (31 / 23) | 0.341 |
+| either says 3"+ | 2025-26 | 13 thin | 62% | 38% | 0% | -1.5 | -0.6 | +1.2 | +2.0 | 9 (5 / 3) | 0.727 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2860,10 +2860,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 27% | 27% | 45% | withheld (private reports) | 241 (90 / 85) | 0.762 |
-| all days | 2025-26 | 109 | 19% | 25% | 56% | withheld (private reports) | 49 (16 / 22) | 0.418 |
-| either says 3"+ | before 2025-26 | 62 | 58% | 42% | 0% | withheld (private reports) | 57 (31 / 22) | 0.272 |
-| either says 3"+ | 2025-26 | 13 thin | 46% | 54% | 0% | withheld (private reports) | 13 (6 / 7) | 1 |
+| all days | before 2025-26 | 486 | 27% | 27% | 45% | -0.4 | -0.2 | +0.0 | +0.0 | 241 (90 / 85) | 0.762 |
+| all days | 2025-26 | 109 | 19% | 25% | 56% | -0.2 | -0.2 | +0.0 | +0.0 | 49 (16 / 22) | 0.418 |
+| either says 3"+ | before 2025-26 | 62 | 58% | 42% | 0% | -0.1 | +0.8 | +1.4 | +1.8 | 57 (31 / 22) | 0.272 |
+| either says 3"+ | 2025-26 | 13 thin | 46% | 54% | 0% | +0.3 | +0.5 | +1.4 | +1.3 | 13 (6 / 7) | 1 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2872,10 +2872,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 682 | 31% | 37% | 33% | withheld (private reports) | 222 (71 / 87) | 0.233 |
-| all days | 2025-26 | 140 | 22% | 33% | 45% | withheld (private reports) | 39 (9 / 19) | 0.0872 |
-| either says 3"+ | before 2025-26 | 171 | 45% | 55% | 0% | withheld (private reports) | 74 (30 / 35) | 0.62 |
-| either says 3"+ | 2025-26 | 31 | 45% | 55% | 0% | withheld (private reports) | 13 (3 / 7) | 0.344 |
+| all days | before 2025-26 | 682 | 31% | 37% | 33% | -1.3 | -1.0 | +0.4 | +0.4 | 222 (71 / 87) | 0.233 |
+| all days | 2025-26 | 140 | 22% | 33% | 45% | -0.6 | -0.4 | +0.0 | +0.0 | 39 (9 / 19) | 0.0872 |
+| either says 3"+ | before 2025-26 | 171 | 45% | 55% | 0% | -2.2 | -1.3 | +2.8 | +2.5 | 74 (30 / 35) | 0.62 |
+| either says 3"+ | 2025-26 | 31 | 45% | 55% | 0% | -0.5 | +0.2 | +2.1 | +2.1 | 13 (3 / 7) | 0.344 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2888,10 +2888,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 30% | 27% | 43% | withheld (private reports) | 242 (100 / 83) | 0.237 |
-| all days | 2025-26 | 109 | 24% | 19% | 57% | withheld (private reports) | 50 (21 / 17) | 0.627 |
-| either says 3"+ | before 2025-26 | 67 | 57% | 43% | 0% | withheld (private reports) | 62 (35 / 26) | 0.306 |
-| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | withheld (private reports) | 15 (10 / 4) | 0.18 |
+| all days | before 2025-26 | 486 | 30% | 27% | 43% | -0.4 | -0.1 | +0.0 | +0.0 | 242 (100 / 83) | 0.237 |
+| all days | 2025-26 | 109 | 24% | 19% | 57% | -0.2 | -0.1 | +0.0 | +0.0 | 50 (21 / 17) | 0.627 |
+| either says 3"+ | before 2025-26 | 67 | 57% | 43% | 0% | -0.6 | +0.8 | +1.7 | +2.1 | 62 (35 / 26) | 0.306 |
+| either says 3"+ | 2025-26 | 16 thin | 69% | 31% | 0% | -0.2 | +0.7 | +1.7 | +2.2 | 15 (10 / 4) | 0.18 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2900,10 +2900,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 33% | 37% | 31% | withheld (private reports) | 222 (84 / 82) | 0.938 |
-| all days | 2025-26 | 140 | 27% | 28% | 45% | withheld (private reports) | 40 (12 / 15) | 0.701 |
-| either says 3"+ | before 2025-26 | 185 | 45% | 55% | 0% | withheld (private reports) | 69 (28 / 32) | 0.699 |
-| either says 3"+ | 2025-26 | 38 | 58% | 42% | 0% | withheld (private reports) | 16 (9 / 6) | 0.607 |
+| all days | before 2025-26 | 681 | 33% | 37% | 31% | -1.3 | -0.8 | +0.4 | +0.5 | 222 (84 / 82) | 0.938 |
+| all days | 2025-26 | 140 | 27% | 28% | 45% | -0.6 | -0.2 | +0.0 | +0.1 | 40 (12 / 15) | 0.701 |
+| either says 3"+ | before 2025-26 | 185 | 45% | 55% | 0% | -2.4 | -1.0 | +2.8 | +2.8 | 69 (28 / 32) | 0.699 |
+| either says 3"+ | 2025-26 | 38 | 58% | 42% | 0% | -0.9 | +0.3 | +2.1 | +2.1 | 16 (9 / 6) | 0.607 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2916,10 +2916,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 35% | 23% | 41% | withheld (private reports) | 239 (107 / 70) | 0.00665 |
-| all days | 2025-26 | 109 | 28% | 18% | 53% | withheld (private reports) | 50 (24 / 16) | 0.268 |
-| either says 3"+ | before 2025-26 | 74 | 66% | 34% | 0% | withheld (private reports) | 65 (42 / 20) | 0.00715 |
-| either says 3"+ | 2025-26 | 19 thin | 58% | 42% | 0% | withheld (private reports) | 18 (11 / 7) | 0.481 |
+| all days | before 2025-26 | 486 | 35% | 23% | 41% | -0.4 | -0.1 | +0.0 | +0.0 | 239 (107 / 70) | 0.00665 |
+| all days | 2025-26 | 109 | 28% | 18% | 53% | -0.2 | -0.0 | +0.0 | +0.0 | 50 (24 / 16) | 0.268 |
+| either says 3"+ | before 2025-26 | 74 | 66% | 34% | 0% | -0.6 | +1.0 | +1.4 | +2.5 | 65 (42 / 20) | 0.00715 |
+| either says 3"+ | 2025-26 | 19 thin | 58% | 42% | 0% | -0.3 | +0.9 | +1.4 | +1.9 | 18 (11 / 7) | 0.481 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)
@@ -2928,10 +2928,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 37% | 33% | 30% | withheld (private reports) | 218 (91 / 71) | 0.135 |
-| all days | 2025-26 | 140 | 30% | 27% | 43% | withheld (private reports) | 40 (16 / 10) | 0.327 |
-| either says 3"+ | before 2025-26 | 188 | 53% | 47% | 0% | withheld (private reports) | 71 (38 / 26) | 0.169 |
-| either says 3"+ | 2025-26 | 41 | 54% | 44% | 2% | withheld (private reports) | 16 (10 / 2) | 0.0386 |
+| all days | before 2025-26 | 681 | 37% | 33% | 30% | -1.3 | -0.8 | +0.4 | +0.5 | 218 (91 / 71) | 0.135 |
+| all days | 2025-26 | 140 | 30% | 27% | 43% | -0.6 | -0.3 | +0.0 | +0.2 | 40 (16 / 10) | 0.327 |
+| either says 3"+ | before 2025-26 | 188 | 53% | 47% | 0% | -2.3 | -0.9 | +2.7 | +3.2 | 71 (38 / 26) | 0.169 |
+| either says 3"+ | 2025-26 | 41 | 54% | 44% | 2% | -0.9 | -0.0 | +2.1 | +2.0 | 16 (10 / 2) | 0.0386 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2944,10 +2944,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 27% | 26% | 47% | withheld (private reports) | 241 (92 / 86) | 0.708 |
-| all days | 2025-26 | 109 | 18% | 25% | 57% | withheld (private reports) | 49 (14 / 22) | 0.243 |
-| either says 3"+ | before 2025-26 | 55 | 49% | 51% | 0% | withheld (private reports) | 53 (26 / 26) | 1 |
-| either says 3"+ | 2025-26 | 13 thin | 31% | 69% | 0% | withheld (private reports) | 12 (3 / 8) | 0.227 |
+| all days | before 2025-26 | 486 | 27% | 26% | 47% | -0.5 | -0.3 | +0.0 | +0.0 | 241 (92 / 86) | 0.708 |
+| all days | 2025-26 | 109 | 18% | 25% | 57% | -0.3 | -0.3 | +0.0 | +0.0 | 49 (14 / 22) | 0.243 |
+| either says 3"+ | before 2025-26 | 55 | 49% | 51% | 0% | -0.7 | +0.2 | +1.4 | +1.9 | 53 (26 / 26) | 1 |
+| either says 3"+ | 2025-26 | 13 thin | 31% | 69% | 0% | -0.3 | -0.1 | +1.3 | +1.1 | 12 (3 / 8) | 0.227 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2956,10 +2956,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 682 | 30% | 36% | 34% | withheld (private reports) | 224 (76 / 84) | 0.58 |
-| all days | 2025-26 | 140 | 21% | 33% | 46% | withheld (private reports) | 40 (9 / 19) | 0.0872 |
-| either says 3"+ | before 2025-26 | 160 | 41% | 59% | 0% | withheld (private reports) | 71 (26 / 38) | 0.169 |
-| either says 3"+ | 2025-26 | 29 | 38% | 62% | 0% | withheld (private reports) | 13 (3 / 8) | 0.227 |
+| all days | before 2025-26 | 682 | 30% | 36% | 34% | -1.4 | -1.2 | +0.4 | +0.4 | 224 (76 / 84) | 0.58 |
+| all days | 2025-26 | 140 | 21% | 33% | 46% | -0.8 | -0.6 | +0.0 | +0.0 | 40 (9 / 19) | 0.0872 |
+| either says 3"+ | before 2025-26 | 160 | 41% | 59% | 0% | -2.9 | -2.0 | +2.8 | +2.5 | 71 (26 / 38) | 0.169 |
+| either says 3"+ | 2025-26 | 29 | 38% | 62% | 0% | -1.2 | -0.6 | +1.9 | +1.5 | 13 (3 / 8) | 0.227 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -2972,10 +2972,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 31% | 25% | 43% | withheld (private reports) | 242 (100 / 76) | 0.0827 |
-| all days | 2025-26 | 109 | 25% | 18% | 57% | withheld (private reports) | 49 (22 / 16) | 0.418 |
-| either says 3"+ | before 2025-26 | 59 | 58% | 42% | 0% | withheld (private reports) | 57 (32 / 23) | 0.281 |
-| either says 3"+ | 2025-26 | 16 thin | 62% | 38% | 0% | withheld (private reports) | 15 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 486 | 31% | 25% | 43% | -0.5 | -0.2 | +0.0 | +0.0 | 242 (100 / 76) | 0.0827 |
+| all days | 2025-26 | 109 | 25% | 18% | 57% | -0.3 | -0.1 | +0.0 | +0.0 | 49 (22 / 16) | 0.418 |
+| either says 3"+ | before 2025-26 | 59 | 58% | 42% | 0% | -0.9 | +0.4 | +1.6 | +2.0 | 57 (32 / 23) | 0.281 |
+| either says 3"+ | 2025-26 | 16 thin | 62% | 38% | 0% | -0.6 | +0.3 | +1.4 | +1.7 | 15 (9 / 5) | 0.424 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -2984,10 +2984,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 33% | 36% | 31% | withheld (private reports) | 224 (81 / 79) | 0.937 |
-| all days | 2025-26 | 140 | 27% | 28% | 45% | withheld (private reports) | 40 (14 / 14) | 1 |
-| either says 3"+ | before 2025-26 | 169 | 43% | 57% | 0% | withheld (private reports) | 68 (22 / 34) | 0.141 |
-| either says 3"+ | 2025-26 | 36 | 53% | 47% | 0% | withheld (private reports) | 14 (7 / 6) | 1 |
+| all days | before 2025-26 | 681 | 33% | 36% | 31% | -1.4 | -1.0 | +0.4 | +0.6 | 224 (81 / 79) | 0.937 |
+| all days | 2025-26 | 140 | 27% | 28% | 45% | -0.8 | -0.4 | +0.0 | +0.0 | 40 (14 / 14) | 1 |
+| either says 3"+ | before 2025-26 | 169 | 43% | 57% | 0% | -3.0 | -1.5 | +3.0 | +2.8 | 68 (22 / 34) | 0.141 |
+| either says 3"+ | 2025-26 | 36 | 53% | 47% | 0% | -1.5 | -0.3 | +1.9 | +1.6 | 14 (7 / 6) | 1 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3000,10 +3000,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 486 | 34% | 24% | 43% | withheld (private reports) | 240 (106 / 72) | 0.0132 |
-| all days | 2025-26 | 109 | 28% | 19% | 53% | withheld (private reports) | 50 (22 / 17) | 0.522 |
-| either says 3"+ | before 2025-26 | 70 | 69% | 31% | 0% | withheld (private reports) | 61 (40 / 17) | 0.0032 |
-| either says 3"+ | 2025-26 | 19 thin | 53% | 47% | 0% | withheld (private reports) | 18 (10 / 8) | 0.815 |
+| all days | before 2025-26 | 486 | 34% | 24% | 43% | -0.5 | -0.1 | +0.0 | +0.0 | 240 (106 / 72) | 0.0132 |
+| all days | 2025-26 | 109 | 28% | 19% | 53% | -0.3 | -0.1 | +0.0 | +0.0 | 50 (22 / 17) | 0.522 |
+| either says 3"+ | before 2025-26 | 70 | 69% | 31% | 0% | -0.9 | +0.8 | +1.4 | +2.8 | 61 (40 / 17) | 0.0032 |
+| either says 3"+ | 2025-26 | 19 thin | 53% | 47% | 0% | -0.7 | +0.6 | +1.3 | +2.0 | 18 (10 / 8) | 0.815 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)
@@ -3012,10 +3012,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 681 | 36% | 33% | 31% | withheld (private reports) | 220 (93 / 70) | 0.0845 |
-| all days | 2025-26 | 140 | 29% | 29% | 42% | withheld (private reports) | 40 (13 / 11) | 0.839 |
-| either says 3"+ | before 2025-26 | 176 | 53% | 47% | 0% | withheld (private reports) | 71 (37 / 27) | 0.26 |
-| either says 3"+ | 2025-26 | 37 | 51% | 49% | 0% | withheld (private reports) | 15 (7 / 3) | 0.344 |
+| all days | before 2025-26 | 681 | 36% | 33% | 31% | -1.4 | -0.9 | +0.4 | +0.6 | 220 (93 / 70) | 0.0845 |
+| all days | 2025-26 | 140 | 29% | 29% | 42% | -0.8 | -0.5 | +0.0 | +0.1 | 40 (13 / 11) | 0.839 |
+| either says 3"+ | before 2025-26 | 176 | 53% | 47% | 0% | -2.9 | -1.5 | +2.6 | +3.1 | 71 (37 / 27) | 0.26 |
+| either says 3"+ | 2025-26 | 37 | 51% | 49% | 0% | -1.4 | -0.5 | +1.9 | +2.0 | 15 (7 / 3) | 0.344 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3028,10 +3028,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 26% | 25% | 49% | withheld (private reports) | 286 (94 / 101) | 0.668 |
-| all days | 2025-26 | 367 | 21% | 23% | 56% | withheld (private reports) | 61 (22 / 23) | 1 |
-| either says 3"+ | before 2025-26 | 214 | 52% | 48% | 0% | withheld (private reports) | 93 (43 / 37) | 0.576 |
-| either says 3"+ | 2025-26 | 24 thin: 16 distinct dates | 50% | 50% | 0% | withheld (private reports) | 12 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 1626 | 26% | 25% | 49% | -0.1 | +0.0 | +0.0 | +0.0 | 286 (94 / 101) | 0.668 |
+| all days | 2025-26 | 367 | 21% | 23% | 56% | -0.1 | -0.1 | +0.0 | +0.0 | 61 (22 / 23) | 1 |
+| either says 3"+ | before 2025-26 | 214 | 52% | 48% | 0% | +0.9 | +1.4 | +1.7 | +2.0 | 93 (43 / 37) | 0.576 |
+| either says 3"+ | 2025-26 | 24 thin: 16 distinct dates | 50% | 50% | 0% | +0.9 | +1.8 | +1.4 | +1.5 | 12 (5 / 7) | 0.774 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -3040,10 +3040,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2061 | 31% | 30% | 39% | withheld (private reports) | 241 (74 / 88) | 0.307 |
-| all days | 2025-26 | 438 | 24% | 27% | 49% | withheld (private reports) | 52 (17 / 20) | 0.743 |
-| either says 3"+ | before 2025-26 | 415 | 54% | 46% | 0% | withheld (private reports) | 84 (41 / 34) | 0.489 |
-| either says 3"+ | 2025-26 | 56 | 46% | 54% | 0% | withheld (private reports) | 15 (5 / 9) | 0.424 |
+| all days | before 2025-26 | 2061 | 31% | 30% | 39% | -0.3 | -0.1 | +0.1 | +0.2 | 241 (74 / 88) | 0.307 |
+| all days | 2025-26 | 438 | 24% | 27% | 49% | -0.3 | -0.2 | +0.0 | +0.0 | 52 (17 / 20) | 0.743 |
+| either says 3"+ | before 2025-26 | 415 | 54% | 46% | 0% | +0.2 | +0.9 | +1.7 | +2.1 | 84 (41 / 34) | 0.489 |
+| either says 3"+ | 2025-26 | 56 | 46% | 54% | 0% | -0.4 | +0.6 | +2.1 | +2.0 | 15 (5 / 9) | 0.424 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3056,10 +3056,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 30% | 24% | 46% | withheld (private reports) | 281 (117 / 83) | 0.0194 |
-| all days | 2025-26 | 367 | 23% | 19% | 58% | withheld (private reports) | 61 (24 / 19) | 0.542 |
-| either says 3"+ | before 2025-26 | 226 | 53% | 47% | 0% | withheld (private reports) | 97 (53 / 35) | 0.0693 |
-| either says 3"+ | 2025-26 | 29 thin: 18 distinct dates | 66% | 34% | 0% | withheld (private reports) | 14 (8 / 5) | 0.581 |
+| all days | before 2025-26 | 1626 | 30% | 24% | 46% | -0.1 | +0.0 | +0.0 | +0.0 | 281 (117 / 83) | 0.0194 |
+| all days | 2025-26 | 367 | 23% | 19% | 58% | -0.1 | +0.1 | +0.0 | +0.0 | 61 (24 / 19) | 0.542 |
+| either says 3"+ | before 2025-26 | 226 | 53% | 47% | 0% | +0.8 | +1.4 | +1.7 | +2.2 | 97 (53 / 35) | 0.0693 |
+| either says 3"+ | 2025-26 | 29 thin: 18 distinct dates | 66% | 34% | 0% | +0.9 | +2.4 | +1.5 | +2.6 | 14 (8 / 5) | 0.581 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -3068,10 +3068,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 34% | 29% | 37% | withheld (private reports) | 237 (97 / 66) | 0.0185 |
-| all days | 2025-26 | 438 | 28% | 22% | 50% | withheld (private reports) | 52 (22 / 12) | 0.121 |
-| either says 3"+ | before 2025-26 | 443 | 55% | 45% | 0% | withheld (private reports) | 87 (41 / 37) | 0.734 |
-| either says 3"+ | 2025-26 | 59 | 64% | 36% | 0% | withheld (private reports) | 16 (9 / 5) | 0.424 |
+| all days | before 2025-26 | 2058 | 34% | 29% | 37% | -0.3 | -0.1 | +0.1 | +0.2 | 237 (97 / 66) | 0.0185 |
+| all days | 2025-26 | 438 | 28% | 22% | 50% | -0.3 | -0.1 | +0.0 | +0.0 | 52 (22 / 12) | 0.121 |
+| either says 3"+ | before 2025-26 | 443 | 55% | 45% | 0% | +0.1 | +0.9 | +1.7 | +2.2 | 87 (41 / 37) | 0.734 |
+| either says 3"+ | 2025-26 | 59 | 64% | 36% | 0% | -0.1 | +1.1 | +2.1 | +3.1 | 16 (9 / 5) | 0.424 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3084,10 +3084,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 32% | 23% | 45% | withheld (private reports) | 283 (130 / 76) | 0.000206 |
-| all days | 2025-26 | 367 | 27% | 18% | 55% | withheld (private reports) | 64 (30 / 15) | 0.0357 |
-| either says 3"+ | before 2025-26 | 237 | 60% | 40% | 0% | withheld (private reports) | 99 (62 / 26) | 0.000157 |
-| either says 3"+ | 2025-26 | 32 thin: 19 distinct dates | 62% | 38% | 0% | withheld (private reports) | 16 (10 / 6) | 0.454 |
+| all days | before 2025-26 | 1626 | 32% | 23% | 45% | -0.1 | +0.1 | +0.0 | +0.0 | 283 (130 / 76) | 0.000206 |
+| all days | 2025-26 | 367 | 27% | 18% | 55% | -0.1 | +0.1 | +0.0 | +0.0 | 64 (30 / 15) | 0.0357 |
+| either says 3"+ | before 2025-26 | 237 | 60% | 40% | 0% | +0.8 | +1.7 | +1.5 | +2.4 | 99 (62 / 26) | 0.000157 |
+| either says 3"+ | 2025-26 | 32 thin: 19 distinct dates | 62% | 38% | 0% | +0.8 | +2.4 | +1.2 | +3.1 | 16 (10 / 6) | 0.454 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)
@@ -3096,10 +3096,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 36% | 29% | 36% | withheld (private reports) | 234 (101 / 62) | 0.0028 |
-| all days | 2025-26 | 438 | 32% | 20% | 47% | withheld (private reports) | 52 (26 / 7) | 0.00132 |
-| either says 3"+ | before 2025-26 | 458 | 59% | 41% | 0% | withheld (private reports) | 85 (47 / 22) | 0.00354 |
-| either says 3"+ | 2025-26 | 66 | 62% | 38% | 0% | withheld (private reports) | 17 (10 / 6) | 0.454 |
+| all days | before 2025-26 | 2058 | 36% | 29% | 36% | -0.3 | -0.0 | +0.1 | +0.2 | 234 (101 / 62) | 0.0028 |
+| all days | 2025-26 | 438 | 32% | 20% | 47% | -0.3 | -0.1 | +0.0 | +0.0 | 52 (26 / 7) | 0.00132 |
+| either says 3"+ | before 2025-26 | 458 | 59% | 41% | 0% | +0.1 | +0.9 | +1.6 | +2.4 | 85 (47 / 22) | 0.00354 |
+| either says 3"+ | 2025-26 | 66 | 62% | 38% | 0% | -0.2 | +1.1 | +1.7 | +3.1 | 17 (10 / 6) | 0.454 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3112,10 +3112,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 25% | 25% | 50% | withheld (private reports) | 279 (91 / 101) | 0.516 |
-| all days | 2025-26 | 367 | 20% | 22% | 59% | withheld (private reports) | 57 (21 / 19) | 0.875 |
-| either says 3"+ | before 2025-26 | 185 | 55% | 45% | 0% | withheld (private reports) | 86 (40 / 33) | 0.483 |
-| either says 3"+ | 2025-26 | 20 thin: 15 distinct dates | 45% | 55% | 0% | withheld (private reports) | 12 (5 / 7) | 0.774 |
+| all days | before 2025-26 | 1626 | 25% | 25% | 50% | -0.2 | -0.1 | +0.0 | +0.0 | 279 (91 / 101) | 0.516 |
+| all days | 2025-26 | 367 | 20% | 22% | 59% | -0.2 | -0.2 | +0.0 | +0.0 | 57 (21 / 19) | 0.875 |
+| either says 3"+ | before 2025-26 | 185 | 55% | 45% | 0% | +0.4 | +0.9 | +1.8 | +2.0 | 86 (40 / 33) | 0.483 |
+| either says 3"+ | 2025-26 | 20 thin: 15 distinct dates | 45% | 55% | 0% | +0.5 | +1.0 | +1.5 | +1.5 | 12 (5 / 7) | 0.774 |
 
 - all days: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
 - either says 3"+: description (before 2025-26: under 20 non-tied blocks, or P not under 0.05)
@@ -3124,10 +3124,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | first24 closer | tie | mean error eve | mean error first24 | median abs error eve | median abs error first24 | blocks (non-tied votes eve / first24) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2061 | 29% | 31% | 40% | withheld (private reports) | 238 (69 / 92) | 0.0826 |
-| all days | 2025-26 | 438 | 23% | 26% | 51% | withheld (private reports) | 48 (15 / 16) | 1 |
-| either says 3"+ | before 2025-26 | 367 | 51% | 49% | 0% | withheld (private reports) | 80 (32 / 36) | 0.716 |
-| either says 3"+ | 2025-26 | 51 | 43% | 57% | 0% | withheld (private reports) | 15 (4 / 7) | 0.549 |
+| all days | before 2025-26 | 2061 | 29% | 31% | 40% | -0.5 | -0.3 | +0.1 | +0.1 | 238 (69 / 92) | 0.0826 |
+| all days | 2025-26 | 438 | 23% | 26% | 51% | -0.4 | -0.3 | +0.0 | +0.0 | 48 (15 / 16) | 1 |
+| either says 3"+ | before 2025-26 | 367 | 51% | 49% | 0% | -0.4 | +0.3 | +1.9 | +2.1 | 80 (32 / 36) | 0.716 |
+| either says 3"+ | 2025-26 | 51 | 43% | 57% | 0% | -0.9 | -0.3 | +2.2 | +2.0 | 15 (4 / 7) | 0.549 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3140,10 +3140,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 29% | 23% | 48% | withheld (private reports) | 280 (115 / 86) | 0.048 |
-| all days | 2025-26 | 367 | 22% | 18% | 59% | withheld (private reports) | 61 (25 / 15) | 0.154 |
-| either says 3"+ | before 2025-26 | 198 | 56% | 44% | 1% | withheld (private reports) | 88 (51 / 27) | 0.00877 |
-| either says 3"+ | 2025-26 | 25 thin: 16 distinct dates | 68% | 32% | 0% | withheld (private reports) | 14 (9 / 4) | 0.267 |
+| all days | before 2025-26 | 1626 | 29% | 23% | 48% | -0.2 | -0.1 | +0.0 | +0.0 | 280 (115 / 86) | 0.048 |
+| all days | 2025-26 | 367 | 22% | 18% | 59% | -0.2 | -0.0 | +0.0 | +0.0 | 61 (25 / 15) | 0.154 |
+| either says 3"+ | before 2025-26 | 198 | 56% | 44% | 1% | +0.3 | +0.9 | +1.8 | +2.0 | 88 (51 / 27) | 0.00877 |
+| either says 3"+ | 2025-26 | 25 thin: 16 distinct dates | 68% | 32% | 0% | +0.3 | +1.7 | +1.6 | +2.9 | 14 (9 / 4) | 0.267 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)
@@ -3152,10 +3152,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | short closer | tie | mean error eve | mean error short | median abs error eve | median abs error short | blocks (non-tied votes eve / short) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 32% | 30% | 38% | withheld (private reports) | 234 (91 / 70) | 0.115 |
-| all days | 2025-26 | 438 | 27% | 21% | 52% | withheld (private reports) | 52 (24 / 7) | 0.00333 |
-| either says 3"+ | before 2025-26 | 390 | 53% | 47% | 0% | withheld (private reports) | 79 (40 / 29) | 0.228 |
-| either says 3"+ | 2025-26 | 54 | 67% | 33% | 0% | withheld (private reports) | 16 (11 / 3) | 0.0574 |
+| all days | before 2025-26 | 2058 | 32% | 30% | 38% | -0.5 | -0.3 | +0.1 | +0.2 | 234 (91 / 70) | 0.115 |
+| all days | 2025-26 | 438 | 27% | 21% | 52% | -0.4 | -0.3 | +0.0 | +0.0 | 52 (24 / 7) | 0.00333 |
+| either says 3"+ | before 2025-26 | 390 | 53% | 47% | 0% | -0.4 | +0.3 | +1.8 | +2.2 | 79 (40 / 29) | 0.228 |
+| either says 3"+ | 2025-26 | 54 | 67% | 33% | 0% | -0.7 | +0.2 | +2.0 | +3.1 | 16 (11 / 3) | 0.0574 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3168,10 +3168,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 1626 | 30% | 23% | 47% | withheld (private reports) | 284 (119 / 83) | 0.0136 |
-| all days | 2025-26 | 367 | 26% | 17% | 58% | withheld (private reports) | 61 (28 / 15) | 0.066 |
-| either says 3"+ | before 2025-26 | 208 | 58% | 42% | 0% | withheld (private reports) | 91 (48 / 27) | 0.0203 |
-| either says 3"+ | 2025-26 | 28 thin: 16 distinct dates | 64% | 36% | 0% | withheld (private reports) | 15 (9 / 6) | 0.607 |
+| all days | before 2025-26 | 1626 | 30% | 23% | 47% | -0.2 | -0.0 | +0.0 | +0.0 | 284 (119 / 83) | 0.0136 |
+| all days | 2025-26 | 367 | 26% | 17% | 58% | -0.2 | -0.0 | +0.0 | +0.0 | 61 (28 / 15) | 0.066 |
+| either says 3"+ | before 2025-26 | 208 | 58% | 42% | 0% | +0.3 | +1.1 | +1.7 | +2.1 | 91 (48 / 27) | 0.0203 |
+| either says 3"+ | 2025-26 | 28 thin: 16 distinct dates | 64% | 36% | 0% | +0.4 | +2.0 | +1.2 | +2.6 | 15 (9 / 6) | 0.607 |
 
 - all days: block test met, eve closer (holds at both cells): a description, not evidence for a rule, until the season-by-season check is run (ROADMAP §3: at least three seasons that count)
 - either says 3"+: description (pooled: under 20 distinct dates before 2025-26 or in 2025-26)
@@ -3180,10 +3180,10 @@ Eve minus the partner on the same hours (forecast only, every morning with both)
 
 | subset | span | site-days | eve closer | long closer | tie | mean error eve | mean error long | median abs error eve | median abs error long | blocks (non-tied votes eve / long) | P (blocks) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all days | before 2025-26 | 2058 | 34% | 29% | 37% | withheld (private reports) | 240 (92 / 69) | 0.0826 |
-| all days | 2025-26 | 438 | 30% | 20% | 50% | withheld (private reports) | 50 (23 / 6) | 0.00232 |
-| either says 3"+ | before 2025-26 | 401 | 57% | 43% | 0% | withheld (private reports) | 85 (46 / 27) | 0.0344 |
-| either says 3"+ | 2025-26 | 59 | 61% | 39% | 0% | withheld (private reports) | 16 (9 / 7) | 0.804 |
+| all days | before 2025-26 | 2058 | 34% | 29% | 37% | -0.5 | -0.2 | +0.1 | +0.2 | 240 (92 / 69) | 0.0826 |
+| all days | 2025-26 | 438 | 30% | 20% | 50% | -0.4 | -0.2 | +0.0 | +0.0 | 50 (23 / 6) | 0.00232 |
+| either says 3"+ | before 2025-26 | 401 | 57% | 43% | 0% | -0.4 | +0.4 | +1.8 | +2.2 | 85 (46 / 27) | 0.0344 |
+| either says 3"+ | 2025-26 | 59 | 61% | 39% | 0% | -0.7 | +0.4 | +1.8 | +2.8 | 16 (9 / 7) | 0.804 |
 
 - all days: description (all mornings: the report's first 6 or 7 h are in neither forecast)
 - either says 3"+: description (all mornings: the report's first 6 or 7 h are in neither forecast)
@@ -3433,28 +3433,28 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 560 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 261 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 560 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 261 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 177 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 73 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 171 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 68 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 103 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 40 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 98 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 38 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 560 | 3.0 | H 2.7, -0.3, 0.5, +0.85; N 2.2, -0.7, 0.5, +0.86; X 2.5, -0.5, 0.5, +0.87 |
+| all days | rule's cell | 2020-21 and 2021-22 | 261 | 2.7 | H 2.0, -0.7, 0.1, +0.84; N 1.9, -0.8, 0.3, +0.84; X 1.9, -0.8, 0.2, +0.85 |
+| all days | nearest cell | 2022-23 to 2025-26 | 560 | 3.0 | H 2.4, -0.5, 0.5, +0.86; N 2.2, -0.7, 0.5, +0.86; X 2.3, -0.6, 0.5, +0.87 |
+| all days | nearest cell | 2020-21 and 2021-22 | 261 | 2.7 | H 1.9, -0.8, 0.1, +0.84; N 1.9, -0.8, 0.3, +0.84; X 1.9, -0.8, 0.2, +0.84 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 177 | 7.5 | H 7.6, +0.1, 2.6, +0.51; N 6.2, -1.3, 2.2, +0.58; X 6.9, -0.6, 2.0, +0.59 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 73 | 8.1 | H 6.4, -1.7, 2.2, +0.65; N 6.0, -2.1, 1.8, +0.75; X 6.2, -1.9, 1.7, +0.78 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 171 | 7.6 | H 7.1, -0.5, 1.9, +0.55; N 6.4, -1.2, 2.3, +0.56; X 6.7, -0.9, 2.0, +0.60 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 68 | 8.5 | H 6.4, -2.2, 2.2, +0.66; N 6.3, -2.2, 1.8, +0.73; X 6.3, -2.2, 1.5, +0.77 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 103 | 9.1 | H 10.3, +1.2, 2.7, +0.44; N 8.3, -0.8, 2.6, +0.45; X 9.3, +0.2, 2.3, +0.50 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 40 | 11.2 | H 8.7, -2.5, 3.4, +0.28; N 8.1, -3.1, 2.5, +0.44; X 8.4, -2.8, 2.2, +0.43 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 98 | 9.5 | H 9.7, +0.2, 2.0, +0.46; N 8.6, -0.9, 2.7, +0.35; X 9.1, -0.4, 2.2, +0.46 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 38 | 11.5 | H 8.5, -3.0, 2.9, +0.31; N 8.3, -3.2, 2.8, +0.37; X 8.4, -3.1, 2.4, +0.41 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=320: withheld (private reports) | n=89: withheld (private reports) | n=169: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=80: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=68: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=59: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=33: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=4 | description (2025-26 thin) |
+| < 1 | n=320: fc mean 0.11; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=89: fc mean 0.05; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=169: fc mean 0.07; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=80: fc mean 1.87; obs mean 3.39, median 3.00 [1.75, 4.00], 10th–90th [0.00, 7.00] | n=15 **thin**: fc mean 1.83; obs mean 2.27, median 2.00 [1.50, 3.00], 10th–90th n/a (under 30) | n=29: fc mean 1.77; obs mean 3.52, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 3–6 | n=68: fc mean 4.43; obs mean 5.37, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.45; obs mean 5.73, median 5.00 [3.00, 6.50], 10th–90th n/a (under 30) | n=32: fc mean 4.57; obs mean 6.84, median 5.50 [3.75, 7.50], 10th–90th [2.10, 14.00] | description (2025-26 thin) |
+| 6–12 | n=59: fc mean 8.47; obs mean 7.75, median 7.00 [6.00, 10.00], 10th–90th [3.80, 12.00] | n=15 **thin**: fc mean 8.14; obs mean 6.33, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | n=27: fc mean 9.29; obs mean 10.59, median 10.00 [7.00, 13.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=33: fc mean 15.61; obs mean 12.09, median 11.00 [9.00, 15.00], 10th–90th [5.20, 20.20] | n=6 **thin**: fc mean 16.69; obs mean 11.17, median 11.50 [8.50, 13.75], 10th–90th n/a (under 30) | n=4 | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3466,11 +3466,11 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=325: withheld (private reports) | n=86: withheld (private reports) | n=167: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=21: withheld (private reports) | n=31: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=67: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=58: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=17 **thin**: withheld (private reports) | n=4 | n=4 | description (thin) |
+| < 1 | n=325: fc mean 0.14; obs mean 0.52, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=86: fc mean 0.11; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=167: fc mean 0.14; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.93; obs mean 3.37, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=21: fc mean 1.83; obs mean 2.67, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | n=31: fc mean 1.84; obs mean 3.35, median 3.00 [1.00, 5.00], 10th–90th [0.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=67: fc mean 4.31; obs mean 6.04, median 6.00 [3.50, 8.00], 10th–90th [2.00, 10.00] | n=15 **thin**: fc mean 4.59; obs mean 5.73, median 6.00 [4.00, 6.50], 10th–90th n/a (under 30) | n=32: fc mean 4.21; obs mean 5.75, median 5.00 [3.00, 7.00], 10th–90th [3.00, 11.90] | description (2025-26 thin) |
+| 6–12 | n=58: fc mean 8.47; obs mean 9.33, median 9.00 [6.25, 11.00], 10th–90th [5.00, 14.30] | n=14 **thin**: fc mean 8.68; obs mean 7.64, median 7.00 [6.00, 8.75], 10th–90th n/a (under 30) | n=27: fc mean 8.42; obs mean 11.63, median 11.00 [7.50, 14.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=17 **thin**: fc mean 14.60; obs mean 13.47, median 12.00 [10.00, 15.00], 10th–90th n/a (under 30) | n=4 | n=4 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3482,11 +3482,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=315: withheld (private reports) | n=87: withheld (private reports) | n=167: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=90: withheld (private reports) | n=19 **thin**: withheld (private reports) | n=33: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=72: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=63: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=20: withheld (private reports) | n=4 | n=5 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=315: fc mean 0.14; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=87: fc mean 0.12; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=167: fc mean 0.13; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=90: fc mean 1.83; obs mean 2.89, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=19 **thin**: fc mean 1.86; obs mean 2.47, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=33: fc mean 1.91; obs mean 3.21, median 3.00 [2.00, 4.00], 10th–90th [0.00, 6.80] | description (2025-26 thin) |
+| 3–6 | n=72: fc mean 4.41; obs mean 6.00, median 6.00 [3.00, 8.00], 10th–90th [2.00, 10.00] | n=14 **thin**: fc mean 4.66; obs mean 5.57, median 5.50 [3.25, 6.00], 10th–90th n/a (under 30) | n=28: fc mean 4.46; obs mean 5.96, median 5.50 [4.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=63: fc mean 8.58; obs mean 8.73, median 9.00 [6.00, 10.00], 10th–90th [5.00, 13.00] | n=16 **thin**: fc mean 8.44; obs mean 7.12, median 7.00 [5.75, 8.25], 10th–90th n/a (under 30) | n=28: fc mean 8.30; obs mean 11.29, median 10.50 [7.75, 13.25], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=20: fc mean 15.45; obs mean 13.05, median 12.00 [10.00, 15.25], 10th–90th n/a (under 30) | n=4 | n=5 **thin**: fc mean 13.26; obs mean 15.20, median 15.00 [12.00, 16.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3498,11 +3498,11 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=331: withheld (private reports) | n=92: withheld (private reports) | n=175: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=77: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=68: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=26: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=62: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=22: withheld (private reports) | n=5 **thin**: withheld (private reports) | n=4 | description (2025-26 thin) |
+| < 1 | n=331: fc mean 0.11; obs mean 0.58, median 0.00 [0.00, 0.50], 10th–90th [0.00, 2.00] | n=92: fc mean 0.07; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.90] | n=175: fc mean 0.09; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=77: fc mean 1.84; obs mean 3.49, median 3.00 [2.00, 4.00], 10th–90th [0.60, 7.40] | n=14 **thin**: fc mean 1.88; obs mean 2.71, median 2.50 [2.00, 3.75], 10th–90th n/a (under 30) | n=29: fc mean 1.84; obs mean 3.66, median 3.00 [2.00, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 3–6 | n=68: fc mean 4.35; obs mean 5.38, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=17 **thin**: fc mean 4.60; obs mean 5.82, median 6.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=26: fc mean 4.68; obs mean 6.85, median 6.00 [4.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=62: fc mean 8.55; obs mean 8.79, median 9.00 [6.25, 10.00], 10th–90th [5.00, 13.00] | n=12 **thin**: fc mean 7.84; obs mean 7.00, median 7.00 [5.75, 8.25], 10th–90th n/a (under 30) | n=27: fc mean 8.86; obs mean 11.37, median 10.00 [7.50, 13.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=22: fc mean 15.96; obs mean 12.86, median 12.00 [9.25, 14.75], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 15.56; obs mean 11.40, median 13.00 [8.00, 14.00], 10th–90th n/a (under 30) | n=4 | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3514,11 +3514,11 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=325: withheld (private reports) | n=86: withheld (private reports) | n=167: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=21: withheld (private reports) | n=31: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=67: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=58: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=17 **thin**: withheld (private reports) | n=4 | n=4 | description (thin) |
+| < 1 | n=325: fc mean 0.14; obs mean 0.52, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=86: fc mean 0.11; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=167: fc mean 0.14; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.93; obs mean 3.37, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=21: fc mean 1.83; obs mean 2.67, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | n=31: fc mean 1.84; obs mean 3.35, median 3.00 [1.00, 5.00], 10th–90th [0.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=67: fc mean 4.31; obs mean 6.04, median 6.00 [3.50, 8.00], 10th–90th [2.00, 10.00] | n=15 **thin**: fc mean 4.59; obs mean 5.73, median 6.00 [4.00, 6.50], 10th–90th n/a (under 30) | n=32: fc mean 4.21; obs mean 5.75, median 5.00 [3.00, 7.00], 10th–90th [3.00, 11.90] | description (2025-26 thin) |
+| 6–12 | n=58: fc mean 8.47; obs mean 9.33, median 9.00 [6.25, 11.00], 10th–90th [5.00, 14.30] | n=14 **thin**: fc mean 8.68; obs mean 7.64, median 7.00 [6.00, 8.75], 10th–90th n/a (under 30) | n=27: fc mean 8.42; obs mean 11.63, median 11.00 [7.50, 14.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=17 **thin**: fc mean 14.60; obs mean 13.47, median 12.00 [10.00, 15.00], 10th–90th n/a (under 30) | n=4 | n=4 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3530,11 +3530,11 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=323: withheld (private reports) | n=89: withheld (private reports) | n=170: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=90: withheld (private reports) | n=19 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=68: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=61: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=18 **thin**: withheld (private reports) | n=3 | n=5 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=323: fc mean 0.15; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=89: fc mean 0.13; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=170: fc mean 0.13; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=90: fc mean 1.88; obs mean 3.27, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=19 **thin**: fc mean 1.91; obs mean 2.42, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | n=32: fc mean 1.89; obs mean 3.38, median 3.00 [2.00, 5.00], 10th–90th [0.00, 6.90] | description (2025-26 thin) |
+| 3–6 | n=68: fc mean 4.38; obs mean 6.09, median 6.00 [4.00, 8.25], 10th–90th [2.00, 10.00] | n=12 **thin**: fc mean 4.58; obs mean 6.42, median 6.00 [5.00, 6.25], 10th–90th n/a (under 30) | n=27: fc mean 4.46; obs mean 6.07, median 6.00 [4.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=61: fc mean 8.48; obs mean 8.95, median 9.00 [7.00, 10.00], 10th–90th [5.00, 13.00] | n=17 **thin**: fc mean 8.28; obs mean 7.35, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | n=27: fc mean 8.26; obs mean 11.52, median 11.00 [8.00, 13.50], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=18 **thin**: fc mean 15.17; obs mean 13.39, median 12.00 [10.25, 15.75], 10th–90th n/a (under 30) | n=3 | n=5 **thin**: fc mean 13.06; obs mean 15.20, median 15.00 [12.00, 16.00], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3585,28 +3585,28 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 572 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 265 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 572 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 265 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 199 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 87 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 196 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 86 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 115 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 49 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 113 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 46 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 572 | 2.1 | H 2.3, +0.2, 0.2, +0.85; N 2.9, +0.8, 0.6, +0.82; X 2.6, +0.5, 0.4, +0.85 |
+| all days | rule's cell | 2020-21 and 2021-22 | 265 | 1.8 | H 1.8, +0.1, 0.0, +0.86; N 2.7, +0.9, 0.4, +0.81; X 2.3, +0.5, 0.3, +0.84 |
+| all days | nearest cell | 2022-23 to 2025-26 | 572 | 2.1 | H 2.1, -0.0, 0.2, +0.85; N 2.9, +0.8, 0.6, +0.82; X 2.5, +0.4, 0.4, +0.85 |
+| all days | nearest cell | 2020-21 and 2021-22 | 265 | 1.8 | H 1.6, -0.2, 0.0, +0.87; N 2.7, +0.9, 0.4, +0.81; X 2.2, +0.4, 0.2, +0.84 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 199 | 5.3 | H 6.3, +1.1, 1.9, +0.69; N 7.5, +2.2, 2.7, +0.58; X 6.9, +1.7, 2.1, +0.71 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 87 | 4.8 | H 5.2, +0.5, 2.0, +0.60; N 7.3, +2.6, 2.5, +0.59; X 6.3, +1.5, 2.2, +0.67 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 196 | 5.3 | H 5.7, +0.4, 1.7, +0.70; N 7.6, +2.3, 2.7, +0.58; X 6.6, +1.3, 2.0, +0.72 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 86 | 4.8 | H 4.5, -0.3, 2.0, +0.62; N 7.4, +2.6, 2.6, +0.59; X 6.0, +1.2, 2.0, +0.68 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 115 | 6.8 | H 9.1, +2.3, 2.6, +0.56; N 9.9, +3.1, 3.5, +0.46; X 9.5, +2.7, 3.0, +0.59 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 49 | 6.3 | H 7.7, +1.4, 2.4, +0.43; N 9.9, +3.6, 3.5, +0.52; X 8.8, +2.5, 3.1, +0.56 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 113 | 6.8 | H 8.2, +1.3, 1.9, +0.56; N 10.1, +3.2, 3.6, +0.45; X 9.1, +2.3, 2.6, +0.60 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 46 | 6.4 | H 6.7, +0.3, 2.6, +0.48; N 10.2, +3.8, 3.6, +0.53; X 8.4, +2.1, 2.8, +0.57 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=369: withheld (private reports) | n=106: withheld (private reports) | n=176: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=62: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=35: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=53: withheld (private reports) | n=9 **thin**: withheld (private reports) | n=25: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=62: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=25: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=26: withheld (private reports) | n=4 | n=4 | description (2025-26 thin) |
+| < 1 | n=369: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=106: fc mean 0.11; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=176: fc mean 0.09; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=62: fc mean 1.90; obs mean 2.47, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=11 **thin**: fc mean 1.96; obs mean 1.55, median 2.00 [0.00, 2.50], 10th–90th n/a (under 30) | n=35: fc mean 1.85; obs mean 3.31, median 3.00 [1.50, 4.00], 10th–90th [1.00, 5.60] | description (2025-26 thin) |
+| 3–6 | n=53: fc mean 4.46; obs mean 4.58, median 4.00 [3.00, 5.00], 10th–90th [1.00, 9.60] | n=9 **thin**: fc mean 4.67; obs mean 4.78, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | n=25: fc mean 4.38; obs mean 3.92, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=62: fc mean 8.63; obs mean 6.82, median 7.00 [5.00, 8.00], 10th–90th [3.00, 11.00] | n=7 **thin**: fc mean 8.88; obs mean 6.14, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | n=25: fc mean 8.76; obs mean 6.60, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=26: fc mean 15.73; obs mean 9.12, median 9.50 [7.25, 11.00], 10th–90th n/a (under 30) | n=4 | n=4 | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3618,11 +3618,11 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=313: withheld (private reports) | n=86: withheld (private reports) | n=143: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=38: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=86: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=41: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=74: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=34: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=27: withheld (private reports) | n=4 | n=9 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=313: fc mean 0.14; obs mean 0.21, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=86: fc mean 0.13; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=143: fc mean 0.12; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.92; obs mean 1.65, median 1.00 [0.00, 3.00], 10th–90th [0.00, 4.00] | n=17 **thin**: fc mean 1.80; obs mean 0.88, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=38: fc mean 1.80; obs mean 1.08, median 0.50 [0.00, 2.00], 10th–90th [0.00, 3.00] | description (2025-26 thin) |
+| 3–6 | n=86: fc mean 4.47; obs mean 3.76, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=16 **thin**: fc mean 4.72; obs mean 3.00, median 2.50 [0.75, 4.00], 10th–90th n/a (under 30) | n=41: fc mean 4.32; obs mean 3.00, median 3.00 [1.00, 4.00], 10th–90th [1.00, 6.00] | description (2025-26 thin) |
+| 6–12 | n=74: fc mean 8.54; obs mean 6.19, median 6.00 [3.25, 8.00], 10th–90th [2.00, 11.00] | n=14 **thin**: fc mean 8.34; obs mean 4.79, median 4.00 [3.00, 5.75], 10th–90th n/a (under 30) | n=34: fc mean 8.59; obs mean 5.41, median 6.00 [3.25, 7.00], 10th–90th [1.00, 9.70] | description (2025-26 thin) |
+| >= 12 | n=27: fc mean 16.74; obs mean 9.00, median 9.00 [6.00, 11.50], 10th–90th n/a (under 30) | n=4 | n=9 **thin**: fc mean 18.14; obs mean 11.00, median 10.00 [8.00, 14.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3634,11 +3634,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=328: withheld (private reports) | n=93: withheld (private reports) | n=154: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=80: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=45: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=70: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=26: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=70: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=24: withheld (private reports) | n=4 | n=8 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=328: fc mean 0.14; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=93: fc mean 0.14; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.80] | n=154: fc mean 0.14; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=80: fc mean 1.96; obs mean 1.84, median 2.00 [0.00, 3.00], 10th–90th [0.00, 4.00] | n=15 **thin**: fc mean 1.84; obs mean 0.80, median 0.00 [0.00, 1.50], 10th–90th n/a (under 30) | n=45: fc mean 1.95; obs mean 1.82, median 2.00 [0.00, 3.00], 10th–90th [0.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=70: fc mean 4.33; obs mean 4.03, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.10] | n=13 **thin**: fc mean 4.27; obs mean 2.38, median 2.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=26: fc mean 4.29; obs mean 3.73, median 4.00 [1.25, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=70: fc mean 8.64; obs mean 6.66, median 6.00 [5.00, 8.00], 10th–90th [3.00, 11.00] | n=12 **thin**: fc mean 7.60; obs mean 6.08, median 5.50 [4.00, 6.75], 10th–90th n/a (under 30) | n=32: fc mean 7.63; obs mean 5.62, median 6.00 [3.75, 7.00], 10th–90th [2.00, 9.00] | description (2025-26 thin) |
+| >= 12 | n=24: fc mean 15.94; obs mean 9.62, median 10.00 [8.00, 11.25], 10th–90th n/a (under 30) | n=4 | n=8 **thin**: fc mean 17.32; obs mean 11.50, median 10.00 [8.75, 15.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3650,11 +3650,11 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=382: withheld (private reports) | n=108: withheld (private reports) | n=181: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=55: withheld (private reports) | n=10 **thin**: withheld (private reports) | n=34: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=55: withheld (private reports) | n=10 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=61: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=18 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=19 **thin**: withheld (private reports) | n=2 | n=4 | description (thin) |
+| < 1 | n=382: fc mean 0.12; obs mean 0.48, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=108: fc mean 0.09; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=181: fc mean 0.09; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=55: fc mean 1.88; obs mean 2.64, median 2.00 [1.00, 3.50], 10th–90th [0.00, 5.00] | n=10 **thin**: fc mean 1.95; obs mean 1.80, median 2.00 [0.25, 2.75], 10th–90th n/a (under 30) | n=34: fc mean 1.80; obs mean 3.18, median 3.00 [2.00, 4.00], 10th–90th [1.00, 5.00] | description (2025-26 thin) |
+| 3–6 | n=55: fc mean 4.28; obs mean 4.85, median 4.00 [3.00, 6.00], 10th–90th [1.00, 9.20] | n=10 **thin**: fc mean 4.37; obs mean 5.10, median 4.50 [4.00, 5.75], 10th–90th n/a (under 30) | n=28: fc mean 4.24; obs mean 4.64, median 5.00 [2.75, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=61: fc mean 8.33; obs mean 7.15, median 7.00 [5.00, 9.00], 10th–90th [3.00, 11.00] | n=7 **thin**: fc mean 9.02; obs mean 6.86, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=18 **thin**: fc mean 8.53; obs mean 7.00, median 6.50 [4.25, 8.75], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=19 **thin**: fc mean 15.66; obs mean 9.42, median 10.00 [8.50, 11.50], 10th–90th n/a (under 30) | n=2 | n=4 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3666,11 +3666,11 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=313: withheld (private reports) | n=86: withheld (private reports) | n=143: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=38: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=86: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=41: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=74: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=34: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=27: withheld (private reports) | n=4 | n=9 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=313: fc mean 0.14; obs mean 0.21, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=86: fc mean 0.13; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=143: fc mean 0.12; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.92; obs mean 1.65, median 1.00 [0.00, 3.00], 10th–90th [0.00, 4.00] | n=17 **thin**: fc mean 1.80; obs mean 0.88, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=38: fc mean 1.80; obs mean 1.08, median 0.50 [0.00, 2.00], 10th–90th [0.00, 3.00] | description (2025-26 thin) |
+| 3–6 | n=86: fc mean 4.47; obs mean 3.76, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=16 **thin**: fc mean 4.72; obs mean 3.00, median 2.50 [0.75, 4.00], 10th–90th n/a (under 30) | n=41: fc mean 4.32; obs mean 3.00, median 3.00 [1.00, 4.00], 10th–90th [1.00, 6.00] | description (2025-26 thin) |
+| 6–12 | n=74: fc mean 8.54; obs mean 6.19, median 6.00 [3.25, 8.00], 10th–90th [2.00, 11.00] | n=14 **thin**: fc mean 8.34; obs mean 4.79, median 4.00 [3.00, 5.75], 10th–90th n/a (under 30) | n=34: fc mean 8.59; obs mean 5.41, median 6.00 [3.25, 7.00], 10th–90th [1.00, 9.70] | description (2025-26 thin) |
+| >= 12 | n=27: fc mean 16.74; obs mean 9.00, median 9.00 [6.00, 11.50], 10th–90th n/a (under 30) | n=4 | n=9 **thin**: fc mean 18.14; obs mean 11.00, median 10.00 [8.00, 14.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -3682,11 +3682,11 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=330: withheld (private reports) | n=93: withheld (private reports) | n=156: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=46: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=67: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=30: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=70: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=18 **thin**: withheld (private reports) | n=2 | n=5 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=330: fc mean 0.14; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=93: fc mean 0.13; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.80] | n=156: fc mean 0.15; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.98; obs mean 2.03, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=17 **thin**: fc mean 1.87; obs mean 0.94, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=46: fc mean 1.99; obs mean 1.91, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=67: fc mean 4.42; obs mean 4.04, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=13 **thin**: fc mean 4.57; obs mean 2.69, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=30: fc mean 4.48; obs mean 3.93, median 3.50 [2.00, 5.00], 10th–90th [1.00, 9.00] | description (2025-26 thin) |
+| 6–12 | n=70: fc mean 8.68; obs mean 7.13, median 7.00 [5.00, 8.75], 10th–90th [3.00, 11.00] | n=12 **thin**: fc mean 7.90; obs mean 6.83, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=28: fc mean 8.04; obs mean 6.21, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=18 **thin**: fc mean 16.42; obs mean 9.72, median 10.00 [9.00, 12.00], 10th–90th n/a (under 30) | n=2 | n=5 **thin**: fc mean 19.27; obs mean 14.00, median 14.00 [10.00, 18.00], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3737,28 +3737,28 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 544 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 544 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 121 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 58 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 113 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 49 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 47 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 21 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 41 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 16 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 544 | 1.3 | H 1.6, +0.3, 0.2, +0.82; N 1.4, +0.1, 0.3, +0.77; X 1.5, +0.2, 0.3, +0.81 |
+| all days | rule's cell | 2020-21 and 2021-22 | 272 | 1.0 | H 1.5, +0.4, 0.1, +0.79; N 1.4, +0.3, 0.2, +0.74; X 1.4, +0.4, 0.2, +0.79 |
+| all days | nearest cell | 2022-23 to 2025-26 | 544 | 1.3 | H 1.3, +0.0, 0.2, +0.81; N 1.4, +0.1, 0.3, +0.77; X 1.3, +0.1, 0.3, +0.80 |
+| all days | nearest cell | 2020-21 and 2021-22 | 272 | 1.0 | H 1.2, +0.1, 0.1, +0.80; N 1.4, +0.3, 0.2, +0.74; X 1.3, +0.2, 0.2, +0.79 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 121 | 4.0 | H 5.7, +1.8, 2.4, +0.52; N 4.7, +0.7, 1.9, +0.44; X 5.2, +1.3, 2.0, +0.57 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 58 | 3.1 | H 5.4, +2.2, 2.3, +0.43; N 4.8, +1.7, 1.8, +0.50; X 5.1, +2.0, 2.1, +0.52 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 113 | 4.1 | H 5.0, +0.9, 2.3, +0.50; N 4.9, +0.8, 1.9, +0.45; X 4.9, +0.9, 1.8, +0.58 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 49 | 3.4 | H 4.7, +1.3, 2.0, +0.43; N 5.3, +2.0, 2.1, +0.48; X 5.0, +1.6, 2.1, +0.53 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 47 | 5.8 | H 8.6, +2.9, 3.4, +0.38; N 6.9, +1.2, 2.3, +0.36; X 7.8, +2.0, 2.4, +0.45 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 21 | 4.3 | H 8.6, +4.3, 4.1, +0.41; N 7.0, +2.7, 2.7, +0.52; X 7.8, +3.5, 3.6, +0.57 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 41 | 6.1 | H 7.5, +1.4, 2.8, +0.36; N 7.4, +1.3, 2.6, +0.32; X 7.4, +1.4, 2.8, +0.44 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 16 | 4.4 | H 7.6, +3.1, 3.5, +0.60; N 7.6, +3.2, 2.8, +0.63; X 7.6, +3.2, 3.0, +0.66 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=359: withheld (private reports) | n=115: withheld (private reports) | n=179: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=47: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=68: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=31: withheld (private reports) | n=8 **thin**: withheld (private reports) | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=1 | n=6 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=359: fc mean 0.13; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=115: fc mean 0.12; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=179: fc mean 0.12; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.91; obs mean 1.82, median 2.00 [1.00, 2.00], 10th–90th [0.00, 3.00] | n=15 **thin**: fc mean 1.86; obs mean 1.73, median 2.00 [1.00, 2.50], 10th–90th n/a (under 30) | n=47: fc mean 1.82; obs mean 1.66, median 1.00 [1.00, 2.00], 10th–90th [0.00, 3.00] | description (2025-26 thin) |
+| 3–6 | n=68: fc mean 4.46; obs mean 3.19, median 2.00 [1.75, 4.25], 10th–90th [1.00, 6.30] | n=11 **thin**: fc mean 4.50; obs mean 2.73, median 2.00 [1.00, 3.50], 10th–90th n/a (under 30) | n=29: fc mean 4.14; obs mean 2.66, median 2.00 [1.00, 4.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=31: fc mean 8.10; obs mean 5.39, median 5.00 [3.00, 6.50], 10th–90th [2.00, 10.00] | n=8 **thin**: fc mean 8.13; obs mean 5.75, median 5.50 [2.00, 8.25], 10th–90th n/a (under 30) | n=11 **thin**: fc mean 7.55; obs mean 3.64, median 3.00 [2.00, 4.50], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=7 **thin**: fc mean 15.61; obs mean 8.57, median 7.00 [6.50, 11.00], 10th–90th n/a (under 30) | n=1 | n=6 **thin**: fc mean 14.57; obs mean 6.50, median 6.00 [6.00, 6.75], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3770,11 +3770,11 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=349: withheld (private reports) | n=101: withheld (private reports) | n=169: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=108: withheld (private reports) | n=25: withheld (private reports) | n=58: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=56: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=33: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=25: withheld (private reports) | n=9 **thin**: withheld (private reports) | n=10 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=6 **thin**: withheld (private reports) | n=1 | n=2 | description (thin) |
+| < 1 | n=349: fc mean 0.14; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=101: fc mean 0.13; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=169: fc mean 0.10; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=108: fc mean 1.81; obs mean 1.84, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=25: fc mean 1.87; obs mean 1.20, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=58: fc mean 1.85; obs mean 1.41, median 1.00 [0.25, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=56: fc mean 4.28; obs mean 3.29, median 3.00 [2.00, 4.25], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 4.34; obs mean 2.14, median 1.50 [1.00, 2.75], 10th–90th n/a (under 30) | n=33: fc mean 4.30; obs mean 2.94, median 2.00 [2.00, 4.00], 10th–90th [1.00, 5.00] | description (2025-26 thin) |
+| 6–12 | n=25: fc mean 7.15; obs mean 5.76, median 5.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 7.26; obs mean 5.78, median 6.00 [2.00, 8.00], 10th–90th n/a (under 30) | n=10 **thin**: fc mean 7.90; obs mean 4.80, median 6.00 [3.50, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=6 **thin**: fc mean 13.97; obs mean 9.67, median 10.00 [6.25, 13.75], 10th–90th n/a (under 30) | n=1 | n=2 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3786,11 +3786,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=349: withheld (private reports) | n=106: withheld (private reports) | n=172: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=97: withheld (private reports) | n=23: withheld (private reports) | n=55: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=63: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=36: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=30: withheld (private reports) | n=8 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=1 | n=4 | description (thin) |
+| < 1 | n=349: fc mean 0.16; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.14; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=172: fc mean 0.13; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=97: fc mean 1.84; obs mean 1.80, median 1.00 [1.00, 2.00], 10th–90th [0.00, 3.00] | n=23: fc mean 1.89; obs mean 1.26, median 1.00 [0.50, 2.00], 10th–90th n/a (under 30) | n=55: fc mean 1.88; obs mean 1.60, median 1.00 [0.50, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=63: fc mean 4.24; obs mean 3.29, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=12 **thin**: fc mean 4.29; obs mean 2.75, median 2.00 [1.00, 3.25], 10th–90th n/a (under 30) | n=36: fc mean 4.41; obs mean 2.81, median 2.00 [2.00, 3.25], 10th–90th [1.00, 5.50] | description (2025-26 thin) |
+| 6–12 | n=30: fc mean 7.67; obs mean 5.80, median 5.00 [3.25, 7.75], 10th–90th [2.00, 10.10] | n=8 **thin**: fc mean 7.67; obs mean 5.75, median 5.50 [2.00, 8.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 9.23; obs mean 5.60, median 6.00 [5.00, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=5 **thin**: fc mean 14.71; obs mean 9.40, median 9.00 [7.00, 13.00], 10th–90th n/a (under 30) | n=1 | n=4 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3802,11 +3802,11 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=118: withheld (private reports) | n=189: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=78: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=51: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=69: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=20: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=20: withheld (private reports) | n=3 | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=1 | n=1 | description (thin) |
+| < 1 | n=372: fc mean 0.12; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.10; obs mean 0.35, median 0.00 [0.00, 0.75], 10th–90th [0.00, 1.00] | n=189: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=78: fc mean 1.78; obs mean 1.92, median 2.00 [1.00, 3.00], 10th–90th [0.00, 3.30] | n=13 **thin**: fc mean 1.63; obs mean 1.77, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=51: fc mean 1.88; obs mean 1.88, median 1.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=69: fc mean 4.30; obs mean 3.61, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.20] | n=15 **thin**: fc mean 4.33; obs mean 3.33, median 2.00 [1.00, 5.00], 10th–90th n/a (under 30) | n=20: fc mean 4.29; obs mean 3.25, median 2.50 [2.00, 4.25], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=20: fc mean 8.10; obs mean 5.90, median 5.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=3 | n=11 **thin**: fc mean 8.83; obs mean 4.18, median 5.00 [2.00, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=5 **thin**: fc mean 13.79; obs mean 9.00, median 7.00 [7.00, 13.00], 10th–90th n/a (under 30) | n=1 | n=1 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3818,11 +3818,11 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=349: withheld (private reports) | n=101: withheld (private reports) | n=169: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=108: withheld (private reports) | n=25: withheld (private reports) | n=58: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=56: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=33: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=25: withheld (private reports) | n=9 **thin**: withheld (private reports) | n=10 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=6 **thin**: withheld (private reports) | n=1 | n=2 | description (thin) |
+| < 1 | n=349: fc mean 0.14; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=101: fc mean 0.13; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=169: fc mean 0.10; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=108: fc mean 1.81; obs mean 1.84, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=25: fc mean 1.87; obs mean 1.20, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=58: fc mean 1.85; obs mean 1.41, median 1.00 [0.25, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=56: fc mean 4.28; obs mean 3.29, median 3.00 [2.00, 4.25], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 4.34; obs mean 2.14, median 1.50 [1.00, 2.75], 10th–90th n/a (under 30) | n=33: fc mean 4.30; obs mean 2.94, median 2.00 [2.00, 4.00], 10th–90th [1.00, 5.00] | description (2025-26 thin) |
+| 6–12 | n=25: fc mean 7.15; obs mean 5.76, median 5.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 7.26; obs mean 5.78, median 6.00 [2.00, 8.00], 10th–90th n/a (under 30) | n=10 **thin**: fc mean 7.90; obs mean 4.80, median 6.00 [3.50, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=6 **thin**: fc mean 13.97; obs mean 9.67, median 10.00 [6.25, 13.75], 10th–90th n/a (under 30) | n=1 | n=2 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -3834,10 +3834,10 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=356: withheld (private reports) | n=106: withheld (private reports) | n=174: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=98: withheld (private reports) | n=23: withheld (private reports) | n=58: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=64: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=31: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=22: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=8 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=356: fc mean 0.15; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.13; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=174: fc mean 0.13; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=98: fc mean 1.79; obs mean 1.90, median 2.00 [1.00, 2.75], 10th–90th [0.00, 3.30] | n=23: fc mean 1.71; obs mean 1.26, median 1.00 [0.50, 2.00], 10th–90th n/a (under 30) | n=58: fc mean 1.81; obs mean 1.66, median 1.00 [1.00, 2.75], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=64: fc mean 4.30; obs mean 3.52, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=14 **thin**: fc mean 4.17; obs mean 2.64, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=31: fc mean 4.17; obs mean 2.94, median 2.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | description (2025-26 thin) |
+| 6–12 | n=22: fc mean 7.58; obs mean 6.50, median 6.00 [4.00, 8.75], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 7.22; obs mean 7.00, median 7.50 [4.75, 8.75], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 9.25; obs mean 5.12, median 6.00 [4.75, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | n=1 | n=1 | description (thin) |
 
 | span | big days |
@@ -3889,27 +3889,27 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 597 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 246 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 597 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 246 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 122 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 46 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 115 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 45 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 60 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 15 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 52 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 12 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 597 | 1.5 | H 1.4, -0.0, 0.1, +0.83; N 1.3, -0.2, 0.1, +0.81; X 1.4, -0.1, 0.2, +0.84 |
+| all days | rule's cell | 2020-21 and 2021-22 | 246 | 1.2 | H 1.4, +0.2, 0.1, +0.86; N 1.0, -0.2, 0.1, +0.80; X 1.2, +0.0, 0.1, +0.86 |
+| all days | nearest cell | 2022-23 to 2025-26 | 597 | 1.5 | H 1.2, -0.2, 0.1, +0.84; N 1.3, -0.2, 0.1, +0.81; X 1.3, -0.2, 0.1, +0.84 |
+| all days | nearest cell | 2020-21 and 2021-22 | 246 | 1.2 | H 1.2, +0.0, 0.1, +0.86; N 1.0, -0.2, 0.1, +0.80; X 1.1, -0.1, 0.1, +0.86 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 122 | 4.7 | H 5.5, +0.8, 2.2, +0.42; N 4.9, +0.1, 1.8, +0.54; X 5.2, +0.5, 1.7, +0.57 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 46 | 3.8 | H 5.5, +1.7, 1.8, +0.37; N 3.9, +0.1, 1.6, +0.55; X 4.7, +0.9, 1.4, +0.51 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 115 | 4.9 | H 5.0, +0.1, 2.1, +0.38; N 5.1, +0.2, 1.8, +0.50; X 5.1, +0.2, 1.6, +0.51 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 45 | 3.8 | H 4.8, +1.0, 1.6, +0.37; N 4.0, +0.2, 1.5, +0.52; X 4.4, +0.6, 1.3, +0.50 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 60 | 6.0 | H 7.5, +1.5, 3.0, +0.36; N 6.7, +0.7, 2.2, +0.42; X 7.1, +1.1, 2.8, +0.46 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 15 | 5.1 | H 9.2, +4.1, 3.8, +0.21; N 5.5, +0.4, 1.7, +0.79; X 7.4, +2.2, 2.2, +0.53 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 52 | 6.2 | H 6.9, +0.7, 2.6, +0.38; N 7.1, +0.9, 2.2, +0.43; X 7.0, +0.8, 2.5, +0.46 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 12 | 5.6 | H 8.6, +3.0, 2.8, -0.11; N 6.0, +0.4, 1.8, +0.76; X 7.3, +1.7, 2.4, +0.42 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=405: withheld (private reports) | n=118: withheld (private reports) | n=166: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=18 **thin**: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=61: withheld (private reports) | n=8 **thin**: withheld (private reports) | n=21: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=40: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=13 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=405: fc mean 0.11; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.08; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=166: fc mean 0.13; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.81; obs mean 2.53, median 2.00 [1.00, 3.50], 10th–90th [1.00, 5.00] | n=18 **thin**: fc mean 1.79; obs mean 2.17, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=44: fc mean 1.97; obs mean 2.11, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=61: fc mean 4.31; obs mean 4.03, median 3.00 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=8 **thin**: fc mean 4.62; obs mean 4.88, median 4.00 [2.75, 6.75], 10th–90th n/a (under 30) | n=21: fc mean 4.35; obs mean 3.19, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=40: fc mean 7.85; obs mean 5.50, median 5.00 [4.00, 8.00], 10th–90th [2.00, 9.00] | n=7 **thin**: fc mean 7.94; obs mean 6.00, median 6.00 [4.50, 7.00], 10th–90th n/a (under 30) | n=13 **thin**: fc mean 8.34; obs mean 4.69, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | none | n=2 | description (thin) |
 
 | span | big days |
@@ -3922,10 +3922,10 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=396: withheld (private reports) | n=107: withheld (private reports) | n=175: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=110: withheld (private reports) | n=23: withheld (private reports) | n=39: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=52: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=36: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=396: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=107: fc mean 0.12; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=175: fc mean 0.13; obs mean 0.41, median 0.00 [0.00, 1.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=110: fc mean 1.72; obs mean 2.29, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=23: fc mean 1.67; obs mean 1.30, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=39: fc mean 2.03; obs mean 2.08, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=52: fc mean 4.31; obs mean 4.25, median 4.00 [3.00, 6.00], 10th–90th [1.10, 7.00] | n=13 **thin**: fc mean 4.38; obs mean 3.77, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=27: fc mean 4.04; obs mean 3.81, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=36: fc mean 7.36; obs mean 6.39, median 6.00 [4.00, 9.00], 10th–90th [2.50, 10.50] | n=7 **thin**: fc mean 7.49; obs mean 5.86, median 6.00 [4.50, 7.50], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.57; obs mean 7.40, median 5.00 [5.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=3 | n=1 | none | description (thin) |
 
 | span | big days |
@@ -3938,10 +3938,10 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=403: withheld (private reports) | n=114: withheld (private reports) | n=167: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=95: withheld (private reports) | n=18 **thin**: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=65: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=24: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=30: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=403: fc mean 0.14; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=114: fc mean 0.14; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=167: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=95: fc mean 1.79; obs mean 2.22, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=18 **thin**: fc mean 1.61; obs mean 1.56, median 1.00 [1.00, 2.00], 10th–90th n/a (under 30) | n=44: fc mean 1.95; obs mean 2.09, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=65: fc mean 4.45; obs mean 4.32, median 4.00 [3.00, 6.00], 10th–90th [1.00, 8.00] | n=12 **thin**: fc mean 4.40; obs mean 4.08, median 3.50 [3.00, 5.25], 10th–90th n/a (under 30) | n=24: fc mean 4.02; obs mean 3.42, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=30: fc mean 7.60; obs mean 6.40, median 6.00 [4.25, 8.00], 10th–90th [3.00, 10.10] | n=6 **thin**: fc mean 7.31; obs mean 6.67, median 6.00 [5.25, 8.25], 10th–90th n/a (under 30) | n=11 **thin**: fc mean 8.18; obs mean 5.73, median 5.00 [3.50, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | n=1 | none | description (thin) |
 
 | span | big days |
@@ -3954,10 +3954,10 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=419: withheld (private reports) | n=120: withheld (private reports) | n=168: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=84: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=45: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=62: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=22: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=29: withheld (private reports) | n=3 | n=9 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=419: fc mean 0.13; obs mean 0.38, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=120: fc mean 0.08; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=168: fc mean 0.11; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=84: fc mean 1.84; obs mean 2.74, median 2.00 [1.00, 4.00], 10th–90th [1.00, 6.00] | n=17 **thin**: fc mean 1.74; obs mean 2.29, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=45: fc mean 1.86; obs mean 2.16, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=62: fc mean 4.36; obs mean 4.29, median 4.00 [3.00, 6.00], 10th–90th [2.00, 8.00] | n=11 **thin**: fc mean 4.82; obs mean 5.55, median 5.00 [3.50, 7.00], 10th–90th n/a (under 30) | n=22: fc mean 4.30; obs mean 3.45, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=29: fc mean 7.66; obs mean 6.17, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=3 | n=9 **thin**: fc mean 8.02; obs mean 5.11, median 5.00 [4.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=3 | none | n=2 | description (thin) |
 
 | span | big days |
@@ -3970,10 +3970,10 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=396: withheld (private reports) | n=107: withheld (private reports) | n=175: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=110: withheld (private reports) | n=23: withheld (private reports) | n=39: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=52: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=36: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=396: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=107: fc mean 0.12; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=175: fc mean 0.13; obs mean 0.41, median 0.00 [0.00, 1.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=110: fc mean 1.72; obs mean 2.29, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=23: fc mean 1.67; obs mean 1.30, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | n=39: fc mean 2.03; obs mean 2.08, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=52: fc mean 4.31; obs mean 4.25, median 4.00 [3.00, 6.00], 10th–90th [1.10, 7.00] | n=13 **thin**: fc mean 4.38; obs mean 3.77, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=27: fc mean 4.04; obs mean 3.81, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=36: fc mean 7.36; obs mean 6.39, median 6.00 [4.00, 9.00], 10th–90th [2.50, 10.50] | n=7 **thin**: fc mean 7.49; obs mean 5.86, median 6.00 [4.50, 7.50], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.57; obs mean 7.40, median 5.00 [5.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=3 | n=1 | none | description (thin) |
 
 | span | big days |
@@ -3986,10 +3986,10 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=410: withheld (private reports) | n=116: withheld (private reports) | n=170: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=65: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=24: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=28: withheld (private reports) | n=5 **thin**: withheld (private reports) | n=8 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=410: fc mean 0.15; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=116: fc mean 0.15; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=170: fc mean 0.14; obs mean 0.38, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.76; obs mean 2.41, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=16 **thin**: fc mean 1.59; obs mean 1.62, median 1.50 [1.00, 2.25], 10th–90th n/a (under 30) | n=44: fc mean 1.96; obs mean 2.14, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | description (2025-26 thin) |
+| 3–6 | n=65: fc mean 4.33; obs mean 4.40, median 4.00 [3.00, 6.00], 10th–90th [1.00, 8.00] | n=13 **thin**: fc mean 4.28; obs mean 4.23, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=24: fc mean 4.11; obs mean 3.71, median 3.00 [2.75, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=28: fc mean 7.43; obs mean 6.68, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.08; obs mean 6.80, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 8.24; obs mean 5.75, median 5.00 [3.75, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=3 | n=1 | none | description (thin) |
 
 | span | big days |
@@ -4041,28 +4041,28 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 1713 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 783 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 1713 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 783 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 442 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 191 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 424 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 180 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 222 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 85 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 206 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 74 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 1713 | 1.6 | H 1.8, +0.2, 0.2, +0.83; N 1.8, +0.2, 0.3, +0.80; X 1.8, +0.2, 0.3, +0.83 |
+| all days | rule's cell | 2020-21 and 2021-22 | 783 | 1.3 | H 1.6, +0.2, 0.1, +0.84; N 1.7, +0.4, 0.2, +0.77; X 1.6, +0.3, 0.2, +0.82 |
+| all days | nearest cell | 2022-23 to 2025-26 | 1713 | 1.6 | H 1.5, -0.1, 0.2, +0.83; N 1.8, +0.2, 0.3, +0.80; X 1.7, +0.1, 0.3, +0.83 |
+| all days | nearest cell | 2020-21 and 2021-22 | 783 | 1.3 | H 1.3, -0.0, 0.0, +0.84; N 1.7, +0.4, 0.2, +0.77; X 1.5, +0.2, 0.2, +0.82 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 442 | 4.8 | H 6.0, +1.2, 2.2, +0.58; N 6.0, +1.2, 2.1, +0.54; X 6.0, +1.2, 2.0, +0.65 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 191 | 4.0 | H 5.3, +1.3, 2.1, +0.49; N 5.7, +1.7, 1.9, +0.54; X 5.5, +1.5, 2.0, +0.59 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 424 | 4.9 | H 5.3, +0.5, 1.9, +0.58; N 6.2, +1.3, 2.2, +0.53; X 5.7, +0.9, 1.9, +0.64 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 180 | 4.2 | H 4.6, +0.5, 1.9, +0.50; N 6.0, +1.8, 2.1, +0.52; X 5.3, +1.2, 1.9, +0.60 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 222 | 6.4 | H 8.6, +2.2, 2.8, +0.50; N 8.4, +2.1, 3.0, +0.46; X 8.5, +2.1, 2.8, +0.56 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 85 | 5.6 | H 8.2, +2.6, 3.3, +0.36; N 8.4, +2.8, 2.7, +0.57; X 8.3, +2.7, 3.1, +0.58 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 206 | 6.5 | H 7.7, +1.2, 2.5, +0.49; N 8.8, +2.3, 3.1, +0.44; X 8.2, +1.7, 2.6, +0.57 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 74 | 5.8 | H 7.2, +1.3, 2.8, +0.39; N 9.0, +3.1, 2.8, +0.57; X 8.1, +2.2, 2.8, +0.59 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1133: withheld (private reports) | n=339: withheld (private reports) | n=521: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=228: withheld (private reports) | n=44: withheld (private reports) | n=126: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=182: withheld (private reports) | n=28: withheld (private reports) | n=75: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=133: withheld (private reports) | n=22: withheld (private reports) | n=49: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=37: withheld (private reports) | n=5 **thin**: withheld (private reports) | n=12 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1133: fc mean 0.12; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=339: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=521: fc mean 0.11; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=228: fc mean 1.87; obs mean 2.27, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=44: fc mean 1.86; obs mean 1.86, median 2.00 [1.00, 3.00], 10th–90th [0.00, 3.00] | n=126: fc mean 1.88; obs mean 2.28, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=182: fc mean 4.41; obs mean 3.88, median 3.00 [2.00, 5.00], 10th–90th [1.00, 8.00] | n=28: fc mean 4.59; obs mean 4.00, median 3.50 [2.00, 5.00], 10th–90th n/a (under 30) | n=75: fc mean 4.28; obs mean 3.23, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=133: fc mean 8.27; obs mean 6.09, median 6.00 [4.00, 8.00], 10th–90th [2.20, 10.00] | n=22: fc mean 8.31; obs mean 5.95, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) **thin: 14 distinct dates** | n=49: fc mean 8.38; obs mean 5.43, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | description (2025-26 thin) |
+| >= 12 | n=37: fc mean 15.74; obs mean 9.43, median 9.00 [7.00, 12.00], 10th–90th [6.00, 13.80] | n=5 **thin**: fc mean 15.18; obs mean 9.20, median 10.00 [7.00, 11.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | n=12 **thin**: fc mean 16.47; obs mean 8.75, median 7.50 [6.00, 13.00], 10th–90th n/a (under 30) **thin: 9 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4074,11 +4074,11 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1058: withheld (private reports) | n=294: withheld (private reports) | n=487: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=290: withheld (private reports) | n=65: withheld (private reports) | n=135: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=194: withheld (private reports) | n=43: withheld (private reports) | n=101: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=135: withheld (private reports) | n=30: withheld (private reports) | n=49: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| >= 12 | n=36: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1058: fc mean 0.13; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=294: fc mean 0.13; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=487: fc mean 0.12; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=290: fc mean 1.80; obs mean 1.97, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.10] | n=65: fc mean 1.78; obs mean 1.15, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=135: fc mean 1.89; obs mean 1.51, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=194: fc mean 4.37; obs mean 3.75, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=43: fc mean 4.49; obs mean 2.95, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.80] | n=101: fc mean 4.24; obs mean 3.20, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=135: fc mean 7.97; obs mean 6.16, median 6.00 [4.00, 8.00], 10th–90th [2.00, 11.00] | n=30: fc mean 7.82; obs mean 5.33, median 4.50 [3.00, 6.75], 10th–90th [2.00, 10.10] | n=49: fc mean 8.45; obs mean 5.49, median 6.00 [4.00, 7.00], 10th–90th [1.00, 9.20] | 20+ rows, 2025-26 not thin |
+| >= 12 | n=36: fc mean 16.24; obs mean 9.44, median 9.00 [6.00, 12.00], 10th–90th [5.00, 14.50] | n=6 **thin**: fc mean 16.42; obs mean 8.17, median 8.00 [6.25, 9.75], 10th–90th n/a (under 30) **thin: 4 distinct dates** | n=11 **thin**: fc mean 17.76; obs mean 10.27, median 10.00 [7.50, 13.50], 10th–90th n/a (under 30) **thin: 9 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4090,11 +4090,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1080: withheld (private reports) | n=313: withheld (private reports) | n=493: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=272: withheld (private reports) | n=56: withheld (private reports) | n=144: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=198: withheld (private reports) | n=37: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=130: withheld (private reports) | n=26: withheld (private reports) | n=48: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=33: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=12 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1080: fc mean 0.15; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=313: fc mean 0.14; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=493: fc mean 0.14; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=272: fc mean 1.86; obs mean 1.96, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=56: fc mean 1.79; obs mean 1.23, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=144: fc mean 1.92; obs mean 1.82, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=198: fc mean 4.34; obs mean 3.89, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.30] | n=37: fc mean 4.32; obs mean 3.05, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=86: fc mean 4.26; obs mean 3.26, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=130: fc mean 8.18; obs mean 6.40, median 6.00 [4.00, 8.00], 10th–90th [3.00, 11.00] | n=26: fc mean 7.55; obs mean 6.12, median 6.00 [4.00, 8.75], 10th–90th n/a (under 30) **thin: 17 distinct dates** | n=48: fc mean 7.92; obs mean 5.65, median 6.00 [4.00, 7.00], 10th–90th [2.00, 9.00] | description (2025-26 thin) |
+| >= 12 | n=33: fc mean 15.66; obs mean 10.06, median 10.00 [8.00, 12.00], 10th–90th [6.20, 14.60] | n=6 **thin**: fc mean 15.24; obs mean 9.17, median 9.50 [7.50, 10.75], 10th–90th n/a (under 30) **thin: 5 distinct dates** | n=12 **thin**: fc mean 16.27; obs mean 9.83, median 9.50 [6.00, 13.25], 10th–90th n/a (under 30) **thin: 10 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4106,11 +4106,11 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1173: withheld (private reports) | n=346: withheld (private reports) | n=538: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=217: withheld (private reports) | n=40: withheld (private reports) | n=130: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=186: withheld (private reports) | n=36: withheld (private reports) | n=70: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=110: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=38: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=27: withheld (private reports) | n=3 | n=7 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1173: fc mean 0.12; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=346: fc mean 0.09; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=538: fc mean 0.11; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=217: fc mean 1.83; obs mean 2.42, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=40: fc mean 1.76; obs mean 2.00, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=130: fc mean 1.85; obs mean 2.32, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=186: fc mean 4.31; obs mean 4.20, median 3.50 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=36: fc mean 4.49; obs mean 4.50, median 4.00 [2.00, 6.00], 10th–90th [1.00, 9.00] | n=70: fc mean 4.27; obs mean 3.87, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=110: fc mean 8.12; obs mean 6.66, median 6.00 [4.00, 8.75], 10th–90th [3.00, 11.00] | n=13 **thin**: fc mean 8.77; obs mean 7.00, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) **thin: 9 distinct dates** | n=38: fc mean 8.50; obs mean 5.74, median 5.50 [3.25, 7.00], 10th–90th [2.00, 9.30] | description (2025-26 thin) |
+| >= 12 | n=27: fc mean 15.29; obs mean 9.67, median 10.00 [7.50, 12.00], 10th–90th n/a (under 30) | n=3 | n=7 **thin**: fc mean 16.38; obs mean 11.29, median 13.00 [9.00, 13.50], 10th–90th n/a (under 30) **thin: 5 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4122,11 +4122,11 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1058: withheld (private reports) | n=294: withheld (private reports) | n=487: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=290: withheld (private reports) | n=65: withheld (private reports) | n=135: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=194: withheld (private reports) | n=43: withheld (private reports) | n=101: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=135: withheld (private reports) | n=30: withheld (private reports) | n=49: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| >= 12 | n=36: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1058: fc mean 0.13; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=294: fc mean 0.13; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=487: fc mean 0.12; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=290: fc mean 1.80; obs mean 1.97, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.10] | n=65: fc mean 1.78; obs mean 1.15, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=135: fc mean 1.89; obs mean 1.51, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=194: fc mean 4.37; obs mean 3.75, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=43: fc mean 4.49; obs mean 2.95, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.80] | n=101: fc mean 4.24; obs mean 3.20, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=135: fc mean 7.97; obs mean 6.16, median 6.00 [4.00, 8.00], 10th–90th [2.00, 11.00] | n=30: fc mean 7.82; obs mean 5.33, median 4.50 [3.00, 6.75], 10th–90th [2.00, 10.10] | n=49: fc mean 8.45; obs mean 5.49, median 6.00 [4.00, 7.00], 10th–90th [1.00, 9.20] | 20+ rows, 2025-26 not thin |
+| >= 12 | n=36: fc mean 16.24; obs mean 9.44, median 9.00 [6.00, 12.00], 10th–90th [5.00, 14.50] | n=6 **thin**: fc mean 16.42; obs mean 8.17, median 8.00 [6.25, 9.75], 10th–90th n/a (under 30) **thin: 4 distinct dates** | n=11 **thin**: fc mean 17.76; obs mean 10.27, median 10.00 [7.50, 13.50], 10th–90th n/a (under 30) **thin: 9 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4138,11 +4138,11 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=1096: withheld (private reports) | n=315: withheld (private reports) | n=500: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=276: withheld (private reports) | n=56: withheld (private reports) | n=148: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=196: withheld (private reports) | n=40: withheld (private reports) | n=85: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=120: withheld (private reports) | n=23: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=25: withheld (private reports) | n=4 | n=6 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=1096: fc mean 0.15; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=315: fc mean 0.14; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=500: fc mean 0.14; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=276: fc mean 1.84; obs mean 2.11, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=56: fc mean 1.73; obs mean 1.27, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=148: fc mean 1.91; obs mean 1.88, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=196: fc mean 4.35; obs mean 3.99, median 3.50 [2.00, 5.00], 10th–90th [1.00, 7.50] | n=40: fc mean 4.34; obs mean 3.17, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=85: fc mean 4.26; obs mean 3.51, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=120: fc mean 8.19; obs mean 6.91, median 7.00 [5.00, 9.00], 10th–90th [3.00, 11.00] | n=23: fc mean 7.54; obs mean 6.87, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) **thin: 16 distinct dates** | n=44: fc mean 8.30; obs mean 5.93, median 6.00 [4.75, 7.00], 10th–90th [3.00, 9.00] | description (2025-26 thin) |
+| >= 12 | n=25: fc mean 15.95; obs mean 10.08, median 10.00 [9.00, 12.00], 10th–90th n/a (under 30) | n=4 | n=6 **thin**: fc mean 19.06; obs mean 13.83, median 13.50 [10.75, 17.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | description (2025-26 thin) |
 
 | span | big days |
 |---|---|
@@ -4193,28 +4193,28 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 484 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 263 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 484 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 263 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 149 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 77 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 142 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 73 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 83 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 46 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 78 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 42 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 484 | 2.6 | H 2.2, -0.4, 0.5, +0.84; N 2.4, -0.2, 0.5, +0.84; X 2.3, -0.3, 0.5, +0.85 |
+| all days | rule's cell | 2020-21 and 2021-22 | 263 | 2.4 | H 1.7, -0.6, 0.1, +0.83; N 2.3, -0.1, 0.2, +0.86; X 2.0, -0.4, 0.2, +0.85 |
+| all days | nearest cell | 2022-23 to 2025-26 | 484 | 2.6 | H 1.9, -0.7, 0.5, +0.84; N 2.4, -0.2, 0.5, +0.84; X 2.1, -0.5, 0.5, +0.85 |
+| all days | nearest cell | 2020-21 and 2021-22 | 263 | 2.4 | H 1.5, -0.9, 0.1, +0.84; N 2.3, -0.1, 0.2, +0.86; X 1.9, -0.5, 0.2, +0.86 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 149 | 6.4 | H 6.3, -0.1, 2.2, +0.55; N 6.6, +0.2, 2.2, +0.54; X 6.5, +0.0, 1.9, +0.59 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 77 | 6.9 | H 5.5, -1.5, 2.4, +0.50; N 6.8, -0.2, 2.0, +0.58; X 6.1, -0.8, 1.8, +0.61 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 142 | 6.6 | H 5.6, -1.0, 2.3, +0.52; N 6.8, +0.2, 2.2, +0.54; X 6.2, -0.4, 1.8, +0.59 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 73 | 7.0 | H 4.8, -2.3, 2.9, +0.46; N 7.0, -0.0, 1.9, +0.60; X 5.9, -1.1, 2.0, +0.61 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 83 | 8.0 | H 8.8, +0.8, 2.3, +0.60; N 8.7, +0.7, 2.4, +0.53; X 8.7, +0.7, 2.1, +0.64 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 46 | 8.1 | H 7.0, -1.0, 2.8, +0.38; N 8.7, +0.6, 2.5, +0.62; X 7.9, -0.2, 2.2, +0.63 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 78 | 8.1 | H 7.8, -0.4, 2.5, +0.58; N 9.0, +0.9, 2.4, +0.54; X 8.4, +0.2, 2.0, +0.66 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 42 | 8.3 | H 6.1, -2.2, 4.0, +0.30; N 9.0, +0.7, 2.5, +0.62; X 7.6, -0.8, 2.3, +0.59 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=297: withheld (private reports) | n=99: withheld (private reports) | n=175: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=65: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=59: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=27: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=51: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=30: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=12 **thin**: withheld (private reports) | n=3 | n=3 | description (thin) |
+| < 1 | n=297: fc mean 0.15; obs mean 0.58, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=99: fc mean 0.10; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=175: fc mean 0.09; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=65: fc mean 1.86; obs mean 3.12, median 3.00 [2.00, 4.00], 10th–90th [0.00, 6.60] | n=16 **thin**: fc mean 1.88; obs mean 2.69, median 2.00 [0.75, 4.00], 10th–90th n/a (under 30) | n=28: fc mean 2.08; obs mean 3.68, median 4.00 [3.00, 4.25], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 3–6 | n=59: fc mean 4.37; obs mean 5.15, median 4.00 [3.00, 7.50], 10th–90th [2.00, 9.00] | n=16 **thin**: fc mean 4.45; obs mean 4.25, median 4.50 [3.75, 5.25], 10th–90th n/a (under 30) | n=27: fc mean 4.08; obs mean 6.70, median 6.00 [3.00, 8.50], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=51: fc mean 8.49; obs mean 8.10, median 7.00 [4.50, 10.50], 10th–90th [3.00, 15.00] | n=11 **thin**: fc mean 8.36; obs mean 6.45, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | n=30: fc mean 7.79; obs mean 8.17, median 8.00 [6.00, 11.00], 10th–90th [4.00, 13.00] | description (2025-26 thin) |
+| >= 12 | n=12 **thin**: fc mean 16.65; obs mean 12.42, median 11.50 [9.75, 15.50], 10th–90th n/a (under 30) | n=3 | n=3 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4226,11 +4226,11 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=269: withheld (private reports) | n=89: withheld (private reports) | n=151: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=80: withheld (private reports) | n=23: withheld (private reports) | n=42: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=68: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=33: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=56: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=11 **thin**: withheld (private reports) | n=2 | n=5 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=269: fc mean 0.14; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.10; obs mean 0.16, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=151: fc mean 0.11; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=80: fc mean 1.87; obs mean 2.70, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.10] | n=23: fc mean 1.89; obs mean 1.83, median 1.00 [0.00, 3.00], 10th–90th n/a (under 30) | n=42: fc mean 1.87; obs mean 2.26, median 2.00 [0.25, 3.75], 10th–90th [0.00, 4.90] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=68: fc mean 4.45; obs mean 4.99, median 4.00 [2.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.31; obs mean 3.93, median 4.00 [2.50, 5.00], 10th–90th n/a (under 30) | n=33: fc mean 4.67; obs mean 5.52, median 4.00 [3.00, 7.00], 10th–90th [2.20, 10.00] | description (2025-26 thin) |
+| 6–12 | n=56: fc mean 8.52; obs mean 7.70, median 7.00 [4.75, 9.00], 10th–90th [4.00, 12.50] | n=16 **thin**: fc mean 8.84; obs mean 6.62, median 6.00 [5.00, 7.25], 10th–90th n/a (under 30) | n=32: fc mean 8.72; obs mean 8.25, median 7.50 [5.75, 11.00], 10th–90th [4.00, 12.90] | description (2025-26 thin) |
+| >= 12 | n=11 **thin**: fc mean 16.06; obs mean 13.09, median 12.00 [10.50, 16.50], 10th–90th n/a (under 30) | n=2 | n=5 **thin**: fc mean 14.68; obs mean 11.80, median 13.00 [10.00, 15.00], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4242,11 +4242,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=277: withheld (private reports) | n=94: withheld (private reports) | n=165: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=19 **thin**: withheld (private reports) | n=30: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=70: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=35: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=51: withheld (private reports) | n=13 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=14 **thin**: withheld (private reports) | n=3 | n=4 | description (thin) |
+| < 1 | n=277: fc mean 0.16; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=94: fc mean 0.13; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=165: fc mean 0.14; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.75; obs mean 2.88, median 2.50 [1.75, 4.00], 10th–90th [0.10, 6.00] | n=19 **thin**: fc mean 1.82; obs mean 2.32, median 2.00 [0.50, 3.50], 10th–90th n/a (under 30) | n=30: fc mean 1.95; obs mean 2.50, median 2.50 [1.00, 4.00], 10th–90th [0.00, 5.00] | description (2025-26 thin) |
+| 3–6 | n=70: fc mean 4.28; obs mean 5.04, median 4.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=16 **thin**: fc mean 4.39; obs mean 4.19, median 4.50 [3.50, 5.25], 10th–90th n/a (under 30) | n=35: fc mean 4.48; obs mean 5.80, median 5.00 [3.00, 7.50], 10th–90th [3.00, 9.60] | description (2025-26 thin) |
+| 6–12 | n=51: fc mean 8.20; obs mean 7.57, median 7.00 [4.50, 9.00], 10th–90th [4.00, 11.00] | n=13 **thin**: fc mean 8.31; obs mean 6.08, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | n=29: fc mean 8.17; obs mean 8.69, median 10.00 [6.00, 11.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=14 **thin**: fc mean 15.11; obs mean 13.00, median 12.50 [10.25, 15.75], 10th–90th n/a (under 30) | n=3 | n=4 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4258,11 +4258,11 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=308: withheld (private reports) | n=105: withheld (private reports) | n=180: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=52: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=42: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=20: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=10 **thin**: withheld (private reports) | n=3 | n=2 | description (thin) |
+| < 1 | n=308: fc mean 0.14; obs mean 0.62, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=105: fc mean 0.11; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=180: fc mean 0.09; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.85; obs mean 3.92, median 3.50 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=15 **thin**: fc mean 1.94; obs mean 3.87, median 4.00 [2.50, 5.00], 10th–90th n/a (under 30) | n=29: fc mean 2.04; obs mean 4.10, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 3–6 | n=52: fc mean 4.41; obs mean 5.40, median 5.00 [4.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.54; obs mean 4.40, median 5.00 [3.50, 5.50], 10th–90th n/a (under 30) | n=32: fc mean 4.21; obs mean 7.22, median 6.00 [4.00, 10.00], 10th–90th [3.00, 11.90] | description (2025-26 thin) |
+| 6–12 | n=42: fc mean 8.12; obs mean 8.45, median 7.50 [4.25, 11.00], 10th–90th [3.10, 14.90] | n=7 **thin**: fc mean 7.93; obs mean 6.57, median 6.00 [5.50, 7.50], 10th–90th n/a (under 30) | n=20: fc mean 7.74; obs mean 8.95, median 10.00 [5.75, 12.25], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=10 **thin**: fc mean 15.39; obs mean 13.20, median 11.50 [10.00, 16.50], 10th–90th n/a (under 30) | n=3 | n=2 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4274,11 +4274,11 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=269: withheld (private reports) | n=89: withheld (private reports) | n=151: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=80: withheld (private reports) | n=23: withheld (private reports) | n=42: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=68: withheld (private reports) | n=15 **thin**: withheld (private reports) | n=33: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=56: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=11 **thin**: withheld (private reports) | n=2 | n=5 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=269: fc mean 0.14; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.10; obs mean 0.16, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=151: fc mean 0.11; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=80: fc mean 1.87; obs mean 2.70, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.10] | n=23: fc mean 1.89; obs mean 1.83, median 1.00 [0.00, 3.00], 10th–90th n/a (under 30) | n=42: fc mean 1.87; obs mean 2.26, median 2.00 [0.25, 3.75], 10th–90th [0.00, 4.90] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=68: fc mean 4.45; obs mean 4.99, median 4.00 [2.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.31; obs mean 3.93, median 4.00 [2.50, 5.00], 10th–90th n/a (under 30) | n=33: fc mean 4.67; obs mean 5.52, median 4.00 [3.00, 7.00], 10th–90th [2.20, 10.00] | description (2025-26 thin) |
+| 6–12 | n=56: fc mean 8.52; obs mean 7.70, median 7.00 [4.75, 9.00], 10th–90th [4.00, 12.50] | n=16 **thin**: fc mean 8.84; obs mean 6.62, median 6.00 [5.00, 7.25], 10th–90th n/a (under 30) | n=32: fc mean 8.72; obs mean 8.25, median 7.50 [5.75, 11.00], 10th–90th [4.00, 12.90] | description (2025-26 thin) |
+| >= 12 | n=11 **thin**: fc mean 16.06; obs mean 13.09, median 12.00 [10.50, 16.50], 10th–90th n/a (under 30) | n=2 | n=5 **thin**: fc mean 14.68; obs mean 11.80, median 13.00 [10.00, 15.00], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4290,11 +4290,11 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=287: withheld (private reports) | n=97: withheld (private reports) | n=166: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=73: withheld (private reports) | n=20: withheld (private reports) | n=33: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=65: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=34: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=48: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=28: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=11 **thin**: withheld (private reports) | n=3 | n=2 | description (thin) |
+| < 1 | n=287: fc mean 0.17; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=97: fc mean 0.14; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.40] | n=166: fc mean 0.14; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=73: fc mean 1.88; obs mean 3.01, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=20: fc mean 1.97; obs mean 2.10, median 2.00 [0.75, 3.25], 10th–90th n/a (under 30) | n=33: fc mean 1.93; obs mean 2.73, median 3.00 [1.00, 4.00], 10th–90th [0.00, 5.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=65: fc mean 4.31; obs mean 5.14, median 4.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=14 **thin**: fc mean 4.57; obs mean 4.43, median 4.50 [3.25, 5.75], 10th–90th n/a (under 30) | n=34: fc mean 4.54; obs mean 6.15, median 6.00 [3.25, 8.00], 10th–90th [3.00, 10.00] | description (2025-26 thin) |
+| 6–12 | n=48: fc mean 8.18; obs mean 8.15, median 7.00 [5.00, 10.00], 10th–90th [4.00, 13.00] | n=11 **thin**: fc mean 8.05; obs mean 6.64, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | n=28: fc mean 8.11; obs mean 8.82, median 9.00 [6.00, 12.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=11 **thin**: fc mean 14.79; obs mean 14.09, median 15.00 [11.00, 16.50], 10th–90th n/a (under 30) | n=3 | n=2 | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4327,22 +4327,22 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 570 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 117 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 56 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 63 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 29 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 570 | 1.7 | H 1.8, +0.0, 0.1, +0.84; N 1.2, -0.6, 0.1, +0.84; X 1.5, -0.3, 0.1, +0.84 |
+| all days | rule's cell | 2020-21 and 2021-22 | 272 | 1.8 | H 1.8, +0.0, 0.1, +0.84; N 1.3, -0.5, 0.0, +0.86; X 1.6, -0.2, 0.1, +0.85 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 117 | 5.7 | H 7.2, +1.5, 2.9, +0.40; N 4.6, -1.1, 1.9, +0.53; X 5.9, +0.2, 2.0, +0.49 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 56 | 6.5 | H 7.5, +1.0, 2.2, +0.72; N 4.9, -1.6, 1.7, +0.74; X 6.2, -0.3, 1.5, +0.75 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 63 | 7.0 | H 9.9, +2.9, 3.6, +0.32; N 6.0, -1.0, 1.9, +0.61; X 8.0, +1.0, 2.4, +0.46 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 29 | 9.1 | H 10.9, +1.8, 3.0, +0.43; N 7.0, -2.2, 2.4, +0.42; X 8.9, -0.2, 2.3, +0.51 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=391: withheld (private reports) | n=111: withheld (private reports) | n=182: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=67: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=39: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=52: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=23: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=45: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=17 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=15 **thin**: withheld (private reports) | n=4 | n=11 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=391: fc mean 0.10; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.07; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=182: fc mean 0.08; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=67: fc mean 1.86; obs mean 3.01, median 2.00 [1.00, 4.50], 10th–90th [1.00, 6.00] | n=11 **thin**: fc mean 1.92; obs mean 2.18, median 2.00 [2.00, 2.50], 10th–90th n/a (under 30) | n=39: fc mean 1.86; obs mean 2.15, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | description (2025-26 thin) |
+| 3–6 | n=52: fc mean 4.27; obs mean 4.56, median 5.00 [2.00, 6.00], 10th–90th [1.00, 8.90] | n=7 **thin**: fc mean 4.53; obs mean 7.14, median 7.00 [6.50, 8.00], 10th–90th n/a (under 30) | n=23: fc mean 4.18; obs mean 3.91, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=45: fc mean 8.05; obs mean 5.69, median 5.00 [4.00, 7.00], 10th–90th [3.00, 9.00] | n=7 **thin**: fc mean 7.86; obs mean 7.00, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=17 **thin**: fc mean 8.46; obs mean 7.47, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=15 **thin**: fc mean 16.84; obs mean 10.53, median 10.00 [9.00, 11.50], 10th–90th n/a (under 30) | n=4 | n=11 **thin**: fc mean 15.47; obs mean 12.09, median 11.00 [8.00, 15.50], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4354,10 +4354,10 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=408: withheld (private reports) | n=113: withheld (private reports) | n=189: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=77: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=58: withheld (private reports) | n=8 **thin**: withheld (private reports) | n=20: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=24: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=17 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=408: fc mean 0.12; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=113: fc mean 0.10; obs mean 0.15, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=189: fc mean 0.11; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=77: fc mean 1.85; obs mean 3.82, median 3.00 [2.00, 6.00], 10th–90th [1.00, 7.00] | n=11 **thin**: fc mean 2.11; obs mean 3.55, median 2.00 [2.00, 5.50], 10th–90th n/a (under 30) | n=44: fc mean 1.88; obs mean 2.95, median 3.00 [2.00, 4.00], 10th–90th [1.00, 5.00] | description (2025-26 thin) |
+| 3–6 | n=58: fc mean 4.06; obs mean 4.91, median 5.00 [3.00, 6.00], 10th–90th [1.00, 8.00] | n=8 **thin**: fc mean 4.05; obs mean 5.75, median 6.00 [4.50, 6.25], 10th–90th n/a (under 30) | n=20: fc mean 4.18; obs mean 6.10, median 6.00 [3.00, 8.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=24: fc mean 8.00; obs mean 8.83, median 9.00 [8.00, 10.25], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.99; obs mean 9.14, median 9.00 [8.50, 9.50], 10th–90th n/a (under 30) | n=17 **thin**: fc mean 7.71; obs mean 9.47, median 8.00 [6.00, 11.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=3 | n=1 | n=2 | description (thin) |
 
 | span | big days |
@@ -4370,11 +4370,11 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=396: withheld (private reports) | n=111: withheld (private reports) | n=184: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=9 **thin**: withheld (private reports) | n=43: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=62: withheld (private reports) | n=12 **thin**: withheld (private reports) | n=23: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=33: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=17 **thin**: withheld (private reports) | description (2025-26 thin) |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=2 | n=5 **thin**: withheld (private reports) | description (thin) |
+| < 1 | n=396: fc mean 0.12; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.09; obs mean 0.08, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=184: fc mean 0.11; obs mean 0.21, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.85; obs mean 3.54, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=9 **thin**: fc mean 1.68; obs mean 2.56, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | n=43: fc mean 1.89; obs mean 2.79, median 3.00 [1.50, 4.00], 10th–90th [0.20, 5.00] | description (2025-26 thin) |
+| 3–6 | n=62: fc mean 4.38; obs mean 5.05, median 5.00 [3.00, 7.00], 10th–90th [1.00, 8.90] | n=12 **thin**: fc mean 4.31; obs mean 6.17, median 6.50 [4.75, 7.00], 10th–90th n/a (under 30) | n=23: fc mean 4.29; obs mean 4.74, median 5.00 [3.00, 6.50], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=33: fc mean 8.09; obs mean 6.76, median 5.00 [5.00, 9.00], 10th–90th [3.00, 11.80] | n=6 **thin**: fc mean 8.51; obs mean 8.67, median 9.00 [6.75, 9.75], 10th–90th n/a (under 30) | n=17 **thin**: fc mean 8.86; obs mean 9.82, median 8.00 [6.00, 11.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| >= 12 | n=7 **thin**: fc mean 16.27; obs mean 11.29, median 10.00 [8.50, 11.00], 10th–90th n/a (under 30) | n=2 | n=5 **thin**: fc mean 14.40; obs mean 10.80, median 10.00 [9.00, 14.00], 10th–90th n/a (under 30) | description (thin) |
 
 | span | big days |
 |---|---|
@@ -4425,27 +4425,27 @@ X on W1's rows (rule's cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 603 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 282 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 603 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 282 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 113 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 51 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 99 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 42 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 46 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 17 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 39 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 14 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 603 | 1.8 | H 1.3, -0.6, 0.2, +0.83; N 1.2, -0.6, 0.2, +0.76; X 1.2, -0.6, 0.2, +0.82 |
+| all days | rule's cell | 2020-21 and 2021-22 | 282 | 1.6 | H 1.3, -0.3, 0.1, +0.81; N 1.0, -0.5, 0.2, +0.70; X 1.2, -0.4, 0.2, +0.79 |
+| all days | nearest cell | 2022-23 to 2025-26 | 603 | 1.8 | H 1.0, -0.9, 0.1, +0.83; N 1.2, -0.6, 0.2, +0.76; X 1.1, -0.7, 0.2, +0.82 |
+| all days | nearest cell | 2020-21 and 2021-22 | 282 | 1.6 | H 1.0, -0.6, 0.0, +0.81; N 1.0, -0.5, 0.2, +0.70; X 1.0, -0.5, 0.2, +0.78 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 113 | 5.8 | H 5.0, -0.8, 2.1, +0.55; N 4.9, -0.9, 2.2, +0.37; X 4.9, -0.9, 1.9, +0.54 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 51 | 4.9 | H 5.5, +0.6, 1.8, +0.39; N 4.1, -0.7, 2.1, +0.13; X 4.8, -0.1, 2.0, +0.31 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 99 | 6.1 | H 4.1, -2.0, 2.2, +0.53; N 5.3, -0.8, 2.2, +0.40; X 4.7, -1.4, 2.0, +0.53 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 42 | 4.9 | H 4.7, -0.2, 1.9, +0.43; N 4.5, -0.4, 2.1, +0.18; X 4.6, -0.3, 1.7, +0.40 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 46 | 8.2 | H 7.4, -0.8, 3.2, +0.31; N 7.3, -0.9, 2.7, +0.18; X 7.3, -0.8, 2.7, +0.30 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 17 | 6.5 | H 9.1, +2.6, 3.5, +0.15; N 6.2, -0.2, 2.7, +0.28; X 7.6, +1.2, 3.1, +0.20 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 39 | 8.1 | H 6.0, -2.1, 3.4, +0.34; N 7.9, -0.2, 2.5, +0.27; X 6.9, -1.2, 2.7, +0.40 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 14 | 6.5 | H 7.9, +1.4, 4.0, +0.11; N 6.7, +0.2, 3.0, +0.36; X 7.3, +0.8, 3.7, +0.33 |
 
 H on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=422: withheld (private reports) | n=124: withheld (private reports) | n=197: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=40: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=55: withheld (private reports) | n=9 **thin**: withheld (private reports) | n=29: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=29: withheld (private reports) | n=7 **thin**: withheld (private reports) | n=14 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=422: fc mean 0.13; obs mean 0.57, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=124: fc mean 0.11; obs mean 0.49, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=197: fc mean 0.11; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.94; obs mean 3.02, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.80] | n=11 **thin**: fc mean 1.93; obs mean 2.18, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=40: fc mean 1.90; obs mean 3.35, median 3.00 [1.00, 5.00], 10th–90th [1.00, 7.10] | description (2025-26 thin) |
+| 3–6 | n=55: fc mean 4.24; obs mean 5.24, median 5.00 [3.00, 6.50], 10th–90th [2.00, 9.00] | n=9 **thin**: fc mean 3.85; obs mean 4.44, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | n=29: fc mean 4.13; obs mean 4.07, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=29: fc mean 8.29; obs mean 8.52, median 7.00 [5.00, 12.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.77; obs mean 8.14, median 7.00 [6.50, 11.00], 10th–90th n/a (under 30) | n=14 **thin**: fc mean 8.68; obs mean 6.50, median 7.00 [5.00, 8.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | none | n=2 | description (thin) |
 
 | span | big days |
@@ -4458,10 +4458,10 @@ N on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=427: withheld (private reports) | n=113: withheld (private reports) | n=197: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=52: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=53: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=25: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=28: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=427: fc mean 0.14; obs mean 0.64, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=113: fc mean 0.13; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=197: fc mean 0.12; obs mean 0.60, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.84; obs mean 3.35, median 3.00 [1.00, 5.00], 10th–90th [0.00, 6.00] | n=16 **thin**: fc mean 1.89; obs mean 2.38, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=52: fc mean 1.92; obs mean 3.13, median 2.00 [1.00, 5.25], 10th–90th [0.00, 7.00] | description (2025-26 thin) |
+| 3–6 | n=53: fc mean 4.29; obs mean 4.62, median 5.00 [2.00, 6.00], 10th–90th [1.00, 9.00] | n=16 **thin**: fc mean 4.37; obs mean 3.44, median 2.00 [1.00, 5.25], 10th–90th n/a (under 30) | n=25: fc mean 3.91; obs mean 3.92, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=28: fc mean 7.81; obs mean 7.68, median 7.00 [4.00, 9.25], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 8.92; obs mean 7.17, median 7.00 [4.75, 9.25], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 8.00; obs mean 7.00, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | none | n=1 | description (thin) |
 
 | span | big days |
@@ -4474,10 +4474,10 @@ X on W1's rows (rule's cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=415: withheld (private reports) | n=117: withheld (private reports) | n=202: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=102: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=38: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=55: withheld (private reports) | n=11 **thin**: withheld (private reports) | n=32: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=30: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=9 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=415: fc mean 0.14; obs mean 0.54, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=117: fc mean 0.13; obs mean 0.48, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=202: fc mean 0.16; obs mean 0.58, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=102: fc mean 1.89; obs mean 2.92, median 3.00 [1.00, 4.00], 10th–90th [0.10, 6.00] | n=17 **thin**: fc mean 1.98; obs mean 1.59, median 1.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=38: fc mean 2.00; obs mean 2.79, median 2.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | description (2025-26 thin) |
+| 3–6 | n=55: fc mean 4.17; obs mean 5.67, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=11 **thin**: fc mean 4.49; obs mean 5.09, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=32: fc mean 4.04; obs mean 4.69, median 4.00 [2.75, 7.00], 10th–90th [2.00, 8.00] | description (2025-26 thin) |
+| 6–12 | n=30: fc mean 8.25; obs mean 8.20, median 7.00 [5.00, 11.50], 10th–90th [2.90, 15.00] | n=6 **thin**: fc mean 8.02; obs mean 7.17, median 7.00 [4.75, 9.25], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 8.61; obs mean 6.22, median 6.00 [5.00, 8.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=1 | none | n=1 | description (thin) |
 
 | span | big days |
@@ -4490,10 +4490,10 @@ H on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=451: withheld (private reports) | n=127: withheld (private reports) | n=204: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=14 **thin**: withheld (private reports) | n=50: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=40: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=17 **thin**: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=21: withheld (private reports) | n=4 | n=11 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=451: fc mean 0.12; obs mean 0.70, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=127: fc mean 0.08; obs mean 0.54, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=204: fc mean 0.09; obs mean 0.52, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.98; obs mean 3.68, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 2.00; obs mean 3.00, median 2.50 [1.25, 4.75], 10th–90th n/a (under 30) | n=50: fc mean 1.82; obs mean 3.52, median 3.50 [1.00, 5.75], 10th–90th [1.00, 7.10] | description (2025-26 thin) |
+| 3–6 | n=40: fc mean 4.19; obs mean 6.10, median 6.00 [3.75, 8.00], 10th–90th [2.90, 10.10] | n=6 **thin**: fc mean 3.96; obs mean 6.67, median 6.00 [5.25, 6.75], 10th–90th n/a (under 30) | n=17 **thin**: fc mean 4.37; obs mean 5.35, median 5.00 [4.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=21: fc mean 8.26; obs mean 9.76, median 9.00 [6.00, 14.00], 10th–90th n/a (under 30) | n=4 | n=11 **thin**: fc mean 8.81; obs mean 6.27, median 6.00 [3.50, 8.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | none | none | none | description (thin) |
 
 | span | big days |
@@ -4506,10 +4506,10 @@ N on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=427: withheld (private reports) | n=113: withheld (private reports) | n=197: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=52: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=53: withheld (private reports) | n=16 **thin**: withheld (private reports) | n=25: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=28: withheld (private reports) | n=6 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=427: fc mean 0.14; obs mean 0.64, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=113: fc mean 0.13; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=197: fc mean 0.12; obs mean 0.60, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.84; obs mean 3.35, median 3.00 [1.00, 5.00], 10th–90th [0.00, 6.00] | n=16 **thin**: fc mean 1.89; obs mean 2.38, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=52: fc mean 1.92; obs mean 3.13, median 2.00 [1.00, 5.25], 10th–90th [0.00, 7.00] | description (2025-26 thin) |
+| 3–6 | n=53: fc mean 4.29; obs mean 4.62, median 5.00 [2.00, 6.00], 10th–90th [1.00, 9.00] | n=16 **thin**: fc mean 4.37; obs mean 3.44, median 2.00 [1.00, 5.25], 10th–90th n/a (under 30) | n=25: fc mean 3.91; obs mean 3.92, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=28: fc mean 7.81; obs mean 7.68, median 7.00 [4.00, 9.25], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 8.92; obs mean 7.17, median 7.00 [4.75, 9.25], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 8.00; obs mean 7.00, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=4 | none | n=1 | description (thin) |
 
 | span | big days |
@@ -4522,10 +4522,10 @@ X on W1's rows (nearest cell):
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | 2020-21 and 2021-22 (description) | status |
 |---|---|---|---|---|
-| < 1 | n=428: withheld (private reports) | n=119: withheld (private reports) | n=203: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=104: withheld (private reports) | n=17 **thin**: withheld (private reports) | n=44: withheld (private reports) | description (2025-26 thin) |
-| 3–6 | n=45: withheld (private reports) | n=10 **thin**: withheld (private reports) | n=25: withheld (private reports) | description (2025-26 thin) |
-| 6–12 | n=25: withheld (private reports) | n=5 **thin**: withheld (private reports) | n=9 **thin**: withheld (private reports) | description (2025-26 thin) |
+| < 1 | n=428: fc mean 0.14; obs mean 0.59, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=119: fc mean 0.13; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=203: fc mean 0.14; obs mean 0.60, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=104: fc mean 1.87; obs mean 3.21, median 3.00 [1.00, 4.25], 10th–90th [1.00, 6.00] | n=17 **thin**: fc mean 1.97; obs mean 1.88, median 1.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=44: fc mean 1.89; obs mean 3.14, median 2.50 [1.00, 4.50], 10th–90th [0.30, 6.70] | description (2025-26 thin) |
+| 3–6 | n=45: fc mean 4.17; obs mean 6.04, median 6.00 [4.00, 8.00], 10th–90th [3.00, 9.00] | n=10 **thin**: fc mean 4.30; obs mean 5.60, median 5.50 [4.25, 6.75], 10th–90th n/a (under 30) | n=25: fc mean 3.75; obs mean 4.52, median 4.00 [2.00, 7.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
+| 6–12 | n=25: fc mean 7.75; obs mean 8.84, median 7.00 [5.00, 13.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.43; obs mean 7.20, median 7.00 [4.00, 10.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 7.69; obs mean 6.22, median 6.00 [5.00, 8.00], 10th–90th n/a (under 30) | description (2025-26 thin) |
 | >= 12 | n=1 | none | n=1 | description (thin) |
 
 | span | big days |
@@ -4635,18 +4635,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 393 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 202 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 393 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 202 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 44 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 25 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 40 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 25 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 23 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 19 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 393 | 1.3 | H 1.0, -0.4, 0.0, +0.77; N 0.8, -0.5, 0.0, +0.78; X 0.9, -0.5, 0.0, +0.79 |
+| all days | rule's cell | 2020-21 and 2021-22 | 202 | 1.1 | H 0.7, -0.3, 0.0, +0.72; N 0.8, -0.2, 0.0, +0.68; X 0.8, -0.3, 0.0, +0.70 |
+| all days | nearest cell | 2022-23 to 2025-26 | 393 | 1.3 | H 0.9, -0.5, 0.0, +0.78; N 0.8, -0.5, 0.0, +0.78; X 0.8, -0.5, 0.0, +0.79 |
+| all days | nearest cell | 2020-21 and 2021-22 | 202 | 1.1 | H 0.7, -0.4, 0.0, +0.71; N 0.8, -0.2, 0.0, +0.68; X 0.8, -0.3, 0.0, +0.70 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 44 | 6.5 | H 6.4, -0.1, 1.9, +0.48; N 5.0, -1.5, 2.2, +0.55; X 5.7, -0.8, 1.9, +0.58 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 25 | 5.2 | H 4.6, -0.6, 2.3, +0.64; N 4.8, -0.4, 1.4, +0.65; X 4.7, -0.5, 1.1, +0.75 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 40 | 6.8 | H 6.1, -0.8, 1.5, +0.53; N 5.3, -1.5, 2.4, +0.47; X 5.7, -1.1, 2.2, +0.58 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 25 | 5.2 | H 4.4, -0.8, 1.9, +0.70; N 4.8, -0.4, 1.4, +0.65; X 4.6, -0.6, 1.1, +0.77 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 23 | 8.3 | H 8.6, +0.4, 1.8, +0.39; N 6.6, -1.7, 4.0, +0.24; X 7.6, -0.7, 2.3, +0.37 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | 7.8 | H 7.5, -0.3, 3.0, -0.13; N 7.1, -0.7, 2.0, +0.43; X 7.3, -0.5, 1.3, +0.33 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 19 | 8.8 | H 8.4, -0.4, 1.5, +0.40; N 7.2, -1.6, 4.9, +0.04; X 7.8, -1.0, 3.1, +0.27 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | 7.8 | H 7.4, -0.4, 2.6, +0.30; N 7.1, -0.7, 2.0, +0.43; X 7.2, -0.6, 0.5, +0.38 |
 
 #### W2-quiet: Steamboat
 
@@ -4691,18 +4691,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 441 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 204 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 441 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 204 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 84 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 38 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 81 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 37 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 41 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 19 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 39 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 18 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 441 | 1.2 | H 1.1, -0.0, 0.0, +0.78; N 1.4, +0.2, 0.0, +0.74; X 1.3, +0.1, 0.0, +0.77 |
+| all days | rule's cell | 2020-21 and 2021-22 | 204 | 0.8 | H 0.8, +0.0, 0.0, +0.81; N 1.3, +0.6, 0.0, +0.69; X 1.1, +0.3, 0.1, +0.72 |
+| all days | nearest cell | 2022-23 to 2025-26 | 441 | 1.2 | H 1.0, -0.2, 0.0, +0.78; N 1.4, +0.2, 0.0, +0.74; X 1.2, +0.0, 0.0, +0.77 |
+| all days | nearest cell | 2020-21 and 2021-22 | 204 | 0.8 | H 0.7, -0.1, 0.0, +0.82; N 1.3, +0.6, 0.0, +0.69; X 1.0, +0.3, 0.0, +0.72 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 84 | 4.5 | H 5.1, +0.7, 1.4, +0.65; N 6.1, +1.7, 2.1, +0.47; X 5.6, +1.2, 1.8, +0.66 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 38 | 3.1 | H 3.7, +0.6, 1.1, +0.49; N 5.8, +2.8, 2.8, +0.44; X 4.8, +1.7, 1.7, +0.55 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 81 | 4.6 | H 4.7, +0.2, 1.4, +0.68; N 6.3, +1.7, 2.2, +0.45; X 5.5, +0.9, 1.8, +0.66 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 37 | 3.1 | H 3.1, +0.0, 1.4, +0.55; N 6.0, +2.9, 2.8, +0.45; X 4.5, +1.5, 1.7, +0.56 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 41 | 6.0 | H 7.7, +1.8, 1.7, +0.67; N 8.4, +2.5, 3.2, +0.46; X 8.1, +2.1, 2.4, +0.66 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 19 | 4.2 | H 5.7, +1.5, 2.5, +0.04; N 7.7, +3.5, 3.9, +0.27; X 6.7, +2.5, 2.6, +0.28 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 39 | 6.0 | H 7.2, +1.2, 2.1, +0.71; N 8.6, +2.6, 3.2, +0.49; X 7.9, +1.9, 2.2, +0.75 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 18 | 4.3 | H 4.7, +0.4, 1.9, +0.23; N 7.8, +3.5, 3.9, +0.23; X 6.3, +2.0, 2.1, +0.23 |
 
 #### W2-quiet: Arapahoe Basin
 
@@ -4747,17 +4747,17 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 444 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 219 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 444 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 219 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 50 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 21 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 42 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 20 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 14 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 444 | 0.9 | H 0.8, -0.0, 0.0, +0.78; N 0.8, -0.1, 0.0, +0.73; X 0.8, -0.1, 0.1, +0.77 |
+| all days | rule's cell | 2020-21 and 2021-22 | 219 | 0.6 | H 0.6, -0.0, 0.0, +0.74; N 0.7, +0.0, 0.0, +0.67; X 0.6, +0.0, 0.0, +0.73 |
+| all days | nearest cell | 2022-23 to 2025-26 | 444 | 0.9 | H 0.7, -0.2, 0.0, +0.77; N 0.8, -0.1, 0.0, +0.73; X 0.8, -0.1, 0.1, +0.76 |
+| all days | nearest cell | 2020-21 and 2021-22 | 219 | 0.6 | H 0.5, -0.1, 0.0, +0.75; N 0.7, +0.0, 0.0, +0.67; X 0.6, -0.0, 0.0, +0.73 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 50 | 3.6 | H 4.9, +1.3, 1.9, +0.46; N 4.4, +0.7, 1.8, +0.39; X 4.7, +1.0, 1.8, +0.54 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 21 | 2.7 | H 3.6, +0.9, 1.9, +0.23; N 3.6, +0.9, 1.5, +0.22; X 3.6, +0.9, 1.4, +0.30 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 42 | 3.9 | H 4.5, +0.6, 1.9, +0.49; N 4.9, +1.0, 2.1, +0.30; X 4.7, +0.8, 2.0, +0.50 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 20 | 2.7 | H 2.9, +0.2, 1.2, +0.28; N 3.7, +1.0, 1.5, +0.27; X 3.3, +0.6, 1.1, +0.31 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 14 | 5.4 | H 7.8, +2.4, 2.7, +0.58; N 7.6, +2.2, 4.0, +0.07; X 7.7, +2.3, 3.0, +0.41 |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 3 | – | – |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 13 | withheld (private reports) |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 13 | 5.6 | H 7.0, +1.4, 2.6, +0.44; N 7.9, +2.3, 4.5, -0.08; X 7.5, +1.8, 2.8, +0.29 |
 | either says 6"+ | nearest cell | 2020-21 and 2021-22 | 1 | – | – |
 
 #### W2-quiet: Copper Mountain
@@ -4803,17 +4803,17 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 486 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 197 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 486 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 197 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 50 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 14 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 49 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 13 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 18 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 486 | 0.9 | H 0.7, -0.2, 0.0, +0.78; N 0.7, -0.2, 0.0, +0.72; X 0.7, -0.2, 0.0, +0.77 |
+| all days | rule's cell | 2020-21 and 2021-22 | 197 | 0.7 | H 0.5, -0.2, 0.0, +0.83; N 0.5, -0.2, 0.0, +0.68; X 0.5, -0.2, 0.0, +0.81 |
+| all days | nearest cell | 2022-23 to 2025-26 | 486 | 0.9 | H 0.6, -0.3, 0.0, +0.78; N 0.7, -0.2, 0.0, +0.72; X 0.7, -0.2, 0.0, +0.76 |
+| all days | nearest cell | 2020-21 and 2021-22 | 197 | 0.7 | H 0.4, -0.3, 0.0, +0.82; N 0.5, -0.2, 0.0, +0.68; X 0.5, -0.2, 0.0, +0.80 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 50 | 4.3 | H 4.4, +0.2, 2.1, +0.25; N 4.4, +0.2, 2.0, +0.30; X 4.4, +0.2, 1.9, +0.35 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 14 | 3.4 | H 3.2, -0.1, 1.7, -0.09; N 3.1, -0.2, 1.7, +0.50; X 3.2, -0.2, 1.5, +0.28 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 49 | 4.3 | H 4.1, -0.3, 2.1, +0.24; N 4.5, +0.1, 2.0, +0.27; X 4.3, -0.1, 1.7, +0.34 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 13 | 3.5 | H 2.9, -0.5, 1.8, -0.02; N 3.4, -0.1, 1.7, +0.48; X 3.1, -0.3, 1.4, +0.27 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 18 | 5.2 | H 6.5, +1.3, 2.7, +0.30; N 6.4, +1.2, 2.4, +0.20; X 6.4, +1.3, 2.5, +0.45 |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 2 | – | – |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 18 | withheld (private reports) |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 18 | 5.2 | H 5.9, +0.8, 2.5, +0.27; N 6.4, +1.2, 2.4, +0.20; X 6.2, +1.0, 2.4, +0.48 |
 | either says 6"+ | nearest cell | 2020-21 and 2021-22 | 1 | – | – |
 
 #### W2-quiet: Pool: Colorado
@@ -4859,18 +4859,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 1371 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 620 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 1371 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 620 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 184 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 73 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 172 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 70 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 73 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 24 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 70 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 20 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 1371 | 1.0 | H 0.9, -0.1, 0.0, +0.78; N 1.0, -0.0, 0.0, +0.73; X 0.9, -0.1, 0.0, +0.77 |
+| all days | rule's cell | 2020-21 and 2021-22 | 620 | 0.7 | H 0.6, -0.1, 0.0, +0.79; N 0.8, +0.1, 0.0, +0.66; X 0.7, +0.0, 0.0, +0.74 |
+| all days | nearest cell | 2022-23 to 2025-26 | 1371 | 1.0 | H 0.8, -0.2, 0.0, +0.78; N 1.0, -0.0, 0.0, +0.73; X 0.9, -0.1, 0.0, +0.77 |
+| all days | nearest cell | 2020-21 and 2021-22 | 620 | 0.7 | H 0.5, -0.2, 0.0, +0.80; N 0.8, +0.1, 0.0, +0.66; X 0.7, -0.0, 0.0, +0.74 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 184 | 4.2 | H 4.9, +0.7, 1.7, +0.50; N 5.2, +1.0, 1.9, +0.40; X 5.0, +0.9, 1.8, +0.55 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 73 | 3.0 | H 3.6, +0.5, 1.6, +0.40; N 4.7, +1.7, 2.0, +0.30; X 4.1, +1.1, 1.5, +0.45 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 172 | 4.3 | H 4.5, +0.1, 1.8, +0.52; N 5.4, +1.1, 2.2, +0.35; X 5.0, +0.6, 1.8, +0.53 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 70 | 3.0 | H 3.0, -0.0, 1.4, +0.41; N 4.8, +1.8, 2.1, +0.30; X 3.9, +0.9, 1.4, +0.45 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 73 | 5.6 | H 7.4, +1.8, 2.5, +0.55; N 7.8, +2.1, 3.0, +0.32; X 7.6, +2.0, 2.4, +0.54 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 24 | 4.2 | H 6.0, +1.8, 2.7, +0.12; N 7.0, +2.7, 3.3, +0.24; X 6.5, +2.2, 2.5, +0.37 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 70 | 5.7 | H 6.9, +1.1, 2.2, +0.56; N 7.9, +2.2, 2.9, +0.32; X 7.4, +1.7, 2.5, +0.59 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 20 | 4.7 | H 4.9, +0.2, 1.9, +0.32; N 7.6, +3.0, 3.6, +0.03; X 6.3, +1.6, 2.1, +0.15 |
 
 #### W2-quiet: Grand Targhee
 
@@ -4915,18 +4915,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 340 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 201 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 340 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 201 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 40 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 28 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 39 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 28 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 18 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 13 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 16 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 11 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 340 | 1.2 | H 0.8, -0.4, 0.0, +0.73; N 0.9, -0.3, 0.0, +0.72; X 0.8, -0.3, 0.0, +0.75 |
+| all days | rule's cell | 2020-21 and 2021-22 | 201 | 1.1 | H 0.8, -0.4, 0.0, +0.69; N 1.1, -0.0, 0.0, +0.72; X 0.9, -0.2, 0.0, +0.70 |
+| all days | nearest cell | 2022-23 to 2025-26 | 340 | 1.2 | H 0.6, -0.5, 0.0, +0.75; N 0.9, -0.3, 0.0, +0.72; X 0.8, -0.4, 0.0, +0.76 |
+| all days | nearest cell | 2020-21 and 2021-22 | 201 | 1.1 | H 0.6, -0.5, 0.0, +0.71; N 1.1, -0.0, 0.0, +0.72; X 0.9, -0.3, 0.0, +0.70 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 40 | 5.2 | H 4.7, -0.5, 2.3, +0.31; N 5.1, -0.1, 2.2, +0.38; X 4.9, -0.3, 2.3, +0.41 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 28 | 5.5 | H 4.5, -1.0, 2.2, +0.35; N 5.9, +0.4, 2.2, +0.42; X 5.2, -0.3, 2.1, +0.37 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 39 | 5.2 | H 4.1, -1.2, 1.8, +0.34; N 5.3, +0.0, 2.2, +0.39; X 4.7, -0.6, 1.9, +0.51 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 28 | 5.5 | H 3.9, -1.6, 2.4, +0.33; N 5.9, +0.4, 2.2, +0.42; X 4.9, -0.6, 1.9, +0.39 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 18 | 7.0 | H 6.8, -0.2, 2.4, +0.31; N 6.9, -0.1, 3.1, +0.21; X 6.8, -0.2, 2.7, +0.36 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 13 | 6.6 | H 6.6, +0.0, 2.3, -0.06; N 7.5, +0.9, 3.5, +0.50; X 7.1, +0.4, 2.6, -0.02 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 16 | 7.3 | H 5.9, -1.4, 2.0, +0.31; N 7.4, +0.1, 3.5, +0.16; X 6.7, -0.6, 2.3, +0.42 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 11 | 6.7 | H 5.8, -0.9, 2.4, -0.14; N 8.0, +1.2, 3.6, +0.59; X 6.9, +0.2, 3.0, +0.11 |
 
 #### W2-quiet: Aspen Snowmass
 
@@ -4953,12 +4953,12 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 455 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 217 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 45 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 14 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 15 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 7 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 455 | 0.9 | H 0.8, -0.2, 0.0, +0.78; N 0.5, -0.4, 0.0, +0.74; X 0.7, -0.3, 0.0, +0.77 |
+| all days | rule's cell | 2020-21 and 2021-22 | 217 | 0.8 | H 0.6, -0.2, 0.0, +0.70; N 0.5, -0.3, 0.0, +0.74; X 0.6, -0.2, 0.0, +0.71 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 45 | 5.0 | H 5.3, +0.4, 2.1, +0.19; N 3.8, -1.1, 2.2, +0.26; X 4.6, -0.4, 1.9, +0.28 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 14 | 6.4 | H 5.9, -0.6, 2.5, +0.46; N 4.8, -1.7, 1.9, +0.63; X 5.3, -1.1, 2.5, +0.58 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 15 | 5.7 | H 8.6, +2.8, 4.9, +0.33; N 5.5, -0.3, 1.7, +0.65; X 7.0, +1.3, 2.8, +0.35 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 7 | 7.7 | H 8.3, +0.6, 2.6, +0.53; N 6.4, -1.3, 1.5, +0.73; X 7.4, -0.3, 1.3, +0.78 |
 
 #### W2-quiet: Winter Park
 
@@ -5003,17 +5003,17 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 513 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 236 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 513 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 236 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 54 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 25 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 48 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 20 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 13 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 513 | 1.3 | H 0.7, -0.5, 0.0, +0.80; N 0.8, -0.5, 0.0, +0.70; X 0.7, -0.5, 0.0, +0.78 |
+| all days | rule's cell | 2020-21 and 2021-22 | 236 | 1.0 | H 0.6, -0.4, 0.0, +0.78; N 0.6, -0.4, 0.0, +0.63; X 0.6, -0.4, 0.0, +0.74 |
+| all days | nearest cell | 2022-23 to 2025-26 | 513 | 1.3 | H 0.6, -0.7, 0.0, +0.79; N 0.8, -0.5, 0.0, +0.70; X 0.7, -0.6, 0.0, +0.78 |
+| all days | nearest cell | 2020-21 and 2021-22 | 236 | 1.0 | H 0.4, -0.6, 0.0, +0.77; N 0.6, -0.4, 0.0, +0.63; X 0.5, -0.5, 0.0, +0.73 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 54 | 5.2 | H 4.3, -0.9, 2.0, +0.45; N 4.6, -0.6, 2.0, +0.34; X 4.4, -0.8, 1.7, +0.51 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 25 | 4.1 | H 3.7, -0.4, 2.4, +0.11; N 3.2, -0.9, 2.0, -0.10; X 3.4, -0.7, 1.4, +0.17 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 48 | 5.4 | H 3.5, -1.9, 1.6, +0.45; N 4.9, -0.4, 2.0, +0.34; X 4.2, -1.2, 1.7, +0.48 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 20 | 4.0 | H 2.9, -1.0, 1.3, +0.19; N 3.5, -0.5, 1.9, -0.01; X 3.2, -0.7, 1.2, +0.30 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 13 | 7.5 | H 6.7, -0.8, 3.6, +0.44; N 8.1, +0.6, 3.0, -0.02; X 7.4, -0.1, 2.5, +0.35 |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 4 | – | – |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 12 | withheld (private reports) |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 12 | 7.4 | H 5.3, -2.2, 2.8, +0.35; N 8.3, +0.9, 3.4, +0.04; X 6.8, -0.6, 2.8, +0.27 |
 | either says 6"+ | nearest cell | 2020-21 and 2021-22 | 3 | – | – |
 
 ### W2, eve: all mornings (a description: the report's first 6 or 7 h are in neither forecast)
@@ -5117,18 +5117,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 560 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 261 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 560 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 261 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 133 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 59 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 120 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 59 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 78 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 30 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 71 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 27 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 560 | 3.0 | H 1.9, -1.1, 0.4, +0.84; N 1.7, -1.3, 0.6, +0.85; X 1.8, -1.2, 0.5, +0.86 |
+| all days | rule's cell | 2020-21 and 2021-22 | 261 | 2.7 | H 1.4, -1.3, 0.0, +0.83; N 1.5, -1.3, 0.3, +0.81; X 1.4, -1.3, 0.2, +0.83 |
+| all days | nearest cell | 2022-23 to 2025-26 | 560 | 3.0 | H 1.7, -1.3, 0.5, +0.85; N 1.7, -1.3, 0.6, +0.85; X 1.7, -1.3, 0.5, +0.86 |
+| all days | nearest cell | 2020-21 and 2021-22 | 261 | 2.7 | H 1.3, -1.4, 0.0, +0.83; N 1.5, -1.3, 0.3, +0.81; X 1.4, -1.3, 0.2, +0.83 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 133 | 8.3 | H 6.6, -1.6, 2.7, +0.43; N 5.6, -2.7, 2.9, +0.50; X 6.1, -2.2, 2.3, +0.51 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 59 | 9.0 | H 5.3, -3.7, 3.0, +0.39; N 5.3, -3.7, 2.4, +0.52; X 5.3, -3.7, 2.6, +0.54 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 120 | 8.7 | H 6.4, -2.3, 2.8, +0.47; N 6.0, -2.7, 3.0, +0.45; X 6.2, -2.5, 2.7, +0.52 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 59 | 9.0 | H 5.0, -4.0, 2.8, +0.40; N 5.3, -3.7, 2.4, +0.52; X 5.1, -3.9, 2.7, +0.54 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 78 | 9.8 | H 8.7, -1.1, 2.7, +0.31; N 7.1, -2.7, 3.2, +0.36; X 7.9, -1.9, 2.4, +0.41 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 30 | 11.5 | H 7.2, -4.3, 4.1, -0.11; N 6.9, -4.6, 4.1, +0.18; X 7.1, -4.4, 4.5, +0.03 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 71 | 10.2 | H 8.2, -1.9, 3.1, +0.37; N 7.5, -2.6, 3.5, +0.31; X 7.9, -2.3, 2.9, +0.42 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 27 | 11.6 | H 7.0, -4.6, 3.7, -0.11; N 7.2, -4.4, 4.0, +0.16; X 7.1, -4.5, 4.0, -0.03 |
 
 #### W2-all: Steamboat
 
@@ -5173,18 +5173,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 572 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 265 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 572 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 265 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 161 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 70 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 156 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 69 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 84 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 36 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 82 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 35 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 572 | 2.1 | H 1.7, -0.4, 0.1, +0.85; N 2.2, +0.1, 0.4, +0.82; X 2.0, -0.1, 0.3, +0.84 |
+| all days | rule's cell | 2020-21 and 2021-22 | 265 | 1.8 | H 1.3, -0.5, 0.0, +0.86; N 2.1, +0.3, 0.3, +0.78; X 1.7, -0.1, 0.2, +0.82 |
+| all days | nearest cell | 2022-23 to 2025-26 | 572 | 2.1 | H 1.5, -0.6, 0.1, +0.85; N 2.2, +0.1, 0.4, +0.82; X 1.9, -0.2, 0.3, +0.84 |
+| all days | nearest cell | 2020-21 and 2021-22 | 265 | 1.8 | H 1.1, -0.7, 0.0, +0.86; N 2.1, +0.3, 0.3, +0.78; X 1.6, -0.2, 0.2, +0.82 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 161 | 5.7 | H 5.4, -0.2, 1.7, +0.59; N 6.8, +1.1, 2.0, +0.52; X 6.1, +0.4, 1.8, +0.63 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 70 | 5.0 | H 4.2, -0.8, 1.9, +0.49; N 6.5, +1.5, 2.3, +0.45; X 5.4, +0.3, 1.7, +0.52 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 156 | 5.8 | H 4.9, -0.9, 1.9, +0.61; N 6.9, +1.1, 2.2, +0.48; X 5.9, +0.1, 1.8, +0.61 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 69 | 5.1 | H 3.7, -1.4, 2.0, +0.51; N 6.6, +1.5, 2.5, +0.42; X 5.1, +0.0, 1.7, +0.53 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 84 | 7.3 | H 7.9, +0.6, 1.9, +0.51; N 9.4, +2.1, 3.3, +0.35; X 8.6, +1.4, 2.4, +0.51 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 36 | 6.2 | H 6.2, +0.0, 2.7, +0.40; N 8.8, +2.6, 3.2, +0.51; X 7.5, +1.3, 2.3, +0.54 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 82 | 7.3 | H 7.2, -0.2, 2.2, +0.52; N 9.5, +2.1, 3.2, +0.35; X 8.3, +1.0, 2.1, +0.54 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 35 | 6.3 | H 5.4, -1.0, 2.8, +0.45; N 8.9, +2.6, 3.1, +0.49; X 7.1, +0.8, 1.9, +0.56 |
 
 #### W2-all: Arapahoe Basin
 
@@ -5229,18 +5229,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 544 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 544 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 92 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 44 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 81 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 42 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 27 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 11 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 21 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 544 | 1.3 | H 1.1, -0.2, 0.2, +0.80; N 1.1, -0.2, 0.2, +0.76; X 1.1, -0.2, 0.2, +0.79 |
+| all days | rule's cell | 2020-21 and 2021-22 | 272 | 1.0 | H 1.1, +0.0, 0.1, +0.78; N 1.1, +0.1, 0.2, +0.73; X 1.1, +0.1, 0.1, +0.77 |
+| all days | nearest cell | 2022-23 to 2025-26 | 544 | 1.3 | H 0.9, -0.4, 0.1, +0.79; N 1.1, -0.2, 0.2, +0.76; X 1.0, -0.3, 0.2, +0.79 |
+| all days | nearest cell | 2020-21 and 2021-22 | 272 | 1.0 | H 0.9, -0.2, 0.1, +0.78; N 1.1, +0.1, 0.2, +0.73; X 1.0, -0.0, 0.1, +0.77 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 92 | 4.2 | H 4.8, +0.6, 1.9, +0.42; N 4.4, +0.1, 1.6, +0.41; X 4.6, +0.3, 1.8, +0.52 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 44 | 3.7 | H 4.6, +1.0, 1.8, +0.41; N 4.6, +1.0, 1.5, +0.33; X 4.6, +1.0, 1.6, +0.46 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 81 | 4.5 | H 4.2, -0.2, 2.0, +0.41; N 4.7, +0.2, 1.9, +0.38; X 4.5, -0.0, 1.9, +0.48 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 42 | 3.7 | H 3.9, +0.1, 1.4, +0.38; N 4.8, +1.0, 1.5, +0.33; X 4.3, +0.6, 1.4, +0.45 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 27 | 6.6 | H 7.5, +0.9, 2.4, +0.36; N 6.9, +0.3, 2.5, +0.24; X 7.2, +0.6, 2.2, +0.38 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 11 | 5.0 | H 8.5, +3.5, 3.1, +0.31; N 7.1, +2.1, 1.5, +0.58; X 7.8, +2.8, 1.9, +0.54 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 21 | 6.9 | H 6.9, +0.0, 2.6, +0.37; N 7.6, +0.7, 3.5, +0.14; X 7.2, +0.4, 2.7, +0.29 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | 5.6 | H 7.1, +1.5, 2.2, +0.34; N 8.1, +2.5, 1.5, +0.55; X 7.6, +2.0, 1.4, +0.47 |
 
 #### W2-all: Copper Mountain
 
@@ -5285,18 +5285,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 597 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 246 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 597 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 246 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 96 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 35 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 95 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 34 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 32 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 31 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 6 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 597 | 1.5 | H 1.0, -0.4, 0.1, +0.82; N 1.0, -0.5, 0.2, +0.78; X 1.0, -0.4, 0.2, +0.81 |
+| all days | rule's cell | 2020-21 and 2021-22 | 246 | 1.2 | H 1.0, -0.2, 0.0, +0.86; N 0.8, -0.3, 0.1, +0.76; X 0.9, -0.3, 0.1, +0.85 |
+| all days | nearest cell | 2022-23 to 2025-26 | 597 | 1.5 | H 0.9, -0.5, 0.1, +0.82; N 1.0, -0.5, 0.2, +0.78; X 1.0, -0.5, 0.2, +0.81 |
+| all days | nearest cell | 2020-21 and 2021-22 | 246 | 1.2 | H 0.9, -0.3, 0.1, +0.85; N 0.8, -0.3, 0.1, +0.76; X 0.9, -0.3, 0.1, +0.85 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 96 | 5.2 | H 4.6, -0.5, 2.0, +0.32; N 4.5, -0.7, 2.4, +0.38; X 4.6, -0.6, 1.9, +0.43 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 35 | 4.1 | H 4.7, +0.6, 1.6, +0.35; N 3.6, -0.5, 1.5, +0.60; X 4.2, +0.0, 0.9, +0.55 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 95 | 5.2 | H 4.3, -1.0, 2.0, +0.32; N 4.5, -0.7, 2.4, +0.38; X 4.4, -0.8, 1.7, +0.44 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 34 | 4.1 | H 4.3, +0.2, 1.6, +0.37; N 3.7, -0.4, 1.5, +0.62; X 4.0, -0.1, 1.3, +0.58 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 32 | 6.9 | H 6.8, -0.1, 2.2, +0.31; N 6.7, -0.2, 2.7, +0.18; X 6.8, -0.1, 2.2, +0.37 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | 5.9 | H 8.2, +2.3, 3.0, +0.21; N 5.3, -0.6, 1.5, +0.72; X 6.7, +0.9, 1.7, +0.75 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 31 | 6.8 | H 6.3, -0.5, 2.1, +0.36; N 6.7, -0.1, 2.6, +0.21; X 6.5, -0.3, 2.2, +0.45 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 6 | 7.0 | H 8.0, +1.0, 2.8, +0.09; N 6.1, -0.9, 1.9, +0.62; X 7.0, +0.0, 2.5, +0.88 |
 
 #### W2-all: Pool: Colorado
 
@@ -5341,18 +5341,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 1713 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 783 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 1713 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 783 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 349 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 149 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 332 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 145 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 143 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 56 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 134 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 50 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 1713 | 1.6 | H 1.3, -0.3, 0.1, +0.82; N 1.4, -0.2, 0.3, +0.79; X 1.4, -0.3, 0.2, +0.82 |
+| all days | rule's cell | 2020-21 and 2021-22 | 783 | 1.3 | H 1.1, -0.2, 0.0, +0.83; N 1.4, +0.0, 0.2, +0.75; X 1.2, -0.1, 0.2, +0.81 |
+| all days | nearest cell | 2022-23 to 2025-26 | 1713 | 1.6 | H 1.1, -0.5, 0.1, +0.82; N 1.4, -0.2, 0.3, +0.79; X 1.3, -0.3, 0.2, +0.82 |
+| all days | nearest cell | 2020-21 and 2021-22 | 783 | 1.3 | H 1.0, -0.4, 0.0, +0.83; N 1.4, +0.0, 0.2, +0.75; X 1.2, -0.2, 0.2, +0.81 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 349 | 5.2 | H 5.0, -0.1, 1.8, +0.48; N 5.5, +0.3, 1.9, +0.47; X 5.3, +0.1, 1.8, +0.56 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 149 | 4.4 | H 4.4, +0.0, 1.8, +0.43; N 5.3, +0.9, 1.7, +0.44; X 4.9, +0.4, 1.6, +0.52 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 332 | 5.3 | H 4.6, -0.8, 2.0, +0.48; N 5.7, +0.4, 2.1, +0.44; X 5.1, -0.2, 1.8, +0.54 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 145 | 4.5 | H 3.9, -0.6, 1.8, +0.44; N 5.4, +0.9, 1.8, +0.42; X 4.6, +0.2, 1.5, +0.52 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 143 | 7.1 | H 7.6, +0.5, 2.2, +0.44; N 8.3, +1.2, 3.0, +0.31; X 7.9, +0.9, 2.3, +0.45 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 56 | 5.9 | H 7.0, +1.1, 2.9, +0.34; N 7.9, +2.0, 2.7, +0.51; X 7.4, +1.5, 2.2, +0.57 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 134 | 7.1 | H 6.9, -0.2, 2.2, +0.46; N 8.5, +1.4, 2.9, +0.31; X 7.7, +0.6, 2.2, +0.48 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 50 | 6.3 | H 6.0, -0.3, 2.6, +0.40; N 8.4, +2.1, 2.8, +0.47; X 7.2, +0.9, 1.8, +0.57 |
 
 #### W2-all: Grand Targhee
 
@@ -5397,18 +5397,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 484 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 263 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 484 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 263 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 113 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 63 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 110 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 62 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 58 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 35 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 54 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 29 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 484 | 2.6 | H 1.5, -1.0, 0.5, +0.83; N 1.8, -0.8, 0.5, +0.82; X 1.6, -0.9, 0.5, +0.84 |
+| all days | rule's cell | 2020-21 and 2021-22 | 263 | 2.4 | H 1.3, -1.1, 0.0, +0.81; N 1.7, -0.6, 0.3, +0.81; X 1.5, -0.9, 0.2, +0.81 |
+| all days | nearest cell | 2022-23 to 2025-26 | 484 | 2.6 | H 1.3, -1.3, 0.5, +0.83; N 1.8, -0.8, 0.5, +0.82; X 1.5, -1.0, 0.5, +0.84 |
+| all days | nearest cell | 2020-21 and 2021-22 | 263 | 2.4 | H 1.1, -1.3, 0.0, +0.81; N 1.7, -0.6, 0.3, +0.81; X 1.4, -1.0, 0.2, +0.81 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 113 | 7.1 | H 5.4, -1.7, 2.4, +0.48; N 5.9, -1.2, 2.4, +0.50; X 5.6, -1.4, 2.3, +0.55 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 63 | 7.3 | H 4.8, -2.6, 3.0, +0.36; N 6.1, -1.2, 2.6, +0.40; X 5.4, -1.9, 2.6, +0.42 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 110 | 7.2 | H 4.7, -2.5, 2.6, +0.49; N 6.0, -1.2, 2.4, +0.48; X 5.3, -1.8, 2.0, +0.56 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 62 | 7.3 | H 4.2, -3.2, 3.4, +0.34; N 6.2, -1.2, 2.5, +0.41; X 5.2, -2.2, 3.0, +0.42 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 58 | 9.2 | H 7.7, -1.5, 2.7, +0.32; N 7.9, -1.3, 3.1, +0.34; X 7.8, -1.4, 2.5, +0.40 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 35 | 8.4 | H 6.3, -2.1, 3.6, +0.19; N 7.6, -0.8, 3.3, +0.52; X 6.9, -1.5, 3.5, +0.36 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 54 | 9.3 | H 6.8, -2.5, 2.9, +0.29; N 8.2, -1.1, 3.2, +0.35; X 7.5, -1.8, 2.8, +0.42 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 29 | 8.7 | H 5.4, -3.3, 5.5, +0.11; N 8.3, -0.5, 3.4, +0.53; X 6.8, -1.9, 3.8, +0.36 |
 
 #### W2-all: Aspen Snowmass
 
@@ -5435,12 +5435,12 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 570 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 272 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 104 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 42 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 39 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 19 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 570 | 1.7 | H 1.3, -0.4, 0.0, +0.84; N 0.9, -0.8, 0.0, +0.82; X 1.1, -0.6, 0.1, +0.84 |
+| all days | rule's cell | 2020-21 and 2021-22 | 272 | 1.8 | H 1.3, -0.5, 0.0, +0.81; N 1.0, -0.8, 0.0, +0.82; X 1.2, -0.6, 0.1, +0.82 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 104 | 6.0 | H 5.9, -0.1, 2.4, +0.32; N 4.0, -2.0, 2.4, +0.38; X 4.9, -1.0, 2.0, +0.40 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 42 | 7.3 | H 6.8, -0.5, 2.7, +0.42; N 4.9, -2.3, 2.0, +0.65; X 5.8, -1.4, 2.6, +0.54 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 39 | 7.2 | H 9.4, +2.2, 4.4, +0.46; N 5.6, -1.6, 1.7, +0.68; X 7.5, +0.3, 2.0, +0.62 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 19 | 8.9 | H 10.7, +1.7, 3.0, +0.44; N 6.9, -2.0, 1.6, +0.65; X 8.8, -0.2, 1.6, +0.63 |
 
 #### W2-all: Winter Park
 
@@ -5485,18 +5485,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 603 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 282 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 603 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 282 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 89 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 43 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 78 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 34 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 25 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 12 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 20 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 603 | 1.8 | H 0.9, -0.9, 0.1, +0.82; N 1.0, -0.9, 0.2, +0.75; X 1.0, -0.9, 0.2, +0.82 |
+| all days | rule's cell | 2020-21 and 2021-22 | 282 | 1.6 | H 0.9, -0.7, 0.0, +0.79; N 0.9, -0.7, 0.2, +0.66; X 0.9, -0.7, 0.1, +0.76 |
+| all days | nearest cell | 2022-23 to 2025-26 | 603 | 1.8 | H 0.7, -1.1, 0.0, +0.81; N 1.0, -0.9, 0.2, +0.75; X 0.8, -1.0, 0.2, +0.81 |
+| all days | nearest cell | 2020-21 and 2021-22 | 282 | 1.6 | H 0.7, -0.9, 0.0, +0.79; N 0.9, -0.7, 0.2, +0.66; X 0.8, -0.8, 0.1, +0.75 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 89 | 6.4 | H 4.4, -2.1, 2.2, +0.45; N 4.4, -2.0, 2.8, +0.26; X 4.4, -2.0, 2.3, +0.43 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 43 | 5.2 | H 4.3, -0.8, 2.4, +0.25; N 3.8, -1.4, 2.4, +0.00; X 4.0, -1.1, 1.4, +0.20 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 78 | 6.8 | H 3.6, -3.2, 2.7, +0.39; N 4.8, -2.0, 2.9, +0.18; X 4.2, -2.6, 2.3, +0.32 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 34 | 4.9 | H 3.5, -1.4, 1.6, +0.28; N 4.2, -0.6, 2.0, +0.18; X 3.9, -1.0, 1.6, +0.37 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 25 | 9.0 | H 6.4, -2.5, 3.4, +0.55; N 7.0, -2.0, 4.3, -0.16; X 6.7, -2.3, 3.1, +0.34 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 12 | 6.2 | H 6.7, +0.4, 1.4, +0.14; N 6.0, -0.3, 2.6, +0.22; X 6.3, +0.1, 1.0, +0.22 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 20 | 8.3 | H 5.2, -3.2, 3.3, +0.57; N 7.8, -0.6, 4.2, +0.06; X 6.5, -1.9, 2.8, +0.48 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | 6.3 | H 5.3, -1.0, 2.9, -0.05; N 6.7, +0.4, 2.8, +0.33; X 6.0, -0.3, 2.4, +0.21 |
 
 ### W3, overnight (00Z to the report; N 18 h older than H): quiet days (a description, never a reading)
 
@@ -5599,14 +5599,14 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 344 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 176 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 344 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 176 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 15 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 14 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 344 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N 0.4, -0.4, 0.0, +0.69; X 0.4, -0.5, 0.0, +0.74 |
+| all days | rule's cell | 2020-21 and 2021-22 | 176 | 0.6 | H 0.3, -0.3, 0.0, +0.65; N 0.4, -0.3, 0.0, +0.52; X 0.3, -0.3, 0.0, +0.56 |
+| all days | nearest cell | 2022-23 to 2025-26 | 344 | 0.8 | H 0.3, -0.5, 0.0, +0.71; N 0.4, -0.4, 0.0, +0.69; X 0.4, -0.5, 0.0, +0.74 |
+| all days | nearest cell | 2020-21 and 2021-22 | 176 | 0.6 | H 0.3, -0.4, 0.0, +0.67; N 0.4, -0.3, 0.0, +0.52; X 0.3, -0.3, 0.0, +0.56 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 15 | 6.0 | H 4.9, -1.1, 1.4, +0.68; N 4.3, -1.7, 2.1, +0.57; X 4.6, -1.4, 1.4, +0.73 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 9 | 4.7 | H 3.8, -0.9, 2.7, +0.17; N 3.5, -1.2, 1.8, +0.14; X 3.6, -1.1, 1.4, +0.17 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 14 | 6.3 | H 4.7, -1.5, 1.4, +0.71; N 4.5, -1.8, 2.1, +0.48; X 4.6, -1.7, 1.5, +0.70 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 9 | 4.7 | H 3.3, -1.4, 3.0, +0.17; N 3.5, -1.2, 1.8, +0.14; X 3.4, -1.3, 1.4, +0.35 |
 | either says 6"+ | rule's cell | 2022-23 to 2025-26 | 4 | – | – |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 2 | – | – |
 | either says 6"+ | nearest cell | 2022-23 to 2025-26 | 3 | – | – |
@@ -5655,18 +5655,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 387 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 188 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 387 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 188 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 41 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 24 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 41 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 24 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 17 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 17 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 387 | 0.7 | H 0.5, -0.2, 0.0, +0.69; N 0.8, +0.0, 0.0, +0.63; X 0.7, -0.1, 0.0, +0.65 |
+| all days | rule's cell | 2020-21 and 2021-22 | 188 | 0.5 | H 0.4, -0.2, 0.0, +0.74; N 0.9, +0.4, 0.0, +0.61; X 0.7, +0.1, 0.0, +0.66 |
+| all days | nearest cell | 2022-23 to 2025-26 | 387 | 0.7 | H 0.5, -0.3, 0.0, +0.69; N 0.8, +0.0, 0.0, +0.63; X 0.6, -0.1, 0.0, +0.66 |
+| all days | nearest cell | 2020-21 and 2021-22 | 188 | 0.5 | H 0.3, -0.2, 0.0, +0.76; N 0.9, +0.4, 0.0, +0.61; X 0.6, +0.1, 0.0, +0.66 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 41 | 4.0 | H 4.3, +0.3, 1.6, +0.54; N 5.3, +1.2, 1.8, +0.28; X 4.8, +0.8, 1.4, +0.53 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 24 | 2.8 | H 2.6, -0.2, 1.4, +0.52; N 5.3, +2.4, 2.3, +0.37; X 3.9, +1.1, 1.8, +0.57 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 41 | 4.0 | H 4.0, -0.1, 1.6, +0.54; N 5.3, +1.2, 1.8, +0.28; X 4.6, +0.6, 1.6, +0.50 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 24 | 2.8 | H 2.2, -0.6, 1.5, +0.55; N 5.3, +2.4, 2.3, +0.37; X 3.7, +0.9, 1.6, +0.59 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 17 | 6.0 | H 6.8, +0.8, 1.6, +0.71; N 7.3, +1.3, 3.1, +0.46; X 7.0, +1.0, 2.0, +0.59 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | 4.2 | H 3.3, -0.9, 1.0, +0.46; N 7.3, +3.0, 2.6, -0.20; X 5.3, +1.1, 1.6, +0.44 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 17 | 5.5 | H 6.5, +0.9, 1.7, +0.66; N 7.2, +1.7, 2.4, +0.64; X 6.8, +1.3, 2.2, +0.69 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | 4.2 | H 2.8, -1.4, 1.0, +0.64; N 7.3, +3.0, 2.6, -0.20; X 5.0, +0.8, 1.0, +0.51 |
 
 #### W3: Arapahoe Basin
 
@@ -5711,15 +5711,15 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 384 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 196 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 384 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 196 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 18 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 10 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 15 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 5 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 384 | 0.6 | H 0.4, -0.2, 0.0, +0.74; N 0.4, -0.2, 0.0, +0.66; X 0.4, -0.2, 0.0, +0.71 |
+| all days | rule's cell | 2020-21 and 2021-22 | 196 | 0.5 | H 0.3, -0.2, 0.0, +0.67; N 0.4, -0.1, 0.0, +0.55; X 0.4, -0.1, 0.0, +0.65 |
+| all days | nearest cell | 2022-23 to 2025-26 | 384 | 0.6 | H 0.3, -0.3, 0.0, +0.74; N 0.4, -0.2, 0.0, +0.66; X 0.4, -0.3, 0.0, +0.71 |
+| all days | nearest cell | 2020-21 and 2021-22 | 196 | 0.5 | H 0.2, -0.2, 0.0, +0.68; N 0.4, -0.1, 0.0, +0.55; X 0.3, -0.1, 0.0, +0.65 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 18 | 3.6 | H 4.3, +0.8, 1.3, +0.48; N 3.4, -0.2, 1.7, +0.23; X 3.9, +0.3, 1.8, +0.46 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 10 | 3.1 | H 3.2, +0.1, 1.8, -0.14; N 3.4, +0.3, 1.1, +0.40; X 3.3, +0.2, 1.4, +0.12 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 15 | 3.9 | H 3.9, +0.1, 1.2, +0.51; N 3.8, -0.1, 2.6, +0.10; X 3.9, +0.0, 1.8, +0.47 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 9 | 3.0 | H 2.6, -0.4, 2.0, -0.14; N 3.7, +0.7, 0.7, +0.59; X 3.1, +0.1, 1.2, +0.29 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 5 | 5.6 | H 6.7, +1.1, 3.7, +0.30; N 5.5, -0.1, 1.7, -0.10; X 6.1, +0.5, 2.2, +0.30 |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 0 | – | – |
 | either says 6"+ | nearest cell | 2022-23 to 2025-26 | 4 | – | – |
 | either says 6"+ | nearest cell | 2020-21 and 2021-22 | 0 | – | – |
@@ -5767,14 +5767,14 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 428 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 176 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 428 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 176 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 19 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 7 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 18 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 7 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 428 | 0.6 | H 0.3, -0.2, 0.0, +0.70; N 0.4, -0.2, 0.0, +0.62; X 0.4, -0.2, 0.0, +0.68 |
+| all days | rule's cell | 2020-21 and 2021-22 | 176 | 0.5 | H 0.3, -0.2, 0.0, +0.67; N 0.3, -0.2, 0.0, +0.59; X 0.3, -0.2, 0.0, +0.67 |
+| all days | nearest cell | 2022-23 to 2025-26 | 428 | 0.6 | H 0.3, -0.3, 0.0, +0.70; N 0.4, -0.2, 0.0, +0.62; X 0.3, -0.2, 0.0, +0.67 |
+| all days | nearest cell | 2020-21 and 2021-22 | 176 | 0.5 | H 0.3, -0.3, 0.0, +0.66; N 0.3, -0.2, 0.0, +0.59; X 0.3, -0.2, 0.0, +0.67 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 19 | 3.8 | H 3.9, +0.1, 2.6, +0.02; N 4.2, +0.5, 2.3, +0.30; X 4.1, +0.3, 2.8, +0.16 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 7 | 4.3 | H 3.3, -1.0, 3.0, -0.33; N 3.4, -0.9, 1.7, -0.12; X 3.3, -1.0, 2.3, -0.80 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 18 | 3.9 | H 3.7, -0.3, 2.2, +0.06; N 4.4, +0.4, 2.4, +0.22; X 4.0, +0.1, 2.5, +0.14 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 7 | 4.3 | H 2.9, -1.4, 3.0, -0.38; N 3.4, -0.9, 1.7, -0.12; X 3.1, -1.1, 2.3, -0.80 |
 | either says 6"+ | rule's cell | 2022-23 to 2025-26 | 3 | – | – |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 0 | – | – |
 | either says 6"+ | nearest cell | 2022-23 to 2025-26 | 3 | – | – |
@@ -5823,18 +5823,18 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 1199 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 560 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 1199 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 560 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 78 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 41 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 74 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 40 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 25 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 24 | withheld (private reports) |
-| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 1199 | 0.6 | H 0.4, -0.2, 0.0, +0.71; N 0.5, -0.1, 0.0, +0.63; X 0.5, -0.2, 0.0, +0.68 |
+| all days | rule's cell | 2020-21 and 2021-22 | 560 | 0.5 | H 0.3, -0.2, 0.0, +0.69; N 0.6, +0.0, 0.0, +0.57; X 0.4, -0.1, 0.0, +0.65 |
+| all days | nearest cell | 2022-23 to 2025-26 | 1199 | 0.6 | H 0.4, -0.3, 0.0, +0.71; N 0.5, -0.1, 0.0, +0.63; X 0.4, -0.2, 0.0, +0.68 |
+| all days | nearest cell | 2020-21 and 2021-22 | 560 | 0.5 | H 0.3, -0.2, 0.0, +0.70; N 0.6, +0.0, 0.0, +0.57; X 0.4, -0.1, 0.0, +0.65 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 78 | 3.9 | H 4.2, +0.3, 1.7, +0.39; N 4.6, +0.7, 1.9, +0.26; X 4.4, +0.5, 1.8, +0.44 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 41 | 3.1 | H 2.9, -0.3, 1.5, +0.34; N 4.5, +1.4, 1.9, +0.14; X 3.7, +0.5, 1.6, +0.30 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 74 | 4.0 | H 3.9, -0.1, 1.6, +0.44; N 4.8, +0.8, 2.0, +0.21; X 4.3, +0.3, 1.8, +0.42 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 40 | 3.1 | H 2.4, -0.7, 1.6, +0.36; N 4.6, +1.5, 1.9, +0.17; X 3.5, +0.4, 1.6, +0.34 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 25 | 5.6 | H 6.8, +1.2, 1.9, +0.62; N 6.9, +1.2, 3.1, +0.38; X 6.8, +1.2, 2.4, +0.58 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 9 | 4.2 | H 3.3, -0.9, 1.0, +0.46; N 7.3, +3.0, 2.6, -0.20; X 5.3, +1.1, 1.6, +0.44 |
+| either says 6"+ | nearest cell | 2022-23 to 2025-26 | 24 | 5.5 | H 6.3, +0.9, 1.8, +0.63; N 7.0, +1.5, 2.8, +0.52; X 6.6, +1.2, 2.3, +0.70 |
+| either says 6"+ | nearest cell | 2020-21 and 2021-22 | 9 | 4.2 | H 2.8, -1.4, 1.0, +0.64; N 7.3, +3.0, 2.6, -0.20; X 5.0, +0.8, 1.0, +0.51 |
 
 #### W3: Grand Targhee
 
@@ -5879,14 +5879,14 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 303 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 180 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 303 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 180 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 17 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 15 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 15 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 15 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 303 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N 0.4, -0.4, 0.0, +0.62; X 0.4, -0.4, 0.0, +0.71 |
+| all days | rule's cell | 2020-21 and 2021-22 | 180 | 0.7 | H 0.3, -0.4, 0.0, +0.64; N 0.6, -0.1, 0.0, +0.59; X 0.4, -0.2, 0.0, +0.62 |
+| all days | nearest cell | 2022-23 to 2025-26 | 303 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N 0.4, -0.4, 0.0, +0.62; X 0.4, -0.4, 0.0, +0.72 |
+| all days | nearest cell | 2020-21 and 2021-22 | 180 | 0.7 | H 0.3, -0.4, 0.0, +0.64; N 0.6, -0.1, 0.0, +0.59; X 0.4, -0.3, 0.0, +0.61 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 17 | 5.3 | H 3.3, -2.0, 2.8, +0.40; N 4.1, -1.2, 2.7, +0.06; X 3.7, -1.6, 2.2, +0.39 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 15 | 4.1 | H 3.1, -1.0, 2.6, +0.01; N 4.4, +0.2, 2.0, +0.56; X 3.7, -0.4, 2.1, +0.34 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 15 | 5.5 | H 3.0, -2.6, 2.8, +0.43; N 4.3, -1.2, 2.7, -0.08; X 3.6, -1.9, 2.2, +0.36 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 15 | 4.1 | H 2.7, -1.4, 2.7, +0.03; N 4.4, +0.2, 2.0, +0.56; X 3.5, -0.6, 2.1, +0.37 |
 | either says 6"+ | rule's cell | 2022-23 to 2025-26 | 4 | – | – |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 4 | – | – |
 | either says 6"+ | nearest cell | 2022-23 to 2025-26 | 4 | – | – |
@@ -5917,12 +5917,12 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 414 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 201 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 23 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 11 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 7 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 5 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 414 | 0.7 | H 0.4, -0.3, 0.0, +0.69; N 0.3, -0.3, 0.0, +0.69; X 0.4, -0.3, 0.0, +0.69 |
+| all days | rule's cell | 2020-21 and 2021-22 | 201 | 0.6 | H 0.4, -0.2, 0.0, +0.65; N 0.3, -0.3, 0.0, +0.61; X 0.4, -0.2, 0.0, +0.63 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 23 | 5.3 | H 4.6, -0.7, 2.4, +0.09; N 3.9, -1.4, 2.1, +0.17; X 4.3, -1.1, 2.5, +0.12 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 11 | 5.5 | H 5.1, -0.5, 2.2, +0.27; N 3.8, -1.7, 1.4, +0.72; X 4.5, -1.1, 0.8, +0.61 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 7 | 6.4 | H 7.6, +1.1, 3.0, +0.77; N 6.2, -0.3, 2.1, +0.38; X 6.9, +0.4, 2.6, +0.83 |
+| either says 6"+ | rule's cell | 2020-21 and 2021-22 | 5 | 6.6 | H 6.1, -0.5, 2.5, +0.30; N 5.3, -1.3, 1.4, +0.10; X 5.7, -0.9, 0.8, +0.70 |
 
 #### W3: Winter Park
 
@@ -5967,15 +5967,15 @@ X on W1's rows (nearest cell):
 
 | cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|---|
-| all days | rule's cell | 2022-23 to 2025-26 | 447 | withheld (private reports) |
-| all days | rule's cell | 2020-21 and 2021-22 | 206 | withheld (private reports) |
-| all days | nearest cell | 2022-23 to 2025-26 | 447 | withheld (private reports) |
-| all days | nearest cell | 2020-21 and 2021-22 | 206 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 20 | withheld (private reports) |
-| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 7 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 20 | withheld (private reports) |
-| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 6 | withheld (private reports) |
-| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 5 | withheld (private reports) |
+| all days | rule's cell | 2022-23 to 2025-26 | 447 | 0.9 | H 0.4, -0.5, 0.0, +0.72; N 0.4, -0.5, 0.0, +0.59; X 0.4, -0.5, 0.0, +0.69 |
+| all days | rule's cell | 2020-21 and 2021-22 | 206 | 0.8 | H 0.3, -0.5, 0.0, +0.70; N 0.3, -0.4, 0.0, +0.52; X 0.3, -0.5, 0.0, +0.66 |
+| all days | nearest cell | 2022-23 to 2025-26 | 447 | 0.9 | H 0.3, -0.5, 0.0, +0.73; N 0.4, -0.5, 0.0, +0.59; X 0.3, -0.5, 0.0, +0.70 |
+| all days | nearest cell | 2020-21 and 2021-22 | 206 | 0.8 | H 0.2, -0.6, 0.0, +0.69; N 0.3, -0.4, 0.0, +0.52; X 0.3, -0.5, 0.0, +0.65 |
+| either says 3"+ | rule's cell | 2022-23 to 2025-26 | 20 | 5.0 | H 4.4, -0.6, 1.7, +0.54; N 3.9, -1.1, 2.6, +0.02; X 4.1, -0.8, 1.5, +0.51 |
+| either says 3"+ | rule's cell | 2020-21 and 2021-22 | 7 | 5.9 | H 3.1, -2.7, 1.9, +0.58; N 3.4, -2.4, 4.2, +0.18; X 3.3, -2.6, 3.1, +0.85 |
+| either says 3"+ | nearest cell | 2022-23 to 2025-26 | 20 | 4.8 | H 3.6, -1.1, 1.3, +0.63; N 3.8, -1.0, 2.1, +0.14; X 3.7, -1.0, 1.2, +0.54 |
+| either says 3"+ | nearest cell | 2020-21 and 2021-22 | 6 | 6.2 | H 2.4, -3.8, 3.3, +0.60; N 3.6, -2.6, 4.2, +0.14; X 3.0, -3.2, 3.7, +0.94 |
+| either says 6"+ | rule's cell | 2022-23 to 2025-26 | 5 | 6.4 | H 7.6, +1.2, 2.0, -0.30; N 4.5, -1.9, 4.6, -0.50; X 6.0, -0.4, 1.5, -0.70 |
 | either says 6"+ | rule's cell | 2020-21 and 2021-22 | 0 | – | – |
 | either says 6"+ | nearest cell | 2022-23 to 2025-26 | 4 | – | – |
 | either says 6"+ | nearest cell | 2020-21 and 2021-22 | 0 | – | – |
@@ -6075,110 +6075,110 @@ N is the 06z run at the `flow.json` point. Rows hold the report, N′ and N, whe
 | W1 | Alta-Collins (stake) snow | all days | 609 | -0.1 | -0.1 | 0.3 | 0.2 | 59 / 39 |
 | W1 | Alta-Collins (stake) snow | N′ or N says 3"+ | 189 | +0.6 | +0.7 | 3.0 | 3.4 | 33 / 21 |
 | W1 | Alta-Collins (stake) snow | N′ or N says 6"+ | 132 | +1.1 | +1.3 | 4.1 | 3.8 | 26 / 26 |
-| W1 | Jackson Hole | all days | 560 | withheld (private reports) | 48 / 48 |
-| W1 | Jackson Hole | N′ or N says 3"+ | 144 | withheld (private reports) | 27 / 20 |
-| W1 | Jackson Hole | N′ or N says 6"+ | 78 | withheld (private reports) | 16 / 17 |
-| W1 | Steamboat | all days | 572 | withheld (private reports) | 59 / 44 |
-| W1 | Steamboat | N′ or N says 3"+ | 190 | withheld (private reports) | 41 / 21 |
-| W1 | Steamboat | N′ or N says 6"+ | 107 | withheld (private reports) | 31 / 19 |
-| W1 | Arapahoe Basin | all days | 544 | withheld (private reports) | 78 / 42 |
-| W1 | Arapahoe Basin | N′ or N says 3"+ | 93 | withheld (private reports) | 31 / 17 |
-| W1 | Arapahoe Basin | N′ or N says 6"+ | 32 | withheld (private reports) | 14 / 9 |
-| W1 | Copper Mountain | all days | 597 | withheld (private reports) | 52 / 62 |
-| W1 | Copper Mountain | N′ or N says 3"+ | 92 | withheld (private reports) | 29 / 18 |
-| W1 | Copper Mountain | N′ or N says 6"+ | 40 | withheld (private reports) | 18 / 9 |
-| W1 | Pool: Colorado | all days | 1713 | withheld (private reports) | 71 / 49 |
-| W1 | Pool: Colorado | N′ or N says 3"+ | 375 | withheld (private reports) | 42 / 23 |
-| W1 | Pool: Colorado | N′ or N says 6"+ | 179 | withheld (private reports) | 33 / 19 |
-| W1 | Grand Targhee | all days | 484 | withheld (private reports) | 48 / 39 |
-| W1 | Grand Targhee | N′ or N says 3"+ | 139 | withheld (private reports) | 29 / 29 |
-| W1 | Grand Targhee | N′ or N says 6"+ | 71 | withheld (private reports) | 22 / 15 |
-| W1 | Aspen Snowmass | all days | 570 | withheld (private reports) | 44 / 40 |
-| W1 | Aspen Snowmass | N′ or N says 3"+ | 87 | withheld (private reports) | 26 / 18 |
-| W1 | Aspen Snowmass | N′ or N says 6"+ | 27 | withheld (private reports) | 6 / 14 |
-| W1 | Winter Park | all days | 603 | withheld (private reports) | 78 / 48 |
-| W1 | Winter Park | N′ or N says 3"+ | 96 | withheld (private reports) | 28 / 20 |
-| W1 | Winter Park | N′ or N says 6"+ | 35 | withheld (private reports) | 13 / 10 |
+| W1 | Jackson Hole | all days | 560 | -0.8 | -0.7 | 0.5 | 0.5 | 48 / 48 |
+| W1 | Jackson Hole | N′ or N says 3"+ | 144 | -1.2 | -1.1 | 2.2 | 2.4 | 27 / 20 |
+| W1 | Jackson Hole | N′ or N says 6"+ | 78 | -0.6 | -0.4 | 2.6 | 2.7 | 16 / 17 |
+| W1 | Steamboat | all days | 572 | +0.7 | +0.8 | 0.5 | 0.6 | 59 / 44 |
+| W1 | Steamboat | N′ or N says 3"+ | 190 | +2.2 | +2.3 | 2.6 | 2.9 | 41 / 21 |
+| W1 | Steamboat | N′ or N says 6"+ | 107 | +3.4 | +3.6 | 3.4 | 3.7 | 31 / 19 |
+| W1 | Arapahoe Basin | all days | 544 | -0.1 | +0.1 | 0.2 | 0.3 | 78 / 42 |
+| W1 | Arapahoe Basin | N′ or N says 3"+ | 93 | +0.5 | +1.2 | 1.6 | 2.3 | 31 / 17 |
+| W1 | Arapahoe Basin | N′ or N says 6"+ | 32 | +1.3 | +2.0 | 2.5 | 3.1 | 14 / 9 |
+| W1 | Copper Mountain | all days | 597 | -0.4 | -0.2 | 0.1 | 0.1 | 52 / 62 |
+| W1 | Copper Mountain | N′ or N says 3"+ | 92 | -0.4 | +0.5 | 1.9 | 2.0 | 29 / 18 |
+| W1 | Copper Mountain | N′ or N says 6"+ | 40 | +0.0 | +1.1 | 2.1 | 2.6 | 18 / 9 |
+| W1 | Pool: Colorado | all days | 1713 | +0.1 | +0.2 | 0.3 | 0.3 | 71 / 49 |
+| W1 | Pool: Colorado | N′ or N says 3"+ | 375 | +1.1 | +1.6 | 2.1 | 2.5 | 42 / 23 |
+| W1 | Pool: Colorado | N′ or N says 6"+ | 179 | +2.3 | +2.8 | 2.9 | 3.2 | 33 / 19 |
+| W1 | Grand Targhee | all days | 484 | -0.3 | -0.2 | 0.6 | 0.5 | 48 / 39 |
+| W1 | Grand Targhee | N′ or N says 3"+ | 139 | +0.1 | +0.3 | 2.0 | 2.2 | 29 / 29 |
+| W1 | Grand Targhee | N′ or N says 6"+ | 71 | +0.8 | +1.0 | 2.1 | 2.5 | 22 / 15 |
+| W1 | Aspen Snowmass | all days | 570 | -0.6 | -0.6 | 0.1 | 0.1 | 44 / 40 |
+| W1 | Aspen Snowmass | N′ or N says 3"+ | 87 | -0.9 | -0.9 | 1.8 | 1.9 | 26 / 18 |
+| W1 | Aspen Snowmass | N′ or N says 6"+ | 27 | -0.7 | -0.6 | 2.4 | 2.3 | 6 / 14 |
+| W1 | Winter Park | all days | 603 | -0.8 | -0.6 | 0.1 | 0.2 | 78 / 48 |
+| W1 | Winter Park | N′ or N says 3"+ | 96 | -1.3 | -0.5 | 1.8 | 2.2 | 28 / 20 |
+| W1 | Winter Park | N′ or N says 6"+ | 35 | -1.5 | -0.2 | 2.8 | 2.5 | 13 / 10 |
 | W2-quiet | Alta-Collins (stake) snow | all days | 463 | -0.0 | +0.1 | 0.0 | 0.0 | 79 / 53 |
 | W2-quiet | Alta-Collins (stake) snow | N′ or N says 3"+ | 76 | +1.1 | +1.7 | 2.6 | 3.1 | 46 / 17 |
 | W2-quiet | Alta-Collins (stake) snow | N′ or N says 6"+ | 48 | +1.6 | +2.4 | 3.6 | 3.1 | 32 / 13 |
-| W2-quiet | Jackson Hole | all days | 393 | withheld (private reports) | 62 / 51 |
-| W2-quiet | Jackson Hole | N′ or N says 3"+ | 38 | withheld (private reports) | 18 / 12 |
-| W2-quiet | Jackson Hole | N′ or N says 6"+ | 15 | withheld (private reports) | 9 / 4 |
-| W2-quiet | Steamboat | all days | 441 | withheld (private reports) | 78 / 57 |
-| W2-quiet | Steamboat | N′ or N says 3"+ | 84 | withheld (private reports) | 40 / 24 |
-| W2-quiet | Steamboat | N′ or N says 6"+ | 38 | withheld (private reports) | 20 / 15 |
-| W2-quiet | Arapahoe Basin | all days | 444 | withheld (private reports) | 89 / 56 |
-| W2-quiet | Arapahoe Basin | N′ or N says 3"+ | 36 | withheld (private reports) | 25 / 5 |
-| W2-quiet | Arapahoe Basin | N′ or N says 6"+ | 13 | withheld (private reports) | 10 / 3 |
-| W2-quiet | Copper Mountain | all days | 486 | withheld (private reports) | 81 / 59 |
-| W2-quiet | Copper Mountain | N′ or N says 3"+ | 41 | withheld (private reports) | 19 / 17 |
-| W2-quiet | Copper Mountain | N′ or N says 6"+ | 15 | withheld (private reports) | 9 / 6 |
-| W2-quiet | Pool: Colorado | all days | 1371 | withheld (private reports) | 91 / 61 |
-| W2-quiet | Pool: Colorado | N′ or N says 3"+ | 161 | withheld (private reports) | 44 / 22 |
-| W2-quiet | Pool: Colorado | N′ or N says 6"+ | 66 | withheld (private reports) | 24 / 14 |
-| W2-quiet | Grand Targhee | all days | 340 | withheld (private reports) | 52 / 55 |
-| W2-quiet | Grand Targhee | N′ or N says 3"+ | 38 | withheld (private reports) | 22 / 15 |
-| W2-quiet | Grand Targhee | N′ or N says 6"+ | 16 | withheld (private reports) | 12 / 4 |
-| W2-quiet | Aspen Snowmass | all days | 455 | withheld (private reports) | 57 / 51 |
-| W2-quiet | Aspen Snowmass | N′ or N says 3"+ | 31 | withheld (private reports) | 19 / 11 |
-| W2-quiet | Aspen Snowmass | N′ or N says 6"+ | 6 | withheld (private reports) | 4 / 2 |
-| W2-quiet | Winter Park | all days | 513 | withheld (private reports) | 73 / 53 |
-| W2-quiet | Winter Park | N′ or N says 3"+ | 45 | withheld (private reports) | 21 / 16 |
-| W2-quiet | Winter Park | N′ or N says 6"+ | 14 | withheld (private reports) | 7 / 7 |
+| W2-quiet | Jackson Hole | all days | 393 | -0.6 | -0.5 | 0.0 | 0.0 | 62 / 51 |
+| W2-quiet | Jackson Hole | N′ or N says 3"+ | 38 | -1.4 | -1.3 | 2.2 | 2.2 | 18 / 12 |
+| W2-quiet | Jackson Hole | N′ or N says 6"+ | 15 | -1.0 | -0.8 | 2.9 | 4.0 | 9 / 4 |
+| W2-quiet | Steamboat | all days | 441 | +0.2 | +0.2 | 0.0 | 0.0 | 78 / 57 |
+| W2-quiet | Steamboat | N′ or N says 3"+ | 84 | +1.5 | +1.7 | 2.1 | 2.1 | 40 / 24 |
+| W2-quiet | Steamboat | N′ or N says 6"+ | 38 | +2.4 | +2.6 | 2.4 | 2.9 | 20 / 15 |
+| W2-quiet | Arapahoe Basin | all days | 444 | -0.2 | -0.1 | 0.0 | 0.0 | 89 / 56 |
+| W2-quiet | Arapahoe Basin | N′ or N says 3"+ | 36 | +0.5 | +1.4 | 1.2 | 2.1 | 25 / 5 |
+| W2-quiet | Arapahoe Basin | N′ or N says 6"+ | 13 | +0.6 | +2.0 | 2.4 | 4.5 | 10 / 3 |
+| W2-quiet | Copper Mountain | all days | 486 | -0.3 | -0.2 | 0.0 | 0.0 | 81 / 59 |
+| W2-quiet | Copper Mountain | N′ or N says 3"+ | 41 | -0.6 | +0.4 | 1.7 | 2.3 | 19 / 17 |
+| W2-quiet | Copper Mountain | N′ or N says 6"+ | 15 | +0.2 | +1.6 | 1.4 | 2.5 | 9 / 6 |
+| W2-quiet | Pool: Colorado | all days | 1371 | -0.1 | -0.0 | 0.0 | 0.0 | 91 / 61 |
+| W2-quiet | Pool: Colorado | N′ or N says 3"+ | 161 | +0.7 | +1.3 | 1.8 | 2.2 | 44 / 22 |
+| W2-quiet | Pool: Colorado | N′ or N says 6"+ | 66 | +1.5 | +2.3 | 2.1 | 2.9 | 24 / 14 |
+| W2-quiet | Grand Targhee | all days | 340 | -0.3 | -0.3 | 0.0 | 0.0 | 52 / 55 |
+| W2-quiet | Grand Targhee | N′ or N says 3"+ | 38 | -0.1 | +0.1 | 2.3 | 2.1 | 22 / 15 |
+| W2-quiet | Grand Targhee | N′ or N says 6"+ | 16 | +0.4 | +0.1 | 2.8 | 3.5 | 12 / 4 |
+| W2-quiet | Aspen Snowmass | all days | 455 | -0.4 | -0.4 | 0.0 | 0.0 | 57 / 51 |
+| W2-quiet | Aspen Snowmass | N′ or N says 3"+ | 31 | -0.7 | -0.3 | 1.7 | 1.8 | 19 / 11 |
+| W2-quiet | Aspen Snowmass | N′ or N says 6"+ | 6 | -1.2 | -0.7 | 3.5 | 3.1 | 4 / 2 |
+| W2-quiet | Winter Park | all days | 513 | -0.6 | -0.5 | 0.0 | 0.0 | 73 / 53 |
+| W2-quiet | Winter Park | N′ or N says 3"+ | 45 | -1.1 | -0.2 | 1.7 | 2.0 | 21 / 16 |
+| W2-quiet | Winter Park | N′ or N says 6"+ | 14 | -0.7 | +0.6 | 2.5 | 2.3 | 7 / 7 |
 | W2-all | Alta-Collins (stake) snow | all days | 609 | -1.0 | -0.9 | 0.3 | 0.4 | 57 / 54 |
 | W2-all | Alta-Collins (stake) snow | N′ or N says 3"+ | 159 | -1.3 | -0.8 | 3.6 | 3.8 | 39 / 25 |
 | W2-all | Alta-Collins (stake) snow | N′ or N says 6"+ | 109 | -1.1 | -0.5 | 3.9 | 4.4 | 32 / 21 |
-| W2-all | Jackson Hole | all days | 560 | withheld (private reports) | 56 / 43 |
-| W2-all | Jackson Hole | N′ or N says 3"+ | 115 | withheld (private reports) | 25 / 16 |
-| W2-all | Jackson Hole | N′ or N says 6"+ | 58 | withheld (private reports) | 16 / 11 |
-| W2-all | Steamboat | all days | 572 | withheld (private reports) | 67 / 42 |
-| W2-all | Steamboat | N′ or N says 3"+ | 164 | withheld (private reports) | 44 / 16 |
-| W2-all | Steamboat | N′ or N says 6"+ | 82 | withheld (private reports) | 27 / 12 |
-| W2-all | Arapahoe Basin | all days | 544 | withheld (private reports) | 84 / 52 |
-| W2-all | Arapahoe Basin | N′ or N says 3"+ | 69 | withheld (private reports) | 29 / 10 |
-| W2-all | Arapahoe Basin | N′ or N says 6"+ | 20 | withheld (private reports) | 11 / 5 |
-| W2-all | Copper Mountain | all days | 597 | withheld (private reports) | 64 / 55 |
-| W2-all | Copper Mountain | N′ or N says 3"+ | 78 | withheld (private reports) | 23 / 23 |
-| W2-all | Copper Mountain | N′ or N says 6"+ | 25 | withheld (private reports) | 12 / 9 |
-| W2-all | Pool: Colorado | all days | 1713 | withheld (private reports) | 72 / 49 |
-| W2-all | Pool: Colorado | N′ or N says 3"+ | 311 | withheld (private reports) | 46 / 18 |
-| W2-all | Pool: Colorado | N′ or N says 6"+ | 127 | withheld (private reports) | 29 / 13 |
-| W2-all | Grand Targhee | all days | 484 | withheld (private reports) | 44 / 54 |
-| W2-all | Grand Targhee | N′ or N says 3"+ | 108 | withheld (private reports) | 24 / 25 |
-| W2-all | Grand Targhee | N′ or N says 6"+ | 50 | withheld (private reports) | 15 / 12 |
-| W2-all | Aspen Snowmass | all days | 570 | withheld (private reports) | 47 / 40 |
-| W2-all | Aspen Snowmass | N′ or N says 3"+ | 72 | withheld (private reports) | 20 / 18 |
-| W2-all | Aspen Snowmass | N′ or N says 6"+ | 17 | withheld (private reports) | 5 / 10 |
-| W2-all | Winter Park | all days | 603 | withheld (private reports) | 63 / 50 |
-| W2-all | Winter Park | N′ or N says 3"+ | 73 | withheld (private reports) | 21 / 20 |
-| W2-all | Winter Park | N′ or N says 6"+ | 23 | withheld (private reports) | 9 / 8 |
+| W2-all | Jackson Hole | all days | 560 | -1.4 | -1.3 | 0.6 | 0.6 | 56 / 43 |
+| W2-all | Jackson Hole | N′ or N says 3"+ | 115 | -2.7 | -2.6 | 2.8 | 2.8 | 25 / 16 |
+| W2-all | Jackson Hole | N′ or N says 6"+ | 58 | -2.5 | -2.3 | 2.7 | 2.9 | 16 / 11 |
+| W2-all | Steamboat | all days | 572 | +0.0 | +0.1 | 0.4 | 0.4 | 67 / 42 |
+| W2-all | Steamboat | N′ or N says 3"+ | 164 | +0.6 | +1.0 | 2.2 | 2.2 | 44 / 16 |
+| W2-all | Steamboat | N′ or N says 6"+ | 82 | +1.5 | +2.1 | 2.4 | 2.9 | 27 / 12 |
+| W2-all | Arapahoe Basin | all days | 544 | -0.4 | -0.2 | 0.1 | 0.2 | 84 / 52 |
+| W2-all | Arapahoe Basin | N′ or N says 3"+ | 69 | -0.4 | +0.4 | 1.3 | 1.9 | 29 / 10 |
+| W2-all | Arapahoe Basin | N′ or N says 6"+ | 20 | -0.5 | +0.6 | 2.5 | 3.4 | 11 / 5 |
+| W2-all | Copper Mountain | all days | 597 | -0.6 | -0.5 | 0.1 | 0.2 | 64 / 55 |
+| W2-all | Copper Mountain | N′ or N says 3"+ | 78 | -1.5 | -0.6 | 2.1 | 2.5 | 23 / 23 |
+| W2-all | Copper Mountain | N′ or N says 6"+ | 25 | -1.2 | +0.2 | 2.0 | 2.6 | 12 / 9 |
+| W2-all | Pool: Colorado | all days | 1713 | -0.3 | -0.2 | 0.2 | 0.3 | 72 / 49 |
+| W2-all | Pool: Colorado | N′ or N says 3"+ | 311 | -0.1 | +0.5 | 2.0 | 2.3 | 46 / 18 |
+| W2-all | Pool: Colorado | N′ or N says 6"+ | 127 | +0.7 | +1.5 | 2.4 | 3.0 | 29 / 13 |
+| W2-all | Grand Targhee | all days | 484 | -0.9 | -0.8 | 0.5 | 0.5 | 44 / 54 |
+| W2-all | Grand Targhee | N′ or N says 3"+ | 108 | -1.2 | -1.1 | 2.4 | 2.3 | 24 / 25 |
+| W2-all | Grand Targhee | N′ or N says 6"+ | 50 | -0.6 | -0.7 | 2.8 | 3.1 | 15 / 12 |
+| W2-all | Aspen Snowmass | all days | 570 | -0.8 | -0.8 | 0.0 | 0.0 | 47 / 40 |
+| W2-all | Aspen Snowmass | N′ or N says 3"+ | 72 | -1.8 | -1.5 | 1.8 | 1.9 | 20 / 18 |
+| W2-all | Aspen Snowmass | N′ or N says 6"+ | 17 | -1.7 | -1.5 | 3.5 | 2.2 | 5 / 10 |
+| W2-all | Winter Park | all days | 603 | -1.0 | -0.9 | 0.1 | 0.2 | 63 / 50 |
+| W2-all | Winter Park | N′ or N says 3"+ | 73 | -2.7 | -2.0 | 2.5 | 2.9 | 21 / 20 |
+| W2-all | Winter Park | N′ or N says 6"+ | 23 | -2.5 | -1.1 | 2.6 | 4.0 | 9 / 8 |
 | W3 | Alta-Collins (stake) snow | all days | 417 | -0.1 | -0.0 | 0.0 | 0.0 | 61 / 42 |
 | W3 | Alta-Collins (stake) snow | N′ or N says 3"+ | 34 | +1.4 | +2.5 | 2.2 | 3.4 | 23 / 11 |
 | W3 | Alta-Collins (stake) snow | N′ or N says 6"+ | 20 | +1.8 | +3.2 | 2.8 | 3.6 | 15 / 5 |
-| W3 | Jackson Hole | all days | 344 | withheld (private reports) | 46 / 43 |
-| W3 | Jackson Hole | N′ or N says 3"+ | 13 | withheld (private reports) | 6 / 5 |
+| W3 | Jackson Hole | all days | 344 | -0.5 | -0.4 | 0.0 | 0.0 | 46 / 43 |
+| W3 | Jackson Hole | N′ or N says 3"+ | 13 | -1.5 | -1.5 | 1.1 | 2.1 | 6 / 5 |
 | W3 | Jackson Hole | N′ or N says 6"+ | 4 | – | – | – | – | – |
-| W3 | Steamboat | all days | 387 | withheld (private reports) | 64 / 43 |
-| W3 | Steamboat | N′ or N says 3"+ | 42 | withheld (private reports) | 25 / 13 |
-| W3 | Steamboat | N′ or N says 6"+ | 15 | withheld (private reports) | 8 / 6 |
-| W3 | Arapahoe Basin | all days | 384 | withheld (private reports) | 61 / 50 |
-| W3 | Arapahoe Basin | N′ or N says 3"+ | 10 | withheld (private reports) | 6 / 4 |
+| W3 | Steamboat | all days | 387 | -0.0 | +0.0 | 0.0 | 0.0 | 64 / 43 |
+| W3 | Steamboat | N′ or N says 3"+ | 42 | +0.9 | +1.1 | 1.2 | 1.8 | 25 / 13 |
+| W3 | Steamboat | N′ or N says 6"+ | 15 | +1.6 | +2.0 | 2.2 | 2.4 | 8 / 6 |
+| W3 | Arapahoe Basin | all days | 384 | -0.3 | -0.2 | 0.0 | 0.0 | 61 / 50 |
+| W3 | Arapahoe Basin | N′ or N says 3"+ | 10 | +0.4 | +1.0 | 1.6 | 2.1 | 6 / 4 |
 | W3 | Arapahoe Basin | N′ or N says 6"+ | 4 | – | – | – | – | – |
-| W3 | Copper Mountain | all days | 428 | withheld (private reports) | 61 / 39 |
-| W3 | Copper Mountain | N′ or N says 3"+ | 16 | withheld (private reports) | 8 / 7 |
+| W3 | Copper Mountain | all days | 428 | -0.3 | -0.2 | 0.0 | 0.0 | 61 / 39 |
+| W3 | Copper Mountain | N′ or N says 3"+ | 16 | -0.4 | +0.4 | 1.6 | 2.6 | 8 / 7 |
 | W3 | Copper Mountain | N′ or N says 6"+ | 3 | – | – | – | – | – |
-| W3 | Pool: Colorado | all days | 1199 | withheld (private reports) | 74 / 54 |
-| W3 | Pool: Colorado | N′ or N says 3"+ | 68 | withheld (private reports) | 27 / 14 |
-| W3 | Pool: Colorado | N′ or N says 6"+ | 22 | withheld (private reports) | 10 / 6 |
-| W3 | Grand Targhee | all days | 303 | withheld (private reports) | 40 / 43 |
-| W3 | Grand Targhee | N′ or N says 3"+ | 13 | withheld (private reports) | 6 / 7 |
+| W3 | Pool: Colorado | all days | 1199 | -0.2 | -0.1 | 0.0 | 0.0 | 74 / 54 |
+| W3 | Pool: Colorado | N′ or N says 3"+ | 68 | +0.5 | +1.0 | 1.4 | 2.0 | 27 / 14 |
+| W3 | Pool: Colorado | N′ or N says 6"+ | 22 | +1.2 | +1.7 | 2.1 | 2.8 | 10 / 6 |
+| W3 | Grand Targhee | all days | 303 | -0.4 | -0.4 | 0.0 | 0.0 | 40 / 43 |
+| W3 | Grand Targhee | N′ or N says 3"+ | 13 | -1.1 | -0.7 | 2.7 | 2.7 | 6 / 7 |
 | W3 | Grand Targhee | N′ or N says 6"+ | 4 | – | – | – | – | – |
-| W3 | Aspen Snowmass | all days | 414 | withheld (private reports) | 43 / 39 |
-| W3 | Aspen Snowmass | N′ or N says 3"+ | 14 | withheld (private reports) | 10 / 4 |
+| W3 | Aspen Snowmass | all days | 414 | -0.4 | -0.3 | 0.0 | 0.0 | 43 / 39 |
+| W3 | Aspen Snowmass | N′ or N says 3"+ | 14 | -0.6 | -0.1 | 1.6 | 1.7 | 10 / 4 |
 | W3 | Aspen Snowmass | N′ or N says 6"+ | 4 | – | – | – | – | – |
-| W3 | Winter Park | all days | 447 | withheld (private reports) | 68 / 39 |
-| W3 | Winter Park | N′ or N says 3"+ | 20 | withheld (private reports) | 15 / 5 |
+| W3 | Winter Park | all days | 447 | -0.5 | -0.5 | 0.0 | 0.0 | 68 / 39 |
+| W3 | Winter Park | N′ or N says 3"+ | 20 | -1.4 | -1.2 | 1.2 | 2.1 | 15 / 5 |
 | W3 | Winter Park | N′ or N says 6"+ | 2 | – | – | – | – | – |
 
 ### W1, morning before (12Z of the day before to the report; both from the 12z run): all mornings
@@ -6310,77 +6310,77 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 560 [560], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 560 | withheld (private reports) |
-| all days | nearest cell | 560 | withheld (private reports) |
-| either says 3"+ | rule's cell | 177 | withheld (private reports) |
-| either says 3"+ | nearest cell | 170 | withheld (private reports) |
-| either says 6"+ | rule's cell | 103 | withheld (private reports) |
-| either says 6"+ | nearest cell | 98 | withheld (private reports) |
+| all days | rule's cell | 560 | 3.0 | H 2.7, -0.3, 0.5, +0.85; N′ 2.2, -0.8, 0.5, +0.86; X′ 2.4, -0.5, 0.4, +0.87 |
+| all days | nearest cell | 560 | 3.0 | H 2.4, -0.5, 0.5, +0.86; N′ 2.2, -0.8, 0.5, +0.86; X′ 2.3, -0.7, 0.4, +0.87 |
+| either says 3"+ | rule's cell | 177 | 7.5 | H 7.6, +0.1, 2.6, +0.51; N′ 6.1, -1.4, 2.2, +0.60; X′ 6.8, -0.6, 2.1, +0.60 |
+| either says 3"+ | nearest cell | 170 | 7.6 | H 7.1, -0.5, 1.9, +0.54; N′ 6.3, -1.4, 2.2, +0.58; X′ 6.7, -1.0, 2.0, +0.61 |
+| either says 6"+ | rule's cell | 103 | 9.0 | H 10.3, +1.2, 2.7, +0.47; N′ 8.2, -0.9, 2.5, +0.47; X′ 9.2, +0.2, 2.3, +0.54 |
+| either says 6"+ | nearest cell | 98 | 9.4 | H 9.6, +0.2, 2.0, +0.50; N′ 8.4, -1.0, 2.6, +0.38; X′ 9.0, -0.4, 2.1, +0.49 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=320: withheld (private reports) | n=89: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=80: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=68: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=59: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=33: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=320: fc mean 0.11; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=89: fc mean 0.05; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=80: fc mean 1.87; obs mean 3.39, median 3.00 [1.75, 4.00], 10th–90th [0.00, 7.00] | n=15 **thin**: fc mean 1.83; obs mean 2.27, median 2.00 [1.50, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=68: fc mean 4.43; obs mean 5.37, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.45; obs mean 5.73, median 5.00 [3.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=59: fc mean 8.47; obs mean 7.75, median 7.00 [6.00, 10.00], 10th–90th [3.80, 12.00] | n=15 **thin**: fc mean 8.14; obs mean 6.33, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=33: fc mean 15.61; obs mean 12.09, median 11.00 [9.00, 15.00], 10th–90th [5.20, 20.20] | n=6 **thin**: fc mean 16.69; obs mean 11.17, median 11.50 [8.50, 13.75], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=92: reported 6"+ 80% (74), reported under 3" 7% (6); reported 6"+ n=124: said under 3" 15% (19) | said 6"+ n=21: reported 6"+ 76% (16), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 4% (1) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=326: withheld (private reports) | n=88: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=95: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=64: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=60: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=15 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=326: fc mean 0.13; obs mean 0.53, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=88: fc mean 0.11; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=95: fc mean 1.88; obs mean 3.35, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=19 **thin**: fc mean 1.82; obs mean 2.79, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=64: fc mean 4.22; obs mean 6.39, median 6.00 [4.00, 9.00], 10th–90th [2.30, 10.00] | n=12 **thin**: fc mean 4.13; obs mean 5.67, median 5.50 [3.00, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=60: fc mean 8.47; obs mean 9.17, median 9.00 [6.00, 11.00], 10th–90th [5.00, 13.20] | n=17 **thin**: fc mean 8.13; obs mean 6.76, median 6.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=15 **thin**: fc mean 14.69; obs mean 13.67, median 12.00 [10.50, 15.50], 10th–90th n/a (under 30) | n=4 | thin |
 | big days | said 6"+ n=75: reported 6"+ 89% (67), reported under 3" 1% (1); reported 6"+ n=124: said under 3" 17% (21) | said 6"+ n=21: reported 6"+ 81% (17), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 4% (1) | |
 
 X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=318: withheld (private reports) | n=87: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=77: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=55: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=23: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=318: fc mean 0.14; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=87: fc mean 0.10; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.82; obs mean 2.90, median 3.00 [1.50, 4.00], 10th–90th [1.00, 6.00] | n=19 **thin**: fc mean 1.81; obs mean 2.21, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=77: fc mean 4.46; obs mean 5.92, median 6.00 [3.00, 8.00], 10th–90th [2.00, 10.00] | n=16 **thin**: fc mean 4.80; obs mean 5.81, median 6.00 [3.00, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=55: fc mean 8.58; obs mean 8.84, median 9.00 [6.50, 10.00], 10th–90th [5.00, 13.00] | n=13 **thin**: fc mean 8.50; obs mean 7.23, median 7.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=23: fc mean 14.92; obs mean 13.09, median 12.00 [10.00, 15.50], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 14.87; obs mean 11.20, median 10.00 [10.00, 14.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=78: reported 6"+ 88% (69), reported under 3" 3% (2); reported 6"+ n=124: said under 3" 12% (15) | said 6"+ n=18 thin: reported 6"+ 83% (15), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 0% (0) | |
 
 H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=331: withheld (private reports) | n=92: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=77: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=68: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=62: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=22: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=331: fc mean 0.11; obs mean 0.58, median 0.00 [0.00, 0.50], 10th–90th [0.00, 2.00] | n=92: fc mean 0.07; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.90] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=77: fc mean 1.84; obs mean 3.49, median 3.00 [2.00, 4.00], 10th–90th [0.60, 7.40] | n=14 **thin**: fc mean 1.88; obs mean 2.71, median 2.50 [2.00, 3.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=68: fc mean 4.35; obs mean 5.38, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=17 **thin**: fc mean 4.60; obs mean 5.82, median 6.00 [3.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=62: fc mean 8.55; obs mean 8.79, median 9.00 [6.25, 10.00], 10th–90th [5.00, 13.00] | n=12 **thin**: fc mean 7.84; obs mean 7.00, median 7.00 [5.75, 8.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=22: fc mean 15.96; obs mean 12.86, median 12.00 [9.25, 14.75], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 15.56; obs mean 11.40, median 13.00 [8.00, 14.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=84: reported 6"+ 87% (73), reported under 3" 5% (4); reported 6"+ n=124: said under 3" 16% (20) | said 6"+ n=17 thin: reported 6"+ 82% (14), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 4% (1) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=326: withheld (private reports) | n=88: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=95: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=64: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=60: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=15 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=326: fc mean 0.13; obs mean 0.53, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=88: fc mean 0.11; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=95: fc mean 1.88; obs mean 3.35, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=19 **thin**: fc mean 1.82; obs mean 2.79, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=64: fc mean 4.22; obs mean 6.39, median 6.00 [4.00, 9.00], 10th–90th [2.30, 10.00] | n=12 **thin**: fc mean 4.13; obs mean 5.67, median 5.50 [3.00, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=60: fc mean 8.47; obs mean 9.17, median 9.00 [6.00, 11.00], 10th–90th [5.00, 13.20] | n=17 **thin**: fc mean 8.13; obs mean 6.76, median 6.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=15 **thin**: fc mean 14.69; obs mean 13.67, median 12.00 [10.50, 15.50], 10th–90th n/a (under 30) | n=4 | thin |
 | big days | said 6"+ n=75: reported 6"+ 89% (67), reported under 3" 1% (1); reported 6"+ n=124: said under 3" 17% (21) | said 6"+ n=21: reported 6"+ 81% (17), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 4% (1) | |
 
 X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=326: withheld (private reports) | n=88: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=86: withheld (private reports) | n=20: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=72: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=56: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=20: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=326: fc mean 0.14; obs mean 0.53, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=88: fc mean 0.10; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=86: fc mean 1.86; obs mean 3.07, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=20: fc mean 1.81; obs mean 2.35, median 2.00 [1.75, 3.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=72: fc mean 4.38; obs mean 6.19, median 6.00 [4.00, 9.00], 10th–90th [2.00, 10.00] | n=15 **thin**: fc mean 4.88; obs mean 6.40, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=56: fc mean 8.41; obs mean 9.14, median 9.00 [7.00, 10.25], 10th–90th [6.00, 13.50] | n=13 **thin**: fc mean 8.41; obs mean 7.38, median 7.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=20: fc mean 14.80; obs mean 13.00, median 12.00 [9.75, 15.25], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=76: reported 6"+ 91% (69), reported under 3" 3% (2); reported 6"+ n=124: said under 3" 13% (16) | said 6"+ n=17 thin: reported 6"+ 88% (15), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 0% (0) | |
 
 #### Same time, W1: Steamboat
@@ -6410,77 +6410,77 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 572 [572], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 572 | withheld (private reports) |
-| all days | nearest cell | 572 | withheld (private reports) |
-| either says 3"+ | rule's cell | 194 | withheld (private reports) |
-| either says 3"+ | nearest cell | 192 | withheld (private reports) |
-| either says 6"+ | rule's cell | 114 | withheld (private reports) |
-| either says 6"+ | nearest cell | 111 | withheld (private reports) |
+| all days | rule's cell | 572 | 2.1 | H 2.3, +0.2, 0.2, +0.85; N′ 2.8, +0.7, 0.5, +0.83; X′ 2.6, +0.5, 0.4, +0.85 |
+| all days | nearest cell | 572 | 2.1 | H 2.1, -0.0, 0.2, +0.85; N′ 2.8, +0.7, 0.5, +0.83; X′ 2.5, +0.3, 0.4, +0.85 |
+| either says 3"+ | rule's cell | 194 | 5.4 | H 6.5, +1.1, 1.9, +0.68; N′ 7.5, +2.1, 2.5, +0.58; X′ 7.0, +1.6, 2.1, +0.70 |
+| either says 3"+ | nearest cell | 192 | 5.4 | H 5.8, +0.4, 1.7, +0.69; N′ 7.5, +2.1, 2.5, +0.57; X′ 6.7, +1.3, 2.0, +0.70 |
+| either says 6"+ | rule's cell | 114 | 6.8 | H 9.1, +2.3, 2.6, +0.55; N′ 9.8, +3.0, 3.2, +0.45; X′ 9.5, +2.7, 3.2, +0.57 |
+| either says 6"+ | nearest cell | 111 | 6.9 | H 8.2, +1.4, 1.9, +0.56; N′ 10.0, +3.1, 3.2, +0.44; X′ 9.1, +2.2, 2.6, +0.59 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=369: withheld (private reports) | n=106: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=62: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=53: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=62: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=26: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=369: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=106: fc mean 0.11; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=62: fc mean 1.90; obs mean 2.47, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=11 **thin**: fc mean 1.96; obs mean 1.55, median 2.00 [0.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=53: fc mean 4.46; obs mean 4.58, median 4.00 [3.00, 5.00], 10th–90th [1.00, 9.60] | n=9 **thin**: fc mean 4.67; obs mean 4.78, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=62: fc mean 8.63; obs mean 6.82, median 7.00 [5.00, 8.00], 10th–90th [3.00, 11.00] | n=7 **thin**: fc mean 8.88; obs mean 6.14, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=26: fc mean 15.73; obs mean 9.12, median 9.50 [7.25, 11.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=88: reported 6"+ 76% (67), reported under 3" 6% (5); reported 6"+ n=84: said under 3" 5% (4) | said 6"+ n=11 thin: reported 6"+ 82% (9), reported under 3" 0% (0); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=310: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=81: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=77: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=25: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=310: fc mean 0.14; obs mean 0.21, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=86: fc mean 0.13; obs mean 0.15, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.96; obs mean 1.59, median 1.00 [0.00, 3.00], 10th–90th [0.00, 3.20] | n=19 **thin**: fc mean 1.87; obs mean 0.95, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=81: fc mean 4.48; obs mean 3.78, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=12 **thin**: fc mean 4.76; obs mean 3.17, median 3.00 [1.75, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=77: fc mean 8.50; obs mean 6.17, median 6.00 [4.00, 8.00], 10th–90th [2.00, 11.00] | n=16 **thin**: fc mean 7.91; obs mean 4.44, median 4.00 [2.75, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=25: fc mean 16.44; obs mean 9.48, median 10.00 [7.00, 12.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=102: reported 6"+ 66% (67), reported under 3" 11% (11); reported 6"+ n=84: said under 3" 2% (2) | said 6"+ n=20: reported 6"+ 40% (8), reported under 3" 20% (4); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=329: withheld (private reports) | n=93: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=82: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=70: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=69: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=22: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=329: fc mean 0.15; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=93: fc mean 0.13; obs mean 0.20, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=82: fc mean 1.96; obs mean 1.95, median 2.00 [0.25, 3.00], 10th–90th [0.00, 4.90] | n=16 **thin**: fc mean 1.81; obs mean 1.00, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=70: fc mean 4.42; obs mean 4.07, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.10] | n=13 **thin**: fc mean 4.40; obs mean 2.69, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=69: fc mean 8.85; obs mean 6.68, median 6.00 [5.00, 8.00], 10th–90th [3.00, 11.00] | n=12 **thin**: fc mean 8.25; obs mean 6.25, median 6.00 [4.75, 6.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=22: fc mean 16.03; obs mean 10.00, median 10.00 [8.25, 11.75], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | big days | said 6"+ n=91: reported 6"+ 74% (67), reported under 3" 4% (4); reported 6"+ n=84: said under 3" 2% (2) | said 6"+ n=15 thin: reported 6"+ 67% (10), reported under 3" 0% (0); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=382: withheld (private reports) | n=108: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=55: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=55: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=61: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=19 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=382: fc mean 0.12; obs mean 0.48, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=108: fc mean 0.09; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=55: fc mean 1.88; obs mean 2.64, median 2.00 [1.00, 3.50], 10th–90th [0.00, 5.00] | n=10 **thin**: fc mean 1.95; obs mean 1.80, median 2.00 [0.25, 2.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=55: fc mean 4.28; obs mean 4.85, median 4.00 [3.00, 6.00], 10th–90th [1.00, 9.20] | n=10 **thin**: fc mean 4.37; obs mean 5.10, median 4.50 [4.00, 5.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=61: fc mean 8.33; obs mean 7.15, median 7.00 [5.00, 9.00], 10th–90th [3.00, 11.00] | n=7 **thin**: fc mean 9.02; obs mean 6.86, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=19 **thin**: fc mean 15.66; obs mean 9.42, median 10.00 [8.50, 11.50], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=80: reported 6"+ 76% (61), reported under 3" 5% (4); reported 6"+ n=84: said under 3" 6% (5) | said 6"+ n=9 thin: reported 6"+ 78% (7), reported under 3" 0% (0); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=310: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=81: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=77: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=25: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=310: fc mean 0.14; obs mean 0.21, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=86: fc mean 0.13; obs mean 0.15, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.96; obs mean 1.59, median 1.00 [0.00, 3.00], 10th–90th [0.00, 3.20] | n=19 **thin**: fc mean 1.87; obs mean 0.95, median 0.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=81: fc mean 4.48; obs mean 3.78, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=12 **thin**: fc mean 4.76; obs mean 3.17, median 3.00 [1.75, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=77: fc mean 8.50; obs mean 6.17, median 6.00 [4.00, 8.00], 10th–90th [2.00, 11.00] | n=16 **thin**: fc mean 7.91; obs mean 4.44, median 4.00 [2.75, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=25: fc mean 16.44; obs mean 9.48, median 10.00 [7.00, 12.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=102: reported 6"+ 66% (67), reported under 3" 11% (11); reported 6"+ n=84: said under 3" 2% (2) | said 6"+ n=20: reported 6"+ 40% (8), reported under 3" 20% (4); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=330: withheld (private reports) | n=93: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=86: withheld (private reports) | n=18 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=68: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=69: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=19 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=330: fc mean 0.15; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=93: fc mean 0.12; obs mean 0.20, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=86: fc mean 1.92; obs mean 1.98, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.50] | n=18 **thin**: fc mean 1.83; obs mean 1.11, median 0.50 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=68: fc mean 4.35; obs mean 4.35, median 4.00 [2.00, 5.25], 10th–90th [1.00, 8.60] | n=12 **thin**: fc mean 4.53; obs mean 2.92, median 3.50 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=69: fc mean 8.65; obs mean 6.80, median 7.00 [5.00, 8.00], 10th–90th [3.00, 11.00] | n=11 **thin**: fc mean 7.79; obs mean 6.45, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=19 **thin**: fc mean 15.85; obs mean 10.05, median 10.00 [9.00, 12.00], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=88: reported 6"+ 74% (65), reported under 3" 5% (4); reported 6"+ n=84: said under 3" 2% (2) | said 6"+ n=14 thin: reported 6"+ 71% (10), reported under 3" 0% (0); reported 6"+ n=10 thin: said under 3" 0% (0) | |
 
 #### Same time, W1: Arapahoe Basin
@@ -6510,32 +6510,32 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 544 [544], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 544 | withheld (private reports) |
-| all days | nearest cell | 544 | withheld (private reports) |
-| either says 3"+ | rule's cell | 116 | withheld (private reports) |
-| either says 3"+ | nearest cell | 105 | withheld (private reports) |
-| either says 6"+ | rule's cell | 42 | withheld (private reports) |
-| either says 6"+ | nearest cell | 35 | withheld (private reports) |
+| all days | rule's cell | 544 | 1.3 | H 1.6, +0.3, 0.2, +0.82; N′ 1.2, -0.1, 0.2, +0.79; X′ 1.4, +0.1, 0.2, +0.82 |
+| all days | nearest cell | 544 | 1.3 | H 1.3, +0.0, 0.2, +0.81; N′ 1.2, -0.1, 0.2, +0.79; X′ 1.2, -0.0, 0.2, +0.81 |
+| either says 3"+ | rule's cell | 116 | 4.0 | H 5.9, +1.9, 2.5, +0.51; N′ 4.2, +0.2, 1.4, +0.56; X′ 5.1, +1.1, 1.7, +0.61 |
+| either says 3"+ | nearest cell | 105 | 4.1 | H 5.2, +1.1, 2.3, +0.50; N′ 4.5, +0.3, 1.5, +0.57; X′ 4.8, +0.7, 1.6, +0.62 |
+| either says 6"+ | rule's cell | 42 | 6.1 | H 9.1, +3.0, 3.5, +0.31; N′ 6.6, +0.6, 1.8, +0.53; X′ 7.8, +1.8, 2.3, +0.47 |
+| either says 6"+ | nearest cell | 35 | 6.5 | H 8.0, +1.5, 3.1, +0.26; N′ 7.2, +0.8, 2.0, +0.51; X′ 7.6, +1.2, 2.4, +0.46 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=359: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=68: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=31: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=359: fc mean 0.13; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=115: fc mean 0.12; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.91; obs mean 1.82, median 2.00 [1.00, 2.00], 10th–90th [0.00, 3.00] | n=15 **thin**: fc mean 1.86; obs mean 1.73, median 2.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=68: fc mean 4.46; obs mean 3.19, median 2.00 [1.75, 4.25], 10th–90th [1.00, 6.30] | n=11 **thin**: fc mean 4.50; obs mean 2.73, median 2.00 [1.00, 3.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=31: fc mean 8.10; obs mean 5.39, median 5.00 [3.00, 6.50], 10th–90th [2.00, 10.00] | n=8 **thin**: fc mean 8.13; obs mean 5.75, median 5.50 [2.00, 8.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=7 **thin**: fc mean 15.61; obs mean 8.57, median 7.00 [6.50, 11.00], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=38: reported 6"+ 42% (16), reported under 3" 11% (4); reported 6"+ n=30: said under 3" 10% (3) | said 6"+ n=9 thin: reported 6"+ 56% (5), reported under 3" 33% (3); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=110: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=99: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=50: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=372: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=110: fc mean 0.14; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=99: fc mean 1.76; obs mean 2.21, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=19 **thin**: fc mean 1.62; obs mean 1.37, median 1.00 [1.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=50: fc mean 4.16; obs mean 3.72, median 3.00 [2.00, 5.00], 10th–90th [1.90, 7.00] | n=14 **thin**: fc mean 4.15; obs mean 2.71, median 2.00 [1.00, 3.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 7.91; obs mean 6.67, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.79; obs mean 6.57, median 7.00 [4.00, 8.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=23: reported 6"+ 65% (15), reported under 3" 13% (3); reported 6"+ n=30: said under 3" 20% (6) | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 29% (2); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -6543,10 +6543,10 @@ X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=362: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=21: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=61: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=27: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=362: fc mean 0.15; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.13; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.85; obs mean 1.99, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | n=21: fc mean 1.86; obs mean 1.38, median 1.00 [1.00, 2.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=61: fc mean 4.23; obs mean 3.36, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=10 **thin**: fc mean 4.53; obs mean 3.10, median 2.00 [1.25, 3.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=27: fc mean 8.12; obs mean 6.63, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.60; obs mean 6.14, median 6.00 [3.00, 8.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=30: reported 6"+ 57% (17), reported under 3" 10% (3); reported 6"+ n=30: said under 3" 17% (5) | said 6"+ n=8 thin: reported 6"+ 62% (5), reported under 3" 25% (2); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -6554,21 +6554,21 @@ H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=78: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=69: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=20: withheld (private reports) | n=3 | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=372: fc mean 0.12; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.10; obs mean 0.35, median 0.00 [0.00, 0.75], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=78: fc mean 1.78; obs mean 1.92, median 2.00 [1.00, 3.00], 10th–90th [0.00, 3.30] | n=13 **thin**: fc mean 1.63; obs mean 1.77, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=69: fc mean 4.30; obs mean 3.61, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.20] | n=15 **thin**: fc mean 4.33; obs mean 3.33, median 2.00 [1.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=20: fc mean 8.10; obs mean 5.90, median 5.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 13.79; obs mean 9.00, median 7.00 [7.00, 13.00], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=25: reported 6"+ 52% (13), reported under 3" 4% (1); reported 6"+ n=30: said under 3" 13% (4) | said 6"+ n=4; reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=110: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=99: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=50: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=372: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=110: fc mean 0.14; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=99: fc mean 1.76; obs mean 2.21, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=19 **thin**: fc mean 1.62; obs mean 1.37, median 1.00 [1.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=50: fc mean 4.16; obs mean 3.72, median 3.00 [2.00, 5.00], 10th–90th [1.90, 7.00] | n=14 **thin**: fc mean 4.15; obs mean 2.71, median 2.00 [1.00, 3.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 7.91; obs mean 6.67, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.79; obs mean 6.57, median 7.00 [4.00, 8.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=23: reported 6"+ 65% (15), reported under 3" 13% (3); reported 6"+ n=30: said under 3" 20% (6) | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 29% (2); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -6576,10 +6576,10 @@ X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=373: withheld (private reports) | n=112: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=20: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=54: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=22: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=373: fc mean 0.16; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=112: fc mean 0.12; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.89; obs mean 2.19, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.80] | n=20: fc mean 1.71; obs mean 1.45, median 1.00 [1.00, 2.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=54: fc mean 4.31; obs mean 3.61, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.70] | n=13 **thin**: fc mean 4.46; obs mean 3.15, median 2.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=22: fc mean 7.94; obs mean 7.05, median 6.50 [5.00, 9.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.25; obs mean 8.00, median 8.00 [7.00, 9.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=24: reported 6"+ 58% (14), reported under 3" 4% (1); reported 6"+ n=30: said under 3" 20% (6) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -6610,21 +6610,21 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 597 [597], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 597 | withheld (private reports) |
-| all days | nearest cell | 597 | withheld (private reports) |
-| either says 3"+ | rule's cell | 114 | withheld (private reports) |
-| either says 3"+ | nearest cell | 106 | withheld (private reports) |
-| either says 6"+ | rule's cell | 48 | withheld (private reports) |
-| either says 6"+ | nearest cell | 38 | withheld (private reports) |
+| all days | rule's cell | 597 | 1.5 | H 1.4, -0.0, 0.1, +0.83; N′ 1.1, -0.4, 0.1, +0.80; X′ 1.2, -0.2, 0.1, +0.84 |
+| all days | nearest cell | 597 | 1.5 | H 1.2, -0.2, 0.1, +0.84; N′ 1.1, -0.4, 0.1, +0.80; X′ 1.2, -0.3, 0.1, +0.84 |
+| either says 3"+ | rule's cell | 114 | 4.9 | H 5.8, +0.9, 2.3, +0.37; N′ 4.3, -0.6, 1.8, +0.56; X′ 5.0, +0.1, 1.8, +0.53 |
+| either says 3"+ | nearest cell | 106 | 5.1 | H 5.3, +0.2, 2.2, +0.34; N′ 4.5, -0.6, 1.8, +0.52; X′ 4.9, -0.2, 1.8, +0.49 |
+| either says 6"+ | rule's cell | 48 | 6.2 | H 8.3, +2.1, 3.0, +0.50; N′ 6.1, -0.1, 1.7, +0.54; X′ 7.2, +1.0, 2.4, +0.61 |
+| either says 6"+ | nearest cell | 38 | 6.6 | H 7.8, +1.2, 2.7, +0.52; N′ 6.6, -0.0, 1.8, +0.53; X′ 7.2, +0.6, 2.0, +0.58 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=405: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=18 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=61: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=40: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=405: fc mean 0.11; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.08; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.81; obs mean 2.53, median 2.00 [1.00, 3.50], 10th–90th [1.00, 5.00] | n=18 **thin**: fc mean 1.79; obs mean 2.17, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=61: fc mean 4.31; obs mean 4.03, median 3.00 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=8 **thin**: fc mean 4.62; obs mean 4.88, median 4.00 [2.75, 6.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=40: fc mean 7.85; obs mean 5.50, median 5.00 [4.00, 8.00], 10th–90th [2.00, 9.00] | n=7 **thin**: fc mean 7.94; obs mean 6.00, median 6.00 [4.50, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=4 | none | thin |
 | big days | said 6"+ n=44: reported 6"+ 50% (22), reported under 3" 14% (6); reported 6"+ n=47: said under 3" 17% (8) | said 6"+ n=7 thin: reported 6"+ 57% (4), reported under 3" 0% (0); reported 6"+ n=8 thin: said under 3" 12% (1) | |
 
@@ -6632,10 +6632,10 @@ N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=433: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=58: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
+| < 1 | n=433: fc mean 0.14; obs mean 0.45, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=115: fc mean 0.13; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.77; obs mean 2.64, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.40] | n=17 **thin**: fc mean 1.57; obs mean 1.24, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=58: fc mean 4.41; obs mean 5.02, median 4.00 [3.00, 7.00], 10th–90th [2.00, 8.30] | n=14 **thin**: fc mean 4.41; obs mean 4.14, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=17 **thin**: fc mean 8.03; obs mean 7.53, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.52; obs mean 8.00, median 9.00 [6.00, 9.00], 10th–90th n/a (under 30) | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=19 thin: reported 6"+ 84% (16), reported under 3" 5% (1); reported 6"+ n=47: said under 3" 19% (9) | said 6"+ n=5 thin: reported 6"+ 100% (5), reported under 3" 0% (0); reported 6"+ n=8 thin: said under 3" 0% (0) | |
 
@@ -6643,10 +6643,10 @@ X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=414: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=63: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=25: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=414: fc mean 0.15; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.13; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.79; obs mean 2.43, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=16 **thin**: fc mean 1.69; obs mean 1.94, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=63: fc mean 4.45; obs mean 4.65, median 4.00 [3.00, 6.50], 10th–90th [1.00, 8.00] | n=12 **thin**: fc mean 4.61; obs mean 4.75, median 4.50 [3.00, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=25: fc mean 7.99; obs mean 6.92, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.35; obs mean 6.80, median 6.00 [6.00, 9.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=27: reported 6"+ 67% (18), reported under 3" 4% (1); reported 6"+ n=47: said under 3" 13% (6) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=8 thin: said under 3" 0% (0) | |
 
@@ -6654,10 +6654,10 @@ H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=419: withheld (private reports) | n=120: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=84: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=62: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=29: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=419: fc mean 0.13; obs mean 0.38, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=120: fc mean 0.08; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=84: fc mean 1.84; obs mean 2.74, median 2.00 [1.00, 4.00], 10th–90th [1.00, 6.00] | n=17 **thin**: fc mean 1.74; obs mean 2.29, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=62: fc mean 4.36; obs mean 4.29, median 4.00 [3.00, 6.00], 10th–90th [2.00, 8.00] | n=11 **thin**: fc mean 4.82; obs mean 5.55, median 5.00 [3.50, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=29: fc mean 7.66; obs mean 6.17, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | >= 12 | n=3 | none | thin |
 | big days | said 6"+ n=32: reported 6"+ 56% (18), reported under 3" 9% (3); reported 6"+ n=47: said under 3" 23% (11) | said 6"+ n=3; reported 6"+ n=8 thin: said under 3" 12% (1) | |
 
@@ -6665,10 +6665,10 @@ N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=433: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=87: withheld (private reports) | n=17 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=58: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
+| < 1 | n=433: fc mean 0.14; obs mean 0.45, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=115: fc mean 0.13; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=87: fc mean 1.77; obs mean 2.64, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.40] | n=17 **thin**: fc mean 1.57; obs mean 1.24, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=58: fc mean 4.41; obs mean 5.02, median 4.00 [3.00, 7.00], 10th–90th [2.00, 8.30] | n=14 **thin**: fc mean 4.41; obs mean 4.14, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=17 **thin**: fc mean 8.03; obs mean 7.53, median 7.00 [6.00, 9.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.52; obs mean 8.00, median 9.00 [6.00, 9.00], 10th–90th n/a (under 30) | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=19 thin: reported 6"+ 84% (16), reported under 3" 5% (1); reported 6"+ n=47: said under 3" 19% (9) | said 6"+ n=5 thin: reported 6"+ 100% (5), reported under 3" 0% (0); reported 6"+ n=8 thin: said under 3" 0% (0) | |
 
@@ -6676,10 +6676,10 @@ X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=424: withheld (private reports) | n=120: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=89: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=61: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=424: fc mean 0.16; obs mean 0.38, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=120: fc mean 0.14; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=89: fc mean 1.82; obs mean 2.73, median 2.00 [1.00, 4.00], 10th–90th [1.00, 5.20] | n=14 **thin**: fc mean 1.69; obs mean 1.93, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=61: fc mean 4.41; obs mean 4.70, median 4.00 [3.00, 7.00], 10th–90th [1.00, 8.00] | n=13 **thin**: fc mean 4.44; obs mean 4.85, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 7.79; obs mean 7.10, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=23: reported 6"+ 70% (16), reported under 3" 0% (0); reported 6"+ n=47: said under 3" 19% (9) | said 6"+ n=4; reported 6"+ n=8 thin: said under 3" 0% (0) | |
 
@@ -6710,77 +6710,77 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 1713 [1713]
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 1713 | withheld (private reports) |
-| all days | nearest cell | 1713 | withheld (private reports) |
-| either says 3"+ | rule's cell | 424 | withheld (private reports) |
-| either says 3"+ | nearest cell | 403 | withheld (private reports) |
-| either says 6"+ | rule's cell | 204 | withheld (private reports) |
-| either says 6"+ | nearest cell | 184 | withheld (private reports) |
+| all days | rule's cell | 1713 | 1.6 | H 1.8, +0.2, 0.2, +0.83; N′ 1.7, +0.1, 0.3, +0.80; X′ 1.7, +0.1, 0.3, +0.83 |
+| all days | nearest cell | 1713 | 1.6 | H 1.5, -0.1, 0.2, +0.83; N′ 1.7, +0.1, 0.3, +0.80; X′ 1.6, -0.0, 0.3, +0.83 |
+| either says 3"+ | rule's cell | 424 | 4.9 | H 6.1, +1.3, 2.2, +0.57; N′ 5.7, +0.9, 1.9, +0.56; X′ 5.9, +1.1, 1.9, +0.64 |
+| either says 3"+ | nearest cell | 403 | 5.0 | H 5.5, +0.5, 2.0, +0.57; N′ 5.9, +1.0, 2.0, +0.55; X′ 5.7, +0.7, 1.8, +0.64 |
+| either says 6"+ | rule's cell | 204 | 6.5 | H 8.9, +2.4, 2.9, +0.51; N′ 8.3, +1.8, 2.5, +0.49; X′ 8.6, +2.1, 2.5, +0.58 |
+| either says 6"+ | nearest cell | 184 | 6.7 | H 8.1, +1.4, 2.5, +0.49; N′ 8.7, +2.0, 2.6, +0.46; X′ 8.4, +1.7, 2.4, +0.57 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1133: withheld (private reports) | n=339: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=228: withheld (private reports) | n=44: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=182: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=133: withheld (private reports) | n=22: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=37: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=1133: fc mean 0.12; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=339: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=228: fc mean 1.87; obs mean 2.27, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=44: fc mean 1.86; obs mean 1.86, median 2.00 [1.00, 3.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=182: fc mean 4.41; obs mean 3.88, median 3.00 [2.00, 5.00], 10th–90th [1.00, 8.00] | n=28: fc mean 4.59; obs mean 4.00, median 3.50 [2.00, 5.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 6–12 | n=133: fc mean 8.27; obs mean 6.09, median 6.00 [4.00, 8.00], 10th–90th [2.20, 10.00] | n=22: fc mean 8.31; obs mean 5.95, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) **thin: 14 distinct dates** | 2025-26 thin |
+| >= 12 | n=37: fc mean 15.74; obs mean 9.43, median 9.00 [7.00, 12.00], 10th–90th [6.00, 13.80] | n=5 **thin**: fc mean 15.18; obs mean 9.20, median 10.00 [7.00, 11.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | 2025-26 thin |
 | big days | said 6"+ n=170: reported 6"+ 62% (105), reported under 3" 9% (15); reported 6"+ n=161: said under 3" 9% (15) | said 6"+ n=27 thin: reported 6"+ 67% (18), reported under 3" 11% (3); reported 6"+ n=25 thin: said under 3" 4% (1) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1115: withheld (private reports) | n=311: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=265: withheld (private reports) | n=55: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=189: withheld (private reports) | n=40: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=115: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| >= 12 | n=29: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=1115: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=311: fc mean 0.13; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=265: fc mean 1.82; obs mean 2.17, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=55: fc mean 1.69; obs mean 1.18, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=189: fc mean 4.37; obs mean 4.14, median 4.00 [2.00, 5.00], 10th–90th [1.00, 8.00] | n=40: fc mean 4.42; obs mean 3.35, median 3.00 [2.00, 4.00], 10th–90th [0.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=115: fc mean 8.32; obs mean 6.46, median 6.00 [4.00, 9.00], 10th–90th [2.00, 11.00] | n=28: fc mean 7.99; obs mean 5.61, median 6.00 [3.00, 8.25], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| >= 12 | n=29: fc mean 16.46; obs mean 10.21, median 10.00 [8.00, 12.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=144: reported 6"+ 68% (98), reported under 3" 10% (15); reported 6"+ n=161: said under 3" 11% (17) | said 6"+ n=32: reported 6"+ 56% (18), reported under 3" 19% (6); reported 6"+ n=25 thin: said under 3" 0% (0) | |
 
 X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1105: withheld (private reports) | n=322: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=266: withheld (private reports) | n=53: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=194: withheld (private reports) | n=35: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=121: withheld (private reports) | n=24: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=27: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=1105: fc mean 0.15; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=322: fc mean 0.13; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=266: fc mean 1.86; obs mean 2.13, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=53: fc mean 1.79; obs mean 1.43, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=194: fc mean 4.37; obs mean 4.04, median 3.00 [2.00, 5.00], 10th–90th [1.00, 8.00] | n=35: fc mean 4.51; obs mean 3.51, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=121: fc mean 8.51; obs mean 6.72, median 6.00 [5.00, 9.00], 10th–90th [3.00, 11.00] | n=24: fc mean 8.08; obs mean 6.33, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) **thin: 15 distinct dates** | 2025-26 thin |
+| >= 12 | n=27: fc mean 16.11; obs mean 10.19, median 10.00 [8.00, 12.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=148: reported 6"+ 69% (102), reported under 3" 5% (8); reported 6"+ n=161: said under 3" 8% (13) | said 6"+ n=28 thin: reported 6"+ 68% (19), reported under 3" 7% (2); reported 6"+ n=25 thin: said under 3" 0% (0) | |
 
 H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1173: withheld (private reports) | n=346: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=217: withheld (private reports) | n=40: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=186: withheld (private reports) | n=36: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=110: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=27: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=1173: fc mean 0.12; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=346: fc mean 0.09; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=217: fc mean 1.83; obs mean 2.42, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=40: fc mean 1.76; obs mean 2.00, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=186: fc mean 4.31; obs mean 4.20, median 3.50 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=36: fc mean 4.49; obs mean 4.50, median 4.00 [2.00, 6.00], 10th–90th [1.00, 9.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=110: fc mean 8.12; obs mean 6.66, median 6.00 [4.00, 8.75], 10th–90th [3.00, 11.00] | n=13 **thin**: fc mean 8.77; obs mean 7.00, median 6.00 [4.00, 9.00], 10th–90th n/a (under 30) **thin: 9 distinct dates** | 2025-26 thin |
+| >= 12 | n=27: fc mean 15.29; obs mean 9.67, median 10.00 [7.50, 12.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | big days | said 6"+ n=137: reported 6"+ 67% (92), reported under 3" 6% (8); reported 6"+ n=161: said under 3" 12% (20) | said 6"+ n=16 thin: reported 6"+ 75% (12), reported under 3" 0% (0); reported 6"+ n=25 thin: said under 3" 4% (1) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1115: withheld (private reports) | n=311: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=265: withheld (private reports) | n=55: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=189: withheld (private reports) | n=40: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=115: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| >= 12 | n=29: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=1115: fc mean 0.14; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=311: fc mean 0.13; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=265: fc mean 1.82; obs mean 2.17, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=55: fc mean 1.69; obs mean 1.18, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=189: fc mean 4.37; obs mean 4.14, median 4.00 [2.00, 5.00], 10th–90th [1.00, 8.00] | n=40: fc mean 4.42; obs mean 3.35, median 3.00 [2.00, 4.00], 10th–90th [0.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=115: fc mean 8.32; obs mean 6.46, median 6.00 [4.00, 9.00], 10th–90th [2.00, 11.00] | n=28: fc mean 7.99; obs mean 5.61, median 6.00 [3.00, 8.25], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| >= 12 | n=29: fc mean 16.46; obs mean 10.21, median 10.00 [8.00, 12.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | big days | said 6"+ n=144: reported 6"+ 68% (98), reported under 3" 10% (15); reported 6"+ n=161: said under 3" 11% (17) | said 6"+ n=32: reported 6"+ 56% (18), reported under 3" 19% (6); reported 6"+ n=25 thin: said under 3" 0% (0) | |
 
 X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1127: withheld (private reports) | n=325: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=268: withheld (private reports) | n=52: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=183: withheld (private reports) | n=38: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 6–12 | n=112: withheld (private reports) | n=20: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=23: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=1127: fc mean 0.15; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=325: fc mean 0.13; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=268: fc mean 1.88; obs mean 2.30, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=52: fc mean 1.74; obs mean 1.46, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=183: fc mean 4.36; obs mean 4.25, median 4.00 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=38: fc mean 4.48; obs mean 3.66, median 3.00 [2.00, 4.75], 10th–90th [1.00, 7.00] | 20+ rows, 2025-26 not thin |
+| 6–12 | n=112: fc mean 8.35; obs mean 6.90, median 7.00 [5.00, 9.00], 10th–90th [3.00, 11.00] | n=20: fc mean 8.03; obs mean 6.95, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) **thin: 13 distinct dates** | 2025-26 thin |
+| >= 12 | n=23: fc mean 15.92; obs mean 10.39, median 10.00 [9.00, 12.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | big days | said 6"+ n=135: reported 6"+ 70% (95), reported under 3" 4% (5); reported 6"+ n=161: said under 3" 11% (17) | said 6"+ n=23 thin: reported 6"+ 74% (17), reported under 3" 0% (0); reported 6"+ n=25 thin: said under 3" 0% (0) | |
 
 #### Same time, W1: Grand Targhee
@@ -6810,77 +6810,77 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 484 [484], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 484 | withheld (private reports) |
-| all days | nearest cell | 484 | withheld (private reports) |
-| either says 3"+ | rule's cell | 144 | withheld (private reports) |
-| either says 3"+ | nearest cell | 136 | withheld (private reports) |
-| either says 6"+ | rule's cell | 83 | withheld (private reports) |
-| either says 6"+ | nearest cell | 78 | withheld (private reports) |
+| all days | rule's cell | 484 | 2.6 | H 2.2, -0.4, 0.5, +0.84; N′ 2.3, -0.3, 0.6, +0.84; X′ 2.2, -0.3, 0.5, +0.85 |
+| all days | nearest cell | 484 | 2.6 | H 1.9, -0.7, 0.5, +0.84; N′ 2.3, -0.3, 0.6, +0.84; X′ 2.1, -0.5, 0.5, +0.85 |
+| either says 3"+ | rule's cell | 144 | 6.5 | H 6.5, -0.1, 2.2, +0.54; N′ 6.6, +0.0, 2.0, +0.54; X′ 6.5, -0.0, 1.9, +0.58 |
+| either says 3"+ | nearest cell | 136 | 6.7 | H 5.7, -0.9, 2.3, +0.53; N′ 6.8, +0.1, 2.0, +0.56; X′ 6.3, -0.4, 1.9, +0.59 |
+| either says 6"+ | rule's cell | 83 | 8.0 | H 8.8, +0.7, 2.4, +0.58; N′ 8.5, +0.5, 2.1, +0.57; X′ 8.6, +0.6, 2.1, +0.63 |
+| either says 6"+ | nearest cell | 78 | 8.2 | H 7.8, -0.4, 2.5, +0.56; N′ 8.8, +0.7, 2.1, +0.59; X′ 8.3, +0.1, 2.0, +0.66 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=297: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=65: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=59: withheld (private reports) | n=16 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=51: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=12 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=297: fc mean 0.15; obs mean 0.58, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=99: fc mean 0.10; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=65: fc mean 1.86; obs mean 3.12, median 3.00 [2.00, 4.00], 10th–90th [0.00, 6.60] | n=16 **thin**: fc mean 1.88; obs mean 2.69, median 2.00 [0.75, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=59: fc mean 4.37; obs mean 5.15, median 4.00 [3.00, 7.50], 10th–90th [2.00, 9.00] | n=16 **thin**: fc mean 4.45; obs mean 4.25, median 4.50 [3.75, 5.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=51: fc mean 8.49; obs mean 8.10, median 7.00 [4.50, 10.50], 10th–90th [3.00, 15.00] | n=11 **thin**: fc mean 8.36; obs mean 6.45, median 6.00 [5.00, 7.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=12 **thin**: fc mean 16.65; obs mean 12.42, median 11.50 [9.75, 15.50], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=63: reported 6"+ 73% (46), reported under 3" 6% (4); reported 6"+ n=84: said under 3" 18% (15) | said 6"+ n=14 thin: reported 6"+ 71% (10), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 7% (1) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=265: withheld (private reports) | n=87: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=60: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=55: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=13 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=265: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=87: fc mean 0.09; obs mean 0.16, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.94; obs mean 2.87, median 2.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=28: fc mean 1.90; obs mean 2.00, median 1.50 [0.00, 3.25], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=60: fc mean 4.33; obs mean 4.57, median 4.00 [2.00, 6.25], 10th–90th [1.00, 9.00] | n=12 **thin**: fc mean 4.30; obs mean 3.67, median 4.50 [0.00, 5.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=55: fc mean 8.18; obs mean 7.73, median 7.00 [5.00, 9.00], 10th–90th [4.00, 11.00] | n=15 **thin**: fc mean 8.21; obs mean 6.13, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=13 **thin**: fc mean 15.29; obs mean 13.23, median 13.00 [11.00, 16.00], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=68: reported 6"+ 74% (50), reported under 3" 3% (2); reported 6"+ n=84: said under 3" 17% (14) | said 6"+ n=18 thin: reported 6"+ 61% (11), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 7% (1) | |
 
 X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=275: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=21: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=66: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=50: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=14 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=275: fc mean 0.15; obs mean 0.39, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=94: fc mean 0.13; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.79; obs mean 3.06, median 3.00 [2.00, 4.00], 10th–90th [0.80, 6.00] | n=21: fc mean 1.88; obs mean 2.33, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=66: fc mean 4.31; obs mean 4.95, median 4.00 [2.25, 7.00], 10th–90th [1.50, 9.00] | n=14 **thin**: fc mean 4.47; obs mean 4.36, median 5.00 [4.00, 5.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=50: fc mean 8.15; obs mean 7.70, median 7.00 [4.25, 9.00], 10th–90th [4.00, 11.20] | n=13 **thin**: fc mean 8.09; obs mean 6.08, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=14 **thin**: fc mean 15.10; obs mean 13.00, median 12.50 [10.25, 15.75], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=64: reported 6"+ 73% (47), reported under 3" 3% (2); reported 6"+ n=84: said under 3" 17% (14) | said 6"+ n=16 thin: reported 6"+ 62% (10), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 7% (1) | |
 
 H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=308: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=72: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=52: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=42: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=10 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=308: fc mean 0.14; obs mean 0.62, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=105: fc mean 0.11; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=72: fc mean 1.85; obs mean 3.92, median 3.50 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=15 **thin**: fc mean 1.94; obs mean 3.87, median 4.00 [2.50, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=52: fc mean 4.41; obs mean 5.40, median 5.00 [4.00, 7.00], 10th–90th [2.00, 9.00] | n=15 **thin**: fc mean 4.54; obs mean 4.40, median 5.00 [3.50, 5.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=42: fc mean 8.12; obs mean 8.45, median 7.50 [4.25, 11.00], 10th–90th [3.10, 14.90] | n=7 **thin**: fc mean 7.93; obs mean 6.57, median 6.00 [5.50, 7.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=10 **thin**: fc mean 15.39; obs mean 13.20, median 11.50 [10.00, 16.50], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=52: reported 6"+ 77% (40), reported under 3" 6% (3); reported 6"+ n=84: said under 3" 29% (24) | said 6"+ n=10 thin: reported 6"+ 80% (8), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 20% (3) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=265: withheld (private reports) | n=87: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=60: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=55: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=13 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=265: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=87: fc mean 0.09; obs mean 0.16, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.94; obs mean 2.87, median 2.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=28: fc mean 1.90; obs mean 2.00, median 1.50 [0.00, 3.25], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=60: fc mean 4.33; obs mean 4.57, median 4.00 [2.00, 6.25], 10th–90th [1.00, 9.00] | n=12 **thin**: fc mean 4.30; obs mean 3.67, median 4.50 [0.00, 5.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=55: fc mean 8.18; obs mean 7.73, median 7.00 [5.00, 9.00], 10th–90th [4.00, 11.00] | n=15 **thin**: fc mean 8.21; obs mean 6.13, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=13 **thin**: fc mean 15.29; obs mean 13.23, median 13.00 [11.00, 16.00], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=68: reported 6"+ 74% (50), reported under 3" 3% (2); reported 6"+ n=84: said under 3" 17% (14) | said 6"+ n=18 thin: reported 6"+ 61% (11), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 7% (1) | |
 
 X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=288: withheld (private reports) | n=98: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=75: withheld (private reports) | n=18 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=62: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=46: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=13 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=288: fc mean 0.17; obs mean 0.48, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=98: fc mean 0.15; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=75: fc mean 1.91; obs mean 3.24, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=18 **thin**: fc mean 1.94; obs mean 2.11, median 2.00 [0.25, 3.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=62: fc mean 4.28; obs mean 5.11, median 4.00 [3.00, 7.75], 10th–90th [2.00, 9.00] | n=14 **thin**: fc mean 4.20; obs mean 4.29, median 4.50 [3.25, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=46: fc mean 7.93; obs mean 8.09, median 7.00 [5.00, 9.75], 10th–90th [4.00, 12.00] | n=12 **thin**: fc mean 7.65; obs mean 6.67, median 6.50 [5.00, 7.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=13 **thin**: fc mean 14.28; obs mean 13.23, median 13.00 [11.00, 16.00], 10th–90th n/a (under 30) | n=3 | thin |
 | big days | said 6"+ n=59: reported 6"+ 76% (45), reported under 3" 2% (1); reported 6"+ n=84: said under 3" 19% (16) | said 6"+ n=15 thin: reported 6"+ 73% (11), reported under 3" 0% (0); reported 6"+ n=15 thin: said under 3" 7% (1) | |
 
 #### Same time, W1: Aspen Snowmass
@@ -6901,29 +6901,29 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 570, 570; e
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ | rule's cell | 117 | withheld (private reports) |
-| either says 6"+ | rule's cell | 61 | withheld (private reports) |
+| all days | rule's cell | 570 | 1.7 | H 1.8, +0.0, 0.1, +0.84; N′ 1.2, -0.6, 0.1, +0.84; X′ 1.5, -0.3, 0.1, +0.84 |
+| either says 3"+ | rule's cell | 117 | 5.8 | H 7.2, +1.4, 2.9, +0.37; N′ 4.6, -1.2, 1.8, +0.57; X′ 5.9, +0.1, 2.1, +0.46 |
+| either says 6"+ | rule's cell | 61 | 6.9 | H 10.2, +3.2, 3.6, +0.36; N′ 6.1, -0.9, 2.0, +0.64; X′ 8.1, +1.2, 2.3, +0.51 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=391: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=67: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=52: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=45: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=15 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=391: fc mean 0.10; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.07; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=67: fc mean 1.86; obs mean 3.01, median 2.00 [1.00, 4.50], 10th–90th [1.00, 6.00] | n=11 **thin**: fc mean 1.92; obs mean 2.18, median 2.00 [2.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=52: fc mean 4.27; obs mean 4.56, median 5.00 [2.00, 6.00], 10th–90th [1.00, 8.90] | n=7 **thin**: fc mean 4.53; obs mean 7.14, median 7.00 [6.50, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=45: fc mean 8.05; obs mean 5.69, median 5.00 [4.00, 7.00], 10th–90th [3.00, 9.00] | n=7 **thin**: fc mean 7.86; obs mean 7.00, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=15 **thin**: fc mean 16.84; obs mean 10.53, median 10.00 [9.00, 11.50], 10th–90th n/a (under 30) | n=4 | thin |
 | big days | said 6"+ n=60: reported 6"+ 52% (31), reported under 3" 7% (4); reported 6"+ n=64: said under 3" 22% (14) | said 6"+ n=11 thin: reported 6"+ 82% (9), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 6% (1) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=407: withheld (private reports) | n=112: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=82: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=57: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=407: fc mean 0.11; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=112: fc mean 0.09; obs mean 0.13, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=82: fc mean 1.87; obs mean 3.62, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=13 **thin**: fc mean 1.97; obs mean 3.23, median 2.00 [2.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=57: fc mean 4.21; obs mean 5.40, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=9 **thin**: fc mean 4.44; obs mean 6.78, median 6.00 [6.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 8.29; obs mean 8.95, median 9.00 [8.00, 11.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 8.94; obs mean 9.60, median 9.00 [9.00, 10.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=24: reported 6"+ 83% (20), reported under 3" 4% (1); reported 6"+ n=64: said under 3" 31% (20) | said 6"+ n=6 thin: reported 6"+ 100% (6), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 19% (3) | |
 
@@ -6931,11 +6931,11 @@ X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=399: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=75: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=53: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=36: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=399: fc mean 0.12; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.08; obs mean 0.08, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=75: fc mean 1.98; obs mean 3.52, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=12 **thin**: fc mean 1.99; obs mean 3.17, median 2.00 [2.00, 3.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=53: fc mean 4.42; obs mean 5.23, median 5.00 [3.00, 7.00], 10th–90th [2.00, 9.00] | n=9 **thin**: fc mean 4.62; obs mean 6.56, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=36: fc mean 7.92; obs mean 6.56, median 5.00 [4.75, 9.00], 10th–90th [3.00, 11.50] | n=6 **thin**: fc mean 8.64; obs mean 8.67, median 9.00 [6.75, 9.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=7 **thin**: fc mean 16.31; obs mean 11.29, median 10.00 [8.50, 11.00], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=43: reported 6"+ 56% (24), reported under 3" 7% (3); reported 6"+ n=64: said under 3" 27% (17) | said 6"+ n=8 thin: reported 6"+ 100% (8), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 12% (2) | |
 
 #### Same time, W1: Winter Park
@@ -6965,21 +6965,21 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 603 [603], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 603 | withheld (private reports) |
-| all days | nearest cell | 603 | withheld (private reports) |
-| either says 3"+ | rule's cell | 102 | withheld (private reports) |
-| either says 3"+ | nearest cell | 85 | withheld (private reports) |
-| either says 6"+ | rule's cell | 39 | withheld (private reports) |
-| either says 6"+ | nearest cell | 29 | withheld (private reports) |
+| all days | rule's cell | 603 | 1.8 | H 1.3, -0.6, 0.2, +0.83; N′ 1.1, -0.8, 0.1, +0.80; X′ 1.2, -0.7, 0.2, +0.83 |
+| all days | nearest cell | 603 | 1.8 | H 1.0, -0.9, 0.1, +0.83; N′ 1.1, -0.8, 0.1, +0.80; X′ 1.0, -0.8, 0.2, +0.84 |
+| either says 3"+ | rule's cell | 102 | 6.3 | H 5.5, -0.9, 2.3, +0.42; N′ 4.5, -1.8, 2.3, +0.41; X′ 5.0, -1.3, 2.2, +0.45 |
+| either says 3"+ | nearest cell | 85 | 6.7 | H 4.6, -2.2, 2.6, +0.39; N′ 5.0, -1.7, 2.3, +0.38; X′ 4.8, -1.9, 2.6, +0.41 |
+| either says 6"+ | rule's cell | 39 | 8.6 | H 8.1, -0.4, 3.2, +0.26; N′ 6.8, -1.8, 2.8, +0.28; X′ 7.5, -1.1, 3.0, +0.36 |
+| either says 6"+ | nearest cell | 29 | 9.0 | H 7.0, -2.0, 3.5, +0.29; N′ 7.6, -1.3, 2.4, +0.34; X′ 7.3, -1.7, 3.2, +0.40 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=422: withheld (private reports) | n=124: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=93: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=55: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=29: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=422: fc mean 0.13; obs mean 0.57, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=124: fc mean 0.11; obs mean 0.49, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=93: fc mean 1.94; obs mean 3.02, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.80] | n=11 **thin**: fc mean 1.93; obs mean 2.18, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=55: fc mean 4.24; obs mean 5.24, median 5.00 [3.00, 6.50], 10th–90th [2.00, 9.00] | n=9 **thin**: fc mean 3.85; obs mean 4.44, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=29: fc mean 8.29; obs mean 8.52, median 7.00 [5.00, 12.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 7.77; obs mean 8.14, median 7.00 [6.50, 11.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=4 | none | thin |
 | big days | said 6"+ n=33: reported 6"+ 70% (23), reported under 3" 6% (2); reported 6"+ n=67: said under 3" 27% (18) | said 6"+ n=7 thin: reported 6"+ 86% (6), reported under 3" 14% (1); reported 6"+ n=10 thin: said under 3" 10% (1) | |
 
@@ -6987,10 +6987,10 @@ N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=434: withheld (private reports) | n=121: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=96: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=51: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=434: fc mean 0.14; obs mean 0.59, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=121: fc mean 0.11; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=96: fc mean 1.93; obs mean 3.48, median 3.00 [1.00, 5.00], 10th–90th [0.50, 7.00] | n=15 **thin**: fc mean 2.12; obs mean 2.07, median 1.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=51: fc mean 4.18; obs mean 5.84, median 5.00 [3.50, 7.50], 10th–90th [3.00, 9.00] | n=8 **thin**: fc mean 3.96; obs mean 5.62, median 5.00 [4.50, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 8.12; obs mean 9.14, median 7.00 [6.00, 13.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 6.75; obs mean 7.00, median 7.00 [5.00, 8.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=22: reported 6"+ 77% (17), reported under 3" 5% (1); reported 6"+ n=67: said under 3" 39% (26) | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 14% (1); reported 6"+ n=10 thin: said under 3" 20% (2) | |
 
@@ -6998,10 +6998,10 @@ X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=417: withheld (private reports) | n=121: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=107: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=53: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=24: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=417: fc mean 0.13; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=121: fc mean 0.11; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=107: fc mean 1.87; obs mean 3.20, median 3.00 [1.00, 4.00], 10th–90th [1.00, 7.00] | n=15 **thin**: fc mean 1.96; obs mean 2.00, median 1.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=53: fc mean 4.24; obs mean 5.66, median 5.00 [3.00, 7.00], 10th–90th [2.20, 9.00] | n=10 **thin**: fc mean 4.41; obs mean 5.40, median 5.00 [4.00, 6.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=24: fc mean 8.14; obs mean 9.00, median 7.50 [5.75, 12.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.40; obs mean 7.60, median 7.00 [6.00, 10.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=26: reported 6"+ 77% (20), reported under 3" 4% (1); reported 6"+ n=67: said under 3" 33% (22) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 20% (1); reported 6"+ n=10 thin: said under 3" 20% (2) | |
 
@@ -7009,10 +7009,10 @@ H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=451: withheld (private reports) | n=127: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=91: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=40: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=451: fc mean 0.12; obs mean 0.70, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=127: fc mean 0.08; obs mean 0.54, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=91: fc mean 1.98; obs mean 3.68, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 2.00; obs mean 3.00, median 2.50 [1.25, 4.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=40: fc mean 4.19; obs mean 6.10, median 6.00 [3.75, 8.00], 10th–90th [2.90, 10.10] | n=6 **thin**: fc mean 3.96; obs mean 6.67, median 6.00 [5.25, 6.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 8.26; obs mean 9.76, median 9.00 [6.00, 14.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=21: reported 6"+ 76% (16), reported under 3" 5% (1); reported 6"+ n=67: said under 3" 45% (30) | said 6"+ n=4; reported 6"+ n=10 thin: said under 3" 30% (3) | |
 
@@ -7020,10 +7020,10 @@ N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=434: withheld (private reports) | n=121: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=96: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=51: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=21: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=434: fc mean 0.14; obs mean 0.59, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=121: fc mean 0.11; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=96: fc mean 1.93; obs mean 3.48, median 3.00 [1.00, 5.00], 10th–90th [0.50, 7.00] | n=15 **thin**: fc mean 2.12; obs mean 2.07, median 1.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=51: fc mean 4.18; obs mean 5.84, median 5.00 [3.50, 7.50], 10th–90th [3.00, 9.00] | n=8 **thin**: fc mean 3.96; obs mean 5.62, median 5.00 [4.50, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=21: fc mean 8.12; obs mean 9.14, median 7.00 [6.00, 13.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 6.75; obs mean 7.00, median 7.00 [5.00, 8.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=22: reported 6"+ 77% (17), reported under 3" 5% (1); reported 6"+ n=67: said under 3" 39% (26) | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 14% (1); reported 6"+ n=10 thin: said under 3" 20% (2) | |
 
@@ -7031,10 +7031,10 @@ X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=434: withheld (private reports) | n=123: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=103: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=45: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=20: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=434: fc mean 0.13; obs mean 0.60, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | n=123: fc mean 0.10; obs mean 0.50, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=103: fc mean 1.87; obs mean 3.46, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 1.87; obs mean 2.14, median 1.50 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=45: fc mean 4.16; obs mean 5.96, median 6.00 [3.00, 8.00], 10th–90th [2.00, 9.00] | n=11 **thin**: fc mean 4.25; obs mean 5.45, median 5.00 [4.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=20: fc mean 7.88; obs mean 9.80, median 8.00 [5.75, 14.25], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=21: reported 6"+ 76% (16), reported under 3" 0% (0); reported 6"+ n=67: said under 3" 39% (26) | said 6"+ n=3; reported 6"+ n=10 thin: said under 3" 20% (2) | |
 
@@ -7056,41 +7056,41 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 570, not in
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ | rule's cell | 186 | withheld (private reports) |
-| either says 6"+ | rule's cell | 129 | withheld (private reports) |
+| all days | rule's cell | 570 | 3.4 | H 2.9, -0.4, 0.0, +0.87; N′ 3.5, +0.2, 0.2, +0.87; X′ 3.2, -0.1, 0.2, +0.87 |
+| either says 3"+ | rule's cell | 186 | 9.1 | H 8.6, -0.5, 3.1, +0.64; N′ 10.1, +1.0, 3.4, +0.65; X′ 9.3, +0.2, 2.8, +0.68 |
+| either says 6"+ | rule's cell | 129 | 11.4 | H 11.1, -0.3, 4.2, +0.44; N′ 12.8, +1.4, 4.0, +0.41; X′ 11.9, +0.5, 3.6, +0.46 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=360: withheld (private reports) | n=98: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=59: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=51: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=48: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=52: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=360: fc mean 0.07; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.10] | n=98: fc mean 0.04; obs mean 0.05, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=59: fc mean 1.89; obs mean 3.59, median 2.00 [1.00, 5.00], 10th–90th [0.00, 9.00] | n=13 **thin**: fc mean 1.64; obs mean 1.77, median 2.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=51: fc mean 4.43; obs mean 5.90, median 5.00 [3.00, 8.00], 10th–90th [2.00, 12.00] | n=10 **thin**: fc mean 4.83; obs mean 7.30, median 5.50 [4.25, 11.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=48: fc mean 8.58; obs mean 10.25, median 10.50 [6.75, 13.00], 10th–90th [4.70, 17.00] | n=6 **thin**: fc mean 8.77; obs mean 14.17, median 12.50 [12.00, 16.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=52: fc mean 17.34; obs mean 14.56, median 15.00 [10.75, 18.25], 10th–90th [6.10, 22.80] | n=6 **thin**: fc mean 15.16; obs mean 13.17, median 9.50 [8.25, 13.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=100: reported 6"+ 89% (89), reported under 3" 2% (2); reported 6"+ n=130: said under 3" 16% (21) | said 6"+ n=12 thin: reported 6"+ 92% (11), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 0% (0) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=325: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=66: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=58: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=65: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=56: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=325: fc mean 0.08; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=94: fc mean 0.05; obs mean 0.02, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=66: fc mean 2.00; obs mean 2.71, median 2.00 [0.00, 3.75], 10th–90th [0.00, 8.00] | n=6 **thin**: fc mean 2.10; obs mean 1.50, median 2.00 [0.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=58: fc mean 4.38; obs mean 4.98, median 4.00 [2.00, 7.00], 10th–90th [0.00, 10.60] | n=13 **thin**: fc mean 4.12; obs mean 3.08, median 2.00 [0.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=65: fc mean 8.60; obs mean 9.37, median 9.00 [5.00, 13.00], 10th–90th [3.00, 16.60] | n=11 **thin**: fc mean 7.90; obs mean 9.64, median 9.00 [5.50, 13.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=56: fc mean 18.75; obs mean 13.88, median 12.50 [9.75, 17.25], 10th–90th [6.00, 22.00] | n=9 **thin**: fc mean 19.37; obs mean 12.00, median 11.00 [8.00, 12.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=121: reported 6"+ 83% (100), reported under 3" 3% (4); reported 6"+ n=130: said under 3" 8% (11) | said 6"+ n=20: reported 6"+ 75% (15), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 0% (0) | |
 
 X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=337: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=69: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=49: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=62: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=53: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=337: fc mean 0.09; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=95: fc mean 0.05; obs mean 0.05, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=69: fc mean 1.96; obs mean 2.45, median 2.00 [0.00, 3.00], 10th–90th [0.00, 7.00] | n=13 **thin**: fc mean 2.10; obs mean 1.23, median 2.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=49: fc mean 4.37; obs mean 6.00, median 5.00 [3.00, 8.00], 10th–90th [2.00, 13.00] | n=8 **thin**: fc mean 4.67; obs mean 6.00, median 4.00 [3.00, 9.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=62: fc mean 8.49; obs mean 9.48, median 9.00 [5.25, 12.75], 10th–90th [4.00, 17.00] | n=9 **thin**: fc mean 7.79; obs mean 10.11, median 9.00 [5.00, 13.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=53: fc mean 17.78; obs mean 14.42, median 14.00 [11.00, 18.00], 10th–90th [7.00, 22.60] | n=8 **thin**: fc mean 16.91; obs mean 13.12, median 11.50 [9.50, 12.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | big days | said 6"+ n=115: reported 6"+ 84% (97), reported under 3" 2% (2); reported 6"+ n=130: said under 3" 9% (12) | said 6"+ n=17 thin: reported 6"+ 76% (13), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 0% (0) | |
 
 #### Same time, W1: Aspen Highlands
@@ -7120,32 +7120,32 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 520 [520], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 520 | withheld (private reports) |
-| all days | nearest cell | 520 | withheld (private reports) |
-| either says 3"+ | rule's cell | 104 | withheld (private reports) |
-| either says 3"+ | nearest cell | 96 | withheld (private reports) |
-| either says 6"+ | rule's cell | 49 | withheld (private reports) |
-| either says 6"+ | nearest cell | 35 | withheld (private reports) |
+| all days | rule's cell | 520 | 1.7 | H 1.6, -0.1, 0.1, +0.81; N′ 1.1, -0.6, 0.1, +0.81; X′ 1.3, -0.4, 0.1, +0.82 |
+| all days | nearest cell | 520 | 1.7 | H 1.3, -0.4, 0.1, +0.81; N′ 1.1, -0.6, 0.1, +0.81; X′ 1.2, -0.5, 0.1, +0.82 |
+| either says 3"+ | rule's cell | 104 | 5.6 | H 6.5, +0.8, 2.2, +0.47; N′ 4.2, -1.5, 2.2, +0.61; X′ 5.3, -0.3, 2.1, +0.58 |
+| either says 3"+ | nearest cell | 96 | 5.8 | H 5.7, -0.1, 2.3, +0.45; N′ 4.4, -1.4, 2.2, +0.61; X′ 5.1, -0.7, 2.2, +0.58 |
+| either says 6"+ | rule's cell | 49 | 7.6 | H 9.3, +1.7, 2.4, +0.24; N′ 5.6, -2.0, 2.4, +0.59; X′ 7.5, -0.1, 2.2, +0.44 |
+| either says 6"+ | nearest cell | 35 | 8.0 | H 9.0, +1.0, 3.6, +0.25; N′ 6.3, -1.7, 2.4, +0.63; X′ 7.7, -0.3, 2.8, +0.50 |
 
 H on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=360: withheld (private reports) | n=104: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=61: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=51: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=39: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=9 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=360: fc mean 0.13; obs mean 0.39, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=104: fc mean 0.08; obs mean 0.11, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=61: fc mean 1.99; obs mean 3.05, median 3.00 [1.00, 5.00], 10th–90th [0.00, 7.00] | n=10 **thin**: fc mean 2.23; obs mean 3.40, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=51: fc mean 4.25; obs mean 3.86, median 4.00 [2.00, 5.50], 10th–90th [1.00, 8.00] | n=6 **thin**: fc mean 4.57; obs mean 5.00, median 4.00 [1.50, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=39: fc mean 7.90; obs mean 6.59, median 7.00 [5.00, 8.00], 10th–90th [3.00, 10.00] | n=5 **thin**: fc mean 8.41; obs mean 5.40, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=9 **thin**: fc mean 15.82; obs mean 11.78, median 12.00 [10.00, 13.00], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=48: reported 6"+ 73% (35), reported under 3" 6% (3); reported 6"+ n=63: said under 3" 24% (15) | said 6"+ n=7 thin: reported 6"+ 57% (4), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 14% (1) | |
 
 N′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=102: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=81: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=45: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=20: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=372: fc mean 0.12; obs mean 0.39, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=102: fc mean 0.08; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=81: fc mean 1.87; obs mean 3.58, median 4.00 [2.00, 5.00], 10th–90th [0.00, 7.00] | n=14 **thin**: fc mean 1.94; obs mean 2.79, median 2.00 [0.25, 4.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=45: fc mean 4.16; obs mean 5.38, median 6.00 [4.00, 7.00], 10th–90th [2.00, 9.00] | n=5 **thin**: fc mean 3.91; obs mean 4.40, median 5.00 [4.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=20: fc mean 7.40; obs mean 9.50, median 8.50 [8.00, 12.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.57; obs mean 7.00, median 8.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=22: reported 6"+ 86% (19), reported under 3" 5% (1); reported 6"+ n=63: said under 3" 32% (20) | said 6"+ n=6 thin: reported 6"+ 83% (5), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 14% (1) | |
 
@@ -7153,10 +7153,10 @@ X′ on W1's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=363: withheld (private reports) | n=103: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=71: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=56: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=26: withheld (private reports) | n=3 | 2025-26 thin |
+| < 1 | n=363: fc mean 0.14; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=103: fc mean 0.09; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=71: fc mean 1.92; obs mean 3.34, median 3.00 [2.00, 5.00], 10th–90th [0.00, 6.00] | n=10 **thin**: fc mean 1.81; obs mean 2.60, median 2.50 [1.25, 4.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=56: fc mean 4.33; obs mean 4.89, median 5.00 [2.00, 7.00], 10th–90th [1.00, 9.00] | n=9 **thin**: fc mean 4.26; obs mean 5.11, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=26: fc mean 7.98; obs mean 8.00, median 7.50 [6.00, 10.75], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
 | >= 12 | n=4 | n=2 | thin |
 | big days | said 6"+ n=30: reported 6"+ 83% (25), reported under 3" 7% (2); reported 6"+ n=63: said under 3" 22% (14) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -7164,21 +7164,21 @@ H on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=375: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=60: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=51: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=29: withheld (private reports) | n=3 | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=375: fc mean 0.11; obs mean 0.44, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.60] | n=105: fc mean 0.05; obs mean 0.11, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=60: fc mean 1.95; obs mean 3.65, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=9 **thin**: fc mean 1.75; obs mean 3.67, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=51: fc mean 4.19; obs mean 4.57, median 5.00 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=8 **thin**: fc mean 4.38; obs mean 4.88, median 4.50 [2.50, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=29: fc mean 8.06; obs mean 7.45, median 8.00 [5.00, 10.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 15.56; obs mean 10.80, median 10.00 [9.00, 12.00], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=34: reported 6"+ 74% (25), reported under 3" 9% (3); reported 6"+ n=63: said under 3" 29% (18) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 14% (1) | |
 
 N′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=372: withheld (private reports) | n=102: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=81: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=45: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=20: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=372: fc mean 0.12; obs mean 0.39, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=102: fc mean 0.08; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=81: fc mean 1.87; obs mean 3.58, median 4.00 [2.00, 5.00], 10th–90th [0.00, 7.00] | n=14 **thin**: fc mean 1.94; obs mean 2.79, median 2.00 [0.25, 4.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=45: fc mean 4.16; obs mean 5.38, median 6.00 [4.00, 7.00], 10th–90th [2.00, 9.00] | n=5 **thin**: fc mean 3.91; obs mean 4.40, median 5.00 [4.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=20: fc mean 7.40; obs mean 9.50, median 8.50 [8.00, 12.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.57; obs mean 7.00, median 8.00 [6.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=22: reported 6"+ 86% (19), reported under 3" 5% (1); reported 6"+ n=63: said under 3" 32% (20) | said 6"+ n=6 thin: reported 6"+ 83% (5), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 14% (1) | |
 
@@ -7186,10 +7186,10 @@ X′ on W1's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=370: withheld (private reports) | n=106: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=69: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=58: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=19 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=370: fc mean 0.12; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.09; obs mean 0.16, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=69: fc mean 1.85; obs mean 3.64, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=7 **thin**: fc mean 1.79; obs mean 3.00, median 3.00 [1.50, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=58: fc mean 4.19; obs mean 5.02, median 5.00 [3.00, 7.00], 10th–90th [1.00, 9.00] | n=9 **thin**: fc mean 3.99; obs mean 5.11, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=19 **thin**: fc mean 7.96; obs mean 9.00, median 8.00 [6.50, 12.00], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | n=4 | n=2 | thin |
 | big days | said 6"+ n=23: reported 6"+ 87% (20), reported under 3" 4% (1); reported 6"+ n=63: said under 3" 25% (16) | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -7324,12 +7324,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 393 [393], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 393 | withheld (private reports) |
-| all days | nearest cell | 393 | withheld (private reports) |
-| either says 3"+ | rule's cell | 45 | withheld (private reports) |
-| either says 3"+ | nearest cell | 40 | withheld (private reports) |
-| either says 6"+ | rule's cell | 23 | withheld (private reports) |
-| either says 6"+ | nearest cell | 20 | withheld (private reports) |
+| all days | rule's cell | 393 | 1.3 | H 1.0, -0.4, 0.0, +0.77; N′ 0.8, -0.6, 0.0, +0.79; X′ 0.9, -0.5, 0.0, +0.79 |
+| all days | nearest cell | 393 | 1.3 | H 0.9, -0.5, 0.0, +0.78; N′ 0.8, -0.6, 0.0, +0.79; X′ 0.8, -0.5, 0.0, +0.80 |
+| either says 3"+ | rule's cell | 45 | 6.4 | H 6.2, -0.2, 1.9, +0.51; N′ 4.8, -1.5, 2.2, +0.59; X′ 5.5, -0.9, 1.9, +0.64 |
+| either says 3"+ | nearest cell | 40 | 6.8 | H 6.0, -0.8, 1.5, +0.55; N′ 5.3, -1.6, 2.2, +0.47; X′ 5.6, -1.2, 2.3, +0.61 |
+| either says 6"+ | rule's cell | 23 | 8.3 | H 8.6, +0.3, 1.8, +0.37; N′ 6.6, -1.7, 2.9, +0.24; X′ 7.6, -0.7, 2.4, +0.42 |
+| either says 6"+ | nearest cell | 20 | 8.7 | H 8.3, -0.4, 1.5, +0.42; N′ 7.0, -1.7, 3.0, +0.10; X′ 7.7, -1.0, 2.7, +0.36 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7337,10 +7337,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=310: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=46: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=17 **thin**: withheld (private reports) | n=4 | thin |
-| 6–12 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
+| < 1 | n=310: fc mean 0.08; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=86: fc mean 0.04; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.50] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=46: fc mean 1.81; obs mean 2.70, median 2.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=13 **thin**: fc mean 1.90; obs mean 2.85, median 2.00 [1.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=17 **thin**: fc mean 4.42; obs mean 4.59, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=4 | thin |
+| 6–12 | n=17 **thin**: fc mean 8.82; obs mean 8.18, median 9.00 [6.00, 10.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.79; obs mean 5.60, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=20: reported 6"+ 75% (15), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 34% (11) | said 6"+ n=6 thin: reported 6"+ 50% (3), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 29% (2) | |
 
@@ -7348,10 +7348,10 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=317: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=42: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=21: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=317: fc mean 0.13; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=86: fc mean 0.06; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=42: fc mean 1.75; obs mean 3.17, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=9 **thin**: fc mean 1.78; obs mean 2.11, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=21: fc mean 4.23; obs mean 6.05, median 5.00 [4.00, 7.00], 10th–90th n/a (under 30) | n=11 **thin**: fc mean 4.27; obs mean 5.27, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=12 **thin**: fc mean 8.00; obs mean 8.83, median 9.00 [6.00, 11.25], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 85% (11), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 34% (11) | said 6"+ n=3; reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -7359,10 +7359,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=309: withheld (private reports) | n=84: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=47: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=19 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | thin |
-| 6–12 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
+| < 1 | n=309: fc mean 0.11; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=84: fc mean 0.04; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=47: fc mean 1.71; obs mean 2.60, median 2.00 [1.00, 3.00], 10th–90th [0.60, 4.40] | n=13 **thin**: fc mean 1.81; obs mean 2.08, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=19 **thin**: fc mean 4.23; obs mean 5.32, median 6.00 [3.50, 7.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.33; obs mean 6.14, median 6.00 [5.50, 6.50], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=17 **thin**: fc mean 8.10; obs mean 8.71, median 9.00 [5.00, 11.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.54; obs mean 6.40, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=18 thin: reported 6"+ 72% (13), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 28% (9) | said 6"+ n=5 thin: reported 6"+ 40% (2), reported under 3" 0% (0); reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -7370,10 +7370,10 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=314: withheld (private reports) | n=85: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=48: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=16 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=314: fc mean 0.08; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=85: fc mean 0.03; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=48: fc mean 1.87; obs mean 2.98, median 3.00 [2.00, 4.00], 10th–90th [0.70, 6.00] | n=15 **thin**: fc mean 1.78; obs mean 2.93, median 3.00 [1.50, 3.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=16 **thin**: fc mean 4.66; obs mean 5.25, median 5.50 [3.75, 6.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.83; obs mean 5.20, median 6.00 [5.00, 6.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=12 **thin**: fc mean 8.91; obs mean 9.67, median 10.00 [9.00, 11.25], 10th–90th n/a (under 30) | n=4 | thin |
 | >= 12 | n=3 | none | thin |
 | big days | said 6"+ n=15 thin: reported 6"+ 80% (12), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 38% (12) | said 6"+ n=4; reported 6"+ n=7 thin: said under 3" 29% (2) | |
 
@@ -7381,10 +7381,10 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=317: withheld (private reports) | n=86: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=42: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=21: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=317: fc mean 0.13; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=86: fc mean 0.06; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=42: fc mean 1.75; obs mean 3.17, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=9 **thin**: fc mean 1.78; obs mean 2.11, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=21: fc mean 4.23; obs mean 6.05, median 5.00 [4.00, 7.00], 10th–90th n/a (under 30) | n=11 **thin**: fc mean 4.27; obs mean 5.27, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=12 **thin**: fc mean 8.00; obs mean 8.83, median 9.00 [6.00, 11.25], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 85% (11), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 34% (11) | said 6"+ n=3; reported 6"+ n=7 thin: said under 3" 0% (0) | |
 
@@ -7392,10 +7392,10 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=315: withheld (private reports) | n=84: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=45: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=18 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | thin |
-| 6–12 | n=14 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=315: fc mean 0.11; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=84: fc mean 0.04; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=45: fc mean 1.78; obs mean 2.87, median 2.00 [2.00, 3.00], 10th–90th [1.00, 5.60] | n=14 **thin**: fc mean 1.83; obs mean 2.36, median 2.00 [1.25, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=18 **thin**: fc mean 4.41; obs mean 5.78, median 5.50 [5.00, 7.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.53; obs mean 5.43, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=14 **thin**: fc mean 8.27; obs mean 9.50, median 10.00 [6.75, 11.75], 10th–90th n/a (under 30) | n=4 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=15 thin: reported 6"+ 87% (13), reported under 3" 0% (0); reported 6"+ n=32: said under 3" 31% (10) | said 6"+ n=4; reported 6"+ n=7 thin: said under 3" 14% (1) | |
 
@@ -7426,12 +7426,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 441 [441], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 441 | withheld (private reports) |
-| all days | nearest cell | 441 | withheld (private reports) |
-| either says 3"+ | rule's cell | 78 | withheld (private reports) |
-| either says 3"+ | nearest cell | 75 | withheld (private reports) |
-| either says 6"+ | rule's cell | 36 | withheld (private reports) |
-| either says 6"+ | nearest cell | 35 | withheld (private reports) |
+| all days | rule's cell | 441 | 1.2 | H 1.1, -0.0, 0.0, +0.78; N′ 1.4, +0.2, 0.0, +0.76; X′ 1.2, +0.1, 0.0, +0.77 |
+| all days | nearest cell | 441 | 1.2 | H 1.0, -0.2, 0.0, +0.78; N′ 1.4, +0.2, 0.0, +0.76; X′ 1.2, +0.0, 0.0, +0.78 |
+| either says 3"+ | rule's cell | 78 | 4.5 | H 5.4, +0.9, 1.3, +0.68; N′ 6.1, +1.6, 2.0, +0.65; X′ 5.8, +1.2, 1.5, +0.74 |
+| either says 3"+ | nearest cell | 75 | 4.7 | H 5.0, +0.4, 1.3, +0.71; N′ 6.3, +1.7, 2.1, +0.63; X′ 5.7, +1.0, 1.5, +0.75 |
+| either says 6"+ | rule's cell | 36 | 6.5 | H 8.5, +2.0, 1.6, +0.62; N′ 8.8, +2.3, 2.5, +0.59; X′ 8.6, +2.1, 2.2, +0.65 |
+| either says 6"+ | nearest cell | 35 | 6.6 | H 7.9, +1.3, 2.2, +0.66; N′ 8.9, +2.3, 2.4, +0.61; X′ 8.4, +1.8, 1.9, +0.73 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7439,66 +7439,66 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=338: withheld (private reports) | n=97: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=46: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=31: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=19 **thin**: withheld (private reports) | n=1 | thin |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=338: fc mean 0.06; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=97: fc mean 0.04; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=46: fc mean 1.83; obs mean 2.59, median 2.00 [1.00, 3.75], 10th–90th [0.00, 5.00] | n=8 **thin**: fc mean 1.65; obs mean 1.62, median 2.00 [0.00, 2.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=31: fc mean 4.16; obs mean 3.58, median 3.00 [3.00, 4.50], 10th–90th [2.00, 6.00] | n=5 **thin**: fc mean 4.54; obs mean 3.00, median 4.00 [3.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=19 **thin**: fc mean 8.51; obs mean 6.21, median 7.00 [4.50, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
+| >= 12 | n=7 **thin**: fc mean 14.12; obs mean 9.86, median 10.00 [8.50, 11.50], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=26: reported 6"+ 77% (20), reported under 3" 8% (2); reported 6"+ n=28: said under 3" 14% (4) | said 6"+ n=2; reported 6"+ n=2 | |
 
 N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=313: withheld (private reports) | n=90: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=55: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=41: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=27: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=313: fc mean 0.10; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=90: fc mean 0.12; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=55: fc mean 1.82; obs mean 1.80, median 1.00 [0.00, 3.00], 10th–90th [0.00, 4.60] | n=9 **thin**: fc mean 1.74; obs mean 0.89, median 0.00 [0.00, 1.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=41: fc mean 4.26; obs mean 3.12, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=8 **thin**: fc mean 4.01; obs mean 2.00, median 2.00 [0.75, 3.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=27: fc mean 8.28; obs mean 6.37, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.68; obs mean 5.60, median 4.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 14.58; obs mean 9.00, median 9.00 [7.00, 10.00], 10th–90th n/a (under 30) | none | thin |
 | big days | said 6"+ n=32: reported 6"+ 66% (21), reported under 3" 0% (0); reported 6"+ n=28: said under 3" 7% (2) | said 6"+ n=5 thin: reported 6"+ 40% (2), reported under 3" 0% (0); reported 6"+ n=2 | |
 
 X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=321: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=60: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=31: withheld (private reports) | n=4 | 2025-26 thin |
-| 6–12 | n=22: withheld (private reports) | n=2 | 2025-26 thin |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=321: fc mean 0.10; obs mean 0.22, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=95: fc mean 0.11; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.60] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=60: fc mean 1.86; obs mean 2.00, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=10 **thin**: fc mean 2.32; obs mean 1.40, median 1.50 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=31: fc mean 4.27; obs mean 3.81, median 3.00 [2.50, 4.50], 10th–90th [1.00, 7.00] | n=4 | 2025-26 thin |
+| 6–12 | n=22: fc mean 8.34; obs mean 6.23, median 6.50 [5.00, 7.75], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| >= 12 | n=7 **thin**: fc mean 12.83; obs mean 9.71, median 10.00 [8.00, 11.50], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=29: reported 6"+ 72% (21), reported under 3" 3% (1); reported 6"+ n=28: said under 3" 7% (2) | said 6"+ n=3; reported 6"+ n=2 | |
 
 H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=347: withheld (private reports) | n=100: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=45: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=26: withheld (private reports) | n=2 | 2025-26 thin |
-| 6–12 | n=16 **thin**: withheld (private reports) | n=2 | thin |
-| >= 12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=347: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=100: fc mean 0.05; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=45: fc mean 1.93; obs mean 2.69, median 3.00 [1.00, 4.00], 10th–90th [0.00, 5.00] | n=7 **thin**: fc mean 1.96; obs mean 2.57, median 2.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=26: fc mean 4.14; obs mean 4.27, median 4.00 [3.00, 5.75], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| 6–12 | n=16 **thin**: fc mean 8.02; obs mean 6.56, median 7.00 [4.75, 8.00], 10th–90th n/a (under 30) | n=2 | thin |
+| >= 12 | n=7 **thin**: fc mean 14.03; obs mean 9.86, median 10.00 [8.50, 11.50], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=23: reported 6"+ 78% (18), reported under 3" 4% (1); reported 6"+ n=28: said under 3" 11% (3) | said 6"+ n=3; reported 6"+ n=2 | |
 
 N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=313: withheld (private reports) | n=90: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=55: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=41: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=27: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=313: fc mean 0.10; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=90: fc mean 0.12; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=55: fc mean 1.82; obs mean 1.80, median 1.00 [0.00, 3.00], 10th–90th [0.00, 4.60] | n=9 **thin**: fc mean 1.74; obs mean 0.89, median 0.00 [0.00, 1.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=41: fc mean 4.26; obs mean 3.12, median 3.00 [2.00, 4.00], 10th–90th [1.00, 7.00] | n=8 **thin**: fc mean 4.01; obs mean 2.00, median 2.00 [0.75, 3.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=27: fc mean 8.28; obs mean 6.37, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 7.68; obs mean 5.60, median 4.00 [4.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 14.58; obs mean 9.00, median 9.00 [7.00, 10.00], 10th–90th n/a (under 30) | none | thin |
 | big days | said 6"+ n=32: reported 6"+ 66% (21), reported under 3" 0% (0); reported 6"+ n=28: said under 3" 7% (2) | said 6"+ n=5 thin: reported 6"+ 40% (2), reported under 3" 0% (0); reported 6"+ n=2 | |
 
 X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=325: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=56: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=32: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=23: withheld (private reports) | n=1 | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=325: fc mean 0.10; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=95: fc mean 0.11; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.60] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=56: fc mean 1.79; obs mean 1.95, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=9 **thin**: fc mean 2.12; obs mean 1.11, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=32: fc mean 4.12; obs mean 3.91, median 3.50 [3.00, 4.25], 10th–90th [2.00, 6.90] | n=6 **thin**: fc mean 4.58; obs mean 3.17, median 4.00 [3.25, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=23: fc mean 8.41; obs mean 6.65, median 7.00 [5.00, 8.00], 10th–90th n/a (under 30) | n=1 | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 12.88; obs mean 9.80, median 10.00 [9.00, 11.00], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=28: reported 6"+ 75% (21), reported under 3" 4% (1); reported 6"+ n=28: said under 3" 7% (2) | said 6"+ n=2; reported 6"+ n=2 | |
 
 #### Same time, W2-quiet: Arapahoe Basin
@@ -7528,12 +7528,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 444 [444], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 444 | withheld (private reports) |
-| all days | nearest cell | 444 | withheld (private reports) |
-| either says 3"+ | rule's cell | 46 | withheld (private reports) |
-| either says 3"+ | nearest cell | 39 | withheld (private reports) |
-| either says 6"+ | rule's cell | 12 | withheld (private reports) |
-| either says 6"+ | nearest cell | 10 | withheld (private reports) |
+| all days | rule's cell | 444 | 0.9 | H 0.8, -0.0, 0.0, +0.78; N′ 0.7, -0.2, 0.0, +0.75; X′ 0.8, -0.1, 0.0, +0.78 |
+| all days | nearest cell | 444 | 0.9 | H 0.7, -0.2, 0.0, +0.77; N′ 0.7, -0.2, 0.0, +0.75; X′ 0.7, -0.2, 0.0, +0.78 |
+| either says 3"+ | rule's cell | 46 | 3.8 | H 5.2, +1.4, 1.9, +0.41; N′ 3.9, +0.0, 1.1, +0.63; X′ 4.5, +0.7, 1.5, +0.65 |
+| either says 3"+ | nearest cell | 39 | 4.2 | H 4.7, +0.6, 2.0, +0.41; N′ 4.2, +0.1, 1.2, +0.58; X′ 4.5, +0.3, 1.6, +0.59 |
+| either says 6"+ | rule's cell | 12 | 6.1 | H 8.9, +2.8, 3.1, +0.34; N′ 6.6, +0.5, 2.0, +0.58; X′ 7.8, +1.7, 2.1, +0.56 |
+| either says 6"+ | nearest cell | 10 | 6.8 | H 8.5, +1.7, 2.8, -0.12; N′ 7.1, +0.3, 2.1, +0.34; X′ 7.8, +1.0, 2.4, +0.18 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7541,10 +7541,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=345: withheld (private reports) | n=109: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=55: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=33: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=9 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=345: fc mean 0.10; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=109: fc mean 0.08; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.20] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=55: fc mean 1.87; obs mean 1.85, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=10 **thin**: fc mean 1.87; obs mean 1.00, median 1.00 [0.00, 1.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=33: fc mean 4.13; obs mean 3.27, median 3.00 [2.00, 5.00], 10th–90th [1.20, 6.00] | n=7 **thin**: fc mean 4.04; obs mean 4.00, median 3.00 [2.00, 5.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=9 **thin**: fc mean 7.90; obs mean 4.89, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=11 thin: reported 6"+ 45% (5), reported under 3" 9% (1); reported 6"+ n=13 thin: said under 3" 23% (3) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -7552,10 +7552,10 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=355: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=63: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=19 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=355: fc mean 0.11; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=105: fc mean 0.07; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=63: fc mean 1.91; obs mean 2.49, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=14 **thin**: fc mean 1.80; obs mean 1.50, median 1.50 [0.25, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=19 **thin**: fc mean 4.23; obs mean 3.74, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.42; obs mean 3.14, median 2.00 [2.00, 3.50], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=7 **thin**: fc mean 8.08; obs mean 7.86, median 7.00 [6.00, 9.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 86% (6), reported under 3" 0% (0); reported 6"+ n=13 thin: said under 3" 31% (4) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -7563,10 +7563,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=347: withheld (private reports) | n=107: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=62: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=26: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=8 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=347: fc mean 0.11; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=107: fc mean 0.09; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=62: fc mean 1.87; obs mean 2.15, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | n=14 **thin**: fc mean 2.03; obs mean 1.50, median 2.00 [0.25, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=26: fc mean 3.97; obs mean 3.42, median 3.00 [2.00, 4.75], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.48; obs mean 3.60, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=8 **thin**: fc mean 8.07; obs mean 6.25, median 6.00 [4.75, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=9 thin: reported 6"+ 67% (6), reported under 3" 0% (0); reported 6"+ n=13 thin: said under 3" 31% (4) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -7574,10 +7574,10 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=359: withheld (private reports) | n=114: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=53: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=23: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=8 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=359: fc mean 0.10; obs mean 0.38, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=114: fc mean 0.09; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=53: fc mean 1.93; obs mean 2.19, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | n=8 **thin**: fc mean 2.13; obs mean 2.38, median 2.00 [1.75, 2.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=23: fc mean 3.97; obs mean 3.57, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.14; obs mean 3.80, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=8 **thin**: fc mean 8.31; obs mean 6.62, median 5.50 [4.00, 7.75], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=9 thin: reported 6"+ 56% (5), reported under 3" 0% (0); reported 6"+ n=13 thin: said under 3" 31% (4) | said 6"+ n=0; reported 6"+ n=2 | |
 
@@ -7585,10 +7585,10 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=355: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=63: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=19 **thin**: withheld (private reports) | n=7 **thin**: withheld (private reports) | thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=355: fc mean 0.11; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=105: fc mean 0.07; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=63: fc mean 1.91; obs mean 2.49, median 2.00 [1.00, 3.00], 10th–90th [1.00, 5.00] | n=14 **thin**: fc mean 1.80; obs mean 1.50, median 1.50 [0.25, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=19 **thin**: fc mean 4.23; obs mean 3.74, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.42; obs mean 3.14, median 2.00 [2.00, 3.50], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=7 **thin**: fc mean 8.08; obs mean 7.86, median 7.00 [6.00, 9.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 86% (6), reported under 3" 0% (0); reported 6"+ n=13 thin: said under 3" 31% (4) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -7596,10 +7596,10 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=353: withheld (private reports) | n=108: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=62: withheld (private reports) | n=13 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=21: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=8 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=353: fc mean 0.11; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=108: fc mean 0.08; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=62: fc mean 1.85; obs mean 2.27, median 2.00 [1.00, 3.00], 10th–90th [1.00, 4.00] | n=13 **thin**: fc mean 1.88; obs mean 1.62, median 2.00 [1.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=21: fc mean 3.91; obs mean 3.71, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 4.30; obs mean 4.50, median 3.50 [2.25, 6.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=8 **thin**: fc mean 8.34; obs mean 6.88, median 6.00 [4.75, 7.75], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=8 thin: reported 6"+ 62% (5), reported under 3" 0% (0); reported 6"+ n=13 thin: said under 3" 31% (4) | said 6"+ n=0; reported 6"+ n=2 | |
 
@@ -7630,12 +7630,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 486 [486], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 486 | withheld (private reports) |
-| all days | nearest cell | 486 | withheld (private reports) |
-| either says 3"+ | rule's cell | 43 | withheld (private reports) |
-| either says 3"+ | nearest cell | 41 | withheld (private reports) |
-| either says 6"+ | rule's cell | 9 | withheld (private reports) |
-| either says 6"+ | nearest cell | 8 | withheld (private reports) |
+| all days | rule's cell | 486 | 0.9 | H 0.7, -0.2, 0.0, +0.78; N′ 0.6, -0.3, 0.0, +0.73; X′ 0.6, -0.3, 0.0, +0.78 |
+| all days | nearest cell | 486 | 0.9 | H 0.6, -0.3, 0.0, +0.78; N′ 0.6, -0.3, 0.0, +0.73; X′ 0.6, -0.3, 0.0, +0.78 |
+| either says 3"+ | rule's cell | 43 | 4.4 | H 4.9, +0.5, 2.2, +0.19; N′ 3.9, -0.6, 1.7, +0.41; X′ 4.4, -0.1, 2.0, +0.29 |
+| either says 3"+ | nearest cell | 41 | 4.5 | H 4.5, +0.1, 2.1, +0.21; N′ 4.0, -0.5, 1.7, +0.41; X′ 4.2, -0.2, 1.9, +0.30 |
+| either says 6"+ | rule's cell | 9 | 5.4 | H 9.1, +3.7, 3.5, +0.53; N′ 6.1, +0.7, 1.5, +0.65; X′ 7.6, +2.2, 2.3, +0.65 |
+| either says 6"+ | nearest cell | 8 | 5.8 | H 8.8, +3.1, 3.7, +0.22; N′ 6.4, +0.6, 1.6, +0.50; X′ 7.6, +1.9, 2.6, +0.50 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7643,10 +7643,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=387: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=61: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=29: withheld (private reports) | n=2 | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=387: fc mean 0.09; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=115: fc mean 0.08; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=61: fc mean 1.72; obs mean 2.43, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=10 **thin**: fc mean 1.63; obs mean 1.90, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=29: fc mean 4.14; obs mean 4.10, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 7.96; obs mean 5.14, median 5.00 [3.50, 7.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=9 thin: reported 6"+ 56% (5), reported under 3" 11% (1); reported 6"+ n=16 thin: said under 3" 19% (3) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7654,10 +7654,10 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=404: withheld (private reports) | n=113: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=54: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=23: withheld (private reports) | n=4 | 2025-26 thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=404: fc mean 0.09; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=113: fc mean 0.09; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=54: fc mean 1.84; obs mean 2.96, median 3.00 [1.00, 4.00], 10th–90th [1.00, 5.70] | n=10 **thin**: fc mean 1.72; obs mean 2.00, median 1.50 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=23: fc mean 4.23; obs mean 4.48, median 4.00 [3.00, 5.50], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 6–12 | n=5 **thin**: fc mean 7.42; obs mean 6.60, median 6.00 [6.00, 7.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 38% (6) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7665,10 +7665,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=401: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=53: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=25: withheld (private reports) | n=2 | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=401: fc mean 0.12; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=116: fc mean 0.11; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=53: fc mean 1.88; obs mean 2.66, median 2.00 [1.00, 4.00], 10th–90th [1.00, 5.00] | n=9 **thin**: fc mean 2.02; obs mean 2.11, median 3.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=25: fc mean 4.03; obs mean 4.36, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 8.38; obs mean 6.43, median 6.00 [5.50, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 19% (3) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7676,10 +7676,10 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=398: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=52: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=29: withheld (private reports) | n=2 | 2025-26 thin |
-| 6–12 | n=6 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=398: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=118: fc mean 0.09; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=52: fc mean 1.66; obs mean 2.67, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.00] | n=7 **thin**: fc mean 1.54; obs mean 2.14, median 3.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=29: fc mean 3.92; obs mean 4.24, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| 6–12 | n=6 **thin**: fc mean 8.64; obs mean 5.00, median 5.50 [4.25, 6.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 57% (4), reported under 3" 14% (1); reported 6"+ n=16 thin: said under 3" 25% (4) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7687,10 +7687,10 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=404: withheld (private reports) | n=113: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=54: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=23: withheld (private reports) | n=4 | 2025-26 thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=404: fc mean 0.09; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=113: fc mean 0.09; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=54: fc mean 1.84; obs mean 2.96, median 3.00 [1.00, 4.00], 10th–90th [1.00, 5.70] | n=10 **thin**: fc mean 1.72; obs mean 2.00, median 1.50 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=23: fc mean 4.23; obs mean 4.48, median 4.00 [3.00, 5.50], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 6–12 | n=5 **thin**: fc mean 7.42; obs mean 6.60, median 6.00 [6.00, 7.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 38% (6) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7698,10 +7698,10 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=405: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=49: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=25: withheld (private reports) | n=2 | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=405: fc mean 0.11; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=116: fc mean 0.10; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=49: fc mean 1.83; obs mean 2.80, median 2.00 [1.00, 4.00], 10th–90th [1.00, 5.00] | n=9 **thin**: fc mean 1.89; obs mean 2.11, median 3.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=25: fc mean 3.81; obs mean 4.32, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 8.05; obs mean 6.43, median 6.00 [5.50, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 25% (4) | said 6"+ n=1; reported 6"+ n=0 | |
 
@@ -7732,12 +7732,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 1371 [1371]
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 1371 | withheld (private reports) |
-| all days | nearest cell | 1371 | withheld (private reports) |
-| either says 3"+ | rule's cell | 167 | withheld (private reports) |
-| either says 3"+ | nearest cell | 155 | withheld (private reports) |
-| either says 6"+ | rule's cell | 57 | withheld (private reports) |
-| either says 6"+ | nearest cell | 53 | withheld (private reports) |
+| all days | rule's cell | 1371 | 1.0 | H 0.9, -0.1, 0.0, +0.78; N′ 0.9, -0.1, 0.0, +0.74; X′ 0.9, -0.1, 0.0, +0.78 |
+| all days | nearest cell | 1371 | 1.0 | H 0.8, -0.2, 0.0, +0.78; N′ 0.9, -0.1, 0.0, +0.74; X′ 0.8, -0.2, 0.0, +0.78 |
+| either says 3"+ | rule's cell | 167 | 4.3 | H 5.2, +0.9, 1.7, +0.50; N′ 4.9, +0.6, 1.6, +0.55; X′ 5.1, +0.8, 1.5, +0.61 |
+| either says 3"+ | nearest cell | 155 | 4.5 | H 4.8, +0.3, 1.8, +0.53; N′ 5.2, +0.7, 1.7, +0.53; X′ 5.0, +0.5, 1.6, +0.61 |
+| either says 6"+ | rule's cell | 57 | 6.2 | H 8.7, +2.4, 2.9, +0.50; N′ 7.9, +1.7, 2.1, +0.55; X′ 8.3, +2.0, 2.2, +0.61 |
+| either says 6"+ | nearest cell | 53 | 6.5 | H 8.1, +1.7, 2.6, +0.48; N′ 8.2, +1.7, 2.1, +0.51; X′ 8.2, +1.7, 2.3, +0.62 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7745,66 +7745,66 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1070: withheld (private reports) | n=321: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=162: withheld (private reports) | n=28: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=93: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=35: withheld (private reports) | n=3 | 2025-26 thin |
-| >= 12 | n=11 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1070: fc mean 0.08; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=321: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=162: fc mean 1.80; obs mean 2.28, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=28: fc mean 1.72; obs mean 1.50, median 1.00 [0.00, 3.00], 10th–90th n/a (under 30) | 20+ rows, 2025-26 not thin |
+| 3–6 | n=93: fc mean 4.15; obs mean 3.63, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.80] | n=14 **thin**: fc mean 4.23; obs mean 3.57, median 3.50 [2.25, 4.00], 10th–90th n/a (under 30) **thin: 12 distinct dates** | 2025-26 thin |
+| 6–12 | n=35: fc mean 8.24; obs mean 5.66, median 6.00 [3.50, 7.00], 10th–90th [2.40, 9.00] | n=3 | 2025-26 thin |
+| >= 12 | n=11 **thin**: fc mean 14.15; obs mean 9.27, median 9.00 [7.00, 11.50], 10th–90th n/a (under 30) **thin: 8 distinct dates** | n=1 | thin |
 | big days | said 6"+ n=46: reported 6"+ 65% (30), reported under 3" 9% (4); reported 6"+ n=57: said under 3" 18% (10) | said 6"+ n=4; reported 6"+ n=4 | |
 
 N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1072: withheld (private reports) | n=308: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=172: withheld (private reports) | n=33: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=83: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=39: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=1072: fc mean 0.10; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=308: fc mean 0.09; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=172: fc mean 1.86; obs mean 2.42, median 2.00 [1.00, 3.25], 10th–90th [0.00, 5.00] | n=33: fc mean 1.76; obs mean 1.48, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.80] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=83: fc mean 4.25; obs mean 3.64, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=19 **thin**: fc mean 4.28; obs mean 2.68, median 3.00 [2.00, 3.50], 10th–90th n/a (under 30) **thin: 14 distinct dates** | 2025-26 thin |
+| 6–12 | n=39: fc mean 8.13; obs mean 6.67, median 6.00 [5.00, 8.00], 10th–90th [3.00, 10.20] | n=7 **thin**: fc mean 7.31; obs mean 6.00, median 5.00 [4.00, 7.50], 10th–90th n/a (under 30) **thin: 7 distinct dates** | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 14.58; obs mean 9.00, median 9.00 [7.00, 10.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | none | thin |
 | big days | said 6"+ n=44: reported 6"+ 70% (31), reported under 3" 0% (0); reported 6"+ n=57: said under 3" 21% (12) | said 6"+ n=7 thin: reported 6"+ 43% (3), reported under 3" 0% (0); reported 6"+ n=4 | |
 
 X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1069: withheld (private reports) | n=318: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=175: withheld (private reports) | n=33: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=82: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=37: withheld (private reports) | n=4 | 2025-26 thin |
-| >= 12 | n=8 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1069: fc mean 0.11; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=318: fc mean 0.10; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=175: fc mean 1.87; obs mean 2.25, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=33: fc mean 2.12; obs mean 1.64, median 2.00 [0.00, 3.00], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=82: fc mean 4.10; obs mean 3.85, median 3.00 [2.00, 5.00], 10th–90th [1.10, 7.00] | n=11 **thin**: fc mean 4.58; obs mean 3.36, median 4.00 [2.50, 4.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | 2025-26 thin |
+| 6–12 | n=37: fc mean 8.29; obs mean 6.27, median 6.00 [5.00, 8.00], 10th–90th [3.00, 9.00] | n=4 | 2025-26 thin |
+| >= 12 | n=8 **thin**: fc mean 12.80; obs mean 10.25, median 10.50 [8.50, 12.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | n=1 | thin |
 | big days | said 6"+ n=45: reported 6"+ 71% (32), reported under 3" 2% (1); reported 6"+ n=57: said under 3" 16% (9) | said 6"+ n=5 thin: reported 6"+ 60% (3), reported under 3" 0% (0); reported 6"+ n=4 | |
 
 H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1104: withheld (private reports) | n=332: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=150: withheld (private reports) | n=22: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=78: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=30: withheld (private reports) | n=3 | 2025-26 thin |
-| >= 12 | n=9 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1104: fc mean 0.09; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=332: fc mean 0.08; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=150: fc mean 1.83; obs mean 2.51, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=22: fc mean 1.89; obs mean 2.36, median 2.00 [1.25, 3.00], 10th–90th n/a (under 30) **thin: 13 distinct dates** | 2025-26 thin |
+| 3–6 | n=78: fc mean 4.00; obs mean 4.05, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=9 **thin**: fc mean 4.15; obs mean 3.22, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | 2025-26 thin |
+| 6–12 | n=30: fc mean 8.22; obs mean 6.27, median 6.00 [4.00, 7.75], 10th–90th [3.00, 10.00] | n=3 | 2025-26 thin |
+| >= 12 | n=9 **thin**: fc mean 13.93; obs mean 9.11, median 9.00 [7.00, 11.00], 10th–90th n/a (under 30) **thin: 7 distinct dates** | n=1 | thin |
 | big days | said 6"+ n=39: reported 6"+ 69% (27), reported under 3" 5% (2); reported 6"+ n=57: said under 3" 19% (11) | said 6"+ n=4; reported 6"+ n=4 | |
 
 N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1072: withheld (private reports) | n=308: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=172: withheld (private reports) | n=33: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=83: withheld (private reports) | n=19 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=39: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=1072: fc mean 0.10; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=308: fc mean 0.09; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=172: fc mean 1.86; obs mean 2.42, median 2.00 [1.00, 3.25], 10th–90th [0.00, 5.00] | n=33: fc mean 1.76; obs mean 1.48, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.80] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=83: fc mean 4.25; obs mean 3.64, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=19 **thin**: fc mean 4.28; obs mean 2.68, median 3.00 [2.00, 3.50], 10th–90th n/a (under 30) **thin: 14 distinct dates** | 2025-26 thin |
+| 6–12 | n=39: fc mean 8.13; obs mean 6.67, median 6.00 [5.00, 8.00], 10th–90th [3.00, 10.20] | n=7 **thin**: fc mean 7.31; obs mean 6.00, median 5.00 [4.00, 7.50], 10th–90th n/a (under 30) **thin: 7 distinct dates** | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 14.58; obs mean 9.00, median 9.00 [7.00, 10.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | none | thin |
 | big days | said 6"+ n=44: reported 6"+ 70% (31), reported under 3" 0% (0); reported 6"+ n=57: said under 3" 21% (12) | said 6"+ n=7 thin: reported 6"+ 43% (3), reported under 3" 0% (0); reported 6"+ n=4 | |
 
 X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1083: withheld (private reports) | n=319: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=167: withheld (private reports) | n=31: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 3–6 | n=78: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=38: withheld (private reports) | n=2 | 2025-26 thin |
-| >= 12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1083: fc mean 0.11; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=319: fc mean 0.10; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=167: fc mean 1.83; obs mean 2.32, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=31: fc mean 1.95; obs mean 1.61, median 2.00 [0.50, 2.50], 10th–90th [0.00, 3.00] | 20+ rows, 2025-26 not thin |
+| 3–6 | n=78: fc mean 3.96; obs mean 3.99, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 4.41; obs mean 3.79, median 4.00 [3.00, 4.00], 10th–90th n/a (under 30) **thin: 10 distinct dates** | 2025-26 thin |
+| 6–12 | n=38: fc mean 8.33; obs mean 6.66, median 6.50 [5.00, 8.00], 10th–90th [3.70, 10.00] | n=2 | 2025-26 thin |
+| >= 12 | n=5 **thin**: fc mean 12.88; obs mean 9.80, median 10.00 [9.00, 11.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | n=1 | thin |
 | big days | said 6"+ n=43: reported 6"+ 72% (31), reported under 3" 2% (1); reported 6"+ n=57: said under 3" 18% (10) | said 6"+ n=3; reported 6"+ n=4 | |
 
 #### Same time, W2-quiet: Grand Targhee
@@ -7834,12 +7834,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 340 [340], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 340 | withheld (private reports) |
-| all days | nearest cell | 340 | withheld (private reports) |
-| either says 3"+ | rule's cell | 36 | withheld (private reports) |
-| either says 3"+ | nearest cell | 35 | withheld (private reports) |
-| either says 6"+ | rule's cell | 17 | withheld (private reports) |
-| either says 6"+ | nearest cell | 15 | withheld (private reports) |
+| all days | rule's cell | 340 | 1.2 | H 0.8, -0.4, 0.0, +0.73; N′ 0.8, -0.3, 0.0, +0.72; X′ 0.8, -0.4, 0.0, +0.74 |
+| all days | nearest cell | 340 | 1.2 | H 0.6, -0.5, 0.0, +0.75; N′ 0.8, -0.3, 0.0, +0.72; X′ 0.7, -0.4, 0.0, +0.74 |
+| either says 3"+ | rule's cell | 36 | 5.5 | H 5.2, -0.3, 2.3, +0.19; N′ 5.3, -0.2, 2.3, +0.52; X′ 5.3, -0.2, 1.9, +0.41 |
+| either says 3"+ | nearest cell | 35 | 5.6 | H 4.5, -1.1, 1.8, +0.24; N′ 5.4, -0.1, 2.3, +0.53; X′ 5.0, -0.6, 1.6, +0.44 |
+| either says 6"+ | rule's cell | 17 | 7.4 | H 7.0, -0.4, 2.3, +0.27; N′ 7.3, -0.0, 2.6, +0.52; X′ 7.2, -0.2, 2.3, +0.36 |
+| either says 6"+ | nearest cell | 15 | 7.7 | H 6.1, -1.6, 1.8, +0.26; N′ 7.9, +0.1, 2.6, +0.49; X′ 7.0, -0.8, 2.0, +0.40 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7847,10 +7847,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=278: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=34: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=16 **thin**: withheld (private reports) | n=4 | thin |
-| 6–12 | n=11 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=278: fc mean 0.09; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=94: fc mean 0.04; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=34: fc mean 1.82; obs mean 3.35, median 3.00 [2.00, 4.00], 10th–90th [0.00, 6.70] | n=11 **thin**: fc mean 1.87; obs mean 3.18, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=16 **thin**: fc mean 4.33; obs mean 4.00, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=4 | thin |
+| 6–12 | n=11 **thin**: fc mean 7.87; obs mean 6.09, median 5.00 [4.00, 8.50], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=12 thin: reported 6"+ 50% (6), reported under 3" 8% (1); reported 6"+ n=18 thin: said under 3" 50% (9) | said 6"+ n=3; reported 6"+ n=2 | |
 
@@ -7858,10 +7858,10 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=267: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=41: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=15 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=267: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=94: fc mean 0.13; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=41: fc mean 1.66; obs mean 2.41, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=10 **thin**: fc mean 1.84; obs mean 1.90, median 0.50 [0.00, 2.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=17 **thin**: fc mean 3.96; obs mean 4.06, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 3.66; obs mean 3.60, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=15 **thin**: fc mean 7.86; obs mean 7.73, median 6.00 [4.00, 9.50], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=15 thin: reported 6"+ 53% (8), reported under 3" 7% (1); reported 6"+ n=18 thin: said under 3" 33% (6) | said 6"+ n=3; reported 6"+ n=2 | |
 
@@ -7869,10 +7869,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=269: withheld (private reports) | n=91: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=40: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=19 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=269: fc mean 0.12; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=91: fc mean 0.07; obs mean 0.13, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=40: fc mean 1.58; obs mean 3.05, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.10] | n=14 **thin**: fc mean 1.63; obs mean 2.57, median 2.00 [0.25, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=19 **thin**: fc mean 4.28; obs mean 4.32, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.71; obs mean 3.60, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=12 **thin**: fc mean 7.99; obs mean 8.00, median 7.00 [4.00, 9.25], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=12 thin: reported 6"+ 58% (7), reported under 3" 8% (1); reported 6"+ n=18 thin: said under 3" 39% (7) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -7880,10 +7880,10 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=286: withheld (private reports) | n=98: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=29: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=18 **thin**: withheld (private reports) | n=4 | thin |
-| 6–12 | n=6 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=286: fc mean 0.09; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=98: fc mean 0.06; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=29: fc mean 1.74; obs mean 3.76, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 1.95; obs mean 3.11, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=18 **thin**: fc mean 4.26; obs mean 4.00, median 4.00 [2.25, 4.75], 10th–90th n/a (under 30) | n=4 | thin |
+| 6–12 | n=6 **thin**: fc mean 8.11; obs mean 7.67, median 8.50 [6.50, 9.75], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 86% (6), reported under 3" 14% (1); reported 6"+ n=18 thin: said under 3" 56% (10) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -7891,10 +7891,10 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=267: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=41: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=15 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=267: fc mean 0.12; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=94: fc mean 0.13; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=41: fc mean 1.66; obs mean 2.41, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=10 **thin**: fc mean 1.84; obs mean 1.90, median 0.50 [0.00, 2.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=17 **thin**: fc mean 3.96; obs mean 4.06, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 3.66; obs mean 3.60, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=15 **thin**: fc mean 7.86; obs mean 7.73, median 6.00 [4.00, 9.50], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=15 thin: reported 6"+ 53% (8), reported under 3" 7% (1); reported 6"+ n=18 thin: said under 3" 33% (6) | said 6"+ n=3; reported 6"+ n=2 | |
 
@@ -7902,10 +7902,10 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=279: withheld (private reports) | n=96: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=32: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=18 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=11 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=279: fc mean 0.13; obs mean 0.45, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=96: fc mean 0.11; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=32: fc mean 1.68; obs mean 3.25, median 3.00 [2.00, 4.00], 10th–90th [0.00, 6.90] | n=9 **thin**: fc mean 1.75; obs mean 2.67, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=18 **thin**: fc mean 4.17; obs mean 4.11, median 4.00 [2.00, 4.75], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.35; obs mean 3.60, median 4.00 [4.00, 5.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=11 **thin**: fc mean 7.62; obs mean 8.36, median 8.00 [4.50, 9.50], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=11 thin: reported 6"+ 64% (7), reported under 3" 9% (1); reported 6"+ n=18 thin: said under 3" 44% (8) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -7927,9 +7927,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 455, 455; e
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 455 | withheld (private reports) |
-| either says 3"+ | rule's cell | 41 | withheld (private reports) |
-| either says 6"+ | rule's cell | 13 | withheld (private reports) |
+| all days | rule's cell | 455 | 0.9 | H 0.8, -0.2, 0.0, +0.78; N′ 0.5, -0.4, 0.0, +0.75; X′ 0.6, -0.3, 0.0, +0.77 |
+| either says 3"+ | rule's cell | 41 | 5.3 | H 5.7, +0.4, 2.5, -0.01; N′ 3.7, -1.5, 2.2, +0.31; X′ 4.7, -0.6, 2.2, +0.07 |
+| either says 6"+ | rule's cell | 13 | 5.4 | H 9.5, +4.2, 4.9, +0.64; N′ 5.4, +0.0, 1.4, +0.76; X′ 7.5, +2.1, 2.2, +0.72 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -7937,10 +7937,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=365: withheld (private reports) | n=106: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=53: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=24: withheld (private reports) | n=3 | 2025-26 thin |
-| 6–12 | n=11 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=365: fc mean 0.06; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.04; obs mean 0.08, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=53: fc mean 1.78; obs mean 2.62, median 2.00 [1.00, 3.00], 10th–90th [0.20, 6.00] | n=11 **thin**: fc mean 1.71; obs mean 2.82, median 2.00 [1.50, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=24: fc mean 4.20; obs mean 5.08, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 6–12 | n=11 **thin**: fc mean 8.37; obs mean 4.45, median 5.00 [2.50, 5.00], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 31% (4), reported under 3" 23% (3); reported 6"+ n=20: said under 3" 40% (8) | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 40% (2) | |
 
@@ -7948,9 +7948,9 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=385: withheld (private reports) | n=108: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=48: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=18 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=385: fc mean 0.08; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=108: fc mean 0.05; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=48: fc mean 1.88; obs mean 3.35, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=9 **thin**: fc mean 1.93; obs mean 2.78, median 2.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=18 **thin**: fc mean 4.35; obs mean 5.28, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=4 | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=20: said under 3" 50% (10) | said 6"+ n=1; reported 6"+ n=5 thin: said under 3" 20% (1) | |
@@ -7959,10 +7959,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=377: withheld (private reports) | n=107: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=44: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=26: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=377: fc mean 0.09; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=107: fc mean 0.05; obs mean 0.08, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=44: fc mean 1.80; obs mean 2.77, median 2.00 [2.00, 4.00], 10th–90th [1.00, 5.00] | n=7 **thin**: fc mean 1.59; obs mean 1.57, median 2.00 [1.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=26: fc mean 4.05; obs mean 5.15, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 3.44; obs mean 5.83, median 6.00 [4.25, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 8.05; obs mean 6.29, median 5.00 [4.00, 8.50], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=8 thin: reported 6"+ 50% (4), reported under 3" 12% (1); reported 6"+ n=20: said under 3" 25% (5) | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 0% (0) | |
 
@@ -7993,12 +7993,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 513 [513], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 513 | withheld (private reports) |
-| all days | nearest cell | 513 | withheld (private reports) |
-| either says 3"+ | rule's cell | 49 | withheld (private reports) |
-| either says 3"+ | nearest cell | 42 | withheld (private reports) |
-| either says 6"+ | rule's cell | 11 | withheld (private reports) |
-| either says 6"+ | nearest cell | 9 | withheld (private reports) |
+| all days | rule's cell | 513 | 1.3 | H 0.7, -0.5, 0.0, +0.80; N′ 0.6, -0.6, 0.0, +0.78; X′ 0.7, -0.6, 0.0, +0.80 |
+| all days | nearest cell | 513 | 1.3 | H 0.6, -0.7, 0.0, +0.79; N′ 0.6, -0.6, 0.0, +0.78; X′ 0.6, -0.7, 0.0, +0.80 |
+| either says 3"+ | rule's cell | 49 | 5.6 | H 4.7, -0.9, 2.1, +0.26; N′ 4.1, -1.5, 1.8, +0.40; X′ 4.4, -1.2, 1.7, +0.38 |
+| either says 3"+ | nearest cell | 42 | 5.9 | H 4.0, -1.9, 2.4, +0.23; N′ 4.5, -1.4, 1.9, +0.34; X′ 4.2, -1.7, 1.7, +0.31 |
+| either says 6"+ | rule's cell | 11 | 8.1 | H 7.5, -0.6, 3.6, +0.34; N′ 7.0, -1.0, 2.5, +0.02; X′ 7.3, -0.8, 3.1, +0.17 |
+| either says 6"+ | nearest cell | 9 | 7.3 | H 6.1, -1.3, 2.7, +0.20; N′ 7.5, +0.2, 2.3, +0.45; X′ 6.8, -0.5, 2.0, +0.29 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -8006,10 +8006,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=410: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=62: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=34: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=410: fc mean 0.10; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=118: fc mean 0.08; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=62: fc mean 1.92; obs mean 3.19, median 3.00 [1.00, 5.00], 10th–90th [0.00, 6.00] | n=10 **thin**: fc mean 2.01; obs mean 2.60, median 2.50 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=34: fc mean 4.27; obs mean 5.03, median 4.50 [3.00, 6.00], 10th–90th [3.00, 8.40] | n=5 **thin**: fc mean 4.48; obs mean 7.20, median 6.00 [6.00, 7.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=6 **thin**: fc mean 7.99; obs mean 8.17, median 7.50 [5.50, 11.00], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 14% (1); reported 6"+ n=34: said under 3" 44% (15) | said 6"+ n=0; reported 6"+ n=5 thin: said under 3" 20% (1) | |
 
@@ -8017,10 +8017,10 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=412: withheld (private reports) | n=114: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=67: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=26: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=412: fc mean 0.09; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=114: fc mean 0.05; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=67: fc mean 1.81; obs mean 3.36, median 3.00 [1.50, 5.00], 10th–90th [0.60, 6.00] | n=11 **thin**: fc mean 1.79; obs mean 2.00, median 2.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=26: fc mean 4.18; obs mean 5.65, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.39; obs mean 6.00, median 5.00 [5.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 7.13; obs mean 7.00, median 7.00 [5.50, 8.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=8 thin: reported 6"+ 75% (6), reported under 3" 0% (0); reported 6"+ n=34: said under 3" 53% (18) | said 6"+ n=1; reported 6"+ n=5 thin: said under 3" 20% (1) | |
 
@@ -8028,10 +8028,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=409: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=65: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=33: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=409: fc mean 0.10; obs mean 0.52, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=115: fc mean 0.07; obs mean 0.45, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=65: fc mean 1.80; obs mean 3.14, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=11 **thin**: fc mean 1.70; obs mean 2.00, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=33: fc mean 4.19; obs mean 5.21, median 5.00 [3.00, 7.00], 10th–90th [3.00, 8.80] | n=7 **thin**: fc mean 4.33; obs mean 6.14, median 6.00 [5.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=5 **thin**: fc mean 7.40; obs mean 8.40, median 7.00 [5.00, 12.00], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=6 thin: reported 6"+ 67% (4), reported under 3" 0% (0); reported 6"+ n=34: said under 3" 47% (16) | said 6"+ n=0; reported 6"+ n=5 thin: said under 3" 20% (1) | |
 
@@ -8039,9 +8039,9 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=425: withheld (private reports) | n=122: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=60: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=24: withheld (private reports) | n=4 | 2025-26 thin |
+| < 1 | n=425: fc mean 0.09; obs mean 0.59, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=122: fc mean 0.07; obs mean 0.51, median 0.00 [0.00, 1.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=60: fc mean 1.91; obs mean 3.68, median 3.00 [2.00, 5.25], 10th–90th [1.00, 7.00] | n=7 **thin**: fc mean 1.91; obs mean 3.57, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=24: fc mean 4.16; obs mean 5.96, median 5.00 [3.00, 7.25], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=34: said under 3" 62% (21) | said 6"+ n=0; reported 6"+ n=5 thin: said under 3" 40% (2) | |
@@ -8050,10 +8050,10 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=412: withheld (private reports) | n=114: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=67: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=26: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=412: fc mean 0.09; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=114: fc mean 0.05; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=67: fc mean 1.81; obs mean 3.36, median 3.00 [1.50, 5.00], 10th–90th [0.60, 6.00] | n=11 **thin**: fc mean 1.79; obs mean 2.00, median 2.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=26: fc mean 4.18; obs mean 5.65, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.39; obs mean 6.00, median 5.00 [5.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=7 **thin**: fc mean 7.13; obs mean 7.00, median 7.00 [5.50, 8.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=8 thin: reported 6"+ 75% (6), reported under 3" 0% (0); reported 6"+ n=34: said under 3" 53% (18) | said 6"+ n=1; reported 6"+ n=5 thin: said under 3" 20% (1) | |
 
@@ -8061,9 +8061,9 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=421: withheld (private reports) | n=118: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=61: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=27: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=421: fc mean 0.11; obs mean 0.56, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=118: fc mean 0.08; obs mean 0.48, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=61: fc mean 1.88; obs mean 3.49, median 3.00 [2.00, 5.00], 10th–90th [1.00, 6.00] | n=8 **thin**: fc mean 1.65; obs mean 2.12, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=27: fc mean 4.19; obs mean 5.74, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 4.03; obs mean 6.14, median 6.00 [5.00, 6.50], 10th–90th n/a (under 30) | 2025-26 thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=34: said under 3" 56% (19) | said 6"+ n=0; reported 6"+ n=5 thin: said under 3" 20% (1) | |
@@ -8086,9 +8086,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 434, not in
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 434 | withheld (private reports) |
-| either says 3"+ | rule's cell | 69 | withheld (private reports) |
-| either says 6"+ | rule's cell | 48 | withheld (private reports) |
+| all days | rule's cell | 434 | 1.4 | H 1.2, -0.2, 0.0, +0.82; N′ 1.6, +0.1, 0.0, +0.78; X′ 1.4, -0.1, 0.0, +0.78 |
+| either says 3"+ | rule's cell | 69 | 7.1 | H 7.0, -0.0, 3.2, +0.52; N′ 8.7, +1.6, 2.5, +0.63; X′ 7.9, +0.8, 2.4, +0.62 |
+| either says 6"+ | rule's cell | 48 | 8.6 | H 8.8, +0.2, 4.1, +0.37; N′ 10.7, +2.1, 2.8, +0.43; X′ 9.7, +1.2, 3.5, +0.45 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -8096,33 +8096,33 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=349: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=31: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=24: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=20: withheld (private reports) | n=2 | 2025-26 thin |
-| >= 12 | n=10 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=349: fc mean 0.04; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=99: fc mean 0.03; obs mean 0.09, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=31: fc mean 1.61; obs mean 3.87, median 3.00 [2.00, 6.00], 10th–90th [1.00, 8.00] | n=6 **thin**: fc mean 2.05; obs mean 3.00, median 2.50 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=24: fc mean 4.51; obs mean 5.38, median 4.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.12; obs mean 4.40, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=20: fc mean 8.62; obs mean 8.45, median 7.00 [5.00, 11.25], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| >= 12 | n=10 **thin**: fc mean 18.25; obs mean 11.70, median 11.00 [11.00, 13.50], 10th–90th n/a (under 30) | n=1 | thin |
 | big days | said 6"+ n=30: reported 6"+ 80% (24), reported under 3" 3% (1); reported 6"+ n=43: said under 3" 28% (12) | said 6"+ n=3; reported 6"+ n=4 | |
 
 N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=335: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=32: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=21: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=33: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| >= 12 | n=13 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=335: fc mean 0.08; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=95: fc mean 0.05; obs mean 0.05, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=32: fc mean 1.85; obs mean 1.78, median 1.50 [0.00, 3.00], 10th–90th [0.00, 4.00] | n=6 **thin**: fc mean 2.27; obs mean 1.67, median 2.00 [0.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=21: fc mean 4.43; obs mean 3.86, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.39; obs mean 2.40, median 3.00 [2.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=33: fc mean 8.62; obs mean 7.58, median 7.00 [5.00, 10.00], 10th–90th [4.00, 11.80] | n=5 **thin**: fc mean 8.54; obs mean 6.20, median 6.00 [5.00, 8.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| >= 12 | n=13 **thin**: fc mean 16.87; obs mean 11.77, median 11.00 [8.00, 15.00], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=46: reported 6"+ 76% (35), reported under 3" 0% (0); reported 6"+ n=43: said under 3" 9% (4) | said 6"+ n=7 thin: reported 6"+ 57% (4), reported under 3" 0% (0); reported 6"+ n=4 | |
 
 X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=343: withheld (private reports) | n=96: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=31: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=21: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=28: withheld (private reports) | n=2 | 2025-26 thin |
-| >= 12 | n=11 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=343: fc mean 0.08; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=96: fc mean 0.04; obs mean 0.05, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=31: fc mean 1.82; obs mean 2.39, median 2.00 [0.00, 4.00], 10th–90th [0.00, 5.00] | n=7 **thin**: fc mean 1.99; obs mean 1.86, median 2.00 [1.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=21: fc mean 4.66; obs mean 5.29, median 5.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 4.76; obs mean 4.67, median 4.50 [3.25, 5.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=28: fc mean 8.38; obs mean 8.36, median 7.00 [4.75, 11.00], 10th–90th n/a (under 30) | n=2 | 2025-26 thin |
+| >= 12 | n=11 **thin**: fc mean 17.20; obs mean 10.73, median 11.00 [8.50, 13.00], 10th–90th n/a (under 30) | n=2 | thin |
 | big days | said 6"+ n=39: reported 6"+ 74% (29), reported under 3" 3% (1); reported 6"+ n=43: said under 3" 12% (5) | said 6"+ n=4; reported 6"+ n=4 | |
 
 #### Same time, W2-quiet: Aspen Highlands
@@ -8152,12 +8152,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 421 [421], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 421 | withheld (private reports) |
-| all days | nearest cell | 421 | withheld (private reports) |
-| either says 3"+ | rule's cell | 37 | withheld (private reports) |
-| either says 3"+ | nearest cell | 28 | withheld (private reports) |
-| either says 6"+ | rule's cell | 12 | withheld (private reports) |
-| either says 6"+ | nearest cell | 8 | withheld (private reports) |
+| all days | rule's cell | 421 | 1.0 | H 0.7, -0.3, 0.0, +0.76; N′ 0.5, -0.4, 0.0, +0.71; X′ 0.6, -0.4, 0.0, +0.75 |
+| all days | nearest cell | 421 | 1.0 | H 0.6, -0.4, 0.0, +0.77; N′ 0.5, -0.4, 0.0, +0.71; X′ 0.5, -0.4, 0.0, +0.75 |
+| either says 3"+ | rule's cell | 37 | 5.1 | H 5.2, +0.1, 1.9, +0.27; N′ 3.6, -1.5, 2.5, +0.53; X′ 4.4, -0.7, 2.0, +0.36 |
+| either says 3"+ | nearest cell | 28 | 5.7 | H 4.9, -0.7, 2.7, +0.17; N′ 4.2, -1.5, 2.7, +0.44; X′ 4.6, -1.1, 2.7, +0.24 |
+| either says 6"+ | rule's cell | 12 | 6.1 | H 8.7, +2.6, 2.0, +0.14; N′ 5.3, -0.8, 2.6, +0.54; X′ 7.0, +0.9, 2.1, +0.46 |
+| either says 6"+ | nearest cell | 8 | 6.5 | H 8.4, +1.9, 2.2, +0.60; N′ 6.3, -0.2, 1.8, +0.34; X′ 7.4, +0.9, 2.4, +0.64 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -8165,10 +8165,10 @@ H on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=338: withheld (private reports) | n=101: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=51: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=20: withheld (private reports) | n=3 | 2025-26 thin |
-| 6–12 | n=10 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=338: fc mean 0.08; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=101: fc mean 0.06; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=51: fc mean 1.83; obs mean 2.90, median 3.00 [1.00, 4.00], 10th–90th [0.00, 6.00] | n=7 **thin**: fc mean 1.61; obs mean 2.71, median 2.00 [1.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=20: fc mean 3.91; obs mean 4.50, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 6–12 | n=10 **thin**: fc mean 7.57; obs mean 5.20, median 5.50 [3.25, 7.75], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=12 thin: reported 6"+ 58% (7), reported under 3" 17% (2); reported 6"+ n=23: said under 3" 35% (8) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -8176,9 +8176,9 @@ N′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=353: withheld (private reports) | n=100: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=47: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=16 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=353: fc mean 0.09; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=100: fc mean 0.05; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=47: fc mean 1.84; obs mean 3.19, median 3.00 [2.00, 4.50], 10th–90th [0.60, 6.00] | n=8 **thin**: fc mean 1.68; obs mean 2.25, median 2.00 [0.75, 3.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=16 **thin**: fc mean 3.81; obs mean 5.75, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=4 | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 20% (1); reported 6"+ n=23: said under 3" 39% (9) | said 6"+ n=1; reported 6"+ n=2 | |
@@ -8187,10 +8187,10 @@ X′ on W2-quiet's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=343: withheld (private reports) | n=101: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=56: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=15 **thin**: withheld (private reports) | n=1 | thin |
-| 6–12 | n=6 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=343: fc mean 0.09; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=101: fc mean 0.07; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=56: fc mean 1.89; obs mean 3.23, median 3.00 [2.00, 5.00], 10th–90th [0.00, 6.00] | n=9 **thin**: fc mean 2.00; obs mean 2.67, median 2.00 [1.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=15 **thin**: fc mean 4.33; obs mean 5.13, median 5.00 [5.00, 6.50], 10th–90th n/a (under 30) | n=1 | thin |
+| 6–12 | n=6 **thin**: fc mean 7.58; obs mean 7.00, median 8.00 [4.25, 8.75], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 71% (5), reported under 3" 14% (1); reported 6"+ n=23: said under 3" 48% (11) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -8198,10 +8198,10 @@ H on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=348: withheld (private reports) | n=104: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=51: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=15 **thin**: withheld (private reports) | none | thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=348: fc mean 0.07; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=104: fc mean 0.06; obs mean 0.20, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.70] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=51: fc mean 1.77; obs mean 3.22, median 3.00 [2.00, 5.00], 10th–90th [0.00, 6.00] | n=6 **thin**: fc mean 1.57; obs mean 2.50, median 2.00 [1.00, 4.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=15 **thin**: fc mean 4.29; obs mean 5.53, median 6.00 [4.50, 7.00], 10th–90th n/a (under 30) | none | thin |
+| 6–12 | n=5 **thin**: fc mean 7.17; obs mean 4.60, median 5.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=7 thin: reported 6"+ 43% (3), reported under 3" 14% (1); reported 6"+ n=23: said under 3" 43% (10) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8209,9 +8209,9 @@ N′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=353: withheld (private reports) | n=100: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=47: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=16 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=353: fc mean 0.09; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=100: fc mean 0.05; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=47: fc mean 1.84; obs mean 3.19, median 3.00 [2.00, 4.50], 10th–90th [0.60, 6.00] | n=8 **thin**: fc mean 1.68; obs mean 2.25, median 2.00 [0.75, 3.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=16 **thin**: fc mean 3.81; obs mean 5.75, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=4 | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 80% (4), reported under 3" 20% (1); reported 6"+ n=23: said under 3" 39% (9) | said 6"+ n=1; reported 6"+ n=2 | |
@@ -8220,9 +8220,9 @@ X′ on W2-quiet's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=349: withheld (private reports) | n=102: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=52: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=16 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=349: fc mean 0.08; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=102: fc mean 0.06; obs mean 0.14, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=52: fc mean 1.81; obs mean 3.33, median 3.00 [2.00, 5.00], 10th–90th [0.10, 6.00] | n=8 **thin**: fc mean 1.81; obs mean 2.75, median 2.00 [0.75, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=16 **thin**: fc mean 4.34; obs mean 5.62, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=3 | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=23: said under 3" 48% (11) | said 6"+ n=1; reported 6"+ n=2 | |
@@ -8290,12 +8290,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 560 [560], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 560 | withheld (private reports) |
-| all days | nearest cell | 560 | withheld (private reports) |
-| either says 3"+ | rule's cell | 134 | withheld (private reports) |
-| either says 3"+ | nearest cell | 119 | withheld (private reports) |
-| either says 6"+ | rule's cell | 75 | withheld (private reports) |
-| either says 6"+ | nearest cell | 69 | withheld (private reports) |
+| all days | rule's cell | 560 | 3.0 | H 1.9, -1.1, 0.4, +0.84; N′ 1.6, -1.4, 0.6, +0.85; X′ 1.7, -1.2, 0.5, +0.86 |
+| all days | nearest cell | 560 | 3.0 | H 1.7, -1.3, 0.5, +0.85; N′ 1.6, -1.4, 0.6, +0.85; X′ 1.6, -1.3, 0.5, +0.86 |
+| either says 3"+ | rule's cell | 134 | 8.2 | H 6.6, -1.6, 2.7, +0.45; N′ 5.4, -2.8, 2.8, +0.53; X′ 6.0, -2.2, 2.4, +0.53 |
+| either says 3"+ | nearest cell | 119 | 8.7 | H 6.4, -2.3, 2.8, +0.49; N′ 5.9, -2.8, 2.8, +0.47; X′ 6.2, -2.5, 2.6, +0.51 |
+| either says 6"+ | rule's cell | 75 | 9.8 | H 8.9, -0.9, 2.6, +0.34; N′ 7.2, -2.6, 2.8, +0.39; X′ 8.1, -1.8, 2.4, +0.43 |
+| either says 6"+ | nearest cell | 69 | 10.1 | H 8.5, -1.6, 2.6, +0.42; N′ 7.6, -2.5, 2.8, +0.37; X′ 8.0, -2.0, 2.6, +0.47 |
 
 #### Same time, W2-all: Steamboat
 
@@ -8324,12 +8324,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 572 [572], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 572 | withheld (private reports) |
-| all days | nearest cell | 572 | withheld (private reports) |
-| either says 3"+ | rule's cell | 162 | withheld (private reports) |
-| either says 3"+ | nearest cell | 156 | withheld (private reports) |
-| either says 6"+ | rule's cell | 75 | withheld (private reports) |
-| either says 6"+ | nearest cell | 74 | withheld (private reports) |
+| all days | rule's cell | 572 | 2.1 | H 1.7, -0.4, 0.1, +0.85; N′ 2.1, +0.0, 0.4, +0.83; X′ 1.9, -0.2, 0.4, +0.85 |
+| all days | nearest cell | 572 | 2.1 | H 1.5, -0.6, 0.1, +0.85; N′ 2.1, +0.0, 0.4, +0.83; X′ 1.8, -0.3, 0.3, +0.85 |
+| either says 3"+ | rule's cell | 162 | 5.8 | H 5.4, -0.4, 1.7, +0.56; N′ 6.4, +0.6, 2.2, +0.57; X′ 5.9, +0.1, 1.6, +0.62 |
+| either says 3"+ | nearest cell | 156 | 5.9 | H 4.9, -1.0, 1.9, +0.57; N′ 6.6, +0.6, 2.2, +0.55; X′ 5.7, -0.2, 1.6, +0.61 |
+| either says 6"+ | rule's cell | 75 | 7.5 | H 8.6, +1.1, 1.7, +0.54; N′ 9.3, +1.8, 2.4, +0.54; X′ 8.9, +1.4, 2.0, +0.58 |
+| either says 6"+ | nearest cell | 74 | 7.6 | H 7.7, +0.2, 2.2, +0.56; N′ 9.4, +1.8, 2.4, +0.54; X′ 8.6, +1.0, 1.9, +0.62 |
 
 #### Same time, W2-all: Arapahoe Basin
 
@@ -8358,12 +8358,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 544 [544], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 544 | withheld (private reports) |
-| all days | nearest cell | 544 | withheld (private reports) |
-| either says 3"+ | rule's cell | 81 | withheld (private reports) |
-| either says 3"+ | nearest cell | 69 | withheld (private reports) |
-| either says 6"+ | rule's cell | 24 | withheld (private reports) |
-| either says 6"+ | nearest cell | 19 | withheld (private reports) |
+| all days | rule's cell | 544 | 1.3 | H 1.1, -0.2, 0.2, +0.80; N′ 0.9, -0.4, 0.1, +0.78; X′ 1.0, -0.3, 0.2, +0.81 |
+| all days | nearest cell | 544 | 1.3 | H 0.9, -0.4, 0.1, +0.79; N′ 0.9, -0.4, 0.1, +0.78; X′ 0.9, -0.4, 0.2, +0.80 |
+| either says 3"+ | rule's cell | 81 | 4.4 | H 5.2, +0.7, 2.0, +0.38; N′ 4.0, -0.5, 1.2, +0.64; X′ 4.6, +0.1, 1.7, +0.60 |
+| either says 3"+ | nearest cell | 69 | 4.8 | H 4.7, -0.1, 2.1, +0.33; N′ 4.3, -0.5, 1.3, +0.61; X′ 4.5, -0.3, 1.8, +0.55 |
+| either says 6"+ | rule's cell | 24 | 6.8 | H 8.2, +1.4, 2.4, +0.29; N′ 6.3, -0.6, 1.8, +0.54; X′ 7.3, +0.4, 1.8, +0.55 |
+| either says 6"+ | nearest cell | 19 | 7.4 | H 7.7, +0.3, 2.6, +0.10; N′ 6.9, -0.5, 1.9, +0.40; X′ 7.3, -0.1, 2.3, +0.32 |
 
 #### Same time, W2-all: Copper Mountain
 
@@ -8392,12 +8392,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 597 [597], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 597 | withheld (private reports) |
-| all days | nearest cell | 597 | withheld (private reports) |
-| either says 3"+ | rule's cell | 84 | withheld (private reports) |
-| either says 3"+ | nearest cell | 81 | withheld (private reports) |
-| either says 6"+ | rule's cell | 20 | withheld (private reports) |
-| either says 6"+ | nearest cell | 18 | withheld (private reports) |
+| all days | rule's cell | 597 | 1.5 | H 1.0, -0.4, 0.1, +0.82; N′ 0.8, -0.6, 0.1, +0.79; X′ 0.9, -0.5, 0.1, +0.83 |
+| all days | nearest cell | 597 | 1.5 | H 0.9, -0.5, 0.1, +0.82; N′ 0.8, -0.6, 0.1, +0.79; X′ 0.9, -0.6, 0.1, +0.83 |
+| either says 3"+ | rule's cell | 84 | 5.4 | H 5.1, -0.3, 2.1, +0.29; N′ 4.0, -1.4, 2.0, +0.51; X′ 4.5, -0.9, 2.0, +0.44 |
+| either says 3"+ | nearest cell | 81 | 5.4 | H 4.7, -0.7, 2.0, +0.31; N′ 4.0, -1.4, 1.9, +0.53; X′ 4.4, -1.0, 2.0, +0.46 |
+| either says 6"+ | rule's cell | 20 | 7.5 | H 8.5, +0.9, 2.3, +0.27; N′ 6.2, -1.3, 2.2, +0.30; X′ 7.3, -0.2, 2.2, +0.42 |
+| either says 6"+ | nearest cell | 18 | 7.7 | H 8.1, +0.4, 2.2, +0.26; N′ 6.4, -1.3, 2.2, +0.30; X′ 7.3, -0.4, 2.3, +0.44 |
 
 #### Same time, W2-all: Pool: Colorado
 
@@ -8426,12 +8426,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 1713 [1713]
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 1713 | withheld (private reports) |
-| all days | nearest cell | 1713 | withheld (private reports) |
-| either says 3"+ | rule's cell | 327 | withheld (private reports) |
-| either says 3"+ | nearest cell | 306 | withheld (private reports) |
-| either says 6"+ | rule's cell | 119 | withheld (private reports) |
-| either says 6"+ | nearest cell | 111 | withheld (private reports) |
+| all days | rule's cell | 1713 | 1.6 | H 1.3, -0.3, 0.1, +0.82; N′ 1.3, -0.3, 0.2, +0.80; X′ 1.3, -0.3, 0.2, +0.83 |
+| all days | nearest cell | 1713 | 1.6 | H 1.1, -0.5, 0.1, +0.82; N′ 1.3, -0.3, 0.2, +0.80; X′ 1.2, -0.4, 0.2, +0.83 |
+| either says 3"+ | rule's cell | 327 | 5.4 | H 5.3, -0.1, 1.8, +0.44; N′ 5.2, -0.2, 2.0, +0.57; X′ 5.2, -0.1, 1.7, +0.58 |
+| either says 3"+ | nearest cell | 306 | 5.5 | H 4.8, -0.7, 2.0, +0.45; N′ 5.4, -0.1, 2.0, +0.54; X′ 5.1, -0.4, 1.7, +0.57 |
+| either says 6"+ | rule's cell | 119 | 7.4 | H 8.5, +1.1, 2.2, +0.46; N′ 8.2, +0.8, 2.4, +0.45; X′ 8.3, +1.0, 2.0, +0.52 |
+| either says 6"+ | nearest cell | 111 | 7.6 | H 7.8, +0.2, 2.3, +0.46; N′ 8.5, +0.9, 2.4, +0.43; X′ 8.1, +0.6, 2.1, +0.53 |
 
 #### Same time, W2-all: Grand Targhee
 
@@ -8460,12 +8460,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 484 [484], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 484 | withheld (private reports) |
-| all days | nearest cell | 484 | withheld (private reports) |
-| either says 3"+ | rule's cell | 105 | withheld (private reports) |
-| either says 3"+ | nearest cell | 102 | withheld (private reports) |
-| either says 6"+ | rule's cell | 53 | withheld (private reports) |
-| either says 6"+ | nearest cell | 51 | withheld (private reports) |
+| all days | rule's cell | 484 | 2.6 | H 1.5, -1.0, 0.5, +0.83; N′ 1.7, -0.9, 0.5, +0.82; X′ 1.6, -1.0, 0.5, +0.84 |
+| all days | nearest cell | 484 | 2.6 | H 1.3, -1.3, 0.5, +0.83; N′ 1.7, -0.9, 0.5, +0.82; X′ 1.5, -1.1, 0.5, +0.84 |
+| either says 3"+ | rule's cell | 105 | 7.2 | H 5.8, -1.5, 2.3, +0.49; N′ 6.1, -1.2, 2.3, +0.58; X′ 5.9, -1.3, 1.9, +0.59 |
+| either says 3"+ | nearest cell | 102 | 7.3 | H 5.1, -2.3, 2.3, +0.50; N′ 6.2, -1.2, 2.3, +0.56; X′ 5.6, -1.7, 1.9, +0.59 |
+| either says 6"+ | rule's cell | 53 | 9.5 | H 8.1, -1.4, 2.8, +0.27; N′ 8.4, -1.1, 2.8, +0.37; X′ 8.2, -1.3, 2.5, +0.38 |
+| either says 6"+ | nearest cell | 51 | 9.6 | H 7.1, -2.5, 3.0, +0.23; N′ 8.6, -1.0, 2.8, +0.36; X′ 7.8, -1.7, 2.2, +0.36 |
 
 #### Same time, W2-all: Aspen Snowmass
 
@@ -8485,9 +8485,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 570, 570; e
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ | rule's cell | 96 | withheld (private reports) |
-| either says 6"+ | rule's cell | 36 | withheld (private reports) |
+| all days | rule's cell | 570 | 1.7 | H 1.3, -0.4, 0.0, +0.84; N′ 0.9, -0.8, 0.0, +0.83; X′ 1.1, -0.6, 0.1, +0.84 |
+| either says 3"+ | rule's cell | 96 | 6.2 | H 6.3, +0.0, 2.5, +0.24; N′ 3.9, -2.3, 2.5, +0.46; X′ 5.1, -1.1, 2.3, +0.35 |
+| either says 6"+ | rule's cell | 36 | 7.1 | H 10.0, +2.9, 3.9, +0.59; N′ 5.6, -1.5, 1.7, +0.70; X′ 7.8, +0.7, 2.2, +0.69 |
 
 #### Same time, W2-all: Winter Park
 
@@ -8516,12 +8516,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 603 [603], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 603 | withheld (private reports) |
-| all days | nearest cell | 603 | withheld (private reports) |
-| either says 3"+ | rule's cell | 80 | withheld (private reports) |
-| either says 3"+ | nearest cell | 66 | withheld (private reports) |
-| either says 6"+ | rule's cell | 20 | withheld (private reports) |
-| either says 6"+ | nearest cell | 14 | withheld (private reports) |
+| all days | rule's cell | 603 | 1.8 | H 0.9, -0.9, 0.1, +0.82; N′ 0.8, -1.0, 0.1, +0.81; X′ 0.9, -0.9, 0.1, +0.83 |
+| all days | nearest cell | 603 | 1.8 | H 0.7, -1.1, 0.0, +0.81; N′ 0.8, -1.0, 0.1, +0.81; X′ 0.8, -1.0, 0.1, +0.83 |
+| either says 3"+ | rule's cell | 80 | 6.7 | H 4.8, -1.9, 2.2, +0.41; N′ 4.1, -2.6, 2.5, +0.47; X′ 4.4, -2.3, 2.2, +0.49 |
+| either says 3"+ | nearest cell | 66 | 7.1 | H 4.1, -3.0, 2.7, +0.36; N′ 4.5, -2.6, 2.5, +0.43; X′ 4.3, -2.8, 2.6, +0.45 |
+| either says 6"+ | rule's cell | 20 | 10.7 | H 7.5, -3.2, 3.7, +0.28; N′ 6.5, -4.2, 3.9, +0.00; X′ 7.0, -3.7, 3.7, +0.19 |
+| either says 6"+ | nearest cell | 14 | 9.8 | H 6.5, -3.3, 3.5, +0.40; N′ 7.4, -2.4, 3.3, +0.30; X′ 6.9, -2.8, 3.3, +0.52 |
 
 #### Same time, W2-all: Snowbird
 
@@ -8541,9 +8541,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 570, not in
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ | rule's cell | 148 | withheld (private reports) |
-| either says 6"+ | rule's cell | 105 | withheld (private reports) |
+| all days | rule's cell | 570 | 3.4 | H 2.1, -1.2, 0.0, +0.87; N′ 2.6, -0.7, 0.2, +0.84; X′ 2.4, -1.0, 0.2, +0.85 |
+| either says 3"+ | rule's cell | 148 | 10.1 | H 7.5, -2.5, 4.3, +0.47; N′ 9.2, -0.9, 3.9, +0.51; X′ 8.4, -1.7, 3.8, +0.53 |
+| either says 6"+ | rule's cell | 105 | 11.8 | H 9.4, -2.4, 5.1, +0.36; N′ 11.3, -0.4, 4.6, +0.34; X′ 10.4, -1.4, 4.3, +0.40 |
 
 #### Same time, W2-all: Aspen Highlands
 
@@ -8572,12 +8572,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 520 [520], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 520 | withheld (private reports) |
-| all days | nearest cell | 520 | withheld (private reports) |
-| either says 3"+ | rule's cell | 85 | withheld (private reports) |
-| either says 3"+ | nearest cell | 66 | withheld (private reports) |
-| either says 6"+ | rule's cell | 27 | withheld (private reports) |
-| either says 6"+ | nearest cell | 21 | withheld (private reports) |
+| all days | rule's cell | 520 | 1.7 | H 1.2, -0.5, 0.0, +0.81; N′ 0.8, -0.9, 0.0, +0.79; X′ 1.0, -0.7, 0.1, +0.81 |
+| all days | nearest cell | 520 | 1.7 | H 1.0, -0.7, 0.0, +0.82; N′ 0.8, -0.9, 0.0, +0.79; X′ 0.9, -0.8, 0.1, +0.81 |
+| either says 3"+ | rule's cell | 85 | 6.2 | H 5.5, -0.8, 1.9, +0.42; N′ 3.7, -2.5, 2.5, +0.55; X′ 4.6, -1.6, 2.0, +0.51 |
+| either says 3"+ | nearest cell | 66 | 6.8 | H 5.3, -1.5, 2.5, +0.36; N′ 4.2, -2.6, 2.7, +0.49; X′ 4.8, -2.1, 2.4, +0.46 |
+| either says 6"+ | rule's cell | 27 | 7.8 | H 9.0, +1.1, 1.8, +0.52; N′ 5.4, -2.5, 2.7, +0.59; X′ 7.2, -0.7, 1.9, +0.62 |
+| either says 6"+ | nearest cell | 21 | 8.4 | H 8.5, +0.0, 1.9, +0.44; N′ 6.0, -2.4, 2.4, +0.44; X′ 7.2, -1.2, 2.0, +0.51 |
 
 ### W3, overnight (00Z to the report; both from the 00z run of the report's date): quiet days
 
@@ -8710,11 +8710,11 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 344 [344], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 344 | withheld (private reports) |
-| all days | nearest cell | 344 | withheld (private reports) |
-| either says 3"+ | rule's cell | 13 | withheld (private reports) |
-| either says 3"+ | nearest cell | 12 | withheld (private reports) |
-| either says 6"+ | rule's cell | 5 | withheld (private reports) |
+| all days | rule's cell | 344 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N′ 0.4, -0.5, 0.0, +0.67; X′ 0.4, -0.5, 0.0, +0.75 |
+| all days | nearest cell | 344 | 0.8 | H 0.3, -0.5, 0.0, +0.71; N′ 0.4, -0.5, 0.0, +0.67; X′ 0.3, -0.5, 0.0, +0.74 |
+| either says 3"+ | rule's cell | 13 | 6.2 | H 5.3, -0.9, 1.8, +0.73; N′ 4.7, -1.4, 1.4, +0.77; X′ 5.0, -1.2, 1.3, +0.82 |
+| either says 3"+ | nearest cell | 12 | 6.5 | H 5.2, -1.3, 1.8, +0.75; N′ 5.0, -1.5, 1.9, +0.70; X′ 5.1, -1.4, 1.6, +0.78 |
+| either says 6"+ | rule's cell | 5 | 9.4 | H 8.6, -0.8, 2.0, +0.67; N′ 7.5, -1.9, 2.8, +0.10; X′ 8.0, -1.4, 2.1, +0.36 |
 | either says 6"+ | nearest cell | 4 | – | – |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
@@ -8723,9 +8723,9 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=311: withheld (private reports) | n=90: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=23: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=311: fc mean 0.05; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=90: fc mean 0.02; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=23: fc mean 1.78; obs mean 3.30, median 3.00 [1.50, 4.50], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 2.21; obs mean 4.80, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 4.22; obs mean 4.17, median 4.00 [3.00, 5.75], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=4 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -8734,9 +8734,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=302: withheld (private reports) | n=83: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=33: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=302: fc mean 0.07; obs mean 0.40, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=83: fc mean 0.04; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=33: fc mean 1.62; obs mean 3.15, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=9 **thin**: fc mean 1.41; obs mean 2.67, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 4.29; obs mean 5.40, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=4 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -8745,10 +8745,10 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=307: withheld (private reports) | n=88: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=27: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=2 | thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=307: fc mean 0.08; obs mean 0.43, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=88: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=27: fc mean 1.58; obs mean 3.19, median 3.00 [2.00, 3.50], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 1.59; obs mean 3.80, median 3.00 [3.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 3.52; obs mean 5.00, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | n=2 | thin |
+| 6–12 | n=5 **thin**: fc mean 8.04; obs mean 9.40, median 10.00 [9.00, 10.00], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 100% (5), reported under 3" 0% (0); reported 6"+ n=14 thin: said under 3" 50% (7) | said 6"+ n=0; reported 6"+ n=2 | |
 
@@ -8756,9 +8756,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=315: withheld (private reports) | n=90: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=20: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=315: fc mean 0.05; obs mean 0.51, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=90: fc mean 0.03; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=20: fc mean 1.73; obs mean 3.15, median 2.50 [1.75, 4.25], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 2.05; obs mean 4.80, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 4.39; obs mean 5.50, median 5.50 [3.50, 6.00], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -8767,9 +8767,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=302: withheld (private reports) | n=83: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=33: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=302: fc mean 0.07; obs mean 0.40, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=83: fc mean 0.04; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=33: fc mean 1.62; obs mean 3.15, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.00] | n=9 **thin**: fc mean 1.41; obs mean 2.67, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 4.29; obs mean 5.40, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=4 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -8778,9 +8778,9 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=311: withheld (private reports) | n=88: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=24: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=311: fc mean 0.08; obs mean 0.44, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=88: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=24: fc mean 1.62; obs mean 3.58, median 3.00 [2.00, 4.25], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.77; obs mean 4.17, median 3.00 [3.00, 5.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 4.01; obs mean 5.80, median 5.00 [5.00, 6.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=4 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -8812,12 +8812,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 387 [387], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 387 | withheld (private reports) |
-| all days | nearest cell | 387 | withheld (private reports) |
-| either says 3"+ | rule's cell | 36 | withheld (private reports) |
-| either says 3"+ | nearest cell | 37 | withheld (private reports) |
-| either says 6"+ | rule's cell | 13 | withheld (private reports) |
-| either says 6"+ | nearest cell | 13 | withheld (private reports) |
+| all days | rule's cell | 387 | 0.7 | H 0.5, -0.2, 0.0, +0.69; N′ 0.7, -0.0, 0.0, +0.67; X′ 0.6, -0.1, 0.0, +0.68 |
+| all days | nearest cell | 387 | 0.7 | H 0.5, -0.3, 0.0, +0.69; N′ 0.7, -0.0, 0.0, +0.67; X′ 0.6, -0.1, 0.0, +0.68 |
+| either says 3"+ | rule's cell | 36 | 4.4 | H 4.7, +0.3, 1.7, +0.53; N′ 5.3, +0.9, 1.3, +0.46; X′ 5.0, +0.6, 1.2, +0.56 |
+| either says 3"+ | nearest cell | 37 | 4.4 | H 4.3, -0.0, 1.7, +0.53; N′ 5.3, +0.9, 1.2, +0.48; X′ 4.8, +0.4, 1.1, +0.58 |
+| either says 6"+ | rule's cell | 13 | 6.6 | H 8.4, +1.8, 1.9, +0.83; N′ 7.7, +1.1, 2.2, +0.47; X′ 8.1, +1.4, 2.7, +0.63 |
+| either says 6"+ | nearest cell | 13 | 6.0 | H 8.1, +2.1, 1.7, +0.79; N′ 7.5, +1.5, 2.0, +0.69; X′ 7.8, +1.8, 2.3, +0.89 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -8825,10 +8825,10 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=344: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=20: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=3 | thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=344: fc mean 0.05; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.06; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=20: fc mean 1.88; obs mean 3.20, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 1.99; obs mean 3.20, median 4.00 [2.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=13 **thin**: fc mean 4.54; obs mean 3.15, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=3 | thin |
+| 6–12 | n=7 **thin**: fc mean 7.71; obs mean 6.86, median 7.00 [6.00, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=10 thin: reported 6"+ 90% (9), reported under 3" 10% (1); reported 6"+ n=12 thin: said under 3" 17% (2) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8836,10 +8836,10 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=310: withheld (private reports) | n=89: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=42: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=25: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=9 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=310: fc mean 0.07; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.06; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=42: fc mean 1.72; obs mean 1.31, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=10 **thin**: fc mean 1.62; obs mean 0.80, median 0.00 [0.00, 1.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=25: fc mean 4.09; obs mean 3.60, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 4.21; obs mean 2.50, median 2.50 [1.75, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=9 **thin**: fc mean 8.45; obs mean 6.56, median 6.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=10 thin: reported 6"+ 70% (7), reported under 3" 0% (0); reported 6"+ n=12 thin: said under 3" 8% (1) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8847,10 +8847,10 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=329: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=31: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=17 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=8 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=329: fc mean 0.09; obs mean 0.27, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=94: fc mean 0.08; obs mean 0.19, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=31: fc mean 1.80; obs mean 1.90, median 2.00 [1.00, 3.00], 10th–90th [0.00, 3.00] | n=8 **thin**: fc mean 1.94; obs mean 2.00, median 2.00 [0.75, 3.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=17 **thin**: fc mean 4.15; obs mean 3.82, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 3.95; obs mean 2.00, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=8 **thin**: fc mean 7.96; obs mean 6.50, median 6.50 [5.25, 7.25], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=10 thin: reported 6"+ 80% (8), reported under 3" 0% (0); reported 6"+ n=12 thin: said under 3" 8% (1) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8858,10 +8858,10 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=347: withheld (private reports) | n=100: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=18 **thin**: withheld (private reports) | n=4 | thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=3 | thin |
-| 6–12 | n=6 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=347: fc mean 0.04; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=100: fc mean 0.05; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=18 **thin**: fc mean 1.79; obs mean 3.17, median 2.50 [2.00, 4.00], 10th–90th n/a (under 30) | n=4 | thin |
+| 3–6 | n=13 **thin**: fc mean 4.14; obs mean 4.00, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=3 | thin |
+| 6–12 | n=6 **thin**: fc mean 7.60; obs mean 5.67, median 6.50 [3.00, 7.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=9 thin: reported 6"+ 78% (7), reported under 3" 22% (2); reported 6"+ n=12 thin: said under 3" 17% (2) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8869,10 +8869,10 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=310: withheld (private reports) | n=89: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=42: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=25: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=9 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=310: fc mean 0.07; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.06; obs mean 0.18, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=42: fc mean 1.72; obs mean 1.31, median 1.00 [0.00, 2.00], 10th–90th [0.00, 3.00] | n=10 **thin**: fc mean 1.62; obs mean 0.80, median 0.00 [0.00, 1.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=25: fc mean 4.09; obs mean 3.60, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=8 **thin**: fc mean 4.21; obs mean 2.50, median 2.50 [1.75, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 6–12 | n=9 **thin**: fc mean 8.45; obs mean 6.56, median 6.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=2 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=10 thin: reported 6"+ 70% (7), reported under 3" 0% (0); reported 6"+ n=12 thin: said under 3" 8% (1) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8880,10 +8880,10 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=329: withheld (private reports) | n=94: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=31: withheld (private reports) | n=8 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=18 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 6–12 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=329: fc mean 0.09; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=94: fc mean 0.08; obs mean 0.19, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=31: fc mean 1.72; obs mean 2.13, median 2.00 [1.00, 3.00], 10th–90th [0.00, 4.00] | n=8 **thin**: fc mean 1.85; obs mean 2.00, median 2.00 [0.75, 3.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=18 **thin**: fc mean 4.01; obs mean 3.89, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 3.83; obs mean 2.00, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=7 **thin**: fc mean 7.90; obs mean 6.43, median 6.00 [4.50, 7.50], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=9 thin: reported 6"+ 78% (7), reported under 3" 0% (0); reported 6"+ n=12 thin: said under 3" 8% (1) | said 6"+ n=2; reported 6"+ n=2 | |
 
@@ -8914,10 +8914,10 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 384 [384], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 384 | withheld (private reports) |
-| all days | nearest cell | 384 | withheld (private reports) |
-| either says 3"+ | rule's cell | 16 | withheld (private reports) |
-| either says 3"+ | nearest cell | 13 | withheld (private reports) |
+| all days | rule's cell | 384 | 0.6 | H 0.4, -0.2, 0.0, +0.74; N′ 0.3, -0.3, 0.0, +0.68; X′ 0.4, -0.3, 0.0, +0.71 |
+| all days | nearest cell | 384 | 0.6 | H 0.3, -0.3, 0.0, +0.74; N′ 0.3, -0.3, 0.0, +0.68; X′ 0.3, -0.3, 0.0, +0.72 |
+| either says 3"+ | rule's cell | 16 | 3.9 | H 4.6, +0.7, 1.3, +0.34; N′ 3.4, -0.4, 1.1, +0.66; X′ 4.0, +0.1, 1.5, +0.57 |
+| either says 3"+ | nearest cell | 13 | 4.3 | H 4.3, -0.0, 1.2, +0.29; N′ 3.8, -0.5, 1.3, +0.59; X′ 4.1, -0.2, 1.6, +0.41 |
 | either says 6"+ | rule's cell | 3 | – | – |
 | either says 6"+ | nearest cell | 2 | – | – |
 
@@ -8927,9 +8927,9 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=338: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=32: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=11 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=338: fc mean 0.08; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=105: fc mean 0.06; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=32: fc mean 1.66; obs mean 2.06, median 2.00 [1.00, 2.25], 10th–90th [1.00, 3.90] | n=6 **thin**: fc mean 1.42; obs mean 1.33, median 2.00 [0.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=11 **thin**: fc mean 3.68; obs mean 3.27, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=5 thin: said under 3" 40% (2) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -8938,9 +8938,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=341: withheld (private reports) | n=103: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=35: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=341: fc mean 0.08; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=103: fc mean 0.05; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=35: fc mean 1.82; obs mean 2.46, median 2.00 [2.00, 3.00], 10th–90th [1.00, 5.00] | n=9 **thin**: fc mean 1.75; obs mean 1.67, median 2.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 4.29; obs mean 3.67, median 3.00 [2.25, 4.50], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 40% (2) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -8949,9 +8949,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=343: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=29: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=10 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=343: fc mean 0.09; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=105: fc mean 0.06; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=29: fc mean 1.79; obs mean 2.17, median 2.00 [1.00, 2.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.60; obs mean 1.33, median 2.00 [0.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=10 **thin**: fc mean 3.77; obs mean 3.80, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 40% (2) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -8960,9 +8960,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=346: withheld (private reports) | n=107: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=29: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=7 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=346: fc mean 0.08; obs mean 0.37, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=107: fc mean 0.06; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=29: fc mean 1.69; obs mean 2.31, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=7 **thin**: fc mean 1.78; obs mean 2.57, median 2.00 [2.00, 2.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=7 **thin**: fc mean 3.98; obs mean 3.29, median 3.00 [2.50, 4.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 60% (3) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -8971,9 +8971,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=341: withheld (private reports) | n=103: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=35: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=341: fc mean 0.08; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=103: fc mean 0.05; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=35: fc mean 1.82; obs mean 2.46, median 2.00 [2.00, 3.00], 10th–90th [1.00, 5.00] | n=9 **thin**: fc mean 1.75; obs mean 1.67, median 2.00 [0.00, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 4.29; obs mean 3.67, median 3.00 [2.25, 4.50], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 40% (2) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -8982,9 +8982,9 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=345: withheld (private reports) | n=106: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=345: fc mean 0.09; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.06; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.70; obs mean 2.25, median 2.00 [1.00, 3.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.70; obs mean 1.50, median 2.00 [0.50, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 3.57; obs mean 3.89, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=5 thin: said under 3" 40% (2) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9016,10 +9016,10 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 428 [428], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 428 | withheld (private reports) |
-| all days | nearest cell | 428 | withheld (private reports) |
-| either says 3"+ | rule's cell | 16 | withheld (private reports) |
-| either says 3"+ | nearest cell | 14 | withheld (private reports) |
+| all days | rule's cell | 428 | 0.6 | H 0.3, -0.2, 0.0, +0.70; N′ 0.3, -0.3, 0.0, +0.62; X′ 0.3, -0.3, 0.0, +0.69 |
+| all days | nearest cell | 428 | 0.6 | H 0.3, -0.3, 0.0, +0.70; N′ 0.3, -0.3, 0.0, +0.62; X′ 0.3, -0.3, 0.0, +0.68 |
+| either says 3"+ | rule's cell | 16 | 3.8 | H 4.2, +0.5, 2.5, +0.07; N′ 3.6, -0.2, 1.6, +0.31; X′ 3.9, +0.2, 2.2, +0.32 |
+| either says 3"+ | nearest cell | 14 | 4.1 | H 4.1, -0.1, 2.2, +0.07; N′ 3.8, -0.3, 1.6, +0.10; X′ 3.9, -0.2, 2.1, +0.18 |
 | either says 6"+ | rule's cell | 1 | – | – |
 | either says 6"+ | nearest cell | 1 | – | – |
 
@@ -9029,9 +9029,9 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=387: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=27: withheld (private reports) | n=3 | 2025-26 thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=387: fc mean 0.07; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.05; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=27: fc mean 1.90; obs mean 3.00, median 3.00 [1.00, 5.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 3–6 | n=13 **thin**: fc mean 3.90; obs mean 3.46, median 3.00 [1.00, 4.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | none | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 43% (3) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9040,9 +9040,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=388: withheld (private reports) | n=108: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=30: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=388: fc mean 0.06; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=108: fc mean 0.07; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=30: fc mean 1.76; obs mean 2.93, median 2.00 [1.00, 4.75], 10th–90th [0.00, 6.00] | n=6 **thin**: fc mean 1.61; obs mean 1.83, median 1.50 [0.25, 2.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 4.11; obs mean 4.11, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 57% (4) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9051,9 +9051,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=391: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=25: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=11 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=391: fc mean 0.08; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.08; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=25: fc mean 1.99; obs mean 2.76, median 2.00 [1.00, 4.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=11 **thin**: fc mean 3.74; obs mean 4.36, median 4.00 [2.50, 5.50], 10th–90th n/a (under 30) | n=2 | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 43% (3) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9062,9 +9062,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=390: withheld (private reports) | n=112: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=390: fc mean 0.06; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=112: fc mean 0.05; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.92; obs mean 3.14, median 2.50 [1.00, 5.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 3.96; obs mean 3.33, median 3.00 [1.00, 4.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 57% (4) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9073,9 +9073,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=388: withheld (private reports) | n=108: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=30: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=388: fc mean 0.06; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=108: fc mean 0.07; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=30: fc mean 1.76; obs mean 2.93, median 2.00 [1.00, 4.75], 10th–90th [0.00, 6.00] | n=6 **thin**: fc mean 1.61; obs mean 1.83, median 1.50 [0.25, 2.75], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 4.11; obs mean 4.11, median 3.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=3 | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 57% (4) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9084,9 +9084,9 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=391: withheld (private reports) | n=111: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=26: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=10 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=391: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=111: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=26: fc mean 1.91; obs mean 3.08, median 2.50 [1.00, 4.75], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=10 **thin**: fc mean 3.67; obs mean 3.90, median 3.50 [2.25, 4.75], 10th–90th n/a (under 30) | n=2 | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=7 thin: said under 3" 57% (4) | said 6"+ n=0; reported 6"+ n=0 | |
@@ -9118,12 +9118,12 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 1199 [1199]
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 1199 | withheld (private reports) |
-| all days | nearest cell | 1199 | withheld (private reports) |
-| either says 3"+ | rule's cell | 68 | withheld (private reports) |
-| either says 3"+ | nearest cell | 64 | withheld (private reports) |
-| either says 6"+ | rule's cell | 17 | withheld (private reports) |
-| either says 6"+ | nearest cell | 16 | withheld (private reports) |
+| all days | rule's cell | 1199 | 0.6 | H 0.4, -0.2, 0.0, +0.71; N′ 0.4, -0.2, 0.0, +0.64; X′ 0.4, -0.2, 0.0, +0.69 |
+| all days | nearest cell | 1199 | 0.6 | H 0.4, -0.3, 0.0, +0.71; N′ 0.4, -0.2, 0.0, +0.64; X′ 0.4, -0.2, 0.0, +0.69 |
+| either says 3"+ | rule's cell | 68 | 4.1 | H 4.6, +0.5, 1.7, +0.36; N′ 4.5, +0.3, 1.4, +0.46; X′ 4.5, +0.4, 1.5, +0.50 |
+| either says 3"+ | nearest cell | 64 | 4.3 | H 4.3, -0.0, 1.7, +0.41; N′ 4.7, +0.4, 1.4, +0.40; X′ 4.5, +0.2, 1.3, +0.48 |
+| either says 6"+ | rule's cell | 17 | 6.5 | H 8.8, +2.3, 2.5, +0.72; N′ 7.4, +0.9, 2.2, +0.42; X′ 8.1, +1.6, 2.7, +0.67 |
+| either says 6"+ | nearest cell | 16 | 6.3 | H 8.4, +2.1, 1.8, +0.80; N′ 7.5, +1.2, 1.7, +0.57; X′ 7.9, +1.6, 2.4, +0.86 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -9131,10 +9131,10 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1069: withheld (private reports) | n=315: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=79: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=37: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=10 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1069: fc mean 0.06; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=315: fc mean 0.06; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=79: fc mean 1.80; obs mean 2.67, median 2.00 [1.00, 4.00], 10th–90th [1.00, 5.00] | n=14 **thin**: fc mean 1.66; obs mean 2.14, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) **thin: 11 distinct dates** | 2025-26 thin |
+| 3–6 | n=37: fc mean 4.06; obs mean 3.30, median 3.00 [2.00, 4.00], 10th–90th [1.00, 6.40] | n=10 **thin**: fc mean 4.09; obs mean 2.70, median 3.00 [1.25, 3.75], 10th–90th n/a (under 30) **thin: 7 distinct dates** | 2025-26 thin |
+| 6–12 | n=10 **thin**: fc mean 8.13; obs mean 6.60, median 6.50 [6.00, 7.75], 10th–90th n/a (under 30) **thin: 10 distinct dates** | n=1 | thin |
 | >= 12 | n=4 | n=1 | thin |
 | big days | said 6"+ n=14 thin: reported 6"+ 86% (12), reported under 3" 14% (2); reported 6"+ n=24: said under 3" 29% (7) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9142,10 +9142,10 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1039: withheld (private reports) | n=300: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=107: withheld (private reports) | n=25: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=40: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=1039: fc mean 0.07; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=300: fc mean 0.06; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=107: fc mean 1.76; obs mean 2.14, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=25: fc mean 1.67; obs mean 1.36, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) **thin: 17 distinct dates** | 2025-26 thin |
+| 3–6 | n=40: fc mean 4.13; obs mean 3.73, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 4.20; obs mean 3.00, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) **thin: 11 distinct dates** | 2025-26 thin |
+| 6–12 | n=12 **thin**: fc mean 8.13; obs mean 6.83, median 6.50 [5.25, 8.50], 10th–90th n/a (under 30) **thin: 10 distinct dates** | n=2 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 77% (10), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 29% (7) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9153,10 +9153,10 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1063: withheld (private reports) | n=310: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=85: withheld (private reports) | n=18 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=38: withheld (private reports) | n=11 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=11 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1063: fc mean 0.09; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=310: fc mean 0.07; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=85: fc mean 1.85; obs mean 2.25, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=18 **thin**: fc mean 1.90; obs mean 1.72, median 2.00 [0.25, 2.75], 10th–90th n/a (under 30) **thin: 14 distinct dates** | 2025-26 thin |
+| 3–6 | n=38: fc mean 3.93; obs mean 3.97, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.30] | n=11 **thin**: fc mean 3.90; obs mean 2.91, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | 2025-26 thin |
+| 6–12 | n=11 **thin**: fc mean 8.25; obs mean 6.82, median 7.00 [6.00, 7.50], 10th–90th n/a (under 30) **thin: 9 distinct dates** | n=1 | thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 85% (11), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 25% (6) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9164,10 +9164,10 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1083: withheld (private reports) | n=319: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=75: withheld (private reports) | n=15 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=29: withheld (private reports) | n=5 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=9 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1083: fc mean 0.06; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=319: fc mean 0.05; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=75: fc mean 1.80; obs mean 2.83, median 2.00 [1.00, 4.00], 10th–90th [1.00, 5.60] | n=15 **thin**: fc mean 1.89; obs mean 2.47, median 2.00 [2.00, 3.00], 10th–90th n/a (under 30) **thin: 11 distinct dates** | 2025-26 thin |
+| 3–6 | n=29: fc mean 4.04; obs mean 3.62, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 4.59; obs mean 3.40, median 4.00 [3.00, 4.00], 10th–90th n/a (under 30) **thin: 5 distinct dates** | 2025-26 thin |
+| 6–12 | n=9 **thin**: fc mean 8.35; obs mean 6.33, median 7.00 [6.00, 7.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | n=1 | thin |
 | >= 12 | n=3 | n=1 | thin |
 | big days | said 6"+ n=12 thin: reported 6"+ 83% (10), reported under 3" 17% (2); reported 6"+ n=24: said under 3" 38% (9) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9175,10 +9175,10 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1039: withheld (private reports) | n=300: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=107: withheld (private reports) | n=25: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=40: withheld (private reports) | n=14 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=12 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=1039: fc mean 0.07; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=300: fc mean 0.06; obs mean 0.24, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=107: fc mean 1.76; obs mean 2.14, median 2.00 [1.00, 3.00], 10th–90th [0.00, 5.00] | n=25: fc mean 1.67; obs mean 1.36, median 1.00 [0.00, 2.00], 10th–90th n/a (under 30) **thin: 17 distinct dates** | 2025-26 thin |
+| 3–6 | n=40: fc mean 4.13; obs mean 3.73, median 3.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=14 **thin**: fc mean 4.20; obs mean 3.00, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) **thin: 11 distinct dates** | 2025-26 thin |
+| 6–12 | n=12 **thin**: fc mean 8.13; obs mean 6.83, median 6.50 [5.25, 8.50], 10th–90th n/a (under 30) **thin: 10 distinct dates** | n=2 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 77% (10), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 29% (7) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9186,10 +9186,10 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=1065: withheld (private reports) | n=311: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=85: withheld (private reports) | n=18 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=37: withheld (private reports) | n=10 **thin**: withheld (private reports) | 2025-26 thin |
-| 6–12 | n=10 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=1065: fc mean 0.08; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=311: fc mean 0.07; obs mean 0.28, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=85: fc mean 1.77; obs mean 2.46, median 2.00 [1.00, 3.00], 10th–90th [0.40, 5.00] | n=18 **thin**: fc mean 1.86; obs mean 1.78, median 2.00 [0.25, 3.00], 10th–90th n/a (under 30) **thin: 15 distinct dates** | 2025-26 thin |
+| 3–6 | n=37: fc mean 3.81; obs mean 3.89, median 4.00 [2.00, 5.00], 10th–90th [1.00, 7.00] | n=10 **thin**: fc mean 3.79; obs mean 2.90, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) **thin: 8 distinct dates** | 2025-26 thin |
+| 6–12 | n=10 **thin**: fc mean 8.08; obs mean 6.80, median 6.50 [6.00, 7.75], 10th–90th n/a (under 30) **thin: 8 distinct dates** | n=1 | thin |
 | >= 12 | n=2 | n=1 | thin |
 | big days | said 6"+ n=12 thin: reported 6"+ 83% (10), reported under 3" 0% (0); reported 6"+ n=24: said under 3" 29% (7) | said 6"+ n=2; reported 6"+ n=3 | |
 
@@ -9220,10 +9220,10 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 303 [303], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 303 | withheld (private reports) |
-| all days | nearest cell | 303 | withheld (private reports) |
-| either says 3"+ | rule's cell | 12 | withheld (private reports) |
-| either says 3"+ | nearest cell | 10 | withheld (private reports) |
+| all days | rule's cell | 303 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N′ 0.4, -0.4, 0.0, +0.60; X′ 0.4, -0.4, 0.0, +0.70 |
+| all days | nearest cell | 303 | 0.8 | H 0.3, -0.5, 0.0, +0.72; N′ 0.4, -0.4, 0.0, +0.60; X′ 0.4, -0.5, 0.0, +0.70 |
+| either says 3"+ | rule's cell | 12 | 5.8 | H 4.2, -1.7, 2.4, +0.35; N′ 4.2, -1.6, 2.5, +0.35; X′ 4.2, -1.6, 2.3, +0.50 |
+| either says 3"+ | nearest cell | 10 | 6.3 | H 3.9, -2.4, 2.7, +0.22; N′ 4.7, -1.6, 2.7, +0.23; X′ 4.3, -2.0, 2.3, +0.35 |
 | either says 6"+ | rule's cell | 3 | – | – |
 | either says 6"+ | nearest cell | 3 | – | – |
 
@@ -9233,9 +9233,9 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=268: withheld (private reports) | n=92: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=26: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=268: fc mean 0.05; obs mean 0.44, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=92: fc mean 0.03; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=26: fc mean 1.78; obs mean 2.73, median 2.00 [1.00, 4.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 1.63; obs mean 3.11, median 4.00 [2.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 3.59; obs mean 5.83, median 4.00 [3.25, 7.75], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=11 thin: said under 3" 64% (7) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9244,9 +9244,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=267: withheld (private reports) | n=91: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=267: fc mean 0.10; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.40] | n=91: fc mean 0.09; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.91; obs mean 2.54, median 2.00 [0.75, 4.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 2.20; obs mean 2.00, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 3.99; obs mean 5.80, median 5.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=11 thin: said under 3" 64% (7) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9255,9 +9255,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=264: withheld (private reports) | n=89: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=31: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=264: fc mean 0.08; obs mean 0.41, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.05; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=31: fc mean 1.69; obs mean 2.55, median 2.00 [1.00, 4.00], 10th–90th [0.00, 5.00] | n=12 **thin**: fc mean 1.66; obs mean 2.50, median 2.50 [0.00, 4.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 3.55; obs mean 7.20, median 8.00 [4.00, 9.00], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=11 thin: said under 3" 55% (6) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9266,9 +9266,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=271: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=26: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=271: fc mean 0.05; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=95: fc mean 0.05; obs mean 0.34, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=26: fc mean 1.74; obs mean 3.15, median 2.50 [1.00, 4.75], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.69; obs mean 3.33, median 4.00 [2.25, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 4.41; obs mean 6.20, median 4.00 [4.00, 9.00], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=1; reported 6"+ n=11 thin: said under 3" 73% (8) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9277,9 +9277,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=267: withheld (private reports) | n=91: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=9 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=267: fc mean 0.10; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.40] | n=91: fc mean 0.09; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.91; obs mean 2.54, median 2.00 [0.75, 4.00], 10th–90th n/a (under 30) | n=9 **thin**: fc mean 2.20; obs mean 2.00, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=5 **thin**: fc mean 3.99; obs mean 5.80, median 5.00 [3.00, 8.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=11 thin: said under 3" 64% (7) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9288,8 +9288,8 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=268: withheld (private reports) | n=89: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=29: withheld (private reports) | n=12 **thin**: withheld (private reports) | 2025-26 thin |
+| < 1 | n=268: fc mean 0.09; obs mean 0.42, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=89: fc mean 0.05; obs mean 0.25, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=29: fc mean 1.75; obs mean 2.97, median 3.00 [1.00, 4.00], 10th–90th n/a (under 30) | n=12 **thin**: fc mean 1.59; obs mean 2.50, median 2.50 [0.00, 4.25], 10th–90th n/a (under 30) | 2025-26 thin |
 | 3–6 | n=3 | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
@@ -9313,9 +9313,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 414, 414; e
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 414 | withheld (private reports) |
-| either says 3"+ | rule's cell | 21 | withheld (private reports) |
-| either says 6"+ | rule's cell | 6 | withheld (private reports) |
+| all days | rule's cell | 414 | 0.7 | H 0.4, -0.3, 0.0, +0.69; N′ 0.3, -0.4, 0.0, +0.70; X′ 0.4, -0.3, 0.0, +0.70 |
+| either says 3"+ | rule's cell | 21 | 5.5 | H 5.0, -0.5, 2.4, +0.02; N′ 3.8, -1.6, 2.2, +0.16; X′ 4.4, -1.1, 2.3, +0.07 |
+| either says 6"+ | rule's cell | 6 | 7.2 | H 8.2, +1.0, 3.0, +0.64; N′ 5.9, -1.3, 1.6, +0.93; X′ 7.0, -0.1, 2.0, +0.93 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -9323,10 +9323,10 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=371: withheld (private reports) | n=106: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=23: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=14 **thin**: withheld (private reports) | n=1 | thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=371: fc mean 0.06; obs mean 0.30, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=106: fc mean 0.03; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=23: fc mean 1.75; obs mean 2.70, median 2.00 [1.50, 3.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.98; obs mean 2.00, median 1.50 [0.25, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=14 **thin**: fc mean 3.87; obs mean 4.64, median 5.00 [3.25, 6.00], 10th–90th n/a (under 30) | n=1 | thin |
+| 6–12 | n=5 **thin**: fc mean 7.20; obs mean 6.60, median 5.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=6 thin: reported 6"+ 50% (3), reported under 3" 0% (0); reported 6"+ n=14 thin: said under 3" 43% (6) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -9334,9 +9334,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=378: withheld (private reports) | n=109: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=25: withheld (private reports) | n=3 | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=378: fc mean 0.07; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=109: fc mean 0.07; obs mean 0.13, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=25: fc mean 1.96; obs mean 3.84, median 3.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 4.37; obs mean 4.89, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=2 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=14 thin: said under 3" 64% (9) | said 6"+ n=0; reported 6"+ n=2 | |
@@ -9345,9 +9345,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=370: withheld (private reports) | n=105: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=370: fc mean 0.06; obs mean 0.29, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=105: fc mean 0.03; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.72; obs mean 3.32, median 2.50 [2.00, 5.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.47; obs mean 1.17, median 1.50 [0.25, 2.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=13 **thin**: fc mean 4.10; obs mean 4.08, median 4.00 [3.00, 5.00], 10th–90th n/a (under 30) | n=2 | thin |
 | 6–12 | n=2 | n=1 | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=14 thin: said under 3" 57% (8) | said 6"+ n=1; reported 6"+ n=2 | |
@@ -9379,11 +9379,11 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 447 [447], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 447 | withheld (private reports) |
-| all days | nearest cell | 447 | withheld (private reports) |
-| either says 3"+ | rule's cell | 19 | withheld (private reports) |
-| either says 3"+ | nearest cell | 19 | withheld (private reports) |
-| either says 6"+ | rule's cell | 5 | withheld (private reports) |
+| all days | rule's cell | 447 | 0.9 | H 0.4, -0.5, 0.0, +0.72; N′ 0.3, -0.5, 0.0, +0.68; X′ 0.4, -0.5, 0.0, +0.72 |
+| all days | nearest cell | 447 | 0.9 | H 0.3, -0.5, 0.0, +0.73; N′ 0.3, -0.5, 0.0, +0.68; X′ 0.3, -0.5, 0.0, +0.73 |
+| either says 3"+ | rule's cell | 19 | 6.1 | H 4.6, -1.5, 2.4, -0.05; N′ 4.0, -2.1, 2.2, -0.09; X′ 4.3, -1.8, 2.2, -0.00 |
+| either says 3"+ | nearest cell | 19 | 5.9 | H 4.0, -1.9, 2.8, +0.09; N′ 4.0, -1.9, 1.7, +0.06; X′ 4.0, -1.9, 2.1, +0.22 |
+| either says 6"+ | rule's cell | 5 | 6.4 | H 7.6, +1.2, 2.0, -0.30; N′ 4.7, -1.7, 4.0, -0.50; X′ 6.1, -0.3, 1.2, -0.20 |
 | either says 6"+ | nearest cell | 4 | – | – |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
@@ -9392,10 +9392,10 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=396: withheld (private reports) | n=115: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=37: withheld (private reports) | n=7 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=2 | thin |
-| 6–12 | n=5 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=396: fc mean 0.07; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=115: fc mean 0.04; obs mean 0.44, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=37: fc mean 1.85; obs mean 2.92, median 2.00 [1.00, 4.00], 10th–90th [1.00, 6.00] | n=7 **thin**: fc mean 1.93; obs mean 2.71, median 2.00 [1.00, 4.50], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 4.19; obs mean 5.89, median 5.00 [4.00, 6.00], 10th–90th n/a (under 30) | n=2 | thin |
+| 6–12 | n=5 **thin**: fc mean 7.56; obs mean 6.40, median 6.00 [5.00, 7.00], 10th–90th n/a (under 30) | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=5 thin: reported 6"+ 60% (3), reported under 3" 0% (0); reported 6"+ n=16 thin: said under 3" 56% (9) | said 6"+ n=0; reported 6"+ n=3 | |
 
@@ -9403,9 +9403,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=400: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=32: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=400: fc mean 0.07; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=116: fc mean 0.07; obs mean 0.43, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=32: fc mean 1.79; obs mean 3.22, median 3.00 [2.00, 4.25], 10th–90th [1.00, 6.00] | n=4 | 2025-26 thin |
+| 3–6 | n=13 **thin**: fc mean 4.04; obs mean 6.46, median 5.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=16 thin: said under 3" 56% (9) | said 6"+ n=0; reported 6"+ n=3 | |
@@ -9414,9 +9414,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=404: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=28: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=12 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=404: fc mean 0.09; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=116: fc mean 0.06; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=28: fc mean 1.92; obs mean 3.11, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=12 **thin**: fc mean 4.13; obs mean 6.42, median 6.00 [5.00, 6.75], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=16 thin: said under 3" 50% (8) | said 6"+ n=0; reported 6"+ n=3 | |
@@ -9425,9 +9425,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=405: withheld (private reports) | n=117: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=29: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=405: fc mean 0.06; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=117: fc mean 0.04; obs mean 0.49, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=29: fc mean 1.78; obs mean 3.52, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.77; obs mean 3.00, median 3.00 [1.00, 5.00], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 3.98; obs mean 5.44, median 5.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=4 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=16 thin: said under 3" 62% (10) | said 6"+ n=0; reported 6"+ n=3 | |
@@ -9436,9 +9436,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=400: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=32: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=4 | thin |
+| < 1 | n=400: fc mean 0.07; obs mean 0.46, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=116: fc mean 0.07; obs mean 0.43, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=32: fc mean 1.79; obs mean 3.22, median 3.00 [2.00, 4.25], 10th–90th [1.00, 6.00] | n=4 | 2025-26 thin |
+| 3–6 | n=13 **thin**: fc mean 4.04; obs mean 6.46, median 5.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=4 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=16 thin: said under 3" 56% (9) | said 6"+ n=0; reported 6"+ n=3 | |
@@ -9447,9 +9447,9 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=406: withheld (private reports) | n=116: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=27: withheld (private reports) | n=6 **thin**: withheld (private reports) | 2025-26 thin |
-| 3–6 | n=12 **thin**: withheld (private reports) | n=2 | thin |
+| < 1 | n=406: fc mean 0.08; obs mean 0.50, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | n=116: fc mean 0.05; obs mean 0.47, median 0.00 [0.00, 0.00], 10th–90th [0.00, 2.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=27: fc mean 1.84; obs mean 3.19, median 3.00 [2.00, 4.50], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 1.80; obs mean 2.50, median 1.50 [1.00, 4.25], 10th–90th n/a (under 30) | 2025-26 thin |
+| 3–6 | n=12 **thin**: fc mean 4.06; obs mean 6.67, median 6.00 [5.00, 9.00], 10th–90th n/a (under 30) | n=2 | thin |
 | 6–12 | n=2 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=16 thin: said under 3" 50% (8) | said 6"+ n=0; reported 6"+ n=3 | |
@@ -9472,9 +9472,9 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 385, not in
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 385 | withheld (private reports) |
-| either says 3"+ | rule's cell | 35 | withheld (private reports) |
-| either says 6"+ | rule's cell | 20 | withheld (private reports) |
+| all days | rule's cell | 385 | 0.8 | H 0.5, -0.3, 0.0, +0.77; N′ 0.7, -0.1, 0.0, +0.68; X′ 0.6, -0.2, 0.0, +0.71 |
+| either says 3"+ | rule's cell | 35 | 5.6 | H 5.0, -0.6, 1.4, +0.73; N′ 6.7, +1.1, 3.1, +0.43; X′ 5.9, +0.3, 1.9, +0.66 |
+| either says 6"+ | rule's cell | 20 | 7.2 | H 6.7, -0.5, 2.2, +0.47; N′ 8.6, +1.4, 3.9, -0.10; X′ 7.7, +0.4, 2.5, +0.39 |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
 
@@ -9482,10 +9482,10 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=343: withheld (private reports) | n=96: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=16 **thin**: withheld (private reports) | n=5 **thin**: withheld (private reports) | thin |
-| 3–6 | n=13 **thin**: withheld (private reports) | n=3 | thin |
-| 6–12 | n=13 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=343: fc mean 0.03; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=96: fc mean 0.01; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=16 **thin**: fc mean 1.97; obs mean 2.81, median 2.00 [1.75, 4.00], 10th–90th n/a (under 30) | n=5 **thin**: fc mean 2.19; obs mean 3.20, median 3.00 [3.00, 4.00], 10th–90th n/a (under 30) | thin |
+| 3–6 | n=13 **thin**: fc mean 4.31; obs mean 4.92, median 4.00 [3.00, 7.00], 10th–90th n/a (under 30) | n=3 | thin |
+| 6–12 | n=13 **thin**: fc mean 8.09; obs mean 8.46, median 8.00 [6.00, 11.00], 10th–90th n/a (under 30) | n=1 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=13 thin: reported 6"+ 77% (10), reported under 3" 0% (0); reported 6"+ n=19 thin: said under 3" 16% (3) | said 6"+ n=1; reported 6"+ n=2 | |
 
@@ -9493,10 +9493,10 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=331: withheld (private reports) | n=93: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=20: withheld (private reports) | n=3 | 2025-26 thin |
-| 3–6 | n=15 **thin**: withheld (private reports) | n=6 **thin**: withheld (private reports) | thin |
-| 6–12 | n=17 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=331: fc mean 0.05; obs mean 0.26, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=93: fc mean 0.02; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=20: fc mean 1.80; obs mean 1.70, median 0.50 [0.00, 3.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 3–6 | n=15 **thin**: fc mean 4.36; obs mean 3.53, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=6 **thin**: fc mean 4.40; obs mean 3.17, median 3.50 [2.25, 4.00], 10th–90th n/a (under 30) | thin |
+| 6–12 | n=17 **thin**: fc mean 8.19; obs mean 6.76, median 6.00 [4.00, 8.00], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | n=2 | none | thin |
 | big days | said 6"+ n=19 thin: reported 6"+ 63% (12), reported under 3" 0% (0); reported 6"+ n=19 thin: said under 3" 21% (4) | said 6"+ n=3; reported 6"+ n=2 | |
 
@@ -9504,10 +9504,10 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=336: withheld (private reports) | n=95: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=19 **thin**: withheld (private reports) | n=3 | thin |
-| 3–6 | n=15 **thin**: withheld (private reports) | n=4 | thin |
-| 6–12 | n=15 **thin**: withheld (private reports) | n=3 | thin |
+| < 1 | n=336: fc mean 0.05; obs mean 0.23, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | n=95: fc mean 0.03; obs mean 0.04, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=19 **thin**: fc mean 1.78; obs mean 2.53, median 2.00 [0.00, 4.00], 10th–90th n/a (under 30) | n=3 | thin |
+| 3–6 | n=15 **thin**: fc mean 4.64; obs mean 4.47, median 4.00 [3.00, 6.00], 10th–90th n/a (under 30) | n=4 | thin |
+| 6–12 | n=15 **thin**: fc mean 8.31; obs mean 7.67, median 7.00 [4.50, 10.00], 10th–90th n/a (under 30) | n=3 | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=15 thin: reported 6"+ 67% (10), reported under 3" 0% (0); reported 6"+ n=19 thin: said under 3" 21% (4) | said 6"+ n=3; reported 6"+ n=2 | |
 
@@ -9538,11 +9538,11 @@ Rows now, and in the first reading (rule's cell [nearest]): all days 374 [374], 
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| all days | rule's cell | 374 | withheld (private reports) |
-| all days | nearest cell | 374 | withheld (private reports) |
-| either says 3"+ | rule's cell | 14 | withheld (private reports) |
-| either says 3"+ | nearest cell | 11 | withheld (private reports) |
-| either says 6"+ | rule's cell | 5 | withheld (private reports) |
+| all days | rule's cell | 374 | 0.7 | H 0.4, -0.3, 0.0, +0.68; N′ 0.3, -0.4, 0.0, +0.69; X′ 0.3, -0.4, 0.0, +0.67 |
+| all days | nearest cell | 374 | 0.7 | H 0.3, -0.4, 0.0, +0.70; N′ 0.3, -0.4, 0.0, +0.69; X′ 0.3, -0.4, 0.0, +0.69 |
+| either says 3"+ | rule's cell | 14 | 5.9 | H 5.8, -0.1, 2.8, +0.33; N′ 4.1, -1.8, 3.5, +0.35; X′ 4.9, -0.9, 2.9, +0.23 |
+| either says 3"+ | nearest cell | 11 | 6.5 | H 5.1, -1.4, 2.5, +0.17; N′ 4.7, -1.8, 3.3, +0.22; X′ 4.9, -1.6, 3.2, +0.09 |
+| either says 6"+ | rule's cell | 5 | 6.4 | H 8.6, +2.2, 3.3, +0.80; N′ 6.1, -0.3, 2.2, +0.31; X′ 7.4, +1.0, 3.9, +0.50 |
 | either says 6"+ | nearest cell | 3 | – | – |
 
 The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.
@@ -9551,9 +9551,9 @@ H on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=341: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=19 **thin**: withheld (private reports) | n=3 | thin |
-| 3–6 | n=10 **thin**: withheld (private reports) | n=1 | thin |
+| < 1 | n=341: fc mean 0.08; obs mean 0.35, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.03; obs mean 0.17, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=19 **thin**: fc mean 1.92; obs mean 3.05, median 3.00 [2.00, 4.00], 10th–90th n/a (under 30) | n=3 | thin |
+| 3–6 | n=10 **thin**: fc mean 4.30; obs mean 5.20, median 5.50 [5.00, 6.75], 10th–90th n/a (under 30) | n=1 | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=4; reported 6"+ n=15 thin: said under 3" 53% (8) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9562,9 +9562,9 @@ N′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=340: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=25: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=340: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.04; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=25: fc mean 1.68; obs mean 3.88, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 3.87; obs mean 5.83, median 5.00 [5.00, 6.50], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=15 thin: said under 3" 73% (11) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9573,9 +9573,9 @@ X′ on W3's rows (rule's cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=340: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=24: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=8 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=340: fc mean 0.08; obs mean 0.32, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.04; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=24: fc mean 1.80; obs mean 3.67, median 3.50 [2.00, 6.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=8 **thin**: fc mean 4.73; obs mean 5.38, median 5.00 [4.75, 6.25], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=15 thin: said under 3" 67% (10) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9584,9 +9584,9 @@ H on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=342: withheld (private reports) | n=100: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=21: withheld (private reports) | n=3 | 2025-26 thin |
-| 3–6 | n=9 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=342: fc mean 0.05; obs mean 0.36, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=100: fc mean 0.03; obs mean 0.19, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.10] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=21: fc mean 1.64; obs mean 3.19, median 3.00 [2.00, 5.00], 10th–90th n/a (under 30) | n=3 | 2025-26 thin |
+| 3–6 | n=9 **thin**: fc mean 4.02; obs mean 5.56, median 5.00 [5.00, 7.00], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=15 thin: said under 3" 60% (9) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9595,9 +9595,9 @@ N′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=340: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=25: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=6 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=340: fc mean 0.07; obs mean 0.31, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.04; obs mean 0.10, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=25: fc mean 1.68; obs mean 3.88, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=6 **thin**: fc mean 3.87; obs mean 5.83, median 5.00 [5.00, 6.50], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=3 | none | thin |
 | >= 12 | none | none | thin |
 | big days | said 6"+ n=3; reported 6"+ n=15 thin: said under 3" 73% (11) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9606,9 +9606,9 @@ X′ on W3's rows (nearest cell), a description:
 
 | forecast bin | 2022-23 to 2025-26 | 2025-26 | status |
 |---|---|---|---|
-| < 1 | n=341: withheld (private reports) | n=99: withheld (private reports) | 20+ rows, 2025-26 not thin |
-| 1–3 | n=24: withheld (private reports) | n=4 | 2025-26 thin |
-| 3–6 | n=7 **thin**: withheld (private reports) | none | thin |
+| < 1 | n=341: fc mean 0.06; obs mean 0.33, median 0.00 [0.00, 0.00], 10th–90th [0.00, 1.00] | n=99: fc mean 0.04; obs mean 0.12, median 0.00 [0.00, 0.00], 10th–90th [0.00, 0.00] | 20+ rows, 2025-26 not thin |
+| 1–3 | n=24: fc mean 1.68; obs mean 3.83, median 4.00 [2.00, 6.00], 10th–90th n/a (under 30) | n=4 | 2025-26 thin |
+| 3–6 | n=7 **thin**: fc mean 4.20; obs mean 5.29, median 5.00 [4.50, 6.00], 10th–90th n/a (under 30) | none | thin |
 | 6–12 | n=1 | none | thin |
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=15 thin: said under 3" 73% (11) | said 6"+ n=0; reported 6"+ n=1 | |
@@ -9744,12 +9744,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 216 | withheld (private reports) | 2.1, 2.1, 2.1 | withheld (private reports) |
-| every night | nearest cell | 216 | withheld (private reports) | 1.9, 2.1, 2.0 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 71 | withheld (private reports) | 5.3, 5.0, 5.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 65 | withheld (private reports) | 5.0, 5.2, 5.1 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 29 | withheld (private reports) | 7.8, 6.8, 7.3 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 27 | withheld (private reports) | 7.3, 7.1, 7.2 | withheld (private reports) |
+| every night | rule's cell | 216 | +3.2 | 2.1, 2.1, 2.1 | 18% |
+| every night | nearest cell | 216 | +3.4 | 1.9, 2.1, 2.0 | 16% |
+| either says 3"+ overnight | rule's cell | 71 | +6.0 | 5.3, 5.0, 5.1 | 3% |
+| either says 3"+ overnight | nearest cell | 65 | +6.4 | 5.0, 5.2, 5.1 | 2% |
+| either says 6"+ overnight | rule's cell | 29 | +7.2 | 7.8, 6.8, 7.3 | 3% |
+| either says 6"+ overnight | nearest cell | 27 | +7.7 | 7.3, 7.1, 7.2 | 4% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.61", median 1.07"; |O_H − O_N| 1.05", 0.63"; nearest cell: |D_H − D_N| mean 1.36", median 0.96"; |O_H − O_N| 0.90", 0.52").**
 
@@ -9778,12 +9778,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 216 | withheld (private reports) |
-| every night | nearest cell | 216 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 71 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 65 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 29 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 27 | withheld (private reports) |
+| every night | rule's cell | 216 | 6.3 | H∗ 5.2, -1.1, 1.7, +0.73; N∗ 5.1, -1.2, 1.8, +0.74; X∗ 5.2, -1.1, 1.7, +0.75 |
+| every night | nearest cell | 216 | 6.3 | H∗ 4.9, -1.5, 1.6, +0.75; N∗ 5.0, -1.3, 1.8, +0.74; X∗ 4.9, -1.4, 1.7, +0.76 |
+| either says 3"+ overnight | rule's cell | 71 | 9.9 | H∗ 9.1, -0.7, 2.2, +0.66; N∗ 8.8, -1.0, 2.8, +0.56; X∗ 9.0, -0.9, 2.2, +0.63 |
+| either says 3"+ overnight | nearest cell | 65 | 10.3 | H∗ 8.9, -1.4, 2.2, +0.66; N∗ 9.2, -1.1, 2.8, +0.48; X∗ 9.1, -1.3, 2.2, +0.59 |
+| either says 6"+ overnight | rule's cell | 29 | 11.3 | H∗ 11.9, +0.6, 2.3, +0.71; N∗ 10.9, -0.4, 3.4, +0.39; X∗ 11.4, +0.1, 2.2, +0.60 |
+| either says 6"+ overnight | nearest cell | 27 | 11.7 | H∗ 11.3, -0.5, 2.2, +0.67; N∗ 11.2, -0.6, 4.1, +0.28; X∗ 11.2, -0.5, 3.0, +0.49 |
 
 #### Storm nights: Steamboat
 
@@ -9810,12 +9810,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 185 | withheld (private reports) | 2.1, 2.9, 2.5 | withheld (private reports) |
-| every night | nearest cell | 185 | withheld (private reports) | 1.9, 2.9, 2.4 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 68 | withheld (private reports) | 5.0, 6.2, 5.6 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 67 | withheld (private reports) | 4.5, 6.2, 5.4 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 32 | withheld (private reports) | 7.3, 8.5, 7.9 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) | 6.6, 8.6, 7.6 | withheld (private reports) |
+| every night | rule's cell | 185 | +1.6 | 2.1, 2.9, 2.5 | 32% |
+| every night | nearest cell | 185 | +1.8 | 1.9, 2.9, 2.4 | 29% |
+| either says 3"+ overnight | rule's cell | 68 | +3.2 | 5.0, 6.2, 5.6 | 10% |
+| either says 3"+ overnight | nearest cell | 67 | +3.4 | 4.5, 6.2, 5.4 | 9% |
+| either says 6"+ overnight | rule's cell | 32 | +3.3 | 7.3, 8.5, 7.9 | 9% |
+| either says 6"+ overnight | nearest cell | 31 | +3.6 | 6.6, 8.6, 7.6 | 6% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.47", median 1.05"; |O_H − O_N| 1.26", 0.89"; nearest cell: |D_H − D_N| mean 1.71", median 1.29"; |O_H − O_N| 1.35", 0.91").**
 
@@ -9844,12 +9844,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 185 | withheld (private reports) |
-| every night | nearest cell | 185 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 68 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 67 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 32 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) |
+| every night | rule's cell | 185 | 5.0 | H∗ 5.5, +0.5, 1.3, +0.79; N∗ 6.3, +1.3, 1.9, +0.76; X∗ 5.9, +0.9, 1.6, +0.78 |
+| every night | nearest cell | 185 | 5.0 | H∗ 5.1, +0.1, 1.4, +0.80; N∗ 6.1, +1.1, 1.9, +0.77; X∗ 5.6, +0.6, 1.5, +0.79 |
+| either says 3"+ overnight | rule's cell | 68 | 7.6 | H∗ 9.3, +1.7, 2.3, +0.62; N∗ 10.5, +2.9, 3.3, +0.55; X∗ 9.9, +2.3, 2.8, +0.60 |
+| either says 3"+ overnight | nearest cell | 67 | 7.5 | H∗ 8.6, +1.1, 1.8, +0.67; N∗ 10.3, +2.8, 3.1, +0.58; X∗ 9.5, +1.9, 2.3, +0.64 |
+| either says 6"+ overnight | rule's cell | 32 | 8.4 | H∗ 12.3, +3.9, 3.5, +0.71; N∗ 13.5, +5.1, 4.9, +0.65; X∗ 12.9, +4.5, 4.3, +0.71 |
+| either says 6"+ overnight | nearest cell | 31 | 8.5 | H∗ 11.5, +3.0, 2.6, +0.70; N∗ 13.5, +5.0, 4.7, +0.62; X∗ 12.5, +4.0, 3.9, +0.69 |
 
 #### Storm nights: Arapahoe Basin
 
@@ -9876,10 +9876,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 160 | withheld (private reports) | 1.4, 1.2, 1.3 | withheld (private reports) |
-| every night | nearest cell | 160 | withheld (private reports) | 1.2, 1.2, 1.2 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 30 | withheld (private reports) | 5.1, 4.1, 4.6 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 28 | withheld (private reports) | 4.5, 4.3, 4.4 | withheld (private reports) |
+| every night | rule's cell | 160 | +0.9 | 1.4, 1.2, 1.3 | 42% |
+| every night | nearest cell | 160 | +1.1 | 1.2, 1.2, 1.2 | 40% |
+| either says 3"+ overnight | rule's cell | 30 | +3.7 | 5.1, 4.1, 4.6 | 3% |
+| either says 3"+ overnight | nearest cell | 28 | +3.8 | 4.5, 4.3, 4.4 | 4% |
 | either says 6"+ overnight | rule's cell | 8 | – | – | – |
 | either says 6"+ overnight | nearest cell | 7 | – | – | – |
 
@@ -9910,10 +9910,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 160 | withheld (private reports) |
-| every night | nearest cell | 160 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 30 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 28 | withheld (private reports) |
+| every night | rule's cell | 160 | 2.9 | H∗ 3.4, +0.5, 1.2, +0.74; N∗ 3.2, +0.3, 1.1, +0.73; X∗ 3.3, +0.4, 1.0, +0.74 |
+| every night | nearest cell | 160 | 2.9 | H∗ 3.0, +0.1, 1.0, +0.73; N∗ 3.0, +0.1, 1.0, +0.74; X∗ 3.0, +0.1, 0.9, +0.75 |
+| either says 3"+ overnight | rule's cell | 30 | 6.4 | H∗ 7.8, +1.4, 2.3, +0.66; N∗ 6.9, +0.4, 1.8, +0.58; X∗ 7.4, +0.9, 1.8, +0.66 |
+| either says 3"+ overnight | nearest cell | 28 | 6.1 | H∗ 6.8, +0.7, 2.1, +0.62; N∗ 6.5, +0.5, 2.0, +0.52; X∗ 6.7, +0.6, 1.8, +0.59 |
 | either says 6"+ overnight | rule's cell | 8 | – | – |
 | either says 6"+ overnight | nearest cell | 7 | – | – |
 
@@ -9942,10 +9942,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 169 | withheld (private reports) | 1.2, 1.1, 1.2 | withheld (private reports) |
-| every night | nearest cell | 169 | withheld (private reports) | 1.1, 1.1, 1.1 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) | 4.3, 3.9, 4.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) | 3.9, 3.9, 3.9 | withheld (private reports) |
+| every night | rule's cell | 169 | +1.7 | 1.2, 1.1, 1.2 | 25% |
+| every night | nearest cell | 169 | +1.9 | 1.1, 1.1, 1.1 | 21% |
+| either says 3"+ overnight | rule's cell | 27 | +4.5 | 4.3, 3.9, 4.1 | 4% |
+| either says 3"+ overnight | nearest cell | 27 | +4.7 | 3.9, 3.9, 3.9 | 0% |
 | either says 6"+ overnight | rule's cell | 4 | – | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – | – |
 
@@ -9976,10 +9976,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 169 | withheld (private reports) |
-| every night | nearest cell | 169 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) |
+| every night | rule's cell | 169 | 3.7 | H∗ 3.2, -0.5, 1.2, +0.73; N∗ 3.1, -0.6, 1.2, +0.73; X∗ 3.1, -0.6, 1.0, +0.74 |
+| every night | nearest cell | 169 | 3.7 | H∗ 3.0, -0.7, 1.1, +0.72; N∗ 2.9, -0.8, 1.2, +0.74; X∗ 2.9, -0.7, 1.1, +0.74 |
+| either says 3"+ overnight | rule's cell | 27 | 7.3 | H∗ 7.1, -0.1, 1.6, +0.39; N∗ 6.7, -0.6, 2.1, +0.46; X∗ 6.9, -0.4, 2.0, +0.41 |
+| either says 3"+ overnight | nearest cell | 27 | 7.4 | H∗ 6.7, -0.7, 1.9, +0.44; N∗ 6.6, -0.8, 2.1, +0.49; X∗ 6.7, -0.8, 1.8, +0.47 |
 | either says 6"+ overnight | rule's cell | 4 | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – |
 
@@ -10008,12 +10008,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 514 | withheld (private reports) | 1.6, 1.8, 1.7 | withheld (private reports) |
-| every night | nearest cell | 514 | withheld (private reports) | 1.4, 1.8, 1.6 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 125 | withheld (private reports) | 4.9, 5.2, 5.0 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 122 | withheld (private reports) | 4.4, 5.2, 4.8 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 44 | withheld (private reports) | 7.5, 8.1, 7.8 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 42 | withheld (private reports) | 6.7, 8.2, 7.5 | withheld (private reports) |
+| every night | rule's cell | 514 | +1.4 | 1.6, 1.8, 1.7 | 33% |
+| every night | nearest cell | 514 | +1.6 | 1.4, 1.8, 1.6 | 30% |
+| either says 3"+ overnight | rule's cell | 125 | +3.6 | 4.9, 5.2, 5.0 | 7% |
+| either says 3"+ overnight | nearest cell | 122 | +3.8 | 4.4, 5.2, 4.8 | 6% |
+| either says 6"+ overnight | rule's cell | 44 | +4.1 | 7.5, 8.1, 7.8 | 7% |
+| either says 6"+ overnight | nearest cell | 42 | +4.3 | 6.7, 8.2, 7.5 | 5% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.19", median 0.85"; |O_H − O_N| 0.83", 0.43"; nearest cell: |D_H − D_N| mean 1.18", median 0.75"; |O_H − O_N| 0.83", 0.39").**
 
@@ -10042,12 +10042,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 514 | withheld (private reports) |
-| every night | nearest cell | 514 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 125 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 122 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 44 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 42 | withheld (private reports) |
+| every night | rule's cell | 514 | 3.9 | H∗ 4.1, +0.2, 1.2, +0.76; N∗ 4.3, +0.4, 1.3, +0.75; X∗ 4.2, +0.3, 1.2, +0.77 |
+| every night | nearest cell | 514 | 3.9 | H∗ 3.7, -0.2, 1.1, +0.77; N∗ 4.1, +0.2, 1.3, +0.76; X∗ 3.9, +0.0, 1.1, +0.77 |
+| either says 3"+ overnight | rule's cell | 125 | 7.2 | H∗ 8.5, +1.3, 2.3, +0.61; N∗ 8.8, +1.6, 2.5, +0.56; X∗ 8.6, +1.4, 2.4, +0.61 |
+| either says 3"+ overnight | nearest cell | 122 | 7.2 | H∗ 7.8, +0.6, 1.9, +0.64; N∗ 8.6, +1.4, 2.3, +0.57; X∗ 8.2, +1.0, 1.9, +0.63 |
+| either says 6"+ overnight | rule's cell | 44 | 8.7 | H∗ 12.1, +3.4, 3.3, +0.75; N∗ 12.7, +4.0, 4.0, +0.63; X∗ 12.4, +3.7, 3.2, +0.72 |
+| either says 6"+ overnight | nearest cell | 42 | 8.8 | H∗ 11.2, +2.4, 2.5, +0.75; N∗ 12.7, +3.9, 3.9, +0.63; X∗ 12.0, +3.2, 2.8, +0.73 |
 
 #### Storm nights: Grand Targhee
 
@@ -10074,10 +10074,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 181 | withheld (private reports) | 1.8, 2.1, 1.9 | withheld (private reports) |
-| every night | nearest cell | 181 | withheld (private reports) | 1.5, 2.1, 1.8 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 54 | withheld (private reports) | 4.8, 5.3, 5.0 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 50 | withheld (private reports) | 4.2, 5.6, 4.9 | withheld (private reports) |
+| every night | rule's cell | 181 | +2.5 | 1.8, 2.1, 1.9 | 23% |
+| every night | nearest cell | 181 | +2.7 | 1.5, 2.1, 1.8 | 19% |
+| either says 3"+ overnight | rule's cell | 54 | +4.9 | 4.8, 5.3, 5.0 | 4% |
+| either says 3"+ overnight | nearest cell | 50 | +5.2 | 4.2, 5.6, 4.9 | 2% |
 | either says 6"+ overnight | rule's cell | 18 | – | – | – |
 | either says 6"+ overnight | nearest cell | 17 | – | – | – |
 
@@ -10108,10 +10108,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 181 | withheld (private reports) |
-| every night | nearest cell | 181 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 54 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 50 | withheld (private reports) |
+| every night | rule's cell | 181 | 5.5 | H∗ 4.7, -0.8, 1.4, +0.69; N∗ 5.1, -0.4, 1.7, +0.68; X∗ 4.9, -0.6, 1.5, +0.70 |
+| every night | nearest cell | 181 | 5.5 | H∗ 4.3, -1.3, 1.5, +0.68; N∗ 4.9, -0.6, 1.8, +0.68; X∗ 4.6, -0.9, 1.4, +0.69 |
+| either says 3"+ overnight | rule's cell | 54 | 8.7 | H∗ 8.6, -0.1, 1.5, +0.59; N∗ 9.1, +0.4, 2.5, +0.52; X∗ 8.9, +0.1, 1.8, +0.61 |
+| either says 3"+ overnight | nearest cell | 50 | 8.9 | H∗ 7.9, -1.0, 1.7, +0.58; N∗ 9.2, +0.4, 2.5, +0.52; X∗ 8.6, -0.3, 1.6, +0.60 |
 | either says 6"+ overnight | rule's cell | 18 | – | – |
 | either says 6"+ overnight | nearest cell | 17 | – | – |
 
@@ -10131,8 +10131,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 156 | withheld (private reports) | 1.7, 1.3, 1.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 35 | withheld (private reports) | 5.2, 3.6, 4.4 | withheld (private reports) |
+| every night | rule's cell | 156 | +2.1 | 1.7, 1.3, 1.5 | 24% |
+| either says 3"+ overnight | rule's cell | 35 | +4.2 | 5.2, 3.6, 4.4 | 6% |
 | either says 6"+ overnight | rule's cell | 7 | – | – | – |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.35", median 0.95"; |O_H − O_N| 0.69", 0.32").**
@@ -10153,8 +10153,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 156 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 35 | withheld (private reports) |
+| every night | rule's cell | 156 | 4.5 | H∗ 4.0, -0.4, 1.3, +0.73; N∗ 3.7, -0.8, 1.3, +0.76; X∗ 3.9, -0.6, 1.3, +0.75 |
+| either says 3"+ overnight | rule's cell | 35 | 7.0 | H∗ 8.0, +1.0, 2.5, +0.67; N∗ 6.4, -0.6, 2.0, +0.77; X∗ 7.2, +0.2, 1.8, +0.73 |
 | either says 6"+ overnight | rule's cell | 7 | – | – |
 
 #### Storm nights: Winter Park
@@ -10182,10 +10182,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 156 | withheld (private reports) | 1.2, 1.2, 1.2 | withheld (private reports) |
-| every night | nearest cell | 156 | withheld (private reports) | 1.0, 1.2, 1.1 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) | 4.5, 4.4, 4.4 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 28 | withheld (private reports) | 3.6, 4.3, 3.9 | withheld (private reports) |
+| every night | rule's cell | 156 | +2.7 | 1.2, 1.2, 1.2 | 18% |
+| every night | nearest cell | 156 | +3.0 | 1.0, 1.2, 1.1 | 13% |
+| either says 3"+ overnight | rule's cell | 27 | +5.6 | 4.5, 4.4, 4.4 | 7% |
+| either says 3"+ overnight | nearest cell | 28 | +6.3 | 3.6, 4.3, 3.9 | 7% |
 | either says 6"+ overnight | rule's cell | 5 | – | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – | – |
 
@@ -10216,10 +10216,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 156 | withheld (private reports) |
-| every night | nearest cell | 156 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 28 | withheld (private reports) |
+| every night | rule's cell | 156 | 4.6 | H∗ 3.1, -1.5, 1.3, +0.74; N∗ 3.1, -1.5, 1.3, +0.73; X∗ 3.1, -1.5, 1.2, +0.74 |
+| every night | nearest cell | 156 | 4.6 | H∗ 2.5, -2.1, 1.5, +0.72; N∗ 2.8, -1.8, 1.5, +0.72; X∗ 2.7, -1.9, 1.5, +0.73 |
+| either says 3"+ overnight | rule's cell | 27 | 8.1 | H∗ 6.9, -1.2, 2.8, +0.49; N∗ 6.8, -1.3, 2.3, +0.53; X∗ 6.9, -1.2, 2.3, +0.51 |
+| either says 3"+ overnight | nearest cell | 28 | 8.4 | H∗ 5.8, -2.7, 3.1, +0.48; N∗ 6.4, -2.0, 2.5, +0.48; X∗ 6.1, -2.3, 2.7, +0.52 |
 | either says 6"+ overnight | rule's cell | 5 | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – |
 
@@ -10239,9 +10239,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 185 | withheld (private reports) | 2.8, 3.9, 3.4 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 77 | withheld (private reports) | 6.3, 8.2, 7.3 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 52 | withheld (private reports) | 8.0, 10.3, 9.1 | withheld (private reports) |
+| every night | rule's cell | 185 | +4.1 | 2.8, 3.9, 3.4 | 25% |
+| either says 3"+ overnight | rule's cell | 77 | +6.6 | 6.3, 8.2, 7.3 | 10% |
+| either says 6"+ overnight | rule's cell | 52 | +7.6 | 8.0, 10.3, 9.1 | 10% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.93", median 1.48"; |O_H − O_N| 1.56", 0.69").**
 
@@ -10261,9 +10261,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 185 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 77 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 52 | withheld (private reports) |
+| every night | rule's cell | 185 | 8.7 | H∗ 7.4, -1.2, 2.4, +0.77; N∗ 8.5, -0.2, 2.4, +0.77; X∗ 8.0, -0.7, 2.4, +0.78 |
+| either says 3"+ overnight | rule's cell | 77 | 12.4 | H∗ 12.1, -0.4, 4.6, +0.53; N∗ 14.0, +1.6, 4.7, +0.54; X∗ 13.0, +0.6, 3.7, +0.55 |
+| either says 6"+ overnight | rule's cell | 52 | 13.3 | H∗ 13.8, +0.4, 6.0, +0.24; N∗ 16.0, +2.7, 5.4, +0.24; X∗ 14.9, +1.6, 5.1, +0.27 |
 
 #### Storm nights: Aspen Highlands
 
@@ -10290,10 +10290,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 146 | withheld (private reports) | 1.5, 1.2, 1.3 | withheld (private reports) |
-| every night | nearest cell | 146 | withheld (private reports) | 1.3, 1.2, 1.2 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 28 | withheld (private reports) | 4.7, 3.5, 4.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 24 | withheld (private reports) | 4.4, 3.7, 4.0 | withheld (private reports) |
+| every night | rule's cell | 146 | +2.2 | 1.5, 1.2, 1.3 | 29% |
+| every night | nearest cell | 146 | +2.4 | 1.3, 1.2, 1.2 | 27% |
+| either says 3"+ overnight | rule's cell | 28 | +4.9 | 4.7, 3.5, 4.1 | 11% |
+| either says 3"+ overnight | nearest cell | 24 | +5.8 | 4.4, 3.7, 4.0 | 4% |
 | either says 6"+ overnight | rule's cell | 4 | – | – | – |
 | either says 6"+ overnight | nearest cell | 3 | – | – | – |
 
@@ -10324,10 +10324,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 146 | withheld (private reports) |
-| every night | nearest cell | 146 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 28 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 24 | withheld (private reports) |
+| every night | rule's cell | 146 | 4.3 | H∗ 3.6, -0.7, 1.6, +0.69; N∗ 3.3, -1.0, 1.5, +0.73; X∗ 3.5, -0.8, 1.5, +0.72 |
+| every night | nearest cell | 146 | 4.3 | H∗ 3.2, -1.1, 1.8, +0.70; N∗ 3.1, -1.2, 1.5, +0.75; X∗ 3.1, -1.2, 1.5, +0.73 |
+| either says 3"+ overnight | rule's cell | 28 | 7.4 | H∗ 7.2, -0.2, 1.9, +0.59; N∗ 6.0, -1.4, 2.1, +0.70; X∗ 6.6, -0.8, 1.9, +0.71 |
+| either says 3"+ overnight | nearest cell | 24 | 8.0 | H∗ 6.7, -1.3, 2.3, +0.56; N∗ 5.9, -2.1, 2.1, +0.70; X∗ 6.3, -1.7, 1.7, +0.71 |
 | either says 6"+ overnight | rule's cell | 4 | – | – |
 | either says 6"+ overnight | nearest cell | 3 | – | – |
 
@@ -10424,12 +10424,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 175 | withheld (private reports) | 2.4, 2.3, 2.4 | withheld (private reports) |
-| every night | nearest cell | 175 | withheld (private reports) | 2.2, 2.3, 2.2 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 64 | withheld (private reports) | 5.3, 5.0, 5.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 58 | withheld (private reports) | 5.0, 5.3, 5.2 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 27 | withheld (private reports) | 7.8, 6.9, 7.4 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 25 | withheld (private reports) | 7.3, 7.3, 7.3 | withheld (private reports) |
+| every night | rule's cell | 175 | +3.4 | 2.4, 2.3, 2.4 | 17% |
+| every night | nearest cell | 175 | +3.6 | 2.2, 2.3, 2.2 | 15% |
+| either says 3"+ overnight | rule's cell | 64 | +5.8 | 5.3, 5.0, 5.1 | 3% |
+| either says 3"+ overnight | nearest cell | 58 | +6.3 | 5.0, 5.3, 5.2 | 2% |
+| either says 6"+ overnight | rule's cell | 27 | +6.9 | 7.8, 6.9, 7.4 | 4% |
+| either says 6"+ overnight | nearest cell | 25 | +7.4 | 7.3, 7.3, 7.3 | 4% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.85", median 1.37"; |O_H − O_N| 1.18", 0.80"; nearest cell: |D_H − D_N| mean 1.56", median 1.15"; |O_H − O_N| 1.01", 0.62").**
 
@@ -10458,12 +10458,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 175 | withheld (private reports) |
-| every night | nearest cell | 175 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 64 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 58 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 27 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 25 | withheld (private reports) |
+| every night | rule's cell | 175 | 7.0 | H∗ 6.0, -1.0, 1.7, +0.69; N∗ 5.9, -1.1, 2.0, +0.69; X∗ 5.9, -1.1, 1.8, +0.70 |
+| every night | nearest cell | 175 | 7.0 | H∗ 5.6, -1.5, 1.7, +0.72; N∗ 5.7, -1.3, 2.1, +0.70; X∗ 5.6, -1.4, 1.8, +0.72 |
+| either says 3"+ overnight | rule's cell | 64 | 10.0 | H∗ 9.5, -0.5, 2.2, +0.68; N∗ 9.1, -0.9, 2.9, +0.59; X∗ 9.3, -0.7, 2.1, +0.66 |
+| either says 3"+ overnight | nearest cell | 58 | 10.5 | H∗ 9.3, -1.2, 2.1, +0.68; N∗ 9.6, -0.9, 3.2, +0.49; X∗ 9.5, -1.1, 2.3, +0.61 |
+| either says 6"+ overnight | rule's cell | 27 | 11.2 | H∗ 12.1, +0.9, 2.2, +0.74; N∗ 11.2, +0.0, 3.4, +0.45; X∗ 11.6, +0.5, 2.2, +0.66 |
+| either says 6"+ overnight | nearest cell | 25 | 11.7 | H∗ 11.5, -0.2, 2.2, +0.71; N∗ 11.5, -0.1, 4.1, +0.35; X∗ 11.5, -0.1, 3.0, +0.57 |
 
 #### Afternoon snow: Steamboat
 
@@ -10490,12 +10490,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 167 | withheld (private reports) | 2.3, 3.3, 2.8 | withheld (private reports) |
-| every night | nearest cell | 167 | withheld (private reports) | 2.1, 3.3, 2.7 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 69 | withheld (private reports) | 4.9, 6.2, 5.5 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 68 | withheld (private reports) | 4.4, 6.2, 5.3 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 32 | withheld (private reports) | 7.3, 8.5, 7.9 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) | 6.6, 8.6, 7.6 | withheld (private reports) |
+| every night | rule's cell | 167 | +1.9 | 2.3, 3.3, 2.8 | 28% |
+| every night | nearest cell | 167 | +2.1 | 2.1, 3.3, 2.7 | 24% |
+| either says 3"+ overnight | rule's cell | 69 | +3.3 | 4.9, 6.2, 5.5 | 10% |
+| either says 3"+ overnight | nearest cell | 68 | +3.5 | 4.4, 6.2, 5.3 | 9% |
+| either says 6"+ overnight | rule's cell | 32 | +3.3 | 7.3, 8.5, 7.9 | 9% |
+| either says 6"+ overnight | nearest cell | 31 | +3.6 | 6.6, 8.6, 7.6 | 6% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.61", median 1.19"; |O_H − O_N| 1.40", 1.15"; nearest cell: |D_H − D_N| mean 1.87", median 1.42"; |O_H − O_N| 1.51", 1.19").**
 
@@ -10524,12 +10524,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 167 | withheld (private reports) |
-| every night | nearest cell | 167 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 69 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 68 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 32 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) |
+| every night | rule's cell | 167 | 5.5 | H∗ 6.0, +0.5, 1.5, +0.73; N∗ 6.9, +1.4, 2.2, +0.71; X∗ 6.4, +0.9, 1.8, +0.73 |
+| every night | nearest cell | 167 | 5.5 | H∗ 5.5, +0.0, 1.5, +0.75; N∗ 6.7, +1.2, 2.2, +0.71; X∗ 6.1, +0.6, 1.7, +0.74 |
+| either says 3"+ overnight | rule's cell | 69 | 7.6 | H∗ 9.2, +1.6, 2.4, +0.59; N∗ 10.5, +2.9, 3.3, +0.51; X∗ 9.8, +2.3, 2.8, +0.57 |
+| either says 3"+ overnight | nearest cell | 68 | 7.6 | H∗ 8.5, +0.9, 1.9, +0.64; N∗ 10.3, +2.7, 3.1, +0.54; X∗ 9.4, +1.8, 2.6, +0.60 |
+| either says 6"+ overnight | rule's cell | 32 | 8.4 | H∗ 12.3, +3.9, 3.5, +0.71; N∗ 13.5, +5.1, 4.9, +0.65; X∗ 12.9, +4.5, 4.3, +0.71 |
+| either says 6"+ overnight | nearest cell | 31 | 8.5 | H∗ 11.5, +3.0, 2.6, +0.70; N∗ 13.5, +5.0, 4.7, +0.62; X∗ 12.5, +4.0, 3.9, +0.69 |
 
 #### Afternoon snow: Arapahoe Basin
 
@@ -10556,10 +10556,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 128 | withheld (private reports) | 1.7, 1.4, 1.6 | withheld (private reports) |
-| every night | nearest cell | 128 | withheld (private reports) | 1.5, 1.4, 1.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 29 | withheld (private reports) | 5.3, 4.1, 4.7 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) | 4.7, 4.3, 4.5 | withheld (private reports) |
+| every night | rule's cell | 128 | +1.1 | 1.7, 1.4, 1.6 | 41% |
+| every night | nearest cell | 128 | +1.3 | 1.5, 1.4, 1.5 | 39% |
+| either says 3"+ overnight | rule's cell | 29 | +3.9 | 5.3, 4.1, 4.7 | 3% |
+| either says 3"+ overnight | nearest cell | 27 | +4.1 | 4.7, 4.3, 4.5 | 4% |
 | either says 6"+ overnight | rule's cell | 8 | – | – | – |
 | either says 6"+ overnight | nearest cell | 7 | – | – | – |
 
@@ -10590,10 +10590,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 128 | withheld (private reports) |
-| every night | nearest cell | 128 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 29 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) |
+| every night | rule's cell | 128 | 3.5 | H∗ 4.1, +0.6, 1.5, +0.68; N∗ 3.8, +0.3, 1.2, +0.67; X∗ 4.0, +0.5, 1.3, +0.69 |
+| every night | nearest cell | 128 | 3.5 | H∗ 3.6, +0.1, 1.3, +0.67; N∗ 3.6, +0.1, 1.2, +0.68; X∗ 3.6, +0.1, 1.2, +0.69 |
+| either says 3"+ overnight | rule's cell | 29 | 6.8 | H∗ 8.1, +1.4, 2.2, +0.67; N∗ 7.0, +0.2, 1.9, +0.55; X∗ 7.6, +0.8, 1.7, +0.66 |
+| either says 3"+ overnight | nearest cell | 27 | 6.4 | H∗ 7.1, +0.7, 1.9, +0.64; N∗ 6.6, +0.2, 2.1, +0.50; X∗ 6.9, +0.5, 1.6, +0.59 |
 | either says 6"+ overnight | rule's cell | 8 | – | – |
 | either says 6"+ overnight | nearest cell | 7 | – | – |
 
@@ -10622,10 +10622,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 128 | withheld (private reports) | 1.5, 1.4, 1.4 | withheld (private reports) |
-| every night | nearest cell | 128 | withheld (private reports) | 1.4, 1.4, 1.4 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) | 4.2, 3.8, 4.0 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) | 3.9, 3.8, 3.9 | withheld (private reports) |
+| every night | rule's cell | 128 | +1.9 | 1.5, 1.4, 1.4 | 24% |
+| every night | nearest cell | 128 | +2.1 | 1.4, 1.4, 1.4 | 20% |
+| either says 3"+ overnight | rule's cell | 27 | +4.6 | 4.2, 3.8, 4.0 | 4% |
+| either says 3"+ overnight | nearest cell | 27 | +4.8 | 3.9, 3.8, 3.9 | 0% |
 | either says 6"+ overnight | rule's cell | 4 | – | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – | – |
 
@@ -10656,10 +10656,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 128 | withheld (private reports) |
-| every night | nearest cell | 128 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 27 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 27 | withheld (private reports) |
+| every night | rule's cell | 128 | 4.2 | H∗ 3.9, -0.4, 1.3, +0.69; N∗ 3.7, -0.5, 1.4, +0.70; X∗ 3.8, -0.5, 1.2, +0.71 |
+| every night | nearest cell | 128 | 4.2 | H∗ 3.6, -0.7, 1.3, +0.69; N∗ 3.6, -0.7, 1.3, +0.70; X∗ 3.6, -0.7, 1.2, +0.70 |
+| either says 3"+ overnight | rule's cell | 27 | 7.4 | H∗ 7.1, -0.3, 1.6, +0.38; N∗ 6.7, -0.8, 2.1, +0.38; X∗ 6.9, -0.5, 2.0, +0.37 |
+| either says 3"+ overnight | nearest cell | 27 | 7.6 | H∗ 6.7, -0.9, 1.9, +0.41; N∗ 6.6, -1.0, 2.1, +0.41; X∗ 6.7, -0.9, 1.8, +0.39 |
 | either says 6"+ overnight | rule's cell | 4 | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – |
 
@@ -10688,12 +10688,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 423 | withheld (private reports) | 1.9, 2.1, 2.0 | withheld (private reports) |
-| every night | nearest cell | 423 | withheld (private reports) | 1.7, 2.1, 1.9 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 125 | withheld (private reports) | 4.8, 5.2, 5.0 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 122 | withheld (private reports) | 4.4, 5.3, 4.8 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 44 | withheld (private reports) | 7.6, 8.1, 7.8 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 42 | withheld (private reports) | 6.8, 8.2, 7.5 | withheld (private reports) |
+| every night | rule's cell | 423 | +1.7 | 1.9, 2.1, 2.0 | 31% |
+| every night | nearest cell | 423 | +1.9 | 1.7, 2.1, 1.9 | 27% |
+| either says 3"+ overnight | rule's cell | 125 | +3.7 | 4.8, 5.2, 5.0 | 7% |
+| either says 3"+ overnight | nearest cell | 122 | +3.9 | 4.4, 5.3, 4.8 | 6% |
+| either says 6"+ overnight | rule's cell | 44 | +4.2 | 7.6, 8.1, 7.8 | 7% |
+| either says 6"+ overnight | nearest cell | 42 | +4.4 | 6.8, 8.2, 7.5 | 5% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.36", median 1.05"; |O_H − O_N| 0.98", 0.58"; nearest cell: |D_H − D_N| mean 1.36", median 0.98"; |O_H − O_N| 0.99", 0.58").**
 
@@ -10722,12 +10722,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 423 | withheld (private reports) |
-| every night | nearest cell | 423 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 125 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 122 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 44 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 42 | withheld (private reports) |
+| every night | rule's cell | 423 | 4.5 | H∗ 4.8, +0.3, 1.4, +0.72; N∗ 5.0, +0.5, 1.6, +0.71; X∗ 4.9, +0.4, 1.4, +0.73 |
+| every night | nearest cell | 423 | 4.5 | H∗ 4.3, -0.2, 1.4, +0.72; N∗ 4.8, +0.3, 1.5, +0.72; X∗ 4.6, +0.1, 1.3, +0.73 |
+| either says 3"+ overnight | rule's cell | 125 | 7.4 | H∗ 8.5, +1.1, 2.2, +0.58; N∗ 8.8, +1.5, 2.6, +0.51; X∗ 8.7, +1.3, 2.4, +0.57 |
+| either says 3"+ overnight | nearest cell | 122 | 7.3 | H∗ 7.8, +0.5, 1.9, +0.62; N∗ 8.7, +1.4, 2.5, +0.52; X∗ 8.2, +0.9, 1.9, +0.59 |
+| either says 6"+ overnight | rule's cell | 44 | 8.8 | H∗ 12.2, +3.4, 3.3, +0.74; N∗ 12.7, +3.9, 4.0, +0.58; X∗ 12.5, +3.7, 3.2, +0.70 |
+| either says 6"+ overnight | nearest cell | 42 | 8.9 | H∗ 11.3, +2.4, 2.5, +0.74; N∗ 12.7, +3.8, 3.9, +0.57; X∗ 12.0, +3.1, 2.8, +0.70 |
 
 #### Afternoon snow: Grand Targhee
 
@@ -10754,10 +10754,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 143 | withheld (private reports) | 2.2, 2.6, 2.4 | withheld (private reports) |
-| every night | nearest cell | 143 | withheld (private reports) | 1.9, 2.6, 2.2 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 53 | withheld (private reports) | 5.0, 5.4, 5.2 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 49 | withheld (private reports) | 4.4, 5.7, 5.1 | withheld (private reports) |
+| every night | rule's cell | 143 | +2.9 | 2.2, 2.6, 2.4 | 19% |
+| every night | nearest cell | 143 | +3.1 | 1.9, 2.6, 2.2 | 16% |
+| either says 3"+ overnight | rule's cell | 53 | +5.0 | 5.0, 5.4, 5.2 | 2% |
+| either says 3"+ overnight | nearest cell | 49 | +5.4 | 4.4, 5.7, 5.1 | 0% |
 | either says 6"+ overnight | rule's cell | 19 | – | – | – |
 | either says 6"+ overnight | nearest cell | 18 | – | – | – |
 
@@ -10788,10 +10788,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 143 | withheld (private reports) |
-| every night | nearest cell | 143 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 53 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 49 | withheld (private reports) |
+| every night | rule's cell | 143 | 6.3 | H∗ 5.6, -0.7, 1.4, +0.67; N∗ 6.0, -0.3, 1.8, +0.66; X∗ 5.8, -0.5, 1.6, +0.68 |
+| every night | nearest cell | 143 | 6.3 | H∗ 5.1, -1.3, 1.6, +0.67; N∗ 5.8, -0.5, 1.9, +0.66; X∗ 5.4, -0.9, 1.5, +0.67 |
+| either says 3"+ overnight | rule's cell | 53 | 8.9 | H∗ 8.8, -0.1, 1.4, +0.54; N∗ 9.2, +0.4, 2.5, +0.50; X∗ 9.0, +0.2, 1.8, +0.58 |
+| either says 3"+ overnight | nearest cell | 49 | 9.0 | H∗ 8.1, -0.9, 1.6, +0.52; N∗ 9.4, +0.3, 2.5, +0.50; X∗ 8.7, -0.3, 1.6, +0.56 |
 | either says 6"+ overnight | rule's cell | 19 | – | – |
 | either says 6"+ overnight | nearest cell | 18 | – | – |
 
@@ -10811,8 +10811,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 110 | withheld (private reports) | 2.0, 1.7, 1.8 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 28 | withheld (private reports) | 5.3, 4.0, 4.6 | withheld (private reports) |
+| every night | rule's cell | 110 | +2.4 | 2.0, 1.7, 1.8 | 22% |
+| either says 3"+ overnight | rule's cell | 28 | +4.4 | 5.3, 4.0, 4.6 | 7% |
 | either says 6"+ overnight | rule's cell | 6 | – | – | – |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.67", median 1.28"; |O_H − O_N| 0.79", 0.49").**
@@ -10835,8 +10835,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 110 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 28 | withheld (private reports) |
+| every night | rule's cell | 110 | 5.4 | H∗ 5.1, -0.3, 1.9, +0.64; N∗ 4.7, -0.7, 1.6, +0.69; X∗ 4.9, -0.5, 1.7, +0.68 |
+| either says 3"+ overnight | rule's cell | 28 | 7.7 | H∗ 8.6, +0.9, 2.7, +0.70; N∗ 7.2, -0.4, 1.9, +0.77; X∗ 7.9, +0.2, 1.9, +0.74 |
 | either says 6"+ overnight | rule's cell | 6 | – | – |
 
 #### Afternoon snow: Winter Park
@@ -10864,10 +10864,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 116 | withheld (private reports) | 1.4, 1.4, 1.4 | withheld (private reports) |
-| every night | nearest cell | 116 | withheld (private reports) | 1.2, 1.4, 1.3 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 23 | withheld (private reports) | 4.8, 4.3, 4.5 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 24 | withheld (private reports) | 3.9, 4.2, 4.1 | withheld (private reports) |
+| every night | rule's cell | 116 | +3.0 | 1.4, 1.4, 1.4 | 16% |
+| every night | nearest cell | 116 | +3.3 | 1.2, 1.4, 1.3 | 11% |
+| either says 3"+ overnight | rule's cell | 23 | +5.6 | 4.8, 4.3, 4.5 | 9% |
+| either says 3"+ overnight | nearest cell | 24 | +6.3 | 3.9, 4.2, 4.1 | 8% |
 | either says 6"+ overnight | rule's cell | 5 | – | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – | – |
 
@@ -10898,10 +10898,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 116 | withheld (private reports) |
-| every night | nearest cell | 116 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 23 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 24 | withheld (private reports) |
+| every night | rule's cell | 116 | 5.3 | H∗ 3.8, -1.5, 1.9, +0.69; N∗ 3.7, -1.6, 1.7, +0.66; X∗ 3.7, -1.6, 1.7, +0.69 |
+| every night | nearest cell | 116 | 5.3 | H∗ 3.1, -2.2, 2.0, +0.64; N∗ 3.4, -1.9, 1.9, +0.65; X∗ 3.2, -2.1, 2.0, +0.65 |
+| either says 3"+ overnight | rule's cell | 23 | 8.4 | H∗ 7.6, -0.8, 2.5, +0.50; N∗ 7.1, -1.3, 2.5, +0.56; X∗ 7.4, -1.1, 2.3, +0.52 |
+| either says 3"+ overnight | nearest cell | 24 | 8.8 | H∗ 6.4, -2.4, 2.6, +0.45; N∗ 6.7, -2.1, 2.8, +0.49; X∗ 6.5, -2.3, 2.7, +0.50 |
 | either says 6"+ overnight | rule's cell | 5 | – | – |
 | either says 6"+ overnight | nearest cell | 4 | – | – |
 
@@ -10921,9 +10921,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 172 | withheld (private reports) | 3.3, 4.5, 3.9 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 83 | withheld (private reports) | 6.3, 8.3, 7.3 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 59 | withheld (private reports) | 7.9, 10.1, 9.0 | withheld (private reports) |
+| every night | rule's cell | 172 | +4.4 | 3.3, 4.5, 3.9 | 21% |
+| either says 3"+ overnight | rule's cell | 83 | +6.7 | 6.3, 8.3, 7.3 | 10% |
+| either says 6"+ overnight | rule's cell | 59 | +7.5 | 7.9, 10.1, 9.0 | 8% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 2.11", median 1.60"; |O_H − O_N| 1.76", 0.88").**
 
@@ -10943,9 +10943,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 172 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 83 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 59 | withheld (private reports) |
+| every night | rule's cell | 172 | 9.2 | H∗ 8.1, -1.2, 2.3, +0.76; N∗ 9.3, +0.0, 2.5, +0.74; X∗ 8.7, -0.6, 2.6, +0.76 |
+| either says 3"+ overnight | rule's cell | 83 | 12.2 | H∗ 11.8, -0.4, 4.0, +0.54; N∗ 13.8, +1.6, 4.7, +0.53; X∗ 12.8, +0.6, 3.6, +0.56 |
+| either says 6"+ overnight | rule's cell | 59 | 12.7 | H∗ 13.1, +0.4, 5.1, +0.34; N∗ 15.3, +2.6, 5.1, +0.31; X∗ 14.2, +1.5, 4.3, +0.36 |
 
 #### Afternoon snow: Aspen Highlands
 
@@ -10972,10 +10972,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 109 | withheld (private reports) | 1.8, 1.5, 1.6 | withheld (private reports) |
-| every night | nearest cell | 109 | withheld (private reports) | 1.6, 1.5, 1.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 25 | withheld (private reports) | 4.6, 3.6, 4.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 22 | withheld (private reports) | 4.5, 3.8, 4.1 | withheld (private reports) |
+| every night | rule's cell | 109 | +2.3 | 1.8, 1.5, 1.6 | 28% |
+| every night | nearest cell | 109 | +2.6 | 1.6, 1.5, 1.5 | 28% |
+| either says 3"+ overnight | rule's cell | 25 | +4.9 | 4.6, 3.6, 4.1 | 12% |
+| either says 3"+ overnight | nearest cell | 22 | +5.7 | 4.5, 3.8, 4.1 | 5% |
 | either says 6"+ overnight | rule's cell | 4 | – | – | – |
 | either says 6"+ overnight | nearest cell | 3 | – | – | – |
 
@@ -11006,10 +11006,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 109 | withheld (private reports) |
-| every night | nearest cell | 109 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 25 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 22 | withheld (private reports) |
+| every night | rule's cell | 109 | 5.0 | H∗ 4.4, -0.6, 1.9, +0.64; N∗ 4.1, -0.9, 1.8, +0.71; X∗ 4.2, -0.7, 1.9, +0.69 |
+| every night | nearest cell | 109 | 5.0 | H∗ 3.9, -1.1, 2.0, +0.65; N∗ 3.8, -1.2, 1.9, +0.73; X∗ 3.8, -1.1, 1.9, +0.69 |
+| either says 3"+ overnight | rule's cell | 25 | 7.6 | H∗ 7.3, -0.3, 1.8, +0.55; N∗ 6.3, -1.3, 2.2, +0.72; X∗ 6.8, -0.8, 2.2, +0.70 |
+| either says 3"+ overnight | nearest cell | 22 | 8.1 | H∗ 6.9, -1.2, 2.3, +0.55; N∗ 6.2, -2.0, 2.1, +0.74; X∗ 6.5, -1.6, 1.7, +0.71 |
 | either says 6"+ overnight | rule's cell | 4 | – | – |
 | either says 6"+ overnight | nearest cell | 3 | – | – |
 
@@ -11106,12 +11106,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 560 | withheld (private reports) | 1.0, 1.0, 1.0 | withheld (private reports) |
-| every night | nearest cell | 560 | withheld (private reports) | 0.9, 1.0, 1.0 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 84 | withheld (private reports) | 5.3, 4.9, 5.1 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 77 | withheld (private reports) | 5.0, 5.2, 5.1 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 34 | withheld (private reports) | 7.9, 6.9, 7.4 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) | 7.5, 7.2, 7.4 | withheld (private reports) |
+| every night | rule's cell | 560 | +1.7 | 1.0, 1.0, 1.0 | 18% |
+| every night | nearest cell | 560 | +1.8 | 0.9, 1.0, 1.0 | 16% |
+| either says 3"+ overnight | rule's cell | 84 | +6.0 | 5.3, 4.9, 5.1 | 2% |
+| either says 3"+ overnight | nearest cell | 77 | +6.4 | 5.0, 5.2, 5.1 | 1% |
+| either says 6"+ overnight | rule's cell | 34 | +7.5 | 7.9, 6.9, 7.4 | 3% |
+| either says 6"+ overnight | nearest cell | 31 | +7.9 | 7.5, 7.2, 7.4 | 3% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.69", median 0.10"; |O_H − O_N| 0.53", 0.06"; nearest cell: |D_H − D_N| mean 0.59", median 0.08"; |O_H − O_N| 0.46", 0.05").**
 
@@ -11140,12 +11140,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 560 | withheld (private reports) |
-| every night | nearest cell | 560 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 84 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 77 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 34 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 31 | withheld (private reports) |
+| every night | rule's cell | 560 | 3.0 | H∗ 2.3, -0.7, 0.5, +0.88; N∗ 2.3, -0.7, 0.5, +0.88; X∗ 2.3, -0.7, 0.4, +0.89 |
+| every night | nearest cell | 560 | 3.0 | H∗ 2.1, -0.8, 0.4, +0.88; N∗ 2.2, -0.8, 0.5, +0.88; X∗ 2.2, -0.8, 0.4, +0.88 |
+| either says 3"+ overnight | rule's cell | 84 | 9.3 | H∗ 8.6, -0.7, 2.1, +0.70; N∗ 8.2, -1.1, 2.7, +0.63; X∗ 8.4, -0.9, 2.0, +0.69 |
+| either says 3"+ overnight | nearest cell | 77 | 9.7 | H∗ 8.4, -1.4, 2.1, +0.71; N∗ 8.6, -1.2, 2.6, +0.56; X∗ 8.5, -1.3, 2.1, +0.65 |
+| either says 6"+ overnight | rule's cell | 34 | 11.0 | H∗ 11.4, +0.4, 2.2, +0.70; N∗ 10.4, -0.6, 3.3, +0.38; X∗ 10.9, -0.1, 2.2, +0.60 |
+| either says 6"+ overnight | nearest cell | 31 | 11.4 | H∗ 11.0, -0.4, 2.2, +0.66; N∗ 10.8, -0.6, 3.6, +0.29; X∗ 10.9, -0.5, 2.9, +0.51 |
 
 #### All nights: Steamboat
 
@@ -11172,12 +11172,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 572 | withheld (private reports) | 1.1, 1.4, 1.2 | withheld (private reports) |
-| every night | nearest cell | 572 | withheld (private reports) | 0.9, 1.4, 1.2 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 104 | withheld (private reports) | 4.9, 5.9, 5.4 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 104 | withheld (private reports) | 4.4, 5.9, 5.2 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 45 | withheld (private reports) | 7.6, 8.3, 7.9 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 44 | withheld (private reports) | 7.0, 8.3, 7.6 | withheld (private reports) |
+| every night | rule's cell | 572 | +0.9 | 1.1, 1.4, 1.2 | 25% |
+| every night | nearest cell | 572 | +1.0 | 0.9, 1.4, 1.2 | 23% |
+| either says 3"+ overnight | rule's cell | 104 | +3.5 | 4.9, 5.9, 5.4 | 9% |
+| either says 3"+ overnight | nearest cell | 104 | +3.7 | 4.4, 5.9, 5.2 | 8% |
+| either says 6"+ overnight | rule's cell | 45 | +4.2 | 7.6, 8.3, 7.9 | 7% |
+| either says 6"+ overnight | nearest cell | 44 | +4.2 | 7.0, 8.3, 7.6 | 5% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.62", median 0.11"; |O_H − O_N| 0.66", 0.08"; nearest cell: |D_H − D_N| mean 0.70", median 0.12"; |O_H − O_N| 0.71", 0.11").**
 
@@ -11206,12 +11206,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 572 | withheld (private reports) |
-| every night | nearest cell | 572 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 104 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 104 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 45 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 44 | withheld (private reports) |
+| every night | rule's cell | 572 | 2.1 | H∗ 2.2, +0.1, 0.3, +0.85; N∗ 2.6, +0.5, 0.5, +0.85; X∗ 2.4, +0.3, 0.4, +0.85 |
+| every night | nearest cell | 572 | 2.1 | H∗ 2.1, -0.1, 0.3, +0.85; N∗ 2.6, +0.4, 0.4, +0.85; X∗ 2.3, +0.2, 0.4, +0.85 |
+| either says 3"+ overnight | rule's cell | 104 | 6.5 | H∗ 7.8, +1.4, 1.9, +0.73; N∗ 8.8, +2.3, 2.6, +0.67; X∗ 8.3, +1.9, 2.3, +0.73 |
+| either says 3"+ overnight | nearest cell | 104 | 6.4 | H∗ 7.2, +0.8, 1.8, +0.76; N∗ 8.6, +2.2, 2.5, +0.69; X∗ 7.9, +1.5, 1.9, +0.76 |
+| either says 6"+ overnight | rule's cell | 45 | 7.9 | H∗ 11.3, +3.4, 2.9, +0.75; N∗ 11.9, +4.0, 3.9, +0.67; X∗ 11.6, +3.7, 3.2, +0.73 |
+| either says 6"+ overnight | nearest cell | 44 | 7.8 | H∗ 10.6, +2.8, 2.3, +0.76; N∗ 11.8, +4.0, 3.2, +0.71; X∗ 11.2, +3.4, 3.1, +0.78 |
 
 #### All nights: Arapahoe Basin
 
@@ -11238,10 +11238,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 544 | withheld (private reports) | 0.7, 0.6, 0.6 | withheld (private reports) |
-| every night | nearest cell | 544 | withheld (private reports) | 0.6, 0.6, 0.6 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 46 | withheld (private reports) | 4.9, 3.9, 4.4 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 41 | withheld (private reports) | 4.5, 4.1, 4.3 | withheld (private reports) |
+| every night | rule's cell | 544 | +0.6 | 0.7, 0.6, 0.6 | 25% |
+| every night | nearest cell | 544 | +0.7 | 0.6, 0.6, 0.6 | 23% |
+| either says 3"+ overnight | rule's cell | 46 | +3.7 | 4.9, 3.9, 4.4 | 2% |
+| either says 3"+ overnight | nearest cell | 41 | +3.9 | 4.5, 4.1, 4.3 | 2% |
 | either says 6"+ overnight | rule's cell | 11 | – | – | – |
 | either says 6"+ overnight | nearest cell | 9 | – | – | – |
 
@@ -11272,10 +11272,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 544 | withheld (private reports) |
-| every night | nearest cell | 544 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 46 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 41 | withheld (private reports) |
+| every night | rule's cell | 544 | 1.3 | H∗ 1.3, +0.0, 0.2, +0.81; N∗ 1.2, -0.1, 0.3, +0.80; X∗ 1.3, -0.0, 0.2, +0.82 |
+| every night | nearest cell | 544 | 1.3 | H∗ 1.1, -0.1, 0.2, +0.81; N∗ 1.2, -0.1, 0.2, +0.80; X∗ 1.2, -0.1, 0.2, +0.81 |
+| either says 3"+ overnight | rule's cell | 46 | 5.5 | H∗ 6.8, +1.2, 1.7, +0.65; N∗ 5.7, +0.2, 1.7, +0.67; X∗ 6.3, +0.7, 1.5, +0.71 |
+| either says 3"+ overnight | nearest cell | 41 | 5.5 | H∗ 6.0, +0.5, 1.5, +0.60; N∗ 5.7, +0.2, 1.8, +0.58; X∗ 5.9, +0.4, 1.5, +0.63 |
 | either says 6"+ overnight | rule's cell | 11 | – | – |
 | either says 6"+ overnight | nearest cell | 9 | – | – |
 
@@ -11304,10 +11304,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 597 | withheld (private reports) | 0.6, 0.5, 0.6 | withheld (private reports) |
-| every night | nearest cell | 597 | withheld (private reports) | 0.5, 0.5, 0.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 43 | withheld (private reports) | 4.3, 3.8, 4.0 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 41 | withheld (private reports) | 4.0, 3.8, 3.9 | withheld (private reports) |
+| every night | rule's cell | 597 | +0.9 | 0.6, 0.5, 0.6 | 18% |
+| every night | nearest cell | 597 | +0.9 | 0.5, 0.5, 0.5 | 17% |
+| either says 3"+ overnight | rule's cell | 43 | +4.1 | 4.3, 3.8, 4.0 | 5% |
+| either says 3"+ overnight | nearest cell | 41 | +4.4 | 4.0, 3.8, 3.9 | 2% |
 | either says 6"+ overnight | rule's cell | 5 | – | – | – |
 | either says 6"+ overnight | nearest cell | 5 | – | – | – |
 
@@ -11338,10 +11338,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 597 | withheld (private reports) |
-| every night | nearest cell | 597 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 43 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 41 | withheld (private reports) |
+| every night | rule's cell | 597 | 1.5 | H∗ 1.2, -0.3, 0.1, +0.85; N∗ 1.1, -0.3, 0.1, +0.85; X∗ 1.2, -0.3, 0.1, +0.85 |
+| every night | nearest cell | 597 | 1.5 | H∗ 1.1, -0.4, 0.1, +0.85; N∗ 1.1, -0.4, 0.1, +0.85; X∗ 1.1, -0.4, 0.1, +0.85 |
+| either says 3"+ overnight | rule's cell | 43 | 6.0 | H∗ 6.2, +0.2, 2.1, +0.47; N∗ 5.7, -0.3, 1.8, +0.60; X∗ 5.9, -0.0, 2.0, +0.55 |
+| either says 3"+ overnight | nearest cell | 41 | 6.3 | H∗ 5.9, -0.4, 1.9, +0.44; N∗ 5.8, -0.5, 1.8, +0.54; X∗ 5.9, -0.5, 1.8, +0.51 |
 | either says 6"+ overnight | rule's cell | 5 | – | – |
 | either says 6"+ overnight | nearest cell | 5 | – | – |
 
@@ -11370,12 +11370,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 1713 | withheld (private reports) | 0.8, 0.8, 0.8 | withheld (private reports) |
-| every night | nearest cell | 1713 | withheld (private reports) | 0.7, 0.8, 0.8 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 193 | withheld (private reports) | 4.8, 4.9, 4.8 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 186 | withheld (private reports) | 4.3, 5.0, 4.7 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 61 | withheld (private reports) | 7.8, 7.9, 7.9 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 58 | withheld (private reports) | 7.2, 8.0, 7.6 | withheld (private reports) |
+| every night | rule's cell | 1713 | +0.8 | 0.8, 0.8, 0.8 | 23% |
+| every night | nearest cell | 1713 | +0.9 | 0.7, 0.8, 0.8 | 21% |
+| either says 3"+ overnight | rule's cell | 193 | +3.7 | 4.8, 4.9, 4.8 | 6% |
+| either says 3"+ overnight | nearest cell | 186 | +3.9 | 4.3, 5.0, 4.7 | 5% |
+| either says 6"+ overnight | rule's cell | 61 | +4.7 | 7.8, 7.9, 7.9 | 5% |
+| either says 6"+ overnight | nearest cell | 58 | +4.8 | 7.2, 8.0, 7.6 | 3% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.44", median 0.02"; |O_H − O_N| 0.42", 0.01"; nearest cell: |D_H − D_N| mean 0.44", median 0.01"; |O_H − O_N| 0.42", 0.01").**
 
@@ -11404,12 +11404,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 1713 | withheld (private reports) |
-| every night | nearest cell | 1713 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 193 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 186 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 61 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 58 | withheld (private reports) |
+| every night | rule's cell | 1713 | 1.6 | H∗ 1.6, -0.0, 0.2, +0.84; N∗ 1.7, +0.0, 0.3, +0.83; X∗ 1.6, -0.0, 0.2, +0.84 |
+| every night | nearest cell | 1713 | 1.6 | H∗ 1.4, -0.2, 0.2, +0.83; N∗ 1.6, -0.0, 0.3, +0.83; X∗ 1.5, -0.1, 0.2, +0.84 |
+| either says 3"+ overnight | rule's cell | 193 | 6.1 | H∗ 7.2, +1.1, 1.9, +0.68; N∗ 7.4, +1.2, 2.2, +0.65; X∗ 7.3, +1.2, 2.0, +0.70 |
+| either says 3"+ overnight | nearest cell | 186 | 6.2 | H∗ 6.7, +0.5, 1.7, +0.69; N∗ 7.4, +1.2, 2.2, +0.63; X∗ 7.0, +0.8, 1.8, +0.70 |
+| either says 6"+ overnight | rule's cell | 61 | 8.1 | H∗ 11.3, +3.2, 3.1, +0.76; N∗ 11.3, +3.2, 2.6, +0.63; X∗ 11.3, +3.2, 3.1, +0.75 |
+| either says 6"+ overnight | nearest cell | 58 | 8.1 | H∗ 10.5, +2.4, 2.5, +0.78; N∗ 11.4, +3.2, 2.6, +0.67; X∗ 10.9, +2.8, 2.6, +0.78 |
 
 #### All nights: Grand Targhee
 
@@ -11436,12 +11436,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 484 | withheld (private reports) | 0.9, 1.1, 1.0 | withheld (private reports) |
-| every night | nearest cell | 484 | withheld (private reports) | 0.7, 1.1, 0.9 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 66 | withheld (private reports) | 4.7, 5.1, 4.9 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 60 | withheld (private reports) | 4.2, 5.4, 4.8 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 21 | withheld (private reports) | 7.7, 7.8, 7.7 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 20 | withheld (private reports) | 6.8, 8.1, 7.4 | withheld (private reports) |
+| every night | rule's cell | 484 | +1.4 | 0.9, 1.1, 1.0 | 19% |
+| every night | nearest cell | 484 | +1.5 | 0.7, 1.1, 0.9 | 17% |
+| either says 3"+ overnight | rule's cell | 66 | +5.0 | 4.7, 5.1, 4.9 | 3% |
+| either says 3"+ overnight | nearest cell | 60 | +5.4 | 4.2, 5.4, 4.8 | 2% |
+| either says 6"+ overnight | rule's cell | 21 | +6.7 | 7.7, 7.8, 7.7 | 5% |
+| either says 6"+ overnight | nearest cell | 20 | +7.0 | 6.8, 8.1, 7.4 | 0% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.51", median 0.11"; |O_H − O_N| 0.49", 0.06"; nearest cell: |D_H − D_N| mean 0.53", median 0.08"; |O_H − O_N| 0.51", 0.06").**
 
@@ -11470,12 +11470,12 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 484 | withheld (private reports) |
-| every night | nearest cell | 484 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 66 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 60 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 21 | withheld (private reports) |
-| either says 6"+ overnight | nearest cell | 20 | withheld (private reports) |
+| every night | rule's cell | 484 | 2.6 | H∗ 2.0, -0.5, 0.4, +0.86; N∗ 2.2, -0.3, 0.6, +0.84; X∗ 2.1, -0.4, 0.5, +0.86 |
+| every night | nearest cell | 484 | 2.6 | H∗ 1.8, -0.7, 0.4, +0.86; N∗ 2.1, -0.4, 0.6, +0.85; X∗ 2.0, -0.6, 0.5, +0.86 |
+| either says 3"+ overnight | rule's cell | 66 | 8.2 | H∗ 7.8, -0.4, 1.7, +0.57; N∗ 8.3, +0.1, 2.5, +0.54; X∗ 8.0, -0.1, 1.8, +0.60 |
+| either says 3"+ overnight | nearest cell | 60 | 8.4 | H∗ 7.2, -1.2, 1.9, +0.55; N∗ 8.5, +0.1, 2.6, +0.52; X∗ 7.9, -0.6, 1.8, +0.56 |
+| either says 6"+ overnight | rule's cell | 21 | 10.6 | H∗ 11.5, +1.0, 1.8, +0.23; N∗ 11.7, +1.1, 2.7, +0.45; X∗ 11.6, +1.0, 2.1, +0.43 |
+| either says 6"+ overnight | nearest cell | 20 | 10.6 | H∗ 10.4, -0.2, 2.5, +0.19; N∗ 11.7, +1.1, 2.7, +0.50; X∗ 11.0, +0.5, 2.0, +0.44 |
 
 #### All nights: Aspen Snowmass
 
@@ -11493,8 +11493,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 570 | withheld (private reports) | 0.7, 0.6, 0.7 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 56 | withheld (private reports) | 5.1, 3.7, 4.4 | withheld (private reports) |
+| every night | rule's cell | 570 | +1.0 | 0.7, 0.6, 0.7 | 16% |
+| either says 3"+ overnight | rule's cell | 56 | +4.6 | 5.1, 3.7, 4.4 | 4% |
 | either says 6"+ overnight | rule's cell | 13 | – | – | – |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.41", median 0.00"; |O_H − O_N| 0.33", 0.00").**
@@ -11515,8 +11515,8 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 56 | withheld (private reports) |
+| every night | rule's cell | 570 | 1.7 | H∗ 1.4, -0.3, 0.1, +0.84; N∗ 1.3, -0.4, 0.1, +0.84; X∗ 1.4, -0.4, 0.2, +0.85 |
+| either says 3"+ overnight | rule's cell | 56 | 6.4 | H∗ 6.9, +0.4, 2.4, +0.50; N∗ 5.5, -0.9, 2.0, +0.61; X∗ 6.2, -0.2, 2.0, +0.54 |
 | either says 6"+ overnight | rule's cell | 13 | – | – |
 
 #### All nights: Winter Park
@@ -11544,10 +11544,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 603 | withheld (private reports) | 0.6, 0.6, 0.6 | withheld (private reports) |
-| every night | nearest cell | 603 | withheld (private reports) | 0.5, 0.6, 0.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 46 | withheld (private reports) | 4.5, 4.2, 4.4 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 47 | withheld (private reports) | 3.8, 4.2, 4.0 | withheld (private reports) |
+| every night | rule's cell | 603 | +1.3 | 0.6, 0.6, 0.6 | 16% |
+| every night | nearest cell | 603 | +1.4 | 0.5, 0.6, 0.5 | 12% |
+| either says 3"+ overnight | rule's cell | 46 | +5.8 | 4.5, 4.2, 4.4 | 4% |
+| either says 3"+ overnight | nearest cell | 47 | +6.1 | 3.8, 4.2, 4.0 | 4% |
 | either says 6"+ overnight | rule's cell | 10 | – | – | – |
 | either says 6"+ overnight | nearest cell | 8 | – | – | – |
 
@@ -11578,10 +11578,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 603 | withheld (private reports) |
-| every night | nearest cell | 603 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 46 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 47 | withheld (private reports) |
+| every night | rule's cell | 603 | 1.8 | H∗ 1.1, -0.7, 0.1, +0.84; N∗ 1.1, -0.7, 0.1, +0.85; X∗ 1.1, -0.7, 0.1, +0.84 |
+| every night | nearest cell | 603 | 1.8 | H∗ 0.9, -0.9, 0.1, +0.84; N∗ 1.0, -0.8, 0.1, +0.85; X∗ 1.0, -0.8, 0.1, +0.85 |
+| either says 3"+ overnight | rule's cell | 46 | 7.3 | H∗ 6.1, -1.2, 2.7, +0.32; N∗ 5.7, -1.6, 2.3, +0.31; X∗ 5.9, -1.4, 2.2, +0.32 |
+| either says 3"+ overnight | nearest cell | 47 | 7.4 | H∗ 5.1, -2.3, 2.9, +0.36; N∗ 5.5, -1.9, 2.3, +0.35; X∗ 5.3, -2.1, 2.3, +0.39 |
 | either says 6"+ overnight | rule's cell | 10 | – | – |
 | either says 6"+ overnight | nearest cell | 8 | – | – |
 
@@ -11601,9 +11601,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 570 | withheld (private reports) | 1.3, 1.8, 1.5 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 112 | withheld (private reports) | 5.9, 7.8, 6.8 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 72 | withheld (private reports) | 7.7, 9.8, 8.7 | withheld (private reports) |
+| every night | rule's cell | 570 | +1.8 | 1.3, 1.8, 1.5 | 20% |
+| either says 3"+ overnight | rule's cell | 112 | +6.2 | 5.9, 7.8, 6.8 | 9% |
+| either says 6"+ overnight | rule's cell | 72 | +7.3 | 7.7, 9.8, 8.7 | 7% |
 
 - **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.74", median 0.01"; |O_H − O_N| 0.71", 0.00").**
 
@@ -11623,9 +11623,9 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 570 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 112 | withheld (private reports) |
-| either says 6"+ overnight | rule's cell | 72 | withheld (private reports) |
+| every night | rule's cell | 570 | 3.4 | H∗ 2.8, -0.5, 0.1, +0.89; N∗ 3.3, -0.0, 0.2, +0.87; X∗ 3.1, -0.3, 0.2, +0.88 |
+| either says 3"+ overnight | rule's cell | 112 | 10.3 | H∗ 10.0, -0.3, 3.0, +0.71; N∗ 11.9, +1.6, 3.7, +0.68; X∗ 10.9, +0.6, 3.1, +0.72 |
+| either says 6"+ overnight | rule's cell | 72 | 11.6 | H∗ 12.0, +0.3, 3.8, +0.49; N∗ 14.1, +2.5, 4.9, +0.46; X∗ 13.1, +1.4, 3.7, +0.51 |
 
 #### All nights: Aspen Highlands
 
@@ -11652,10 +11652,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
 |---|---|---|---|---|---|
-| every night | rule's cell | 520 | withheld (private reports) | 0.7, 0.6, 0.6 | withheld (private reports) |
-| every night | nearest cell | 520 | withheld (private reports) | 0.6, 0.6, 0.6 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 42 | withheld (private reports) | 5.0, 3.7, 4.3 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 35 | withheld (private reports) | 4.6, 4.0, 4.3 | withheld (private reports) |
+| every night | rule's cell | 520 | +1.1 | 0.7, 0.6, 0.6 | 20% |
+| every night | nearest cell | 520 | +1.2 | 0.6, 0.6, 0.6 | 19% |
+| either says 3"+ overnight | rule's cell | 42 | +5.2 | 5.0, 3.7, 4.3 | 7% |
+| either says 3"+ overnight | nearest cell | 35 | +6.0 | 4.6, 4.0, 4.3 | 3% |
 | either says 6"+ overnight | rule's cell | 9 | – | – | – |
 | either says 6"+ overnight | nearest cell | 6 | – | – | – |
 
@@ -11686,10 +11686,10 @@ Totals (D plus the overnight number) against the report:
 
 | cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
 |---|---|---|---|---|
-| every night | rule's cell | 520 | withheld (private reports) |
-| every night | nearest cell | 520 | withheld (private reports) |
-| either says 3"+ overnight | rule's cell | 42 | withheld (private reports) |
-| either says 3"+ overnight | nearest cell | 35 | withheld (private reports) |
+| every night | rule's cell | 520 | 1.7 | H∗ 1.3, -0.4, 0.1, +0.81; N∗ 1.2, -0.5, 0.1, +0.82; X∗ 1.3, -0.5, 0.2, +0.82 |
+| every night | nearest cell | 520 | 1.7 | H∗ 1.1, -0.6, 0.1, +0.82; N∗ 1.1, -0.6, 0.1, +0.82; X∗ 1.1, -0.6, 0.1, +0.82 |
+| either says 3"+ overnight | rule's cell | 42 | 6.9 | H∗ 6.7, -0.2, 2.1, +0.54; N∗ 5.4, -1.5, 2.3, +0.59; X∗ 6.1, -0.8, 2.6, +0.61 |
+| either says 3"+ overnight | nearest cell | 35 | 7.5 | H∗ 6.2, -1.3, 2.5, +0.54; N∗ 5.6, -2.0, 2.2, +0.60; X∗ 5.9, -1.6, 2.0, +0.58 |
 | either says 6"+ overnight | rule's cell | 9 | – | – |
 | either says 6"+ overnight | nearest cell | 6 | – | – |
 

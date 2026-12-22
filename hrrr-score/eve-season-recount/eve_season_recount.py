@@ -2,7 +2,7 @@
 """A recount OUTSIDE the scorer (labelled "mine" on the findings page): ROADMAP.md section 3's season-by-season
 check on the night-before (eve) quiet-morning pairs. It calls pipeline/hrrr_score.py's own functions for the
 records, the quiet mornings, the pairs, the blocks and "closer"; only the grouping by season and the verdict
-below are this file's. Counts and rates only; no per-day row is printed. The mean report of a private resort is withheld (Dec 22 2026).
+below are this file's. Counts and rates only; no per-day row is printed.
 
 Usage: eve_season_recount.py <repo> <research-data checkout> <private resort csv> [<private resort csv> ...]
 
@@ -77,7 +77,7 @@ for title, partner, items, agree, meta in v:
         j = judge(sub, bmap, meta["pooled"])
         s = j["six"]
         m = lambda k: sum(i[k] for i in sub) / len(sub) if sub else float("nan")
-        out.append(f"| {group} | {partner} | {lab} | {cell} | {s['n']}, {s['va']}/{s['vb']}, {s['p']:.3g} | {m('a'):.2f} / {m('b'):.2f} / " + (f"{m('obs'):.2f}" if group == "Alta-Collins (stake) snow" else "withheld") + " | "
+        out.append(f"| {group} | {partner} | {lab} | {cell} | {s['n']}, {s['va']}/{s['vb']}, {s['p']:.3g} | {m('a'):.2f} / {m('b'):.2f} / {m('obs'):.2f} | "
                    + " | ".join(j["per"]) + f" | {j['counts']}; {j['other']} | "
                    + ("passes, " + j["side"] + " closer" if j["ok"] else "pooled test not met" if not j["met"] else "pooled test met, season check fails") + " |")
         verdicts.setdefault((group, partner, lab), []).append((j, meta["eligible"]))
