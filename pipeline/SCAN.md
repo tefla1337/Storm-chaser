@@ -283,6 +283,11 @@ value and confidence, ski quality, then the chase call against the Colorado base
 so far. Apply the effort ladder (top of section 1). Rules are defaults, not vetoes: surface a
 possibly great storm as a WATCH rather than filter it out.
 
+**An NWS total over several periods** comes only from the grid's 6 h steps, never from adding text periods (they print
+some steps twice). For any stored site and report mornings, before any row exists, out to about 7 days:
+`python3 pipeline/nws_rows.py --total JHRV 2026-12-25 2026-12-27` (writes nothing). If it refuses, there is no total. A
+single period may still be quoted as printed.
+
 **Rarity (for anything at WATCH or higher; Aybars, Dec 11, Dec 17 and Dec 20):** a simple read of how rare
 the cycle is in an average season, ski quality first. At a resort in the resort-window table the two parts
 come from two sources; say which is which.
@@ -405,8 +410,7 @@ and say how close the match is.
    Rules for the writing (Aybars, Dec 13):
    - **Every number has a source and a time window.** "18" at Alta" alone is not allowed: say whose
      number and from when to when.
-   - **An NWS total over several periods** comes from the grid's 6 h steps (the `nws` row `nws_rows.py` prints, step 4),
-     never from adding text periods; a single period may still be quoted as printed.
+   - **An NWS total over several periods** follows §2's rule: quote what `nws_rows.py` prints, with its grid issue time.
    - **Reported snow = what the resort reports**, read from OpenSnow's `location/<slug>/snow-report`
      ("reported by the resort"; per-day history under "Show Snowfall History"). Not experts' recaps
      (secondhand), not SNOTEL. SNOTEL and Alta-Collins stay for scoring and the `live/` files.
@@ -622,7 +626,8 @@ of method or model splits the scores instead of mixing into them. The scorer pri
   - `m2`, from 2026-12-22 (PR 104's merge commit; correct the date if it merges later): the scan reads OpenSnow's Daily
     Forecast table (§1), and an `opensnow-model` row is built from it (Write step 4). No rule card changed.
   - `m3`, from 2026-12-22 (the merge commit of the PR that added `pipeline/nws_rows.py`; correct the date if it merges
-    later): an `nws` row is made from the grid's 6 h steps, not the text periods (Write step 4). No rule card changed.
+    later): an NWS total (§2) and an `nws` row (Write step 4) come from the grid's 6 h steps, not the text periods. No rule
+    card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 

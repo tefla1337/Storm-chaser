@@ -57,7 +57,8 @@ def refused(snaps, a=D22, b=D23, now=NOW, site="CLN"):
 def test_sums_each_step_once():
     ml, note = n.window([GOOD], "CLN", D22, D23, NOW)
     assert ml == "13.1"
-    assert note == ("grid-steps NWS SLC grid issued Mon 12/21 08:02 MT; cell 9436 ft; fetch 202612211711Z; "
+    assert note == ("grid-steps NWS SLC grid issued Mon 12/21 08:02 MT; issued inside its first step; "
+                    "cell 9436 ft; fetch 202612211711Z; "
                     "steps 3.8 3.6 0.6 0 1.8 2 1 0.3"), note
     assert n.window([GOOD], "CLN", D22, D22, NOW)[0] == "8.0" and n.window([GOOD], "CLN", D23, D23, NOW)[0] == "5.1"
 
@@ -92,6 +93,49 @@ def test_after_11am_uses_the_last_grid_that_has_the_first_step():
     ml, note = n.window([GOOD, late], "CLN", D22, D23, NOW.replace(hour=20))
     assert ml == "13.1" and "fetch 202612211711Z" in note, "one issue for every step, never two mixed"
     assert "fetch 202612211931Z" in n.window([GOOD, late], "CLN", D23, D23, NOW.replace(hour=20))[1]
+
+
+def test_marks_a_grid_issued_inside_the_rows_first_step():
+    def marked(update, a=D22):
+        g = snap("202612211711", grid("2026-12-21T12:00", ALTA, update=update))
+        return n.IN_STEP in n.window([g], "CLN", a, D23, NOW)[1]
+    assert marked("2026-12-21T12:00:00+00:00") and marked("2026-12-21T15:02:09+00:00")
+    assert not marked("2026-12-21T11:59:59+00:00"), "issued before the step began"
+    assert not marked("2026-12-21T15:02:09+00:00", a=D23), "the first step is the row's own, not the grid's"
+    assert f'"{n.IN_STEP}"' in " ".join(sf.__doc__.split()), "the scorer's reading rule names the mark"
+
+
+def test_total_needs_no_row_and_writes_nothing():
+    real = n.LOG
+
+    def run(*args):
+        o, e = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(o), contextlib.redirect_stderr(e):
+            try:
+                code = n.main(["--flow", str(t), "--total", *args], now=NOW)
+            except SystemExit as x:
+                code = x.code
+        return code, o.getvalue(), e.getvalue()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "runs/nws").mkdir(parents=True)
+        (t / "runs/nws/202612211711.json").write_text(json.dumps(GOOD[1]))
+        n.LOG = t / "no-log-here.csv"
+        try:
+            ml, note = n.window([GOOD], "CLN", D22, D23, NOW)
+            assert run("CLN", "2026-12-22", "2026-12-23") == \
+                (0, f'CLN report mornings 2026-12-22..2026-12-23: {ml}" ({note})\n', "")
+            for args, code, why in ((("CLN", "2026-12-25", "2026-12-26"), 1, "holds every step"),
+                                    (("XXX", "2026-12-22", "2026-12-23"), 1, "no stored grid for this site"),
+                                    (("CLN", "2026-12-23", "2026-12-22"), 1, "last morning is before the first"),
+                                    (("CLN", "Tuesday", "2026-12-22"), 2, "Tuesday"),
+                                    (("CLN", "2026-12-22", "2026-12-23", "--write"), 2, "writes nothing")):
+                got = run(*args)
+                assert got[0] == code and got[1] == "" and why in got[2], (args, got)
+            assert not n.LOG.exists()
+        finally:
+            n.LOG = real
 
 
 def test_refuses_stale_and_missing():

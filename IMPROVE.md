@@ -69,8 +69,10 @@ process, advocate.
   private or new data gets a "shape" step in its `--check` (counts only: share of active days, gap rate, event lengths,
   with a sanity bound written first) before review closes. (Claude, Dec 20)
 - [accuracy] **`nws` grid rows: a step re-issued while under way may hold only what is left** (`pipeline/nws_rows.py` header).
-  Of nine 1"+ steps re-issued that way Dec 17–21, three fell. Proposal: at the first reading, compare rows whose grid was
-  issued inside their first step with the rest; change nothing before it. (Claude, Dec 21)
+  Of nine 1"+ steps re-issued that way Dec 17–21, three fell. The rows carry a mark; how it is read is fixed in
+  `score_forecasts.py`'s header. Proposal: settle from more re-issued 1"+ steps whether a changed value is a new total or
+  the remainder. Deferred from PR 105's review: `method` and `writer` on `nws` rows (blank now); the range of days NWS
+  offices must edit snow for today (the header cites 2008's 48 h). (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole

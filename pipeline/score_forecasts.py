@@ -455,6 +455,9 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
   - An nws row counts only when its note starts with GRID_STEPS, the tag pipeline/nws_rows.py writes (what the number is
     and why: that script's header). Rows without it (issued Dec 18-21 2026) add up text periods, which count some 6 h
     steps twice: listed unscorable the same way.
+    Reading rule (fixed Dec 21 2026, before any nws row was scored): a row whose note says "issued inside its first
+    step" (nws_rows.IN_STEP) may read low. The first reading quotes all counted nws rows together and shows the split
+    by that mark beside it, read from the notes, as a description only; no row is ever dropped because of it.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
   - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =

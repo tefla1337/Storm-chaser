@@ -8,11 +8,20 @@ with --write appends it to live/forecasts.csv. A window with no row gets its rea
 never one worked out by hand. A row already logged by this script today is not repeated. Reads the flow branch's
 stored grids (runs/nws/*.json, written by fetch_nws.py) from origin, or from a checkout given with --flow.
 
+A total for any stored site and report mornings, with no row of ours needed (SCAN.md §2; live questions in a chat):
+  python3 pipeline/nws_rows.py --total SITE FIRST LAST     e.g. --total JHRV 2026-12-25 2026-12-27
+prints the same number and note by the same rules, reads no forecast log and writes nothing; a refusal prints its reason
+on stderr and exits 1.
+
 Definition (fixed Dec 21 2026, before any `nws` row was scored):
 - Why not the text periods. A period's "New snow accumulation" is the total of every 6 h step the period touches, and
   periods change at 6 am/pm while steps change at 5 am/pm MST, so the steps from 5 am and from 5 pm are each printed in
-  two periods. Checked on the 113 fetches stored Dec 17-21 2026 (849 printed amounts topping 2"+, all four offices, many
-  of them re-issues for the same storms): the range held the sum of the touched steps, within half an inch, 99% of the time.
+  two periods. Inferred from the fit; no NWS text found says how the sentence is built. Checked on the 114 fetches stored
+  Dec 17-22 2026, all four offices, many of them re-issues for the same storms. The cut: each site issue once (its first
+  stored fetch), text and grid of the same issue, every "accumulation of A to B inches" after the first period. The range
+  held the sum of the touched steps, within half an inch, in 959 of 959. The alternatives fail where a step only partly in
+  the period held 1"+ (744 of them): a time-weighted share fits 523, only the steps wholly inside fit 111.
+  In daylight time 6 am/pm MDT is a step edge (12Z/00Z), so the periods then share no step; the rule here stays the same.
 - Report morning D = the four steps from 12Z on D-1 to 12Z on D (5 am to 5 am MST). snow_ml = the sum over the row's
   mornings, of steps stored to 0.1". No range: the grid is one number.
 - Stake clocks (`pipeline/obs.json` "reports", report_mt). 12Z is the step edge nearest every stated report time, winter
@@ -22,16 +31,19 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
 - One grid per row: the newest stored fetch that holds every step the row needs, so all its steps are one issue. Steps
   start with the one under way at the fetch, so from 11 am MST a row for tomorrow morning falls back to the last grid
   fetched before 11; an issue since then is missed.
-- The step under way at the read is used whole. The stored grids always still hold it (no site blank in 113 fetches). The
-  last issue inside a step repeated the value from before it in 113 of 122 site-steps, but in only 6 of the 9 that held
-  1"+; the other three fell. A changed value may be a new total or only what is left: the grid doesn't say, so such a
-  row can read low.
+- The step under way at the read is used whole. The stored grids always still hold it (no site blank in 114 fetches).
+  For next-morning rows a grid issued inside the row's first step is the usual case: 17 of 32 site-days at a 10 am MST
+  read, Dec 18-21 2026. Comparing the last issue made inside a step with the last one before it (each site and step
+  once, same fetches), the value was the same in 113 of 122, but in only 6 of the 9 that held 1"+; the other three fell.
+  A changed value may be a new total or only what is left: the grid doesn't say, so such a row can read low. Its note
+  carries IN_STEP; how that mark is read: score_forecasts.py's header, "Expert and outside-model rows".
 - The whole stored grid is used, not only the 72 h on latest/nws.md. Checked on the 114 fetches stored Dec 17-22 2026 (293
   site issues, all four offices): no blank step before a site's last snow step, which held all its 6 hours; no zero on a
   step at 30 F or colder with 0.03"+ of water; median snow-to-water ratios 14-16 past 72 h, 13-16 inside it (Riverton moved
   most, 13 to 16). In the API's own grids (all 8 sites, one read, Dec 21) every snow value after the step under way was issued
   for its own 6 h, to the last. Past 72 h neighbouring steps more often repeat the same snow and water (two to
-  four in a row): coarser timing, not padding.
+  four in a row): coarser timing, not padding. Days 4-7 may be guidance no forecaster edited: NWS made Snow Amount
+  operational in 2008 in 6 h periods out to 48 h only (its notice TIN 08-50); the current required range is not confirmed.
 - Refused: a missing or blank step in the window, so one that runs past the grid's last whole snow step (6 to 8 days out:
   report mornings to issued+7 in 902 of 912 stored site grids, issued+6 in the rest); no stored grid for the site; a grid
   issued more than `stale_hours` before the read.
@@ -52,6 +64,7 @@ import jackson_shadow as js  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 
 LOG = HERE.parent / "live" / "forecasts.csv"
+IN_STEP = "issued inside its first step"   # in the note when it was (header; read by score_forecasts.py's header rule)
 CFG = json.loads((HERE / "flow.json").read_text())["nws"]
 
 
@@ -63,6 +76,9 @@ def needed(first, last):
 
 def window(snaps, site, first, last, now):
     """(snow_ml, note) for one site and its report mornings at `now` (UTC); ValueError with the reason if no row."""
+    if last < first:
+        raise ValueError("the last morning is before the first")
+    steps = needed(first, last)
     why = "no stored grid for this site"
     for stem, data in sorted(snaps, key=lambda s: s[0], reverse=True):
         g = (data.get("sites") or {}).get(site)
@@ -75,11 +91,12 @@ def window(snaps, site, first, last, now):
             break
         why = "no current grid holds every step of these mornings"
         have = {fn.parse_time(r["t"]): r["snow_in"] for r in g["rows"]}
-        xs = [have.get(t) for t in needed(first, last)]
+        xs = [have.get(t) for t in steps]
         if None not in xs:
             cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"
-            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}; cell {cell}; fetch "
-                                      f"{stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
+            mark = f"; {IN_STEP}" if fn.parse_time(g["update"]) >= steps[0] else ""
+            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}; "
+                                      f"fetch {stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
     raise ValueError(why)
 
 
@@ -109,10 +126,28 @@ def main(argv=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--flow", type=pathlib.Path, help="a flow checkout instead of origin")
     ap.add_argument("--write", action="store_true", help="append the rows to live/forecasts.csv")
+    ap.add_argument("--total", nargs=3, metavar=("SITE", "FIRST", "LAST"),
+                    help="only print the total for this site and these report mornings (YYYY-MM-DD); writes nothing")
     a = ap.parse_args(argv)
+    if a.total:
+        if a.write:
+            ap.error("--total writes nothing; leave out --write")
+        try:
+            first, last = (dt.date.fromisoformat(x) for x in a.total[1:])
+        except ValueError as e:
+            ap.error(str(e))
     now = now or dt.datetime.now(dt.timezone.utc)
     day = now.date()   # UTC, as the fetches are named: that day's and the day before's are read
     snaps = js.snaps_from_dir(a.flow, day, "nws") if a.flow else js.snaps_from_origin(day, "nws")
+    if a.total:
+        what = f"{a.total[0]} report mornings {first}..{last}"
+        try:
+            ml, note = window(snaps, a.total[0], first, last, now)
+        except ValueError as e:
+            print(f"no NWS total, {what}: {e}", file=sys.stderr)
+            return 1
+        print(f'{what}: {ml}" ({note})')
+        return 0
     lines = [ln for ln in LOG.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
     head = next(csv.reader(lines[:1]))
     out, refused = rows(list(csv.DictReader(lines)), snaps, now)
