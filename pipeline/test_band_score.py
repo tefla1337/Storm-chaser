@@ -137,6 +137,7 @@ def test_same_day_revision():
     rows = [dict(zip(head, x.split(","))) for x in raw]
     out = b.issued_lines(rows, "2026-12-21", {})
     assert [("[current number" in x) for x in out] == [False, False, False, True], out
+    assert [("[replaced later today" in x) for x in out] == [True, False, True, False], out
     # the live grade reads the first row of the call only
     import json
     import tempfile

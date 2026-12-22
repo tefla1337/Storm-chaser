@@ -80,7 +80,10 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     that saw later data. A definition, set without looking at how any pair scores. Limit: an expert row first logged in
     the afternoon is also compared with our morning number, so there the later data is on the expert's side.
   Not changed, since each takes one row and counts nothing twice: a storm's final call and system_day_calls (the
-    night-before pairing) use the LATEST row.
+    night-before pairing) use the LATEST row. One tie-break did change, in the storm's snow final call: of rows issued the
+    same day for the same mornings, the later line now wins for every row. Before, only rows sharing a ledger key did
+    that; two with other start..end days went to the earlier line. No real row was in that class on Dec 22. A revision
+    that is the final call is counted in that line only: its "counted" stays False in scored_snow.csv.
   Expert and model rows keep their own rule ("Expert and outside-model rows"): the first scorable row with a key is
     scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
@@ -1475,6 +1478,8 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=()):
         storms, issued_finals = final_calls([w for w in windows if w["source"] == "system"], "snow_from", "snow_to")
         by_i = {x["_i"]: x for x in scored if x["eligible"]}   # a same-day revision can be the final call
         finals = [by_i[f["_i"]] for f in issued_finals if f["_i"] in by_i]
+        n_rev = sum(1 for x in finals if x["same_day_revision"])
+        rev_note = f" ({n_rev} a same-day revision, counted in this line only)" if n_rev else ""
         out += ["| Slice | N | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
                 "|---|---|---|---|---|---|---|---|",
                 block("Snow: storms (final call each)", finals), block("Snow: every row", sysrows)]
@@ -1487,7 +1492,7 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=()):
             out.append(block(f"Snow: {s} ({xs[0]['resort']})", xs))
         out += ["", f"Storms: {len(storms)} (every issued row for one site whose report mornings overlap or touch is one "
                 f"storm). {len(issued_finals)} have a final call: the last row issued before the storm's first morning "
-                f"that covers all of it; {len(finals)} of those are scored and counted. A storm with only narrower or "
+                f"that covers all of it; {len(finals)} of those are scored and counted{rev_note}. A storm with only narrower or "
                 "mid-storm updates, or whose final call has no verified report, is not in the final-call rate; its "
                 "rows count under \"every row\" only."]
         misses = [x for x in sysrows if not x["hit"]]

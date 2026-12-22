@@ -221,16 +221,18 @@ def issued_lines(rows, issued, primary):
     out = []
     today = system_ranged(r for r in rows if (r.get("issued") or "").strip() == issued)
     revs = sf.same_day_revisions(today)
-    current = {first: i for i, first in revs.items()}.values()   # the last row of each revised call
+    last_of = {first: i for i, first in revs.items()}   # each revised call's first row -> its last row
     for i, r in enumerate(today):
         site = r["site"].strip()
         first, last, _ = sf.snow_window(r)
         lo, ml, hi = sf.num(r["snow_lo"]), sf.num(r["snow_ml"]), sf.num(r["snow_hi"])
         rng = f'{inch(lo)}–{inch(hi)}", most likely {inch(ml)}"' if None not in (lo, ml, hi) else "range incomplete"
         name = f"{site} ({primary[site]})" if site in primary else site
+        cur = last_of.get(revs.get(i, i))   # None: this call was not revised
+        mark = ("" if cur is None else " [current number: revised today, replaces the earlier line for this window]"
+                if i == cur else " [replaced later today: don't use]")
         out.append(f"{name}, {window_label(first, last)} (reports {first}..{last}): {rng}, "
-                   f"{brief_text(lo, ml, hi)}"
-                   + (" [current number: revised today, replaces the earlier line for this window]" if i in current else ""))
+                   f"{brief_text(lo, ml, hi)}{mark}")
     return out
 
 

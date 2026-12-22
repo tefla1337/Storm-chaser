@@ -632,6 +632,8 @@ check([x["counted"] for x in s] == ["True", "False"] and [x["same_day_revision"]
       and [x["same_day_revision"] for x in w] == ["False", "True"], "both score files keep the revision and mark it")
 check("| Snow: storms (final call each) | 1 | 0% |" in c and "of those are scored: 0 of 1 in range" in c,
       "the storm's final call is still the latest row, snow and water")
+check("1 of those are scored and counted (1 a same-day revision, counted in this line only)." in c
+      and "counted in this line only" not in revised(FIRST)[1], "and the card says that final call is a revision")
 check(s[0]["water"] == "" and s[1]["water"] == "water also over-forecast", "a revision's water note reads its own water call")
 check(len(led) == 1, "one ledger row for the pair (the report is the same)")
 check(pair_cells(c) == ["1", "1", "thin: counts only"] + ["—"] * 4, "one pair, one storm, counts only under SLICE_THIN")
@@ -648,6 +650,8 @@ sf.SLICE_THIN = thin
 c = revised(FIRST + called(9, 7, 12, start="2026-12-16"))[1]
 check("| Snow: every row | 2 |" in c and "| All | 2 (1 storms) |" in c and pair_cells(c) is None,
       "a changed window is a separate, counted row")
+check("| Snow: storms (final call each) | 1 | 0% |" in c and "counted in this line only" not in c,
+      "whose storm's snow final call is the later line of the same day (9, not 5), end to end")
 c = revised(FIRST + called(9, 5, 12, to="2026-12-17"))[1]
 check("| Snow: every row | 2 |" in c and pair_cells(c) is None, "so are changed report mornings on the same window")
 c = revised(FIRST + called(9, 7, 12, source="blind") + called(6, 4, 9, source="blind"))[1]
