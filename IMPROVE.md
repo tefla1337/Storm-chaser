@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [build] **The `experts` archive cannot reach IEM; NWS afternoon text has no branch path to log against.** Every
+  `experts` run from 21:21Z Dec 21 on failed (`Network is unreachable` to mesonet.agron.iastate.edu, then "could not push
+  to experts after 4 tries"); the branch's newest commit is 12:18Z, and the cloud shell gets connection resets from IEM
+  too (morning and afternoon looks, Dec 21). api.weather.gov answered at once from the cloud shell (`/products/types/AFD/
+  locations/<WFO>`), which is how the Dec 21 afternoon look read BOU, GJT, RIW and SLC. The expert-log rule needs the
+  branch path as `ref`, so that afternoon's four discussions have no `live/experts.csv` rows. Proposal: the `experts`
+  fetcher falls back to api.weather.gov when IEM fails (same text, public domain; store under the same path scheme with
+  the product's issuance time), and the scans backfill rows once the paths exist. (Claude, Dec 21)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
