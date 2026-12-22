@@ -35,9 +35,11 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
   and those rows are left out when the request window is worked out, so the catch-up still starts from the
   newest issue IEM gave us. Not used: api.weather.gov, which drops every non-ASCII character ("2-4 inches"
   typed with a long dash comes out as "24 inches"; 52 of 218 products differed, Dec 15-22 2026). The month and
-  year come from the text's own local date line, and a text whose date line disagrees with its header is refused.
-  A run where the fallback read every product IEM did not give ends 0 with a warning, until the newest issue
-  from IEM is over FALLBACK_DAYS old: then it ends 1, while the 10-day catch-up window can still fill the gaps.
+  year come from the text's own local date line; a text whose date line disagrees with its header, or whose issue
+  is over FALLBACK_DAYS old, is refused and counts as not read.
+  A run where the fallback read every product IEM did not give ends 0 with a warning, until any of those
+  products' newest issue from IEM is over FALLBACK_DAYS old: then it ends 1, while the 10-day catch-up window
+  can still fill the gaps.
   kind and has_long_term are rough tags read from the section headings, for finding things, not for scoring:
     kind (AFD): "update" when the title says UPDATE, a .UPDATE section is present, or the discussion section
       is carried over from an earlier issuance (".DISCUSSION, Issued <earlier time>...", Salt Lake City's
@@ -78,7 +80,7 @@ from html.parser import HTMLParser
 UA = "storm-chaser expert archive (github.com/tefla1337/Storm-chaser); hourly at most, ~9 requests"
 SLEEP = time.sleep  # tests replace it
 NWS_GIVE_UP = 2  # failed NWS requests in a row before the rest are skipped this run
-FALLBACK_DAYS = 3  # IEM silent this long: the run fails even if the fallback works
+FALLBACK_DAYS = 3  # IEM silent this long on a product: the run fails even if the fallback works
 FALLBACK_COLS = ["issued_utc", "pil", "path", "fetched_utc"]
 NWS_COLS = ["issued_utc", "pil", "office", "kind", "has_long_term", "bytes", "path", "fetched_utc"]
 JIM_COLS = ["published_utc", "updated_utc", "title", "url", "labels", "fetched_utc"]
@@ -284,8 +286,9 @@ def save_product(text, pil, head, out, known, now):
     return nws_row(text, pil, issued, office, path, len(data), now)
 
 
-def run_fallback(cfg, out, now, pils, known):
-    """Newest issuance of each product from the NWS raw-text server -> (new issuances saved, all read?)."""
+def run_fallback(cfg, out, now, pils, known, listed):
+    """Newest issuance of each product from the NWS raw-text server -> (new issuances saved, all read?).
+    listed: paths already in nws/fallback.csv."""
     total, ok, dead = 0, True, 0
     for pil in pils:
         url = cfg.get("fallback", {}).get(pil)
@@ -305,10 +308,19 @@ def run_fallback(cfg, out, now, pils, known):
             print(f"  nws {pil}: fallback text unreadable (header, product or date line); skipped")
             ok = False
             continue
+        if head[0] < now - dt.timedelta(days=FALLBACK_DAYS):
+            print(f"  nws {pil}: fallback text is old ({stamp(head[0])}); skipped")
+            ok = False
+            continue
+        path = nws_path(pil, head[0], head[2])
+        if path in known or os.path.exists(os.path.join(out, path)):
+            continue
+        if path not in listed:
+            # listed before the file exists: a run cut short must not let the file pass for one IEM gave us
+            append_index(os.path.join(out, "nws", "fallback.csv"), FALLBACK_COLS,
+                         [{"issued_utc": stamp(head[0]), "pil": pil, "path": path, "fetched_utc": stamp(now)}])
         row = save_product(texts[0], pil, head, out, known, now)
         if row:
-            # the fallback list first: a run cut short here must not let the file pass for one IEM gave us
-            append_index(os.path.join(out, "nws", "fallback.csv"), FALLBACK_COLS, [{c: row[c] for c in FALLBACK_COLS}])
             append_index(os.path.join(out, "nws", "index.csv"), NWS_COLS, [row])
             total += 1
     return total, ok
@@ -359,17 +371,20 @@ def run_nws(cfg, out, now, since):
                     new_rows.append(row)
             new_rows.sort(key=lambda r: (r["issued_utc"], r["pil"], r["path"]))
             append_index(index, NWS_COLS, new_rows)  # per request: a run cut short loses at most these rows
+            rows += new_rows
             total += len(new_rows)
     if not missed:
         return total, True
-    n, ok = run_fallback(cfg, out, now, missed, known)
+    n, ok = run_fallback(cfg, out, now, missed, known, fell_back)
     print(f"  nws: IEM gave nothing for {', '.join(missed)}; {n} new from the NWS raw-text server")
     if since:
         return total + n, False  # a backfill needs IEM's history
-    newest = max((r["issued_utc"] for r in rows), default="")
-    if newest < stamp(now - dt.timedelta(days=FALLBACK_DAYS)):
-        print(f"::error::IEM has given nothing issued since {newest or 'the start'}; in-between issuances are lost "
-              f"if it stays down past {cfg['max_back_days']} days")
+    newest = {pil: max((r["issued_utc"] for r in rows if r["pil"] == pil), default="never") for pil in missed}
+    late = [f"{pil} ({t})" for pil, t in newest.items()
+            if t == "never" or t < stamp(now - dt.timedelta(days=FALLBACK_DAYS))]
+    if late:
+        print(f"::error::IEM's newest issue is over {FALLBACK_DAYS} days old for {', '.join(late)}; in-between "
+              f"issuances are lost if this goes on past {cfg['max_back_days']} days")
         return total + n, False
     if ok:
         print("::warning::IEM is down; the newest NWS discussions came from the NWS raw-text server instead")
