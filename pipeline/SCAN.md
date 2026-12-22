@@ -168,7 +168,8 @@ and a third of the larger): Raymer well above the bowl usually means wind in the
   members one cluster or two (hit vs miss)?
 - Avalanche centers at COMMIT / EXECUTE only, and **every Tier 3 GO counts** (CAIC): one line per zone as a closure
   and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. Paste the line `python3 pipeline/avalanche.py <site code>` prints,
-  unchanged, its valid period included; it can end before the ski day (CAIC's ends 4:30 pm).
+  unchanged: the danger with its valid period, tomorrow's danger and the top problem when the center's feed gives them (UAC's doesn't).
+  The rating that counts is the one for the ski day.
 - **Roads at COMMIT** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). For a
   Tier 1–2 trip at COMMIT, one line per planned route from the official source (UDOT for SR-210 and
   I-80, WYDOT for WY-22 Teton Pass, CDOT for I-70): status, time checked, next scheduled update.

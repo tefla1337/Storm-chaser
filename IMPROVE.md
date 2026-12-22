@@ -13,6 +13,8 @@ process, advocate.
 - [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
   1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
   Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
+- [process] **Seth's Facebook went unread on Dec 22: Claude in Chrome did not answer.** *Evidence:* the Dec 22 brief's data gaps; his site's
+  newest post is Dec 18. *Proposal:* retry at the next scan; if it fails again, ask Aybars to check the extension. (Claude, Dec 22)
 - [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
   by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
   Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04
@@ -316,7 +318,7 @@ where they belong: memory, a site file, ROADMAP).
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
 - Dec 22: [process] Tier 3 GO avalanche line had no readable source → `pipeline/avalanche.py` reads avalanche.org's public map feed
-  (all three centers; the danger, not the problem); the scan and the afternoon look paste its line.
+  (all three centers; tomorrow's danger and the top problem from CAIC and Bridger-Teton only); the scan and the afternoon look paste its line.
 - Dec 22: [advocate] Brief gave a rarity tier but no percentile → marks p10–p95 and gap shares above 15% published (PR 99; `research-data` `rarity/`).
 - Dec 22: [build] IEM outage (~16Z Dec 21 to ~01Z Dec 22) stopped the `experts` archive → nothing lost (all 18 missed products
   saved at 01:17Z); blogs read first (PR 98); newest NWS text now falls back to the NWS raw-text server, not
