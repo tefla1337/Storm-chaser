@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-22
+- The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). Not yet built. → `TODO.md` (Jan 10), `pipeline/score_forecasts.py` when built
+
 ## 2026-12-21
 - Six changes to the daily brief ("All six", decision card "Which daily brief changes should I make?"): a single-morning number for day trips, scored apart; the backtest's NBM
   result and the "three biggest days" line in the steps, as context with no correction; a check for skipped steps before the

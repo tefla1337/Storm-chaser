@@ -18,6 +18,10 @@ item when it's done (CLAUDE.md, "One home per fact").
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is in review (full), to merge before Wed Dec 23, the first morning that could qualify. No card, no method-version
       bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
+- [ ] **Re-read the Utah RRFS charts of Dec 17 12z to Dec 21** after the reader fix merges (Dec 22): `rrfs_save.py run
+      --reread-unverified` from a folder of the originals (`plumes` keeps 4 days; copies are in the project's shared
+      `rrfs-originals/`), published to `runs-2026-27`; then check that the scorecard's `rrfs-utah` rows appear. In the same
+      commit, the Dec 19 00z ensemble readings (`utah/<name>-fam/2026121900.json`): stored without their last 24 h, re-read whole. Delete when done.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
@@ -113,6 +117,11 @@ item when it's done (CLAUDE.md, "One home per fact").
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
+- [ ] **Before Sun Jan 10 2027:** build the "moved away from NBM" count into the scorecard (`DECISIONS.md`, Dec 22: moved = 1"+
+      and 20%+ off NBM's snow; closer, farther, tied; counts only under 20 moved rows) and read its counts at the Jan 10 review.
+- [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM" (outcome 5: on 3"+ days the
+      HRRR + NBM average sat nearer than an older NBM run at Alta, Jackson and Steamboat; HRRR alone not shown; nothing on the night before).
+      Open for Aybars: the same-time NBM pull (outcome 5's proposal) and, beyond the outcome, a shadow line for the average.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
