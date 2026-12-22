@@ -1756,13 +1756,13 @@ separate check, never pooled in.
 
 **Score.** Average miss (absolute error) over every issue day, dry ones included, so nothing is picked by what fell. Each place's miss is divided by its average gauge water per window;
 Utah, Jackson and Colorado (its four places averaged) then count a third each. **Gain** = 1 minus ECMWF's miss over GEFS's: positive means ECMWF is closer. Where GEFS is ahead, its gain is
-1 minus GEFS's miss over ECMWF's, so both sides meet the same bar. Range: 95%, whole 10-day blocks
+1 minus GEFS's miss over ECMWF's, so both sides meet the same bar (applied redraw by redraw). Range: 95%, whole 10-day blocks
 of issue days redrawn within each winter, all places together, factors refitted each time, 10,000 times, seed 20261222.
 
-**Reading, days 3 to 5 is the main question.** The other two windows get the same words, marked "supporting".
+**Reading, days 3 to 5 is the main question.** The other two windows get the same words, marked "supporting". The first label that fits, top down, is the one.
 - **ECMWF closer:** the range clears 0; gain 5%+; positive in at least two of the three winters; the older winters do not clear 0 the other way; and the whole-spread score agrees (the
   pooled gain on CRPS is also above 0). **Much closer:** all that, and gain 15%+.
-  CRPS here: the "fair" form, which does not reward ECMWF for having more members; every member multiplied by its family's factor; places and regions weighted as above.
+  CRPS here: the "fair" form, which does not reward ECMWF for having more members; every member multiplied by its family's factor; places and regions weighted as above, the division by gauge water included.
 - **GEFS closer / much closer:** the mirror image.
 - **About the same:** none of the above, and the whole range inside 10% either way.
 - **Leans ECMWF / leans GEFS:** none of the above, but the 80% range clears 0, all three winters point that way and CRPS agrees. Always said as "leans, not shown"; it changes no brief.
@@ -1773,8 +1773,9 @@ time in five. So "leans" or "not decided" is a likely answer unless one family i
 
 **When they split (the decision itself; own words; days 3 to 5 and 6 to 8 read separately; the three newer winters).** A split: after the factors, one family is 1.5+ times the other and they
 are 0.30"+ apart at a place. A region's issue day scores the average miss, in inches of water, over its split places, for ECMWF, GEFS and a plain half-and-half average. **One vote a storm:** in each
-region, take the issue day with the widest split, drop every other whose window overlaps it or comes within two days, and repeat. Forecasts alone pick the storms, and one storm cannot chain into the next.
-Each range below is 95%, on the storm-by-storm difference between two misses, storms redrawn 10,000 times.
+region, take the issue day with the widest split (the gap in inches between the two factored means, averaged over its split places; ties to the earlier day), drop every other within 5 days
+either side, and repeat. The three regions' storms are then pooled into one reading a window. Forecasts alone pick the storms, and one storm cannot chain into the next.
+Each range below is 95%, on the storm-by-storm difference between two misses, redrawn 10,000 times in whole 10-day blocks within each winter, all regions together, so one weather system hitting two regions is not two independent votes.
 - **Follow ECMWF on a split:** 20+ storms; ECMWF's miss smaller than GEFS's *and* smaller than the average's, both ranges clear of 0; **and ECMWF's miss without any factor no larger than GEFS's**
   on the same storms, because the charts carry no such factor. Mirror for GEFS.
 - **Use the middle:** the average's miss smaller than both, both ranges clear of 0, and no larger than either without factors. **Otherwise: not decided.** Under 20 storms: counts only.
