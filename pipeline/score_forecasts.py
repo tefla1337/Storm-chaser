@@ -658,6 +658,8 @@ VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (head
 # Expert and outside-model rows (Dec 17 2026; header, "Expert and outside-model rows"): snow only, never ours.
 EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
 MODEL_SOURCES = ("opensnow-model",)
+MODEL_LEAN = ("Built from the page's printed whole-inch ranges (their midpoints, summed), so it leans high: not OpenSnow's exact "
+              "forecast.")   # printed in the opensnow-model block; why: pipeline/opensnow_row.py header
 HALF_DAYS = "half-days"   # an opensnow-model row's note starts with this, or it never counts (header)
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
 KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
@@ -1557,6 +1559,8 @@ def compare_lines(scored, waiting, unscorable):
             shown = [x for x in scored if source_of(x) == src and not x["counted"]]
             out += ["", f"**{SOURCE_NAMES[src]} (`{src}`)**: {len(xs)} counted, {len(shown)} shown not counted, "
                     f"{len(w)} waiting, {len(u)} unscorable."]
+            if src == "opensnow-model":
+                out += ["", MODEL_LEAN]
             if not xs:
                 continue
             out += head + [compare_block("every row", xs)]

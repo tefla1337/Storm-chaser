@@ -96,6 +96,26 @@ def test_cli_refusal_prints_no_row():
     assert code == 1 and out.getvalue() == "" and err.getvalue().startswith("no row: ")
 
 
+def test_colorado_sites_only():
+    codes = set(sf.load_resorts(HERE.parent)[0])
+    assert set(o.SITES) == {"STORM", "CABTP", "SCEC2", "CO070", "SMASS"} <= codes
+    real_row, real_stdin = o.row, sys.stdin
+    o.row = lambda text, site, now: site
+    try:
+        for site in sorted(codes):
+            out, err, code = io.StringIO(), io.StringIO(), 0
+            sys.stdin = io.StringIO("")
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                try:
+                    code = o.main([site])
+                except SystemExit as e:
+                    code = e.code
+            assert (code, out.getvalue()) == ((0, site + "\n") if site in o.SITES else (2, "")), (site, code)
+    finally:
+        o.row, sys.stdin = real_row, real_stdin
+    assert codes - set(o.SITES), "no other site to refuse"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):

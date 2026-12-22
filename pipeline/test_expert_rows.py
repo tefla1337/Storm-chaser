@@ -392,6 +392,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(": 1 counted, 0 shown not counted, 0 waiting, 2 unscorable" in mod
           and mod.count("not from opensnow_row.py: a 5-day page total covers other hours") == 2,
           "rows without the tag at the start of the note are listed with the reason")
+    check(card(t).count(sf.MODEL_LEAN) == 1 and sf.MODEL_LEAN in mod and "leans high" in sf.MODEL_LEAN,
+          "the opensnow-model block, and no other, says its number leans high")
     check(sum("opensnow-model" in x for x in (t / "obs/scores/snow_ledger.csv").read_text().splitlines()) == 1,
           "and leave nothing in the snow ledger")
 

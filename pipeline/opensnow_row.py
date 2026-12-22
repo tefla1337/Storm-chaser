@@ -14,9 +14,12 @@ Definition (fixed Dec 21 2026, before any `opensnow-model` row was scored):
 - Window: ten half-days, day I's day period to day I+4's night period = 6 am on I to 6 am on I+5. The report mornings
   I+1..I+5 of a 5 am stake run 5 am on I to 5 am on I+5: one hour later at each end. The pages don't name a time zone;
   the resort's local time is assumed.
-- Most likely = the sum of the ten midpoints ("5-9" = 7, OpenSnow's own way in its worked example; "0-1" = 0.5; a
-  single value is itself). No range: summed ends are not an 80% interval. Known lean: the page prints whole inches, so
-  "0-1" may stand for far less than 0.5; not corrected.
+- Most likely = the sum of the ten midpoints of the printed whole-inch ranges ("5-9" = 7; "0-1" = 0.5; a single value
+  is itself). No range: summed ends are not an 80% interval. This is what the page visibly prints, not OpenSnow's exact
+  forecast: its worked example uses midpoints, but its page data carries its own central value, which can be lower (PR
+  104 review, one read, Dec 21 2026: 0.3 for "0-1", and 9 for a 5-day "6-14", midpoint 10). So our number leans high by
+  construction; not corrected, not sized, and the scorecard block says so. The page's embedded data is not read.
+- Sites: SITES, the five Colorado ones below; any other code is refused (6 am doesn't fit the other sites' reports).
 - The first day period is partly over at scan time. It is used as printed: the reports count that snow too. Whether the
   page then shows the whole 12 h or only what is left is not known, so the read time goes in the note. From 6 pm on the
   period is over: refused.
@@ -41,6 +44,7 @@ sys.path.insert(0, str(HERE))
 import score_forecasts as sf  # noqa: E402
 
 DAYS = 5
+SITES = ("CABTP", "CO070", "SCEC2", "SMASS", "STORM")   # the header's report windows cover these only
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 PERIOD = re.compile(r"-?\d+ °F\s+(?:\d+(?:\.\d+)?:1|--)")   # a period's first line: temperature, snow ratio
 SNOW = re.compile(r'(\d+)(?:-(\d+))?"')
@@ -87,7 +91,7 @@ def row(text, site, now):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("site", choices=sorted(sf.load_resorts(HERE.parent)[0]))
+    ap.add_argument("site", choices=SITES)
     a = ap.parse_args(argv)
     try:
         print(row(sys.stdin.read(), a.site, dt.datetime.now(sf.MT)))

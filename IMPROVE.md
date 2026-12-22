@@ -83,9 +83,9 @@ process, advocate.
   scale (2x) was chosen on 188 titles; a new site may need a look. (Claude, Dec 18)
 - [accuracy] **`opensnow-model` half-day rows: two things unknown** (definition: `pipeline/opensnow_row.py` header).
   (1) Whether the page trims today's day period as it passes: compare one resort's first range in the morning scan and
-  the 5:17 pm look on a snowy day. (2) Whole-inch ranges lean high on light periods ("0-1" = 0.5): on Dec 21 Snowmass's
-  Mon–Fri half-days summed to 11", the page's own total was 10" and should also hold Sunday night. Proposal: print both
-  as a note at the first reading; change nothing before it. (Claude, Dec 21)
+  the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
+  Proposal: note both at the first reading; change nothing before it. Deferred from PR 104's review: a scorer check on
+  the ten ranges and window, a read-hour cap, tying the table text to the site code. (Claude, Dec 21)
 - [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The text page's posting time is not logged (dated
   action in `TODO.md`, before Mar 14 2027), and the 24 h is a difference of cumulative percentiles, so no range is graded;
   storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
