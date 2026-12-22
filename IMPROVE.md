@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
+  (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
+  two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;
+  by code the frozen NBM snow holds one set of mornings per key, so one row can lose its NBM pair. No real row does it
+  yet (119 logged rows, Dec 21), but an afternoon look that shifts only the mornings would. Expert and model rows are
+  safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
+  `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
+  own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
 - [build] **The `experts` archive cannot reach IEM; NWS afternoon text has no branch path to log against.** Every
   `experts` run from 21:21Z Dec 21 on failed (`Network is unreachable` to mesonet.agron.iastate.edu, then "could not push
   to experts after 4 tries"); the branch's newest commit is 12:18Z, and the cloud shell gets connection resets from IEM

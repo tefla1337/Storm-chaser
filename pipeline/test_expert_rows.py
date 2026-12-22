@@ -5,7 +5,7 @@ No network, no pytest needed. Run from anywhere: python3 pipeline/test_expert_ro
 
 Covers: an expert row with blank water is scored on its snow and doesn't stop the scorer; expert rows are kept out
 of every system tally, the storms, the version lines, the latest table and the "no forecast logged" list; pairing
-picks the last system row in file order for the same issue day, site and mornings; every source gets its own
+picks the first system row in file order for the same issue day, site and mornings; every source gets its own
 block and opensnow-model lands in the model block beside NBM; one-sided bounds; the ledger-key rules; labels may be
 blank on these rows; system and blind output is unchanged byte for byte when expert rows are added, our Slices
 table included (rows issued from Dec 17, at reading size); and each source gets our slices, status and membership
@@ -191,15 +191,15 @@ with tempfile.TemporaryDirectory() as tmp:
     rows = [r for r in csv.DictReader(l for l in (t / "main/live/forecasts.csv").open() if not l.startswith("#"))]
     sc = sf.score_snow(rows, t / "main", t / "obs", t / "flow", T19, {})[0]
     by = {(x["source"], x["issued"]): x for x in sc}
-    check(by[("opensnow", "2026-12-14")]["pair_err"] == 4.0,
-          "two system rows for the same day, site and mornings: the expert is paired with the last in file order (12 - 8)")
+    check(by[("opensnow", "2026-12-14")]["pair_err"] == -2.0,
+          "two system rows for the same day, site and mornings: the expert is paired with the first in file order (6 - 8)")
     check(by[("nws", "2026-12-13")]["pair_err"] == -6.0, "the pair is on the same issue day (Dec 13's row, 2 - 8)")
     check(by[("linden", "2026-12-12")]["pair_err"] is None, "no system row that day: unpaired, still scored")
     c = card(t)
     lin = c.split("**Seth Linden (`linden`)**")[1].split("**")[0]
     check("| every row | 1 |" in lin and "no pairs" in lin, "an unpaired row is counted in its source's block")
     os_ = c.split("**OpenSnow Daily Snow author (`opensnow`)**")[1].split("**")[0]
-    check("n=1: 1.0 vs ours 4.0; they're closer in 1, we're closer in 0" in os_ and "n=1: 1.0 vs NBM 3.0" in os_,
+    check("n=1: 1.0 vs ours 2.0; they're closer in 1, we're closer in 0" in os_ and "n=1: 1.0 vs NBM 3.0" in os_,
           "the block shows the pair's errors and closer counts, and NBM for the same mornings")
 
 # ---------------------------------------------------------------- one block per source; the model beside NBM

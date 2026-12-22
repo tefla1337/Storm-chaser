@@ -661,8 +661,19 @@ c = revised(called(5, "", 8) + REV)[1]
 check("No ranged snow forecasts scored yet." in c and pair_cells(c)[0] == "0", "nor one with half a range")
 start0, sf.EXPERT_START = sf.EXPERT_START, dt.date(2026, 12, 1)
 c = revised(FIRST + REV + called(5, "", "", source="nws", water=",,", start="2026-12-16"))[1]
-check("n=1: 1.0 vs ours 3.0" in c and "| Snow: every row | 1 | 100% |" in c,
-      "an expert row still pairs with our last row for the day (its own rule, unchanged)")
+NWS = called(8, "", "", source="nws", water=",,", start="2026-12-16")
+check("n=1: 1.0 vs ours 1.0" in c and "(several: the first logged)" in c and "| Snow: every row | 1 | 100% |" in c,
+      "an expert row pairs with our first row for the day, not the revision (5 - 6, not 9 - 6)")
+check("n=1: 2.0 vs ours 1.0" in revised(FIRST + REV + called(6, 4, 9) + NWS)[1]
+      and "n=1: 2.0 vs ours 1.0" in revised(FIRST + NWS + REV)[1],
+      "with two revisions too, and wherever the expert row sits in the file")
+check("n=1: 2.0 vs ours 1.0" in revised(FIRST + called(9, 7, 12, start="2026-12-16") + NWS)[1],
+      "a second row with other start..end days but the same mornings: still the first")
+c = revised(called("", 3, 8) + REV + NWS)[1]
+check("no pairs" in c and "vs ours" not in c.split("(`nws`)")[1], "a first row with no snow number leaves the expert row unpaired")
+c = revised(called("", 3, 8) + called(9, 7, 12, start="2026-12-16") + NWS)[1]
+check("| Snow: every row | 1 |" in c and "vs ours" not in c.split("(`nws`)")[1],
+      "also when the later row is a counted call of its own: no row stands in for the first")
 sf.EXPERT_START = start0
 tie = [{"site": "X", "source": "system", "issued": "2026-12-14", "a": dt.date(2026, 12, 16), "b": dt.date(2026, 12, 16), "_i": i} for i in (4, 7)]
 check(sf.final_calls(tie, "a", "b")[1][0]["_i"] == 7, "two rows issued the same day: the later line is the final call")

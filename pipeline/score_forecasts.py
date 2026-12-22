@@ -75,8 +75,12 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     change = revision minus first, below 0 = the revision was closer). Independent storms as in "Slices" below (a pair
     whose first row is under 3" both ways is in none). Under SLICE_THIN pairs: pairs and storms only. A description at
     any count, never a finding: the look revises only when something moved, so the pairs are not a sample of all days.
+  Expert and model pairs: an expert or model row is paired with our FIRST row for the day, site and report mornings
+    ("Pairing" below), for the same reason: a morning expert number is not held against an afternoon number of ours
+    that saw later data. A definition, set without looking at how any pair scores. Limit: an expert row first logged in
+    the afternoon is also compared with our morning number, so there the later data is on the expert's side.
   Not changed, since each takes one row and counts nothing twice: a storm's final call and system_day_calls (the
-    night-before pairing) use the LATEST row; an expert or model row is paired with our last row for the day (below).
+    night-before pairing) use the LATEST row.
   Expert and model rows keep their own rule ("Expert and outside-model rows"): the first scorable row with a key is
     scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
@@ -481,7 +485,8 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
   - Labels (method, writer) are optional on these rows: blank prints nothing; a given label is checked as usual.
   - Pairing: each expert or model row is paired with the system row with the same issued, site and report
-    mornings (several: the last in file order). The pair counts only when both rows count and both have snow_ml.
+    mornings (several: the first in file order, since Dec 22 2026; "Same-day revisions" above has why and the
+    limit). The pair counts only when both rows count and both have snow_ml; no later row stands in for the first.
     It is not an independent comparison: our same-day brief has usually read the expert's post before it issues
     (SCAN.md Write step 4, "Feedback"), so "we're closer" compares a call made after seeing theirs. The scorecard
     says so.
@@ -1257,21 +1262,21 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
 
 def pair_rows(rows, scored):
     """Pair each expert or model row with the system row for the same issued day, site and report mornings (several:
-    the last in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
-    last = {}
+    the first in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
+    ours = {}
     for i, r in enumerate(rows):
         if source_of(r) == "system":
             try:
                 a, b, _ = snow_window(r)
             except Exception:
                 continue
-            last[(r["issued"], r["site"], a, b)] = i
+            ours.setdefault((r["issued"], r["site"], a, b), i)
     by_i = {x["_i"]: x for x in scored if source_of(x) == "system"}
     for x in scored:
         if not is_compare(x):
             continue
-        p = by_i.get(last.get((x["issued"], x["site"], x["snow_from"], x["snow_to"])))
-        ok = p is not None and p["eligible"] and p["err"] is not None and x["counted"] and x["err"] is not None
+        p = by_i.get(ours.get((x["issued"], x["site"], x["snow_from"], x["snow_to"])))
+        ok = p is not None and p["counted"] and p["err"] is not None and x["counted"] and x["err"] is not None
         x["pair_err"] = p["err"] if ok else None
         x["pair_issued"] = p["issued"] if ok else None
 
@@ -1610,7 +1615,7 @@ def compare_lines(scored, waiting, unscorable):
            "only; never in our tallies, slices, storms, version lines or the \"no forecast logged\" list. Range hit, width and "
            "interval score use rows with both ends given; \"One end held\" counts rows with one end only (\"6+\": "
            "reported >= 6; \"up to 6\": reported <= 6); error, bias and the pairs use rows with a most likely. "
-           "\"Ours\" = our system row for the same issue day, site and mornings (several: the last logged), when it "
+           "\"Ours\" = our system row for the same issue day, site and mornings (several: the first logged), when it "
            "counts. Not an independent comparison: our same-day brief has usually read the expert's post before it "
            "issues, so \"we're closer\" compares a call made after seeing theirs. "
            "NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
