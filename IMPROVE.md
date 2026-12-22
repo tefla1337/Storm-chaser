@@ -138,7 +138,9 @@ process, advocate.
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
   moved `current m…` (add only if a miss is seen); (3) a label added later reaches no ledger (note only). (Claude, Dec 17)
 - [process] **Nothing checks that the scan wrote an expert row for each new post.** PR 60 merged; proposal: the weekly
-  review lists days where `jim/` or `seth/index.csv` has a post but `live/experts.csv` has no row. (Claude, Dec 17)
+  review lists days where `jim/` or `seth/index.csv` has a post but `live/experts.csv` has no row. Checked by
+  hand Dec 21: every Jim and Seth post saved since Dec 17 has its rows (match Seth by date, his rows link Facebook, not the site
+  in `seth/index.csv`), and the only gap is the missing Dec 20 afternoon look's NWS discussions. (Claude, Dec 17)
 - [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says** (one run,
   four windows checked, Dec 16). Check two or three more runs before any IFS 0.25 lead-time statement for 2025–26 is read
   as one run's skill. (Claude, Dec 16)
