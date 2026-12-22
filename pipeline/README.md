@@ -1,6 +1,6 @@
 # Pipeline: status
 
-Daily run and the effort ladder: `SCAN.md`. Last reviewed Dec 14 2026.
+Daily run and the effort ladder: `SCAN.md` (steps only; reasons, history and the method-version log: `SCAN-NOTES.md`). Last reviewed Dec 14 2026.
 
 ## Working
 | What | How | Notes |
