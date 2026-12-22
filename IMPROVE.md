@@ -10,13 +10,6 @@ process, advocate.
 
 ## Open
 
-- [accuracy] **The brief's ensemble family amounts between two mornings are read by eye, and Jackson's Christmas ones were wrong.**
-  *Evidence:* the American family for reports Dec 25-27 was logged as 10", 11.5" and 12" on Dec 20, 21 and 22; the saved pixel readings give
-  13.4", 14.4" and 17.6". On Dec 22 the snow was put in the wrong day (Sunday to Monday logged ~9", was 4.8"). Dec 22's SKIP cited "both
-  families at 8-12""; they were at 8" and 18". Totals by one morning were read well at Alta (27 vs 27.1). The saved readings were on
-  `runs-2026-27` five hours before the brief, unread by the scan. *Proposal:* a command that prints both families for given report mornings, and a
-  scan step that quotes it (branch `build/family-totals`). (Claude, Dec 22)
-
 - [accuracy] **The Dec 20 review summary combines NBM pairs the scorecard now declares incomparable.** *Evidence:* the review line reports “1.6 vs NBM 1.5” across five scored snow calls. The current scorecard correctly separates two resort-point pairs (our mean absolute error 2.0" vs NBM 2.5") from three old plume-point pairs 6–8 km away (ours 1.3" vs NBM 0.7"). Combining them can reverse the baseline comparison and violates the matched-pair rule. *Proposal:* replace that review sentence with both labelled figures and keep future review summaries split until the old rows are validly backfilled. (ChatGPT, 2026-12-22)
 
 - [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
@@ -341,6 +334,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").

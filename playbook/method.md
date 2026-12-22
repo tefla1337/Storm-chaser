@@ -123,7 +123,8 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    (both are printed; on Dec 17 the Jackson cell sat ~2,400 ft below Rendezvous Bowl).
 5. For snow over several periods, never add the text periods: in a clone of `main` run
    `python3 pipeline/nws_rows.py --total CLN 2026-12-22 2026-12-23` (site, first and last report morning; it fetches the
-   `flow` data itself and writes nothing) and quote that.
+   `flow` data itself and writes nothing) and quote that. For the Utah Snow Ensemble's two families over the same
+   mornings: `python3 pipeline/fam_total.py CLN 2026-12-22 2026-12-23`, not a reading off the plume picture.
 
 ## Answer format
 The daily brief and the afternoon update follow `pipeline/SCAN.md` (Write; "Afternoon second look"), not this block. A chat
