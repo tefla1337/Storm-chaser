@@ -88,7 +88,8 @@ read/write) expires Dec 12 2027; it lives only in cron-job.org.
 **How to tell a job has stopped:** the `Data freshness check` workflow (`check_freshness.py`) fails, with
 GitHub's failed-run email, when `flow` or `plumes` got fewer than 6 dispatches in 12 h (the timer has stopped;
 the scan alone gives 2-3 a day), or when a job's own last publish is older than 14 h (`flow`, `plumes`), 26 h
-(`obs`), 30 h (`experts`) or 35 days (`rules`; "not started" until Jan 9 2027), or when no `Monthly rules run YYYY-MM`
+(`obs`), 30 h (`experts`) or 35 days (`rules`; "not started" until Jan 9 2027), or when the newest SNOTEL snapshot on `obs`
+was `fetched` more than 26 h ago or its time cannot be read (the job publishes even with no data), or when no `Monthly rules run YYYY-MM`
 PR exists after the 12th (from Jan 2027) in a month whose snapshot needed action (or a `First reading: scorecard slices` PR when it says due, and from May 4 2027), or when an ensemble model
 saved fewer runs than its cadence to `runs-<season>` on both of the last two finished UTC days (4 a day for IFS, AIFS and GEFS,
 3 for AIGEFS, 2 for WeatherNext 2; evidence beside `CADENCE` in the script; it clears after one full day). Each cron-job.org

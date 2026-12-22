@@ -54,12 +54,10 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **A SNOTEL outage would not trip the freshness check.** When the fetch gets no data, `fetch_obs.py` leaves the
-  observations as they are and exits 0 so the scorer still runs; the job then commits, and `check_freshness.py` reads that
-  commit's time as fresh. Only a warning in the job log and the "Fetched" time on `obs.md` show it. Proposal: the
-  freshness check also reads the newest snapshot's `fetched` time on `obs`; light review. (Claude, Dec 21) Deferred from PR
-  103's review: the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run
-  on alternate days; 90 s a try may cut off a slow but complete answer.
+- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
+  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
+  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
+  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
   `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
   Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
