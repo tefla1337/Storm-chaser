@@ -11,8 +11,10 @@ Why: the NBM is the blend the NWS point forecasts start from, so it's the baseli
 (and we) adjust from. It is deterministic: no spread. Snowfall carries the NBM's own variable snow
 ratio (first live run Dec 11: ~15:1 at Alta Sat, ~50:1 at Jackson Mon), and water and snow are separate
 fields, so a light-snow row can show snow with ~0 water. Check both against the NWS point forecast on
-the first storms. Coordinates are the plume sites, so the 2.5 km cell is near the
-summit or study plot; the cell's elevation is printed.
+the first storms. Each site is read at point_of(): its `fcst_point` in flow.json (the resort: Copper, A-Basin,
+Winter Park, whose plume sites are 6 to 8 km off; Aybars, Dec 21 2026), else the plume site (summit or study
+plot). The page names the point and the cell's elevation; each stored run keeps every site's `point` (no `point`
+= stored before that change, read at the plume site), so the scorer never takes the two points for one series.
 
 A water or snow sum is only given when every hour of its window is present; a gap leaves it blank
 rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into the flow branch's
@@ -23,6 +25,7 @@ are dropped from the table. Runs every time the workflow runs; NBM updates hourl
 """
 import datetime as dt
 import json
+import math
 import os
 import pathlib
 import sys
@@ -60,10 +63,28 @@ def model_run(model):
     return dt.datetime.fromtimestamp(t, dt.timezone.utc) if t else None
 
 
+def point_of(site):
+    """Where the point-forecast lanes read this site: its fcst_point if it has one, else the plume site."""
+    p = site.get("fcst_point") or site
+    return {k: p[k] for k in ("lat", "lon", "name")}
+
+
+def read_at(site):
+    """The point in words, for the pages."""
+    p = point_of(site)
+    if not site.get("fcst_point"):
+        return "read at the plume site"
+    a, b = math.radians(site["lat"]), math.radians(p["lat"])
+    h = math.sin((b - a) / 2) ** 2 + math.cos(a) * math.cos(b) * math.sin(math.radians(p["lon"] - site["lon"]) / 2) ** 2
+    return (f"read at the resort ({p['name']} {p['lat']}, {p['lon']}), {2 * 6371 * math.asin(math.sqrt(h)):.1f} km from "
+            f"the plume site {site['name']}")
+
+
 def fetch(site, cfg):
+    p = point_of(site)
     for days in cfg["forecast_days"]:
         q = {
-            "latitude": site["lat"], "longitude": site["lon"],
+            "latitude": p["lat"], "longitude": p["lon"],
             "hourly": ",".join(VARS), "models": cfg["model"],
             "forecast_days": days, "past_days": 1, "timezone": "GMT",
             "precipitation_unit": "inch", "temperature_unit": "fahrenheit",
@@ -148,7 +169,7 @@ def render(cfg, sites, results, run, fetched):
     ]
     for s in sites:
         r = results.get(s["code"])
-        lines.append(f"## {s['code']} · {s['name']} ({s['for']})")
+        lines.append(f"## {s['code']} · {point_of(s)['name']} ({s['for']})")
         if not r or not r["days"]:
             lines += ["No data this fetch.", ""]
             continue
@@ -157,7 +178,7 @@ def render(cfg, sites, results, run, fetched):
             xs = [x[k] for x in days[:n]]
             return "–" if any(v is None for v in xs) else format(sum(xs), f)
         lines.append(
-            f"Cell {r['grid_elev_ft']:,} ft · next 5 mornings: {tot('water_in', 5, '.2f')}\" water, "
+            f"Cell {r['grid_elev_ft']:,} ft, {read_at(s)} · next 5 mornings: {tot('water_in', 5, '.2f')}\" water, "
             f"{tot('snow_in', 5, '.0f')}\" snow · {len(days)} mornings: {tot('water_in', len(days), '.2f')}\" water, "
             f"{tot('snow_in', len(days), '.0f')}\" snow (– = a gap in the hours)")
         # Every column but Lift-hrs snow is the 24 h ending 6 am (reduce()); the headers say so, because a
@@ -210,6 +231,7 @@ def main():
         d = fetch(s, cfg)
         if d:
             results[s["code"]] = reduce(d, now.astimezone(MT), cfg["mornings"])
+            results[s["code"]]["point"] = point_of(s)
             # Hourly water in UTC, kept in runs/ only, so the scorer can sum the Blend over exactly the
             # forecast's own window (audit F-08). Value at hour t covers the hour ending at t.
             results[s["code"]]["hourly_water"] = {"t0": d["hourly"]["time"][0] + "Z",
