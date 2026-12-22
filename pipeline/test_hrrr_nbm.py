@@ -327,8 +327,6 @@ _few = [{"season": hs.NBM_SEASONS[0], "obs": 7.0, "H": 6.0, "N": 8.0, "X": 7.0, 
 _one = hs.nbm_member_lines([("all days", {"rows": [("rule's cell", _few)]})])
 check(f"| {hs.NBM_MIN_PRINT - 1} | – | – |" in _one[2] and "7.0" not in "".join(_one[2:]), "a cell under five rows prints no mean report")
 _full = hs.nbm_member_lines([("all days", {"rows": [("rule's cell", _few + _few[:1])]})])
-check("| 7.0 |" in hs.page(_full[2], full=True) and "7.0" not in hs.page(_full[2]) and hs.WITHHELD in hs.page(_full[2]), "a cell of five rows prints its mean report in the private copy only")
-_stake = hs.nbm_member_lines([("all days", {"rows": [("rule's cell", [dict(r, site="Alta-Collins (stake) snow") for r in _few + _few[:1]])]})])
-check("| 7.0 |" in hs.page(_stake[2]), "the public stake's means print on the public page")
+check("| 7.0 |" in _full[2], "a cell of five rows prints its mean report")
 
 print("all checks passed")

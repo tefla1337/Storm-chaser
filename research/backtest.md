@@ -2726,7 +2726,7 @@ trust the average over NBM.
 Yes: those are the nights that matter most. Here the daytime snow is estimated once (D, the mean of an HRRR and an NBM
 estimate, 12Z to 00Z; a **storm night** is one when HRRR said 0.5" or more by day) and added to all three overnight numbers alike, so only the overnight numbers differ. Design PR 128,
 scorer PR 131, both reviewed before any storm-night value was set beside a report; tables on `research-data`,
-`hrrr-score/results/paired.md` ("storm nights"; averages built from private resort reports are withheld there, the few quoted here are pool-wide), `hrrr-score/nbm-storm-shape.md`, `hrrr-score/nbm-storm-alta.md`. The 00z runs are
+`hrrr-score/results/paired.md` ("storm nights"), `hrrr-score/nbm-storm-shape.md`, `hrrr-score/nbm-storm-alta.md`. The 00z runs are
 in hand about 7 pm MST (8 pm MDT), so this is a decision made that evening, not at 5 pm.
 **A second look on the same storms, not a fresh test.**
 

@@ -112,10 +112,8 @@ WHAT IS IMPLEMENTED (names from the design; numbers in the constants below)
     decided at the rule's cell, as storm nights are; a vote that goes to or from a tie between D_H and D_N counts as
     changed; the noise rule is not read on under NBM_MIN_PRINT rows; blocks stay those of D under every other daytime
     estimate; gaps are counted over storm nights with a report and O_H; no given-the-forecast table prints (none is asked for);
-    means built from reports print from STORM_MIN_VALUES rows, not five; the power line prints this page's own counts, not the design review's looser 135 on 91.
-  Private reports in sections 10's three readings (PR 131 review): a mean, median, percentile or correlation built from a private
-    resort's reports is withheld from the public page at every row count (counts, votes, shares, P and labels stay; the public
-    stake prints whole). The whole page is written as paired-full.md to --private-out only.
+    means built from reports print from STORM_MIN_VALUES rows, not five (PR 131 review: two means over 5 and 6 rows give the
+    sixth report); the power line prints this page's own counts, not the design review's looser 135 on 91.
   Missing: a window needs both run totals and a valid observation; else the site-day is out of that window and
     counted by its first reason in this order: clock-change morning, the observation's reason (no row, no value,
     estimated, gauge correction, Alta Feb 13-18 2021 on the check line), then the forecast's (run before the first
@@ -1604,26 +1602,6 @@ NBM_MIN_PRINT = 5   # under this many rows a cell prints its count only: one or 
                     # back from a mean set beside public forecasts (PR 115 review)
 
 
-WITHHELD = "withheld (private reports)"
-_HIDE = re.compile("\u27e6([^\u27e6\u27e7]*)\u27e7")          # marks a value built from private reports until the page is written
-
-
-def hide(text, sites):
-    """`text`, a value built from reports, marked to be withheld unless every report is the public stake's."""
-    return text if set(sites) == {"Alta-Collins (stake) snow"} else f"\u27e6{text}\u27e7"
-
-
-def hide_cell(rs, pooled):
-    """cell_text with its count kept and the rest under hide()."""
-    n, rest = cell_text(rs, pooled).split(": ", 1)
-    return f"{n}: " + hide(rest, (r.get("site") for r in rs))
-
-
-def page(text, full=False):
-    """The page as published (marked values withheld), or whole for --private-out."""
-    return _HIDE.sub(r"\1" if full else WITHHELD, text)
-
-
 def nbm_member_lines(c):
     out = ["| cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |",
            "|---|---|---|---|---|---|"]
@@ -1639,7 +1617,7 @@ def nbm_member_lines(c):
                     f = [r[m] for r in rs]
                     e = [a - b for a, b in zip(f, o)]
                     t.append(f"{m} {statistics.fmean(f):.1f}, {statistics.fmean(e):+.1f}, {statistics.median(map(abs, e)):.1f}, {fmt(spearman(f, o))}")
-                out.append(f"| {lab} | {clab} | {span} | {len(rs)} | " + hide(f"{statistics.fmean(o):.1f} | {'; '.join(t)}", (r.get("site") for r in rs)) + " |")
+                out.append(f"| {lab} | {clab} | {span} | {len(rs)} | {statistics.fmean(o):.1f} | {'; '.join(t)} |")
     return out
 
 
@@ -1657,13 +1635,13 @@ def nbm_given_lines(x, pooled):
                 g = [[r for r in rs if snow_bin(r["fc_in"]) == b and c[1](r)] for c in cols]
                 st = ("description (thin)" if thin_cell(g[0], pooled) else "description (2025-26 thin)" if thin_cell(g[1], pooled)
                       else "20+ rows, 2025-26 not thin")
-                out.append(f"| {b} | " + " | ".join(hide_cell(c, pooled) if len(c) >= NBM_MIN_PRINT else "none" if not c else f"n={len(c)}"
+                out.append(f"| {b} | " + " | ".join(cell_text(c, pooled) if len(c) >= NBM_MIN_PRINT or not c else f"n={len(c)}"
                                                     for c in g) + f" | {st} |")
             out += [""] + big_day_line(rs, pooled, cols) + [""]
     return out
 
 
-def nbm_md(nd, full=False):
+def nbm_md(nd):
     """The section of paired.md: the outcome, the cells passed, and every table."""
     ev = nbm_evaluate(nd)
     few, passes = nbm_unreachable(nd), nbm_passes(ev)
@@ -1688,7 +1666,7 @@ def nbm_md(nd, full=False):
             out += [f"#### {v[0]}: {title}", "", *nbm_pair_lines(c, pooled), "", *nbm_member_lines(c), ""]
             if v[0] == "W1":
                 out += nbm_given_lines(c[0][1], pooled)
-    return page("\n".join(out) + "\n", full)
+    return "\n".join(out) + "\n"
 
 
 # ---------------------------------------------------------------- short range against NBM, same time (PLAN section 10, the rerun)
@@ -2119,7 +2097,7 @@ def same_member_lines(c, show=SAME_SHOW, least=NBM_MIN_PRINT):
                 f = [r[m] for r in rs]
                 e = [a - b for a, b in zip(f, o)]
                 t.append(f"{show[m]} {statistics.fmean(f):.1f}, {statistics.fmean(e):+.1f}, {statistics.median(map(abs, e)):.1f}, {fmt(spearman(f, o))}")
-            out.append(f"| {lab} | {clab} | {len(rs)} | " + hide(f"{statistics.fmean(o):.1f} | {'; '.join(t)}", (r.get("site") for r in rs)) + " |")
+            out.append(f"| {lab} | {clab} | {len(rs)} | {statistics.fmean(o):.1f} | {'; '.join(t)} |")
     return out
 
 
@@ -2148,7 +2126,7 @@ def same_given_lines(x, vk, pooled):
             for b in SNOW_BIN_LABELS:
                 g = [[r for r in rs if snow_bin(r["fc_in"]) == b and c[1](r)] for c in cols]
                 st = "thin" if thin_cell(g[0], pooled) else "2025-26 thin" if thin_cell(g[1], pooled) else "20+ rows, 2025-26 not thin"
-                out.append(f"| {b} | " + " | ".join(hide_cell(q, pooled) if len(q) >= NBM_MIN_PRINT else "none" if not q else f"n={len(q)}" for q in g) + f" | {st} |")
+                out.append(f"| {b} | " + " | ".join(cell_text(q, pooled) if len(q) >= NBM_MIN_PRINT or not q else f"n={len(q)}" for q in g) + f" | {st} |")
             out += ["| big days | " + " | ".join(big([r for r in rs if c[1](r)]) for c in cols) + " | |", ""]
     return out
 
@@ -2173,7 +2151,7 @@ def same_fresh_lines(nd):
                 q = [i for i in its if cut is None or max(i["a"], i["b"]) >= cut - 1e-9]
                 s = stats_on(q, bmap)
                 out.append(f"| {v[0]} | {title} | {lab.replace('either says', 'N′ or N says')} | {s['n']} | " + (
-                    hide(f"{s['mean_a']:+.1f} | {s['mean_b']:+.1f} | {s['mae_a']:.1f} | {s['mae_b']:.1f}", names) + f" | {s['va']} / {s['vb']} |"
+                    f"{s['mean_a']:+.1f} | {s['mean_b']:+.1f} | {s['mae_a']:.1f} | {s['mae_b']:.1f} | {s['va']} / {s['vb']} |"
                     if s["n"] >= NBM_MIN_PRINT else "– | – | – | – | – |"))
     return out
 
@@ -2197,7 +2175,7 @@ def same_first_lines(ev, first):
                   "others). The labels follow the published eight."]
 
 
-def same_md(nd, first_nd, full=False):
+def same_md(nd, first_nd):
     """The rerun's section of paired.md. first_nd: the first reading's nbm_build, for its rows and passes."""
     ev, first = same_evaluate(nd), nbm_evaluate(first_nd)
     few, passes = same_reach(nd), nbm_passes(ev)
@@ -2227,7 +2205,7 @@ def same_md(nd, first_nd, full=False):
                 if v[0] != "W1":
                     out += ["The forecast covers only the window's hours and the report all 24, so these tables lean toward a low forecast.", ""]
                 out += same_given_lines(c[0][1], v[0], pooled)
-    return page("\n".join(out) + "\n", full)
+    return "\n".join(out) + "\n"
 
 
 # ---------------------------------------------------------------- storm nights (PLAN section 10, "Storm nights")
@@ -2254,7 +2232,8 @@ STORM_OUTCOMES = {
     5: ("Not shown", "For the Colorado pool on storm nights, no gain over the same hour's NBM is shown. This does not say the three are equal."),
 }
 STORM_POWER = "The primary cell holds {} before a report is asked for, so a modest edge is unlikely to show."
-STORM_MIN_VALUES = 20                      # means built from reports print from this many rows, and only for the public stake (hide)
+STORM_MIN_VALUES = 20                      # means built from reports print from this many rows: at 0.1" two such means over nearly the
+#                                            same rows can no longer be subtracted to give one private report (at 5 or 6 rows they could)
 STORM_NOTE = (
     "O_H and O_N = HRRR's and N′'s snowfall from 00Z to the report, both from the 00z run (the rerun's W3 members). D = one estimate of "
     "the snow from 12Z to 00Z before it, the mean of D_H (HRRR: 12z run f00 to f06, 00z run f18 to f24, at the cell being scored) and D_N "
@@ -2579,8 +2558,8 @@ def storm_day_lines(c):
         for clab, rs in x["rows"]:
             left = [r["obs"] - r["D"] for r in rs]
             out.append(f"| {lab} | {clab} | {len(rs)} | " + (
-                hide(f"{statistics.fmean(left):+.1f}", (r.get("site") for r in rs)) + " | " + ", ".join(f"{statistics.fmean(r[k] for r in rs):.1f}" for k in ("OH", "ON", "OX"))
-                + " | " + hide(f"{100 * sum(v < -1e-9 for v in left) / len(left):.0f}%", (r.get("site") for r in rs)) + " |" if len(rs) >= STORM_MIN_VALUES else "– | – | – |"))
+                f"{statistics.fmean(left):+.1f} | " + ", ".join(f"{statistics.fmean(r[k] for r in rs):.1f}" for k in ("OH", "ON", "OX"))
+                + f" | {100 * sum(v < -1e-9 for v in left) / len(left):.0f}% |" if len(rs) >= STORM_MIN_VALUES else "– | – | – |"))
     return out + [""] + [f"- **{lab}: {n}.**" for lab, x in c for n in [storm_noise(x["rows"])] if n]
 
 
@@ -2600,7 +2579,7 @@ def storm_guard_lines(c):
     return out
 
 
-def storm_md(nd, full=False):
+def storm_md(nd):
     """The storm-nights section of paired.md."""
     ev = storm_evaluate(nd)
     few, passes, refused = storm_reach(nd), nbm_passes(ev), storm_refused(ev)
@@ -2630,7 +2609,7 @@ def storm_md(nd, full=False):
             c = [(lab, ev[vk, title, lab]) for lab, _ in STORM_CUTS]
             out += [f"#### {head.split(' (')[0]}: {title}", "", *same_pair_lines(c, STORM_SHOW), "", *storm_day_lines(c), "", *storm_guard_lines(c), "",
                     "Totals (D plus the overnight number) against the report:", "", *same_member_lines(c, STORM_SHOW, STORM_MIN_VALUES), ""]
-    return page("\n".join(out) + "\n", full)
+    return "\n".join(out) + "\n"
 
 
 # ---------------------------------------------------------------- RRFS: a description only
@@ -2956,16 +2935,12 @@ def main(argv=None):
         (out / "nbm-shape.md").write_text(text, encoding="utf-8")
         return text
     reports, priv, b, e, v = build_reports(d)
-    sections = []
     if a.cmd == "score" and a.nbm:
-        sections.append(lambda full: nbm_md(d["nbm"], full))
+        reports["paired.md"] += "\n" + nbm_md(d["nbm"])
     if a.cmd == "score" and a.nbm_same:
-        sections.append(lambda full: same_md(d["same"], d["nbm"], full))
+        reports["paired.md"] += "\n" + same_md(d["same"], d["nbm"])
     if storm:
-        sections.append(lambda full: storm_md(d["storm"], full))
-    whole = "\n".join([reports["paired.md"], *(f(True) for f in sections)]) if sections and priv_dir else None
-    if sections:
-        reports["paired.md"] = "\n".join([reports["paired.md"], *(f(False) for f in sections)])
+        reports["paired.md"] += "\n" + storm_md(d["storm"])
     out.mkdir(parents=True, exist_ok=True)
     if a.cmd == "coverage":
         text = coverage_md(d, b, e, reports, v)
@@ -2973,9 +2948,6 @@ def main(argv=None):
         return text
     for name, text in reports.items():
         (out / name).write_text(text, encoding="utf-8")
-    if whole:
-        priv_dir.mkdir(parents=True, exist_ok=True)
-        (priv_dir / "paired-full.md").write_text(whole, encoding="utf-8")
     if priv_dir and priv:
         priv_dir.mkdir(parents=True, exist_ok=True)
         (priv_dir / "rrfs_resort_days.md").write_text(priv, encoding="utf-8")

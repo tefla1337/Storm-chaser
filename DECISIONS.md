@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Tables worked out from the private resort files (averages, percentiles, hit flags) are published as they are, with nothing withheld or rounded for privacy: getting back to the original numbers is too many steps removed to matter. The raw files in `private/` still stay out of the repo. Withholding taken back out of PR 131, PR 132 closed. → `pipeline/hrrr_score.py`, `research-data`, `replay-data`
 - The night-before short-range test gets a storm-nights version: nights with snow forecast before 5 pm, the daytime snow estimated from models and added to every member alike (his question: "Wouldn't we also want to test with snow falling at 5pm? Why wouldn't we?"). Design first; not yet run. → `research/PLAN.md` §10, "Storm nights"
 - Same-time NBM pull accepted, four seasons, 2022-23 to 2025-26: NBM's 1 h snowfall from the 00z, 12z and 18z runs to f024 at the resort points (decision cards: "Merge, and pull same-time NBM", then "Four seasons (2022-23 on)"). Dispatched Dec 22 after PR 122's review. → `research/PLAN.md` §10 ("The same-time rerun"), `pipeline/blend_archive_fetch.py`
 - Scoring the Utah RRFS ensemble is a high priority, to see if it helps our forecast. → `research/PLAN.md` §11
