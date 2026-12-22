@@ -20,6 +20,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
 - [ ] **Read the Utah RRFS test** (`research/PLAN.md` §11, page `latest/utah-rrfs.md` on `obs`): the first 10th of a month with
       30+ storms (likely Mar 10 or Apr 10), and Apr 30. Counts only before then.
+      **After look 2 is settled (from Apr 30, by May 14 2027):** switch `.github/workflows/shortrange_save.yml` off. The
+      scripts stop by themselves after Jun 30, but its job then fails at the clone until next season's branch exists.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated

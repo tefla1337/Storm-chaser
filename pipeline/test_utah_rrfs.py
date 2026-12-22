@@ -164,7 +164,10 @@ check(all(p["n"] == 1 for (a, b), p in ur.pair_table(rs, "main", ur.storm_ids(rs
 run_, s_, e_ = ur.window(J[0], "05:00")
 st = {"members": {run_: ["control", "m001"]}, "runs": {run_}, "bstat": {}, "b": {},
       "a": {(run_, site, m, "asnow"): {24: v} for site, m, v in (("X", "control", 9), ("X", "m001", 9), ("X-plume", "control", 2), ("X-plume", "m001", 4))}}
-check(ur.members(st, {}, "X", run_, s_, e_) == {"U": None, "N": None, "H": None, "R": 3.0}, "R is the member mean at the chart's own point")
+st["a"] = {(k[0], k[1].replace("X", "CO070"), *k[2:]): v for k, v in st["a"].items()}
+real_load, ur.sf.load_rrfs = ur.sf.load_rrfs, lambda runs: st
+check(at(w.rows(J[0]), "CO070", J[0])["main"]["R"] == 3.0, "R is the member mean at the chart's own point")
+ur.sf.load_rrfs = real_load
 
 # membership never depends on what was reported
 w = World()
@@ -328,6 +331,71 @@ with tempfile.TemporaryDirectory() as t:
     check([r["kind"] for r in led] == ["count only"] * 4 + ["look 2"] and "Outcome 3" in f[PAGE] and "Too few storms" in f[PAGE],
           "look 1 never reached: Apr 30 is the only look, whatever the count; under 20 votes is too few storms")
 
+# grace is for reports; a missing NBM or HRRR hour holds a look until its morning is SAVE_LIMIT days old
+LOOK1, LOOK2 = "scores/utah-rrfs-look1.md", "scores/utah-rrfs-look2.md"
+gap = ("CLN", D(2027, 2, 5), "nbm", 10)
+w = daily(storms(27), D(2027, 2, 28))
+for i in range(6):
+    add(w, "JHRV", ur.FIRST + dt.timedelta(4 * i), "W")
+w.drop.add(gap)
+with tempfile.TemporaryDirectory() as t:
+    f, o = run(w, D(2027, 2, 18), t)
+    line = next((x for x in f[PAGE].splitlines() if "waits" in x), "")
+    check(LOOK1 not in f and "2027-02-10" not in f[LEDGER] and line == "The Feb 10 check waits for NBM or HRRR hours that are not saved yet."
+          and not WITHHELD.search(f[PAGE] + f[CSV_] + o), "an unsaved NBM hour 13 days old, 9 days after the look's last morning: the look waits, no figure")
+with tempfile.TemporaryDirectory() as t:
+    f, _ = run(w, D(2027, 2, 19), t)
+    check(LOOK1 in f and re.search(r"^mornings lost: nbm,All,1$", f[CSV_], re.M),
+          "the same hour still missing at 14 days: the look is held and the morning is a counted loss")
+w.drop.clear()
+w.drop.add(("CLN", D(2027, 2, 9), "hrrr", 29))
+with tempfile.TemporaryDirectory() as t:
+    f, _ = run(w, D(2027, 2, 15), t)
+    check(LOOK1 not in f, "an HRRR value missing past the 3 days a report gets: the look still waits")
+    w.drop.clear()
+    f, _ = run(w, D(2027, 2, 15), t)
+    check(LOOK1 in f, "and is held once the save has caught up")
+w = daily(storms(12, "WL"), D(2027, 4, 30))
+w.drop.add(("CO070", D(2027, 4, 30), "nbm", 20))
+with tempfile.TemporaryDirectory() as t:
+    f, _ = run(w, D(2027, 5, 13), t)
+    check(LOOK2 not in f and "The Apr 30 check waits" in f[PAGE], "look 2 waits for a missing hour")
+    f, _ = run(w, D(2027, 5, 14), t)
+    check(LOOK2 in f, "an hour NOAA never has cannot hold look 2 past May 14")
+
+# P only where section 11 reads a pair
+w = daily(storms(40), D(2027, 3, 9))
+w.v = {k: (u, n, 6 if u else h) for k, (u, n, h) in w.v.items()}   # so HN against N has votes too
+with tempfile.TemporaryDirectory() as t:
+    f, _ = run(w, D(2027, 3, 10), t)
+    parts = f[LOOK1].split("### ")
+    rowp = [x.split("|")[6].strip() for x in parts[1].splitlines() if x.startswith("| ") and "All" in x]
+    check("| P |" in parts[1] and all(rowp[:6]) and not any(rowp[6:]) and len(rowp) == 10, "the reading table prints P for the three pairs only")
+    check(len(parts) == 6 and all("(description)" in x.splitlines()[0] and "| Votes | Mean error |" in x and "| P |" not in x for x in parts[2:]),
+          "every other table is labelled a description and has votes but no P")
+    widths = {x.count("|") for x in parts[1].splitlines() if x.startswith("|")}, {x.count("|") for q in parts[2:] for x in q.splitlines() if x.startswith("|")}
+    check(widths == ({11}, {10}), "every table line has its header's columns")
+    # killed after the look file, before its ledger line: the look is not held again, whatever the reports say by then
+    led = f[LEDGER]
+    ledger_p = pathlib.Path(t) / "archive" / LEDGER
+    ledger_p.write_text("".join(x for x in led.splitlines(True) if "look 1" not in x))
+    g, _ = run(w, D(2027, 3, 11), t, {k: 1.0 for k in w.rep})
+    check(g[LOOK1] == f[LOOK1] and g[LEDGER] == led, "a look file without its ledger line keeps its result and gets the line back")
+
+# the season is over: RUNS is next season's branch
+w = daily(storms(4), D(2027, 1, 5))
+with tempfile.TemporaryDirectory() as t:
+    main, arch, runs = w.write(t)
+    (arch / "latest").mkdir()
+    (arch / PAGE).write_text("old page")
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = ur.run(main, arch, runs, D(2027, 7, 1))
+    check(rc == 0 and [p.name for p in arch.rglob("*") if p.is_file()] == ["utah-rrfs.md"] and (arch / PAGE).read_text() == "old page",
+          "Jul 1 2027: the page stays as it is and nothing is written")
+    with contextlib.redirect_stdout(io.StringIO()):
+        ur.run(main, arch, runs, D(2027, 6, 30))
+    check((arch / PAGE).read_text() != "old page", "Jun 30 2027: the page is still written")
+
 w = daily(storms(4), D(2027, 1, 5))
 with tempfile.TemporaryDirectory() as t:
     main, arch, runs = w.write(t)
@@ -376,6 +444,14 @@ with tempfile.TemporaryDirectory() as t:
     check(second.startswith(first) and len(second.splitlines()) == len(first.splitlines()) + 14, "rows are only added at the end")
     rc, ch, cn = go()
     check((ch, cn, p.read_text()) == ([], [], second), "a third run fetches nothing and changes nothing")
+
+    with contextlib.redirect_stdout(io.StringIO()), tempfile.TemporaryDirectory() as t2:
+        calls, fetch = fake("nbm")
+        src = {"hrrr": (FakeClient(), None, fetch), "nbm": (FakeClient(), None, fetch)}
+        rc = ss.main(["--out", t2], dt.datetime(2027, 7, 1, 0), src)
+        left = list(pathlib.Path(t2).iterdir())
+        ss.main(["--out", t2, "--first", "2027-04-30"], dt.datetime(2027, 6, 30, 23), src)
+    check(rc == 0 and left == [] and len(calls) == 6, "from Jul 1 2027 the save asks for nothing and exits 0; on Jun 30 it still fills gaps")
 
     def boom(*a):
         raise RuntimeError("network")

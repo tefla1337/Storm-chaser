@@ -9,7 +9,9 @@ how the code reads them.
     latest/utah-rrfs.md              the page
     scores/utah-rrfs-counts.csv      the coverage counts, rewritten each run
     scores/utah-rrfs-looks.csv       one line per look date once settled; never changed after
-    scores/utah-rrfs-look1.md, 2     the figures of a look, written once, copied into the page from then on
+    scores/utah-rrfs-look1.md, 2     the figures of a look, written once, copied into the page from then on. Its last
+                                     line repeats its ledger line, so a run killed between the two files loses nothing.
+  After shortrange_save.SEASON_END it changes nothing and exits 0: RUNS is then next season's branch.
 
 BLIND UNTIL A LOOK. Only hold_look() compares a forecast with a report, and only run() calls it, on a look date. The
 counts use whether a report exists and counts, never its amount (test_utah_rrfs.py changes every amount and compares
@@ -20,8 +22,14 @@ READINGS OF SECTION 11 (choices the section leaves open)
 - A report counts when score_forecasts.verified_report says so: read as the resort's own report that morning.
 - A site is in the test from its date in JOINED. Winter Park and Snowmass have none; when obs.json gains a report_mt
   for one, the page asks for the date, so the mornings before it never join by themselves.
-- A look date is settled by the first run on or after it once the last morning's reports, NBM and HRRR are in at every
-  site, or GRACE days after that morning. A 10th that falls short is settled too: later backfills do not reopen it.
+- A look date is settled by the first run on or after it once both are true (ready()):
+  reports: the last morning's are in at every site, or it is GRACE days old (a report may never come);
+  NBM and HRRR: every hour of every morning through the look is saved, or that morning is SAVE_LIMIT days old. NOAA keeps
+  the files and the save refills, so a gap is normally a late save and the look waits for it; one still there after
+  SAVE_LIMIT days is taken as absent at NOAA, and the morning is a counted loss. So look 2 is held by May 14.
+  A 10th that falls short is settled too: later backfills do not reopen it.
+- P is printed only for the three pairs at a look that reads them: not in a description table, not under 20 votes, and
+  not at a look 2 that follows a pass at look 1.
 - "Rows lost to an unread chart": the chart was there but refused, unverified or missing one of the two hours; N, H and
   the report exist and N or H says 3"+. A chart that never came is counted apart.
 - The chart-point table and the 06z table use the main table's rows and storms, less those without the values.
@@ -31,13 +39,16 @@ READINGS OF SECTION 11 (choices the section leaves open)
 import csv
 import datetime as dt
 import io
+import os
 import pathlib
+import re
 import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import hrrr_archive_fetch as haf  # noqa: E402
 import score_forecasts as sf  # noqa: E402
+import shortrange_save as ss  # noqa: E402
 from hrrr_score import binom_p  # noqa: E402
 
 FIRST, LAST = dt.date(2026, 12, 15), dt.date(2027, 4, 30)
@@ -47,7 +58,7 @@ NAMES = {"CLN": "Alta", "JHRV": "Jackson", "STORM": "Steamboat", "SCEC2": "Arapa
 REGIONS = ("Utah", "Jackson", "Colorado")
 BIG, HUGE, EPS = 3.0, 6.0, 1e-9
 TENTHS = [dt.date(2027, m, 10) for m in (1, 2, 3, 4)]
-LOOK_STORMS, MIN_VOTES, ALPHA, LEAN_VOTES, GRACE = 30, 20, 0.025, 5, 3
+LOOK_STORMS, MIN_VOTES, ALPHA, LEAN_VOTES, GRACE, SAVE_LIMIT = 30, 20, 0.025, 5, 3, 14
 NEG_IN = haf.NEG_TOL["asnow"] / 25.4     # a run total may dip by a packing step (hrrr_archive_fetch.py)
 LIFT_CLOSE = dt.time(16, 0)
 READ = {1: ("UN", "N"), 2: ("U", "N"), 3: ("UHN", "HN")}
@@ -103,9 +114,8 @@ def hrrr_diff(short, run, site, point, s, e):
     return max(hi - lo, 0.0)
 
 
-def members(store, short, site, run, s, e, point="resort"):
-    """{"U", "N", "H", "R"}: inches or None."""
-    at_chart = f"{site}-plume" if any(k[1] == f"{site}-plume" for k in store["a"]) else site
+def members(store, short, at_chart, site, run, s, e, point="resort"):
+    """{"U", "N", "H", "R"}: inches or None. at_chart: the site code R is stored under at the chart's point."""
     return {"U": sf.utah_mean(store, run, site, s, e)[0], "N": nbm_sum(short, run, site, point, s, e),
             "H": hrrr_diff(short, run, site, point, s, e), "R": sf.member_mean(store, run, at_chart, "asnow", s, e)[0]}
 
@@ -115,12 +125,12 @@ def build(main_dir, runs_dir, today):
     counted report exists; "rep" (the amount) is read by pair_table and the look alone."""
     store, short = sf.load_rrfs(runs_dir), load_short(runs_dir)
     clocks, slugs, reported = sf.report_clocks(main_dir), sf.load_resorts(main_dir)[0], sf.load_reported(main_dir)
-    rows = []
+    rows, r_sites = [], {k[1] for k in store["a"]}
     for site, joined in JOINED.items():
-        day = joined
+        day, at_chart = joined, f"{site}-plume" if f"{site}-plume" in r_sites else site
         while joined and clocks.get(site) and day <= min(today, LAST):
             run, s, e = window(day, clocks[site])
-            m = members(store, short, site, run, s, e)
+            m = members(store, short, at_chart, site, run, s, e)
             rep, _, prov, _ = sf.snow_obs(slugs[site], reported, day, day)
             counted = sf.verified_report(prov)
             logged = (slugs[site], day.isoformat()) in reported
@@ -137,9 +147,9 @@ def build(main_dir, runs_dir, today):
             rows.append({"site": site, "region": sf.SLICE_REGION[site], "day": day, "run": run, "main": m, "lost": lost,
                          "complete": not lost, "top": top, "says": top is not None and top >= BIG - EPS,
                          "selected": not lost and top >= BIG - EPS, "rep": rep if counted else None,
-                         "chart": members(store, short, site, run, s, e, "chart"),
-                         "early": members(store, short, site, erun, s, e),
-                         "night": members(store, short, site, nrun, ns, ne),
+                         "chart": members(store, short, at_chart, site, run, s, e, "chart"),
+                         "early": members(store, short, at_chart, site, erun, s, e),
+                         "night": members(store, short, at_chart, site, nrun, ns, ne),
                          "since_close": reported[(slugs[site], day.isoformat())]["since_close"] if counted else None})
             day += DAY
     return rows
@@ -256,21 +266,21 @@ def count_lines(rows, counts):
 
 
 # ---------------------------------------------------------------- a look
-def table_lines(title, note, tables):
-    """tables: [(scope, pair_table result)]."""
-    out = [f"### {title}", "", *([note, ""] if note else []),
-           "| Pair | Where | Rows | Storms | Votes | P | Mean error | Median miss | Mean forecast | Mean report |", "|---|---|---|---|---|---|---|---|---|---|"]
+def table_lines(title, note, tables, read=()):
+    """tables: [(scope, pair_table result)]. read: the pairs (keys of READ) this table reads; only they get a P."""
+    cols = ["Pair", "Where", "Rows", "Storms", "Votes", *(["P"] if read else []), "Mean error", "Median miss", "Mean forecast", "Mean report"]
+    out = [f"### {title}", "", *([note, ""] if note else []), f"| {' | '.join(cols)} |", "|---" * len(cols) + "|"]
     for i, (a, b) in enumerate(PAIRS):
         name = f"{a} against {b}" + (f" (pair {i + 1})" if i < 3 else " (description)")
         for scope, t in tables:
             p = t[(a, b)]
             if not p["n"]:
-                out.append(f"| {name} | {scope} | 0 | 0 | | | | | | |")
+                out.append(f"| {name} | {scope} | 0 | 0 |" + " |" * (len(cols) - 4))
                 continue
             x, y = p["votes"]
-            pv = f"{binom_p(x, x + y):.3f}" if scope.startswith("All") and x + y else ""
+            pv = (f"{binom_p(x, x + y):.3f} | " if i + 1 in read and scope.startswith("All") and x + y else " | ") if read else ""
             two = lambda k, f: f"{p[k + '_a']:{f}} / {p[k + '_b']:{f}}"  # noqa: E731
-            out.append(f"| {name} | {scope} | {p['n']} | {p['storms']} | {x} to {y} | {pv} | {two('me', '+.1f')} | {two('mae', '.1f')} | "
+            out.append(f"| {name} | {scope} | {p['n']} | {p['storms']} | {x} to {y} | {pv}{two('me', '+.1f')} | {two('mae', '.1f')} | "
                        f"{two('mean', '.1f')} | {p['mean_rep']:.1f} |")
     return out + [""]
 
@@ -303,15 +313,16 @@ def hold_look(rows, n, date, through, look1):
     regions = [(g, pair_table([r for r in rows if r["region"] == g], "main", ids)) for g in REGIONS]
     res = {i: passed(main[p], joined[p]) for i, p in READ.items()}
     fixed = look1 is not None and bool(look1[1])
+    read = [] if fixed else [i for i, p in READ.items() if sum(main[p]["votes"]) >= MIN_VOTES]
     out = [f"## Look {n}: {date:%b %-d %Y}, reports through {through:%b %-d}", "",
            "Look 1 already passed and fixed the outcome, so this look is a description." if fixed else
            "This look decides every pair." if n == 2 else "Only a pass of pair 1 is final here; without one, look 2 (Apr 30 2027) decides.", ""]
     for i, p in READ.items():
         x, y = main[p]["votes"]
         jx, jy = joined[p]["votes"]
-        verdict = (f"{res[i]} passes" if res[i] else "Too few storms: a description" if x + y < MIN_VOTES else "no pass")
-        out.append(f"- Pair {i}, {p[0]} against {p[1]}: {x} to {y} (P {binom_p(x, x + y):.3f}); regions joined {jx} to {jy} "
-                   f"(P {binom_p(jx, jx + jy):.3f}). **{verdict}.**")
+        verdict = ("A description" if fixed else f"{res[i]} passes" if res[i] else "no pass" if i in read else "Too few storms: a description")
+        pv = lambda k, n: f" (P {binom_p(k, n):.3f})" if i in read else ""  # noqa: E731,B023
+        out.append(f"- Pair {i}, {p[0]} against {p[1]}: {x} to {y}{pv(x, x + y)}; regions joined {jx} to {jy}{pv(jx, jx + jy)}. **{verdict}.**")
     out.append("")
     if not fixed and (n == 2 or res[1]):
         out += outcome_lines(outcome(look1, res) if n == 2 else outcome(res, None), main, regions) + [""]
@@ -320,8 +331,9 @@ def hold_look(rows, n, date, through, look1):
     if lean(main) < 0 <= lean(chart):
         out += ["The chart loses to NBM at the resort's point but not at its own point, so the place it is drawn for may be why.", ""]
     out += table_lines("The reading: NBM and HRRR at the resort, the chart where it is drawn",
-                       "Pairs 2 and 3 share rows with pair 1 and only support it. P is nominal: one weather system can vote in two regions.",
-                       [("All, by region storm", main), ("All, regions joined", joined), *regions])
+                       "Pairs 2 and 3 share rows with pair 1 and only support it."
+                       + (" P is nominal: one weather system can vote in two regions." if read else ""),
+                       [("All, by region storm", main), ("All, regions joined", joined), *regions], read)
     out += table_lines("Everything at the chart's own point (description)", "", [("All", chart)])
     out += table_lines("From the 06z run, the one the morning brief has (description)", "The reading's rows that also have the 06z values; at "
                        "Alta, and everywhere in daylight time, the reading already uses the 06z run.", [("All", pair_table(rows, "early", ids))])
@@ -335,14 +347,25 @@ def hold_look(rows, n, date, through, look1):
 
 
 def ready(rows, through, today):
-    """The look's last morning has its reports, NBM and HRRR at every site in the test, or GRACE days have passed."""
+    """"" when a look can be settled, else what it waits for (header, "A look date is settled")."""
     last = [r for r in rows if r["day"] == through]
-    waiting = {"nbm", "hrrr", "report-wait"}
-    return bool(last) and (not any(waiting & set(r["lost"]) for r in last) or (today - through).days >= GRACE)
+    late = any({"nbm", "hrrr"} & set(r["lost"]) and (today - r["day"]).days < SAVE_LIMIT for r in rows)
+    return " and ".join([f"the reports of {through:%b %-d}"] * (not last or any("report-wait" in r["lost"] for r in last))
+                        + ["NBM or HRRR hours that are not saved yet"] * late)
+
+
+def put(path, text):
+    """Write a file whole or not at all."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 
 # ---------------------------------------------------------------- the run
 def run(main_dir, archive, runs_dir, today):
+    if today > ss.SEASON_END:
+        print(f"utah_rrfs_score: the test's season ended on {ss.SEASON_END}; the last page stays")
+        return 0
     main_dir, archive = pathlib.Path(main_dir), pathlib.Path(archive)
     rows = build(main_dir, runs_dir, today)
     if not any(r["main"]["N"] is not None and r["main"]["H"] is not None for r in rows):
@@ -353,12 +376,27 @@ def run(main_dir, archive, runs_dir, today):
     latest.mkdir(parents=True, exist_ok=True)
     ledger_p = scores / "utah-rrfs-looks.csv"
     ledger = list(csv.DictReader(io.StringIO(ledger_p.read_text()))) if ledger_p.exists() else []
+    look_p = {n: scores / f"utah-rrfs-look{n}.md" for n in (1, 2)}
+    for n, p in look_p.items():
+        if p.exists() and f"look {n}" not in {r["kind"] for r in ledger}:   # killed between a look file and its ledger line
+            ledger.append(dict(zip(LOOK_COLS, re.search(r"<!-- ledger: (.*) -->", p.read_text())[1].split(","))))
     held = {r["kind"]: {i: r[f"pair{i}"] for i in READ} for r in ledger if r["kind"] != "count only"}
     done, wait = {r["date"] for r in ledger}, ""
 
-    def settle(date, through, kind, xs, res):
-        ledger.append(dict(zip(LOOK_COLS, [date.isoformat(), through.isoformat(), kind, n_storms(xs), sum(r["selected"] for r in xs),
-                                           *(res[i] for i in READ), dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ")])))
+    def write_ledger():
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, LOOK_COLS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(ledger)
+        put(ledger_p, buf.getvalue())
+
+    def settle(date, through, kind, xs, res, n=0, text=""):
+        row = [date.isoformat(), through.isoformat(), kind, n_storms(xs), sum(r["selected"] for r in xs), *(res[i] for i in READ),
+               dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ")]
+        if n:
+            put(look_p[n], f"{text}\n<!-- ledger: {','.join(map(str, row))} -->\n")
+        ledger.append(dict(zip(LOOK_COLS, row)))
+        write_ledger()
 
     for date in [*TENTHS, LAST]:
         final = date == LAST
@@ -366,20 +404,20 @@ def run(main_dir, archive, runs_dir, today):
             continue
         through = date if final else date - DAY
         xs = [r for r in rows if r["day"] <= through]
-        if not ready(xs, through, today):
-            wait = f"The {date:%b %-d} check waits for the reports and saved runs of {through:%b %-d}."
+        why = ready(xs, through, today)
+        if why:
+            wait = f"The {date:%b %-d} check waits for {why}."
             break
         if not final and n_storms(xs) < LOOK_STORMS:
             settle(date, through, "count only", xs, {i: "" for i in READ})
             continue
         n = 2 if final else 1
         text, res = hold_look(xs, n, date, through, held.get("look 1"))
-        (scores / f"utah-rrfs-look{n}.md").write_text(text)
         held[f"look {n}"] = res
-        settle(date, through, f"look {n}", xs, res)
+        settle(date, through, f"look {n}", xs, res, n, text)
 
     counts = count_rows(rows)
-    looks = [scores / f"utah-rrfs-look{n}.md" for n in (1, 2) if f"look {n}" in held]
+    looks = [p for n, p in look_p.items() if f"look {n}" in held]
     out = ["# Does the Utah RRFS chart help next-morning snow amounts?", "",
            f"Generated {today:%b %-d %Y} by `pipeline/utah_rrfs_score.py`. Rules, fixed before any comparison: `research/PLAN.md` section 11.", ""]
     if not looks:
@@ -399,11 +437,7 @@ def run(main_dir, archive, runs_dir, today):
     csv.writer(buf, lineterminator="\n").writerows([("measure", "scope", "count"), *counts])
     (scores / "utah-rrfs-counts.csv").write_text(buf.getvalue())
     if ledger:
-        buf = io.StringIO()
-        w = csv.DictWriter(buf, LOOK_COLS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(ledger)
-        ledger_p.write_text(buf.getvalue())
+        write_ledger()
     (latest / "utah-rrfs.md").write_text("\n".join(out) + "\n")
     print(f"utah_rrfs_score: {sum(r['selected'] for r in rows)} rows, {n_storms(rows)} storms")
     return 0

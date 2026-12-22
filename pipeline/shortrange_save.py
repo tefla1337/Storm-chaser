@@ -7,6 +7,8 @@ shortrange/. Forecast numbers only: nothing here reads a report or scores anythi
   EARLIEST_H ago and downloads only what its file does not hold yet; a run already complete costs no request.
   Exit 1 if a run was lost to network errors (what was read is written first; the next check retries the rest).
   A record NOAA has not posted, or never will, is named in the log and tried again at the next check.
+  After SEASON_END it makes no request and exits 0: the archive branch is then next season's (archive_storms.py), and an
+  empty shortrange/ there would otherwise be refilled with this season.
 
 ROW FORMAT, shortrange/<YYYYMMDD>.csv (the UTC day the run started; append-only, a stored row is never changed)
   run_utc       YYYYMMDDHH of the run start (06, 12 and 18z)
@@ -22,7 +24,7 @@ daylight time, Alta's 04:00 MST on the 06z run all year; the 06z table reads f06
 close, 23Z or 22Z, to 12Z or 11Z on the 18z run). test_utah_rrfs.py checks them against every day of the season.
 Reads: HRRR through hrrr_archive_fetch.fetch_run (its record choice and header checks; it also fetches the water
 record, which is not kept). NBM through replay.asnow_record and replay.decode_asnow, in nbm_hours() alone, so a
-shared NBM fetcher (branch build/nbm-snowfall-archive, 06z runs only so far) can replace that one function.
+shared NBM fetcher can replace that one function (IMPROVE.md; blend_archive_fetch.py reads the same hours).
 """
 import argparse
 import csv
@@ -39,6 +41,7 @@ import hrrr_archive_fetch as haf  # noqa: E402
 import replay  # noqa: E402
 
 FIRST, LAST = dt.date(2026, 12, 14), dt.date(2027, 4, 30)
+SEASON_END = dt.date(2027, 6, 30)   # the last day runs-2026-27 is the season's branch
 EARLIEST_H = 3      # HRRR f30 and NBM f30 are up well within 3 h of the run start; a late file waits for the next check
 SITES = {"CLN": "CLN-STAKE", "JHRV": "R-JACKSON", "STORM": "R-STEAMBOAT", "SCEC2": "R-ABASIN", "CO070": "R-COPPER",
          "CABTP": "R-WINTERPARK", "SMASS": "R-SNOWMASS"}
@@ -159,6 +162,9 @@ def main(argv=None, now=None, sources=None):
     ap.add_argument("--max-minutes", type=float, default=40)
     a = ap.parse_args(argv)
     now = now or dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    if now.date() > SEASON_END:
+        print(f"shortrange_save: the test's season ended on {SEASON_END}; nothing to save")
+        return 0
     pts, root = points(), pathlib.Path(a.out) / "shortrange"
     codes = [p["code"] for p in pts]
     sources = sources or {
