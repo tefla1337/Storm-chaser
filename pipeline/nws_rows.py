@@ -57,6 +57,9 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
   for its own 6 h, to the last. Past 72 h neighbouring steps more often repeat the same snow and water (two to
   four in a row): coarser timing, not padding. Days 4-7 may be guidance no forecaster edited: NWS made Snow Amount
   operational in 2008 in 6 h periods out to 48 h only (its notice TIN 08-50); the current required range is not confirmed.
+- Point: every step comes from one point, that of the newest stored fetch of the site by the read; an older grid read
+  at another point is skipped, never a fall-back. The note names it ("point <lat> <lon>") when the grid stored one; without
+  it the grid was stored before the points moved and read at the plume site. How the scorer shows it: its header, "Forecast point".
 - Refused: a missing or blank step in the window, so one that runs past the grid's last whole snow step (6 to 8 days out:
   report mornings to issued+7 in 902 of 912 stored site grids, issued+6 in the rest); no stored grid for the site; a grid
   issued more than `stale_hours` before the read.
@@ -79,7 +82,15 @@ from archive_storms import season_branch  # noqa: E402
 
 LOG = HERE.parent / "live" / "forecasts.csv"
 IN_STEP = "issued inside its first step"   # in the note when it was (header; read by score_forecasts.py's header rule)
-CFG = json.loads((HERE / "flow.json").read_text())["nws"]
+_FLOW = json.loads((HERE / "flow.json").read_text())
+CFG = _FLOW["nws"]
+PLUME = {x["code"]: f"{x['lat']} {x['lon']}" for x in _FLOW["sites"]}   # a stored grid that names no point is at the plume site
+
+
+def read_at(g, site):
+    """The point a stored grid was read at, "lat lon": its own `point`, else the site's plume coordinates, so a grid
+    stored before points were recorded and a later one at the same plume site count as the same point (PR 119 review)."""
+    return sf.point_text(g) or PLUME.get(site, "")
 
 
 def needed(first, last):
@@ -98,10 +109,13 @@ def window(snaps, site, first, last, now):
     if last < first:
         raise ValueError("the last morning is before the first")
     steps = needed(first, last)
-    why = "no stored grid for this site"
+    why, at = "no stored grid for this site", None
     for stem, data in sorted(snaps, key=lambda s: s[0], reverse=True):
         g = (data.get("sites") or {}).get(site)
         if not g or not fetched_by(stem, now):   # no grid from after `now` ever makes or refuses a row
+            continue
+        at = read_at(g, site) if at is None else at
+        if read_at(g, site) != at:
             continue
         age = fn.age_hours(now, g.get("update"))
         if age > CFG["stale_hours"]:
@@ -114,7 +128,7 @@ def window(snaps, site, first, last, now):
         if None not in xs:
             cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"
             mark = f"; {IN_STEP}" if fn.parse_time(g["update"]) >= steps[0] else ""
-            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}; "
+            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}{sf.point_text(g) and f'; point {sf.point_text(g)}'}; "
                                       f"fetch {stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
     raise ValueError(why)
 

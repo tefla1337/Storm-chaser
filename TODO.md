@@ -103,9 +103,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
-- [ ] **Before Mar 14 2027 (daylight time):** decide the as-of rule for Alta Utah Snow Ensemble text runs that posted
-      after the issue time and drop those pairs in `score_forecasts.py`, reading the `alta-text` rows of `plumes`
-      `publish-times.csv`; say what happens to runs with no row or a blank time (`IMPROVE.md`, "Utah Snow Ensemble rows").
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
       `pipeline/aspen_stations.py`'s header ("Station facts") before any row after Mar 14 is scored (`IMPROVE.md`, Aspen item).
@@ -113,8 +110,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       yes). Short-range trial ends: review it (`pipeline/REVIEW.md`), reweigh `model-trust.md` "Inside 60
       hours", ask Aybars to renew, narrow or drop; empty `rrfs_sites` if dropped; cut the trial section of
       `SCAN.md` down to what survives.
-- [ ] **Before Sun Jan 10 2027:** build the "moved away from NBM" count into the scorecard (`DECISIONS.md`, Dec 22: moved = 1"+
-      and 20%+ off NBM's snow; closer, farther, tied; counts only under 20 moved rows) and read its counts at the Jan 10 review.
+- [ ] **Sun Jan 10 2027 (monthly review):** read the scorecard's "Moved away from NBM" counts (rule:
+      `pipeline/score_forecasts.py` header, same name).
 - [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM" (outcome 5: on 3"+ days the
       HRRR + NBM average sat nearer than an older NBM run at Alta, Jackson and Steamboat; HRRR alone not shown; nothing on the night before).
       Open for Aybars: the same-time NBM pull (outcome 5's proposal) and, beyond the outcome, a shadow line for the average.

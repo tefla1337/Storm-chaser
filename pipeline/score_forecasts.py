@@ -23,10 +23,13 @@ Inputs
 Outputs (into the obs archive, so they ride the obs branch)
   scores/snow_ledger.csv          APPEND-ONLY, like ledger.csv, for the snow score: one row the first time a
                                   forecast's report mornings are all in, a new revision only if a report
-                                  is later corrected.
+                                  is later corrected. Key (Dec 22 2026): issued|site|start|end|source|
+                                  snow_from|snow_to. Entries from before have no mornings in the key; they
+                                  are read with their own snow_from and snow_to columns, never rewritten.
   scores/nbm_snow_frozen.json     NBM snow for the same report mornings (its ski mornings: 24 h to 6 am MT,
                                   at the NBM's own snow ratio and grid-cell elevation), from the snapshot
-                                  named in the issue record, frozen the first time it can be read.
+                                  named in the issue record, frozen the first time it can be read. Same key as
+                                  the snow ledger; an older entry matches on its own from and to.
   scores/scored_snow.csv          latest snow scores.
   scores/ledger.csv               APPEND-ONLY. One row the first time a forecast is scored, with the
                                   per-station daily water it used; a new row (revision + 1) only if the
@@ -49,6 +52,38 @@ Every metric is conditional on that rule (audit F-09). Station set: the stations
 record, else every station mapped to the site; a day missing at any of them makes the row unscorable,
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
+
+Rows that can't be read (Dec 22 2026). One bad row never stops the scorecard and is never dropped without a line:
+  - A blank site, an issued, start or end that is not a date, or start after end: listed unscorable, nothing scored.
+  - A system or blind row whose water_ml, water_lo or water_hi is blank or not a finite number of 0 or more: no water
+    score, ledger entry or frozen NBM water; listed unscorable with the field. Its snow is scored as usual.
+  - A snow number logged but no usable snow_ml: listed under "Snow unscorable". No snow field at all: a water-only row.
+  - A same-day revision with either fault is listed too, marked, and stays out of the unscorable count.
+  - snow_ml fine but the range or mornings not (half a range, low above high, a field that doesn't parse): treated as
+    before (shown, not counted, for our rows) and named in the log check at the top of the snow section.
+
+Forecast point (Aybars, Dec 21 2026). The NBM and NWS lanes read Copper, A-Basin and Winter Park at the resort
+(`fcst_point` in pipeline/flow.json); until that change they read them at the plume site, 6 to 8 km off. Those are two
+series, never one: a stored run names each site's `point` (none = the plume site), and a value whose point is not the
+site's fcst_point is at the "old point" (old_point()). No old value is rebuilt or dropped here.
+  Gauge check (Aybars, Dec 21 2026: "keep the gauge at least for a parallel verification point"). NBM runs stored since then
+    also hold those three sites read at the plume site (`gauge_check`, fetch_nbm.py). NBM WATER beside a row, and the
+    Blend rows of the same-day pairing, use that read (RRFS and HRRR are read there too); NBM SNOW beside a report always
+    uses the resort read. A `gauge_check` that is null or has a gap gives no value: the resort read never stands in. A run
+    with no `gauge_check` key is scored on its only read, as before. The point is frozen with the value, and a water cell
+    prints these pairs in a third part, "at the plume site (gauge check)". Resort-read water is scored beside it on the
+    same station days (source blend-resort, its own ledger keys): "NBM water at two points", a description, no test. The
+    plume site is not the nearer point to every gauge (Copper's is nearer the resort), so that table prints the distances.
+  NBM beside a row (snow, water, experts, Utah family means): the point is frozen with the value (`point` in
+    nbm_frozen.json and nbm_snow_frozen.json, `nbm_point` in utah_fam_ledger.csv). An "NBM" cell compares on the current
+    point only; pairs at the old point follow in the same cell, apart, after "at the old NBM point". The newest-10
+    tables mark the value.
+  nws rows: the point is in the note (nws_rows.py). Old-point rows still count (they are what the
+    lane gave that day); their number is printed, they have their own line, and no site line holds both points. "Every
+    row" and the slices pool sites, and there both points too.
+  Blend water, same-day baseline: `point` in blend_day_ledger.csv is the site code at the plume site, "<site> at <lat>
+    <lon>" at a fcst_point (a gauge_check read is at the plume site: the site code). Only plume-site rows enter the pairing: RRFS and HRRR are still read there, and the pairing takes
+    the RRFS point's distance to the gauge.
 
 Method and writer (Aybars, Dec 17 2026; definitions and the version log: pipeline/SCAN.md "Method version").
 Each forecasts.csv row from Dec 17 2026 carries `method` (m1, m2, ...: the forecasting method version) and
@@ -88,6 +123,21 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
     counted row, so that storm day still counts twice in our tallies.
+
+Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
+likely off the NBM's land closer to the report? Snow only.
+  Rows: the snow table's "Us vs NBM" pairs on "every row", nothing else: counted system rows (own range and mornings, every
+    morning a verified report, a call's first same-day row; never blind, expert, model or shadow rows) with a frozen NBM
+    snow value. Every issue date, so not the Slices' population.
+  Moved: |snow_ml - NBM| is 1" or more AND 20% or more of the NBM's value; else stayed. The two numbers are compared
+    as stored (ours as logged, the NBM's to 0.1") and the difference is not rounded: 0.95" is not 1". With an NBM of 0
+    the 20% part always holds, so 1" alone decides. Up = ours above the NBM's.
+  Closer, farther, tied: our absolute error against the NBM's, moved rows only, each to 0.1" as in the snow table's
+    column; equal = tied.
+  Old-point rows ("Forecast point" above) are counted on their own line, never in another, and never get a share.
+  Leads: the Slices' lead groups on every current-point row (not only 3"+ rows), counts only at any size.
+  Under MOVED_THIN moved current-point rows: counts only, no rate. From it, closer, farther and tied as shares of the
+    moved rows (ties stay in the total). A description at any count: rows of one storm are not independent.
 
 Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
 entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
@@ -319,6 +369,8 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
     hrrr        HRRR's water (APCP) against SNOTEL water for one station day; night-before and morning-of.
     hrrr-model  HRRR's own snowfall (ASNOW) against the resort's report for one morning; latest-covering.
     blend       the Blend's water (the NBM lane's snapshots), for the same station days; water only.
+    blend-resort  the same at the resort, where the snapshot holds both reads ("Forecast point", gauge check); in no
+                pairing set, only in "NBM water at two points".
   HRRR: read from the RRFS save's part H (rrfs_save.py header, PART H; the same rrfs/*.csv files) and built by
   build_rrfs_rows itself, so the windows, the run each label picks (posting rule and cutoffs included), the
   stored-hour rule, the point (<CODE>) and the no-row rules are the RRFS rows' exactly: the HRRR row for a site,
@@ -337,7 +389,7 @@ Written before any HRRR or Blend value was scored. Same optional 4th argument; n
   (flow.json), the coordinates RRFS and HRRR are read nearest to; the Blend's cell is not stored. No Blend snow:
   the lane keeps snow only as 24 h to 06:00 MT, not a report clock (05:00 MT, 04:00 MST).
   Missing data, in short: a member with no row for a site-day is missing for that site-day; nothing is filled in.
-  Ledgers: scores/hrrr_ledger.csv (hrrr, hrrr-model) and scores/blend_day_ledger.csv (blend), append-only, the
+  Ledgers: scores/hrrr_ledger.csv (hrrr, hrrr-model) and scores/blend_day_ledger.csv (blend, blend-resort), append-only, the
   RRFS ledger's columns and rules; scores/scored_hrrr.csv and scores/scored_blend_day.csv hold the latest. None of
   these rows is a logged forecast: they never cover a storm in the "no forecast logged" list.
   Tables: HRRR gets its own table beside RRFS, laid out like it (co-located pairs only, HRRR's own point-to-gauge
@@ -388,19 +440,35 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     (the 6 h steps hold no hourly split); the 1 h is printed with the table.
   Which run (UTC; the ensemble runs at 00z and 12z and its text covers 240 h). A row's issue time is the morning
     scan's clock, UTAH_ISSUE (10:00 MT), on the issue date M - L, for lead L = 1..7 (the PR 51 leads; nothing else
-    is built). The run for (M, L) is the latest R on the 12 h grid with R + UTAH_POST_H (16 h) <= 10:00 MT on M - L:
+    is built). The run named by (M, L) is the latest R on the 12 h grid with R + UTAH_POST_H (16 h) <= 10:00 MT on M - L:
     always the 00z run of UTC date M - L (in MST 00z + 16 h = 09:00, in MDT 10:00; the 12z of the day before is older,
     and the 12z of M - L posts that evening). So 12z runs are kept but never scored here. Lead is then exactly the
     system's lead (report morning's MT date minus the issue date). Lead 1: the 00z run of M - 1, posted about 04:00-
     09:25 MST that morning, from 1 h before to 4.4 h after the window began at 05:00 MST (the system's lead-1 brief
     is ~6 h in).
-    The 16 h: the plumes branch's publish-times.csv logs the Utah site's Last-Modified for the ensemble pictures,
-    11.0-16.4 h after the run start for 00z (7 runs) and 11.0-16.2 h for 12z (6 runs), Dec 9-17 2026; the text page's own
-    posting time is not logged (it is fetched in the same job and ASSUMED to post with the pictures; printed as
-    assumed on the card). A run posted after 16 h still counts in MST (the 10:00 brief is 17 h after 00z, past every
-    posting seen); in daylight time (from Mar 14 2027) a 00z run posted 16-17 h after its start was on screen only
-    after 10:00 MDT, and no known-late run can be excluded until the text page's posting time is logged (IMPROVE). If the chosen run is not in the archive (the
-    page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
+    The 16 h only names the run; it does not say the run was up (posting check, next). If the run is not in the
+    archive (the page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
+  Posting check (Dec 22 2026; replaces "assumed to post with the pictures", which was wrong: the Dec 18 12z text was
+    still absent 93 min after its picture's Last-Modified). Written with the posting times known, but before any value,
+    error or score of these rows was looked at for it. A pair (M, L) counts only if its run is shown to have been
+    posted by the issue instant (10:00 MT on M - L). Only times decide it, never a forecast value or a report:
+      - The run has an "alta-text" row in the plumes branch's publish-times.csv (5th argument; the run's first row):
+        shown if either logged time is at or before the instant: the page's Last-Modified, or our first fetch (which
+        proves it whatever the Last-Modified says, and stands alone when that is blank). Both are logged to the minute
+        (seconds cut), so "at or before" is to the minute. A Last-Modified before the run's own start is ignored.
+        Not shown by either: "posted late" if there is a usable Last-Modified, else "not shown" (first fetched later;
+        it may have been up before).
+      - No row (the 16 runs kept from before the log): shown if its bound in pipeline/utah_post_bounds.csv, the latest
+        it can have posted, is at or before the instant; else "not shown" (never "late": the bound proves no lateness).
+      - Neither: "not shown".
+    A pair not shown is dropped: no row, and the card counts it by reason. A ledger row already written for such a
+    pair gets an invalidation (below), and is restored if the log later shows the run in time.
+    Log or bounds file missing or unreadable: the pairs that leaves undecided are "posting log unreadable": left out
+    of this run's counts and scored file, with the reason on the card, but the ledger is not touched (a failed
+    checkout says nothing about the run, and would invalidate and restore every row).
+    Daylight time (from Mar 14 2027): the instant stays 10:00 MT, now 16Z, 16 h after 00z, not 17. A 00z run posted
+    16 to 17 h after its start counts in MST and is dropped as late in MDT, so fewer pairs count from then on, and
+    the ones lost are the late-posting runs.
   NBM beside it: the snapshot rule of the system's rows, at the same issue time. Snapshot = the newest runs/nbm/
     <YYYYMMDDHHMM>.json on runs-<season> fetched at or before 10:00 MT on M - L and on that MT date (else no pair: an
     older snapshot would be a longer lead), in the cutoff's own minute decided by its full `fetched` time
@@ -417,8 +485,8 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     rule); only the slices print statistics, so dry rows that hit by default set no rate. No reading question is
     defined for these rows: every line is a description, never a finding, whatever its status.
   Ledger: scores/utah_ens_ledger.csv, append-only with the RRFS ledger's revision rules (a changed forecast, NBM or
-    report appends a revision; a report corrected away, or the stake's report_mt withdrawn, appends an
-    invalidation); scores/scored_utah_ens.csv holds the latest.
+    report appends a revision; a report corrected away, the stake's report_mt withdrawn, or a run that fails the
+    posting check appends an invalidation); scores/scored_utah_ens.csv holds the latest.
 
 Utah Snow Ensemble family means (Dec 18 2026; Aybars: grade the GEFS and ECMWF family means read from the plume
 images, Alta first; the same day, all seven sites of utah_fam_read.SITES: Alta, Jackson Hole's Rendezvous Bowl and
@@ -450,8 +518,8 @@ pooled rows above.
     families got the visible line's value), the row carries flag "overlap" and is scored like the others; the card
     counts them. Such a row's two families are not independent readings.
   Everything else is the pooled rows' rule, by the same functions: window and the 2 h move to a stored step; the run
-    (00z of M - L, 16 h posting, missing run = no row, never an older one; a refused picture = no row, its reason
-    as the note); the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
+    (00z of M - L, missing run = no row, never an older one; a refused picture = no row, its reason as the note), but
+    WITHOUT the posting check: that a picture was up by 10:00 MT is assumed (IMPROVE.md, "Family-mean rows"); the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
     grades, all seven sites pooled in each slice as the system's own slices are (3"+, 6"+, 12"+ description only,
     leads 1, 2-3, 4-7 inside 3"+; slices on the mean or the report); every line a description, never a finding.
   Ledger: scores/utah_fam_ledger.csv (both sources; the pooled ledger's columns plus "flag"), the same append-only
@@ -461,7 +529,7 @@ Expert and outside-model rows (Aybars, Dec 17 2026: "Yes, and yes"; what each ro
 step 4, "Expert rows"). Rows in live/forecasts.csv whose source is one of EXPERT_SOURCES (opensnow, nws,
 steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
   - Water is never read or scored for them (blank or not), so they write nothing to ledger.csv, nbm_frozen.json or
-    scored.csv. System and blind rows keep today's rule: their water fields must be numbers.
+    scored.csv. System and blind rows need all three water numbers for a water score.
   - Snow is scored exactly as a system row is: same report source and stake, same error (forecast minus reported),
     same range hit, width and interval score, same report-morning and "verified report" rules, same snow ledger.
     What differs is what may be missing: a row needs snow_ml or at least one bound. Both bounds given: range hit,
@@ -498,10 +566,10 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     made on their issue day a line each under "every row"; the slices take both.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
-  - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
-    snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that breaks this,
-    has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the first row
-    with a key is the one scored).
+  - Ledger key: issued|site|start|end|source and the report mornings, as for every row. An expert or model row must
+    set start..end = snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that
+    breaks this, has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the
+    first row with a key is the one scored).
   - A source outside KNOWN_SOURCES (system, blind and the sources above; blank = system), e.g. a mistyped
     "OpenSnow", is never guessed into ours or an expert's: it is listed unscorable in the water and snow sections
     and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
@@ -766,12 +834,113 @@ def unknown_source(r):
     return f"unknown source {source_of(r)!r} (known: {', '.join(KNOWN_SOURCES)}); not scored"
 
 
+def fcst_points(main_dir):
+    """{site: "lat lon"} of the sites whose NBM and NWS forecasts moved to the resort (header, "Forecast point")."""
+    try:
+        sites = json.loads((main_dir / "pipeline" / "flow.json").read_text())["sites"]
+    except Exception:
+        return {}
+    return {s["code"]: point_text({"point": s["fcst_point"]}) for s in sites if s.get("fcst_point")}
+
+
+def point_text(stored):
+    """The point a stored NBM or NWS site was read at, "lat lon"; "" when it names none (the plume site)."""
+    p = (stored or {}).get("point")
+    return f"{p['lat']} {p['lon']}" if p else ""
+
+
+def old_point(points, site, text):
+    """True if a value read at `text` (point_text) is from before the site's forecast point moved."""
+    return site in points and (text or "") != points[site]
+
+
+def nws_old_point(points, r):
+    m = re.search(r"; point (\S+ \S+);", r.get("note") or "")
+    return source_of(r) == "nws" and old_point(points, r["site"], m and m[1])
+
+
+def plume_points(main_dir):
+    """{site: "lat lon"} of the plume site of each site in fcst_points: where its gauge_check is read."""
+    try:
+        sites = json.loads((main_dir / "pipeline" / "flow.json").read_text())["sites"]
+    except Exception:
+        return {}
+    return {s["code"]: point_text({"point": s}) for s in sites if s.get("fcst_point")}
+
+
+def water_read(site):
+    """The part of a stored NBM site that water is scored on: its gauge_check where the run has the key (null = no
+    value, never the resort's), else the site itself."""
+    return (site["gauge_check"] or {}) if "gauge_check" in site else site
+
+
+def by_point(paired, cell):
+    """An NBM cell: cell(rows at the current point), then the gauge-check (water only) and old-point rows, each apart.
+    Never one mean over two of them."""
+    old = [x for x in paired if x.get("nbm_old_point")]
+    gauge = [x for x in paired if x.get("nbm_gauge_check")]
+    new = [x for x in paired if not x.get("nbm_old_point") and not x.get("nbm_gauge_check")]
+    parts = [cell(new)] if new else [] if gauge else ["no NBM pairs"]
+    return "; ".join(parts + ([f"at the plume site (gauge check): {cell(gauge)}"] if gauge else [])
+                     + ([f"at the old NBM point: {cell(old)}"] if old else []))
+
+
+def gauge_check_lines(xs):
+    """The legend for by_point's gauge-check part; nothing when no row has one."""
+    g = [x for x in xs if x.get("nbm_gauge_check")]
+    return ["", f"Gauge check: {len(g)} row(s) at {', '.join(sorted({x['site'] for x in g}))} are compared with NBM water read at "
+            "the plume site, where RRFS and HRRR are read, not at the resort. The resort read's water is beside it under "
+            "\"NBM water at two points\"; NBM snow is always the resort read."] if g else []
+
+
+def old_point_lines(xs):
+    """The legend for by_point's second part; nothing when no row has one."""
+    old = [x for x in xs if x.get("nbm_old_point")]
+    return ["", f"Old NBM point: {len(old)} row(s) at {', '.join(sorted({x['site'] for x in old}))} have an NBM value read at "
+            "the plume site, 6 to 8 km from the resort, before the lane moved to the resort (`pipeline/flow.json` "
+            "`fcst_point`). They are compared apart, never averaged with the rest."] if old else []
+
+
 def d(s):
     return dt.date.fromisoformat(s.strip())
 
 
 def key_of(r):
+    """The water ledger's key; snow adds the report mornings (snow_key)."""
     return "|".join(r[k] for k in ("issued", "site", "start", "end", "source"))
+
+
+def snow_key(r, first, last):
+    return f"{key_of(r)}|{first}|{last}"
+
+
+def snow_entry_key(e):
+    """A stored snow ledger entry's snow_key. One written before the mornings were in the key gets them from its own
+    columns; the file is not touched."""
+    tail = f"|{e.get('snow_from') or ''}|{e.get('snow_to') or ''}"
+    return e["key"] if e["key"].endswith(tail) else e["key"] + tail
+
+
+def unreadable(r):
+    """Why nothing on this row can be scored, or None (header, "Rows that can't be read")."""
+    if not r["site"].strip():
+        return "site is blank"
+    for k in ("issued", "start", "end"):
+        try:
+            d(r[k])
+        except ValueError:
+            return f"{k} {r[k]!r} is not a date"
+    return "start is after end" if d(r["start"]) > d(r["end"]) else None
+
+
+def not_numbers(r, fields):
+    """The fields that hold no usable amount, as text: 'water_ml blank, water_lo 'x' not an amount'. Empty when all do."""
+    return ", ".join(f"{k} {r[k]!r} not an amount" if (r.get(k) or "").strip() else f"{k} blank"
+                     for k in fields if num(r.get(k)) is None)
+
+
+def revision_note(i, revs):
+    return "same-day revision, not counted: " if i in revs else ""
 
 
 def call_key(r):
@@ -869,6 +1038,13 @@ def issued_snapshot(rec):
     return stem if isinstance(stem, str) and len(stem) == 12 and stem.isdigit() else None
 
 
+def snapshot_point(flow_dir, stem, site, read=lambda x: x):
+    """{"point": "lat lon"} of a site in a stored NBM run, or {} (header, "Forecast point"): frozen with its value.
+    read = water_read for a water value."""
+    text = point_text(read(json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())["sites"][site]))
+    return {"point": text} if text else {}
+
+
 def nbm_for(row, flow_dir, rec):
     """Return (value, method, snapshot) or None. Never substitute another run."""
     stem = issued_snapshot(rec)
@@ -878,7 +1054,7 @@ def nbm_for(row, flow_dir, rec):
         data = json.loads((flow_dir / "runs" / "nbm" / f"{stem}.json").read_text())
     except Exception:
         return None
-    site = (data.get("sites", {}).get(row["site"]) or {})
+    site = water_read(data.get("sites", {}).get(row["site"]) or {})
     start, end = d(row["start"]), d(row["end"])
     hw = site.get("hourly_water")
     if hw and hw.get("in"):
@@ -1143,9 +1319,10 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
     ledger_p = obs_dir / "scores" / "snow_ledger.csv"
     upgrade_header(ledger_p, SNOW_LEDGER)
-    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    latest = {snow_entry_key(e): e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     revs = same_day_revisions(rows)
+    points = fcst_points(main_dir)
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
         if is_shadow(r):   # its own block, against the headline (header, "Jackson Hole headline shadow")
@@ -1160,9 +1337,11 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
         if ml is None and not (compare and (lo_ is not None or hi_ is not None)):
             if compare:
                 unscorable.append((r, "no snow number (snow_ml, snow_lo or snow_hi)"))
+            elif any((r.get(k) or "").strip() for k in ("snow_ml", "snow_lo", "snow_hi")):
+                unscorable.append((r, f"{revision_note(i, revs)}no snow score: {not_numbers(r, ('snow_ml',))}"))
             continue
-        key = key_of(r)
         first, last, how = snow_window(r)
+        key = snow_key(r, first, last)
         if compare:   # header, "Expert and outside-model rows": explicit mornings, start..end = mornings, one key
             why = None
             if d(r["issued"]) < EXPERT_START:
@@ -1191,10 +1370,14 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
             windows.append({"_i": i, "key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
                             "snow_from": first, "snow_to": last})
         rec = issue_record(main_dir, r["issued"])
-        if key not in frozen:
+        mornings = (first.isoformat(), last.isoformat())
+        nb = next((f for f in (frozen.get(key), frozen.get(key_of(r)))   # the second: frozen under the older key
+                   if f and (f.get("from"), f.get("to")) == mornings), None)
+        if nb is None:
             v = nbm_snow_for(r, flow_dir, rec, first, last)
             if v is not None:
-                frozen[key] = {"value": v[0], "snapshot": v[1], "from": first.isoformat(), "to": last.isoformat()}
+                nb = frozen[key] = {"value": v[0], "snapshot": v[1], "from": mornings[0], "to": mornings[1],
+                                    **snapshot_point(flow_dir, v[1], r["site"])}
         if not resort:
             if i not in revs:
                 unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
@@ -1204,10 +1387,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
             obs, daily, prov, reason = snow_obs(resort, reported, first, last)
         prev = latest.get(key)
         live = prev is not None and prev["obs_snow"] not in (None, "")   # the latest entry is a score, not an invalidation
-        # NBM snow counts only while the frozen value still names the snapshot in the issue record and
-        # the same mornings (checked on every read, like the water baseline).
-        nb = frozen.get(key) or {}
-        if not nb or nb.get("snapshot") != issued_snapshot(rec) or (nb.get("from"), nb.get("to")) != (first.isoformat(), last.isoformat()):
+        # NBM snow counts only while the frozen value still names the snapshot in the issue record (and, above,
+        # the same mornings): checked on every read, like the water baseline.
+        if nb is None or nb.get("snapshot") != issued_snapshot(rec):
             nb = {}
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
                 "issued": r["issued"], "site": r["site"], "resort": resort,
@@ -1219,13 +1401,12 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
         pw_s = json.dumps(pw_daily, separators=(",", ":"), sort_keys=True) if pw is not None else ""
         if obs is not None and (not live or prev["daily"] != daily_s or prev["provenance"] != prov_s
                                 or (prev.get("pw_daily") or "") != pw_s
-                                or prev["resort"] != resort
-                                or (prev["snow_from"], prev["snow_to"]) != (first.isoformat(), last.isoformat())):
+                                or prev["resort"] != resort):
             entry = {**base, "revision": 0 if prev is None else int(prev["revision"]) + 1, "obs_snow": obs,
                      "daily": daily_s, "provenance": prov_s,
                      "nbm_snow": nb.get("value"), "nbm_snapshot": nb.get("snapshot"),
                      "obs_pw": "" if pw is None else pw, "pw_daily": pw_s,
-                     "reason": "first score" if prev is None else ("restored" if not live else "report, provenance, plot water, resort or mornings changed")}
+                     "reason": "first score" if prev is None else ("restored" if not live else "report, provenance, plot water or resort changed")}
             new_entries.append(entry)
             latest[key] = prev = entry
             live = True
@@ -1277,6 +1458,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
             "width": round(hi - lo, 1) if ranged else None,
             "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
             "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1),
+            "nbm_old_point": nbm is not None and old_point(points, r["site"], nb.get("point")),
+            "nws_old_point": nws_old_point(points, r),
             "water": water_note(water_by_i.get(i), ml - o) if ranged and not hit and not compare else "",
             "obs_pw": opw, "obs_ratio": ratio(o, opw), "obs_density": round(100 * opw / o, 1) if opw is not None and o > 0 else None,
             "pw_ranged": pw_ranged, "pw_counted": pw_counted, "pw_hit": pw_hit, "pw_err": pw_err,
@@ -1295,7 +1478,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
     cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "verified", "counted",
                      "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
                      "nbm_err", "water", "other", "pw_ml", "pw_lo", "pw_hi", "obs_pw", "obs_density", "obs_ratio",
-                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS + ["same_day_revision"]
+                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS + ["same_day_revision", "nbm_old_point"]
     with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -1379,11 +1562,14 @@ def storm_ids(rows):
 
 def nbm_cell(xs, closer="we're closer"):
     """The 'vs NBM' cell: mean abs err on the NBM-paired rows, who is closer, ties."""
-    paired = [x for x in xs if x["nbm_err"] is not None]
+    return by_point([x for x in xs if x["nbm_err"] is not None], lambda ys: _nbm_cell(ys, closer))
+
+
+def _nbm_cell(paired, closer):
     tied = sum(1 for x in paired if abs(x['err']) == abs(x['nbm_err']))   # equal errors: neither is closer
     return (f"{st.mean(abs(x['err']) for x in paired):.1f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.1f} "
             f"(n={len(paired)}, {closer} in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))}"
-            + (f", tied {tied}" if tied else "") + ")" if paired else "no NBM pairs")
+            + (f", tied {tied}" if tied else "") + ")")
 
 
 def snow_stats(xs):
@@ -1496,6 +1682,47 @@ def revision_lines(scored, revs, rows):
             f"| {len(pairs)} | {k} | {'thin: counts only' if thin else 'description'} | " + " | ".join(cells) + " |"]
 
 
+MOVED_IN, MOVED_SHARE = 1.0, 0.20   # both at once = we moved off the NBM (header, "Moved away from NBM")
+MOVED_THIN = 20                     # moved rows; under it counts only (DECISIONS.md, Dec 22)
+
+
+def moved_off_nbm(x):
+    diff = round(abs(num(x["snow_ml"]) - x["nbm_snow"]), 6)   # 6: float noise only
+    return diff >= MOVED_IN and diff >= round(MOVED_SHARE * x["nbm_snow"], 6)
+
+
+def moved_lines(sysrows):
+    """Did moving off the NBM's snow land closer? Counted system rows in, counts out (header, "Moved away from NBM")."""
+    paired = [x for x in sysrows if x["nbm_err"] is not None]
+    new, old = [x for x in paired if not x["nbm_old_point"]], [x for x in paired if x["nbm_old_point"]]
+    out = ["", "### Moved away from NBM (snow; definition: `pipeline/score_forecasts.py` header, \"Moved away from NBM\")",
+           "Rows in: the rows behind \"Us vs NBM snow\" on \"every row\" above (our counted rows, a call's first same-day row, with "
+           f"an NBM snow number). Moved = our most likely differs from the NBM's by {MOVED_IN:g}\" or more and by {MOVED_SHARE:.0%} or more "
+           f"of the NBM's value (NBM 0: by {MOVED_IN:g}\" or more); the difference is not rounded. Up = ours is higher. Closer, farther, "
+           "tied: moved rows only, our miss against the NBM's, each to 0.1\". The lead lines are a description."]
+    if not paired:
+        return out + ["", "No counted row with an NBM snow number yet."]
+
+    def split(xs):
+        mv = [x for x in xs if moved_off_nbm(x)]
+        up = sum(1 for x in mv if num(x["snow_ml"]) > x["nbm_snow"])
+        closer = sum(1 for x in mv if abs(x["err"]) < abs(x["nbm_err"]))
+        farther = sum(1 for x in mv if abs(x["err"]) > abs(x["nbm_err"]))
+        return len(xs), len(xs) - len(mv), len(mv), up, len(mv) - up, closer, farther, len(mv) - closer - farther
+    groups = [("All, current NBM point", new)]
+    groups += [(f"All, {name}", [x for x in new if lead_slice(x["lead"]) == name]) for name, _, _ in SLICE_LEADS]
+    rest = [x for x in new if lead_slice(x["lead"]) is None]
+    groups += ([("All, lead 0 or 8+", rest)] if rest else []) + ([("Old NBM point (apart)", old)] if old else [])
+    out += ["", "| Rows in | With an NBM number | Stayed | Moved | Moved up | Moved down | Closer | Farther | Tied |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    out += [f"| {name} | " + " | ".join(map(str, split(xs))) + " |" for name, xs in groups]
+    _, _, n, _, _, closer, farther, tied = split(new)
+    if n < MOVED_THIN:
+        return out + ["", f"Fewer than {MOVED_THIN} moved rows at the current NBM point: counts only, no rate is given yet."]
+    return out + ["", f"Of {n} moved rows: closer {closer} ({closer / n:.0%}), farther {farther} ({farther / n:.0%}), tied {tied} "
+                  f"({tied / n:.0%}). A description, not a finding: rows of one storm are not independent."]
+
+
 def snow_section(scored, waiting, unscorable, windows=(), rows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
@@ -1569,6 +1796,8 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=()):
     out += version_lines(scored)
     out += revision_lines(scored, same_day_revisions(rows), rows)
     ours = [x for x in scored if not is_compare(x)]   # the tables below are our rows (system and blind) only
+    out += old_point_lines([x for x in scored if x["nbm_err"] is not None])
+    out += moved_lines(sysrows)
     compare = ([x for x in scored if is_compare(x)], [w for w in waiting if is_compare(w[0])],
                [u for u in unscorable if is_compare(u[0])])
     waiting = [w for w in waiting if not is_compare(w[0])]
@@ -1583,7 +1812,7 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=()):
             tag = "" if x["verified"] else f" ({x['provenance']}: shown, not counted)"
             pwt = plot_water_text(x)
             out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
-                       f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | "
+                       f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']}{' (old point)' if x['nbm_old_point'] else ''} | {hit} | "
                        f"{pwt} | {x['water'] or '—'} |")
     late = [(r, resort, a, b, why) for r, resort, a, b, why in waiting if why]
     if late:
@@ -1614,8 +1843,9 @@ def compare_cells(xs):
     pt = (f"n={len(pr)}: {_m(pr, lambda x: abs(x['err']))} vs ours {_m(pr, lambda x: abs(x['pair_err']))}; "
           f"they're closer in {sum(1 for x in pr if abs(x['err']) < abs(x['pair_err']))}, "
           f"we're closer in {sum(1 for x in pr if abs(x['pair_err']) < abs(x['err']))}") if pr else "no pairs"
-    nt = (f"n={len(nb)}: {_m(nb, lambda x: abs(x['err']))} vs NBM {_m(nb, lambda x: abs(x['nbm_err']))}; "
-          f"closer than NBM in {sum(1 for x in nb if abs(x['err']) < abs(x['nbm_err']))}") if nb else "no NBM pairs"
+    nt = by_point(nb, lambda ys: (
+        f"n={len(ys)}: {_m(ys, lambda x: abs(x['err']))} vs NBM {_m(ys, lambda x: abs(x['nbm_err']))}; "
+        f"closer than NBM in {sum(1 for x in ys if abs(x['err']) < abs(x['nbm_err']))}"))
     return [rng, _m(two, lambda x: x['width']), _m(two, lambda x: x['iscore']), held,
             _m(e, lambda x: abs(x['err'])) + en, _m(e, lambda x: x['err'], '{:+.1f}') + en, pt, nt]
 
@@ -1688,15 +1918,25 @@ def compare_lines(scored, waiting, unscorable):
                 out += ["", f"Rebuilt by `pipeline/nws_rows.py` after their issue day, as of the brief's issue, from grids fetched by "
                         f"then: {sum(map(is_rebuilt, xs))} of the {len(xs)} counted, {sum(map(is_rebuilt, w))} of the "
                         f"{len(w)} waiting."]
+            old = [x for x in xs if x["nws_old_point"]]
+            if old:
+                out += ["", f"Read at the old point: {len(old)} of the {len(xs)} counted (Copper, A-Basin and Winter Park read at the "
+                        "plume site, 6 to 8 km from the resort, before the lane moved to the resort). They are in \"every row\" and the "
+                        "slices, on their own line, and apart by site."]
             if not xs:
                 continue
             out += head + [compare_block("every row", xs)]
+            if old:
+                out += [compare_block("read at the old point", old),
+                        compare_block("every row but those", [x for x in xs if not x["nws_old_point"]])]
             if any(map(is_rebuilt, xs)):
                 out += [compare_block("rebuilt as of issue", [x for x in xs if is_rebuilt(x)]),
                         compare_block("made on the issue day", [x for x in xs if not is_rebuilt(x)])]
             for site in sorted({x["site"] for x in xs}):
-                ys = [x for x in xs if x["site"] == site]
-                out.append(compare_block(f"{site} ({ys[0]['resort']})", ys))
+                for was_old in (False, True):
+                    ys = [x for x in xs if x["site"] == site and x["nws_old_point"] == was_old]
+                    if ys:
+                        out.append(compare_block(f"{site} ({ys[0]['resort']}){', old point' if was_old else ''}", ys))
             out += [""] + compare_slices(xs)
         bad = [(r, why) for r, why in unscorable if source_of(r) in sources]
         if bad:
@@ -1744,6 +1984,30 @@ def shifted_lines(rows):
             "(labels shifted by missing empty pw commas?); their labels are not read until the row is fixed:** "
             + "; ".join(f"{r.get('issued')} {r.get('site')} ({', '.join(k for k in PW if (r.get(k) or '').strip())})"
                         for r in bad) + "."]
+
+
+def range_lines(rows):
+    """Rows that keep a score but whose range or mornings can't be read whole (header, "Rows that can't be read")."""
+    named = []
+    for r in rows:
+        if unknown_source(r) or (num(r.get("snow_ml")) is None and not is_compare(r)):   # listed unscorable, or no snow call
+            continue
+        given = [k for k in ("snow_ml", "snow_lo", "snow_hi") if (r.get(k) or "").strip()]
+        lo, hi = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        why = [x for x in [not_numbers(r, given)] if x]
+        if not is_compare(r):   # one bound is a normal expert row, and a reversed one is already listed
+            if len(given) == 2:
+                why.append("half a snow range")
+            if lo is not None and hi is not None and lo > hi:
+                why.append("snow_lo above snow_hi")
+            if ((r.get("snow_from") or "") + (r.get("snow_to") or "")).strip() and snow_window(r)[2] != "explicit":
+                why.append("snow_from..snow_to not two dates in order")
+        if why:
+            named.append(f"{r['issued']} {r['site']} {r['start']}..{r['end']} ({source_of(r)}): {', '.join(why)}")
+    if not named:
+        return []
+    return ["", f"**Log check: {len(named)} row(s) in `live/forecasts.csv` have a snow range or report mornings that can't be "
+            "read; one of ours is shown without a range and never counted:** " + "; ".join(named) + "."]
 
 
 def version_lines(scored):
@@ -2248,7 +2512,7 @@ def rrfs_notes(scored, built, notes, charts, store, pairs=None):
 # ---------------------------------------------------------------- HRRR rows and the same-day baseline (Dec 16 2026; header)
 HRRR_SCORER = "2026-12-16h1"
 HRRR_SOURCE = {"rrfs": "hrrr", "rrfs-model": "hrrr-model"}   # build_rrfs_rows' names -> HRRR's
-WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend")                 # scored against SNOTEL water; the rest against reports
+WATER_DAY_SOURCES = ("rrfs", "hrrr", "blend", "blend-resort") # scored against SNOTEL water; the rest against reports
 PAIR_SETS = (("water", "night-before", ("rrfs", "hrrr")),
              ("water", "night-before", ("rrfs", "hrrr", "blend")),
              ("water", "night-before", ("rrfs", "hrrr", "blend", "system")),
@@ -2289,9 +2553,10 @@ def _fetched_after(snapshot, cut):
         return False
 
 
-def blend_rows(runs_dir, sites, first_day, water_last):
+def blend_rows(runs_dir, sites, first_day, water_last, points=()):
     """Blend water rows for station days (header): (rows, notes), rows shaped like build_rrfs_rows'. Days from
-    first_day (or the first snapshot's, if later) to water_last."""
+    first_day (or the first snapshot's, if later) to water_last. A site in points whose snapshot has a gauge_check gives
+    two: blend (read there, at the plume site) and blend-resort (header, "Forecast point")."""
     folder = pathlib.Path(runs_dir) / "runs" / "nbm"
     snaps = []
     for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
@@ -2330,20 +2595,26 @@ def blend_rows(runs_dir, sites, first_day, water_last):
             read(f)
             for site in sites:
                 data = None if cache[f] is None else (cache[f].get("sites") or {})
-                hw = ((data or {}).get(site) or {}).get("hourly_water") or {}
                 if data is None:
                     notes.append(("blend", site, day, label, f"snapshot {f.stem}: unreadable"))
                     continue
-                if not hw.get("in"):
-                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: no hourly water for the site"))
-                    continue
-                t0 = dt.datetime.fromisoformat(hw["t0"].replace("Z", "+00:00"))
-                vals = [v for i, v in enumerate(hw["in"]) if s < t0 + dt.timedelta(hours=i) <= e]
-                if len(vals) != 24 or any(v is None for v in vals):
-                    notes.append(("blend", site, day, label, f"snapshot {f.stem}: {sum(v is not None for v in vals)} of 24 hours"))
-                    continue
-                rows.append({"source": "blend", "site": site, "day": day, "label": label, "run": f.stem, "s": s, "e": e,
-                             "value": round(sum(vals), 4), "members": "", "point": site})
+                own = data.get(site) or {}
+                at = point_text(own)
+                reads = [("blend", own, f"{site} at {at}" if site in points and at else site)]
+                if site in points and "gauge_check" in own:
+                    reads = [("blend", water_read(own), site), ("blend-resort",) + reads[0][1:]]
+                for source, read_, point in reads:
+                    hw = read_.get("hourly_water") or {}
+                    if not hw.get("in"):
+                        notes.append((source, site, day, label, f"snapshot {f.stem}: no hourly water for the site"))
+                        continue
+                    t0 = dt.datetime.fromisoformat(hw["t0"].replace("Z", "+00:00"))
+                    vals = [v for i, v in enumerate(hw["in"]) if s < t0 + dt.timedelta(hours=i) <= e]
+                    if len(vals) != 24 or any(v is None for v in vals):
+                        notes.append((source, site, day, label, f"snapshot {f.stem}: {sum(v is not None for v in vals)} of 24 hours"))
+                        continue
+                    rows.append({"source": source, "site": site, "day": day, "label": label, "run": f.stem, "s": s, "e": e,
+                                 "value": round(sum(vals), 4), "members": "", "point": point})
         day += dt.timedelta(1)
     return rows, notes
 
@@ -2446,18 +2717,60 @@ def score_hrrr(runs_dir, main_dir, obs_dir, water, site_of, src, last_day, now):
     else:
         first_day = None
     sites_blend = sorted(s for s in plume_sites if any(v == s for v in site_of.values()))
-    bbuilt, bnotes = blend_rows(runs_dir, sites_blend, first_day, last_day)
+    bbuilt, bnotes = blend_rows(runs_dir, sites_blend, first_day, last_day, fcst_points(main_dir))
     if not built and not bbuilt:
         return None
     sc = obs_dir / "scores"
     scored = ledger_day_rows(built, sc / "hrrr_ledger.csv", sc / "scored_hrrr.csv", water, site_of, src, main_dir,
                              now, HRRR_SCORER)
     # A chosen snapshot without a usable value ("snapshot <name>: ..." notes) supersedes any older one's score.
-    void = {"|".join(["blend", n[1], n[2].isoformat(), n[3]]): n[4] for n in bnotes if n[4].startswith("snapshot ")}
+    void = {"|".join([n[0], n[1], n[2].isoformat(), n[3]]): n[4] for n in bnotes if n[4].startswith("snapshot ")}
     bscored = ledger_day_rows(bbuilt, sc / "blend_day_ledger.csv", sc / "scored_blend_day.csv", water, site_of, src,
                               main_dir, now, HRRR_SCORER, void)
     return {"scored": scored, "built": built, "notes": notes, "pairs": hpairs, "store": store,
-            "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes}
+            "bscored": bscored, "bbuilt": bbuilt, "bnotes": bnotes, "reads": read_points(main_dir)}
+
+
+def read_points(main_dir):
+    """{site: (plume text, resort text)}: the name of each point a moved site's NBM is read at and its km to each gauge."""
+    try:
+        flow, obs = (json.loads((main_dir / "pipeline" / n).read_text())["sites"] for n in ("flow.json", "obs.json"))
+    except Exception:
+        return {}
+    gauges = {s["code"]: s["stations"] for s in obs}
+
+    def text(kind, p, site):
+        km = [f"{g['name']} {rrfs_km(p['lat'], p['lon'], g['lat'], g['lon']):.1f} km" for g in gauges.get(site, []) if g.get("lat")]
+        return f"{kind} ({p['name']}) | {', '.join(km) or 'not measured'}"
+    return {s["code"]: (text("plume site", s, s["code"]), text("resort", s["fcst_point"], s["code"]))
+            for s in flow if s.get("fcst_point")}
+
+
+def two_point_lines(bs, reads):
+    """NBM water at two points (header, "Gauge check"): station days with both reads of one snapshot, against the same
+    gauges. Nothing until there is one."""
+    resort = {(x["site"], x["day"], x["label"], x["run"]): x for x in bs if x["source"] == "blend-resort"}
+    if not resort:
+        return []
+    both = [(x, resort[k]) for x in bs if x["source"] == "blend" and x["point"] == x["site"]
+            for k in [(x["site"], x["day"], x["label"], x["run"])] if k in resort]
+    if not both:
+        return []
+    out = ["", "NBM water at two points, a parallel check and not a test: the same snapshot read at the plume site (the read "
+           "used above and in the pairing) and at the resort, each against the mean of the site's gauges on the same station "
+           "days. The nearer point differs by gauge.", "",
+           "| Site, run | Read at | Distance to its gauge(s) | Rows (days) | Mean abs err | Bias |", "|---|---|---|---|---|---|"]
+    for site in sorted({p["site"] for p, _ in both}):
+        for label in RRFS_LABELS:
+            xs = [b for b in both if b[0]["site"] == site and b[0]["label"] == label]
+            for i, where in enumerate(reads.get(site) or ("plume site | not measured", "resort | not measured")):
+                if xs:
+                    out.append("| {}, {} | {} | {} | {} | {} |".format(site, label, where, *rrfs_cell([b[i] for b in xs], 2)))
+    new = sorted((b for b in both if b[0]["label"] == "night-before"), key=lambda b: (b[0]["day"], b[0]["site"]))[-6:]
+    if new:
+        out += ["", "| Newest, night-before run | Site | NBM at the plume site | NBM at the resort | SNOTEL |", "|---|---|---|---|---|"]
+        out += [f"| {p['day']} | {p['site']} | {p['forecast']:.2f} | {r['forecast']:.2f} | {p['obs']:.2f} |" for p, r in new]
+    return out + [""]
 
 
 def system_day_calls(rows):
@@ -2539,15 +2852,20 @@ def hrrr_notes(h, rrfs, rows):
                 parts.append(f"{label} n={len(ys)} ({rrfs_days(ys)})" + (f" abs err {mae} bias {bias}" if isco and mae != "—" else ""))
             out.append(f"  - HRRR {srcname} {site}: " + ", ".join(parts) + f"; {txt}.")
         out += no_row_line(f"HRRR {srcname}", [x for x in h["notes"] if x[0] == srcname])
-    bs = h["bscored"]
-    out.append(f"- Blend (blend): rows built {len(h['bbuilt'])}, scored {len(bs)} ({rrfs_days(bs)}); read at the site's own "
-               "coordinates (Open-Meteo), cell not stored, so it takes the RRFS pair's co-location in the pairing.")
-    out += no_row_line("Blend blend", h["bnotes"])
+    bs = [x for x in h["bscored"] if x["source"] == "blend"]
+    plume = [x for x in bs if x["point"] == x["site"]]   # header, "Forecast point"
+    out.append(f"- Blend (blend): rows built {sum(1 for x in h['bbuilt'] if x['source'] == 'blend')}, scored {len(bs)} ({rrfs_days(bs)}); read at the site's own "
+               "coordinates (Open-Meteo), cell not stored, so it takes the RRFS pair's co-location in the pairing."
+               + (f" {len(bs) - len(plume)} of them read at the resort, not where RRFS and HRRR are: left out of the pairing."
+                  if len(bs) > len(plume) else ""))
+    for srcname in ("blend", "blend-resort"):
+        out += no_row_line(f"Blend {srcname}", [n for n in h["bnotes"] if n[0] == srcname])
+    out += two_point_lines(h["bscored"], h.get("reads") or {})
     if rrfs:
         by = {"rrfs": [x for x in rrfs[0] if x["source"] == "rrfs"],
               "rrfs-model": [x for x in rrfs[0] if x["source"] == "rrfs-model"],
               "hrrr": [x for x in scored if x["source"] == "hrrr"],
-              "hrrr-model": [x for x in scored if x["source"] == "hrrr-model"], "blend": bs}
+              "hrrr-model": [x for x in scored if x["source"] == "hrrr-model"], "blend": plume}
         res = paired(PAIR_SETS, by, system_day_calls(rows), rrfs[5])
         out += ["", "| Same site-days (co-located RRFS pairs; one observation per site-day) | Member | Rows (days) | "
                 "Mean abs err | Bias |", "|---|---|---|---|---|"]
@@ -2562,13 +2880,17 @@ def hrrr_notes(h, rrfs, rows):
 
 
 # ---------------------------------------------------------------- Utah Snow Ensemble rows (Dec 17 2026; header)
-UTAH_SCORER = "2026-12-18u2"
+UTAH_SCORER = "2026-12-22u3"
 UTAH_SOURCE = "utah-ens"
 UTAH_NAME = "model: Utah Snow Ensemble"
 UTAH_SITES = {"alta": "CLN"}                  # utah/<name>/ on runs-<season> -> site code (keep_runs.TEXT_SITES)
 UTAH_STATS = ("P10", "P50", "P90")            # recorded only, most likely (proxy), recorded only (header)
 UTAH_CYCLE_H = 12                             # 00z and 12z runs
-UTAH_POST_H = 16                              # deemed posting delay after the run start (header, "Which run")
+UTAH_POST_H = 16                              # names the run for an issue time (header); not a posting time
+UTAH_POSTS = "alta-text"                      # the text page's product name in plumes publish-times.csv
+UTAH_BOUNDS = pathlib.Path(__file__).resolve().parent / "utah_post_bounds.csv"
+UTAH_LATE, UTAH_UNSHOWN, UTAH_UNREAD = UTAH_DROPS = (       # the posting check's reasons (header)
+    "posted late", "not shown to be posted by the issue time", "posting log unreadable")
 UTAH_ISSUE = dt.time(10, 0)                   # MT on the issue date: the morning scan's clock
 UTAH_LEADS = tuple(range(1, 8))               # the PR 51 lead slices' days; nothing else is built
 UTAH_STEP_H = 6                               # the text table's step (00/06/12/18Z)
@@ -2614,6 +2936,52 @@ def utah_run_for(issue):
     r = latest.replace(minute=0, second=0, microsecond=0)
     r -= dt.timedelta(hours=r.hour % UTAH_CYCLE_H)
     return r
+
+
+def load_posts(log_p, bounds_p=None):
+    """{"log": {run: (Last-Modified, first fetch)}, "bounds": {run: latest possible posting}, "problems": [str]}, times
+    UTC or None. A file that is missing or can't be read is a problem, never an exception (header, "Posting check")."""
+    def when(x):
+        try:
+            t = dt.datetime.fromisoformat((x or "").strip().replace("Z", "+00:00"))
+            return t.astimezone(UTC) if t.tzinfo else None
+        except ValueError:
+            return None
+
+    def table(p, cols):
+        with open(p, newline="") as f:
+            r = csv.DictReader(x for x in f if not x.startswith("#"))
+            if not set(cols) <= set(r.fieldnames or []):
+                raise ValueError("columns missing")
+            return list(r)
+
+    out = {"log": {}, "bounds": {}, "problems": []}
+    try:
+        for r in table(log_p or "", ("product", "run", "first_last_modified", "first_fetched")):
+            if r["product"] == UTAH_POSTS:
+                out["log"].setdefault(r["run"], (when(r["first_last_modified"]), when(r["first_fetched"])))
+    except Exception as e:
+        out["problems"].append(f"plumes publish-times.csv ({type(e).__name__})")
+    try:
+        out["bounds"] = {r["run"]: when(r["latest_utc"]) for r in table(bounds_p or UTAH_BOUNDS, ("run", "latest_utc"))}
+    except Exception as e:
+        out["problems"].append(f"utah_post_bounds.csv ({type(e).__name__})")
+    return out
+
+
+def utah_unposted(run, issue, posts):
+    """None if the run is shown to have been posted by the issue instant, else one of UTAH_DROPS (header)."""
+    if run in posts["log"]:
+        lm, fetched = posts["log"][run]
+        if lm and lm < rrfs_run_time(run):
+            lm = None
+        if any(t and t <= issue for t in (lm, fetched)):
+            return None
+        return UTAH_LATE if lm else UTAH_UNSHOWN
+    latest = posts["bounds"].get(run)
+    if latest and latest <= issue:
+        return None
+    return UTAH_UNREAD if posts["problems"] else UTAH_UNSHOWN
 
 
 def utah_window(morning, hhmm):
@@ -2673,9 +3041,10 @@ def utah_nbm(snaps, read, site, morning, issue):
     return v, f.stem, None
 
 
-def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
+def build_utah_rows(store, runs_dir, clocks, snow_last, value=None, posts=None):
     """(rows, notes): one row per site, report morning and lead (header). notes: (site, morning, lead, reason).
-    value(rec, run_t, s, e) -> ({"P10", "P50", "P90"[, "flag"]}, reason): utah_value unless given (family means)."""
+    value(rec, run_t, s, e) -> ({"P10", "P50", "P90"[, "flag"]}, reason): utah_value unless given (family means).
+    posts: load_posts' times for the posting check; None = not checked (family means)."""
     value = value or utah_value
     folder = pathlib.Path(runs_dir) / "runs" / "nbm"
     snaps = []
@@ -2714,40 +3083,50 @@ def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
                     notes.append((site, day, lead, f"run {run}: " + ("before the archive's first run" if run < first_run
                                                                      else "not archived")))
                     continue
+                unposted = utah_unposted(run, issue, posts) if posts else None
+                if unposted:                     # before any value is looked at (header, "Posting check")
+                    notes.append((site, day, lead, f"run {run}: {unposted}"))
+                    continue
                 v, why2 = value(runs[run], run_t, s, e)
                 if v is None:
                     notes.append((site, day, lead, f"run {run}: {why2}"))
                     continue
                 nb, stem, _ = utah_nbm(snaps, read, site, day, issue)
+                at = "" if nb is None else point_text(read(folder / f"{stem}.json")["sites"][site])
                 rows.append({"site": site, "day": day, "lead": lead, "run": run, "s": s, "e": e, "shift": shift,
                              "lo": v["P10"], "ml": v["P50"], "hi": v["P90"], "nbm": nb, "nbm_snapshot": stem or "",
-                             "point": runs[run].get("point", ""), "flag": v.get("flag", "")})
+                             "nbm_point": at, "point": runs[run].get("point", ""), "flag": v.get("flag", "")})
             day += dt.timedelta(1)
     return rows, notes
 
 
-def score_utah(runs_dir, main_dir, obs_dir, now):
-    """Build, observe and ledger the Utah Snow Ensemble rows. Returns a dict, or None with no utah/ runs."""
+def score_utah(runs_dir, main_dir, obs_dir, now, posts_path=None, bounds_path=None):
+    """Build, observe and ledger the Utah Snow Ensemble rows. Returns a dict, or None with no utah/ runs.
+    posts_path: plumes publish-times.csv; without it only runs with a bound can be shown posted (header)."""
     store, bad = load_utah(runs_dir)
     if not any(store.values()):
         return None
     return score_utah_stores([(UTAH_SOURCE, store, utah_value)], bad, runs_dir, main_dir, obs_dir, now,
-                             "utah_ens_ledger.csv", "scored_utah_ens.csv", UTAH_LEDGER)
+                             "utah_ens_ledger.csv", "scored_utah_ens.csv", UTAH_LEDGER,
+                             load_posts(posts_path, bounds_path))
 
 
-def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name, scored_name, cols):
-    """Shared by the pooled rows and the family-mean rows: stores = [(source, store, value function)]."""
+def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name, scored_name, cols,
+                      posts=None):
+    """Shared by the pooled rows and the family-mean rows: stores = [(source, store, value function)]. posts: the
+    pooled rows' posting times (load_posts); None = no posting check (family means)."""
     today = now.astimezone(MT).date()
     snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
     resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
     built, notes, runs_n = [], [], {}
     for source, store, value in stores:
         store = {s: r for s, r in store.items() if s in resorts}
-        b, n = build_utah_rows(store, runs_dir, clocks, snow_last, value)
+        b, n = build_utah_rows(store, runs_dir, clocks, snow_last, value, posts)
         built += [{**r, "source": source} for r in b]
         notes += [(*x, source) for x in n]
         runs_n[source] = {s: len(r) for s, r in store.items()}
-    ledger_p = obs_dir / "scores" / ledger_name
+    ledger_p, points = obs_dir / "scores" / ledger_name, fcst_points(main_dir)
+    upgrade_header(ledger_p, cols)
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new, waiting = [], {}   # waiting rows by source, so each family table counts its own
     for r in built:
@@ -2763,6 +3142,8 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
                 "nbm_snapshot": r["nbm_snapshot"]}
         if "flag" in cols:
             base["flag"] = r["flag"]
+        if "nbm_point" in cols:
+            base["nbm_point"] = r["nbm_point"]
         if obs is not None:
             entry = {**base, "obs": obs, "obs_detail": json.dumps(prov, separators=(",", ":"), sort_keys=True),
                      "counted": verified_report(prov)}
@@ -2781,11 +3162,23 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             latest[key] = entry
         else:
             waiting[r["source"]] = waiting.get(r["source"], 0) + 1
-    for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
-        if prev["obs"] not in ("", None) and prev["site"] in clocks and not clocks[prev["site"]]:
+    withheld = set()   # posting log unreadable: not scored this run, ledger untouched (header)
+    for key, prev in list(latest.items()):   # no scored row without a report time, or for a run not shown posted
+        if prev["obs"] in ("", None):
+            continue
+        why = None
+        if prev["site"] in clocks and not clocks[prev["site"]]:
+            why = "no report time for this stake in obs.json (report_mt)"
+        elif posts:
+            unposted = utah_unposted(prev["run"], utah_issue(d(prev["day"]), int(prev["lead"])), posts)
+            if unposted == UTAH_UNREAD:
+                withheld.add(key)
+            elif unposted:
+                why = f"run {prev['run']} {unposted}"
+        if why:
             entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
                      "scorer": UTAH_SCORER, "obs": "", "obs_detail": "", "counted": "",
-                     "reason": "invalidated: no report time for this stake in obs.json (report_mt)"}
+                     "reason": f"invalidated: {why}"}
             new.append(entry)
             latest[key] = entry
     if new:
@@ -2797,7 +3190,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             w.writerows(new)
     scored = []
     for e in latest.values():
-        if e["obs"] in ("", None):
+        if e["obs"] in ("", None) or e["key"] in withheld:
             continue
         ml, o = float(e["forecast"]), float(e["obs"])
         nb = num(e["nbm"])
@@ -2805,7 +3198,8 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
         # no hit / width / interval score: dP10-dP90 is not a range (header)
         scored.append({**e, "snow_ml": ml, "lo": num(e["lo"]), "hi": num(e["hi"]), "obs_snow": o, "snow_from": day,
                        "snow_to": day, "lead": int(e["lead"]), "counted": str(e["counted"]) == "True",
-                       "err": round(ml - o, 1), "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1)})
+                       "err": round(ml - o, 1), "nbm": nb, "nbm_err": None if nb is None else round(nb - o, 1),
+                       "nbm_old_point": nb is not None and old_point(points, e["site"], e.get("nbm_point"))})
     scored.sort(key=lambda x: (x["site"], x["day"], x["lead"]))
     with (obs_dir / "scores" / scored_name).open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols + ["err", "nbm_err"], extrasaction="ignore")
@@ -2815,7 +3209,8 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
         notes = [x[:4] for x in notes]
         runs_n = runs_n[stores[0][0]]
         waiting = waiting.get(stores[0][0], 0)
-    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n}
+    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n,
+            "problems": posts["problems"] if posts else []}
 
 
 # ---------------------------------------------------------------- Utah Snow Ensemble family means (Dec 18 2026; header)
@@ -2891,7 +3286,7 @@ def score_utah_fam(runs_dir, main_dir, obs_dir, now):
     if not any(st_ for st_ in stores.values()) and not bad:
         return None
     return score_utah_stores([(src, stores[src], fam_value) for src in UTAH_FAM.values()], bad, runs_dir, main_dir,
-                             obs_dir, now, "utah_fam_ledger.csv", "scored_utah_fam.csv", UTAH_LEDGER + ["flag"])
+                             obs_dir, now, "utah_fam_ledger.csv", "scored_utah_fam.csv", UTAH_LEDGER + ["flag", "nbm_point"])
 
 
 def utah_section(u, fam=None):
@@ -2917,12 +3312,13 @@ def utah_section(u, fam=None):
                "for not falling. Most likely = the change in the "
                "family mean over the window, which is exactly that family's mean 24 h amount. No range. Rows where "
                "the two thick lines overlapped carry both families the visible line's value (flag \"overlap\"). Each "
-               "site against its own stake and report morning; runs and window as the pooled rows (" +
+               "site against its own stake and report morning; run and window as the pooled rows, except "
+               "that a picture was up by 10:00 MT is assumed, not checked (" +
                (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet") + " from each stake's report-time "
                "window, uncorrected; a stake with no stated report time has no rows); NBM and slices as the pooled "
                "rows, all sites pooled in each slice. Model rows, not our "
                f"forecasts: a description, never a finding. A slice under {SLICE_THIN} rows prints counts only; the "
-               f"{SLICE_HUGE:g}\"+ slice is never graded."]
+               f"{SLICE_HUGE:g}\"+ slice is never graded."] + old_point_lines(xs_all)
         out.append(f"Rows with an overlap step: {sum(1 for x in u['scored'] if x.get('flag') == 'overlap')} of "
                    f"{len(u['scored'])} scored ({sum(1 for x in xs_all if x.get('flag') == 'overlap')} of "
                    f"{len(xs_all)} counted). Counted by site: "
@@ -2934,12 +3330,18 @@ def utah_section(u, fam=None):
            "likely = the change in the cumulative median over the window, a proxy for the median 24 h amount, not "
            "that median. No range is graded: P10-P90 changes are not an 80% interval (they can cross), so range hit, "
            "width and interval score are withheld. Scored against Alta's report (the Collins plot) for one morning, at "
-           "each lead 1-7 from the 00z run of the issue date (issue 10:00 MT; that the run is on screen by then is "
-           "assumed, its text page's posting time is not logged). The ensemble's 24 h is 12Z to 12Z: "
+           "each lead 1-7 from the 00z run of the issue date, only if that run is shown to have been posted by the issue "
+           "time, 10:00 MT (else the pair is dropped, never given an older run). The ensemble's 24 h is 12Z to 12Z: "
            + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet")
            + " from the stake's 04:00 MST window, uncorrected. NBM: the Blend snapshot fetched by 10:00 MT that day, "
            "its 24 h to 06:00 MT (approx.). Model rows, not our forecasts: a description, never a finding. "
            f"A slice under {SLICE_THIN} rows prints counts only; the {SLICE_HUGE:g}\"+ slice is never graded."]
+    drops = {w: sum(1 for x in u["notes"] if x[3].endswith(": " + w)) for w in UTAH_DROPS}
+    out.append("Dropped by the posting check (one per morning and lead, with or without a report): "
+               + "; ".join(f"{n} {w}" for w, n in drops.items()) + "."
+               + (" COULD NOT READ " + ", ".join(u["problems"]) + ": every row this leaves undecided is out of this "
+                  "run's counts; the ledger keeps it." if u.get("problems") else ""))
+    u = {**u, "notes": [x for x in u["notes"] if not x[3].endswith(tuple(": " + w for w in UTAH_DROPS))]}
     return utah_table(u, xs_all, out, name, stat, "the ensemble is closer")
 
 
@@ -3556,16 +3958,20 @@ def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
     runs_dir = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None   # RRFS rows (Dec 16)
+    posts_path = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] else None   # plumes publish-times.csv (Dec 22)
     now = dt.datetime.now(dt.timezone.utc)
     log = main_dir / "live" / "forecasts.csv"
     rows = []
     if log.exists():
         with log.open() as f:
             for r in csv.DictReader(line for line in f if not line.startswith("#")):
-                if r.get("site") and r.get("start"):
+                r = {k: "" if v is None else v for k, v in r.items()}   # a short row's missing fields read as blank
+                if any(str(v).strip() for v in r.values()):
                     rows.append(r)
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
+    broken = [(r, unreadable(r)) for r in rows if unreadable(r)]   # named, never scored (header, "Rows that can't be read")
+    rows = [r for r in rows if not unreadable(r)]
 
     water, depth, site_of, src, last_day = load_obs(obs_dir)
     (obs_dir / "scores").mkdir(parents=True, exist_ok=True)
@@ -3580,22 +3986,26 @@ def main():
     latest = {}
     for e in ledger:
         latest[e["key"]] = e
-    new_entries = []
+    new_entries, points, plumes = [], fcst_points(main_dir), plume_points(main_dir)
 
     revs = same_day_revisions(rows)   # later rows for one call: scored, never counted (header, "Same-day revisions")
-    scored, pending, unscorable = [], 0, []
+    scored, pending, unscorable, bad_revs = [], 0, [b for b in broken if not is_compare(b[0])], []
     for i, r in enumerate(rows):
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
             continue
         if unknown_source(r):   # a mistyped source must not take every score down (PR 64 review)
             unscorable.append((r, unknown_source(r)))
             continue
+        no_water = not_numbers(r, ("water_ml", "water_lo", "water_hi"))
+        if no_water:   # no water score; its snow is scored below as usual (header, "Rows that can't be read")
+            (bad_revs if i in revs else unscorable).append((r, f"{revision_note(i, revs)}no water score: {no_water}"))
+            continue
         key = key_of(r)
         rec = issue_record(main_dir, r["issued"])
         if key not in frozen:
             v = nbm_for(r, flow_dir, rec)
             if v is not None:
-                frozen[key] = {"value": v[0], "method": v[1], "snapshot": v[2]}
+                frozen[key] = {"value": v[0], "method": v[1], "snapshot": v[2], **snapshot_point(flow_dir, v[2], r["site"], water_read)}
         start, end = d(r["start"]), d(r["end"])
         stations = ((rec or {}).get("snotel") or {}).get(r["site"]) or sorted(
             t for t, s in site_of.items() if s == r["site"])
@@ -3628,6 +4038,7 @@ def main():
         o = float(prev["obs_water"])
         nbm = None if prev.get("nbm") in (None, "") else float(prev["nbm"])
         method = prev.get("nbm_method") or ""
+        gauge = nbm is not None and r["site"] in plumes and nb.get("point") == plumes[r["site"]]
         # Older scorers could freeze a substitute. Keep the audit trail but exclude it.
         if method == "matched" and (not prev.get("nbm_snapshot") or prev["nbm_snapshot"] != issued_snapshot(rec)):
             method = "unverified"
@@ -3638,6 +4049,8 @@ def main():
             "iscore": round(interval_score(lo, hi, o), 2),
             "nbm": nbm, "nbm_method": method,
             "nbm_err": None if nbm is None else round(nbm - o, 2),
+            "nbm_old_point": nbm is not None and not gauge and old_point(points, r["site"], nb.get("point")),
+            "nbm_gauge_check": gauge,
             "obs_depth_gain": depth_gain(prev["stations"].split(), depth, start, end),
         })
 
@@ -3656,9 +4069,10 @@ def main():
     except Exception as e:  # the snow score must never take the water score down with it
         snow_scored, snow_waiting, snow_unscorable, snow_windows = [], [], [], []
         print(f"snow scoring failed: {e!r}")
+    snow_unscorable = broken + snow_unscorable
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
-                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision"]
+                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision", "nbm_old_point", "nbm_gauge_check"]
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -3701,7 +4115,7 @@ def main():
     utah = None
     if runs_dir:
         try:
-            utah = score_utah(runs_dir, main_dir, obs_dir, now)
+            utah = score_utah(runs_dir, main_dir, obs_dir, now, posts_path)
         except Exception as e:  # never takes the other scores down
             print(f"Utah Snow Ensemble scoring failed: {e!r}")
     fam = None
@@ -3720,11 +4134,11 @@ def main():
             snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
         except Exception as e:
             print(f"shadow scoring failed: {e!r}")
-    out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
+    out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading
     rev_txt = f", {len(revs)} of them same-day revisions, not in the counts that follow" if revs else ""
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
-           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
+           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows + [b[0] for b in broken] if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
            "Scored population: only the rows the brief logs (from Dec 17 2026 every site amount the brief gives; "
            "before that, most likely water ≥ 0.15\" or the site at WATCH, plus Winter Park, A-Basin and Copper "
@@ -3744,8 +4158,9 @@ def main():
             width = st.mean(x["width"] for x in xs)
             isc = st.mean(x["iscore"] for x in xs)
             paired = [x for x in xs if x["nbm_err"] is not None and x["nbm_method"] == "matched"]
-            nb = (f"{st.mean(abs(x['err']) for x in paired):.2f} vs NBM {st.mean(abs(x['nbm_err']) for x in paired):.2f} "
-                  f"(n={len(paired)}, we're closer in {sum(1 for x in paired if abs(x['err']) < abs(x['nbm_err']))})"
+            nb = (by_point(paired, lambda ys: (
+                f"{st.mean(abs(x['err']) for x in ys):.2f} vs NBM {st.mean(abs(x['nbm_err']) for x in ys):.2f} "
+                f"(n={len(ys)}, we're closer in {sum(1 for x in ys if abs(x['err']) < abs(x['nbm_err']))})"))
                   if paired else "no matched NBM pairs")
             storms = len(storms_of(xs, "_a", "_b"))
             return (f"| {title} | {n} ({storms} storms) | {pct(n, hits)} | {width:.2f} | {isc:.2f} | {mae:.2f} | "
@@ -3767,6 +4182,8 @@ def main():
         blind = [x for x in counted if x.get("source") == "blind"]
         if blind:
             out.append(block("Blind second forecaster", blind))
+        with_nbm = [x for x in counted if x["nbm_err"] is not None and x["nbm_method"] == "matched"]
+        out += old_point_lines(with_nbm) + gauge_check_lines(with_nbm)
         # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
         logged = [{"_i": i, "site": r["site"], "source": "system", "issued": r["issued"],
                    "_a": d(r["start"]), "_b": d(r["end"])} for i, r in enumerate(rows) if r.get("source", "system") in ("", "system")]
@@ -3778,12 +4195,12 @@ def main():
         out += ["", "### Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
-            nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}"
+            nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}{' (old point)' if x['nbm_old_point'] else ' (plume site)' if x['nbm_gauge_check'] else ''}"
             out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
                        f"| {x['obs_water']} | {nbt} | {'yes' if x['hit'] else 'no'} |")
-    if unscorable:
-        out += ["", "### Unscorable (window over, observations incomplete)"]
-        out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
+    if unscorable or bad_revs:
+        out += ["", "### Unscorable (window over and observations incomplete, or the row can't be read)"]
+        out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable + bad_revs]
     if rrfs:
         out += rrfs_notes(*rrfs)
     if hrrr:

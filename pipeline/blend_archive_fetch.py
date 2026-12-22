@@ -6,6 +6,10 @@ Moves forecast numbers only: no observations, no comparison with what fell, no s
 
   fetch  --product core|qmd|asnow --season 2023-24 [--months 2024-02,...] [--first YYYY-MM-DD] [--last YYYY-MM-DD]
          --data DIR --sites flow.json
+  fetch  --product asnow1h --cycles 00,12,18 (--season 2023-24 [--first/--last] | --first YYYY-MM-DD [--last ...])
+         [--max-lead 24] --data DIR --points research/nbm_points.json
+  size   --cycles ... --max-lead ... --points ... (the same date options) [--sample N]   (.idx files only, no GRIB)
+  points [--out FILE]      (writes research/nbm_points.json from hrrr_points.json and flow.json)
   readme --data DIR        (rewrites DIR/blend/README.md from the per-season stats and logs)
 --first/--last keep only the season's run-days in that date range (both ends included), for a trial week.
 
@@ -49,6 +53,28 @@ Every period not stored is counted by reason in <season>-missing.csv, never fill
 A day with every period at every site is `ok` (not logged); one with some is `partial`; one with none is a `gap`.
 A rerun skips days logged or complete.
 
+Product `asnow1h` (research/PLAN.md §10, "The same-time pull"): the same deterministic snowfall, 1 h periods only,
+(h-1, h) for h = 1..--max-lead (at most 36), from each cycle in --cycles, at every point of --points (a JSON list of
+{code, lat, lon}). `research/nbm_points.json` holds the points HRRR is read at (the resorts and the Collins stake,
+research/hrrr_points.json) and the eight plume-site points (pipeline/flow.json, own codes); `points` writes it and a test
+fails if it drifts from those two files. Record, header checks, units and missing reasons are asnow's. Cycles are kept
+apart and never stand in for each other. Differences from asnow:
+  files      DIR/blend/asnow1h/<CC>z/<season>.csv, -log.csv, -missing.csv, -stats.json. One folder deeper than the
+             other products on purpose: blend_score.grid_points reads every blend/*/*-stats.json and needs one site list.
+  dates      --season (Nov 1 to Apr 30, cut by --first/--last), or --first alone (--last defaults to today UTC). A day
+             outside Nov-Apr is filed under the season whose July-June year holds it. Runs not yet started are skipped.
+  rerun      only periods lacking a row at some point are asked for, so a complete run costs nothing, a missing one is
+             tried again on every call, and a larger --max-lead or a new point adds to what is stored. A retry never
+             removes a stored row. If nothing changed, no file is written (that call's requests are then not in stats).
+             A stored point whose coordinates changed in --points stops the call: old and new rows would mix.
+  exit code  1 after 5 failed runs in a row, or when every run attempted failed; else 0, failures as ::warning:: lines.
+What the .idx files show (Dec 22 2026): 00z, 06z, 12z and 18z list every period to f036 on three days read in each
+season, on every day of 2023-01-16 to 2023-02-03, on 2023-04-26 and from 2026-12-14. By f001 on every day of the six
+seasons (00z, 12z, 18z), absent runs are 2021-01-21 18z to 2021-01-23 00z and 2022-01-05 18z; 2020-12-11 18z and
+2021-01-17 18z are there with most files missing. A run short of later hours only would not show in that f001 count.
+`size` reads the .idx files of the selection (or of N evenly spaced days per season, scaled up to all of them) and prints
+the requests and bytes a fetch into an empty folder would take, .idx files included, and every period not listed.
+
 Output (under DIR/blend/<product>/): <season>.csv, <season>-log.csv (fallbacks and gaps),
 <season>-stats.json (requests, bytes, grid points; for asnow also rows and periods not stored, by reason),
 and for asnow <season>-missing.csv (one line per period not stored, with its reason). GRIB is never written to disk.
@@ -68,6 +94,7 @@ import time
 import urllib.error
 import urllib.request
 
+REPO = pathlib.Path(__file__).resolve().parent.parent
 BUCKET = "https://noaa-nbm-grib2-pds.s3.amazonaws.com"
 PRODUCTS = {
     # cycles in order of preference; leads are the end hours whose .idx files are read
@@ -75,6 +102,8 @@ PRODUCTS = {
     "qmd": {"cycles": ("06", "00"), "leads": tuple(range(24, 169, 6)), "acc_h": 24},
     # asnow: the 06z run only (no fallback); leads = the files read; periods of 1 h and 6 h (asnow_periods())
     "asnow": {"cycles": ("06",), "leads": tuple(range(1, 37)) + tuple(range(42, 169, 6)), "acc_h": None},
+    # asnow1h: cycles come from --cycles, leads from --max-lead (up to the last 1 h period, f036)
+    "asnow1h": {"cycles": (), "leads": tuple(range(1, 37)), "acc_h": 1},
 }
 PCTS = (10, 50, 90)
 COLUMNS = {
@@ -84,6 +113,7 @@ COLUMNS = {
     "asnow": ["run_date", "cycle_utc", "site", "lead_start_h", "lead_end_h", "period_h", "valid_start", "valid_end",
               "asnow", "units", "grid_km"],
 }
+COLUMNS["asnow1h"] = COLUMNS["asnow"]
 LOG_COLUMNS = ["run_date", "status", "cycle_utc", "detail"]
 ASNOW_LAST = 168
 MISSING_COLUMNS = ["run_date", "reason", "lead_start_h", "lead_end_h", "site"]
@@ -426,17 +456,20 @@ def asnow_decode(msg, run, a, b, grid):
     return _replay().decode_asnow(msg, run, a, b, grid)
 
 
-def fetch_asnow_day(client, day, grid, decoder=None):
-    """(status, cycle, detail, rows, missing) for one run-day from the 06z run alone. status: ok | partial | gap.
+def fetch_asnow_day(client, day, grid, decoder=None, cyc=None, periods=None):
+    """(status, cycle, detail, rows, missing) for one run-day from one run alone: 06z and all its periods (asnow), or
+    the cycle and periods given (asnow1h). status: ok | partial | gap.
     missing: [run_date, reason, lead_start_h, lead_end_h, site] for every period (and site) not stored."""
     rp = _replay()
     decoder = decoder or asnow_decode
-    cyc = PRODUCTS["asnow"]["cycles"][0]
+    cyc = cyc or PRODUCTS["asnow"]["cycles"][0]
     key = f"{day:%Y-%m-%d}"
     run = dt.datetime(day.year, day.month, day.day, int(cyc))
-    periods = asnow_periods()
-    files = PRODUCTS["asnow"]["leads"]
-    assert {b for _, b in periods} == set(files)
+    if periods is None:
+        periods, files = asnow_periods(), PRODUCTS["asnow"]["leads"]
+        assert {b for _, b in periods} == set(files)
+    else:
+        files = sorted({b for _, b in periods})
     futs = {client.pool.submit(client.get, file_path(day, cyc, "core", h) + ".idx"): h for h in files}
     idx, no_file = {}, set()
     for f in cf.as_completed(futs):
@@ -542,6 +575,250 @@ class AsnowStore:
             w.writerows(self.missing[d])
         self.missing_path.write_text(buf.getvalue())
         return paths + [self.missing_path]
+
+
+# ---------------------------------------------------------------- asnow1h: chosen cycles, 1 h periods, a points file
+def utcnow():
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+
+
+def hourly_periods(max_lead):
+    """The 1 h periods ending f001 to f<max_lead>; the same whatever the cycle."""
+    if not 1 <= max_lead <= PRODUCTS["asnow1h"]["leads"][-1]:
+        raise ValueError(f"max lead {max_lead}: NBM's 1 h snowfall ends at f036")
+    return tuple((h - 1, h) for h in range(1, max_lead + 1))
+
+
+def parse_cycles(text):
+    out = [c.strip() for c in text.split(",") if c.strip()]
+    if not out or len(set(out)) != len(out) or any(c not in {f"{h:02d}" for h in range(24)} for c in out):
+        raise ValueError(f"cycles {text!r}: want a comma list of different hours 00 to 23, two digits each")
+    return out
+
+
+def load_points(path):
+    pts = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    codes = [p["code"] for p in pts]
+    if not codes or len(set(codes)) != len(codes):
+        raise ValueError(f"{path}: no points, or a code listed twice")
+    return [{"code": p["code"], "lat": float(p["lat"]), "lon": float(p["lon"])} for p in pts]
+
+
+def build_points(hrrr, flow):
+    """The points list of research/nbm_points.json from its two homes: the resort and stake points of
+    research/hrrr_points.json, then the sites of pipeline/flow.json, codes and coordinates as they stand there."""
+    out = [{"code": p["code"], "lat": p["lat"], "lon": p["lon"], "name": p["name"], "src": "research/hrrr_points.json"}
+           for p in hrrr["points"] if p["kind"] in ("resort", "stake")]
+    return out + [{"code": s["code"], "lat": s["lat"], "lon": s["lon"], "name": s["name"], "src": "pipeline/flow.json"}
+                  for s in flow["sites"]]
+
+
+def points_text(points):
+    return "[\n" + ",\n".join(" " + json.dumps(p) for p in points) + "\n]\n"
+
+
+def season_of(day):
+    y = day.year if day.month >= 7 else day.year - 1
+    return f"{y}-{(y + 1) % 100:02d}"
+
+
+def select_runs(cycles, season="", first="", last="", months="", now=None):
+    """[(season, day, cycle)] in time order: the season's days or the plain range --first to --last (default today),
+    leaving out runs that have not started yet."""
+    now = now or utcnow()
+    lo = dt.date.fromisoformat(first) if first else dt.date.min
+    hi = min(dt.date.fromisoformat(last) if last else dt.date.max, now.date())
+    if season:
+        days = [d for d in season_days(season) if lo <= d <= hi]
+    elif first:
+        days = [lo + dt.timedelta(days=k) for k in range((hi - lo).days + 1)]
+    else:
+        raise ValueError("give --season, or --first for a plain date range")
+    keep = [m for m in months.split(",") if m]
+    return [(season or season_of(d), d, c) for d in days if not keep or d.strftime("%Y-%m") in keep
+            for c in sorted(cycles) if dt.datetime(d.year, d.month, d.day, int(c)) <= now]
+
+
+class Asnow1hStore(AsnowStore):
+    """One season and cycle of asnow1h. Rows merge by point and period, so a retry can only add."""
+
+    def __init__(self, data_dir, season, cyc, points):
+        super().__init__(data_dir, f"asnow1h/{cyc}z", season)
+        b = self.base
+        b.product = "asnow1h"
+        b.stats.update(product="asnow1h", cycle_utc=cyc)
+        self.cyc, self.codes, self.dirty = cyc, [p["code"] for p in points], False
+        have = b.stats.setdefault("points", {})
+        moved = [p["code"] for p in points if have.get(p["code"], [p["lat"], p["lon"]]) != [p["lat"], p["lon"]]]
+        if moved:
+            raise SystemExit(f"{b.stats_path}: stored at other coordinates: {', '.join(moved)}. Give the moved point a "
+                             "new code, or remove the season's files first")
+        have.update({p["code"]: [p["lat"], p["lon"]] for p in points})
+
+    def wanted(self, day, max_lead):
+        """The periods to ask for: those without a row at every point."""
+        have = {(r[2], int(r[3]), int(r[4])) for r in self.base.rows.get(f"{day:%Y-%m-%d}", [])}
+        return tuple((a, b) for a, b in hourly_periods(max_lead) if any((c, a, b) not in have for c in self.codes))
+
+    def merge(self, day, asked, rows, missing):
+        """Add one fetch of the periods `asked`. Returns (status, detail) of the run-day as it now stands."""
+        b, key = self.base, f"{day:%Y-%m-%d}"
+        before = (b.rows.get(key), self.missing.get(key), b.logrows.get(key))
+        by = {(int(r[4]), r[2]): r for r in b.rows.get(key, [])}
+        by.update({(int(r[4]), r[2]): r for r in rows})
+        out = [by[k] for k in sorted(by)]
+        if missing and missing[0][1] == "no_run":
+            # a run that is stored in part is there: the hours asked for have no file
+            miss = [[key, "no_file", str(x), str(y), ""] for x, y in asked] if out else missing
+        else:
+            miss = missing
+        if not (miss and miss[0][1] == "no_run"):
+            ends = {str(y) for _, y in asked}
+            miss = [m for m in self.missing.get(key, []) if m[1] != "no_run" and m[3] not in ends] + miss
+        miss = sorted((list(m) for m in miss), key=lambda m: (int(m[3] or 0), MISSING_REASONS.index(m[1]), m[4]))
+        counts = [(r, sum(m[1] == r for m in miss)) for r in MISSING_REASONS]
+        detail = "; ".join(f"{r} {n}" for r, n in counts if n)
+        status = "ok" if not miss else "partial" if out else "gap"
+        self.add(day, status, self.cyc if out else "", detail, out, miss)
+        self.dirty |= before != (b.rows.get(key), self.missing.get(key), b.logrows.get(key))
+        return status, detail
+
+
+def cmd_fetch_1h(a):
+    points, cycles = load_points(a.points), parse_cycles(a.cycles)
+    stores, todo = {}, []
+    for season, day, cyc in select_runs(cycles, a.season, a.first, a.last, a.months):
+        if (season, cyc) not in stores:
+            stores[(season, cyc)] = Asnow1hStore(a.data, season, cyc, points)
+        asked = stores[(season, cyc)].wanted(day, a.max_lead)
+        if asked:
+            todo.append((stores[(season, cyc)], day, cyc, asked))
+    print(f"asnow1h {','.join(cycles)} to f{a.max_lead:03d}, {len(points)} points: {len(todo)} runs to fetch", flush=True)
+    client, grid = Client(threads=a.threads), Grid(points)
+    rec = {"run": a.run_id, "started": utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+    recs, errors, consecutive, since_pub, tried = {}, [], 0, 0, 0
+
+    def flush():
+        paths = []
+        for s in stores.values():
+            if s.dirty:
+                paths += s.write()
+                s.dirty = False
+        if paths and a.publish:
+            publish(a.data, paths, f"Blend archive asnow1h {','.join(cycles)}z" + (f" (run {a.run_id})" if a.run_id else ""))
+
+    start = time.time()
+    for store, day, cyc, asked in todo:
+        if time.time() - start > a.max_minutes * 60:
+            print("::warning::time budget reached; asnow1h is incomplete (rerun resumes)")
+            break
+        t0, tried = time.time(), tried + 1
+        client.requests = client.bytes = 0
+        rows = None
+        try:
+            _, _, _, rows, missing = fetch_asnow_day(client, day, grid, cyc=cyc, periods=asked)
+            consecutive = 0
+        except Exception as e:  # nothing stored, so the next call tries it again
+            errors.append(f"{day} {cyc}z: {e}")
+            print(f"::warning::{day} {cyc}z: {e}", flush=True)
+            consecutive += 1
+        st = store.stats
+        st["requests"] += client.requests
+        st["bytes"] += client.bytes
+        st["seconds"] = round(st["seconds"] + time.time() - t0, 1)
+        if rows is None:
+            if consecutive >= 5:
+                flush()
+                sys.exit("5 runs failed in a row; stopping")
+            continue
+        if id(store) not in recs:
+            recs[id(store)] = {**rec, "days": 0}
+            st["runs"].append(recs[id(store)])
+        recs[id(store)]["days"] += 1
+        if grid.points:
+            st.setdefault("grid_points", {}).update({c: {k: p[k] for k in ("km", "lat", "lon")}
+                                                     for c, p in grid.points.items()})
+        status, detail = store.merge(day, asked, rows, missing)
+        print(f"{day} {cyc}z {status} {detail} asked={len(asked)} rows=+{len(rows)} req={client.requests} "
+              f"MB={client.bytes / 1e6:.1f}", flush=True)
+        since_pub += 1
+        if since_pub >= a.batch_days * len(cycles):
+            flush()
+            since_pub = 0
+    flush()
+    print(f"done: {tried} runs tried, {len(errors)} errors", flush=True)
+    if errors and len(errors) == tried:
+        sys.exit("every run failed")
+
+
+def size_run(client, day, cyc, periods):
+    """What fetching one run would take, from its .idx files alone: requests and bytes (.idx files and records), the
+    end leads listed, and [(reason, end lead)] of the periods that are not. A record that is the file's last has no
+    length in the .idx and is counted in `unsized`."""
+    rp = _replay()
+    out = {"requests": len(periods), "bytes": 0, "listed": [], "missing": [], "unsized": 0}
+    futs = {client.pool.submit(client.get, file_path(day, cyc, "core", b) + ".idx"): (a, b) for a, b in periods}
+    for f in cf.as_completed(futs):
+        a, b = futs[f]
+        try:
+            text = f.result()
+        except NotFound:
+            out["missing"].append(("no_file", b))
+            continue
+        out["bytes"] += len(text)
+        try:
+            rec = rp.asnow_record(parse_idx(text.decode()), a, b)
+        except ValueError:
+            out["missing"].append(("duplicate", b))
+            continue
+        if rec is None:
+            out["missing"].append(("no_record", b))
+            continue
+        out["listed"].append(b)
+        out["requests"] += 1
+        if rec["end"] is None:
+            out["unsized"] += 1
+        else:
+            out["bytes"] += rec["end"] - rec["offset"] + 1
+    out["missing"].sort(key=lambda m: m[1])
+    if len(out["missing"]) == len(periods) and all(r == "no_file" for r, _ in out["missing"]):
+        out["missing"] = [("no_run", 0)]
+    return out
+
+
+def sample_days(days, n):
+    """n evenly spaced days (the middle of n equal parts), or all of them when n is 0 or covers them."""
+    return list(days) if not n or n >= len(days) else [days[(2 * i + 1) * len(days) // (2 * n)] for i in range(n)]
+
+
+def cmd_size(a):
+    points, cycles, periods = load_points(a.points), parse_cycles(a.cycles), hourly_periods(a.max_lead)
+    runs, seasons = [], [s.strip() for s in a.season.split(",") if s.strip()] or [""]
+    for s in seasons:
+        runs += select_runs(cycles, s, a.first, a.last)
+    client, total, problems = Client(threads=a.threads), {"requests": 0, "bytes": 0, "runs": 0}, []
+    print(f"asnow1h {','.join(cycles)} to f{a.max_lead:03d}, {len(points)} points, .idx files only")
+    print("season   cycle  runs  read  1 h periods listed  requests       GB")
+    for season, cyc in sorted({(s, c) for s, _, c in runs}):
+        days = [d for s, d, c in runs if (s, c) == (season, cyc)]
+        read = sample_days(days, a.sample)
+        got = [(d, size_run(client, d, cyc, periods)) for d in read]
+        scale = len(days) / len(read)
+        req, size = (round(scale * sum(g[k] for _, g in got)) for k in ("requests", "bytes"))
+        print(f"{season}  {cyc}z   {len(days):5d} {len(read):5d}  {sum(len(g['listed']) for _, g in got):7d} of "
+              f"{len(read) * len(periods):5d}   {req:9d} {size / 1e9:8.3f}", flush=True)
+        total = {"requests": total["requests"] + req, "bytes": total["bytes"] + size, "runs": total["runs"] + len(days)}
+        for d, g in got:
+            for why in sorted({r for r, _ in g["missing"]}):
+                problems.append(f"{d} {cyc}z {why} " + " ".join(f"f{b:03d}" for r, b in g["missing"] if r == why and b))
+            if g["unsized"]:
+                problems.append(f"{d} {cyc}z {g['unsized']} record(s) of unknown length, not in the bytes")
+    est = "estimate, scaled from the days read" if a.sample else "every run read"
+    print(f"total: {total['runs']} runs, {total['requests']} requests, {total['bytes'] / 1e9:.2f} GB, at most "
+          f"{total['runs'] * len(periods) * len(points)} rows ({est})")
+    print(f"not listed ({len(problems)}):" if problems else "not listed: none")
+    for x in problems:
+        print("  " + x.rstrip())
 
 
 # ---------------------------------------------------------------- season files
@@ -688,6 +965,26 @@ def cmd_fetch(a):
         print("error", e)
 
 
+def readme_1h(root):
+    stats = [json.loads(p.read_text()) for p in sorted(root.glob("asnow1h/*/*-stats.json"))]
+    if not stats:
+        return []
+    lines = ["", "## `asnow1h/<CC>z/<season>.csv`", "",
+             "NBM's deterministic snowfall as in asnow, 1 h periods only, from the cycles and at the points asked for",
+             "(`research/nbm_points.json` on `main`; `research/PLAN.md` section 10). Metres of snow. Each cycle has its own",
+             "folder and none stands in for another. `-missing.csv` counts what is not stored; reruns try it again.", "",
+             "| cycle | season | run-days stored | partial | gaps | rows | requests | GB | " + " | ".join(MISSING_REASONS) + " |",
+             "|" + "---|" * (8 + len(MISSING_REASONS))]
+    pts = {}
+    for s in stats:
+        pts.update(s.get("grid_points") or {})
+        lines.append(f"| {s['cycle_utc']}z | {s['season']} | {s['run_days_stored']} | {s['partial_days']} | {s['gap_days']} | "
+                     f"{s['rows']} | {s['requests']} | {s['bytes'] / 1e9:.1f} | "
+                     + " | ".join(str(s["missing_by_reason"][r]) for r in MISSING_REASONS) + " |")
+    lines += ["", "| point | km to grid point | lat | lon |", "|---|---|---|---|"]
+    return lines + [f"| {c} | {v['km']} | {v['lat']} | {v['lon']} |" for c, v in sorted(pts.items())]
+
+
 def cmd_readme(a):
     root = pathlib.Path(a.data).resolve() / "blend"
     stats = sorted(root.glob("*/*-stats.json"))
@@ -750,6 +1047,7 @@ def cmd_readme(a):
     if pts:
         lines += ["", "Nearest grid points:", "", "| site | km from site | lat | lon |", "|---|---|---|---|"]
         lines += [f"| {c} | {v['km']} | {v['lat']} | {v['lon']} |" for c, v in pts.items()]
+    lines += readme_1h(root)
     out = root / "README.md"
     root.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
@@ -762,25 +1060,56 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
     f.add_argument("--product", choices=PRODUCTS, required=True)
-    f.add_argument("--season", required=True)
+    f.add_argument("--season", default="", help="required except for asnow1h with --first")
     f.add_argument("--months", default="")
     f.add_argument("--first", default="", help="YYYY-MM-DD: skip run-days before this date")
     f.add_argument("--last", default="", help="YYYY-MM-DD: skip run-days after this date")
     f.add_argument("--data", required=True)
-    f.add_argument("--sites", required=True)
+    f.add_argument("--sites", default="", help="flow.json; required except for asnow1h")
+    f.add_argument("--points", default="", help="asnow1h: JSON list of {code, lat, lon}")
+    f.add_argument("--cycles", default="", help="asnow1h: comma list, e.g. 00,12,18")
+    f.add_argument("--max-lead", type=int, default=None, help="asnow1h: last period end, 1 to 36 (default 24)")
     f.add_argument("--threads", type=int, default=2)
     f.add_argument("--batch-days", type=int, default=10)
     f.add_argument("--max-minutes", type=float, default=320)
     f.add_argument("--run-id", default="")
     f.add_argument("--publish", action="store_true")
+    z = sub.add_parser("size")
+    z.add_argument("--season", default="", help="one season or a comma list")
+    z.add_argument("--first", default="")
+    z.add_argument("--last", default="")
+    z.add_argument("--cycles", required=True)
+    z.add_argument("--max-lead", type=int, default=24)
+    z.add_argument("--points", required=True)
+    z.add_argument("--sample", type=int, default=0, help="days read per season and cycle (0 = all)")
+    z.add_argument("--threads", type=int, default=2)
+    p = sub.add_parser("points")
+    p.add_argument("--out", default=str(REPO / "research" / "nbm_points.json"))
     r = sub.add_parser("readme")
     r.add_argument("--data", required=True)
     r.add_argument("--publish", action="store_true")
     a = ap.parse_args(argv)
-    if a.cmd == "fetch":
-        if not 1 <= a.threads <= 4:
-            ap.error("--threads must be 1 to 4")
+    if a.cmd in ("fetch", "size") and not 1 <= a.threads <= 4:
+        ap.error("--threads must be 1 to 4")
+    if a.cmd == "size" or a.cmd == "fetch" and a.product == "asnow1h":
+        a.max_lead = 24 if a.max_lead is None else a.max_lead
+        try:
+            parse_cycles(a.cycles), hourly_periods(a.max_lead)
+        except ValueError as e:
+            ap.error(str(e))
+        if not a.points or not (a.season or a.first):
+            ap.error("asnow1h needs --points, and --season or --first")
+        (cmd_size if a.cmd == "size" else cmd_fetch_1h)(a)
+    elif a.cmd == "fetch":
+        if not a.season or not a.sites:
+            ap.error(f"--product {a.product} needs --season and --sites")
+        if a.points or a.cycles or a.max_lead is not None:
+            ap.error("--points, --cycles and --max-lead are for asnow1h only")
         cmd_fetch(a)
+    elif a.cmd == "points":
+        read = lambda *p: json.loads(REPO.joinpath(*p).read_text(encoding="utf-8"))  # noqa: E731
+        pathlib.Path(a.out).write_text(points_text(build_points(read("research", "hrrr_points.json"),
+                                                                read("pipeline", "flow.json"))), encoding="utf-8")
     else:
         cmd_readme(a)
 

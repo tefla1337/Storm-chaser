@@ -31,7 +31,9 @@ Dec 11). The sections below give the details for each rung.
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
-    72 h table, text periods), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
+    72 h table, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
+    and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
+    `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
@@ -515,7 +517,7 @@ and say how close the match is.
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
-   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m3,fable-5.2/scan`: a row
+   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m4,fable-5.2/scan`: a row
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
    **Expert rows (Aybars, Dec 17 2026: score the experts against the resort reports like our own rows, Seth
    included, and track OpenSnow's per-resort model numbers; rows count from issue date Dec 18 2026, `EXPERT_START`
@@ -658,7 +660,7 @@ scored (Aybars, Dec 17 2026). Scoring goes through the rows in Write step 4, "Ex
 ## Method version
 Aybars, Dec 17 2026: every row in `live/forecasts.csv` says which method made it and who wrote it, so a change
 of method or model splits the scores instead of mixing into them. The scorer prints counted rows by both.
-- **`method`: current `m3`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
+- **`method`: current `m4`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
   the commit that reaches `main` with a change to how a logged amount is made: a rule card's Rule, When or
   Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or
   `forecasters/`; or this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row
@@ -679,6 +681,9 @@ of method or model splits the scores instead of mixing into them. The scorer pri
   - `m3`, from 2026-12-22 (the merge commit of the PR that added `pipeline/nws_rows.py`; correct the date if it merges
     later): an NWS total (§2) and an `nws` row (Write step 4) come from the grid's 6 h steps, not the text periods. No rule
     card changed.
+  - `m4`, from 2026-12-22 (the merge commit of the PR that added `fcst_point` to `pipeline/flow.json`; correct the date
+    if it merges later): the NBM and NWS numbers read (§1) for Copper, A-Basin and Winter Park are at the resort, not at
+    the plume site 6 to 8 km off. No rule card changed. (The later `gauge_check` read is no bump: only the scorer uses it.)
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 
