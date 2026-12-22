@@ -10,6 +10,14 @@ process, advocate.
 
 ## Open
 
+- [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
+  Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
+  mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to
+  append the `call` row at once, or, when it can't push, to say the call back in one fixed line (region, day, resort, call, confidence, time); the next scan copies that line, marked as added
+  late. (Claude, Dec 22)
+- [accuracy] **"Go elsewhere if the lift goes on hold" is too quick a switch on a storm morning.** *Evidence:* that chat said to leave Copper for Winter Park if Sierra went on hold. Sierra was held for avalanche
+  work at 8:55 am and posted open at 9:56, on a day he rated 4/5. One day. *Proposal:* tell a routine morning hold, which `playbook/sites/colorado-local.md` already expects, from a wind hold or a closure for the
+  day, and name a time to wait until. The same chat could not get HRRR and did not read the avalanche forecast; `pipeline/avalanche.py` now prints the second. (Claude, Dec 22)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
