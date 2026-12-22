@@ -2,8 +2,23 @@
 
 Definition: `pipeline/RARITY.md` §5, "Changed again: fixed windows" (Dec 20 2026), with the report-morning, gap, season, percentile and label rules of "Fixed before the first run". Windows of 3, 5 and 7 calendar days; a window with any gap morning is skipped; one window per storm (biggest first; a window is kept only if its end date is at least 2W-1 days from every bigger kept one). Ranked set: kept windows of 6.0" or more whose first day falls Nov 15 – Apr 15, complete seasons pooled. Aggregates only: no daily rows and no window's dates. Each cut and season median below is one window's total (a median over an even number of seasons is the mean of two), with no date or other detail; on a small set the very-rare cut is often the resort's largest window on record.
 
-Run date: 2026-12-20  
+Percentile marks (p10 to p90 and p95; `pipeline/RARITY.md` §5, "Added: percentile marks and gap naming") are printed under "all complete seasons" only, for a set of 40 or more windows. Each is also one window's total, with no date. Counting both season sets, one resort and window length shows up to 19 inch figures with marks and up to 10 without; on a set of 40 that can give away 19 of its 40 window totals (17 printed, two worked out from medians that are the mean of two), and more where totals tie: windows ranked between two equal marks have that total too. The percentile is among that resort's ranked windows (6.0" or more), not all days. A total at or above a mark is at least at that percentile; one just under it may already reach it.
+
+Run date: 2026-12-21  
 Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
+
+**Gap share above 15%** (windows skipped for gaps, all complete seasons; the marks and tiers there are less sure):
+- Arapahoe Basin, 3-day: 20.2%
+- Arapahoe Basin, 5-day: 30.1%
+- Arapahoe Basin, 7-day: 37.1%
+- Aspen Highlands, 3-day: 18.2%
+- Aspen Highlands, 5-day: 20.9%
+- Aspen Highlands, 7-day: 23.4%
+- Copper Mountain, 5-day: 18.0%
+- Copper Mountain, 7-day: 20.7%
+- Grand Targhee, 3-day: 29.6%
+- Grand Targhee, 5-day: 36.4%
+- Grand Targhee, 7-day: 39.3%
 
 ## Alta
 
@@ -17,6 +32,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 41.0"; windows at or above: 10
 - Very rare (p97) cut: 52.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 9.0"; p20 12.0"; p30 15.0"; p40 17.0"; p50 20.0"; p60 23.0"; p70 28.0"; p80 33.0"; p90 41.0"; p95 47.0"
 - Season check (6 seasons with 3+ ranked windows): median best 50.5", median third-best 30.5"
 
 #### 3-day, without 2025–26
@@ -40,6 +56,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 74.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 10.0"; p20 14.0"; p30 19.0"; p40 23.0"; p50 25.0"; p60 30.0"; p70 40.0"; p80 48.0"; p90 55.0"; p95 68.0"
 - Season check (6 seasons with 3+ ranked windows): median best 61.5", median third-best 42.5"
 
 #### 5-day, without 2025–26
@@ -63,6 +80,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 98.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 10.0"; p20 15.0"; p30 21.0"; p40 28.0"; p50 33.0"; p60 43.0"; p70 53.0"; p80 62.0"; p90 75.0"; p95 86.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 70.5", median third-best 44.5"
 
 #### 7-day, without 2025–26
@@ -87,6 +106,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 23.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 7.0"; p30 8.0"; p40 8.0"; p50 9.0"; p60 10.0"; p70 11.0"; p80 14.0"; p90 18.0"; p95 21.0"
 - Season check (6 seasons with 3+ ranked windows): median best 18.5", median third-best 12.5"
 
 #### 3-day, without 2025–26
@@ -109,6 +129,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 34.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 8.0"; p30 8.0"; p40 9.0"; p50 10.0"; p60 12.0"; p70 16.0"; p80 18.0"; p90 23.0"; p95 33.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 20.5", median third-best 11.5"
 
 #### 5-day, without 2025–26
@@ -132,6 +154,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 43.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: not printed (fewer than 40 windows).
 - Season check (5 seasons with 3+ ranked windows): median best 22.0", median third-best 15.0"
 - Left out of the season check (fewer than 3 ranked windows): 2023–24
 
@@ -159,6 +182,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 29.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 8.0"; p20 9.0"; p30 10.0"; p40 11.0"; p50 12.0"; p60 13.0"; p70 14.0"; p80 17.0"; p90 23.0"; p95 28.0"
 - Season check (6 seasons with 3+ ranked windows): median best 24.0", median third-best 17.5"
 
 #### 3-day, without 2025–26
@@ -182,6 +206,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 38.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 9.0"; p30 11.0"; p40 14.0"; p50 16.0"; p60 17.0"; p70 21.0"; p80 25.0"; p90 29.0"; p95 33.0"
 - Season check (6 seasons with 3+ ranked windows): median best 32.5", median third-best 23.5"
 
 #### 5-day, without 2025–26
@@ -204,6 +229,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 64.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 10.0"; p20 12.0"; p30 14.0"; p40 16.0"; p50 21.0"; p60 24.0"; p70 27.0"; p80 30.0"; p90 36.0"; p95 46.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 40.0", median third-best 27.0"
 
 #### 7-day, without 2025–26
@@ -228,6 +255,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 22.0"; windows at or above: 9
 - Very rare (p97) cut: 27.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 7.0"; p20 9.0"; p30 9.0"; p40 10.0"; p50 12.0"; p60 14.0"; p70 16.0"; p80 20.0"; p90 22.0"; p95 25.0"
 - Season check (6 seasons with 3+ ranked windows): median best 26.0", median third-best 19.0"
 
 #### 3-day, without 2025–26
@@ -251,6 +279,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 39.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 8.0"; p20 10.0"; p30 11.0"; p40 13.0"; p50 16.0"; p60 19.0"; p70 22.0"; p80 25.0"; p90 28.0"; p95 37.0"
 - Season check (6 seasons with 3+ ranked windows): median best 31.5", median third-best 22.0"
 
 #### 5-day, without 2025–26
@@ -274,6 +303,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 43.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 9.0"; p20 11.0"; p30 14.0"; p40 17.0"; p50 22.0"; p60 25.0"; p70 27.0"; p80 30.0"; p90 37.0"; p95 39.0"
 - Season check (6 seasons with 3+ ranked windows): median best 37.0", median third-best 27.0"
 
 #### 7-day, without 2025–26
@@ -298,6 +328,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 28.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 7.0"; p30 8.0"; p40 9.0"; p50 10.0"; p60 11.0"; p70 13.0"; p80 15.0"; p90 20.0"; p95 23.0"
 - Season check (6 seasons with 3+ ranked windows): median best 22.5", median third-best 13.5"
 
 #### 3-day, without 2025–26
@@ -320,6 +351,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 39.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 9.0"; p30 10.0"; p40 11.0"; p50 13.0"; p60 15.0"; p70 17.0"; p80 19.0"; p90 27.0"; p95 38.0"
 - Season check (6 seasons with 3+ ranked windows): median best 29.0", median third-best 16.0"
 
 #### 5-day, without 2025–26
@@ -343,6 +375,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 45.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 9.0"; p20 10.0"; p30 13.0"; p40 14.0"; p50 16.0"; p60 18.0"; p70 21.0"; p80 24.0"; p90 35.0"; p95 42.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 32.5", median third-best 18.0"
 
 #### 7-day, without 2025–26
@@ -368,6 +402,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 40.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 9.0"; p30 11.0"; p40 14.0"; p50 15.0"; p60 19.0"; p70 22.0"; p80 25.0"; p90 31.0"; p95 34.0"
 - Season check (6 seasons with 3+ ranked windows): median best 33.5", median third-best 24.0"
 
 #### 3-day, without 2025–26
@@ -391,6 +426,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 52.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 10.0"; p20 12.0"; p30 15.0"; p40 19.0"; p50 23.0"; p60 25.0"; p70 28.0"; p80 39.0"; p90 43.0"; p95 47.0"
 - Season check (6 seasons with 3+ ranked windows): median best 45.5", median third-best 27.5"
 
 #### 5-day, without 2025–26
@@ -414,6 +450,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 62.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 8.0"; p20 12.0"; p30 17.0"; p40 21.0"; p50 24.0"; p60 27.0"; p70 37.0"; p80 46.0"; p90 56.0"; p95 59.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (4 seasons with 3+ ranked windows): median best 56.0", median third-best 31.5"
 - Left out of the season check (fewer than 3 ranked windows): 2022–23, 2023–24
 
@@ -440,6 +478,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 35.0"; windows at or above: 9
 - Very rare (p97) cut: 48.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 8.0"; p20 10.0"; p30 12.0"; p40 15.0"; p50 18.0"; p60 21.0"; p70 24.0"; p80 29.0"; p90 35.0"; p95 47.0"
 - Season check (6 seasons with 3+ ranked windows): median best 47.5", median third-best 31.0"
 
 #### 3-day, without 2025–26
@@ -463,6 +502,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 67.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 8.0"; p20 12.0"; p30 18.0"; p40 23.0"; p50 28.0"; p60 32.0"; p70 34.0"; p80 44.0"; p90 50.0"; p95 64.0"
 - Season check (6 seasons with 3+ ranked windows): median best 63.5", median third-best 37.0"
 
 #### 5-day, without 2025–26
@@ -486,6 +526,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 78.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 11.0"; p20 20.0"; p30 25.0"; p40 30.0"; p50 34.0"; p60 41.0"; p70 43.0"; p80 51.0"; p90 69.0"; p95 76.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 69.0", median third-best 41.0"
 
 #### 7-day, without 2025–26
@@ -510,6 +552,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 42.0"; windows at or above: 9
 - Very rare (p97) cut: 53.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 10.0"; p20 13.0"; p30 15.0"; p40 18.0"; p50 22.0"; p60 24.0"; p70 29.0"; p80 34.0"; p90 42.0"; p95 48.0"
 - Season check (6 seasons with 3+ ranked windows): median best 50.5", median third-best 31.0"
 
 #### 3-day, without 2025–26
@@ -532,6 +575,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 77.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 11.0"; p20 14.0"; p30 17.0"; p40 23.0"; p50 26.0"; p60 31.0"; p70 39.0"; p80 50.0"; p90 58.0"; p95 63.0"
 - Season check (6 seasons with 3+ ranked windows): median best 57.0", median third-best 45.0"
 
 #### 5-day, without 2025–26
@@ -555,6 +599,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 83.0"; windows at or above: 1
 - The very-rare tier rests on 1 window.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 11.0"; p20 16.0"; p30 20.0"; p40 30.0"; p50 35.0"; p60 45.0"; p70 53.0"; p80 63.0"; p90 68.0"; p95 74.0"
 - Season check (6 seasons with 3+ ranked windows): median best 73.0", median third-best 44.5"
 
 #### 7-day, without 2025–26
@@ -579,6 +624,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 25.0"; windows at or above: 8
 - Very rare (p97) cut: 30.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 7.0"; p20 8.0"; p30 10.0"; p40 12.0"; p50 14.0"; p60 16.0"; p70 18.0"; p80 20.0"; p90 25.0"; p95 28.0"
 - Season check (6 seasons with 3+ ranked windows): median best 28.0", median third-best 19.0"
 
 #### 3-day, without 2025–26
@@ -602,6 +648,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 41.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 9.0"; p20 11.0"; p30 13.0"; p40 16.0"; p50 19.0"; p60 21.0"; p70 23.0"; p80 31.0"; p90 36.0"; p95 39.0"
 - Season check (6 seasons with 3+ ranked windows): median best 37.5", median third-best 26.5"
 
 #### 5-day, without 2025–26
@@ -625,6 +672,8 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 52.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 12.0"; p20 15.0"; p30 17.0"; p40 22.0"; p50 24.0"; p60 27.0"; p70 31.0"; p80 36.0"; p90 43.0"; p95 52.0"
+- The p95 mark rests on 2 windows; treat it as a rough mark.
 - Season check (6 seasons with 3+ ranked windows): median best 48.5", median third-best 29.5"
 
 #### 7-day, without 2025–26
@@ -649,6 +698,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Rare (p90) cut: 20.0"; windows at or above: 10
 - Very rare (p97) cut: 27.0"; windows at or above: 3
 - The very-rare tier rests on 3 windows.
+- Percentile marks: p10 7.0"; p20 8.0"; p30 9.0"; p40 10.0"; p50 11.0"; p60 12.0"; p70 14.0"; p80 17.0"; p90 20.0"; p95 23.0"
 - Season check (6 seasons with 3+ ranked windows): median best 24.0", median third-best 17.5"
 
 #### 3-day, without 2025–26
@@ -672,6 +722,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 50.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 7.0"; p20 9.0"; p30 11.0"; p40 13.0"; p50 15.0"; p60 18.0"; p70 20.0"; p80 23.0"; p90 28.0"; p95 30.0"
 - Season check (6 seasons with 3+ ranked windows): median best 29.0", median third-best 23.0"
 
 #### 5-day, without 2025–26
@@ -695,6 +746,7 @@ Inputs: resort_daily_snow.csv, resort_daily_snow_wy_ut.csv
 - Very rare (p97) cut: 55.0"; windows at or above: 2
 - The very-rare tier rests on 2 windows.
 - **Warning:** the very-rare tier rests on fewer than 3 windows; treat it as a rough mark.
+- Percentile marks: p10 10.0"; p20 13.0"; p30 14.0"; p40 18.0"; p50 19.0"; p60 21.0"; p70 25.0"; p80 30.0"; p90 36.0"; p95 42.0"
 - Season check (6 seasons with 3+ ranked windows): median best 39.5", median third-best 25.0"
 
 #### 7-day, without 2025–26
