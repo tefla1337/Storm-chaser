@@ -13,6 +13,19 @@ A total for any stored site and report mornings, with no row of ours needed (SCA
 prints the same number and note by the same rules, reads no forecast log and writes nothing; a refusal prints its reason
 on stderr and exits 1.
 
+Rebuild of the text-period rows (once, by hand; never by the scan):
+  python3 pipeline/nws_rows.py --rebuild DAY [DAY ...] [--write]
+For each `nws` row the scan logged on DAY without this script's tag, the row the definition below gives for the same site
+and mornings at that brief's issue instant (`issued_utc` in live/briefs/<DAY>.inputs.json), from flow and, where flow has
+pruned them, the season archive (runs-<season>). Aybars, Dec 21 2026 (DECISIONS.md); rules fixed before any was scored:
+- Only grids fetched by that instant: a fetch counts once the minute that names it is over. Never a later one, whatever it
+  would fill. The refusals below are taken at that instant too; a refused window gets no row and its reason.
+- Only the days score_forecasts.rebuilt_day allows, issued Dec 18-21 2026: the text-period rows. No other row is ever made
+  after its day.
+- Only rows of the morning scan (`writer` .../scan): the issue record holds no instant for any other run.
+- The original stays as logged and uncounted; the new row is appended with the same `issued`. That date is an as-of date,
+  so the note ends with score_forecasts.REBUILT, when it was made and as of which instant.
+
 Definition (fixed Dec 21 2026, before any `nws` row was scored):
 - Why not the text periods. A period's "New snow accumulation" is the total of every 6 h step the period touches, and
   periods change at 6 am/pm while steps change at 5 am/pm MST, so the steps from 5 am and from 5 pm are each printed in
@@ -28,7 +41,7 @@ Definition (fixed Dec 21 2026, before any `nws` row was scored):
   and summer: exact for the 5 am stakes in standard time; one hour late for Alta (04:00 MST all year) and for the
   5 am stakes in daylight time; Targhee (07:00) two hours early in standard time, one in daylight time. Not corrected.
   Winter Park and Snowmass state no report time: the 5 am window is assumed there, as in our own rows.
-- One grid per row: the newest stored fetch that holds every step the row needs, so all its steps are one issue. Steps
+- One grid per row: the newest stored fetch, made before the read, that holds every step the row needs, so all its steps are one issue. Steps
   start with the one under way at the fetch, so from 11 am MST a row for tomorrow morning falls back to the last grid
   fetched before 11; an issue since then is missed.
 - The step under way at the read is used whole. The stored grids always still hold it (no site blank in 114 fetches).
@@ -62,6 +75,7 @@ sys.path.insert(0, str(HERE))
 import fetch_nws as fn  # noqa: E402
 import jackson_shadow as js  # noqa: E402
 import score_forecasts as sf  # noqa: E402
+from archive_storms import season_branch  # noqa: E402
 
 LOG = HERE.parent / "live" / "forecasts.csv"
 IN_STEP = "issued inside its first step"   # in the note when it was (header; read by score_forecasts.py's header rule)
@@ -74,6 +88,11 @@ def needed(first, last):
     return [t0 + dt.timedelta(hours=6 * i) for i in range(4 * ((last - first).days + 1))]
 
 
+def fetched_by(stem, now):
+    """True if the fetch named `stem` (UTC, YYYYMMDDHHMM) was made by `now`: its minute is over."""
+    return dt.datetime.strptime(stem + "+0000", "%Y%m%d%H%M%z") + dt.timedelta(minutes=1) <= now
+
+
 def window(snaps, site, first, last, now):
     """(snow_ml, note) for one site and its report mornings at `now` (UTC); ValueError with the reason if no row."""
     if last < first:
@@ -82,7 +101,7 @@ def window(snaps, site, first, last, now):
     why = "no stored grid for this site"
     for stem, data in sorted(snaps, key=lambda s: s[0], reverse=True):
         g = (data.get("sites") or {}).get(site)
-        if not g:
+        if not g or not fetched_by(stem, now):   # no grid from after `now` ever makes or refuses a row
             continue
         age = fn.age_hours(now, g.get("update"))
         if age > CFG["stale_hours"]:
@@ -117,9 +136,63 @@ def rows(log_rows, snaps, now):
         except ValueError as e:
             refused.append(f"no nws row, {r['site']} {a}..{b}: {e}")
             continue
-        out.append({"issued": today, "site": r["site"], "start": a, "end": b, "snow_from": a, "snow_to": b,
-                    "source": "nws", "snow_ml": ml, "note": note})
+        out.append(row(today, r["site"], a, b, ml, note))
     return out, refused
+
+
+def row(issued, site, a, b, ml, note):
+    return {"issued": issued, "site": site, "start": a, "end": b, "snow_from": a, "snow_to": b, "source": "nws",
+            "snow_ml": ml, "note": note}
+
+
+def issue_instant(day):
+    """The instant `day`'s brief was issued (its issue record); ValueError if there is none on that day."""
+    p = LOG.parent / "briefs" / f"{day}.inputs.json"
+    if not p.exists():
+        raise ValueError(f"no issue record for {day}")
+    asof = fn.parse_time(json.loads(p.read_text())["issued_utc"])
+    if asof.astimezone(sf.MT).date() != day:
+        raise ValueError(f"the issue record for {day} was written on another day ({asof:%Y-%m-%dT%H:%MZ})")
+    return asof
+
+
+def rebuild(log_rows, snaps, day, asof, now):
+    """(rows to add, reasons for the rows left out) for the text-period `nws` rows issued on `day` (header, "Rebuild")."""
+    if not sf.rebuilt_day(day):
+        raise ValueError(f"{day} is not one of the days whose nws rows were summed from text periods")
+    mine = [r for r in log_rows if r["issued"] == day.isoformat() and r["source"] == "nws"]
+    done = {(r["site"], r["snow_from"], r["snow_to"]) for r in mine if (r["note"] or "").startswith(sf.GRID_STEPS)}
+    out, refused = [], []
+    for r in mine:
+        a, b = r["snow_from"], r["snow_to"]
+        what = f"not rebuilt, {day} {r['site']} {a}..{b}"
+        if (r["note"] or "").startswith(sf.GRID_STEPS):
+            continue
+        if not (r["writer"] or "").endswith("/scan"):
+            refused.append(f"{what}: written by {r['writer'] or 'an unnamed run'}, and the issue record holds only the "
+                           "morning brief's instant")
+            continue
+        if (r["site"], a, b) in done:
+            continue
+        done.add((r["site"], a, b))
+        try:
+            ml, note = window(snaps, r["site"], dt.date.fromisoformat(a), dt.date.fromisoformat(b), asof)
+        except ValueError as e:
+            refused.append(f"{what}: {e}")
+            continue
+        out.append(row(day.isoformat(), r["site"], a, b, ml,
+                       f"{note}; {sf.REBUILT} {now:%Y-%m-%dT%H:%MZ} as of the brief's issue {asof:%Y-%m-%dT%H:%M:%SZ} "
+                       "from grids fetched by then; replaces a text-period sum"))
+    return out, refused
+
+
+def snaps_as_of(asof, flow=None):
+    """Stored grids of asof's UTC day and the day before: a checkout, or origin's flow plus the season archive."""
+    if flow:
+        return js.snaps_from_dir(flow, asof.date(), "nws")
+    archive = season_branch(asof.astimezone(sf.MT).date()).replace("storms-", "runs-", 1)
+    return list({**dict(js.snaps_from_origin(asof.date(), "nws", archive)),
+                 **dict(js.snaps_from_origin(asof.date(), "nws"))}.items())
 
 
 def main(argv=None, now=None):
@@ -128,7 +201,11 @@ def main(argv=None, now=None):
     ap.add_argument("--write", action="store_true", help="append the rows to live/forecasts.csv")
     ap.add_argument("--total", nargs=3, metavar=("SITE", "FIRST", "LAST"),
                     help="only print the total for this site and these report mornings (YYYY-MM-DD); writes nothing")
+    ap.add_argument("--rebuild", nargs="+", metavar="DAY", type=dt.date.fromisoformat,
+                    help="remake these issue days' text-period nws rows as of their brief's issue (header, Rebuild)")
     a = ap.parse_args(argv)
+    if a.total and a.rebuild:
+        ap.error("--total and --rebuild are two jobs")
     if a.total:
         if a.write:
             ap.error("--total writes nothing; leave out --write")
@@ -138,7 +215,8 @@ def main(argv=None, now=None):
             ap.error(str(e))
     now = now or dt.datetime.now(dt.timezone.utc)
     day = now.date()   # UTC, as the fetches are named: that day's and the day before's are read
-    snaps = js.snaps_from_dir(a.flow, day, "nws") if a.flow else js.snaps_from_origin(day, "nws")
+    if not a.rebuild:
+        snaps = js.snaps_from_dir(a.flow, day, "nws") if a.flow else js.snaps_from_origin(day, "nws")
     if a.total:
         what = f"{a.total[0]} report mornings {first}..{last}"
         try:
@@ -150,7 +228,18 @@ def main(argv=None, now=None):
         return 0
     lines = [ln for ln in LOG.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
     head = next(csv.reader(lines[:1]))
-    out, refused = rows(list(csv.DictReader(lines)), snaps, now)
+    logged = list(csv.DictReader(lines))
+    if a.rebuild:
+        out, refused = [], []
+        for d in sorted(set(a.rebuild)):
+            try:
+                asof = issue_instant(d)
+                more, why = rebuild(logged, snaps_as_of(asof, a.flow), d, asof, now)
+            except ValueError as e:
+                ap.error(str(e))   # nothing is written for any day
+            out, refused = out + more, refused + why
+    else:
+        out, refused = rows(logged, snaps, now)
     new = [[r.get(k, "") for k in head] for r in out]
     csv.writer(sys.stdout, lineterminator="\n").writerows(new)
     if a.write and new:

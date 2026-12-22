@@ -33,18 +33,19 @@ def git(*args):
     return r.stdout if r.returncode == 0 else None
 
 
-def snaps_from_origin(issued, lane="nbm"):
+def snaps_from_origin(issued, lane="nbm", branch="flow"):
     """[(stem, data)] for the stored fetches named on issued-1 or issued (UTC), from origin's flow branch. nws_rows.py
-    reads runs/nws/ with lane="nws"."""
-    git("fetch", "-q", "--depth", "1", "origin", "+flow:refs/remotes/origin/flow")
-    names = (git("ls-tree", "--name-only", "refs/remotes/origin/flow", f"runs/{lane}/") or "").split()
+    reads runs/nws/ with lane="nws", and its rebuild also the season archive with branch="runs-<season>"."""
+    ref = f"refs/remotes/origin/{branch}"
+    git("fetch", "-q", "--depth", "1", "origin", f"+{branch}:{ref}")
+    names = (git("ls-tree", "--name-only", ref, f"runs/{lane}/") or "").split()
     days = {(issued - dt.timedelta(1)).strftime("%Y%m%d"), issued.strftime("%Y%m%d")}
     out = []
     for p in names:
         stem = pathlib.PurePosixPath(p).stem
         if stem[:8] in days:
             try:
-                out.append((stem, json.loads(git("show", f"refs/remotes/origin/flow:{p}") or "")))
+                out.append((stem, json.loads(git("show", f"{ref}:{p}") or "")))
             except ValueError:
                 continue
     return out
