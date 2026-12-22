@@ -440,6 +440,13 @@ with tempfile.TemporaryDirectory() as t:
                                                                issue=Z(2026, 12, 21, 17)) == sf.UTAH_UNSHOWN,
           "no log row: the pictures' own bound decides, never the text's; a blank one is no bound")
     check(verdict([f"ens-JHRV,{R20},2026-12-20T17:01Z,,1"], bounds=t / "b.csv") == sf.UTAH_LATE, "a site row outranks the bound")
+    check(verdict([f"ens-JHRV,{R20},,,1"], bounds=t / "b.csv") is None
+          and verdict([f"ens-JHRV,{R20},2026-12-19T23:59Z,,1"], bounds=t / "b.csv") is None,
+          "a site row with no usable time does not hide the bound")
+    early9 = f"ens,{R20},2026-12-20T15:00Z,2026-12-20T15:11+00:00,9"
+    check(verdict([early9, f"ens-JHRV,{R20},2026-12-20T17:50Z,2026-12-20T18:11+00:00,1"]) == sf.UTAH_LATE
+          and verdict([early9, f"ens-JHRV,{R20},,2026-12-20T18:11+00:00,1"]) == sf.UTAH_UNSHOWN,
+          "the site's own late time outranks an 'ens' row that says all nine were in early")
     mar, m_iss = "2027032000", sf.utah_issue(dt.date(2027, 3, 21), 1)
     check(m_iss == Z(2027, 3, 20, 16) and verdict([f"ens-JHRV,{mar},2027-03-20T16:30Z,,1"], run=mar, issue=m_iss) == sf.UTAH_LATE
           and verdict(["ens-JHRV,2027031300,2027-03-13T16:30Z,,1"], run="2027031300",
@@ -512,6 +519,12 @@ with tempfile.TemporaryDirectory() as t:
     f = score([row("CLN", "12:00"), f"ens,{R20},,2026-12-20T18:11+00:00,9"])
     check(sites(f) == {"CLN"} and len(led()) == n2 and f["gone"] == {s: 1 for s in sf.UTAH_FAM.values()},
           "Jackson's row lost, an 'ens' row that proves nothing left: Jackson withheld, not invalidated")
+    f = score([row("CLN", "12:00"), f"ens-JHRV,{R20},,,1"])
+    check(sites(f) == {"CLN"} and len(led()) == n2 and f["gone"] == {s: 1 for s in sf.UTAH_FAM.values()},
+          "Jackson's row has neither time and there is no bound: withheld, not invalidated")
+    write(t / "nob.csv", f"run,latest_utc,pictures_utc\n{R20},,2026-12-20T12:08Z\n")
+    f = score([row("CLN", "12:00"), f"ens-JHRV,{R20},,,1"])
+    check(sites(f) == {"CLN", "JHRV"} and len(led()) == n2, "and with a bound in time: counted, the ledger not touched")
     check(any("only if that site's picture is shown" in x and "compare them only on" in x for x in card),
           "the card states the check and where the pooled and family rows can be compared")
 print("utah_fam: all tests pass")

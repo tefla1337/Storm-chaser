@@ -142,4 +142,39 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [r[2:] for r in plumes_check()[2:]] == [["2026-12-21T16:24Z", "", "1"], ["", "", "1"], ["2026-12-21T17:30Z", "", "1"]]
     fetch_plumes.fetch = real
 
+    # the log lost after sites arrived at two checks (a real check at a faked clock): the rebuilt "ens" row is the first
+    # check's own again, so neither it nor a late site's own row can show the late site up by 10:00 MT (17Z)
+    import score_forecasts as sf
+    real_dt, clock = fetch_plumes.dt, [None]
+
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock[0]
+    fetch_plumes.dt = type("dt", (), {**vars(dt), "datetime": Clock})
+    codes = ["CLN", "JHRV", "GTFM", "STORM", "KSBS", "CABTP", "SCEC2", "CO070", "SMASS"]
+    cfg.write_text(json.dumps({"ensemble_sites": codes, "rrfs_sites": []}))
+    issue, q = dt.datetime(2026, 12, 21, 17, tzinfo=dt.timezone.utc), 0
+    for first in (["CLN"], codes[:1] + codes[2:]):          # one site early; all but Jackson early
+        p, q = pathlib.Path(tmp, f"q{q}"), q + 1
+        p.mkdir()
+
+        def at(h, m, up):
+            clock[0] = dt.datetime(2026, 12, 21, h, m, tzinfo=dt.timezone.utc)
+            fetch_plumes.fetch = lambda url: next(((b"x", up[c]) for c in up if f"_{c}2026122100" in url), (None, None))
+            return plumes_check()
+        up = {c: "Mon, 21 Dec 2026 15:00:00 GMT" for c in first}
+        wrote = next(r for r in at(15, 11, up) if r[0] == "ens")
+        at(18, 11, {**{c: "Mon, 21 Dec 2026 17:50:00 GMT" for c in codes}, **up})
+        (p / "publish-times.csv").unlink()
+        back = at(19, 11, {})
+        assert [r for r in back if r[0] == "ens"] == [wrote] and wrote[4] == str(len(first)), back
+        assert len(back) == 11, back                        # header, "ens", nine sites
+        (p / "nob.csv").write_text("run,latest_utc,pictures_utc\n")
+        say = lambda c: sf.utah_unposted("2026122100", issue, sf.load_posts(p / "publish-times.csv", p / "nob.csv", c))   # noqa: E731
+        assert say("CLN") is None and say("JHRV") == sf.UTAH_LATE, (say("CLN"), say("JHRV"))
+        (p / "publish-times.csv").write_text("\n".join(",".join(r) for r in back if r[0] != "ens-JHRV") + "\n")
+        assert say("JHRV") == sf.UTAH_UNSHOWN, "no site row: the rebuilt 'ens' row proves nothing for a site that came later"
+    fetch_plumes.dt, fetch_plumes.fetch = real_dt, real
+
 print("ok")

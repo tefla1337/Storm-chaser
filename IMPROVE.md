@@ -170,7 +170,9 @@ process, advocate.
   rows still cover different mornings, since the text posts later than the pictures and its older times are loose bounds
   (Dec 13 and 16 00z count for the family rows only): compare them only on (morning, lead) pairs both have; the card
   builds no such table. (2) From Mar 14 2027 a run posted 16–17 h after its start is late, as two of the twelve 00z runs of Dec 9–22 were. (3) At
-  Alta the Min-Max check may use text posted after the instant; it can drop a value, never change one. (Claude, Dec 22)
+  Alta the Min-Max check may use text posted after the instant; it can drop a value, never change one.
+  (4) While a lost or unreadable log withholds rows (pooled too), a corrected or withdrawn report is not ledgered until the log is
+  back; the card shows those rows as out of the counts. (Claude, Dec 22)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
   moved `current m…` (add only if a miss is seen); (3) a label added later reaches no ledger (note only). (Claude, Dec 17)

@@ -535,18 +535,20 @@ pooled rows above.
   Posting check (Dec 22 2026; proposed by Claude, not yet decided by Aybars; written with the posting times known,
     before any value or score of these rows was looked at for it): the pooled rows' rule at the same instant, with the same
     reasons, withholding, invalidation and restore, on the time of that SITE's picture. The sites' pictures post up to
-    ~6 min apart, Jackson's last (plumes manifest, runs Dec 16-22), so one site's time is no proof for another. Shown if
-    any of these is at or before the instant:
+    ~6 min apart, Jackson's last (plumes manifest, runs Dec 16-22), so one site's time is no proof for another. The
+    site's own row decides alone when it has a usable time; the other two are read only when it is missing or has none.
+    Shown if one of these is at or before the instant:
       - the site's own row in publish-times.csv, product "ens-<CODE>" (fetch_plumes.py, from this change on): its
         Last-Modified, or the clock when its picture had arrived (blank for pictures fetched before this change);
       - the run's "ens" row, only if it saw all UTAH_PICS_ALL (9) sites at first sight: its first_fetched +
         UTAH_CHECK_MAX. first_fetched is the clock at the START of that check, before any picture was asked for, so alone
-        it proves nothing to the minute; the job is killed after 15 min and logs only what it had, so by then every
-        picture was in. Its first_last_modified is the earliest site's and is not used;
-      - without a site row, pictures_utc in pipeline/utah_post_bounds.csv: a time by which all seven
+        it proves nothing to the minute; the job is killed after 15 min, so by then the pictures of that check were in.
+        The row counts only that check's sites, also when rebuilt after a lost log, so 9 means no site came at a later
+        check. Its first_last_modified is the earliest site's and is not used;
+      - pictures_utc in pipeline/utah_post_bounds.csv: a time by which all seven
         sites' pictures were up, for the 00z runs from before the site rows (that file's header says from what).
     "Posted late" needs the site's own Last-Modified; an "ens" row or a bound after the instant is "not shown". A scored
-    row whose run has neither a site row nor a bound is withheld, never invalidated, whatever the "ens" row says.
+    row whose run has neither a site row with a time nor a bound is withheld, never invalidated, whatever the "ens" row says.
     At Alta the Min-Max plausibility check may use text posted after the instant: it can drop a value, never change one.
     Which mornings: the pooled rows need the TEXT page's time, these the picture's, and the text can post later (Dec 18
     12z: over 93 min) or be bounded only loosely, so the two do not cover the same mornings. Compare them only on
@@ -3073,15 +3075,18 @@ def load_posts(log_p, bounds_p=None, site=None):
     return out
 
 
+def utah_own_times(run, posts):
+    """(Last-Modified, first fetch) of the run's own log row; one before the run's start is None, as is a missing row's."""
+    lm, fetched = posts["log"].get(run, (None, None))
+    return (None if lm and lm < rrfs_run_time(run) else lm), fetched
+
+
 def utah_unposted(run, issue, posts):
     """None if the run is shown to have been posted by the issue instant, else one of UTAH_DROPS (header)."""
-    lm, fetched = posts["log"].get(run, (None, None))
-    if lm and lm < rrfs_run_time(run):
-        lm = None
-    bound = None if run in posts["log"] else posts["bounds"].get(run)
-    if any(t and t <= issue for t in (lm, fetched, bound, posts["checks"].get(run))):
+    lm, fetched = own = utah_own_times(run, posts)
+    if any(t and t <= issue for t in (own if any(own) else (posts["bounds"].get(run), posts["checks"].get(run)))):
         return None
-    if run in posts["log"]:
+    if any(own):
         return UTAH_LATE if lm else UTAH_UNSHOWN
     return UTAH_UNREAD if posts["problems"] else UTAH_UNSHOWN
 
@@ -3275,7 +3280,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             unposted = utah_unposted(prev["run"], utah_issue(d(prev["day"]), int(prev["lead"])), times)
             if unposted == UTAH_UNREAD:
                 withheld.add(key)
-            elif unposted and prev["run"] not in times["log"] and prev["run"] not in times["bounds"]:
+            elif unposted and not any(utah_own_times(prev["run"], times)) and prev["run"] not in times["bounds"]:
                 withheld.add(key)
                 gone[prev["source"]] = gone.get(prev["source"], 0) + 1
             elif unposted:

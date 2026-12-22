@@ -10,7 +10,8 @@ The archive dir is the checked-out `plumes` branch. Layout:
   publish-times.csv               when each run first appeared (server Last-Modified, our fetch time);
                                   never pruned, to learn when 12z runs post (or don't). Product "ens" / "rrfs": one
                                   row per run at the first check that saw it: the EARLIEST site's Last-Modified, the
-                                  clock at that check's START, the number of sites it got. Product "ens-<CODE>" (Dec 22
+                                  clock at that check's START, the number of sites it got (the same when a lost row is
+                                  rebuilt from the manifest: sites fetched at a later check are left out). Product "ens-<CODE>" (Dec 22
                                   2026): one row per run and site: that picture's Last-Modified and the clock once it had
                                   arrived (blank if fetched before these rows began). Read by score_forecasts.py ("Posting check")
 
@@ -169,9 +170,11 @@ def main():
     for product, pman in manifest["products"].items():
         for rc, entry in pman["runs"].items():
             if entry and f"{product},{rc}" not in seen:
-                lm = sorted(t for t in map(posted_at, entry.values()) if t)
+                start = min(e["fetched"] for e in entry.values())
+                first_check = [e for e in entry.values() if e["fetched"] == start]   # a rebuilt row: not the later sites
+                lm = sorted(t for t in map(posted_at, first_check) if t)
                 first = lm[0].strftime("%Y-%m-%dT%H:%MZ") if lm else ""
-                rows.append(f"{product},{rc},{first},{min(e['fetched'] for e in entry.values())},{len(entry)}")
+                rows.append(f"{product},{rc},{first},{start},{len(first_check)}")
             for code, e in sorted(entry.items()) if product == "ens" else []:   # each site's own times (header)
                 if f"ens-{code},{rc}" not in seen:
                     t = posted_at(e)
