@@ -212,6 +212,19 @@ def test_go_lines():
     assert run(FILES, *quiet) == []
 
 
+def test_did_you_ski_is_not_a_call():
+    ask = "Did you ski Sun 12/27 (GO,\n  Winter Park)? Where, and worth it 1–5? Any other ski days since the last ask?"
+    quiet = [(D, "2026-12-29,GO", "2026-12-29,WATCH"), (B, "(CAIC, Vail and Summit): considerable, wind slab", "is quiet"),
+             (B, "- Road check (CDOT, I-70 and US-40): at this evening's look.\n", "")]
+    radar = "- **Tue 12/29 · Colorado (Tier 3): GO.** See Colorado."
+    for line in (f"- {ask}", f"- **{ask}**"):
+        assert run(FILES, *quiet, (B, radar, radar.replace("GO", "WATCH") + "\n" + line)) == [], line
+        assert run(PM, (B, "- **Utah:** no change.", "- **Utah:** no change.\n" + line), pm=True) == [], line
+    # a real GO in the same bullet still counts
+    out = run(FILES, *quiet, (B, radar, f"{radar} {ask}"))
+    assert len(out) == 3 and "radar says GO" in out[0] and "no avalanche" in out[1] and "no road" in out[2], out
+
+
 def test_files():
     one('"Blend" 1 time(s)', (B, "A front.", "A front in the Blend."))
     one("live/radar.md", ("live/radar.md", "2026-12-28", "2026-12-27"))

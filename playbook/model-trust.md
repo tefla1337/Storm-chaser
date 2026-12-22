@@ -137,8 +137,8 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 ### NBM calling 6" to under 12" the day before
 **Rule:** NBM's next-morning calls of 6" to under 12" came in at or above the report more often than not, so a number above one needs a named reason.  **Status:** prior (a description of older NBM, no correction tested)
 **When:** NBM calls 6" to under 12" for tomorrow morning's report (lead 1 only).  **Do:** when our most likely sits above NBM, name the evidence for it (a card here, a like-for-like tool, an expert). No scaling by hand; NBM does not become the default.
-**Evidence:** `[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md "Big-day under-call"]`; older NBM (v4.1–4.3; briefs read v5.x), its 06z run, the resort headline (not our stake at Jackson or Steamboat).
-**Against:** not every site (90% intervals: Jackson 1.08 [0.89, 1.29], n=54; Winter Park 1.15 [0.82, 1.25], n=25). Two mornings added at lead 2 ran the other way, NBM low: pooled 1.12 [1.04, 1.23], n=543, clearest at Jackson (1.52 [1.32, 1.76], n=83), not at every site.  **Reviewed:** 2026-12-21
+**Evidence:** `[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md "Big-day under-call"]`; older NBM (patched v4.0 to v4.3; briefs read v5.x), its 06z run, the resort headline (not our stake at Jackson or Steamboat).
+**Against:** not every site. Only Steamboat's interval is wholly under 1.00, and that is its mid-mountain headline (about a fifth of the rows), not the summit stake we score. The medians at Winter Park, Snowmass and Jackson are above 1.00, with intervals that include it. Two mornings added at lead 2 ran the other way pooled, NBM low, clearest at Jackson, not at every site. Per site: same page, Tables D1 and D3.  **Reviewed:** 2026-12-21
 
 ### Trends
 **Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves

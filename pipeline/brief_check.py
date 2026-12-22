@@ -34,6 +34,7 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON = "(" + "|".join(MONTHS) + r")[a-z]*\.? "
 DATES = re.compile(rf"(?:{MON}(\d+)|(\d+)/(\d+))(?:\s*[–-]\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(?:(?:{MON})?(\d+)(?![\d/])|(\d+)/(\d+)))?")
 RATING = r"\b(?:low|moderate|considerable|high|extreme|no rating|unavailable)\b"
+ASK = re.compile(r"\bDid you ski\b[^?]*\?", re.I)   # SCAN.md Write step 3's check-in names a past call; it makes none
 CENTER = {"Colorado": "CAIC", "Utah": "UAC", "Jackson": "Bridger-Teton|BTAC"}
 
 
@@ -53,8 +54,8 @@ def body(secs, name):
 
 
 def blocks(text):
-    """Paragraphs and top-level bullets, each with its nested lines."""
-    return [b for b in re.split(r"\n\s*\n|\n(?=- )", text) if b.strip()]
+    """Paragraphs and top-level bullets, each with its nested lines, without the "Did you ski" question."""
+    return [ASK.sub("", b) for b in re.split(r"\n\s*\n|\n(?=- )", text) if b.strip()]
 
 
 def regions_in(text):

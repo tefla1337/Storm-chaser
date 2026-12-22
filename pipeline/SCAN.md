@@ -392,7 +392,7 @@ and say how close the match is.
    Every region always gets a section (all are reachable; season progress matters even when quiet;
    a quiet region can be one short paragraph). Each call's full reasoning lives here, once. Prose: what's coming, my call and the reasoning,
    where I agree or disagree with the experts and why, the uncertainty and what would change it,
-   confidence vs normal, ski quality (density, wind, terrain open), then `**Days:** ...` ("Days line" below) and a short season line.
+   confidence vs normal, ski quality (density, wind, terrain open) and a short season line, then `**Days:** ...` starting its own line ("Days line" below).
    Per-resort amounts (bullets are fine) with the best morning. Order the regions by what matters
    today.
 
@@ -446,18 +446,19 @@ and say how close the match is.
      0 < low < most likely < high doesn't hold. The log row stays as it is (`snow_ml`, `snow_lo`, `snow_hi`).
    - **Explain the thinking:** why I sit where I do vs OpenSnow, NWS and the models; what I'm unsure of.
    - No verdict line for its own sake; say "this is the trip" only when the setup earns it.
-   - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say beside the number that our three
-     biggest days so far ran about double the call (Steamboat summit 5 → 9" and 8 → 19", Alta 4 → 8"): n = 3, a pattern, not a
-     rule, and it moves no number.
+   - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say beside the number that the three
+     biggest reports so far came in at about double our call, two of them three-morning totals: n = 3, a pattern, not a rule,
+     and it moves no number.
    - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6"").
    - **Days line, every region, every day** (Aybars, Dec 17 and 21): the next 3 days from the saved NWS page (`latest/nws.md`:
      sky %, temperature, gusts, snow), then days 4–7 in words from its text periods. Name the best days and the ones to avoid,
      and why (sun, flat light, wind, cold). Flat light is our inference from sky % and snow: say "likely". It is a ski-day
-     read, not a chase call.
+     read, not a chase call. Colorado's is for the resorts its section names that day; with none, Winter Park (Berthoud point)
+     for I-70, plus any place that clearly differs.
    - Length: whatever the day needs. A quiet day is not a short brief: it still covers the synoptic setup (ridge or trough, how long it holds), the long range and what the experts say about it, and the Days lines (Aybars, Dec 17). Phases, member counts and table-level
      model detail still go in the `live/` call, not the brief.
    - Ask Aybars at most one or two questions, in "On the radar". A question asked twice with no answer is not asked again:
-     state the default you assume and go on (Aybars, Dec 21).
+     state the default you assume and go on (Aybars, Dec 21). The "Did you ski" line keeps its own rule (step 3).
    - **Tier 1–2 items: give my own call before any question** (Aybars, Dec 13): "In your shoes: I'd
      go / I'd save the trip", with the reason, including what spending one of the season's few
      trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
@@ -515,12 +516,12 @@ and say how close the match is.
    falls then, say so. Snow while the lifts run on D goes in words, with its source, when a short-range read exists; no
    logged number. Scored apart, never in our tallies: `score_forecasts.py` header, "Single-morning calls".
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
-   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m3,fable-5.2/scan`: a row
+   and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m4,fable-5.2/scan`: a row
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
    **Expert rows (Aybars, Dec 17 2026: score the experts against the resort reports like our own rows, Seth
    included, and track OpenSnow's per-resort model numbers; rows count from issue date Dec 18 2026, `EXPERT_START`
-   in the scorer).** When an expert gives a number for a scored site's own stake and for report mornings we also
-   called, all after today (first morning tomorrow or later: today's report is already out), add a row with the same `site`, `snow_from`..`snow_to`,
+   in the scorer).** When an expert gives a number for a scored site's own stake and for report mornings a `system`
+   row of ours covers (never for a `system-day` row's one morning), all after today (first morning tomorrow or later: today's report is already out), add a row with the same `site`, `snow_from`..`snow_to`,
    `snow_ml` and `snow_lo`–`snow_hi`; water and `conf` blank; `start`..`end` = `snow_from`..`snow_to` (keeps the
    scorer's key, issued|site|start|end|source, one per row); `method` and `writer` optional. `source`:
    - `opensnow`: the Daily Snow author's stated range for that resort (author in `note`);
