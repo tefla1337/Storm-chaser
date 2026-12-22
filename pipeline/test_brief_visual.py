@@ -58,9 +58,9 @@ def test_odds():
 
 def test_window_text():
     d = dt.date
-    assert bv.window_text(d(2026, 12, 22), d(2026, 12, 23)) == ("Tue + Wed total", "Dec 22–23 morning reports")
-    assert bv.window_text(d(2027, 1, 1), d(2027, 1, 1)) == ("Fri", "Jan 1 morning report")
-    assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Thu–Sun total", "Dec 31–Jan 3 morning reports")
+    assert bv.window_text(d(2026, 12, 22), d(2026, 12, 23)) == ("Mon to Wed morning", "Dec 22–23 morning reports")
+    assert bv.window_text(d(2027, 1, 1), d(2027, 1, 1)) == ("Thu to Fri morning", "Jan 1 morning report")
+    assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Wed to Sun morning", "Dec 31–Jan 3 morning reports")
 
 
 def test_trend_labels():
@@ -85,7 +85,7 @@ def test_draws_every_shape():
         assert "None" not in svg and "nan" not in svg
         xs = [float(t.getAttribute("x")) for t in doc.getElementsByTagName("text")]
         assert 0 <= min(xs) and max(xs) <= bv.W
-        for t in ("NEWSITE", "Rendezvous Bowl, 9,580 ft", "Likely band and odds n/a", "new call", "Thu + Fri + Sat total"):
+        for t in ("NEWSITE", "Rendezvous Bowl, 9,580 ft", "Likely band and odds n/a", "new call", "Snow from Wed to Sat morning"):
             assert t in svg, t
     assert "Since this morning" not in bv.draw(cs, DAY, "light")
 

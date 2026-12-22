@@ -101,12 +101,10 @@ def mix(a, b, w):
 
 
 def window_text(first, last):
-    """('Tue + Wed total', 'Dec 22–23 morning reports')"""
+    """('Mon to Wed morning', 'Dec 22–23 morning reports'): when the snow falls, since a morning's report counts the day
+    before it, then the reports that count it."""
     n = (last - first).days
-    if n > 2:
-        head = f'{first.strftime("%a")}–{last.strftime("%a")} total'
-    else:
-        head = " + ".join((first + dt.timedelta(i)).strftime("%a") for i in range(n + 1)) + (" total" if n else "")
+    head = f'{(first - dt.timedelta(1)).strftime("%a")} to {last.strftime("%a")} morning'
     dates = f'{first.strftime("%b")} {first.day}'
     if n:
         dates += "–" + ("" if last.month == first.month else last.strftime("%b ")) + str(last.day)
@@ -138,20 +136,22 @@ class Svg:
 
 
 def key(s, y):
-    s.rect(PAD, y, W - 2 * PAD, 78, "card", 6)
-    for x, a, end in ((22, "start", "low"), (W - 22, "end", "high")):      # judged ends: 1 in 10 is the aim, not a rate
-        s.text(x, y + 20, f"our {end}", 10.5, "ink", a)
-        s.text(x, y + 33, "aim 1 in 10", 9.5, "dim", a)
-    s.rect(80, y + 18, 230, 8, mix(s.t["card"], s.t["blue"], s.t["tail"]), 4)
+    s.rect(PAD, y, W - 2 * PAD, 94, "card", 6)
+    for x, a, end in ((22, "start", "low"), (W - 22, "end", "high")):
+        s.text(x, y + 26, f"our {end}", 10.5, "ink", a)
+    s.rect(74, y + 18, 242, 8, mix(s.t["card"], s.t["blue"], s.t["tail"]), 4)
     s.rect(130, y + 13, 120, 18, "blue")
     s.rect(182.5, y + 9, 5, 26, "card", 1)
     s.rect(183.5, y + 9, 3, 26, "ink", 1)
-    s.text(105, y + 12, "bust side", 10.5, "dim", "middle")
-    s.text(280, y + 12, "upside", 10.5, "dim", "middle")
+    s.text(102, y + 12, "bust side", 10.5, "dim", "middle")
+    s.text(283, y + 12, "upside", 10.5, "dim", "middle")
     s.text(156, y + 26, "likely", 10.5, "on_blue", "middle", 600)
     s.text(185, y + 44, "most likely", 9.5, "dim", "middle")
-    s.text(22, y + 58, "Trend: am = morning brief, pm = afternoon update if it", 10.5, "dim")
-    s.text(22, y + 71, "changed. Newest global runs: usually 06z am, 12z pm.", 10.5, "dim")
+    s.rect(22, y + 52, 62, 14, mix(s.t["card"], s.t["odds"], 0.5))
+    s.text(53, y + 63, '6"+ 80%', 10.5, anchor="middle", weight=700)
+    s.text(90, y + 63, '= an 80% chance of 6 inches or more', 10.5, "dim")
+    s.text(22, y + 77, "Trend: am = morning brief, pm = afternoon update if it", 10.5, "dim")
+    s.text(22, y + 89, "changed. Newest global runs: usually 06z am, 12z pm.", 10.5, "dim")
 
 
 def trend(s, c, y):
@@ -234,11 +234,11 @@ def draw(cs, issued, theme, afternoon=False):
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
     key(s, 38)
-    y = 136
+    y = 152
     yday = (issued - dt.timedelta(1)).strftime("%a")
     for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
         head, dates = window_text(*win)
-        s.text(PAD, y + 8, head, 15, weight=700)
+        s.text(PAD, y + 8, f"Snow from {head}", 15, weight=700)
         s.text(PAD, y + 23, dates, 11, "dim")
         s.text(W - 18, y + 23, f"change since {yday}", 11, "dim", "end")
         if x(6) - x(0) < 51:
@@ -256,9 +256,9 @@ def draw(cs, issued, theme, afternoon=False):
         y += 20
         moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])]
         for c in moved:
-            head = window_text(c["first"], c["last"])[0].removesuffix(" total")
+            head = window_text(c["first"], c["last"])[0].removesuffix(" morning")
             s.text(22, y, f'{NAMES.get(c["site"], c["site"])}, {head}', 12)
-            s.text(200, y, since_morning(c), 12, weight=600)
+            s.text(218, y, since_morning(c), 12, weight=600)
             if c["am"] and None not in (c["am"][1], c["ml"]) and c["am"][1] != c["ml"]:
                 up = c["ml"] > c["am"][1]
                 s.text(W - 18, y, "▲" if up else "▼", 12, "up" if up else "down", "end")
