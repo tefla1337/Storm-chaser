@@ -331,6 +331,20 @@ with tempfile.TemporaryDirectory() as t:
     check([r["kind"] for r in led] == ["count only"] * 4 + ["look 2"] and "Outcome 3" in f[PAGE] and "Too few storms" in f[PAGE],
           "look 1 never reached: Apr 30 is the only look, whatever the count; under 20 votes is too few storms")
 
+# the night before: the sites section 11 names, no other, whatever the file prints
+w = World()
+for s, d in (("STORM", J[0]), ("CO070", J[0]), ("CO070", J[2]), ("JHRV", J[0]), ("SCEC2", J[0])):
+    w.put(s, d, 4, 5, 6)
+rs = w.rows(J[4])
+for r in rs:
+    if (r["site"], r["day"]) in w.v:
+        r["night"] = {"U": 4.0, "N": 5.0, "H": 6.0, "R": None}
+        r["since_close"] = 0.0 if r["day"] == J[2] else 40.0 if r["site"] in ("JHRV", "SCEC2") else 2.0
+text = ur.hold_look(rs, 1, J[9], J[4], None)[0].split("### The night before")[1]
+got = [[c.strip() for c in x.split("|")[2:4]] + [x.split("|")[-2].strip()] for x in text.splitlines() if x.startswith("| UN against N ")]
+check(ur.NIGHT == ("STORM", "CO070") and got == [["All", "3", "1.3"], ["Steamboat", "1", "2.0"], ["Copper", "2", "1.0"]],
+      f"the night table: Steamboat and Copper, a printed 0 counted, one line each and all; a third site's since-close number does not enter ({got})")
+
 # grace is for reports; a missing NBM or HRRR hour holds a look until its morning is SAVE_LIMIT days old
 LOOK1, LOOK2 = "scores/utah-rrfs-look1.md", "scores/utah-rrfs-look2.md"
 gap = ("CLN", D(2027, 2, 5), "nbm", 10)

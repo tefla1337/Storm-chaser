@@ -4,8 +4,8 @@
 Run by .github/workflows/flow.yml after fetch_nbm.py. Usage: fetch_nws.py <flow.json> <archive_dir>
 Sites come from flow.json; settings from its "nws" block. Writes into the `flow` branch checkout:
   latest/nws.md                  per site: office and grid cell, the grid's issue time (NWS `updateTime`)
-                                 and our fetch time, a STALE flag, a 6-hourly table for the next ~72 h in
-                                 Mountain Time, then the office's text periods (the public point forecast)
+                                 and our fetch time, a STALE flag, a 6-hourly table through the next 3 full days in
+                                 Mountain Time (`page_steps`), then the office's text periods (the public point forecast)
   runs/nws/<YYYYMMDDHHMM>.json   reduced numbers per site for the whole grid (~7 days), written only when
                                  some office issued a new grid since the newest file (the season archive,
                                  keep_runs.py, never prunes, so hourly copies of one grid would pile up);
@@ -361,7 +361,7 @@ def render(cfg, sites, data, now):
             for r in rows:
                 lines.append("| " + " | ".join(c[1](r) for c in cols) + " |")
         else:
-            lines.append("Grid has no values for the next 72 h.")
+            lines.append("Grid has no values for the steps this table covers.")
         if d["periods"]:
             tu = d.get("text_update")
             note = f" (text issued {mt(tu)})" if tu and tu != d["update"] else ""

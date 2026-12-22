@@ -50,6 +50,28 @@ def test_trend_same_mornings_only():
     assert len(c) == 1 and bv.change(c[0], DAY) is None                 # other mornings are another forecast
 
 
+def test_single_morning_line():
+    wp = dict(site="CABTP", lo="5", ml="9", hi="15")
+    am = row("CABTP", last="2026-12-22", lo="1", ml="3", hi="6", source="system-day")
+    pm = row("CABTP", last="2026-12-22", lo="2", ml="4", hi="7", source="system-day", writer="m/afternoon")
+    plain = bv.draw(bv.calls([row(**wp)], "2026-12-21"), DAY, "light")
+    morning, evening = (bv.calls([row(), row(**wp), am, pm], "2026-12-21", x) for x in (False, True))
+    assert [(c["site"], c["alone"] and c["alone"]["ml"]) for c in morning] == [("CLN", None), ("CABTP", 3)]
+    assert [c["alone"] and c["alone"]["ml"] for c in evening] == [None, 4]                  # the look's newest row
+    assert bv.alone_text(evening[1]["alone"]) == 'Tue report alone: 2–7", most likely 4", 6"+ 20%'
+    assert bv.height(morning[1]) == bv.height(morning[0]) + bv.ALONE and "alone" not in plain
+    for theme in bv.THEMES:
+        svg = bv.draw(evening, DAY, theme, True)
+        assert svg.count('>Tue report alone: 2–7", most likely 4", 6"+ 20%<') == 1
+        assert ">Winter Park, Tue report alone<" in svg and '>3" → 4"<' in svg
+    assert "Winter Park Tue report alone 3" in bv.alt(evening, DAY, True)
+    assert "alone" not in bv.draw([c for c in evening if c["site"] == "CLN"], DAY, "light", True)
+    other = row("CABTP", first="2026-12-24", last="2026-12-24", source="system-day")
+    assert bv.calls([row(**wp), other], "2026-12-21")[0]["alone"] is None                   # not a morning of this window
+    low = {"day": DAY, "lo": 0.5, "ml": 1, "hi": 2, "am": None}
+    assert "out of reach" in bv.alone_text(low) and "odds n/a" in bv.alone_text({**low, "lo": 0})
+
+
 def test_odds():
     assert bv.odds(one(row())) == [(t, bs.chance(t, 10, 16, 30)) for t in (6, 12, 18, 24)]
     assert [t for t, _ in bv.odds(one(row(lo="3", ml="6", hi="11")))] == [6, 12]

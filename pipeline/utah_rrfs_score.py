@@ -34,7 +34,9 @@ READINGS OF SECTION 11 (choices the section leaves open)
   the report exist and N or H says 3"+. A chart that never came is counted apart.
 - The chart-point table and the 06z table use the main table's rows and storms, less those without the values.
 - R is read at the chart's point. rrfs_save.py keeps no 22Z or 23Z hour for it, so the night table has no R.
-- The night before is each morning with a since-close number (no 3"+ rule), its own unit. It runs from 16:00 MT (lift close) to the report, which gives section 11's hours in both seasons.
+- The night before is each morning with a since-close number (no 3"+ rule; a printed 0 counts), its own unit, at the sites in NIGHT
+  only: section 11 names them, so a resort that starts printing the number does not join by itself. It runs from 16:00 MT
+  (lift close) to the report, which gives section 11's hours in both seasons.
 """
 import csv
 import datetime as dt
@@ -55,6 +57,7 @@ FIRST, LAST = dt.date(2026, 12, 15), dt.date(2027, 4, 30)
 JOINED = {"CLN": FIRST, "JHRV": FIRST, "STORM": FIRST, "SCEC2": FIRST, "CO070": FIRST, "CABTP": None, "SMASS": None}
 NAMES = {"CLN": "Alta", "JHRV": "Jackson", "STORM": "Steamboat", "SCEC2": "Arapahoe Basin", "CO070": "Copper",
          "CABTP": "Winter Park", "SMASS": "Snowmass"}
+NIGHT = ("STORM", "CO070")   # the night-before table's sites (section 11): Steamboat's summit and Copper
 REGIONS = ("Utah", "Jackson", "Colorado")
 BIG, HUGE, EPS = 3.0, 6.0, 1e-9
 TENTHS = [dt.date(2027, m, 10) for m in (1, 2, 3, 4)]
@@ -339,10 +342,12 @@ def hold_look(rows, n, date, through, look1):
                        "Alta, and everywhere in daylight time, the reading already uses the 06z run.", [("All", pair_table(rows, "early", ids))])
     big = {(r["site"], r["day"]) for r in rows if r["selected"] and r["top"] >= HUGE - EPS}
     out += table_lines('Rows where one of the three said 6"+ (description)', "", [("All", pair_table(rows, "main", {k: v for k, v in ids.items() if k in big}))])
-    nid = {(r["site"], r["day"]): (r["site"], r["day"]) for r in rows if r["since_close"] is not None}
+    nid = {(r["site"], r["day"]): (r["site"], r["day"]) for r in rows if r["site"] in NIGHT and r["since_close"] is not None}
+    night = lambda xs: pair_table(xs, "night", nid, "since_close")  # noqa: E731
     out += table_lines("The night before: 18z run, lift close to the report (description)", "Mornings whose report prints the snow since the "
-                       "lifts closed (Steamboat's summit), each its own unit. Up to an hour after an early lift close is missed.",
-                       [("All", pair_table(rows, "night", nid, "since_close"))])
+                       "lifts closed, a printed 0 included, each its own unit: Steamboat's summit and Copper. The hours start at 4 pm, so up to 1 h "
+                       "after lift close is missed at Steamboat and up to 1.5 h at Copper, which does not say which close it counts from.",
+                       [("All", night(rows)), *((NAMES[s], night([r for r in rows if r["site"] == s])) for s in NIGHT)])
     return "\n".join(out).rstrip() + "\n", res
 
 

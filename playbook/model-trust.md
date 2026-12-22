@@ -11,7 +11,7 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 | 2–3 days | Utah Snow Ensemble, NWS discussions, expert write-ups, PEAKS | COMMIT / SKIP. Phases, snow levels, density. |
 | 0–2.5 days (≤60 h) | RRFS ensemble, HRRR, obs, avalanche forecasts | Timing, intensity, wind, closures; totals inside the Utah ensemble range (below). Not lake-effect placement. |
 
-The 4–6 day row is supported by the backtest: at 3 to 6 days a Blend day of 0.50–1.00" of water marked a
+The 4–6 day row is supported by the backtest: at 3 to 6 days an NBM day of 0.50–1.00" of water marked a
 likely storm, not an amount, and supports no fixed correction or range change; "likely" is firmest at the
 Alta stake and weaker in the pooled Jackson and Colorado gauge figures (well-paired and mismatched gauges together; untested per gauge). `[backtest: n=53–71 per cell at the stake, six seasons, research/backtest.md]`
 
@@ -134,6 +134,12 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 **Rule:** when several global models agree and the GFS is the lone outlier, side with the consensus.
 **Status:** observed  **Evidence:** `[case:2 jackson-2025-02-01, utah-2021-02-11]` (arctic GFS folded to the ECMWF/Canadian by D-1)  **Reviewed:** 2026-12-13
 
+### NBM calling 6" to under 12" the day before
+**Rule:** NBM's next-morning calls of 6" to under 12" came in at or above the report more often than not, so a number above one needs a named reason.  **Status:** prior (a description of older NBM, no correction tested)
+**When:** NBM calls 6" to under 12" for tomorrow morning's report (lead 1 only).  **Do:** when our most likely sits above NBM, name the evidence for it (a card here, a like-for-like tool, an expert). No scaling by hand; NBM does not become the default.
+**Evidence:** `[backtest: median report ÷ NBM 0.87 (90% interval 0.83–0.96), n=335 rows in 155 storm blocks, eight sites pooled, research/backtest.md "Big-day under-call"]`; older NBM (patched v4.0 to v4.3; briefs read v5.x), its 06z run, the resort headline (not our stake at Jackson or Steamboat).
+**Against:** not every site. Only Steamboat's interval is wholly under 1.00, and that is its mid-mountain headline (about a fifth of the rows), not the summit stake we score. The medians at Winter Park, Snowmass and Jackson are above 1.00, with intervals that include it. Two mornings added at lead 2 ran the other way pooled, NBM low, clearest at Jackson, not at every site. Per site: same page, Tables D1 and D3.  **Reviewed:** 2026-12-21
+
 ### Trends
 **Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves
 that keep getting cut and still miss warns the next one will too.
@@ -142,7 +148,7 @@ that keep getting cut and still miss warns the next one will too.
 ### Global models at any mountain site
 **Rule:** ~25 km global models smooth terrain and undercount orographic precipitation; prefer
 downscaled or site-calibrated products. Jackson has no Utah-style downscaled ensemble.  **Status:** working at Alta, prior elsewhere
-**When:** reading water from a raw global-model grid at a mountain site.  **Do:** at Alta, raw IFS 0.25° water is not an amount (it held about a third of the stake's); use the downscaled ensemble or the Blend.
+**When:** reading water from a raw global-model grid at a mountain site.  **Do:** at Alta, raw IFS 0.25° water is not an amount (it held about a third of the stake's); use the downscaled ensemble or NBM.
 **Evidence:** `[backtest: n=71–152 a season, 3 seasons, research/backtest.md]`  **Against:** not shown in the pooled Colorado or Jackson gauge figures (n=21–51; well-paired and mismatched gauges together, untested per gauge).  **Reviewed:** 2026-12-15
 
 ## To track (no verdict yet)
@@ -152,9 +158,9 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   grid box and the downscaling multiplies them up. Don't side with either family on "the calibrated tools
   agree with ENS" alone. Log the family split vs observed in `live/` whenever the plume image shows one
   (`latest/alta.md` SKEW is only a cue to look). Anchoring on the RRFS mean is a trial card (Wasatch, above).
-- **Snow ratio at the Rendezvous Bowl plot:** in a cold WNW cycle the Blend's and the Utah plume's water verified
-  at the bowl but their snow ran high (Blend ~22:1, plume 17–19:1 on Sat vs ~12:1 measured); Raymer matched the
-  Blend's snow on twice the bowl's water (jackson-2026-12-16). Log plot water beside snow at Jackson.
+- **Snow ratio at the Rendezvous Bowl plot:** in a cold WNW cycle NBM's and the Utah plume's water verified
+  at the bowl but their snow ran high (NBM ~22:1, plume 17–19:1 on Sat vs ~12:1 measured); Raymer matched
+  NBM's snow on twice the bowl's water (jackson-2026-12-16). Log plot water beside snow at Jackson.
 - **Fine-scale downslope holes** (CAIC 2 km WRF over Summit/Grand in a slow, stalled low): one
   miss, the hole filled in with >12" (colorado-2026-03-06). Log CAIC WRF vs observed.
 - **OpenSnow PEAKS** (ML model; PEAKS-AIFS means, PEAKS + NBM blend). Log its numbers in `live/`.
@@ -171,6 +177,6 @@ downscaled or site-calibrated products. Jackson has no Utah-style downscaled ens
   than half the downscaled water (live/utah-2026-12-12).
 - **NBM in LCC:** said to do well there because it bias-corrects `[expert: Evan Thayer, 2025-03-15]`;
   it was the closest guidance in utah-2025-03-17. Log NBM vs blend for LCC in `live/`. Backtest, v4.0–4.2
-  (not today's Blend): it holds most of the stake's water over a season; at 1 to 2 days a 0.50–1.00" day
+  (not today's NBM): it holds most of the stake's water over a season; at 1 to 2 days a 0.50–1.00" day
   gave the stake about 0.9" and 1.00"+ days were not low; moderate numbers land at or under what they
   say at the gauges only. 2025–26 too thin to check. `[backtest: n=37–60 a cell, research/backtest.md]`

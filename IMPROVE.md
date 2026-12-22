@@ -25,6 +25,17 @@ process, advocate.
   no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
   morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
   numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
+- [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
+  the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
+  storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
+  (D plus D+1) is printed beside it and never replaces it. Proposal: Aybars decides whether a Tier 3 GO may rest on snow
+  falling while the lifts run. No rule changed. (Claude, Dec 21)
+- [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
+  Dec 11, about 63 KB now.
+  Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
+  avalanche line, and the afternoon look's two decision rows had to be added afterwards. `pipeline/brief_check.py` now catches some
+  skipped steps; it does not make the file shorter. Proposal: at the January review, split it into the steps (what to
+  read, run and write) and a history file read only when a step is questioned, with no step changed. (Claude, Dec 21)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
@@ -53,7 +64,7 @@ process, advocate.
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed
   between the morning brief and the next morning (`git log`). Whether it didn't fire, failed to push or ran in a
   session that never committed is unknown from here. Proposal: the morning scan checks for yesterday's afternoon update
-  and names a gap in data gaps (done by hand today); Aybars or the weekly review checks the scheduled task's run history
+  and names a gap in data gaps (`pipeline/brief_check.py` now flags it); Aybars or the weekly review checks the scheduled task's run history
   for Dec 20 17:17 MT. (Claude, Dec 21)
 - [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
   diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
@@ -81,7 +92,7 @@ process, advocate.
   n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
-  Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.
+  What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
   Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
   for that day. (Claude review, Dec 20; updated Dec 21)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
@@ -268,16 +279,22 @@ process, advocate.
   close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
   on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
-  Steamboat summit so far; Alta, Grand Targhee and Copper need their hours settled first (`pipeline/obs.json`
+  Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
   `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
   rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
   read. (Claude, Dec 21)
-- [build] **The Utah RRFS test (PR 123) has three loose ends.** (1) `shortrange_save.yml` and the page step in `obs.yml` have
-  never run on GitHub: check the first run of each after the merge. (2) NBM's hourly snow is read by two fetchers,
-  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (3) Of the five
-  test stakes only Steamboat's summit logs overnight snow, so "inside 12 hours" (`research/PLAN.md` §11) cannot be tested
-  elsewhere. Proposal: log the overnight number each morning at all five wherever the resort prints one (the hours to
-  settle first: the 6" grade item above). (Claude, Dec 22)
+- [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
+  (1) NBM's hourly snow is read by two fetchers,
+  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"
+  (`research/PLAN.md` §11) can be described only where the scored stake logs overnight snow: Steamboat's summit and, from Dec 15,
+  Copper. Checked Dec 22 (details: `pipeline/obs.json` `since_close`): **A-Basin's** feed has a "SinceLiftsClosed" field that looks not kept
+  up: early that day 0 with a 24 h of 0 (the Dec 21 report), at 05:39 MST 0 with a 24 h of 3, on a night Copper had 5 of 7.
+  **Alta's** "12 hours" is consistent with the sensor's 5 pm to 5 am, not the 4 am board. **Rendezvous Bowl** has none. Proposal: read
+  A-Basin's field on the next snowy morning, then drop it if still 0; leave Alta out until its 12 h is compared with the 4 am board.
+  Alta's manual 4 pm to 4 am snow is public
+  to April 2024 only (University of Utah Hive), so it meets same-hour HRRR and NBM in two seasons, 2022-23 and 2023-24:
+  too few for a reading (§10 needs three), enough to check the storm-nights test's daytime estimate at Alta (PR 128).
+  The 2024-25 and 2025-26 boards, from the university or Alta, would make it a test of its own. (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
