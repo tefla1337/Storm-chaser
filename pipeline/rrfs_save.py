@@ -9,7 +9,7 @@ rows beside RRFS (section PART H below).
                    [--from YYYY-MM-DD --to YYYY-MM-DD] [--max-minutes M] [--publish]
   Without --from/--to: the runs that started 4 h to 10 days ago (the automatic check; idempotent; a done run
   costs no request). --reopen-gaps: retry the part A gaps of done runs in the range once. --reread-unverified:
-  read again every chart stored `unverified` whose picture is still on `plumes` (the resume rule is otherwise
+  read again every chart stored `unverified` or `refused` whose picture is still on `plumes` (the resume rule is otherwise
   unchanged: a chart with a part B line is not read again).
   DIR is a checkout of runs-<season>. PLUMES_DIR a checkout of the `plumes` branch (part B reads its
   rrfs/<YYYYMMDDHH>/<CODE>.png). Sites: `rrfs_sites` in plumes.json, coordinates from flow.json.
@@ -46,7 +46,7 @@ Part B, the picture. From the two top panels ("Accumulated Precipitation", "Accu
 line's value at every whole hour of the run, and the end-of-run value of every member line that is visible
 in the last columns of the chart. Axis ranges and the time axis are read from the image: the y tick labels
 and x tick labels are read by OCR (tesseract) next to the tick marks found in the pixels, and fitted with a
-straight line; a fit that is not straight to within 1 px, fewer than 3 readable labels, a title whose run or
+straight line; a fit that is not straight to within 1 px, fewer than 3 readable labels, an unread first or last time label (Dec 22), a title whose run or
 site does not match the file's path, or a layout that is not two top panels with those titles over four
 more panels (six frames) refuses the chart with a logged reason. The mean is the centre of the thick line
 (black edge, colour fill, black edge); where the line sits on the zero line it is clipped by the frame and
@@ -479,15 +479,28 @@ def read_y_axis(img, a, frame):
     return {"a": a0, "k": k, "labels": vals}
 
 
+def read_date_label(crop, run):
+    """The "20-Dec" text of one date label (spaces dropped), or whatever tesseract makes of it.
+    The crop is given a 10 px white border first: with ink close to the crop's edge tesseract read this font's leading 2
+    as a 5 ("50-Dec") on every chart that reached Dec 20 2026, and split "21-Dec" into "2 1-De c". The letter O
+    is offered only when the chart can show October: otherwise a leading zero reads as O ("O6-Apr"). Checked Dec 22
+    2026: all 424 different date labels of 147 charts (Dec 14-21), and every date Nov 1 to May 31 drawn in the
+    chart's font, two digits; the old way misread 36 of the 424."""
+    from PIL import ImageOps
+    letters = set("".join(MONTHS)) - (set() if run.month in (9, 10) else {"O"})
+    return ocr_text(ImageOps.expand(crop, 10, (255, 255, 255)), 7,
+                    "0123456789-" + "".join(sorted(letters))).replace(" ", "")
+
+
 def read_x_axis(img, a, frame, run):
     l, t, r, b = frame
-    px, hours = [], []
+    px, hours, labelled = [], [], []
     for x in ticks(a, frame, "x"):
         if not (a[b + 8:b + 26, int(x) - 6:int(x) + 7].sum(axis=2) < 500).any():
             continue  # no label under this tick (ticks every 3 h, labels every 6 h)
+        labelled.append(x)
         hh = ocr_text(img.crop((int(x) - 30, b + 4, int(x) + 31, b + 30)), 7, "0123456789z")
-        dd = ocr_text(img.crop((int(x) - 42, b + 25, int(x) + 43, b + 49)), 7,
-                      "0123456789-" + "".join(sorted(set("".join(MONTHS)))))
+        dd = read_date_label(img.crop((int(x) - 42, b + 25, int(x) + 43, b + 49)), run)
         # labels are "HHz"; tesseract reads this font's z as 2 or 7 after some digits, so the third
         # character only has to be there. A misread hour cannot pass the straight-line fit below.
         m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d{1,2})-([A-Z][a-z]{2})", dd)
@@ -509,6 +522,10 @@ def read_x_axis(img, a, frame, run):
     a0, k, worst = fit_line(px, hours)
     if worst > 1.0 or k <= 0:
         raise Refused(f"time axis labels (hours {hours}) are not a straight scale (worst {worst:.1f} px)")
+    # the first and last labels say where the chart starts and ends; with either unread the chart would pass as a shorter
+    # one (Dec 17-19 2026: 60 h charts stored as ending at 12 to 54 h)
+    if px[0] != labelled[0] or px[-1] != labelled[-1]:
+        raise Refused(f"time axis: the first or last label is not readable ({len(px)} of {len(labelled)} read)")
     return {"a": a0, "k": k, "first_h": min(hours), "last_h": max(hours)}
 
 
@@ -602,7 +619,7 @@ def read_panel(img, a, frame, colour, run):
             swatch += [e - s + 1 for s, e in runs_of(fill) if e - s + 1 >= 4]
     return {"y": y_ax, "x": x_ax, "found": found, "legend": leg, "fill_px": (float(np.median(full)) if full else None),
             "legend_fill_px": (float(np.median(swatch)) if swatch else None),
-            "alpha": alpha, "resid": resid, "first_h": first, "last_h": last}
+            "alpha": alpha, "resid": resid, "chroma": max(colour) - min(colour), "first_h": first, "last_h": last}
 
 
 def value_at(y_ax, row):
@@ -627,7 +644,11 @@ def mean_rows(panel, fill_px, width_note=""):
 
 
 def member_ends(a, panel, frame):
-    """Visible member lines at the chart's end: list of (row, value), top to bottom, mean band excluded."""
+    """Visible member lines at the chart's end: list of (row, value), top to bottom, mean band excluded.
+    A pixel must have the line's own colour, not just its darkness: on charts with wide axis labels the grey "Y" of the
+    logo's UNIVERSITY reaches the last columns and passed as a water member ending at 2.644" (8 charts, Dec 18-21 2026,
+    snowier ones, all wrongly unverified). Grey has no colour (max - min of RGB ~0); a line drawn at strength alpha
+    has alpha times its full colour's."""
     l, t, r, b = frame
     x = r - 3
     alpha, resid = panel["alpha"][:, x], panel["resid"][:, x]
@@ -637,6 +658,8 @@ def member_ends(a, panel, frame):
         _, s, e, _ = band
         excl = set(range(s - 6, e + 7))
     tinted = [(t < y < b) and y not in excl and alpha[y] > 0.3 and resid[y] < 45 for y in range(a.shape[0])]
+    colour = a[:, x].max(axis=1) - a[:, x].min(axis=1)
+    tinted = [v and colour[y] >= 0.5 * alpha[y] * panel["chroma"] for y, v in enumerate(tinted)]
     out = []
     for s, e in runs_of(tinted):
         w = sum(alpha[y] for y in range(s, e + 1))
@@ -1014,9 +1037,9 @@ def do_part_b(store, plumes_dir, run, code, site_ll, now, reread=False):
     if not src.exists():
         return "absent"
     if store.b_done(ru, code):
-        # reread (dispatch input): a chart stored `unverified` is read again while its picture exists, e.g.
+        # reread (dispatch input): a chart stored `unverified` or `refused` is read again while its picture exists, e.g.
         # after a reader fix; others stay as stored. The new reading replaces the site's part B unit whole.
-        if not (reread and any(r["part"] == "B" and r["site"] == code and r["status"] == "unverified"
+        if not (reread and any(r["part"] == "B" and r["site"] == code and r["status"] in ("unverified", "refused")
                                for r in store.log(ru))):
             return "skipped"
     if not store.a_done(ru) and (now - run).total_seconds() / 3600 < FINAL_AGE_H:
@@ -1041,6 +1064,12 @@ def do_part_b(store, plumes_dir, run, code, site_ll, now, reread=False):
         except (OSError, SyntaxError, ValueError):
             pass  # an unreadable picture is already logged as refused
     return "done"
+
+
+def unread_charts(store, read):
+    """["<run> <site> <status>: <reason>"] for the (run, site) charts in `read` that are not stored `verified`."""
+    return [f"{ru} {c} {r['status']}: {r['detail']}" for ru, c in read for r in store.log(ru)
+            if r["part"] == "B" and r["site"] == c and r["status"] in ("unverified", "refused")]
 
 
 def log_absent(store, plumes_dir, run, codes, now):
@@ -1223,6 +1252,7 @@ def cmd_run(a):
             store.cache = {}  # the publish may have folded in another job's files
             since = 0
     if a.plumes:
+        read = []   # (run, site) charts read by this check
         for rdir in sorted((pathlib.Path(a.plumes) / "rrfs").glob("[0-9]" * 10)):
             run = dt.datetime.strptime(rdir.name, "%Y%m%d%H")
             for c in codes:
@@ -1231,8 +1261,13 @@ def cmd_run(a):
                 except Exception as e:
                     print(f"::warning::{rdir.name} {c} part B: {e}")
                     continue
+                if st == "done":
+                    read.append((rdir.name, c))
                 if st != "absent":
                     print(f"{rdir.name} {c} part B {st}", flush=True)
+        bad = unread_charts(store, read)
+        if bad:   # shown on the run's page; the alarm that fails is check_freshness.py's "Utah charts" check
+            print(f"::warning::{len(bad)} of {len(read)} Utah charts read now did not verify: {'; '.join(bad[:4])}")
         for run in due_runs(now, start, end):
             gone = log_absent(store, a.plumes, run, codes, now)
             if gone:
@@ -1261,7 +1296,7 @@ def main(argv=None):
     r.add_argument("--publish", action="store_true")
     r.add_argument("--reopen-gaps", action="store_true", help="retry part A gaps of done runs in the range once")
     r.add_argument("--reread-unverified", action="store_true",
-                   help="read again every chart stored unverified whose picture is still on the plumes branch")
+                   help="read again every chart stored unverified or refused whose picture is still on the plumes branch")
     a = ap.parse_args(argv)
     if a.publish and not a.branch:
         ap.error("--publish needs --branch")
