@@ -40,8 +40,9 @@ Check the work against what Aybars asked for, and say plainly where it falls sho
 - **Build.** Anything broken, flaky, or manual that should be automatic? Anything automatic that
   should be cut?
 - **Consistency.** Check the "One home per fact" table in CLAUDE.md: any fact restated outside its home
-  (tiers, clock times, counts, decisions)? Is `TODO.md` open actions only? Does `PROJECT_INSTRUCTIONS.md`
-  match the Project instructions you were given? Delete second copies; don't update them.
+  (tiers, clock times, counts, decisions)? Is `TODO.md` open actions only? Does `playbook/decide.md`
+  still open by sending Project chats to `PROJECT_INSTRUCTIONS.md`? Do the Project instructions you were given still tell
+  a chat to read `decide.md`? (Older pasted text is expected.) Delete second copies; don't update them.
 
 ## Write
 1. Fix small, clearly-correct things yourself (typos, stale TODO lines, broken references, an

@@ -1,4 +1,5 @@
-Paste the text below into the Storm Chaser Project's instructions.
+The current instructions for the Storm Chaser Project's chats. They are read here, from `playbook/decide.md`'s first line,
+which every pasted version so far tells a chat to open. So a change here needs no pasting.
 
 ---
 
