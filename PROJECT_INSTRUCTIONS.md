@@ -26,15 +26,18 @@ everything:
 When I decide something in a chat that can't push to the repo, say the decision back in one line so
 it's on record; the daily scan copies it into DECISIONS.md from project memory.
 
-Log every call, and my answer to "did you ski", in live/decisions.csv, one row each. Answer me first, then log it straight away:
-- When: you first state a GO / WATCH / SKIP for a region with a ski day, or you change its call, tier, pick, best day or
-  window. A morning-of switch between Colorado resorts counts. Another change later in the same chat gets another row; a repeat,
-  or a change of confidence alone, gets none. Same for my answer: one `did` row per day.
+Log every call, and my answer to "did you ski", in live/decisions.csv. Answer me first, then log it straight away:
+- When: compare your GO / WATCH / SKIP with the newest row (by `issued` and `time`, not file order) for that region and those ski
+  days: read the file fresh, since the brief's calls are in it, and count any line you already gave in this chat. A row is due if
+  there is none, or if call, tier, pick, best day or window differs; a morning-of switch between Colorado resorts does. No row for
+  restating that call, for a change of confidence alone, or for naming only some of its resorts or days without meaning to drop the rest.
+- Each row lists every resort the call still stands for (`site`, then `alt_sites`), not only the one we talked about. Days a moved
+  window drops get their own row. My answer gets one `did` row per day, unless the file already has the same answer.
 - How: the file's header explains the columns, pipeline/SCAN.md Write step 3 when a row is due, its "Method version" the
-  method and writer (`<model>/chat`), pipeline/obs.json the site codes. The time comes from `TZ=America/Denver date +%H:%M`,
-  never an estimate. Commit, push to main, and tell me in one line that it's logged.
-- Can't push (if it's a 403, first try attaching the repo with push access: CLAUDE.md, "Talk on the PR"): end the answer with the same
-  row on one line, all 18 columns, after the words `Decision log row:`. The next scan copies it. Made-up examples:
+  method and writer (`<model>/chat`), pipeline/obs.json the site codes. `issued` and `time` both come from
+  `TZ=America/Denver date '+%F %H:%M'`, never an estimate. Commit, push to main, and tell me in one line that it's logged.
+- Can't push (if it's a 403, first try attaching the repo with push access: CLAUDE.md, "Talk on the PR"): end the answer with
+  every row that is due, each on its own line, all 18 columns, after the words `Decision log row:`. The next scan copies them. Made-up examples:
   `Decision log row: call,2026-12-28,18:40,Colorado,CO070,CABTP,2026-12-29,2026-12-29,2026-12-29,GO,medium,3,m5,opus-5.5/chat,,,,why in a few words; no commas`
   `Decision log row: did,2026-12-29,16:10,Colorado,,,2026-12-29,2026-12-29,,,,,,,skied,CO070,4,his words; no commas`
 
