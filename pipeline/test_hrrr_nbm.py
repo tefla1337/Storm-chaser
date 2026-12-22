@@ -322,4 +322,11 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "blend" / "asnow" / "2023-24.csv").unlink()
     check("cannot be built" in run("nbm-shape", str(root), str(tmp / "o5")) and not (tmp / "o5").exists(), "without the NBM files the mode stops")
 
+# a cell under NBM_MIN_PRINT rows prints its count and no report-derived number (PR 115 review)
+_few = [{"season": hs.NBM_SEASONS[0], "obs": 7.0, "H": 6.0, "N": 8.0, "X": 7.0, "day": i} for i in range(hs.NBM_MIN_PRINT - 1)]
+_one = hs.nbm_member_lines([("all days", {"rows": [("rule's cell", _few)]})])
+check(f"| {hs.NBM_MIN_PRINT - 1} | – | – |" in _one[2] and "7.0" not in "".join(_one[2:]), "a cell under five rows prints no mean report")
+_full = hs.nbm_member_lines([("all days", {"rows": [("rule's cell", _few + _few[:1])]})])
+check("| 7.0 |" in _full[2], "a cell of five rows prints its mean report")
+
 print("all checks passed")

@@ -1566,6 +1566,10 @@ def nbm_pair_lines(c, pooled):
     return out
 
 
+NBM_MIN_PRINT = 5   # under this many rows a cell prints its count only: one or a few private reports could be read
+                    # back from a mean set beside public forecasts (PR 115 review)
+
+
 def nbm_member_lines(c):
     out = ["| cut | cell | span | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |",
            "|---|---|---|---|---|---|"]
@@ -1573,8 +1577,8 @@ def nbm_member_lines(c):
         for clab, rows in x["rows"]:
             for span, ys in ((NBM_SPAN, NBM_SEASONS), (NBM_EARLY_SPAN, NBM_EARLY)):
                 rs = [r for r in rows if r["season"] in ys]
-                if not rs:
-                    out.append(f"| {lab} | {clab} | {span} | 0 | – | – |")
+                if len(rs) < NBM_MIN_PRINT:
+                    out.append(f"| {lab} | {clab} | {span} | {len(rs)} | – | – |")
                     continue
                 o, t = [r["obs"] for r in rs], []
                 for m in "HNX":
@@ -1599,7 +1603,8 @@ def nbm_given_lines(x, pooled):
                 g = [[r for r in rs if snow_bin(r["fc_in"]) == b and c[1](r)] for c in cols]
                 st = ("description (thin)" if thin_cell(g[0], pooled) else "description (2025-26 thin)" if thin_cell(g[1], pooled)
                       else "20+ rows, 2025-26 not thin")
-                out.append(f"| {b} | " + " | ".join(cell_text(c, pooled) for c in g) + f" | {st} |")
+                out.append(f"| {b} | " + " | ".join(cell_text(c, pooled) if len(c) >= NBM_MIN_PRINT or not c else f"n={len(c)}"
+                                                    for c in g) + f" | {st} |")
             out += [""] + big_day_line(rs, pooled, cols) + [""]
     return out
 
