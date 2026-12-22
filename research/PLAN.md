@@ -1029,6 +1029,112 @@ grid points. They set the prior and the shape check's bounds below.
   4. Only under outcome 2: `sc-builder` adds S1's fit and check to the same subcommand (about 3 hours, 1 for review);
      run on the PC; reading (about 1 hour). About 8 to 10 worker hours without step 2, 13 to 15 with.
 
+## 10. Short range against NBM: HRRR, NBM and a fixed mix on the same hours (design fixed Dec 22 2026, before any pair was computed)
+**Why (Aybars, Dec 22: "inside of 12 hours, our call could be better than the NBM, because we're leaning on the Utah RRFS,
+or weighing that in some combination with the HRRR").** Most of his ski days are Colorado day trips decided the night
+before. §6 scored HRRR against older HRRR runs and found no gain inside the last day; it never set HRRR's snowfall beside
+NBM's on the same resort mornings. Both replay batches set our own call beside NBM at leads 1 and 2 ("no better than NBM").
+**The question:** on the same report mornings and the same hours, is HRRR's snowfall number, or a plain average of HRRR's
+and NBM's, closer to the resort's report than NBM's alone? **Gate:** it decides whether a night-before Colorado number in
+a brief leans on NBM, on HRRR or on their average, and it feeds the Jan 3 short-range review (`TODO.md`).
+**Written from** §6, §8, §9, the fetch headers, file listings and the "Short range" and "Night-before" sections of
+`research/backtest.md`. **Not blind to** these published aggregates: HRRR's snowfall ran high on its bigger days at the
+Colorado resorts and low at the Collins stake (§6 first run); NBM's lead-1 report ÷ forecast median was 0.87 at 6 to 12"
+(formula-v1 F0); eve said less than every older HRRR run. They give no prior on which of the two is closer. No HRRR
+snow value has been set beside an NBM snow value at a resort, and no stored value was opened for this section.
+
+**No new pull.** Everything is on `research-data`: `hrrr/` (00z, 12z, 18z and eve leads, six seasons) and `blend/asnow/`
+(NBM's deterministic snowfall, **06z run only**, 1 h periods to f036, eight sites). Truth is §6's: the private resort set
+(staged, never committed; counts and aggregates only) and the Collins rows.
+
+**Members (snow, inches; each model's own snowfall field).** A row exists only where both H and N exist.
+- **H** = HRRR ASNOW at §6's rule cell [nearest cell], by §6's run-total differences.
+- **N** = NBM ASNOW from the 06z run, the 1 h periods that tile the window's valid hours exactly, summed, at the site's
+  one grid point (`grid_km` printed). A missing hour gives no row (counted by reason); 6 h periods are never used.
+- **X** = (H + N) ÷ 2. The weight is fixed now and never fitted; no other mix is tried.
+
+**Windows (d = the UTC date of the morning before report morning M; E = the report's end, 12Z on M in standard time, 11Z
+in daylight time and at Collins all year).** Windows are never pooled.
+| Window | Valid hours | H | N (06z run of d) | In hand | Mornings scored |
+|---|---|---|---|---|---|
+| **W1, morning before** | 12Z d to E: the whole report (24 h; 23 h where E is 11Z, labelled) | first24: 12z of d, f00 on | f06 to E | about 22 to 24 h before the report; N is 6 h older | all |
+| **W2, eve** | 18Z d to E (18 h; 17 h) | eve: 18z of d, f00 on | f12 to E | H at about 1 pm MT the day before; **N is 12 h older** | §6's quiet mornings, unchanged; all mornings as a description |
+| **W3, overnight** | 00Z d+1 to E (12 h; 11 h) | 00z of d+1, f00 to f12 or f11 (stored) | f18 to E | H at about 7 pm MT the night before; **N is 18 h older** | quiet days only; a description, never a reading |
+
+A *quiet day* (W3) is a §6 quiet morning on which the 00z run of d also forecasts under 0.5" of snow from 18Z d to 00Z d+1
+(its f18 to f24, both stored): chosen from forecasts, never from what fell. Posting times are nominal (run start plus
+about 1 h 45 min for HRRR, 1 h 10 min for NBM; not logged in the archive).
+**What the held runs can and cannot say, stated before any result.** The night-before decision is made at about 6 to 9
+pm MT. The newest HRRR then is the 00z run (W3) and the newest NBM is its 01z run, **which is not in the archive**: N is
+older than H in every window (6, 12 and 18 h). So the test is one-sided. If the older N is as close as H or closer, HRRR
+is not shown to add to NBM. If H is closer in W2 or W3 only, the model cannot be separated from 12 to 18 h of newer
+information, and the answer is a same-time NBM pull (trigger below). W1, where the gap is 6 h and the whole report is
+covered, is the fair comparison and holds the primary cells; it is a morning-before forecast, not a night-before one.
+NBM itself takes HRRR as an input at these leads (NOAA's NBM documentation; not verified per version here), so "HRRR adds
+nothing" would not mean HRRR is poor.
+
+**Series.** Readings: the Collins stake, Jackson Hole (headline), Steamboat (the archive's mid-mountain headline),
+Arapahoe Basin, Copper and the Colorado pool of the last three (stated 5 am clock; §6). Descriptions: Grand Targhee,
+Snowmass, Winter Park (assumed clock or a 7 am one). Snowbird and Highlands have no NBM point and are out.
+**Seasons.** Readings use 2022-23 to 2025-26 (NBM v4.1 on, as §8 and §9); 2020-21 and 2021-22 print beside as a
+description. **Cuts,** by forecast only: all days; either of H or N says 3"+; either says 6"+ (a Colorado day worth the
+drive, `DECISIONS.md` Dec 17). All days is a description (§6: about half are ties against a reported zero).
+
+**Statistics.** §6's paired comparison unchanged ("closer", storm blocks drawn once per window on its all-days table from
+H and N, one vote a block, exact two-sided binomial on non-tied blocks), for three pairs: **H against N, X against N**,
+and X against H (a description). Beside every cell: site-days closer, each member's mean forecast, mean error and median
+absolute error, and the mean report.
+- **Primary, named now (two cells):** W1, either says 3"+, Colorado pool: H against N, and X against N.
+- **Other reading cells:** W1 and W2-quiet × six series × 3"+ and 6"+ × the two pairs: 48 cells with the primary. At 5%
+  about two would pass by chance (mine; cells share storms, so not independent); the season check is the guard, and the
+  page prints cells tried beside cells passed.
+- **Pass rule (`ROADMAP.md` §3).** The four seasons together meet the block test (20+ site-days, 20+ non-tied blocks, P
+  under 0.05; a pool also 20 distinct dates), at the rule cell and the nearest cell; at least three seasons count (10+
+  site-days from 3+ blocks) and none of them votes the other way. Anything less is a description.
+- **"Closer" against "says less".** A pass where the winner has the smaller mean forecast and the mean report is below
+  both members' mean forecasts is labelled *cannot be separated from saying less*: it supports "this number sat nearer",
+  not "this model knows more". Beside it, bias-free and a description: each member's Spearman rank correlation with the
+  report on the cell's rows.
+- **Given the forecast (W1 only; a description under 20 rows or where 2025-26 is thin):** for each of H, N and X on the
+  same rows, §6's binned cell (under 1", 1 to 3", 3 to 6", 6 to 12", 12"+) and, of rows it said 6"+, the share reported
+  6"+ and under 3"; of rows reported 6"+, the share it said under 3" (picked by what fell: secondary).
+- **Limits carried from PR 48.** W2 and W3 leave out storms forecast to be under way before their start (about two-thirds
+  of 6"+ mornings in W2, more in W3); eve says less than older HRRR runs; H is one model cell up to 3.9 km from the point,
+  N another grid point; the resort set is private and a quarter of it estimated and left out; Jackson and Steamboat are
+  headline numbers, not the stakes the live card scores. Our own call is not tested here (the replays did that).
+
+**Step 0, shape (counts only, reviewed before any closeness is computed).** Per window, series, season and cut: rows and
+blocks (no closeness and no tie count); gaps by reason (no H, no N hour, no report, estimated, clock change). Bounds: a W1
+cell holds no more rows than §6's first24 table for that series and season; W2-quiet no more than §6's quiet pairs
+(six seasons: Collins 693, Jackson 595, Colorado pool 1,993); N's gap rate under 15% of H's rows per season, the Jan 17
+to Feb 2 2023 duplicate days named. Outside a bound: explained on the PR before step 1.
+
+**Outcomes, named now.** None edits a brief or a card; each is a proposal for Aybars.
+1. *"HRRR not shown closer than NBM":* neither primary cell passes for H or X. Proposal: a night-before amount leans on
+   NBM; HRRR and RRFS stay for timing, as `pipeline/SCAN.md` already says. No pull.
+2. *"HRRR closer the morning before":* the primary H against N cell passes for H. Proposal: a `model-trust.md` line,
+   `working` at most, rechecked on the live card.
+3. *"The mix closer than NBM":* the primary X against N cell passes for X, and X against H does not favour H. Proposal:
+   a scored shadow line on the live card (as Jackson's, `DECISIONS.md` Dec 21), not a rule.
+4. *"NBM closer":* a primary cell passes for N. Proposal: the same as 1, and the brief's short-range wording says so.
+5. *"Only later in the day":* no primary cell passes but an H against N cell passes for H in W2-quiet. Not separable from
+   newer information. **Trigger:** ask Aybars for a forecast-only pull of NBM's 18z run (1 h snowfall, f01 to f18,
+   the same eight sites and seasons), sized first with the fetch's index-only count; never dispatched without his yes.
+W3 never decides an outcome; it is printed so a later pull of the 01z run can be weighed.
+
+**RRFS.** No winter of RRFS exists to backtest: the Jan 8 to Feb 8 2024 retrospective is read (§6: 32 days, no winner
+established) and the operational archive starts Oct 1 2026. The test is live: the scorecard already pairs `rrfs-model`
+with `hrrr-model` on the same report mornings (`pipeline/score_forecasts.py`, "Same-day pairing"; 7 to 8 mornings a site
+on Dec 22). **Proposed, not built here:** add NBM's snow and the fixed mixes (HRRR + NBM, RRFS + HRRR, each ÷ 2) to that
+snow pair set, read under the scorecard's slice rule (counts only under 20 rows; nothing read before 30 rows from 30
+storms). The Utah chart reader is another job's (`IMPROVE.md`, RRFS save).
+
+**Built in** `pipeline/hrrr_score.py` (a `nbm` section of `paired.md` and `coverage.md`), tests first: a January resort
+morning sums N's f06 to f30 and an April one f06 to f29; a missing NBM hour drops the row from all three members; X is
+the mean at each cell; a 6 h period is never read; W3 uses the 00z run of d+1 and is in no reading; seasons before
+2022-23 are in no reading; a pass with the says-less pattern carries the label.
+**Done when:** `research/backtest.md` has "Short range against NBM" with counts and one of the five outcomes, or says why not.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -1039,3 +1145,4 @@ grid points. They set the prior and the shape check's bounds below.
    its scorer; the RRFS pull rides on the same code. After the range test and question 4's scorer.
 4. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
 5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
+6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
