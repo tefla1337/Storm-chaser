@@ -121,6 +121,9 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    issue time.
 4. In the answer, say "NWS grid issued <time>", and the cell height if it differs much from the site's
    (both are printed; on Dec 17 the Jackson cell sat ~2,400 ft below Rendezvous Bowl).
+5. For snow over several periods, never add the text periods: in a clone of `main` run
+   `python3 pipeline/nws_rows.py --total CLN 2026-12-22 2026-12-23` (site, first and last report morning; it fetches the
+   `flow` data itself and writes nothing) and quote that.
 
 ## Brief format
 Lead with the decision. Keep it short.

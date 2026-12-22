@@ -33,8 +33,8 @@ HOW (rrfs_save.py part B's approach and helpers, reused, not copied): six panel 
 title read "accumulated snow" and the chart title's run equal to the file's run and its grid point within
 MAX_POINT_KM of the site's flow.json point (read_title); y axis by OCR of the tick labels fitted to a straight line
 (read_y_axis); time axis by OCR of the "00z" / "DD-Mon" labels under the ticks, fitted the same way (own function
-below: this chart's date labels need a smaller OCR scale and may lose the hyphen; a fit not straight to within
-1 px, or fewer than 3 labels, refuses). In the pixel column of each step (clamped 2 px inside the frame, so the
+below; the date labels by rrfs_save.read_date_label; a fit not straight to within
+1 px, fewer than 3 labels, or an unread first or last label refuses). In the pixel column of each step (clamped 2 px inside the frame, so the
 240 h column is ~0.6 h early) each family's thick line is found as rrfs_save.find_band finds it: a fill of the
 family's colour at least 4 px tall between two dark edges; its centre is midway between the outer edges.
 Line width W (fill px) and outer thickness T (edge to edge): from that family's legend sample (median over its
@@ -91,7 +91,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import rrfs_save as rs  # noqa: E402
 
-READER = "2026-12-18f2"   # f2: y_range stored, seven sites
+READER = "2026-12-22"   # Dec 22: January-safe date labels, first and last label required; 12-18f2: y_range, seven sites
 FAMILIES = (("gefs", (0, 0, 255)), ("ecmwf", (191, 0, 191)))   # thick "GEFS Mean", thick "ENS Mean"
 STEP_H = 6
 TOL_PX = rs.TOL_PX
@@ -105,14 +105,13 @@ def read_x_axis(img, a, frame, run):
     """Time axis of an ensemble plume panel: {"a", "k", "first_h", "last_h"} (hours = a + k * px) or Refused."""
     import re
     l, t, r, b = frame
-    px, hours = [], []
+    px, hours, labelled = [], [], []
     for x in rs.ticks(a, frame, "x"):
         if not (a[b + 8:b + 26, int(x) - 6:int(x) + 7].sum(axis=2) < 500).any():
             continue  # an unlabelled tick
+        labelled.append(x)
         hh = rs.ocr_text(img.crop((int(x) - 30, b + 4, int(x) + 31, b + 30)), 7, "0123456789z").replace(" ", "")
-        dd = " ".join(w["text"] for w in rs.ocr(img.crop((int(x) - 42, b + 25, int(x) + 43, b + 49)), 7,
-                                                  "0123456789-" + "".join(sorted(set("".join(rs.MONTHS)))), 2))
-        dd = dd.replace(" ", "")
+        dd = rs.read_date_label(img, x, b, run)
         m1, m2 = re.fullmatch(r"(\d\d)[z27]", hh), re.fullmatch(r"(\d{1,2})-?([A-Z][a-z]{2})", dd)
         if not (m1 and m2 and m2.group(2) in rs.MONTHS and int(m1.group(1)) < 24):
             continue
@@ -132,6 +131,8 @@ def read_x_axis(img, a, frame, run):
     a0, k, worst = rs.fit_line(px, hours)
     if worst > 1.0 or k <= 0:
         raise rs.Refused(f"time axis labels (hours {hours}) are not a straight scale (worst {worst:.1f} px)")
+    if px[0] != labelled[0] or px[-1] != labelled[-1]:   # else the chart would pass as a shorter one (rrfs_save's rule)
+        raise rs.Refused(f"time axis: the first or last label is not readable ({len(px)} of {len(labelled)} read)")
     return {"a": a0, "k": k, "first_h": min(hours), "last_h": max(hours)}
 
 

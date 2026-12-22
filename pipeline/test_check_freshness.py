@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Tests for check_freshness.py (run: python3 pipeline/test_check_freshness.py)."""
-import json, os, sys
+import base64, contextlib, io, json, os, sys
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(__file__))
+import check_freshness as cf
 from check_freshness import (check, check_timer, check_rules_pr, check_cadence, check_charts, charts_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
@@ -142,10 +143,61 @@ assert bad == ["Utah charts"] and lines[0].startswith("STOP") and "0 of 7" in li
 assert check_charts(charts(r2026122100=(0, 0, 7), r2026122106=(4, 0, 3)), at)[1] == []
 assert check_charts(charts(r2026122100=(3, 4, 0), r2026122106=(3, 0, 4)), at)[1] == ["Utah charts"]
 assert check_charts(charts(r2026122106=(0, 0, 7)), at)[1] == []                       # one run alone
+assert check_charts(charts(r2026121812=(0, 7, 0), r2026122106=(0, 0, 7)), at)[1] == ["Utah charts"]   # runs held up between
 assert check_charts(charts(r2026121900=(7, 0, 0)), at)[1] == ["Utah charts"]          # nothing read for 54 h
 absent = [dict(r, status="absent") for r in charts(r2026122106=(7, 0, 0))]
 assert check_charts(absent, at)[1] == ["Utah charts"] and check_charts(None, at)[1] == ["Utah charts"]
 pcfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "plumes.json")))
 assert charts_wanted(pcfg, at) and not charts_wanted({"rrfs_sites": []}, at)
 assert not charts_wanted(dict(pcfg, rrfs_until="2026-12-20"), at) and charts_wanted(dict(pcfg, rrfs_until="2026-12-21"), at)
+
+# SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
+# Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log"):
+    assert hasattr(cf, name)
+cf.own_commit_date = lambda branch: now - timedelta(hours=1)
+cf.dispatches = lambda wf, when: 12
+cf.saved_runs = lambda when: {}
+cf.pr_titles = lambda: []
+cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
+cf.rules_candidates = lambda when: None
+
+
+def snap(fetched):
+    return base64.encodebytes(json.dumps({"fetched": fetched, "stations": {}}).encode()).decode().strip()
+
+
+def ago(**kw):
+    return (now - timedelta(**kw)).isoformat(timespec="minutes")
+
+
+def run(content, names="2026-12-16.json\n2026-12-17.json"):
+    def fake(path, jq, tries=3):
+        if path.endswith("contents/daily?ref=obs"):
+            return names
+        assert path.endswith("contents/daily/2026-12-17.json?ref=obs"), path     # the newest, and only it
+        return content
+    cf.gh = fake
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = cf.main(now)
+    return code, [l for l in out.getvalue().splitlines() if " snotel:" in l]
+
+
+code, line = run(snap(ago(hours=1)))
+assert code == 0 and line[0].startswith("ok")
+assert run(snap(ago(hours=22)))[0] == 0                                          # one missed pass
+assert run(snap(ago(hours=cf.SNOTEL_LIMIT_H)))[0] == 0
+code, line = run(snap(ago(hours=cf.SNOTEL_LIMIT_H, minutes=1)))
+assert code == 1 and line[0].startswith("STALE")
+# missing: no listing, no snapshot files, a failed read, no `fetched` key
+for code, line in (run(None, names=None), run(None, names=""), run(None), run(base64.b64encode(b"{}").decode())):
+    assert code == 1 and "could not read" in line[0]
+# unreadable: not JSON, not an object, not a time, not a string, a time with no offset
+for content in (base64.b64encode(b"{oops").decode(), base64.b64encode(b"[1]").decode(), "@@@", snap("yesterday"),
+                snap(None), snap("2026-12-17T15:00")):
+    code, line = run(content)
+    assert code == 1 and "could not read" in line[0], content
+cf.chart_log = lambda when: charts(r2026121700=(0, 0, 7), r2026121706=(0, 0, 7))
+assert run(snap(ago(hours=1)))[0] == 1                                           # unread charts alone fail the run
 print("check_freshness: all tests passed")

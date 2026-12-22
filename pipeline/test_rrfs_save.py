@@ -487,6 +487,14 @@ with tempfile.TemporaryDirectory() as t:
         except r.Refused as e:
             check("first or last label" in str(e), f"{what} label unread: {e}")
 
+# --- dates the season has not reached yet (review of PR 112): letters that hang below the line ("Jan", "May", "Apr") were
+# cut off. Drawn labels (matplotlib, the chart's font and size, digits on row 48 as on the real charts), one 85x60 tile each.
+from PIL import Image as _Im  # noqa: E402
+drawn = _Im.open(FIX / "date_labels_drawn.png").convert("RGB")
+for i, want in enumerate("01-Jan 05-Jan 11-Jan 20-Jan 31-Jan 05-Feb 22-Feb 04-Apr 13-Apr 27-Apr 05-May 21-May 05-Nov".split()):
+    got = r.read_date_label(drawn.crop((0, 60 * i, 85, 60 * i + 60)), 42, 0, dt.datetime(2027, 1, 1))
+    check(got == want, f"drawn date label {want} read as {got!r}")
+
 # --- review of PR 24: a run ending as heavy snow starts. A real Alta chart (06z Dec 15) with the snow panel
 # blanked from 2 h into its rise, so the only clear columns are steep: they measure 30-42 px, not the line's 9.
 CUT = dt.datetime(2026, 12, 15, 6)

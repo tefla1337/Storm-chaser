@@ -74,7 +74,7 @@ WATER = {"2026-12-15": 0.4, "2026-12-16": 0.3, "2026-12-17": 0.0}  # a storm at 
 
 def ex(source, ml, lo, hi, site="STORM", frm="2026-12-16", to="2026-12-17", issued="2026-12-14", start=None, end=None,
        labels=",", note=None):
-    note = note or ("half-days" if source == "opensnow-model" else "x")   # the tag the scorer asks for (last block)
+    note = note or {"opensnow-model": "half-days", "nws": "grid-steps"}.get(source, "x")   # the tags the scorer asks for
     return row(issued, site, start or frm, end or to, ml, lo, hi, source, frm, to, water=("", "", ""), labels=labels,
                conf="", note=note)
 
@@ -396,5 +396,42 @@ with tempfile.TemporaryDirectory() as tmp:
           "the opensnow-model block, and no other, says its number leans high")
     check(sum("opensnow-model" in x for x in (t / "obs/scores/snow_ledger.csv").read_text().splitlines()) == 1,
           "and leave nothing in the snow ledger")
+
+# ---------------------------------------------------------------- nws counts only with the grid-steps tag
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    late = dict(issued="2026-12-18", frm="2026-12-19", to="2026-12-19")
+    setup(t, SYS + ex("nws", 9, 6, 12, note="NWS GJT point text Mon 3-7 + Mon night 5-9", **late)
+          + ex("nws", 5, "", "", note="grid-steps NWS GJT grid issued Fri 12/18 08:02 MT", **late)
+          + ex("nws", 7, "", "", site="CLN", note="text; not grid-steps", **late))
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REPORTS + rep("2026-12-19", "steamboat", 6)
+          + rep("2026-12-19", "alta", 6))
+    s = run(t)
+    check([e["snow_ml"] for e in s if e["source"] == "nws"] == ["5"],
+          "a text-period row never counts, and doesn't block a grid-steps row for the same day, site and mornings")
+    check(card(t).count("not from nws_rows.py: summed text periods count some 6 h steps twice") == 2,
+          "nws rows without the tag at the start of the note are listed with the reason")
+    check(sum("nws" in x for x in (t / "obs/scores/snow_ledger.csv").read_text().splitlines()) == 1,
+          "and leave nothing in the snow ledger")
+
+# ---------------------------------------------------------------- rebuilt nws rows: counted, told apart, Dec 18-21 only
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    late = dict(issued="2026-12-18", frm="2026-12-19", to="2026-12-19")
+    asof = "grid-steps NWS X grid; steps 1; rebuilt 2026-12-22T03:00Z as of the brief's issue"
+    setup(t, SYS + ex("nws", 9, 6, 12, note="NWS GJT point text Mon 3-7", **late) + ex("nws", 5, "", "", note=asof, **late)
+          + ex("nws", 7, "", "", site="CLN", **late)
+          + ex("nws", 4, "", "", note=asof, issued="2026-12-18", frm="2026-12-19", to="2026-12-29")
+          + ex("nws", 3, "", "", note=asof, issued="2026-12-22", frm="2026-12-23", to="2026-12-23"))
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REPORTS + rep("2026-12-19", "steamboat", 6)
+          + rep("2026-12-19", "alta", 6) + rep("2026-12-23", "steamboat", 6))
+    was, FakeNow.at = FakeNow.at, dt.datetime(2026, 12, 24, 20, tzinfo=dt.timezone.utc)
+    s = run(t)
+    FakeNow.at = was
+    check(sorted(e["snow_ml"] for e in s if e["source"] == "nws") == ["5", "7"], "a rebuilt row counts beside the original")
+    c = card(t)
+    check("1 of the 2 counted, 1 of the 1 waiting" in c, "the scorecard says how many nws rows were rebuilt")
+    check("| rebuilt as of issue | 1 |" in c and "| made on the issue day | 1 |" in c, "and gives the two groups apart")
+    check("only the rows issued 2026-12-18 to 2026-12-21 may be" in c, "a row rebuilt for any other day never counts")
 
 print("all expert-row checks passed")

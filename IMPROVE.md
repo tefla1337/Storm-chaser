@@ -54,25 +54,38 @@ process, advocate.
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
   fixed in PR 86 (merged Dec 21). Left: no afternoon update on `main` for Dec 20 (17:17 look, daily through Jan 3); the Fri
   Dec 18 Aspen check is past due (`TODO.md`). (Claude review, Dec 20)
-- [build] **A SNOTEL outage would not trip the freshness check.** When the fetch gets no data, `fetch_obs.py` leaves the
-  observations as they are and exits 0 so the scorer still runs; the job then commits, and `check_freshness.py` reads that
-  commit's time as fresh. Only a warning in the job log and the "Fetched" time on `obs.md` show it. Proposal: the
-  freshness check also reads the newest snapshot's `fetched` time on `obs`; light review. (Claude, Dec 21) Deferred from PR
-  103's review: the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run
-  on alternate days; 90 s a try may cut off a slow but complete answer.
+- [build] **The runs-saved alarm has blind spots, and the SNOTEL try limit may be tight.** Deferred from PR 103's review:
+  the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
+  days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
+  got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
 - [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
   `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
   Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
   Proposal: at the next rarity rerun publish deciles per resort (aggregates, no dates) and name every resort above a fixed
   gap share; full review, a definition change for Aybars's yes. (Claude, Dec 21) Status Dec 21: code, definition and scan
   wording built (`pipeline/RARITY.md` §5, "Added: percentile marks and gap naming"); closes when the table is rerun and published.
+- [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
+  from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
+  (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
+  number the scan derives by hand (a sum, a window, a unit change) gets one check against the raw data before a brief quotes
+  it, and the weekly review names any that has not had one. (Claude, Dec 21)
 - [process] **A definition can pass review on synthetic data and still fail on the first real run** (PR 77: three ChatGPT
   rounds and a blind review on made-up data, then the unit changed twice after real results). Proposal: any definition on
   private or new data gets a "shape" step in its `--check` (counts only: share of active days, gap rate, event lengths,
   with a sanity bound written first) before review closes. (Claude, Dec 20)
-- [accuracy] **`nws` rows summed from the point forecast's text periods can double-count a storm's first hours** (Dec 20,
-  Alta: text periods sum 14–26" against ~12.6" from the grid's 6-h steps). Proposal: build the `nws` row in code from the
-  grid's 6-h steps in `flow` `latest/nws.md` (steps ending inside the report window). (Claude, Dec 20)
+- [accuracy] **`nws` grid rows: a step re-issued while under way may hold only what is left** (`pipeline/nws_rows.py` header).
+  Of nine 1"+ steps re-issued that way Dec 17–21, three fell. The rows carry a mark; how it is read is fixed in
+  `score_forecasts.py`'s header. Proposal: settle from more re-issued 1"+ steps whether a changed value is a new total or
+  the remainder. Deferred from PR 105's review: `method` and `writer` on `nws` rows (blank now); the range of days NWS
+  offices must edit snow for today (the header cites 2008's 48 h). (Claude, Dec 21)
+- [accuracy] **Our own calls of Dec 17-21 leaned on NWS totals summed from text periods, which ran high.** Most of the 40 `system`
+  rows issued those days (33 to 40, by how a mention is counted) name such a total in their note, and each brief's "Moved the call" line gives one as a reason for at
+  least one change (Alta ~16 to ~18" on Dec 18; Steamboat, Winter Park and A-Basin up 1" on Dec 19; Jackson's Christmas 9 to
+  12" on Dec 20), always beside other reasons, so the share can't be measured. No row is changed: they are the calls as made.
+  The 20 NWS amounts in `live/experts.csv` are quoted from discussions, not summed. Proposal: say this beside those rows'
+  first reading, and keep them out of any fit that uses our own call as an input. Reading the 30 rebuilt `nws` rows (PR 110's review): 25 cover
+  the same two mornings (Dec 22-23), so count storms, not rows; two issued Dec 21 (Snowmass Dec 22-23, Jackson Dec 25-27) are
+  the morning's grid paired with our afternoon call. (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole
@@ -136,7 +149,8 @@ process, advocate.
   in `rrfs_save.py`: 06-08Z and 11-13Z only). The Utah charts do hold every hour, so an evening total from the picture works
   today; one from NOAA's numbers does not. Adding the two hours means about a third more download a day (~420 MB now)
   and refetching past runs. Proposal: do it only if the brief picture ends up using evening-to-evening RRFS totals.
-  Also from this job: the reader's tests used mid-December charts only, so dates from the 20th on were never tried;
+  Also from this job: the reader's tests used mid-December charts only, so dates from the 20th on were never tried, nor January (both Utah readers would
+  have lost "Jan" labels next);
   8 of the 126 charts of Dec 17 12z to Dec 21 18z still miss the 2.5 px tolerance, by up to 0.010" (4 of them Jackson; left
   unverified, tolerance unchanged): count them again at the Jan 3 trial review. (Claude, Dec 22)
 - [accuracy] **Back-to-back storms may leave tail windows in the `climo` rarity tables** (spacing rule; hypothesis, not

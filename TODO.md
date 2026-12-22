@@ -20,7 +20,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
 - [ ] **Re-read the Utah RRFS charts of Dec 17 12z to Dec 21** after the reader fix merges (Dec 22): `rrfs_save.py run
       --reread-unverified` from a folder of the originals (`plumes` keeps 4 days; copies are in the project's shared
-      `rrfs-originals/`), published to `runs-2026-27`; then check that the scorecard's `rrfs-utah` rows appear. Delete when done.
+      `rrfs-originals/`), published to `runs-2026-27`; then check that the scorecard's `rrfs-utah` rows appear. In the same
+      commit, the Dec 19 00z ensemble readings (`utah/<name>-fam/2026121900.json`): stored without their last 24 h, re-read whole. Delete when done.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
