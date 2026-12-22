@@ -282,15 +282,13 @@ process, advocate.
   read. (Claude, Dec 21)
 - [build] **The Utah RRFS test (PR 123) has two loose ends.** The first save and page ran clean on GitHub (Dec 22).
   (1) NBM's hourly snow is read by two fetchers,
-  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) Of the five
-  test stakes only Steamboat's summit logs overnight snow, so "inside 12 hours" (`research/PLAN.md` §11) cannot be tested
-  elsewhere. Checked Dec 22, ~5:25 am MT: **Copper** prints it and says what it is ("5" falling since the lifts closed
-  yesterday", tile Overnight 5, 24 h 7); its page's data feed holds the last 10 reports with both numbers. **A-Basin's** page
-  shows none, but its feed has a mid-mountain "SinceLiftsClosed" field, 0 with a 24 h of 0: see on a snowy morning if it is kept up.
-  **Alta's** "12 hours" carries an hourly stamp (05:00) and matched the hourly sensor sums, so it is the sensor's 5 pm to 5 am, not
-  the 4 am board. **Rendezvous Bowl** has none; only the resort's headline does. Copper is logged from Dec 15 on; before a look, the
-  Utah RRFS page's night-before label must stop saying only Steamboat prints it. Proposal: watch A-Basin; leave Alta out until its 12 h is compared with the 4 am board. And Alta's manual 4 pm to 4 am
-  snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
+  `shortrange_save.nbm_hours` and `blend_archive_fetch.py` `asnow1h` (PR 122): merge them into one later. (2) "Inside 12 hours"
+  (`research/PLAN.md` §11) can be described only where the scored stake logs overnight snow: Steamboat's summit and, from Dec 15,
+  Copper. Checked Dec 22 (details: `pipeline/obs.json` `since_close`): **A-Basin's** feed has a "SinceLiftsClosed" field that looks not kept
+  up: early that day 0 with a 24 h of 0 (the Dec 21 report), at 05:39 MST 0 with a 24 h of 3, on a night Copper had 5 of 7.
+  **Alta's** "12 hours" is consistent with the sensor's 5 pm to 5 am, not the 4 am board. **Rendezvous Bowl** has none. Proposal: read
+  A-Basin's field on the next snowy morning, then drop it if still 0; leave Alta out until its 12 h is compared with the 4 am board.
+  And Alta's manual 4 pm to 4 am snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
   RRFS cannot (no archive). (Claude, Dec 22)
 
 ## Questions for Aybars
