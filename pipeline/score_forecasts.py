@@ -400,19 +400,35 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     (the 6 h steps hold no hourly split); the 1 h is printed with the table.
   Which run (UTC; the ensemble runs at 00z and 12z and its text covers 240 h). A row's issue time is the morning
     scan's clock, UTAH_ISSUE (10:00 MT), on the issue date M - L, for lead L = 1..7 (the PR 51 leads; nothing else
-    is built). The run for (M, L) is the latest R on the 12 h grid with R + UTAH_POST_H (16 h) <= 10:00 MT on M - L:
+    is built). The run named by (M, L) is the latest R on the 12 h grid with R + UTAH_POST_H (16 h) <= 10:00 MT on M - L:
     always the 00z run of UTC date M - L (in MST 00z + 16 h = 09:00, in MDT 10:00; the 12z of the day before is older,
     and the 12z of M - L posts that evening). So 12z runs are kept but never scored here. Lead is then exactly the
     system's lead (report morning's MT date minus the issue date). Lead 1: the 00z run of M - 1, posted about 04:00-
     09:25 MST that morning, from 1 h before to 4.4 h after the window began at 05:00 MST (the system's lead-1 brief
     is ~6 h in).
-    The 16 h: the plumes branch's publish-times.csv logs the Utah site's Last-Modified for the ensemble pictures,
-    11.0-16.4 h after the run start for 00z (7 runs) and 11.0-16.2 h for 12z (6 runs), Dec 9-17 2026; the text page's own
-    posting time is not logged (it is fetched in the same job and ASSUMED to post with the pictures; printed as
-    assumed on the card). A run posted after 16 h still counts in MST (the 10:00 brief is 17 h after 00z, past every
-    posting seen); in daylight time (from Mar 14 2027) a 00z run posted 16-17 h after its start was on screen only
-    after 10:00 MDT, and no known-late run can be excluded until the text page's posting time is logged (IMPROVE). If the chosen run is not in the archive (the
-    page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
+    The 16 h only names the run; it does not say the run was up (posting check, next). If the run is not in the
+    archive (the page skipped it, or our fetch missed it), no row and a note: never an older run in its place.
+  Posting check (Dec 22 2026; replaces "assumed to post with the pictures", which was wrong: the Dec 18 12z text was
+    still absent 93 min after its picture's Last-Modified). Written with the posting times known, but before any value,
+    error or score of these rows was looked at for it. A pair (M, L) counts only if its run is shown to have been
+    posted by the issue instant (10:00 MT on M - L). Only times decide it, never a forecast value or a report:
+      - The run has an "alta-text" row in the plumes branch's publish-times.csv (5th argument; the run's first row):
+        shown if either logged time is at or before the instant: the page's Last-Modified, or our first fetch (which
+        proves it whatever the Last-Modified says, and stands alone when that is blank). Both are logged to the minute
+        (seconds cut), so "at or before" is to the minute. A Last-Modified before the run's own start is ignored.
+        Not shown by either: "posted late" if there is a usable Last-Modified, else "not shown" (first fetched later;
+        it may have been up before).
+      - No row (the 16 runs kept from before the log): shown if its bound in pipeline/utah_post_bounds.csv, the latest
+        it can have posted, is at or before the instant; else "not shown" (never "late": the bound proves no lateness).
+      - Neither: "not shown".
+    A pair not shown is dropped: no row, and the card counts it by reason. A ledger row already written for such a
+    pair gets an invalidation (below), and is restored if the log later shows the run in time.
+    Log or bounds file missing or unreadable: the pairs that leaves undecided are "posting log unreadable": left out
+    of this run's counts and scored file, with the reason on the card, but the ledger is not touched (a failed
+    checkout says nothing about the run, and would invalidate and restore every row).
+    Daylight time (from Mar 14 2027): the instant stays 10:00 MT, now 16Z, 16 h after 00z, not 17. A 00z run posted
+    16 to 17 h after its start counts in MST and is dropped as late in MDT, so fewer pairs count from then on, and
+    the ones lost are the late-posting runs.
   NBM beside it: the snapshot rule of the system's rows, at the same issue time. Snapshot = the newest runs/nbm/
     <YYYYMMDDHHMM>.json on runs-<season> fetched at or before 10:00 MT on M - L and on that MT date (else no pair: an
     older snapshot would be a longer lead), in the cutoff's own minute decided by its full `fetched` time
@@ -429,8 +445,8 @@ them, none goes in forecasts.csv, and none is a logged forecast (they never cove
     rule); only the slices print statistics, so dry rows that hit by default set no rate. No reading question is
     defined for these rows: every line is a description, never a finding, whatever its status.
   Ledger: scores/utah_ens_ledger.csv, append-only with the RRFS ledger's revision rules (a changed forecast, NBM or
-    report appends a revision; a report corrected away, or the stake's report_mt withdrawn, appends an
-    invalidation); scores/scored_utah_ens.csv holds the latest.
+    report appends a revision; a report corrected away, the stake's report_mt withdrawn, or a run that fails the
+    posting check appends an invalidation); scores/scored_utah_ens.csv holds the latest.
 
 Utah Snow Ensemble family means (Dec 18 2026; Aybars: grade the GEFS and ECMWF family means read from the plume
 images, Alta first; the same day, all seven sites of utah_fam_read.SITES: Alta, Jackson Hole's Rendezvous Bowl and
@@ -462,8 +478,8 @@ pooled rows above.
     families got the visible line's value), the row carries flag "overlap" and is scored like the others; the card
     counts them. Such a row's two families are not independent readings.
   Everything else is the pooled rows' rule, by the same functions: window and the 2 h move to a stored step; the run
-    (00z of M - L, 16 h posting, missing run = no row, never an older one; a refused picture = no row, its reason
-    as the note); the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
+    (00z of M - L, missing run = no row, never an older one; a refused picture = no row, its reason as the note), but
+    WITHOUT the posting check: that a picture was up by 10:00 MT is assumed (IMPROVE.md, "Family-mean rows"); the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
     grades, all seven sites pooled in each slice as the system's own slices are (3"+, 6"+, 12"+ description only,
     leads 1, 2-3, 4-7 inside 3"+; slices on the mean or the report); every line a description, never a finding.
   Ledger: scores/utah_fam_ledger.csv (both sources; the pooled ledger's columns plus "flag"), the same append-only
@@ -2635,13 +2651,17 @@ def hrrr_notes(h, rrfs, rows):
 
 
 # ---------------------------------------------------------------- Utah Snow Ensemble rows (Dec 17 2026; header)
-UTAH_SCORER = "2026-12-18u2"
+UTAH_SCORER = "2026-12-22u3"
 UTAH_SOURCE = "utah-ens"
 UTAH_NAME = "model: Utah Snow Ensemble"
 UTAH_SITES = {"alta": "CLN"}                  # utah/<name>/ on runs-<season> -> site code (keep_runs.TEXT_SITES)
 UTAH_STATS = ("P10", "P50", "P90")            # recorded only, most likely (proxy), recorded only (header)
 UTAH_CYCLE_H = 12                             # 00z and 12z runs
-UTAH_POST_H = 16                              # deemed posting delay after the run start (header, "Which run")
+UTAH_POST_H = 16                              # names the run for an issue time (header); not a posting time
+UTAH_POSTS = "alta-text"                      # the text page's product name in plumes publish-times.csv
+UTAH_BOUNDS = pathlib.Path(__file__).resolve().parent / "utah_post_bounds.csv"
+UTAH_LATE, UTAH_UNSHOWN, UTAH_UNREAD = UTAH_DROPS = (       # the posting check's reasons (header)
+    "posted late", "not shown to be posted by the issue time", "posting log unreadable")
 UTAH_ISSUE = dt.time(10, 0)                   # MT on the issue date: the morning scan's clock
 UTAH_LEADS = tuple(range(1, 8))               # the PR 51 lead slices' days; nothing else is built
 UTAH_STEP_H = 6                               # the text table's step (00/06/12/18Z)
@@ -2687,6 +2707,52 @@ def utah_run_for(issue):
     r = latest.replace(minute=0, second=0, microsecond=0)
     r -= dt.timedelta(hours=r.hour % UTAH_CYCLE_H)
     return r
+
+
+def load_posts(log_p, bounds_p=None):
+    """{"log": {run: (Last-Modified, first fetch)}, "bounds": {run: latest possible posting}, "problems": [str]}, times
+    UTC or None. A file that is missing or can't be read is a problem, never an exception (header, "Posting check")."""
+    def when(x):
+        try:
+            t = dt.datetime.fromisoformat((x or "").strip().replace("Z", "+00:00"))
+            return t.astimezone(UTC) if t.tzinfo else None
+        except ValueError:
+            return None
+
+    def table(p, cols):
+        with open(p, newline="") as f:
+            r = csv.DictReader(x for x in f if not x.startswith("#"))
+            if not set(cols) <= set(r.fieldnames or []):
+                raise ValueError("columns missing")
+            return list(r)
+
+    out = {"log": {}, "bounds": {}, "problems": []}
+    try:
+        for r in table(log_p or "", ("product", "run", "first_last_modified", "first_fetched")):
+            if r["product"] == UTAH_POSTS:
+                out["log"].setdefault(r["run"], (when(r["first_last_modified"]), when(r["first_fetched"])))
+    except Exception as e:
+        out["problems"].append(f"plumes publish-times.csv ({type(e).__name__})")
+    try:
+        out["bounds"] = {r["run"]: when(r["latest_utc"]) for r in table(bounds_p or UTAH_BOUNDS, ("run", "latest_utc"))}
+    except Exception as e:
+        out["problems"].append(f"utah_post_bounds.csv ({type(e).__name__})")
+    return out
+
+
+def utah_unposted(run, issue, posts):
+    """None if the run is shown to have been posted by the issue instant, else one of UTAH_DROPS (header)."""
+    if run in posts["log"]:
+        lm, fetched = posts["log"][run]
+        if lm and lm < rrfs_run_time(run):
+            lm = None
+        if any(t and t <= issue for t in (lm, fetched)):
+            return None
+        return UTAH_LATE if lm else UTAH_UNSHOWN
+    latest = posts["bounds"].get(run)
+    if latest and latest <= issue:
+        return None
+    return UTAH_UNREAD if posts["problems"] else UTAH_UNSHOWN
 
 
 def utah_window(morning, hhmm):
@@ -2746,9 +2812,10 @@ def utah_nbm(snaps, read, site, morning, issue):
     return v, f.stem, None
 
 
-def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
+def build_utah_rows(store, runs_dir, clocks, snow_last, value=None, posts=None):
     """(rows, notes): one row per site, report morning and lead (header). notes: (site, morning, lead, reason).
-    value(rec, run_t, s, e) -> ({"P10", "P50", "P90"[, "flag"]}, reason): utah_value unless given (family means)."""
+    value(rec, run_t, s, e) -> ({"P10", "P50", "P90"[, "flag"]}, reason): utah_value unless given (family means).
+    posts: load_posts' times for the posting check; None = not checked (family means)."""
     value = value or utah_value
     folder = pathlib.Path(runs_dir) / "runs" / "nbm"
     snaps = []
@@ -2787,6 +2854,10 @@ def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
                     notes.append((site, day, lead, f"run {run}: " + ("before the archive's first run" if run < first_run
                                                                      else "not archived")))
                     continue
+                unposted = utah_unposted(run, issue, posts) if posts else None
+                if unposted:                     # before any value is looked at (header, "Posting check")
+                    notes.append((site, day, lead, f"run {run}: {unposted}"))
+                    continue
                 v, why2 = value(runs[run], run_t, s, e)
                 if v is None:
                     notes.append((site, day, lead, f"run {run}: {why2}"))
@@ -2799,24 +2870,28 @@ def build_utah_rows(store, runs_dir, clocks, snow_last, value=None):
     return rows, notes
 
 
-def score_utah(runs_dir, main_dir, obs_dir, now):
-    """Build, observe and ledger the Utah Snow Ensemble rows. Returns a dict, or None with no utah/ runs."""
+def score_utah(runs_dir, main_dir, obs_dir, now, posts_path=None, bounds_path=None):
+    """Build, observe and ledger the Utah Snow Ensemble rows. Returns a dict, or None with no utah/ runs.
+    posts_path: plumes publish-times.csv; without it only runs with a bound can be shown posted (header)."""
     store, bad = load_utah(runs_dir)
     if not any(store.values()):
         return None
     return score_utah_stores([(UTAH_SOURCE, store, utah_value)], bad, runs_dir, main_dir, obs_dir, now,
-                             "utah_ens_ledger.csv", "scored_utah_ens.csv", UTAH_LEDGER)
+                             "utah_ens_ledger.csv", "scored_utah_ens.csv", UTAH_LEDGER,
+                             load_posts(posts_path, bounds_path))
 
 
-def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name, scored_name, cols):
-    """Shared by the pooled rows and the family-mean rows: stores = [(source, store, value function)]."""
+def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name, scored_name, cols,
+                      posts=None):
+    """Shared by the pooled rows and the family-mean rows: stores = [(source, store, value function)]. posts: the
+    pooled rows' posting times (load_posts); None = no posting check (family means)."""
     today = now.astimezone(MT).date()
     snow_last = today if dt.datetime.combine(today, dt.time(13), UTC) <= now else today - dt.timedelta(1)
     resorts, clocks, reported = load_resorts(main_dir)[0], report_clocks(main_dir), load_reported(main_dir)
     built, notes, runs_n = [], [], {}
     for source, store, value in stores:
         store = {s: r for s, r in store.items() if s in resorts}
-        b, n = build_utah_rows(store, runs_dir, clocks, snow_last, value)
+        b, n = build_utah_rows(store, runs_dir, clocks, snow_last, value, posts)
         built += [{**r, "source": source} for r in b]
         notes += [(*x, source) for x in n]
         runs_n[source] = {s: len(r) for s, r in store.items()}
@@ -2854,11 +2929,23 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             latest[key] = entry
         else:
             waiting[r["source"]] = waiting.get(r["source"], 0) + 1
-    for key, prev in list(latest.items()):   # a stake whose report time was withdrawn keeps no scored row
-        if prev["obs"] not in ("", None) and prev["site"] in clocks and not clocks[prev["site"]]:
+    withheld = set()   # posting log unreadable: not scored this run, ledger untouched (header)
+    for key, prev in list(latest.items()):   # no scored row without a report time, or for a run not shown posted
+        if prev["obs"] in ("", None):
+            continue
+        why = None
+        if prev["site"] in clocks and not clocks[prev["site"]]:
+            why = "no report time for this stake in obs.json (report_mt)"
+        elif posts:
+            unposted = utah_unposted(prev["run"], utah_issue(d(prev["day"]), int(prev["lead"])), posts)
+            if unposted == UTAH_UNREAD:
+                withheld.add(key)
+            elif unposted:
+                why = f"run {prev['run']} {unposted}"
+        if why:
             entry = {**prev, "revision": int(prev["revision"]) + 1, "recorded_utc": now.isoformat(timespec="minutes"),
                      "scorer": UTAH_SCORER, "obs": "", "obs_detail": "", "counted": "",
-                     "reason": "invalidated: no report time for this stake in obs.json (report_mt)"}
+                     "reason": f"invalidated: {why}"}
             new.append(entry)
             latest[key] = entry
     if new:
@@ -2870,7 +2957,7 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
             w.writerows(new)
     scored = []
     for e in latest.values():
-        if e["obs"] in ("", None):
+        if e["obs"] in ("", None) or e["key"] in withheld:
             continue
         ml, o = float(e["forecast"]), float(e["obs"])
         nb = num(e["nbm"])
@@ -2888,7 +2975,8 @@ def score_utah_stores(stores, bad, runs_dir, main_dir, obs_dir, now, ledger_name
         notes = [x[:4] for x in notes]
         runs_n = runs_n[stores[0][0]]
         waiting = waiting.get(stores[0][0], 0)
-    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n}
+    return {"scored": scored, "built": built, "notes": notes, "bad": bad, "waiting": waiting, "runs": runs_n,
+            "problems": posts["problems"] if posts else []}
 
 
 # ---------------------------------------------------------------- Utah Snow Ensemble family means (Dec 18 2026; header)
@@ -2990,7 +3078,8 @@ def utah_section(u, fam=None):
                "for not falling. Most likely = the change in the "
                "family mean over the window, which is exactly that family's mean 24 h amount. No range. Rows where "
                "the two thick lines overlapped carry both families the visible line's value (flag \"overlap\"). Each "
-               "site against its own stake and report morning; runs and window as the pooled rows (" +
+               "site against its own stake and report morning; run and window as the pooled rows, except "
+               "that a picture was up by 10:00 MT is assumed, not checked (" +
                (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet") + " from each stake's report-time "
                "window, uncorrected; a stake with no stated report time has no rows); NBM and slices as the pooled "
                "rows, all sites pooled in each slice. Model rows, not our "
@@ -3007,12 +3096,18 @@ def utah_section(u, fam=None):
            "likely = the change in the cumulative median over the window, a proxy for the median 24 h amount, not "
            "that median. No range is graded: P10-P90 changes are not an 80% interval (they can cross), so range hit, "
            "width and interval score are withheld. Scored against Alta's report (the Collins plot) for one morning, at "
-           "each lead 1-7 from the 00z run of the issue date (issue 10:00 MT; that the run is on screen by then is "
-           "assumed, its text page's posting time is not logged). The ensemble's 24 h is 12Z to 12Z: "
+           "each lead 1-7 from the 00z run of the issue date, only if that run is shown to have been posted by the issue "
+           "time, 10:00 MT (else the pair is dropped, never given an older run). The ensemble's 24 h is 12Z to 12Z: "
            + (", ".join(f"{h:+g} h" for h in shift) if shift else "no rows yet")
            + " from the stake's 04:00 MST window, uncorrected. NBM: the Blend snapshot fetched by 10:00 MT that day, "
            "its 24 h to 06:00 MT (approx.). Model rows, not our forecasts: a description, never a finding. "
            f"A slice under {SLICE_THIN} rows prints counts only; the {SLICE_HUGE:g}\"+ slice is never graded."]
+    drops = {w: sum(1 for x in u["notes"] if x[3].endswith(": " + w)) for w in UTAH_DROPS}
+    out.append("Dropped by the posting check (one per morning and lead, with or without a report): "
+               + "; ".join(f"{n} {w}" for w, n in drops.items()) + "."
+               + (" COULD NOT READ " + ", ".join(u["problems"]) + ": every row this leaves undecided is out of this "
+                  "run's counts; the ledger keeps it." if u.get("problems") else ""))
+    u = {**u, "notes": [x for x in u["notes"] if not x[3].endswith(tuple(": " + w for w in UTAH_DROPS))]}
     return utah_table(u, xs_all, out, name, stat, "the ensemble is closer")
 
 
@@ -3629,6 +3724,7 @@ def main():
     main_dir, obs_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     flow_dir = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
     runs_dir = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None   # RRFS rows (Dec 16)
+    posts_path = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] else None   # plumes publish-times.csv (Dec 22)
     now = dt.datetime.now(dt.timezone.utc)
     log = main_dir / "live" / "forecasts.csv"
     rows = []
@@ -3782,7 +3878,7 @@ def main():
     utah = None
     if runs_dir:
         try:
-            utah = score_utah(runs_dir, main_dir, obs_dir, now)
+            utah = score_utah(runs_dir, main_dir, obs_dir, now, posts_path)
         except Exception as e:  # never takes the other scores down
             print(f"Utah Snow Ensemble scoring failed: {e!r}")
     fam = None
