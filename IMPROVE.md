@@ -10,6 +10,18 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
+  by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
+  Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04
+  (12 days, about 115 gauges; on the 9 days under 0.3" 0.59 / 0.93), Alta 0.65 / 0.98 (15 days, 10 gauges), Jackson 0.69 / 1.10 (4 gauges; the 11
+  of its 18 days that were wet at Alta too). The feed (Open-Meteo, `pipeline/fetch_nbm.py`) matches the hourly amounts inside 36 h (five
+  Colorado sites 6.44", hourly 6.15", six-hour 3.66") and the six-hour ones at 37 to 72 h (1.69", six-hour 1.75"). **The feed part rests on
+  one storm, Dec 21 to 22.** Snowfall splits far less: six-hour 0.89 to 0.92 of hourly at the resorts, 0.93 to 0.97 last season. Two to
+  three days out in Colorado, six-hour NBM gave 0.65 of gauge water (0.80 last season); a fall beyond GFS's own is not shown. No NOAA
+  explanation found. *Proposal:* feed unchanged for now; (1) recheck the feed on ten more storms (`runs-2026-27` keeps the runs), first
+  look at the Jan 10 review; (2) if it holds, mark on `latest/nbm.md` where the water changes, and don't read a rise in NBM water across
+  36 h as a trend; (3) any new NBM fetch names the record it reads; scorecard NBM water past 36 h is six-hour water too, so
+  it is not compared with the nearer leads or the v4 backtests without saying so. (Claude, Dec 22)
 - [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
   storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
   P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
