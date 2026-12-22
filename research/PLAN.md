@@ -1113,7 +1113,7 @@ absolute error, and the mean report.
   mean report is below both members' means ("says less"), or the winner has the larger mean and the mean report is
   above both ("says more"; likely where snow fell in a window's uncovered hours). *Place:* the pass is for H or X in a
   cell holding Arapahoe Basin, Copper or their pool, and Steamboat alone (shared point) does not have more non-tied
-  blocks on the same side in that window and cut. *Age:* every pass for H or X (N is the older run). A labelled pass
+  blocks on the same side in that window and cut at both cells. *Age:* every pass for H or X (N is the older run). A labelled pass
   supports "this number sat nearer on these days", not "this model knows more". Beside every cell, bias-free and a
   description: each member's Spearman rank correlation with the report on the cell's rows.
 - **Given the forecast (W1 only; a description under 20 rows or where 2025-26 is thin):** for each of H, N and X on the
@@ -1132,22 +1132,25 @@ cell holds no more rows than §6's first24 table for that series and season; W2-
 one day without 1 h periods, 2021-01-22, outside the reading seasons). It also prints the distance between H's and N's
 requested points per series and the cells that cannot reach 20 non-tied blocks. Outside a bound: explained on the PR before step 1.
 
-**Outcomes, named now: an ordered list on the two primary cells, first match wins.** Every outcome is about a forecast
-made the morning before, edits no brief or card, and is a proposal for Aybars. "Favours" below means more non-tied
+**Outcomes, named now: an ordered list on the two primary cells, first match wins.** Outcomes 1 to 4 and 6 are about a
+forecast made the morning before; none edits a brief or card; each is a proposal for Aybars. Labels never change which
+outcome fires: they print beside it and go into any wording it proposes. The page also prints what a first match hides:
+under 2, whether N passed against H; under 1 or 4, whether H or X passed in W2-quiet. "Favours" below means more non-tied
 block votes at both cells (a sign, not a test).
 1. *"NBM closer":* N passes against H **and** against X. Proposal: a morning-before amount leans on NBM, and the
    brief's short-range wording says the older NBM run was closer than HRRR and the mix; HRRR and RRFS stay for timing
-   (`pipeline/SCAN.md`). No pull.
-2. *"The mix closer than NBM":* X passes against N, and it is not the case that H also passes against N with X against
-   H favouring H. Proposal: a scored shadow line for the mix on the live card (as Jackson's, `DECISIONS.md` Dec 21), not
+   (`pipeline/SCAN.md`). N is read at its `flow.json` point, up to 7 km from two of the resorts: the
+   wording quotes NBM at that point, and a different place may be part of why it sat nearer. No pull.
+2. *"The mix closer than NBM":* X passes against N, and outcome 3's condition does not hold (3 is checked first). Proposal: a scored shadow line for the mix on the live card (as Jackson's, `DECISIONS.md` Dec 21), not
    a rule, and the same-time pull below put to Aybars.
-3. *"HRRR closer than NBM":* H and X both pass against N and X against H favours H. Proposal: a shadow line for HRRR's
+3. *"HRRR closer than NBM":* H passes against N, and either X does not pass or X against H favours H. Proposal: a shadow line for HRRR's
    number and the same-time pull. A `model-trust.md` line is proposed only after a same-time, same-place comparison:
    every pass for H or X carries the age label, and at this pool the place label unless Steamboat agrees.
 4. *"NBM closer than one of them":* N passes against H or against X, and 1 to 3 do not hold. Proposal: no change to
    current practice; the page says which.
-5. *"Only later in the day":* no primary cell passes, and H or X passes against N in W2-quiet, either cut, **Colorado
-   pool**. Not separable from 12 h of newer information. Proposal: the same-time pull.
+5. *"Shown only in the eve window":* no primary cell passes, and H or X passes against N in W2-quiet, either cut,
+   **Colorado pool** (an 18z run, in hand about 1 pm MT; other mornings than W1's, so not "W1 showed no gain"). Not
+   separable from 12 h of newer information, and the place label applies. Proposal: the same-time pull.
 6. *"Not shown":* none of the above. No change to current practice; the page gives the power line above and the
    site-day shares, and does not say the three are equal.
 
