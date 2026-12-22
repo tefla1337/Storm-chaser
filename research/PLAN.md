@@ -1785,7 +1785,7 @@ So "not shown" is the likely answer for A2 unless long days run at least half ag
 
 **Known weak spots.** §12's all apply (the wind that happened, not the forecast; NBM v4, not v5; one stake; 2023-24 on helped write the cards). Also:
 - **A2 shares days with A1:** 20 of A1's 31 days are long and the other 11 are short. A pass would sharpen A1, not add a second independent reason. One storm must not be raised twice for it.
-- **Few short days, and most of them are nearly long:** 17 of the 30 have 14 to 17 hours. That blurs any difference.
+- **Few short days, and more than half of them are nearly long:** 16 of the 30 have 14 to 17 hours. That blurs any difference.
 - **A short day's other hours** are a front or another flow. "Lasts longer" and "northwest all day" cannot be told apart here.
 - **Temperature is matched in two classes only.** Cold long and short days are alike (means -12.3 and -12.2 C); warmer long days are colder than warmer short ones (-7.7 against -6.8 C), which leans slightly toward the claim.
 - **Snow only.** Whether any miss is water or fluff is not asked.
