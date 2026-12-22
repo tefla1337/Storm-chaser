@@ -263,8 +263,9 @@ the entry: the archive keeps RRFS images only 4 days. End the entry with one lin
 read, `runs: rrfs/<YYYYMMDDHH> <CODES>` (add `; ens/<run> <CODES>` for a Utah Snow Ensemble plume opened in
 an update): the storm archive keeps exactly those runs for that storm's log (`pipeline/archive_storms.py`). Identify the specific evidence for any revision.
 A single band placement or large deterministic snow total is insufficient. Use the existing “Moved
-the call” line for material changes. An afternoon update preserves the morning issue record and adds
-no duplicate forecast row.
+the call” line for material changes. An afternoon update never edits
+the morning row or its issue record: a revised number is appended to `live/forecasts.csv` as a new row, and the scorer
+counts the first row and shows the revision beside it (`score_forecasts.py` header, "Same-day revisions").
 
 **RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
 (`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean against SNOTEL water for the station
