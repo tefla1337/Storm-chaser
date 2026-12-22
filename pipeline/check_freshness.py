@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Five checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Six checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -32,6 +32,10 @@ GitHub's failed-run email):
    runs-<season>). Fails when fewer than half the charts verified in each of the last two runs read, or when no run of
    the last CHART_QUIET_H hours has been read. From Dec 17 to 21 2026 no chart verified while the save job stayed green;
    the pictures are kept 4 days, so after that a misread chart cannot be read again. Off when plumes.json fetches no RRFS.
+6. Short-range save (Dec 22 2026): the newest complete NBM run and the newest complete HRRR run in shortrange/ on
+   runs-<season> (shortrange_save.py; complete = every hour it keeps, at every site and point) must each have started at
+   most SHORTRANGE_LIMIT_H ago. A folder that does not exist yet is "not started" until SHORTRANGE_STARTS and fails after
+   it; the save's first run writes it, within about an hour of the merge. Off once the save's season is over.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -39,6 +43,7 @@ import base64, csv, io, json, pathlib, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import shortrange_save as srs
 from archive_storms import season_branch
 
 REPO = "tefla1337/Storm-chaser"
@@ -79,6 +84,13 @@ SETTLE_H = 12
 # (rrfs_save.FINAL_AGE_H), by a job that runs every hour or so.
 CHART_QUIET_H = 54
 CHART_LOG_DAYS = 5   # further back than CHART_QUIET_H, so a run held up by NOAA is still compared with the one before
+
+# Hours since the start of the newest complete run. The save keeps the 06, 12 and 18z runs, so the longest planned gap is
+# 18z -> 06z: that 06z run is asked for from 3 h after it starts, by a job that runs about hourly, so a healthy save's
+# newest run is up to 16 h old. 24 h leaves 8 h for NOAA being late, and lets any one run go missing (06z lost: 22 h).
+SHORTRANGE_LIMIT_H = 24
+SHORTRANGE_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)   # until then a missing folder is "not started"
+SHORTRANGE_FILES = 3   # newest day files read: today's and yesterday's hold every run within the limit
 
 
 def parse(ts):
@@ -215,6 +227,42 @@ def check_charts(log, now):
     return [line], (["Utah charts"] if bad else [])
 
 
+def check_shortrange(rows, now, limit=SHORTRANGE_LIMIT_H):
+    """rows: dicts of the newest shortrange/ day files, NOT_STARTED if the folder does not exist, None if unreadable.
+    Returns (lines, failing models). A run that misses any hour, site or point the save keeps does not count."""
+    if rows is None:
+        return ["STOP  short-range save: could not read shortrange/ on the season archive"], ["short-range save"]
+    if rows == NOT_STARTED:
+        if now < SHORTRANGE_STARTS:
+            return [f"ok    short-range save: not started (no shortrange/ folder yet; checked from {SHORTRANGE_STARTS:%Y-%m-%d})"], []
+        return ["STOP  short-range save: no shortrange/ folder on the season archive"], ["short-range save"]
+    held = {}
+    for r in rows:
+        held.setdefault((r["model"], r["run_utc"]), set()).add(
+            (r["site"], r["point"], int(r["lead_start_h"]), int(r["lead_end_h"])))
+    lines, bad = [], []
+    for model in ("nbm", "hrrr"):
+        done = [run for (m, run), have in held.items() if m == model and have >= {
+            (s, pt, a, b) for s in srs.SITES for pt in ("resort", "chart") for a, b in srs.periods(m, int(run[8:]))}]
+        if not done:
+            lines.append(f"STALE short-range save {model}: no complete run in the newest {SHORTRANGE_FILES} day files")
+            bad.append(model)
+            continue
+        when = datetime.strptime(max(done), "%Y%m%d%H").replace(tzinfo=timezone.utc)
+        age = (now - when).total_seconds() / 3600
+        ok = age <= limit
+        lines.append(f"{'ok   ' if ok else 'STALE'} short-range save {model}: newest complete run {max(done)}, "
+                     f"started {age:.1f} h ago (limit {limit} h)")
+        if not ok:
+            bad.append(model)
+    return lines, bad
+
+
+def shortrange_wanted(now):
+    """False from the second day after the save's last run date (a save that dies on the last day still shows)."""
+    return now.date() <= srs.LAST + timedelta(days=1)
+
+
 def gh(path, jq, tries=3):
     for i in range(tries):
         try:
@@ -320,6 +368,27 @@ def chart_log(now):
     return rows
 
 
+def shortrange_rows(now):
+    """Rows of the newest SHORTRANGE_FILES day files of shortrange/ on this season's archive branch; NOT_STARTED if the
+    branch is readable but has no such folder; None if anything is unreadable."""
+    branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
+    top = gh(f"repos/{REPO}/git/trees/{branch}", ".tree[].path")
+    if not top:
+        return None
+    if "shortrange" not in top.splitlines():
+        return NOT_STARTED
+    names = gh(f"repos/{REPO}/git/trees/{branch}:shortrange", ".tree[].path")
+    if names is None:
+        return None
+    rows = []
+    for name in sorted(re.findall(r"^\d{8}\.csv$", names, re.M))[-SHORTRANGE_FILES:]:
+        out = gh(f"repos/{REPO}/contents/shortrange/{name}?ref={branch}", ".content")
+        if not out:
+            return None
+        rows += csv.DictReader(io.StringIO(base64.b64decode(out).decode()))
+    return rows
+
+
 def charts_wanted(cfg, now):
     """False when plumes.json fetches no RRFS pictures (no sites, or past rrfs_until)."""
     until = cfg.get("rrfs_until")
@@ -338,7 +407,9 @@ def main(now=None):
     cfg = json.loads((pathlib.Path(__file__).resolve().parent / "plumes.json").read_text())
     u_lines, u_bad = (check_charts(chart_log(now), now) if charts_wanted(cfg, now)
                       else (["ok    Utah charts: RRFS pictures are not fetched (plumes.json)"], []))
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines))
+    r_lines, r_bad = (check_shortrange(shortrange_rows(now), now) if shortrange_wanted(now)
+                      else ([f"ok    short-range save: over for the season (last run date {srs.LAST})"], []))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -358,7 +429,11 @@ def main(now=None):
         print("\nThe Utah RRFS charts are not being read. The reasons are in rrfs/<date>-log.csv on the runs-<season> branch. "
               "The pictures stay on `plumes` for 4 days only: copy them first, fix the reader (pipeline/rrfs_save.py), "
               "then dispatch rrfs_save.yml with reread_unverified.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad) else 0
+    if r_bad:
+        print(f"\nThe NBM and HRRR save for the Utah RRFS test has stopped or is incomplete ({', '.join(r_bad)}). Open the "
+              "shortrange_save workflow's recent runs: a warning names the run and what was missing. NOAA keeps the files and "
+              "each check fetches everything missing, so once it is fixed, one run (or a dispatch) catches up.")
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad) else 0
 
 
 if __name__ == "__main__":

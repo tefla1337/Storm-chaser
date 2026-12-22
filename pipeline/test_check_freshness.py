@@ -4,7 +4,8 @@ import base64, contextlib, io, json, os, sys
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 import check_freshness as cf
-from check_freshness import (check, check_timer, check_rules_pr, check_cadence, check_charts, charts_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
+from check_freshness import (check, check_timer, check_rules_pr, check_cadence, check_charts, charts_wanted, check_shortrange,
+                             shortrange_wanted, parse, LIMITS_H, AUTHORS, MIN_DISPATCHES,
                              NOT_STARTED, CADENCE)
 
 now = parse("2026-12-17T16:00:00Z")
@@ -151,9 +152,68 @@ pcfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 assert charts_wanted(pcfg, at) and not charts_wanted({"rrfs_sites": []}, at)
 assert not charts_wanted(dict(pcfg, rrfs_until="2026-12-20"), at) and charts_wanted(dict(pcfg, rrfs_until="2026-12-21"), at)
 
+# short-range save: the newest complete run of NBM and of HRRR, each at most 24 h old (06, 12 and 18z only)
+from shortrange_save import SITES, periods
+
+
+def sr(runs, models=("nbm", "hrrr")):
+    return [{"run_utc": run, "model": m, "site": s, "point": pt, "lead_start_h": str(a), "lead_end_h": str(b), "inches": "0"}
+            for run in runs for m in models for a, b in periods(m, int(run[8:])) for s in SITES for pt in ("resort", "chart")]
+
+
+def srbad(rows, when):
+    return check_shortrange(rows, parse(when))[1]
+
+
+day = ["2026122106", "2026122112", "2026122118"]
+lines, bad = check_shortrange(sr(day), parse("2026-12-22T04:40:00Z"))
+assert bad == [] and len(lines) == 2 and all(l.startswith("ok") and "2026122118" in l for l in lines)
+assert srbad(sr(day), "2026-12-22T10:00:00Z") == []             # the longest healthy wait: 18z until the next 06z lands
+assert srbad(sr(day), "2026-12-22T16:40:00Z") == []             # the next 06z lost or late
+assert srbad(sr(day), "2026-12-22T18:00:00Z") == []             # exactly at the limit
+lines, bad = check_shortrange(sr(day), parse("2026-12-22T18:01:00Z"))
+assert bad == ["nbm", "hrrr"] and all(l.startswith("STALE") for l in lines)
+# one model stopping is not hidden by the other
+assert srbad(sr(day[:1]) + sr(day[1:], ["nbm"]), "2026-12-22T16:40:00Z") == ["hrrr"]
+assert srbad(sr(day[:1]) + sr(day[1:], ["hrrr"]), "2026-12-22T16:40:00Z") == ["nbm"]
+assert srbad(sr(day, ["nbm"]), "2026-12-22T04:40:00Z") == ["hrrr"]
+# an incomplete run does not count: one hour, or one site at one point, short
+part = sr(day[:1]) + [r for r in sr(day[2:]) if not (r["model"] == "nbm" and r["lead_end_h"] == "18")]
+assert srbad(part, "2026-12-22T10:00:00Z") == ["nbm"] and srbad(part, "2026-12-22T04:40:00Z") == []
+part = sr(day[:1]) + [r for r in sr(day[2:]) if not (r["model"] == "hrrr" and (r["site"], r["point"]) == ("CLN", "chart"))]
+assert srbad(part, "2026-12-22T10:00:00Z") == ["hrrr"]
+# no folder: "not started" before Dec 25 2026, an alarm from then on; an empty folder or a failed read always alarms
+lines, bad = check_shortrange(NOT_STARTED, parse("2026-12-24T23:59:00Z"))
+assert bad == [] and "not started" in lines[0]
+assert srbad(NOT_STARTED, "2026-12-25T00:00:00Z") == ["short-range save"]
+assert srbad([], "2026-12-22T04:40:00Z") == ["nbm", "hrrr"] and srbad(None, "2026-12-22T04:40:00Z") == ["short-range save"]
+# the save's last run date is Apr 30 2027: checked through May 1, off after
+assert shortrange_wanted(parse("2027-05-01T16:40:00Z")) and not shortrange_wanted(parse("2027-05-02T04:40:00Z"))
+# reading the branch: folder missing is told from branch unreadable, and only the newest day files are read
+real_gh, asked = cf.gh, []
+
+
+def branch(top, names, content):
+    def fake(path, jq, tries=3):
+        asked.append(path)
+        return content if "/contents/" in path else names if path.endswith(":shortrange") else top
+    cf.gh = fake
+    return cf.shortrange_rows(parse("2026-12-22T04:40:00Z"))
+
+
+day_file = base64.encodebytes(b"run_utc,model\n2026122118,nbm\n").decode()
+assert branch("README.md\nrrfs\nruns", None, None) == NOT_STARTED
+assert branch(None, "20261221.csv", day_file) is None and branch("runs\nshortrange", None, day_file) is None
+assert branch("runs\nshortrange", "20261221.csv", None) is None
+asked.clear()
+got = branch("runs\nshortrange", "20261218.csv\n20261221.csv\n20261219.csv\n20261220.csv\nnotes.txt", day_file)
+assert got == [{"run_utc": "2026122118", "model": "nbm"}] * 3
+assert [p.split("/")[-1] for p in asked[2:]] == [f"202612{d}.csv?ref=runs-2026-27" for d in (19, 20, 21)]
+cf.gh = real_gh
+
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -161,6 +221,7 @@ cf.saved_runs = lambda when: {}
 cf.pr_titles = lambda: []
 cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
 cf.rules_candidates = lambda when: None
+cf.shortrange_rows = lambda when: sr(["2026121706"])
 
 
 def snap(fetched):
@@ -200,4 +261,8 @@ for content in (base64.b64encode(b"{oops").decode(), base64.b64encode(b"[1]").de
     assert code == 1 and "could not read" in line[0], content
 cf.chart_log = lambda when: charts(r2026121700=(0, 0, 7), r2026121706=(0, 0, 7))
 assert run(snap(ago(hours=1)))[0] == 1                                           # unread charts alone fail the run
+cf.chart_log = lambda when: charts(r2026121700=(7, 0, 0), r2026121706=(7, 0, 0))
+assert run(snap(ago(hours=1)))[0] == 0
+cf.shortrange_rows = lambda when: sr(["2026121606"])
+assert run(snap(ago(hours=1)))[0] == 1                                           # so does a stopped short-range save
 print("check_freshness: all tests passed")
