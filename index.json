@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T12:11+00:00",
- "mb": 75.6,
+ "updated": "2026-12-22T13:11+00:00",
+ "mb": 75.7,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -176,6 +176,7 @@
   "flow/nws/202612210020.json": "5e246e756d11e8b2",
   "flow/nws/202612211217.json": "4723d10f3b8c370e",
   "flow/nws/202612220017.json": "2dc86cb70622f6c6",
+  "flow/nws/202612221217.json": "920a6bdfdad5956a",
   "rrfs/2026121406/CLN.png": "bba43b95e7a15ffa",
   "rrfs/2026121406/JHRV.png": "2967713820bdd0b9",
   "rrfs/2026121412/SMASS.png": "8039c0b653635ade",
@@ -807,6 +808,7 @@
     "flow/nws/202612210020.json",
     "flow/nws/202612211217.json",
     "flow/nws/202612220017.json",
+    "flow/nws/202612221217.json",
     "rrfs/2026122206/JHRV.png"
    ],
    "why": {
@@ -850,6 +852,7 @@
     "flow/nws/202612210020.json": "cycle",
     "flow/nws/202612211217.json": "cycle",
     "flow/nws/202612220017.json": "cycle",
+    "flow/nws/202612221217.json": "cycle",
     "rrfs/2026122206/JHRV.png": "cycle"
    },
    "cited_missing": [],
@@ -903,6 +906,7 @@
     "flow/nws/202612210020.json",
     "flow/nws/202612211217.json",
     "flow/nws/202612220017.json",
+    "flow/nws/202612221217.json",
     "rrfs/2026122106/CABTP.png",
     "rrfs/2026122106/CO070.png",
     "rrfs/2026122106/SCEC2.png",
@@ -953,6 +957,7 @@
     "flow/nws/202612210020.json": "cycle",
     "flow/nws/202612211217.json": "cycle",
     "flow/nws/202612220017.json": "cycle",
+    "flow/nws/202612221217.json": "cycle",
     "rrfs/2026122106/CABTP.png": "cycle",
     "rrfs/2026122106/CO070.png": "cycle",
     "rrfs/2026122106/SCEC2.png": "cycle",
