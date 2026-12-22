@@ -23,10 +23,13 @@ Inputs
 Outputs (into the obs archive, so they ride the obs branch)
   scores/snow_ledger.csv          APPEND-ONLY, like ledger.csv, for the snow score: one row the first time a
                                   forecast's report mornings are all in, a new revision only if a report
-                                  is later corrected.
+                                  is later corrected. Key (Dec 22 2026): issued|site|start|end|source|
+                                  snow_from|snow_to. Entries from before have no mornings in the key; they
+                                  are read with their own snow_from and snow_to columns, never rewritten.
   scores/nbm_snow_frozen.json     NBM snow for the same report mornings (its ski mornings: 24 h to 6 am MT,
                                   at the NBM's own snow ratio and grid-cell elevation), from the snapshot
-                                  named in the issue record, frozen the first time it can be read.
+                                  named in the issue record, frozen the first time it can be read. Same key as
+                                  the snow ledger; an older entry matches on its own from and to.
   scores/scored_snow.csv          latest snow scores.
   scores/ledger.csv               APPEND-ONLY. One row the first time a forecast is scored, with the
                                   per-station daily water it used; a new row (revision + 1) only if the
@@ -49,6 +52,15 @@ Every metric is conditional on that rule (audit F-09). Station set: the stations
 record, else every station mapped to the site; a day missing at any of them makes the row unscorable,
 never a mean of fewer stations (audit F-08). Caveats: SNOTEL sites sit lower and more sheltered than the
 resorts; water is the clean measure, depth change is rough (settling). Ski quality and wind are not scored.
+
+Rows that can't be read (Dec 22 2026). One bad row never stops the scorecard and is never dropped without a line:
+  - A blank site, an issued, start or end that is not a date, or start after end: listed unscorable, nothing scored.
+  - A system or blind row whose water_ml, water_lo or water_hi is blank or not a finite number of 0 or more: no water
+    score, ledger entry or frozen NBM water; listed unscorable with the field. Its snow is scored as usual.
+  - A snow number logged but no usable snow_ml: listed under "Snow unscorable". No snow field at all: a water-only row.
+  - A same-day revision with either fault is listed too, marked, and stays out of the unscorable count.
+  - snow_ml fine but the range or mornings not (half a range, low above high, a field that doesn't parse): treated as
+    before (shown, not counted, for our rows) and named in the log check at the top of the snow section.
 
 Forecast point (Aybars, Dec 21 2026). The NBM and NWS lanes read Copper, A-Basin and Winter Park at the resort
 (`fcst_point` in pipeline/flow.json); until that change they read them at the plume site, 6 to 8 km off. Those are two
@@ -494,7 +506,7 @@ Expert and outside-model rows (Aybars, Dec 17 2026: "Yes, and yes"; what each ro
 step 4, "Expert rows"). Rows in live/forecasts.csv whose source is one of EXPERT_SOURCES (opensnow, nws,
 steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
   - Water is never read or scored for them (blank or not), so they write nothing to ledger.csv, nbm_frozen.json or
-    scored.csv. System and blind rows keep today's rule: their water fields must be numbers.
+    scored.csv. System and blind rows need all three water numbers for a water score.
   - Snow is scored exactly as a system row is: same report source and stake, same error (forecast minus reported),
     same range hit, width and interval score, same report-morning and "verified report" rules, same snow ledger.
     What differs is what may be missing: a row needs snow_ml or at least one bound. Both bounds given: range hit,
@@ -531,10 +543,10 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     made on their issue day a line each under "every row"; the slices take both.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
-  - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
-    snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that breaks this,
-    has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the first row
-    with a key is the one scored).
+  - Ledger key: issued|site|start|end|source and the report mornings, as for every row. An expert or model row must
+    set start..end = snow_from..snow_to (SCAN.md), so one source, site, mornings and issue day is one key. A row that
+    breaks this, has no explicit mornings or repeats an earlier row's key is listed unscorable with the reason (the
+    first row with a key is the one scored).
   - A source outside KNOWN_SOURCES (system, blind and the sources above; blank = system), e.g. a mistyped
     "OpenSnow", is never guessed into ours or an expert's: it is listed unscorable in the water and snow sections
     and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
@@ -844,7 +856,41 @@ def d(s):
 
 
 def key_of(r):
+    """The water ledger's key; snow adds the report mornings (snow_key)."""
     return "|".join(r[k] for k in ("issued", "site", "start", "end", "source"))
+
+
+def snow_key(r, first, last):
+    return f"{key_of(r)}|{first}|{last}"
+
+
+def snow_entry_key(e):
+    """A stored snow ledger entry's snow_key. One written before the mornings were in the key gets them from its own
+    columns; the file is not touched."""
+    tail = f"|{e.get('snow_from') or ''}|{e.get('snow_to') or ''}"
+    return e["key"] if e["key"].endswith(tail) else e["key"] + tail
+
+
+def unreadable(r):
+    """Why nothing on this row can be scored, or None (header, "Rows that can't be read")."""
+    if not r["site"].strip():
+        return "site is blank"
+    for k in ("issued", "start", "end"):
+        try:
+            d(r[k])
+        except ValueError:
+            return f"{k} {r[k]!r} is not a date"
+    return "start is after end" if d(r["start"]) > d(r["end"]) else None
+
+
+def not_numbers(r, fields):
+    """The fields that hold no usable amount, as text: 'water_ml blank, water_lo 'x' not an amount'. Empty when all do."""
+    return ", ".join(f"{k} {r[k]!r} not an amount" if (r.get(k) or "").strip() else f"{k} blank"
+                     for k in fields if num(r.get(k)) is None)
+
+
+def revision_note(i, revs):
+    return "same-day revision, not counted: " if i in revs else ""
 
 
 def call_key(r):
@@ -1222,7 +1268,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
     ledger_p = obs_dir / "scores" / "snow_ledger.csv"
     upgrade_header(ledger_p, SNOW_LEDGER)
-    latest = {e["key"]: e for e in read_ledger(ledger_p)}
+    latest = {snow_entry_key(e): e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
     revs = same_day_revisions(rows)
     points = fcst_points(main_dir)
@@ -1240,9 +1286,11 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
         if ml is None and not (compare and (lo_ is not None or hi_ is not None)):
             if compare:
                 unscorable.append((r, "no snow number (snow_ml, snow_lo or snow_hi)"))
+            elif any((r.get(k) or "").strip() for k in ("snow_ml", "snow_lo", "snow_hi")):
+                unscorable.append((r, f"{revision_note(i, revs)}no snow score: {not_numbers(r, ('snow_ml',))}"))
             continue
-        key = key_of(r)
         first, last, how = snow_window(r)
+        key = snow_key(r, first, last)
         if compare:   # header, "Expert and outside-model rows": explicit mornings, start..end = mornings, one key
             why = None
             if d(r["issued"]) < EXPERT_START:
@@ -1271,11 +1319,14 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
             windows.append({"_i": i, "key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
                             "snow_from": first, "snow_to": last})
         rec = issue_record(main_dir, r["issued"])
-        if key not in frozen:
+        mornings = (first.isoformat(), last.isoformat())
+        nb = next((f for f in (frozen.get(key), frozen.get(key_of(r)))   # the second: frozen under the older key
+                   if f and (f.get("from"), f.get("to")) == mornings), None)
+        if nb is None:
             v = nbm_snow_for(r, flow_dir, rec, first, last)
             if v is not None:
-                frozen[key] = {"value": v[0], "snapshot": v[1], "from": first.isoformat(), "to": last.isoformat(),
-                               **snapshot_point(flow_dir, v[1], r["site"])}
+                nb = frozen[key] = {"value": v[0], "snapshot": v[1], "from": mornings[0], "to": mornings[1],
+                                    **snapshot_point(flow_dir, v[1], r["site"])}
         if not resort:
             if i not in revs:
                 unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
@@ -1285,10 +1336,9 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
             obs, daily, prov, reason = snow_obs(resort, reported, first, last)
         prev = latest.get(key)
         live = prev is not None and prev["obs_snow"] not in (None, "")   # the latest entry is a score, not an invalidation
-        # NBM snow counts only while the frozen value still names the snapshot in the issue record and
-        # the same mornings (checked on every read, like the water baseline).
-        nb = frozen.get(key) or {}
-        if not nb or nb.get("snapshot") != issued_snapshot(rec) or (nb.get("from"), nb.get("to")) != (first.isoformat(), last.isoformat()):
+        # NBM snow counts only while the frozen value still names the snapshot in the issue record (and, above,
+        # the same mornings): checked on every read, like the water baseline.
+        if nb is None or nb.get("snapshot") != issued_snapshot(rec):
             nb = {}
         base = {"key": key, "recorded_utc": now.isoformat(timespec="minutes"), "scorer": SCORER,
                 "issued": r["issued"], "site": r["site"], "resort": resort,
@@ -1300,13 +1350,12 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
         pw_s = json.dumps(pw_daily, separators=(",", ":"), sort_keys=True) if pw is not None else ""
         if obs is not None and (not live or prev["daily"] != daily_s or prev["provenance"] != prov_s
                                 or (prev.get("pw_daily") or "") != pw_s
-                                or prev["resort"] != resort
-                                or (prev["snow_from"], prev["snow_to"]) != (first.isoformat(), last.isoformat())):
+                                or prev["resort"] != resort):
             entry = {**base, "revision": 0 if prev is None else int(prev["revision"]) + 1, "obs_snow": obs,
                      "daily": daily_s, "provenance": prov_s,
                      "nbm_snow": nb.get("value"), "nbm_snapshot": nb.get("snapshot"),
                      "obs_pw": "" if pw is None else pw, "pw_daily": pw_s,
-                     "reason": "first score" if prev is None else ("restored" if not live else "report, provenance, plot water, resort or mornings changed")}
+                     "reason": "first score" if prev is None else ("restored" if not live else "report, provenance, plot water or resort changed")}
             new_entries.append(entry)
             latest[key] = prev = entry
             live = True
@@ -1842,6 +1891,30 @@ def shifted_lines(rows):
             "(labels shifted by missing empty pw commas?); their labels are not read until the row is fixed:** "
             + "; ".join(f"{r.get('issued')} {r.get('site')} ({', '.join(k for k in PW if (r.get(k) or '').strip())})"
                         for r in bad) + "."]
+
+
+def range_lines(rows):
+    """Rows that keep a score but whose range or mornings can't be read whole (header, "Rows that can't be read")."""
+    named = []
+    for r in rows:
+        if unknown_source(r) or (num(r.get("snow_ml")) is None and not is_compare(r)):   # listed unscorable, or no snow call
+            continue
+        given = [k for k in ("snow_ml", "snow_lo", "snow_hi") if (r.get(k) or "").strip()]
+        lo, hi = num(r.get("snow_lo")), num(r.get("snow_hi"))
+        why = [x for x in [not_numbers(r, given)] if x]
+        if not is_compare(r):   # one bound is a normal expert row, and a reversed one is already listed
+            if len(given) == 2:
+                why.append("half a snow range")
+            if lo is not None and hi is not None and lo > hi:
+                why.append("snow_lo above snow_hi")
+            if ((r.get("snow_from") or "") + (r.get("snow_to") or "")).strip() and snow_window(r)[2] != "explicit":
+                why.append("snow_from..snow_to not two dates in order")
+        if why:
+            named.append(f"{r['issued']} {r['site']} {r['start']}..{r['end']} ({source_of(r)}): {', '.join(why)}")
+    if not named:
+        return []
+    return ["", f"**Log check: {len(named)} row(s) in `live/forecasts.csv` have a snow range or report mornings that can't be "
+            "read; one of ours is shown without a range and never counted:** " + "; ".join(named) + "."]
 
 
 def version_lines(scored):
@@ -3750,10 +3823,13 @@ def main():
     if log.exists():
         with log.open() as f:
             for r in csv.DictReader(line for line in f if not line.startswith("#")):
-                if r.get("site") and r.get("start"):
+                r = {k: "" if v is None else v for k, v in r.items()}   # a short row's missing fields read as blank
+                if any(str(v).strip() for v in r.values()):
                     rows.append(r)
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
+    broken = [(r, unreadable(r)) for r in rows if unreadable(r)]   # named, never scored (header, "Rows that can't be read")
+    rows = [r for r in rows if not unreadable(r)]
 
     water, depth, site_of, src, last_day = load_obs(obs_dir)
     (obs_dir / "scores").mkdir(parents=True, exist_ok=True)
@@ -3771,12 +3847,16 @@ def main():
     new_entries, points = [], fcst_points(main_dir)
 
     revs = same_day_revisions(rows)   # later rows for one call: scored, never counted (header, "Same-day revisions")
-    scored, pending, unscorable = [], 0, []
+    scored, pending, unscorable, bad_revs = [], 0, [b for b in broken if not is_compare(b[0])], []
     for i, r in enumerate(rows):
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
             continue
         if unknown_source(r):   # a mistyped source must not take every score down (PR 64 review)
             unscorable.append((r, unknown_source(r)))
+            continue
+        no_water = not_numbers(r, ("water_ml", "water_lo", "water_hi"))
+        if no_water:   # no water score; its snow is scored below as usual (header, "Rows that can't be read")
+            (bad_revs if i in revs else unscorable).append((r, f"{revision_note(i, revs)}no water score: {no_water}"))
             continue
         key = key_of(r)
         rec = issue_record(main_dir, r["issued"])
@@ -3845,6 +3925,7 @@ def main():
     except Exception as e:  # the snow score must never take the water score down with it
         snow_scored, snow_waiting, snow_unscorable, snow_windows = [], [], [], []
         print(f"snow scoring failed: {e!r}")
+    snow_unscorable = broken + snow_unscorable
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
                      "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision", "nbm_old_point"]
@@ -3909,11 +3990,11 @@ def main():
             snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
         except Exception as e:
             print(f"shadow scoring failed: {e!r}")
-    out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
+    out += snow[:1] + shifted_lines(rows) + range_lines(rows) + snow[1:]   # under the snow heading
     rev_txt = f", {len(revs)} of them same-day revisions, not in the counts that follow" if revs else ""
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
-           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
+           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows + [b[0] for b in broken] if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
            "Scored population: only the rows the brief logs (from Dec 17 2026 every site amount the brief gives; "
            "before that, most likely water ≥ 0.15\" or the site at WATCH, plus Winter Park, A-Basin and Copper "
@@ -3972,9 +4053,9 @@ def main():
             nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}{' (old point)' if x['nbm_old_point'] else ''}"
             out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
                        f"| {x['obs_water']} | {nbt} | {'yes' if x['hit'] else 'no'} |")
-    if unscorable:
-        out += ["", "### Unscorable (window over, observations incomplete)"]
-        out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable]
+    if unscorable or bad_revs:
+        out += ["", "### Unscorable (window over and observations incomplete, or the row can't be read)"]
+        out += [f"- {r['issued']} {r['site']} {r['start']}..{r['end']}: {why}" for r, why in unscorable + bad_revs]
     if rrfs:
         out += rrfs_notes(*rrfs)
     if hrrr:

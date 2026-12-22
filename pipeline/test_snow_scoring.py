@@ -9,7 +9,8 @@ fills and other accumulation windows shown but never counted, provenance changes
 per-storm final calls, the water note, NBM snow only while the issued snapshot matches, the real
 steamboat-summit mapping, the water score unchanged by the snow columns, and a blind row never
 counting as the system's coverage in the "no forecast logged" list. Same-day revisions (Dec 22): a pair, a triple, a
-changed window, a blind row, a first row with a missing number, and an unreported window."""
+changed window, a blind row, a first row with a missing number, and an unreported window. Snow ledger key (Dec 22):
+two sets of report mornings on one window, and entries written under the older key. Rows that can't be read (Dec 22)."""
 import contextlib
 import csv
 import datetime as dt
@@ -683,5 +684,115 @@ tie = [{"site": "X", "source": "system", "issued": "2026-12-14", "a": dt.date(20
 check(sf.final_calls(tie, "a", "b")[1][0]["_i"] == 7, "two rows issued the same day: the later line is the final call")
 c = revised(FIRST + REV, reported="")[1]
 check(c.count("- 2026-12-14 STORM 2026-12-16..2026-12-16: no steamboat report") == 1, "a pair waits once")
+
+# ---------------------------------------------------------------- the snow key has the report mornings (Dec 22 2026)
+SNAP = "202612141200"
+
+
+def frozen_file(t_):
+    return t_ / "obs/scores/nbm_snow_frozen.json"
+
+
+def with_nbm(t_, days):
+    write(t_ / "main/live/briefs/2026-12-14.inputs.json", json.dumps({"nbm": {"snapshot": SNAP}}))
+    write(t_ / f"flow/runs/nbm/{SNAP}.json", json.dumps({"sites": {"STORM": {
+        "days": [{"morning": m, "snow_in": v} for m, v in days.items()]}}}))
+
+
+SHIFTED = called(7, 5, 9, to="2026-12-17")   # the same window as FIRST, one more report morning
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    setup(t, rows=FIRST + SHIFTED, reported=SIX)
+    with_nbm(t, {"2026-12-16": 4.0, "2026-12-17": 2.0})
+    sizes = []
+    for _ in range(3):
+        s = run(t)
+        sizes.append(len(ledger(t)))
+    check(sizes == [2, 2, 2], f"one window, two sets of report mornings: two ledger entries, and a rerun adds none ({sizes})")
+    check([(e["key"], e["revision"], e["obs_snow"]) for e in ledger(t)]
+          == [("2026-12-14|STORM|2026-12-15|2026-12-16|system|2026-12-16|2026-12-16", "0", "6.0"),
+              ("2026-12-14|STORM|2026-12-15|2026-12-16|system|2026-12-16|2026-12-17", "0", "7.0")],
+          "each is a first score under its own mornings")
+    check([x["nbm_snow"] for x in s] == ["4.0", "6.0"] and len(json.loads(frozen_file(t).read_text())) == 2,
+          "and each keeps its own frozen NBM snow")
+
+with tempfile.TemporaryDirectory() as tmp:   # state written before the change: the key without the mornings
+    t = pathlib.Path(tmp)
+    setup(t, rows=FIRST, reported=SIX)
+    with_nbm(t, {"2026-12-16": 4.0, "2026-12-17": 2.0})
+    want = run(t)
+    p, tail = t / "obs/scores/snow_ledger.csv", "|2026-12-16|2026-12-16"
+    old_led = p.read_text().replace("|system" + tail, "|system")
+    old_nbm = frozen_file(t).read_text().replace("|system" + tail, "|system")
+    check(tail not in old_led + old_nbm, "the fixture is in the older form")
+    p.write_text(old_led)
+    frozen_file(t).write_text(old_nbm)
+    (t / f"flow/runs/nbm/{SNAP}.json").unlink()   # gone after 7 days: the pair can only come from the stored value
+    s = run(t)
+    check(p.read_text() == old_led and frozen_file(t).read_text() == old_nbm and s == want,
+          "older entries still match: ledger and frozen NBM unchanged byte for byte, the same score and NBM pair")
+    more(t, rep("2026-12-16", "steamboat", 9, note="corrected"))
+    run(t)
+    led = ledger(t)
+    check(p.read_text().startswith(old_led) and [(e["revision"], e["obs_snow"], e["nbm_snow"]) for e in led]
+          == [("0", "6.0", "4.0"), ("1", "9.0", "4.0")], "a later correction continues the old entry's revisions")
+    with_nbm(t, {"2026-12-16": 5.0, "2026-12-17": 2.0})
+    write(t / "main/live/forecasts.csv", HEAD + FIRST + SHIFTED)
+    s = run(t)
+    fz = json.loads(frozen_file(t).read_text())
+    check([x["nbm_snow"] for x in s] == ["4.0", "7.0"] and len(fz) == 2 and len(ledger(t)) == 3,
+          "a second set of mornings beside an older entry freezes its own NBM and leaves the older value alone")
+
+
+# ---------------------------------------------------------------- rows that can't be read (scorer header, Dec 22 2026)
+GOOD = "2026-12-14,CLN,2026-12-15,2026-12-16,0.30,0.15,0.55,5,medium,system,t,3,8,2026-12-16,2026-12-16\n"
+ALTA = SIX + rep("2026-12-16", "alta", 6)
+
+
+def beside_good(row):
+    """(snow rows, card, water rows) with one odd row ahead of a sound Alta row."""
+    s_, c_, w_, _ = revised(row + GOOD, reported=ALTA)
+    check(any(x["site"] == "CLN" and x["counted"] == "True" for x in s_), f"the sound row still scores beside {row.strip()[:60]}")
+    return s_, c_, w_
+
+
+s, c, w = beside_good(called(5, 3, 8, water=",,"))
+check([x["site"] for x in s] == ["STORM", "CLN"] and s[0]["hit"] == "True" and s[0]["counted"] == "True" and not w,
+      "blank water, whole snow call: no water score, snow scored and counted")
+check("- 2026-12-14 STORM 2026-12-15..2026-12-16: no water score: water_ml blank, water_lo blank, water_hi blank" in c,
+      "and it is listed unscorable with the reason")
+for water, what in ((",0.15,0.55", "water_ml blank"), ("0.30,,0.55", "water_lo blank"), ("0.30,0.15,", "water_hi blank"),
+                    ("abc,0.15,0.55", "water_ml 'abc' not an amount"), ("nan,0.15,0.55", "water_ml 'nan' not an amount"),
+                    ("0.30,-1,0.55", "water_lo '-1' not an amount")):
+    for source in ("system", "blind"):
+        s, c, w = beside_good(called(5, 3, 8, water=water, source=source))
+        check(f"no water score: {what}\n" in c and len(s) == 2 and "unscorable: 2." in c, f"{source}, {what}: listed, snow scored")
+s, c, w, _ = revised(FIRST + called(9, 7, 12, water=",,"))
+check([x["water_ml"] for x in w] == ["0.30"] and len(s) == 2 and "scored: 1; pending: 0; unscorable: 0." in c
+      and "same-day revision, not counted: no water score: water_ml blank" in c,
+      "a snow-only revision is named but stays out of the unscorable count")
+
+for lo, hi, ml, what in (("abc", 8, 5, "snow_lo 'abc' not an amount"), (3, "", 5, "half a snow range"),
+                         ("", 8, 5, "half a snow range"), (8, 3, 5, "snow_lo above snow_hi")):
+    s, c, w = beside_good(called(ml, lo, hi))
+    check("**Log check: 1 row(s)" in c and what in c and s[0]["counted"] == "False", f"{what}: shown, not counted, named at the top")
+s, c, w = beside_good(called(5, 3, 8, frm="2026-13-16"))
+check("snow_from..snow_to not two dates in order" in c and s[0]["counted"] == "False", "so is a report morning that isn't a date")
+for ml, what in (("", "snow_ml blank"), ("abc", "snow_ml 'abc' not an amount")):
+    s, c, w = beside_good(called(ml, 3, 8))
+    check(f"no snow score: {what}\n" in c.split("### Snow unscorable")[1] and len(s) == 1, f"{what} with a range: listed under snow")
+s, c, w = beside_good(called("", "", ""))
+check("### Snow unscorable" not in c and "Log check" not in c, "a water-only row is not a fault")
+check("Log check" not in revised(FIRST + GOOD, reported=ALTA)[1], "nor is a whole row")
+
+for row, what in ((called(5, 3, 8, start="2026-12-55"), "start '2026-12-55' is not a date"),
+                  (called(5, 3, 8, start="2026-12-17"), "start is after end"),
+                  (called(5, 3, 8, start=""), "start '' is not a date"),
+                  (FIRST.replace("2026-12-14,", "x,", 1), "issued 'x' is not a date"),
+                  (FIRST.replace("STORM", ""), "site is blank"),
+                  (called(5, 3, 8, source="nws", start="soon"), "start 'soon' is not a date"),
+                  ("2026-12-14,STORM,2026-12-15\n", "end '' is not a date")):
+    s, c, w = beside_good(row)
+    check(what in c and len(s) == 1, f"{what}: named, nothing scored")
 
 print("all checks passed")
