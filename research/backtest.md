@@ -2567,31 +2567,43 @@ the published tables. Rule's cell first, [nearest cell] after.
   cells (Colorado pool, forecast made the morning before, days either model said 3"+), neither HRRR nor the average passes
   against NBM: block votes H/N 26/37, P=0.21 [33/32, 1.0]; X/N 36/27, P=0.31 [43/18, P=0.002: met at the nearest cell only,
   so it depends on the cell], n=442 [424] site-days.
-- **HRRR alone is not shown closer than NBM anywhere.** In no reading cell does H pass at both cells, in either window, and
-  NBM was six to twelve hours older. At Arapahoe Basin and Copper the votes lean to NBM (21/38 and 21/36 on 3"+ days), though
-  NBM is read several km away there. So "lean on HRRR for the amount" has no support.
-- **The plain average was closer than NBM at the three sites where both are read at the same point** (passes, both cells, no
-  season the other way): the Collins stake on 3"+ and 6"+ days (46/12 [46/15] and 40/16 [38/18]), Jackson on 3"+ (35/18
-  [35/17]) and Steamboat on 3"+ (45/20 [52/16]); and in the eve window at Collins, Steamboat and the Colorado pool on 3"+
-  (pool 44/23, P=0.014 [50/21], n=184 [172]). Eight of 48 cells pass; about two would by chance.
-- **The gain is small and mostly comes from opposite leanings cancelling** *(description; mine)*. Median miss on 3"+ days,
-  N / H / X: Collins 3.3" / 3.2" / 2.7"; Jackson 2.2" / 2.6" / 2.0"; Steamboat 2.7" / 1.9" / 2.1"; Colorado pool 2.1" / 2.2" /
-  2.0". Mean error: at Collins HRRR ran 2.0" low and NBM 0.7" high; at Jackson NBM 1.3" low, HRRR level; at Steamboat both
-  high, NBM more (+2.2" against +1.1"). Six of the eight passes carry the bias label and the two Collins ones rest on the
-  two models leaning opposite ways, so they support "the average sat nearer", not "HRRR knows more".
-- **One sign it is not only bias:** the average ranks days better than either model in nearly every cell (rank correlation
-  with the report, Colorado pool 3"+: X 0.65, H 0.58, N 0.54; Collins 0.70, 0.69, 0.60; Steamboat 0.71, 0.69, 0.58). A
-  description, with no test on it.
-- **All three run high on bigger Colorado days.** Colorado pool, said 6 to 12": the resorts reported a median 6" [4, 8] for
-  each (mean forecast about 8"); said 12"+: 9 to 10". Of days each said 6"+, the resorts reported 6"+ on 62% (H) and 61% (N).
+- **HRRR alone is not shown closer than NBM in any reading cell, against an NBM run 6 to 12 h older.** No H against N cell
+  passes at both cells. That is "not shown", not "shown equal": §10 puts the chance of catching a true 60% edge at about one in
+  five. The votes split by site. Toward NBM: Arapahoe Basin 21/38 [23/34] and Copper 21/36 [24/32] on 3"+ days (NBM is read
+  several km away there). Toward HRRR: Steamboat, where H meets the test at the nearest cell only in three cells (W1 3"+ 39/27
+  [44/24, P=0.02]; eve 3"+ 38/27 [42/20, P=0.007]; eve 6"+ 23/15 [25/12, P=0.047]).
+- **The plain average was closer than an NBM run 6 to 12 h older at three of the four sites where both models are read at
+  the same point** (passes at both cells, no season the other way; X/N votes): the Collins stake on 3"+ days (46/12 [46/15],
+  n=190 [192]) and 6"+ days (40/16 [38/18], n=132 [133]), Jackson on 3"+ (35/18 [35/17], n=177 [171]) and Steamboat on 3"+
+  (45/20 [52/16], n=199 [196]); and in the eve window at Collins, Steamboat and the Colorado pool on 3"+ (pool 44/23, P=0.014
+  [50/21], n=184 [172]). The fourth shared-point site, Grand Targhee (a description: 7 am clock), shows nothing: 33/31 [34/29],
+  n=149 [142]. **Three sites, eight overlapping cells:** 8 of 48 pass (8 of the 42 that can reach 20 blocks); the pool holds
+  Steamboat and the eve cells share mornings with W1, so these are not eight separate confirmations. Jackson is the weakest
+  (3"+ in W1 only, P=0.027 [0.018]).
+- **The gain is small, and its source differs by site** *(description; mine)*. Median miss on 3"+ days, N / H / X: Collins
+  3.3" / 3.2" / 2.7"; Jackson 2.2" / 2.6" / 2.0"; Steamboat 2.7" / 1.9" / 2.1"; Colorado pool 2.1" / 2.2" / 2.0". At Collins
+  the two lean opposite ways (HRRR 2.0" low, NBM 0.7" high) and the average cancels them. At Steamboat both run high and HRRR
+  less so (+1.1" against +2.2"); at Jackson HRRR is level and NBM 1.3" low: there HRRR was simply the less biased, and **the
+  average did not beat HRRR itself at Steamboat** (X/H 31/34 [31/38]; HRRR's median miss is the smaller). Six of the eight
+  passes carry the bias label (not the two W1 Collins ones), and all carry the age label: they support "the average sat nearer
+  on these days", not "HRRR knows more".
+- **A sign it is not only bias** *(description, no test)*: the average's rank correlation with the report is above NBM's in
+  every W1 and W2-quiet table, and above both models' in 38 of 48 (it ties or trails HRRR in ten, mostly at 6"+). Colorado
+  pool 3"+: X 0.65, H 0.58, N 0.54; Collins 0.70, 0.69, 0.60; Steamboat 0.71, 0.69, 0.58. The reviewer's after-the-fact check
+  (each member rescaled on the other three seasons; not a finding) kept the average ahead at Collins (48/13) and Steamboat
+  (45/19) and not at Jackson (34/21, no longer under 0.05); at Steamboat a rescaled NBM alone did as well as the average.
+- **All three run high on bigger Colorado days.** Colorado pool, said 6 to 12" (H n=133, N 135, X 130): the resorts reported a
+  median 6" [4, 8] for each (mean forecast about 8"); said 12"+ (n=37, 36, 33): 9 to 10". Of days each said 6"+, the resorts
+  reported 6"+ on 62% (H, n=170) and 61% (N, n=171).
 - **What it cannot say:** anything about the night before. The overnight window (HRRR's 5 pm run against an NBM run 18 h
-  older, storms starting after dark only) leans the same way (3"+ days: Collins X/N 29/5, n=34; Colorado pool 28/12 [30/10], n=78 [74]) and is a description on few days.
+  older, storms starting after dark only) leans the same way (3"+ days: Collins X/N 29/5, n=34; Colorado pool 28/12 [30/10],
+  n=78 [74]) and is a description on few days.
 
 ### What reaches the bar
 The eight passes, as `paired.md` lists them: W1 Collins 3"+ and 6"+, Jackson 3"+ (says more), Steamboat 3"+ (says less), all X
-against N; W2-quiet Collins 3"+, Steamboat 3"+ and 6"+, Colorado pool 3"+ (says less), all X against N. Every one carries the
-age label. No H against N cell and no cell for N passes at both cells (Copper 6"+, H against N, is met for N at the rule's
-cell only). The place label does not print on the Colorado pool pass: Steamboat alone agrees at both cells.
+against N; W2-quiet Collins 3"+ (says less, rule's cell), Steamboat 3"+ and 6"+, Colorado pool 3"+ (says less), all X against
+N. Every one carries the age label. No H against N cell and no cell for N passes at both cells (Copper 6"+, H against N, is
+met for N at the rule's cell only). The place label does not print on the Colorado pool pass: Steamboat alone agrees at both cells.
 
 ### Limits
 §10's, unchanged: N older in every window; one HRRR cell and one NBM grid point against a whole-inch report; W2 leaves out
@@ -2606,10 +2618,10 @@ on seasons already read, not an unseen test. The resort findings cannot be rerun
   same rows.
 
 ### Proposals (nothing edited outside this page, `TODO.md`, `DECISIONS.md` and `IMPROVE.md`)
-1. **The same-time pull, for Aybars to accept or decline** (§10, outcome 5): NBM's 1 h snowfall from its 12z, 18z and 00z
-   runs at the resort points HRRR uses, forecast only, sized first. It removes the age and place handicaps and is the only
-   way to an answer about the night before from the archive.
-2. **A shadow line for the average on the live card** (HRRR + NBM ÷ 2 at Alta, Jackson and Steamboat), scored and never a
-   rule, as Jackson's: the unseen test of the passes above. Needs NBM's snow on the report clock (§10, RRFS).
-3. No rule card, and no brief may say HRRR beats NBM. A brief may say that on past storms the average of the two sat a
-   little nearer than NBM alone at Alta, Jackson and Steamboat, the morning before.
+1. **The same-time pull, for Aybars to accept or decline** (outcome 5's own proposal): NBM's 1 h snowfall from its 12z, 18z
+   and 00z runs at the resort points HRRR uses, forecast only, sized first. It removes the age and place handicaps and is the
+   only way to an answer about the night before from the archive.
+2. **Beyond the named outcome, resting on the site passes: a shadow line for the average on the live card** (HRRR + NBM ÷ 2
+   at Alta, Jackson and Steamboat), scored and never a rule, beside a bias-corrected NBM line so the two can be told apart
+   (the reviewer's check at Steamboat). The unseen test of the passes above. Needs NBM's snow on the report clock (§10, RRFS).
+3. No rule card and no change to a brief: no brief may say HRRR, or the average, beats NBM.
