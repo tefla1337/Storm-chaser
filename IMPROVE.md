@@ -16,6 +16,27 @@ process, advocate.
   elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number.
 - **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
   Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
+- [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
+  1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
+  Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
+- [process] **The Tier 3 GO avalanche line (Dec 21) has no readable source in the scan.** *Evidence:* first GO under the rule, Dec 22: avalanche.state.co.us is a map-only page (its text has no zone ratings) and a guessed `api-proxy` products URL returned 404, so the brief said "unavailable" and `brief_check.py` flagged it. *Proposal:* in a working session, find the CAIC forecast feed the map loads (network panel), record the URL and one zone read in `pipeline/SCAN.md` §1 "At WATCH or higher", and test it from the built-in browser. Also: Claude in Chrome did not answer (Seth's Facebook unread, Dec 22); his site's newest post is Dec 18. (Claude, Dec 22)
+- [accuracy] **Our NBM water changes meaning at 36 hours, so a storm can seem to grow just by getting closer.** *Evidence:* NBM stores water
+  by the hour and in six-hour totals. In v4.3 the two agreed on the days checked; since v5.0 (May 5 2026) the six-hour totals run lower. Wet days Nov 1 to
+  Dec 20 2026 (HRRR and GFS average 0.10"+ at the gauges), same 12z runs, share of gauge water, six-hour / hourly: Colorado 0.79 / 1.04
+  (12 days, about 115 gauges; on the 9 days under 0.3" 0.59 / 0.93), Alta 0.65 / 0.98 (15 days, 10 gauges), Jackson 0.69 / 1.10 (4 gauges; the 11
+  of its 18 days that were wet at Alta too). The feed (Open-Meteo, `pipeline/fetch_nbm.py`) matches the hourly amounts inside 36 h (five
+  Colorado sites 6.44", hourly 6.15", six-hour 3.66") and the six-hour ones at 37 to 72 h (1.69", six-hour 1.75"). **The feed part rests on
+  one storm, Dec 21 to 22.** Snowfall splits far less: six-hour 0.89 to 0.92 of hourly at the resorts, 0.93 to 0.97 last season. Two to
+  three days out in Colorado, six-hour NBM gave 0.65 of gauge water (0.80 last season); a fall beyond GFS's own is not shown. No NOAA
+  explanation found. *Proposal:* feed unchanged for now; (1) recheck the feed on ten more storms (`runs-2026-27` keeps the runs), first
+  look at the Jan 10 review; (2) if it holds, mark on `latest/nbm.md` where the water changes, and don't read a rise in NBM water across
+  36 h as a trend; (3) any new NBM fetch names the record it reads; scorecard NBM water past 36 h is six-hour water too, so
+  it is not compared with the nearer leads or the v4 backtests without saying so. (Claude, Dec 22)
+- [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
+  storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
+  P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
+  at 3"+ in both. Proposal: carry the lean in the Alta shadow line at the Jan 3 review; don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
+  seasons before the July 2022 patch out of readings); add 2024-25 and 2025-26 if the board numbers turn up cheaply. (Claude, Dec 22 2026)
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
   `research/backtest.md`, "Short range against NBM, same time": the morning before on 3"+ days, HRRR against NBM block votes 17/42
   [19/39] at Arapahoe Basin and 22/34 [23/33] at Copper (a description; not a pass for NBM), and the Colorado pool's lean to the

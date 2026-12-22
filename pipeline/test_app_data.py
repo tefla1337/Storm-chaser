@@ -63,7 +63,7 @@ def test_brief_is_split_at_its_own_headings():
     (d / "live/briefs/2026-12-22.md").write_text(BRIEF, encoding="utf-8")
     b = ad.brief(d)
     assert (b["day"], b["issued"]) == ("2026-12-22", None)
-    assert (b["lead"], b["pmLead"], b["picture"]) == ("**Lead line one. Still the lead.**", "**Winter Park holds.**", "Trough.")
+    assert (b["lead"], b["pmLead"], b["picture"]) == ("**Lead line one. Still the lead.** Not bold.", "**Winter Park holds.**", "Trough.")
     co = b["regions"]["colorado"]
     assert co["am"] == "Morning words." and "footer" not in b["regions"]["wyoming"]["am"]
     assert co["pm"] == '**Colorado, Tue:**\n- Winter Park 9"\n  more\n- Copper 6"'
@@ -78,8 +78,30 @@ def test_newest_decision_per_window_and_none_past():
                   + "2026-12-19,am,x,Jackson,call,2,GO,JHRV,,2026-12-20,2026-12-21,,low\n"
                   + "2026-12-21,am,x,Jackson,skied,2,GO,JHRV,,2026-12-25,2026-12-26,,low\n")
     got = ad.decisions(d, NOW.date())
+    # a changed window replaces the call it overlaps; another tier's call stands
+    d = temp_main(decisions=head
+                  + "2026-12-21,17:32,x,Jackson,call,2,WATCH,JHRV,,2026-12-25,2026-12-26,,low\n"
+                  + "2026-12-21,17:32,x,Jackson,call,1,WATCH,JHRV,,2026-12-26,2026-12-30,,low\n"
+                  + "2026-12-22,10:55,x,Jackson,call,2,SKIP,JHRV,,2026-12-25,2026-12-27,,medium\n")
+    assert [(x["call"], x["tier"], x["to"]) for x in ad.decisions(d, NOW.date())["wyoming"]] == [("SKIP", "2", "2026-12-27"), ("WATCH", "1", "2026-12-30")]
     assert list(got) == ["colorado"] and len(got["colorado"]) == 1
     assert got["colorado"][0]["call"] == "GO" and got["colorado"][0]["alt"] == ["SMASS", "STORM"]
+
+
+def test_a_storm_under_way_keeps_its_call():
+    cols = "issued,site,start,end,snow_from,snow_to,snow_lo,snow_ml,snow_hi,source,writer"
+    line = lambda issued, site, a, b, ml: f"{issued},{site},{a},{b},{a},{b},{ml / 2},{ml},{ml * 2},system,m/scan\n"
+    d = temp_main(forecasts=cols + "\n"
+                  + line("2026-12-20", "CLN", "2026-12-22", "2026-12-23", 14)
+                  + line("2026-12-21", "CLN", "2026-12-22", "2026-12-23", 16)          # under way, not in today's brief: stays
+                  + line("2026-12-21", "STORM", "2026-12-22", "2026-12-23", 6)         # replaced by a newer window that overlaps
+                  + line("2026-12-22", "STORM", "2026-12-23", "2026-12-24", 5)
+                  + line("2026-12-21", "SMASS", "2026-12-26", "2026-12-27", 4)         # not started and not in today's brief: gone
+                  + line("2026-12-19", "CABTP", "2026-12-20", "2026-12-21", 9))        # all reported
+    issued, got, _ = ad.our_calls(d, NOW.date())
+    assert issued == "2026-12-22" and {k: [(c["issued"], c["ml"]) for c in v] for k, v in got.items()} == {
+        "CLN": [("2026-12-21", 16)], "STORM": [("2026-12-22", 5)]}
+    assert got["CLN"][0]["change"]["by"] == 2
 
 
 def test_experts_keep_the_newest_post_of_48_hours():

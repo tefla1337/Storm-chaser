@@ -111,8 +111,8 @@ def sections(md):
 
 
 def lead(text):
-    """The bold opening paragraph, without its marks."""
-    m = re.search(r"^\*\*(.+?)\*\*", text, re.S | re.M)
+    """The opening paragraph: the one that starts in bold."""
+    m = re.search(r"^\*\*.+?(?=\n\s*\n|\n[-#|]|\Z)", text, re.S | re.M)
     return re.sub(r"\s+", " ", m[0]) if m else ""
 
 
@@ -147,33 +147,41 @@ def brief(main):
 
 
 def our_calls(main, today):
-    """{site: [card, ...]} of the newest issue day, windows not yet fully reported."""
+    """{site: [card, ...]} of the newest issue day, windows not yet fully reported. A brief logs no new row for a storm already
+    falling, so an earlier day's call also stays until its last report, if its first report is in and no newer call covers those mornings."""
     log = bs.read_forecasts(main)
-    issued = max((r["issued"].strip() for r in bs.system_ranged(log)), default=None)
+    looks = sorted({r["issued"].strip() for r in bs.system_ranged(log)}, reverse=True)
+    issued = looks[0] if looks else None
     out = {}
-    for c in bv.calls(log, issued, afternoon=True) if issued else []:
-        if c["last"] < today:
+    for look, c in [(d, c) for d in looks[:7] for c in bv.calls(log, d, afternoon=True)]:
+        if c["last"] < today or any(k["first"] <= c["last"].isoformat() and c["first"].isoformat() <= k["last"] for k in out.get(c["site"], [])):
+            continue
+        if look != issued and c["first"] > today:
             continue
         b = bs.band(c["lo"], c["ml"], c["hi"]) if c["ok"] else None
         head, dates = bv.window_text(c["first"], c["last"])
-        ch = bv.change(c, dt.date.fromisoformat(issued))
+        ch = bv.change(c, dt.date.fromisoformat(look))
         al = c["alone"]
         out.setdefault(c["site"], []).append({
-            "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
+            "issued": look, "first": c["first"].isoformat(), "last": c["last"].isoformat(), "head": head, "dates": dates,
             "lo": c["lo"], "ml": c["ml"], "hi": c["hi"], "band": b, "odds": bv.odds(c),
             "change": ch and {"by": ch[0], "since": ch[1]}, "trend": [{"day": d, "pm": pm, "ml": v} for d, pm, v in c["trend"]],
             "alone": al and {"day": al["day"].isoformat(), "lo": al["lo"], "ml": al["ml"], "hi": al["hi"]}})
+    for v in out.values():
+        v.sort(key=lambda k: k["first"])
     timing = bv.days(bv.read_timing(main), issued, afternoon=True) if issued else []
     return issued, out, [{"site": d["site"], "day": d["day"].isoformat(), "inches": d["inches"]} for d in timing]
 
 
 def decisions(main, today):
+    """Each region's calls still ahead. The log gets a new row at every change of call or window, so a later row replaces the
+    earlier ones of its region and tier whose ski days it overlaps."""
     out = {}
     for r in rows(main / "live" / "decisions.csv"):
         key = next((k for k, v in REGIONS.items() if v["log"] == r["region"]), None)
         if r["kind"] != "call" or not key or (r["ski_to"] or r["ski_from"] or "") < today.isoformat():
             continue
-        out[key] = [x for x in out.get(key, []) if (x["from"], x["to"]) != (r["ski_from"], r["ski_to"])] + [{
+        out[key] = [x for x in out.get(key, []) if x["tier"] != r["tier"] or x["from"] > r["ski_to"] or x["to"] < r["ski_from"]] + [{
             "call": r["call"], "site": r["site"], "alt": r["alt_sites"].split(), "from": r["ski_from"], "to": r["ski_to"],
             "best": r["best_day"], "conf": r["conf"], "tier": r["tier"], "issued": r["issued"], "time": r["time"]}]
     return {k: sorted(v, key=lambda x: x["from"]) for k, v in out.items()}

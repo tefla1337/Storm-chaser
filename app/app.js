@@ -271,7 +271,7 @@
   function today() {
     const b = D.brief,
       [head, rest] = sentence((b.pmLead || b.lead).replace(/\*\*/g, "").trim()),
-      more = b.pmLead ? "" : rest;
+      more = rest;
     const R = Object.keys(D.regions)
       .map((r) => {
         const [a, c] = callText(r);
@@ -319,8 +319,10 @@
       by = !ch
         ? "First call for these mornings"
         : ch.by === 0
-          ? `No change since ${ch.since || "yesterday"}`
-          : `${ch.by > 0 ? "Up" : "Down"} ${g(Math.abs(ch.by))}" since ${ch.since || "yesterday"}`;
+          ? `No change since ${ch.since || (k.issued === D.issued ? "yesterday" : "the day before")}`
+          : `${ch.by > 0 ? "Up" : "Down"} ${g(Math.abs(ch.by))}" since ${ch.since || (k.issued === D.issued ? "yesterday" : "the day before")}`;
+    const got = s.fell.days.filter((x) => x.in != null && x.d >= k.first && x.d <= k.last),
+      soFar = got.length ? ` <strong>Reported so far: ${g(got.reduce((t, x) => t + x.in, 0))}"</strong> (${got.length} of ${n} mornings).` : "";
     const falls = D.timing
       .filter((t) => t.site === c && t.day >= k.first && t.day <= k.last)
       .map((t) => {
@@ -332,7 +334,7 @@
   <div class="rng" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}"><i class="ax"></i><i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i><em style="left:${p(k.lo)}%">${g(k.lo)}"</em><em style="left:${p(k.hi)}%">${g(k.hi)}"</em></div>
   ${falls}
   ${k.odds.length ? `<div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${Math.round(q * 100)}%</b>${t}" or more</div>`).join("")}</div>` : ""}
-  <p class="trend">${k.band ? `Likely ${k.band[0]}–${k.band[1]}". ` : ""}${esc(by)}.${k.trend.length > 1 ? ` Calls so far: ${k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : ""} ${g(t.ml)}"`).join(", ")}.` : ""}${k.alone ? ` ${wd(k.alone.day)}'s report alone: ${g(k.alone.lo)}–${g(k.alone.hi)}", most likely ${g(k.alone.ml)}".` : ""}${mark ? ` A notable ${n <= 3 ? 3 : n <= 5 ? 5 : 7}-day storm at the resort is ${g(mark.notable)}" or more.` : ""}</p></article>`;
+  <p class="trend">${soFar} ${k.issued !== D.issued ? `This is ${wd(k.issued)}'s call; the storm is under way. ` : ""}${k.band ? `Likely ${k.band[0]}–${k.band[1]}". ` : ""}${esc(by)}.${k.trend.length > 1 ? ` Calls so far: ${k.trend.map((t) => `${wd(t.day)}${t.pm ? " pm" : ""} ${g(t.ml)}"`).join(", ")}.` : ""}${k.alone ? ` ${wd(k.alone.day)}'s report alone: ${g(k.alone.lo)}–${g(k.alone.hi)}", most likely ${g(k.alone.ml)}".` : ""}${mark ? ` A notable ${n <= 3 ? 3 : n <= 5 ? 5 : 7}-day storm at the resort is ${g(mark.notable)}" or more.` : ""}</p></article>`;
   }
   const regionOf = (c) => Object.keys(D.regions).find((r) => D.regions[r].sites.includes(c));
 
@@ -350,7 +352,7 @@
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
     });
     return `<section class="band"><div class="row" style="gap:16px;align-items:flex-start;flex-wrap:nowrap">${sign(c)}<div><h1>${esc(R.name)}</h1><p class="sub" style="margin-bottom:0"><strong>${esc(a)}.</strong> ${esc(b)}</p></div></div>
-    ${cards.length ? `<div class="cards">${cards.map(([x, k]) => card(x, k)).join("")}</div><p class="small" style="margin-top:12px">Our forecast, as logged on ${wd(D.issued)} ${md(D.issued)}. The pale bar is the range, the dark bar the likely part, the pink line the most likely. Odds are estimates.</p>` : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`}</section>
+    ${cards.length ? `<div class="cards">${cards.map(([x, k]) => card(x, k)).join("")}</div><p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the card names an earlier day. The pale bar is the range, the dark bar the likely part, the pink line the most likely. Odds are estimates.</p>` : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`}</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors and NBM numbers are the National Blend of Models, not our forecast. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
   <section class="band"><h2>Resort detail</h2><br><div class="tabs scroll" role="tablist">${R.sites.map((x) => `<button role="tab" data-site="${x}">${esc(D.sites[x].name)}</button>`).join("")}</div><div id="resort"></div></section>
   <section class="band panel two"><div class="md"><h2>What our brief says</h2>${w.pm ? `<br><h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : "<br>" + markdown(w.am)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>

@@ -4,3 +4,4 @@
 # (e.g. resort site, BTAC plot, Steamboat Daily Message, OpenSnow snow-report). page_24h: inches as shown there (cm
 # converted, x 0.3937). result: match|mismatch|unreadable|unavailable. writer: <model>/<run> as in pipeline/SCAN.md "Method version".
 checked,morning,resort,row_24h,page,page_24h,result,writer,note
+2026-12-22,2026-12-22,snowbird,7,Snowbird mountain report (snowbird.com),7,match,opus-5.5/scan,24 Hour 7 at 09:00 am update (overnight 4pm-9am 2; base 59 vs 55 on OpenSnow)

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 554" width="390" height="554" role="img" aria-label="Our snow forecast, 2026-12-22 morning. Jackson (Rendezvous Bowl, 9,580 ft), Fri + Sat + Sun combined: 5–22 in, most likely 12 (no change), 6+ 85%, 12+ 50%, 18+ 20%; Steamboat (summit, 10,580 ft), Sat + Sun combined: 2–10 in, most likely 5 (new), 6+ 35%, 12+ 5%; Winter Park (mid-mountain, 10,350 ft), Sat + Sun combined: 1–6 in, most likely 2 (new), 6+ 10%." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect width="390" height="554" rx="8" fill="#191919"/>
+<text x="10.0" y="25.0" font-size="19" fill="#efefef" text-anchor="start" font-weight="700">Our snow forecast</text>
+<text x="380.0" y="25.0" font-size="11" fill="#a8a8a8" text-anchor="end" font-weight="400">Tue Dec 22, morning brief</text>
+<rect x="10.0" y="38.0" width="370.0" height="94.0" rx="6" fill="#222427"/>
+<text x="22.0" y="64.0" font-size="10.5" fill="#efefef" text-anchor="start" font-weight="400">our low</text>
+<text x="368.0" y="64.0" font-size="10.5" fill="#efefef" text-anchor="end" font-weight="400">our high</text>
+<rect x="74.0" y="56.0" width="242.0" height="8.0" rx="4" fill="#2c629e"/>
+<rect x="130.0" y="51.0" width="120.0" height="18.0" rx="3" fill="#338ced"/>
+<rect x="182.5" y="47.0" width="5.0" height="26.0" rx="1" fill="#222427"/>
+<rect x="183.5" y="47.0" width="3.0" height="26.0" rx="1" fill="#efefef"/>
+<text x="102.0" y="50.0" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">bust side</text>
+<text x="283.0" y="50.0" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">upside</text>
+<text x="156.0" y="64.0" font-size="10.5" fill="#10233a" text-anchor="middle" font-weight="600">likely</text>
+<text x="185.0" y="82.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">most likely</text>
+<rect x="22.0" y="90.0" width="62.0" height="14.0" rx="3" fill="#116658"/>
+<text x="53.0" y="101.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="700">6"+ 80%</text>
+<text x="90.0" y="101.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">= an 80% chance of 6 inches or more</text>
+<text x="22.0" y="115.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Trend: am = morning brief, pm = afternoon update if it</text>
+<text x="22.0" y="127.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">changed. Newest global runs: usually 06z am, 12z pm.</text>
+<text x="10.0" y="160.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="700">Snow from Thu to Sun morning</text>
+<text x="10.0" y="175.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400">Dec 25–27 morning reports</text>
+<text x="372.0" y="175.0" font-size="11" fill="#a8a8a8" text-anchor="end" font-weight="400">change since Mon</text>
+<rect x="10.0" y="182.0" width="370.0" height="120.0" rx="6" fill="#222427"/>
+<text x="22" y="202.0" font-size="14.5" font-weight="700" fill="#efefef">Jackson<tspan dx="6" font-size="10.5" font-weight="400" fill="#a8a8a8">Rendezvous Bowl, 9,580 ft</tspan></text>
+<text x="372.0" y="204.0" font-size="20" fill="#efefef" text-anchor="end" font-weight="700">12"</text>
+<text x="331.5" y="202.0" font-size="12" fill="#a8a8a8" text-anchor="end" font-weight="700">same</text>
+<path d="M22 255H368" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42.0 282.5L118.5 273.5L195.0 276.5L271.5 273.5L348.0 273.5" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="42.0" cy="282.5" r="3" fill="#a8a8a8"/>
+<text x="42.0" y="276.5" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400" stroke="#222427" stroke-width="4" paint-order="stroke">9</text>
+<text x="42.0" y="297.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">Sat am</text>
+<circle cx="118.5" cy="273.5" r="3" fill="#a8a8a8"/>
+<text x="118.5" y="267.5" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400" stroke="#222427" stroke-width="4" paint-order="stroke">12</text>
+<text x="118.5" y="297.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">Sun am</text>
+<circle cx="195.0" cy="276.5" r="3" fill="#a8a8a8"/>
+<text x="195.0" y="270.5" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400" stroke="#222427" stroke-width="4" paint-order="stroke">11</text>
+<text x="195.0" y="297.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">Mon am</text>
+<circle cx="271.5" cy="273.5" r="3" fill="#a8a8a8"/>
+<text x="271.5" y="267.5" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400" stroke="#222427" stroke-width="4" paint-order="stroke">12</text>
+<text x="271.5" y="297.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">Mon pm</text>
+<circle cx="348.0" cy="273.5" r="3" fill="#efefef"/>
+<text x="348.0" y="267.5" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="700" stroke="#222427" stroke-width="4" paint-order="stroke">12</text>
+<text x="348.0" y="297.0" font-size="9.5" fill="#efefef" text-anchor="middle" font-weight="600">Tue am</text>
+<path d="M112.0 214V250" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.0 214V250" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268.0 214V250" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346.0 214V250" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="99.0" y="217.0" width="221.0" height="8.0" rx="4" fill="#2c629e"/>
+<rect x="138.0" y="213.0" width="117.0" height="16.0" rx="4" fill="#338ced"/>
+<rect x="187.5" y="210.0" width="5.0" height="22.0" rx="1" fill="#222427"/>
+<rect x="188.5" y="210.0" width="3.0" height="22.0" rx="1" fill="#efefef"/>
+<text x="94.0" y="225.5" font-size="12.5" fill="#efefef" text-anchor="end" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">5</text>
+<text x="325.0" y="225.5" font-size="12.5" fill="#efefef" text-anchor="start" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">22"</text>
+<rect x="113.0" y="235.0" width="76.0" height="14.0" rx="3" fill="#106a5a"/>
+<text x="151.0" y="246.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="700">6"+ 85%</text>
+<rect x="191.0" y="235.0" width="76.0" height="14.0" rx="3" fill="#175047"/>
+<text x="229.0" y="246.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="700">12"+ 50%</text>
+<rect x="269.0" y="235.0" width="76.0" height="14.0" rx="3" fill="#1c3a37"/>
+<text x="307.0" y="246.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="400">18"+ 20%</text>
+<text x="10.0" y="332.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="700">Snow from Fri to Sun morning</text>
+<text x="10.0" y="347.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400">Dec 26–27 morning reports</text>
+<text x="372.0" y="347.0" font-size="11" fill="#a8a8a8" text-anchor="end" font-weight="400">change since Mon</text>
+<rect x="10.0" y="354.0" width="370.0" height="72.0" rx="6" fill="#222427"/>
+<text x="22" y="374.0" font-size="14.5" font-weight="700" fill="#efefef">Steamboat<tspan dx="6" font-size="10.5" font-weight="400" fill="#a8a8a8">summit, 10,580 ft</tspan></text>
+<text x="372.0" y="376.0" font-size="20" fill="#efefef" text-anchor="end" font-weight="700">5"</text>
+<text x="343.0" y="374.0" font-size="12" fill="#a8a8a8" text-anchor="end" font-weight="700">new</text>
+<path d="M112.0 386V422" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.0 386V422" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268.0 386V422" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346.0 386V422" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60.0" y="389.0" width="104.0" height="8.0" rx="4" fill="#2c629e"/>
+<rect x="73.0" y="385.0" width="52.0" height="16.0" rx="4" fill="#338ced"/>
+<rect x="96.5" y="382.0" width="5.0" height="22.0" rx="1" fill="#222427"/>
+<rect x="97.5" y="382.0" width="3.0" height="22.0" rx="1" fill="#efefef"/>
+<text x="55.0" y="397.5" font-size="12.5" fill="#efefef" text-anchor="end" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">2</text>
+<text x="169.0" y="397.5" font-size="12.5" fill="#efefef" text-anchor="start" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">10"</text>
+<rect x="113.0" y="407.0" width="76.0" height="14.0" rx="3" fill="#19453f"/>
+<text x="151.0" y="418.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="400">6"+ 35%</text>
+<rect x="191.0" y="407.0" width="76.0" height="14.0" rx="3" fill="#1f302f"/>
+<text x="229.0" y="418.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="400">12"+ 5%</text>
+<rect x="10.0" y="432.0" width="370.0" height="72.0" rx="6" fill="#222427"/>
+<text x="22" y="452.0" font-size="14.5" font-weight="700" fill="#efefef">Winter Park<tspan dx="6" font-size="10.5" font-weight="400" fill="#a8a8a8">mid-mountain, 10,350 ft</tspan></text>
+<text x="372.0" y="454.0" font-size="20" fill="#efefef" text-anchor="end" font-weight="700">2"</text>
+<text x="343.0" y="452.0" font-size="12" fill="#a8a8a8" text-anchor="end" font-weight="700">new</text>
+<path d="M112.0 464V500" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.0 464V500" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268.0 464V500" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346.0 464V500" fill="none" stroke="#3d3d3d" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="47.0" y="467.0" width="65.0" height="8.0" rx="4" fill="#2c629e"/>
+<rect x="47.0" y="463.0" width="39.0" height="16.0" rx="4" fill="#338ced"/>
+<rect x="57.5" y="460.0" width="5.0" height="22.0" rx="1" fill="#222427"/>
+<rect x="58.5" y="460.0" width="3.0" height="22.0" rx="1" fill="#efefef"/>
+<text x="42.0" y="475.5" font-size="12.5" fill="#efefef" text-anchor="end" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">1</text>
+<text x="117.0" y="475.5" font-size="12.5" fill="#efefef" text-anchor="start" font-weight="600" stroke="#222427" stroke-width="4" paint-order="stroke">6"</text>
+<rect x="113.0" y="485.0" width="76.0" height="14.0" rx="3" fill="#1e3332"/>
+<text x="151.0" y="496.0" font-size="10.5" fill="#efefef" text-anchor="middle" font-weight="400">6"+ 10%</text>
+<text x="10.0" y="526.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Low and high are our judgment, aiming for 1 in 10 to land beyond each.</text>
+<text x="10.0" y="540.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Likely (about an even chance) and the odds are worked out from them.</text>
+</svg>

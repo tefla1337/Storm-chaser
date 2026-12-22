@@ -172,3 +172,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-19,copper,0,reported,24,27,5:02am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
 2026-12-20,copper,0,reported,24,27,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
 2026-12-21,copper,0,reported,24,36,5:00am,2026-12-22,OpenSnow snow-report; same row again to fill snow_since_close (overnight_amount 0 in Copper's own report feed),report,,0
+2026-12-22,alta,7,reported,57,80,9:00am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,snowbird,7,reported,55,77,5:22am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,jacksonhole,2,reported,51,71,6:00am,2026-12-22,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (updated 12/22 6:00 AM) OVERNIGHT Summit 0,report,,0
+2026-12-22,grandtarghee,2,reported,44,95,7:30am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,steamboat,4,reported,21,25,5:09am,2026-12-22,OpenSnow snow-report (mid-mountain),report,,
+2026-12-22,winterpark,6,reported,24,32,8:43am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,arapahoebasin,3,reported,22,7,5:39am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,copper,7,reported,26,41,5:00am,2026-12-22,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 5 and 24 Hour 7 dated Dec 22 5:00 am),report,,5
+2026-12-22,snowmass,7,reported,33,57,9:37am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,aspenhighlands,8,reported,41,91,9:24am,2026-12-22,OpenSnow snow-report,report,,
+2026-12-22,jacksonhole-rendezvous-bowl,2.0,reported,47,,5:00am,2026-12-22,BTAC 5AM-5AM sheet RBowl 9580 (density 10%),report,0.2,
+2026-12-22,jacksonhole-raymer,2.0,reported,51,,5:00am,2026-12-22,BTAC 5AM-5AM sheet Raymer 9360 (density 10%),report,0.2,
+2026-12-22,steamboat-summit,4,reported,34,17,5:00am,2026-12-22,Steamboat Daily Message: summit 4 new in 24 h all since close; summit base 34,report,,4
+2026-12-22,steamboat-mid,4,reported,21,17,5:00am,2026-12-22,Steamboat Daily Message: mid 4 new in 24 h all since close; mid base 21,report,,4

@@ -39,6 +39,7 @@ the best totals shift down-canyon (Snowbird, White Pine) `[expert: Evan Thayer, 
 **Evidence:** `[case:8 utah-2026-12-12, utah-2026-01-02, utah-2025-12-24, utah-2023-04-03, utah-2024-12-13, utah-2025-03-17, utah-2018-02-18, utah-2021-02-11]`  **Against:** `[contradicted: 1 utah-2022-11-28]`
 (NW flow lasted only half a day; the HRRR's upper end was far high. Duration may be the missing condition;
 ~48 h of moist, unstable NW flow gave the largest LCC outcome on file, far above NWS and the blend `[case:1 utah-2021-02-11]`.)
+**Named reason to go above NBM (Aybars, Dec 22 2026):** forecast 700 mb wind 280 to 340 deg and -10 C or colder, averaged over the Collins report's 24 h, with NBM at 1"+. NBM ran low on such days by more than on other-flow days, cold and direction not separated `[backtest: 25 storms, research/backtest.md "Four flow claims"]` (v4, wind that happened; v5 and forecast wind unproven). Never a multiplier; the miss is much smaller over a whole storm than on the flagged days themselves. Northwest wind warmer than -10 C gets no support for snow above NBM.
 On the one verified live call, three lean-high steps all stopped short and even the RRFS mean ran ~30% low `[case:1 utah-2026-12-12]`.  **Reviewed:** 2026-12-15
 
 ### Long cold NW flow at Alta: lean on the RRFS mean (trial)
