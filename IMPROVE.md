@@ -165,7 +165,7 @@ process, advocate.
   the later numbers (none seen in the 16 runs before the log). (3) The 24 h is a difference of cumulative percentiles, so no range is
   graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) the evidence behind
   the text times in `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
-- [accuracy] **Family-mean rows: the posting check is a proposal until Aybars says yes.** A pair counts only if that site's
+- [accuracy] **Family-mean rows: what the posting check leaves open.** A pair counts only if that site's
   picture is shown up by 10:00 MT (`score_forecasts.py` header, "Utah Snow Ensemble family means"). Left: (1) pooled and family
   rows still cover different mornings, since the text posts later than the pictures and its older times are loose bounds
   (Dec 13 and 16 00z count for the family rows only): compare them only on (morning, lead) pairs both have; the card

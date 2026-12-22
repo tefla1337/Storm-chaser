@@ -532,7 +532,7 @@ pooled rows above.
     the NBM pair (the same snapshot's value for that site); counted only on a verified report; PR 51's
     grades, all seven sites pooled in each slice as the system's own slices are (3"+, 6"+, 12"+ description only, leads 1,
     2-3, 4-7 inside 3"+; slices on the mean or the report); every line a description, never a finding.
-  Posting check (Dec 22 2026; proposed by Claude, not yet decided by Aybars; written with the posting times known,
+  Posting check (Dec 22 2026; proposed by Claude, confirmed by Aybars at the merge of PR 141; written with the posting times known,
     before any value or score of these rows was looked at for it): the pooled rows' rule at the same instant, with the same
     reasons, withholding, invalidation and restore, on the time of that SITE's picture. The sites' pictures post up to
     ~6 min apart, Jackson's last (plumes manifest, runs Dec 16-22), so one site's time is no proof for another. The
