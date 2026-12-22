@@ -4218,7 +4218,8 @@ def main():
            "Range = our low-high, logged as ~P10-P90, so ~80% should hit. Width = hi - lo. Interval score = width "
            f"plus {2 / ALPHA:.0f}× the distance outside the range (lower is better). Error = forecast minus observed "
            "(positive = too wet). NBM comparisons require the recorded issue snapshot and complete hourly water "
-           "over the same days. Shifted, legacy and unverified values are excluded.", ""]
+           "over the same days. Shifted, legacy and unverified values are excluded. NBM water more than 36 h past its run "
+           "comes from longer totals that run low since NBM v5.0, so beating it there on water says little.", ""]
     if not sysrows:
         out.append("No scored forecasts yet.")
     else:
