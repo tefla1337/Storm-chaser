@@ -3,3 +3,6 @@ __pycache__/
 # Private data (full resort daily-snow set; DECISIONS.md Dec 15) and personal Claude Code settings: never committed
 private/
 .claude/settings.local.json
+
+# The web app's generated data (pipeline/app_data.py, app_maps.py): published on the `site` branch, never committed here
+app/data/

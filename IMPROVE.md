@@ -10,6 +10,10 @@ process, advocate.
 
 ## Open
 
+- **[advocate] The web app should earn its place or shrink (Claude, Dec 22 2026).** *Evidence:* it was built so Aybars stops opening WeatherModels and OpenSnow
+  for details, and nothing measures that. It also puts five models side by side with our call, which can pull a decision toward the wettest one: on its first
+  day the American members had 19" for Alta's Dec 23 report, and the NBM 5". *Proposal:* at the Jan 10 review, ask which sections he used and what he still opened
+  elsewhere; cut what went unused, and add only what sent him away. Once the scorecard has a first reading, show each model's record at that resort beside its number.
 - **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
   Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
