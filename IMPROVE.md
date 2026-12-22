@@ -10,6 +10,22 @@ process, advocate.
 
 ## Open
 
+- [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
+  old file and a cold dry run of the Dec 22 scan. Two ways: (1) COMMIT is 2–3 days, but 1–3 in Lookalikes; (2) Lookalikes is for a
+  storm within ~7 days, then has a 7–10 day rule; (3) Seth is read for Colorado at a signal 3–10 days out (effort ladder), or with snow in
+  5 days or a WATCH (his section); (4) avalanche centers are a COMMIT read (ladder), or COMMIT, EXECUTE and every Tier 3 GO (section);
+  (5) the light look lists no expert posts, but "either look" logs any it read. Open: (6) whether a trip "reaches COMMIT" (blind second
+  forecast, Jackson's avalanche line) by lead time (`ROADMAP.md` §2, `method.md` "Decision stages by lead time") or only if it isn't a SKIP
+  (`method.md` "COMMIT or SKIP"; Jackson's SKIP on Dec 22, 3 days out, ran no blind call); (7) a forecast row's `end` when its first report
+  is tomorrow's: the last report morning (Dec 21 rows) or the day before it (Jackson, Dec 19 and 20); (8) how a run opens the project-memory
+  file: the dry run found no such file or memory folder; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
+  a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
+  runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
+- [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
+  same saved data: no Alta plume image though `alta.md` said SKEW (the dry run saw two clusters there), no Colorado plume montage, no avalanche
+  line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
+  Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
+  check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.

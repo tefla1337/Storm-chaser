@@ -16,10 +16,9 @@ Agreed Dec 11.
 - The flow fetcher stores whatever cycle is newest (00/06/12/18z).
 
 ### Always
-- **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
+- **`latest/nbm.md`:** the baseline the NWS and forecasters adjust from. Its snow carries the NBM's own snow ratio. Why its water stops at 36 h: `DECISIONS.md` Dec 22, `pipeline/fetch_nbm.py` header.
 - **700 hPa terrain:** audit F-01.
 - **`research-data`:** rerun by hand on Aybars's PC, not on a schedule.
-- **`latest/scorecard.md`:** snow at the resort first, water at SNOTEL beside it.
 - **`obs` `aspen/`:** Aspen station pages, raw and unscored (`IMPROVE.md`, Aspen item).
 - **api.weather.gov drops dashes:** `pipeline/fetch_experts.py` header.
 - **SKEW:** the flag comes from pooled percentiles and fires on any lopsided spread (it said "GEFS wetter" in 5 of 5 runs Dec 11–13; audit F-04).
@@ -153,7 +152,6 @@ Aybars, Dec 17 and 21.
 - Every forecast is scored, whatever the call: Aybars, Dec 17. Before that a row was due only at ≥ 0.15" or WATCH.
 - Repeating the row on later days: lead-time scoring needs it. Storms that fall with no row show up as misses.
 - Snow as the primary score: Dec 14.
-- Plot water: the scorecard shows the water error and the called and observed ratios side by side.
 - The scorer is automatic (obs workflow) and keeps every score in an append-only ledger on the `obs` branch.
 - Labels: Dec 17.
 
