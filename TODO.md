@@ -119,8 +119,6 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
       (`gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/archive700.yml/dispatches -f ref=main`),
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
-- [ ] **Pending from Dec 18:** `archive700` (Actions run 50341589684) was dispatched 16:45Z for `jackson-2026-12-16`
-      and finished 17:00Z (success); copy `archive700.json` to `cases/` and rebuild the index (not done yet).
 
 ## When it comes up
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often
