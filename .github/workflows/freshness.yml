@@ -3,7 +3,8 @@ name: Data freshness check
 # Fails (red X, and GitHub's failed-run email) when the outside timer stops dispatching flow and plumes, or
 # when flow, plumes, obs, experts or rules has not published within its limit, or a month's rules-run PR is
 # missing after the 12th, or an ensemble model saved fewer runs than its cadence two days running
-# or the Utah RRFS charts have stopped being read (pipeline/check_freshness.py).
+# or the Utah RRFS charts have stopped being read or the short-range NBM and HRRR save has stopped
+# (pipeline/check_freshness.py).
 # Dispatched by cron-job.org twice a day; the cron is a fallback, since GitHub skips most crons here.
 on:
   schedule:
