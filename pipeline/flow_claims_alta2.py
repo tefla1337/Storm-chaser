@@ -9,8 +9,9 @@ Usage:
 <data_dir> is a checkout of research-data: blend/asnow, backtest/l0_700, backtest/obs. All of it public; no private file is read.
 Rows, report hours, NBM's call, storms, size bands and winters are section 12's, from flow_claims.py. Added here:
   NW hours  hours of the report's 24 with the archived 700 hPa wind from 280 up to but not including 340 deg.
-  A2 days   LONG: 18+ NW hours. SHORT, what they are held to: 6 to 17. Each long day is held to short days of its own temperature
-            class (24 h mean -10 C or colder, or warmer) and size band, so cold alone cannot make the claim look true.
+  A2 days   24 h mean wind in NW too. LONG: 18+ NW hours. SHORT, what they are held to: 6 to 17. Each long day is held to short days
+            of its own temperature class (24 h mean -10 C or colder, or warmer) and size band. So neither cold nor direction,
+            which section 12 already tested, can make the claim look true.
   A4 days   24 h mean wind from 190 up to but not including 225 deg, held to NBM's own number.
 """
 import argparse
@@ -38,7 +39,7 @@ TAIL = 0.05                          # A4: each end of its range
 A2_TEXT = {
     "too thin": "too thin to say: counts only.",
     "fail": "no: the range leaves no room for a 10% bigger miss on long northwest days.",
-    "pass": "yes: NBM fell short by more on long northwest days than on shorter ones equally cold. A proposal to Aybars; no file changes by itself.",
+    "pass": "yes: NBM fell short by more on long northwest days than on shorter ones in the same temperature class. A proposal to Aybars; no file changes by itself.",
     "relative only": "long days do differ from shorter ones, but NBM's own number there is not low by 10%: no reason to go above it.",
     "not shown": "not shown: a modest effect is still possible. No change.",
 }
@@ -46,7 +47,7 @@ A4_TEXT = {
     "too thin": "too thin to say: counts only.",
     "too high": "the claim is wrong: NBM called too much in this flow, by 10% or more.",
     "too low": "the claim is wrong: NBM called too little in this flow, by 10% or more.",
-    "about right": "yes, to within about a quarter: no reason to leave NBM on this flow alone.",
+    "about right": "yes, to within about a quarter: this flow by itself is no reason to go above or below NBM.",
     "not settled": "not settled: neither right to within a quarter nor off by 10% can be shown. No change.",
 }
 
@@ -89,8 +90,8 @@ def usable(rows, seasons, cut=fc.CUT_IN):
 
 
 def a2_split(rows, seasons, cut=fc.CUT_IN):
-    """(long days, short days)."""
-    use = [r for r in usable(rows, seasons, cut) if r["nw"] is not None]
+    """(long days, short days), both with the 24 h mean wind in NW."""
+    use = [r for r in in_flow(rows, seasons, NW, cut) if r["nw"] is not None]
     return [r for r in use if r["nw"] >= LONG_H], [r for r in use if SHORT_H <= r["nw"] < LONG_H]
 
 
@@ -146,11 +147,11 @@ def a2_boot(long, short, rt, n, seed=fc.SEED):
 
 
 def a2_counts_seasons(rows, seasons):
-    """Winters that count: 5+ long storms, and 10+ short days from 5+ storms."""
+    """Winters that count: 5+ long storms and 5+ short storms."""
     out = []
     for y in seasons:
         a, b = a2_split(rows, (y,))
-        if fc.n_storms(a) >= fc.SEASON_STORMS and len(b) >= fc.BAND_DAYS and fc.n_storms(b) >= fc.BAND_STORMS:
+        if min(fc.n_storms(a), fc.n_storms(b)) >= fc.SEASON_STORMS:
             out.append(y)
     return out
 
@@ -312,7 +313,7 @@ def score_lines(rows, n=fc.BOOT_N):
                 f"- Checks: {yn(a['checks'])}.", "",
                 "Beside it, describing only (index at the short days' rates):", "",
                 "| days | days / storms | index | fell per inch called |", "|---|---|---|---|"]
-        use = [r for r in usable(rows, fc.MAIN) if r["nw"] is not None]
+        use = a["long"] + a["short"]
         for name, rs in (("6 to 11 h", [r for r in use if 6 <= r["nw"] < 12]), ("12 to 17 h", [r for r in use if 12 <= r["nw"] < 18]),
                          ("18+ h", a["long"]), ("18+ h, -10 C or colder", [r for r in a["long"] if cold(r)]),
                          ("18+ h, warmer", [r for r in a["long"] if not cold(r)])):

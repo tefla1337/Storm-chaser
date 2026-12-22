@@ -62,6 +62,8 @@ check(f2.nw_hours({**l0, 3: (None, 10.0, 300.0)}, hours) is None and f2.nw_hours
 d = [row(2023, i, 2.0, 1.0, nw) for i, nw in enumerate((5, 6, 17, 18, 24, None))]
 a, b = f2.a2_split(d, fc.MAIN)
 check([r["nw"] for r in a] == [18, 24] and [r["nw"] for r in b] == [6, 17], "long is 18 hours and up, short 6 to 17, the rest neither")
+d = [row(2023, i, 2.0, 1.0, nw, wd=wd) for i, (nw, wd) in enumerate(((18, 279.9), (18, 280), (12, 339.9), (12, 340), (12, 240)))]
+check([[r["wind"]["wd"] for r in x] for x in f2.a2_split(d, fc.MAIN)] == [[280], [339.9]], "both groups need a northwest 24 h mean, so direction is matched")
 d = [row(2023, i, 2.0, 1.0, wd=wd) for i, wd in enumerate((189.9, 190, 224.9, 225))]
 check([r["wind"]["wd"] for r in f2.in_flow(d, fc.MAIN, f2.A4_DIR)] == [190, 224.9], "A4 holds 190 and not 225 deg")
 check(f2.usable([dict(row(2021, 0, 2.0, 1.0)), dict(row(2023, 0, 2.0, None)), dict(row(2023, 0, 2.0, 1.0), wind=None)], fc.MAIN) == [],

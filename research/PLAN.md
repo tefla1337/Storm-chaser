@@ -1723,6 +1723,9 @@ what happened, not a forecast. One 700 mb point serves both resorts: lake bands 
 **Built in** `pipeline/alta_snowbird.py`; tests `pipeline/test_alta_snowbird.py`, invented data.
 
 ## 14. Two more Alta flow claims: how long the northwest flow lasts, and south-southwest flow (design fixed Dec 22 2026, before any score)
+**Changed Dec 22 after the independent review (PR 147) and before any score.** A2's short days must now have a northwest 24 h mean too: without that, 65 of the 95 short days were in other flows, and
+invented reports holding nothing but §12's A1 result passed A2 in 34 of 100 tries. Now 2. The winter rule for A2 was loosened with it (marked below).
+
 **Why (Aybars, Dec 22).** The two Alta claims left from §12's list; "approved to start work". **Gate:** a pass on A2 could be put forward as a named reason to go above NBM at Alta
 (`playbook/model-trust.md`, "NBM calling 6" to under 12" the day before"), beside A1's. Next use: any northwest storm at Alta this winter. **A4 can change less:** its claim is
 that NBM is about right, so a yes only says there is no reason to leave it.
@@ -1732,19 +1735,21 @@ that way would only find A1 again. A4's days sit inside §12's other-flow days, 
 
 | Claim | Days | Held to | The claim |
 |---|---|---|---|
-| **A2** | long: 18 or more of the report's 24 hours with the 700 mb wind from 280 to 340 deg, not necessarily in a row | short: 6 to 17 such hours, same temperature class (24 h mean -10 C or colder, or warmer), similar call | NBM falls short by more on long days |
+| **A2** | 24 h mean wind from 280 to 340 deg, and long: 18 or more of the 24 hours in that range, not necessarily in a row | short: the same mean wind but 6 to 17 such hours, same temperature class (24 h mean -10 C or colder, or warmer), similar call | NBM falls short by more on long days |
 | **A4** | 24 h mean wind from 190 to 225 deg | NBM's own number | NBM is about right, unlike A3 |
 
-**The question for A2 is duration, not direction.** Matching on temperature takes out cold, the other half of A1. A day with 1 to 5 such hours is a glancing touch and is in neither group.
+**The question for A2 is duration, not direction or cold.** Both groups are northwest on the 24 h mean and are matched on temperature, so A1's effect is on both sides.
 Rows, clocks, NBM's call, the 1"+ cutoff, storms, size bands (thin ones joined), the redraw of whole storms (10,000, seed 20261222) and the winters (test 2022-23 to 2025-26; less-used 2021-22 and 2022-23) are §12's.
 
 **A2's number.** On short days, inches that fell per inch NBM called, in each temperature class and size band. **The index is what fell on long days, divided by what those rates say should have.**
 Results, first match wins:
-1. **Too thin:** under 20 long or 20 short storms, under three winters that count (5+ long storms, 10+ short days from 5+ storms), or under 5 long storms in the less-used winters.
+1. **Too thin:** under 20 long or 20 short storms, under three winters that count (5+ long and 5+ short storms; §12 asked 10+ comparison days, which no winter has here, so (c) is a
+   coarse check: it can block a pass, never make one), or under 5 long storms in the less-used winters.
 2. **Fail:** the far end of the range (one-sided 95%) is under 1.10.
 3. **Pass:** (a) the near end, at one-sided 98.75% as in §12, is over 1.00; (b) more than half the storm votes are above the median short day of the same class and band; (c) no winter that counts, and (d) not the two
    less-used winters together, point the other way; (e) 1.10" or more fell per inch called on long days; (f) at NBM 3"+ the index is over 1.00, when it rests on 10+ storms on each side.
    For (c) and (d) a winter's long-day index is divided by its own short-day index, so a winter when NBM ran low on everything proves nothing.
+   The two less-used winters are pooled for this, unlike §12, because neither has enough short days alone.
 4. **Different, but no use:** all but (e). 5. **Not shown:** anything else; never worded as "no effect".
 
 **A4's number:** inches that fell per inch NBM called, with a range that leaves 5% off each end. First match wins:
@@ -1761,25 +1766,28 @@ A3 itself was not shown to differ from other flows, so this half of the claim st
 |---|---|---|---|---|---|---|---|
 | A2 long | 10 / 10 | 10 / 8 | 12 / 8 | 14 / 11 | 5 / 3 | 41 / 30 | 25 / 22 |
 | of them -10 C or colder | 7 / 7 | 6 / 4 | 5 / 5 | 7 / 6 | 2 / 2 | 20 / 17 | 13 / 12 |
-| A2 short | 21 / 14 | 25 / 19 | 29 / 16 | 27 / 17 | 14 / 13 | 95 / 65 | 74 / 54 |
-| of them -10 C or colder | 8 / 5 | 15 / 13 | 12 / 7 | 5 / 4 | 2 / 2 | 34 / 26 | 24 / 19 |
+| A2 short | 9 / 9 | 5 / 5 | 9 / 7 | 7 / 6 | 9 / 9 | 30 / 27 | 23 / 20 |
+| of them -10 C or colder | 2 / 2 | 1 / 1 | 6 / 4 | 3 / 3 | 1 / 1 | 11 / 9 | 8 / 6 |
 | A4 | 5 / 4 | 23 / 14 | 14 / 10 | 12 / 9 | 14 / 7 | 63 / 40 | 54 / 36 |
 
-**How big an effect could be seen.** NBM's real calls and the real winds with *invented* reports, 300 to 400 tries a case, all rules in force. Less scatter is set so that A1's and A3's ranges come out as wide as §12's
+**How big an effect could be seen.** NBM's real calls and the real winds with *invented* reports, 400 tries a case, all rules in force. Less scatter is set so that A1's and A3's ranges come out as wide as §12's
 published ones; more scatter is a third wider.
-| In 100 tries, less / more scatter | No effect | NBM low on all cold days, duration nothing | Long days 25% more | 50% more | Double |
+| In 100 tries, less / more scatter | No effect | Only A1's doubling, duration nothing | Long days 25% more | 50% more | Double |
 |---|---|---|---|---|---|
-| A2 passes | 0.3 / 0.2 | 1.0 / 0.5 | 21 / 11 | 67 / 37 | 99 / 86 |
+| A2 passes | 0.5 / 0.5 | 2 / 2 | 9 / 7 | 52 / 24 | 90 / 74 |
 
-| In 100 tries, less / more scatter | NBM exactly right | True figure 0.85 | 0.75 | 0.65 | 1.35 |
-|---|---|---|---|---|---|
-| A4 "about right" | 59 / 19 | 10 / 3 | 0 / 0 | 0 / 0 | 3 / 3 |
-| A4 "NBM is off" | 2 / 3 | 26 / 23 | 75 / 57 | 97 / 87 | 69 / 45 |
+| In 100 tries, less / more scatter | NBM exactly right | True figure 1.10 | 0.90 | 0.85 | 0.75 | 0.65 | 1.35 |
+|---|---|---|---|---|---|---|---|
+| A4 "about right" | 59 / 19 | 47 / 17 | 30 / 9 | 10 / 3 | 0 / 0 | 0 / 0 | 3 / 3 |
+| A4 "NBM is off" | 1 / 3 | 3 / 2 | 9 / 11 | 26 / 23 | 75 / 57 | 97 / 87 | 69 / 45 |
+
+So "not shown" is the likely answer for A2 unless long days run at least half again as low, and "about right" for A4 does not rule out a 10% miss. (The script behind these tables was run by hand and is not in the repo.)
 
 **Known weak spots.** §12's all apply (the wind that happened, not the forecast; NBM v4, not v5; one stake; 2023-24 on helped write the cards). Also:
-- **A2 shares days with A1:** 20 of A1's 31 days are long and most of the rest are short. A pass would sharpen A1, not add a second independent reason. One storm must not be raised twice for it.
-- **Short days are often mixed days,** with a front or southwest flow in the other hours. "Lasts longer" and "northwest all day" cannot be told apart here.
-- **Temperature is matched in two classes only.** Cold long and short days are alike (means -12.3 and -12.4 C); warmer long days are colder than warmer short ones (-7.7 against -6.3 C), which leans slightly toward the claim.
+- **A2 shares days with A1:** 20 of A1's 31 days are long and the other 11 are short. A pass would sharpen A1, not add a second independent reason. One storm must not be raised twice for it.
+- **Few short days, and most of them are nearly long:** 17 of the 30 have 14 to 17 hours. That blurs any difference.
+- **A short day's other hours** are a front or another flow. "Lasts longer" and "northwest all day" cannot be told apart here.
+- **Temperature is matched in two classes only.** Cold long and short days are alike (means -12.3 and -12.2 C); warmer long days are colder than warmer short ones (-7.7 against -6.8 C), which leans slightly toward the claim.
 - **Snow only.** Whether any miss is water or fluff is not asked.
 
 **What a pass allows:** a proposal to Aybars, as in §12. No multiplier; nothing in `playbook/` changes here.
