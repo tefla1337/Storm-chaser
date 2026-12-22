@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Test ECMWF against GEFS on past storms, alongside the Alta wind test; the size of the download comes to him first (decision card "Which job should I start alongside the Alta wind test?", option "Test ECMWF against GEFS"). → `research/PLAN.md` §14
 - Snowmass is a day-trip pick only when it is going to be really good: "not worth the drive unless its going to be *really* good. That's a long day trip." "Really good" = 10" or more expected on that morning's report (his pick, Dec 22). → `playbook/chase-rules.md` "Snowmass day trips"
 - A day-trip GO may rest on snow that falls while the lifts run, called a "storm day", with the brief saying the morning report will read low ("Yes, this is allowed, understanding the timing is important for me, though"). Leaving at noon is "fairly typical for a weekday ski" for him, so the timing is given before and after noon (Claude's way of doing it). → `playbook/chase-rules.md` "Storm days"
 - GEFS and ECMWF rows read from the Utah snow charts count only if that resort's chart is shown to have been up by 10:00 MT on the issue date, as for the Alta text rows (Claude's proposal; "got it. Merge it", PR 141). → `pipeline/score_forecasts.py` header, "Utah Snow Ensemble family means"
