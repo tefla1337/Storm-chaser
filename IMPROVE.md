@@ -288,8 +288,10 @@ process, advocate.
   up: early that day 0 with a 24 h of 0 (the Dec 21 report), at 05:39 MST 0 with a 24 h of 3, on a night Copper had 5 of 7.
   **Alta's** "12 hours" is consistent with the sensor's 5 pm to 5 am, not the 4 am board. **Rendezvous Bowl** has none. Proposal: read
   A-Basin's field on the next snowy morning, then drop it if still 0; leave Alta out until its 12 h is compared with the 4 am board.
-  And Alta's manual 4 pm to 4 am snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
-  RRFS cannot (no archive). (Claude, Dec 22)
+  Alta's manual 4 pm to 4 am snow is public
+  to April 2024 only (University of Utah Hive), so it meets same-hour HRRR and NBM in two seasons, 2022-23 and 2023-24:
+  too few for a reading (§10 needs three), enough to check the storm-nights test's daytime estimate at Alta (PR 128).
+  The 2024-25 and 2025-26 boards, from the university or Alta, would make it a test of its own. (Claude, Dec 22)
 
 ## Questions for Aybars
 Ask 2–3 per session at most, the most decision-relevant first. Remove when answered (answers go
