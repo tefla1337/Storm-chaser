@@ -27,6 +27,17 @@ NWS (public domain; whole text). Every issuance of each product in experts.json 
   skipped: at up to 3.5 min per dead request, seven would outlast the workflow step (Dec 21 2026). The next
   normal run that reaches IEM catches up from each product's newest saved issue time (within max_back_days).
   A --since backfill that gave up does not catch up by itself: dispatch it again with the same date.
+  Fallback while IEM is down (Dec 22 2026): each product IEM did not give is read from the NWS's own raw-text
+  server (experts.json "fallback", tgftp.nws.noaa.gov: byte-identical to IEM's copy for all seven products on
+  Dec 22) and saved under the same path and index as usual. That server keeps only the newest issuance, so
+  one replaced between two runs is missed until IEM is back. For that reason
+    nws/fallback.csv   issued_utc, pil, path, fetched_utc: every file saved this way, append-only
+  and those rows are left out when the request window is worked out, so the catch-up still starts from the
+  newest issue IEM gave us. Not used: api.weather.gov, which drops every non-ASCII character ("2-4 inches"
+  typed with a long dash comes out as "24 inches"; 52 of 218 products differed, Dec 15-22 2026). The month and
+  year come from the text's own local date line, and a text whose date line disagrees with its header is refused.
+  A run where the fallback read every product IEM did not give ends 0 with a warning, until the newest issue
+  from IEM is over FALLBACK_DAYS old: then it ends 1, while the 10-day catch-up window can still fill the gaps.
   kind and has_long_term are rough tags read from the section headings, for finding things, not for scoring:
     kind (AFD): "update" when the title says UPDATE, a .UPDATE section is present, or the discussion section
       is carried over from an earlier issuance (".DISCUSSION, Issued <earlier time>...", Salt Lake City's
@@ -48,7 +59,7 @@ Seth Linden, Seth's Weather Report (copyrighted: links and dates only, no post t
 
 Order: the two blogs first, then NWS, so an IEM outage cannot stop the blog indexes.
 
-Exit status: 0 when every source was read, 1 when any failed (what the others saved is still written, and
+Exit status: 0 when every source was read (NWS: from IEM or the fallback, see above), 1 when any failed (what the others saved is still written, and
 the workflow publishes it). Prints a one-line count per source.
 """
 import csv
@@ -67,6 +78,8 @@ from html.parser import HTMLParser
 UA = "storm-chaser expert archive (github.com/tefla1337/Storm-chaser); hourly at most, ~9 requests"
 SLEEP = time.sleep  # tests replace it
 NWS_GIVE_UP = 2  # failed NWS requests in a row before the rest are skipped this run
+FALLBACK_DAYS = 3  # IEM silent this long: the run fails even if the fallback works
+FALLBACK_COLS = ["issued_utc", "pil", "path", "fetched_utc"]
 NWS_COLS = ["issued_utc", "pil", "office", "kind", "has_long_term", "bytes", "path", "fetched_utc"]
 JIM_COLS = ["published_utc", "updated_utc", "title", "url", "labels", "fetched_utc"]
 SETH_COLS = ["posted_date", "title", "url", "fetched_utc"]
@@ -175,6 +188,23 @@ def classify(text, pil):
     return kind, has_lt
 
 
+DATE_LINE = re.compile(r"^\s*\d{1,2}:?\d{2} [AP]M [A-Z]{2,4} [A-Z]{3} ([A-Z]{3})[A-Z]* (\d{1,2}) (\d{4})\s*$", re.I | re.M)
+
+
+def parse_latest(text, now):
+    """Header of a "newest issuance" file, which has no request window: -> parse_header's tuple, or None unless
+    the text's own local date line is within a day of the header's date and the issue time is not in the future."""
+    m = DATE_LINE.search("\n".join(text.split("\n")[:12]))
+    if not m:
+        return None
+    try:
+        local = dt.datetime.strptime(" ".join(m.groups()), "%b %d %Y").date()
+    except ValueError:
+        return None
+    head = parse_header(text, local, local + dt.timedelta(days=1))
+    return head if head and head[0] <= now + dt.timedelta(hours=1) else None
+
+
 def nws_chunks(rows, pil, now, since, cfg):
     """Request windows [(sdate, edate exclusive)] for one product."""
     if since:
@@ -239,6 +269,51 @@ def index_orphans(out, known, now):
     return rows
 
 
+def save_product(text, pil, head, out, known, now):
+    """Save one issuance unless its path is already on file -> its index row, or None."""
+    issued, office, bbb = head
+    path = nws_path(pil, issued, bbb)
+    full = os.path.join(out, path)
+    if path in known or os.path.exists(full):
+        return None
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    data = text.encode("latin-1")
+    with open(full, "wb") as f:
+        f.write(data)
+    known.add(path)
+    return nws_row(text, pil, issued, office, path, len(data), now)
+
+
+def run_fallback(cfg, out, now, pils, known):
+    """Newest issuance of each product from the NWS raw-text server -> (new issuances saved, all read?)."""
+    total, ok, dead = 0, True, 0
+    for pil in pils:
+        url = cfg.get("fallback", {}).get(pil)
+        if not url or dead >= NWS_GIVE_UP:
+            ok = False
+            continue
+        SLEEP(1)
+        raw = http_get(url, tries=1)
+        if raw is None:
+            print(f"  nws {pil}: fallback failed")
+            ok, dead = False, dead + 1
+            continue
+        dead = 0
+        texts = split_products(raw.decode("latin-1"))
+        head = parse_latest(texts[0], now) if len(texts) == 1 else None
+        if head is None or texts[0].split("\n")[1].strip() != pil:
+            print(f"  nws {pil}: fallback text unreadable (header, product or date line); skipped")
+            ok = False
+            continue
+        row = save_product(texts[0], pil, head, out, known, now)
+        if row:
+            # the fallback list first: a run cut short here must not let the file pass for one IEM gave us
+            append_index(os.path.join(out, "nws", "fallback.csv"), FALLBACK_COLS, [{c: row[c] for c in FALLBACK_COLS}])
+            append_index(os.path.join(out, "nws", "index.csv"), NWS_COLS, [row])
+            total += 1
+    return total, ok
+
+
 def run_nws(cfg, out, now, since):
     """-> (new issuances saved, ok)."""
     index = os.path.join(out, "nws", "index.csv")
@@ -249,8 +324,13 @@ def run_nws(cfg, out, now, since):
         print(f"  nws: indexed {len(orphans)} saved file(s) that had no index row")
         append_index(index, NWS_COLS, orphans)
         rows += orphans
-    total, ok, first, dead = 0, True, True, 0
+    fell_back = {r["path"] for r in read_index(os.path.join(out, "nws", "fallback.csv"))}
+    rows = [r for r in rows if r["path"] not in fell_back]  # only what IEM gave us sets the window
+    total, first, dead, missed = 0, True, 0, []
     for pil in cfg["pils"]:
+        if dead >= NWS_GIVE_UP:
+            missed.append(pil)
+            continue
         for sdate, edate in nws_chunks(rows, pil, now, since, cfg):
             if not first:
                 SLEEP(1)
@@ -260,11 +340,12 @@ def run_nws(cfg, out, now, since):
             raw = http_get(f"{cfg['url']}?{q}")
             if raw is None:
                 print(f"  nws {pil} {sdate}..{edate}: fetch failed")
-                ok = False
                 dead += 1
+                if pil not in missed:
+                    missed.append(pil)
                 if dead >= NWS_GIVE_UP:
                     print(f"  nws: {dead} requests in a row failed; skipping the rest this run")
-                    return total, False
+                    break
                 continue
             dead = 0
             new_rows = []
@@ -273,21 +354,26 @@ def run_nws(cfg, out, now, since):
                 if head is None:
                     print(f"  nws {pil}: unreadable header {text.splitlines()[0]!r}; skipped")
                     continue
-                issued, office, bbb = head
-                path = nws_path(pil, issued, bbb)
-                full = os.path.join(out, path)
-                if path in known or os.path.exists(full):
-                    continue
-                os.makedirs(os.path.dirname(full), exist_ok=True)
-                data = text.encode("latin-1")
-                with open(full, "wb") as f:
-                    f.write(data)
-                new_rows.append(nws_row(text, pil, issued, office, path, len(data), now))
-                known.add(path)
+                row = save_product(text, pil, head, out, known, now)
+                if row:
+                    new_rows.append(row)
             new_rows.sort(key=lambda r: (r["issued_utc"], r["pil"], r["path"]))
             append_index(index, NWS_COLS, new_rows)  # per request: a run cut short loses at most these rows
             total += len(new_rows)
-    return total, ok
+    if not missed:
+        return total, True
+    n, ok = run_fallback(cfg, out, now, missed, known)
+    print(f"  nws: IEM gave nothing for {', '.join(missed)}; {n} new from the NWS raw-text server")
+    if since:
+        return total + n, False  # a backfill needs IEM's history
+    newest = max((r["issued_utc"] for r in rows), default="")
+    if newest < stamp(now - dt.timedelta(days=FALLBACK_DAYS)):
+        print(f"::error::IEM has given nothing issued since {newest or 'the start'}; in-between issuances are lost "
+              f"if it stays down past {cfg['max_back_days']} days")
+        return total + n, False
+    if ok:
+        print("::warning::IEM is down; the newest NWS discussions came from the NWS raw-text server instead")
+    return total + n, ok
 
 
 # ---------- Jim (Blogger feed) ----------

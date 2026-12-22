@@ -9,18 +9,6 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [build] **The `experts` archive cannot reach IEM; NWS afternoon text has no branch path to log against.** Every
-  `experts` run from 21:21Z Dec 21 on failed (`Network is unreachable` to mesonet.agron.iastate.edu, then "could not push
-  to experts after 4 tries"); the branch's newest commit is 12:18Z, and the cloud shell gets connection resets from IEM
-  too (morning and afternoon looks, Dec 21). api.weather.gov answered at once from the cloud shell (`/products/types/AFD/
-  locations/<WFO>`), which is how the Dec 21 afternoon look read BOU, GJT, RIW and SLC. The expert-log rule needs the
-  branch path as `ref`, so that afternoon's four discussions have no `live/experts.csv` rows. Proposal: the `experts`
-  fetcher falls back to api.weather.gov when IEM fails (same text, public domain; store under the same path scheme with
-  the product's issuance time), and the scans backfill rows once the paths exist. (Claude, Dec 21)
-  Update Dec 22: IEM was down for everyone (~16Z Dec 21 to ~01Z Dec 22) and is back. The 01:17Z run saved all 18 missed
-  products; the five offices' AFDs match api.weather.gov with none missing. No push failed: the "4 tries" line was the
-  script's own text in the log. PR 98: blogs are read first and a dead IEM is dropped after 2 requests. Still open: the
-  api.weather.gov fallback, and the Dec 21 afternoon rows in `live/experts.csv` (BOU, GJT, RIW, SLC paths now exist).
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -222,6 +210,10 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [build] IEM outage (~16Z Dec 21 to ~01Z Dec 22) stopped the `experts` archive → nothing lost (all 18 missed products
+  saved at 01:17Z); blogs read first (PR 98); newest NWS text now falls back to the NWS raw-text server, not
+  api.weather.gov as first proposed, because that drops dashes ("2-4" can read "24"; `fetch_experts.py` header); the four
+  Dec 21 afternoon discussions added late to `live/experts.csv`.
 - Dec 21: [build] SNOTEL fetch hung until the job limit (6 of 60 runs) → 90 s a try, 6 minutes in all, logged by request; a lost
   daily or hourly request no longer blanks good observations, as it did Dec 20 22:05Z (`pipeline/fetch_obs.py`).
 - Dec 21: [process] Late ensemble runs dropped with no alarm → `check_freshness.py` counts runs saved per model per day.
