@@ -14,6 +14,8 @@ Never skip a storm that looks exceptional on its own evidence just because a rul
 | 2 (solo, Utah or Jackson) | 4–5 days | 2–3 days | Clearly beats Colorado; a top-few cycle |
 | 3 (Colorado) | 1–2 days | Day before | Better than the other Colorado options |
 
+Tier 3 on snow that falls while the lifts run: allowed, if the timing is spelled out (`chase-rules.md`, "Storm days").
+
 ## 2. What pattern is it? (`patterns.md`)
 - **P1 warm AR / ridge:** default SKIP for Tiers 1–2; look for the exit (P8). Already on a trip in it?
   Find the one good window: the cold morning before the warm-up, or sheltered terrain under a wind hold.

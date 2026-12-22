@@ -45,11 +45,6 @@ process, advocate.
   the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
   owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
-- [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
-  the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
-  storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
-  (D plus D+1) is printed beside it and never replaces it. Proposal: Aybars decides whether a Tier 3 GO may rest on snow
-  falling while the lifts run. No rule changed. (Claude, Dec 21)
 - [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
   Dec 11, about 63 KB now.
   Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
@@ -317,6 +312,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").
 - Dec 22: [process] Scan logged clock times it hadn't reached → `time` comes from `date`; `brief_check.py` prints MISS for a later one.
 - Dec 22: [process] Tier 3 GO avalanche line had no readable source → `pipeline/avalanche.py` reads avalanche.org's public map feed
