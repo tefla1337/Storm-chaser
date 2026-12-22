@@ -361,6 +361,36 @@ with tempfile.TemporaryDirectory() as tmp:
     check(refused(["score", tmp, out, "--reviewed", "--private", str(root / "priv")], "CLN_2021.csv"), "score refuses while a wind file is missing")
     check(refused(["counts", tmp, "--private", tmp], "private resort record"), "refused without the private record")
 
+# --- stress: descriptions of A1 only
+def srow(i, n, r, storm, wd=200, t=-5):
+    return {"site": "CLN", "day": d0 + i * D1, "season": 2023, "n": n, "R": r, "storm": storm, "wind": wind(wd, t)}
+
+
+base = [srow(i, 2.0, 2.0, f"o{i % 6}") for i in range(12)] + [srow(20 + i, 8.0, 4.0, f"p{i % 6}") for i in range(12)]
+hit = [srow(40, 2.0, 6.0, "c1", 300, -12), srow(41, 8.0, 8.0, "c2", 300, -12)]
+check([round(x, 3) for x in fc.paired_index(hit, base, lambda r: (r["R"], r["n"]))] == [round(fc.index(hit, base), 3), 1.4, 2],
+      "stress: the day's own snow as the pair gives the scored index, and the raw ratio beside it")
+check(fc.paired_index(hit, base, lambda r: None if r["storm"] == "c2" else (r["R"], r["n"]))[2] == 1, "stress: a day with no pair is left out")
+check(abs(fc.nearest_index(hit, base) - 14 / (2 * 1 + 8 * 0.5)) < 1e-9, "stress: nearest calls, not bands")
+tail = base + hit + [srow(42, 8.0, 0.0, "c2")]          # c2 as a whole: called 16, fell 8
+i, a, b, nc, no = fc.storm_total_index(tail, hit)
+check((nc, no) == (2, 12) and abs(a - 14 / 18) < 1e-9 and abs(b - 72 / 120) < 1e-9, "stress: a whole storm counts its other days too")
+check(fc.case_storms(tail, [((d0 + 39 * D1).isoformat(),) * 2]) == {"c1"}, "stress: a case window is on the day the snow fell, not the report's morning")
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "blend/core").mkdir(parents=True)
+    (root / "backtest/obs").mkdir(parents=True)
+    for y in fc.SEASONS:
+        got = [("2024-01-01", "07", h) for h in (11, 17, 23, 29, 35)] + [("2024-01-02", "07", h) for h in (11, 17, 23)] \
+            + [("2024-01-03", "01", h) for h in (11, 17, 23, 29)]
+        (root / f"blend/core/{fc.bs.season_label(y)[:7]}.csv").write_text(
+            "run_date,cycle_utc,site,lead_h,apcp_6h_mm\n" + "".join(f"{d},{c},CLN,{h},2.54\n" for d, c, h in got if y == 2023))
+    w = fc.load_core_cln(root)
+    check(list(w) == [dt.date(2024, 1, 2)] and abs(w[dt.date(2024, 1, 2)] - 0.4) < 1e-9, "stress: NBM water is the four periods of the 07z run, or none")
+    (root / "backtest/obs/snotel_daily.csv").write_text("triplet,date,prec\nx,2024-01-01,1.0\nx,2024-01-02,1.5\nx,2024-01-04,2.0\ny,2024-01-03,9\n")
+    check(fc.load_gauge(root, "x") == {dt.date(2024, 1, 2): 0.5}, "stress: a gauge day needs the total of the day before it")
+    check(refused(["stress", tmp, str(root / "out")], "stress needs --reviewed"), "stress refuses without --reviewed too")
+
 # --- the 700 hPa-only fetch
 flow = {"sites": [{"code": c, "lat": 1.0, "lon": 1.0} for c in ("CLN", "JHRV", "CABTP", "GTFM")]}
 calls_made, real_get = [], bf.get

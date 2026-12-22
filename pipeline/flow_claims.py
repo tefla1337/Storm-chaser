@@ -5,7 +5,9 @@ Design, outcomes and limits: research/PLAN.md section 12 (fixed before any resul
 Usage:
     flow_claims.py counts <data_dir> [--private DIR]              days and storms per cell; no snow amount, ratio or error
     flow_claims.py score  <data_dir> <out_dir> --reviewed [--private DIR]   writes flow-claims.md
+    flow_claims.py stress <data_dir> <out_dir> --reviewed [--private DIR]  writes stress.md: descriptions of A1, written after its result
 
+`stress` tries to break A1 and changes no outcome. It also reads blend/core and backtest/obs/snotel_daily.csv.
 `score` refuses without --reviewed (design before results) and while a 700 mb wind file is missing or short. Both read whether
 a report exists; only `score` reads its amount.
 
@@ -25,6 +27,8 @@ Definitions (PLAN section 12):
           sum(R) / sum(N x k), k = sum(R) / sum(N) of the other-flow days in the same band of N.
 """
 import argparse
+import collections
+import csv
 import datetime as dt
 import math
 import pathlib
@@ -510,9 +514,164 @@ def score_lines(rows, n=BOOT_N):
     return out
 
 
+# ---------------------------------------------------------------- stress: descriptions of A1, written after the result
+# None of this can change an outcome. Alta only: every input is public.
+# windows of the Utah cases the playbook's cold northwest-flow card cites or is contradicted by, days the snow fell, 2022-23 on
+CARD_CASES = (("2022-11-28", "2022-11-29"), ("2023-04-02", "2023-04-06"), ("2024-12-12", "2024-12-17"),
+              ("2025-03-15", "2025-03-19"), ("2025-12-24", "2025-12-28"), ("2026-01-01", "2026-01-10"))
+CORE_LEADS = (11, 17, 23, 29)        # the 07z run's 6 h periods, 5 am to 5 am MST: an hour later than the report's day
+GAUGES = {"Atwater gauge": "1308:UT:SNTL", "Snowbird gauge": "766:UT:SNTL"}
+STORM_BANDS = ((1, 6), (6, 15), (15, 30), (30, math.inf))   # storm-total calls, inches
+NEAREST = 10
+
+
+def load_core_cln(rd):
+    """{morning: NBM's water, inches} at Alta from the 07z run of the day before; a missing period gives none."""
+    per = {}
+    for y in SEASONS:
+        with (rd / "blend" / "core" / f"{bs.season_label(y)[:7]}.csv").open(newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["site"] == "CLN" and r["cycle_utc"] == "07" and int(r["lead_h"]) in CORE_LEADS and r["apcp_6h_mm"]:
+                    per.setdefault(dt.date.fromisoformat(r["run_date"]) + D1, []).append(float(r["apcp_6h_mm"]) / ff.MM)
+    return {m: math.fsum(v) for m, v in per.items() if len(v) == len(CORE_LEADS)}
+
+
+def load_gauge(rd, triplet):
+    """{day: new water} from the running total: the gauge's day ends about 1 am MST the next morning."""
+    with (rd / "backtest" / "obs" / "snotel_daily.csv").open(newline="") as fh:
+        tot = {dt.date.fromisoformat(r["date"]): float(r["prec"]) for r in csv.DictReader(fh)
+               if r["triplet"] == triplet and r["prec"] != ""}
+    return {d: tot[d] - tot[d - D1] for d in tot if d - D1 in tot}
+
+
+def paired_index(claim_rows, other, pair):
+    """(index, raw, days) of any (fell, called) pair, bands still set by the day's own NBM snowfall. pair(row) -> tuple or None."""
+    gs = band_groups(other)
+    c, o = ([(group_of(r["n"], gs), *p) for r in rs for p in [pair(r)] if p] for rs in (claim_rows, other))
+    tot = [[math.fsum(x[1] for x in o if x[0] == i), math.fsum(x[2] for x in o if x[0] == i)] for i in range(len(gs))]
+    k = _rates(tot)
+    fell, called = math.fsum(x[1] for x in c), math.fsum(x[2] for x in c)
+    return fell / math.fsum(x[2] * k[x[0]] for x in c), fell / called, len(c)
+
+
+def storm_total_index(rows, claim_rows):
+    """(index, raw of claim storms, raw of the rest, claim storms, other storms), whole storms, banded by the storm's call."""
+    tot, has = collections.defaultdict(lambda: [0.0, 0.0]), {r["storm"] for r in claim_rows}
+    for r in rows:
+        tot[r["storm"]][0] += r["R"]
+        tot[r["storm"]][1] += r["n"]
+    c, o = [v for s, v in tot.items() if s in has], [v for s, v in tot.items() if s not in has]
+    k = _rates([[sum(v[i] for v in o if lo <= v[1] < hi) for i in (0, 1)] for lo, hi in STORM_BANDS])
+    fell = sum(v[0] for v in c)
+    return (fell / sum(v[1] * k[group_of(v[1], STORM_BANDS)] for v in c), fell / sum(v[1] for v in c),
+            sum(v[0] for v in o) / sum(v[1] for v in o), len(c), len(o))
+
+
+def nearest_index(claim_rows, other, k=NEAREST):
+    """The index with no bands: each claim day against the k other-flow days whose call was nearest its own (in ratio)."""
+    e = 0.0
+    for r in claim_rows:
+        near = sorted(other, key=lambda x: abs(math.log(x["n"] / r["n"])))[:k]
+        e += r["n"] * sum(x["R"] for x in near) / sum(x["n"] for x in near)
+    return sum(r["R"] for r in claim_rows) / e
+
+
+def without_storms(rs, drop):
+    return [r for r in rs if r["storm"] not in drop]
+
+
+def case_storms(rows, windows):
+    """Storms with a report day (the day the snow fell) inside a case window."""
+    w = [tuple(dt.date.fromisoformat(x) for x in p) for p in windows]
+    return {r["storm"] for r in rows if any(a <= r["day"] - D1 <= b for a, b in w)}
+
+
+def stress_lines(rd, rows, n=BOOT_N):
+    alta = bs.load_alta(rd / "backtest")
+    asnow = ff.load_asnow(rd, [bs.season_label(y)[:7] for y in SEASONS])
+    water = load_core_cln(rd)
+    use = [r for r in rows if r["site"] == "CLN" and r["season"] in MAIN and r["R"] is not None and r["wind"]]
+    c, o = split(rows, "A1", MAIN)
+    cold = [r for r in o if r["wind"]["t"] <= COLD_C]
+    warm = [r for r in use if in_dir(r["wind"]["wd"], CLAIMS["A1"]["dir"]) and r["wind"]["t"] > COLD_C]
+
+    def called(m):
+        v = ff.n_value(asnow, "CLN", m - D1, 1, CLOCK["CLN"])[0]
+        return v["n_in"] if v and v["n_exact"] else None
+
+    def days(offsets):
+        def pair(r):
+            fell = [alta.get(r["day"] + (k - 1) * D1, (None,))[0] for k in offsets]
+            call = [called(r["day"] + k * D1) for k in offsets]
+            return None if None in fell + call else (sum(fell), sum(call))
+        return pair
+
+    def raw(rs):
+        return sum(r["R"] for r in rs) / sum(r["n"] for r in rs)
+
+    def cut(name, a, b):
+        return (f"| {name} | {len(a)} / {n_storms(a)} | {index(a, b):.2f} | {quantile(boot_index(a, b, n), TAIL_PASS):.2f} | "
+                f"{raw(a):.2f} |")
+
+    out = ["# A1 under stress: descriptions, not tests", "",
+           "Written after A1's result was known. Nothing here can change or strengthen it. Alta (Collins), 2022-23 to 2025-26; "
+           "index and bands as in flow-claims.md; `pipeline/flow_claims.py stress`.", "",
+           "## Is the snow only on the wrong day?", "", "| NBM's calls and reports summed over | index | claim: fell per inch called | other flow |",
+           "|---|---|---|---|"]
+    for name, k in (("the claim's day", (0,)), ("the day before alone", (-1,)), ("the day after alone", (1,)),
+                    ("the day and the day before", (-1, 0)), ("the day and both neighbours", (-1, 0, 1))):
+        i, a, _ = paired_index(c, o, days(k))
+        out.append(f"| {name} | {i:.2f} | {a:.2f} | {paired_index(o, o, days(k))[1]:.2f} |")
+    i, a, b, nc, no = storm_total_index(use, c)
+    out += [f"| whole storms, {nc} with a claim day against {no} without | {i:.2f} | {a:.2f} | {b:.2f} |", "",
+            "## Water or fluff?", "", "| days | snow: fell per inch called, index | " +
+            " | ".join(f"water, {g}: fell per inch called, index" for g in ("stake", *GAUGES)) + " | snow to water: fell | NBM's |",
+            "|---|---|---|---|---|---|---|"]
+    gauges = {"stake": {d: v[1] for d, v in alta.items()}, **{g: load_gauge(rd, t) for g, t in GAUGES.items()}}
+    for name, rs in (("cold northwest (the claim)", c), ("northwest, warmer than -10 C", warm), ("other flow, -10 C or colder", cold),
+                     ("other flow, all", o)):
+        cells = []
+        for g in gauges.values():
+            def pair(r):
+                p = (g.get(r["day"] - D1), water.get(r["day"]))
+                return None if None in p else p
+            i, a, _ = paired_index(rs, o, pair)
+            cells.append(f"{a:.2f}, {i:.2f}")
+        w = [r for r in rs if r["day"] in water]
+        out.append(f"| {name}, {len(rs)} days | {raw(rs):.2f}, {index(rs, o):.2f} | {' | '.join(cells)} | "
+                   f"{sum(r['R'] for r in w) / sum(alta[r['day'] - D1][1] for r in w):.1f} | "
+                   f"{sum(r['n'] for r in w) / sum(water[r['day']] for r in w):.1f} |")
+    out += ["", "## Does one storm or winter carry it?", "", "| left out | claim days / storms | index | pass limit | fell per inch called |",
+            "|---|---|---|---|---|", cut("nothing", c, o)]
+    ks = sorted({r["storm"] for r in c})
+    big = max(ks, key=lambda s: sum(r["R"] for r in c if r["storm"] == s))
+    out.append(cut("the storm with the most claim snow", without_storms(c, {big}), without_storms(o, {big})))
+    out += [cut(bs.season_label(y)[:7], *([r for r in rs if r["season"] != y] for rs in (c, o))) for y in MAIN]
+    drop = case_storms(use, CARD_CASES)
+    out.append(cut("storms of the cases on the playbook's card", without_storms(c, drop), without_storms(o, drop)))
+    one = [index(without_storms(c, {s}), without_storms(o, {s})) for s in ks]
+    out += ["", f"Any one storm left out: {min(one):.2f} to {max(one):.2f}.", "", "## Simpler explanations", "",
+            "| NBM call | claim days / storms | claim: fell per inch called | index |", "|---|---|---|---|"]
+    for lo, hi in BANDS:
+        x = [r for r in c if lo <= r["n"] < hi]
+        label = f'{lo:g}"+' if hi == math.inf else f'{lo:g}" to {hi:g}"'
+        out.append(f"| {label} | {len(x)} / {n_storms(x)} | {raw(x):.2f} | {index(x, o):.2f} |")
+    out += ["", f"- Size of call, no bands: against the {NEAREST} other-flow days with the nearest call, index {nearest_index(c, o):.2f}."]
+    for name, tail in (("was larger (the storm's tail)", True), ("was not larger", False)):
+        a, b = ([r for r in rs if ((called(r["day"] - D1) or 0) > r["n"]) == tail] for rs in (c, o))
+        out.append(f"- Days when NBM's call for the day before {name}: index {index(a, b):.2f}, {len(a)} claim days against {len(b)}.")
+    for y in MAIN:
+        a, b = split(rows, "A1", (y,))
+        k = [r for r in b if r["wind"]["t"] <= COLD_C]
+        out.append(f"- {bs.season_label(y)[:7]}, that winter's own rates: claim {index(a, b):.2f} ({len(a)} days); cold days in other "
+                   f"flows {index(k, b):.2f} ({len(k)} days).")
+    return out + [f"- Days NBM was too low: {sum(r['R'] > r['n'] for r in c)} of {len(c)} on the claim's days, "
+                  f"{sum(r['R'] > r['n'] for r in o)} of {len(o)} in other flows."]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Four flow-pattern claims (research/PLAN.md section 12)")
-    ap.add_argument("mode", choices=("counts", "score"))
+    ap.add_argument("mode", choices=("counts", "score", "stress"))
     ap.add_argument("data_dir", type=pathlib.Path)
     ap.add_argument("out_dir", type=pathlib.Path, nargs="?")
     ap.add_argument("--private", type=pathlib.Path, default=HERE.parent / "private")
@@ -523,14 +682,15 @@ def main(argv=None):
         print("\n".join(counts_lines(load(a.data_dir, a.private, amounts=False), missing)))
         return
     if not a.reviewed:
-        raise SystemExit("refused: score needs --reviewed, passed only after the design and this code are reviewed")
+        raise SystemExit(f"refused: {a.mode} needs --reviewed, passed only after the design and this code are reviewed")
     if missing:
         raise SystemExit(f"refused: 700 mb wind missing or short: {', '.join(missing)}")
     if a.out_dir is None:
-        raise SystemExit("refused: score needs an output folder")
-    text = "\n".join(score_lines(load(a.data_dir, a.private, amounts=True))) + "\n"
+        raise SystemExit(f"refused: {a.mode} needs an output folder")
+    rows = load(a.data_dir, a.private, amounts=True)
+    text = "\n".join(stress_lines(a.data_dir, rows) if a.mode == "stress" else score_lines(rows)) + "\n"
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    (a.out_dir / "flow-claims.md").write_text(text, encoding="utf-8")
+    (a.out_dir / ("stress.md" if a.mode == "stress" else "flow-claims.md")).write_text(text, encoding="utf-8")
     print(text)
 
 

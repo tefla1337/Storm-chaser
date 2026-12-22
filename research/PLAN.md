@@ -1608,7 +1608,7 @@ Jackson and Winter Park they stand away from the stake). Trying nearby direction
 and while a wind file is missing or short (under 95% of the season's hours, the fetch's own test; a short file is not kept, so a rerun asks again). The wind pull is a choice in `research-backtest.yml` ("flow-winds", 6 requests, resumable). Tests:
 `pipeline/test_flow_claims.py`, invented data only.
 **Order of work:** (1) this design and the code reviewed; (2) the wind pull, done Dec 22; (3) `counts` again, all winters, naming what is too thin, done
-Dec 22 (above); (4) `score --reviewed`; (5) the reading. **Done when:** `research/backtest.md` has "Four flow claims" with one result per claim.
+Dec 22 (above); (4) `score --reviewed`, done Dec 22 at 4b522dd: A1 pass, A3 and J1 not shown, W1 too thin; (5) the reading, done Dec 22: `research/backtest.md`, "Four flow claims".
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -1622,4 +1622,4 @@ Dec 22 (above); (4) `score --reviewed`; (5) the reading. **Done when:** `researc
 5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
-8. Added Dec 22: §12's four flow claims (design and code reviewed first, then the wind pull, the counts and the score).
+8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.

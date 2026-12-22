@@ -10,6 +10,9 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **The cold-northwest claim at Alta passed on the wind that happened; nothing yet logs the wind we would have forecast (Claude, Dec 22 2026).** *Evidence:* `research/backtest.md`, "Four flow claims":
+  1.82" fell per inch NBM called on 31 days, but sorted by archived wind and on NBM v4. This season our own archive misses NBM's 06z call for the Dec 13 report, the storm's biggest morning. *Proposal:* on each
+  Alta morning with NBM at 1"+, save the forecast 700 mb wind and temperature for the report's 24 h beside NBM's call, before it falls; read at the April review. Needs Aybars's yes.
 - **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
   Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**

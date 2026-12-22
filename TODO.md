@@ -102,6 +102,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
+- [ ] **Thu Dec 24:** fill in what fell at Collins for the Dec 22 and Dec 23 report mornings in `research/backtest.md`, "Four flow
+      claims", "This season so far" (`climo` branch, rows dated Dec 21 and 22). An illustration: no result changes.
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
 - [ ] **Mon Mar 15 2027 (first weekday of daylight time):** check the Aspen pages' clock in `obs` `aspen/log.csv`: "Last
       refreshed" was `last_modified` (UTC) minus 7 h in every fetch through Dec 21; minus 6 h means the page moved to MDT. Record it in
@@ -134,6 +136,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       open; change it to "drop what's stale (no fixed cap, Aybars Dec 19)".
 - [ ] **January, after the build hold:** lane C (CAIC 2 km points).
 - [ ] **Dec 12 2027:** renew the cron-job.org token (`pipeline/README.md`).
+
+- [ ] **When Aybars picks up the flow claims again:** his calls on "Four flow claims", proposals 1 (cold northwest at Alta as a named
+      reason) and 2 (log the forecast wind beside NBM before the snow falls); then the next claims from the list, W1 when more winters are in.
 
 ## After each verification
 - [ ] Dispatch `archive700` so the verified call gets the 700 mb column
