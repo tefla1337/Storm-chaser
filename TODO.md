@@ -18,10 +18,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       shadow row (`SCAN.md` Write step 1, `pipeline/jackson_shadow.py`, the scorer's "Jackson Hole headline shadow")
       is in review (full), to merge before Wed Dec 23, the first morning that could qualify. No card, no method-version
       bump. What remains: (1) merge it; (2) the Alta and Steamboat summit days are still unexplained (`IMPROVE.md`).
-- [ ] **Re-read the Utah RRFS charts of Dec 17 12z to Dec 21** after the reader fix merges (Dec 22): `rrfs_save.py run
-      --reread-unverified` from a folder of the originals (`plumes` keeps 4 days; copies are in the project's shared
-      `rrfs-originals/`), published to `runs-2026-27`; then check that the scorecard's `rrfs-utah` rows appear. In the same
-      commit, the Dec 19 00z ensemble readings (`utah/<name>-fam/2026121900.json`): stored without their last 24 h, re-read whole. Delete when done.
+- [ ] **Score the Utah RRFS beside NBM and HRRR** (`research/PLAN.md` §11): build it and fill Dec 14 on. Then the looks:
+      the first 10th of a month with 30+ storms (likely Mar 10 or Apr 10), and Apr 30. Nothing is read before.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
 ## Dated
@@ -91,19 +89,15 @@ item when it's done (CLAUDE.md, "One home per fact").
       G. **Models beside our forecast in the brief's picture** (Aybars, Dec 21: our own forecast first; short range is
          the one he cares about most, then the Utah Snow Ensemble). A small, lighter chart, inches per report window
          only. What each needs:
-         1. Short range (RRFS members, `runs-2026-27` `rrfs/<day>.csv`): `rrfs_save.py` keeps snowfall at 06, 07, 08, 11,
-            12 and 13Z only, and an 18z run starts after the report window opened, so add 18Z and 00Z and a rule for
-            the missing first hours (the 12z run's, or say "from 11 am"). Utah's chart reader must read again first
-            (its fix is in progress); the NOAA member mean doesn't depend on it.
+         1. Short range (RRFS, `runs-2026-27` `rrfs/<day>.csv`): use the Utah chart's mean line (part B, `snow_utah`), which
+            has every whole hour 0 to 60 (`verified` rows). Winter Park's, A-Basin's and Copper's charts are Berthoud Pass,
+            the Eisenhower Tunnel's east portal and Vail Pass, 6 to 8 km off: label them so. An 18z run starts
+            after the report window opened, so it needs a rule for the missing first hours (the 12z run's, or say "from
+            11 am"). No member spread from the chart; NOAA's member rows (part A) keep too few hours for these windows.
          2. Utah Snow Ensemble (GEFS and ECMWF family means, `runs-2026-27` `utah/<site>-fam/`): saved already. Needs a
             rule for a "missing" start value when the total is near zero, and a run-time label, because the 12z run is
             often not posted by the afternoon look.
          3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
-      H. **"When it falls" strip in the brief's picture** (Aybars, Dec 21: what matters for day trips): inches before first
-         chair, while the lifts run, and after, for the Tier 3 candidates inside about 60 h. We log report-window
-         totals only, so timing first needs a logged number: fix the definition (hours per resort, the columns, how
-         it adds up to the total) before the drawing. The scan already reads the timing from the RRFS; the saved hours
-         have the gap in G.1. Grading is thin: only Steamboat and Jackson's headline print snow since the lifts closed.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).
