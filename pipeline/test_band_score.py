@@ -128,6 +128,29 @@ def test_issued_lines_fixture():
     assert len(b.system_ranged(rows)) == 3
 
 
+def test_same_day_revision():
+    head = "issued,site,start,end,snow_ml,source,snow_lo,snow_hi,snow_from,snow_to".split(",")
+    raw = ["2026-12-21,SMASS,2026-12-22,2026-12-23,11,system,5,18,2026-12-22,2026-12-23",
+           "2026-12-21,STORM,2026-12-22,2026-12-23,6,system,2,11,2026-12-22,2026-12-23",
+           "2026-12-21,SMASS,2026-12-22,2026-12-23,9,system,5,17,2026-12-22,2026-12-23",
+           "2026-12-21,SMASS,2026-12-22,2026-12-23,10,system,5,17,2026-12-22,2026-12-23"]
+    rows = [dict(zip(head, x.split(","))) for x in raw]
+    out = b.issued_lines(rows, "2026-12-21", {})
+    assert [("[current number" in x) for x in out] == [False, False, False, True], out
+    assert [("[replaced later today" in x) for x in out] == [True, False, True, False], out
+    # the live grade reads the first row of the call only
+    import json
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+        (t / "live").mkdir()
+        (t / "pipeline").mkdir()
+        (t / "live" / "forecasts.csv").write_text("\n".join([",".join(head)] + raw) + "\n", encoding="utf-8")
+        (t / "live" / "reported.csv").write_text("morning,resort,snow_24h,kind,window\n", encoding="utf-8")
+        (t / "pipeline" / "obs.json").write_text(json.dumps({"sites": [], "reports": {}}), encoding="utf-8")
+        assert [(r["site"], r["ml"]) for r in b.load_live(t)] == [("SMASS", 11.0), ("STORM", 6.0)]
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):

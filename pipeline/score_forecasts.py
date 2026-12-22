@@ -61,6 +61,34 @@ named at the top of the snow section, so the slip can't pass as blank labels. St
 rows a group; under that, counts only. A group is a description, never a finding: versions also differ in
 season stage and storms.
 
+Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no real pair was scored to choose it.
+  Key: same issued date, site, source, start, end, snow_from and snow_to. The FIRST row in the file with a key (the
+    morning call, or whichever was logged first) is the one that counts everywhere our rows are counted: water, snow,
+    plot water, confidence, lead, site and version tables, slices, storm counts, waiting and unscorable, and
+    band_score.py's live grade. Why the first: a revision exists only when something moved, so letting it replace the
+    morning row would mix ~24 h and ~12 h leads selectively inside one lead slice.
+  Every later row with the key is a "same-day revision": in none of those counts (scored.csv and scored_snow.csv mark
+    it same_day_revision; the newest-10 tables say "revision"). A first row with a missing number is not replaced by
+    its revision: that call simply has no score. Blind rows: the same rule, but no table.
+  Shown on their own, system snow rows only: one pair per key, the first row against the LAST revision, both with a
+    snow range and scored on the same verified report; absolute errors compared (revision closer, first closer, tie, mean
+    change = revision minus first, below 0 = the revision was closer). Independent storms as in "Slices" below (a pair
+    whose first row is under 3" both ways is in none). Under SLICE_THIN pairs: pairs and storms only. A description at
+    any count, never a finding: the look revises only when something moved, so the pairs are not a sample of all days.
+  Expert and model pairs: an expert or model row is paired with our FIRST row for the day, site and report mornings
+    ("Pairing" below), for the same reason: a morning expert number is not held against an afternoon number of ours
+    that saw later data. A definition, set without looking at how any pair scores. Limit: an expert row first logged in
+    the afternoon is also compared with our morning number, so there the later data is on the expert's side.
+  Not changed, since each takes one row and counts nothing twice: a storm's final call and system_day_calls (the
+    night-before pairing) use the LATEST row. One tie-break did change, in the storm's snow final call: of rows issued the
+    same day for the same mornings, the later line now wins for every row. Before, only rows sharing a ledger key did
+    that; two with other start..end days went to the earlier line. No real row was in that class on Dec 22. A revision
+    that is the final call is counted in that line only: its "counted" stays False in scored_snow.csv.
+  Expert and model rows keep their own rule ("Expert and outside-model rows"): the first scorable row with a key is
+    scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
+  Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
+    counted row, so that storm day still counts twice in our tallies.
+
 Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
 entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
 Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
@@ -479,7 +507,8 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     and every other row keeps scoring. test_forecast_labels.py's real-log check fails on one.
   - Labels (method, writer) are optional on these rows: blank prints nothing; a given label is checked as usual.
   - Pairing: each expert or model row is paired with the system row with the same issued, site and report
-    mornings (several: the last in file order). The pair counts only when both rows count and both have snow_ml.
+    mornings (several: the first in file order, since Dec 22 2026; "Same-day revisions" above has why and the
+    limit). The pair counts only when both rows count and both have snow_ml; no later row stands in for the first.
     It is not an independent comparison: our same-day brief has usually read the expert's post before it issues
     (SCAN.md Write step 4, "Feedback"), so "we're closer" compares a call made after seeing theirs. The scorecard
     says so.
@@ -743,6 +772,25 @@ def d(s):
 
 def key_of(r):
     return "|".join(r[k] for k in ("issued", "site", "start", "end", "source"))
+
+
+def call_key(r):
+    """What makes two rows the same call (header, "Same-day revisions"). Finer than key_of: it has the report mornings."""
+    return (source_of(r),) + tuple((r.get(k) or "").strip() for k in ("issued", "site", "start", "end", "snow_from", "snow_to"))
+
+
+def same_day_revisions(rows):
+    """{index of a later row: index of the first row with its key}, for our rows (system and blind) only."""
+    first, out = {}, {}
+    for i, r in enumerate(rows):
+        if source_of(r) not in ("system", "blind"):
+            continue
+        k = call_key(r)
+        if k in first:
+            out[i] = first[k]
+        else:
+            first[k] = i
+    return out
 
 
 def load_obs(obs_dir):
@@ -1069,7 +1117,7 @@ def final_calls(xs, a, b):
         lo, hi = min(x[a] for x in s), max(x[b] for x in s)
         ok = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo]
         if ok:
-            finals.append(max(ok, key=lambda x: x["issued"]))
+            finals.append(max(ok, key=lambda x: (x["issued"], x.get("_i", 0))))   # same day: the later line
     return storms, finals
 
 
@@ -1085,7 +1133,7 @@ def water_note(w, snow_err):
     return "water missed the other way"
 
 
-def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
+def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
     """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow.
     windows: every logged row with its own snow range and mornings, scored or not, so storms are grouped
     on what was issued, not on what happened to be scorable (ChatGPT review of PR 6)."""
@@ -1097,6 +1145,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     upgrade_header(ledger_p, SNOW_LEDGER)
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
+    revs = same_day_revisions(rows)
     seen_compare = set()   # expert and model keys already taken (the first row with a key is scored)
     for i, r in enumerate(rows):
         if is_shadow(r):   # its own block, against the headline (header, "Jackson Hole headline shadow")
@@ -1139,7 +1188,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 continue
             seen_compare.add(key)
         if how == "explicit" and lo_ is not None and hi_ is not None and lo_ <= hi_:   # the same test as "ranged"
-            windows.append({"key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
+            windows.append({"_i": i, "key": key, "site": r["site"], "source": r.get("source") or "system", "issued": r["issued"],
                             "snow_from": first, "snow_to": last})
         rec = issue_record(main_dir, r["issued"])
         if key not in frozen:
@@ -1147,7 +1196,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             if v is not None:
                 frozen[key] = {"value": v[0], "snapshot": v[1], "from": first.isoformat(), "to": last.isoformat()}
         if not resort:
-            unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
+            if i not in revs:
+                unscorable.append((r, "no primary resort mapped to this site (pipeline/obs.json reports)"))
             continue
         obs, daily, prov, reason = (None, {}, {}, None)
         if last <= today:
@@ -1188,6 +1238,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             latest[key] = prev = entry
             live = False
         if not live:
+            if i in revs:   # its first row is the one listed
+                continue
             if last > today or (today - last).days <= SNOW_GRACE:
                 waiting.append((r, resort, first, last, reason))
             else:
@@ -1197,6 +1249,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         lo, hi = num(r.get("snow_lo")), num(r.get("snow_hi"))
         ranged = how == "explicit" and lo is not None and hi is not None and lo <= hi
         verified = verified_report(json.loads(prev["provenance"] or "{}"))
+        eligible = (how == "explicit" if compare else ranged) and verified   # counted, unless a same-day revision
         nbm = nb.get("value")
         hit = (lo <= o <= hi) if ranged else None
         side = None if ranged or not compare else ("lo" if lo is not None and hi is None else
@@ -1206,7 +1259,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
         opw = num(prev.get("obs_pw"))
         pml, plo, phi = num(r.get("pw_ml")), num(r.get("pw_lo")), num(r.get("pw_hi"))
         pw_ranged = (how == "explicit" and opw is not None and None not in (pml, plo, phi) and plo <= phi)
-        pw_counted = pw_ranged and ranged and verified   # never on a snow row that itself doesn't count
+        pw_counted = pw_ranged and ranged and verified and i not in revs   # never on a snow row that itself doesn't count
         pw_hit = (plo <= opw <= phi) if pw_ranged else None
         pw_err = round(pml - opw, 3) if pw_ranged else None
         other = []  # the stakes logged beside the scored one, for the same mornings (shown, never scored)
@@ -1216,7 +1269,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 other.append(f"{slug} {v:g}{' (far apart)' if stakes_apart(o, v) else ''}")
         scored.append({
             **r, "key": key, "resort": resort, "snow_from": first, "snow_to": last, "window": how, "ranged": ranged,
-            "verified": verified, "counted": (how == "explicit" if compare else ranged) and verified,
+            "verified": verified, "eligible": eligible, "counted": eligible and i not in revs, "same_day_revision": i in revs,
             "_i": i, "side": side, "held": held,
             "lead": (first - d(r["issued"])).days, "obs_snow": o, "revision": prev["revision"],
             "provenance": "+".join(sorted(set(json.loads(prev["provenance"] or "{}").values()))),
@@ -1224,7 +1277,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
             "width": round(hi - lo, 1) if ranged else None,
             "iscore": round(interval_score(lo, hi, o), 1) if ranged else None,
             "nbm_snow": nbm, "nbm_err": None if nbm is None else round(nbm - o, 1),
-            "water": water_note(water_by_key.get(key), ml - o) if ranged and not hit and not compare else "",
+            "water": water_note(water_by_i.get(i), ml - o) if ranged and not hit and not compare else "",
             "obs_pw": opw, "obs_ratio": ratio(o, opw), "obs_density": round(100 * opw / o, 1) if opw is not None and o > 0 else None,
             "pw_ranged": pw_ranged, "pw_counted": pw_counted, "pw_hit": pw_hit, "pw_err": pw_err,
             "pw_width": round(phi - plo, 3) if pw_ranged else None, "fc_ratio": ratio(ml, pml),
@@ -1242,7 +1295,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
     cols = FIELDS + ["snow_lo", "snow_hi", "resort", "snow_from", "snow_to", "window", "ranged", "verified", "counted",
                      "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
                      "nbm_err", "water", "other", "pw_ml", "pw_lo", "pw_hi", "obs_pw", "obs_density", "obs_ratio",
-                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS
+                     "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS + ["same_day_revision"]
     with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -1252,20 +1305,20 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
 
 def pair_rows(rows, scored):
     """Pair each expert or model row with the system row for the same issued day, site and report mornings (several:
-    the last in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
-    last = {}
+    the first in file order). x["pair_err"] = that system row's error, only when both rows count and both have one."""
+    ours = {}
     for i, r in enumerate(rows):
         if source_of(r) == "system":
             try:
                 a, b, _ = snow_window(r)
             except Exception:
                 continue
-            last[(r["issued"], r["site"], a, b)] = i
+            ours.setdefault((r["issued"], r["site"], a, b), i)
     by_i = {x["_i"]: x for x in scored if source_of(x) == "system"}
     for x in scored:
         if not is_compare(x):
             continue
-        p = by_i.get(last.get((x["issued"], x["site"], x["snow_from"], x["snow_to"])))
+        p = by_i.get(ours.get((x["issued"], x["site"], x["snow_from"], x["snow_to"])))
         ok = p is not None and p["counted"] and p["err"] is not None and x["counted"] and x["err"] is not None
         x["pair_err"] = p["err"] if ok else None
         x["pair_issued"] = p["issued"] if ok else None
@@ -1414,7 +1467,36 @@ def beside_lines():
             "If the link is missing, the backtest side has not been run yet."]
 
 
-def snow_section(scored, waiting, unscorable, windows=()):
+def revision_lines(scored, revs, rows):
+    """Same-day revisions of our system rows, shown apart from every count (header, "Same-day revisions")."""
+    last = {}   # first row's index -> its last revision's index (file order)
+    for i, f in revs.items():
+        if source_of(rows[i]) == "system":
+            last[f] = i
+    if not last:
+        return []
+    n = sum(1 for i in revs if source_of(rows[i]) == "system")
+    by_i = {x["_i"]: x for x in scored if x["eligible"]}
+    pairs = [(by_i[f], by_i[i]) for f, i in last.items() if f in by_i and i in by_i]
+    storms = storm_ids([x for x in scored if x["counted"] and source_of(x) == "system"])
+    k = len({storms[a["key"]] for a, _ in pairs if in_amount_slice(a, SLICE_WET)})
+    thin = len(pairs) < SLICE_THIN
+    cells = ["—"] * 4
+    if not thin:
+        ch = [round(abs(b["err"]) - abs(a["err"]), 1) for a, b in pairs]
+        cells = [str(sum(1 for c in ch if c < 0)), str(sum(1 for c in ch if c > 0)), str(sum(1 for c in ch if c == 0)),
+                 f"{st.mean(ch):+.1f}"]
+    return ["", "### Same-day revisions (system rows, snow)",
+            f"{n} revised row(s) logged on {len(last)} call(s): same issue day, site, window and report mornings as an earlier "
+            "row. The first row is the one every count here uses; only a storm's final call takes the latest. Each pair "
+            "= the first row and the last revision against the same report. A description, never a finding: a call is revised "
+            f"only when something moved. Under {SLICE_THIN} pairs: counts only.",
+            "| Pairs | Independent storms | Status | Revision closer | First closer | Tie | Mean change in abs err (revision minus first) |",
+            "|---|---|---|---|---|---|---|",
+            f"| {len(pairs)} | {k} | {'thin: counts only' if thin else 'description'} | " + " | ".join(cells) + " |"]
+
+
+def snow_section(scored, waiting, unscorable, windows=(), rows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
            "summed over the report mornings each call named. Range = our low-high, ~P10-P90, so ~80% should hit. "
@@ -1434,8 +1516,10 @@ def snow_section(scored, waiting, unscorable, windows=()):
         # Storms and their final calls come from every issued window; a final call then counts only if
         # that same row is scored and counted. An update can't be promoted because the full call lost its report.
         storms, issued_finals = final_calls([w for w in windows if w["source"] == "system"], "snow_from", "snow_to")
-        by_key = {x["key"]: x for x in sysrows}
-        finals = [by_key[f["key"]] for f in issued_finals if f["key"] in by_key]
+        by_i = {x["_i"]: x for x in scored if x["eligible"]}   # a same-day revision can be the final call
+        finals = [by_i[f["_i"]] for f in issued_finals if f["_i"] in by_i]
+        n_rev = sum(1 for x in finals if x["same_day_revision"])
+        rev_note = f" ({n_rev} a same-day revision, counted in this line only)" if n_rev else ""
         out += ["| Slice | N | Range hit | Mean width | Interval score | Mean abs err | Bias | Us vs NBM snow (approx.), mean abs err |",
                 "|---|---|---|---|---|---|---|---|",
                 block("Snow: storms (final call each)", finals), block("Snow: every row", sysrows)]
@@ -1448,7 +1532,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
             out.append(block(f"Snow: {s} ({xs[0]['resort']})", xs))
         out += ["", f"Storms: {len(storms)} (every issued row for one site whose report mornings overlap or touch is one "
                 f"storm). {len(issued_finals)} have a final call: the last row issued before the storm's first morning "
-                f"that covers all of it; {len(finals)} of those are scored and counted. A storm with only narrower or "
+                f"that covers all of it; {len(finals)} of those are scored and counted{rev_note}. A storm with only narrower or "
                 "mid-storm updates, or whose final call has no verified report, is not in the final-call rate; its "
                 "rows count under \"every row\" only."]
         misses = [x for x in sysrows if not x["hit"]]
@@ -1483,6 +1567,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
                        f"{st.mean(x['pw_width'] for x in xs):.2f} | {st.mean(abs(x['pw_err']) for x in xs):.2f} | "
                        f"{st.mean(x['pw_err'] for x in xs):+.2f} | {rt} |")
     out += version_lines(scored)
+    out += revision_lines(scored, same_day_revisions(rows), rows)
     ours = [x for x in scored if not is_compare(x)]   # the tables below are our rows (system and blind) only
     compare = ([x for x in scored if is_compare(x)], [w for w in waiting if is_compare(w[0])],
                [u for u in unscorable if is_compare(u[0])])
@@ -1497,7 +1582,7 @@ def snow_section(scored, waiting, unscorable, windows=()):
             hit = "legacy" if not x["ranged"] else ("yes" if x["hit"] else "no")
             tag = "" if x["verified"] else f" ({x['provenance']}: shown, not counted)"
             pwt = plot_water_text(x)
-            out.append(f"| {x['issued']} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
+            out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} ({x['resort']}) | {x['snow_from']}..{x['snow_to']} | {rng} | "
                        f"{x['obs_snow']:g}{tag} | {x['other'] or '—'} | {'—' if x['nbm_snow'] is None else x['nbm_snow']} | {hit} | "
                        f"{pwt} | {x['water'] or '—'} |")
     late = [(r, resort, a, b, why) for r, resort, a, b, why in waiting if why]
@@ -1575,7 +1660,7 @@ def compare_lines(scored, waiting, unscorable):
            "only; never in our tallies, slices, storms, version lines or the \"no forecast logged\" list. Range hit, width and "
            "interval score use rows with both ends given; \"One end held\" counts rows with one end only (\"6+\": "
            "reported >= 6; \"up to 6\": reported <= 6); error, bias and the pairs use rows with a most likely. "
-           "\"Ours\" = our system row for the same issue day, site and mornings (several: the last logged), when it "
+           "\"Ours\" = our system row for the same issue day, site and mornings (several: the first logged), when it "
            "counts. Not an independent comparison: our same-day brief has usually read the expert's post before it "
            "issues, so \"we're closer\" compares a call made after seeing theirs. "
            "NBM = the NBM snow from the snapshot that day's brief read, same mornings (approx.). "
@@ -3497,8 +3582,9 @@ def main():
         latest[e["key"]] = e
     new_entries = []
 
+    revs = same_day_revisions(rows)   # later rows for one call: scored, never counted (header, "Same-day revisions")
     scored, pending, unscorable = [], 0, []
-    for r in rows:
+    for i, r in enumerate(rows):
         if is_compare(r):   # snow only: no water ledger, frozen NBM water or water score (header)
             continue
         if unknown_source(r):   # a mistyped source must not take every score down (PR 64 review)
@@ -3531,6 +3617,8 @@ def main():
             new_entries.append(entry)
             latest[key] = prev = entry
         if prev is None:
+            if i in revs:   # its first row is the one counted
+                continue
             if last_day is None or end > last_day:
                 pending += 1
             else:
@@ -3544,7 +3632,8 @@ def main():
         if method == "matched" and (not prev.get("nbm_snapshot") or prev["nbm_snapshot"] != issued_snapshot(rec)):
             method = "unverified"
         scored.append({
-            **r, "lead": (start - d(r["issued"])).days, "obs_water": o, "revision": prev["revision"],
+            **r, "_i": i, "same_day_revision": i in revs,
+            "lead": (start - d(r["issued"])).days, "obs_water": o, "revision": prev["revision"],
             "hit": lo <= o <= hi, "err": round(ml - o, 2), "width": round(hi - lo, 2),
             "iscore": round(interval_score(lo, hi, o), 2),
             "nbm": nbm, "nbm_method": method,
@@ -3561,15 +3650,15 @@ def main():
                 w.writeheader()
             w.writerows(new_entries)
 
-    water_by_key = {key_of(x): x for x in scored}
+    water_by_i = {x["_i"]: x for x in scored}
     try:
-        snow_scored, snow_waiting, snow_unscorable, snow_windows = score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key)
+        snow_scored, snow_waiting, snow_unscorable, snow_windows = score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i)
     except Exception as e:  # the snow score must never take the water score down with it
         snow_scored, snow_waiting, snow_unscorable, snow_windows = [], [], [], []
         print(f"snow scoring failed: {e!r}")
 
     cols = FIELDS + ["lead", "obs_water", "revision", "hit", "err", "width", "iscore", "nbm", "nbm_method",
-                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS
+                     "nbm_err", "obs_depth_gain"] + VERSION_FIELDS + ["same_day_revision"]
     with (obs_dir / "scores" / "scored.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -3592,7 +3681,8 @@ def main():
 
     for x in scored:
         x["_a"], x["_b"] = d(x["start"]), d(x["end"])
-    sysrows = [x for x in scored if x.get("source", "system") in ("", "system")]
+    counted = [x for x in scored if not x["same_day_revision"]]
+    sysrows = [x for x in counted if x.get("source", "system") in ("", "system")]
     out = ["# Forecast scorecard (generated)", "",
            f"Updated {now:%Y-%m-%d %H:%MZ}. Snow at the resort is the primary score; water at SNOTEL is kept beside "
            "it as a second measure.", ""]
@@ -3620,7 +3710,7 @@ def main():
             fam = score_utah_fam(runs_dir, main_dir, obs_dir, now)
         except Exception as e:  # never takes the other scores down
             print(f"Utah Snow Ensemble family-mean scoring failed: {e!r}")
-    snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows)
+    snow = snow_section(snow_scored, snow_waiting, snow_unscorable, snow_windows, rows)
     if utah:   # beside the system's slices, inside the snow section (before its trailing blank line)
         snow = snow[:-1] + utah_section(utah) + snow[-1:]
     if fam:    # the two family means right after the pooled rows
@@ -3631,9 +3721,10 @@ def main():
         except Exception as e:
             print(f"shadow scoring failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
+    rev_txt = f", {len(revs)} of them same-day revisions, not in the counts that follow" if revs else ""
     out += ["## Water at SNOTEL (diagnostic)",
            f"Water at SNOTEL (site mean over the stations fixed at issue), calendar "
-           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows if not is_compare(r))}; scored: {len(scored)}; "
+           f"days MT. Last full obs day: {last_day}. Rows logged: {sum(1 for r in rows if not is_compare(r))}{rev_txt}; scored: {len(counted)}; "
            f"pending: {pending}; unscorable: {len(unscorable)}.",
            "Scored population: only the rows the brief logs (from Dec 17 2026 every site amount the brief gives; "
            "before that, most likely water ≥ 0.15\" or the site at WATCH, plus Winter Park, A-Basin and Copper "
@@ -3673,14 +3764,14 @@ def main():
             xs = [x for x in sysrows if x["site"] == s]
             if xs:
                 out.append(block(f"Site {s}", xs))
-        blind = [x for x in scored if x.get("source") == "blind"]
+        blind = [x for x in counted if x.get("source") == "blind"]
         if blind:
             out.append(block("Blind second forecaster", blind))
         # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
-        logged = [{"key": key_of(r), "site": r["site"], "source": "system", "issued": r["issued"],
-                   "_a": d(r["start"]), "_b": d(r["end"])} for r in rows if r.get("source", "system") in ("", "system")]
+        logged = [{"_i": i, "site": r["site"], "source": "system", "issued": r["issued"],
+                   "_a": d(r["start"]), "_b": d(r["end"])} for i, r in enumerate(rows) if r.get("source", "system") in ("", "system")]
         storms, issued_finals = final_calls(logged, "_a", "_b")
-        finals = [water_by_key[f["key"]] for f in issued_finals if f["key"] in water_by_key]
+        finals = [water_by_i[f["_i"]] for f in issued_finals if f["_i"] in water_by_i]
         out += ["", f"Storms: {len(storms)} (every logged row for one site whose days overlap or touch is one storm). "
                 f"{len(issued_finals)} have a final call (the last row issued before the storm's first day that covers all "
                 f"of it); {len(finals)} of those are scored: {sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
@@ -3688,7 +3779,7 @@ def main():
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
             nbt = "—" if x["nbm"] is None else f"{x['nbm']}{'' if x['nbm_method'] == 'matched' else ' (' + x['nbm_method'] + ')'}"
-            out.append(f"| {x['issued']} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
+            out.append(f"| {x['issued']}{' (revision)' if x['same_day_revision'] else ''} | {x['site']} | {x['start']}..{x['end']} | {x['water_ml']} ({x['water_lo']}-{x['water_hi']}) "
                        f"| {x['obs_water']} | {nbt} | {'yes' if x['hit'] else 'no'} |")
     if unscorable:
         out += ["", "### Unscorable (window over, observations incomplete)"]

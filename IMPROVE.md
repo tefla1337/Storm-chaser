@@ -9,6 +9,14 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
+  (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
+  two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;
+  by code the frozen NBM snow holds one set of mornings per key, so one row can lose its NBM pair. No real row does it
+  yet (119 logged rows, Dec 21), but an afternoon look that shifts only the mornings would. Expert and model rows are
+  safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
+  `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
+  own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
