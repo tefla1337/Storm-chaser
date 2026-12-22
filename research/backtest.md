@@ -2853,7 +2853,7 @@ Only days with NBM at 1"+ count. The Dec 11 to 14 storm also helped write the pl
 A1 would have said "go above NBM" on Dec 13 and 14, and more fell both times. Our storm call was already above it, because of the playbook card; on Dec 13 it would have argued for raising the
 morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". **Dec 23 is the first day it can be named before the snow falls.**
 
-### Proposals (Aybars decides; no playbook file is changed)
+### Proposals (1 and 2 accepted by Aybars, Dec 22: `DECISIONS.md`)
 1. **Let a cold northwest day at Alta count as a named reason to go above NBM:** forecast 700 mb wind from 280 to 340 deg and -10 C or colder over the report's 24 h. No multiplier. One
    line of evidence on the existing card ("Cold NW flow, Little Cottonwood"), which stays `trusted` on its cases; this pass cannot raise any card.
 2. **Log it before the snow falls, from now on:** on each Alta morning with NBM at 1"+, the forecast wind and temperature beside NBM's call. That tests the forecast wind and v5
