@@ -7,6 +7,7 @@ import io
 import json
 import pathlib
 import sys
+import types
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -27,6 +28,20 @@ def answers(products):
 
 
 REAL_GET, a.get = a.get, answers(PRODUCTS)     # no network
+
+
+@contextlib.contextmanager
+def frozen(now=NOW):
+    """main() reads the clock itself: hold it at the fixture's time."""
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now.astimezone(tz)
+    keep, a.dt = a.dt, types.SimpleNamespace(datetime=Clock, timedelta=dt.timedelta, timezone=dt.timezone)
+    try:
+        yield
+    finally:
+        a.dt = keep
 
 
 def changed(pid, listed=None, **fields):
@@ -202,7 +217,7 @@ def test_one_failure_is_enough():
         REAL_GET.cache_clear()
         a.FAILED.clear()
         try:
-            with contextlib.redirect_stdout(io.StringIO()) as out:
+            with frozen(), contextlib.redirect_stdout(io.StringIO()) as out:
                 assert a.main([]) == 0
         finally:
             a.urllib.request.urlopen, a.get = keep, was
@@ -220,7 +235,7 @@ def test_run():
         keep, a.fetch = a.fetch, fetch
         out = io.StringIO()
         try:
-            with contextlib.redirect_stdout(out):
+            with frozen(), contextlib.redirect_stdout(out):
                 assert a.main(list(argv)) == 0
         finally:
             a.fetch = keep

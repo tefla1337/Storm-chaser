@@ -22,6 +22,10 @@ Agreed Dec 11.
 - **`obs` `aspen/`:** Aspen station pages, raw and unscored (`IMPROVE.md`, Aspen item).
 - **api.weather.gov drops dashes:** `pipeline/fetch_experts.py` header.
 - **SKEW:** the flag comes from pooled percentiles and fires on any lopsided spread (it said "GEFS wetter" in 5 of 5 runs Dec 11–13; audit F-04).
+- **Family amounts by command (`fam_total.py`, Dec 22):** the scan read two points off the plume's curves and subtracted. For Jackson's reports
+  Dec 25–27 it logged the American family as 10", 11.5" and 12" on Dec 20, 21 and 22; the saved pixel readings give 13.4", 14.4" and 17.6"
+  (`live/jackson-2026-12-25.md`, "Correction"). They were on `runs-2026-27` five hours before the Dec 22 brief, unread. Where one line hides the
+  other, how the command gets a figure and its range: its header.
 - **IFS · GEFS column:** its direction is unproven (`IMPROVE.md`).
 
 ### Stale or missing branches
@@ -208,5 +212,8 @@ The GitHub link: Aybars, Dec 14.
   - `m5`, from 2026-12-22 (the merge commit of the PR that added `pipeline/brief_check.py`; correct the date if it merges
     later): single-morning rows for day trips (Write step 4) and a new card, "NBM calling 6" to under 12" the day before"
     (`model-trust.md`). No existing card's Rule, When, Do or Status changed.
+  - `m6`, from 2026-12-22 (the merge commit of the PR that added `pipeline/fam_total.py`; correct the date if it merges
+    later): the Utah Snow Ensemble's family amounts between two mornings (§1) come from the saved pixel readings, not from
+    the picture by eye. No rule card changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

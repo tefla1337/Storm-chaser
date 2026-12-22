@@ -73,7 +73,10 @@ Then read the playbook and experts, and fetch the branches ~5–8 min later.
 - **OpenSnow**, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan), `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - **Jim Steenburgh's blog:** only if there's a post in the last 3 days.
 - **Plume images, last:** `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
-  - If `latest/alta.md` says **SKEW**, open the plume image. Name a family only from the image.
+  - **Every family amount quoted between two mornings comes from `python3 pipeline/fam_total.py JHRV 2026-12-25 2026-12-27`** (site, first and last report morning; writes nothing). Run it for each of the seven sites it reads whose family amounts you quote: CLN, JHRV, STORM, CABTP, SCEC2, CO070, SMASS. Quote its "For the brief" words, any range (never one number picked from it), "can't be told apart" and STALE mark with them. "Changed since yesterday" comes from its earlier-runs lines, not from an amount in an older brief; where they print a range, say no change can be read.
+  - The afternoon look uses the same command. If it prints "A NEWER RUN MAY BE UP", check `plumes` for that picture: its amounts can't be quoted until the command reads that run, so name the run the figures are from.
+  - The picture is for the shape, the spread and whether there are two clusters, never for an amount between two mornings. If the command refuses, or gives a family no figure, say so in data gaps, and mark any amount still read off the picture "read by eye".
+  - If `latest/alta.md` says **SKEW**, open the plume image. Name a family only from the image or `fam_total.py`.
   - Two clusters in the image: give them separately for the days they differ, never the blended P50 or P90. One: the blend stands.
   - The IFS · GEFS column in `flow` `trend.md` says which days the families differ on the raw grid; don't take the wetter family from it alone.
 
@@ -86,7 +89,7 @@ If another generated branch is missing or stale (newest commit older than ~18 h,
 ### Colorado by resort
 Whenever Colorado has snow in the next 5 days:
 - Built-in browser, `opensnow.com/location/<slug>/snow-summary`: `steamboat`, `winterpark`, `arapahoebasin`, `copper`, `snowmass` (Aspen). Take the next-5-day total, the per-day lines and the "Daily Forecast" table (for the `opensnow-model` row, Write step 4). Trust the numbers, not the per-day prose (machine-written, can oversell).
-- Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, no need to wait for `trend.md`; run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note the ECMWF vs GEFS means per resort.
+- Also read the Colorado plumes in one image (`python3 pipeline/plume_montage.py <run> <scratch>/co.jpg`, no need to wait for `trend.md`; run `git fetch --depth 1 origin plumes` right before it, since it reads `FETCH_HEAD`) and note where ECMWF and GEFS differ per resort; the amounts come from `fam_total.py` ([Always](#always), "Plume images, last").
 - The brief gives one line per resort, not Joel's regional range (it hides splits).
 
 ### Resort snow reports
@@ -353,7 +356,7 @@ After appending today's `live/reported.csv` rows, run `python3 pipeline/score_fo
 - **Water** in inches at the site's SNOTEL (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the brief gives him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. The scorecard shows the water error and the called and observed snow ratios; on those alone the brief must not say whether the water or the ratio caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m5,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m6,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Single-morning number
 When a Tier 3 GO or WATCH (either look) names one best ski day D, 1 to 3 days after today, each resort the call names (`site` and `alt_sites` in `live/decisions.csv`) also gets a row for the report of morning D alone, the number the 6" grade reads.
@@ -439,7 +442,7 @@ What the scan keeps from each expert post it read, in `live/experts.csv` (column
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m5`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m6`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the brief's format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.
