@@ -21,3 +21,8 @@ run_utc,site,part,status,detail
 2026122206,STORM,B,unverified,visible member ending 0.135 matches no NOAA member (nearest off 0.015)
 2026122206,*,H,fetch,requests=24 MB=12.8
 2026122206,*,H,done,"requests=24 MB=12.8 fetches=1 leads=1,2,5,24,25,26,29,30"
+2026122212,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122212,*,A,fetch,requests=254 MB=115.7
+2026122212,*,A,done,"requests=254 MB=115.7 fetches=1 leads=1,18,19,20,23,24,25,42,43,44,47,48,49,60"
+2026122212,*,H,fetch,requests=12 MB=6.9
+2026122212,*,H,done,"requests=12 MB=6.9 fetches=1 leads=1,23,24,25"
