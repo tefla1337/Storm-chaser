@@ -99,12 +99,6 @@ process, advocate.
   the runs-saved alarm misses AIGEFS losing one cycle every day (3 of 4 passes) and any model losing a run on alternate
   days; 90 s a try may cut off a slow but complete answer. (Claude, Dec 21) The SNOTEL age check reads when the fetch last
   got an answer, not how old the readings are: an answer holding only old readings passes. (Claude, Dec 22)
-- [advocate] **The brief can give a rarity tier but not the percentile Aybars asked for.** `research-data`
-  `rarity/resort_windows.md` gives three cuts per resort and window, not "about the 95th percentile" (Dec 17 ask); Aspen
-  Highlands and Copper lose about a fifth of 5- and 7-day windows to gaps but only Targhee and A-Basin are flagged.
-  Proposal: at the next rarity rerun publish deciles per resort (aggregates, no dates) and name every resort above a fixed
-  gap share; full review, a definition change for Aybars's yes. (Claude, Dec 21) Status Dec 21: code, definition and scan
-  wording built (`pipeline/RARITY.md` §5, "Added: percentile marks and gap naming"); closes when the table is rerun and published.
 - [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
   from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
   (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
@@ -300,6 +294,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [advocate] Brief gave a rarity tier but no percentile → marks p10–p95 and gap shares above 15% published (PR 99; `research-data` `rarity/`).
 - Dec 22: [build] IEM outage (~16Z Dec 21 to ~01Z Dec 22) stopped the `experts` archive → nothing lost (all 18 missed products
   saved at 01:17Z); blogs read first (PR 98); newest NWS text now falls back to the NWS raw-text server, not
   api.weather.gov as first proposed, because that drops dashes ("2-4" can read "24"; `fetch_experts.py` header); the four
