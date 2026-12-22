@@ -38,6 +38,12 @@ Snowmass is a day-trip pick, or a named alternative, only when we expect 10" or 
 day trip, "not worth the drive unless its going to be *really* good". Below that, the day goes to Winter Park, Copper or A-Basin. For scale: it has reported
 10"+ on about 3 mornings a season.
 
+## Avalanche holds on a storm morning (Tier 3)
+**Rule:** a lift hold for avalanche work on a storm morning is not by itself a reason to switch resorts.  **Status:** prior
+**When:** a Tier 3 day with a lift at the pick on hold for avalanche work; not a wind hold or a closure for the day, which can be a reason to go elsewhere.
+**Do:** keep the pick and name a time to wait until.
+**Evidence:** `[prior]`; seen once, in a log not yet verified (`live/colorado-2026-12-22.md`).  **Against:** none yet.  **Reviewed:** 2026-12-22
+
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
 2. **Too big:** so much snow and wind that terrain or roads stay closed while there.

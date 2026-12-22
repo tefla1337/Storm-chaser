@@ -27,7 +27,7 @@ process, advocate.
   forecast, Jackson's avalanche line) by lead time (`ROADMAP.md` §2, `method.md` "Decision stages by lead time") or only if it isn't a SKIP
   (`method.md` "COMMIT or SKIP"; Jackson's SKIP on Dec 22, 3 days out, ran no blind call); (7) a forecast row's `end` when its first report
   is tomorrow's: the last report morning (Dec 21 rows) or the day before it (Jackson, Dec 19 and 20); (8) how a run opens the project-memory
-  file: the dry run found no such file or memory folder; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
+  file: the dry run found no such file or memory folder, and copying a chat's decisions and `Decision log row:` lines rests on it; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
   a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
 - [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
@@ -35,14 +35,8 @@ process, advocate.
   line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
   Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
   check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
-- [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
-  Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
-  mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to
-  append the `call` row at once, or, when it can't push, to say the call back in one fixed line (region, day, resort, call, confidence, time); the next scan copies that line, marked as added
-  late. (Claude, Dec 22)
-- [accuracy] **"Go elsewhere if the lift goes on hold" is too quick a switch on a storm morning.** *Evidence:* that chat said to leave Copper for Winter Park if Sierra went on hold. Sierra was held for avalanche
-  work at 8:55 am and posted open at 9:56, on a day he rated 4/5. One day. *Proposal:* tell a routine morning hold, which `playbook/sites/colorado-local.md` already expects, from a wind hold or a closure for the
-  day, and name a time to wait until. The same chat could not get HRRR and did not read the avalanche forecast; `pipeline/avalanche.py` now prints the second. (Claude, Dec 22)
+- [process] **A forecast chat could not get HRRR on a storm morning.** *Evidence:* the Dec 22 chat that moved the pick to Copper said so, and used RRFS, NBM and
+  the NWS grid instead. *Proposal:* find out why (which page or feed it tried), then give chats one readable source or a line saying to skip it. (Claude, Dec 22)
 - [accuracy] **The Alta forecast-wind log grades an older wind than the brief will use (Claude, Dec 22 2026).** *Evidence:* ECMWF's 00Z run has been saved 17 to 31 minutes after the log's 4 am MST cutoff
   every day so far, so the log reads a run 17 or 23 h old, while a 10 am brief reads a newer one after the stake's day has begun. *Proposal:* keep the cutoff (it is what makes the log honest); at the April review, say
   that the log's hit rate is for what was known when the stake's day began, not for a later brief.
@@ -341,6 +335,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
+- Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).
 - Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").

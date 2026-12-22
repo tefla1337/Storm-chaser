@@ -147,6 +147,7 @@ Aybars, Dec 17 and 21.
 ### Write step 3: open calls and the decision log
 - Verify line in `TODO.md`: Aybars, Dec 21. It waits for that morning's reports because §1 logs station lines "while a storm … is falling, and the morning after".
 - Decision log: from Dec 21 2026; `TODO.md` item D.
+- Rows from chats: on Dec 22 a chat moved the pick from Winter Park to Copper before the lifts opened and wrote no row; the fallback then covered only his answers.
 
 ### Write step 4: forecast log
 - Every forecast is scored, whatever the call: Aybars, Dec 17. Before that a row was due only at ≥ 0.15" or WATCH.
