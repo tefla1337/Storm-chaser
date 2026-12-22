@@ -169,6 +169,46 @@ def trend(s, c, y):
                "ink" if now else "dim", "middle", 600 if now else 400)
 
 
+def days(rows, issued, afternoon=False):
+    """The day's "when it falls" rows (live/timing.csv; what the hours mean is in its header): the newest per site and
+    ski day, as {site, day, inches: [before first chair, lifts running, after close]}, by day, most by last chair first."""
+    seen = {}
+    for r in rows:
+        if r["issued"].strip() == issued and (afternoon or not is_pm(r)):
+            seen[r["site"].strip(), r["ski_day"].strip()] = [float(r[k]) for k in ("before_chair", "lift_hours", "after_close")]
+    out = [{"site": k[0], "day": dt.date.fromisoformat(k[1]), "inches": v} for k, v in seen.items()]
+    return sorted(out, key=lambda d: (d["day"], -sum(d["inches"][:2]), d["site"]))
+
+
+FALLS = ("before first chair", "lifts running", "after close")
+
+
+def falls(s, ds, y):
+    """The "when it falls" section: a card per resort, three tiles side by side, darker for more snow."""
+    for day in dict.fromkeys(d["day"] for d in ds):
+        s.text(PAD, y + 8, f'When it falls: {day.strftime("%a %b")} {day.day}', 15, weight=700)
+        s.text(PAD, y + 23, "Overnight from 4 pm, lifts 9 am to 4 pm, after close to 9 am", 11, "dim")
+        y += 30
+        for d in (d for d in ds if d["day"] == day):
+            s.rect(PAD, y, W - 2 * PAD, 74, "card", 6)
+            title(s, d["site"], y)
+            for i, (name, v) in enumerate(zip(FALLS, d["inches"])):
+                a, w = 22 + i * 117, 112
+                heavy = min(v / 8, 1)
+                s.rect(a, y + 29, w, 36, mix(s.t["card"], s.t["blue"], 0.10 + 0.55 * heavy), 4)
+                s.text(a + w / 2, y + 46, f'~{bs.inch(v)}"', 15, "ink", "middle", 700)
+                s.text(a + w / 2, y + 59, name, 10, "ink", "middle")
+            y += 74 + GAP
+        y += 16
+    return y
+
+
+def title(s, site, y):
+    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{s.t["ink"]}">'
+                   f'{escape(NAMES.get(site, site))}<tspan dx="6" font-size="10.5" font-weight="400" fill="{s.t["dim"]}">'
+                   f'{STAKES.get(site, "")}</tspan></text>')
+
+
 def height(c):
     return CARD + (TREND if len(c["trend"]) > 1 else 0)
 
@@ -176,11 +216,8 @@ def height(c):
 def card(s, c, issued, x, top, y):
     t = s.t
     s.rect(PAD, y, W - 2 * PAD, height(c), "card", 6)
-    name = NAMES.get(c["site"], c["site"])
     best = "?" if c["ml"] is None else f'{bs.inch(c["ml"])}"'
-    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{t["ink"]}">{escape(name)}'
-                   f'<tspan dx="6" font-size="10.5" font-weight="400" fill="{t["dim"]}">{STAKES.get(c["site"], "")}'
-                   '</tspan></text>')
+    title(s, c["site"], y)
     s.text(W - 18, y + 22, best, 20, anchor="end", weight=700)
     ch = change(c, issued)
     word, fill = "new", "dim"
@@ -225,7 +262,7 @@ def since_morning(c):
     return " → ".join("?" if v is None else f'{bs.inch(v)}"' for v in (ml, c["ml"]))
 
 
-def draw(cs, issued, theme, afternoon=False):
+def draw(cs, issued, theme, afternoon=False, ds=()):
     s = Svg(theme)
     # room for the 24"+ box whenever it is drawn, and for the largest high end
     top = max([24] + [6 * math.ceil(c["hi"] / 6) for c in cs] + [30 for c in cs if c["hi"] >= bs.LINE24])
@@ -234,7 +271,7 @@ def draw(cs, issued, theme, afternoon=False):
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
     key(s, 38)
-    y = 152
+    y = falls(s, ds, 152)
     yday = (issued - dt.timedelta(1)).strftime("%a")
     for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
         head, dates = window_text(*win)
