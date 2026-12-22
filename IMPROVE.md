@@ -13,6 +13,14 @@ process, advocate.
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
   the resort's cams page before any Winter Park row is graded by the hour. (Claude, Dec 21)
+- [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
+  (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
+  two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;
+  by code the frozen NBM snow holds one set of mornings per key, so one row can lose its NBM pair. No real row does it
+  yet (119 logged rows, Dec 21), but an afternoon look that shifts only the mornings would. Expert and model rows are
+  safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
+  `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
+  own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -105,8 +113,10 @@ process, advocate.
   the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
   Proposal: note both at the first reading; change nothing before it. Deferred from PR 104's review: a scorer check on
   the ten ranges and window, a read-hour cap, tying the table text to the site code. (Claude, Dec 21)
-- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The text page's posting time is not logged (dated
-  action in `TODO.md`, before Mar 14 2027), and the 24 h is a difference of cumulative percentiles, so no range is graded;
+- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The scorer assumes the text posts with the
+  pictures; it can lag them (the Dec 18 12z text was still absent 93 min after its picture's Last-Modified). New runs' times are
+  logged (`alta-text`, `publish-times.csv`) but the scorer does not read them yet (`TODO.md`, before Mar 14 2027). Runs
+  before the log have only bounds, from superseded `plumes` commits that GitHub may delete. And the 24 h is a difference of cumulative percentiles, so no range is graded;
   storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
