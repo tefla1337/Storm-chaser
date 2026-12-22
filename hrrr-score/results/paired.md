@@ -9613,3 +9613,2083 @@ X′ on W3's rows (nearest cell), a description:
 | >= 12 | n=1 | none | thin |
 | big days | said 6"+ n=2; reported 6"+ n=15 thin: said under 3" 73% (11) | said 6"+ n=0; reported 6"+ n=1 | |
 
+
+## Short range against NBM, storm nights: the night before with snow already falling (PLAN section 10, "Storm nights")
+
+O_H and O_N = HRRR's and N′'s snowfall from 00Z to the report, both from the 00z run (the rerun's W3 members). D = one estimate of the snow from 12Z to 00Z before it, the mean of D_H (HRRR: 12z run f00 to f06, 00z run f18 to f24, at the cell being scored) and D_N (NBM: 12z run f01 to f06, 18z run f01 to f06, at N′'s resort point). H∗ = D + O_H, N∗ = D + O_N, X∗ = D + (O_H + O_N) / 2: the same D in all three. D is not an observation. A row exists only where the report, both overnight numbers and all four pieces of D exist. Cuts read the overnight number (either O_H or O_N), never the total. Where the report ends at 11Z (daylight time, Collins all year) its first hour, 11Z to 12Z, is in no member. Because the three hold the same D, a pair is decided by which overnight number is nearer to (report − D).
+
+**A second look on the same storms, not a fresh test:** every pass carries "shown on a second look at the same storms". Where H∗ is closer than N∗, X∗ is too: the two pairs against N∗ are not independent chances. On the real evening the resort's own report of the day so far is better than D; none is in the archive, so this tests the overnight number, not the total.
+
+**What an error in D does.** Random error pushes votes toward a coin flip, and rows won narrowly move most, so a pass decided by a few votes is read with that in mind. A bias tilts the test: D too low favours the member with more overnight snow, too high the one with less. Expected before any result: D more likely high than low, and NBM the wetter overnight member in the pool, which favours H∗ and X∗. A pass for either with "says less" is read as possibly D's bias; a pass for N∗ is against that lean.
+
+Pass rule: 2022-23 to 2025-26 together 20+ site-days, 20+ non-tied blocks, exact two-sided P under 0.05 (a pool also 20 distinct dates), at the rule's cell and the nearest; at least three seasons count (10+ site-days from 3+ blocks) and none of them votes the other way; **and the D guard:** the same winner holds more non-tied block votes at both cells with D_H alone and with D_N alone. The guard does not cover a bias the two estimates share; for that the pairs also print with 0.75 × D and 1.25 × D (a description, never a pass). Anything less is a description, as are every night without a cut, X∗ against H∗, afternoon snow, all nights, Grand Targhee, Aspen Snowmass, Winter Park, Snowbird, Aspen Highlands. The bias label is read on the overnight means against the mean of (report − D).
+
+**Power, stated before the run (independent blocks, simulated).** The nearest published cell (Colorado pool, 3"+, day 1 against day 2) had 92 non-tied blocks in six seasons, so about 60 in four; a pass then needs 39 to 21. If one side truly wins 60% of blocks the full rule passes about one time in five; at 65%, about half; at 70%, three in four. "Not shown" is the likely result even for a real, modest edge, and is never read as "equal". The primary cell holds 127 site-mornings on 80 dates (rule's cell) and 124 site-mornings on 79 dates (nearest cell) before a report is asked for, so a modest edge is unlikely to show.
+
+### Outcome
+
+**Outcome 3: "The average closer".** Proposal: a scored shadow line for daytime snow so far plus the average of the two overnight numbers, storm nights only.
+
+A proposal for Aybars; it edits no brief or card. Labels print beside an outcome and never change which fires.
+
+Primary cells (Colorado pool, storm nights, either says 3"+ overnight):
+
+- H∗ against N∗: no pass
+- X∗ against N∗: Pool: Colorado, either says 3"+ overnight, X∗ against N∗: **X∗ closer** [shown on a second look at the same storms; bias: says less (rule's cell, read as possibly D's bias); bias: says less (nearest cell, read as possibly D's bias)]
+- X∗ against H∗ (a sign, not a test): favours H∗
+
+Hidden by the first match: N∗ did not pass against H∗.
+
+Passes refused by the D guard, any reading cell: none.
+
+### Cells tried and passed
+
+Passed 4 of 24 reading cells tried; of the 12 that could pass (20 blocks and three counting seasons), 4. Refused by the D guard: 0. At 5% about one of 24 would pass by chance (cells share storms and the two pairs move together, so they are not independent).
+
+- Jackson Hole, either says 3"+ overnight, X∗ against N∗: **X∗ closer** [shown on a second look at the same storms; bias: says more (rule's cell)]
+- Steamboat, either says 3"+ overnight, H∗ against N∗: **H∗ closer** [shown on a second look at the same storms; bias: says less (rule's cell, read as possibly D's bias); bias: says less (nearest cell, read as possibly D's bias)]
+- Steamboat, either says 3"+ overnight, X∗ against N∗: **X∗ closer** [shown on a second look at the same storms; bias: says less (rule's cell, read as possibly D's bias); bias: says less (nearest cell, read as possibly D's bias)]
+- Pool: Colorado, either says 3"+ overnight, X∗ against N∗: **X∗ closer** [shown on a second look at the same storms; bias: says less (rule's cell, read as possibly D's bias); bias: says less (nearest cell, read as possibly D's bias)]
+
+### Storm nights (HRRR said 0.5"+ by day, any one of the quiet-day flag's three totals)
+
+#### Storm nights: Alta-Collins (stake) snow
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 192 (192) | H∗ 39%, N∗ 46%, tie 15% | 96 (39 / 36) | 0.818 | 2022-23 11/10 (64; 27); 2023-24 9/12 (52; 26); 2024-25 11/8 (47; 24); 2025-26 8/6 (29; 19) | description |
+| every night | H∗ against N∗ | nearest cell | 192 (192) | H∗ 41%, N∗ 45%, tie 14% | 96 (39 / 37) | 0.909 | 2022-23 12/8 (64; 27); 2023-24 7/14 (52; 26); 2024-25 13/8 (47; 24); 2025-26 7/7 (29; 19) | description |
+| every night | X∗ against N∗ | rule's cell | 192 (192) | X∗ 40%, N∗ 45%, tie 15% | 96 (39 / 35) | 0.728 | 2022-23 11/10 (64; 27); 2023-24 9/12 (52; 26); 2024-25 11/8 (47; 24); 2025-26 8/5 (29; 19) | description |
+| every night | X∗ against N∗ | nearest cell | 192 (192) | X∗ 42%, N∗ 44%, tie 14% | 96 (41 / 35) | 0.567 | 2022-23 12/8 (64; 27); 2023-24 8/13 (52; 26); 2024-25 13/8 (47; 24); 2025-26 8/6 (29; 19) | description |
+| every night | X∗ against H∗ | rule's cell | 192 (192) | X∗ 51%, H∗ 35%, tie 15% | 96 (42 / 33) | 0.356 | 2022-23 11/10 (64; 27); 2023-24 13/8 (52; 26); 2024-25 9/10 (47; 24); 2025-26 9/5 (29; 19) | description |
+| every night | X∗ against H∗ | nearest cell | 192 (192) | X∗ 49%, H∗ 37%, tie 14% | 96 (42 / 34) | 0.422 | 2022-23 9/11 (64; 27); 2023-24 14/7 (52; 26); 2024-25 10/11 (47; 24); 2025-26 9/5 (29; 19) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 79 (79) | H∗ 48%, N∗ 52%, tie 0% | 52 (24 / 25) | 1 | 2022-23 7/9 (28; 18); 2023-24 5/6 (21; 12); 2024-25 7/5 (19; 12); 2025-26 5/5 (11; 10) | not met: P not under 0.05 |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 78 (78) | H∗ 51%, N∗ 49%, tie 0% | 51 (25 / 23) | 0.885 | 2022-23 8/8 (28; 18); 2023-24 5/6 (20; 11); 2024-25 7/4 (19; 12); 2025-26 5/5 (11; 10) | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 79 (79) | X∗ 49%, N∗ 51%, tie 0% | 52 (24 / 25) | 1 | 2022-23 7/9 (28; 18); 2023-24 5/6 (21; 12); 2024-25 7/5 (19; 12); 2025-26 5/5 (11; 10) | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 78 (78) | X∗ 54%, N∗ 46%, tie 0% | 51 (27 / 22) | 0.568 | 2022-23 8/8 (28; 18); 2023-24 6/5 (20; 11); 2024-25 8/4 (19; 12); 2025-26 5/5 (11; 10) | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 79 (79) | X∗ 58%, H∗ 42%, tie 0% | 52 (29 / 20) | 0.253 | 2022-23 9/7 (28; 18); 2023-24 7/4 (21; 12); 2024-25 6/6 (19; 12); 2025-26 7/3 (11; 10) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 78 (78) | X∗ 53%, H∗ 47%, tie 0% | 51 (26 / 23) | 0.775 | 2022-23 8/8 (28; 18); 2023-24 6/5 (20; 11); 2024-25 5/7 (19; 12); 2025-26 7/3 (11; 10) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 47 (47) | H∗ 60%, N∗ 40%, tie 0% | 34 (19 / 12) | 0.281 | 2022-23 6/6 (19; 15); 2023-24 4/2 (11; 6); 2024-25 6/1 (11; 7); 2025-26 3/3 (6; 6) x | not met: P not under 0.05 |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 47 (47) | H∗ 62%, N∗ 38%, tie 0% | 33 (18 / 11) | 0.265 | 2022-23 6/6 (20; 15); 2023-24 3/2 (11; 6); 2024-25 6/1 (11; 7); 2025-26 3/2 (5; 5) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 47 (47) | X∗ 62%, N∗ 38%, tie 0% | 34 (19 / 11) | 0.2 | 2022-23 6/6 (19; 15); 2023-24 4/1 (11; 6); 2024-25 6/1 (11; 7); 2025-26 3/3 (6; 6) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 47 (47) | X∗ 66%, N∗ 34%, tie 0% | 33 (20 / 9) | 0.0614 | 2022-23 6/6 (20; 15); 2023-24 4/1 (11; 6); 2024-25 7/0 (11; 7); 2025-26 3/2 (5; 5) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 47 (47) | X∗ 47%, H∗ 53%, tie 0% | 34 (15 / 16) | 1 | 2022-23 6/6 (19; 15); 2023-24 3/3 (11; 6); 2024-25 2/5 (11; 7); 2025-26 4/2 (6; 6) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 47 (47) | X∗ 40%, H∗ 60%, tie 0% | 33 (12 / 17) | 0.458 | 2022-23 6/6 (20; 15); 2023-24 2/3 (11; 6); 2024-25 1/6 (11; 7); 2025-26 3/2 (5; 5) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 192 | +5.1 | 2.4, 3.7, 3.1 | 12% |
+| every night | nearest cell | 192 | +5.1 | 2.2, 3.7, 3.0 | 11% |
+| either says 3"+ overnight | rule's cell | 79 | +7.3 | 5.3, 8.0, 6.7 | 5% |
+| either says 3"+ overnight | nearest cell | 78 | +7.4 | 5.0, 8.1, 6.5 | 5% |
+| either says 6"+ overnight | rule's cell | 47 | +7.5 | 7.3, 10.5, 8.9 | 6% |
+| either says 6"+ overnight | nearest cell | 47 | +8.2 | 6.7, 10.6, 8.6 | 6% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 2.02", median 1.29"; |O_H − O_N| 1.65", 0.80"; nearest cell: |D_H − D_N| mean 2.18", median 1.32"; |O_H − O_N| 1.81", 0.88").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 192 | 39/36 | 31/45 | 42/32 | 33/43 | 41/35 | 30, 21 | – |
+| every night | H∗ / N∗ | nearest cell | 192 | 39/37 | 32/45 | 41/37 | 33/46 | 43/33 | 32, 21 | – |
+| every night | X∗ / N∗ | rule's cell | 192 | 39/35 | 32/44 | 43/31 | 37/38 | 42/30 | 29, 21 | – |
+| every night | X∗ / N∗ | nearest cell | 192 | 41/35 | 35/43 | 44/32 | 39/40 | 46/29 | 33, 24 | – |
+| every night | X∗ / H∗ | rule's cell | 192 | 42/33 | 49/27 | 39/36 | 46/30 | 41/33 | 28, 19 | – |
+| every night | X∗ / H∗ | nearest cell | 192 | 42/34 | 49/30 | 41/37 | 49/29 | 41/35 | 30, 21 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 79 | 24/25 | 21/27 | 27/20 | 22/26 | 24/25 | 11, 8 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 78 | 25/23 | 22/26 | 27/19 | 24/24 | 27/21 | 12, 9 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 79 | 24/25 | 21/27 | 27/20 | 26/23 | 26/20 | 13, 8 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 78 | 27/22 | 24/24 | 30/16 | 28/20 | 30/18 | 13, 9 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 79 | 29/20 | 32/17 | 25/21 | 29/19 | 28/20 | 13, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 78 | 26/23 | 29/20 | 24/23 | 27/20 | 26/23 | 12, 8 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 47 | 19/12 | 17/14 | 21/10 | 17/14 | 19/11 | 6, 4 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 47 | 18/11 | 16/14 | 19/10 | 17/12 | 21/9 | 7, 6 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 47 | 19/11 | 17/14 | 21/9 | 20/11 | 22/9 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 47 | 20/9 | 18/12 | 23/7 | 20/9 | 22/8 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 47 | 15/16 | 17/14 | 15/16 | 17/14 | 13/18 | 8, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 47 | 12/17 | 15/14 | 13/16 | 15/14 | 12/17 | 8, 7 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 192 | 9.4 | H∗ 6.7, -2.7, 2.9, +0.75; N∗ 8.0, -1.3, 2.9, +0.71; X∗ 7.4, -2.0, 2.8, +0.74 |
+| every night | nearest cell | 192 | 9.4 | H∗ 6.5, -2.9, 2.9, +0.77; N∗ 8.0, -1.4, 2.9, +0.73; X∗ 7.2, -2.2, 2.8, +0.75 |
+| either says 3"+ overnight | rule's cell | 79 | 12.8 | H∗ 10.8, -1.9, 3.4, +0.54; N∗ 13.5, +0.7, 3.9, +0.50; X∗ 12.1, -0.6, 3.5, +0.53 |
+| either says 3"+ overnight | nearest cell | 78 | 12.8 | H∗ 10.4, -2.5, 3.5, +0.56; N∗ 13.5, +0.6, 4.0, +0.50; X∗ 11.9, -0.9, 3.3, +0.55 |
+| either says 6"+ overnight | rule's cell | 47 | 13.1 | H∗ 12.8, -0.3, 3.4, +0.39; N∗ 16.1, +3.0, 4.7, +0.37; X∗ 14.5, +1.4, 4.2, +0.40 |
+| either says 6"+ overnight | nearest cell | 47 | 13.6 | H∗ 12.0, -1.5, 3.7, +0.36; N∗ 15.9, +2.4, 4.7, +0.29; X∗ 14.0, +0.4, 3.4, +0.37 |
+
+#### Storm nights: Jackson Hole
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 216 (43) | H∗ 52%, N∗ 43%, tie 5% | 101 (50 / 39) | 0.289 | 2022-23 11/12 (68; 25); 2023-24 17/7 (48; 27); 2024-25 10/13 (55; 26); 2025-26 12/7 (45; 23) | description |
+| every night | H∗ against N∗ | nearest cell | 216 (43) | H∗ 53%, N∗ 40%, tie 7% | 101 (49 / 31) | 0.0567 | 2022-23 11/8 (68; 25); 2023-24 16/7 (48; 27); 2024-25 8/11 (55; 26); 2025-26 14/5 (45; 23) | description |
+| every night | X∗ against N∗ | rule's cell | 216 (43) | X∗ 56%, N∗ 38%, tie 5% | 101 (55 / 35) | 0.0446 | 2022-23 12/10 (68; 25); 2023-24 17/7 (48; 27); 2024-25 11/12 (55; 26); 2025-26 15/6 (45; 23) | description |
+| every night | X∗ against N∗ | nearest cell | 216 (43) | X∗ 55%, N∗ 38%, tie 7% | 101 (53 / 29) | 0.0106 | 2022-23 11/8 (68; 25); 2023-24 17/6 (48; 27); 2024-25 10/11 (55; 26); 2025-26 15/4 (45; 23) | description |
+| every night | X∗ against H∗ | rule's cell | 216 (43) | X∗ 48%, H∗ 47%, tie 5% | 101 (45 / 45) | 1 | 2022-23 13/10 (68; 25); 2023-24 10/15 (48; 27); 2024-25 13/9 (55; 26); 2025-26 9/11 (45; 23) | description |
+| every night | X∗ against H∗ | nearest cell | 216 (43) | X∗ 44%, H∗ 49%, tie 7% | 101 (36 / 45) | 0.374 | 2022-23 9/10 (68; 25); 2023-24 8/15 (48; 27); 2024-25 12/8 (55; 26); 2025-26 7/12 (45; 23) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 71 (10) | H∗ 65%, N∗ 35%, tie 0% | 45 (27 / 15) | 0.0884 | 2022-23 10/6 (24; 17); 2023-24 6/2 (15; 9); 2024-25 4/3 (16; 8); 2025-26 7/4 (16; 11) | not met: P not under 0.05 |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 65 (8) | H∗ 69%, N∗ 31%, tie 0% | 42 (25 / 10) | 0.0167 | 2022-23 11/5 (24; 17); 2023-24 4/0 (12; 8); 2024-25 4/2 (16; 8); 2025-26 6/3 (13; 9) | met, H∗ closer |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 71 (10) | X∗ 70%, N∗ 30%, tie 0% | 45 (29 / 13) | 0.0195 | 2022-23 11/5 (24; 17); 2023-24 6/2 (15; 9); 2024-25 4/3 (16; 8); 2025-26 8/3 (16; 11) | met, X∗ closer |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 65 (8) | X∗ 72%, N∗ 28%, tie 0% | 42 (27 / 9) | 0.00393 | 2022-23 11/5 (24; 17); 2023-24 4/0 (12; 8); 2024-25 5/2 (16; 8); 2025-26 7/2 (13; 9) | met, X∗ closer |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 71 (10) | X∗ 41%, H∗ 59%, tie 0% | 45 (17 / 24) | 0.349 | 2022-23 6/10 (24; 17); 2023-24 2/6 (15; 9); 2024-25 3/3 (16; 8); 2025-26 6/5 (16; 11) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 65 (8) | X∗ 37%, H∗ 63%, tie 0% | 42 (12 / 22) | 0.121 | 2022-23 5/11 (24; 17); 2023-24 0/4 (12; 8); 2024-25 3/2 (16; 8); 2025-26 4/5 (13; 9) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 29 (2) | H∗ 76%, N∗ 24%, tie 0% | 23 (16 / 5) | 0.0266 | 2022-23 6/2 (9; 8) x; 2023-24 3/0 (5; 4) x; 2024-25 4/2 (10; 7); 2025-26 3/1 (5; 4) x | not met: under three seasons count |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 27 (1) | H∗ 81%, N∗ 19%, tie 0% | 21 (16 / 2) | 0.00131 | 2022-23 6/1 (8; 7) x; 2023-24 4/0 (6; 5) x; 2024-25 3/1 (9; 6) x; 2025-26 (4; 3) x | not met: under 20 non-tied blocks |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 29 (2) | X∗ 79%, N∗ 21%, tie 0% | 23 (17 / 4) | 0.0072 | 2022-23 7/1 (9; 8) x; 2023-24 3/0 (5; 4) x; 2024-25 4/2 (10; 7); 2025-26 3/1 (5; 4) x | not met: under three seasons count |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 27 (1) | X∗ 85%, N∗ 15%, tie 0% | 21 (17 / 2) | 0.000729 | 2022-23 6/1 (8; 7) x; 2023-24 4/0 (6; 5) x; 2024-25 4/1 (9; 6) x; 2025-26 (4; 3) x | not met: under 20 non-tied blocks |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 29 (2) | X∗ 31%, H∗ 69%, tie 0% | 23 (6 / 14) | 0.115 | 2022-23 2/6 (9; 8) x; 2023-24 0/3 (5; 4) x; 2024-25 2/3 (10; 7); 2025-26 2/2 (5; 4) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 27 (1) | X∗ 26%, H∗ 74%, tie 0% | 21 (3 / 14) | 0.0127 | 2022-23 1/6 (8; 7) x; 2023-24 0/4 (6; 5) x; 2024-25 2/1 (9; 6) x; 2025-26 (4; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 216 | +3.2 | 2.1, 2.1, 2.1 | 18% |
+| every night | nearest cell | 216 | +3.4 | 1.9, 2.1, 2.0 | 16% |
+| either says 3"+ overnight | rule's cell | 71 | +6.0 | 5.3, 5.0, 5.1 | 3% |
+| either says 3"+ overnight | nearest cell | 65 | +6.4 | 5.0, 5.2, 5.1 | 2% |
+| either says 6"+ overnight | rule's cell | 29 | +7.2 | 7.8, 6.8, 7.3 | 3% |
+| either says 6"+ overnight | nearest cell | 27 | +7.7 | 7.3, 7.1, 7.2 | 4% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.61", median 1.07"; |O_H − O_N| 1.05", 0.63"; nearest cell: |D_H − D_N| mean 1.36", median 0.96"; |O_H − O_N| 0.90", 0.52").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 216 | 50/39 | 51/33 | 54/36 | 50/35 | 56/34 | 52, 29 | – |
+| every night | H∗ / N∗ | nearest cell | 216 | 49/31 | 49/29 | 51/30 | 46/34 | 56/27 | 42, 26 | – |
+| every night | X∗ / N∗ | rule's cell | 216 | 55/35 | 55/30 | 56/34 | 53/34 | 56/29 | 47, 26 | – |
+| every night | X∗ / N∗ | nearest cell | 216 | 53/29 | 52/27 | 53/29 | 50/31 | 56/26 | 35, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 216 | 45/45 | 35/50 | 39/50 | 39/46 | 37/53 | 50, 27 | – |
+| every night | X∗ / H∗ | nearest cell | 216 | 36/45 | 34/46 | 33/46 | 38/40 | 29/52 | 43, 25 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 71 | 27/15 | 24/16 | 28/13 | 22/17 | 27/15 | 14, 11 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 65 | 25/10 | 21/12 | 28/8 | 20/14 | 27/10 | 12, 10 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 71 | 29/13 | 29/13 | 31/10 | 27/13 | 32/12 | 10, 8 | kept: X∗ |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 65 | 27/9 | 24/11 | 28/7 | 25/11 | 28/10 | 9, 8 | kept: X∗ |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 71 | 17/24 | 16/24 | 15/26 | 18/20 | 17/25 | 12, 11 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 65 | 12/22 | 14/18 | 9/25 | 15/20 | 11/24 | 13, 12 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 29 | 16/5 | 14/6 | 15/6 | 15/5 | 15/6 | 6, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 27 | 16/2 | 15/3 | 16/3 | 15/3 | 17/2 | 4, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 29 | 17/4 | 18/3 | 17/3 | 16/4 | 19/3 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 27 | 17/2 | 16/3 | 16/2 | 16/2 | 17/2 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 29 | 6/14 | 6/14 | 6/15 | 6/14 | 7/14 | 6, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 27 | 3/14 | 5/13 | 3/15 | 3/15 | 3/15 | 5, 5 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 216 | 6.3 | H∗ 5.2, -1.1, 1.7, +0.73; N∗ 5.1, -1.2, 1.8, +0.74; X∗ 5.2, -1.1, 1.7, +0.75 |
+| every night | nearest cell | 216 | 6.3 | H∗ 4.9, -1.5, 1.6, +0.75; N∗ 5.0, -1.3, 1.8, +0.74; X∗ 4.9, -1.4, 1.7, +0.76 |
+| either says 3"+ overnight | rule's cell | 71 | 9.9 | H∗ 9.1, -0.7, 2.2, +0.66; N∗ 8.8, -1.0, 2.8, +0.56; X∗ 9.0, -0.9, 2.2, +0.63 |
+| either says 3"+ overnight | nearest cell | 65 | 10.3 | H∗ 8.9, -1.4, 2.2, +0.66; N∗ 9.2, -1.1, 2.8, +0.48; X∗ 9.1, -1.3, 2.2, +0.59 |
+| either says 6"+ overnight | rule's cell | 29 | 11.3 | H∗ 11.9, +0.6, 2.3, +0.71; N∗ 10.9, -0.4, 3.4, +0.39; X∗ 11.4, +0.1, 2.2, +0.60 |
+| either says 6"+ overnight | nearest cell | 27 | 11.7 | H∗ 11.3, -0.5, 2.2, +0.67; N∗ 11.2, -0.6, 4.1, +0.28; X∗ 11.2, -0.5, 3.0, +0.49 |
+
+#### Storm nights: Steamboat
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 185 (35) | H∗ 59%, N∗ 34%, tie 8% | 108 (55 / 26) | 0.00169 | 2022-23 16/7 (68; 32); 2023-24 8/11 (43; 26); 2024-25 16/5 (46; 28); 2025-26 15/3 (28; 22) | description |
+| every night | H∗ against N∗ | nearest cell | 185 (35) | H∗ 59%, N∗ 34%, tie 8% | 108 (56 / 27) | 0.00193 | 2022-23 15/9 (68; 32); 2023-24 9/10 (43; 26); 2024-25 17/4 (46; 28); 2025-26 15/4 (28; 22) | description |
+| every night | X∗ against N∗ | rule's cell | 185 (35) | X∗ 63%, N∗ 30%, tie 8% | 108 (60 / 22) | 3.23e-05 | 2022-23 16/6 (68; 32); 2023-24 11/9 (43; 26); 2024-25 17/5 (46; 28); 2025-26 16/2 (28; 22) | description |
+| every night | X∗ against N∗ | nearest cell | 185 (35) | X∗ 64%, N∗ 29%, tie 8% | 108 (62 / 23) | 2.77e-05 | 2022-23 17/6 (68; 32); 2023-24 11/10 (43; 26); 2024-25 18/4 (46; 28); 2025-26 16/3 (28; 22) | description |
+| every night | X∗ against H∗ | rule's cell | 185 (35) | X∗ 38%, H∗ 54%, tie 8% | 108 (31 / 51) | 0.0352 | 2022-23 10/15 (68; 32); 2023-24 11/7 (43; 26); 2024-25 6/15 (46; 28); 2025-26 4/14 (28; 22) | description |
+| every night | X∗ against H∗ | nearest cell | 185 (35) | X∗ 41%, H∗ 52%, tie 8% | 108 (36 / 48) | 0.23 | 2022-23 11/14 (68; 32); 2023-24 15/5 (43; 26); 2024-25 5/15 (46; 28); 2025-26 5/14 (28; 22) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 68 (9) | H∗ 69%, N∗ 31%, tie 0% | 45 (29 / 12) | 0.0115 | 2022-23 8/6 (26; 16); 2023-24 6/4 (17; 11); 2024-25 9/2 (16; 11); 2025-26 6/0 (9; 7) x | met, H∗ closer |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 67 (9) | H∗ 66%, N∗ 34%, tie 0% | 45 (29 / 14) | 0.0315 | 2022-23 8/7 (26; 16); 2023-24 6/4 (17; 11); 2024-25 9/2 (16; 11); 2025-26 6/1 (8; 7) x | met, H∗ closer |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 68 (9) | X∗ 74%, N∗ 26%, tie 0% | 45 (31 / 11) | 0.00289 | 2022-23 8/6 (26; 16); 2023-24 8/3 (17; 11); 2024-25 9/2 (16; 11); 2025-26 6/0 (9; 7) x | met, X∗ closer |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 67 (9) | X∗ 73%, N∗ 27%, tie 0% | 45 (32 / 11) | 0.00191 | 2022-23 9/5 (26; 16); 2023-24 8/3 (17; 11); 2024-25 9/2 (16; 11); 2025-26 6/1 (8; 7) x | met, X∗ closer |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 68 (9) | X∗ 38%, H∗ 62%, tie 0% | 45 (16 / 25) | 0.211 | 2022-23 9/6 (26; 16); 2023-24 5/4 (17; 11); 2024-25 2/9 (16; 11); 2025-26 0/6 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 67 (9) | X∗ 45%, H∗ 55%, tie 0% | 45 (18 / 24) | 0.441 | 2022-23 8/7 (26; 16); 2023-24 6/3 (17; 11); 2024-25 3/8 (16; 11); 2025-26 1/6 (8; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 32 (3) | H∗ 56%, N∗ 44%, tie 0% | 23 (11 / 11) | 1 | 2022-23 2/7 (11; 9); 2023-24 2/3 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (4; 3) x | not met: P not under 0.05 |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 31 (3) | H∗ 65%, N∗ 35%, tie 0% | 22 (13 / 8) | 0.383 | 2022-23 4/5 (11; 9); 2023-24 2/3 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (3; 2) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 32 (3) | X∗ 66%, N∗ 34%, tie 0% | 23 (13 / 10) | 0.678 | 2022-23 2/7 (11; 9); 2023-24 4/2 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (4; 3) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 31 (3) | X∗ 74%, N∗ 26%, tie 0% | 22 (15 / 7) | 0.134 | 2022-23 4/5 (11; 9); 2023-24 4/2 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (3; 2) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 32 (3) | X∗ 47%, H∗ 53%, tie 0% | 23 (12 / 10) | 0.832 | 2022-23 7/2 (11; 9); 2023-24 4/1 (9; 6) x; 2024-25 0/5 (8; 5) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 31 (3) | X∗ 45%, H∗ 55%, tie 0% | 22 (9 / 12) | 0.664 | 2022-23 5/4 (11; 9); 2023-24 4/1 (9; 6) x; 2024-25 0/5 (8; 5) x; 2025-26 (3; 2) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 185 | +1.6 | 2.1, 2.9, 2.5 | 32% |
+| every night | nearest cell | 185 | +1.8 | 1.9, 2.9, 2.4 | 29% |
+| either says 3"+ overnight | rule's cell | 68 | +3.2 | 5.0, 6.2, 5.6 | 10% |
+| either says 3"+ overnight | nearest cell | 67 | +3.4 | 4.5, 6.2, 5.4 | 9% |
+| either says 6"+ overnight | rule's cell | 32 | +3.3 | 7.3, 8.5, 7.9 | 9% |
+| either says 6"+ overnight | nearest cell | 31 | +3.6 | 6.6, 8.6, 7.6 | 6% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.47", median 1.05"; |O_H − O_N| 1.26", 0.89"; nearest cell: |D_H − D_N| mean 1.71", median 1.29"; |O_H − O_N| 1.35", 0.91").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 185 | 55/26 | 49/31 | 57/27 | 43/39 | 61/20 | 34, 27 | – |
+| every night | H∗ / N∗ | nearest cell | 185 | 56/27 | 45/36 | 59/25 | 44/40 | 62/21 | 41, 33 | – |
+| every night | X∗ / N∗ | rule's cell | 185 | 60/22 | 55/29 | 60/24 | 47/35 | 63/19 | 30, 23 | – |
+| every night | X∗ / N∗ | nearest cell | 185 | 62/23 | 50/34 | 63/21 | 50/34 | 64/18 | 39, 31 | – |
+| every night | X∗ / H∗ | rule's cell | 185 | 31/51 | 36/44 | 32/54 | 42/38 | 23/59 | 39, 29 | – |
+| every night | X∗ / H∗ | nearest cell | 185 | 36/48 | 44/39 | 31/55 | 47/38 | 23/58 | 47, 36 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 68 | 29/12 | 26/14 | 29/12 | 21/20 | 30/12 | 7, 7 | kept: H∗ |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 67 | 29/14 | 25/18 | 31/11 | 24/18 | 33/10 | 12, 11 | kept: H∗ |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 68 | 31/11 | 29/13 | 31/10 | 25/17 | 31/12 | 5, 4 | kept: X∗ |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 67 | 32/11 | 27/16 | 34/8 | 28/16 | 34/9 | 11, 10 | kept: X∗ |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 68 | 16/25 | 18/23 | 15/27 | 22/20 | 13/29 | 13, 12 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 67 | 18/24 | 21/22 | 16/27 | 23/20 | 10/32 | 16, 13 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 32 | 11/11 | 10/12 | 13/9 | 9/13 | 12/10 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 31 | 13/8 | 14/8 | 15/6 | 13/8 | 15/7 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 32 | 13/10 | 12/11 | 13/9 | 10/12 | 13/10 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 31 | 15/7 | 15/7 | 16/5 | 14/8 | 16/6 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 32 | 12/10 | 12/10 | 10/12 | 13/9 | 11/11 | 3, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 31 | 9/12 | 9/12 | 9/12 | 10/11 | 7/14 | 6, 4 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 185 | 5.0 | H∗ 5.5, +0.5, 1.3, +0.79; N∗ 6.3, +1.3, 1.9, +0.76; X∗ 5.9, +0.9, 1.6, +0.78 |
+| every night | nearest cell | 185 | 5.0 | H∗ 5.1, +0.1, 1.4, +0.80; N∗ 6.1, +1.1, 1.9, +0.77; X∗ 5.6, +0.6, 1.5, +0.79 |
+| either says 3"+ overnight | rule's cell | 68 | 7.6 | H∗ 9.3, +1.7, 2.3, +0.62; N∗ 10.5, +2.9, 3.3, +0.55; X∗ 9.9, +2.3, 2.8, +0.60 |
+| either says 3"+ overnight | nearest cell | 67 | 7.5 | H∗ 8.6, +1.1, 1.8, +0.67; N∗ 10.3, +2.8, 3.1, +0.58; X∗ 9.5, +1.9, 2.3, +0.64 |
+| either says 6"+ overnight | rule's cell | 32 | 8.4 | H∗ 12.3, +3.9, 3.5, +0.71; N∗ 13.5, +5.1, 4.9, +0.65; X∗ 12.9, +4.5, 4.3, +0.71 |
+| either says 6"+ overnight | nearest cell | 31 | 8.5 | H∗ 11.5, +3.0, 2.6, +0.70; N∗ 13.5, +5.0, 4.7, +0.62; X∗ 12.5, +4.0, 3.9, +0.69 |
+
+#### Storm nights: Arapahoe Basin
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 160 (36) | H∗ 38%, N∗ 48%, tie 14% | 112 (41 / 52) | 0.3 | 2022-23 15/16 (48; 36); 2023-24 7/14 (33; 23); 2024-25 8/12 (44; 28); 2025-26 11/10 (35; 25) | description |
+| every night | H∗ against N∗ | nearest cell | 160 (36) | H∗ 39%, N∗ 46%, tie 16% | 115 (41 / 50) | 0.402 | 2022-23 14/14 (48; 36); 2023-24 10/11 (33; 23); 2024-25 6/16 (44; 30); 2025-26 11/9 (35; 26) | description |
+| every night | X∗ against N∗ | rule's cell | 160 (36) | X∗ 40%, N∗ 46%, tie 14% | 112 (44 / 49) | 0.679 | 2022-23 16/15 (48; 36); 2023-24 9/12 (33; 23); 2024-25 8/12 (44; 28); 2025-26 11/10 (35; 25) | description |
+| every night | X∗ against N∗ | nearest cell | 160 (36) | X∗ 42%, N∗ 42%, tie 16% | 115 (46 / 48) | 0.918 | 2022-23 15/14 (48; 36); 2023-24 12/10 (33; 23); 2024-25 7/15 (44; 30); 2025-26 12/9 (35; 26) | description |
+| every night | X∗ against H∗ | rule's cell | 160 (36) | X∗ 51%, H∗ 34%, tie 14% | 112 (55 / 38) | 0.0966 | 2022-23 17/14 (48; 36); 2023-24 15/7 (33; 23); 2024-25 13/7 (44; 28); 2025-26 10/10 (35; 25) | description |
+| every night | X∗ against H∗ | nearest cell | 160 (36) | X∗ 49%, H∗ 35%, tie 16% | 115 (55 / 39) | 0.121 | 2022-23 17/13 (48; 36); 2023-24 12/9 (33; 23); 2024-25 17/6 (44; 30); 2025-26 9/11 (35; 26) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 30 (5) | H∗ 53%, N∗ 47%, tie 0% | 27 (14 / 12) | 0.845 | 2022-23 (4; 4) x; 2023-24 4/5 (10; 9); 2024-25 3/2 (8; 6) x; 2025-26 5/3 (8; 8) x | not met: P not under 0.05 |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 28 (5) | H∗ 54%, N∗ 46%, tie 0% | 26 (14 / 12) | 0.845 | 2022-23 (4; 4) x; 2023-24 6/3 (10; 9); 2024-25 3/3 (7; 6) x; 2025-26 4/3 (7; 7) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 30 (5) | X∗ 60%, N∗ 40%, tie 0% | 27 (16 / 10) | 0.327 | 2022-23 (4; 4) x; 2023-24 6/3 (10; 9); 2024-25 3/2 (8; 6) x; 2025-26 5/3 (8; 8) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 28 (5) | X∗ 57%, N∗ 43%, tie 0% | 26 (15 / 11) | 0.557 | 2022-23 (4; 4) x; 2023-24 7/2 (10; 9); 2024-25 3/3 (7; 6) x; 2025-26 4/3 (7; 7) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 30 (5) | X∗ 53%, H∗ 47%, tie 0% | 27 (14 / 12) | 0.845 | 2022-23 (4; 4) x; 2023-24 6/3 (10; 9); 2024-25 2/3 (8; 6) x; 2025-26 3/5 (8; 8) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 28 (5) | X∗ 54%, H∗ 46%, tie 0% | 26 (13 / 12) | 1 | 2022-23 (4; 4) x; 2023-24 4/5 (10; 9); 2024-25 3/2 (7; 6) x; 2025-26 3/4 (7; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 8 thin (1) | H∗ 75%, N∗ 25%, tie 0% | 7 (5 / 2) | 0.453 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 7 thin (1) | H∗ 86%, N∗ 14%, tie 0% | 6 (5 / 1) | 0.219 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 8 thin (1) | X∗ 88%, N∗ 12%, tie 0% | 7 (6 / 1) | 0.125 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 7 thin (1) | X∗ 86%, N∗ 14%, tie 0% | 6 (5 / 1) | 0.219 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 8 thin (1) | X∗ 38%, H∗ 62%, tie 0% | 7 (3 / 4) | 1 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 7 thin (1) | X∗ 43%, H∗ 57%, tie 0% | 6 (2 / 3) | 1 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 3) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 160 | +0.9 | 1.4, 1.2, 1.3 | 42% |
+| every night | nearest cell | 160 | +1.1 | 1.2, 1.2, 1.2 | 40% |
+| either says 3"+ overnight | rule's cell | 30 | +3.7 | 5.1, 4.1, 4.6 | 3% |
+| either says 3"+ overnight | nearest cell | 28 | +3.8 | 4.5, 4.3, 4.4 | 4% |
+| either says 6"+ overnight | rule's cell | 8 | – | – | – |
+| either says 6"+ overnight | nearest cell | 7 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.06", median 0.81"; |O_H − O_N| 0.60", 0.32"; nearest cell: |D_H − D_N| mean 0.87", median 0.59"; |O_H − O_N| 0.54", 0.24").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 160 | 41/52 | 35/57 | 43/48 | 42/47 | 39/55 | 25, 22 | – |
+| every night | H∗ / N∗ | nearest cell | 160 | 41/50 | 38/55 | 44/49 | 43/48 | 40/53 | 27, 22 | – |
+| every night | X∗ / N∗ | rule's cell | 160 | 44/49 | 40/52 | 46/44 | 45/45 | 43/50 | 27, 21 | – |
+| every night | X∗ / N∗ | nearest cell | 160 | 46/48 | 41/52 | 48/46 | 48/45 | 42/51 | 23, 18 | – |
+| every night | X∗ / H∗ | rule's cell | 160 | 55/38 | 62/30 | 52/39 | 48/42 | 58/36 | 28, 25 | – |
+| every night | X∗ / H∗ | nearest cell | 160 | 55/39 | 57/37 | 53/37 | 52/41 | 56/36 | 27, 23 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 30 | 14/12 | 14/12 | 14/12 | 15/11 | 10/16 | 2, 2 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 28 | 14/12 | 13/12 | 14/12 | 15/11 | 12/14 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 30 | 16/10 | 15/11 | 16/10 | 16/10 | 14/12 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 28 | 15/11 | 15/11 | 15/11 | 16/10 | 13/13 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 30 | 14/12 | 15/10 | 14/12 | 12/14 | 16/10 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 28 | 13/12 | 13/12 | 15/11 | 12/13 | 14/12 | 5, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 8 | 5/2 | 5/2 | 5/2 | 6/1 | 4/3 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 7 | 5/1 | 3/2 | 5/1 | 5/1 | 4/2 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 8 | 6/1 | 5/2 | 6/1 | 6/1 | 5/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 7 | 5/1 | 5/1 | 5/1 | 5/1 | 4/2 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 8 | 3/4 | 2/4 | 2/5 | 2/5 | 3/4 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 7 | 2/3 | 2/3 | 2/4 | 1/4 | 2/4 | 3, 3 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 160 | 2.9 | H∗ 3.4, +0.5, 1.2, +0.74; N∗ 3.2, +0.3, 1.1, +0.73; X∗ 3.3, +0.4, 1.0, +0.74 |
+| every night | nearest cell | 160 | 2.9 | H∗ 3.0, +0.1, 1.0, +0.73; N∗ 3.0, +0.1, 1.0, +0.74; X∗ 3.0, +0.1, 0.9, +0.75 |
+| either says 3"+ overnight | rule's cell | 30 | 6.4 | H∗ 7.8, +1.4, 2.3, +0.66; N∗ 6.9, +0.4, 1.8, +0.58; X∗ 7.4, +0.9, 1.8, +0.66 |
+| either says 3"+ overnight | nearest cell | 28 | 6.1 | H∗ 6.8, +0.7, 2.1, +0.62; N∗ 6.5, +0.5, 2.0, +0.52; X∗ 6.7, +0.6, 1.8, +0.59 |
+| either says 6"+ overnight | rule's cell | 8 | – | – |
+| either says 6"+ overnight | nearest cell | 7 | – | – |
+
+#### Storm nights: Copper Mountain
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 169 (36) | H∗ 44%, N∗ 41%, tie 14% | 108 (45 / 37) | 0.44 | 2022-23 19/9 (55; 35); 2023-24 12/7 (38; 24); 2024-25 5/14 (42; 26); 2025-26 9/7 (34; 23) | description |
+| every night | H∗ against N∗ | nearest cell | 169 (36) | H∗ 46%, N∗ 40%, tie 14% | 108 (47 / 34) | 0.182 | 2022-23 18/8 (55; 35); 2023-24 10/9 (38; 24); 2024-25 10/11 (42; 26); 2025-26 9/6 (34; 23) | description |
+| every night | X∗ against N∗ | rule's cell | 169 (36) | X∗ 49%, N∗ 37%, tie 14% | 108 (49 / 31) | 0.0567 | 2022-23 19/8 (55; 35); 2023-24 12/7 (38; 24); 2024-25 8/10 (42; 26); 2025-26 10/6 (34; 23) | description |
+| every night | X∗ against N∗ | nearest cell | 169 (36) | X∗ 47%, N∗ 39%, tie 14% | 108 (49 / 32) | 0.0748 | 2022-23 19/7 (55; 35); 2023-24 11/8 (38; 24); 2024-25 10/11 (42; 26); 2025-26 9/6 (34; 23) | description |
+| every night | X∗ against H∗ | rule's cell | 169 (36) | X∗ 43%, H∗ 43%, tie 14% | 108 (38 / 45) | 0.51 | 2022-23 9/19 (55; 35); 2023-24 7/12 (38; 24); 2024-25 14/5 (42; 26); 2025-26 8/9 (34; 23) | description |
+| every night | X∗ against H∗ | nearest cell | 169 (36) | X∗ 43%, H∗ 43%, tie 14% | 108 (36 / 45) | 0.374 | 2022-23 8/18 (55; 35); 2023-24 9/10 (38; 24); 2024-25 12/8 (42; 26); 2025-26 7/9 (34; 23) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 27 (3) | H∗ 48%, N∗ 52%, tie 0% | 23 (10 / 12) | 0.832 | 2022-23 2/3 (5; 5) x; 2023-24 5/3 (10; 8); 2024-25 1/3 (7; 5) x; 2025-26 2/3 (5; 5) x | not met: P not under 0.05 |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 27 (3) | H∗ 44%, N∗ 56%, tie 0% | 22 (9 / 11) | 0.824 | 2022-23 (4; 4) x; 2023-24 3/4 (10; 8); 2024-25 1/3 (8; 5) x; 2025-26 2/3 (5; 5) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 27 (3) | X∗ 52%, N∗ 48%, tie 0% | 23 (11 / 11) | 1 | 2022-23 3/2 (5; 5) x; 2023-24 5/3 (10; 8); 2024-25 1/3 (7; 5) x; 2025-26 2/3 (5; 5) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 27 (3) | X∗ 48%, N∗ 52%, tie 0% | 22 (10 / 10) | 1 | 2022-23 (4; 4) x; 2023-24 4/3 (10; 8); 2024-25 1/3 (8; 5) x; 2025-26 2/3 (5; 5) x | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 27 (3) | X∗ 56%, H∗ 44%, tie 0% | 23 (13 / 9) | 0.523 | 2022-23 3/2 (5; 5) x; 2023-24 4/4 (10; 8); 2024-25 3/1 (7; 5) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 27 (3) | X∗ 56%, H∗ 44%, tie 0% | 22 (11 / 9) | 0.824 | 2022-23 (4; 4) x; 2023-24 4/3 (10; 8); 2024-25 3/1 (8; 5) x; 2025-26 3/2 (5; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | not met: under 20 site-days |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 169 | +1.7 | 1.2, 1.1, 1.2 | 25% |
+| every night | nearest cell | 169 | +1.9 | 1.1, 1.1, 1.1 | 21% |
+| either says 3"+ overnight | rule's cell | 27 | +4.5 | 4.3, 3.9, 4.1 | 4% |
+| either says 3"+ overnight | nearest cell | 27 | +4.7 | 3.9, 3.9, 3.9 | 0% |
+| either says 6"+ overnight | rule's cell | 4 | – | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.01", median 0.78"; |O_H − O_N| 0.57", 0.24"; nearest cell: |D_H − D_N| mean 0.90", median 0.63"; |O_H − O_N| 0.53", 0.24").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 169 | 45/37 | 43/42 | 52/28 | 50/31 | 47/36 | 36, 27 | – |
+| every night | H∗ / N∗ | nearest cell | 169 | 47/34 | 43/39 | 50/28 | 47/32 | 45/34 | 32, 26 | – |
+| every night | X∗ / N∗ | rule's cell | 169 | 49/31 | 44/39 | 55/26 | 53/29 | 50/35 | 31, 24 | – |
+| every night | X∗ / N∗ | nearest cell | 169 | 49/32 | 44/37 | 52/27 | 47/32 | 50/31 | 29, 24 | – |
+| every night | X∗ / H∗ | rule's cell | 169 | 38/45 | 46/41 | 29/50 | 34/47 | 41/44 | 35, 30 | – |
+| every night | X∗ / H∗ | nearest cell | 169 | 36/45 | 40/40 | 30/46 | 33/45 | 36/43 | 32, 26 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 27 | 10/12 | 8/13 | 12/10 | 10/12 | 9/12 | 4, 4 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 27 | 9/11 | 9/11 | 12/8 | 11/9 | 9/11 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 27 | 11/11 | 10/11 | 13/9 | 13/9 | 11/11 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 27 | 10/10 | 9/11 | 12/8 | 11/9 | 10/10 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 27 | 13/9 | 13/8 | 12/10 | 12/10 | 15/6 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 27 | 11/9 | 13/8 | 10/10 | 10/10 | 13/7 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 169 | 3.7 | H∗ 3.2, -0.5, 1.2, +0.73; N∗ 3.1, -0.6, 1.2, +0.73; X∗ 3.1, -0.6, 1.0, +0.74 |
+| every night | nearest cell | 169 | 3.7 | H∗ 3.0, -0.7, 1.1, +0.72; N∗ 2.9, -0.8, 1.2, +0.74; X∗ 2.9, -0.7, 1.1, +0.74 |
+| either says 3"+ overnight | rule's cell | 27 | 7.3 | H∗ 7.1, -0.1, 1.6, +0.39; N∗ 6.7, -0.6, 2.1, +0.46; X∗ 6.9, -0.4, 2.0, +0.41 |
+| either says 3"+ overnight | nearest cell | 27 | 7.4 | H∗ 6.7, -0.7, 1.9, +0.44; N∗ 6.6, -0.8, 2.1, +0.49; X∗ 6.7, -0.8, 1.8, +0.47 |
+| either says 6"+ overnight | rule's cell | 4 | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – |
+
+#### Storm nights: Pool: Colorado
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 514 (107) | H∗ 47%, N∗ 41%, tie 12% | 116 (51 / 34) | 0.0821 | 2022-23 16/5 (171; 31); 2023-24 9/10 (114; 26); 2024-25 13/12 (132; 31); 2025-26 13/7 (97; 28) | description |
+| every night | H∗ against N∗ | nearest cell | 514 (107) | H∗ 48%, N∗ 39%, tie 12% | 119 (51 / 34) | 0.0821 | 2022-23 13/7 (171; 31); 2023-24 10/9 (114; 26); 2024-25 15/11 (132; 33); 2025-26 13/7 (97; 29) | description |
+| every night | X∗ against N∗ | rule's cell | 514 (107) | X∗ 51%, N∗ 37%, tie 12% | 116 (58 / 30) | 0.00375 | 2022-23 19/3 (171; 31); 2023-24 11/9 (114; 26); 2024-25 15/11 (132; 31); 2025-26 13/7 (97; 28) | description |
+| every night | X∗ against N∗ | nearest cell | 514 (107) | X∗ 51%, N∗ 36%, tie 12% | 119 (56 / 31) | 0.00967 | 2022-23 16/5 (171; 31); 2023-24 11/8 (114; 26); 2024-25 15/11 (132; 33); 2025-26 14/7 (97; 29) | description |
+| every night | X∗ against H∗ | rule's cell | 514 (107) | X∗ 44%, H∗ 44%, tie 12% | 116 (38 / 47) | 0.386 | 2022-23 8/15 (171; 31); 2023-24 10/8 (114; 26); 2024-25 12/12 (132; 31); 2025-26 8/12 (97; 28) | description |
+| every night | X∗ against H∗ | nearest cell | 514 (107) | X∗ 44%, H∗ 44%, tie 12% | 119 (41 / 43) | 0.913 | 2022-23 10/11 (171; 31); 2023-24 10/7 (114; 26); 2024-25 13/13 (132; 33); 2025-26 8/12 (97; 29) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 125 (17) | H∗ 61%, N∗ 39%, tie 0% | 50 (30 / 15) | 0.0357 | 2022-23 7/5 (35; 16); 2023-24 7/4 (37; 11); 2024-25 9/3 (31; 12); 2025-26 7/3 (22; 11) | met, H∗ closer |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 122 (17) | H∗ 58%, N∗ 42%, tie 0% | 49 (26 / 16) | 0.164 | 2022-23 7/6 (34; 16); 2023-24 5/4 (37; 11); 2024-25 8/4 (31; 12); 2025-26 6/2 (20; 10) | not met: P not under 0.05 |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 125 (17) | X∗ 66%, N∗ 34%, tie 0% | 50 (32 / 12) | 0.00366 | 2022-23 8/4 (35; 16); 2023-24 8/2 (37; 11); 2024-25 9/3 (31; 12); 2025-26 7/3 (22; 11) | met, X∗ closer |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 122 (17) | X∗ 64%, N∗ 36%, tie 0% | 49 (28 / 13) | 0.0275 | 2022-23 8/4 (34; 16); 2023-24 6/3 (37; 11); 2024-25 8/4 (31; 12); 2025-26 6/2 (20; 10) | met, X∗ closer |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 125 (17) | X∗ 46%, H∗ 54%, tie 0% | 50 (17 / 26) | 0.222 | 2022-23 7/6 (35; 16); 2023-24 4/4 (37; 11); 2024-25 3/9 (31; 12); 2025-26 3/7 (22; 11) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 122 (17) | X∗ 49%, H∗ 51%, tie 0% | 49 (18 / 23) | 0.533 | 2022-23 6/6 (34; 16); 2023-24 5/4 (37; 11); 2024-25 5/7 (31; 12); 2025-26 2/6 (20; 10) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 44 (4) | H∗ 57%, N∗ 43%, tie 0% | 26 (12 / 12) | 1 | 2022-23 3/7 (12; 10); 2023-24 2/4 (13; 7); 2024-25 5/0 (15; 6); 2025-26 (4; 3) x | not met: P not under 0.05 |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 42 (4) | H∗ 64%, N∗ 36%, tie 0% | 24 (14 / 9) | 0.405 | 2022-23 4/5 (11; 9); 2023-24 3/4 (13; 7); 2024-25 5/0 (15; 6); 2025-26 (3; 2) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 44 (4) | X∗ 66%, N∗ 34%, tie 0% | 26 (14 / 10) | 0.541 | 2022-23 3/7 (12; 10); 2023-24 4/2 (13; 7); 2024-25 5/0 (15; 6); 2025-26 (4; 3) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 42 (4) | X∗ 71%, N∗ 29%, tie 0% | 24 (15 / 7) | 0.134 | 2022-23 4/5 (11; 9); 2023-24 4/2 (13; 7); 2024-25 5/0 (15; 6); 2025-26 (3; 2) x | not met: P not under 0.05 |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 44 (4) | X∗ 48%, H∗ 52%, tie 0% | 26 (14 / 10) | 0.541 | 2022-23 7/3 (12; 10); 2023-24 6/0 (13; 7); 2024-25 0/5 (15; 6); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 42 (4) | X∗ 48%, H∗ 52%, tie 0% | 24 (10 / 13) | 0.678 | 2022-23 5/4 (11; 9); 2023-24 5/2 (13; 7); 2024-25 0/5 (15; 6); 2025-26 (3; 2) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 514 | +1.4 | 1.6, 1.8, 1.7 | 33% |
+| every night | nearest cell | 514 | +1.6 | 1.4, 1.8, 1.6 | 30% |
+| either says 3"+ overnight | rule's cell | 125 | +3.6 | 4.9, 5.2, 5.0 | 7% |
+| either says 3"+ overnight | nearest cell | 122 | +3.8 | 4.4, 5.2, 4.8 | 6% |
+| either says 6"+ overnight | rule's cell | 44 | +4.1 | 7.5, 8.1, 7.8 | 7% |
+| either says 6"+ overnight | nearest cell | 42 | +4.3 | 6.7, 8.2, 7.5 | 5% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.19", median 0.85"; |O_H − O_N| 0.83", 0.43"; nearest cell: |D_H − D_N| mean 1.18", median 0.75"; |O_H − O_N| 0.83", 0.39").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 514 | 51/34 | 40/43 | 58/24 | 48/32 | 50/33 | 95, 38 | – |
+| every night | H∗ / N∗ | nearest cell | 514 | 51/34 | 42/39 | 57/28 | 44/35 | 51/37 | 100, 36 | – |
+| every night | X∗ / N∗ | rule's cell | 514 | 58/30 | 49/36 | 65/21 | 55/28 | 55/29 | 88, 35 | – |
+| every night | X∗ / N∗ | nearest cell | 514 | 56/31 | 46/37 | 63/23 | 50/31 | 56/31 | 91, 33 | – |
+| every night | X∗ / H∗ | rule's cell | 514 | 38/47 | 49/35 | 32/52 | 38/41 | 37/48 | 102, 36 | – |
+| every night | X∗ / H∗ | nearest cell | 514 | 41/43 | 46/36 | 34/52 | 45/35 | 39/49 | 106, 35 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 125 | 30/15 | 27/15 | 31/14 | 27/15 | 24/19 | 13, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 122 | 26/16 | 24/17 | 28/14 | 24/15 | 26/16 | 18, 8 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 125 | 32/12 | 30/13 | 33/12 | 29/13 | 30/15 | 11, 4 | kept: X∗ |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 122 | 28/13 | 25/17 | 30/13 | 27/13 | 28/14 | 16, 7 | kept: X∗ |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 125 | 17/26 | 20/22 | 19/26 | 17/25 | 20/23 | 21, 8 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 122 | 18/23 | 20/20 | 18/21 | 20/18 | 18/25 | 24, 12 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 44 | 12/12 | 11/13 | 15/11 | 11/14 | 12/12 | 6, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 42 | 14/9 | 13/8 | 17/7 | 15/9 | 14/7 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 44 | 14/10 | 12/11 | 16/10 | 13/13 | 13/10 | 6, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 42 | 15/7 | 15/7 | 18/6 | 15/8 | 15/6 | 5, 4 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 44 | 14/10 | 13/11 | 12/14 | 15/10 | 13/11 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 42 | 10/13 | 10/13 | 11/13 | 10/13 | 8/14 | 10, 6 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 514 | 3.9 | H∗ 4.1, +0.2, 1.2, +0.76; N∗ 4.3, +0.4, 1.3, +0.75; X∗ 4.2, +0.3, 1.2, +0.77 |
+| every night | nearest cell | 514 | 3.9 | H∗ 3.7, -0.2, 1.1, +0.77; N∗ 4.1, +0.2, 1.3, +0.76; X∗ 3.9, +0.0, 1.1, +0.77 |
+| either says 3"+ overnight | rule's cell | 125 | 7.2 | H∗ 8.5, +1.3, 2.3, +0.61; N∗ 8.8, +1.6, 2.5, +0.56; X∗ 8.6, +1.4, 2.4, +0.61 |
+| either says 3"+ overnight | nearest cell | 122 | 7.2 | H∗ 7.8, +0.6, 1.9, +0.64; N∗ 8.6, +1.4, 2.3, +0.57; X∗ 8.2, +1.0, 1.9, +0.63 |
+| either says 6"+ overnight | rule's cell | 44 | 8.7 | H∗ 12.1, +3.4, 3.3, +0.75; N∗ 12.7, +4.0, 4.0, +0.63; X∗ 12.4, +3.7, 3.2, +0.72 |
+| either says 6"+ overnight | nearest cell | 42 | 8.8 | H∗ 11.2, +2.4, 2.5, +0.75; N∗ 12.7, +3.9, 3.9, +0.63; X∗ 12.0, +3.2, 2.8, +0.73 |
+
+#### Storm nights: Grand Targhee
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 181 (36) | H∗ 52%, N∗ 40%, tie 7% | 103 (46 / 37) | 0.38 | 2022-23 12/10 (42; 25); 2023-24 13/9 (40; 28); 2024-25 12/5 (55; 24); 2025-26 9/13 (44; 26) | description |
+| every night | H∗ against N∗ | nearest cell | 181 (36) | H∗ 49%, N∗ 42%, tie 9% | 104 (41 / 38) | 0.822 | 2022-23 11/10 (42; 25); 2023-24 9/12 (40; 28); 2024-25 12/6 (55; 24); 2025-26 9/10 (44; 27) | description |
+| every night | X∗ against N∗ | rule's cell | 181 (36) | X∗ 56%, N∗ 36%, tie 7% | 103 (51 / 32) | 0.0475 | 2022-23 13/9 (42; 25); 2023-24 15/7 (40; 28); 2024-25 13/4 (55; 24); 2025-26 10/12 (44; 26) | description |
+| every night | X∗ against N∗ | nearest cell | 181 (36) | X∗ 51%, N∗ 39%, tie 9% | 104 (44 / 36) | 0.434 | 2022-23 12/9 (42; 25); 2023-24 9/12 (40; 28); 2024-25 13/5 (55; 24); 2025-26 10/10 (44; 27) | description |
+| every night | X∗ against H∗ | rule's cell | 181 (36) | X∗ 44%, H∗ 49%, tie 7% | 103 (40 / 43) | 0.826 | 2022-23 10/12 (42; 25); 2023-24 12/12 (40; 28); 2024-25 5/12 (55; 24); 2025-26 13/7 (44; 26) | description |
+| every night | X∗ against H∗ | nearest cell | 181 (36) | X∗ 48%, H∗ 43%, tie 9% | 104 (46 / 34) | 0.219 | 2022-23 11/10 (42; 25); 2023-24 14/7 (40; 28); 2024-25 9/10 (55; 24); 2025-26 12/7 (44; 27) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 54 (8) | H∗ 63%, N∗ 37%, tie 0% | 39 (21 / 14) | 0.311 | 2022-23 5/4 (12; 10); 2023-24 7/4 (13; 12); 2024-25 5/2 (18; 9); 2025-26 4/4 (11; 8) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 50 (7) | H∗ 62%, N∗ 38%, tie 0% | 36 (20 / 12) | 0.215 | 2022-23 5/4 (12; 10); 2023-24 4/5 (11; 10); 2024-25 5/2 (18; 9); 2025-26 6/1 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 54 (8) | X∗ 70%, N∗ 30%, tie 0% | 39 (24 / 12) | 0.0652 | 2022-23 5/4 (12; 10); 2023-24 8/3 (13; 12); 2024-25 7/1 (18; 9); 2025-26 4/4 (11; 8) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 50 (7) | X∗ 68%, N∗ 32%, tie 0% | 36 (21 / 12) | 0.163 | 2022-23 5/4 (12; 10); 2023-24 4/5 (11; 10); 2024-25 6/2 (18; 9); 2025-26 6/1 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 54 (8) | X∗ 43%, H∗ 57%, tie 0% | 39 (15 / 18) | 0.728 | 2022-23 4/5 (12; 10); 2023-24 5/6 (13; 12); 2024-25 2/4 (18; 9); 2025-26 4/3 (11; 8) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 50 (7) | X∗ 50%, H∗ 50%, tie 0% | 36 (15 / 15) | 1 | 2022-23 4/5 (12; 10); 2023-24 5/4 (11; 10); 2024-25 3/2 (18; 9); 2025-26 3/4 (9; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 18 thin (2) | H∗ 61%, N∗ 39%, tie 0% | 16 (9 / 5) | 0.424 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 3/2 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 17 thin (2) | H∗ 59%, N∗ 41%, tie 0% | 15 (8 / 5) | 0.581 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 2/2 (8; 6) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 18 thin (2) | X∗ 67%, N∗ 33%, tie 0% | 16 (10 / 4) | 0.18 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 4/1 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 17 thin (2) | X∗ 71%, N∗ 29%, tie 0% | 15 (10 / 3) | 0.0923 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 3/1 (8; 6) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 18 thin (2) | X∗ 44%, H∗ 56%, tie 0% | 16 (6 / 8) | 0.791 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 2/3 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 17 thin (2) | X∗ 65%, H∗ 35%, tie 0% | 15 (9 / 6) | 0.607 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 5/1 (8; 6) x; 2025-26 (3; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 181 | +2.5 | 1.8, 2.1, 1.9 | 23% |
+| every night | nearest cell | 181 | +2.7 | 1.5, 2.1, 1.8 | 19% |
+| either says 3"+ overnight | rule's cell | 54 | +4.9 | 4.8, 5.3, 5.0 | 4% |
+| either says 3"+ overnight | nearest cell | 50 | +5.2 | 4.2, 5.6, 4.9 | 2% |
+| either says 6"+ overnight | rule's cell | 18 | – | – | – |
+| either says 6"+ overnight | nearest cell | 17 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.19", median 0.77"; |O_H − O_N| 0.91", 0.45"; nearest cell: |D_H − D_N| mean 1.24", median 0.85"; |O_H − O_N| 0.95", 0.46").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 181 | 46/37 | 46/37 | 50/33 | 42/42 | 49/33 | 26, 21 | – |
+| every night | H∗ / N∗ | nearest cell | 181 | 41/38 | 34/45 | 43/35 | 37/44 | 49/30 | 31, 21 | – |
+| every night | X∗ / N∗ | rule's cell | 181 | 51/32 | 48/35 | 51/32 | 46/37 | 52/30 | 19, 16 | – |
+| every night | X∗ / N∗ | nearest cell | 181 | 44/36 | 39/40 | 46/33 | 39/40 | 53/28 | 28, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 181 | 40/43 | 41/41 | 36/45 | 46/40 | 36/46 | 27, 19 | – |
+| every night | X∗ / H∗ | nearest cell | 181 | 46/34 | 52/29 | 38/39 | 50/33 | 33/46 | 37, 26 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 54 | 21/14 | 19/14 | 23/13 | 19/14 | 20/16 | 7, 6 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 50 | 20/12 | 17/12 | 20/12 | 16/13 | 21/12 | 6, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 54 | 24/12 | 23/13 | 23/13 | 20/13 | 23/13 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 50 | 21/12 | 22/11 | 21/12 | 18/11 | 22/11 | 3, 1 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 54 | 15/18 | 16/17 | 15/19 | 16/16 | 17/19 | 8, 7 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 50 | 15/15 | 16/15 | 15/16 | 16/14 | 13/20 | 8, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 18 | 9/5 | 8/6 | 10/4 | 9/7 | 8/6 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 17 | 8/5 | 7/7 | 9/4 | 6/9 | 10/3 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 18 | 10/4 | 10/4 | 10/4 | 10/5 | 9/5 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 17 | 10/3 | 9/4 | 10/3 | 8/6 | 10/3 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 18 | 6/8 | 8/7 | 5/9 | 8/8 | 8/6 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 17 | 9/6 | 9/6 | 6/7 | 10/5 | 5/8 | 3, 3 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 181 | 5.5 | H∗ 4.7, -0.8, 1.4, +0.69; N∗ 5.1, -0.4, 1.7, +0.68; X∗ 4.9, -0.6, 1.5, +0.70 |
+| every night | nearest cell | 181 | 5.5 | H∗ 4.3, -1.3, 1.5, +0.68; N∗ 4.9, -0.6, 1.8, +0.68; X∗ 4.6, -0.9, 1.4, +0.69 |
+| either says 3"+ overnight | rule's cell | 54 | 8.7 | H∗ 8.6, -0.1, 1.5, +0.59; N∗ 9.1, +0.4, 2.5, +0.52; X∗ 8.9, +0.1, 1.8, +0.61 |
+| either says 3"+ overnight | nearest cell | 50 | 8.9 | H∗ 7.9, -1.0, 1.7, +0.58; N∗ 9.2, +0.4, 2.5, +0.52; X∗ 8.6, -0.3, 1.6, +0.60 |
+| either says 6"+ overnight | rule's cell | 18 | – | – |
+| either says 6"+ overnight | nearest cell | 17 | – | – |
+
+#### Storm nights: Aspen Snowmass
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 156 (36) | H∗ 37%, N∗ 49%, tie 15% | 98 (31 / 40) | 0.342 | 2022-23 8/13 (52; 30); 2023-24 8/11 (42; 23); 2024-25 9/10 (36; 25); 2025-26 6/6 (26; 20) | description |
+| every night | X∗ against N∗ | rule's cell | 156 (36) | X∗ 38%, N∗ 47%, tie 15% | 98 (33 / 40) | 0.483 | 2022-23 8/13 (52; 30); 2023-24 9/11 (42; 23); 2024-25 10/10 (36; 25); 2025-26 6/6 (26; 20) | description |
+| every night | X∗ against H∗ | rule's cell | 156 (36) | X∗ 51%, H∗ 34%, tie 15% | 98 (44 / 28) | 0.0764 | 2022-23 15/7 (52; 30); 2023-24 11/8 (42; 23); 2024-25 11/8 (36; 25); 2025-26 7/5 (26; 20) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 35 (8) | H∗ 34%, N∗ 66%, tie 0% | 33 (11 / 21) | 0.11 | 2022-23 6/6 (14; 13); 2023-24 0/7 (8; 7) x; 2024-25 3/3 (6; 6) x; 2025-26 2/5 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 35 (8) | X∗ 34%, N∗ 66%, tie 0% | 33 (11 / 21) | 0.11 | 2022-23 6/6 (14; 13); 2023-24 0/7 (8; 7) x; 2024-25 3/3 (6; 6) x; 2025-26 2/5 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 35 (8) | X∗ 74%, H∗ 26%, tie 0% | 33 (24 / 9) | 0.0135 | 2022-23 8/5 (14; 13); 2023-24 7/0 (8; 7) x; 2024-25 4/2 (6; 6) x; 2025-26 5/2 (7; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 7 thin (2) | H∗ 29%, N∗ 71%, tie 0% | 7 (2 / 5) | 0.453 | 2022-23 (4; 4) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 7 thin (2) | X∗ 29%, N∗ 71%, tie 0% | 7 (2 / 5) | 0.453 | 2022-23 (4; 4) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 7 thin (2) | X∗ 86%, H∗ 14%, tie 0% | 7 (6 / 1) | 0.125 | 2022-23 (4; 4) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 156 | +2.1 | 1.7, 1.3, 1.5 | 24% |
+| either says 3"+ overnight | rule's cell | 35 | +4.2 | 5.2, 3.6, 4.4 | 6% |
+| either says 6"+ overnight | rule's cell | 7 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.35", median 0.95"; |O_H − O_N| 0.69", 0.32").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 156 | 31/40 | 28/47 | 34/38 | 37/36 | 28/47 | 28, 18 | – |
+| every night | X∗ / N∗ | rule's cell | 156 | 33/40 | 32/44 | 35/36 | 39/34 | 33/42 | 27, 18 | – |
+| every night | X∗ / H∗ | rule's cell | 156 | 44/28 | 48/27 | 40/28 | 38/33 | 52/23 | 30, 18 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 35 | 11/21 | 10/23 | 13/19 | 13/19 | 9/24 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 35 | 11/21 | 12/21 | 13/19 | 14/18 | 12/21 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 35 | 24/9 | 25/8 | 21/11 | 21/11 | 26/7 | 8, 8 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 7 | 2/5 | 1/6 | 3/4 | 3/4 | 1/6 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 7 | 2/5 | 2/5 | 3/4 | 3/4 | 2/5 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 7 | 6/1 | 6/1 | 4/3 | 5/2 | 6/1 | 2, 2 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 156 | 4.5 | H∗ 4.0, -0.4, 1.3, +0.73; N∗ 3.7, -0.8, 1.3, +0.76; X∗ 3.9, -0.6, 1.3, +0.75 |
+| either says 3"+ overnight | rule's cell | 35 | 7.0 | H∗ 8.0, +1.0, 2.5, +0.67; N∗ 6.4, -0.6, 2.0, +0.77; X∗ 7.2, +0.2, 1.8, +0.73 |
+| either says 6"+ overnight | rule's cell | 7 | – | – |
+
+#### Storm nights: Winter Park
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 156 (30) | H∗ 38%, N∗ 47%, tie 15% | 108 (39 / 50) | 0.289 | 2022-23 15/13 (49; 35); 2023-24 7/15 (38; 24); 2024-25 7/15 (42; 29); 2025-26 10/7 (27; 20) | description |
+| every night | H∗ against N∗ | nearest cell | 156 (30) | H∗ 28%, N∗ 53%, tie 19% | 110 (28 / 61) | 0.00061 | 2022-23 11/18 (49; 37); 2023-24 3/20 (38; 24); 2024-25 4/17 (42; 29); 2025-26 10/6 (27; 20) | description |
+| every night | X∗ against N∗ | rule's cell | 156 (30) | X∗ 40%, N∗ 46%, tie 15% | 108 (39 / 47) | 0.451 | 2022-23 15/13 (49; 35); 2023-24 7/13 (38; 24); 2024-25 7/14 (42; 29); 2025-26 10/7 (27; 20) | description |
+| every night | X∗ against N∗ | nearest cell | 156 (30) | X∗ 33%, N∗ 49%, tie 19% | 110 (33 / 54) | 0.0314 | 2022-23 13/15 (49; 37); 2023-24 6/16 (38; 24); 2024-25 4/17 (42; 29); 2025-26 10/6 (27; 20) | description |
+| every night | X∗ against H∗ | rule's cell | 156 (30) | X∗ 49%, H∗ 36%, tie 15% | 108 (53 / 36) | 0.0893 | 2022-23 15/13 (49; 35); 2023-24 16/6 (38; 24); 2024-25 15/7 (42; 29); 2025-26 7/10 (27; 20) | description |
+| every night | X∗ against H∗ | nearest cell | 156 (30) | X∗ 53%, H∗ 28%, tie 19% | 110 (61 / 28) | 0.00061 | 2022-23 18/11 (49; 37); 2023-24 20/3 (38; 24); 2024-25 17/4 (42; 29); 2025-26 6/10 (27; 20) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 27 (3) | H∗ 41%, N∗ 59%, tie 0% | 24 (11 / 13) | 0.839 | 2022-23 (4; 4) x; 2023-24 4/6 (11; 10); 2024-25 1/4 (7; 5) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 28 (4) | H∗ 21%, N∗ 79%, tie 0% | 25 (6 / 19) | 0.0146 | 2022-23 2/3 (5; 5) x; 2023-24 2/8 (11; 10); 2024-25 1/4 (7; 5) x; 2025-26 1/4 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 27 (3) | X∗ 44%, N∗ 56%, tie 0% | 24 (11 / 12) | 1 | 2022-23 (4; 4) x; 2023-24 4/6 (11; 10); 2024-25 1/3 (7; 5) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 28 (4) | X∗ 36%, N∗ 64%, tie 0% | 25 (9 / 15) | 0.307 | 2022-23 3/2 (5; 5) x; 2023-24 4/5 (11; 10); 2024-25 1/4 (7; 5) x; 2025-26 1/4 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 27 (3) | X∗ 67%, H∗ 33%, tie 0% | 24 (15 / 9) | 0.307 | 2022-23 (4; 4) x; 2023-24 7/3 (11; 10); 2024-25 4/1 (7; 5) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 28 (4) | X∗ 79%, H∗ 21%, tie 0% | 25 (19 / 6) | 0.0146 | 2022-23 3/2 (5; 5) x; 2023-24 8/2 (11; 10); 2024-25 4/1 (7; 5) x; 2025-26 4/1 (5; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 5 thin (1) | H∗ 40%, N∗ 60%, tie 0% | 5 (2 / 3) | 1 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 5 thin (1) | X∗ 40%, N∗ 60%, tie 0% | 5 (2 / 3) | 1 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 5 thin (1) | X∗ 80%, H∗ 20%, tie 0% | 5 (4 / 1) | 0.375 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 156 | +2.7 | 1.2, 1.2, 1.2 | 18% |
+| every night | nearest cell | 156 | +3.0 | 1.0, 1.2, 1.1 | 13% |
+| either says 3"+ overnight | rule's cell | 27 | +5.6 | 4.5, 4.4, 4.4 | 7% |
+| either says 3"+ overnight | nearest cell | 28 | +6.3 | 3.6, 4.3, 3.9 | 7% |
+| either says 6"+ overnight | rule's cell | 5 | – | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.88", median 0.71"; |O_H − O_N| 0.53", 0.24"; nearest cell: |D_H − D_N| mean 0.78", median 0.57"; |O_H − O_N| 0.54", 0.29").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 156 | 39/50 | 41/46 | 43/45 | 40/49 | 45/43 | 21, 18 | – |
+| every night | H∗ / N∗ | nearest cell | 156 | 28/61 | 30/58 | 32/54 | 30/56 | 34/55 | 16, 16 | – |
+| every night | X∗ / N∗ | rule's cell | 156 | 39/47 | 42/44 | 44/45 | 42/45 | 47/40 | 22, 19 | – |
+| every night | X∗ / N∗ | nearest cell | 156 | 33/54 | 32/53 | 34/51 | 34/53 | 39/48 | 20, 16 | – |
+| every night | X∗ / H∗ | rule's cell | 156 | 53/36 | 49/39 | 48/39 | 52/36 | 49/39 | 21, 21 | – |
+| every night | X∗ / H∗ | nearest cell | 156 | 61/28 | 58/29 | 59/29 | 58/28 | 57/32 | 16, 16 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 27 | 11/13 | 10/13 | 10/14 | 10/14 | 11/12 | 3, 3 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 28 | 6/19 | 7/17 | 7/18 | 7/17 | 6/19 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 27 | 11/12 | 11/11 | 10/14 | 12/10 | 11/12 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 28 | 9/15 | 9/14 | 8/16 | 9/15 | 9/15 | 6, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 27 | 15/9 | 14/9 | 16/8 | 14/10 | 16/8 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 28 | 19/6 | 17/7 | 19/6 | 17/7 | 19/6 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 5 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 0, 0 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 5 | 2/3 | 3/2 | 2/3 | 4/1 | 2/3 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 5 | 4/1 | 4/1 | 4/1 | 3/2 | 5/0 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 156 | 4.6 | H∗ 3.1, -1.5, 1.3, +0.74; N∗ 3.1, -1.5, 1.3, +0.73; X∗ 3.1, -1.5, 1.2, +0.74 |
+| every night | nearest cell | 156 | 4.6 | H∗ 2.5, -2.1, 1.5, +0.72; N∗ 2.8, -1.8, 1.5, +0.72; X∗ 2.7, -1.9, 1.5, +0.73 |
+| either says 3"+ overnight | rule's cell | 27 | 8.1 | H∗ 6.9, -1.2, 2.8, +0.49; N∗ 6.8, -1.3, 2.3, +0.53; X∗ 6.9, -1.2, 2.3, +0.51 |
+| either says 3"+ overnight | nearest cell | 28 | 8.4 | H∗ 5.8, -2.7, 3.1, +0.48; N∗ 6.4, -2.0, 2.5, +0.48; X∗ 6.1, -2.3, 2.7, +0.52 |
+| either says 6"+ overnight | rule's cell | 5 | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – |
+
+#### Storm nights: Snowbird
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 185 (40) | H∗ 45%, N∗ 44%, tie 10% | 95 (39 / 34) | 0.64 | 2022-23 12/12 (66; 30); 2023-24 8/10 (48; 25); 2024-25 14/6 (43; 22); 2025-26 5/6 (28; 18) | description |
+| every night | X∗ against N∗ | rule's cell | 185 (40) | X∗ 48%, N∗ 42%, tie 10% | 95 (44 / 30) | 0.13 | 2022-23 15/10 (66; 30); 2023-24 8/10 (48; 25); 2024-25 14/6 (43; 22); 2025-26 7/4 (28; 18) | description |
+| every night | X∗ against H∗ | rule's cell | 185 (40) | X∗ 47%, H∗ 43%, tie 10% | 95 (37 / 36) | 1 | 2022-23 12/12 (66; 30); 2023-24 11/7 (48; 25); 2024-25 6/13 (43; 22); 2025-26 8/4 (28; 18) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 77 (12) | H∗ 53%, N∗ 47%, tie 0% | 50 (24 / 19) | 0.542 | 2022-23 6/8 (28; 18); 2023-24 5/4 (19; 11); 2024-25 8/3 (19; 11); 2025-26 5/4 (11; 10) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 77 (12) | X∗ 57%, N∗ 43%, tie 0% | 50 (26 / 17) | 0.222 | 2022-23 7/7 (28; 18); 2023-24 5/4 (19; 11); 2024-25 8/3 (19; 11); 2025-26 6/3 (11; 10) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 77 (12) | X∗ 52%, H∗ 48%, tie 0% | 50 (23 / 21) | 0.88 | 2022-23 8/6 (28; 18); 2023-24 5/4 (19; 11); 2024-25 4/7 (19; 11); 2025-26 6/4 (11; 10) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 52 (5) | H∗ 58%, N∗ 42%, tie 0% | 36 (19 / 13) | 0.377 | 2022-23 5/8 (23; 16); 2023-24 5/1 (10; 7); 2024-25 5/1 (12; 6); 2025-26 4/3 (7; 7) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 52 (5) | X∗ 63%, N∗ 37%, tie 0% | 36 (21 / 11) | 0.11 | 2022-23 6/7 (23; 16); 2023-24 5/1 (10; 7); 2024-25 5/1 (12; 6); 2025-26 5/2 (7; 7) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 52 (5) | X∗ 48%, H∗ 52%, tie 0% | 36 (16 / 16) | 1 | 2022-23 8/5 (23; 16); 2023-24 2/4 (10; 7); 2024-25 1/5 (12; 6); 2025-26 5/2 (7; 7) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 185 | +4.1 | 2.8, 3.9, 3.4 | 25% |
+| either says 3"+ overnight | rule's cell | 77 | +6.6 | 6.3, 8.2, 7.3 | 10% |
+| either says 6"+ overnight | rule's cell | 52 | +7.6 | 8.0, 10.3, 9.1 | 10% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.93", median 1.48"; |O_H − O_N| 1.56", 0.69").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 185 | 39/34 | 35/38 | 45/31 | 39/38 | 43/33 | 35, 26 | – |
+| every night | X∗ / N∗ | rule's cell | 185 | 44/30 | 40/33 | 48/28 | 41/35 | 45/30 | 31, 23 | – |
+| every night | X∗ / H∗ | rule's cell | 185 | 37/36 | 41/34 | 32/43 | 42/36 | 36/39 | 32, 25 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 77 | 24/19 | 20/24 | 30/16 | 24/21 | 26/19 | 16, 12 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 77 | 26/17 | 24/19 | 31/15 | 25/19 | 28/17 | 14, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 77 | 23/21 | 25/19 | 18/28 | 25/21 | 22/23 | 14, 11 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 52 | 19/13 | 15/17 | 22/10 | 19/13 | 20/12 | 10, 7 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 52 | 21/11 | 18/14 | 23/9 | 20/12 | 22/10 | 8, 5 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 52 | 16/16 | 17/15 | 11/21 | 15/17 | 14/18 | 8, 6 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 185 | 8.7 | H∗ 7.4, -1.2, 2.4, +0.77; N∗ 8.5, -0.2, 2.4, +0.77; X∗ 8.0, -0.7, 2.4, +0.78 |
+| either says 3"+ overnight | rule's cell | 77 | 12.4 | H∗ 12.1, -0.4, 4.6, +0.53; N∗ 14.0, +1.6, 4.7, +0.54; X∗ 13.0, +0.6, 3.7, +0.55 |
+| either says 6"+ overnight | rule's cell | 52 | 13.3 | H∗ 13.8, +0.4, 6.0, +0.24; N∗ 16.0, +2.7, 5.4, +0.24; X∗ 14.9, +1.6, 5.1, +0.27 |
+
+#### Storm nights: Aspen Highlands
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 146 (33) | H∗ 41%, N∗ 45%, tie 14% | 94 (32 / 38) | 0.55 | 2022-23 9/14 (49; 31); 2023-24 10/8 (41; 22); 2024-25 9/7 (32; 23); 2025-26 4/9 (24; 18) | description |
+| every night | H∗ against N∗ | nearest cell | 146 (33) | H∗ 43%, N∗ 42%, tie 14% | 95 (32 / 35) | 0.807 | 2022-23 13/11 (49; 32); 2023-24 11/6 (41; 22); 2024-25 6/9 (32; 23); 2025-26 2/9 (24; 18) | description |
+| every night | X∗ against N∗ | rule's cell | 146 (33) | X∗ 42%, N∗ 44%, tie 14% | 94 (33 / 36) | 0.81 | 2022-23 10/13 (49; 31); 2023-24 10/7 (41; 22); 2024-25 9/7 (32; 23); 2025-26 4/9 (24; 18) | description |
+| every night | X∗ against N∗ | nearest cell | 146 (33) | X∗ 43%, N∗ 42%, tie 14% | 95 (32 / 35) | 0.807 | 2022-23 13/11 (49; 32); 2023-24 11/6 (41; 22); 2024-25 6/9 (32; 23); 2025-26 2/9 (24; 18) | description |
+| every night | X∗ against H∗ | rule's cell | 146 (33) | X∗ 47%, H∗ 40%, tie 14% | 94 (39 / 31) | 0.403 | 2022-23 15/8 (49; 31); 2023-24 8/10 (41; 22); 2024-25 7/9 (32; 23); 2025-26 9/4 (24; 18) | description |
+| every night | X∗ against H∗ | nearest cell | 146 (33) | X∗ 46%, H∗ 40%, tie 14% | 95 (39 / 29) | 0.275 | 2022-23 13/11 (49; 32); 2023-24 8/10 (41; 22); 2024-25 9/6 (32; 23); 2025-26 9/2 (24; 18) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 28 (7) | H∗ 46%, N∗ 54%, tie 0% | 28 (13 / 15) | 0.851 | 2022-23 6/3 (9; 9) x; 2023-24 2/5 (7; 7) x; 2024-25 4/2 (6; 6) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 24 (7) | H∗ 58%, N∗ 42%, tie 0% | 24 (14 / 10) | 0.541 | 2022-23 5/3 (8; 8) x; 2023-24 (4; 4) x; 2024-25 4/2 (6; 6) x; 2025-26 2/4 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 28 (7) | X∗ 50%, N∗ 50%, tie 0% | 28 (14 / 14) | 1 | 2022-23 6/3 (9; 9) x; 2023-24 3/4 (7; 7) x; 2024-25 4/2 (6; 6) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 24 (7) | X∗ 58%, N∗ 42%, tie 0% | 24 (14 / 10) | 0.541 | 2022-23 5/3 (8; 8) x; 2023-24 (4; 4) x; 2024-25 4/2 (6; 6) x; 2025-26 2/4 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 28 (7) | X∗ 61%, H∗ 39%, tie 0% | 28 (17 / 11) | 0.345 | 2022-23 4/5 (9; 9) x; 2023-24 5/2 (7; 7) x; 2024-25 3/3 (6; 6) x; 2025-26 5/1 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 24 (7) | X∗ 46%, H∗ 54%, tie 0% | 24 (11 / 13) | 0.839 | 2022-23 3/5 (8; 8) x; 2023-24 (4; 4) x; 2024-25 2/4 (6; 6) x; 2025-26 4/2 (6; 6) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 146 | +2.2 | 1.5, 1.2, 1.3 | 29% |
+| every night | nearest cell | 146 | +2.4 | 1.3, 1.2, 1.2 | 27% |
+| either says 3"+ overnight | rule's cell | 28 | +4.9 | 4.7, 3.5, 4.1 | 11% |
+| either says 3"+ overnight | nearest cell | 24 | +5.8 | 4.4, 3.7, 4.0 | 4% |
+| either says 6"+ overnight | rule's cell | 4 | – | – | – |
+| either says 6"+ overnight | nearest cell | 3 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.17", median 0.80"; |O_H − O_N| 0.64", 0.31"; nearest cell: |D_H − D_N| mean 0.90", median 0.61"; |O_H − O_N| 0.51", 0.25").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 146 | 32/38 | 34/37 | 37/35 | 35/37 | 33/39 | 12, 9 | – |
+| every night | H∗ / N∗ | nearest cell | 146 | 32/35 | 31/36 | 34/33 | 33/36 | 30/37 | 14, 10 | – |
+| every night | X∗ / N∗ | rule's cell | 146 | 33/36 | 34/36 | 39/33 | 38/33 | 34/36 | 17, 12 | – |
+| every night | X∗ / N∗ | nearest cell | 146 | 32/35 | 32/35 | 34/33 | 37/32 | 31/36 | 13, 9 | – |
+| every night | X∗ / H∗ | rule's cell | 146 | 39/31 | 40/31 | 36/36 | 38/34 | 40/32 | 18, 12 | – |
+| every night | X∗ / H∗ | nearest cell | 146 | 39/29 | 38/29 | 37/30 | 38/31 | 37/30 | 12, 6 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 28 | 13/15 | 13/15 | 15/13 | 15/13 | 11/17 | 2, 2 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 24 | 14/10 | 14/10 | 16/8 | 12/12 | 14/10 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 28 | 14/14 | 14/14 | 17/11 | 15/13 | 14/14 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 24 | 14/10 | 14/10 | 16/8 | 17/7 | 14/10 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 28 | 17/11 | 18/10 | 13/15 | 15/13 | 18/10 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 24 | 11/13 | 10/14 | 9/15 | 12/12 | 10/14 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 146 | 4.3 | H∗ 3.6, -0.7, 1.6, +0.69; N∗ 3.3, -1.0, 1.5, +0.73; X∗ 3.5, -0.8, 1.5, +0.72 |
+| every night | nearest cell | 146 | 4.3 | H∗ 3.2, -1.1, 1.8, +0.70; N∗ 3.1, -1.2, 1.5, +0.75; X∗ 3.1, -1.2, 1.5, +0.73 |
+| either says 3"+ overnight | rule's cell | 28 | 7.4 | H∗ 7.2, -0.2, 1.9, +0.59; N∗ 6.0, -1.4, 2.1, +0.70; X∗ 6.6, -0.8, 1.9, +0.71 |
+| either says 3"+ overnight | nearest cell | 24 | 8.0 | H∗ 6.7, -1.3, 2.3, +0.56; N∗ 5.9, -2.1, 2.1, +0.70; X∗ 6.3, -1.7, 1.7, +0.71 |
+| either says 6"+ overnight | rule's cell | 4 | – | – |
+| either says 6"+ overnight | nearest cell | 3 | – | – |
+
+### Afternoon snow (a description: of all nights, those with 0.5"+ in D's 18Z to 00Z part, 11 am to 5 pm MST: a six-hour total, not snow at 5 pm itself)
+
+#### Afternoon snow: Alta-Collins (stake) snow
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 175 (175) | H∗ 43%, N∗ 50%, tie 7% | 99 (39 / 38) | 1 | 2022-23 11/10 (56; 27); 2023-24 9/11 (49; 25); 2024-25 10/9 (38; 25); 2025-26 9/8 (32; 22) | description |
+| every night | H∗ against N∗ | nearest cell | 175 (175) | H∗ 44%, N∗ 49%, tie 7% | 100 (41 / 39) | 0.911 | 2022-23 13/8 (56; 27); 2023-24 7/13 (49; 25); 2024-25 13/9 (38; 26); 2025-26 8/9 (32; 22) | description |
+| every night | X∗ against N∗ | rule's cell | 175 (175) | X∗ 44%, N∗ 49%, tie 7% | 99 (39 / 37) | 0.909 | 2022-23 11/10 (56; 27); 2023-24 9/11 (49; 25); 2024-25 10/9 (38; 25); 2025-26 9/7 (32; 22) | description |
+| every night | X∗ against N∗ | nearest cell | 175 (175) | X∗ 46%, N∗ 46%, tie 7% | 100 (44 / 35) | 0.368 | 2022-23 14/7 (56; 27); 2023-24 8/12 (49; 25); 2024-25 13/8 (38; 26); 2025-26 9/8 (32; 22) | description |
+| every night | X∗ against H∗ | rule's cell | 175 (175) | X∗ 54%, H∗ 39%, tie 7% | 99 (45 / 34) | 0.26 | 2022-23 11/10 (56; 27); 2023-24 12/8 (49; 25); 2024-25 11/10 (38; 25); 2025-26 11/6 (32; 22) | description |
+| every night | X∗ against H∗ | nearest cell | 175 (175) | X∗ 52%, H∗ 41%, tie 7% | 100 (44 / 36) | 0.434 | 2022-23 9/12 (56; 27); 2023-24 13/7 (49; 25); 2024-25 11/11 (38; 26); 2025-26 11/6 (32; 22) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 82 (82) | H∗ 50%, N∗ 50%, tie 0% | 58 (27 / 24) | 0.78 | 2022-23 7/8 (27; 18); 2023-24 6/6 (22; 13); 2024-25 8/4 (20; 15); 2025-26 6/6 (13; 12) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 81 (81) | H∗ 53%, N∗ 47%, tie 0% | 57 (28 / 23) | 0.576 | 2022-23 8/7 (27; 18); 2023-24 6/6 (21; 12); 2024-25 8/4 (20; 15); 2025-26 6/6 (13; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 82 (82) | X∗ 51%, N∗ 49%, tie 0% | 58 (27 / 24) | 0.78 | 2022-23 7/8 (27; 18); 2023-24 6/6 (22; 13); 2024-25 8/4 (20; 15); 2025-26 6/6 (13; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 81 (81) | X∗ 56%, N∗ 44%, tie 0% | 57 (30 / 21) | 0.262 | 2022-23 8/7 (27; 18); 2023-24 7/5 (21; 12); 2024-25 9/3 (20; 15); 2025-26 6/6 (13; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 82 (82) | X∗ 56%, H∗ 44%, tie 0% | 58 (29 / 22) | 0.401 | 2022-23 8/7 (27; 18); 2023-24 7/5 (22; 13); 2024-25 6/6 (20; 15); 2025-26 8/4 (13; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 81 (81) | X∗ 51%, H∗ 49%, tie 0% | 57 (26 / 25) | 1 | 2022-23 7/8 (27; 18); 2023-24 6/6 (21; 12); 2024-25 5/7 (20; 15); 2025-26 8/4 (13; 12) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 50 (50) | H∗ 60%, N∗ 40%, tie 0% | 38 (21 / 13) | 0.229 | 2022-23 6/6 (19; 15); 2023-24 4/2 (11; 6); 2024-25 7/1 (12; 9); 2025-26 4/4 (8; 8) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 50 (50) | H∗ 62%, N∗ 38%, tie 0% | 37 (20 / 12) | 0.215 | 2022-23 6/6 (20; 15); 2023-24 3/2 (11; 6); 2024-25 7/1 (12; 9); 2025-26 4/3 (7; 7) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 50 (50) | X∗ 62%, N∗ 38%, tie 0% | 38 (21 / 12) | 0.163 | 2022-23 6/6 (19; 15); 2023-24 4/1 (11; 6); 2024-25 7/1 (12; 9); 2025-26 4/4 (8; 8) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 50 (50) | X∗ 66%, N∗ 34%, tie 0% | 37 (22 / 10) | 0.0501 | 2022-23 6/6 (20; 15); 2023-24 4/1 (11; 6); 2024-25 8/0 (12; 9); 2025-26 4/3 (7; 7) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 50 (50) | X∗ 46%, H∗ 54%, tie 0% | 38 (16 / 18) | 0.864 | 2022-23 6/6 (19; 15); 2023-24 3/3 (11; 6); 2024-25 2/6 (12; 9); 2025-26 5/3 (8; 8) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 50 (50) | X∗ 40%, H∗ 60%, tie 0% | 37 (13 / 19) | 0.377 | 2022-23 6/6 (20; 15); 2023-24 2/3 (11; 6); 2024-25 1/7 (12; 9); 2025-26 4/3 (7; 7) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 175 | +5.3 | 2.8, 4.2, 3.5 | 14% |
+| every night | nearest cell | 175 | +5.3 | 2.6, 4.2, 3.4 | 12% |
+| either says 3"+ overnight | rule's cell | 82 | +7.3 | 5.4, 8.1, 6.7 | 5% |
+| either says 3"+ overnight | nearest cell | 81 | +7.4 | 5.0, 8.1, 6.6 | 5% |
+| either says 6"+ overnight | rule's cell | 50 | +7.4 | 7.1, 10.5, 8.8 | 6% |
+| either says 6"+ overnight | nearest cell | 50 | +8.0 | 6.5, 10.5, 8.5 | 6% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 2.19", median 1.45"; |O_H − O_N| 1.89", 1.01"; nearest cell: |D_H − D_N| mean 2.36", median 1.51"; |O_H − O_N| 2.06", 1.06").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 175 | 39/38 | 33/46 | 43/34 | 32/48 | 40/37 | 29, 21 | – |
+| every night | H∗ / N∗ | nearest cell | 175 | 41/39 | 35/47 | 43/37 | 33/47 | 44/34 | 31, 23 | – |
+| every night | X∗ / N∗ | rule's cell | 175 | 39/37 | 33/45 | 43/34 | 36/41 | 44/31 | 30, 21 | – |
+| every night | X∗ / N∗ | nearest cell | 175 | 44/35 | 38/45 | 45/34 | 39/41 | 50/29 | 33, 25 | – |
+| every night | X∗ / H∗ | rule's cell | 175 | 45/34 | 53/27 | 41/37 | 51/29 | 42/34 | 27, 19 | – |
+| every night | X∗ / H∗ | nearest cell | 175 | 44/36 | 50/33 | 42/37 | 51/29 | 41/37 | 30, 21 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 82 | 27/24 | 24/27 | 30/20 | 24/27 | 27/24 | 11, 8 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 81 | 28/23 | 25/26 | 30/19 | 26/25 | 30/20 | 12, 9 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 82 | 27/24 | 24/27 | 30/20 | 29/23 | 29/19 | 13, 8 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 81 | 30/21 | 27/24 | 33/16 | 31/20 | 33/17 | 13, 9 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 82 | 29/22 | 33/19 | 26/24 | 30/21 | 28/23 | 14, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 81 | 26/25 | 30/22 | 25/26 | 28/22 | 26/25 | 13, 8 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 50 | 21/13 | 19/15 | 23/11 | 19/15 | 21/12 | 6, 4 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 50 | 20/12 | 18/15 | 21/11 | 19/13 | 23/10 | 7, 6 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 50 | 21/12 | 19/15 | 23/10 | 22/12 | 24/10 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 50 | 22/10 | 20/13 | 25/8 | 22/10 | 24/9 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 50 | 16/18 | 19/15 | 16/18 | 18/16 | 14/20 | 9, 7 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 50 | 13/19 | 17/15 | 14/18 | 16/16 | 13/19 | 9, 8 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 175 | 9.8 | H∗ 7.3, -2.5, 2.9, +0.74; N∗ 8.8, -1.0, 3.1, +0.69; X∗ 8.0, -1.8, 2.7, +0.72 |
+| every night | nearest cell | 175 | 9.8 | H∗ 7.0, -2.8, 2.9, +0.77; N∗ 8.7, -1.1, 3.0, +0.70; X∗ 7.9, -1.9, 2.7, +0.74 |
+| either says 3"+ overnight | rule's cell | 82 | 12.6 | H∗ 10.7, -1.9, 3.4, +0.55; N∗ 13.4, +0.8, 4.0, +0.48; X∗ 12.1, -0.5, 3.5, +0.53 |
+| either says 3"+ overnight | nearest cell | 81 | 12.6 | H∗ 10.3, -2.4, 3.3, +0.58; N∗ 13.4, +0.7, 4.1, +0.49; X∗ 11.8, -0.8, 3.3, +0.56 |
+| either says 6"+ overnight | rule's cell | 50 | 12.8 | H∗ 12.4, -0.3, 3.3, +0.45; N∗ 15.8, +3.1, 4.6, +0.38; X∗ 14.1, +1.4, 4.1, +0.44 |
+| either says 6"+ overnight | nearest cell | 50 | 13.2 | H∗ 11.7, -1.5, 3.3, +0.42; N∗ 15.7, +2.5, 4.6, +0.31; X∗ 13.7, +0.5, 3.4, +0.43 |
+
+#### Afternoon snow: Jackson Hole
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 175 (42) | H∗ 55%, N∗ 43%, tie 1% | 95 (46 / 39) | 0.515 | 2022-23 10/10 (51; 25); 2023-24 14/8 (43; 24); 2024-25 8/14 (44; 24); 2025-26 14/7 (37; 22) | description |
+| every night | H∗ against N∗ | nearest cell | 175 (42) | H∗ 55%, N∗ 42%, tie 3% | 95 (43 / 32) | 0.248 | 2022-23 9/9 (51; 25); 2023-24 13/7 (43; 24); 2024-25 6/11 (44; 24); 2025-26 15/5 (37; 22) | description |
+| every night | X∗ against N∗ | rule's cell | 175 (42) | X∗ 61%, N∗ 38%, tie 1% | 95 (51 / 34) | 0.0821 | 2022-23 11/8 (51; 25); 2023-24 14/8 (43; 24); 2024-25 9/13 (44; 24); 2025-26 17/5 (37; 22) | description |
+| every night | X∗ against N∗ | nearest cell | 175 (42) | X∗ 58%, N∗ 39%, tie 3% | 95 (47 / 30) | 0.0675 | 2022-23 9/9 (51; 25); 2023-24 14/6 (43; 24); 2024-25 8/11 (44; 24); 2025-26 16/4 (37; 22) | description |
+| every night | X∗ against H∗ | rule's cell | 175 (42) | X∗ 49%, H∗ 50%, tie 1% | 95 (44 / 41) | 0.828 | 2022-23 10/10 (51; 25); 2023-24 11/12 (43; 24); 2024-25 14/7 (44; 24); 2025-26 9/12 (37; 22) | description |
+| every night | X∗ against H∗ | nearest cell | 175 (42) | X∗ 46%, H∗ 51%, tie 3% | 95 (35 / 41) | 0.567 | 2022-23 9/9 (51; 25); 2023-24 8/12 (43; 24); 2024-25 12/6 (44; 24); 2025-26 6/14 (37; 22) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 64 (9) | H∗ 66%, N∗ 34%, tie 0% | 45 (26 / 14) | 0.0807 | 2022-23 9/5 (19; 15); 2023-24 6/2 (15; 10); 2024-25 4/3 (16; 9); 2025-26 7/4 (14; 11) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 58 (7) | H∗ 69%, N∗ 31%, tie 0% | 40 (23 / 8) | 0.0107 | 2022-23 9/4 (19; 15); 2023-24 4/0 (12; 8); 2024-25 4/2 (16; 9); 2025-26 6/2 (11; 8) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 64 (9) | X∗ 72%, N∗ 28%, tie 0% | 45 (29 / 11) | 0.00643 | 2022-23 10/4 (19; 15); 2023-24 6/2 (15; 10); 2024-25 4/3 (16; 9); 2025-26 9/2 (14; 11) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 58 (7) | X∗ 72%, N∗ 28%, tie 0% | 40 (25 / 7) | 0.0021 | 2022-23 9/4 (19; 15); 2023-24 4/0 (12; 8); 2024-25 5/2 (16; 9); 2025-26 7/1 (11; 8) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 64 (9) | X∗ 41%, H∗ 59%, tie 0% | 45 (16 / 23) | 0.337 | 2022-23 5/9 (19; 15); 2023-24 2/6 (15; 10); 2024-25 3/3 (16; 9); 2025-26 6/5 (14; 11) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 58 (7) | X∗ 38%, H∗ 62%, tie 0% | 40 (11 / 21) | 0.11 | 2022-23 4/9 (19; 15); 2023-24 0/4 (12; 8); 2024-25 4/3 (16; 9); 2025-26 3/5 (11; 8) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 27 (2) | H∗ 74%, N∗ 26%, tie 0% | 22 (15 / 5) | 0.0414 | 2022-23 4/2 (7; 6) x; 2023-24 3/0 (5; 4) x; 2024-25 5/2 (10; 8); 2025-26 3/1 (5; 4) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 25 (1) | H∗ 80%, N∗ 20%, tie 0% | 20 (15 / 2) | 0.00235 | 2022-23 4/1 (6; 5) x; 2023-24 4/0 (6; 5) x; 2024-25 4/1 (9; 7) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 27 (2) | X∗ 78%, N∗ 22%, tie 0% | 22 (16 / 4) | 0.0118 | 2022-23 5/1 (7; 6) x; 2023-24 3/0 (5; 4) x; 2024-25 5/2 (10; 8); 2025-26 3/1 (5; 4) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 25 (1) | X∗ 84%, N∗ 16%, tie 0% | 20 (16 / 2) | 0.00131 | 2022-23 4/1 (6; 5) x; 2023-24 4/0 (6; 5) x; 2024-25 5/1 (9; 7) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 27 (2) | X∗ 33%, H∗ 67%, tie 0% | 22 (6 / 13) | 0.167 | 2022-23 2/4 (7; 6) x; 2023-24 0/3 (5; 4) x; 2024-25 2/4 (10; 8); 2025-26 2/2 (5; 4) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 25 (1) | X∗ 28%, H∗ 72%, tie 0% | 20 (4 / 13) | 0.049 | 2022-23 1/4 (6; 5) x; 2023-24 0/4 (6; 5) x; 2024-25 3/2 (9; 7) x; 2025-26 (4; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 175 | +3.4 | 2.4, 2.3, 2.4 | 17% |
+| every night | nearest cell | 175 | +3.6 | 2.2, 2.3, 2.2 | 15% |
+| either says 3"+ overnight | rule's cell | 64 | +5.8 | 5.3, 5.0, 5.1 | 3% |
+| either says 3"+ overnight | nearest cell | 58 | +6.3 | 5.0, 5.3, 5.2 | 2% |
+| either says 6"+ overnight | rule's cell | 27 | +6.9 | 7.8, 6.9, 7.4 | 4% |
+| either says 6"+ overnight | nearest cell | 25 | +7.4 | 7.3, 7.3, 7.3 | 4% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.85", median 1.37"; |O_H − O_N| 1.18", 0.80"; nearest cell: |D_H − D_N| mean 1.56", median 1.15"; |O_H − O_N| 1.01", 0.62").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 175 | 46/39 | 45/37 | 50/33 | 46/37 | 49/35 | 49, 32 | – |
+| every night | H∗ / N∗ | nearest cell | 175 | 43/32 | 47/32 | 44/30 | 40/35 | 52/28 | 40, 26 | – |
+| every night | X∗ / N∗ | rule's cell | 175 | 51/34 | 50/34 | 51/31 | 49/34 | 52/30 | 42, 28 | – |
+| every night | X∗ / N∗ | nearest cell | 175 | 47/30 | 49/29 | 46/29 | 44/32 | 52/27 | 33, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 175 | 44/41 | 38/45 | 36/47 | 40/42 | 37/47 | 47, 29 | – |
+| every night | X∗ / H∗ | nearest cell | 175 | 35/41 | 36/44 | 31/41 | 38/35 | 31/49 | 40, 27 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 64 | 26/14 | 23/15 | 29/12 | 22/17 | 26/14 | 14, 12 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 58 | 23/8 | 20/10 | 27/7 | 19/13 | 25/8 | 11, 9 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 64 | 29/11 | 28/12 | 32/9 | 28/12 | 31/11 | 10, 9 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 58 | 25/7 | 23/9 | 27/6 | 24/10 | 26/8 | 8, 7 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 64 | 16/23 | 15/23 | 15/26 | 18/20 | 16/24 | 12, 11 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 58 | 11/21 | 13/17 | 8/24 | 14/19 | 10/22 | 12, 11 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 27 | 15/5 | 13/6 | 14/7 | 14/6 | 14/6 | 6, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 25 | 15/2 | 14/3 | 15/4 | 14/4 | 16/2 | 4, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 27 | 16/4 | 17/3 | 16/4 | 15/5 | 18/3 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 25 | 16/2 | 15/3 | 15/3 | 15/3 | 16/2 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 27 | 6/13 | 6/13 | 7/14 | 7/13 | 7/13 | 6, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 25 | 4/13 | 5/12 | 4/14 | 4/14 | 3/14 | 5, 5 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 175 | 7.0 | H∗ 6.0, -1.0, 1.7, +0.69; N∗ 5.9, -1.1, 2.0, +0.69; X∗ 5.9, -1.1, 1.8, +0.70 |
+| every night | nearest cell | 175 | 7.0 | H∗ 5.6, -1.5, 1.7, +0.72; N∗ 5.7, -1.3, 2.1, +0.70; X∗ 5.6, -1.4, 1.8, +0.72 |
+| either says 3"+ overnight | rule's cell | 64 | 10.0 | H∗ 9.5, -0.5, 2.2, +0.68; N∗ 9.1, -0.9, 2.9, +0.59; X∗ 9.3, -0.7, 2.1, +0.66 |
+| either says 3"+ overnight | nearest cell | 58 | 10.5 | H∗ 9.3, -1.2, 2.1, +0.68; N∗ 9.6, -0.9, 3.2, +0.49; X∗ 9.5, -1.1, 2.3, +0.61 |
+| either says 6"+ overnight | rule's cell | 27 | 11.2 | H∗ 12.1, +0.9, 2.2, +0.74; N∗ 11.2, +0.0, 3.4, +0.45; X∗ 11.6, +0.5, 2.2, +0.66 |
+| either says 6"+ overnight | nearest cell | 25 | 11.7 | H∗ 11.5, -0.2, 2.2, +0.71; N∗ 11.5, -0.1, 4.1, +0.35; X∗ 11.5, -0.1, 3.0, +0.57 |
+
+#### Afternoon snow: Steamboat
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 167 (29) | H∗ 61%, N∗ 37%, tie 2% | 96 (54 / 27) | 0.0036 | 2022-23 15/8 (58; 28); 2023-24 8/11 (42; 22); 2024-25 18/5 (44; 28); 2025-26 13/3 (23; 18) | description |
+| every night | H∗ against N∗ | nearest cell | 167 (29) | H∗ 60%, N∗ 37%, tie 2% | 96 (54 / 29) | 0.00804 | 2022-23 13/11 (58; 28); 2023-24 9/10 (42; 22); 2024-25 19/4 (44; 28); 2025-26 13/4 (23; 18) | description |
+| every night | X∗ against N∗ | rule's cell | 167 (29) | X∗ 65%, N∗ 32%, tie 2% | 96 (59 / 23) | 8.72e-05 | 2022-23 15/7 (58; 28); 2023-24 11/9 (42; 22); 2024-25 19/5 (44; 28); 2025-26 14/2 (23; 18) | description |
+| every night | X∗ against N∗ | nearest cell | 167 (29) | X∗ 66%, N∗ 32%, tie 2% | 96 (60 / 25) | 0.000187 | 2022-23 15/8 (58; 28); 2023-24 11/10 (42; 22); 2024-25 20/4 (44; 28); 2025-26 14/3 (23; 18) | description |
+| every night | X∗ against H∗ | rule's cell | 167 (29) | X∗ 42%, H∗ 56%, tie 2% | 96 (32 / 49) | 0.0748 | 2022-23 10/14 (58; 28); 2023-24 12/6 (42; 22); 2024-25 6/17 (44; 28); 2025-26 4/12 (23; 18) | description |
+| every night | X∗ against H∗ | nearest cell | 167 (29) | X∗ 45%, H∗ 53%, tie 2% | 96 (39 / 45) | 0.586 | 2022-23 12/12 (58; 28); 2023-24 16/4 (42; 22); 2024-25 6/17 (44; 28); 2025-26 5/12 (23; 18) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 69 (9) | H∗ 70%, N∗ 30%, tie 0% | 47 (31 / 13) | 0.00956 | 2022-23 10/7 (26; 18); 2023-24 6/5 (19; 12); 2024-25 9/1 (15; 10); 2025-26 6/0 (9; 7) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 68 (9) | H∗ 65%, N∗ 35%, tie 0% | 47 (29 / 16) | 0.0725 | 2022-23 8/9 (26; 18); 2023-24 6/5 (19; 12); 2024-25 9/1 (15; 10); 2025-26 6/1 (8; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 69 (9) | X∗ 74%, N∗ 26%, tie 0% | 47 (33 / 12) | 0.00246 | 2022-23 10/7 (26; 18); 2023-24 8/4 (19; 12); 2024-25 9/1 (15; 10); 2025-26 6/0 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 68 (9) | X∗ 72%, N∗ 28%, tie 0% | 47 (33 / 13) | 0.00453 | 2022-23 10/7 (26; 18); 2023-24 8/4 (19; 12); 2024-25 9/1 (15; 10); 2025-26 6/1 (8; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 69 (9) | X∗ 38%, H∗ 62%, tie 0% | 47 (16 / 26) | 0.164 | 2022-23 9/8 (26; 18); 2023-24 6/3 (19; 12); 2024-25 1/9 (15; 10); 2025-26 0/6 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 68 (9) | X∗ 46%, H∗ 54%, tie 0% | 47 (19 / 24) | 0.542 | 2022-23 9/8 (26; 18); 2023-24 7/2 (19; 12); 2024-25 2/8 (15; 10); 2025-26 1/6 (8; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 32 (3) | H∗ 56%, N∗ 44%, tie 0% | 23 (11 / 11) | 1 | 2022-23 2/7 (11; 9); 2023-24 2/3 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 31 (3) | H∗ 65%, N∗ 35%, tie 0% | 22 (13 / 8) | 0.383 | 2022-23 4/5 (11; 9); 2023-24 2/3 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (3; 2) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 32 (3) | X∗ 66%, N∗ 34%, tie 0% | 23 (13 / 10) | 0.678 | 2022-23 2/7 (11; 9); 2023-24 4/2 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 31 (3) | X∗ 74%, N∗ 26%, tie 0% | 22 (15 / 7) | 0.134 | 2022-23 4/5 (11; 9); 2023-24 4/2 (9; 6) x; 2024-25 5/0 (8; 5) x; 2025-26 (3; 2) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 32 (3) | X∗ 47%, H∗ 53%, tie 0% | 23 (12 / 10) | 0.832 | 2022-23 7/2 (11; 9); 2023-24 4/1 (9; 6) x; 2024-25 0/5 (8; 5) x; 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 31 (3) | X∗ 45%, H∗ 55%, tie 0% | 22 (9 / 12) | 0.664 | 2022-23 5/4 (11; 9); 2023-24 4/1 (9; 6) x; 2024-25 0/5 (8; 5) x; 2025-26 (3; 2) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 167 | +1.9 | 2.3, 3.3, 2.8 | 28% |
+| every night | nearest cell | 167 | +2.1 | 2.1, 3.3, 2.7 | 24% |
+| either says 3"+ overnight | rule's cell | 69 | +3.3 | 4.9, 6.2, 5.5 | 10% |
+| either says 3"+ overnight | nearest cell | 68 | +3.5 | 4.4, 6.2, 5.3 | 9% |
+| either says 6"+ overnight | rule's cell | 32 | +3.3 | 7.3, 8.5, 7.9 | 9% |
+| either says 6"+ overnight | nearest cell | 31 | +3.6 | 6.6, 8.6, 7.6 | 6% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.61", median 1.19"; |O_H − O_N| 1.40", 1.15"; nearest cell: |D_H − D_N| mean 1.87", median 1.42"; |O_H − O_N| 1.51", 1.19").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 167 | 54/27 | 47/33 | 55/29 | 44/38 | 59/22 | 34, 24 | – |
+| every night | H∗ / N∗ | nearest cell | 167 | 54/29 | 40/43 | 56/28 | 43/42 | 60/23 | 42, 33 | – |
+| every night | X∗ / N∗ | rule's cell | 167 | 59/23 | 53/30 | 58/27 | 47/35 | 61/22 | 30, 20 | – |
+| every night | X∗ / N∗ | nearest cell | 167 | 60/25 | 47/39 | 60/25 | 50/36 | 61/22 | 39, 29 | – |
+| every night | X∗ / H∗ | rule's cell | 167 | 32/49 | 40/40 | 33/52 | 44/37 | 25/57 | 40, 29 | – |
+| every night | X∗ / H∗ | nearest cell | 167 | 39/45 | 51/34 | 34/51 | 51/37 | 26/55 | 48, 36 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 69 | 31/13 | 27/16 | 32/12 | 23/20 | 32/13 | 7, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 68 | 29/16 | 23/21 | 33/12 | 24/19 | 34/12 | 13, 12 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 69 | 33/12 | 31/14 | 33/11 | 26/18 | 33/13 | 5, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 68 | 33/13 | 27/18 | 35/10 | 28/18 | 35/11 | 11, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 69 | 16/26 | 20/22 | 15/30 | 23/20 | 14/30 | 14, 13 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 68 | 19/24 | 24/20 | 17/27 | 25/19 | 12/32 | 16, 13 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 32 | 11/11 | 10/12 | 13/9 | 9/13 | 12/10 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 31 | 13/8 | 14/8 | 15/6 | 13/8 | 15/7 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 32 | 13/10 | 12/11 | 13/9 | 10/12 | 13/10 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 31 | 15/7 | 15/7 | 16/5 | 14/8 | 16/6 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 32 | 12/10 | 12/10 | 10/12 | 13/9 | 11/11 | 3, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 31 | 9/12 | 9/12 | 9/12 | 10/11 | 7/14 | 6, 4 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 167 | 5.5 | H∗ 6.0, +0.5, 1.5, +0.73; N∗ 6.9, +1.4, 2.2, +0.71; X∗ 6.4, +0.9, 1.8, +0.73 |
+| every night | nearest cell | 167 | 5.5 | H∗ 5.5, +0.0, 1.5, +0.75; N∗ 6.7, +1.2, 2.2, +0.71; X∗ 6.1, +0.6, 1.7, +0.74 |
+| either says 3"+ overnight | rule's cell | 69 | 7.6 | H∗ 9.2, +1.6, 2.4, +0.59; N∗ 10.5, +2.9, 3.3, +0.51; X∗ 9.8, +2.3, 2.8, +0.57 |
+| either says 3"+ overnight | nearest cell | 68 | 7.6 | H∗ 8.5, +0.9, 1.9, +0.64; N∗ 10.3, +2.7, 3.1, +0.54; X∗ 9.4, +1.8, 2.6, +0.60 |
+| either says 6"+ overnight | rule's cell | 32 | 8.4 | H∗ 12.3, +3.9, 3.5, +0.71; N∗ 13.5, +5.1, 4.9, +0.65; X∗ 12.9, +4.5, 4.3, +0.71 |
+| either says 6"+ overnight | nearest cell | 31 | 8.5 | H∗ 11.5, +3.0, 2.6, +0.70; N∗ 13.5, +5.0, 4.7, +0.62; X∗ 12.5, +4.0, 3.9, +0.69 |
+
+#### Afternoon snow: Arapahoe Basin
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 128 (35) | H∗ 37%, N∗ 54%, tie 9% | 93 (31 / 49) | 0.0567 | 2022-23 9/16 (36; 28); 2023-24 6/13 (29; 22); 2024-25 7/11 (36; 23); 2025-26 9/9 (27; 20) | description |
+| every night | H∗ against N∗ | nearest cell | 128 (35) | H∗ 39%, N∗ 52%, tie 9% | 96 (34 / 48) | 0.151 | 2022-23 10/15 (36; 28); 2023-24 10/10 (29; 22); 2024-25 5/15 (36; 25); 2025-26 9/8 (27; 21) | description |
+| every night | X∗ against N∗ | rule's cell | 128 (35) | X∗ 39%, N∗ 52%, tie 9% | 93 (34 / 46) | 0.219 | 2022-23 10/15 (36; 28); 2023-24 8/11 (29; 22); 2024-25 7/11 (36; 23); 2025-26 9/9 (27; 20) | description |
+| every night | X∗ against N∗ | nearest cell | 128 (35) | X∗ 43%, N∗ 48%, tie 9% | 96 (39 / 46) | 0.515 | 2022-23 11/15 (36; 28); 2023-24 12/9 (29; 22); 2024-25 6/14 (36; 25); 2025-26 10/8 (27; 21) | description |
+| every night | X∗ against H∗ | rule's cell | 128 (35) | X∗ 57%, H∗ 34%, tie 9% | 93 (52 / 28) | 0.00968 | 2022-23 17/8 (36; 28); 2023-24 14/6 (29; 22); 2024-25 12/6 (36; 23); 2025-26 9/8 (27; 20) | description |
+| every night | X∗ against H∗ | nearest cell | 128 (35) | X∗ 54%, H∗ 37%, tie 9% | 96 (51 / 32) | 0.0475 | 2022-23 17/9 (36; 28); 2023-24 11/9 (29; 22); 2024-25 15/5 (36; 25); 2025-26 8/9 (27; 21) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 29 (5) | H∗ 55%, N∗ 45%, tie 0% | 28 (15 / 12) | 0.701 | 2022-23 (4; 4) x; 2023-24 4/6 (10; 10); 2024-25 4/2 (8; 7) x; 2025-26 5/2 (7; 7) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 27 (5) | H∗ 56%, N∗ 44%, tie 0% | 27 (15 / 12) | 0.701 | 2022-23 (4; 4) x; 2023-24 6/4 (10; 10); 2024-25 4/3 (7; 7) x; 2025-26 4/2 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 29 (5) | X∗ 62%, N∗ 38%, tie 0% | 28 (17 / 10) | 0.248 | 2022-23 (4; 4) x; 2023-24 6/4 (10; 10); 2024-25 4/2 (8; 7) x; 2025-26 5/2 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 27 (5) | X∗ 59%, N∗ 41%, tie 0% | 27 (16 / 11) | 0.442 | 2022-23 (4; 4) x; 2023-24 7/3 (10; 10); 2024-25 4/3 (7; 7) x; 2025-26 4/2 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 29 (5) | X∗ 55%, H∗ 45%, tie 0% | 28 (15 / 12) | 0.701 | 2022-23 (4; 4) x; 2023-24 7/3 (10; 10); 2024-25 3/3 (8; 7) x; 2025-26 2/5 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 27 (5) | X∗ 48%, H∗ 52%, tie 0% | 27 (13 / 14) | 1 | 2022-23 (4; 4) x; 2023-24 5/5 (10; 10); 2024-25 3/4 (7; 7) x; 2025-26 2/4 (6; 6) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 8 thin (1) | H∗ 75%, N∗ 25%, tie 0% | 8 (6 / 2) | 0.289 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 7 thin (1) | H∗ 86%, N∗ 14%, tie 0% | 7 (6 / 1) | 0.125 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 8 thin (1) | X∗ 88%, N∗ 12%, tie 0% | 8 (7 / 1) | 0.0703 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 7 thin (1) | X∗ 86%, N∗ 14%, tie 0% | 7 (6 / 1) | 0.125 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 8 thin (1) | X∗ 50%, H∗ 50%, tie 0% | 8 (4 / 4) | 1 | 2022-23 (1; 1) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 7 thin (1) | X∗ 29%, H∗ 71%, tie 0% | 7 (2 / 5) | 0.453 | 2022-23 (0; 0) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 128 | +1.1 | 1.7, 1.4, 1.6 | 41% |
+| every night | nearest cell | 128 | +1.3 | 1.5, 1.4, 1.5 | 39% |
+| either says 3"+ overnight | rule's cell | 29 | +3.9 | 5.3, 4.1, 4.7 | 3% |
+| either says 3"+ overnight | nearest cell | 27 | +4.1 | 4.7, 4.3, 4.5 | 4% |
+| either says 6"+ overnight | rule's cell | 8 | – | – | – |
+| either says 6"+ overnight | nearest cell | 7 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.21", median 1.01"; |O_H − O_N| 0.74", 0.45"; nearest cell: |D_H − D_N| mean 1.00", median 0.80"; |O_H − O_N| 0.66", 0.33").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 128 | 31/49 | 28/51 | 38/42 | 34/42 | 30/51 | 21, 20 | – |
+| every night | H∗ / N∗ | nearest cell | 128 | 34/48 | 32/50 | 40/43 | 36/45 | 31/52 | 20, 19 | – |
+| every night | X∗ / N∗ | rule's cell | 128 | 34/46 | 34/45 | 41/38 | 37/41 | 34/46 | 23, 20 | – |
+| every night | X∗ / N∗ | nearest cell | 128 | 39/46 | 34/49 | 43/41 | 41/42 | 33/50 | 20, 18 | – |
+| every night | X∗ / H∗ | rule's cell | 128 | 52/28 | 55/23 | 48/32 | 44/33 | 53/28 | 21, 20 | – |
+| every night | X∗ / H∗ | nearest cell | 128 | 51/32 | 52/31 | 50/30 | 48/33 | 53/30 | 20, 19 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 29 | 15/12 | 15/12 | 14/13 | 16/11 | 11/16 | 3, 3 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 27 | 15/12 | 15/12 | 15/12 | 16/11 | 13/14 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 29 | 17/10 | 16/11 | 17/10 | 17/10 | 15/12 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 27 | 16/11 | 16/11 | 16/11 | 17/10 | 14/13 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 29 | 15/12 | 15/12 | 15/12 | 12/15 | 17/10 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 27 | 13/14 | 13/14 | 16/11 | 12/15 | 14/13 | 5, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 8 | 6/2 | 6/2 | 5/3 | 7/1 | 5/3 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 7 | 6/1 | 5/2 | 6/1 | 6/1 | 5/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 8 | 7/1 | 6/2 | 7/1 | 7/1 | 6/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 7 | 6/1 | 6/1 | 6/1 | 6/1 | 5/2 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 8 | 4/4 | 2/6 | 3/5 | 2/6 | 4/4 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 7 | 2/5 | 2/5 | 3/4 | 1/6 | 2/5 | 3, 3 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 128 | 3.5 | H∗ 4.1, +0.6, 1.5, +0.68; N∗ 3.8, +0.3, 1.2, +0.67; X∗ 4.0, +0.5, 1.3, +0.69 |
+| every night | nearest cell | 128 | 3.5 | H∗ 3.6, +0.1, 1.3, +0.67; N∗ 3.6, +0.1, 1.2, +0.68; X∗ 3.6, +0.1, 1.2, +0.69 |
+| either says 3"+ overnight | rule's cell | 29 | 6.8 | H∗ 8.1, +1.4, 2.2, +0.67; N∗ 7.0, +0.2, 1.9, +0.55; X∗ 7.6, +0.8, 1.7, +0.66 |
+| either says 3"+ overnight | nearest cell | 27 | 6.4 | H∗ 7.1, +0.7, 1.9, +0.64; N∗ 6.6, +0.2, 2.1, +0.50; X∗ 6.9, +0.5, 1.6, +0.59 |
+| either says 6"+ overnight | rule's cell | 8 | – | – |
+| either says 6"+ overnight | nearest cell | 7 | – | – |
+
+#### Afternoon snow: Copper Mountain
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 128 (32) | H∗ 50%, N∗ 45%, tie 5% | 88 (40 / 35) | 0.644 | 2022-23 18/8 (41; 29); 2023-24 10/8 (32; 21); 2024-25 6/12 (30; 21); 2025-26 6/7 (25; 17) | description |
+| every night | H∗ against N∗ | nearest cell | 128 (32) | H∗ 52%, N∗ 43%, tie 5% | 88 (43 / 30) | 0.16 | 2022-23 18/6 (41; 29); 2023-24 9/10 (32; 21); 2024-25 9/9 (30; 21); 2025-26 7/5 (25; 17) | description |
+| every night | X∗ against N∗ | rule's cell | 128 (32) | X∗ 55%, N∗ 39%, tie 5% | 88 (46 / 29) | 0.0639 | 2022-23 19/6 (41; 29); 2023-24 11/7 (32; 21); 2024-25 9/10 (30; 21); 2025-26 7/6 (25; 17) | description |
+| every night | X∗ against N∗ | nearest cell | 128 (32) | X∗ 54%, N∗ 41%, tie 5% | 88 (46 / 27) | 0.0344 | 2022-23 19/5 (41; 29); 2023-24 11/8 (32; 21); 2024-25 9/9 (30; 21); 2025-26 7/5 (25; 17) | description |
+| every night | X∗ against H∗ | rule's cell | 128 (32) | X∗ 47%, H∗ 48%, tie 5% | 88 (36 / 40) | 0.731 | 2022-23 8/18 (41; 29); 2023-24 8/10 (32; 21); 2024-25 12/6 (30; 21); 2025-26 8/6 (25; 17) | description |
+| every night | X∗ against H∗ | nearest cell | 128 (32) | X∗ 45%, H∗ 49%, tie 5% | 88 (33 / 41) | 0.416 | 2022-23 7/17 (41; 29); 2023-24 10/9 (32; 21); 2024-25 10/8 (30; 21); 2025-26 6/7 (25; 17) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 27 (4) | H∗ 52%, N∗ 48%, tie 0% | 24 (12 / 12) | 1 | 2022-23 (4; 4) x; 2023-24 5/3 (10; 8); 2024-25 4/3 (8; 7) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 27 (4) | H∗ 48%, N∗ 52%, tie 0% | 23 (11 / 11) | 1 | 2022-23 (3; 3) x; 2023-24 3/4 (10; 8); 2024-25 4/3 (9; 7) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 27 (4) | X∗ 59%, N∗ 41%, tie 0% | 24 (14 / 10) | 0.541 | 2022-23 (4; 4) x; 2023-24 6/2 (10; 8); 2024-25 4/3 (8; 7) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 27 (4) | X∗ 56%, N∗ 44%, tie 0% | 23 (13 / 9) | 0.523 | 2022-23 (3; 3) x; 2023-24 5/2 (10; 8); 2024-25 4/3 (9; 7) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 27 (4) | X∗ 52%, H∗ 48%, tie 0% | 24 (13 / 11) | 0.839 | 2022-23 (4; 4) x; 2023-24 4/4 (10; 8); 2024-25 3/4 (8; 7) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 27 (4) | X∗ 52%, H∗ 48%, tie 0% | 23 (11 / 11) | 1 | 2022-23 (3; 3) x; 2023-24 4/3 (10; 8); 2024-25 3/4 (9; 7) x; 2025-26 3/2 (5; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 4 thin (0) | – | 4 | – | 2022-23 (0; 0) x; 2023-24 (1; 1) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 128 | +1.9 | 1.5, 1.4, 1.4 | 24% |
+| every night | nearest cell | 128 | +2.1 | 1.4, 1.4, 1.4 | 20% |
+| either says 3"+ overnight | rule's cell | 27 | +4.6 | 4.2, 3.8, 4.0 | 4% |
+| either says 3"+ overnight | nearest cell | 27 | +4.8 | 3.9, 3.8, 3.9 | 0% |
+| either says 6"+ overnight | rule's cell | 4 | – | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.18", median 0.93"; |O_H − O_N| 0.67", 0.34"; nearest cell: |D_H − D_N| mean 1.05", median 0.73"; |O_H − O_N| 0.63", 0.32").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 128 | 40/35 | 41/37 | 47/28 | 44/30 | 44/33 | 33, 25 | – |
+| every night | H∗ / N∗ | nearest cell | 128 | 43/30 | 41/34 | 45/26 | 42/30 | 43/31 | 31, 24 | – |
+| every night | X∗ / N∗ | rule's cell | 128 | 46/29 | 42/35 | 48/26 | 46/27 | 47/31 | 29, 22 | – |
+| every night | X∗ / N∗ | nearest cell | 128 | 46/27 | 43/33 | 47/25 | 42/30 | 49/27 | 28, 24 | – |
+| every night | X∗ / H∗ | rule's cell | 128 | 36/40 | 39/38 | 29/45 | 34/41 | 37/41 | 31, 25 | – |
+| every night | X∗ / H∗ | nearest cell | 128 | 33/41 | 36/38 | 29/42 | 31/41 | 33/41 | 31, 24 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 27 | 12/12 | 10/13 | 14/10 | 12/12 | 11/12 | 6, 6 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 27 | 11/11 | 11/11 | 13/9 | 12/10 | 11/11 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 27 | 14/10 | 12/11 | 14/10 | 14/10 | 14/10 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 27 | 13/9 | 11/11 | 13/9 | 12/10 | 13/9 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 27 | 13/11 | 13/10 | 12/12 | 12/12 | 15/8 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 27 | 11/11 | 13/10 | 10/12 | 10/12 | 13/9 | 5, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 128 | 4.2 | H∗ 3.9, -0.4, 1.3, +0.69; N∗ 3.7, -0.5, 1.4, +0.70; X∗ 3.8, -0.5, 1.2, +0.71 |
+| every night | nearest cell | 128 | 4.2 | H∗ 3.6, -0.7, 1.3, +0.69; N∗ 3.6, -0.7, 1.3, +0.70; X∗ 3.6, -0.7, 1.2, +0.70 |
+| either says 3"+ overnight | rule's cell | 27 | 7.4 | H∗ 7.1, -0.3, 1.6, +0.38; N∗ 6.7, -0.8, 2.1, +0.38; X∗ 6.9, -0.5, 2.0, +0.37 |
+| either says 3"+ overnight | nearest cell | 27 | 7.6 | H∗ 6.7, -0.9, 1.9, +0.41; N∗ 6.6, -1.0, 2.1, +0.41; X∗ 6.7, -0.9, 1.8, +0.39 |
+| either says 6"+ overnight | rule's cell | 4 | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – |
+
+#### Afternoon snow: Pool: Colorado
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 423 (96) | H∗ 50%, N∗ 44%, tie 5% | 104 (52 / 34) | 0.0662 | 2022-23 14/5 (135; 28); 2023-24 9/11 (103; 23); 2024-25 16/11 (110; 29); 2025-26 13/7 (75; 24) | description |
+| every night | H∗ against N∗ | nearest cell | 423 (96) | H∗ 51%, N∗ 43%, tie 5% | 107 (51 / 39) | 0.246 | 2022-23 10/10 (135; 28); 2023-24 10/10 (103; 23); 2024-25 17/11 (110; 31); 2025-26 14/8 (75; 25) | description |
+| every night | X∗ against N∗ | rule's cell | 423 (96) | X∗ 54%, N∗ 40%, tie 5% | 104 (55 / 32) | 0.0178 | 2022-23 15/5 (135; 28); 2023-24 11/9 (103; 23); 2024-25 16/11 (110; 29); 2025-26 13/7 (75; 24) | description |
+| every night | X∗ against N∗ | nearest cell | 423 (96) | X∗ 55%, N∗ 39%, tie 5% | 107 (57 / 37) | 0.0495 | 2022-23 14/9 (135; 28); 2023-24 11/9 (103; 23); 2024-25 17/11 (110; 31); 2025-26 15/8 (75; 25) | description |
+| every night | X∗ against H∗ | rule's cell | 423 (96) | X∗ 48%, H∗ 47%, tie 5% | 104 (39 / 50) | 0.289 | 2022-23 8/13 (135; 28); 2023-24 12/9 (103; 23); 2024-25 11/16 (110; 29); 2025-26 8/12 (75; 24) | description |
+| every night | X∗ against H∗ | nearest cell | 423 (96) | X∗ 48%, H∗ 47%, tie 5% | 107 (45 / 47) | 0.917 | 2022-23 11/10 (135; 28); 2023-24 12/9 (103; 23); 2024-25 13/15 (110; 31); 2025-26 9/13 (75; 25) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 125 (18) | H∗ 62%, N∗ 38%, tie 0% | 54 (34 / 16) | 0.0153 | 2022-23 10/7 (34; 19); 2023-24 7/5 (39; 12); 2024-25 10/2 (31; 12); 2025-26 7/2 (21; 11) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 122 (18) | H∗ 59%, N∗ 41%, tie 0% | 53 (29 / 19) | 0.193 | 2022-23 8/9 (33; 19); 2023-24 6/5 (39; 12); 2024-25 9/3 (31; 12); 2025-26 6/2 (19; 10) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 125 (18) | X∗ 68%, N∗ 32%, tie 0% | 54 (36 / 13) | 0.0014 | 2022-23 11/6 (34; 19); 2023-24 8/3 (39; 12); 2024-25 10/2 (31; 12); 2025-26 7/2 (21; 11) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 122 (18) | X∗ 66%, N∗ 34%, tie 0% | 53 (32 / 16) | 0.0293 | 2022-23 10/7 (33; 19); 2023-24 7/4 (39; 12); 2024-25 9/3 (31; 12); 2025-26 6/2 (19; 10) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 125 (18) | X∗ 45%, H∗ 55%, tie 0% | 54 (19 / 28) | 0.243 | 2022-23 9/8 (34; 19); 2023-24 6/3 (39; 12); 2024-25 2/10 (31; 12); 2025-26 2/7 (21; 11) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 122 (18) | X∗ 48%, H∗ 52%, tie 0% | 53 (21 / 25) | 0.659 | 2022-23 9/8 (33; 19); 2023-24 6/3 (39; 12); 2024-25 4/8 (31; 12); 2025-26 2/6 (19; 10) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 44 (4) | H∗ 57%, N∗ 43%, tie 0% | 27 (13 / 12) | 1 | 2022-23 3/7 (12; 10); 2023-24 2/4 (13; 7); 2024-25 6/0 (15; 7); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 42 (4) | H∗ 64%, N∗ 36%, tie 0% | 25 (15 / 9) | 0.307 | 2022-23 4/5 (11; 9); 2023-24 3/4 (13; 7); 2024-25 6/0 (15; 7); 2025-26 (3; 2) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 44 (4) | X∗ 66%, N∗ 34%, tie 0% | 27 (15 / 10) | 0.424 | 2022-23 3/7 (12; 10); 2023-24 4/2 (13; 7); 2024-25 6/0 (15; 7); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 42 (4) | X∗ 71%, N∗ 29%, tie 0% | 25 (16 / 7) | 0.0931 | 2022-23 4/5 (11; 9); 2023-24 4/2 (13; 7); 2024-25 6/0 (15; 7); 2025-26 (3; 2) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 44 (4) | X∗ 50%, H∗ 50%, tie 0% | 27 (15 / 10) | 0.424 | 2022-23 7/3 (12; 10); 2023-24 6/0 (13; 7); 2024-25 1/5 (15; 7); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 42 (4) | X∗ 45%, H∗ 55%, tie 0% | 25 (10 / 14) | 0.541 | 2022-23 5/4 (11; 9); 2023-24 5/2 (13; 7); 2024-25 0/6 (15; 7); 2025-26 (3; 2) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 423 | +1.7 | 1.9, 2.1, 2.0 | 31% |
+| every night | nearest cell | 423 | +1.9 | 1.7, 2.1, 1.9 | 27% |
+| either says 3"+ overnight | rule's cell | 125 | +3.7 | 4.8, 5.2, 5.0 | 7% |
+| either says 3"+ overnight | nearest cell | 122 | +3.9 | 4.4, 5.3, 4.8 | 6% |
+| either says 6"+ overnight | rule's cell | 44 | +4.2 | 7.6, 8.1, 7.8 | 7% |
+| either says 6"+ overnight | nearest cell | 42 | +4.4 | 6.8, 8.2, 7.5 | 5% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.36", median 1.05"; |O_H − O_N| 0.98", 0.58"; nearest cell: |D_H − D_N| mean 1.36", median 0.98"; |O_H − O_N| 0.99", 0.58").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 423 | 52/34 | 44/46 | 56/27 | 47/38 | 52/33 | 88, 31 | – |
+| every night | H∗ / N∗ | nearest cell | 423 | 51/39 | 48/50 | 60/30 | 45/44 | 57/39 | 93, 35 | – |
+| every night | X∗ / N∗ | rule's cell | 423 | 55/32 | 53/39 | 63/23 | 53/34 | 56/29 | 82, 32 | – |
+| every night | X∗ / N∗ | nearest cell | 423 | 57/37 | 51/47 | 65/28 | 54/39 | 59/34 | 87, 33 | – |
+| every night | X∗ / H∗ | rule's cell | 423 | 39/50 | 54/38 | 34/50 | 43/43 | 38/50 | 92, 35 | – |
+| every night | X∗ / H∗ | nearest cell | 423 | 45/47 | 57/41 | 38/51 | 53/38 | 41/55 | 99, 36 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 125 | 34/16 | 31/18 | 35/15 | 30/18 | 29/21 | 16, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 122 | 29/19 | 24/21 | 32/16 | 26/20 | 29/18 | 19, 10 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 125 | 36/13 | 35/15 | 37/13 | 32/17 | 34/16 | 12, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 122 | 32/16 | 27/20 | 33/15 | 29/17 | 31/16 | 17, 8 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 125 | 19/28 | 25/23 | 20/30 | 20/26 | 22/27 | 24, 13 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 122 | 21/25 | 24/20 | 21/24 | 24/20 | 20/27 | 26, 13 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 44 | 13/12 | 12/13 | 15/12 | 12/14 | 13/12 | 7, 7 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 42 | 15/9 | 14/8 | 18/7 | 16/9 | 15/7 | 6, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 44 | 15/10 | 13/11 | 17/10 | 14/13 | 14/10 | 6, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 42 | 16/7 | 16/7 | 19/6 | 16/8 | 16/6 | 5, 4 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 44 | 15/10 | 13/12 | 13/14 | 15/11 | 14/11 | 7, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 42 | 10/14 | 10/14 | 12/13 | 10/14 | 8/15 | 10, 7 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 423 | 4.5 | H∗ 4.8, +0.3, 1.4, +0.72; N∗ 5.0, +0.5, 1.6, +0.71; X∗ 4.9, +0.4, 1.4, +0.73 |
+| every night | nearest cell | 423 | 4.5 | H∗ 4.3, -0.2, 1.4, +0.72; N∗ 4.8, +0.3, 1.5, +0.72; X∗ 4.6, +0.1, 1.3, +0.73 |
+| either says 3"+ overnight | rule's cell | 125 | 7.4 | H∗ 8.5, +1.1, 2.2, +0.58; N∗ 8.8, +1.5, 2.6, +0.51; X∗ 8.7, +1.3, 2.4, +0.57 |
+| either says 3"+ overnight | nearest cell | 122 | 7.3 | H∗ 7.8, +0.5, 1.9, +0.62; N∗ 8.7, +1.4, 2.5, +0.52; X∗ 8.2, +0.9, 1.9, +0.59 |
+| either says 6"+ overnight | rule's cell | 44 | 8.8 | H∗ 12.2, +3.4, 3.3, +0.74; N∗ 12.7, +3.9, 4.0, +0.58; X∗ 12.5, +3.7, 3.2, +0.70 |
+| either says 6"+ overnight | nearest cell | 42 | 8.9 | H∗ 11.3, +2.4, 2.5, +0.74; N∗ 12.7, +3.8, 3.9, +0.57; X∗ 12.0, +3.1, 2.8, +0.70 |
+
+#### Afternoon snow: Grand Targhee
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 143 (32) | H∗ 54%, N∗ 44%, tie 2% | 94 (41 / 39) | 0.911 | 2022-23 9/11 (35; 23); 2023-24 12/9 (31; 24); 2024-25 10/8 (41; 24); 2025-26 10/11 (36; 23) | description |
+| every night | H∗ against N∗ | nearest cell | 143 (32) | H∗ 52%, N∗ 43%, tie 5% | 94 (41 / 36) | 0.649 | 2022-23 10/10 (35; 23); 2023-24 9/10 (31; 24); 2024-25 12/8 (41; 24); 2025-26 10/8 (36; 23) | description |
+| every night | X∗ against N∗ | rule's cell | 143 (32) | X∗ 59%, N∗ 39%, tie 2% | 94 (48 / 34) | 0.151 | 2022-23 10/10 (35; 23); 2023-24 14/7 (31; 24); 2024-25 13/6 (41; 24); 2025-26 11/11 (36; 23) | description |
+| every night | X∗ against N∗ | nearest cell | 143 (32) | X∗ 56%, N∗ 39%, tie 5% | 94 (44 / 33) | 0.254 | 2022-23 11/9 (35; 23); 2023-24 9/10 (31; 24); 2024-25 13/6 (41; 24); 2025-26 11/8 (36; 23) | description |
+| every night | X∗ against H∗ | rule's cell | 143 (32) | X∗ 48%, H∗ 50%, tie 2% | 94 (41 / 37) | 0.734 | 2022-23 11/9 (35; 23); 2023-24 11/11 (31; 24); 2024-25 8/9 (41; 24); 2025-26 11/8 (36; 23) | description |
+| every night | X∗ against H∗ | nearest cell | 143 (32) | X∗ 50%, H∗ 45%, tie 5% | 94 (43 / 34) | 0.362 | 2022-23 11/9 (35; 23); 2023-24 12/7 (31; 24); 2024-25 10/10 (41; 24); 2025-26 10/8 (36; 23) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 53 (8) | H∗ 62%, N∗ 38%, tie 0% | 43 (23 / 17) | 0.43 | 2022-23 5/5 (13; 11); 2023-24 8/4 (12; 12); 2024-25 6/4 (17; 12); 2025-26 4/4 (11; 8) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 49 (7) | H∗ 61%, N∗ 39%, tie 0% | 40 (22 / 15) | 0.324 | 2022-23 5/5 (13; 11); 2023-24 5/5 (10; 10); 2024-25 6/4 (17; 12); 2025-26 6/1 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 53 (8) | X∗ 70%, N∗ 30%, tie 0% | 43 (27 / 13) | 0.0385 | 2022-23 5/5 (13; 11); 2023-24 9/3 (12; 12); 2024-25 9/1 (17; 12); 2025-26 4/4 (11; 8) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 49 (7) | X∗ 67%, N∗ 33%, tie 0% | 40 (24 / 13) | 0.0989 | 2022-23 5/5 (13; 11); 2023-24 5/5 (10; 10); 2024-25 8/2 (17; 12); 2025-26 6/1 (9; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 53 (8) | X∗ 43%, H∗ 57%, tie 0% | 43 (18 / 20) | 0.871 | 2022-23 5/5 (13; 11); 2023-24 5/7 (12; 12); 2024-25 4/5 (17; 12); 2025-26 4/3 (11; 8) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 49 (7) | X∗ 51%, H∗ 49%, tie 0% | 40 (19 / 18) | 1 | 2022-23 5/5 (13; 11); 2023-24 5/5 (10; 10); 2024-25 6/4 (17; 12); 2025-26 3/4 (9; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 19 thin (2) | H∗ 58%, N∗ 42%, tie 0% | 17 (9 / 6) | 0.607 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 3/2 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 18 thin (2) | H∗ 56%, N∗ 44%, tie 0% | 16 (8 / 6) | 0.791 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 2/2 (8; 6) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 19 thin (2) | X∗ 63%, N∗ 37%, tie 0% | 17 (10 / 5) | 0.302 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 4/1 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 18 thin (2) | X∗ 67%, N∗ 33%, tie 0% | 16 (10 / 4) | 0.18 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 3/1 (8; 6) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 19 thin (2) | X∗ 47%, H∗ 53%, tie 0% | 17 (7 / 8) | 1 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 2/3 (9; 7) x; 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 18 thin (2) | X∗ 67%, H∗ 33%, tie 0% | 16 (10 / 6) | 0.454 | 2022-23 (4; 4) x; 2023-24 (3; 3) x; 2024-25 5/1 (8; 6) x; 2025-26 (3; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 143 | +2.9 | 2.2, 2.6, 2.4 | 19% |
+| every night | nearest cell | 143 | +3.1 | 1.9, 2.6, 2.2 | 16% |
+| either says 3"+ overnight | rule's cell | 53 | +5.0 | 5.0, 5.4, 5.2 | 2% |
+| either says 3"+ overnight | nearest cell | 49 | +5.4 | 4.4, 5.7, 5.1 | 0% |
+| either says 6"+ overnight | rule's cell | 19 | – | – | – |
+| either says 6"+ overnight | nearest cell | 18 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.30", median 0.96"; |O_H − O_N| 1.06", 0.60"; nearest cell: |D_H − D_N| mean 1.36", median 0.96"; |O_H − O_N| 1.10", 0.71").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 143 | 41/39 | 42/37 | 46/34 | 36/42 | 46/36 | 22, 20 | – |
+| every night | H∗ / N∗ | nearest cell | 143 | 41/36 | 33/40 | 44/34 | 35/42 | 50/30 | 26, 20 | – |
+| every night | X∗ / N∗ | rule's cell | 143 | 48/34 | 46/35 | 47/33 | 41/38 | 49/33 | 16, 14 | – |
+| every night | X∗ / N∗ | nearest cell | 143 | 44/33 | 39/35 | 46/31 | 38/38 | 54/27 | 23, 19 | – |
+| every night | X∗ / H∗ | rule's cell | 143 | 41/37 | 42/35 | 38/41 | 46/33 | 40/42 | 23, 18 | – |
+| every night | X∗ / H∗ | nearest cell | 143 | 43/34 | 49/28 | 37/41 | 48/32 | 34/47 | 32, 25 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 53 | 23/17 | 21/17 | 26/14 | 22/18 | 22/17 | 7, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 49 | 22/15 | 20/16 | 22/14 | 19/17 | 24/13 | 6, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 53 | 27/13 | 26/14 | 26/14 | 24/16 | 25/14 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 49 | 24/13 | 24/12 | 24/13 | 21/15 | 25/12 | 3, 2 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 53 | 18/20 | 19/19 | 18/21 | 20/19 | 19/20 | 8, 7 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 49 | 19/18 | 20/18 | 18/18 | 20/17 | 15/22 | 8, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 19 | 9/6 | 8/7 | 10/5 | 9/8 | 8/7 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 18 | 8/6 | 7/8 | 9/5 | 6/10 | 10/4 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 19 | 10/5 | 10/5 | 10/5 | 10/6 | 9/6 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 18 | 10/4 | 9/5 | 10/4 | 8/7 | 10/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 19 | 7/8 | 9/7 | 6/9 | 9/8 | 9/6 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 18 | 10/6 | 10/6 | 7/7 | 11/5 | 6/8 | 3, 3 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 143 | 6.3 | H∗ 5.6, -0.7, 1.4, +0.67; N∗ 6.0, -0.3, 1.8, +0.66; X∗ 5.8, -0.5, 1.6, +0.68 |
+| every night | nearest cell | 143 | 6.3 | H∗ 5.1, -1.3, 1.6, +0.67; N∗ 5.8, -0.5, 1.9, +0.66; X∗ 5.4, -0.9, 1.5, +0.67 |
+| either says 3"+ overnight | rule's cell | 53 | 8.9 | H∗ 8.8, -0.1, 1.4, +0.54; N∗ 9.2, +0.4, 2.5, +0.50; X∗ 9.0, +0.2, 1.8, +0.58 |
+| either says 3"+ overnight | nearest cell | 49 | 9.0 | H∗ 8.1, -0.9, 1.6, +0.52; N∗ 9.4, +0.3, 2.5, +0.50; X∗ 8.7, -0.3, 1.6, +0.56 |
+| either says 6"+ overnight | rule's cell | 19 | – | – |
+| either says 6"+ overnight | nearest cell | 18 | – | – |
+
+#### Afternoon snow: Aspen Snowmass
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 110 (27) | H∗ 36%, N∗ 58%, tie 5% | 84 (27 / 48) | 0.0203 | 2022-23 7/16 (40; 27); 2023-24 8/16 (27; 24); 2024-25 6/8 (23; 16); 2025-26 6/8 (20; 17) | description |
+| every night | X∗ against N∗ | rule's cell | 110 (27) | X∗ 38%, N∗ 56%, tie 5% | 84 (29 / 47) | 0.0505 | 2022-23 7/16 (40; 27); 2023-24 9/15 (27; 24); 2024-25 7/8 (23; 16); 2025-26 6/8 (20; 17) | description |
+| every night | X∗ against H∗ | rule's cell | 110 (27) | X∗ 62%, H∗ 33%, tie 5% | 84 (51 / 24) | 0.00244 | 2022-23 18/5 (40; 27); 2023-24 16/8 (27; 24); 2024-25 8/6 (23; 16); 2025-26 9/5 (20; 17) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 28 (5) | H∗ 29%, N∗ 71%, tie 0% | 26 (7 / 18) | 0.0433 | 2022-23 4/4 (10; 9); 2023-24 0/6 (7; 6) x; 2024-25 2/3 (5; 5) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 28 (5) | X∗ 29%, N∗ 71%, tie 0% | 26 (7 / 18) | 0.0433 | 2022-23 4/4 (10; 9); 2023-24 0/6 (7; 6) x; 2024-25 2/3 (5; 5) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 28 (5) | X∗ 79%, H∗ 21%, tie 0% | 26 (20 / 6) | 0.00936 | 2022-23 6/3 (10; 9); 2023-24 6/0 (7; 6) x; 2024-25 3/2 (5; 5) x; 2025-26 5/1 (6; 6) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 6 thin (2) | H∗ 33%, N∗ 67%, tie 0% | 6 (2 / 4) | 0.688 | 2022-23 (3; 3) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 6 thin (2) | X∗ 33%, N∗ 67%, tie 0% | 6 (2 / 4) | 0.688 | 2022-23 (3; 3) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 6 thin (2) | X∗ 83%, H∗ 17%, tie 0% | 6 (5 / 1) | 0.219 | 2022-23 (3; 3) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 110 | +2.4 | 2.0, 1.7, 1.8 | 22% |
+| either says 3"+ overnight | rule's cell | 28 | +4.4 | 5.3, 4.0, 4.6 | 7% |
+| either says 6"+ overnight | rule's cell | 6 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.67", median 1.28"; |O_H − O_N| 0.79", 0.49").**
+- **either says 3"+ overnight: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.83", median 1.78"; |O_H − O_N| 1.73", 1.61").**
+- **either says 6"+ overnight: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 2.24", median 2.23"; |O_H − O_N| 2.20", 2.03").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 110 | 27/48 | 25/53 | 33/42 | 35/39 | 23/53 | 26, 21 | – |
+| every night | X∗ / N∗ | rule's cell | 110 | 29/47 | 29/50 | 34/41 | 37/37 | 30/48 | 24, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 110 | 51/24 | 54/24 | 45/26 | 42/32 | 57/19 | 27, 22 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 28 | 7/18 | 6/20 | 9/16 | 9/16 | 5/21 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 28 | 7/18 | 8/18 | 9/16 | 10/15 | 8/18 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 28 | 20/6 | 20/6 | 18/7 | 17/8 | 22/4 | 6, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 6 | 2/4 | 1/5 | 3/3 | 3/3 | 1/5 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 6 | 2/4 | 2/4 | 3/3 | 3/3 | 2/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 6 | 5/1 | 5/1 | 3/3 | 4/2 | 5/1 | 2, 2 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 110 | 5.4 | H∗ 5.1, -0.3, 1.9, +0.64; N∗ 4.7, -0.7, 1.6, +0.69; X∗ 4.9, -0.5, 1.7, +0.68 |
+| either says 3"+ overnight | rule's cell | 28 | 7.7 | H∗ 8.6, +0.9, 2.7, +0.70; N∗ 7.2, -0.4, 1.9, +0.77; X∗ 7.9, +0.2, 1.9, +0.74 |
+| either says 6"+ overnight | rule's cell | 6 | – | – |
+
+#### Afternoon snow: Winter Park
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 116 (26) | H∗ 44%, N∗ 51%, tie 5% | 86 (37 / 41) | 0.734 | 2022-23 16/10 (39; 31); 2023-24 8/13 (30; 21); 2024-25 6/12 (29; 20); 2025-26 7/6 (18; 14) | description |
+| every night | H∗ against N∗ | nearest cell | 116 (26) | H∗ 32%, N∗ 60%, tie 8% | 87 (27 / 52) | 0.00655 | 2022-23 14/15 (39; 32); 2023-24 3/18 (30; 21); 2024-25 4/13 (29; 20); 2025-26 6/6 (18; 14) | description |
+| every night | X∗ against N∗ | rule's cell | 116 (26) | X∗ 47%, N∗ 48%, tie 5% | 86 (38 / 38) | 1 | 2022-23 16/10 (39; 31); 2023-24 8/11 (30; 21); 2024-25 7/11 (29; 20); 2025-26 7/6 (18; 14) | description |
+| every night | X∗ against N∗ | nearest cell | 116 (26) | X∗ 37%, N∗ 55%, tie 8% | 87 (31 / 46) | 0.11 | 2022-23 15/13 (39; 32); 2023-24 6/14 (30; 21); 2024-25 4/13 (29; 20); 2025-26 6/6 (18; 14) | description |
+| every night | X∗ against H∗ | rule's cell | 116 (26) | X∗ 53%, H∗ 41%, tie 5% | 86 (44 / 34) | 0.308 | 2022-23 12/14 (39; 31); 2023-24 14/7 (30; 21); 2024-25 12/6 (29; 20); 2025-26 6/7 (18; 14) | description |
+| every night | X∗ against H∗ | nearest cell | 116 (26) | X∗ 61%, H∗ 31%, tie 8% | 87 (53 / 26) | 0.00318 | 2022-23 16/13 (39; 32); 2023-24 18/3 (30; 21); 2024-25 13/4 (29; 20); 2025-26 6/6 (18; 14) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 23 (3) | H∗ 43%, N∗ 57%, tie 0% | 21 (10 / 11) | 1 | 2022-23 (3; 3) x; 2023-24 4/5 (10; 9); 2024-25 1/3 (5; 4) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 24 (4) | H∗ 25%, N∗ 75%, tie 0% | 22 (6 / 16) | 0.0525 | 2022-23 (4; 4) x; 2023-24 2/7 (10; 9); 2024-25 1/3 (5; 4) x; 2025-26 1/4 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 23 (3) | X∗ 48%, N∗ 52%, tie 0% | 21 (11 / 10) | 1 | 2022-23 (3; 3) x; 2023-24 4/5 (10; 9); 2024-25 2/2 (5; 4) x; 2025-26 3/2 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 24 (4) | X∗ 38%, N∗ 62%, tie 0% | 22 (8 / 13) | 0.383 | 2022-23 (4; 4) x; 2023-24 4/4 (10; 9); 2024-25 1/3 (5; 4) x; 2025-26 1/4 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 23 (3) | X∗ 65%, H∗ 35%, tie 0% | 21 (13 / 8) | 0.383 | 2022-23 (3; 3) x; 2023-24 6/3 (10; 9); 2024-25 3/1 (5; 4) x; 2025-26 2/3 (5; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 24 (4) | X∗ 75%, H∗ 25%, tie 0% | 22 (16 / 6) | 0.0525 | 2022-23 (4; 4) x; 2023-24 7/2 (10; 9); 2024-25 3/1 (5; 4) x; 2025-26 4/1 (5; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 5 thin (1) | H∗ 40%, N∗ 60%, tie 0% | 5 (2 / 3) | 1 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 5 thin (1) | X∗ 40%, N∗ 60%, tie 0% | 5 (2 / 3) | 1 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 5 thin (1) | X∗ 80%, H∗ 20%, tie 0% | 5 (4 / 1) | 0.375 | 2022-23 (1; 1) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 116 | +3.0 | 1.4, 1.4, 1.4 | 16% |
+| every night | nearest cell | 116 | +3.3 | 1.2, 1.4, 1.3 | 11% |
+| either says 3"+ overnight | rule's cell | 23 | +5.6 | 4.8, 4.3, 4.5 | 9% |
+| either says 3"+ overnight | nearest cell | 24 | +6.3 | 3.9, 4.2, 4.1 | 8% |
+| either says 6"+ overnight | rule's cell | 5 | – | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.07", median 0.96"; |O_H − O_N| 0.62", 0.29"; nearest cell: |D_H − D_N| mean 0.93", median 0.72"; |O_H − O_N| 0.61", 0.37").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 116 | 37/41 | 36/42 | 40/37 | 38/41 | 41/37 | 19, 18 | – |
+| every night | H∗ / N∗ | nearest cell | 116 | 27/52 | 29/49 | 30/46 | 28/48 | 31/48 | 17, 17 | – |
+| every night | X∗ / N∗ | rule's cell | 116 | 38/38 | 37/40 | 41/37 | 41/37 | 41/35 | 20, 19 | – |
+| every night | X∗ / N∗ | nearest cell | 116 | 31/46 | 31/45 | 31/45 | 32/45 | 36/42 | 20, 18 | – |
+| every night | X∗ / H∗ | rule's cell | 116 | 44/34 | 44/34 | 40/36 | 44/34 | 44/34 | 19, 19 | – |
+| every night | X∗ / H∗ | nearest cell | 116 | 53/26 | 49/28 | 51/27 | 50/26 | 50/30 | 17, 17 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 23 | 10/11 | 10/11 | 9/12 | 9/12 | 11/10 | 3, 3 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 24 | 6/16 | 7/14 | 7/15 | 7/14 | 6/16 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 23 | 11/10 | 11/9 | 9/12 | 12/8 | 11/10 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 24 | 8/13 | 9/12 | 7/15 | 8/13 | 9/13 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 23 | 13/8 | 12/9 | 14/7 | 12/9 | 14/7 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 24 | 16/6 | 14/7 | 16/6 | 14/7 | 16/6 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 5 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 0, 0 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 5 | 2/3 | 3/2 | 2/3 | 4/1 | 2/3 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 5 | 4/1 | 4/1 | 4/1 | 3/2 | 5/0 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 4 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 116 | 5.3 | H∗ 3.8, -1.5, 1.9, +0.69; N∗ 3.7, -1.6, 1.7, +0.66; X∗ 3.7, -1.6, 1.7, +0.69 |
+| every night | nearest cell | 116 | 5.3 | H∗ 3.1, -2.2, 2.0, +0.64; N∗ 3.4, -1.9, 1.9, +0.65; X∗ 3.2, -2.1, 2.0, +0.65 |
+| either says 3"+ overnight | rule's cell | 23 | 8.4 | H∗ 7.6, -0.8, 2.5, +0.50; N∗ 7.1, -1.3, 2.5, +0.56; X∗ 7.4, -1.1, 2.3, +0.52 |
+| either says 3"+ overnight | nearest cell | 24 | 8.8 | H∗ 6.4, -2.4, 2.6, +0.45; N∗ 6.7, -2.1, 2.8, +0.49; X∗ 6.5, -2.3, 2.7, +0.50 |
+| either says 6"+ overnight | rule's cell | 5 | – | – |
+| either says 6"+ overnight | nearest cell | 4 | – | – |
+
+#### Afternoon snow: Snowbird
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 172 (39) | H∗ 48%, N∗ 47%, tie 5% | 98 (40 / 35) | 0.644 | 2022-23 11/13 (56; 28); 2023-24 9/9 (49; 24); 2024-25 15/6 (38; 26); 2025-26 5/7 (29; 20) | description |
+| every night | X∗ against N∗ | rule's cell | 172 (39) | X∗ 51%, N∗ 44%, tie 5% | 98 (44 / 32) | 0.207 | 2022-23 13/12 (56; 28); 2023-24 9/9 (49; 24); 2024-25 15/6 (38; 26); 2025-26 7/5 (29; 20) | description |
+| every night | X∗ against H∗ | rule's cell | 172 (39) | X∗ 51%, H∗ 44%, tie 5% | 98 (38 / 38) | 1 | 2022-23 13/11 (56; 28); 2023-24 9/8 (49; 24); 2024-25 7/15 (38; 26); 2025-26 9/4 (29; 20) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 83 (14) | H∗ 55%, N∗ 45%, tie 0% | 57 (29 / 19) | 0.193 | 2022-23 7/8 (29; 19); 2023-24 8/4 (21; 12); 2024-25 8/2 (20; 14); 2025-26 6/5 (13; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 83 (14) | X∗ 59%, N∗ 41%, tie 0% | 57 (31 / 17) | 0.0595 | 2022-23 8/7 (29; 19); 2023-24 8/4 (21; 12); 2024-25 8/2 (20; 14); 2025-26 7/4 (13; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 83 (14) | X∗ 51%, H∗ 49%, tie 0% | 57 (24 / 25) | 1 | 2022-23 8/7 (29; 19); 2023-24 6/6 (21; 12); 2024-25 3/7 (20; 14); 2025-26 7/5 (13; 12) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 59 (8) | H∗ 59%, N∗ 41%, tie 0% | 43 (23 / 14) | 0.188 | 2022-23 6/8 (24; 17); 2023-24 6/1 (13; 8); 2024-25 6/1 (13; 9); 2025-26 5/4 (9; 9) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 59 (8) | X∗ 64%, N∗ 36%, tie 0% | 43 (25 / 12) | 0.047 | 2022-23 7/7 (24; 17); 2023-24 6/1 (13; 8); 2024-25 6/1 (13; 9); 2025-26 6/3 (9; 9) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 59 (8) | X∗ 47%, H∗ 53%, tie 0% | 43 (18 / 19) | 1 | 2022-23 8/6 (24; 17); 2023-24 3/4 (13; 8); 2024-25 1/6 (13; 9); 2025-26 6/3 (9; 9) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 172 | +4.4 | 3.3, 4.5, 3.9 | 21% |
+| either says 3"+ overnight | rule's cell | 83 | +6.7 | 6.3, 8.3, 7.3 | 10% |
+| either says 6"+ overnight | rule's cell | 59 | +7.5 | 7.9, 10.1, 9.0 | 8% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 2.11", median 1.60"; |O_H − O_N| 1.76", 0.88").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 172 | 40/35 | 37/41 | 46/30 | 38/41 | 43/32 | 36, 27 | – |
+| every night | X∗ / N∗ | rule's cell | 172 | 44/32 | 40/35 | 50/26 | 42/36 | 46/29 | 34, 25 | – |
+| every night | X∗ / H∗ | rule's cell | 172 | 38/38 | 44/36 | 32/44 | 45/36 | 36/39 | 33, 25 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 83 | 29/19 | 26/24 | 34/16 | 28/22 | 31/18 | 18, 15 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 83 | 31/17 | 28/19 | 36/14 | 29/20 | 34/15 | 15, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 83 | 24/25 | 26/24 | 18/31 | 26/25 | 22/26 | 16, 14 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 59 | 23/14 | 19/18 | 27/11 | 23/14 | 25/13 | 12, 10 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 59 | 25/12 | 22/15 | 29/9 | 24/13 | 28/10 | 9, 7 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 59 | 18/19 | 18/19 | 12/25 | 16/21 | 16/21 | 10, 8 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 172 | 9.2 | H∗ 8.1, -1.2, 2.3, +0.76; N∗ 9.3, +0.0, 2.5, +0.74; X∗ 8.7, -0.6, 2.6, +0.76 |
+| either says 3"+ overnight | rule's cell | 83 | 12.2 | H∗ 11.8, -0.4, 4.0, +0.54; N∗ 13.8, +1.6, 4.7, +0.53; X∗ 12.8, +0.6, 3.6, +0.56 |
+| either says 6"+ overnight | rule's cell | 59 | 12.7 | H∗ 13.1, +0.4, 5.1, +0.34; N∗ 15.3, +2.6, 5.1, +0.31; X∗ 14.2, +1.5, 4.3, +0.36 |
+
+#### Afternoon snow: Aspen Highlands
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 109 (25) | H∗ 40%, N∗ 55%, tie 5% | 82 (29 / 43) | 0.125 | 2022-23 8/14 (41; 28); 2023-24 10/12 (27; 23); 2024-25 7/7 (22; 16); 2025-26 4/10 (19; 15) | description |
+| every night | H∗ against N∗ | nearest cell | 109 (25) | H∗ 43%, N∗ 51%, tie 6% | 83 (29 / 41) | 0.188 | 2022-23 12/12 (41; 29); 2023-24 10/11 (27; 23); 2024-25 5/8 (22; 16); 2025-26 2/10 (19; 15) | description |
+| every night | X∗ against N∗ | rule's cell | 109 (25) | X∗ 42%, N∗ 53%, tie 5% | 82 (30 / 42) | 0.195 | 2022-23 9/14 (41; 28); 2023-24 10/11 (27; 23); 2024-25 7/7 (22; 16); 2025-26 4/10 (19; 15) | description |
+| every night | X∗ against N∗ | nearest cell | 109 (25) | X∗ 43%, N∗ 51%, tie 6% | 83 (29 / 41) | 0.188 | 2022-23 12/12 (41; 29); 2023-24 10/11 (27; 23); 2024-25 5/8 (22; 16); 2025-26 2/10 (19; 15) | description |
+| every night | X∗ against H∗ | rule's cell | 109 (25) | X∗ 56%, H∗ 39%, tie 5% | 82 (44 / 28) | 0.0764 | 2022-23 15/7 (41; 28); 2023-24 12/10 (27; 23); 2024-25 7/7 (22; 16); 2025-26 10/4 (19; 15) | description |
+| every night | X∗ against H∗ | nearest cell | 109 (25) | X∗ 54%, H∗ 40%, tie 6% | 83 (43 / 28) | 0.0959 | 2022-23 13/11 (41; 29); 2023-24 12/10 (27; 23); 2024-25 8/5 (22; 16); 2025-26 10/2 (19; 15) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 25 (6) | H∗ 44%, N∗ 56%, tie 0% | 25 (11 / 14) | 0.69 | 2022-23 5/3 (8; 8) x; 2023-24 2/4 (6; 6) x; 2024-25 3/2 (5; 5) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 22 (6) | H∗ 55%, N∗ 45%, tie 0% | 22 (12 / 10) | 0.832 | 2022-23 4/3 (7; 7) x; 2023-24 (4; 4) x; 2024-25 3/2 (5; 5) x; 2025-26 2/4 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 25 (6) | X∗ 48%, N∗ 52%, tie 0% | 25 (12 / 13) | 1 | 2022-23 5/3 (8; 8) x; 2023-24 3/3 (6; 6) x; 2024-25 3/2 (5; 5) x; 2025-26 1/5 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 22 (6) | X∗ 55%, N∗ 45%, tie 0% | 22 (12 / 10) | 0.832 | 2022-23 4/3 (7; 7) x; 2023-24 (4; 4) x; 2024-25 3/2 (5; 5) x; 2025-26 2/4 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 25 (6) | X∗ 60%, H∗ 40%, tie 0% | 25 (15 / 10) | 0.424 | 2022-23 4/4 (8; 8) x; 2023-24 4/2 (6; 6) x; 2024-25 2/3 (5; 5) x; 2025-26 5/1 (6; 6) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 22 (6) | X∗ 50%, H∗ 50%, tie 0% | 22 (11 / 11) | 1 | 2022-23 3/4 (7; 7) x; 2023-24 (4; 4) x; 2024-25 2/3 (5; 5) x; 2025-26 4/2 (6; 6) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 4 thin (1) | – | 4 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 3 thin (1) | – | 3 | – | 2022-23 (1; 1) x; 2023-24 (1; 1) x; 2024-25 (1; 1) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 109 | +2.3 | 1.8, 1.5, 1.6 | 28% |
+| every night | nearest cell | 109 | +2.6 | 1.6, 1.5, 1.5 | 28% |
+| either says 3"+ overnight | rule's cell | 25 | +4.9 | 4.6, 3.6, 4.1 | 12% |
+| either says 3"+ overnight | nearest cell | 22 | +5.7 | 4.5, 3.8, 4.1 | 5% |
+| either says 6"+ overnight | rule's cell | 4 | – | – | – |
+| either says 6"+ overnight | nearest cell | 3 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 1.43", median 1.07"; |O_H − O_N| 0.71", 0.45"; nearest cell: |D_H − D_N| mean 1.10", median 0.86"; |O_H − O_N| 0.60", 0.34").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 109 | 29/43 | 31/42 | 34/38 | 33/41 | 28/45 | 12, 11 | – |
+| every night | H∗ / N∗ | nearest cell | 109 | 29/41 | 29/41 | 31/37 | 30/41 | 27/42 | 12, 11 | – |
+| every night | X∗ / N∗ | rule's cell | 109 | 30/42 | 31/41 | 35/37 | 35/38 | 29/42 | 14, 13 | – |
+| every night | X∗ / N∗ | nearest cell | 109 | 29/41 | 29/41 | 31/37 | 35/36 | 27/42 | 12, 11 | – |
+| every night | X∗ / H∗ | rule's cell | 109 | 44/28 | 45/28 | 39/33 | 42/31 | 45/28 | 16, 14 | – |
+| every night | X∗ / H∗ | nearest cell | 109 | 43/28 | 42/28 | 40/28 | 42/29 | 42/27 | 10, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 25 | 11/14 | 11/14 | 13/12 | 13/12 | 9/16 | 2, 2 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 22 | 12/10 | 12/10 | 14/8 | 10/12 | 12/10 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 25 | 12/13 | 12/13 | 14/11 | 13/12 | 12/13 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 22 | 12/10 | 12/10 | 14/8 | 15/7 | 12/10 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 25 | 15/10 | 16/9 | 12/13 | 13/12 | 16/9 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 22 | 11/11 | 10/12 | 9/13 | 12/10 | 10/12 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 4 | – | – | – | – | – | – | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 3 | – | – | – | – | – | – | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 109 | 5.0 | H∗ 4.4, -0.6, 1.9, +0.64; N∗ 4.1, -0.9, 1.8, +0.71; X∗ 4.2, -0.7, 1.9, +0.69 |
+| every night | nearest cell | 109 | 5.0 | H∗ 3.9, -1.1, 2.0, +0.65; N∗ 3.8, -1.2, 1.9, +0.73; X∗ 3.8, -1.1, 1.9, +0.69 |
+| either says 3"+ overnight | rule's cell | 25 | 7.6 | H∗ 7.3, -0.3, 1.8, +0.55; N∗ 6.3, -1.3, 2.2, +0.72; X∗ 6.8, -0.8, 2.2, +0.70 |
+| either says 3"+ overnight | nearest cell | 22 | 8.1 | H∗ 6.9, -1.2, 2.3, +0.55; N∗ 6.2, -2.0, 2.1, +0.74; X∗ 6.5, -1.6, 1.7, +0.71 |
+| either says 6"+ overnight | rule's cell | 4 | – | – |
+| either says 6"+ overnight | nearest cell | 3 | – | – |
+
+### All nights (a description: storm nights and quiet days together, each with its D)
+
+#### All nights: Alta-Collins (stake) snow
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 609 (609) | H∗ 27%, N∗ 22%, tie 51% | 181 (71 / 46) | 0.0261 | 2022-23 18/16 (152; 53); 2023-24 12/14 (153; 43); 2024-25 22/6 (152; 44); 2025-26 19/10 (152; 41) | description |
+| every night | H∗ against N∗ | nearest cell | 609 (609) | H∗ 27%, N∗ 22%, tie 51% | 181 (68 / 44) | 0.0293 | 2022-23 18/15 (152; 53); 2023-24 11/13 (153; 43); 2024-25 21/5 (152; 44); 2025-26 18/11 (152; 41) | description |
+| every night | X∗ against N∗ | rule's cell | 609 (609) | X∗ 27%, N∗ 22%, tie 51% | 181 (71 / 45) | 0.0199 | 2022-23 18/16 (152; 53); 2023-24 12/13 (153; 43); 2024-25 22/6 (152; 44); 2025-26 19/10 (152; 41) | description |
+| every night | X∗ against N∗ | nearest cell | 609 (609) | X∗ 28%, N∗ 21%, tie 51% | 181 (71 / 40) | 0.0042 | 2022-23 19/14 (152; 53); 2023-24 12/11 (153; 43); 2024-25 21/5 (152; 44); 2025-26 19/10 (152; 41) | description |
+| every night | X∗ against H∗ | rule's cell | 609 (609) | X∗ 24%, H∗ 25%, tie 51% | 181 (53 / 64) | 0.355 | 2022-23 17/17 (152; 53); 2023-24 16/10 (153; 43); 2024-25 7/21 (152; 44); 2025-26 13/16 (152; 41) | description |
+| every night | X∗ against H∗ | nearest cell | 609 (609) | X∗ 23%, H∗ 25%, tie 51% | 181 (50 / 63) | 0.259 | 2022-23 16/17 (152; 53); 2023-24 13/11 (153; 43); 2024-25 7/20 (152; 44); 2025-26 14/15 (152; 41) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 109 (109) | H∗ 55%, N∗ 45%, tie 0% | 57 (28 / 23) | 0.576 | 2022-23 6/7 (33; 16); 2023-24 7/7 (27; 15); 2024-25 9/3 (30; 14); 2025-26 6/6 (19; 12) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 108 (108) | H∗ 56%, N∗ 44%, tie 0% | 56 (27 / 23) | 0.672 | 2022-23 7/7 (33; 16); 2023-24 5/7 (26; 14); 2024-25 9/3 (30; 14); 2025-26 6/6 (19; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 109 (109) | X∗ 56%, N∗ 44%, tie 0% | 57 (28 / 23) | 0.576 | 2022-23 6/7 (33; 16); 2023-24 7/7 (27; 15); 2024-25 9/3 (30; 14); 2025-26 6/6 (19; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 108 (108) | X∗ 58%, N∗ 42%, tie 0% | 56 (30 / 21) | 0.262 | 2022-23 7/7 (33; 16); 2023-24 7/5 (26; 14); 2024-25 10/3 (30; 14); 2025-26 6/6 (19; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 109 (109) | X∗ 51%, H∗ 49%, tie 0% | 57 (29 / 23) | 0.488 | 2022-23 8/6 (33; 16); 2023-24 9/5 (27; 15); 2024-25 4/8 (30; 14); 2025-26 8/4 (19; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 108 (108) | X∗ 49%, H∗ 51%, tie 0% | 56 (28 / 24) | 0.678 | 2022-23 8/7 (33; 16); 2023-24 7/5 (26; 14); 2024-25 4/9 (30; 14); 2025-26 9/3 (19; 12) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 64 (64) | H∗ 66%, N∗ 34%, tie 0% | 40 (24 / 10) | 0.0243 | 2022-23 7/4 (23; 14); 2023-24 4/2 (14; 7); 2024-25 9/1 (16; 10); 2025-26 4/3 (11; 9) | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 64 (64) | H∗ 64%, N∗ 36%, tie 0% | 39 (22 / 11) | 0.0801 | 2022-23 7/4 (24; 14); 2023-24 3/3 (14; 7); 2024-25 8/2 (16; 10); 2025-26 4/2 (10; 8) | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 64 (64) | X∗ 67%, N∗ 33%, tie 0% | 40 (25 / 9) | 0.00904 | 2022-23 7/4 (23; 14); 2023-24 5/1 (14; 7); 2024-25 9/1 (16; 10); 2025-26 4/3 (11; 9) | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 64 (64) | X∗ 69%, N∗ 31%, tie 0% | 39 (25 / 8) | 0.00455 | 2022-23 7/4 (24; 14); 2023-24 5/1 (14; 7); 2024-25 9/1 (16; 10); 2025-26 4/2 (10; 8) | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 64 (64) | X∗ 42%, H∗ 58%, tie 0% | 40 (15 / 20) | 0.5 | 2022-23 5/6 (23; 14); 2023-24 4/2 (14; 7); 2024-25 2/8 (16; 10); 2025-26 4/4 (11; 9) | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 64 (64) | X∗ 41%, H∗ 59%, tie 0% | 39 (14 / 20) | 0.392 | 2022-23 5/6 (24; 14); 2023-24 3/3 (14; 7); 2024-25 2/8 (16; 10); 2025-26 4/3 (10; 8) | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 609 | +2.1 | 1.0, 1.6, 1.3 | 14% |
+| every night | nearest cell | 609 | +2.1 | 0.9, 1.6, 1.3 | 12% |
+| either says 3"+ overnight | rule's cell | 109 | +6.7 | 5.0, 7.6, 6.3 | 5% |
+| either says 3"+ overnight | nearest cell | 108 | +6.8 | 4.7, 7.7, 6.2 | 5% |
+| either says 6"+ overnight | rule's cell | 64 | +7.1 | 6.7, 10.0, 8.3 | 5% |
+| either says 6"+ overnight | nearest cell | 64 | +7.6 | 6.1, 10.0, 8.1 | 5% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.74", median 0.01"; |O_H − O_N| 0.73", 0.00"; nearest cell: |D_H − D_N| mean 0.79", median 0.00"; |O_H − O_N| 0.79", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 609 | 71/46 | 63/53 | 73/42 | 62/53 | 71/44 | 34, 20 | – |
+| every night | H∗ / N∗ | nearest cell | 609 | 68/44 | 59/51 | 71/39 | 60/50 | 73/39 | 37, 20 | – |
+| every night | X∗ / N∗ | rule's cell | 609 | 71/45 | 64/52 | 73/39 | 67/48 | 76/40 | 32, 21 | – |
+| every night | X∗ / N∗ | nearest cell | 609 | 71/40 | 63/49 | 73/36 | 66/44 | 77/33 | 37, 21 | – |
+| every night | X∗ / H∗ | rule's cell | 609 | 53/64 | 58/55 | 51/65 | 57/59 | 53/64 | 31, 14 | – |
+| every night | X∗ / H∗ | nearest cell | 609 | 50/63 | 55/55 | 47/65 | 54/55 | 47/64 | 35, 17 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 109 | 28/23 | 25/25 | 31/19 | 26/25 | 28/23 | 12, 8 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 108 | 27/23 | 25/25 | 31/20 | 26/25 | 30/21 | 13, 9 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 109 | 28/23 | 26/24 | 31/18 | 30/21 | 31/18 | 13, 8 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 108 | 30/21 | 27/23 | 35/16 | 31/19 | 33/17 | 14, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 109 | 29/23 | 32/22 | 25/24 | 29/23 | 28/23 | 15, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 108 | 28/24 | 31/23 | 26/24 | 30/23 | 27/25 | 14, 8 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 64 | 24/10 | 21/13 | 26/9 | 22/12 | 25/9 | 7, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 64 | 22/11 | 20/14 | 24/10 | 22/12 | 24/9 | 8, 7 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 64 | 25/9 | 22/12 | 27/8 | 25/9 | 27/8 | 7, 5 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 64 | 25/8 | 21/12 | 27/7 | 25/8 | 26/8 | 8, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 64 | 15/20 | 18/18 | 14/20 | 17/18 | 13/21 | 10, 8 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 64 | 14/20 | 18/16 | 14/20 | 17/16 | 13/21 | 10, 9 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 609 | 3.5 | H∗ 2.4, -1.1, 0.1, +0.91; N∗ 3.0, -0.5, 0.2, +0.89; X∗ 2.7, -0.8, 0.2, +0.89 |
+| every night | nearest cell | 609 | 3.5 | H∗ 2.3, -1.1, 0.1, +0.91; N∗ 3.0, -0.5, 0.2, +0.89; X∗ 2.7, -0.8, 0.2, +0.89 |
+| either says 3"+ overnight | rule's cell | 109 | 10.7 | H∗ 9.1, -1.6, 2.7, +0.73; N∗ 11.7, +1.0, 3.7, +0.65; X∗ 10.4, -0.3, 2.7, +0.71 |
+| either says 3"+ overnight | nearest cell | 108 | 10.7 | H∗ 8.7, -2.1, 2.7, +0.75; N∗ 11.7, +0.9, 3.7, +0.66; X∗ 10.2, -0.6, 2.6, +0.73 |
+| either says 6"+ overnight | rule's cell | 64 | 11.3 | H∗ 10.9, -0.5, 2.6, +0.65; N∗ 14.2, +2.9, 4.5, +0.55; X∗ 12.5, +1.2, 3.1, +0.63 |
+| either says 6"+ overnight | nearest cell | 64 | 11.6 | H∗ 10.2, -1.5, 2.6, +0.64; N∗ 14.1, +2.4, 4.4, +0.52; X∗ 12.1, +0.5, 2.8, +0.64 |
+
+#### All nights: Jackson Hole
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 560 (133) | H∗ 31%, N∗ 30%, tie 39% | 181 (59 / 60) | 1 | 2022-23 16/19 (136; 48); 2023-24 19/10 (143; 48); 2024-25 14/18 (141; 45); 2025-26 10/13 (140; 40) | description |
+| every night | H∗ against N∗ | nearest cell | 560 (133) | H∗ 30%, N∗ 27%, tie 42% | 181 (61 / 51) | 0.395 | 2022-23 16/17 (136; 48); 2023-24 20/9 (143; 48); 2024-25 12/15 (141; 45); 2025-26 13/10 (140; 40) | description |
+| every night | X∗ against N∗ | rule's cell | 560 (133) | X∗ 33%, N∗ 28%, tie 39% | 181 (66 / 53) | 0.271 | 2022-23 17/18 (136; 48); 2023-24 20/9 (143; 48); 2024-25 15/17 (141; 45); 2025-26 14/9 (140; 40) | description |
+| every night | X∗ against N∗ | nearest cell | 560 (133) | X∗ 32%, N∗ 26%, tie 42% | 181 (66 / 47) | 0.09 | 2022-23 16/16 (136; 48); 2023-24 21/9 (143; 48); 2024-25 15/13 (141; 45); 2025-26 14/9 (140; 40) | description |
+| every night | X∗ against H∗ | rule's cell | 560 (133) | X∗ 32%, H∗ 28%, tie 39% | 181 (64 / 52) | 0.307 | 2022-23 19/16 (136; 48); 2023-24 11/15 (143; 48); 2024-25 19/13 (141; 45); 2025-26 15/8 (140; 40) | description |
+| every night | X∗ against H∗ | nearest cell | 560 (133) | X∗ 29%, H∗ 28%, tie 42% | 181 (59 / 55) | 0.779 | 2022-23 17/16 (136; 48); 2023-24 11/18 (143; 48); 2024-25 17/12 (141; 45); 2025-26 14/9 (140; 40) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 84 (13) | H∗ 63%, N∗ 37%, tie 0% | 43 (25 / 14) | 0.108 | 2022-23 8/5 (25; 15); 2023-24 5/2 (18; 8); 2024-25 6/4 (22; 11); 2025-26 6/3 (19; 9) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 77 (10) | H∗ 66%, N∗ 34%, tie 0% | 39 (24 / 9) | 0.0135 | 2022-23 10/4 (25; 15); 2023-24 4/0 (15; 7); 2024-25 6/2 (21; 10); 2025-26 4/3 (16; 7) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 84 (13) | X∗ 69%, N∗ 31%, tie 0% | 43 (27 / 12) | 0.0237 | 2022-23 9/4 (25; 15); 2023-24 5/2 (18; 8); 2024-25 7/3 (22; 11); 2025-26 6/3 (19; 9) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 77 (10) | X∗ 69%, N∗ 31%, tie 0% | 39 (25 / 9) | 0.00904 | 2022-23 10/4 (25; 15); 2023-24 4/0 (15; 7); 2024-25 7/2 (21; 10); 2025-26 4/3 (16; 7) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 84 (13) | X∗ 44%, H∗ 56%, tie 0% | 43 (17 / 21) | 0.627 | 2022-23 5/8 (25; 15); 2023-24 2/4 (18; 8); 2024-25 5/5 (22; 11); 2025-26 5/4 (19; 9) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 77 (10) | X∗ 40%, H∗ 60%, tie 0% | 39 (12 / 21) | 0.163 | 2022-23 4/10 (25; 15); 2023-24 0/4 (15; 7); 2024-25 4/4 (21; 10); 2025-26 4/3 (16; 7) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 34 (2) | H∗ 76%, N∗ 24%, tie 0% | 22 (16 / 4) | 0.0118 | 2022-23 6/2 (10; 8); 2023-24 3/0 (6; 3) x; 2024-25 4/1 (13; 7); 2025-26 3/1 (5; 4) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 31 (1) | H∗ 81%, N∗ 19%, tie 0% | 20 (16 / 1) | 0.000275 | 2022-23 6/1 (9; 7) x; 2023-24 4/0 (6; 4) x; 2024-25 3/0 (12; 6); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 34 (2) | X∗ 79%, N∗ 21%, tie 0% | 22 (17 / 3) | 0.00258 | 2022-23 7/1 (10; 8); 2023-24 3/0 (6; 3) x; 2024-25 4/1 (13; 7); 2025-26 3/1 (5; 4) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 31 (1) | X∗ 84%, N∗ 16%, tie 0% | 20 (17 / 1) | 0.000145 | 2022-23 6/1 (9; 7) x; 2023-24 4/0 (6; 4) x; 2024-25 4/0 (12; 6); 2025-26 (4; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 34 (2) | X∗ 32%, H∗ 68%, tie 0% | 22 (6 / 14) | 0.115 | 2022-23 2/6 (10; 8); 2023-24 0/3 (6; 3) x; 2024-25 2/3 (13; 7); 2025-26 2/2 (5; 4) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 31 (1) | X∗ 29%, H∗ 71%, tie 0% | 20 (3 / 14) | 0.0127 | 2022-23 1/6 (9; 7) x; 2023-24 0/4 (6; 4) x; 2024-25 2/1 (12; 6); 2025-26 (4; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 560 | +1.7 | 1.0, 1.0, 1.0 | 18% |
+| every night | nearest cell | 560 | +1.8 | 0.9, 1.0, 1.0 | 16% |
+| either says 3"+ overnight | rule's cell | 84 | +6.0 | 5.3, 4.9, 5.1 | 2% |
+| either says 3"+ overnight | nearest cell | 77 | +6.4 | 5.0, 5.2, 5.1 | 1% |
+| either says 6"+ overnight | rule's cell | 34 | +7.5 | 7.9, 6.9, 7.4 | 3% |
+| either says 6"+ overnight | nearest cell | 31 | +7.9 | 7.5, 7.2, 7.4 | 3% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.69", median 0.10"; |O_H − O_N| 0.53", 0.06"; nearest cell: |D_H − D_N| mean 0.59", median 0.08"; |O_H − O_N| 0.46", 0.05").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 560 | 59/60 | 57/61 | 61/57 | 55/60 | 61/56 | 54, 19 | – |
+| every night | H∗ / N∗ | nearest cell | 560 | 61/51 | 58/54 | 60/52 | 53/56 | 64/47 | 43, 20 | – |
+| every night | X∗ / N∗ | rule's cell | 560 | 66/53 | 62/56 | 68/51 | 62/54 | 65/52 | 51, 21 | – |
+| every night | X∗ / N∗ | nearest cell | 560 | 66/47 | 61/51 | 65/47 | 59/50 | 66/45 | 38, 18 | – |
+| every night | X∗ / H∗ | rule's cell | 560 | 64/52 | 61/56 | 60/57 | 63/53 | 60/58 | 53, 18 | – |
+| every night | X∗ / H∗ | nearest cell | 560 | 59/55 | 57/54 | 56/56 | 62/48 | 52/58 | 46, 18 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 84 | 25/14 | 21/16 | 26/13 | 22/16 | 23/16 | 14, 8 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 77 | 24/9 | 22/10 | 26/8 | 20/13 | 25/10 | 12, 7 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 84 | 27/12 | 27/13 | 29/9 | 26/12 | 29/12 | 10, 6 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 77 | 25/9 | 24/10 | 26/7 | 24/9 | 26/10 | 9, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 84 | 17/21 | 17/20 | 15/23 | 19/18 | 16/21 | 13, 8 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 77 | 12/21 | 13/20 | 10/22 | 14/19 | 11/23 | 15, 11 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 34 | 16/4 | 14/5 | 15/5 | 15/4 | 15/6 | 6, 6 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 31 | 16/1 | 15/2 | 16/2 | 15/2 | 17/2 | 4, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 34 | 17/3 | 18/3 | 17/2 | 16/3 | 19/3 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 31 | 17/1 | 16/2 | 16/1 | 16/1 | 17/2 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 34 | 6/14 | 6/14 | 5/15 | 6/14 | 6/14 | 7, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 31 | 3/14 | 5/13 | 2/14 | 3/15 | 4/15 | 7, 7 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 560 | 3.0 | H∗ 2.3, -0.7, 0.5, +0.88; N∗ 2.3, -0.7, 0.5, +0.88; X∗ 2.3, -0.7, 0.4, +0.89 |
+| every night | nearest cell | 560 | 3.0 | H∗ 2.1, -0.8, 0.4, +0.88; N∗ 2.2, -0.8, 0.5, +0.88; X∗ 2.2, -0.8, 0.4, +0.88 |
+| either says 3"+ overnight | rule's cell | 84 | 9.3 | H∗ 8.6, -0.7, 2.1, +0.70; N∗ 8.2, -1.1, 2.7, +0.63; X∗ 8.4, -0.9, 2.0, +0.69 |
+| either says 3"+ overnight | nearest cell | 77 | 9.7 | H∗ 8.4, -1.4, 2.1, +0.71; N∗ 8.6, -1.2, 2.6, +0.56; X∗ 8.5, -1.3, 2.1, +0.65 |
+| either says 6"+ overnight | rule's cell | 34 | 11.0 | H∗ 11.4, +0.4, 2.2, +0.70; N∗ 10.4, -0.6, 3.3, +0.38; X∗ 10.9, -0.1, 2.2, +0.60 |
+| either says 6"+ overnight | nearest cell | 31 | 11.4 | H∗ 11.0, -0.4, 2.2, +0.66; N∗ 10.8, -0.6, 3.6, +0.29; X∗ 10.9, -0.5, 2.9, +0.51 |
+
+#### All nights: Steamboat
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 572 (135) | H∗ 34%, N∗ 22%, tie 44% | 187 (73 / 39) | 0.00169 | 2022-23 21/11 (144; 54); 2023-24 16/11 (146; 45); 2024-25 16/8 (145; 40); 2025-26 20/9 (137; 48) | description |
+| every night | H∗ against N∗ | nearest cell | 572 (135) | H∗ 34%, N∗ 22%, tie 44% | 187 (71 / 40) | 0.0042 | 2022-23 17/13 (144; 54); 2023-24 18/11 (146; 45); 2024-25 17/8 (145; 40); 2025-26 19/8 (137; 48) | description |
+| every night | X∗ against N∗ | rule's cell | 572 (135) | X∗ 37%, N∗ 20%, tie 44% | 187 (82 / 34) | 9.69e-06 | 2022-23 23/10 (144; 54); 2023-24 18/9 (146; 45); 2024-25 20/6 (145; 40); 2025-26 21/9 (137; 48) | description |
+| every night | X∗ against N∗ | nearest cell | 572 (135) | X∗ 37%, N∗ 19%, tie 44% | 187 (80 / 34) | 1.96e-05 | 2022-23 19/11 (144; 54); 2023-24 20/10 (146; 45); 2024-25 20/6 (145; 40); 2025-26 21/7 (137; 48) | description |
+| every night | X∗ against H∗ | rule's cell | 572 (135) | X∗ 25%, H∗ 31%, tie 44% | 187 (48 / 66) | 0.111 | 2022-23 15/19 (144; 54); 2023-24 12/15 (146; 45); 2024-25 10/15 (145; 40); 2025-26 11/17 (137; 48) | description |
+| every night | X∗ against H∗ | nearest cell | 572 (135) | X∗ 25%, H∗ 30%, tie 44% | 187 (49 / 62) | 0.255 | 2022-23 16/16 (144; 54); 2023-24 15/15 (146; 45); 2024-25 8/15 (145; 40); 2025-26 10/16 (137; 48) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 104 (16) | H∗ 65%, N∗ 35%, tie 0% | 58 (30 / 19) | 0.152 | 2022-23 9/6 (32; 19); 2023-24 6/7 (25; 14); 2024-25 7/3 (27; 11); 2025-26 8/3 (20; 14) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 104 (16) | H∗ 59%, N∗ 41%, tie 0% | 58 (28 / 24) | 0.678 | 2022-23 8/8 (33; 19); 2023-24 5/8 (25; 14); 2024-25 7/3 (27; 11); 2025-26 8/5 (19; 14) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 104 (16) | X∗ 70%, N∗ 30%, tie 0% | 58 (34 / 17) | 0.0241 | 2022-23 10/6 (32; 19); 2023-24 8/6 (25; 14); 2024-25 8/2 (27; 11); 2025-26 8/3 (20; 14) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 104 (16) | X∗ 67%, N∗ 33%, tie 0% | 58 (35 / 20) | 0.0581 | 2022-23 10/7 (33; 19); 2023-24 8/6 (25; 14); 2024-25 8/3 (27; 11); 2025-26 9/4 (19; 14) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 104 (16) | X∗ 43%, H∗ 57%, tie 0% | 58 (24 / 24) | 1 | 2022-23 9/8 (32; 19); 2023-24 8/3 (25; 14); 2024-25 3/6 (27; 11); 2025-26 4/7 (20; 14) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 104 (16) | X∗ 50%, H∗ 50%, tie 0% | 58 (27 / 23) | 0.672 | 2022-23 9/7 (33; 19); 2023-24 9/2 (25; 14); 2024-25 3/7 (27; 11); 2025-26 6/7 (19; 14) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 45 (5) | H∗ 58%, N∗ 42%, tie 0% | 31 (15 / 15) | 1 | 2022-23 3/8 (13; 11); 2023-24 3/4 (13; 8); 2024-25 6/1 (13; 7); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 44 (5) | H∗ 57%, N∗ 43%, tie 0% | 31 (15 / 14) | 1 | 2022-23 5/6 (13; 11); 2023-24 1/5 (13; 8); 2024-25 6/1 (12; 7); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 45 (5) | X∗ 64%, N∗ 36%, tie 0% | 31 (17 / 14) | 0.72 | 2022-23 3/8 (13; 11); 2023-24 5/3 (13; 8); 2024-25 6/1 (13; 7); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 44 (5) | X∗ 66%, N∗ 34%, tie 0% | 31 (18 / 12) | 0.362 | 2022-23 5/6 (13; 11); 2023-24 4/3 (13; 8); 2024-25 6/1 (12; 7); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 45 (5) | X∗ 47%, H∗ 53%, tie 0% | 31 (17 / 13) | 0.585 | 2022-23 9/2 (13; 11); 2023-24 5/2 (13; 8); 2024-25 1/6 (13; 7); 2025-26 2/3 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 44 (5) | X∗ 50%, H∗ 50%, tie 0% | 31 (15 / 15) | 1 | 2022-23 6/5 (13; 11); 2023-24 6/1 (13; 8); 2024-25 1/6 (12; 7); 2025-26 2/3 (6; 5) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 572 | +0.9 | 1.1, 1.4, 1.2 | 25% |
+| every night | nearest cell | 572 | +1.0 | 0.9, 1.4, 1.2 | 23% |
+| either says 3"+ overnight | rule's cell | 104 | +3.5 | 4.9, 5.9, 5.4 | 9% |
+| either says 3"+ overnight | nearest cell | 104 | +3.7 | 4.4, 5.9, 5.2 | 8% |
+| either says 6"+ overnight | rule's cell | 45 | +4.2 | 7.6, 8.3, 7.9 | 7% |
+| either says 6"+ overnight | nearest cell | 44 | +4.2 | 7.0, 8.3, 7.6 | 5% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.62", median 0.11"; |O_H − O_N| 0.66", 0.08"; nearest cell: |D_H − D_N| mean 0.70", median 0.12"; |O_H − O_N| 0.71", 0.11").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 572 | 73/39 | 68/47 | 74/41 | 68/49 | 79/36 | 45, 24 | – |
+| every night | H∗ / N∗ | nearest cell | 572 | 71/40 | 65/48 | 74/37 | 64/47 | 76/35 | 53, 26 | – |
+| every night | X∗ / N∗ | rule's cell | 572 | 82/34 | 74/42 | 80/36 | 71/44 | 85/32 | 41, 24 | – |
+| every night | X∗ / N∗ | nearest cell | 572 | 80/34 | 74/41 | 81/31 | 71/41 | 84/28 | 49, 23 | – |
+| every night | X∗ / H∗ | rule's cell | 572 | 48/66 | 52/63 | 49/66 | 58/61 | 44/71 | 51, 21 | – |
+| every night | X∗ / H∗ | nearest cell | 572 | 49/62 | 54/59 | 44/68 | 55/59 | 40/69 | 56, 23 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 104 | 30/19 | 27/22 | 30/19 | 26/24 | 31/19 | 10, 9 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 104 | 28/24 | 24/28 | 29/21 | 22/26 | 31/21 | 15, 13 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 104 | 34/17 | 31/20 | 33/16 | 29/22 | 34/18 | 8, 6 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 104 | 35/20 | 30/23 | 36/16 | 30/23 | 37/17 | 14, 11 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 104 | 24/24 | 24/24 | 22/28 | 28/22 | 21/28 | 17, 11 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 104 | 27/23 | 30/22 | 26/26 | 30/21 | 22/28 | 18, 10 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 45 | 15/15 | 13/16 | 16/13 | 13/17 | 16/14 | 4, 4 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 44 | 15/14 | 16/14 | 16/12 | 14/14 | 17/13 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 45 | 17/14 | 15/15 | 16/13 | 13/16 | 17/14 | 5, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 44 | 18/12 | 18/12 | 19/10 | 16/13 | 19/11 | 5, 4 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 45 | 17/13 | 17/12 | 15/15 | 18/11 | 16/14 | 4, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 44 | 15/15 | 15/15 | 16/13 | 16/14 | 14/15 | 7, 5 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 572 | 2.1 | H∗ 2.2, +0.1, 0.3, +0.85; N∗ 2.6, +0.5, 0.5, +0.85; X∗ 2.4, +0.3, 0.4, +0.85 |
+| every night | nearest cell | 572 | 2.1 | H∗ 2.1, -0.1, 0.3, +0.85; N∗ 2.6, +0.4, 0.4, +0.85; X∗ 2.3, +0.2, 0.4, +0.85 |
+| either says 3"+ overnight | rule's cell | 104 | 6.5 | H∗ 7.8, +1.4, 1.9, +0.73; N∗ 8.8, +2.3, 2.6, +0.67; X∗ 8.3, +1.9, 2.3, +0.73 |
+| either says 3"+ overnight | nearest cell | 104 | 6.4 | H∗ 7.2, +0.8, 1.8, +0.76; N∗ 8.6, +2.2, 2.5, +0.69; X∗ 7.9, +1.5, 1.9, +0.76 |
+| either says 6"+ overnight | rule's cell | 45 | 7.9 | H∗ 11.3, +3.4, 2.9, +0.75; N∗ 11.9, +4.0, 3.9, +0.67; X∗ 11.6, +3.7, 3.2, +0.73 |
+| either says 6"+ overnight | nearest cell | 44 | 7.8 | H∗ 10.6, +2.8, 2.3, +0.76; N∗ 11.8, +4.0, 3.2, +0.71; X∗ 11.2, +3.4, 3.1, +0.78 |
+
+#### All nights: Arapahoe Basin
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 544 (128) | H∗ 26%, N∗ 29%, tie 45% | 225 (60 / 78) | 0.148 | 2022-23 18/23 (130; 67); 2023-24 16/24 (116; 57); 2024-25 11/17 (148; 49); 2025-26 15/14 (150; 52) | description |
+| every night | H∗ against N∗ | nearest cell | 544 (128) | H∗ 26%, N∗ 27%, tie 47% | 228 (62 / 72) | 0.437 | 2022-23 17/22 (130; 63); 2023-24 20/16 (116; 58); 2024-25 11/22 (148; 53); 2025-26 14/12 (150; 54) | description |
+| every night | X∗ against N∗ | rule's cell | 544 (128) | X∗ 28%, N∗ 27%, tie 45% | 225 (66 / 73) | 0.611 | 2022-23 21/21 (130; 67); 2023-24 18/21 (116; 57); 2024-25 11/17 (148; 49); 2025-26 16/14 (150; 52) | description |
+| every night | X∗ against N∗ | nearest cell | 544 (128) | X∗ 27%, N∗ 26%, tie 47% | 228 (69 / 66) | 0.863 | 2022-23 19/21 (130; 63); 2023-24 21/15 (116; 58); 2024-25 13/20 (148; 53); 2025-26 16/10 (150; 54) | description |
+| every night | X∗ against H∗ | rule's cell | 544 (128) | X∗ 31%, H∗ 24%, tie 45% | 225 (81 / 52) | 0.0149 | 2022-23 24/16 (130; 67); 2023-24 24/14 (116; 57); 2024-25 18/9 (148; 49); 2025-26 15/13 (150; 52) | description |
+| every night | X∗ against H∗ | nearest cell | 544 (128) | X∗ 29%, H∗ 24%, tie 47% | 228 (80 / 56) | 0.0482 | 2022-23 25/14 (130; 63); 2023-24 20/17 (116; 58); 2024-25 23/11 (148; 53); 2025-26 12/14 (150; 54) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 46 (7) | H∗ 48%, N∗ 52%, tie 0% | 38 (15 / 21) | 0.405 | 2022-23 3/5 (9; 8) x; 2023-24 4/7 (13; 11); 2024-25 3/3 (12; 8); 2025-26 5/6 (12; 11) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 41 (6) | H∗ 54%, N∗ 46%, tie 0% | 34 (16 / 17) | 1 | 2022-23 2/5 (8; 7) x; 2023-24 6/4 (12; 10); 2024-25 3/4 (11; 8); 2025-26 5/4 (10; 9) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 46 (7) | X∗ 59%, N∗ 41%, tie 0% | 38 (20 / 17) | 0.743 | 2022-23 4/4 (9; 8) x; 2023-24 6/5 (13; 11); 2024-25 4/3 (12; 8); 2025-26 6/5 (12; 11) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 41 (6) | X∗ 61%, N∗ 39%, tie 0% | 34 (19 / 15) | 0.608 | 2022-23 3/4 (8; 7) x; 2023-24 7/3 (12; 10); 2024-25 4/4 (11; 8); 2025-26 5/4 (10; 9) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 46 (7) | X∗ 61%, H∗ 39%, tie 0% | 38 (24 / 11) | 0.041 | 2022-23 6/1 (9; 8) x; 2023-24 8/3 (13; 11); 2024-25 4/2 (12; 8); 2025-26 6/5 (12; 11) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 41 (6) | X∗ 54%, H∗ 46%, tie 0% | 34 (18 / 14) | 0.597 | 2022-23 5/1 (8; 7) x; 2023-24 5/5 (12; 10); 2024-25 4/3 (11; 8); 2025-26 4/5 (10; 9) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 11 thin (1) | H∗ 64%, N∗ 36%, tie 0% | 10 (6 / 4) | 0.754 | 2022-23 (2; 2) x; 2023-24 (4; 4) x; 2024-25 4/0 (5; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 9 thin (1) | H∗ 78%, N∗ 22%, tie 0% | 8 (6 / 2) | 0.289 | 2022-23 (0; 0) x; 2023-24 (4; 4) x; 2024-25 4/0 (5; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 11 thin (1) | X∗ 73%, N∗ 27%, tie 0% | 10 (7 / 3) | 0.344 | 2022-23 (2; 2) x; 2023-24 (4; 4) x; 2024-25 4/0 (5; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 9 thin (1) | X∗ 78%, N∗ 22%, tie 0% | 8 (6 / 2) | 0.289 | 2022-23 (0; 0) x; 2023-24 (4; 4) x; 2024-25 4/0 (5; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 11 thin (1) | X∗ 55%, H∗ 45%, tie 0% | 10 (6 / 4) | 0.754 | 2022-23 (2; 2) x; 2023-24 (4; 4) x; 2024-25 1/3 (5; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 9 thin (1) | X∗ 44%, H∗ 56%, tie 0% | 8 (3 / 4) | 1 | 2022-23 (0; 0) x; 2023-24 (4; 4) x; 2024-25 0/3 (5; 4) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 544 | +0.6 | 0.7, 0.6, 0.6 | 25% |
+| every night | nearest cell | 544 | +0.7 | 0.6, 0.6, 0.6 | 23% |
+| either says 3"+ overnight | rule's cell | 46 | +3.7 | 4.9, 3.9, 4.4 | 2% |
+| either says 3"+ overnight | nearest cell | 41 | +3.9 | 4.5, 4.1, 4.3 | 2% |
+| either says 6"+ overnight | rule's cell | 11 | – | – | – |
+| either says 6"+ overnight | nearest cell | 9 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.37", median 0.02"; |O_H − O_N| 0.31", 0.01"; nearest cell: |D_H − D_N| mean 0.31", median 0.01"; |O_H − O_N| 0.29", 0.01").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 544 | 60/78 | 57/79 | 62/74 | 61/74 | 58/79 | 34, 23 | – |
+| every night | H∗ / N∗ | nearest cell | 544 | 62/72 | 59/77 | 68/69 | 63/69 | 62/76 | 32, 21 | – |
+| every night | X∗ / N∗ | rule's cell | 544 | 66/73 | 61/75 | 68/70 | 67/70 | 64/75 | 33, 23 | – |
+| every night | X∗ / N∗ | nearest cell | 544 | 69/66 | 65/71 | 73/64 | 70/64 | 66/70 | 28, 16 | – |
+| every night | X∗ / H∗ | rule's cell | 544 | 81/52 | 83/49 | 77/56 | 75/57 | 83/49 | 33, 23 | – |
+| every night | X∗ / H∗ | nearest cell | 544 | 80/56 | 81/56 | 78/55 | 75/58 | 81/53 | 32, 22 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 46 | 15/21 | 15/21 | 14/22 | 16/20 | 11/25 | 3, 3 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 41 | 16/17 | 16/17 | 16/17 | 17/15 | 14/19 | 3, 2 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 46 | 20/17 | 19/18 | 20/17 | 20/17 | 18/19 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 41 | 19/15 | 19/15 | 19/15 | 20/14 | 17/17 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 46 | 24/11 | 24/11 | 23/11 | 21/14 | 26/9 | 7, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 41 | 18/14 | 18/14 | 20/11 | 16/15 | 19/13 | 6, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 11 | 6/4 | 6/4 | 5/5 | 7/3 | 5/5 | 3, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 9 | 6/2 | 4/3 | 6/2 | 6/2 | 5/3 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 11 | 7/3 | 6/4 | 7/3 | 7/3 | 6/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 9 | 6/2 | 6/2 | 6/2 | 6/2 | 5/3 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 11 | 6/4 | 4/5 | 5/5 | 4/6 | 6/4 | 4, 4 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 9 | 3/4 | 3/4 | 4/4 | 2/5 | 3/5 | 4, 4 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 544 | 1.3 | H∗ 1.3, +0.0, 0.2, +0.81; N∗ 1.2, -0.1, 0.3, +0.80; X∗ 1.3, -0.0, 0.2, +0.82 |
+| every night | nearest cell | 544 | 1.3 | H∗ 1.1, -0.1, 0.2, +0.81; N∗ 1.2, -0.1, 0.2, +0.80; X∗ 1.2, -0.1, 0.2, +0.81 |
+| either says 3"+ overnight | rule's cell | 46 | 5.5 | H∗ 6.8, +1.2, 1.7, +0.65; N∗ 5.7, +0.2, 1.7, +0.67; X∗ 6.3, +0.7, 1.5, +0.71 |
+| either says 3"+ overnight | nearest cell | 41 | 5.5 | H∗ 6.0, +0.5, 1.5, +0.60; N∗ 5.7, +0.2, 1.8, +0.58; X∗ 5.9, +0.4, 1.5, +0.63 |
+| either says 6"+ overnight | rule's cell | 11 | – | – |
+| either says 6"+ overnight | nearest cell | 9 | – | – |
+
+#### All nights: Copper Mountain
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 597 (144) | H∗ 26%, N∗ 26%, tie 48% | 210 (61 / 72) | 0.386 | 2022-23 24/19 (144; 61); 2023-24 16/13 (151; 48); 2024-25 9/24 (151; 49); 2025-26 12/16 (151; 52) | description |
+| every night | H∗ against N∗ | nearest cell | 597 (144) | H∗ 27%, N∗ 24%, tie 49% | 210 (65 / 66) | 1 | 2022-23 25/16 (144; 61); 2023-24 16/15 (151; 48); 2024-25 10/21 (151; 49); 2025-26 14/14 (151; 52) | description |
+| every night | X∗ against N∗ | rule's cell | 597 (144) | X∗ 28%, N∗ 24%, tie 48% | 210 (65 / 67) | 0.931 | 2022-23 25/18 (144; 61); 2023-24 16/13 (151; 48); 2024-25 11/22 (151; 49); 2025-26 13/14 (151; 52) | description |
+| every night | X∗ against N∗ | nearest cell | 597 (144) | X∗ 28%, N∗ 23%, tie 49% | 210 (67 / 64) | 0.861 | 2022-23 25/16 (144; 61); 2023-24 17/15 (151; 48); 2024-25 10/21 (151; 49); 2025-26 15/12 (151; 52) | description |
+| every night | X∗ against H∗ | rule's cell | 597 (144) | X∗ 26%, H∗ 26%, tie 48% | 210 (74 / 60) | 0.261 | 2022-23 19/24 (144; 61); 2023-24 13/16 (151; 48); 2024-25 25/8 (151; 49); 2025-26 17/12 (151; 52) | description |
+| every night | X∗ against H∗ | nearest cell | 597 (144) | X∗ 25%, H∗ 26%, tie 49% | 210 (67 / 64) | 0.861 | 2022-23 16/24 (144; 61); 2023-24 15/16 (151; 48); 2024-25 21/10 (151; 49); 2025-26 15/14 (151; 52) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 43 (7) | H∗ 42%, N∗ 58%, tie 0% | 34 (13 / 19) | 0.377 | 2022-23 3/5 (8; 8) x; 2023-24 5/6 (14; 11); 2024-25 2/3 (12; 7); 2025-26 3/5 (9; 8) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 41 (6) | H∗ 44%, N∗ 56%, tie 0% | 32 (13 / 17) | 0.585 | 2022-23 5/2 (7; 7) x; 2023-24 3/8 (14; 11); 2024-25 2/3 (12; 7); 2025-26 3/4 (8; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 43 (7) | X∗ 49%, N∗ 51%, tie 0% | 34 (15 / 16) | 1 | 2022-23 4/4 (8; 8) x; 2023-24 6/5 (14; 11); 2024-25 2/3 (12; 7); 2025-26 3/4 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 41 (6) | X∗ 54%, N∗ 46%, tie 0% | 32 (16 / 13) | 0.711 | 2022-23 5/2 (7; 7) x; 2023-24 5/6 (14; 11); 2024-25 2/3 (12; 7); 2025-26 4/2 (8; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 43 (7) | X∗ 60%, H∗ 40%, tie 0% | 34 (20 / 12) | 0.215 | 2022-23 5/3 (8; 8) x; 2023-24 7/4 (14; 11); 2024-25 3/2 (12; 7); 2025-26 5/3 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 41 (6) | X∗ 56%, H∗ 44%, tie 0% | 32 (17 / 13) | 0.585 | 2022-23 2/5 (7; 7) x; 2023-24 8/3 (14; 11); 2024-25 3/2 (12; 7); 2025-26 4/3 (8; 7) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 5 thin (0) | H∗ 20%, N∗ 80%, tie 0% | 5 (1 / 4) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 5 thin (0) | H∗ 20%, N∗ 80%, tie 0% | 5 (1 / 4) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 5 thin (0) | X∗ 20%, N∗ 80%, tie 0% | 5 (1 / 4) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 5 thin (0) | X∗ 20%, N∗ 80%, tie 0% | 5 (1 / 4) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 5 thin (0) | X∗ 80%, H∗ 20%, tie 0% | 5 (4 / 1) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 5 thin (0) | X∗ 80%, H∗ 20%, tie 0% | 5 (4 / 1) | 0.375 | 2022-23 (0; 0) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 597 | +0.9 | 0.6, 0.5, 0.6 | 18% |
+| every night | nearest cell | 597 | +0.9 | 0.5, 0.5, 0.5 | 17% |
+| either says 3"+ overnight | rule's cell | 43 | +4.1 | 4.3, 3.8, 4.0 | 5% |
+| either says 3"+ overnight | nearest cell | 41 | +4.4 | 4.0, 3.8, 3.9 | 2% |
+| either says 6"+ overnight | rule's cell | 5 | – | – | – |
+| either says 6"+ overnight | nearest cell | 5 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.34", median 0.00"; |O_H − O_N| 0.28", 0.01"; nearest cell: |D_H − D_N| mean 0.30", median 0.00"; |O_H − O_N| 0.26", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 597 | 61/72 | 60/76 | 67/67 | 67/66 | 66/70 | 42, 20 | – |
+| every night | H∗ / N∗ | nearest cell | 597 | 65/66 | 60/70 | 64/65 | 66/65 | 63/67 | 38, 20 | – |
+| every night | X∗ / N∗ | rule's cell | 597 | 65/67 | 63/72 | 69/65 | 67/65 | 67/69 | 38, 19 | – |
+| every night | X∗ / N∗ | nearest cell | 597 | 67/64 | 62/67 | 65/63 | 67/63 | 67/64 | 36, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 597 | 74/60 | 78/59 | 70/63 | 69/63 | 76/60 | 41, 18 | – |
+| every night | X∗ / H∗ | nearest cell | 597 | 67/64 | 70/59 | 67/62 | 65/65 | 68/61 | 38, 19 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 43 | 13/19 | 11/21 | 15/17 | 13/19 | 12/19 | 6, 6 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 41 | 13/17 | 13/17 | 16/14 | 15/15 | 13/17 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 43 | 15/16 | 13/18 | 15/16 | 15/16 | 15/16 | 5, 4 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 41 | 16/13 | 14/15 | 17/12 | 16/13 | 16/13 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 43 | 20/12 | 21/11 | 19/13 | 19/13 | 22/9 | 4, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 41 | 17/13 | 18/12 | 16/14 | 16/14 | 19/11 | 5, 4 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 5 | 1/4 | 1/4 | 2/3 | 1/4 | 1/4 | 1, 1 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 5 | 1/4 | 1/4 | 2/3 | 2/3 | 1/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 5 | 1/4 | 1/4 | 2/3 | 2/3 | 1/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 5 | 1/4 | 1/4 | 2/3 | 2/3 | 1/4 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 5 | 4/1 | 4/1 | 3/2 | 4/1 | 4/1 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 5 | 4/1 | 4/1 | 3/2 | 3/2 | 4/1 | 1, 1 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 597 | 1.5 | H∗ 1.2, -0.3, 0.1, +0.85; N∗ 1.1, -0.3, 0.1, +0.85; X∗ 1.2, -0.3, 0.1, +0.85 |
+| every night | nearest cell | 597 | 1.5 | H∗ 1.1, -0.4, 0.1, +0.85; N∗ 1.1, -0.4, 0.1, +0.85; X∗ 1.1, -0.4, 0.1, +0.85 |
+| either says 3"+ overnight | rule's cell | 43 | 6.0 | H∗ 6.2, +0.2, 2.1, +0.47; N∗ 5.7, -0.3, 1.8, +0.60; X∗ 5.9, -0.0, 2.0, +0.55 |
+| either says 3"+ overnight | nearest cell | 41 | 6.3 | H∗ 5.9, -0.4, 1.9, +0.44; N∗ 5.8, -0.5, 1.8, +0.54; X∗ 5.9, -0.5, 1.8, +0.51 |
+| either says 6"+ overnight | rule's cell | 5 | – | – |
+| either says 6"+ overnight | nearest cell | 5 | – | – |
+
+#### All nights: Pool: Colorado
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 1713 (407) | H∗ 29%, N∗ 26%, tie 46% | 188 (69 / 53) | 0.174 | 2022-23 19/10 (418; 54); 2023-24 16/15 (413; 45); 2024-25 15/16 (444; 43); 2025-26 19/12 (438; 46) | description |
+| every night | H∗ against N∗ | nearest cell | 1713 (407) | H∗ 29%, N∗ 24%, tie 47% | 190 (75 / 52) | 0.0505 | 2022-23 19/14 (418; 54); 2023-24 18/12 (413; 45); 2024-25 16/16 (444; 45); 2025-26 22/10 (438; 46) | description |
+| every night | X∗ against N∗ | rule's cell | 1713 (407) | X∗ 31%, N∗ 24%, tie 46% | 188 (74 / 51) | 0.0487 | 2022-23 23/9 (418; 54); 2023-24 17/14 (413; 45); 2024-25 15/16 (444; 43); 2025-26 19/12 (438; 46) | description |
+| every night | X∗ against N∗ | nearest cell | 1713 (407) | X∗ 31%, N∗ 23%, tie 47% | 190 (80 / 46) | 0.00313 | 2022-23 24/9 (418; 54); 2023-24 18/12 (413; 45); 2024-25 16/15 (444; 45); 2025-26 22/10 (438; 46) | description |
+| every night | X∗ against H∗ | rule's cell | 1713 (407) | X∗ 27%, H∗ 27%, tie 46% | 188 (60 / 65) | 0.721 | 2022-23 14/19 (418; 54); 2023-24 17/15 (413; 45); 2024-25 17/13 (444; 43); 2025-26 12/18 (438; 46) | description |
+| every night | X∗ against H∗ | nearest cell | 1713 (407) | X∗ 27%, H∗ 27%, tie 47% | 190 (57 / 68) | 0.371 | 2022-23 17/17 (418; 54); 2023-24 13/17 (413; 45); 2024-25 16/14 (444; 45); 2025-26 11/20 (438; 46) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 193 (30) | H∗ 56%, N∗ 44%, tie 0% | 59 (30 / 23) | 0.41 | 2022-23 9/8 (49; 20); 2023-24 8/7 (52; 15); 2024-25 6/3 (51; 11); 2025-26 7/5 (41; 13) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 186 (28) | H∗ 54%, N∗ 46%, tie 0% | 58 (28 / 25) | 0.784 | 2022-23 9/8 (48; 19); 2023-24 5/9 (51; 15); 2024-25 6/3 (50; 11); 2025-26 8/5 (37; 13) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 193 (30) | X∗ 63%, N∗ 37%, tie 0% | 59 (35 / 17) | 0.0175 | 2022-23 11/6 (49; 20); 2023-24 9/5 (52; 15); 2024-25 8/2 (51; 11); 2025-26 7/4 (41; 13) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 186 (28) | X∗ 63%, N∗ 37%, tie 0% | 58 (35 / 17) | 0.0175 | 2022-23 11/5 (48; 19); 2023-24 7/6 (51; 15); 2024-25 7/3 (50; 11); 2025-26 10/3 (37; 13) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 193 (30) | X∗ 51%, H∗ 49%, tie 0% | 59 (26 / 23) | 0.775 | 2022-23 10/7 (49; 20); 2023-24 8/4 (52; 15); 2024-25 3/5 (51; 11); 2025-26 5/7 (41; 13) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 186 (28) | X∗ 52%, H∗ 48%, tie 0% | 58 (28 / 23) | 0.576 | 2022-23 9/7 (48; 19); 2023-24 10/3 (51; 15); 2024-25 3/6 (50; 11); 2025-26 6/7 (37; 13) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 61 (6) | H∗ 56%, N∗ 44%, tie 0% | 33 (16 / 16) | 1 | 2022-23 3/8 (15; 11); 2023-24 4/5 (19; 9); 2024-25 6/1 (21; 8); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 58 (6) | H∗ 57%, N∗ 43%, tie 0% | 32 (16 / 15) | 1 | 2022-23 4/6 (13; 10); 2023-24 3/6 (19; 9); 2024-25 6/1 (20; 8); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 61 (6) | X∗ 62%, N∗ 38%, tie 0% | 33 (17 / 14) | 0.72 | 2022-23 3/8 (15; 11); 2023-24 5/3 (19; 9); 2024-25 6/1 (21; 8); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 58 (6) | X∗ 64%, N∗ 36%, tie 0% | 32 (18 / 12) | 0.362 | 2022-23 4/6 (13; 10); 2023-24 5/3 (19; 9); 2024-25 6/1 (20; 8); 2025-26 3/2 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 61 (6) | X∗ 51%, H∗ 49%, tie 0% | 33 (18 / 13) | 0.473 | 2022-23 8/2 (15; 11); 2023-24 7/2 (19; 9); 2024-25 1/6 (21; 8); 2025-26 2/3 (6; 5) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 58 (6) | X∗ 52%, H∗ 48%, tie 0% | 32 (16 / 15) | 1 | 2022-23 6/4 (13; 10); 2023-24 7/2 (19; 9); 2024-25 1/6 (20; 8); 2025-26 2/3 (6; 5) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 1713 | +0.8 | 0.8, 0.8, 0.8 | 23% |
+| every night | nearest cell | 1713 | +0.9 | 0.7, 0.8, 0.8 | 21% |
+| either says 3"+ overnight | rule's cell | 193 | +3.7 | 4.8, 4.9, 4.8 | 6% |
+| either says 3"+ overnight | nearest cell | 186 | +3.9 | 4.3, 5.0, 4.7 | 5% |
+| either says 6"+ overnight | rule's cell | 61 | +4.7 | 7.8, 7.9, 7.9 | 5% |
+| either says 6"+ overnight | nearest cell | 58 | +4.8 | 7.2, 8.0, 7.6 | 3% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.44", median 0.02"; |O_H − O_N| 0.42", 0.01"; nearest cell: |D_H − D_N| mean 0.44", median 0.01"; |O_H − O_N| 0.42", 0.01").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 1713 | 69/53 | 63/62 | 71/54 | 68/55 | 67/56 | 121, 17 | – |
+| every night | H∗ / N∗ | nearest cell | 1713 | 75/52 | 68/56 | 77/48 | 70/54 | 75/52 | 123, 19 | – |
+| every night | X∗ / N∗ | rule's cell | 1713 | 74/51 | 71/54 | 79/46 | 75/51 | 72/52 | 112, 23 | – |
+| every night | X∗ / N∗ | nearest cell | 1713 | 80/46 | 72/50 | 82/41 | 78/47 | 79/48 | 113, 20 | – |
+| every night | X∗ / H∗ | rule's cell | 1713 | 60/65 | 69/56 | 58/66 | 61/64 | 61/62 | 125, 23 | – |
+| every night | X∗ / H∗ | nearest cell | 1713 | 57/68 | 62/63 | 57/71 | 61/66 | 56/72 | 126, 19 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 193 | 30/23 | 26/25 | 30/24 | 28/24 | 26/26 | 19, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 186 | 28/25 | 25/27 | 29/23 | 27/25 | 28/24 | 23, 10 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 193 | 35/17 | 31/20 | 35/18 | 31/20 | 33/20 | 16, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 186 | 35/17 | 32/21 | 36/17 | 34/20 | 36/17 | 21, 8 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 193 | 26/23 | 27/20 | 28/26 | 25/24 | 28/23 | 28, 10 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 186 | 28/23 | 31/20 | 29/22 | 29/21 | 29/24 | 29, 9 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 61 | 16/16 | 14/18 | 17/16 | 14/18 | 16/16 | 8, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 58 | 16/15 | 15/15 | 18/14 | 16/16 | 16/14 | 7, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 61 | 17/14 | 15/16 | 18/15 | 15/18 | 17/14 | 7, 4 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 58 | 18/12 | 18/12 | 20/12 | 17/14 | 18/12 | 6, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 61 | 18/13 | 18/13 | 16/16 | 19/12 | 17/14 | 9, 5 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 58 | 16/15 | 16/15 | 17/14 | 17/15 | 15/15 | 12, 7 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 1713 | 1.6 | H∗ 1.6, -0.0, 0.2, +0.84; N∗ 1.7, +0.0, 0.3, +0.83; X∗ 1.6, -0.0, 0.2, +0.84 |
+| every night | nearest cell | 1713 | 1.6 | H∗ 1.4, -0.2, 0.2, +0.83; N∗ 1.6, -0.0, 0.3, +0.83; X∗ 1.5, -0.1, 0.2, +0.84 |
+| either says 3"+ overnight | rule's cell | 193 | 6.1 | H∗ 7.2, +1.1, 1.9, +0.68; N∗ 7.4, +1.2, 2.2, +0.65; X∗ 7.3, +1.2, 2.0, +0.70 |
+| either says 3"+ overnight | nearest cell | 186 | 6.2 | H∗ 6.7, +0.5, 1.7, +0.69; N∗ 7.4, +1.2, 2.2, +0.63; X∗ 7.0, +0.8, 1.8, +0.70 |
+| either says 6"+ overnight | rule's cell | 61 | 8.1 | H∗ 11.3, +3.2, 3.1, +0.76; N∗ 11.3, +3.2, 2.6, +0.63; X∗ 11.3, +3.2, 3.1, +0.75 |
+| either says 6"+ overnight | nearest cell | 58 | 8.1 | H∗ 10.5, +2.4, 2.5, +0.78; N∗ 11.4, +3.2, 2.6, +0.67; X∗ 10.9, +2.8, 2.6, +0.78 |
+
+#### All nights: Grand Targhee
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 484 (116) | H∗ 35%, N∗ 25%, tie 41% | 176 (66 / 44) | 0.0448 | 2022-23 16/19 (94; 52); 2023-24 18/6 (97; 42); 2024-25 19/8 (148; 40); 2025-26 13/11 (145; 42) | description |
+| every night | H∗ against N∗ | nearest cell | 484 (116) | H∗ 32%, N∗ 26%, tie 42% | 177 (59 / 48) | 0.334 | 2022-23 15/19 (94; 52); 2023-24 12/9 (97; 42); 2024-25 18/8 (148; 40); 2025-26 14/12 (145; 43) | description |
+| every night | X∗ against N∗ | rule's cell | 484 (116) | X∗ 36%, N∗ 23%, tie 41% | 176 (71 / 40) | 0.0042 | 2022-23 17/18 (94; 52); 2023-24 19/5 (97; 42); 2024-25 21/6 (148; 40); 2025-26 14/11 (145; 42) | description |
+| every night | X∗ against N∗ | nearest cell | 484 (116) | X∗ 33%, N∗ 25%, tie 42% | 177 (61 / 45) | 0.145 | 2022-23 16/18 (94; 52); 2023-24 12/9 (97; 42); 2024-25 19/7 (148; 40); 2025-26 14/11 (145; 43) | description |
+| every night | X∗ against H∗ | rule's cell | 484 (116) | X∗ 26%, H∗ 33%, tie 41% | 176 (46 / 64) | 0.105 | 2022-23 19/16 (94; 52); 2023-24 8/17 (97; 42); 2024-25 8/19 (148; 40); 2025-26 11/12 (145; 42) | description |
+| every night | X∗ against H∗ | nearest cell | 484 (116) | X∗ 29%, H∗ 30%, tie 42% | 177 (52 / 52) | 1 | 2022-23 20/14 (94; 52); 2023-24 10/10 (97; 42); 2024-25 10/15 (148; 40); 2025-26 12/13 (145; 43) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 66 (11) | H∗ 62%, N∗ 38%, tie 0% | 40 (21 / 14) | 0.311 | 2022-23 6/6 (15; 13); 2023-24 6/3 (15; 10); 2024-25 6/2 (24; 10); 2025-26 3/3 (12; 7) | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 60 (8) | H∗ 60%, N∗ 40%, tie 0% | 35 (17 / 12) | 0.458 | 2022-23 6/6 (15; 13); 2023-24 3/3 (13; 8); 2024-25 4/2 (22; 8); 2025-26 4/1 (10; 6) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 66 (11) | X∗ 68%, N∗ 32%, tie 0% | 40 (24 / 12) | 0.0652 | 2022-23 6/6 (15; 13); 2023-24 7/2 (15; 10); 2024-25 8/1 (24; 10); 2025-26 3/3 (12; 7) | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 60 (8) | X∗ 65%, N∗ 35%, tie 0% | 35 (18 / 12) | 0.362 | 2022-23 6/6 (15; 13); 2023-24 3/3 (13; 8); 2024-25 5/2 (22; 8); 2025-26 4/1 (10; 6) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 66 (11) | X∗ 44%, H∗ 56%, tie 0% | 40 (16 / 17) | 1 | 2022-23 6/6 (15; 13); 2023-24 4/5 (15; 10); 2024-25 3/4 (24; 10); 2025-26 3/2 (12; 7) | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 60 (8) | X∗ 50%, H∗ 50%, tie 0% | 35 (15 / 15) | 1 | 2022-23 6/6 (15; 13); 2023-24 3/3 (13; 8); 2024-25 3/3 (22; 8); 2025-26 3/3 (10; 6) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 21 (2) | H∗ 57%, N∗ 43%, tie 0% | 16 (8 / 5) | 0.581 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 3/2 (11; 7); 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 20 (2) | H∗ 55%, N∗ 45%, tie 0% | 15 (7 / 5) | 0.774 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 2/2 (10; 6); 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 21 (2) | X∗ 62%, N∗ 38%, tie 0% | 16 (8 / 4) | 0.388 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 3/1 (11; 7); 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 20 (2) | X∗ 65%, N∗ 35%, tie 0% | 15 (8 / 3) | 0.227 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 2/1 (10; 6); 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 21 (2) | X∗ 48%, H∗ 52%, tie 0% | 16 (6 / 7) | 1 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 2/3 (11; 7); 2025-26 (3; 3) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 20 (2) | X∗ 65%, H∗ 35%, tie 0% | 15 (8 / 5) | 0.581 | 2022-23 (4; 4) x; 2023-24 (3; 2) x; 2024-25 4/1 (10; 6); 2025-26 (3; 3) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 484 | +1.4 | 0.9, 1.1, 1.0 | 19% |
+| every night | nearest cell | 484 | +1.5 | 0.7, 1.1, 0.9 | 17% |
+| either says 3"+ overnight | rule's cell | 66 | +5.0 | 4.7, 5.1, 4.9 | 3% |
+| either says 3"+ overnight | nearest cell | 60 | +5.4 | 4.2, 5.4, 4.8 | 2% |
+| either says 6"+ overnight | rule's cell | 21 | +6.7 | 7.7, 7.8, 7.7 | 5% |
+| either says 6"+ overnight | nearest cell | 20 | +7.0 | 6.8, 8.1, 7.4 | 0% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.51", median 0.11"; |O_H − O_N| 0.49", 0.06"; nearest cell: |D_H − D_N| mean 0.53", median 0.08"; |O_H − O_N| 0.51", 0.06").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 484 | 66/44 | 64/45 | 71/40 | 63/46 | 67/41 | 27, 16 | – |
+| every night | H∗ / N∗ | nearest cell | 484 | 59/48 | 53/53 | 60/44 | 54/52 | 63/41 | 31, 18 | – |
+| every night | X∗ / N∗ | rule's cell | 484 | 71/40 | 68/43 | 74/37 | 68/41 | 70/38 | 21, 13 | – |
+| every night | X∗ / N∗ | nearest cell | 484 | 61/45 | 56/51 | 61/42 | 56/49 | 64/40 | 29, 17 | – |
+| every night | X∗ / H∗ | rule's cell | 484 | 46/64 | 47/62 | 42/68 | 49/62 | 43/65 | 28, 13 | – |
+| every night | X∗ / H∗ | nearest cell | 484 | 52/52 | 57/50 | 48/58 | 56/51 | 44/61 | 39, 23 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 66 | 21/14 | 19/14 | 22/14 | 20/14 | 20/15 | 8, 7 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 60 | 17/12 | 16/12 | 17/12 | 14/13 | 18/12 | 6, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 66 | 24/12 | 23/13 | 23/13 | 21/13 | 23/13 | 2, 2 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 60 | 18/12 | 19/11 | 18/12 | 15/11 | 19/11 | 3, 1 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 66 | 16/17 | 16/18 | 15/18 | 16/18 | 17/18 | 9, 5 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 60 | 15/15 | 15/14 | 14/14 | 15/12 | 13/17 | 8, 3 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 21 | 8/5 | 7/6 | 8/4 | 8/7 | 7/6 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 20 | 7/5 | 6/6 | 8/4 | 5/8 | 8/3 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 21 | 8/4 | 8/4 | 8/4 | 8/5 | 7/5 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 20 | 8/3 | 7/4 | 8/3 | 7/6 | 8/3 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 21 | 6/7 | 7/6 | 5/8 | 7/7 | 8/6 | 3, 3 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 20 | 8/5 | 8/5 | 6/6 | 9/4 | 5/7 | 3, 3 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 484 | 2.6 | H∗ 2.0, -0.5, 0.4, +0.86; N∗ 2.2, -0.3, 0.6, +0.84; X∗ 2.1, -0.4, 0.5, +0.86 |
+| every night | nearest cell | 484 | 2.6 | H∗ 1.8, -0.7, 0.4, +0.86; N∗ 2.1, -0.4, 0.6, +0.85; X∗ 2.0, -0.6, 0.5, +0.86 |
+| either says 3"+ overnight | rule's cell | 66 | 8.2 | H∗ 7.8, -0.4, 1.7, +0.57; N∗ 8.3, +0.1, 2.5, +0.54; X∗ 8.0, -0.1, 1.8, +0.60 |
+| either says 3"+ overnight | nearest cell | 60 | 8.4 | H∗ 7.2, -1.2, 1.9, +0.55; N∗ 8.5, +0.1, 2.6, +0.52; X∗ 7.9, -0.6, 1.8, +0.56 |
+| either says 6"+ overnight | rule's cell | 21 | 10.6 | H∗ 11.5, +1.0, 1.8, +0.23; N∗ 11.7, +1.1, 2.7, +0.45; X∗ 11.6, +1.0, 2.1, +0.43 |
+| either says 6"+ overnight | nearest cell | 20 | 10.6 | H∗ 10.4, -0.2, 2.5, +0.19; N∗ 11.7, +1.1, 2.7, +0.50; X∗ 11.0, +0.5, 2.0, +0.44 |
+
+#### All nights: Aspen Snowmass
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 570 (132) | H∗ 22%, N∗ 26%, tie 52% | 180 (41 / 64) | 0.0313 | 2022-23 12/14 (146; 51); 2023-24 9/11 (140; 40); 2024-25 12/21 (144; 48); 2025-26 8/18 (140; 41) | description |
+| every night | X∗ against N∗ | rule's cell | 570 (132) | X∗ 22%, N∗ 26%, tie 52% | 180 (43 / 64) | 0.0527 | 2022-23 13/14 (146; 51); 2023-24 9/11 (140; 40); 2024-25 12/21 (144; 48); 2025-26 9/18 (140; 41) | description |
+| every night | X∗ against H∗ | rule's cell | 570 (132) | X∗ 27%, H∗ 21%, tie 52% | 180 (68 / 38) | 0.00462 | 2022-23 16/11 (146; 51); 2023-24 11/9 (140; 40); 2024-25 22/11 (144; 48); 2025-26 19/7 (140; 41) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 56 (13) | H∗ 43%, N∗ 57%, tie 0% | 41 (16 / 22) | 0.418 | 2022-23 7/6 (21; 15); 2023-24 3/7 (15; 10); 2024-25 3/3 (10; 7); 2025-26 3/6 (10; 9) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 56 (13) | X∗ 45%, N∗ 55%, tie 0% | 41 (17 / 21) | 0.627 | 2022-23 8/5 (21; 15); 2023-24 3/7 (15; 10); 2024-25 3/3 (10; 7); 2025-26 3/6 (10; 9) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 56 (13) | X∗ 64%, H∗ 36%, tie 0% | 41 (25 / 13) | 0.073 | 2022-23 7/6 (21; 15); 2023-24 7/3 (15; 10); 2024-25 4/2 (10; 7); 2025-26 7/2 (10; 9) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 13 thin (3) | H∗ 31%, N∗ 69%, tie 0% | 13 (4 / 9) | 0.267 | 2022-23 3/4 (7; 7) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (2; 2) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 13 thin (3) | X∗ 38%, N∗ 62%, tie 0% | 13 (5 / 8) | 0.581 | 2022-23 4/3 (7; 7) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (2; 2) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 13 thin (3) | X∗ 77%, H∗ 23%, tie 0% | 13 (10 / 3) | 0.0923 | 2022-23 5/2 (7; 7) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (2; 2) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 570 | +1.0 | 0.7, 0.6, 0.7 | 16% |
+| either says 3"+ overnight | rule's cell | 56 | +4.6 | 5.1, 3.7, 4.4 | 4% |
+| either says 6"+ overnight | rule's cell | 13 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.41", median 0.00"; |O_H − O_N| 0.33", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 570 | 41/64 | 38/69 | 44/61 | 43/60 | 38/70 | 30, 13 | – |
+| every night | X∗ / N∗ | rule's cell | 570 | 43/64 | 41/67 | 46/60 | 45/60 | 43/65 | 29, 13 | – |
+| every night | X∗ / H∗ | rule's cell | 570 | 68/38 | 70/35 | 64/39 | 63/40 | 74/33 | 33, 13 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 56 | 16/22 | 15/23 | 18/20 | 18/21 | 14/24 | 6, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 56 | 17/21 | 17/21 | 19/19 | 20/19 | 17/21 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 56 | 25/13 | 26/12 | 23/15 | 24/15 | 27/11 | 8, 7 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 13 | 4/9 | 3/10 | 5/8 | 5/8 | 3/10 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 13 | 5/8 | 5/8 | 6/7 | 6/7 | 5/8 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 13 | 10/3 | 10/3 | 8/5 | 9/4 | 10/3 | 2, 2 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 570 | 1.7 | H∗ 1.4, -0.3, 0.1, +0.84; N∗ 1.3, -0.4, 0.1, +0.84; X∗ 1.4, -0.4, 0.2, +0.85 |
+| either says 3"+ overnight | rule's cell | 56 | 6.4 | H∗ 6.9, +0.4, 2.4, +0.50; N∗ 5.5, -0.9, 2.0, +0.61; X∗ 6.2, -0.2, 2.0, +0.54 |
+| either says 6"+ overnight | rule's cell | 13 | – | – |
+
+#### All nights: Winter Park
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 603 (145) | H∗ 25%, N∗ 26%, tie 50% | 208 (62 / 65) | 0.859 | 2022-23 25/15 (150; 62); 2023-24 14/13 (151; 49); 2024-25 9/17 (151; 45); 2025-26 14/20 (151; 52) | description |
+| every night | H∗ against N∗ | nearest cell | 603 (145) | H∗ 21%, N∗ 26%, tie 53% | 210 (52 / 70) | 0.123 | 2022-23 22/17 (150; 64); 2023-24 11/15 (151; 49); 2024-25 8/17 (151; 45); 2025-26 11/21 (151; 52) | description |
+| every night | X∗ against N∗ | rule's cell | 603 (145) | X∗ 26%, N∗ 25%, tie 50% | 208 (63 / 60) | 0.857 | 2022-23 25/15 (150; 62); 2023-24 14/10 (151; 49); 2024-25 10/15 (151; 45); 2025-26 14/20 (151; 52) | description |
+| every night | X∗ against N∗ | nearest cell | 603 (145) | X∗ 22%, N∗ 25%, tie 53% | 210 (56 / 64) | 0.523 | 2022-23 23/14 (150; 64); 2023-24 13/13 (151; 49); 2024-25 9/16 (151; 45); 2025-26 11/21 (151; 52) | description |
+| every night | X∗ against H∗ | rule's cell | 603 (145) | X∗ 27%, H∗ 24%, tie 50% | 208 (69 / 55) | 0.243 | 2022-23 18/20 (150; 62); 2023-24 14/12 (151; 49); 2024-25 17/9 (151; 45); 2025-26 20/14 (151; 52) | description |
+| every night | X∗ against H∗ | nearest cell | 603 (145) | X∗ 27%, H∗ 20%, tie 53% | 210 (71 / 50) | 0.0686 | 2022-23 18/21 (150; 64); 2023-24 15/10 (151; 49); 2024-25 17/8 (151; 45); 2025-26 21/11 (151; 52) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 46 (6) | H∗ 41%, N∗ 59%, tie 0% | 33 (12 / 18) | 0.362 | 2022-23 5/3 (10; 9); 2023-24 3/5 (15; 9); 2024-25 1/6 (12; 7); 2025-26 3/4 (9; 8) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 47 (7) | H∗ 32%, N∗ 68%, tie 0% | 36 (11 / 23) | 0.0576 | 2022-23 6/5 (12; 11); 2023-24 2/6 (15; 10); 2024-25 2/5 (11; 7); 2025-26 1/7 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 46 (6) | X∗ 46%, N∗ 54%, tie 0% | 33 (13 / 16) | 0.711 | 2022-23 5/3 (10; 9); 2023-24 3/4 (15; 9); 2024-25 2/5 (12; 7); 2025-26 3/4 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 47 (7) | X∗ 40%, N∗ 60%, tie 0% | 36 (13 / 19) | 0.377 | 2022-23 6/4 (12; 11); 2023-24 4/3 (15; 10); 2024-25 2/5 (11; 7); 2025-26 1/7 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 46 (6) | X∗ 67%, H∗ 33%, tie 0% | 33 (21 / 8) | 0.0241 | 2022-23 5/3 (10; 9); 2023-24 6/1 (15; 9); 2024-25 6/1 (12; 7); 2025-26 4/3 (9; 8) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 47 (7) | X∗ 68%, H∗ 32%, tie 0% | 36 (23 / 11) | 0.0576 | 2022-23 5/6 (12; 11); 2023-24 6/2 (15; 10); 2024-25 5/2 (11; 7); 2025-26 7/1 (9; 8) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 10 thin (1) | H∗ 40%, N∗ 60%, tie 0% | 10 (4 / 6) | 0.754 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 8 thin (1) | H∗ 75%, N∗ 25%, tie 0% | 8 (6 / 2) | 0.289 | 2022-23 (3; 3) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 10 thin (1) | X∗ 50%, N∗ 50%, tie 0% | 10 (5 / 5) | 1 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 8 thin (1) | X∗ 88%, N∗ 12%, tie 0% | 8 (7 / 1) | 0.0703 | 2022-23 (3; 3) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 10 thin (1) | X∗ 80%, H∗ 20%, tie 0% | 10 (8 / 2) | 0.109 | 2022-23 (3; 3) x; 2023-24 (3; 3) x; 2024-25 (4; 4) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 8 thin (1) | X∗ 25%, H∗ 75%, tie 0% | 8 (2 / 6) | 0.289 | 2022-23 (3; 3) x; 2023-24 (2; 2) x; 2024-25 (3; 3) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 603 | +1.3 | 0.6, 0.6, 0.6 | 16% |
+| every night | nearest cell | 603 | +1.4 | 0.5, 0.6, 0.5 | 12% |
+| either says 3"+ overnight | rule's cell | 46 | +5.8 | 4.5, 4.2, 4.4 | 4% |
+| either says 3"+ overnight | nearest cell | 47 | +6.1 | 3.8, 4.2, 4.0 | 4% |
+| either says 6"+ overnight | rule's cell | 10 | – | – | – |
+| either says 6"+ overnight | nearest cell | 8 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.28", median 0.01"; |O_H − O_N| 0.27", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 603 | 62/65 | 58/67 | 61/62 | 61/65 | 60/63 | 27, 16 | – |
+| every night | H∗ / N∗ | nearest cell | 603 | 52/70 | 51/70 | 54/65 | 52/70 | 55/67 | 19, 12 | – |
+| every night | X∗ / N∗ | rule's cell | 603 | 63/60 | 63/61 | 63/58 | 64/59 | 65/57 | 25, 13 | – |
+| every night | X∗ / N∗ | nearest cell | 603 | 56/64 | 52/65 | 56/61 | 55/64 | 59/61 | 24, 13 | – |
+| every night | X∗ / H∗ | rule's cell | 603 | 69/55 | 69/54 | 65/55 | 68/57 | 69/56 | 25, 16 | – |
+| every night | X∗ / H∗ | nearest cell | 603 | 71/50 | 71/50 | 69/51 | 71/50 | 69/52 | 20, 11 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 46 | 12/18 | 11/18 | 11/19 | 11/19 | 12/17 | 4, 4 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 47 | 11/23 | 12/21 | 12/22 | 12/21 | 11/23 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 46 | 13/16 | 13/15 | 11/18 | 14/14 | 13/16 | 3, 3 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 47 | 13/19 | 13/18 | 12/20 | 13/19 | 13/19 | 6, 4 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 46 | 21/8 | 19/10 | 22/7 | 20/9 | 21/8 | 4, 3 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 47 | 23/11 | 21/12 | 23/11 | 21/12 | 24/10 | 2, 2 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 10 | 4/6 | 4/6 | 4/6 | 4/6 | 4/6 | 0, 0 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 8 | 6/2 | 7/1 | 6/2 | 7/1 | 6/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 10 | 5/5 | 6/4 | 5/5 | 7/3 | 5/5 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 8 | 7/1 | 7/1 | 6/2 | 7/1 | 6/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 10 | 8/2 | 8/2 | 8/2 | 7/3 | 9/1 | 2, 2 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 8 | 2/6 | 1/7 | 2/6 | 1/7 | 2/6 | 1, 1 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 603 | 1.8 | H∗ 1.1, -0.7, 0.1, +0.84; N∗ 1.1, -0.7, 0.1, +0.85; X∗ 1.1, -0.7, 0.1, +0.84 |
+| every night | nearest cell | 603 | 1.8 | H∗ 0.9, -0.9, 0.1, +0.84; N∗ 1.0, -0.8, 0.1, +0.85; X∗ 1.0, -0.8, 0.1, +0.85 |
+| either says 3"+ overnight | rule's cell | 46 | 7.3 | H∗ 6.1, -1.2, 2.7, +0.32; N∗ 5.7, -1.6, 2.3, +0.31; X∗ 5.9, -1.4, 2.2, +0.32 |
+| either says 3"+ overnight | nearest cell | 47 | 7.4 | H∗ 5.1, -2.3, 2.9, +0.36; N∗ 5.5, -1.9, 2.3, +0.35; X∗ 5.3, -2.1, 2.3, +0.39 |
+| either says 6"+ overnight | rule's cell | 10 | – | – |
+| either says 6"+ overnight | nearest cell | 8 | – | – |
+
+#### All nights: Snowbird
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 570 (143) | H∗ 28%, N∗ 21%, tie 51% | 158 (62 / 30) | 0.00111 | 2022-23 16/15 (149; 53); 2023-24 12/9 (147; 36); 2024-25 22/0 (141; 39); 2025-26 12/6 (133; 30) | description |
+| every night | X∗ against N∗ | rule's cell | 570 (143) | X∗ 29%, N∗ 20%, tie 51% | 158 (65 / 27) | 9.26e-05 | 2022-23 18/13 (149; 53); 2023-24 12/9 (147; 36); 2024-25 22/0 (141; 39); 2025-26 13/5 (133; 30) | description |
+| every night | X∗ against H∗ | rule's cell | 570 (143) | X∗ 23%, H∗ 27%, tie 51% | 158 (34 / 56) | 0.0263 | 2022-23 16/15 (149; 53); 2023-24 9/11 (147; 36); 2024-25 1/20 (141; 39); 2025-26 8/10 (133; 30) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 112 (22) | H∗ 60%, N∗ 40%, tie 0% | 57 (32 / 18) | 0.0649 | 2022-23 7/8 (35; 18); 2023-24 7/5 (27; 13); 2024-25 11/0 (30; 14); 2025-26 7/5 (20; 12) | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 112 (22) | X∗ 63%, N∗ 37%, tie 0% | 57 (33 / 16) | 0.0213 | 2022-23 8/6 (35; 18); 2023-24 7/5 (27; 13); 2024-25 11/0 (30; 14); 2025-26 7/5 (20; 12) | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 112 (22) | X∗ 48%, H∗ 52%, tie 0% | 57 (24 / 26) | 0.888 | 2022-23 9/6 (35; 18); 2023-24 6/5 (27; 13); 2024-25 2/10 (30; 14); 2025-26 7/5 (20; 12) | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 72 (12) | H∗ 61%, N∗ 39%, tie 0% | 42 (25 / 12) | 0.047 | 2022-23 6/8 (29; 17); 2023-24 6/1 (16; 8); 2024-25 9/1 (17; 10); 2025-26 4/2 (10; 7) | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 72 (12) | X∗ 67%, N∗ 33%, tie 0% | 42 (27 / 10) | 0.00763 | 2022-23 7/6 (29; 17); 2023-24 6/1 (16; 8); 2024-25 9/1 (17; 10); 2025-26 5/2 (10; 7) | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 72 (12) | X∗ 47%, H∗ 53%, tie 0% | 42 (15 / 22) | 0.324 | 2022-23 8/6 (29; 17); 2023-24 3/4 (16; 8); 2024-25 1/9 (17; 10); 2025-26 3/3 (10; 7) | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 570 | +1.8 | 1.3, 1.8, 1.5 | 20% |
+| either says 3"+ overnight | rule's cell | 112 | +6.2 | 5.9, 7.8, 6.8 | 9% |
+| either says 6"+ overnight | rule's cell | 72 | +7.3 | 7.7, 9.8, 8.7 | 7% |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.74", median 0.01"; |O_H − O_N| 0.71", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 570 | 62/30 | 56/31 | 60/29 | 58/33 | 61/30 | 41, 18 | – |
+| every night | X∗ / N∗ | rule's cell | 570 | 65/27 | 64/25 | 64/26 | 62/31 | 63/28 | 35, 12 | – |
+| every night | X∗ / H∗ | rule's cell | 570 | 34/56 | 36/53 | 30/58 | 36/54 | 32/58 | 39, 19 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 112 | 32/18 | 25/23 | 36/17 | 31/20 | 35/16 | 21, 14 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 112 | 33/16 | 33/16 | 38/14 | 33/18 | 36/14 | 15, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 112 | 24/26 | 26/23 | 19/34 | 25/26 | 21/30 | 20, 14 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 72 | 25/12 | 22/15 | 27/10 | 25/12 | 27/11 | 13, 9 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 72 | 27/10 | 25/12 | 29/7 | 26/11 | 29/8 | 9, 6 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 72 | 15/22 | 15/21 | 10/25 | 14/22 | 14/24 | 11, 9 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 570 | 3.4 | H∗ 2.8, -0.5, 0.1, +0.89; N∗ 3.3, -0.0, 0.2, +0.87; X∗ 3.1, -0.3, 0.2, +0.88 |
+| either says 3"+ overnight | rule's cell | 112 | 10.3 | H∗ 10.0, -0.3, 3.0, +0.71; N∗ 11.9, +1.6, 3.7, +0.68; X∗ 10.9, +0.6, 3.1, +0.72 |
+| either says 6"+ overnight | rule's cell | 72 | 11.6 | H∗ 12.0, +0.3, 3.8, +0.49; N∗ 14.1, +2.5, 4.9, +0.46; X∗ 13.1, +1.4, 3.7, +0.51 |
+
+#### All nights: Aspen Highlands
+
+| cut | pair | cell | site-days (11Z end) | closer | blocks (non-tied votes) | P (blocks) | votes by season (site-days; blocks; x: does not count) | pass rule at this cell |
+|---|---|---|---|---|---|---|---|---|
+| every night | H∗ against N∗ | rule's cell | 520 (115) | H∗ 25%, N∗ 26%, tie 50% | 176 (50 / 59) | 0.444 | 2022-23 18/19 (142; 61); 2023-24 16/8 (131; 42); 2024-25 10/15 (120; 37); 2025-26 6/17 (127; 36) | description |
+| every night | H∗ against N∗ | nearest cell | 520 (115) | H∗ 23%, N∗ 26%, tie 52% | 176 (42 / 58) | 0.133 | 2022-23 18/17 (142; 61); 2023-24 14/7 (131; 42); 2024-25 6/18 (120; 37); 2025-26 4/16 (127; 36) | description |
+| every night | X∗ against N∗ | rule's cell | 520 (115) | X∗ 25%, N∗ 25%, tie 50% | 176 (53 / 57) | 0.775 | 2022-23 20/18 (142; 61); 2023-24 17/7 (131; 42); 2024-25 10/15 (120; 37); 2025-26 6/17 (127; 36) | description |
+| every night | X∗ against N∗ | nearest cell | 520 (115) | X∗ 23%, N∗ 25%, tie 52% | 176 (43 / 57) | 0.193 | 2022-23 19/16 (142; 61); 2023-24 14/7 (131; 42); 2024-25 6/18 (120; 37); 2025-26 4/16 (127; 36) | description |
+| every night | X∗ against H∗ | rule's cell | 520 (115) | X∗ 27%, H∗ 24%, tie 50% | 176 (60 / 49) | 0.338 | 2022-23 19/17 (142; 61); 2023-24 8/16 (131; 42); 2024-25 16/10 (120; 37); 2025-26 17/6 (127; 36) | description |
+| every night | X∗ against H∗ | nearest cell | 520 (115) | X∗ 27%, H∗ 22%, tie 52% | 176 (59 / 40) | 0.0699 | 2022-23 18/17 (142; 61); 2023-24 7/13 (131; 42); 2024-25 18/6 (120; 37); 2025-26 16/4 (127; 36) | description |
+| either says 3"+ overnight | H∗ against N∗ | rule's cell | 42 (10) | H∗ 55%, N∗ 45%, tie 0% | 34 (16 / 14) | 0.856 | 2022-23 6/2 (14; 11); 2023-24 5/5 (13; 10); 2024-25 4/1 (8; 6) x; 2025-26 1/6 (7; 7) x | description |
+| either says 3"+ overnight | H∗ against N∗ | nearest cell | 35 (9) | H∗ 54%, N∗ 46%, tie 0% | 29 (14 / 11) | 0.69 | 2022-23 6/2 (12; 10); 2023-24 4/4 (9; 8) x; 2024-25 3/2 (8; 6) x; 2025-26 1/3 (6; 5) x | description |
+| either says 3"+ overnight | X∗ against N∗ | rule's cell | 42 (10) | X∗ 60%, N∗ 40%, tie 0% | 34 (18 / 12) | 0.362 | 2022-23 7/1 (14; 11); 2023-24 6/4 (13; 10); 2024-25 4/1 (8; 6) x; 2025-26 1/6 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against N∗ | nearest cell | 35 (9) | X∗ 60%, N∗ 40%, tie 0% | 29 (16 / 10) | 0.327 | 2022-23 7/2 (12; 10); 2023-24 5/3 (9; 8) x; 2024-25 3/2 (8; 6) x; 2025-26 1/3 (6; 5) x | description |
+| either says 3"+ overnight | X∗ against H∗ | rule's cell | 42 (10) | X∗ 50%, H∗ 50%, tie 0% | 34 (16 / 14) | 0.856 | 2022-23 3/5 (14; 11); 2023-24 5/5 (13; 10); 2024-25 2/3 (8; 6) x; 2025-26 6/1 (7; 7) x | description |
+| either says 3"+ overnight | X∗ against H∗ | nearest cell | 35 (9) | X∗ 51%, H∗ 49%, tie 0% | 29 (13 / 12) | 1 | 2022-23 3/5 (12; 10); 2023-24 5/3 (9; 8) x; 2024-25 2/3 (8; 6) x; 2025-26 3/1 (6; 5) x | description |
+| either says 6"+ overnight | H∗ against N∗ | rule's cell | 9 thin (2) | H∗ 56%, N∗ 44%, tie 0% | 9 (5 / 4) | 1 | 2022-23 (4; 4) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | H∗ against N∗ | nearest cell | 6 thin (2) | H∗ 67%, N∗ 33%, tie 0% | 6 (4 / 2) | 0.688 | 2022-23 (2; 2) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against N∗ | rule's cell | 9 thin (2) | X∗ 67%, N∗ 33%, tie 0% | 9 (6 / 3) | 0.508 | 2022-23 (4; 4) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against N∗ | nearest cell | 6 thin (2) | X∗ 67%, N∗ 33%, tie 0% | 6 (4 / 2) | 0.688 | 2022-23 (2; 2) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+| either says 6"+ overnight | X∗ against H∗ | rule's cell | 9 thin (2) | X∗ 44%, H∗ 56%, tie 0% | 9 (4 / 5) | 1 | 2022-23 (4; 4) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (1; 1) x | description |
+| either says 6"+ overnight | X∗ against H∗ | nearest cell | 6 thin (2) | X∗ 33%, H∗ 67%, tie 0% | 6 (2 / 4) | 0.688 | 2022-23 (2; 2) x; 2023-24 (2; 2) x; 2024-25 (2; 2) x; 2025-26 (0; 0) x | description |
+
+| cut | cell | site-days | mean of report − D | mean overnight O_H, O_N, average | report − D below zero (each a vote for the drier member) |
+|---|---|---|---|---|---|
+| every night | rule's cell | 520 | +1.1 | 0.7, 0.6, 0.6 | 20% |
+| every night | nearest cell | 520 | +1.2 | 0.6, 0.6, 0.6 | 19% |
+| either says 3"+ overnight | rule's cell | 42 | +5.2 | 5.0, 3.7, 4.3 | 7% |
+| either says 3"+ overnight | nearest cell | 35 | +6.0 | 4.6, 4.0, 4.3 | 3% |
+| either says 6"+ overnight | rule's cell | 9 | – | – | – |
+| either says 6"+ overnight | nearest cell | 6 | – | – | – |
+
+- **every night: the daytime uncertainty is larger than the difference tested (rule's cell: |D_H − D_N| mean 0.37", median 0.01"; |O_H − O_N| 0.31", 0.00"; nearest cell: |D_H − D_N| mean 0.30", median 0.00"; |O_H − O_N| 0.24", 0.00").**
+
+| cut | pair | cell | site-days | block votes with D | D_H alone | D_N alone | 0.75 × D | 1.25 × D | rows, blocks whose vote changes from D_H to D_N | D guard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| every night | H∗ / N∗ | rule's cell | 520 | 50/59 | 51/57 | 54/57 | 53/59 | 49/60 | 15, 8 | – |
+| every night | H∗ / N∗ | nearest cell | 520 | 42/58 | 41/57 | 43/57 | 43/58 | 41/59 | 17, 5 | – |
+| every night | X∗ / N∗ | rule's cell | 520 | 53/57 | 53/56 | 54/57 | 56/57 | 53/57 | 18, 8 | – |
+| every night | X∗ / N∗ | nearest cell | 520 | 43/57 | 42/56 | 44/56 | 46/57 | 42/58 | 16, 5 | – |
+| every night | X∗ / H∗ | rule's cell | 520 | 60/49 | 60/47 | 59/53 | 60/53 | 61/48 | 21, 10 | – |
+| every night | X∗ / H∗ | nearest cell | 520 | 59/40 | 59/41 | 59/42 | 59/41 | 59/41 | 16, 5 | – |
+| either says 3"+ overnight | H∗ / N∗ | rule's cell | 42 | 16/14 | 15/15 | 18/13 | 18/13 | 14/16 | 3, 3 | – |
+| either says 3"+ overnight | H∗ / N∗ | nearest cell | 35 | 14/11 | 14/11 | 16/8 | 13/13 | 15/10 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | rule's cell | 42 | 18/12 | 18/12 | 21/10 | 19/12 | 18/12 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / N∗ | nearest cell | 35 | 16/10 | 15/11 | 17/8 | 18/7 | 16/10 | 5, 5 | – |
+| either says 3"+ overnight | X∗ / H∗ | rule's cell | 42 | 16/14 | 18/12 | 13/18 | 16/15 | 17/13 | 6, 6 | – |
+| either says 3"+ overnight | X∗ / H∗ | nearest cell | 35 | 13/12 | 12/13 | 9/15 | 14/12 | 12/13 | 5, 5 | – |
+| either says 6"+ overnight | H∗ / N∗ | rule's cell | 9 | 5/4 | 5/4 | 5/4 | 5/4 | 5/4 | 0, 0 | – |
+| either says 6"+ overnight | H∗ / N∗ | nearest cell | 6 | 4/2 | 4/2 | 5/1 | 4/2 | 4/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / N∗ | rule's cell | 9 | 6/3 | 6/3 | 6/3 | 6/3 | 6/3 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / N∗ | nearest cell | 6 | 4/2 | 4/2 | 5/1 | 5/1 | 4/2 | 1, 1 | – |
+| either says 6"+ overnight | X∗ / H∗ | rule's cell | 9 | 4/5 | 4/5 | 4/5 | 4/5 | 4/5 | 0, 0 | – |
+| either says 6"+ overnight | X∗ / H∗ | nearest cell | 6 | 2/4 | 2/4 | 1/5 | 2/4 | 2/4 | 1, 1 | – |
+
+Totals (D plus the overnight number) against the report:
+
+| cut | cell | site-days | mean report | member: mean forecast, mean error, median abs error, Spearman with the report |
+|---|---|---|---|---|
+| every night | rule's cell | 520 | 1.7 | H∗ 1.3, -0.4, 0.1, +0.81; N∗ 1.2, -0.5, 0.1, +0.82; X∗ 1.3, -0.5, 0.2, +0.82 |
+| every night | nearest cell | 520 | 1.7 | H∗ 1.1, -0.6, 0.1, +0.82; N∗ 1.1, -0.6, 0.1, +0.82; X∗ 1.1, -0.6, 0.1, +0.82 |
+| either says 3"+ overnight | rule's cell | 42 | 6.9 | H∗ 6.7, -0.2, 2.1, +0.54; N∗ 5.4, -1.5, 2.3, +0.59; X∗ 6.1, -0.8, 2.6, +0.61 |
+| either says 3"+ overnight | nearest cell | 35 | 7.5 | H∗ 6.2, -1.3, 2.5, +0.54; N∗ 5.6, -2.0, 2.2, +0.60; X∗ 5.9, -1.6, 2.0, +0.58 |
+| either says 6"+ overnight | rule's cell | 9 | – | – |
+| either says 6"+ overnight | nearest cell | 6 | – | – |
+
