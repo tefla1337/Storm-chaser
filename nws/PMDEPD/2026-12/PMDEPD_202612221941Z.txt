@@ -1,0 +1,133 @@
+FXUS02 KWBC 221941
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+241 PM EST Tue Dec 22 2026
+
+Valid 12Z Fri Dec 25 2026 - 12Z Tue Dec 29 2026
+
+
+...Powerful holiday storm to mainly clear the East Coast by
+Christmas offers aftermath gusty winds and lake effect snows...
+
+...Pacific holiday storms to batter the West Coast/Northwest...
+
+
+...Overview...
+
+Deep upper troughing over the East will support a powerful winter 
+storm during the short range period. An active cold front will
+sweep off the East Coast by Christmas, but cold gusty winds will
+continue for parts of the Great Lakes and Northeast into Saturday 
+along with enhanced lake effect snows. Meanwhile out West, a series
+of Pacific storms will keep conditions unsettled and wet for the 
+Northwest and into California to include heavy rains/terrain snows
+and winds/waves. Amplification of the first of these systems over 
+the Central to Eastern U.S. offers potential for coastal storm 
+genesis/track toward the Northeast Monday, albeit with lingering 
+uncertainty on placement, strength, and precipitation distribution.
+
+
+...Guidance/Predictability Assessment...
+
+The overall large scale pattern evolution during the medium range 
+period remains in fairly good agreement, but still have quite a bit
+of lingering system uncertainties that grow over time.
+
+Deep troughing will shift off the East Coast on Friday, with some 
+uncertainty on the smaller scale energies on the backside of the 
+trough that will continue enhanced winds and lake effect snows.
+
+Guidance overall agrees that the West Coast/Northwest will remain 
+active over the holidays with a train of potent and wet/windy 
+systems, with growing uncertainty with onshore onset timing and
+details with additional storm approach into early next week. This 
+leads into additional uncertainties with downstream shortwave 
+rounding of a west-central ridge and subsequent dive into the 
+north-central U.S. into early next week. The bulk of the guidance 
+shows development of a coastal low track toward the Northeast 
+Coast Monday into Tuesday. While there remains uncertainty on the 
+placement, strength, and associated impacts/precipitation 
+distribution as complicated by less than stellar run to run 
+variability, the signal is now improving. Recent GFS runs showed 
+an outlier solution with a flatter wave and limited storm 
+development, but the broad 12 UTC guidance cycle has trended some 
+toward deep concensus. Accordingly, there is a growing threat for 
+coastal storm development to merit hazardous weather to monitor. 
+
+Overall, advocate for a composite of the now better clustered 12 
+UTC GFS/ECMWF/Canadian and GEFS/ECMWF ensemble means that now 
+seems to offer a more solid starting forecast basis overall for 
+product continuity and associated threat messaging.
+
+
+...Weather/Hazards Highlights...
+
+It overall remains the case that...
+
+Heavy rains ahead of the strong cold front into the East should 
+mostly clear the coast by Friday morning. Gusty winds may continue 
+across the Northeast into Friday, with lake effect snows as well 
+with a mainly westerly flow over the Great Lakes. 
+
+The next trough reaches the Northwest by Friday with a frontal 
+zone tracking south into northern California. Heavy rain may 
+continue along the northern California coast into Friday, with 
+heavy snow in the northern Sierra. The next round arrives Saturday 
+with coastal rain and heavy mountain snows. More wet weather may 
+approach the coast next Monday into Tuesday, the timing of which is
+uncertain given trough uncertainties with the upper pattern off 
+the coast.
+
+Northeast surface low development early next week continues to 
+show lingering uncertainty on precipitation type, amounts, and 
+distribution across the Northeast, but is increasingly showing
+ample potential for another impactful system with rain, interior 
+snow, and wind.
+
+After a very warm start to the week, temperatures should rapidly 
+return back towards or even slightly below normal across the East 
+by Friday. Daytime highs could be around 10 degrees below normal 
+over the southern states into Friday, allowing for mid-20s min 
+temps in the Deep South Friday and Saturday mornings. Modestly 
+above normal temps hold through the period for the Central U.S. 
+with a building upper ridge.
+
+
+Santorelli/Schichtel
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
