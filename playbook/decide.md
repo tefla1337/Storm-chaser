@@ -1,7 +1,7 @@
 # Decide: GO / WATCH / SKIP
 
 **In a Project chat, read `PROJECT_INSTRUCTIONS.md` first and follow it.** It is the current version of the Project's
-instructions; where the text pasted into the Project is older or differs, the repo's version applies (Aybars, Dec 21 2026).
+instructions; where the text pasted into the Project is older or differs, the repo's version applies (`DECISIONS.md`, Dec 21 2026).
 
 The front door. One page. Rules give the default and the checklist; judgment makes the call.
 Never skip a storm that looks exceptional on its own evidence just because a rule says SKIP. Details live in the files linked here; tiers are defined in
