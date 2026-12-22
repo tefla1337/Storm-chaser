@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for fetch_utah_text.py's posting-time rows in publish-times.csv (run: python3 pipeline/test_utah_text_log.py)."""
+"""Tests for the posting-time rows in publish-times.csv: fetch_utah_text.py's text rows, fetch_plumes.py's per-site rows (run: python3 pipeline/test_utah_text_log.py)."""
 import contextlib, datetime as dt, email.message, io, json, os, pathlib, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_plumes
@@ -109,5 +109,37 @@ with tempfile.TemporaryDirectory() as tmp:
     with contextlib.redirect_stdout(io.StringIO()):
         fetch_plumes.main()
     assert rows(d) == before, rows(d)
+
+    # fetch_plumes.py logs each site's own times: two of three sites first, the third an hour later
+    p = pathlib.Path(tmp, "p")
+    p.mkdir()
+    cfg.write_text(json.dumps({"ensemble_sites": ["AAA", "BBB", "CCC"], "rrfs_sites": []}))
+    prun = next(r for r in fetch_plumes.candidate_runs(now, (0, 12)) if now - r >= dt.timedelta(hours=10)).strftime("%Y%m%d%H")
+    site_lm = {"AAA": "Mon, 21 Dec 2026 16:24:25 GMT", "BBB": "not a date"}
+    real = fetch_plumes.fetch
+    fetch_plumes.fetch = lambda url: next(((b"x", v) for c, v in site_lm.items() if f"_{c}{prun}" in url), (None, None))
+
+    def plumes_check():
+        sys.argv = ["x", str(cfg), str(p)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            fetch_plumes.main()
+        return [r.split(",") for r in rows(p)]
+    got = plumes_check()
+    assert ",".join(got[0]) == HEADER and [r[0] for r in got[1:]] == ["ens", "ens-AAA", "ens-BBB"], got
+    assert got[1][2] == got[2][2] == "2026-12-21T16:24Z" and got[1][4] == "2" and got[3][2] == "", got
+    assert all(len(r) == 5 and r[4] == "1" and abs((dt.datetime.fromisoformat(r[3]) - now).total_seconds()) < 300
+               for r in got[2:]), got
+    site_lm["CCC"] = "Mon, 21 Dec 2026 17:30:00 GMT"
+    later = plumes_check()
+    assert later[:4] == got and [r[:3] for r in later[4:]] == [["ens-CCC", prun, "2026-12-21T17:30Z"]], later
+    assert plumes_check() == later, "a check with nothing new must log nothing"
+    # pictures archived before the site rows began: their Last-Modified is known, their arrival is not
+    m = json.loads((p / "manifest.json").read_text())
+    for e in m["products"]["ens"]["runs"][prun].values():
+        del e["arrived"]
+    (p / "manifest.json").write_text(json.dumps(m))
+    (p / "publish-times.csv").write_text("\n".join([HEADER, ",".join(got[1])]) + "\n")
+    assert [r[2:] for r in plumes_check()[2:]] == [["2026-12-21T16:24Z", "", "1"], ["", "", "1"], ["2026-12-21T17:30Z", "", "1"]]
+    fetch_plumes.fetch = real
 
 print("ok")

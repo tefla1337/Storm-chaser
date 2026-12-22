@@ -163,16 +163,14 @@ process, advocate.
   the page is up by then is untested. Once some runs are logged, look for one absent at a good fetch after its
   Last-Modified. (2) We keep a run's numbers as first copied, not as first posted: a re-post in between would score
   the later numbers (none seen in the 16 runs before the log). (3) The 24 h is a difference of cumulative percentiles, so no range is
-  graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) a readable log
-  that has lost its `alta-text` rows would invalidate every scored row since Dec 22: store the deciding time in the
-  ledger, or withhold when a run logged before has no row; (5) say in the header that "posted" is the page's time, which can
-  be before our own fetch; (6) no test covers the scorer's 5th argument in `main()`; (7) the evidence behind
-  `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
-- [accuracy] **Family-mean rows have no posting check.** The scorer assumes a plume picture was up by 10:00 MT. By the `ens`
-  rows of `publish-times.csv` that held for all eleven 00z runs of Dec 9–21 at 10:00 MST, but two posted 10 and 24 min past
-  16 h (Dec 12, Dec 16), which is late in daylight time. The logged time is the first site's picture, not each site's.
-  Proposal, before Mar 14 2027: the same check on `ens` rows, logging the last site's time too; until then the
-  family and pooled rows cover different mornings, so don't compare their scores. Aybars decides. (Claude, Dec 22)
+  graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) the evidence behind
+  the text times in `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
+- [accuracy] **Family-mean rows: the posting check is a proposal until Aybars says yes.** A pair counts only if that site's
+  picture is shown up by 10:00 MT (`score_forecasts.py` header, "Utah Snow Ensemble family means"). Left: (1) pooled and family
+  rows still cover different mornings, since the text posts later than the pictures and its older times are loose bounds
+  (Dec 13 and 16 00z count for the family rows only): compare them only on (morning, lead) pairs both have; the card
+  builds no such table. (2) From Mar 14 2027 a run posted 16–17 h after its start is late, as two of the twelve 00z runs of Dec 9–22 were. (3) At
+  Alta the Min-Max check may use text posted after the instant; it can drop a value, never change one. (Claude, Dec 22)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
   moved `current m…` (add only if a miss is seen); (3) a label added later reaches no ledger (note only). (Claude, Dec 17)

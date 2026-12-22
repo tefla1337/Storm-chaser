@@ -266,6 +266,17 @@ def write(p, text):
     p.write_text(text)
 
 
+LOG_HEAD = "product,run,first_last_modified,first_fetched,sites_at_first_seen\n"
+
+
+def site_log(t, rows=None):
+    """t/posts.csv. rows: whole log lines; by default every site's picture of the three fixture runs, posted in time."""
+    rows = [f"ens-{c},{r},{r[:4]}-{r[4:6]}-{r[6:8]}T12:00Z,,1" for r in ("2026122000", "2026122100", "2026122200")
+            for c in u.SITES] if rows is None else rows
+    write(t / "posts.csv", LOG_HEAD + "".join(x + "\n" for x in rows))
+    return t / "posts.csv"
+
+
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
     tm = steps("2026122000")
@@ -290,7 +301,7 @@ with tempfile.TemporaryDirectory() as t:
     write(t / "main/pipeline/obs.json", OBS_JSON)
     write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REP)
     (t / "obs/scores").mkdir(parents=True)
-    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW, site_log(t))
     got = {(x["source"], x["day"].isoformat(), x["lead"]): x for x in f["built"]}
     r1 = got[("utah-ens-gefs-mean", "2026-12-21", 1)]
     check(r1["ml"] == 6.0 and r1["lo"] is None and r1["hi"] is None and r1["flag"] == "" and r1["run"] == "2026122000",
@@ -306,7 +317,7 @@ with tempfile.TemporaryDirectory() as t:
     check(led and "flag" in led[0] and {x["source"] for x in led} == {"utah-ens-gefs-mean", "utah-ens-ecmwf-mean"},
           "one ledger for both sources, with the flag column")
     n0 = len(led)
-    sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW, site_log(t))
     check(len(list(csv.DictReader((t / "obs/scores/utah_fam_ledger.csv").open()))) == n0, "a rerun adds nothing")
     check(not (t / "obs/scores/utah_ens_ledger.csv").exists(), "the pooled ledger is not touched")
     lines = sf.utah_section(f, "utah-ens-gefs-mean")
@@ -363,7 +374,7 @@ with tempfile.TemporaryDirectory() as t:
     write(t / "main/pipeline/obs.json", OBS7)
     write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REP7)
     (t / "obs/scores").mkdir(parents=True)
-    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW)
+    f = sf.score_utah_fam(t / "runs", t / "main", t / "obs", NOW, site_log(t))
     jh = {(x["source"], x["day"].isoformat(), x["lead"]): x for x in f["built"] if x["site"] == "JHRV"}
     r = jh[("utah-ens-gefs-mean", "2026-12-21", 1)]
     check(r["ml"] == 6.0 and r["shift"] == 0.0 and f"{r['s']:%Y-%m-%dT%H}" == "2026-12-20T12"
@@ -387,4 +398,120 @@ with tempfile.TemporaryDirectory() as t:
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
     check(sf.score_utah_fam(t, t, t, NOW) is None, "no utah/<name>-fam/ files: nothing built or written")
+
+# ------------------------------------------------------------------ the posting check, per site (Dec 22; header)
+def Z(*a):
+    return dt.datetime(*a, tzinfo=UTC)
+
+
+R20, ISS = "2026122000", Z(2026, 12, 20, 17)       # 10:00 MST
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    write(t / "nob.csv", "run,latest_utc,pictures_utc\n")
+
+    def verdict(rows, site="JHRV", issue=ISS, run=R20, bounds=None):
+        return sf.utah_unposted(run, issue, sf.load_posts(site_log(t, rows), bounds or t / "nob.csv", site))
+
+    check(verdict([f"ens-JHRV,{R20},2026-12-20T17:00Z,2026-12-20T18:11+00:00,1"]) is None,
+          "the site's own Last-Modified on the instant: counted, though we fetched later")
+    check(verdict([f"ens-JHRV,{R20},2026-12-20T17:01Z,2026-12-20T18:11+00:00,1"]) == sf.UTAH_LATE, "a minute after: posted late")
+    check(verdict([f"ens-JHRV,{R20},,2026-12-20T17:00+00:00,1"]) is None
+          and verdict([f"ens-JHRV,{R20},,2026-12-20T17:01+00:00,1"]) == sf.UTAH_UNSHOWN,
+          "blank Last-Modified: the picture's arrival decides")
+    two = [f"ens-CLN,{R20},2026-12-20T16:58Z,,1", f"ens-JHRV,{R20},2026-12-20T17:03Z,,1"]
+    check(verdict(two, "CLN") is None and verdict(two, "JHRV") == sf.UTAH_LATE,
+          "Alta's picture up in time, Jackson's 5 min later and late: each site by its own time")
+    check(verdict(two, "STORM") == sf.UTAH_UNSHOWN, "another site's row proves nothing")
+    check(verdict([f"alta-text,{R20},2026-12-20T12:00Z,,1"], "CLN") == sf.UTAH_UNSHOWN, "nor does the text page's row")
+    check(verdict([f"ens,{R20},2026-12-20T12:00Z,2026-12-20T18:11+00:00,9"]) == sf.UTAH_UNSHOWN,
+          "the 'ens' row's Last-Modified is one site's: no proof, fetched after the instant: not shown")
+    check(verdict([f"ens,{R20},,2026-12-20T16:45+00:00,9"]) is None
+          and verdict([f"ens,{R20},,2026-12-20T16:46+00:00,9"]) == sf.UTAH_UNSHOWN,
+          "an 'ens' fetch time is the check's start: proof only when the job's 15 min also ended by the instant")
+    check(verdict([f"ens,{R20},,2026-12-20T12:11+00:00,8"]) == sf.UTAH_UNSHOWN
+          and verdict([f"ens,{R20},,2026-12-20T12:11+00:00,"]) == sf.UTAH_UNSHOWN,
+          "fewer than nine sites at first sight, or no count: no site is shown")
+    check(verdict([f"ens,{R20},,2026-12-20T12:11+00:00,8", f"ens-JHRV,{R20},2026-12-20T13:00Z,,1"]) is None,
+          "fewer sites, but the site's own row in time: counted")
+    check(verdict([f"ens-JHRV,{R20},,,1", f"ens,{R20},,2026-12-20T12:11+00:00,9"]) is None,
+          "a site row with no time of its own: the 'ens' row can still show it")
+    write(t / "b.csv", f"run,latest_utc,pictures_utc\n{R20},2026-12-20T18:00Z,2026-12-20T17:00Z\n2026122100,2026-12-21T12:00Z,\n")
+    check(verdict([], bounds=t / "b.csv") is None and verdict([], bounds=t / "b.csv", run="2026122100",
+                                                               issue=Z(2026, 12, 21, 17)) == sf.UTAH_UNSHOWN,
+          "no log row: the pictures' own bound decides, never the text's; a blank one is no bound")
+    check(verdict([f"ens-JHRV,{R20},2026-12-20T17:01Z,,1"], bounds=t / "b.csv") == sf.UTAH_LATE, "a site row outranks the bound")
+    mar, m_iss = "2027032000", sf.utah_issue(dt.date(2027, 3, 21), 1)
+    check(m_iss == Z(2027, 3, 20, 16) and verdict([f"ens-JHRV,{mar},2027-03-20T16:30Z,,1"], run=mar, issue=m_iss) == sf.UTAH_LATE
+          and verdict(["ens-JHRV,2027031300,2027-03-13T16:30Z,,1"], run="2027031300",
+                      issue=sf.utah_issue(dt.date(2027, 3, 14), 1)) is None,
+          "a picture posted 16.5 h after its run: in time at 10:00 MST, late at 10:00 MDT")
+    check(verdict([f"ens,{mar},,2027-03-20T15:45+00:00,9"], run=mar, issue=m_iss) is None
+          and verdict([f"ens,{mar},,2027-03-20T16:11+00:00,9"], run=mar, issue=m_iss) == sf.UTAH_UNSHOWN,
+          "and the 'ens' row in daylight time, against 16Z")
+    P = sf.load_posts(t / "none.csv", t / "nob.csv", "JHRV")
+    check(sf.utah_unposted(R20, ISS, P) == sf.UTAH_UNREAD, "log unreadable: undecided, not 'not shown'")
+    real = {s: sf.load_posts(None, None, s)["bounds"] for s in u.SITES}
+    check(all(len(b) == 12 and all(0 < (x - sf.rrfs_run_time(r)).total_seconds() < 86400 for r, x in b.items())
+              for b in real.values()), "the committed pictures' bounds read: 12 runs, each within a day after its run")
+yml = (HERE.parent / ".github/workflows/plumes.yml").read_text()
+check("timeout-minutes: 15" in yml and sf.UTAH_CHECK_MAX == dt.timedelta(minutes=15)
+      and len(json.loads((HERE / "plumes.json").read_text())["ensemble_sites"]) == sf.UTAH_PICS_ALL,
+      "the 15 min is the plumes job's own limit, and nine sites are fetched")
+
+# the lane, the ledger and the card: two sites, one run
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    tm = steps(R20)
+    g = [4.0 if (i + 1) * 6 < 36 else 10.0 for i in range(len(tm))]
+    j_ = {**fam_json(R20, g, g, None, tm), "y_range": [0.0, 50.0]}
+    write(t / f"runs/utah/jhrv-fam/{R20}.json", json.dumps(j_))
+    write(t / f"runs/utah/alta-fam/{R20}.json", json.dumps(j_))
+    write(t / f"runs/utah/jhrv-fam/2026121912.json", json.dumps({**j_, "run": "2026121912"}))   # an older run, never a stand-in
+    write(t / f"runs/utah/alta/{R20}.json", json.dumps(text_json(R20, [0.0] * len(tm), [30.0] * len(tm), tm)))
+    write(t / "main/pipeline/obs.json", OBS7)
+    write(t / "main/live/reported.csv", "# c\n" + REP_HEAD + REP7)
+    write(t / "nob.csv", "run,latest_utc,pictures_utc\n")
+    (t / "obs/scores").mkdir(parents=True)
+    led = lambda: list(csv.DictReader((t / "obs/scores/utah_fam_ledger.csv").open()))   # noqa: E731
+    row = lambda c, hhmm: f"ens-{c},{R20},2026-12-20T{hhmm}Z,,1"   # noqa: E731
+    good = [row("CLN", "12:00"), row("JHRV", "12:06")]
+
+    def score(rows, now=NOW):
+        return sf.score_utah_fam(t / "runs", t / "main", t / "obs", now,
+                                 rows if rows is None else site_log(t, rows), t / "nob.csv")
+
+    sites = lambda f: {x["site"] for x in f["scored"]}   # noqa: E731
+    f = score(good)
+    n0 = len(led())
+    check(sites(f) == {"CLN", "JHRV"} and n0 == len(f["scored"]) == 6, "both sites' pictures in time: both scored, both families")
+    late = [row("CLN", "16:58"), row("JHRV", "17:03")]
+    f = score(late)
+    inv = led()[n0:]
+    check(sites(f) == {"CLN"} and len(inv) == 2 and all(
+        x["site"] == "JHRV" and x["reason"] == f"invalidated: run {R20} posted late" for x in inv),
+        "Jackson's picture late: only its ledger rows are invalidated, Alta's stay")
+    check(not any(x["site"] == "JHRV" for x in f["built"]), "and its pairs are dropped, no older run in their place")
+    n_late = sum(1 for x in f["notes"] if x[3].endswith(sf.UTAH_LATE) and x[4] == "utah-ens-gefs-mean")
+    card = sf.utah_section(f, "utah-ens-gefs-mean")
+    check(n_late and any(f"{n_late} posted late; 0 not shown" in x for x in card)
+          and not any(x.startswith("No row") and "posted late" in x for x in card), "the family's card counts them once, by reason")
+    n1 = len(led())
+    score(late)
+    check(len(led()) == n1, "a rerun adds nothing")
+    f = score(good)
+    check(sites(f) == {"CLN", "JHRV"} and [x["reason"] for x in led()[n1:]] == ["restored"] * 2, "in time again: restored")
+    n2 = len(led())
+    f = score(None)
+    check(not f["scored"] and len(led()) == n2 and any("COULD NOT READ plumes publish-times.csv" in x
+                                                       for x in sf.utah_section(f, "utah-ens-ecmwf-mean")),
+          "log unreadable: nothing counted, the card says why, the ledger not touched")
+    f = score([])
+    check(not f["scored"] and len(led()) == n2 and all(any("LOST ROWS: 3 rows" in x for x in sf.utah_section(f, s))
+                                                       for s in sf.UTAH_FAM.values()),
+          "only the header left: withheld, each family's card counts its own rows, the ledger not touched")
+    f = score([row("CLN", "12:00"), f"ens,{R20},,2026-12-20T18:11+00:00,9"])
+    check(sites(f) == {"CLN"} and len(led()) == n2 and f["gone"] == {s: 1 for s in sf.UTAH_FAM.values()},
+          "Jackson's row lost, an 'ens' row that proves nothing left: Jackson withheld, not invalidated")
+    check(any("only if that site's picture is shown" in x and "compare them only on" in x for x in card),
+          "the card states the check and where the pooled and family rows can be compared")
 print("utah_fam: all tests pass")
