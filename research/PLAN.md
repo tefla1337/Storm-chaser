@@ -214,6 +214,7 @@ observation. Verified from returned data unless marked.
 - **No archived ensembles anywhere on Open-Meteo:** the ensemble host starts 2026-09-13 and returned
   empty members for October; the other hosts return empty member series. The only ensemble product kept is
   one ensemble mean from 2026.
+  *(Dec 22 2026: dynamical.org has both ensembles from October 2020; §14.)*
 - **Historical Forecast API** (lead about 0): precipitation and 700 hPa back to at least November 2020 for
   HRES and GFS. Useful for flow and temperature bins, not for forecast skill.
 - **Grid cells sit below the sites, most of all at Jackson:** JHRV (3,123 m) is at 2,067 to 2,484 m in
@@ -1722,6 +1723,67 @@ A "shown" result allows one proposal to Aybars. Nothing in `playbook/` changes h
 what happened, not a forecast. One 700 mb point serves both resorts: lake bands and shallow flow below it are invisible.
 **Built in** `pipeline/alta_snowbird.py`; tests `pipeline/test_alta_snowbird.py`, invented data.
 
+## 14. ECMWF or GEFS: which ensemble has been closer? (rules fixed Dec 22 2026, before any forecast was set beside a gauge)
+**Why (Aybars, Dec 22).** "We've kinda figured out ECMWF seems to be much better than GEFS (unless that's something we dont actually know)." We
+don't: no test here has compared them. **Gate:** how a brief weighs the two families when they split, as on the Dec 22 charts for Jackson's Christmas
+storm (18" GEFS, 9 to 10" ECMWF). Next use is any split 3 to 8 days out.
+
+**What §1 got wrong.** It says no ensemble history exists, and that past GEFS members need 1.9 million requests. dynamical.org now keeps both as point-readable
+archives: every 00z run since October 2020, every member (51 ECMWF, 31 GEFS), 0.25 degrees, free (CC BY 4.0). Checked Dec 22: no run date missing on either side,
+Nov 5 to Apr 15, six winters; ten sampled runs of each complete to 240 h. **The pull: about 11 GB read, about 10 minutes, a few MB kept**
+(measured on those ten: 8.4 MB an ECMWF run, 2.7 MB a GEFS run). This reopens the Dec 15 decision not to pull GEFS members; it runs only on Aybars's yes.
+
+**Seen before the rules were fixed.** `research/backtest.md`: single-run GFS wetter than IFS 0.25 at Collins, both too dry. `playbook/model-trust.md`: case notes both
+ways. The Dec 22 Jackson totals. From the archives: array shapes, missing counts, read times; no amount. The live chart grades were not opened.
+
+**What is compared.** Water, not snow: the gauges measure water, and turning it into inches would add a second guess.
+- **Forecast:** each family's mean (the thick lines on the Utah charts) at the gauge, bilinear from the four surrounding points. Both from the same 00z run, both out before 6 am MT.
+- **Windows,** counted from the morning the run is read (day 0): **days 1 to 2, 3 to 5, 6 to 8.** Never pooled. Issue days are those whose window lies in Nov 15 to Apr 15.
+- **Truth, one gauge a place:** Alta, the Collins stake (day = 11z to 11z); the rest SNOTEL (day = 08z to 08z): Jackson, Phillips Bench on Teton Pass; Steamboat, Tower;
+  Winter Park, Berthoud Summit; A-Basin, Grizzly Peak; Copper, Copper Mountain. A 3 h or 6 h step that straddles a day's edge is split by hours; past 144 h both families are first
+  summed to 6 h, because ECMWF has nothing finer. Snowbird's gauge is a second read for Utah and Independence Pass one for Aspen; neither is in the verdict. No Targhee.
+- **A gap** (missing day, or a gauge total that falls) drops the window for both families, and is counted.
+
+**Two readings, never mixed.**
+1. **Which sees storms better (the verdict).** Each family is first multiplied by its own factor per place and window: gauge total over forecast total in the *other* winters of the same
+   era. This takes out "always too dry here", which mostly reflects the coarse grid.
+2. **Which runs wetter (a description).** Forecast over gauge, raw, by place and window, and ECMWF over GEFS. This part bears most directly on the charts: they put both families through the same
+   terrain step, with no correction for either model's habits (Steenburgh, NOAA abstract, Nov 2024).
+
+**Eras.** ECMWF's ensemble went from 18 to 9 km on Jun 27 2023; GEFS stayed version 12 throughout. **The verdict uses the three winters since (2023-24 to 2025-26).** The three before are a
+separate check, never pooled in.
+
+**Score.** Average miss (absolute error) over every issue day, dry ones included, so nothing is picked by what fell. Each place's miss is divided by its average gauge water per window;
+Utah, Jackson and Colorado (its four places averaged) then count a third each. **Gain** = 1 minus ECMWF's miss over GEFS's: positive means ECMWF is closer. Range: 95%, whole 10-day blocks
+of issue days redrawn within each winter, all places together, factors refitted each time, 10,000 times, seed 20261222.
+
+**Reading, days 3 to 5 is the main question.** The other two windows get the same words, marked "supporting".
+- **ECMWF closer:** the range clears 0; gain 5%+; positive in at least two of the three winters; the older winters do not clear 0 the other way; and the whole-spread score (CRPS, in its
+  "fair" form, which does not reward ECMWF for having more members) falls on the same side. **Much closer:** all that, and gain 15%+.
+- **GEFS closer / much closer:** the mirror image.
+- **About the same:** the whole range inside 5% either way.
+- **Not decided:** anything else. Never worded as "no difference".
+
+**When they split (the decision itself; own words, days 3 to 5 and 6 to 8).** Windows where, after the factors, one family is 1.5+ times the other and they are 0.30"+ apart. Back-to-back or
+overlapping windows in a region are one storm. Counted: storms where ECMWF, GEFS, or a plain half-and-half average was nearest, and each one's average miss.
+- **Follow ECMWF on a split:** 20+ split storms; ECMWF's miss smaller than GEFS's *and* the average's; both ranges, redrawn by storm, clear 0. Mirror for GEFS.
+- **Use the middle:** the average's miss smaller than both, both ranges clear 0. **Otherwise: not decided.** Under 20 storms: counts only.
+
+**Printed beside, no verdict:** each region alone; windows where the two families average 0.50"+ (picked by forecasts, not by what fell); odds of 0.50"+ against how often it happened; each winter.
+
+**What a result can do.** One proposal to Aybars on how briefs weigh the families. Nothing in `playbook/` changes here. **How far it carries to the charts:**
+- Same two ensembles, but this is raw 0.25 degree output with a gauge-fitted factor; the charts use a fixed terrain step. The better storm-seer here should also be so there; the size of the gain may not carry.
+- Water only: a family can win on water and lose on inches through its snow ratio.
+- ECMWF changed again on May 12 2026 (cycle 50r1, same grid). No past winter has it. The live chart grades are the check on today's version, read on their own schedule.
+- 00z runs only; the afternoon briefs' 12z runs are untested.
+
+**Weak spots.** Three winters is few, and two of them set each factor. Gauges read to 0.1" and miss some windblown snow, the same for both families. Phillips Bench is about 6 miles from the Bowl.
+Averages of members favour whichever family is smoother; the CRPS condition is the guard. The archive is a third party's copy.
+
+**Order of work.** (1) `ens_archive.py`: the pull, plus a check of one run a family against the original files (NOAA's, ECMWF's), and a coverage page with counts only. (2) The scorer, tested on invented data: a planted
+better family is found, a planted tie is not called, swapping the families flips every sign, a factor never uses its own winter, 51 against 31 draws from one distribution score level on fair CRPS. (3) One run, one reading
+in `research/backtest.md`. Steps 1 to 3 are one PR, one builder and one reviewer on different models.
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -1735,3 +1797,4 @@ what happened, not a forecast. One 700 mb point serves both resorts: lake bands 
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
 8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.
+9. Added Dec 22: §14's ECMWF against GEFS test (rules reviewed first; the pull waits for Aybars's yes).
