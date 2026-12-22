@@ -1308,11 +1308,7 @@ quiet days, Colorado pool 3"+) read HRRR / NBM 15/23 [17/22] and average / NBM 1
 - **A check on D at Alta, a description (added Dec 22 2026, before any storm-night result was read; suggested by the thread
   that read the source).** The Collins board is also measured at 4 pm and 4 am MST (rows of 12 h, "12 hr Snow (in.)", Oct 1999
   to Apr 2024; University of Utah, hive.utah.edu/records/280qy-4ee96 and 6hdjr-stw17, CC BY-NC, cite it). A row's time is
-<<<<<<< HEAD
   the **start** of its 12 h (the source's readme; in the two seasons used, 2022-23 and 2023-24, on every day compared the daily row S is the 04 row of S plus the 16 row of S), so
-=======
-  the **start** of its 12 h (the source's readme; on 383 of 383 days the daily row S is the 04 row of S plus the 16 row of S), so
->>>>>>> origin/main
   the 16 row of S is the overnight snow itself, no D needed (corrected Dec 22, before any forecast was set beside it). It meets our 00z pair in 2022-23 and 2023-24 only: under the
   three-season rule, so never a reading. On those storm nights at Collins, 3"+ and 6"+ overnight cuts: O_H, O_N and their
   average against the 4 am board (each plus NBM's 18z f06 hour, 23Z to 00Z, which the board holds and no 00z run does),
@@ -1347,17 +1343,20 @@ night ahead at Alta, is HRRR, or its plain average with NBM, closer to the measu
   by forecast, which by itself makes a forecast look high, not low; H is also chosen by N's 3"+ (and N by H's), which makes the smaller one look low. So
   the same mean error is printed on nights **that member itself** says 3"+, and "runs low" needs that number to be below 0 at both cells as well.
 - **What two winters can show, said now.** 71 nights at 3"+ from about 48 storms before ties (forecast-only count). A member that truly wins 60% of storms passes
-  about 1 time in 5; 65%, 1 in 2; 70%, 3 in 4. So "no pass" means too few storms to tell, never "equal". Winters differ (2022-23 was far snowier); a
+  about 1 time in 5; 65%, 1 in 2; 70%, 3 in 4. So "no pass" means too few storms to tell, never "equal". Winters differ (2022-23 was the snowier); a
   pass or a bias here is "seen in two winters at Alta", never a rule, and says nothing about another resort.
-- **Outcomes, first match wins; each a proposal for Aybars, none edits a brief or card.** 1. *"A winner":* H / N or X / N passes: the member that passed (X if X / N
-  passes for X, unless X / H favours H) joins the Alta shadow line. 2. *"No winner, but a lean":* neither passes and a member runs low or high: the Alta shadow line prints that lean beside the member's
-  number. 3. *"Neither".* No change. Under every outcome the page says what more winters would add.
+- **Outcomes, first match wins; each a proposal for Aybars, none edits a brief or card.**
+  1. *"Nearer than NBM":* H passes against N, or X does. If both do, X, unless H holds more X / H votes at both cells. That member joins the Alta shadow line.
+  2. *"NBM nearer":* N passes against H, or against X. Alta's night number leans on NBM; the page says which it beat.
+  3. *"No winner, but a lean":* no pass and at least one member runs low or high. The Alta shadow line prints that lean beside the member's number.
+  4. *"Neither".* No change.
+  Leans are printed under every outcome, and so is what more winters would add.
 - **If two winters are too few** (no pass): the next winters are 2024-25 and 2025-26, whose same-hour forecasts are already stored; only the board's numbers
   are missing (the university or Alta has them). The older 2020-21 and 2021-22 need a new NBM pull and use an NBM from before its July 2022 patch, which §10 leaves out of readings.
 - **Built in** `pipeline/storm_alta_check.py` (`--all-nights`, its own page `hrrr-score/alta-nights.md`; the existing page unchanged byte for byte), tests first on made-up
   boards: the 16 row and not the 04 row is read; storm-night rows equal the existing page's; a night missing any piece drops from every member;
   the two-winter rule applies nowhere else; the interval resamples blocks; a planted low lean is found and a planted zero is not called; one outcome for every combination.
-  **Done when:** `research/backtest.md` has "Measured nights at Alta" with counts and one of the three outcomes.
+  **Done when:** `research/backtest.md` has "Measured nights at Alta" with counts and one of the four outcomes.
 
 **RRFS.** No winter of RRFS exists to backtest: the Jan 8 to Feb 8 2024 retrospective is read (§6: 32 days, no winner
 established), NOAA's operational archive starts Aug 12 2026 and our save Oct 1 2026. The test is live, and today it is
