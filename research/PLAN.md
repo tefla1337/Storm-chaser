@@ -1742,7 +1742,8 @@ ways. The Dec 22 Jackson totals. From the archives: array shapes, missing counts
 - **Truth, one gauge a place:** Alta, the Collins stake (day = 11z to 11z); the rest SNOTEL (day = 08z to 08z): Jackson, Phillips Bench on Teton Pass; Steamboat, Tower;
   Winter Park, Berthoud Summit; A-Basin, Grizzly Peak; Copper, Copper Mountain. A 3 h or 6 h step that straddles a day's edge is split by hours; past 144 h both families are first
   summed to 6 h, because ECMWF has nothing finer. Snowbird's gauge is a second read for Utah and Independence Pass one for Aspen; neither is in the verdict. No Targhee.
-- **A gap** (missing day, or a gauge total that falls) drops the window for both families, and is counted.
+  The alta.com row dated D covers 11z on D to 11z on D+1.
+- **A gap** (a missing gauge day, a gauge total that falls, or any member blank in either family) drops the window for both families, and is counted.
 
 **Two readings, never mixed.**
 1. **Which sees storms better (the verdict).** Each family is first multiplied by its own factor per place and window: gauge total over forecast total in the *other* winters of the same
@@ -1754,25 +1755,36 @@ ways. The Dec 22 Jackson totals. From the archives: array shapes, missing counts
 separate check, never pooled in.
 
 **Score.** Average miss (absolute error) over every issue day, dry ones included, so nothing is picked by what fell. Each place's miss is divided by its average gauge water per window;
-Utah, Jackson and Colorado (its four places averaged) then count a third each. **Gain** = 1 minus ECMWF's miss over GEFS's: positive means ECMWF is closer. Range: 95%, whole 10-day blocks
+Utah, Jackson and Colorado (its four places averaged) then count a third each. **Gain** = 1 minus ECMWF's miss over GEFS's: positive means ECMWF is closer. Where GEFS is ahead, its gain is
+1 minus GEFS's miss over ECMWF's, so both sides meet the same bar. Range: 95%, whole 10-day blocks
 of issue days redrawn within each winter, all places together, factors refitted each time, 10,000 times, seed 20261222.
 
 **Reading, days 3 to 5 is the main question.** The other two windows get the same words, marked "supporting".
-- **ECMWF closer:** the range clears 0; gain 5%+; positive in at least two of the three winters; the older winters do not clear 0 the other way; and the whole-spread score (CRPS, in its
-  "fair" form, which does not reward ECMWF for having more members) falls on the same side. **Much closer:** all that, and gain 15%+.
+- **ECMWF closer:** the range clears 0; gain 5%+; positive in at least two of the three winters; the older winters do not clear 0 the other way; and the whole-spread score agrees (the
+  pooled gain on CRPS is also above 0). **Much closer:** all that, and gain 15%+.
+  CRPS here: the "fair" form, which does not reward ECMWF for having more members; every member multiplied by its family's factor; places and regions weighted as above.
 - **GEFS closer / much closer:** the mirror image.
-- **About the same:** the whole range inside 5% either way.
+- **About the same:** none of the above, and the whole range inside 10% either way.
+- **Leans ECMWF / leans GEFS:** none of the above, but the 80% range clears 0, all three winters point that way and CRPS agrees. Always said as "leans, not shown"; it changes no brief.
 - **Not decided:** anything else. Never worded as "no difference".
 
-**When they split (the decision itself; own words, days 3 to 5 and 6 to 8).** Windows where, after the factors, one family is 1.5+ times the other and they are 0.30"+ apart. Back-to-back or
-overlapping windows in a region are one storm. Counted: storms where ECMWF, GEFS, or a plain half-and-half average was nearest, and each one's average miss.
-- **Follow ECMWF on a split:** 20+ split storms; ECMWF's miss smaller than GEFS's *and* the average's; both ranges, redrawn by storm, clear 0. Mirror for GEFS.
-- **Use the middle:** the average's miss smaller than both, both ranges clear 0. **Otherwise: not decided.** Under 20 storms: counts only.
+**Expect only a big gap to be settled.** The reviewer's rough trial on invented data put the 95% range at about 10 points either side: a true gain of 20% was called every time, 8% about one
+time in five. So "leans" or "not decided" is a likely answer unless one family is about 15% closer.
+
+**When they split (the decision itself; own words; days 3 to 5 and 6 to 8 read separately; the three newer winters).** A split: after the factors, one family is 1.5+ times the other and they
+are 0.30"+ apart at a place. A region's issue day scores the average miss, in inches of water, over its split places, for ECMWF, GEFS and a plain half-and-half average. **One vote a storm:** in each
+region, take the issue day with the widest split, drop every other whose window overlaps it or comes within two days, and repeat. Forecasts alone pick the storms, and one storm cannot chain into the next.
+Each range below is 95%, on the storm-by-storm difference between two misses, storms redrawn 10,000 times.
+- **Follow ECMWF on a split:** 20+ storms; ECMWF's miss smaller than GEFS's *and* smaller than the average's, both ranges clear of 0; **and ECMWF's miss without any factor no larger than GEFS's**
+  on the same storms, because the charts carry no such factor. Mirror for GEFS.
+- **Use the middle:** the average's miss smaller than both, both ranges clear of 0, and no larger than either without factors. **Otherwise: not decided.** Under 20 storms: counts only.
+- Printed beside: how many storms each of the three was nearest on, with and without factors.
 
 **Printed beside, no verdict:** each region alone; windows where the two families average 0.50"+ (picked by forecasts, not by what fell); odds of 0.50"+ against how often it happened; each winter.
 
 **What a result can do.** One proposal to Aybars on how briefs weigh the families. Nothing in `playbook/` changes here. **How far it carries to the charts:**
-- Same two ensembles, but this is raw 0.25 degree output with a gauge-fitted factor; the charts use a fixed terrain step. The better storm-seer here should also be so there; the size of the gain may not carry.
+- **The verdict is on factored numbers, and the charts have no such factor.** They use a fixed terrain step that leaves each model's own wet or dry habit in. So the family that sees storms better
+  here can still be further off on a chart. Every statement of the verdict carries reading 2's wetness beside it, and nothing here is a grade of the charts.
 - Water only: a family can win on water and lose on inches through its snow ratio.
 - ECMWF changed again on May 12 2026 (cycle 50r1, same grid). No past winter has it. The live chart grades are the check on today's version, read on their own schedule.
 - 00z runs only; the afternoon briefs' 12z runs are untested.
