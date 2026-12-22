@@ -443,8 +443,8 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     every morning is a verified report (the system rule without the "both bounds" part).
   - Start (EXPERT_START, 2026-12-18, the day this scoring merged): an expert or model row issued before it is
     listed unscorable ("before expert scoring began"), so rows backfilled later, with outcomes known, never count.
-    One exception, and only this one (Aybars, Dec 21 2026: "a background of training data to train on that is reliable"):
-    the as-of rebuild of the text-period nws rows issued Dec 18-21 2026 (REBUILT_DAYS) by pipeline/nws_rows.py --rebuild.
+    One exception, and only this one (Aybars, Dec 21 2026, asked for the old rows to be fixed, for "a background of
+    training data to train on that is reliable"; that the fixed rows also count here is Claude's proposal): the as-of rebuild of the text-period nws rows issued Dec 18-21 2026 (REBUILT_DAYS) by pipeline/nws_rows.py --rebuild.
     Such a row counts because nobody chose a number in it: the rule was fixed before any nws row was scored, it reads only
     grids fetched by the brief's recorded issue instant, and it covers every one of those rows or says why not. It was
     appended before the last report morning of any of their windows. Its note says REBUILT, when and as of what instant.

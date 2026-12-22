@@ -75,12 +75,14 @@ process, advocate.
   `score_forecasts.py`'s header. Proposal: settle from more re-issued 1"+ steps whether a changed value is a new total or
   the remainder. Deferred from PR 105's review: `method` and `writer` on `nws` rows (blank now); the range of days NWS
   offices must edit snow for today (the header cites 2008's 48 h). (Claude, Dec 21)
-- [accuracy] **Our own calls of Dec 17-21 leaned on NWS totals summed from text periods, which ran high.** 38 of 40 `system`
-  rows issued those days name such a total in their note, and each brief's "Moved the call" line gives one as a reason for at
+- [accuracy] **Our own calls of Dec 17-21 leaned on NWS totals summed from text periods, which ran high.** Most of the 40 `system`
+  rows issued those days (33 to 40, by how a mention is counted) name such a total in their note, and each brief's "Moved the call" line gives one as a reason for at
   least one change (Alta ~16 to ~18" on Dec 18; Steamboat, Winter Park and A-Basin up 1" on Dec 19; Jackson's Christmas 9 to
   12" on Dec 20), always beside other reasons, so the share can't be measured. No row is changed: they are the calls as made.
   The 20 NWS amounts in `live/experts.csv` are quoted from discussions, not summed. Proposal: say this beside those rows'
-  first reading, and keep them out of any fit that uses our own call as an input. (Claude, Dec 21)
+  first reading, and keep them out of any fit that uses our own call as an input. Reading the 30 rebuilt `nws` rows (PR 110's review): 25 cover
+  the same two mornings (Dec 22-23), so count storms, not rows; two issued Dec 21 (Snowmass Dec 22-23, Jackson Dec 25-27) are
+  the morning's grid paired with our afternoon call. (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole
