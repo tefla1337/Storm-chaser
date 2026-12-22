@@ -1160,6 +1160,7 @@ block votes at both cells (a sign, not a test).
 snowfall from the 12z, 18z and 00z runs, the hours of W1, W2 and W3, read **at the resort points HRRR uses**, the same
 seasons; sized first with the fetch's index-only count. One pull removes both the age and the place handicap. W3 never
 decides an outcome; it is printed so that pull can be weighed.
+Built, not run: `pipeline/blend_archive_fetch.py --product asnow1h`, points `research/nbm_points.json`; its `size` command sizes a pull (definition: the script's header).
 
 **RRFS.** No winter of RRFS exists to backtest: the Jan 8 to Feb 8 2024 retrospective is read (§6: 32 days, no winner
 established), NOAA's operational archive starts Aug 12 2026 and our save Oct 1 2026. The test is live, and today it is

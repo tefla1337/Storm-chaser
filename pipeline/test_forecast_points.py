@@ -220,6 +220,27 @@ with tempfile.TemporaryDirectory() as tmp:
     check({k[:10]: v.get("point") for k, v in frozen.items() if "|system" in k}
           == {"2026-12-18": None, "2026-12-20": "39.47859 -106.16511"}, "the point is frozen with the NBM value")
 
+    # frozen before the point moved and under the key without the report mornings (Dec 22): still found, still the old point
+    led_p, froz_p, tail = t / "obs/scores/snow_ledger.csv", t / "obs/scores/nbm_snow_frozen.json", "|2026-12-19|2026-12-19"
+    old = [p.read_text().replace(tail + "|system" + tail, tail + "|system").replace(tail + "|nws" + tail, tail + "|nws")
+           for p in (led_p, froz_p)]
+    check(all(o.count("|system" + tail) == 0 and p.read_text().count("|system" + tail) == 1 for o, p in zip(old, (led_p, froz_p))),
+          "the fixture's Dec 18 rows are in the older form")
+    led_p.write_text(old[0])
+    froz_p.write_text(old[1])
+    old_run = t / "flow/runs/nbm/202612181500.json"
+    was = old_run.read_text()
+    old_run.write_text(nbm_run(5.0, NEW))   # what a second freeze would read instead
+    sys.argv = ["score_forecasts.py", str(t / "main"), str(t / "obs"), str(t / "flow")]
+    with contextlib.redirect_stdout(io.StringIO()):
+        sf.main()
+        sf.main()
+    sys.argv = argv
+    old_run.write_text(was)
+    check([led_p.read_text(), froz_p.read_text()] == old, "older key, no point: neither file changes, nothing is frozen again")
+    stamp = lambda c: [x for x in c.splitlines() if "Updated" not in x]  # noqa: E731
+    check(stamp((t / "obs/latest/scorecard.md").read_text()) == stamp(card), "older key, no point: still scored apart, at the old NBM point")
+
     # the same-day baseline's Blend rows, and the pairing's population
     water_rows, _ = sf.blend_rows(t / "flow", ["CO070"], dt.date(2026, 12, 19), dt.date(2026, 12, 21),
                                   sf.fcst_points(t / "main"))
