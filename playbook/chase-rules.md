@@ -34,9 +34,9 @@ A day-trip GO may rest on snow that falls while the lifts run (Aybars, Dec 22 20
 - The grade is unchanged: the morning report first, the in-day snow beside it.
 
 ## Snowmass day trips (Tier 3) `[yours]`
-Not worth the drive unless it is going to be really good: it is a long day trip (Aybars, Dec 22 2026). So a close call goes to Winter Park,
-Copper or A-Basin, and Snowmass is not named as the pick or the alternative for a day trip on a small edge. The number for "really good" is his to set
-(asked Dec 22); until then, say why the day clears it.
+Snowmass is a day-trip pick, or a named alternative, only when we expect 10" or more on that morning's report (Aybars, Dec 22 2026). It is a long
+day trip, "not worth the drive unless its going to be *really* good". Below that, the day goes to Winter Park, Copper or A-Basin. For scale: it has reported
+10"+ on about 3 mornings a season.
 
 ## Known failure modes `[yours]`
 1. **Marginal temps:** lots of moisture, but warm, dense snow or rain at the base or mid-mountain.
