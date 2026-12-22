@@ -12,7 +12,8 @@ A total for any stored site and report mornings, with no row of ours needed (SCA
   python3 pipeline/nws_rows.py --total SITE FIRST LAST     e.g. --total JHRV 2026-12-25 2026-12-27
 prints the same number and note by the same rules, reads no forecast log and writes nothing; a refusal prints its reason
 on stderr and exits 1. When a newer grid is stored but does not hold the whole window (its first steps are over), a second line says so and
-gives that grid's total for the steps still to come, marked PARTIAL. No row is ever made from it.
+gives that grid's total for the steps still to come, marked PARTIAL,
+and says when it was issued inside the first of them. No row is ever made from it.
 
 Rebuild of the text-period rows (once, by hand; never by the scan):
   python3 pipeline/nws_rows.py --rebuild DAY [DAY ...] [--write]
@@ -157,8 +158,9 @@ def newer_line(snaps, site, first, last, now):
             "does not hold the whole window")
     if not left or None in vals:
         return head + ", nor every step still to come: no partial total."
+    mark = f"; {IN_STEP}, so that step may hold only what is left" if fn.parse_time(new["update"]) >= left[0] else ""
     return (f'{head}. PARTIAL, its last {len(left)} of {len(steps)} steps, from {fn.mt(left[0].isoformat())}: {sum(vals):.1f}" '
-            f'(steps {" ".join(f"{x:g}" for x in vals)}); the older grid has {sum(xs[-len(left):]):.1f}" for those steps.')
+            f'(steps {" ".join(f"{x:g}" for x in vals)}{mark}); the older grid has {sum(xs[-len(left):]):.1f}" for those steps.')
 
 
 def rows(log_rows, snaps, now):

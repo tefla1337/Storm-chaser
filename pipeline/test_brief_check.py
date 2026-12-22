@@ -277,6 +277,38 @@ def test_opening():
     one('MISS: the opening says 20" for Winter Park', (B, "Tuesday at Winter Park.", 'Tuesday at Winter Park (~20").'))
 
 
+def test_opening_skips_what_is_not_a_snow_call():
+    for text in ('still short of your 1.5" water line', '0.8" of water', 'water: 0.8"', '1–2"/hour', '2" an hour', 'up from 10"',
+                 'trimmed to 11" from 12"', '~13" → ~11"'):
+        assert opening(f"**Snowmass, {text}.**") == [], (text, opening(f"**Snowmass, {text}.**"))
+
+
+def test_opening_unclear_is_by_hand():
+    rows = AM + [("CLN", "15,9,24"), ("STORM", "5,3,8")]
+    for text in ('Steamboat (~5") or Highlands (~2").', 'Alta is ~15", Snowbird ~14".', 'Alta held at ~15" (American ~27", ~11").',     # Dec 15, 16
+                 'Alta held at ~15" (the European family ~11").', 'The 12z runs held Alta at 14–15".', 'The short-range look has 8" at Alta.', 'Alta: the latest run has 8".',
+                 'HRRR shows 7" at Alta.', 'Winter Park 3", and 2–4" falls while the lifts run.', 'Alta is well under your 10" line.',
+                 'Alta stays under 20".', 'Alta (~15") beats Monarch at 4".', 'Snowmass ~11", with 3" at Highlands.',
+                 'Alta (~15"), then 11" expected at Snowmass.', 'Winter Park and Snowmass get ~9" and ~11".',
+                 'Winter Park and Snowmass get 5–15" and 6–17".', 'Snowmass has 14" so far.', 'Snowmass, from 5–24".'):
+        out = opening(f"**{text}**", rows)
+        assert len(out) == 1 and out[0].startswith("CHECK BY HAND: the opening's"), (text, out)
+
+
+def test_opening_still_misses_a_wrong_number():
+    for text, said in (("Winter Park (~9\"): it only has ~2\" by the 5 am report and keeps snowing through the day, so ski Mary Jane's trees "
+                        "from late morning.", '2" for Winter Park'),                               # Dec 21 morning, as sent
+                       ('Snowmass on Tuesday, Dec 29: I have about 14".', '14" for Snowmass'),
+                       ('Winter Park (~20") or Snowmass (~11").', '20" for Winter Park'),
+                       ('Snowmass has about 14" and Winter Park ~9".', '14" for Snowmass'),
+                       ('Snowmass has 14" next to 9" at Winter Park.', '14" for Snowmass'),
+                       ('Winter Park gets ~20", some of it while the lifts run.', '20" for Winter Park'),
+                       ('Snowmass went from 10" to 14".', '14" for Snowmass'),
+                       ("Jackson's weekend went up (most likely ~11\" → ~14\" at Rendezvous Bowl, Sat–Wed reports).", '14" for Rendezvous Bowl')):
+        out = opening(f"**{text}**")
+        assert out == [f"MISS: the opening says {said}, no row logged today has it"], (text, out)
+
+
 def test_days_4_to_7():
     one("BY HAND: Utah", (B, "**Days:** best Wed (sun); Sat cloudy.\n\n## Jackson", "**Days:** best Wed (sun).\n\n## Jackson"))
     one("no day from Fri to Mon", (B, "; Fri to Mon cloudy", ""))
