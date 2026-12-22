@@ -9,6 +9,10 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
+  "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
+  at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
+  the resort's cams page before any Winter Park row is graded by the hour. (Claude, Dec 21)
 - [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
   (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
   two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;

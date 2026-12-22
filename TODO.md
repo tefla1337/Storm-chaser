@@ -84,6 +84,22 @@ item when it's done (CLAUDE.md, "One home per fact").
       7. ~~Avalanche-center email~~ sent Dec 20 (Aybars); reply awaited ("Waiting on Aybars").
       8. ~~Two suspected archive faults~~ merged Dec 17 (PR 44): IFS doubled at leads 4–6 through Feb 26 2024 (dropped in
          the scorer; tables not yet re-run, no statement uses them); GEM wet at Targhee is the model's own terrain.
+      G. **Models beside our forecast in the brief's picture** (Aybars, Dec 21: our own forecast first; short range is
+         the one he cares about most, then the Utah Snow Ensemble). A small, lighter chart, inches per report window
+         only. What each needs:
+         1. Short range (RRFS members, `runs-2026-27` `rrfs/<day>.csv`): `rrfs_save.py` keeps snowfall at 06, 07, 08, 11,
+            12 and 13Z only, and an 18z run starts after the report window opened, so add 18Z and 00Z and a rule for
+            the missing first hours (the 12z run's, or say "from 11 am"). Utah's chart reader must read again first
+            (its fix is in progress); the NOAA member mean doesn't depend on it.
+         2. Utah Snow Ensemble (GEFS and ECMWF family means, `runs-2026-27` `utah/<site>-fam/`): saved already. Needs a
+            rule for a "missing" start value when the total is near zero, and a run-time label, because the 12z run is
+            often not posted by the afternoon look.
+         3. NBM (`runs-2026-27` `runs/nbm/`): already by report morning; no new data.
+      H. **"When it falls" strip in the brief's picture** (Aybars, Dec 21: what matters for day trips): inches before first
+         chair, while the lifts run, and after, for the Tier 3 candidates inside about 60 h. We log report-window
+         totals only, so timing first needs a logged number: fix the definition (hours per resort, the columns, how
+         it adds up to the total) before the drawing. The scan already reads the timing from the RRFS; the saved hours
+         have the gap in G.1. Grading is thin: only Steamboat and Jackson's headline print snow since the lifts closed.
 - [ ] **Thu Dec 24:** verify `live/colorado-2026-12-22.md` (Tue Dec 22 and Wed Dec 23 reports; fallback Fri Dec 25).
       Read Steamboat summit as the fourth big-day case (`IMPROVE.md`, "three biggest days").
 - [ ] **Mon Dec 28:** verify `live/jackson-2026-12-25` (Fri–Sun mornings; fallback Tue Dec 29).

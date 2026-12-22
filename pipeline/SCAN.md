@@ -373,6 +373,9 @@ and say how close the match is.
    **Two or three plain sentences: the most important thing today** (phone banner = first line).
    A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict.
 
+   ## Our snow forecast
+   The line `brief_visual.py` prints ("Picture by code" below). No ranged amount today: leave the section out.
+
    ## The big picture
    Prose, 2–4 paragraphs: what the pattern is doing and why, what comes after, the phases of
    the next real storm. Say how confident you are *relative to normal for that lead time*, and why.
@@ -412,6 +415,12 @@ and say how close the match is.
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
    line unchanged; never work them out by hand. It prints the report mornings each line covers.
+   **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows are in, run
+   `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
+   "Our snow forecast", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
+   as the band and odds: a multi-morning call is one total, never split by day. If a row is corrected before the commit,
+   run it again. If it fails, leave the section out, say so in Data gaps and send the brief. The afternoon look draws
+   its own; this one stays as issued.
    **Inputs as issued** (audit F-08/F-14; every brief from Dec 14 2026): after appending today's rows
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
@@ -534,11 +543,12 @@ and say how close the match is.
    scan does it.
 6. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json` and
-   the day's `live/experts.csv` rows.
+7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two
+   `live/briefs/<date>.*.svg` files and the day's `live/experts.csv` rows.
 8. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
    (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
-   its bold opening sentences (Aybars gets it as a phone notification every day). The file carries the same
+   its bold opening sentences (Aybars gets it as a phone notification every day), then, when there is a picture, one
+   line `[Our snow forecast, in one picture](<that link>#our-snow-forecast)`; never paste the `<picture>` line here. The file carries the same
    link under its title.
 
 ## Afternoon second look (17:17 MT)
@@ -571,8 +581,13 @@ For either look, append trial results for qualifying windows even if unchanged. 
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
 same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
 one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
-rule, and after appending any `live/forecasts.csv` row, run Write's **Band and odds by code** step and paste that
-row's line (the last one for its site and window); don't rerun `issue_record.py`.
+rule. If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
+`/afternoon`), and after appending any row, run Write's **Band and odds by code** step and paste that
+row's line (the last one for its site and window); don't rerun `issue_record.py`. Then, every day and as the last step before
+the commit, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
+opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (the day's newest calls and what moved since the
+morning; if it fails, leave it out and say so). Finish with one more line,
+`[Our snow forecast, in one picture](<that link>#afternoon-update)`, and never paste the `<picture>` line in the message.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
 When a Utah or Jackson storm reaches COMMIT (2–3 days out) for a Tier 1 or Tier 2 trip, before writing
