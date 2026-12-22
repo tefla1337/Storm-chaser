@@ -276,7 +276,7 @@ process, advocate.
   close; Dec 16, 9" with 8.5" (`live/reported.csv`). Neither since-close value falls below 6", though Dec 15's is exactly 6,
   on the bar; n = 2 at one stake, so how often the grade would differ is unknown.
   `snow_since_close` now keeps the number where the source prints it: of the scored stakes only
-  Steamboat summit so far; Alta, Grand Targhee and Copper need their hours settled first (`pipeline/obs.json`
+  Steamboat summit and (Dec 22) Copper so far; Alta and Grand Targhee need their hours settled first (`pipeline/obs.json`
   `since_close`). Proposal: once enough mornings carry both, decide whether the grade moves to the overnight number, by a
   rule (count needed, what would move it, what a stake with no such number does) written before those mornings are
   read. (Claude, Dec 21)
@@ -288,8 +288,8 @@ process, advocate.
   yesterday", tile Overnight 5, 24 h 7); its page's data feed holds the last 10 reports with both numbers. **A-Basin's** page
   shows none, but its feed has a mid-mountain "SinceLiftsClosed" field, 0 with a 24 h of 0: see on a snowy morning if it is kept up.
   **Alta's** "12 hours" carries an hourly stamp (05:00) and matched the hourly sensor sums, so it is the sensor's 5 pm to 5 am, not
-  the 4 am board. **Rendezvous Bowl** has none; only the resort's headline does. Proposal: log Copper, with Dec 13 to 22 filled
-  from its feed; watch A-Basin; leave Alta out until its 12 h is compared with the 4 am board. And Alta's manual 4 pm to 4 am
+  the 4 am board. **Rendezvous Bowl** has none; only the resort's headline does. Copper is logged from Dec 15 on; before a look, the
+  Utah RRFS page's night-before label must stop saying only Steamboat prints it. Proposal: watch A-Basin; leave Alta out until its 12 h is compared with the 4 am board. And Alta's manual 4 pm to 4 am
   snow is public for 2000 to 2024 (University of Utah Hive), so HRRR and NBM can be tested on nights at Alta without waiting;
   RRFS cannot (no archive). (Claude, Dec 22)
 
