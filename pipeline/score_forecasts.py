@@ -449,6 +449,9 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
     (live/forecasts.csv header, "start >= issued + 1"; SCAN.md Write step 4, "starting tomorrow or later"), so
     there is no same-day exception to mirror. (A system row with lead 0 would count in "every row" and in no lead
     slice; the real log has none, Dec 18.)
+  - An opensnow-model row counts only when its note starts with HALF_DAYS, the tag pipeline/opensnow_row.py writes (what
+    the number is and why: that script's header). Rows without it hold the page's 5-day total, which covers other hours
+    than the mornings they name: listed unscorable, whatever their issue date, and they take no ledger key.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
   - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
@@ -658,6 +661,9 @@ VERSION_FIELDS = ["method", "writer"]   # forecasts.csv's last two columns (head
 # Expert and outside-model rows (Dec 17 2026; header, "Expert and outside-model rows"): snow only, never ours.
 EXPERT_SOURCES = ("opensnow", "nws", "steenburgh", "linden")
 MODEL_SOURCES = ("opensnow-model",)
+MODEL_LEAN = ("Built from the page's printed whole-inch ranges (their midpoints, summed), so it leans high: not OpenSnow's exact "
+              "forecast.")   # printed in the opensnow-model block; why: pipeline/opensnow_row.py header
+HALF_DAYS = "half-days"   # an opensnow-model row's note starts with this, or it never counts (header)
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
 KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
@@ -1092,6 +1098,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 why = "first report morning on or before the issue day (already reported); snow_from must be issued + 1 or later"
             elif lo_ is not None and hi_ is not None and lo_ > hi_:
                 why = "snow_lo above snow_hi"
+            elif source_of(r) == "opensnow-model" and not (r.get("note") or "").startswith(HALF_DAYS):
+                why = "not from opensnow_row.py: a 5-day page total covers other hours than these report mornings"
             elif key in seen_compare:
                 why = "repeats an earlier row's issued, site, mornings and source; the first row is the one scored"
             if why:
@@ -1557,6 +1565,8 @@ def compare_lines(scored, waiting, unscorable):
             shown = [x for x in scored if source_of(x) == src and not x["counted"]]
             out += ["", f"**{SOURCE_NAMES[src]} (`{src}`)**: {len(xs)} counted, {len(shown)} shown not counted, "
                     f"{len(w)} waiting, {len(u)} unscorable."]
+            if src == "opensnow-model":
+                out += ["", MODEL_LEAN]
             if not xs:
                 continue
             out += head + [compare_block("every row", xs)]

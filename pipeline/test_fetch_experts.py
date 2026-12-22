@@ -24,6 +24,7 @@ def rows(path):
 
 
 calls = []
+tgftp = {}  # file name -> bytes on the NWS raw-text server; empty: that server is down too
 failing = set()
 
 
@@ -37,6 +38,8 @@ def fake_get(url, tries=3):
         return fixture(name, "rb") if os.path.exists(os.path.join(FIX, name)) else b""
     if "blogspot" in url:
         return fixture("blogger_feed.json", "rb")
+    if "tgftp" in url:
+        return tgftp.get(url.rsplit("/", 1)[1])
     if "sethsweather" in url:
         return fixture("seth_listing.html", "rb")
     raise AssertionError(url)
@@ -173,6 +176,123 @@ try:
     failing.clear()
     shutil.rmtree(tmp4)
     shutil.rmtree(tmp5)
+
+    # ---- IEM down, the NWS raw-text server up ----
+    def raw_text(wmo, pil, when, local, body=".DISCUSSION...\nSnow 2\u20134 inches.\n"):
+        return f"{wmo} {when}\n{pil}\n\nArea Forecast Discussion\nOffice\n{local}\n\n{body}".encode("utf-8")
+    def name_of(pil):
+        return ncfg["fallback"][pil].rsplit("/", 1)[1]
+    def names(d):
+        return [r["path"].rsplit("/", 1)[1] for r in rows(os.path.join(d, "nws", "index.csv"))]
+    assert set(ncfg["fallback"]) == set(ncfg["pils"])
+    tmp6 = tempfile.mkdtemp()
+    def iem_day(when, local):  # IEM answering every product with one issuance
+        def get(url, tries=3):
+            m = re.search(r"pil=(\w+)", url)
+            if not m:
+                return fake_get(url)
+            return b"\x01" + raw_text(" ".join(name_of(m.group(1)).upper().split(".")[:2]), m.group(1), when, local) + b"\x03"
+        return get
+    fx.http_get = iem_day("170030", "530 PM MST Wed December 16 2026")
+    assert fx.run(CFG, tmp6, now=NOW) == 0 and not os.path.exists(os.path.join(tmp6, "nws", "fallback.csv"))
+    fx.http_get = fake_get
+    failing.add("retrieve.py")
+    for pil in ncfg["pils"]:
+        wmo = name_of(pil).upper().split(".")
+        tgftp[name_of(pil)] = raw_text(f"{wmo[0]} {wmo[1]}", pil, "180030", "530 PM MST Thu December 17 2026")
+    later = dt.datetime(2026, 12, 18, 1, 0, tzinfo=UTC)
+    before = {n: open(os.path.join(tmp6, "nws", "index.csv"), "rb").read() for n in ("index",)}["index"]
+    assert fx.run(CFG, tmp6, now=later) == 0  # every product read: green
+    fb = rows(os.path.join(tmp6, "nws", "fallback.csv"))
+    assert list(fb[0].keys()) == fx.FALLBACK_COLS and [r["pil"] for r in fb] == ncfg["pils"]
+    assert open(os.path.join(tmp6, "nws", "index.csv"), "rb").read().startswith(before)  # append-only
+    slc = os.path.join(tmp6, "nws/AFDSLC/2026-12/AFDSLC_202612180030Z.txt")
+    assert "2\u20134 inches" in open(slc, encoding="utf-8").read()  # the long dash survives
+    # the same newest issuance an hour later: nothing new, no duplicate
+    n = len(names(tmp6))
+    assert fx.run(CFG, tmp6, now=later + dt.timedelta(hours=1)) == 0 and len(names(tmp6)) == n
+    # the window still starts from the newest issue IEM gave (Dec 17), not from the fallback's (Dec 18)
+    failing.clear()
+    calls.clear()
+    assert fx.run(CFG, tmp6, now=later + dt.timedelta(days=2)) == 0
+    assert "pil=AFDSLC&sdate=2026-12-16&" in next(c for c in calls if "pil=AFDSLC" in c)
+    assert not any("tgftp" in c for c in calls)  # IEM up: the fallback isn't touched
+    # IEM silent for over FALLBACK_DAYS: red even though the fallback works
+    failing.add("retrieve.py")
+    assert fx.run(CFG, tmp6, now=NOW + dt.timedelta(days=4)) == 1
+    # ... judged per product: IEM giving the others doesn't hide one it has stopped giving
+    failing.clear()
+    tmp8 = tempfile.mkdtemp()
+    shutil.copytree(tmp6, tmp8, dirs_exist_ok=True)
+    day4 = dt.datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
+    fresh = {p: raw_text(" ".join(name_of(p).upper().split(".")[:2]), p, "201130", "430 AM MST Sun December 20 2026")
+             for p in ncfg["pils"]}
+    def only_down(pil):
+        def get(url, tries=3):
+            if "retrieve.py" in url:
+                p = re.search(r"pil=(\w+)", url).group(1)
+                return None if p == pil else b"\x01" + fresh[p] + b"\x03"
+            return fresh[next(p for p in fresh if name_of(p) in url)] if "tgftp" in url else fake_get(url)
+        return get
+    fx.http_get = only_down("AFDRIW")
+    assert fx.run(CFG, tmp8, now=day4) == 1  # AFDRIW's newest from IEM is days old
+    # ... and one miss right after an outage is no alarm once IEM has given that product again
+    fresh.update({p: t.replace(b" 201130\n", b" 201150\n").replace(b"430 AM", b"450 AM") for p, t in fresh.items()})
+    fx.http_get = only_down("none")
+    assert fx.run(CFG, tmp8, now=day4) == 0
+    fx.http_get = only_down("AFDRIW")
+    assert fx.run(CFG, tmp8, now=day4 + dt.timedelta(hours=1)) == 0
+    fx.http_get = fake_get
+    shutil.rmtree(tmp8)
+    failing.add("retrieve.py")
+    # one product missing on both servers, or a backfill: red
+    gone = tgftp.pop(name_of("AFDGJT"))
+    assert fx.run(CFG, tmp6, now=later) == 1
+    tgftp[name_of("AFDGJT")] = gone
+    assert fx.run(CFG, tmp6, now=later, since=dt.date(2026, 12, 16)) == 1
+    # only the product IEM did not give is read from the fallback
+    failing.clear()
+    failing.add("pil=AFDRIW")
+    calls.clear()
+    assert fx.run(CFG, tmp6, now=later) == 0
+    assert [c.rsplit("/", 1)[1] for c in calls if "tgftp" in c] == [name_of("AFDRIW")]
+    failing.clear()
+    shutil.rmtree(tmp6)
+    # refused: a stale file whose day fits this month, no date line, another product's text, a future time
+    failing.add("retrieve.py")
+    good = tgftp[name_of("AFDSLC")]
+    for bad in (good.replace(b"December 17 2026", b"November 15 2026"), good.replace(b"530 PM", b"later"),
+                good.replace(b"AFDSLC", b"AFDBOU"), good.replace(b"180030", b"200030").replace(b"17 2026", b"19 2026")):
+        tmp7 = tempfile.mkdtemp()
+        tgftp[name_of("AFDSLC")] = bad
+        fx.run(CFG, tmp7, now=later)
+        assert not any(p.startswith("AFDSLC") for p in names(tmp7)), bad[:60]
+        shutil.rmtree(tmp7)
+    # an old but self-consistent file is not read as the newest: not saved, and the run is red
+    tgftp[name_of("AFDSLC")] = good
+    tmp9 = tempfile.mkdtemp()
+    got = fx.run_fallback(ncfg, tmp9, later + dt.timedelta(days=4), ["AFDSLC"], set(), set())
+    assert got == (0, False) and not os.path.exists(os.path.join(tmp9, "nws"))
+    # stopped between listing a file and indexing it: the next run indexes it, still as a fallback copy, once
+    real_save = fx.save_product
+    def cut(*a):
+        real_save(*a)
+        raise KeyboardInterrupt
+    fx.save_product = cut
+    try:
+        fx.run_fallback(ncfg, tmp9, later, ["AFDSLC"], set(), set())
+    except KeyboardInterrupt:
+        pass
+    fx.save_product = real_save
+    fx.run(CFG, tmp9, now=later)
+    assert names(tmp9).count("AFDSLC_202612180030Z.txt") == 1
+    assert [r["pil"] for r in rows(os.path.join(tmp9, "nws", "fallback.csv"))].count("AFDSLC") == 1
+    shutil.rmtree(tmp9)
+    # a real old issuance keeps its own month: Nov 18 text is filed under November, not December
+    old = good.replace(b"December 17 2026", b"November 17 2026")
+    assert fx.parse_latest(old.decode("latin-1"), later)[0] == dt.datetime(2026, 11, 18, 0, 30, tzinfo=UTC)
+    failing.clear()
+    tgftp.clear()
 
     # a run cut short (kill or exception at the 4th product's request) still leaves one row per saved file,
     # and a file saved with no row (stopped between writing it and its row) is indexed by the next run

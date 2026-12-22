@@ -68,6 +68,8 @@ jobs:
             `nws/index.csv`: issued_utc, pil, office, kind, has_long_term, bytes, path, fetched_utc. `kind`
             (full/update/other) and `has_long_term` are rough tags from the section headings, defined in the
             script's header. Source: Iowa Environmental Mesonet AFOS archive. NWS text is public domain.
+            `nws/fallback.csv`: files read from the NWS's own raw-text server (tgftp.nws.noaa.gov) while IEM was
+            down: issued_utc, pil, path, fetched_utc. Same text; they have index rows like the rest.
             File names follow the WMO header time; IEM's own product ids follow the local time line in the
             text and can differ by 1-3 minutes, so match a row to an IEM id within a few minutes. Rows are
             appended as files are saved, not in time order across runs: sort by issued_utc.
