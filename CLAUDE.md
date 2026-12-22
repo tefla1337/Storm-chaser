@@ -105,6 +105,7 @@ second copy, delete it rather than update it.
 | Tiers, bars, notice, rule ladder, size limits | `ROADMAP.md` (`decide.md` keeps its one-page table for the call) |
 | What Aybars decided | `DECISIONS.md` |
 | Clock times, schedules, what each run reads and writes | `pipeline/SCAN.md`, `pipeline/REVIEW.md` |
+| Why a scan step exists, past incidents, the method-version log | `pipeline/SCAN-NOTES.md` (not part of the scan's read) |
 | What's built and how it's triggered | `pipeline/README.md` |
 | Open problems and proposals | `IMPROVE.md` |
 | Open actions with a date or trigger | `TODO.md` (no history, no decisions; delete when done) |
