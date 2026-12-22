@@ -452,6 +452,9 @@ steenburgh, linden) or MODEL_SOURCES (opensnow-model) are snow-only:
   - An opensnow-model row counts only when its note starts with HALF_DAYS, the tag pipeline/opensnow_row.py writes (what
     the number is and why: that script's header). Rows without it hold the page's 5-day total, which covers other hours
     than the mornings they name: listed unscorable, whatever their issue date, and they take no ledger key.
+  - An nws row counts only when its note starts with GRID_STEPS, the tag pipeline/nws_rows.py writes (what the number is
+    and why: that script's header). Rows without it (issued Dec 18-21 2026) add up text periods, which count some 6 h
+    steps twice: listed unscorable the same way.
   - Both bounds given with snow_lo above snow_hi: listed unscorable (for system rows the same input is shown, not
     counted).
   - Ledger key: issued|site|start|end|source, as for every row. An expert or model row must set start..end =
@@ -661,6 +664,7 @@ MODEL_SOURCES = ("opensnow-model",)
 MODEL_LEAN = ("Built from the page's printed whole-inch ranges (their midpoints, summed), so it leans high: not OpenSnow's exact "
               "forecast.")   # printed in the opensnow-model block; why: pipeline/opensnow_row.py header
 HALF_DAYS = "half-days"   # an opensnow-model row's note starts with this, or it never counts (header)
+GRID_STEPS = "grid-steps"   # the same for an nws row (header)
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
 KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
@@ -1094,6 +1098,8 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_key):
                 why = "snow_lo above snow_hi"
             elif source_of(r) == "opensnow-model" and not (r.get("note") or "").startswith(HALF_DAYS):
                 why = "not from opensnow_row.py: a 5-day page total covers other hours than these report mornings"
+            elif source_of(r) == "nws" and not (r.get("note") or "").startswith(GRID_STEPS):
+                why = "not from nws_rows.py: summed text periods count some 6 h steps twice"
             elif key in seen_compare:
                 why = "repeats an earlier row's issued, site, mornings and source; the first row is the one scored"
             if why:

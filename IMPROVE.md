@@ -68,9 +68,9 @@ process, advocate.
   rounds and a blind review on made-up data, then the unit changed twice after real results). Proposal: any definition on
   private or new data gets a "shape" step in its `--check` (counts only: share of active days, gap rate, event lengths,
   with a sanity bound written first) before review closes. (Claude, Dec 20)
-- [accuracy] **`nws` rows summed from the point forecast's text periods can double-count a storm's first hours** (Dec 20,
-  Alta: text periods sum 14–26" against ~12.6" from the grid's 6-h steps). Proposal: build the `nws` row in code from the
-  grid's 6-h steps in `flow` `latest/nws.md` (steps ending inside the report window). (Claude, Dec 20)
+- [accuracy] **`nws` grid rows: a step re-issued while under way may hold only what is left** (`pipeline/nws_rows.py` header).
+  Of nine 1"+ steps re-issued that way Dec 17–21, three fell. Proposal: at the first reading, compare rows whose grid was
+  issued inside their first step with the rest; change nothing before it. (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole
