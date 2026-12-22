@@ -49,6 +49,9 @@ Dec 11). The sections below give the details for each rung.
 - NWS discussions, latest full issuance each (IEM: `retrieve.py?pil=AFDSLC&limit=3&fmt=text`; skip
   short updates without a long-term section): AFDSLC, AFDRIW, AFDBOU, AFDGJT.
 - Pattern discussions (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
+- IEM down: read either kind from the NWS raw-text server (URLs: `fallback` in `pipeline/experts.json`; newest issuance only,
+  so an earlier full one comes from the `experts` branch `nws/`). Never take discussion text from api.weather.gov: it drops
+  long dashes, so "2–4 inches" can read "24 inches" (`fetch_experts.py` header).
 - OpenSnow, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan),
   `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - Jim Steenburgh's blog: only if there's a post in the last 3 days.
@@ -593,7 +596,8 @@ scored (Aybars, Dec 17 2026). Scoring goes through the rows in Write step 4, "Ex
   carries a suffix (`nws/AFDPIH/2026-12/AFDPIH_202612110049Z_CCA.txt`), and `issued_utc` is the same row's. Not
   on the branch yet: dispatch `experts` and wait for the row. `url` is IEM's own permalink for that product
   (`https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=<PIL>&e=<YYYYMMDDHHMM>`), taken from IEM, not from the
-  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes.
+  file name: IEM's time follows the local issue line and can differ from the path's by 1-3 minutes. IEM down: use the
+  path's time in the link and say so in `note`.
 - **Public repo and copyright (the one home for this rule).** NWS, WPC and CPC text is public domain and is kept
   whole on the `experts` branch. OpenSnow (paid), Jim's blog and Seth's and Chris's Facebook posts: in the repo
   only our own summary, at most one verbatim quote of 25 words or fewer per post, the numbers and the link. Never
