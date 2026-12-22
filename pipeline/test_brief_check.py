@@ -309,6 +309,27 @@ def test_opening_still_misses_a_wrong_number():
         assert out == [f"MISS: the opening says {said}, no row logged today has it"], (text, out)
 
 
+def test_opening_snow_amount_beside_its_water_still_misses():
+    rows = AM + [("CLN", "16,10,30")]
+    for text, said in (('Alta ~20" (water ~1.4"), still short of your 1.5" water line.', '20"'), ('Alta grew to ~20" (water near 1.4").', '20"'),
+                       ('Alta gets 12–33" (water 0.9–1.8").', '12–33"'), ('Alta gets ~20" water-rich snow.', '20"'),
+                       ('Alta gets ~20", water about 1.4".', '20"'), ('Alta gets ~20" water ~1.4".', '20"')):
+        out = opening(f"**{text}**", rows)
+        assert out == [f"MISS: the opening says {said} for Alta, no row logged today has it"], (text, out)
+    for text in ('Alta ~16" (water ~1.4"), still short of your 1.5" water line.', 'Alta gets ~16" (~0.8" of water).'):
+        assert opening(f"**{text}**", rows) == [], (text, opening(f"**{text}**", rows))
+
+
+def test_opening_a_raised_number_still_misses():
+    for text, n in (('Christmas at Jackson ticked back up to ~12".', 12), ('Jackson went up to ~13".', 13),      # Dec 21 afternoon's wording
+                    ('Jackson nudged up to about 13".', 13), ('Jackson is back up to ~14".', 14)):
+        out = opening(f"**{text}**", [("JHRV", "9,5,17")])
+        assert out == [f'MISS: the opening says {n}" for Jackson, no row logged today has it'], (text, out)
+        assert opening(f"**{text}**", [("JHRV", f"{n},5,20")]) == [], text
+    out = opening('**Jackson gets up to 17".**', [("JHRV", "9,5,17")])                      # the top of our own range
+    assert len(out) == 1 and out[0].startswith("CHECK BY HAND"), out
+
+
 def test_days_4_to_7():
     one("BY HAND: Utah", (B, "**Days:** best Wed (sun); Sat cloudy.\n\n## Jackson", "**Days:** best Wed (sun).\n\n## Jackson"))
     one("no day from Fri to Mon", (B, "; Fri to Mon cloudy", ""))

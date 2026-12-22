@@ -40,16 +40,17 @@ ASK = re.compile(r"\bDid you ski\b[^?]*\?", re.I)   # SCAN.md Write step 3's che
 NUM = r"\d+(?:\.\d+)?"
 AMOUNT = re.compile(rf'({NUM})(?:\s*[–-]\s*({NUM}))?"(?!\+)')
 CHANGE = (r"\b(?:up|down|by|another|add(?:s|ed)?)\s+(?:about\s+|~)?$", r"\s*(?:\w+\s+)?(?:edge|more|less|deeper|higher|lower)\b")
-# The opening check: amounts that plainly aren't a snow call, skipped (before, after): water, a rate, the number it moved from
+# The opening check: amounts that plainly aren't a snow call, skipped (before, after): water, a rate, the number it moved from.
+# '20" (water ~1.4")' and '20" water-rich snow' are snow: the amount is water only when "water" itself follows it
 NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
-            r"\s*(?:of\s+)?\(?(?:liquid|water|SWE)\b|\s*(?:/|per\s|an?\s)\s*(?:hour|hr|h)\b")
+            r"\s*(?:of\s+)?(?:liquid|water|SWE)\b(?!-|[\s:~]*(?:(?:of|is|at|near|about)\s+)?~?\d)|\s*(?:/|per\s|an?\s)\s*(?:hour|hr|h)\b")
 MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
 # and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
                     r"mark|base|short-range|HRRR|RRFS|NAM|GFS|ECMWF|Euro|European|American|Canadian|famil(?:y|ies)|(?<!lifts )runs?|\d+z|"
                     r"so far|already|last night)\b", re.I)
-# ... a threshold or an earlier number just before it, or a part of the storm just after it
-UNCLEAR = (r"\b(?:your|from|was|were|had|than|over|under|least|up to|against|versus|vs\.?)\s+(?:about\s+)?~?$",
+# ... a threshold or an earlier number just before it (not "up to": that is how a raised call is written), or a part of the storm just after it
+UNCLEAR = (r"\b(?:your|from|was|were|had|than|over|under|least|against|versus|vs\.?)\s+(?:about\s+)?~?$",
            r"\s+(?:more\s+)?(?:(?:will|should|could|may)\s+)?(?:falls?|falling|comes?|coming|arrives?|lands?|left|while|during|overnight|tonight)\b")
 # ... or a capitalized word beside it that isn't one of these: another place, a model, a person
 PLAIN = re.compile(r"(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?|" + "|".join(MONTHS) + r"|January|December|Christmas|New|Year|Eve|Day|I|GO|WATCH|SKIP|"
