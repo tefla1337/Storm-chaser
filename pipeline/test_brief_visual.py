@@ -1,122 +1,145 @@
-"""Checks for the brief's picture (pipeline/brief_visual.py): it shows the brief's own numbers and nothing else."""
+"""Tests for brief_visual.py: python3 pipeline/test_brief_visual.py"""
 import contextlib
+import csv
 import datetime as dt
 import io
 import pathlib
+import re
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
+import xml.dom.minidom
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import band_score as b  # noqa: E402
-import brief_visual as v  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import band_score as bs  # noqa: E402
+import brief_visual as bv  # noqa: E402
 
-DAY = "2026-12-20"
-HEAD = "issued,site,start,end,snow_ml,source,snow_lo,snow_hi,snow_from,snow_to"
-RAW = ["2026-12-20,SCEC2,2026-12-21,2026-12-22,7,system,3,12,2026-12-22,2026-12-23",
-       "2026-12-20,JHRV,2026-12-21,2026-12-22,3,system,0,8,2026-12-21,2026-12-21",      # band and odds n/a
-       "2026-12-20,CLN,2026-12-21,2026-12-22,16,system,10,30,2026-12-22,2026-12-23",
-       "2026-12-20,CLN,2026-12-21,2026-12-22,17,nws,11,22,2026-12-22,2026-12-23",       # not ours
-       "2026-12-20,STORM,2026-12-21,2026-12-22,8,system,,,2026-12-22,2026-12-23",       # no snow range
-       "2026-12-19,CLN,2026-12-20,2026-12-21,13,system,9,20,2026-12-21,2026-12-22"]     # another day
+DAY = dt.date(2026, 12, 21)
 
 
-def rows(raw=RAW):
-    return [dict(zip(HEAD.split(","), x.split(","))) for x in raw]
+def row(site="CLN", issued="2026-12-21", first="2026-12-22", last="2026-12-23", lo="10", ml="16", hi="30",
+        source="system", writer="m/scan"):
+    return {"site": site, "issued": issued, "start": first, "end": last, "snow_from": first, "snow_to": last,
+            "snow_lo": lo, "snow_ml": ml, "snow_hi": hi, "source": source, "writer": writer}
 
 
-def texts(svg):
-    return [e.text for e in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")]
+def one(*rows, pm=False):
+    c, = bv.calls(rows, "2026-12-21", pm)
+    return c
 
 
-def test_same_rows_as_the_text():
-    cs = v.calls(rows(), DAY)
-    assert [c["site"] for c in cs] == ["CLN", "JHRV", "SCEC2"]      # fixed order, our ranged rows of the day only
-    assert len(cs) == len(b.issued_lines(rows(), DAY, {}))
+def test_newest_row_and_morning_mode():
+    am, pm = row(ml="11", lo="6", hi="17"), row(ml="10", lo="6", hi="16", writer="m/afternoon")
+    assert (one(am, pm)["ml"], one(am, pm)["am"]) == (11, (6, 11, 17))
+    c = one(am, pm, pm=True)
+    assert (c["ml"], c["am"], bv.since_morning(c)) == (10, (6, 11, 17), '11" → 10"')
+    assert one(am, pm=True)["ml"] == 11                                 # an untouched call still shows after noon
+    assert bv.calls([pm], "2026-12-21") == [] and one(pm, pm=True)["am"] is None
+    assert bv.calls([row(source="NBM")], "2026-12-21") == []
+    assert bv.calls([row(issued="2026-12-22")], "2026-12-21") == []     # never a later issue's row
+    c = one(row(), row(hi="34", writer="m/afternoon"), pm=True)
+    assert bv.since_morning(c) == 'range 10–30" → 10–34"'
 
 
-def test_odds_are_band_scores():
-    for c in v.calls(rows(), DAY):
-        if c["ok"]:
-            for t, p in b.lines(c["lo"], c["ml"], c["hi"]):
-                assert v.odds(c, t) == (p, f"{round(100 * p)}%")
-    cln, jhrv, _ = v.calls(rows(), DAY)
-    assert v.odds(cln, 6.0) == (0.95, "95%")          # the text drops 6" here (under half of 16"); same shape
-    assert v.odds(jhrv, 6.0) == (None, "n/a")
-    small = {"ok": True, "lo": 1, "ml": 2, "hi": 4}
-    assert v.odds(small, 12.0) == (0.0, "≤5%")        # past 1.5x the high end: the text gives no number
+def test_trend_same_mornings_only():
+    c = one(row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="18"),
+            row(issued="2026-12-20", ml="19", writer="m/afternoon"), row())
+    assert c["then"] == [("2026-12-19", 14), ("2026-12-20", 19)] and bv.change(c, DAY) == (-3, "")
+    assert bv.change(one(row(issued="2026-12-18", ml="15"), row()), DAY) == (1, "Fri")
+    c = [c for c in bv.calls([row(issued="2026-12-20", last="2026-12-24"), row()], "2026-12-21")]
+    assert len(c) == 1 and bv.change(c[0], DAY) is None                 # other mornings are another forecast
 
 
-def test_picture_shows_every_number():
-    cs = v.calls(rows(), DAY)
-    for theme in v.THEMES:
-        got = texts(v.draw(cs, dt.date.fromisoformat(DAY), theme))
-        for want in ('16"', '3"', '7"', "10", "30", "95%", "80%", "60%", "10%", "n/a", "Tue + Wed combined (Dec 22–23)"):
-            assert want in got, (theme, want)
-        assert got.count('16"') == 1                  # one total across the window, never repeated per day
+def test_odds():
+    assert bv.odds(one(row())) == [(t, bs.chance(t, 10, 16, 30)) for t in (6, 12, 18, 24)]
+    assert [t for t, _ in bv.odds(one(row(lo="3", ml="6", hi="11")))] == [6, 12]
+    assert bv.odds(one(row(lo="0", ml="0", hi="3"))) == []
 
 
-def test_bar_ends_follow_the_numbers():
-    svg = ET.fromstring(v.draw([c for c in v.calls(rows(), DAY) if c["site"] == "CLN"], dt.date.fromisoformat(DAY), "light"))
-    rects = [(float(r.get("x")), float(r.get("width")), r.get("height")) for r in svg.iter("{http://www.w3.org/2000/svg}rect")
-             if r.get("x")]
-    per_in = (v.W - v.PAD - 84 - (v.PAD + v.NAME_W + 6)) / 30
-    thin = next(r for r in rects if r[2] == "6.0")
-    thick = next(r for r in rects if r[2] == "14.0")
-    b0, b1 = b.band(10, 16, 30)
-    assert abs(thin[1] - 20 * per_in) < 0.2 and abs(thick[1] - (b1 - b0) * per_in) < 0.2
-    assert abs(thick[0] - thin[0] - (b0 - 10) * per_in) < 0.2
+def test_window_text():
+    d = dt.date
+    assert bv.window_text(d(2026, 12, 22), d(2026, 12, 23)) == ("Tue + Wed total", "Dec 22–23 morning reports")
+    assert bv.window_text(d(2027, 1, 1), d(2027, 1, 1)) == ("Fri", "Jan 1 morning report")
+    assert bv.window_text(d(2026, 12, 31), d(2027, 1, 3)) == ("Thu–Sun total", "Dec 31–Jan 3 morning reports")
 
 
-def test_overlapping_windows_get_their_own_row():
-    raw = [RAW[2], "2026-12-20,CLN,2026-12-22,2026-12-23,5,system,2,9,2026-12-23,2026-12-24",
-           "2026-12-20,CLN,2026-12-25,2026-12-26,6,system,2,9,2026-12-26,2026-12-27"]
-    assert [len(r) for _, r in v.lanes(v.calls(rows(raw), DAY))] == [2, 1]
+DCOLS = ("kind,issued,time,region,site,alt_sites,ski_from,ski_to,best_day,call,conf,tier,method,writer,"
+         "did,where,worth,note").split(",")
 
 
-def test_labels_never_touch_or_reach_the_name():
-    for amounts in ((5, 6, 7), (0, 0, 3), (0, 1, 2)):
-        lo, ml, hi = v.spread(*amounts, lambda x: 6.5 * x)
-        assert ml - lo >= 8 and hi - ml >= 8 and lo >= 0, amounts
+def decision(root, *rows):
+    (root / "live").mkdir(exist_ok=True)
+    with open(root / "live" / "decisions.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, DCOLS, restval="")
+        w.writeheader()
+        for r in rows:
+            w.writerow({"kind": "call", "issued": "2026-12-21", "time": "05:30", "region": "Jackson", "site": "JHRV",
+                        "ski_from": "2026-12-26", "ski_to": "2026-12-27", "conf": "low", "tier": "2", "method": "m1",
+                        "writer": "m/scan", **r})
 
 
-def test_a_day_called_on_another_row_gets_no_dot():
-    raw = [RAW[2], "2026-12-20,CLN,2026-12-22,2026-12-23,5,system,2,9,2026-12-23,2026-12-24"]
-    got = texts(v.draw(v.calls(rows(raw), DAY), dt.date.fromisoformat(DAY), "light"))
-    assert got.count("·") == 2 * 2                    # Dec 21 and 25 are uncalled, on each of the two rows
+def test_tags():
+    cs = bv.calls([row("JHRV", first="2026-12-25", last="2026-12-27"), row("JHRV")], "2026-12-21")
+    key = ("JHRV", dt.date(2026, 12, 25), dt.date(2026, 12, 27))
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        decision(d, {"call": "WATCH"})
+        assert bv.tags(d, "2026-12-21", cs) == {key: "WATCH"}           # not the window it doesn't reach
+        decision(d, {"call": "WATCH"}, {"call": "GO", "time": "16:30", "writer": "m/afternoon"})
+        assert bv.tags(d, "2026-12-21", cs) == {key: "WATCH"}
+        assert bv.tags(d, "2026-12-21", cs, True) == {key: "GO"}
+        decision(d, {"call": "GO"}, {"call": "SKIP", "time": "16:30", "site": ""})
+        assert bv.tags(d, "2026-12-21", cs) == {}                       # a newer SKIP takes the tag away
+        decision(d, {"call": "GO", "site": "GTFM"})
+        assert bv.tags(d, "2026-12-21", cs) == {}                       # only the resort the call picks
 
 
-def test_missing_most_likely_still_shows_the_ends():
-    raw = ["2026-12-20,CLN,2026-12-21,2026-12-22,,system,4,11,2026-12-22,2026-12-23"]
-    got = texts(v.draw(v.calls(rows(raw), DAY), dt.date.fromisoformat(DAY), "light"))
-    assert "4" in got and "11" in got and "?" in got
+def test_draws_every_shape():
+    rows = [row(hi="46", ml="28"), row("JHRV", lo="6.5", ml="12.5", hi="20", first="2026-12-31", last="2027-01-02"),
+            row("SMASS", lo="0", ml="0", hi="3"), row("CO070", lo="1", ml="", hi="4"), row("NEWSITE", lo="0.5", ml="2", hi="5"),
+            row("GTFM", writer="m/afternoon")]
+    cs = bv.calls(rows, "2026-12-21", True)
+    for theme in bv.THEMES:
+        svg = bv.draw(cs, {("JHRV", dt.date(2026, 12, 31), dt.date(2027, 1, 2)): "WATCH"}, DAY, theme, True)
+        doc = xml.dom.minidom.parseString(svg)
+        assert "None" not in svg and "nan" not in svg
+        xs = [float(t.getAttribute("x")) for t in doc.getElementsByTagName("text")]
+        assert 0 <= min(xs) and max(xs) <= bv.W
+        for t in ("NEWSITE", "WATCH", "Likely band and odds n/a", "new call", "Thu + Fri + Sat total"):
+            assert t in svg, t
+    assert "Since this morning" not in bv.draw(cs, {}, DAY, "light")
 
 
-def test_cli_writes_both_themes_and_a_quiet_day_writes_nothing():
+def test_bar_ends_on_scale():
+    svg = bv.draw(bv.calls([row()], "2026-12-21"), {}, DAY, "light")
+    x = lambda v: bv.X0 + (bv.X1 - bv.X0) * v / 30                      # a 24"+ box needs room to 30
+    b0, b1 = bs.band(10, 16, 30)
+    for a, b in ((10, 30), (b0, b1)):
+        assert re.search(f'<rect x="{x(a):.1f}" y="[0-9.]+" width="{x(b) - x(a):.1f}"', svg), (a, b)
+
+
+def test_main_writes_pair_and_line():
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         (d / "live" / "briefs").mkdir(parents=True)
-        (d / "live" / "forecasts.csv").write_text("\n".join(["# note", HEAD] + RAW) + "\n", encoding="utf-8")
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            v.main(["--main", str(d), "--issued", DAY])
-            assert sorted(p.name for p in (d / "live" / "briefs").iterdir()) == [f"{DAY}.dark.svg", f"{DAY}.light.svg"]
-            v.main(["--main", str(d), "--issued", "2026-12-18"])
-        first, second = buf.getvalue().strip().split("\n")
-        assert ET.fromstring(first.replace('"></picture>', '"/></picture>').replace('.svg">', '.svg"/>')).tag == "picture"
-        assert second.startswith("no picture")
-        assert len(list((d / "live" / "briefs").iterdir())) == 2
+        with open(d / "live" / "forecasts.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, list(row()))
+            w.writeheader()
+            w.writerows([row(), row(ml="18", writer="m/afternoon")])
+        for args, stem in ((), "2026-12-21"), (("--afternoon",), "2026-12-21-pm"):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                bv.main(["--issued", "2026-12-21", "--main", str(d), *args])
+            line = out.getvalue().strip()
+            assert "\n" not in line and all(f"{stem}.{t}.svg" in line for t in bv.THEMES)
+            assert all((d / "live" / "briefs" / f"{stem}.{t}.svg").exists() for t in bv.THEMES)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bv.main(["--issued", "2026-12-25", "--main", str(d)])
+        assert out.getvalue().startswith("no picture")
 
 
 if __name__ == "__main__":
-    fails = 0
-    for name, f in sorted(globals().items()):
-        if name.startswith("test_") and callable(f):
-            try:
-                f()
-                print("ok  ", name)
-            except Exception as e:  # noqa: BLE001
-                fails += 1
-                print("FAIL", name, repr(e))
-    sys.exit(1 if fails else 0)
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+            print("ok", name)
