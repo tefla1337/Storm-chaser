@@ -473,6 +473,8 @@ check((r["n"], r["flow"], r["flag"], r["nbm"], r["ens"]) == (4.0, {"wd": 300.0, 
       "a row: NBM's snow and ECMWF's flow from the newest runs in hand at 4 am MST the day before")
 r = one_row(nbm=(("2026-12-23T08:00", "2026-12-23T09:20", 2.0), ("2026-12-23T09:00", "2026-12-23T11:00", 4.0), ("2026-12-23T10:00", "2026-12-23T11:01", 9.0)))
 check(r["n"] == 4.0, "a file fetched at the cutoff counts, one a minute later does not")
+r = one_row(nbm=(("2027-03-19T09:00", "2027-03-19T10:30", 4.0),), ens=(("2027032000", "2027-03-20T05:00"),), day=dt.date(2027, 3, 20))
+check(r["n"] == 4.0, "the cutoff stays at 4 am standard time (11Z) after the clocks change")
 r = one_row(nbm=(("2026-12-23T09:00", "2026-12-23T10:20", 4.0), ("2026-12-23T09:00", "2026-12-23T10:40", 5.0), ("2026-12-23T08:00", "2026-12-23T10:50", 6.0), (None, "2026-12-23T10:55", 7.0)))
 check(r["n"] == 5.0, "newest run, then its latest fetch; a file without a run time is not used")
 r = one_row(ens=(("2026122218", "2026-12-23T03:17", "2026-12-23T11:17"), ("2026122212", "2026-12-22T23:17")))

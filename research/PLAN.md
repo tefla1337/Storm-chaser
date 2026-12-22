@@ -1663,7 +1663,8 @@ Dec 22 (above); (4) `score --reviewed`, done Dec 22 at 4b522dd: A1 pass, A3 and 
 ### Forecast-wind log (rules fixed Dec 22 2026, before the log was built or run)
 **Why (Aybars, Dec 22, decision card "Merge, use it, and log it").** A1 was sorted by the wind that *happened*, on NBM v4. In use we have a wind *forecast* and NBM v5.
 This log puts the two beside each other as they stood before the snow fell. **No new save:** `runs-2026-27` already keeps every NBM pull and every ECMWF ensemble (IFS ENS) run the
-flow job caught, with the time each was fetched. `flow_claims.py log` only reads them, so the table can be rebuilt any day and comes out the same.
+flow job caught, with the time each was fetched. `flow_claims.py log` only reads them, so the table can be rebuilt any day. It comes out the same unless
+a run used in it was patched later (`fetch_flow.py` filling in a missing site re-dates the whole run): the row then falls back to the run before. None had been by Dec 22.
 **What was known when these rules were written:** the table "This season so far" in `research/backtest.md`, which includes a forecast for Dec 23, and the files' names, run times and fetch times.
 
 - **Rows:** each Alta (Collins) report morning from Dec 12 2026 to Apr 15 2027, once the archive holds a file fetched after that morning's cutoff. Rows through Dec 22 are marked
@@ -1679,6 +1680,13 @@ flow job caught, with the time each was fetched. `flow_claims.py log` only reads
 **April review: how it is read (a description; no pass or fail; it changes no card by itself).** Rows that count, NBM v5 only, never pooled with the v4 test above:
 1. inches that fell per inch NBM called on flagged and on unflagged mornings with NBM at 1"+, then the same over whole storms with and without a flagged morning (storms as above: consecutive mornings with NBM at 1"+);
 2. how many flagged mornings turned out cold and northwest in the archived wind, and how many cold northwest ones had not been flagged. Blank rows are counted and named.
+
+**Set after the review of PR 137, before any counting morning's snow was in:**
+- **What fell** is the Collins row the test above used. A morning without it is left out and named.
+- **"Near the line" rows stay as flagged or not flagged.** They are never dropped or moved; the reading also says how many there were.
+- **A "can't say" morning** is in neither group. A storm with one and no flagged morning is counted apart, on neither side.
+- **A storm uses only its mornings from Dec 23.** The one running at the start counts from Dec 23, without Dec 22's snow, call or flag.
+- **Question 2 covers mornings with NBM at 1"+ only.** The archived wind is GFS-based and the forecast is ECMWF's, so some of the disagreement is between models and not forecast error. The reading says so.
 
 Under 10 flagged storms: counts only. That reading is not built yet.
 
