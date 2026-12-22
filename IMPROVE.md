@@ -10,8 +10,11 @@ process, advocate.
 
 ## Open
 
-- **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
-  Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
+- [accuracy] **More Alta winters may well not settle who is nearer; HRRR's low lean is the usable find.** Two measured winters gave 30 or 31
+  storms that weren't ties (`research/backtest.md`, "Measured nights at Alta"). At one cell, a model that truly wins 65% of storms would reach
+  P under 0.05 at most about 36% of the time on two winters, 48% on three and 56% on four (at 70%: 59%, 75%, 84%). HRRR ran about 2" low
+  at 3"+ in both. Proposal: carry the lean in the Alta shadow line at the Jan 3 review; don't pull 2020-21 and 2021-22 NBM (PLAN §10 leaves
+  seasons before the July 2022 patch out of readings); add 2024-25 and 2025-26 if the board numbers turn up cheaply. (Claude, Dec 22 2026)
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
   `research/backtest.md`, "Short range against NBM, same time": the morning before on 3"+ days, HRRR against NBM block votes 17/42
   [19/39] at Arapahoe Basin and 22/34 [23/33] at Copper (a description; not a pass for NBM), and the Colorado pool's lean to the

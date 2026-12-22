@@ -148,6 +148,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] WeatherBell lane E: first real use on the Dec 18–23 signal.
 - [ ] Rarity: Jackson inches from BTAC (built-in browser one window at a time, or ask for a CSV); optional:
       ask Jim about pre-2004 Alta-Collins data.
+- [ ] Back burner (Aybars, Dec 22): ask Jim Steenburgh's group for Alta-Collins 4 am board snow, 2024-25 and 2025-26. Our forecasts for
+      both winters are already stored. Worth sending if the Alta shadow line goes ahead, or with the pre-2004 question above.
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
