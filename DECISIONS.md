@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- Scoring the Utah RRFS ensemble is a high priority, to see if it helps our forecast. → `research/PLAN.md` §11
 - The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). → `pipeline/score_forecasts.py` header "Moved away from NBM", `TODO.md` (Jan 10)
 - A Utah Snow Ensemble run counts for Alta only if it is shown to have been posted by 10:00 MT on the issue date; if not shown, the pair is dropped, never replaced by an older run (Claude's proposal; decision card "Merge PR 116, so Utah ensemble runs count only if posted by 10 am?", option "Merge PR 116", Dec 21 evening MT). → `pipeline/score_forecasts.py` header "Posting check"
 
