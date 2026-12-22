@@ -287,9 +287,11 @@ for x in gap[:2]:
 check("missing on" not in "\n".join(hs.same_shape_lines(nd(gap))).split("### Bounds")[1].replace("N′ missing on", ""), "1 gap in 25 (4%) is inside")
 
 # 8. Descriptions (a) and (b), and the small-cell rule.
-a = "\n".join(hs.same_fresh_lines(nd(storms("Copper Mountain", four, h=1, n=5.0, obs=5.0, n06=9.0))))
+a0 = "\n".join(hs.same_fresh_lines(nd(storms("Copper Mountain", four, h=1, n=5.0, obs=5.0, n06=9.0))))
+a = hs.page(a0, full=True)
 check("| W1 | Copper Mountain | N′ or N says 3\"+ | 40 | +0.0 | +4.0 | 0.0 | 4.0 | 40 / 0 |" in a and not re.search(r"\bP\b|closer|met", a) and "Snowbird |" not in a,
       "(a) N′ against N: mean errors, medians and votes, no P and no pass")
+check(f"| W1 | Copper Mountain | N′ or N says 3\"+ | 40 | {hs.WITHHELD} | 40 / 0 |" in hs.page(a0), "the public page keeps (a)'s counts and votes and withholds what is built from a private resort's reports")
 now = ev(pool(four, w="W2", **XWIN))
 f = "\n".join(hs.same_first_lines(now, hs.nbm_evaluate({"recs": storms("Jackson Hole", four, **XWIN), "groups": hs.nbm_groups(ALL)})))
 check(f"| W2-quiet, {hs.POOL_CO}, {C3} | 0 [0] | – [–] | 120 [120] | 40/0 [40/0] | X′ closer |" in f and "| W1, Jackson Hole, either says 3\"+ | 40 [40] | 40/0 [40/0] | 0 [0] | – [–] | no longer passes |" in f
@@ -305,7 +307,12 @@ check("X′ against H (a sign, not a test): too few rows" in tiny and "%" not in
 five = ev(storms("Copper Mountain", {2023: (4, 0), 2024: (5, 0)}, h=7.25, n=9.5, obs=7.77))
 c = [(lab, five["W1", "Copper Mountain", lab]) for lab, _ in hs.NBM_CUTS]
 pl = "\n".join(hs.same_pair_lines(c))
-check("2023-24 (4; 4) x" in pl and "2024-25 5/0 (5; 5) x" in pl and "| 7.8 |" in "\n".join(hs.same_member_lines(c)), "a season under five rows prints no votes; nine rows print the cell")
+check("2023-24 (4; 4) x" in pl and "2024-25 5/0 (5; 5) x" in pl and "| 7.8 |" in hs.page("\n".join(hs.same_member_lines(c)), full=True), "a season under five rows prints no votes; nine rows print the cell")
+
+given = "\n".join(hs.same_given_lines(c[0][1], "W1", False))
+pub = hs.page("\n".join(hs.same_member_lines(c)) + given)
+check("7.77" in hs.page(given, full=True) and "7.7" not in pub and "7.8" not in pub and "obs mean" not in pub and f"n=9 **thin**: {hs.WITHHELD}" in pub
+      and "\u27e6" not in pub, "the public page keeps a private resort's counts and withholds its means, errors, medians and percentiles")
 
 # ================================================================ the CLI, on a tiny synthetic data dir
 with tempfile.TemporaryDirectory() as tmp:

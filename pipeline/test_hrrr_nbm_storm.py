@@ -149,6 +149,8 @@ def storms(name, wins, oh=4.0, on=8.0, left=5.0, **k):
             for x in nrec(name, D(y, 12, 1) + 2 * i * DAY, *((oh, on) if i < a else (on, oh)), left, **k)]
 
 
+day_lines = lambda c: [hs.page(x, full=True) for x in hs.storm_day_lines(c)]  # noqa: E731  (the private copy)
+member_lines = lambda *a: [hs.page(x, full=True) for x in hs.same_member_lines(*a)]  # noqa: E731
 ALL = [ser(n) for n in hs.NBM_READ + hs.SAME_DESC]
 GROUPS = hs.same_groups(ALL)
 nd = lambda recs: {"recs": recs, "groups": GROUPS, "km": [], "calendar": []}  # noqa: E731
@@ -256,7 +258,7 @@ check("In this cell the daytime uncertainty is larger than the difference tested
 few = [x for i, dh in enumerate((3.3, 3.5, 3.1, 3.9)) for x in nrec(CU, D(2023, 12, 1) + 2 * i * DAY, 7.25, 9.5, 4.44, dh=dh)]
 e = ev(few)
 c = [(lab, e["storm", CU, lab]) for lab, _ in hs.STORM_CUTS]
-body = "\n".join(ln for f in (lambda c: hs.same_pair_lines(c, hs.STORM_SHOW), hs.storm_day_lines, hs.storm_guard_lines, lambda c: hs.same_member_lines(c, hs.STORM_SHOW)) for ln in f(c)[2:])
+body = "\n".join(ln for f in (lambda c: hs.same_pair_lines(c, hs.STORM_SHOW), day_lines, hs.storm_guard_lines, lambda c: member_lines(c, hs.STORM_SHOW)) for ln in f(c)[2:])
 nums = set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"20\d\d-\d\d|[36]\"|0\.75|1\.25|under 20", "", body)))
 check(nums == {"4", "0"} and "%" not in body and not re.search(r"\d/\d|\d / \d|\d, \d", body), f"four rows: only the count prints ({sorted(nums)})")
 row4 = [ln for ln in shape(few).split("\n") if ln.startswith(f"| {CU} | {C3} | rule's")]
@@ -289,11 +291,11 @@ c = [(C3, ev(recs)["storm", "Jackson Hole", C3])]
 g = [ln for ln in hs.storm_guard_lines(c) if "| H∗ / N∗ | rule's" in ln][0]
 check(g.endswith("| 6/0 | 4/2 | 6/0 | 0/6 | 6/0 | 2, 2 | – |"), "votes with D, D_H, D_N, 0.75 D and 1.25 D, and the two rows and blocks that change between D_H and D_N")
 recs = [x for i in range(20) for x in nrec("Jackson Hole", D(2023, 12, 1) + 2 * i * DAY, 4.0, 8.0, -1.0 if i < 8 else 3.0)]
-g = hs.storm_day_lines([(C3, ev(recs)["storm", "Jackson Hole", C3])])[2]
+g = day_lines([(C3, ev(recs)["storm", "Jackson Hole", C3])])[2]
 check(g == f"| {C3} | rule's cell | 20 | +1.4 | 4.0, 8.0, 6.0 | 40% |", "the mean of report − D beside the overnight means, and the share of rows below zero")
 check(near(statistics.fmean(r["obs"] for r in recs), 6.4), "(the reports there average 6.4\")")
 c19 = [(C3, ev([r for r in recs if r["day"] != D(2023, 12, 1)])["storm", "Jackson Hole", C3])]
-body = "\n".join(hs.storm_day_lines(c19)[2:] + hs.same_member_lines(c19, hs.STORM_SHOW, hs.STORM_MIN_VALUES)[2:])
+body = "\n".join(day_lines(c19)[2:] + member_lines(c19, hs.STORM_SHOW, hs.STORM_MIN_VALUES)[2:])
 check(set(re.findall(r"\d+(?:\.\d+)?", body.replace(C3, ""))) == {"19"}, "19 rows: no mean built from a report prints, so none can be subtracted from the 20-row one")
 
 
@@ -385,5 +387,10 @@ with tempfile.TemporaryDirectory() as tmp:
     for p in (root / "blend" / "asnow1h").glob("*/*.csv"):
         p.unlink()
     check("cannot be built" in run("nbm-storm-shape", str(root), str(tmp / "o9")) and not (tmp / "o9").exists(), "without the 1 h files the mode stops")
+
+c19p = [(C3, ev(recs)["storm", "Jackson Hole", C3])]
+pub = hs.page("\n".join(hs.storm_day_lines(c19p) + hs.same_member_lines(c19p, hs.STORM_SHOW)))
+whole = hs.page("\n".join(hs.storm_day_lines(c19p) + hs.same_member_lines(c19p, hs.STORM_SHOW)), full=True)
+check(hs.WITHHELD in pub and hs.WITHHELD not in whole and "\u27e6" not in pub + whole, "the public storm section withholds a private resort's means; the private copy has them")
 
 print("all checks passed")

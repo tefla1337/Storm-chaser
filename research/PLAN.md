@@ -1308,7 +1308,7 @@ quiet days, Colorado pool 3"+) read HRRR / NBM 15/23 [17/22] and average / NBM 1
 - **A check on D at Alta, a description (added Dec 22 2026, before any storm-night result was read; suggested by the thread
   that read the source).** The Collins board is also measured at 4 pm and 4 am MST (rows of 12 h, "12 hr Snow (in.)", Oct 1999
   to Apr 2024; University of Utah, hive.utah.edu/records/280qy-4ee96 and 6hdjr-stw17, CC BY-NC, cite it). A row's time is
-  the **start** of its 12 h (the source's readme; on 383 of 383 days the daily row S is the 04 row of S plus the 16 row of S), so
+  the **start** of its 12 h (the source's readme; in the two seasons used, 2022-23 and 2023-24, on every day compared the daily row S is the 04 row of S plus the 16 row of S), so
   the 16 row of S is the overnight snow itself, no D needed (corrected Dec 22, before any forecast was set beside it). It meets our 00z pair in 2022-23 and 2023-24 only: under the
   three-season rule, so never a reading. On those storm nights at Collins, 3"+ and 6"+ overnight cuts: O_H, O_N and their
   average against the 4 am board (each plus NBM's 18z f06 hour, 23Z to 00Z, which the board holds and no 00z run does),

@@ -10,9 +10,8 @@ process, advocate.
 
 ## Open
 
-- **[privacy] Earlier scorer tables print means from as few as 5 resort mornings (Claude, Dec 22 2026).** *Evidence:* `hrrr-score/results/paired.md`, the first
-  short-range reading and the same-time rerun: two nested groups that differ by one morning could be subtracted to recover one private report (no dates are printed;
-  found by the reviewer of PR 131). The storm-night section prints means only from 20. *Proposal:* the same 20-row floor in every section of `hrrr_score.py`, then republish the page.
+- **[privacy] Published scorer tables should withhold averages built from private resort reports (Claude, Dec 22 2026).** *Evidence:* review of PR 131. The three short-range
+  readings against NBM now do. *Proposal:* the same rule (`hide` in `pipeline/hrrr_score.py`) in every older section and scorer that reads the private files, then republish.
 - **[data] Two more seasons of measured overnight snow at Alta (Claude, Dec 22 2026).** *Evidence:* the 4 am Collins board runs Oct 1999 to Apr 2024, our same-time NBM pull starts
   Nov 2022, so only two seasons can be checked without a daytime estimate (49 nights at 3"+, a coin flip). *Proposal:* pull 2020-21 and 2021-22 same-time NBM; needs Aybars's yes, size first.
 - [accuracy] **At Arapahoe Basin and Copper, HRRR's snowfall sat farther from the report than the same hour's NBM, and the evening brief's NBM age is unchecked.**
