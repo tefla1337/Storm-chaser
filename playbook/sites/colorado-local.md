@@ -62,12 +62,6 @@ General order: see "Terrain opens in order" in `chase-rules.md`. All `[yours]` u
   the bowl shut in the Mar 2026 heat wave. `[prior]` No source counts how often it stays shut after a big
   midwinter storm; log it from @aspensnowmass on real storm days.
 
-### Avalanche holds on a storm morning
-**Rule:** a lift hold for avalanche work on a storm morning is not by itself a reason to switch resorts.  **Status:** prior
-**When:** a Tier 3 day with a lift at the pick on hold for avalanche work; not a wind hold or a closure for the day, which can be a reason to go elsewhere.
-**Do:** keep the pick and name a time to wait until.
-**Evidence:** `[prior]`; seen once, in a log not yet verified (`live/colorado-2026-12-22.md`).  **Against:** none yet.  **Reviewed:** 2026-12-22
-
 ## Using the local baseline in Tier 1–2 decisions
 - A Tier 1 or 2 chase has to beat the best local day in the same window, not an average local day.
 - If a local P7 finale lines up with a marginal Utah or Jackson storm, the local day usually wins.

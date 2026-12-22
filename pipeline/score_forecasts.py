@@ -700,7 +700,8 @@ what Aybars decides, not the amounts: each GO / WATCH / SKIP, what he did, and w
 definition above and no forecasts.csv row.
   Call row (kind call), written at the call, before the ski day, by the session that makes it (SCAN.md Write step 3):
     one per region and call, the first time a brief or chat states GO, WATCH or SKIP for a region with a ski day or
-    window, and again at every change of call, tier, site, best day or window (an unchanged repeat writes nothing).
+    window, and again at every change of call, tier, site, best day or window, or a named alternative added or
+    dropped on purpose (Dec 22 2026: a rule for when to write; no grade changes). An unchanged repeat writes nothing.
     A row holds its days until a newer row for the region covers them; days a moved or shrunk window drops get, in
     the same commit, a row with their current call (SKIP unless the brief says otherwise), so none is left orphaned.
     Only those three words make a row ("no trip", "verification only" do not). Columns: issued (MT date) and time

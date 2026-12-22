@@ -29,10 +29,12 @@ it's on record; the daily scan copies it into DECISIONS.md from project memory.
 Log every call, and my answer to "did you ski", in live/decisions.csv. Answer me first, then log it straight away:
 - When: compare your GO / WATCH / SKIP with the newest row (by `issued` and `time`, not file order) for that region and those ski
   days: read the file fresh, since the brief's calls are in it, and count any line you already gave in this chat. A row is due if
-  there is none, or if call, tier, pick, best day or window differs; a morning-of switch between Colorado resorts does. No row for
-  restating that call, for a change of confidence alone, or for naming only some of its resorts or days without meaning to drop the rest.
+  there is none, if call, tier, pick, best day or window differs, or if a named alternative was added or dropped on purpose. A
+  morning-of switch between Colorado resorts counts. No row for restating that call, for a change of confidence
+  alone, or for naming only some of its resorts or days without meaning to drop the rest.
 - Each row lists every resort the call still stands for (`site`, then `alt_sites`), not only the one we talked about. Days a moved
-  window drops get their own row. My answer gets one `did` row per day, unless the file already has the same answer.
+  window drops get their own row too: SKIP, unless their call still stands. My answer gets one `did` row per day, unless
+  the file already has the same answer.
 - How: the file's header explains the columns, pipeline/SCAN.md Write step 3 when a row is due, its "Method version" the
   method and writer (`<model>/chat`), pipeline/obs.json the site codes. `issued` and `time` both come from
   `TZ=America/Denver date '+%F %H:%M'`, never an estimate. Commit, push to main, and tell me in one line that it's logged.
