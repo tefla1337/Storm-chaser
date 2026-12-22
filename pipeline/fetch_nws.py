@@ -17,6 +17,11 @@ Why: live questions in the Project's chats ("sky cover tonight?") need the NWS p
 cannot reliably reach weather.gov (blocked or cached pages; Dec 16 2026). Chats can clone this repo.
 The NBM (fetch_nbm.py) is the blend the offices start from; this is what they issued after adjusting it.
 
+Each site is read at fetch_nbm.point_of(): the resort for Copper, A-Basin and Winter Park (`fcst_point` in
+flow.json), else the plume site; the page says which. Each stored site keeps its `point` (none = stored before
+the point moved, at the plume site). Stored data read at another point is never carried forward, compared or used
+for its cell: at_point().
+
 Requests, per site: GET /points/{lat},{lon} (office and grid cell), then /gridpoints/{wfo}/{x},{y} (the raw
 grid) and .../forecast (the text periods). The cell is looked up every run rather than stored: NWS can
 re-map a point when an office changes its grid, and a stored cell would then go quietly wrong. If the
@@ -46,6 +51,9 @@ import time
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fetch_nbm import point_of, read_at  # noqa: E402
 
 API = "https://api.weather.gov"
 UA = "storm-chaser NWS point table (github.com/tefla1337/Storm-chaser); hourly at most, 8 sites"
@@ -230,7 +238,8 @@ def step_start(now, step_h=6):
 
 def fetch_site(site, cfg, now, prev_grid):
     """Reduced data for one site, or None. prev_grid: (wfo, x, y) from the newest runs file, if any."""
-    pt = get_json(f"{API}/points/{site['lat']},{site['lon']}")
+    at = point_of(site)
+    pt = get_json(f"{API}/points/{at['lat']},{at['lon']}")
     if pt and "properties" in pt:
         p = pt["properties"]
         cell = (p["gridId"], p["gridX"], p["gridY"])
@@ -252,6 +261,12 @@ def fetch_site(site, cfg, now, prev_grid):
         return None
     fc = get_json(base + "/forecast")
     return reduce_site(cell, grid["properties"], (fc or {}).get("properties"), cfg, now)
+
+
+def at_point(stored, site):
+    """True if a stored site grid was read at the point this site is read at now (no `point`: the plume site)."""
+    a, b = stored.get("point") or site, point_of(site)
+    return (a["lat"], a["lon"]) == (b["lat"], b["lon"])
 
 
 def age_hours(now, iso):
@@ -297,7 +312,7 @@ def render(cfg, sites, data, now):
     lines = [
         "# NWS point forecast by site (generated)",
         "",
-        f"api.weather.gov, the grid each NWS office issues (2.5 km), at the plume sites. Page written "
+        f"api.weather.gov, the grid each NWS office issues (2.5 km), at the point named under each site. Page written "
         f"{now.astimezone(MT).strftime('%a %m/%d %H:%M MT')}. **Grid issued** = the office's `updateTime`; "
         f"STALE = issued more than {cfg['stale_hours']} h before our fetch. Quote it as "
         f"\"NWS grid issued <time>\".",
@@ -308,9 +323,9 @@ def render(cfg, sites, data, now):
     ]
     for s in sites:
         d = data.get(s["code"])
-        lines.append(f"## {s['code']} · {s['name']} ({s['for']})")
+        lines.append(f"## {s['code']} · {point_of(s)['name']} ({s['for']})")
         if not d:
-            lines += ["No data: never fetched.", ""]
+            lines += [f"No data: never fetched at this point ({read_at(s)}).", ""]
             continue
         age = age_hours(parse_time(d["fetched"]), d["update"])
         flags = []
@@ -319,9 +334,10 @@ def render(cfg, sites, data, now):
         if d.get("carried"):
             flags.append(f"**not refreshed this run** ({d['carried']})")
         elev = f", cell {d['elev_ft']:,} ft" if d.get("elev_ft") is not None else ""
-        if elev and s.get("target_m"):
-            elev += f" (site {round(s['target_m'] * 3.28084):,} ft)"
-        lines.append(f"{d['wfo']} {d['x']},{d['y']}{elev} · grid issued {mt(d['update']) if d['update'] else '?'}"
+        site_m = (s.get("fcst_point") or {}).get("elev_m") or s.get("target_m")
+        if elev and site_m:
+            elev += f" (site {round(site_m * 3.28084):,} ft)"
+        lines.append(f"{d['wfo']} {d['x']},{d['y']}{elev}, {read_at(s)} · grid issued {mt(d['update']) if d['update'] else '?'}"
                      f" · fetched {mt(d['fetched'])}" + ("" if not flags else " · " + " · ".join(flags)))
         rows = d["rows"][:cfg["page_steps"]]
         if rows:
@@ -414,6 +430,7 @@ def run(cfg_all, root, now, fetch=fetch_site):
     sites = cfg_all["sites"]
     rdir = root / "runs" / "nws"
     prev = (newest_run(rdir) or {}).get("sites") or {}
+    prev = {s["code"]: prev[s["code"]] for s in sites if s["code"] in prev and at_point(prev[s["code"]], s)}
     data, fresh, missing, older, errors = {}, [], [], [], {}
     for s in sites:
         code = s["code"]
@@ -433,6 +450,7 @@ def run(cfg_all, root, now, fetch=fetch_site):
             older.append(code)
             d = None
         if d:
+            d["point"] = point_of(s)
             data[code] = d
             fresh.append(code)
             print(f"  NWS {code}: {d['wfo']} {d['x']},{d['y']} issued {d['update']}, {len(d['rows'])} steps")

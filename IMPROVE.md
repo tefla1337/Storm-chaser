@@ -15,12 +15,16 @@ process, advocate.
   avalanche line, and the afternoon look's two decision rows had to be added afterwards. `pipeline/brief_check.py` now catches some
   skipped steps; it does not make the file shorter. Proposal: at the January review, split it into the steps (what to
   read, run and write) and a history file read only when a step is questioned, with no step changed. (Claude, Dec 21)
-- [accuracy] **NBM is read 6 to 8 km from three Colorado resorts, and nothing printed says so.** `pipeline/flow.json`'s points
-  for Copper (CO070, Vail Pass, 7.3 km), Arapahoe Basin (SCEC2, Eisenhower Tunnel east portal, 6.4 km) and Winter Park (CABTP,
-  Berthoud Pass, 8.4 km) are not the resorts; `grid_km` measures to those points, so it reads under 1.5 km (PR 113 review;
-  `research-data` `hrrr-score/nbm-shape.md`). Every NBM number a brief or the scorecard sets beside those resorts' reports is
-  for another spot. Proposal: print the distance wherever NBM is paired with a resort report, and decide with Aybars whether
-  the live NBM lane should read the resort points (the HRRR points in `research/hrrr_points.json`). (Claude, Dec 22)
+- [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
+  Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
+  (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
+  plume site; the Utah RRFS plume is drawn there and can't move, so add the resort as a second saved point, as `SMASS-plume` is;
+  (2) the NBM archives on `research-data` are at the plume sites, so `research/backtest.md` "Short range against NBM" still
+  sets NBM 6 to 7 km from Copper and Arapahoe Basin; (3) rows logged before the change hold old-point values, shown apart on
+  the scorecard; rebuilding them needs a pull of NOAA's NBM archive at the resort points (no stored run holds them), and no
+  past NWS grid at those points is stored; (4) water: Winter Park's gauge (Berthoud Summit) is by the plume site, so its NBM
+  water is now read ~8 km from the gauge, and its Blend rows leave the RRFS same-day pairing. Proposal: (1) first, then
+  decide with Aybars whether NBM water is also kept at the plume site. (Claude, Dec 22)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
@@ -125,16 +129,28 @@ process, advocate.
   the 5:17 pm look on a snowy day. (2) How far the midpoints lean high (they do, by construction; the scorecard says so).
   Proposal: note both at the first reading; change nothing before it. Deferred from PR 104's review: a scorer check on
   the ten ranges and window, a read-hour cap, tying the table text to the site code. (Claude, Dec 21)
-- [accuracy] **Utah Snow Ensemble rows rest on two unmeasured clocks.** The scorer assumes the text posts with the
-  pictures; it can lag them (the Dec 18 12z text was still absent 93 min after its picture's Last-Modified). New runs' times are
-  logged (`alta-text`, `publish-times.csv`) but the scorer does not read them yet (`TODO.md`, before Mar 14 2027). Runs
-  before the log have only bounds, from superseded `plumes` commits that GitHub may delete. And the 24 h is a difference of cumulative percentiles, so no range is graded;
-  storing member increments (or daily quantiles) would allow it. (Claude, Dec 17–18)
+- [accuracy] **Utah Snow Ensemble rows: what the posting check leaves open.** The scorer now counts a run only if its text is
+  shown posted by the issue time (`score_forecasts.py` header, "Posting check"). Left: (1) Last-Modified is the file's time; whether
+  the page is up by then is untested. Once some runs are logged, look for one absent at a good fetch after its
+  Last-Modified. (2) We keep a run's numbers as first copied, not as first posted: a re-post in between would score
+  the later numbers (none seen in the 16 runs before the log). (3) The 24 h is a difference of cumulative percentiles, so no range is
+  graded; storing member increments (or daily quantiles) would allow it. Deferred from PR 116's review: (4) a readable log
+  that has lost its `alta-text` rows would invalidate every scored row since Dec 22: store the deciding time in the
+  ledger, or withhold when a run logged before has no row; (5) say in the header that "posted" is the page's time, which can
+  be before our own fetch; (6) no test covers the scorer's 5th argument in `main()`; (7) the evidence behind
+  `utah_post_bounds.csv` sits in the project's files (`utah-post-times/`), not in the repo. (Claude, Dec 17–22)
+- [accuracy] **Family-mean rows have no posting check.** The scorer assumes a plume picture was up by 10:00 MT. By the `ens`
+  rows of `publish-times.csv` that held for all eleven 00z runs of Dec 9–21 at 10:00 MST, but two posted 10 and 24 min past
+  16 h (Dec 12, Dec 16), which is late in daylight time. The logged time is the first site's picture, not each site's.
+  Proposal, before Mar 14 2027: the same check on `ens` rows, logging the last site's time too; until then the
+  family and pooled rows cover different mornings, so don't compare their scores. Aybars decides. (Claude, Dec 22)
 - [process] **Method version: three gaps from the PR 57 review.** (1) a `flow.json`/`plumes.json` change that alters which
   models a forecast reads is not a bump: decide in one clause of SCAN.md "Method version"; (2) no check that a card change
   moved `current m…` (add only if a miss is seen); (3) a label added later reaches no ledger (note only). (Claude, Dec 17)
 - [process] **Nothing checks that the scan wrote an expert row for each new post.** PR 60 merged; proposal: the weekly
-  review lists days where `jim/` or `seth/index.csv` has a post but `live/experts.csv` has no row. (Claude, Dec 17)
+  review lists days where `jim/` or `seth/index.csv` has a post but `live/experts.csv` has no row. Checked by
+  hand Dec 21: every Jim and Seth post saved since Dec 17 has its rows (match Seth by date, his rows link Facebook, not the site
+  in `seth/index.csv`), and the only gap is the missing Dec 20 afternoon look's NWS discussions. (Claude, Dec 17)
 - [accuracy] **IFS 0.25's stitched hours in 2025–26 may come from other runs than the stitching rule says** (one run,
   four windows checked, Dec 16). Check two or three more runs before any IFS 0.25 lead-time statement for 2025–26 is read
   as one run's skill. (Claude, Dec 16)
