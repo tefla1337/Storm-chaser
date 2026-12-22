@@ -79,7 +79,7 @@ for code, s in SITES.items():
           f"the 700 hPa flow request for {code} is unchanged")
 fn.get_json, fw.get_json, ff.get_json = real_nbm, real_nws, real_flow
 users = {f.name for f in HERE.glob("*.py") if "fcst_point" in f.read_text() and not f.name.startswith("test_")}
-check(users == {"fetch_nbm.py", "fetch_nws.py", "score_forecasts.py"},
+check(users == {"avalanche.py", "fetch_nbm.py", "fetch_nws.py", "score_forecasts.py"},
       "no plume, flow, archive or replay reader looks at fcst_point")
 
 # ---------- 3. pages and stored runs ----------
