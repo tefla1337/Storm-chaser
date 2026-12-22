@@ -66,6 +66,11 @@ process, advocate.
   Proposal: at the next rarity rerun publish deciles per resort (aggregates, no dates) and name every resort above a fixed
   gap share; full review, a definition change for Aybars's yes. (Claude, Dec 21) Status Dec 21: code, definition and scan
   wording built (`pipeline/RARITY.md` §5, "Added: percentile marks and gap naming"); closes when the table is rerun and published.
+- [process] **Two hand-made inputs fed calls for days before anyone checked them against their own source.** NWS totals added up
+  from text periods ran high at every site (PR 105), and OpenSnow's "Next 1-5 Days" total did not match our report mornings
+  (PR 104). Both surfaced only when the rows were about to be scored, after Dec 18-21 briefs had quoted them. Proposal: any
+  number the scan derives by hand (a sum, a window, a unit change) gets one check against the raw data before a brief quotes
+  it, and the weekly review names any that has not had one. (Claude, Dec 21)
 - [process] **A definition can pass review on synthetic data and still fail on the first real run** (PR 77: three ChatGPT
   rounds and a blind review on made-up data, then the unit changed twice after real results). Proposal: any definition on
   private or new data gets a "shape" step in its `--check` (counts only: share of active days, gap rate, event lengths,
