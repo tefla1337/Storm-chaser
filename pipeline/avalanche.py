@@ -12,8 +12,10 @@ elevation band (lower, middle, upper): the highest counts, a null band doesn't. 
   speaks of Tuesday, rated 3, and of Wednesday, rated 4). BTAC issues ~7 am to midnight: "current" is that day, "tomorrow" the next.
   UAC's forecast carries neither bands nor problems, so its line has no tomorrow and no problem. No rating reads null, -1 or 0.
   A period over 25 h (CAIC before the season) can't say which day "tomorrow" is, so none is given.
-If that forecast can't be read, the line is the map feed's alone, with nothing about tomorrow. If the two disagree on the current level,
-the higher is printed and the line says so.
+  CAIC sometimes posts two forecasts for one zone and period: the higher rating counts, today and tomorrow, and the problem is that one's.
+If that forecast can't be read, today's rating is the map feed's (or the products list's, if higher). A CAIC or BTAC line with no tomorrow
+says why; it says "the next day", since from 4:30 pm CAIC's current rating is already tomorrow's. If the two sources disagree on the
+current level, the higher is printed and the line says so. One failed fetch of a kind (list, forecast) ends that kind for the run.
 Limits: a rating is the zone's backcountry danger for its valid period, not a ski area's own terrain. The feed names no CAIC zone.
 Never a guess: a failed fetch, no zone, no rating, off season, or a period that is over or not begun prints "unavailable" and why.
 Standard library only; writes nothing. Exit 0 with or without ratings, so it never blocks a brief. Tests: test_avalanche.py."""
@@ -33,6 +35,8 @@ UTAH, TETONS = ("UAC", "https://utahavalanchecenter.org/forecast/salt-lake"), ("
 LOOK = {"CLN": UTAH, "JHRV": TETONS, "GTFM": TETONS}     # where to look when the feed gives no zone; every other site is Colorado
 CAIC = ("CAIC", "https://avalanche.state.co.us/")
 TOMORROW = ("CAIC", "BTAC")                              # centers whose "tomorrow" has a settled day (header)
+UNREAD = "the next day's rating not read"
+FAILED = set()                                           # kinds of request that failed in this run: not tried again
 
 
 def sites():
@@ -42,8 +46,15 @@ def sites():
 
 @functools.lru_cache(maxsize=None)
 def get(path):
-    with urllib.request.urlopen(urllib.request.Request(API + path, headers={"User-Agent": UA}), timeout=20) as r:
-        return json.load(r)
+    kind = path.split("?")[0].rstrip("0123456789")       # /products/map-layer, /products or /product/
+    if kind in FAILED:
+        raise OSError(f"{kind} already failed in this run")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(API + path, headers={"User-Agent": UA}), timeout=40 if "map-layer" in kind else 20) as r:
+            return json.load(r)
+    except Exception:
+        FAILED.add(kind)
+        raise
 
 
 def fetch():
@@ -78,23 +89,36 @@ def clock(t):
 
 
 def forecast(center, zone_id, now):
-    """The zone's newest forecast in force: {"level", "problem", "tomorrow": (day, level)}, each None when not given."""
+    """The zone's newest forecast in force: {"level", "problem", "tomorrow": (day, level), "why": no tomorrow}, each None when not given."""
     a, b = (f"{now + dt.timedelta(days=d):%Y-%m-%d}" for d in (-2, 1))
     live = [x for x in get(f"/products?avalanche_center_id={center}&date_start={a}&date_end={b}")
             if x["product_type"] == "forecast" and x["status"] == "published" and x["start_date"] and x["end_date"]
             and any(z["id"] == zone_id for z in x["forecast_zone"]) and when(x["start_date"]) <= now < when(x["end_date"])]
     if not live:
         return None
-    top = max(live, key=lambda x: when(x["start_date"]))
-    start, end, p = when(top["start_date"]), when(top["end_date"]), get(f"/product/{top['id']}")
+    period = lambda x: (when(x["start_date"]), when(x["end_date"]))
+    start, end = max(map(period, live))
+    twins = [x for x in live if period(x) == (start, end)]
 
-    def highest(day):
-        return max((r[b] for r in p["danger"] or [] if r["valid_day"] == day for b in ("lower", "middle", "upper") if r[b] in LEVELS), default=None)
-    ranked = sorted((x["rank"], x["name"]) for x in p["forecast_avalanche_problems"] or [])
-    level, day = highest("tomorrow"), (end - dt.timedelta(seconds=1)).astimezone(MT).date() + dt.timedelta(days=1)
-    known = level and center in TOMORROW and end - start <= dt.timedelta(hours=25)
-    return {"level": max((x for x in (highest("current"), top["danger_rating"]) if x in LEVELS), default=None),
-            "problem": ranked[0][1].lower() if ranked else None, "tomorrow": (day, level) if known else None}
+    def highest(levels):
+        return max((n for n in levels if n in LEVELS), default=None)
+
+    try:
+        read = []                                        # (today's level, tomorrow's, first-ranked problem) of each
+        for x in twins:
+            p = get(f"/product/{x['id']}")
+            today, tomorrow = ([r[b] for r in p["danger"] or [] if r["valid_day"] == day for b in ("lower", "middle", "upper")]
+                               for day in ("current", "tomorrow"))
+            ranked = sorted((q["rank"], q["name"]) for q in p["forecast_avalanche_problems"] or [])
+            read.append((highest(today + [x["danger_rating"]]), highest(tomorrow), ranked[0][1].lower() if ranked else None))
+    except Exception:  # noqa: BLE001  the list's own rating still counts
+        return {"level": highest(x["danger_rating"] for x in twins), "problem": None, "tomorrow": None, "why": UNREAD}
+    level, nxt = highest(r[0] for r in read), highest(r[1] for r in read)
+    long = end - start > dt.timedelta(hours=25)
+    day = (end - dt.timedelta(seconds=1)).astimezone(MT).date() + dt.timedelta(days=1)
+    return {"level": level, "problem": next((r[2] for r in read if r[0] == level and r[2]), None),
+            "tomorrow": (day, nxt) if nxt and center in TOMORROW and not long else None,
+            "why": "the next day's rating not posted" if not nxt else f"{UNREAD} (this one covers more than a day)"}
 
 
 def rating(p, now, f=None):
@@ -117,11 +141,14 @@ def rating(p, now, f=None):
     if f.get("level") and f["level"] != level:
         note = f"; the map feed says {level}, the center's forecast {f['level']}: the higher is shown"
         level = max(level, f["level"])
-    got = f"{LEVELS[level]} ({level} of 5{note}), valid {clock(start)} to {clock(end)} MT"
+    problem = f", top problem {f['problem']}" if f.get("problem") else ""
+    got = f"{LEVELS[level]} ({level} of 5{note}){problem}, valid {clock(start)} to {clock(end)} MT"
     if f.get("tomorrow"):
         day, n = f["tomorrow"]
         got += f"; {day:%a} {day.month}/{day.day}: {LEVELS[n]} ({n} of 5)"
-    return got + (f". Top problem: {f['problem']}" if f.get("problem") else ""), None
+    elif p["center_id"] in TOMORROW:
+        got += f"; {f.get('why') or UNREAD}"
+    return got, None
 
 
 def line(code, name, point, zones, now, failed=None):

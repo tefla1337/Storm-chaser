@@ -26,7 +26,7 @@ def answers(products):
     return get
 
 
-a.get = answers(PRODUCTS)     # no network
+REAL_GET, a.get = a.get, answers(PRODUCTS)     # no network
 
 
 def changed(pid, listed=None, **fields):
@@ -63,7 +63,7 @@ def gone(text, why):
 
 def test_every_site():
     got = {c: say(c) for c in SITES}
-    assert got["CABTP"] == ("Avalanche (CAIC, zone at Winter Park): considerable (3 of 5), valid Mon 12/21 4:30 pm to Tue 12/22 4:30 pm MT; Wed 12/23: considerable (3 of 5). Top problem: persistent slab. "
+    assert got["CABTP"] == ("Avalanche (CAIC, zone at Winter Park): considerable (3 of 5), top problem persistent slab, valid Mon 12/21 4:30 pm to Tue 12/22 4:30 pm MT; Wed 12/23: considerable (3 of 5). "
                             "Backcountry zone rating, not the ski area's. Problems: https://avalanche.state.co.us/"), got["CABTP"]
     want = {"CLN": "(UAC, Salt Lake at Alta/Snowbird): moderate (2", "JHRV": "(BTAC, Tetons at Jackson Hole): moderate (2",
             "GTFM": "(BTAC, Tetons at Grand Targhee): moderate (2", "STORM": "(CAIC, zone at Steamboat): moderate (2",
@@ -120,43 +120,99 @@ def test_warning():
 
 
 def test_tomorrow():
-    assert "to Wed 12/23 12:00 am MT; Wed 12/23: moderate (2 of 5). Top problem: persistent slab." in say("JHRV")
-    assert "Top problem: storm slab." in say("SMASS")                                        # ranked first of two
-    assert "Top problem: b." in says(changed(187841, forecast_avalanche_problems=[{"rank": 2, "name": "A"}, {"rank": 1, "name": "B"}]), "SMASS")
+    assert "moderate (2 of 5), top problem persistent slab, valid Tue 12/22 6:59 am to Wed 12/23 12:00 am MT; Wed 12/23: moderate (2 of 5). Backcountry" in say("JHRV")
+    assert "(3 of 5), top problem storm slab, valid" in say("SMASS")                                        # ranked first of two
+    assert "top problem b," in says(changed(187841, forecast_avalanche_problems=[{"rank": 2, "name": "A"}, {"rank": 1, "name": "B"}]), "SMASS")
     utah = say("CLN")                                                                        # UAC gives neither
-    assert "to Wed 12/23 6:13 am MT. Backcountry" in utah and "Top problem" not in utah, utah
+    assert "to Wed 12/23 6:13 am MT. Backcountry" in utah and "top problem" not in utah and "next day" not in utah, utah
     assert "12/23: high (4 of 5)" in says(changed(187837, danger=bands([1, 2, 3], [4, 3, None])), "CABTP")   # highest band, null left out
     for none in ([None] * 3, [-1] * 3, [0] * 3):
         got = says(changed(187837, danger=bands([1, 2, 3], none)), "CABTP")
-        assert "4:30 pm MT. Top problem" in got and "12/23" not in got, got
+        assert "top problem" in got and "4:30 pm MT; the next day's rating not posted. Back" in got and "12/23" not in got, got
     # a day nobody settled is not named: UAC if it starts giving bands, CAIC's long early-season period
     assert says(changed(187880, danger=bands([2] * 3, [3] * 3)), "CLN") == utah
-    assert "Wed 12/23:" not in says(changed(187837, {"start_date": "2026-12-20T23:30:00+00:00"}), "CABTP")
+    got = says(changed(187837, {"start_date": "2026-12-20T23:30:00+00:00"}), "CABTP")
+    assert "Wed 12/23:" not in got and "MT; the next day's rating not read (this one covers more than a day). Back" in got, got
 
 
 def test_forecast_in_force():
     old = changed(187853, {"end_date": "2026-12-22T17:00:00+00:00"})
-    assert "12:00 am MT. Backcountry" in says(old, "JHRV")                                   # ended: not used
-    assert "Top problem" not in says(changed(187837, {"status": "draft"}), "CABTP")
+    assert "12:00 am MT; the next day's rating not read. Backcountry" in says(old, "JHRV")                                   # ended: not used
+    assert "top problem" not in says(changed(187837, {"status": "draft"}), "CABTP")
     summary = changed(187885, {"product_type": "summary", "end_date": "2026-12-25T07:00:00+00:00", "start_date": "2026-12-22T15:00:00+00:00"})
     assert says(summary, "JHRV") == say("JHRV")                                              # newer, but not a forecast
     both = changed(187767, {"end_date": "2026-12-23T07:00:00+00:00"})
-    assert "Top problem: persistent slab" in says(both, "JHRV")                              # the newer of two
+    assert "top problem persistent slab" in says(both, "JHRV")                               # the newer of two
 
 
 def test_disagreement():
     got = says(changed(187837, danger=bands([1, 4, 2], [3] * 3)), "CABTP")
-    assert "high (4 of 5; the map feed says 3, the center's forecast 4: the higher is shown), valid Mon" in got, got
+    assert "high (4 of 5; the map feed says 3, the center's forecast 4: the higher is shown), top problem persistent slab, valid Mon" in got, got
     got = say("CABTP", danger="high", danger_level=4)
-    assert "high (4 of 5; the map feed says 4, the center's forecast 3: the higher is shown), valid Mon" in got, got
+    assert "high (4 of 5; the map feed says 4, the center's forecast 3: the higher is shown), top problem persistent slab, valid Mon" in got, got
     assert "higher" not in say("CABTP")
 
 
 def test_forecast_unreadable():
-    alone = ("Avalanche (CAIC, zone at Winter Park): considerable (3 of 5), valid Mon 12/21 4:30 pm to Tue 12/22 4:30 pm MT. "
+    alone = ("Avalanche (CAIC, zone at Winter Park): considerable (3 of 5), valid Mon 12/21 4:30 pm to Tue 12/22 4:30 pm MT; the next day's rating not read. "
              "Backcountry zone rating, not the ski area's. Problems: https://avalanche.state.co.us/")
     for broken in ({}, {"list": PRODUCTS["list"], "product": {}}, {"list": {"CAIC": []}}, changed(187837, danger=[{"valid_day": "current"}])):
         assert says(broken, "CABTP") == alone, says(broken, "CABTP")
+
+
+def twins(rating, current, tomorrow, problem):
+    """Winter Park's forecast (3 today, 3 tomorrow) plus a second one, for the same zone and period."""
+    p = copy.deepcopy(PRODUCTS)
+    first = next(x for x in p["list"]["CAIC"] if x["id"] == 187837)
+    p["list"]["CAIC"].append({**first, "id": 1, "danger_rating": rating})
+    p["product"]["1"] = {"danger": bands([current] * 3, [tomorrow] * 3), "forecast_avalanche_problems": [{"rank": 1, "name": problem}]}
+    return p
+
+
+def test_two_for_one_period():
+    for flip in (False, True):                                                               # whichever is listed first
+        def got(*second):
+            p = twins(*second)
+            if flip:
+                p["list"]["CAIC"].reverse()
+            return says(p, "CABTP")
+        x = got(2, 2, 4, "Wet Slab")
+        assert "considerable (3 of 5), top problem persistent slab, valid" in x and "Wed 12/23: high (4 of 5)" in x, x
+        x = got(4, 4, 2, "Wet Slab")
+        assert "high (4 of 5; the map feed says 3, the center's forecast 4: the higher is shown), top problem wet slab, valid" in x, x
+        assert "Wed 12/23: considerable (3 of 5)" in x, x
+    lost = twins(4, 4, 4, "Wet Slab")
+    del lost["product"]["1"]                                                                 # one unreadable: the list's rating still counts
+    x = says(lost, "CABTP")
+    assert "high (4 of 5;" in x and "MT; the next day's rating not read. Back" in x and "top problem" not in x, x
+
+
+def test_one_failure_is_enough():
+    def run(fails):
+        asked = []
+
+        def urlopen(req, timeout):
+            path = req.full_url.removeprefix(a.API)
+            asked.append((path, timeout))
+            if path.startswith(fails):
+                raise TimeoutError("timed out")
+            return io.StringIO(json.dumps({"features": ZONES} if "map-layer" in path else answers(PRODUCTS)(path)))
+        keep, a.get, was = a.urllib.request.urlopen, REAL_GET, a.get
+        a.urllib.request.urlopen = urlopen
+        REAL_GET.cache_clear()
+        a.FAILED.clear()
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                assert a.main([]) == 0
+        finally:
+            a.urllib.request.urlopen, a.get = keep, was
+            a.FAILED.clear()
+        return asked, out.getvalue()
+    for fails in ("/products?", "/product/"):
+        asked, out = run(fails)
+        assert asked[0] == ("/products/map-layer", 40) and {t for _, t in asked[1:]} == {20}, asked
+        assert sum(p.startswith(fails) for p, _ in asked) == 1, asked
+        assert "unavailable" not in out and out.count("the next day's rating not read.") == len(SITES) - 1, out   # all but UAC's
 
 
 def test_run():
