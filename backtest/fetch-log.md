@@ -87,3 +87,13 @@ Requests: 42 (one AWDB request per season, >= 10 s apart); all HTTP 200; no 403.
 - SNOTEL 2017-2018: 1710 station-days added (9 stations)
 - SNOTEL 2018-2019: 1710 station-days added (9 stations)
 - SNOTEL 2019-2020: 1719 station-days added (9 stations)
+## 700 hPa only 2026-12-22 15:24Z (51094373670)
+
+- l0 CLN 2021: 4368 of 4368 hours
+- l0 JHRV 2021: 4368 of 4368 hours
+- l0 CABTP 2021: 4368 of 4368 hours
+- l0 CLN 2022: 4368 of 4368 hours
+- l0 JHRV 2022: 4368 of 4368 hours
+- l0 CABTP 2022: 4368 of 4368 hours
+- requests: 8; not complete: none
+
