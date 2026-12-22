@@ -69,6 +69,8 @@ avalanche center's 5AM–5AM sheet) it also scores water at that stake for the s
 called and observed snow-to-water ratios (descriptive; it names no cause). Tests: `python3 pipeline/test_snow_scoring.py`.
 Each row's method version and writer (Dec 17; `SCAN.md` "Method version") ride onto both ledgers, and the snow
 section counts rows by each. Tests: `python3 pipeline/test_forecast_labels.py`.
+"Moved away from NBM" (Dec 22): on the rows with an NBM snow number, how often our most likely left the NBM's and whether that
+landed closer to the report. Definition: the script's header, same name. Tests: `python3 pipeline/test_moved_off_nbm.py`.
 **Decision log (Dec 21):** the same script grades `live/decisions.csv` and counts `live/reported_check.csv` in the scorecard's
 last section; `score_forecasts.py --spot-check [date]` prints a day's drawn rows, offline. Rules: its header,
 "Decision log". Tests: `python3 pipeline/test_decision_log.py`.
