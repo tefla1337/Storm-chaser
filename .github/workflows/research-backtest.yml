@@ -13,6 +13,12 @@ on:
       - "pipeline/backtest_score.py"
       - ".github/workflows/research-backtest.yml"
   workflow_dispatch:
+    inputs:
+      job:
+        description: "full: everything below. flow-winds: only 700 hPa wind, 2021-22 and 2022-23, three sites, 6 requests (PLAN section 12)"
+        type: choice
+        options: [full, flow-winds]
+        default: full
 
 permissions:
   contents: write
@@ -36,9 +42,18 @@ jobs:
         run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-data data
 
       - name: Read the Alta-Collins cache from the climo branch (read only)
+        if: inputs.job != 'flow-winds'
         run: git clone -q --depth 1 --branch climo "https://github.com/${{ github.repository }}.git" climo
 
+      - name: Fetch 700 hPa wind for the flow claims only
+        if: inputs.job == 'flow-winds'
+        env:
+          BT_MAX_REQ: "12"
+          BT_GAP_S: "10"
+        run: python3 -u main/pipeline/backtest_fetch.py fetch-l0 main/pipeline/flow.json data/backtest 2021 2022 CLN,JHRV,CABTP
+
       - name: Fetch
+        if: inputs.job != 'flow-winds'
         timeout-minutes: 50
         env:
           BT_MAX_REQ: "600"
@@ -47,7 +62,7 @@ jobs:
         run: python3 -u main/pipeline/backtest_fetch.py main/pipeline/flow.json main/pipeline/obs.json data/backtest climo/data/alta_collins_daily.csv
 
       - name: Coverage counts (no forecast-vs-observed number)
-        if: always() && steps.data.outcome == 'success'
+        if: always() && steps.data.outcome == 'success' && inputs.job != 'flow-winds'
         continue-on-error: true
         run: |
           [ -f data/backtest/obs/snotel_daily.csv ] || { echo "no SNOTEL file yet; coverage skipped"; exit 0; }

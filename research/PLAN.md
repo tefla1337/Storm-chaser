@@ -1500,6 +1500,166 @@ when the report does; a storm of win, tie, win is one vote; a storm with its mid
 list returns one outcome for every combination of passes, and a look 1 pass is not undone at look 2.
 **Done when:** the outcome (pair 1's pass at look 1, or look 2) is written up in `research/backtest.md`, or Aybars drops it.
 
+## 12. Four flow claims: does NBM miss more in some wind directions? (design fixed Dec 22 2026, before any forecast was set beside a report)
+**Changed Dec 22 after the independent review (PR 135) and before any result.** The rules marked "(set after review)" were
+fixed then, from the review, from counts, and from reports set against gauges. No NBM forecast had been set beside a report.
+
+**Why (Aybars, Dec 22, decision card "Test the four").** Forecasters say certain spots beat the models in certain flows. We
+carry some of that in the playbook, on their word. This is a pilot: four claims, checked against past storms. **The
+question:** in the claimed flow, does NBM miss the snow *by more than it does at the same place in other flows*?
+**Gate:** the playbook says a number above NBM needs a named reason (`playbook/model-trust.md`, "NBM calling 6" to under 12" the day
+before"). A claim that passes can be put forward as one. Next use: any such call at Alta, Jackson or Winter Park this winter.
+**Why "than in other flows".** Models can run low everywhere (Pletcher et al. 2024: GFS 33% and HRRR 29% low on water at
+Alta-Collins; cited from the job's brief, not re-read here). Then NBM would look low in any flow, and "low in northwest flow" would teach us nothing.
+
+**The claims** (directions, temperature and side fixed before any result; a range holds its first number, not its last).
+| Claim | Site and report | 700 mb flow over the report's 24 h | NBM is |
+|---|---|---|---|
+| A1, "cold northwest days" | Alta, Collins stake | from 280 to 340 deg, mean temperature -10 C or colder | too low |
+| A3 | Alta, Collins stake | from 235 to 260 deg | too high |
+| J1 | Jackson, Rendezvous Bowl | from 250 to 280 deg | too low |
+| W1 | Winter Park, resort report | from 300 to 350 deg | too low |
+
+**A1 is a package: cold *and* northwest (set after review).** Its comparison days are any temperature, and most are warmer, so A1 cannot tell a
+flow effect from a cold effect. **A pass may say only:** "on cold northwest days at Collins, NBM runs low by more than on its other-flow days;
+whether the cold or the direction does it is not separated." It may never be worded as a northwest-flow effect. **Printed beside it:** A1's index divided by
+the index of the *cold* other-flow days (-10 C or colder), both against the same other-flow rates. Above 1.00, cold northwest days beat cold days in
+other flows. **When it can block:** when the cold other-flow days come from 20+ storms in the test winters (the same 20 any comparison
+here needs). **What blocks:** 1.00 or less; the result is then "not shown". Above 1.00 it lifts nothing: the wording stays the package's.
+
+**Not blind to:** the storm counts (three winters when the design was fixed, all five when the rules set after review were); the published, not-by-flow NBM results quoted in §8 to §10; the playbook cards
+behind the claims. No by-flow result was opened. No forecast was set beside a report.
+
+**What is compared.** One row is one site and one report morning, Nov 15 to Apr 15.
+- **NBM's call (N):** its own snowfall in inches, summed over the report's hours. 1 h periods fill
+  the ends where the 6 h ones do not fit the report's clock. Alta and Jackson: the 06z run of the day before, and a day it cannot match hour for hour is out.
+  Winter Park matches hour for hour in standard time; in daylight time its run starts an hour after the report's day does, so N holds 23 of the 24 hours and the day is kept.
+  **Winter Park: the 12z run of the day before, read at the resort.** The 06z archive holds Berthoud Pass only, 6 to 8 km away, and a miss there could be
+  just the place. The 12z archive starts in 2022-23. The runs differ between sites, but every comparison stays inside one site.
+- **What fell (R):** the resort-style 24 h snow report. Alta: Collins row of the day before, 4 am to 4 am MST. Bowl: the
+  avalanche center's number, 11 am to 11 am MST ("The Bowl's hours", below). Winter Park: the private record, reported mornings only (never an estimated one).
+- **Flow:** the average wind (as a vector) and average temperature of the 24 hourly archived 700 mb values over the report's hours; under
+  20 hours, no flow and the day is out.
+- **Other-flow days** at that site are the comparison. Both Alta claims leave out *each other's* directions (235 to 260 and
+  280 to 340), so one claim cannot make the other look true; northwest days warmer than -10 C are in neither. They share
+  the same comparison days, so their results are not independent.
+- **Size cutoff: NBM says 1"+.** Chosen on NBM's call, never on what fell, and on counts alone: at 3"+ the Alta claims have 16 and 13
+  storms in three winters, too few. In inches, not the 0.10" of water the first counts used, because the brief's number is snow. The same
+  figure at 3"+ is printed beside it and can block a pass (rule 3f).
+
+**The Bowl's hours (set after review).** Its source does not state them. Checked with reports and hourly gauge water only (gauge clock
+turned to MST, Nov 15 to Apr 15, 2021-22 to 2025-26): slide a 24 h window along the gauge and see where it matches the report best.
+| Same days for both reports | Bowl: match at 5 am / 11 am, best end | Resort headline: 5 am / 11 am, best end |
+|---|---|---|
+| Phillips Bench gauge, 492 days | 0.69 / 0.75, 11 am | 0.69 / 0.68, 4 am |
+| Base Camp gauge, 674 days | 0.64 / 0.71, 10 am | 0.66 / 0.64, 7 am |
+
+The headline is the control: same mountain, same gauges, a morning report. The Bowl gains by moving from 5 to 11 am and the headline does not, at both gauges, in
+over 99% of redraws of whole weeks. (The gauges are 9 and 51 km off; Grand Targhee's matched neither report, under 0.40, so it says nothing.) By winter the Bowl prefers 11 am in four of five at each gauge (2024-25 even at Phillips Bench, 2021-22 the
+other way at Base Camp). A third check needs no gauge: the Bowl's number looks more like the *next* morning's headline (0.51) than the *last* one's (0.32), in all six winters. The
+best end is loose: 8 am to 1 or 2 pm. So:
+- **Main window: 24 h ending 11:00 MST on its date.** It is the middle of that range, and the latest end the 06z run covers hour by hour (its hours 12 to 36). The run
+  starts at 11 pm MST, 12 hours before the window opens.
+- **Alternative window: 24 h ending 5:00 am local,** what the avalanche center's daily sheet says. Same run, hours 6 or 7 to 30.
+- **J1 is judged in the main window by every rule below. A pass also needs the alternative window's index past 1.00 on the claimed side,** from 20+ claim storms and 20+
+  other-flow storms of its own; with fewer it cannot confirm, and that blocks the pass too. The alternative can block, never lift.
+
+**The number.** Other-flow days are sorted by NBM's call: 1 to 3", 3 to 6", 6 to 12", 12"+. In each band: how many inches fell
+per inch NBM called. That says what *should* have fallen on the claim's days if the flow made no difference. **The index is what did fall
+divided by that.** 1.00 means this flow is no different; 1.20 means a fifth more snow than NBM's usual miss explains. A band
+with under 10 other-flow days or 5 storms joins the band below.
+
+**Storms, not days, are the evidence.** A storm is a run of consecutive mornings with NBM at 1"+ at that site, drawn before any
+report or wind is looked at. The range on the index comes from redrawing whole storms, 10,000 times, seed 20261222; a storm
+brings all its days, claim and other-flow alike.
+
+**How the winters are used.**
+- **The test: 2022-23 to 2025-26 together,** all after NBM's July 2022 update (as §8 to §10).
+- **The check: 2021-22 and 2022-23,** the winters the playbook cards drew on least. Each is compared with its own other-flow days, then the two
+  are added. They must point the claimed way. 2021-22 is an older NBM, so it counts here only, never in the test. Winter Park has 2022-23 only.
+  2022-23 is in both, so this is a check, not a second test.
+- **2023-24 to 2025-26** helped write some of the cards, so a result that lives only there may be the cards repeating themselves.
+  Most of the test's storms come from them. That is why the check above can block a pass.
+
+**Results, named now. First match wins.**
+1. **Too thin to say:** in the test winters under 20 storms with a claim day, or under 20 other-flow storms, or under three winters that count;
+   or under 5 claim storms in the less-used winters. A winter counts with 5+ claim storms and 10+ other-flow days from 5+ storms.
+   Counts are printed, no index. Decided by the counts run, before any score.
+2. **Fail:** the far end of the range (one-sided 95%) leaves no room for a 10% miss of the claimed kind: under 1.10 for "too low",
+   over 0.90 for "too high". The claim is dropped as a reason.
+3. **Pass:** all of these hold. (a) The near end of the range is past 1.00, at one-sided 98.75%. (b) More than half the storm votes
+   are on the claimed side. Each claim storm has one vote, shared among its claim days; a day is held to the *median* other-flow day in the same band of
+   NBM's call, inches fell per inch called (set after review: snow reports are skewed, most days fall below an average even with no effect, so against
+   the average this check waved "too high" claims through and held "too low" ones back). (c) No winter that counts points the other way. (d) The less-used winters point the claimed way.
+   (e) NBM's own miss in that flow is at least 10%: 1.10 inches or more fell per inch called for "too low", 0.90 or less for "too high".
+   (f) At NBM 3"+, the index is not on the wrong side of 1.00, when it rests on 10+ claim storms and 10+ other-flow storms (set after review;
+   the call this is for is 6" to under 12", and most storms here are small). Under 10 of either it is not worked out and blocks nothing.
+   (g) A1 only: the cold comparison above. (h) J1 only: the alternative window above.
+4. **Different, but no use:** all hold but (e). NBM may run high at a site and merely less high in this flow; that is no reason to go above it.
+5. **Not shown:** anything else. No change. Never worded as "no effect".
+
+**Four claims together.** One in twenty is the usual allowance for a lucky pass. It is split four ways (5% ÷ 4 = 1.25% each) and stays split four
+ways however many turn out too thin. The page says claims tried, too thin and passed. A pass on one says nothing about the others.
+
+**What a pass allows: a proposal to Aybars, no more.** The proposal is that this flow (for A1, a cold northwest day) may be named as a reason to go above NBM (below it, for A3)
+at that site, under the card quoted above. No multiplier. The card would stay `expert`, with the result beside it; it
+could reach `working` only if it also meets `ROADMAP.md` §3's stricter winter bar (three winters of 10+ claim days from 3+ storms, none of *those* winters
+pointing the other way), which the page prints as yes or no. **Nothing in `playbook/` changes in this PR.**
+
+**The counts (Dec 22, all winters' wind in, before any score).** Mornings / storms at NBM 1"+; the test is 2022-23 on.
+| | 2021-22 (check only) | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Test |
+|---|---|---|---|---|---|---|
+| A1 claim | 9 / 8 | 7 / 5 | 11 / 8 | 10 / 9 | 3 / 3 | 31 / 25 |
+| A3 claim | 10 / 8 | 17 / 15 | 8 / 6 | 9 / 7 | 7 / 5 | 41 / 33 |
+| A1 and A3, other flow | 21 / 12 | 47 / 20 | 37 / 18 | 33 / 19 | 22 / 12 | 139 / 69 |
+| A1, cold other flow | 7 / 5 | 20 / 13 | 8 / 6 | 3 / 3 | 1 / 1 | 32 / 23 |
+| J1 claim | 19 / 13 | 27 / 17 | 27 / 14 | 23 / 14 | 24 / 12 | 101 / 57 |
+| J1 other flow | 37 / 20 | 50 / 19 | 32 / 17 | 34 / 15 | 29 / 16 | 145 / 67 |
+| J1 claim, 5 am window | 26 / 16 | 23 / 14 | 20 / 9 | 24 / 11 | 21 / 9 | 88 / 43 |
+| J1 other flow, 5 am window | 25 / 16 | 49 / 23 | 39 / 18 | 32 / 17 | 31 / 17 | 151 / 75 |
+| W1 claim | none | 4 / 4 | 7 / 7 | 4 / 2 | 0 / 0 | 15 / 13 |
+| W1 other flow | none | 47 / 31 | 37 / 20 | 41 / 21 | 30 / 22 | 155 / 94 |
+
+- **Too thin: W1 only** (13 storms of 20, one winter that counts of three, 4 less-used storms of 5). It stays in the count of four and waits for more winters. A1, A3 and J1 are scored.
+- **What can block:** A1's cold comparison can (23 storms of 20), but 13 of the 23 are from 2022-23, so it is mostly one winter's word. At 3"+ all three can:
+  claim storms A1 18, A3 22, J1 39; other-flow 59, 59, 42. J1's 5 am window has enough to confirm or block.
+- **The ladder's winter bar** (10+ claim days in three winters) is out of reach for A1 (two winters) and A3 (one). Only J1 can meet it.
+
+**How big a miss could be seen.** Tried on NBM's real calls and the real winds of these winters with *invented* reports, all rules above in force, 400 tries a case, at two guesses of
+how scattered reports are (less / more).
+| Passes, in 100 | No effect | A quarter (index 1.25; A3 0.80) | Half (1.50; A3 0.67) |
+|---|---|---|---|
+| A1 | 0.5 / 0.5 | 21 / 7 | 70 / 24 |
+| A3 | 0.5 / 2.2 | 32 / 15 | 73 / 39 |
+| J1 | 0 / 0 | 39 / 16 | 88 / 46 |
+
+- So "not shown" is likely for a real but modest effect. A3's 2.2 is over its 1.25 share, so a bare A3 pass deserves some doubt.
+- **A1 on cold alone:** if NBM ran low on every cold day in any direction and flow did nothing, A1 still passes 15 / 6 times in 100 at a 25% miss and 28 / 9 at 40%. That is why its wording is the package's.
+- **Storm check (b) with no effect** says yes in 47 to 49 of 100 for "too low" and 47 for "too high" on A1's days; 40 to 41 and 52 to 54 on A3's; 46 to 60 and 40 to 54 on J1's. About a coin toss either way: it stops a result
+  carried by a few storms, and the range (a) does most of the work.
+
+**Known weak spots.**
+- **Rendezvous Bowl:** snow only, no water, and its 24 hours are inferred (above), good to a few hours. The archive is also "not yet shown to be the same series as the 5AM-5AM
+  sheet" the live scorer reads (`rendezvous-bowl/README.md` on `research-data`): only three plot-days could be compared, and two differed by an inch. So a J1 result is about the archive's Bowl number.
+- **Winter Park:** its 5 am clock is assumed. In daylight time the 12z run misses the report's first hour, in all flows.
+- **700 mb is near or below the model's ground** at Jackson and the Divide, so the direction there is partly the model's guess. The wind is from GFS.
+- **It is the wind that happened, not the wind forecast.** Where a storm tracked differently than NBM thought, the wind and NBM's miss share a cause. In
+  use we would only have a forecast direction, so a pass is an upper bound on its worth the day before.
+- **A 24 h average hides a wind shift.** A front that turns southwest to northwest can average to west and land in neither claim, or in J1.
+- **NBM changed across winters** (v4.0 to v4.3 here, v5 in the briefs). The check by winter covers this partly; only live rows can settle it.
+- **Ratio or water?** Snow alone cannot say whether NBM missed the water or the fluff. Not asked here.
+- Small storms are most of the storms and few of the inches: the index leans on big ones, the storm count (b) guards against one storm carrying it, and (f) against the reverse.
+
+**Rejected.** Scoring a claim on NBM's miss alone (above). Picking days by what fell. Water at SNOTEL gauges (at
+Jackson and Winter Park they stand away from the stake). Trying nearby directions or temperatures after a look: any such change is a new claim needing new storms.
+
+**Private data.** Winter Park's record is read where `private/` is staged; the page holds counts and cell averages, no date and no day's amount.
+**Built in** `pipeline/flow_claims.py`: `counts` (no snow amount, ratio or error; it is never handed one) and `score`, which refuses without `--reviewed`
+and while a wind file is missing or short (under 95% of the season's hours, the fetch's own test; a short file is not kept, so a rerun asks again). The wind pull is a choice in `research-backtest.yml` ("flow-winds", 6 requests, resumable). Tests:
+`pipeline/test_flow_claims.py`, invented data only.
+**Order of work:** (1) this design and the code reviewed; (2) the wind pull, done Dec 22; (3) `counts` again, all winters, naming what is too thin, done
+Dec 22 (above); (4) `score --reviewed`, done Dec 22 at 4b522dd: A1 pass, A3 and J1 not shown, W1 too thin; (5) the reading, done Dec 22: `research/backtest.md`, "Four flow claims".
+
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
    step on `research-data`, `extraction-sample/RESULT.md`); the Hours fill, which mostly failed
@@ -1512,3 +1672,4 @@ list returns one outcome for every combination of passes, and a look 1 pass is n
 5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
 7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).
+8. Done Dec 22: §12's four flow claims (`research/backtest.md`, "Four flow claims"); its proposals wait for Aybars.

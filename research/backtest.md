@@ -2784,6 +2784,83 @@ Steamboat. All nights together, a description: 35/17 [35/17] for the average, 30
    Basin and Copper beside it. Never a rule. It joins the Alta and Steamboat shadow line already proposed (same-time section).
 2. **No brief says HRRR, or the average, beats NBM.** The standing line holds.
 
+## Four flow claims (PLAN §12; Dec 22 2026)
+
+**For Aybars:** one of the four held up. **On cold northwest days at Alta (-10 C or colder at 700 mb), the older NBM called far too little snow.** On 31 such mornings (25 storms, four winters)
+1.82" fell at the Collins stake for every inch NBM called; on other-flow days 0.85" did. The playbook already says to lean high there, on storms picked by hand; this is
+the first check on every such day NBM gave 1" or more, not only the memorable ones. Two cautions. We sorted days by the wind that *happened*, and you would only have a wind
+*forecast*. And the gap is the day's: over whole storms it shrinks to 1.15" per inch called. Whether the cold or the wind direction does it is not separated. If you agree (proposal 1), it could be
+a named reason to go above NBM there, never a number to multiply by. **Nothing in a brief changes today.**
+The southwest claim at Alta and the west claim at Jackson were not shown. Winter Park had too few storms to say.
+
+**What was asked (Aybars, Dec 22).** Forecasters say certain spots beat the models in certain winds. In the claimed wind, does NBM miss by *more than it does at
+the same place in other winds*? Rules fixed at 4b522dd before any score (PR 135). Tables: `research-data` `flow-claims/results.md` (0e4eabb), rerun once, identical. The **index** is what fell
+divided by what would have fallen had NBM missed as it does on other-flow days with a similar call; 1.00 means the wind made no difference.
+Claims tried 4, too thin 1, passed 1.
+
+| Claim (24 h 700 mb wind) | Days / storms | Index, end of range that had to clear 1.00 | Fell per inch NBM called: here, other flows | Result |
+|---|---|---|---|---|
+| **A1** Alta, 280 to 340 deg and -10 C or colder: NBM too low | 31 / 25 | **2.07**, 1.58 | 1.82, 0.85 | **Pass** |
+| **A3** Alta, 235 to 260 deg: NBM too high | 41 / 33 | 1.01, 1.29 | 0.88, 0.85 | Not shown |
+| **J1** Jackson's Rendezvous Bowl, 250 to 280 deg: NBM too low | 101 / 57 | 1.07, 0.89 | 1.21, 1.15 | Not shown |
+| **W1** Winter Park, 300 to 350 deg: NBM too low | 15 / 13 | not worked out | not worked out | Too thin |
+
+- **A1** passes every check, each counting winter included (2.97, 1.26, 2.59). It is about cold northwest days as a package: whether the cold or the direction does it
+  is not separated. It misses the ladder's winter bar (`ROADMAP.md` §3), so under §3 it is a description, not a finding.
+- **A3:** the claim was not shown. The range on the index runs from 0.82 to 1.29, so a modest effect either way is still possible.
+- **J1:** it leans the claimed way, but not at NBM 3"+ (0.99), and one winter goes against it (0.80). NBM also ran low at the Bowl on the other-flow days taken together (1.15" per inch called), though not in every direction.
+- **W1:** 13 storms of the 20 needed. It waits for more winters.
+
+### Trying to break A1
+Descriptions, written after the result: they can weaken it, never strengthen it. `flow_claims.py stress`; tables in `flow-claims/stress.md`. Same days unless stated.
+
+| Question | What the days show | What it does to the reading |
+|---|---|---|
+| Are the rows right? | Six claim mornings added up by hand from the raw files: report row, NBM run, 24 hours and wind all match | Stands |
+| Is NBM only a day off? | No sign: it did not over-call the day before (1.07" fell per inch) or the day after (1.76"). Day plus both neighbours: index 1.56. Whole storms: 1.35 (1.15" per inch against 0.87") | **Weakens the size.** The day's figure is not the storm's |
+| Water or fluff? | Both, mostly water. Water per inch called 1.54 (index 1.66). The snow was also lighter than NBM had it: 17 to 1 against 14.5 | Stands |
+| Is it only the stake? | No. Against NBM's usual water miss, two nearby gauges also caught more: index 2.14 (Atwater), 1.44 (Snowbird) | Stands |
+| One storm or winter? | Any one storm out: 1.95 to 2.24. Any one winter out: 1.86 to 2.57. But in 2023-24 it was 1.26, no better than cold days in other winds (1.25) | Stands; the size varies |
+| The storms that wrote the card? | Without the cited cases' storms: 1.92 (25 days, 20 storms) | Stands |
+| Size of the call? | Against the 10 other-flow days with the nearest call: 1.87. By call: 3.32 at 1 to 3", 2.70 at 3 to 6", 1.60 at 6 to 12" (9 days), 1.86 at 12"+ (7 days) | **Weakens the size** where the card is used: 1.51" per inch at 6 to 12" |
+| Cold alone? | Part of it. Cold days in other winds: 1.36 (32 days, 23 storms). A1's index is 1.53 times that, but most of those cold days are 2022-23's | Not separated |
+
+**Northwest days warmer than -10 C** (40 days, 34 storms) behave like other winds on snow: index 1.03. On water they look like the claim: 1.37 at the stake, 1.79 and
+1.38 at the gauges. So in these days the missed water goes with the northwest wind, and the extra fluff with the cold. That is an idea from this look, not a
+result; testing it needs new storms. **So this test gives no support for going above NBM's snow on northwest wind alone.**
+
+### What could still be wrong
+- **The wind is what happened.** The day before, some days forecast cold and northwest will turn out otherwise, and some that turn cold and northwest will not have been forecast. The gain in
+  use is therefore smaller, by an amount not measured here. If a quarter of the flagged days turned out to be ordinary ones, 1.82" would be about 1.58" (arithmetic, not data).
+  Where NBM had the storm's track wrong, the wind and the miss also share a cause.
+- **The size is likely flattering.** With this few storms a modest true effect would rarely have passed (§12's power table), so results that pass tend to come out too big.
+- **NBM is now v5.** All of this is v4.0 to v4.3. Only this winter's days can show whether v5 still misses.
+- **One stake.** Not Snowbird's, not Brighton's.
+
+### This season so far (an illustration, not evidence)
+NBM is v5 here and read for the 24 h to 6 am, two hours off the stake's day. Winds are from the newest ECMWF and GEFS runs we saved, not the test's archive.
+Only days with NBM at 1"+ count. The Dec 11 to 14 storm also helped write the playbook card. NBM calls saved before Dec 11 are not in the repo, so the November and early December storms can't be read.
+
+| Report morning | Wind | NBM's call | Our call | Fell at Collins |
+|---|---|---|---|---|
+| Dec 12 | On the line: 279 to 287 deg, -10.5 C | 4.3", saved only with the storm under way | 9 to 14" (range 5 to 20") for the storm through Sat evening | 8" |
+| **Dec 13** | Qualifies: about -16 C | 4.1" (saved the afternoon of Dec 11; the 06z Dec 12 run was not saved) | same storm call | **10"** |
+| **Dec 14** | Qualifies: about -13 C | 1.8" (06z Dec 13) | 1 to 3" that morning, 2 to 5" by evening | **5"** |
+| Dec 16 | Just too warm: about -9.5 C | 1.9" | 1 to 3" | 7" |
+| Dec 22 | On the line: about 277 to 290 deg depending on how the winds are filled in, -11 C | 7.8" (06z Dec 21) | 10 to 30", most likely 16", for Dec 22 and 23 together | Not in the repo yet |
+| **Dec 23** | **Forecast to qualify clearly: about -17 C** | 6.2" (06z Dec 22) | same call | Falls tonight |
+
+A1 would have said "go above NBM" on Dec 13 and 14, and more fell both times. Our storm call was already above it, because of the playbook card; on Dec 13 it would have argued for raising the
+morning's 1 to 3" sooner. On Dec 16 it would have stayed silent and missed 7". **Dec 23 is the first day it can be named before the snow falls.**
+
+### Proposals (Aybars decides; no playbook file is changed)
+1. **Let a cold northwest day at Alta count as a named reason to go above NBM:** forecast 700 mb wind from 280 to 340 deg and -10 C or colder over the report's 24 h. No multiplier. One
+   line of evidence on the existing card ("Cold NW flow, Little Cottonwood"), which stays `trusted` on its cases; this pass cannot raise any card.
+2. **Log it before the snow falls, from now on:** on each Alta morning with NBM at 1"+, the forecast wind and temperature beside NBM's call. That tests the forecast wind and v5
+   together, the two things this could not. Read at the April review, as a description.
+3. **No change for A3 or J1; W1 waits.** Neither "not shown" is evidence against a card, and neither is a reason to leave NBM.
+4. **For the next round of claims:** "NBM misses water at Alta in northwest wind at any temperature" goes on the list, judged on storms after today only.
+
 ## Measured nights at Alta: every night of two winters against the 4 am board (PLAN §10, "Measured nights at Alta"; Dec 22 2026)
 
 **Outcome 3: "No winner, but a lean". HRRR runs about 2" low on Alta's bigger nights; nobody is shown to be nearer than NBM.** Seen in two
