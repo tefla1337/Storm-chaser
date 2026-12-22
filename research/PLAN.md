@@ -1305,6 +1305,14 @@ quiet days, Colorado pool 3"+) read HRRR / NBM 15/23 [17/22] and average / NBM 1
      asked for (the reviewer's count, nearest cell), so a modest edge is unlikely to show.
   The page also prints what a first match hides: under "the average closer", whether N* passed against H*; a pass refused
   by the D guard counts as no pass and is listed.
+- **A check on D at Alta, a description (added Dec 22 2026, before any storm-night result was read; suggested by the thread
+  that read the source).** The Collins board is also measured at 4 pm and 4 am MST (04 and 16 LST rows, "12 hr Snow (in.)", Oct 1999
+  to Apr 2024; University of Utah, hive.utah.edu/records/280qy-4ee96 and 6hdjr-stw17, CC BY-NC, cite it). The 04 row of the
+  report morning is the overnight snow itself, no D needed. It meets our 00z pair in 2022-23 and 2023-24 only: under the
+  three-season rule, so never a reading. On those storm nights at Collins, 3"+ and 6"+ overnight cuts: O_H, O_N and their
+  average against the 4 am board (each plus NBM's 18z f06 hour, 23Z to 00Z, which the board holds and no 00z run does),
+  beside the same rows scored with D against the 24 h report. The page says whether D changes which member holds more block
+  votes. Built after the main run; its result changes no outcome.
 - **What it cannot say.** On the real evening he would have the resort's own report of the day so far, which is
   better than D; none is in the archive. So this tests the overnight number, not the total a skier would work out that
   evening. Limits of the rerun carry over (same storms, NBM v4.x, private headline reports, low power).
