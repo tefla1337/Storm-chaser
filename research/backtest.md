@@ -598,7 +598,7 @@ The scorer still prints the retired two-span bar (before 2025–26, then 2025–
   [29/34]; Collins stake 108/98 [100/98] and 43/33 [39/32]. In none of the 12 cells where a finding is allowed (Table E1), nor
   at the five assumed-clock resorts, is the pooled test met at either cell, and the seasons split (Colorado pool, all days:
   eve ahead in three seasons, first24 in three). That is not a test that the two runs are equal: on 3"+ days eve's median miss
-  is the smaller in 11 of the 12 series-cells (Colorado pool 1.68" against 2.04" [1.75", 1.93"]; mine) and the votes do not follow it.
+  is the smaller in 11 of the 12 series-cells (Colorado pool 1.7" against 2.0" [1.8", 1.9"]; mine) and the votes do not follow it.
 - **Against the run 30 h older the 11 am run was closer at Jackson and the Colorado resorts, and against the run 18 h older
   at Copper and in the Colorado pool, not at Jackson: it reaches §3's bar in 7 of the other 24 cells under either reading of
   the bar, and in 5 more under the reading Aybars chose on Dec 17 with these results in view (all six seasons together)** *(finding by my recount; Table E2)*. Against the run
@@ -609,8 +609,8 @@ The scorer still prints the retired two-span bar (before 2025–26, then 2025–
 - **At the Collins stake nothing is established against any of the three runs** *(description)*: nearest to it is long over
   all days, 116/90, P=0.08 [113/86, 0.065], n=693; on 3"+ days 50/39 [45/35], n=96 [90].
 - **"Closer" cannot be separated from "says less".** Eve forecast less snow than every older run in all 66 printed comparisons
-  (mean −0.1" to −0.4" over every morning, scorer). On quiet 3"+ days in the Colorado pool: eve 4.43", long 5.40", reported
-  3.65" (n=269; mine) [4.17", 5.12", 3.89", n=236]. Where HRRR's number runs high, the run that says less lands closer for that
+  (mean −0.1" to −0.4" over every morning, scorer). On quiet 3"+ days in the Colorado pool: eve 4.4", long 5.4", reported
+  3.7" (n=269; mine) [4.2", 5.1", 3.9", n=236]. Where HRRR's number runs high, the run that says less lands closer for that
   reason alone. Against that reading: at the Collins stake, where HRRR runs low, eve's mean error is the worse (−1.60" against
   −0.55" on 3"+ days, long) and the votes still lean to eve (50/39, not established). Neither settles it.
 - **The test covers about a third of the big mornings.** Of mornings that reported 6"+, the quiet ones are 16 of 42 at
@@ -2269,7 +2269,7 @@ lead 1 B6, 0.7 [0.6, 0.8] (32, 17).
 - **§9's own prior ("the published prior leans [to outcome 1] at lead 1"):** it held at lead 1 (no low; one high).
   Outcome 2 came from lead 2, which the prior did not speak to beyond the pooled 1.1.
 - **formula-v1's F0 table:** reproduced exactly (bound 1: all six row and block counts, the "Rows left out" table,
-  and 0.9). No rewording.
+  and 0.9; matched before rounding). No rewording.
 
 ### Proposals (nothing edited outside this page, `TODO.md` and `IMPROVE.md`)
 1. **No change to any brief, range, odds line or rule card.** Bears on every 6"+ call: none moves on this reading.
