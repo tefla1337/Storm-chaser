@@ -8,15 +8,17 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
 
 - Window: snow from 12Z (5 am MST) the day before FIRST to 12Z on LAST, nws_rows.needed's edges; one part per morning.
 - Run: the newest saved one that holds both ends and gives at least one family a figure. A newer one passed over is named
-  with its reason. Older than STALE_H: marked STALE; older than MAX_AGE_H: refused.
+  with its reason. Older than STALE_H: marked STALE; older than MAX_AGE_H: refused. Only runs already read are seen: once
+  the next one should have posted (12 h later, POST_H after its start), a line says it may be up, unread. No fetch of it.
 - Earlier runs: the same totals from each saved run back to the first at least 24 h older, so a change since yesterday
-  compares the same mornings.
+  compares the same mornings. A change is printed only when neither total is a range; otherwise both are, without one.
 - A step counts only if utah_fam_read.plausible passes it, as in the scorer (at Alta, against the same run's text page).
   A step with no reading gives that family no figure for a window that needs it. Nothing is interpolated.
 - Overlap (the lines hide each other and both families carry the visible line's value). One line is visible, so if one
   family's own readings rule the value out, it is the other's own. A family whose line may be the hidden one is within T px
-  of the value, not below its own earlier readings and not above its own later ones (a running total can't fall). It gets
-  the value, moved to the nearest end of that range if outside it, and the total prints with the range it can have.
+  of the value, not below its own earlier readings and not above its own later ones (a running total can't fall). Its
+  total prints as the range that allows, with no single figure: nothing here says where in the range the line is. When both
+  families' totals are ranges that overlap, the brief line says they can't be told apart.
   (Dec 22 2026, 112 saved readings: the clear readings ruled the shared value out at 117 steps, each time for ECMWF, never
   GEFS, by at most 11.5 px where T is 15.)
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
@@ -37,6 +39,7 @@ import utah_fam_read as uf  # noqa: E402
 NAMES = {"ecmwf": "European", "gefs": "American"}
 STALE_H = 30      # a daily 00z run is 17 h old at the morning scan and 24 h at the afternoon look
 MAX_AGE_H = 48
+POST_H = 11       # a run's pictures normally post 11-12 h after its start, sometimes 16 (plumes publish-times.csv, Dec 2026)
 MST = dt.timezone(dt.timedelta(hours=-7))
 CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
 
@@ -62,9 +65,9 @@ def fetch(name, day, into):
 
 
 def edge(j, chk, f, t):
-    """(value, least, most) of family f's running total at t (header, Overlap); ValueError if it has none."""
+    """(least, most) of family f's running total at t (header, Overlap); ValueError if it has none."""
     if t == run_time(j["run"]):
-        return 0.0, 0.0, 0.0
+        return 0.0, 0.0
     key, o = f"{t:%Y-%m-%dT%H:%MZ}", next(x for x in NAMES if x != f)
     i = j["times"].index(key)
     v, ok, why = j[f][i], chk[f][key][0] is not None, chk[f][key][1]
@@ -72,18 +75,21 @@ def edge(j, chk, f, t):
     if not ok and not (shared and why.startswith(CONTRADICTED)):
         raise ValueError(f"no reading at {clock(t)} ({why})")
     if not shared or (ok and chk[o][key][0] is None and chk[o][key][1].startswith(CONTRADICTED)):
-        return v, v, v
+        return v, v
     own = [(n, chk[f][k][0]) for n, k in enumerate(j["times"]) if j["flags"][f][n] != "overlap" and chk[f][k][0] is not None]
     off = max(j["T"].values()) * j["in_per_px"]
     lo, hi = max([0.0, v - off] + [x for n, x in own if n < i]), min([v + off] + [x for n, x in own if n > i])
     if lo > hi + uf.TOL_PX * j["in_per_px"]:
         raise ValueError(f"the two lines hide each other at {clock(t)} and its own readings either side disagree")
-    lo = min(lo, hi)
-    return min(max(v, lo), hi), lo, hi
+    return min(lo, hi), hi
 
 
 def change(a, b):
-    return tuple(max(0.0, x) for x in (b[0] - a[0], b[1] - a[2], b[2] - a[1]))
+    return max(0.0, b[0] - a[1]), max(0.0, b[1] - a[0])
+
+
+def ranged(x):
+    return f"{x[0]:.1f}" != f"{x[1]:.1f}"
 
 
 def read_run(runs, site, run, ends):
@@ -120,16 +126,16 @@ def read_run(runs, site, run, ends):
         if bad:
             out[f] = {"why": str(bad[0])}
             continue
-        hid = [t for t, x in ((ends[0], got[0]), (ends[-1], got[-1])) if x[1] < x[2]]
-        note = ""
+        hid = [t for t, x in ((ends[0], got[0]), (ends[-1], got[-1])) if x[0] < x[1]]
+        total, note = change(got[0], got[-1]), ""
         if hid:
-            # what subtracting the two printed readings by hand gives: named when the clear readings rule it out
+            # what subtracting the two printed readings by hand gives: named when it is outside the range
             raw = [0.0 if t == t0 else j[f][j["times"].index(f"{t:%Y-%m-%dT%H:%MZ}")] for t in (ends[0], ends[-1])]
-            total, plain = change(got[0], got[-1]), raw[1] - raw[0]
-            note = f'the two lines hide each other at {" and ".join(map(clock, hid))}: could be {total[1]:.1f} to {total[2]:.1f}"'
-            if abs(plain - total[0]) >= 0.05:
+            plain = raw[1] - raw[0]
+            note = f'the two lines hide each other at {" and ".join(map(clock, hid))}'
+            if not round(total[0], 1) <= round(plain, 1) <= round(total[1], 1):
                 note += f'. The bare subtraction, {plain:.1f}", is ruled out by its own clear readings'
-        out[f] = {"total": change(got[0], got[-1]), "note": note,
+        out[f] = {"total": total, "note": note,
                   "days": [None if isinstance(a, ValueError) or isinstance(b, ValueError) else change(a, b)
                            for a, b in zip(got, got[1:])]}
     if all("why" in out[f] for f in NAMES):
@@ -138,15 +144,34 @@ def read_run(runs, site, run, ends):
 
 
 def span(x):
-    return f'{x[0]:.1f}"' + (f" ({x[1]:.1f} to {x[2]:.1f})" if x[2] - x[1] >= 0.05 else "")
+    return f'{x[0]:.1f} to {x[1]:.1f}"' if ranged(x) else f'{x[0]:.1f}"'
 
 
-def plain(r):
-    """A family's amount in the brief's words: whole inches from 3" up, with the range when it is half an inch wide or more."""
+def words(r):
+    """A family's amount in the brief's words: whole inches from 3" up; a range where the lines hide each other
+    (to the tenth when whole inches would hide it)."""
     if "why" in r:
         return "no figure"
-    v, lo, hi = ((f"{x:.0f}" if r["total"][0] >= 3 else f"{x:.1f}") for x in r["total"])
-    return f'about {v}" ({lo} to {hi})' if r["total"][2] - r["total"][1] >= 0.5 and lo != hi else f'{v}"'
+    lo, hi = (f"{x:.0f}" if r["total"][0] >= 3 else f"{x:.1f}" for x in r["total"])
+    return f'{lo} to {hi}"' if lo != hi else span(r["total"]) if ranged(r["total"]) else f'{lo}"'
+
+
+def brief(r):
+    text, (e, g) = f"European ensemble {words(r['ecmwf'])}, American {words(r['gefs'])}", (r[f].get("total") for f in NAMES)
+    if e and g and ranged(e) and ranged(g) and round(max(e[0], g[0]), 1) < round(min(e[1], g[1]), 1):
+        text += "; the two lines overlap, so the families can't be told apart"
+    return text
+
+
+def versus(old, new):
+    """An earlier run's total beside the used run's, with the change only when neither is a range."""
+    if "why" in old:
+        return "no figure"
+    if "why" in new:
+        return span(old["total"])
+    if ranged(old["total"]) or ranged(new["total"]):
+        return f"{span(old['total'])}, now {span(new['total'])} (a range: no change in inches can be read)"
+    return f"{span(old['total'])}, now {new['total'][0] - old['total'][0]:+.1f}"
 
 
 def report(runs, site, first, last, now):
@@ -178,6 +203,10 @@ def report(runs, site, first, last, now):
                 stale = f"STALE, {age:.0f} h old" if age > STALE_H else f"started {age:.0f} h ago"
                 lines += [*("  NOT THE NEWEST RUN: " + x for x in passed),
                           f"  run {label} ({stale}); grid point {pt}; 1 px = {r['j']['in_per_px']:.2f}\""]
+                nxt = run_time(max(saved)) + dt.timedelta(hours=12)
+                if now - nxt >= dt.timedelta(hours=POST_H):
+                    lines.append(f"  A NEWER RUN MAY BE UP: {nxt:%Hz %a %-m/%-d} should have posted on `plumes` but is not read yet; "
+                                 "these figures are not from its picture")
                 for f, n in NAMES.items():
                     if "why" in r[f]:
                         lines.append(f"  {n}: NO FIGURE, {r[f]['why']}")
@@ -186,13 +215,10 @@ def report(runs, site, first, last, now):
                                      for t, d in zip(ends[1:], r[f]["days"]))
                     lines.append(f"  {n}: {span(r[f]['total'])}. By report morning: {days}"
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
-                lines.append(f"  For the brief: European ensemble {plain(r['ecmwf'])}, American {plain(r['gefs'])}"
-                             f" ({label} run{', STALE' if age > STALE_H else ''}).")
+                lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
                 lines.append("  Same mornings, earlier runs:")
                 continue
-            lines.append(f"    {label}: " + ", ".join(
-                f"{n} " + ("no figure" if "why" in r[f] else span(r[f]["total"]) + (
-                    "" if "why" in used[f] else f", now {used[f]['total'][0] - r[f]['total'][0]:+.1f}")) for f, n in NAMES.items())
+            lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
                 + ("" if pt == at else f"; read at another point ({pt})"))
         if used and t_used - run_time(run) >= dt.timedelta(hours=24):
             break

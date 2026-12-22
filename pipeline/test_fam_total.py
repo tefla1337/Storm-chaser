@@ -67,9 +67,9 @@ def test_overlap_at_the_start_prints_the_possible_error():
     ec, ge = [8.2] * 5 + [9] + [11] * 7 + [14] * 3, [8] * 5 + [9] + [12] * 7 + [20] * 3
     code, out, _ = run(saved("2026122200", ec, ge, shared=[5]))
     assert code == 0
-    assert 'European: 5.0" (3.5 to 5.8)' in out and 'American: 11.0" (9.5 to 12.0)' in out, out
-    assert 'the two lines hide each other at Wed 12/23 5 am: could be 3.5 to 5.8"\n' in out, out
-    assert 'European ensemble about 5" (4 to 6), American about 11" (10 to 12)' in out, out
+    assert 'European: 3.5 to 5.8". By report morning: Thu 12/24 0.5 to 2.8", Fri 12/25 3.0"\n' in out, out
+    assert 'American: 9.5 to 12.0"' in out and "the two lines hide each other at Wed 12/23 5 am\n" in out, out
+    assert 'European ensemble 4 to 6", American 10 to 12" (00z' in out, "ranges apart: the families can be told apart\n" + out
 
 
 def test_overlap_ruled_out_by_its_own_later_reading():
@@ -77,8 +77,41 @@ def test_overlap_ruled_out_by_its_own_later_reading():
     ec, ge = [9] * 6 + [8.2] + [11] * 6 + [14] * 3, [9] * 6 + [10] + [12] * 6 + [20] * 3
     code, out, _ = run(saved("2026122200", ec, ge, shared=range(6)))
     assert code == 0
-    assert 'European: 5.8" (5.8 to 6.5)' in out and 'The bare subtraction, 5.0", is ruled out' in out, out
+    assert 'European: 5.8 to 6.5"' in out and 'European ensemble 5.8 to 6.5", American' in out, out
+    assert 'The bare subtraction, 5.0", is ruled out' in out, out
     assert 'American: 11.0". By' in out, "the visible line is its own, so no range\n" + out
+
+
+def test_the_bare_subtraction_is_only_ruled_out_outside_the_range():
+    # Jackson Dec 13 2026's shape: both ends moved by clear readings, and 14.0 - 9.0 = 5.0 still lies inside the range
+    ec, ge = [9] * 6 + [8.2] + [11] * 6 + [14, 13.4, 13.4], [9] * 6 + [10] + [12] * 6 + [14, 20, 20]
+    j = saved("2026122200", ec, ge, shared=[*range(6), 13])
+    out = run(j)[1]
+    assert 'European: 4.3 to 5.9"' in out and "hide each other at Wed 12/23 5 am and Fri 12/25 5 am" in out, out
+    assert "ruled out" not in out, out
+
+
+def test_both_families_on_the_shared_value_is_not_agreement():
+    ec, ge = [9] * 14 + [14] * 2, [9] * 14 + [20] * 2      # neither has a clear reading before the window's end
+    out = run(saved("2026122200", ec, ge, shared=range(14)))[1]
+    assert 'European ensemble 0.0 to 3.0", American 0.0 to 3.0"; the two lines overlap, so the families can\'t be told apart (00z' in out, out
+
+
+def test_no_change_is_printed_when_either_side_is_a_range():
+    old = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22])
+    hid = saved("2026122200", [9] * 6 + [8.2] + [11] * 6 + [14] * 3, [9] * 6 + [10] + [12] * 6 + [20] * 3, shared=range(6))
+    out = run(hid, old)[1]
+    assert '00z Mon 12/21: European 5.0", now 5.8 to 6.5" (a range: no change in inches can be read), American 10.0", now +1.0' in out, out
+    old = saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*EC, 22, 22], shared=[9])      # hidden in the older run instead
+    out = run(saved("2026122200"), old)[1]
+    assert '00z Mon 12/21: European 4.0 to 6.0", now 7.0" (a range' in out, out
+
+
+def test_a_newer_run_that_should_be_up_is_named():
+    j = saved("2026122200")
+    assert "NEWER RUN MAY" not in run(j)[1], "17 h, the morning scan"
+    out = run(j, now=dt.datetime(2026, 12, 23, 0, 17, tzinfo=dt.timezone.utc))[1]      # 17:17 MT, the afternoon look
+    assert "A NEWER RUN MAY BE UP: 12z Tue 12/22 should have posted" in out, out
 
 
 def test_overlap_that_contradicts_both_sides_is_refused():
