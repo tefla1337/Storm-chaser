@@ -33,10 +33,11 @@ def git(*args):
     return r.stdout if r.returncode == 0 else None
 
 
-def snaps_from_origin(issued):
-    """[(stem, data)] for the stored fetches named on issued-1 or issued (UTC), from origin's flow branch."""
+def snaps_from_origin(issued, lane="nbm"):
+    """[(stem, data)] for the stored fetches named on issued-1 or issued (UTC), from origin's flow branch. nws_rows.py
+    reads runs/nws/ with lane="nws"."""
     git("fetch", "-q", "--depth", "1", "origin", "+flow:refs/remotes/origin/flow")
-    names = (git("ls-tree", "--name-only", "refs/remotes/origin/flow", "runs/nbm/") or "").split()
+    names = (git("ls-tree", "--name-only", "refs/remotes/origin/flow", f"runs/{lane}/") or "").split()
     days = {(issued - dt.timedelta(1)).strftime("%Y%m%d"), issued.strftime("%Y%m%d")}
     out = []
     for p in names:
@@ -49,10 +50,10 @@ def snaps_from_origin(issued):
     return out
 
 
-def snaps_from_dir(flow, issued):
+def snaps_from_dir(flow, issued, lane="nbm"):
     days = {(issued - dt.timedelta(1)).strftime("%Y%m%d"), issued.strftime("%Y%m%d")}
     out = []
-    for f in sorted((flow / "runs" / "nbm").glob("*.json")):
+    for f in sorted((flow / "runs" / lane).glob("*.json")):
         if f.stem[:8] in days:
             try:
                 out.append((f.stem, json.loads(f.read_text())))
