@@ -1,0 +1,341 @@
+"""Check that a brief and its rows are complete before the commit (Aybars, Dec 21 2026; pipeline/SCAN.md Write step 7).
+
+Usage: python3 pipeline/brief_check.py --issued YYYY-MM-DD [--afternoon] [--main MAIN]
+Reads the repo's files only: no network, writes nothing. Prints one line per problem and exits 1, or says all passed and
+exits 0. "MISS" = a step was skipped or doesn't match. "CHECK BY HAND" = the files can't settle it, so a person or the scan
+must look; it is never counted as a pass. It says nothing about whether a forecast is right, and never blocks a brief.
+
+Morning (rows whose `writer` ends "/afternoon" that day are ignored): sections, a "Days" line per region, footer lines and
+the picture; each amount's band and odds as band_score.py makes them, and no ranged amount without a row; a decisions.csv
+call behind each GO, WATCH or SKIP in "On the radar"; a system-day row where Write step 4 asks for one; `nws` rows; TODO's
+verify line and a live/ file for open calls; the radar.md line; inputs.json; at a GO, an avalanche and a road line;
+"Blend" where NBM is meant; yesterday's afternoon update (daily through PRACTICE_END). --afternoon checks the update.
+"""
+import argparse
+import csv
+import datetime as dt
+import pathlib
+import re
+import sys
+from collections import Counter
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import band_score as bs  # noqa: E402
+import score_forecasts as sf  # noqa: E402
+from brief_visual import NAMES, is_pm  # noqa: E402
+
+PRACTICE_END = dt.date(2027, 1, 3)
+SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
+REGIONS = ("Colorado", "Utah", "Jackson")
+FOOTER = ("Afternoon look:", "Short-range check:", "Data gaps", "Read today:", "Moved the call:", "Inputs as issued:")
+CALL = re.compile(r"\b(GO|WATCH|SKIP)\b")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MON = "(" + "|".join(MONTHS) + r")[a-z]*\.? "
+DATES = re.compile(rf"(?:{MON}(\d+)|(\d+)/(\d+))(?:\s*[–-]\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(?:(?:{MON})?(\d+)(?![\d/])|(\d+)/(\d+)))?")
+RATING = r"\b(?:low|moderate|considerable|high|extreme|no rating|unavailable)\b"
+CENTER = {"Colorado": "CAIC", "Utah": "UAC", "Jackson": "Bridger-Teton|BTAC"}
+
+
+def norm(s):
+    s = re.sub(r"\(est\.,[^)]*\)", "(est.)", s.replace("*", ""))   # "Odds (est., Tue + Wed combined)" is the same odds
+    return re.sub(r"\s+", " ", s)
+
+
+def sections(text):
+    """{heading: body} of the ## sections."""
+    parts = re.split(r"(?m)^## +(.+)$", text)
+    return dict(zip([h.strip() for h in parts[1::2]], parts[2::2]))
+
+
+def body(secs, name):
+    return next((b for h, b in secs.items() if h.startswith(name)), None)
+
+
+def blocks(text):
+    """Paragraphs and top-level bullets, each with its nested lines."""
+    return [b for b in re.split(r"\n\s*\n|\n(?=- )", text) if b.strip()]
+
+
+def regions_in(text):
+    names = {r: [r] for r in REGIONS}
+    for site, name in NAMES.items():
+        names[sf.SLICE_REGION[site]].append(name)
+    return [r for r in REGIONS if any(re.search(rf"\b{re.escape(n)}\b", text) for n in names[r])]
+
+
+def days_of(text, issued):
+    """The days named by the one date or date range in text, or None when there isn't exactly one."""
+    found = list(DATES.finditer(text))
+    if len(found) != 1:
+        return None
+    m1, d1, mm1, dd1, m2, d2, mm2, dd2 = found[0].groups()
+    a = (MONTHS.index(m1) + 1, int(d1)) if m1 else (int(mm1), int(dd1))
+    b = (int(mm2), int(dd2)) if mm2 else (MONTHS.index(m2) + 1 if m2 else a[0], int(d2)) if d2 else a
+    try:
+        a, b = (dt.date(issued.year + (m < issued.month - 6), m, x) for m, x in (a, b))
+    except ValueError:
+        return None
+    return [a + dt.timedelta(n) for n in range((b - a).days + 1)] or None
+
+
+class Check:
+    def __init__(self, main, issued, pm):
+        self.main, self.issued, self.pm, self.out = pathlib.Path(main), dt.date.fromisoformat(issued), pm, []
+        self.day = issued
+        text = self.brief(self.issued)
+        if text is None:
+            raise FileNotFoundError(f"live/briefs/{issued}.md")
+        self.morning, _, self.update = text.partition("\n## Afternoon update")
+        self.text = self.update if pm else self.morning
+        self.secs = sections(self.morning.split("\n---")[0])
+        self.gaps = next((x for x in self.morning.split("·") if "Data gaps" in x), "")
+        rows = [r for r in bs.read_forecasts(main) if (r.get("issued") or "").strip() == issued and (pm or not is_pm(r))]
+        self.rows = list({sf.call_key(r): r for r in rows if sf.source_of(r) in ("system", sf.DAY_SOURCE)}.values())
+        self.all_rows = rows
+        with (self.main / "live" / "decisions.csv").open(encoding="utf-8") as fh:
+            log = list(csv.DictReader(x for x in fh if x.strip() and not x.startswith("#")))
+        log = [c for c in log if c["kind"] == "call" and c["issued"] <= issued
+               and (pm or c["issued"] < issued or not is_pm(c))]
+        self.log = sorted(log, key=lambda c: (c["issued"], c["time"]))   # stable: the later line wins a tie
+
+    def brief(self, day):
+        p = self.main / "live" / "briefs" / f"{day}.md"
+        return p.read_text(encoding="utf-8") if p.exists() else None
+
+    def miss(self, s):
+        self.out.append("MISS: " + s)
+
+    def hand(self, s):
+        self.out.append("CHECK BY HAND: " + s)
+
+    def standing(self, region, day):
+        """The region's newest call row covering a ski day, or None."""
+        return next((c for c in reversed(self.log) if c["region"] == region
+                     and c["ski_from"] <= day.isoformat() <= c["ski_to"]), None)
+
+    def ahead(self, region):
+        """The region's standing calls from today on, one per row."""
+        out = []
+        for n in range(15):
+            c = self.standing(region, self.issued + dt.timedelta(n))
+            if c and c not in out:
+                out.append(c)
+        return out
+
+    # ------------------------------------------------------------ the checks
+    def layout(self):
+        if self.pm:
+            if not self.update:
+                self.miss('no "## Afternoon update" section')
+        else:
+            for name in SECTIONS:
+                if body(self.secs, name) is None:
+                    self.miss(f'no "## {name}" section')
+            for name in REGIONS:
+                if not re.search(r"(?m)^[-* ]*Days\b[^:\n]*:", body(self.secs, name) or ""):
+                    self.miss(f'{name}: no "Days:" line (best and avoid days)')
+            for name in FOOTER:
+                if name not in self.morning:
+                    self.miss(f'footer: no "{name.rstrip(":")}"')
+        if f"/live/briefs/{self.day}.md" not in self.text:
+            self.miss("no GitHub link to the brief")
+        stem = self.day + ("-pm" if self.pm else "")
+        if bs.system_ranged(self.rows) and not (f'srcset="{stem}.dark.svg"' in self.text and all(
+                (self.main / "live" / "briefs" / f"{stem}.{t}.svg").exists() for t in ("light", "dark"))):
+            self.miss("the picture line or its two .svg files are missing (brief_visual.py)")
+
+    def amounts(self):
+        rows = [r for r in bs.system_ranged(self.rows, ("system", sf.DAY_SOURCE)) if not self.pm or is_pm(r)]
+        known, need = set(), Counter()
+        for r in bs.system_ranged(self.rows, ("system", sf.DAY_SOURCE)):
+            known.add(tuple(sf.num(r[k]) for k in ("snow_lo", "snow_hi", "snow_ml")))
+        for r in rows:
+            site, (lo, hi, ml) = r["site"].strip(), (sf.num(r[k]) for k in ("snow_lo", "snow_hi", "snow_ml"))
+            region, name = sf.SLICE_REGION[site], NAMES[site]
+            first, last, _ = sf.snow_window(r)
+            what = f"{name} {bs.window_label(first, last)}" + (" (single morning)" if sf.is_day(r) else "")
+            if None in (lo, hi, ml):
+                self.miss(f"{what}: the row has an incomplete range")
+                continue
+            want = f'{bs.inch(lo)}–{bs.inch(hi)}", most likely {bs.inch(ml)}", ' + bs.brief_text(lo, ml, hi)
+            if bs.na_reason(lo, ml, hi):
+                want = want.split(" (")[0]
+            need[(site, want)] += 1
+            alone = region != "Colorado" and len({x["site"] for x in rows if sf.SLICE_REGION[x["site"].strip()] == region}) == 1
+            src = self.update if self.pm else body(self.secs, region) or ""
+            here = [x for b in (blocks(src) if self.pm else src.split("\n")) for x in b.split("\n")
+                    if name in x or (alone and (not self.pm or region in b))]
+            if sum(norm(x).count(want) for x in here) >= need[(site, want)]:
+                continue
+            if want in norm(self.text):
+                self.hand(f"{what}: its band and odds are in the text, but not clearly beside {name}")
+            else:
+                self.miss(f"{what}: not in the text as band_score.py prints it ({want})")
+        where = self.update if self.pm else "\n".join(body(self.secs, r) or "" for r in REGIONS)
+        n = r"(\d+(?:\.\d+)?)"
+        for m in sorted(set(re.findall(rf'{n}–{n}", most likely {n}"', norm(where)))):
+            if tuple(map(float, m)) not in known:
+                self.hand(f'"{m[0]}–{m[1]}", most likely {m[2]}"" matches no row logged today')
+
+    def decisions(self):
+        if self.pm:
+            return self.decisions_pm()
+        for b in blocks(body(self.secs, "On the radar") or ""):
+            words = set(CALL.findall(b))
+            if not words:
+                continue
+            head = re.search(r"\*\*(.+?)\*\*", b, re.S)
+            head = head.group(1) if head else ""
+            label, said, reg, days = norm(b)[:60].strip(), set(CALL.findall(head)), regions_in(head), days_of(head, self.issued)
+            if len(said) != 1 or len(reg) != 1 or not days or words != said:
+                self.hand(f'radar "{label}...": match its call to live/decisions.csv (needs one call, region and date in bold)')
+                continue
+            word, hit = said.pop(), []
+            for x in days:
+                c = self.standing(reg[0], x)
+                hit.append(bool(c) and c["call"] == word)
+            if not any(hit):
+                self.miss(f"radar says {word} for {reg[0]} {days[0]}..{days[-1]}, no live/decisions.csv row says so")
+            elif not all(hit):
+                self.hand(f"radar says {word} for {reg[0]} {days[0]}..{days[-1]}, live/decisions.csv holds only some of those days")
+
+    def decisions_pm(self):
+        unclear, covered = [], set()
+        for b in blocks(self.update):
+            words = set(CALL.findall(b))
+            reg = regions_in(b.split("\n")[0]) or regions_in(b)
+            if not words:
+                continue
+            log = {c["call"] for c in self.ahead(reg[0])} if len(reg) == 1 else set()
+            if len(reg) != 1 or len(words) != 1 or (len(log) > 1 and words <= log):
+                unclear.append((norm(b)[:60].strip(), words))
+            elif words == log:
+                covered |= words
+            else:
+                self.miss(f"the update says {words.pop()} for {reg[0]}, live/decisions.csv has "
+                          f"{' and '.join(sorted(log)) or 'no call ahead'}")
+        for label, words in unclear:
+            if words - covered:
+                self.hand(f'"{label}...": match {", ".join(sorted(words))} to live/decisions.csv')
+
+    def single_morning(self):
+        for c in self.ahead("Colorado"):
+            if c["tier"] != "3" or c["call"] == "SKIP" or not c["best_day"]:
+                continue
+            day = dt.date.fromisoformat(c["best_day"])
+            if not 1 <= (day - self.issued).days <= sf.DAY_MAX_LEAD or self.standing("Colorado", day) is not c:
+                continue
+            for site in [c["site"], *(c["alt_sites"] or "").split()]:
+                one, total = [], []
+                for r in self.rows:
+                    first, last, _ = sf.snow_window(r)
+                    if r["site"].strip() == site and first <= day <= last:
+                        (one if first == last else total).append(r)
+                own = [r for r in one if sf.is_day(r)]
+                if not one:
+                    self.miss(f"{NAMES.get(site, site)}: no system-day row for the {day} report ({c['call']}, best day)")
+                elif own and len(own) < len(one):
+                    self.miss(f"{NAMES.get(site, site)}: a system-day row repeats the one-morning system row for {day}")
+        for r in filter(sf.is_day, self.rows):
+            if sf.day_problem(r):
+                self.miss(f"system-day row {r['site']} {r['snow_from']}: {sf.day_problem(r)}")
+                continue
+            day = sf.d(r["snow_from"])
+            for x in self.rows:
+                first, last, _ = sf.snow_window(x)
+                if not sf.is_day(x) and x["site"] == r["site"] and first <= day <= last and first < last \
+                        and (sf.num(x["snow_ml"]) or 0) < sf.num(r["snow_ml"]):
+                    self.miss(f"{NAMES.get(r['site'], r['site'])}: {day} alone ({r['snow_ml']}\") is more than the total holding "
+                              f"it ({x['snow_ml']}\")")
+
+    def nws(self):
+        if self.pm:
+            return
+        key = lambda r: (r["site"], r["snow_from"], r["snow_to"])
+        have = {key(r) for r in self.all_rows if sf.source_of(r) == "nws" and (r["note"] or "").startswith(sf.GRID_STEPS)}
+        for site, a, b in sorted({key(r) for r in self.rows if sf.source_of(r) == "system" and r["snow_from"]} - have):
+            if f"no nws row, {site} {a}..{b}" in self.gaps:
+                continue
+            say = self.hand if re.search(r"\bnws\b", self.gaps, re.I) and (site in self.gaps or NAMES[site] in self.gaps) else self.miss
+            say(f'{NAMES[site]} {a}..{b}: no grid `nws` row, and Data gaps has no "no nws row, {site} {a}..{b}: reason"')
+
+    def open_calls(self):
+        todo = (self.main / "TODO.md").read_text(encoding="utf-8")
+        live = set()
+        for p in sorted((self.main / "live").glob("*.md")):
+            t = p.read_text(encoding="utf-8")
+            if p.name.startswith("_") or not re.search(r"(?m)^verified: *no\b", t):
+                continue
+            m = re.search(r"(?m)^region: *(\w+)", t)
+            live.add(m.group(1).capitalize() if m else "")
+            line = re.search(rf"\*\*([^*]+):\*\* verify `live/{re.escape(p.stem)}(?:\.md)?`", todo)
+            due = days_of(line.group(1), self.issued) if line else None
+            if not line:
+                self.miss(f"TODO.md has no verify line for live/{p.name}")
+            elif not due:
+                self.hand(f"TODO.md's verify line for live/{p.name} has no date I can read")
+            elif due[0] < self.issued:
+                self.miss(f"live/{p.name} was due for verification {due[0]}")
+        for region in REGIONS:
+            for c in self.ahead(region):
+                if c["call"] != "SKIP" and region not in live:
+                    self.miss(f"{c['call']} for {region} has no open live/ file")
+
+    def go_lines(self):
+        gos = {r for r in REGIONS if any(c["call"] == "GO" for c in self.ahead(r))}
+        if not self.pm:
+            for b in blocks(body(self.secs, "On the radar") or ""):
+                gos |= set(regions_in(b.split("\n")[0])) if re.search(r"\bGO\b", b) else set()
+        text = self.morning.split("\n---")[0] + (self.update if self.pm else "")
+        for region in sorted(gos):
+            lines = [x for x in norm(text.replace("\n", "¶")).split("¶") if re.search(rf"avalanche\b(?![ -]cent)[^.]*{RATING}", x, re.I)]
+            if not lines:
+                self.miss(f"GO in {region}: no avalanche line (danger and top problem, {CENTER[region].split('|')[0]})")
+            elif not any(re.search(CENTER[region], x) for x in lines):
+                self.hand(f"GO in {region}: is its avalanche line from {CENTER[region].split('|')[0]}?")
+            here = self.update if self.pm else text
+            if not re.search(r"\broad (?:check|status)|\broute status|\broads?\b[^:.\n]{0,40}:|CDOT|COtrip|UDOT|WYDOT", here, re.I):
+                (self.hand if re.search(r"\broads?\b", here, re.I) else self.miss)(f"GO in {region}: no road line")
+
+    def files(self):
+        n = len(re.findall(r"\bBlend\b", self.text))
+        if n:
+            self.miss(f'"Blend" {n} time(s): the brief says NBM')
+        if self.pm:
+            return
+        if not re.search(rf"(?m)^{self.day} \| ", (self.main / "live" / "radar.md").read_text(encoding="utf-8")):
+            self.miss("no line for today in live/radar.md")
+        if not (self.main / "live" / "briefs" / f"{self.day}.inputs.json").exists():
+            self.miss("no .inputs.json (issue_record.py)")
+        y = self.issued - dt.timedelta(1)
+        if y <= PRACTICE_END and "\n## Afternoon update" not in (self.brief(y) or ""):
+            self.miss(f"yesterday's brief ({y}) has no afternoon update")
+
+    def run(self):
+        for f in (self.layout, self.amounts, self.decisions, self.single_morning, self.nws, self.open_calls, self.go_lines,
+                  self.files):
+            try:
+                f()
+            except Exception as e:  # noqa: BLE001  a check that breaks is not a pass
+                self.hand(f"the {f.__name__} check failed: {e!r}")
+        return self.out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--issued", required=True, metavar="YYYY-MM-DD")
+    ap.add_argument("--afternoon", action="store_true")
+    ap.add_argument("--main", default=str(HERE.parent))
+    a = ap.parse_args(argv)
+    try:
+        out = Check(a.main, a.issued, a.afternoon).run()
+    except Exception as e:  # noqa: BLE001
+        out = [f"MISS: can't read the files: {e!r}"]
+    look = "afternoon update" if a.afternoon else "morning brief"
+    print("\n".join(out) if out else f"{a.issued} {look}: all checks passed")
+    return 1 if out else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

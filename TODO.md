@@ -146,6 +146,7 @@ item when it's done (CLAUDE.md, "One home per fact").
 - [ ] Hours backfill for Utah NW-flow index rows (`IMPROVE.md`), from sources already read.
 
 ## Waiting on Aybars
+- Paste `PROJECT_INSTRUCTIONS.md` into the Project's instructions once the brief-update PR (`build/brief-update`) is on `main`.
 - Email to the avalanche center asking for Rendezvous Bowl water, the 24-hour clock and whether the archive
   and the 5AM sheet are one series: sent by Aybars the evening of Dec 20 MT; waiting on the center's reply. When
   it comes, file the answers where they belong (`playbook/sites/`, `research/PLAN.md` §2) and delete this line.

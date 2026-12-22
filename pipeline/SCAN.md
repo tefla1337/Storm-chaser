@@ -29,7 +29,7 @@ Dec 11). The sections below give the details for each rung.
   `live/briefs/` (for "changed since yesterday").
 - Generated branches (`git fetch --depth 1 origin <branch>`, then `git show FETCH_HEAD:<path>`):
   - `flow`: `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed),
-    `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
+    `latest/nbm.md` (NBM by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
     72 h table, text periods), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
@@ -161,12 +161,13 @@ and a third of the larger): Raymer well above the bowl usually means wind in the
 - Lake effect (`plumes` branch `latest/lake-effect.md`) for Utah.
 - WeatherBell Member View & Mean, Total QPF, ECMWF ENS (`indiv_qpf`), for the WATCH site: are the
   members one cluster or two (hit vs miss)?
-- Avalanche centers at COMMIT / EXECUTE only: one line per zone (danger, top problem) as a closure
-  and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC.
+- Avalanche centers at COMMIT / EXECUTE only, and **every Tier 3 GO counts** (CAIC): one line per zone as a closure
+  and late-opening signal. UAC Salt Lake, Bridger-Teton, CAIC. In the brief: `Avalanche (CAIC, <zone>): <danger>, <top
+  problem>`, or `unavailable`.
 - **Roads at COMMIT** (Aybars: road status once a chase is confirmed; audit F-18, Dec 13 2026). For a
   Tier 1–2 trip at COMMIT, one line per planned route from the official source (UDOT for SR-210 and
   I-80, WYDOT for WY-22 Teton Pass, CDOT for I-70): status, time checked, next scheduled update.
-  Refresh it on departure morning. Tier 3: the evening before and the morning of. The line goes next
+  Refresh it on departure morning. Tier 3: the evening before and the morning of (earlier, the line says when it will be read). The line goes next
   to the call, not in the footer; if the status can't be read, write "route status unavailable" there.
   An open road now is no promise it stays open in the storm. Not at RADAR or WATCH: usage.
 
@@ -279,7 +280,7 @@ snow, verified charts only) against the resort report, one run per morning. Nobo
 are met there: windows matched to the observation's own clock (where they can't be, no row and a note), and a
 regression test that RRFS never counts as coverage in the missed-storm list (`test_rrfs_score.py`). Windows,
 run rule and points: `score_forecasts.py` header. HRRR rows (Dec 16) use the same runs and windows, and a pairing
-table sets RRFS beside HRRR, the Blend and our own single-day call on the same site-days (same header).
+table sets RRFS beside HRRR, NBM and our own single-day call on the same site-days (same header).
 
 At verification compare the provisional and revised choices with observed timing, reported snow,
 wind and openings, including SKIPs. Where the log has them, set the RRFS ensemble's numbers beside
@@ -371,7 +372,7 @@ and say how close the match is.
    https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/2026-12-13.md
 
    **Two or three plain sentences: the most important thing today** (phone banner = first line).
-   A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict.
+   A GO or new WATCH goes here; otherwise what's worth knowing, not a forced verdict. Headline only.
 
    ## Our snow forecast
    The line `brief_visual.py` prints ("Picture by code" below). No ranged amount today: leave the section out.
@@ -389,14 +390,15 @@ and say how close the match is.
 
    ## Colorado · ## Utah (Alta/Snowbird) · ## Jackson (JHMR · Targhee)
    Every region always gets a section (all are reachable; season progress matters even when quiet;
-   a quiet region can be one short paragraph). Prose: what's coming, my call and the reasoning,
+   a quiet region can be one short paragraph). Each call's full reasoning lives here, once. Prose: what's coming, my call and the reasoning,
    where I agree or disagree with the experts and why, the uncertainty and what would change it,
-   confidence vs normal, ski quality (density, wind, terrain open), then a short season line.
+   confidence vs normal, ski quality (density, wind, terrain open), then `**Days:** ...` ("Days line" below) and a short season line.
    Per-resort amounts (bullets are fine) with the best morning. Order the regions by what matters
    today.
 
    ## On the radar
-   Quick list: date · place · what and why · what's needed from Aybars / when we decide.
+   Quick list, no reasoning: `- **Tue 12/29 · Colorado (Tier 3): GO.**` (date, region and call in the bold), then what's
+   needed from Aybars / when we decide, and "see Colorado".
 
    ---
    Afternoon look: full / light / light + trial, and why (it runs daily through Jan 3) · Short-range check: <sites> or none · Data gaps · Read today: sources, one line.
@@ -414,7 +416,7 @@ and say how close the match is.
    computes and how it is scored: `pipeline/score_forecasts.py` header, "Jackson Hole headline shadow".
    **Band and odds by code** (Aybars, Dec 21 2026): after appending today's rows and before `issue_record.py`, run
    `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its
-   line unchanged; never work them out by hand. It prints the report mornings each line covers.
+   line unchanged; never work them out by hand. It prints the report mornings each line covers and marks a "single morning".
    **Picture by code** (Aybars, Dec 21 2026): once today's `live/forecasts.csv` rows are in, run
    `python3 pipeline/brief_visual.py --issued <today>`, paste the one `<picture>` line it prints unchanged under
    "Our snow forecast", and commit the two `live/briefs/<date>.*.svg` files with the brief. It draws the same rows
@@ -425,7 +427,7 @@ and say how close the match is.
    to `live/forecasts.csv` and just before committing, run `python3 pipeline/issue_record.py`. Paste
    the line it prints as the footer, and commit the `live/briefs/<date>.inputs.json` it writes with the
    brief. The scorer uses that file's NBM snapshot and SNOTEL stations for every row issued that day,
-   so the baseline is the Blend you actually saw and the station set can't drift. If the script fails,
+   so the baseline is the NBM you actually saw and the station set can't drift. If the script fails,
    write the line by hand from the manifests and say so in the data-gaps line.
 
    Rules for the writing (Aybars, Dec 13):
@@ -437,16 +439,25 @@ and say how close the match is.
      (secondhand), not SNOTEL. SNOTEL and Alta-Collins stay for scoring and the `live/` files.
    - **Sources with discretion:** name a source when it matters (they disagree, one is notable, or
      they all agree), not as a bracket after every number. Plain words for models ("the European
-     ensemble", "the Blend"), no codes.
+     ensemble"), no codes; the National Blend of Models is always "NBM", never "the Blend" (Aybars, Dec 21).
    - **Snow amounts: range, most likely, likely band and odds** of 6", 12" and 18"+, by the rule in
      `playbook/method.md` §4 (Aybars, Dec 20 2026) as `band_score.py --issued` prints it (above), e.g. "Tue + Wed
      combined: 11–30", most likely 18", likely 14–24". Odds (est.): 12"+ 85%, 18"+ 50%, 24"+ 25%." Name the window the odds cover; "n/a" when the rule's
      0 < low < most likely < high doesn't hold. The log row stays as it is (`snow_ml`, `snow_lo`, `snow_hi`).
    - **Explain the thinking:** why I sit where I do vs OpenSnow, NWS and the models; what I'm unsure of.
    - No verdict line for its own sake; say "this is the trip" only when the setup earns it.
-   - Length: whatever the day needs. A quiet day is not a short brief: it still covers the synoptic setup (ridge or trough, how long it holds), the long range and what the experts say about it, and which days ski best or are worth avoiding (sun, flat light, wind) (Aybars, Dec 17). Phases, member counts and table-level
+   - **6"+ calls at Alta or the Steamboat summit:** until six such days are scored, say beside the number that our three
+     biggest days so far ran about double the call (Steamboat summit 5 → 9" and 8 → 19", Alta 4 → 8"): n = 3, a pattern, not a
+     rule, and it moves no number.
+   - **Our number above NBM the day before:** name the evidence for it (`model-trust.md`, "NBM calling 6"").
+   - **Days line, every region, every day** (Aybars, Dec 17 and 21): the next 3 days from the saved NWS page (`latest/nws.md`:
+     sky %, temperature, gusts, snow), then days 4–7 in words from its text periods. Name the best days and the ones to avoid,
+     and why (sun, flat light, wind, cold). Flat light is our inference from sky % and snow: say "likely". It is a ski-day
+     read, not a chase call.
+   - Length: whatever the day needs. A quiet day is not a short brief: it still covers the synoptic setup (ridge or trough, how long it holds), the long range and what the experts say about it, and the Days lines (Aybars, Dec 17). Phases, member counts and table-level
      model detail still go in the `live/` call, not the brief.
-   - Ask Aybars at most one or two questions, in "On the radar".
+   - Ask Aybars at most one or two questions, in "On the radar". A question asked twice with no answer is not asked again:
+     state the default you assume and go on (Aybars, Dec 21).
    - **Tier 1–2 items: give my own call before any question** (Aybars, Dec 13): "In your shoes: I'd
      go / I'd save the trip", with the reason, including what spending one of the season's few
      trips costs at this point in the season (`chase-rules.md`, season-level bar). Then ask.
@@ -494,6 +505,15 @@ and say how close the match is.
    storms that fall with no row show up as misses. The scorer is automatic (obs workflow) and keeps
    every score in an append-only ledger on the `obs` branch. Commit the rows together with the brief
    and its `.inputs.json` (see "Inputs as issued").
+   **Single-morning number (Aybars, Dec 21 2026):** when a Tier 3 GO or WATCH (either look) names one best ski day D, 1 to 3 days
+   after today, each resort the call names (`site` and `alt_sites` in `live/decisions.csv`) also gets a row for the report
+   of morning D alone, the number the 6" grade reads: `source` = `system-day`, `start` = `end` = `snow_from` = `snow_to` =
+   D, `snow_ml`, `snow_lo`, `snow_hi` set by judgment like any amount, water and `pw` blank, `method` and `writer` as below. Its
+   most likely can't exceed that of a total holding the same morning. If our window is that one morning already, the
+   `system` row is this number: no second row. In the brief it stands beside the storm total ("Tuesday morning's report
+   alone: 1–5", most likely 2", …", from its `band_score.py` line). That report also counts lift hours of D−1: if a real share
+   falls then, say so. Snow while the lifts run on D goes in words, with its source, when a short-range read exists; no
+   logged number. Scored apart, never in our tallies: `score_forecasts.py` header, "Single-morning calls".
    **Labels (Dec 17):** end every row with `method` = the current version in [Method version](#method-version)
    and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m3,fable-5.2/scan`: a row
    with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
@@ -507,7 +527,7 @@ and say how close the match is.
    - `nws`: the NWS grid's own 6 h snow steps over the same mornings, made only by code: after the day's own rows are
      appended and before `issue_record.py`, run `python3 pipeline/nws_rows.py --write`. It appends one row per site and
      window we called today, the most likely only, from the whole stored grid (about 7 days, not the page's 72 h). For a
-     window it refuses, no row; put its reason in data gaps. Never add
+     window it refuses, no row; copy its "no nws row, …" line into data gaps. Never add
      up the text periods: they print some steps twice, and the scorer counts no row without the script's tag. What the
      number is, what it misses and why: the script's header;
    - `steenburgh`: his Alta-Collins numbers (CLN only);
@@ -543,7 +563,9 @@ and say how close the match is.
    scan does it.
 6. If the run noticed a system problem (a source that keeps failing, an input that was read but
    useless, an inconsistency, a missing verification), add one item to `IMPROVE.md`. Most days: none.
-7. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two
+7. **Check for skipped steps, then commit** (Aybars, Dec 21). With every row, file and the text written, run
+   `python3 pipeline/brief_check.py --issued <today>`. Fix each MISS, or name it in Data gaps; look at each CHECK BY HAND
+   yourself; run it again after fixing. It never holds the brief back. Commit and push to `main` (message: `Brief YYYY-MM-DD`), including `live/briefs/<date>.inputs.json`, the picture's two
    `live/briefs/<date>.*.svg` files and the day's `live/experts.csv` rows.
 8. Finish with the brief as the final message: the title line, then the GitHub link to the brief file
    (`https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/YYYY-MM-DD.md`; Aybars, Dec 14), then
@@ -581,12 +603,12 @@ For either look, append trial results for qualifying windows even if unchanged. 
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
 same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
 one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
-rule. If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
+rule, and a Tier 3 best day its single-morning rows (Write step 4). If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
 `/afternoon`), and after appending any row, run Write's **Band and odds by code** step and paste that
-row's line (the last one for its site and window); don't rerun `issue_record.py`. Then, every day and as the last step before
-the commit, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
+row's line (the last one for its site and window); don't rerun `issue_record.py`. Then, every day, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
 opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (the day's newest calls and what moved since the
-morning; if it fails, leave it out and say so). Finish with one more line,
+morning; if it fails, leave it out and say so). Last before the commit, run `python3 pipeline/brief_check.py --issued <today> --afternoon`
+as in Write step 7 (a miss you can't fix is named in the update). Finish with one more line,
 `[Our snow forecast, in one picture](<that link>#afternoon-update)`, and never paste the `<picture>` line in the message.
 
 ## Blind second forecast (Tier 1–2 at COMMIT only)
@@ -638,7 +660,7 @@ scored (Aybars, Dec 17 2026). Scoring goes through the rows in Write step 4, "Ex
 ## Method version
 Aybars, Dec 17 2026: every row in `live/forecasts.csv` says which method made it and who wrote it, so a change
 of method or model splits the scores instead of mixing into them. The scorer prints counted rows by both.
-- **`method`: current `m3`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
+- **`method`: current `m4`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in
   the commit that reaches `main` with a change to how a logged amount is made: a rule card's Rule, When or
   Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or
   `forecasters/`; or this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row
@@ -659,6 +681,9 @@ of method or model splits the scores instead of mixing into them. The scorer pri
   - `m3`, from 2026-12-22 (the merge commit of the PR that added `pipeline/nws_rows.py`; correct the date if it merges
     later): an NWS total (§2) and an `nws` row (Write step 4) come from the grid's 6 h steps, not the text periods. No rule
     card changed.
+  - `m4`, from 2026-12-22 (the merge commit of the PR that added `pipeline/brief_check.py`; correct the date if it merges
+    later): single-morning rows for day trips (Write step 4) and a new card, "NBM calling 6" to under 12" the day before"
+    (`model-trust.md`). No existing card's Rule, When, Do or Status changed.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 

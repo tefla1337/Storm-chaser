@@ -28,6 +28,7 @@ Outputs (into the obs archive, so they ride the obs branch)
                                   at the NBM's own snow ratio and grid-cell elevation), from the snapshot
                                   named in the issue record, frozen the first time it can be read.
   scores/scored_snow.csv          latest snow scores.
+  scores/*_day*                   the same three snow files for "Single-morning calls" (below), written once such a row exists.
   scores/ledger.csv               APPEND-ONLY. One row the first time a forecast is scored, with the
                                   per-station daily water it used; a new row (revision + 1) only if the
                                   observations or the station set later change. Never pruned, so a
@@ -579,6 +580,21 @@ and is never a call: it changes no number, range or odds in a brief and no syste
     card (research/backtest.md, step 2, proposal 1) to Aybars; T above 0 closes the shadow (rows stop). The Jan 10 2027
     review reads counts only. On SHADOW_LAST_READ (Apr 30 2027) it is read as a description whatever the count.
 
+Single-morning calls (Aybars, Dec 21 2026, "All six"). Fixed before any such row existed. When a day trip's GO or WATCH names
+one best ski day D (pipeline/SCAN.md Write step 4 has when a row is due), the call for the resort's report on morning D
+alone: the number the 6" grade below reads. Source DAY_SOURCE ("system-day"), a separate source because morning D sits
+inside our `system` window: counting both would count one storm twice.
+  Row: start = end = snow_from = snow_to = D, 1 to DAY_MAX_LEAD (3) days after issue; snow_ml, snow_lo and snow_hi set by
+    judgment as any amount; water blank; method and writer as ours. A row that breaks this is listed, not scored.
+  Scored by score_snow, exactly as a system snow row: stake, verified report, range hit, width, interval score, error,
+    NBM snow, waiting and grace. The first row of a day counts ("Same-day revisions").
+  Kept apart: main() takes these rows out before anything else reads the log, and they keep their own files (scores/
+    snow_day_ledger.csv, nbm_snow_day_frozen.json, scored_snow_day.csv). So they are in no water score, system tally, slice,
+    storm, final call, version line, expert pair, same-day pairing or "no forecast logged" list. band_score.py grades
+    `system` rows only; its --issued prints these too, marked.
+  Printed: one block, one table line for every counted row, with the slices' storms (runs of 3"+ mornings among these rows)
+    and status: under SLICE_THIN rows counts only. Read when our first reading is ("First reading"), as a description.
+
 Decision log (Dec 21 2026; TODO.md research-month item D, ROADMAP.md §6 step 1). Fixed before any row was written.
 Rows start the day this design merged (DLOG_START, PR 97); rows issued earlier are shown as not counted. Graded by
 decision_section below, printed as the scorecard's last section. It grades
@@ -713,7 +729,9 @@ GRID_STEPS = "grid-steps"   # the same for an nws row (header)
 REBUILT = "rebuilt"         # in an nws row's note when nws_rows.py --rebuild made it after its issue day (header)
 REBUILT_DAYS = (dt.date(2026, 12, 18), dt.date(2026, 12, 21))   # the only issue days such a row may have
 COMPARE_SOURCES = EXPERT_SOURCES + MODEL_SOURCES
-KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155",)   # else listed unscorable (header)
+DAY_SOURCE = "system-day"   # our call for one report morning (header, "Single-morning calls"): its own block, never "system"
+DAY_MAX_LEAD = 3
+KNOWN_SOURCES = ("system", "blind") + COMPARE_SOURCES + ("shadow-jh155", DAY_SOURCE)   # else listed unscorable (header)
 EXPERT_START = dt.date(2026, 12, 18)   # expert and model rows count from this issue date (PR 64's merge day; header)
 SOURCE_NAMES = {"opensnow": "OpenSnow Daily Snow author", "nws": "NWS point forecast",
                 "steenburgh": "Jim Steenburgh (Alta-Collins)", "linden": "Seth Linden",
@@ -759,6 +777,10 @@ def is_shadow(r):
     return source_of(r) == SHADOW_SOURCE
 
 
+def is_day(r):
+    return source_of(r) == DAY_SOURCE
+
+
 def unknown_source(r):
     """The reason a row's source is not one the scorer knows, or None. Blank = system."""
     if source_of(r) in KNOWN_SOURCES:
@@ -780,10 +802,10 @@ def call_key(r):
 
 
 def same_day_revisions(rows):
-    """{index of a later row: index of the first row with its key}, for our rows (system and blind) only."""
+    """{index of a later row: index of the first row with its key}, for our rows (system, blind, system-day) only."""
     first, out = {}, {}
     for i, r in enumerate(rows):
-        if source_of(r) not in ("system", "blind"):
+        if source_of(r) not in ("system", "blind", DAY_SOURCE):
             continue
         k = call_key(r)
         if k in first:
@@ -1133,15 +1155,16 @@ def water_note(w, snow_err):
     return "water missed the other way"
 
 
-def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
-    """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow.
+def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i, tag=""):
+    """Returns (scored, waiting, unscorable, windows). Writes the snow ledger and frozen NBM snow (tag names a separate
+    set of files: "_day" for the single-morning calls).
     windows: every logged row with its own snow range and mornings, scored or not, so storms are grouped
     on what was issued, not on what happened to be scorable (ChatGPT review of PR 6)."""
     (resorts, beside, water_ok), reported = load_resorts(main_dir), load_reported(main_dir)
     today = now.astimezone(MT).date()
-    frozen_p = obs_dir / "scores" / "nbm_snow_frozen.json"
+    frozen_p = obs_dir / "scores" / f"nbm_snow{tag}_frozen.json"
     frozen = json.loads(frozen_p.read_text()) if frozen_p.exists() else {}
-    ledger_p = obs_dir / "scores" / "snow_ledger.csv"
+    ledger_p = obs_dir / "scores" / f"snow{tag}_ledger.csv"
     upgrade_header(ledger_p, SNOW_LEDGER)
     latest = {e["key"]: e for e in read_ledger(ledger_p)}
     new_entries, scored, waiting, unscorable, windows = [], [], [], [], []
@@ -1296,7 +1319,7 @@ def score_snow(rows, main_dir, obs_dir, flow_dir, now, water_by_i):
                      "lead", "obs_snow", "revision", "provenance", "hit", "err", "width", "iscore", "nbm_snow",
                      "nbm_err", "water", "other", "pw_ml", "pw_lo", "pw_hi", "obs_pw", "obs_density", "obs_ratio",
                      "fc_ratio", "pw_counted", "pw_hit", "pw_err"] + VERSION_FIELDS + ["same_day_revision"]
-    with (obs_dir / "scores" / "scored_snow.csv").open("w", newline="") as f:
+    with (obs_dir / "scores" / f"scored_snow{tag}.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
@@ -1703,6 +1726,48 @@ def compare_lines(scored, waiting, unscorable):
             out += [""] + [f"- unscorable: {source_of(r)} {r['issued']} {r['site']} "
                            f"{r.get('snow_from') or r['start']}..{r.get('snow_to') or r['end']}: {why}" for r, why in bad]
     return out
+
+
+# ---------------------------------------------------------------- single-morning calls (Dec 21 2026; header)
+def day_problem(r):
+    """Why a system-day row is not one single-morning call, or None."""
+    try:
+        first, last, how = snow_window(r)
+        start, end, issued = d(r["start"]), d(r["end"]), d(r["issued"])
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return "a date that can't be read"
+    if how != "explicit" or not first == last == start == end:
+        return "start, end, snow_from and snow_to must all be the one report morning"
+    if not 1 <= (first - issued).days <= DAY_MAX_LEAD:
+        return f"the morning must be 1 to {DAY_MAX_LEAD} days after the issue day"
+    lo, ml, hi = (num(r.get(k)) for k in ("snow_lo", "snow_ml", "snow_hi"))
+    if None in (lo, ml, hi) or not lo <= ml <= hi:
+        return "needs snow_lo <= snow_ml <= snow_hi"
+    return None
+
+
+def day_section(rows, main_dir, obs_dir, flow_dir, now):
+    """The single-morning block: score_snow on these rows alone, in their own files."""
+    bad = [(r, day_problem(r)) for r in rows if day_problem(r)]
+    good = [r for r in rows if not day_problem(r)]
+    scored, waiting, unscorable, _ = score_snow(good, main_dir, obs_dir, flow_dir, now, {}, tag="_day")
+    xs = [x for x in scored if x["counted"]]
+    shown = [x for x in scored if not x["eligible"]]
+    k = len(set(storm_ids(xs).values()))
+    status = slice_status(len(xs), k, True)
+    cells = ["—"] * 6 if len(xs) < SLICE_THIN else snow_stats(xs)
+    L = ["### Single-morning calls (day trips)",
+         f"Source `{DAY_SOURCE}`: our number for the resort's report on the one morning a day trip was called for, scored like "
+         "our snow rows and kept out of every other count here: the same storm is already in our `system` row. A "
+         f"description, read only when our first reading is. Under {SLICE_THIN} rows: counts only. Definitions: this script's "
+         "header, \"Single-morning calls\".",
+         "| Calls | Rows | Independent storms | Status | Range hit | Mean width | Interval score | Mean abs err | Bias | "
+         "Us vs NBM snow (approx.), mean abs err |", "|---|---|---|---|---|---|---|---|---|---|",
+         f"| Single morning: every row | {len(xs)} | {k} | {status} | " + " | ".join(cells) + " |",
+         f"Waiting: {len(waiting)}; shown, not counted (no verified report): {len(shown)}; same-day revisions, not counted: "
+         f"{len(same_day_revisions(good))}; not scored: {len(bad) + len(unscorable)}."]
+    L += [f"- not scored: {r.get('issued')} {r.get('site')} {r.get('snow_from')}: {why}" for r, why in bad + unscorable]
+    return L + [""]
 
 
 # ---------------------------------------------------------------- method and writer (Dec 17 2026; header)
@@ -3566,6 +3631,8 @@ def main():
                     rows.append(r)
     # Shadow rows leave here, before anything else reads the log (header, "Jackson Hole headline shadow").
     shadow_rows, rows = [r for r in rows if is_shadow(r)], [r for r in rows if not is_shadow(r)]
+    # So do the single-morning calls (header, "Single-morning calls"): the same storm is in a system row.
+    day_rows, rows = [r for r in rows if is_day(r)], [r for r in rows if not is_day(r)]
 
     water, depth, site_of, src, last_day = load_obs(obs_dir)
     (obs_dir / "scores").mkdir(parents=True, exist_ok=True)
@@ -3720,6 +3787,11 @@ def main():
             snow = snow[:-1] + shadow_section(score_shadow(shadow_rows, main_dir, now), now.astimezone(MT).date()) + snow[-1:]
         except Exception as e:
             print(f"shadow scoring failed: {e!r}")
+    if day_rows:
+        try:
+            snow = snow[:-1] + day_section(day_rows, main_dir, obs_dir, flow_dir, now) + snow[-1:]
+        except Exception as e:
+            print(f"single-morning scoring failed: {e!r}")
     out += snow[:1] + shifted_lines(rows) + snow[1:]   # under the snow heading
     rev_txt = f", {len(revs)} of them same-day revisions, not in the counts that follow" if revs else ""
     out += ["## Water at SNOTEL (diagnostic)",

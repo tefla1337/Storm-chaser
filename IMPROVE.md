@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
+  Dec 11, about 63 KB now.
+  Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
+  avalanche line, and the afternoon look's two decision rows had to be added afterwards. `pipeline/brief_check.py` now catches some
+  skipped steps; it does not make the file shorter. Proposal: at the January review, split it into the steps (what to
+  read, run and write) and a history file read only when a step is questioned, with no step changed. (Claude, Dec 21)
 - [accuracy] **Winter Park's stake may be cleared at noon, not 4 pm.** OpenSnow's cams page (read Dec 21) labels it
   "cleared 12pm", and a web search quoted the resort's cams page as noon; `pipeline/obs.json` has 4 pm from Dec 15, read
   at the resort Dec 16. A noon clear would change which hours a morning number covers. Proposal: reread
@@ -32,7 +38,7 @@ process, advocate.
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed
   between the morning brief and the next morning (`git log`). Whether it didn't fire, failed to push or ran in a
   session that never committed is unknown from here. Proposal: the morning scan checks for yesterday's afternoon update
-  and names a gap in data gaps (done by hand today); Aybars or the weekly review checks the scheduled task's run history
+  and names a gap in data gaps (`pipeline/brief_check.py` now flags it); Aybars or the weekly review checks the scheduled task's run history
   for Dec 20 17:17 MT. (Claude, Dec 21)
 - [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
   diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
@@ -60,7 +66,7 @@ process, advocate.
   n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
-  Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.
+  What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
   Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
   for that day. (Claude review, Dec 20; updated Dec 21)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:

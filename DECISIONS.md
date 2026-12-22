@@ -14,6 +14,11 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-21
+- Six changes to the daily brief ("All six", decision card "Which daily brief changes should I make?"): a single-morning number for day trips, scored apart; the backtest's NBM
+  result and the "three biggest days" line in the steps, as context with no correction; a check for skipped steps before the
+  commit; best and avoid days every day; each call's reasoning once, no question asked a third time, "NBM" for "the Blend",
+  an avalanche line at every Tier 3 GO; matching Project instructions (for him to paste). Briefs are not shortened. → `pipeline/SCAN.md` Write, `pipeline/brief_check.py`,
+  `pipeline/score_forecasts.py` header "Single-morning calls", `playbook/model-trust.md`, `PROJECT_INSTRUCTIONS.md`
 - The daily brief and the afternoon update get a picture of our own forecast: one full-width range bar per resort with the 6"/12"/18"/24" odds under it and its trend, to show "upside potential" vs bust risk at a glance. It replaces the "D on top, C below" card pick the same day (the week grid shaded by 6"+ odds told him too little). → `pipeline/brief_visual.py`, `pipeline/SCAN.md` Write and Afternoon
 - In that picture our own forecast comes first; a model chart waits, short range first, then the Utah Snow Ensemble ("just mark down what we would need"). → `TODO.md` item G
 - The picture shows no GO, WATCH or SKIP ("this chart doesn't need to be all things for all people"); its trend sits under each bar with the look each point came from, and every resort names its snow stake and rough height. → `pipeline/brief_visual.py`, `pipeline/obs.json` `stake`

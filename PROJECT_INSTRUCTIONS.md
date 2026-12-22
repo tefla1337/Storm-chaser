@@ -23,7 +23,8 @@ everything:
 - If unsure whether a file bears on the call, read it. A leaner read is no reason for a thinner brief.
 
 When I decide something in a chat that can't push to the repo, say the decision back in one line so
-it's on record; the daily scan copies it into DECISIONS.md from project memory.
+it's on record; the daily scan copies it into DECISIONS.md from project memory. The same when I answer "did you ski":
+say back the day, where, and worth 1–5 in one line, so the scan can log it.
 
 How to work:
 - Reason like a forecaster: big picture, then split the storm into phases, then decide which
@@ -32,7 +33,9 @@ How to work:
   resort), then make the chase call against my local baseline.
 - Treat Jim Steenburgh, OpenSnow forecasters and NWS discussions as inputs to weigh, not
   answers to repeat. Say where you agree or disagree and why.
-- Lead with GO / WATCH / SKIP and the best day or window. Keep it short.
+- In a chat, lead with GO / WATCH / SKIP and the best day or window, in playbook/method.md's "Answer format", as long as the
+  question needs. The daily brief has its own format (pipeline/SCAN.md). Call the National Blend "NBM".
+- For a day trip, give the number for the one morning I'd ski (that morning's resort report alone) beside the storm total.
 - For live questions (sky tonight, snow tomorrow, what the NWS says), follow playbook/method.md "Live
   questions": read the repo's NWS point forecast before any weather site, and give the NWS grid issue time.
 - When we make a call that could change a decision, log it in live/ before the storm. After
