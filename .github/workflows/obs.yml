@@ -47,7 +47,7 @@ jobs:
         run: |
           b="$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')"
           if git clone -q --depth 1 --filter=blob:none --sparse --branch "$b" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" runs \
-             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/*-fam/*.json'; then
+             && git -C runs sparse-checkout set --no-cone '/rrfs/*.csv' '/runs/nbm/*.json' '/utah/alta/*.json' '/utah/*-fam/*.json' '/shortrange/*.csv'; then
             echo "dir=runs" >> "$GITHUB_OUTPUT"
           else
             echo "dir=" >> "$GITHUB_OUTPUT"
@@ -69,6 +69,11 @@ jobs:
       - name: Score logged forecasts (no Claude usage)
         run: python3 main/pipeline/score_forecasts.py main archive flow "${{ steps.rrfs.outputs.dir }}" "${{ steps.posts.outputs.file }}" || echo "scoring failed; obs still published"
 
+      # The Utah RRFS test's page (Dec 22 2026, research/PLAN.md section 11): counts only until a look date. A failure
+      # or a hang leaves the last page in place and never stops the publish.
+      - name: Utah RRFS test page (no Claude usage)
+        run: timeout 120 python3 main/pipeline/utah_rrfs_score.py main archive "${{ steps.rrfs.outputs.dir }}" || echo "::warning::Utah RRFS page failed; obs still published"
+
       - name: Publish (single commit, rolling window)
         run: |
           cd archive
@@ -77,6 +82,7 @@ jobs:
           Observations lane of the storm-chaser pipeline, written by `.github/workflows/obs.yml` on main.
           One force-pushed commit; no history. Read `latest/obs.md`; `daily/` keeps 30 days of snapshots.
           `latest/scorecard.md` scores every logged forecast (main's `live/forecasts.csv`); `scores/` holds its state.
+          `latest/utah-rrfs.md`: the Utah RRFS test (main's `research/PLAN.md` section 11).
           Source: USDA NRCS SNOTEL via the AWDB REST API (public domain).
           EOT
           rm -rf .git

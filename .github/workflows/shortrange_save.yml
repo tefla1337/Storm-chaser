@@ -1,0 +1,78 @@
+name: Short-range save (NBM and HRRR snowfall)
+
+# NBM and HRRR snowfall for the Utah RRFS test (Dec 22 2026, research/PLAN.md section 11), on the never-pruned
+# runs-<season> branch under shortrange/ (format and hours: pipeline/shortrange_save.py header). About 47 MB of NOAA
+# downloads a day.
+# Trigger: after every `plumes` run (workflow_run; plumes is dispatched hourly by cron-job.org), because GitHub fires
+# few crons here; the daily cron is only a fallback, and a manual dispatch is always safe. Each check looks at every run
+# since Dec 14 2026 and downloads only what is missing, so a missed or failed check loses nothing: NOAA keeps the files.
+# Concurrency: shares keep_runs.yml's group (same branch). GitHub keeps one waiting run per group, so one of the two
+# may replace the other while it waits; both catch up at their next trigger. rrfs_save.yml writes the branch from its
+# own group, so the push below rebases and retries. This job adds rows to shortrange/ only; never a force push.
+on:
+  workflow_run:
+    workflows: ["Archive Utah plumes"]
+    types: [completed]
+  schedule:
+    - cron: "41 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keep-runs
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+    steps:
+      - name: Check out main (script and points)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pygrib and numpy
+        run: pip install -q pygrib numpy
+
+      - name: Name the season's archive branch
+        id: name
+        run: echo "branch=$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')" >> "$GITHUB_OUTPUT"
+
+      # Only shortrange/ is read. keep_runs.yml creates a new season's branch; until then this fails and the next check retries.
+      - name: Check out shortrange/ from the archive branch
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch "${{ steps.name.outputs.branch }}" "$URL" keep
+          git -C keep sparse-checkout set --no-cone '/shortrange/*.csv'
+
+      - name: Save what is missing
+        run: python3 main/pipeline/shortrange_save.py --out keep
+
+      # Runs after a failed save too: what was read before a network failure is kept.
+      - name: Publish (adds a commit; rebases if another job pushed)
+        if: ${{ !cancelled() }}
+        env:
+          BRANCH: ${{ steps.name.outputs.branch }}
+        run: |
+          [ -d keep/shortrange ] || { echo "nothing saved"; exit 0; }
+          cd keep
+          git config user.name "shortrange-save"
+          git config user.email "actions@users.noreply.github.com"
+          git add shortrange
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Short-range save $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do
+            git push -q "$URL" "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+            git pull -q --rebase "$URL" "$BRANCH" || git rebase --abort || true
+          done
+          echo "::error::publish failed after 6 tries; the next check saves the same rows again"
+          exit 1
