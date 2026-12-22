@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-22
+- The night-before short-range test gets a storm-nights version: nights with snow forecast before 5 pm, the daytime snow estimated from models and added to every member alike (his question: "Wouldn't we also want to test with snow falling at 5pm? Why wouldn't we?"). Design first; not yet run. → `research/PLAN.md` §10, "Storm nights"
 - The storm-rarity table with percentile marks is published, exact numbers, no rounding ("Merge, rerun and publish", Dec 21; on reading back single days from it: "The privacy really doesn't matter here… I don't want to change anything that we're doing in relation to it", Dec 22). The daily resort rows themselves stay in `private/`. → `research-data` `rarity/`, `pipeline/RARITY.md` §5
 - Copper's own overnight snow (since the lifts closed) is logged each morning, from Dec 15 on (PR 130 merged on Aybars's yes). → `pipeline/obs.json`, `pipeline/SCAN.md`
 - Same-time NBM pull accepted, four seasons, 2022-23 to 2025-26: NBM's 1 h snowfall from the 00z, 12z and 18z runs to f024 at the resort points (decision cards: "Merge, and pull same-time NBM", then "Four seasons (2022-23 on)"). Dispatched Dec 22 after PR 122's review. → `research/PLAN.md` §10 ("The same-time rerun"), `pipeline/blend_archive_fetch.py`
