@@ -139,15 +139,15 @@ class Svg:
 
 def key(s, y):
     s.rect(PAD, y, W - 2 * PAD, 78, "card", 6)
-    for x, a in ((22, "start"), (W - 22, "end")):
-        s.text(x, y + 20, "1 in 10", 10.5, "dim", a)
-        s.text(x, y + 33, "below" if a == "start" else "above", 10.5, "dim", a)
-    s.rect(66, y + 18, 258, 8, mix(s.t["card"], s.t["blue"], s.t["tail"]), 4)
+    for x, a, end in ((22, "start", "low"), (W - 22, "end", "high")):      # judged ends: 1 in 10 is the aim, not a rate
+        s.text(x, y + 20, f"our {end}", 10.5, "ink", a)
+        s.text(x, y + 33, "aim 1 in 10", 9.5, "dim", a)
+    s.rect(80, y + 18, 230, 8, mix(s.t["card"], s.t["blue"], s.t["tail"]), 4)
     s.rect(130, y + 13, 120, 18, "blue")
     s.rect(182.5, y + 9, 5, 26, "card", 1)
     s.rect(183.5, y + 9, 3, 26, "ink", 1)
-    s.text(98, y + 12, "bust side", 10.5, "dim", "middle")
-    s.text(287, y + 12, "upside", 10.5, "dim", "middle")
+    s.text(105, y + 12, "bust side", 10.5, "dim", "middle")
+    s.text(280, y + 12, "upside", 10.5, "dim", "middle")
     s.text(156, y + 26, "likely", 10.5, "on_blue", "middle", 600)
     s.text(185, y + 44, "most likely", 9.5, "dim", "middle")
     s.text(22, y + 58, "Trend: am = morning brief, pm = afternoon update if it", 10.5, "dim")
@@ -265,7 +265,9 @@ def draw(cs, issued, theme, afternoon=False):
             y += 18
         s.text(22, y, "Every other logged call held." if moved else "Every logged call held.", 12, "dim")
         y += 22
-    s.text(PAD, y, "Likely = about an even chance. The 1 in 10 ends are what we aim for.", 10.5, "dim")
+    s.text(PAD, y, "Low and high are our judgment, aiming for 1 in 10 to land beyond each.", 10.5, "dim")
+    y += 14
+    s.text(PAD, y, "Likely (about an even chance) and the odds are worked out from them.", 10.5, "dim")
     return s.done(y + 14, alt(cs, issued, afternoon))
 
 
