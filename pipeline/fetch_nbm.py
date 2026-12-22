@@ -15,6 +15,9 @@ the first storms. Each site is read at point_of(): its `fcst_point` in flow.json
 Winter Park, whose plume sites are 6 to 8 km off; Aybars, Dec 21 2026), else the plume site (summit or study
 plot). The page names the point and the cell's elevation; each stored run keeps every site's `point` (no `point`
 = stored before that change, read at the plume site), so the scorer never takes the two points for one series.
+A site with a fcst_point is also read at its plume site, for checking NBM water against SNOTEL and beside RRFS and
+HRRR only (Aybars, Dec 21 2026): stored under the site's `gauge_check` (same shape as the site: days, hourly_water,
+point; null when that read failed), one line on the page. It is never the site's number.
 
 A water or snow sum is only given when every hour of its window is present; a gap leaves it blank
 rather than summing what's there (audit F-11, Dec 13 2026). Run status goes into the flow branch's
@@ -41,11 +44,11 @@ MT = ZoneInfo("America/Denver")
 VARS = ("precipitation", "snowfall", "temperature_2m", "freezing_level_height", "wind_gusts_10m")
 
 
-def get_json(url, tries=3):
+def get_json(url, tries=3, timeout=120):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             print(f"  HTTP {e.code} {url[:140]} {e.read()[:300]!r}")
@@ -80,8 +83,12 @@ def read_at(site):
             f"the plume site {site['name']}")
 
 
-def fetch(site, cfg):
-    p = point_of(site)
+def plume_point(site):
+    return {k: site[k] for k in ("lat", "lon", "name")}
+
+
+def fetch(site, cfg, p=None, **net):
+    p = p or point_of(site)
     for days in cfg["forecast_days"]:
         q = {
             "latitude": p["lat"], "longitude": p["lon"],
@@ -90,7 +97,7 @@ def fetch(site, cfg):
             "precipitation_unit": "inch", "temperature_unit": "fahrenheit",
             "wind_speed_unit": "mph",
         }
-        d = get_json(f"{API}/v1/forecast?{urllib.parse.urlencode(q)}")
+        d = get_json(f"{API}/v1/forecast?{urllib.parse.urlencode(q)}", **net)
         if d and "hourly" in d:
             return d
     return None
@@ -153,6 +160,19 @@ def fmt(x, nd=0):
     return f"{x:.{nd}f}" if nd else f"{x:.0f}"
 
 
+def gauge_line(site, r):
+    """The one line on the page for a moved site's second read; None for a site read at one point."""
+    if not site.get("fcst_point"):
+        return None
+    g, head = r.get("gauge_check"), f"Gauge check only, not the resort's number: NBM at the plume site {site['name']}"
+    if not g:
+        return f"{head}: no data this fetch."
+    days = {x["morning"]: x for x in g["days"]}
+    cells = [f"{dt.date.fromisoformat(x['morning']):%m/%d} " + (f"{fmt(y['water_in'], 2)}/{fmt(y['snow_in'], 1)}" if y else "–")
+             for x in r["days"] for y in [days.get(x["morning"])]]
+    return f"{head} ({site['lat']}, {site['lon']}; cell {g['grid_elev_ft']:,} ft), 24 h to 6 am, water/snow in: " + " · ".join(cells)
+
+
 def render(cfg, sites, results, run, fetched):
     lines = [
         "# NBM by site (generated)",
@@ -200,7 +220,8 @@ def render(cfg, sites, results, run, fetched):
                     v = fmt(x[k], nd)
                     cells.append(f"**{v}**" if k == "water_in" and (x[k] or 0) >= cfg["bold_water_in"] else v)
             lines.append("| " + " | ".join(cells) + " |")
-        lines.append("")
+        extra = gauge_line(s, r)
+        lines += ["", extra, ""] if extra else [""]
     return "\n".join(lines)
 
 
@@ -219,6 +240,14 @@ def set_status(root, status):
     mpath.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
 
 
+def stored(d, now, cfg, point):
+    """One read as kept in runs/nbm."""
+    return {**reduce(d, now.astimezone(MT), cfg["mornings"]), "point": point,
+            # Hourly water in UTC, kept in runs/ only, so the scorer can sum the Blend over exactly the
+            # forecast's own window (audit F-08). Value at hour t covers the hour ending at t.
+            "hourly_water": {"t0": d["hourly"]["time"][0] + "Z", "in": d["hourly"].get("precipitation")}}
+
+
 def main():
     cfg_all = json.loads(pathlib.Path(sys.argv[1]).read_text())
     root = pathlib.Path(sys.argv[2])
@@ -230,15 +259,16 @@ def main():
     for s in sites:
         d = fetch(s, cfg)
         if d:
-            results[s["code"]] = reduce(d, now.astimezone(MT), cfg["mornings"])
-            results[s["code"]]["point"] = point_of(s)
-            # Hourly water in UTC, kept in runs/ only, so the scorer can sum the Blend over exactly the
-            # forecast's own window (audit F-08). Value at hour t covers the hour ending at t.
-            results[s["code"]]["hourly_water"] = {"t0": d["hourly"]["time"][0] + "Z",
-                                                  "in": d["hourly"].get("precipitation")}
+            results[s["code"]] = stored(d, now, cfg, point_of(s))
             print(f"  NBM {s['code']}: {len(results[s['code']]['days'])} mornings")
         else:
             print(f"  NBM {s['code']}: no data")
+    # The gauge-check reads come last, one short try each: they must not cost the page its time limit (flow.yml).
+    for s in sites:
+        if s.get("fcst_point") and s["code"] in results:
+            d = fetch(s, cfg, plume_point(s), tries=1, timeout=20)
+            results[s["code"]]["gauge_check"] = stored(d, now, cfg, plume_point(s)) if d else None
+            print(f"  NBM {s['code']} gauge check at {s['name']}: {'ok' if d else 'no data'}")
     missing = [s["code"] for s in sites if s["code"] not in results]
     set_status(root, {"status": "ok" if results else "failed", "run": run.isoformat() if run else None,
                       "attempted": now.isoformat(timespec="minutes"),

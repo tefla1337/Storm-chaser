@@ -32,7 +32,8 @@ Dec 11). The sections below give the details for each rung.
     `latest/nbm.md` (National Blend by ski morning: the baseline the NWS and forecasters adjust from;
     snow carries the NBM's own snow ratio), `latest/nws.md` (NWS point forecast: grid issue time, STALE flag,
     72 h table, text periods); both read Copper, A-Basin and Winter Park at the resort, not the plume site the flow
-    and plume pages use (each page names its point), `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
+    and plume pages use (each page names its point; the "Gauge check only" line on `nbm.md` is for the scorer, never a forecast's number),
+    `manifest.json` (`flow_status`, `nbm` and `nws`: each model's run,
     fetch time and any site that failed). 700 hPa terrain (audit F-01): a summary title marked
     "regional flow" means 700 hPa runs below that summit (JHRV, STORM): quote its wind as regional flow,
     which is what the P6 rules were built on, not as a summit wind. "Under the model's ground"
@@ -662,7 +663,7 @@ of method or model splits the scores instead of mixing into them. The scorer pri
     card changed.
   - `m4`, from 2026-12-22 (the merge commit of the PR that added `fcst_point` to `pipeline/flow.json`; correct the date
     if it merges later): the NBM and NWS numbers read (§1) for Copper, A-Basin and Winter Park are at the resort, not at
-    the plume site 6 to 8 km off. No rule card changed.
+    the plume site 6 to 8 km off. No rule card changed. (The later `gauge_check` read is no bump: only the scorer uses it.)
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
 
