@@ -2714,3 +2714,72 @@ for a real, modest edge.
    only**, never a rule, beside a bias-corrected NBM at Steamboat so "says less" can be told from skill. This replaces
    the first reading's wider proposal (Alta, Jackson and Steamboat). The live card is the unseen test.
 4. **The first reading's standing line holds:** no brief may say HRRR, or the average, beats NBM.
+
+## Short range against NBM, storm nights: the night before with snow already falling (PLAN §10, "Storm nights"; Dec 22 2026)
+
+**For Aybars:** nothing changes in how to read a brief. On days HRRR already had snowing, with 3"+ more forecast overnight, averaging HRRR and NBM for the overnight snow came out slightly
+nearer than NBM alone, mostly at Steamboat, and part or all of that may come from how the daytime snow was estimated. Worth tracking live; not a reason to
+trust the average over NBM.
+
+**What was asked (Aybars, Dec 22):** the same-time rerun read the night before on quiet days only, because the resort's
+24 h report also holds the daytime snow and the 00z runs do not. "Wouldn't we also want to test with snow falling at 5pm?"
+Yes: those are the nights that matter most. Here the daytime snow is estimated once (D, the mean of an HRRR and an NBM
+estimate, 12Z to 00Z; a **storm night** is one when HRRR said 0.5" or more by day) and added to all three overnight numbers alike, so only the overnight numbers differ. Design PR 128,
+scorer PR 131, both reviewed before any storm-night value was set beside a report; tables on `research-data`,
+`hrrr-score/results/paired.md` ("storm nights"), `hrrr-score/nbm-storm-shape.md`, `hrrr-score/nbm-storm-alta.md`. The 00z runs are
+in hand about 7 pm MST (8 pm MDT), so this is a decision made that evening, not at 5 pm.
+**A second look on the same storms, not a fresh test.**
+
+**Outcome 3 of 5: "The average closer".** On Colorado storm nights when either model said 3"+ overnight, the plain HRRR + NBM
+average sat nearer the report than NBM alone (finding). HRRR alone did not pass the rule.
+
+| Colorado pool, storm nights, either says 3"+ overnight | block votes, rule's cell | nearest cell | rule |
+|---|---|---|---|
+| Average against NBM | 32/12, P=0.004 | 28/13, P=0.028 | **passes**; "says less" |
+| HRRR against NBM | 30/15, P=0.036 | 26/16, P=0.16 | not met (one cell only) |
+| Average against HRRR (a sign, not a test) | 17/26 | 18/23 | leans to HRRR |
+
+125 [122] site-mornings, 50 [49] blocks, no season voting the other way. Median miss on the 24 h total, HRRR / NBM / average:
+2.3 / 2.5 / 2.4" [1.9 / 2.3 / 1.9"]. **The gain is 0.1" to 0.4"** (difference of medians). At 6"+ overnight nothing passes (44 [42] site-mornings).
+
+**Read it with these limits, in order of weight** (all descriptions, none a test):
+- **It may be the daytime estimate, not skill.** The report less D averages 3.6" [3.8"]; NBM's overnight number averages 5.2", HRRR's
+  4.9" [4.4"], the average between. The lower number wins if D runs high, which the design expected and warned of before the run, and all
+  three totals do run high (+1.3" to +1.6" [+0.6" to +1.4"]). The winner held with either estimate of D alone and with D cut or raised by a
+  quarter; with D halved, or raised by half, the pass is gone (25/18 [22/14]; 25/18 [26/17]). At Steamboat, cutting D by a quarter is enough to undo it
+  (average 25/17 [28/16], HRRR 21/20 [24/18]). Whether NBM is too wet overnight or D too wet by day can't be told from
+  a 24 h report.
+- **It is mostly Steamboat's.** Without Steamboat the pool reads 16/10 [15/11], P=0.33 [0.56], on 57 [55] site-mornings: too few to show anything. The average holds 31/11 [32/11] there and HRRR alone passes too (29/12 [29/14]), both "says less". At Arapahoe Basin the
+  average leans the same way without a pass (16/10 [15/11]); **at Copper there is no lean (11/11 [10/10])**. Not shown for Aybars's day-trip hills.
+- **At Steamboat HRRR is mostly the low member:** it gave the higher overnight number on 26% [19%] of these mornings there, against 65% [51%] at the other two (pool 44% [34%]).
+  So where the pass lives, "average nearer" and "less snow nearer" are nearly the same statement.
+- Two block counts rest on one exact tie, broken by the inch conversion: the pool's 28/13 at the nearest cell (27/13 otherwise) and the all-nights 35/17 there (34/17). No result turns on it.
+- NBM here is v4.x; the live one is v5.x. Four seasons; the pool's sites share storms.
+
+**Elsewhere (reading cells).** Jackson Hole: the average passes (29/13 [27/9]); here it says *more* than NBM at the rule's cell, and HRRR alone
+does not pass (27/15 [25/10]). Collins stake: a coin flip (average 24/25 [27/22], HRRR 24/25 [25/23]). In all, 4 of 24 cells
+passed, of 12 that could; about one would by chance.
+
+**Does the estimate of D change the winner? Checked at Alta, a description (`pipeline/storm_alta_check.py`).** The Collins board is also read
+at 4 pm and 4 am MST (Wasserstein and Steenburgh, University of Utah, doi 10.7278/S50d-nsy5-8bje; 2023-24 record 6hdjr-stw17), so for 2022-23 and 2023-24
+the overnight snow is measured and needs no D. Same nights scored both ways, 3"+ overnight, 49 [48] nights:
+
+| block votes | against the measured 4 am snow (no D) | against the 24 h report, with D |
+|---|---|---|
+| HRRR / NBM | 14/13 [13/12] | 12/15 [13/14] |
+| Average / NBM | 14/11 [13/12] | 12/15 [14/13] |
+
+The side holding more votes changes in 3 of these 4 pairs, always between near-even counts. **Alta is a coin flip
+either way**, so D hides no strong winner there; but D does move a few votes, more than a narrow result could bear. D ran 0.8" [0.7"] high
+against the board's daytime snow on these nights (0.7" low over all 116 storm nights), the direction that favours the lower number. This says nothing direct about Steamboat, where no
+4 am board exists. On the measured snow NBM's overnight number was nearly unbiased (−0.4" [−0.3"]) and HRRR's low (−2.2" [−2.6"]), so Alta gives no support to
+"NBM is too wet overnight" as the reason for the Colorado pass.
+
+**With the same-time rerun:** quiet nights "Not shown" (average against NBM 18/20 [22/16]), storm nights a pass for the average that leans on
+Steamboat. All nights together, a description: 35/17 [35/17] for the average, 30/23 [28/25] for HRRR.
+
+**Proposals (Aybars decides; none edits a brief or card):**
+1. **A scored shadow line, storm nights only:** the resort's snow so far that day plus the average of HRRR's and NBM's overnight numbers, beside
+   NBM's. The live line uses the resort's own daytime number, not D, so it is the clean test this archive can't give. Steamboat first; Arapahoe
+   Basin and Copper beside it. Never a rule. It joins the Alta and Steamboat shadow line already proposed (same-time section).
+2. **No brief says HRRR, or the average, beats NBM.** The standing line holds.
