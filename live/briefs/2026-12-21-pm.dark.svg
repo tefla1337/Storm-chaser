@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1286" width="390" height="1286" role="img" aria-label="Our snow forecast, 2026-12-21 afternoon. Alta (mid-mountain, 9,662 ft), Tue + Wed combined: 10–30 in, most likely 16 (no change), 6+ 95%, 12+ 80%, 18+ 40%, 24+ 20%; Snowmass (mid-mountain, 10,610 ft), Tue + Wed combined: 6–16 in, most likely 10 (no change), 6+ 90%, 12+ 30%, 18+ 5%; Winter Park (mid-mountain, 10,350 ft), Tue + Wed combined: 5–15 in, most likely 9 (+1 since yesterday), 6+ 80%, 12+ 25%, 18+ 5%; A-Basin (mid-mountain, 11,500 ft), Tue + Wed combined: 4–12 in, most likely 7 (no change), 6+ 65%, 12+ 10%, 18+ 5%; Copper (mid-mountain, 11,250 ft), Tue + Wed combined: 3–11 in, most likely 6 (no change), 6+ 50%, 12+ 5%; Steamboat (summit, 10,580 ft), Tue + Wed combined: 3–11 in, most likely 6 (-2 since yesterday), 6+ 50%, 12+ 5%; Jackson (Rendezvous Bowl, 9,580 ft), Tue + Wed combined: 2–8 in, most likely 4 (new), 6+ 25%, 12+ 5%; Jackson (Rendezvous Bowl, 9,580 ft), Fri + Sat + Sun combined: 5–22 in, most likely 12 (no change), 6+ 85%, 12+ 50%, 18+ 20%." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1286" width="390" height="1286" role="img" aria-label="Our snow forecast, 2026-12-21 afternoon. Alta (mid-mountain, 9,662 ft), Tue + Wed combined: 10–30 in, most likely 16 (no change), 6+ 95%, 12+ 80%, 18+ 40%, 24+ 20%; Snowmass (mid-mountain, 10,610 ft), Tue + Wed combined: 6–16 in, most likely 10 (no change), 6+ 90%, 12+ 30%, 18+ 5%; Winter Park (mid-mountain, 10,350 ft), Tue + Wed combined: 5–15 in, most likely 9 (+1 since yesterday), 6+ 80%, 12+ 25%, 18+ 5%; A-Basin (mid-mountain, 11,500 ft), Tue + Wed combined: 4–12 in, most likely 7 (no change), 6+ 65%, 12+ 10%, 18+ 5%; Copper (mid-mountain, 11,250 ft), Tue + Wed combined: 3–11 in, most likely 6 (no change), 6+ 50%, 12+ 5%; Steamboat (summit, 10,580 ft), Tue + Wed combined: 3–11 in, most likely 6 (-2 since yesterday), 6+ 50%, 12+ 5%; Jackson (Rendezvous Bowl, 9,580 ft), Tue + Wed combined: 2–8 in, most likely 4 (new), 6+ 25%, 12+ 5%; Jackson (Rendezvous Bowl, 9,580 ft), Fri + Sat + Sun combined: 5–22 in, most likely 12 (no change), 6+ 85%, 12+ 50%, 18+ 20%. Since this morning&#x27;s brief: Snowmass Tue + Wed combined 11&quot; → 10&quot;; Jackson Fri + Sat + Sun combined 11&quot; → 12&quot;." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
 <rect width="390" height="1286" rx="8" fill="#191919"/>
 <text x="10.0" y="25.0" font-size="19" fill="#efefef" text-anchor="start" font-weight="700">Our snow forecast</text>
 <text x="380.0" y="25.0" font-size="11" fill="#a8a8a8" text-anchor="end" font-weight="400">Mon Dec 21, afternoon update</text>
@@ -15,8 +15,8 @@
 <text x="287.0" y="50.0" font-size="10.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">upside</text>
 <text x="156.0" y="64.0" font-size="10.5" fill="#10233a" text-anchor="middle" font-weight="600">likely</text>
 <text x="185.0" y="82.0" font-size="9.5" fill="#a8a8a8" text-anchor="middle" font-weight="400">most likely</text>
-<text x="22.0" y="96.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Trend line: am = morning brief (mostly 06z runs),</text>
-<text x="22.0" y="109.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">pm = afternoon update, only when it changed (12z runs)</text>
+<text x="22.0" y="96.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Trend: am = morning brief, pm = afternoon update if it</text>
+<text x="22.0" y="109.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">changed. Newest global runs: usually 06z am, 12z pm.</text>
 <text x="10.0" y="144.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="700">Tue + Wed total</text>
 <text x="10.0" y="159.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400">Dec 22–23 morning reports</text>
 <text x="372.0" y="159.0" font-size="11" fill="#a8a8a8" text-anchor="end" font-weight="400">change since Sun</text>
@@ -337,6 +337,6 @@
 <text x="22.0" y="1232.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">Jackson, Fri + Sat + Sun</text>
 <text x="200.0" y="1232.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">11" → 12"</text>
 <text x="372.0" y="1232.0" font-size="12" fill="#6fb0f5" text-anchor="end" font-weight="400">▲</text>
-<text x="22.0" y="1250.0" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="400">Everything else held.</text>
-<text x="10.0" y="1272.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">1 in 10 is what the ends aim for; odds are estimates from each range.</text>
+<text x="22.0" y="1250.0" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="400">Every other logged call held.</text>
+<text x="10.0" y="1272.0" font-size="10.5" fill="#a8a8a8" text-anchor="start" font-weight="400">Likely = about an even chance. The 1 in 10 ends are what we aim for.</text>
 </svg>

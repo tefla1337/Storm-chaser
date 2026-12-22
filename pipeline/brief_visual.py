@@ -150,8 +150,8 @@ def key(s, y):
     s.text(287, y + 12, "upside", 10.5, "dim", "middle")
     s.text(156, y + 26, "likely", 10.5, "on_blue", "middle", 600)
     s.text(185, y + 44, "most likely", 9.5, "dim", "middle")
-    s.text(22, y + 58, "Trend line: am = morning brief (mostly 06z runs),", 10.5, "dim")
-    s.text(22, y + 71, "pm = afternoon update, only when it changed (12z runs)", 10.5, "dim")
+    s.text(22, y + 58, "Trend: am = morning brief, pm = afternoon update if it", 10.5, "dim")
+    s.text(22, y + 71, "changed. Newest global runs: usually 06z am, 12z pm.", 10.5, "dim")
 
 
 def trend(s, c, y):
@@ -263,9 +263,9 @@ def draw(cs, issued, theme, afternoon=False):
                 up = c["ml"] > c["am"][1]
                 s.text(W - 18, y, "▲" if up else "▼", 12, "up" if up else "down", "end")
             y += 18
-        s.text(22, y, "Everything else held." if moved else "Every call held.", 12, "dim")
+        s.text(22, y, "Every other logged call held." if moved else "Every logged call held.", 12, "dim")
         y += 22
-    s.text(PAD, y, "1 in 10 is what the ends aim for; odds are estimates from each range.", 10.5, "dim")
+    s.text(PAD, y, "Likely = about an even chance. The 1 in 10 ends are what we aim for.", 10.5, "dim")
     return s.done(y + 14, alt(cs, issued, afternoon))
 
 
@@ -280,7 +280,12 @@ def alt(cs, issued, afternoon=False):
         best = "?" if c["ml"] is None else bs.inch(c["ml"])
         return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
                 f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
-    return f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
+    text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
+    moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])] if afternoon else []
+    if moved:
+        text += " Since this morning's brief: " + "; ".join(
+            f'{NAMES.get(c["site"], c["site"])} {bs.window_label(c["first"], c["last"])} {since_morning(c)}' for c in moved) + "."
+    return text
 
 
 def main(argv=None):

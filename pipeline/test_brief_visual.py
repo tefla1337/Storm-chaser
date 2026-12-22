@@ -111,6 +111,7 @@ def test_main_writes_pair_and_line():
             with contextlib.redirect_stdout(out):
                 bv.main(["--issued", "2026-12-21", "--main", str(d), *args])
             line = out.getvalue().strip()
+            assert ("16\" → 18\"" in line.replace("&quot;", '"')) == bool(args)
             assert "\n" not in line and all(f"{stem}.{t}.svg" in line for t in bv.THEMES)
             assert all((d / "live" / "briefs" / f"{stem}.{t}.svg").exists() for t in bv.THEMES)
         out = io.StringIO()

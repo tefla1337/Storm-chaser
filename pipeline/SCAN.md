@@ -580,7 +580,8 @@ For either look, append trial results for qualifying windows even if unchanged. 
 `## Afternoon update` and any changed storm log, push, and finish with the update, opening with the
 same GitHub link to today's brief file (Aybars, Dec 14). If the look states a call not yet logged or changes
 one (call, tier, site, best day or window), the same commit gets its `call` row under Write step 3's decision-log
-rule, and after appending any `live/forecasts.csv` row, run Write's **Band and odds by code** step and paste that
+rule. If it changes a logged most likely or range, it appends that site and window's new `live/forecasts.csv` row (`writer` ending
+`/afternoon`), and after appending any row, run Write's **Band and odds by code** step and paste that
 row's line (the last one for its site and window); don't rerun `issue_record.py`. Then, every day and as the last step before
 the commit, run `python3 pipeline/brief_visual.py --issued <today> --afternoon`, paste the line it prints under the update's
 opening sentences, and commit its two `live/briefs/<date>-pm.*.svg` files (the day's newest calls and what moved since the
