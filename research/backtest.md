@@ -2551,3 +2551,65 @@ counts only.
    ruling on whether block-weighted lines may give away a counts-only season. Bears on how far the pass can be trusted.
 8. **Jan 10 playbook review:** the Bowl and headline lines side by side still go to the Jackson site file as a
    description (step 1, proposal 7). Bears on reading a headline number against the Bowl stake.
+
+## Short range against NBM: HRRR, NBM and their average on the same resort mornings (PLAN §10; first reading, Dec 22 2026)
+`pipeline/hrrr_score.py` at `build/shortrange-vs-nbm` 9550253: `nbm-shape`, then `score --reviewed --nbm` with the private resort
+set. Output: `research-data` `hrrr-score/` (1b2d857): `nbm-shape.md` (step 0) and the last section of `results/paired.md`. Rules:
+`research/PLAN.md` §10, fixed at 9d0e609 after two review rounds (PR 113) and not changed here. **H** = HRRR's snowfall, **N** =
+NBM's 06z snowfall on the same hours, **X** = their plain average. Readings use 2022-23 to 2025-26. Step 0: every bound inside;
+six of the 48 reading cells cannot reach 20 blocks. **Three things to hold beside every number:** N is the older run (6 h in W1,
+12 h in W2); N is read 6 to 7 km from Arapahoe Basin and Copper; and before step 0 the builder saw, on a run with every report
+set to zero, which model's snowfall is smaller at three sites (forecast only; no rule changed after it). "Mine": my reading of
+the published tables. Rule's cell first, [nearest cell] after.
+
+### What this means for Aybars
+- **By the rule fixed beforehand: outcome 5, "shown only in the eve window". Nothing changes in a brief today.** On the primary
+  cells (Colorado pool, forecast made the morning before, days either model said 3"+), neither HRRR nor the average passes
+  against NBM: block votes H/N 26/37, P=0.21 [33/32, 1.0]; X/N 36/27, P=0.31 [43/18, P=0.002: met at the nearest cell only,
+  so it depends on the cell], n=442 [424] site-days.
+- **HRRR alone is not shown closer than NBM anywhere.** In no reading cell does H pass at both cells, in either window, and
+  NBM was six to twelve hours older. At Arapahoe Basin and Copper the votes lean to NBM (21/38 and 21/36 on 3"+ days), though
+  NBM is read several km away there. So "lean on HRRR for the amount" has no support.
+- **The plain average was closer than NBM at the three sites where both are read at the same point** (passes, both cells, no
+  season the other way): the Collins stake on 3"+ and 6"+ days (46/12 [46/15] and 40/16 [38/18]), Jackson on 3"+ (35/18
+  [35/17]) and Steamboat on 3"+ (45/20 [52/16]); and in the eve window at Collins, Steamboat and the Colorado pool on 3"+
+  (pool 44/23, P=0.014 [50/21], n=184 [172]). Eight of 48 cells pass; about two would by chance.
+- **The gain is small and mostly comes from opposite leanings cancelling** *(description; mine)*. Median miss on 3"+ days,
+  N / H / X: Collins 3.3" / 3.2" / 2.7"; Jackson 2.2" / 2.6" / 2.0"; Steamboat 2.7" / 1.9" / 2.1"; Colorado pool 2.1" / 2.2" /
+  2.0". Mean error: at Collins HRRR ran 2.0" low and NBM 0.7" high; at Jackson NBM 1.3" low, HRRR level; at Steamboat both
+  high, NBM more (+2.2" against +1.1"). Six of the eight passes carry the bias label and the two Collins ones rest on the
+  two models leaning opposite ways, so they support "the average sat nearer", not "HRRR knows more".
+- **One sign it is not only bias:** the average ranks days better than either model in nearly every cell (rank correlation
+  with the report, Colorado pool 3"+: X 0.65, H 0.58, N 0.54; Collins 0.70, 0.69, 0.60; Steamboat 0.71, 0.69, 0.58). A
+  description, with no test on it.
+- **All three run high on bigger Colorado days.** Colorado pool, said 6 to 12": the resorts reported a median 6" [4, 8] for
+  each (mean forecast about 8"); said 12"+: 9 to 10". Of days each said 6"+, the resorts reported 6"+ on 62% (H) and 61% (N).
+- **What it cannot say:** anything about the night before. The overnight window (HRRR's 5 pm run against an NBM run 18 h
+  older, storms starting after dark only) leans the same way (3"+ days: Collins X/N 29/5, n=34; Colorado pool 28/12 [30/10], n=78 [74]) and is a description on few days.
+
+### What reaches the bar
+The eight passes, as `paired.md` lists them: W1 Collins 3"+ and 6"+, Jackson 3"+ (says more), Steamboat 3"+ (says less), all X
+against N; W2-quiet Collins 3"+, Steamboat 3"+ and 6"+, Colorado pool 3"+ (says less), all X against N. Every one carries the
+age label. No H against N cell and no cell for N passes at both cells (Copper 6"+, H against N, is met for N at the rule's
+cell only). The place label does not print on the Colorado pool pass: Steamboat alone agrees at both cells.
+
+### Limits
+§10's, unchanged: N older in every window; one HRRR cell and one NBM grid point against a whole-inch report; W2 leaves out
+storms under way before 11 am (342 of 1,713 pool mornings); Steamboat and Jackson are headline numbers; a quarter of the
+resort record is estimated and left out; cells share storms, and the two pairs against N move together. A consistency check
+on seasons already read, not an unseen test. The resort findings cannot be rerun without the private set; Collins can.
+
+### Against the page's earlier statements (listed for rewording, none applied)
+- **Replay batch 2, "no better than NBM"** (our call and the formula, leads 1 and 2): stands. This is a different question:
+  a fixed average with HRRR, the morning before, at the stake's own point.
+- **"Colorado resorts: HRRR's snowfall number ran high on its bigger days"** (§6): NBM's does too, by about as much, on the
+  same rows.
+
+### Proposals (nothing edited outside this page, `TODO.md`, `DECISIONS.md` and `IMPROVE.md`)
+1. **The same-time pull, for Aybars to accept or decline** (§10, outcome 5): NBM's 1 h snowfall from its 12z, 18z and 00z
+   runs at the resort points HRRR uses, forecast only, sized first. It removes the age and place handicaps and is the only
+   way to an answer about the night before from the archive.
+2. **A shadow line for the average on the live card** (HRRR + NBM ÷ 2 at Alta, Jackson and Steamboat), scored and never a
+   rule, as Jackson's: the unseen test of the passes above. Needs NBM's snow on the report clock (§10, RRFS).
+3. No rule card, and no brief may say HRRR beats NBM. A brief may say that on past storms the average of the two sat a
+   little nearer than NBM alone at Alta, Jackson and Steamboat, the morning before.

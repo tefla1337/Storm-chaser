@@ -9,6 +9,12 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
+- [accuracy] **NBM is read 6 to 8 km from three Colorado resorts, and nothing printed says so.** `pipeline/flow.json`'s points
+  for Copper (CO070, Vail Pass, 7.3 km), Arapahoe Basin (SCEC2, Eisenhower Tunnel east portal, 6.4 km) and Winter Park (CABTP,
+  Berthoud Pass, 8.4 km) are not the resorts; `grid_km` measures to those points, so it reads under 1.5 km (PR 113 review;
+  `research-data` `hrrr-score/nbm-shape.md`). Every NBM number a brief or the scorecard sets beside those resorts' reports is
+  for another spot. Proposal: print the distance wherever NBM is paired with a resort report, and decide with Aybars whether
+  the live NBM lane should read the resort points (the HRRR points in `research/hrrr_points.json`). (Claude, Dec 22)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a

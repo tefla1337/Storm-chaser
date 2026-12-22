@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-22
+- The Jan 10 review gets a "did our move away from NBM land closer?" count: our counted snow rows with an NBM number are split into moved (our most likely differs from NBM's by 1" or more and by 20% or more) and stayed; moved rows are counted closer than NBM, farther or tied. Counts only until 20 moved rows; no rate before (decision card, "Yes, add it as drafted"). Not yet built. → `TODO.md` (Jan 10), `pipeline/score_forecasts.py` when built
+
 ## 2026-12-21
 - The `nws` rows issued Dec 18-21, summed from overlapping text periods and so reading high, are rebuilt from the grids stored by each brief's issue time ("if there are areas where the NWS grid is high and we have like 30 rows logged that are reflecting that, we should go back and fix those ... make sure that ... we have retroactive good data too, because that helps us train in the future ... a background of training data to train on that is reliable"). The rebuilt rows count, marked and shown apart (Claude's proposal; Aybars chose "Merge PR 110 and score them", Dec 21); the originals stay logged and uncounted. Supersedes PR 105's choice not to rebuild. → `pipeline/score_forecasts.py` header "Expert and outside-model rows" (Start), `pipeline/nws_rows.py` header
 - The brief's check-in also names a 6"+ Colorado morning that had no GO or WATCH, in the same single line with no extra question; extends "Default is fine" (decision card "Merge PR 101", option "Merge once tidied"). → `pipeline/SCAN.md` Write step 3
