@@ -1,14 +1,14 @@
 {
  "product": "asnow1h",
  "season": "2022-23",
- "requests": 7256,
- "bytes": 2068868150,
- "seconds": 622.8,
+ "requests": 7736,
+ "bytes": 2203657965,
+ "seconds": 662.1,
  "runs": [
   {
    "run": "50984475939",
    "started": "2026-12-22T05:50Z",
-   "days": 151
+   "days": 161
   }
  ],
  "cycle_utc": "00",
@@ -196,7 +196,7 @@
    "lon": -106.9408
   }
  },
- "rows": 72480,
+ "rows": 77280,
  "missing_by_reason": {
   "no_run": 0,
   "no_file": 0,
@@ -205,7 +205,7 @@
   "duplicate": 0,
   "masked": 0
  },
- "run_days_stored": 151,
+ "run_days_stored": 161,
  "gap_days": 0,
  "fallback_days": 0,
  "partial_days": 0
