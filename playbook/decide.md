@@ -1,5 +1,8 @@
 # Decide: GO / WATCH / SKIP
 
+**In a Project chat, read `PROJECT_INSTRUCTIONS.md` first and follow it.** It is the current version of the Project's
+instructions; where the text pasted into the Project is older or differs, the repo's version applies (`DECISIONS.md`, Dec 21 2026).
+
 The front door. One page. Rules give the default and the checklist; judgment makes the call.
 Never skip a storm that looks exceptional on its own evidence just because a rule says SKIP. Details live in the files linked here; tiers are defined in
 `ROADMAP.md` and `chase-rules.md`.
@@ -49,7 +52,7 @@ calmer, much bigger, a finale on a deep base, an empty week otherwise)? If yes, 
 and say which rule you're overriding and why. Surfacing a maybe-great storm beats filtering it out.
 
 ## 6. Make the call
-Brief format (`method.md`): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
+In a chat (`method.md`, "Answer format"; the daily brief's format is `pipeline/SCAN.md` Write): REGION — dates — GO / WATCH / SKIP (confidence), why, phases, best
 window, what would change it, sources leaned on. Compare against the Colorado baseline and the
 season so far (`live/season-*.md`). At WATCH and up, add the two-part rarity read (`pipeline/SCAN.md`,
 "Rarity"): how rare from the resort-window table, what kind from `climo` ("rare ski storm" vs "rare wet storm"). Log it in `live/` if it could change a decision.

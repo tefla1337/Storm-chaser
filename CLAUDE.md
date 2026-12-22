@@ -110,8 +110,8 @@ second copy, delete it rather than update it.
 | Open actions with a date or trigger | `TODO.md` (no history, no decisions; delete when done) |
 | Counts (cases, index rows, scores) | generated files only (`cases/INDEX.md`, the scorecard); never typed into prose |
 | Availability and season state | `live/season-*.md` |
-`PROJECT_INSTRUCTIONS.md` must match the Project's actual instructions: when it changes, tell Aybars to
-paste it, and the weekly review compares the two.
+`PROJECT_INSTRUCTIONS.md` is the live copy of the Project's instructions: `playbook/decide.md`'s first line sends the
+Project's chats to it, over any older text pasted into the Project. Don't ask Aybars to paste it (Dec 21 2026).
 
 ## Rules
 - Reason like a forecaster: big picture → phases → which tools to trust for each phase →

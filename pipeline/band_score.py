@@ -3,8 +3,9 @@
 Usage: python pipeline/band_score.py --main MAIN --rd RD --resort private/resort_daily_snow.csv
            --resort private/resort_daily_snow_wy_ut.csv --out SUMMARY.md
        python pipeline/band_score.py --brief LO ML HI         (the brief's band and odds text for one amount)
-       python pipeline/band_score.py --issued YYYY-MM-DD      (one line per `system` row issued that day with a snow
-                                                               range; the daily scan pastes these, pipeline/SCAN.md Write)
+       python pipeline/band_score.py --issued YYYY-MM-DD      (one line per `system` or `system-day` row issued that
+                                                               day with a snow range, the second marked "single
+                                                               morning"; the daily scan pastes these, SCAN.md Write)
 MAIN = this repo; RD = a checkout of the replay-data branch (replay/, batch2/). The summary holds aggregates only;
 no row's reported amount is written anywhere (the resort record is private, CLAUDE.md).
 
@@ -204,9 +205,10 @@ def window_label(first, last):
     return days[0] if len(days) == 1 else " + ".join(days) + " combined"
 
 
-def system_ranged(rows):
-    """`system` rows with a snow range: the rows the brief shows a band for and the grader grades."""
-    return [r for r in rows if (r.get("source") or "").strip() == "system" and (r.get("snow_lo") or "").strip()
+def system_ranged(rows, sources=("system",)):
+    """`system` rows with a snow range: the rows the grader grades and the picture draws. Never `system-day` by default:
+    that morning is already inside a `system` window (score_forecasts.py header, "Single-morning calls")."""
+    return [r for r in rows if (r.get("source") or "").strip() in sources and (r.get("snow_lo") or "").strip()
             and (r.get("snow_hi") or "").strip()]
 
 
@@ -216,10 +218,10 @@ def read_forecasts(main):
 
 
 def issued_lines(rows, issued, primary):
-    """One line per `system` row with a snow range issued that day: site, report mornings, range, band, odds."""
+    """One line per `system` or `system-day` row with a snow range issued that day: site, report mornings, range, band, odds."""
     import score_forecasts as sf
     out = []
-    today = system_ranged(r for r in rows if (r.get("issued") or "").strip() == issued)
+    today = system_ranged((r for r in rows if (r.get("issued") or "").strip() == issued), ("system", sf.DAY_SOURCE))
     revs = sf.same_day_revisions(today)
     last_of = {first: i for i, first in revs.items()}   # each revised call's first row -> its last row
     for i, r in enumerate(today):
@@ -231,6 +233,7 @@ def issued_lines(rows, issued, primary):
         cur = last_of.get(revs.get(i, i))   # None: this call was not revised
         mark = ("" if cur is None else " [current number: revised today, replaces the earlier line for this window]"
                 if i == cur else " [replaced later today: don't use]")
+        name += ", single morning" if sf.is_day(r) else ""
         out.append(f"{name}, {window_label(first, last)} (reports {first}..{last}): {rng}, "
                    f"{brief_text(lo, ml, hi)}{mark}")
     return out

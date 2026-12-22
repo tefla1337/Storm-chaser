@@ -22,6 +22,17 @@ process, advocate.
   no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
   morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
   numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
+- [process] **A day-trip GO can rest on snow that its main grade doesn't count.** Dec 21's Winter Park GO was for Tuesday, but
+  the dry run of that brief (PR 120) put Tuesday's report alone at about 3 to 4", with 10 to 20% odds of 6"+; most of the
+  storm was to fall while the lifts ran and after. The decision log grades a GO on that report at 6"+; the in-day grade
+  (D plus D+1) is printed beside it and never replaces it. Proposal: Aybars decides whether a Tier 3 GO may rest on snow
+  falling while the lifts run. No rule changed. (Claude, Dec 21)
+- [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
+  Dec 11, about 63 KB now.
+  Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
+  avalanche line, and the afternoon look's two decision rows had to be added afterwards. `pipeline/brief_check.py` now catches some
+  skipped steps; it does not make the file shorter. Proposal: at the January review, split it into the steps (what to
+  read, run and write) and a history file read only when a step is questioned, with no step changed. (Claude, Dec 21)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
@@ -50,7 +61,7 @@ process, advocate.
   has no `## Afternoon update`, no expert rows were logged for that afternoon's discussions, and no scan commit landed
   between the morning brief and the next morning (`git log`). Whether it didn't fire, failed to push or ran in a
   session that never committed is unknown from here. Proposal: the morning scan checks for yesterday's afternoon update
-  and names a gap in data gaps (done by hand today); Aybars or the weekly review checks the scheduled task's run history
+  and names a gap in data gaps (`pipeline/brief_check.py` now flags it); Aybars or the weekly review checks the scheduled task's run history
   for Dec 20 17:17 MT. (Claude, Dec 21)
 - [process] **A reading can name its outcome correctly and still describe it from half the table.** PR 92 (big-day
   diagnosis): the page, and the summary Aybars was given first, called the under-call "site-specific" from the lead-1 cells
@@ -78,7 +89,7 @@ process, advocate.
   n=3, a pattern,
   not a rule; a low bias on big days is the costly direction. Aybars (Dec 21): a priority, not to be buried; first place
   in `TODO.md` is Claude's placement on that basis.
-  Until six such days are scored, a brief calling 6"+ at Steamboat summit or Alta says the three biggest ran about double.
+  What a 6"+ call says meanwhile: `pipeline/SCAN.md` Write, rules for the writing.
   Tue–Wed Dec 22–23 at Steamboat summit is the fourth case (`TODO.md` Dec 24). Aybars did not ski Dec 16: no ski report
   for that day. (Claude review, Dec 20; updated Dec 21)
 - [build] **Run health.** The Dec 19 brief quoted Monday's gusts as Tuesday's and AIGEFS sat on 12z Dec 16 unflagged:
