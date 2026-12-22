@@ -82,7 +82,15 @@ from archive_storms import season_branch  # noqa: E402
 
 LOG = HERE.parent / "live" / "forecasts.csv"
 IN_STEP = "issued inside its first step"   # in the note when it was (header; read by score_forecasts.py's header rule)
-CFG = json.loads((HERE / "flow.json").read_text())["nws"]
+_FLOW = json.loads((HERE / "flow.json").read_text())
+CFG = _FLOW["nws"]
+PLUME = {x["code"]: f"{x['lat']} {x['lon']}" for x in _FLOW["sites"]}   # a stored grid that names no point is at the plume site
+
+
+def read_at(g, site):
+    """The point a stored grid was read at, "lat lon": its own `point`, else the site's plume coordinates, so a grid
+    stored before points were recorded and a later one at the same plume site count as the same point (PR 119 review)."""
+    return sf.point_text(g) or PLUME.get(site, "")
 
 
 def needed(first, last):
@@ -106,8 +114,8 @@ def window(snaps, site, first, last, now):
         g = (data.get("sites") or {}).get(site)
         if not g or not fetched_by(stem, now):   # no grid from after `now` ever makes or refuses a row
             continue
-        at = sf.point_text(g) if at is None else at
-        if sf.point_text(g) != at:
+        at = read_at(g, site) if at is None else at
+        if read_at(g, site) != at:
             continue
         age = fn.age_hours(now, g.get("update"))
         if age > CFG["stale_hours"]:
@@ -120,7 +128,7 @@ def window(snaps, site, first, last, now):
         if None not in xs:
             cell = f"{g['elev_ft']} ft" if g.get("elev_ft") is not None else "height unknown"
             mark = f"; {IN_STEP}" if fn.parse_time(g["update"]) >= steps[0] else ""
-            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}{at and f'; point {at}'}; "
+            return f"{sum(xs):.1f}", (f"{sf.GRID_STEPS} NWS {g['wfo']} grid issued {fn.mt(g['update'])}{mark}; cell {cell}{sf.point_text(g) and f'; point {sf.point_text(g)}'}; "
                                       f"fetch {stem}Z; steps " + " ".join(f"{x:g}" for x in xs))
     raise ValueError(why)
 

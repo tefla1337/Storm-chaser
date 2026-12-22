@@ -158,6 +158,14 @@ try:
     check(False, "nws row: an older grid at another point is no fall-back")
 except ValueError as e:
     check("no current grid" in str(e), "nws row: an older grid at another point is no fall-back")
+# an unmoved site: an older grid with no `point` and a newer one that names the same plume site are one point
+def cln(first, snow, **kw):
+    return {"sites": {"CLN": grid(first, snow, **kw)["sites"]["CO070"]}}
+
+
+CLN_AT = {"lat": 40.577, "lon": -111.638}
+check(nr.window([("202612231200", cln(12, 1.0)), ("202612231900", cln(18, 2.0, point=CLN_AT))], "CLN", D24, D24, at_noon)[0] == 4.0,
+      "nws row: at an unmoved site an older grid without a point is still the fall-back")
 
 # ---------- 4b. the scorecard ----------
 HEAD = ("issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,"
