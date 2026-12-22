@@ -118,7 +118,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       and 20%+ off NBM's snow; closer, farther, tied; counts only under 20 moved rows) and read its counts at the Jan 10 review.
 - [ ] **Sun Jan 3 2027, with the short-range review:** read `research/backtest.md`, "Short range against NBM" (outcome 5: on 3"+ days the
       HRRR + NBM average sat nearer than an older NBM run at Alta, Jackson and Steamboat; HRRR alone not shown; nothing on the night before).
-      Open for Aybars: the same-time NBM pull (outcome 5's proposal) and, beyond the outcome, a shadow line for the average.
+      The same-time NBM pull was accepted Dec 22 (`DECISIONS.md`); its rerun is `research/PLAN.md` §10, "The same-time rerun".
+      Open for Aybars: beyond the outcome, a shadow line for the average.
 - [ ] **Sun Jan 10 2027 (monthly review):** Jackson headline shadow (scorecard, "Jackson Hole headline shadow"): read
       counts only (rows, units). Each later monthly review, until it has 20 counted rows: counts only; the first with
       20+ reads T once by the rule in `pipeline/score_forecasts.py`'s header; Apr 30 2027 at the latest, as a description.
