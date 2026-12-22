@@ -161,8 +161,8 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
           "our snow ledger entries are unchanged")
     led = list(csv.DictReader((tb / "obs/scores/snow_ledger.csv").open()))
     keys = [e["key"] for e in led]
-    check(len(keys) == len(set(keys)) == 8 and "2026-12-14|STORM|2026-12-16|2026-12-17|opensnow" in keys,
-          "every expert row gets its own ledger key: issued|site|mornings|source")
+    check(len(keys) == len(set(keys)) == 8 and "2026-12-14|STORM|2026-12-16|2026-12-17|opensnow|2026-12-16|2026-12-17" in keys,
+          "every expert row gets its own ledger key: issued|site|start|end|source|mornings")
     check("| Snow: every row | 2 |" in cb and "| Snow: storms (final call each) | 2 |" in cb
           and "By writer (system and blind rows): fable-5.2/scan 2; opus-5.5/blind 1." in cb and "- By method version (system rows): m1 2." in cb,
           "the system tallies, storms and version lines count our rows only; blank expert labels print nothing")
@@ -311,17 +311,14 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tem
     check("\n".join(sl) in ca, "the Slices section is built from system rows only (slice_section on source system)")
 FakeNow.at = T19
 
-# ---------------------------------------------------------------- our rows keep today's water rule
+# ---------------------------------------------------------------- our rows need water numbers for a water score (Dec 22)
 with tempfile.TemporaryDirectory() as tmp:
     t = pathlib.Path(tmp)
     setup(t, row("2026-12-14", "STORM", "2026-12-15", "2026-12-16", 6, 3, 9, "system", "2026-12-16", "2026-12-17",
                  water=("", "", "")))
-    try:
-        run(t)
-        stopped = False
-    except ValueError:
-        stopped = True
-    check(stopped, "a system row with blank water still stops the scorer, as before (only expert and model rows may)")
+    run(t)
+    check("no water score: water_ml blank, water_lo blank, water_hi blank" in card(t) and "scored: 0; pending: 0; unscorable: 1." in card(t),
+          "a system row with blank water is listed unscorable (only expert and model rows may leave it blank); the run goes on")
 
 # ---------------------------------------------------------------- a mistyped source (PR 64 review, error 1)
 with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:

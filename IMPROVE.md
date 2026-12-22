@@ -9,14 +9,11 @@ Format: `- [area] **Short claim.** Evidence. Proposal. (who, date)`. Areas: accu
 process, advocate.
 
 ## Open
-- [accuracy] **Two of our rows with one window but different report mornings share a snow ledger key.** The key
-  (`key_of`: issued|site|start|end|source, `pipeline/score_forecasts.py`) leaves out `snow_from`..`snow_to`. A fixture of
-  two such rows grew `snow_ledger.csv` by two entries on every run (2, 4, 6), each row's entry replacing the other's as the latest;
-  by code the frozen NBM snow holds one set of mornings per key, so one row can lose its NBM pair. No real row does it
-  yet (119 logged rows, Dec 21), but an afternoon look that shifts only the mornings would. Expert and model rows are
-  safe (start..end must equal their mornings). Proposal: add the report mornings to the snow key (ledger and
-  `nbm_snow_frozen.json`), with a migration check on the existing ledger: every old entry maps to one new key from its
-  own `snow_from`/`snow_to`, and no score, revision or NBM pair changes. (Claude, Dec 22)
+- [accuracy] **A snow-only same-day revision takes the storm's water final call away.** A storm's final call is its latest row
+  (`final_calls`, `pipeline/score_forecasts.py`). When that row is an afternoon revision with a snow call and blank water, it has
+  no water score, so the storm drops out of the water "Final call per storm" line: in a fixture, 1 of 1 became 0 of 0. The
+  morning row's own water score still counts. Proposal: the water final call takes the latest row that has all three water
+  numbers. That changes a definition, so it needs Aybars's yes, before any real storm of this kind is graded. (Claude, Dec 22)
 - [accuracy] **S1's held-out check leans toward a pass, and three of its edges read oddly: for the S1 reading** (deferred
   from PR 93's Mode C review). A cell reaches step 2 only if every season's median ran at or above 1.00, so each held-out
   season is pre-selected toward Pass (argued, not simulated). Edges: a cell with some folds unflagged can still read A; a
@@ -92,8 +89,7 @@ process, advocate.
   12" on Dec 20), always beside other reasons, so the share can't be measured. No row is changed: they are the calls as made.
   The 20 NWS amounts in `live/experts.csv` are quoted from discussions, not summed. Proposal: say this beside those rows'
   first reading, and keep them out of any fit that uses our own call as an input. Reading the 30 rebuilt `nws` rows (PR 110's review): 25 cover
-  the same two mornings (Dec 22-23), so count storms, not rows; two issued Dec 21 (Snowmass Dec 22-23, Jackson Dec 25-27) are
-  the morning's grid paired with our afternoon call. (Claude, Dec 21)
+  the same two mornings (Dec 22-23), so count storms, not rows. (Claude, Dec 21)
 - [build] **Replay code, before any future replay batch** (light review each): `replay.py` writes cp1252 and CRLF on
   Windows (pass `encoding="utf-8", newline="\n"` to every `write_text` in `pipeline/`, with a test); the year scrub misses
   "22-23", "'22-'23", em-dash ranges and "12/2023" (add to `scrub_years` and `leaks()`); `summary2` prints coverage in whole
