@@ -479,7 +479,7 @@
         .map((s) => ({ s, us: ours[s.code], nbm: map.at(s), v: [inch(map.at(s)), sum(s, "nws"), fam(s, "ecmwf"), fam(s, "gefs")] }))
         .sort((p, q) => q.nbm - p.nbm),
       any = rows.some((x) => x.us);
-    return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl"><thead><tr><th>Inches</th>${any ? `<th class="n">Our call</th>` : ""}<th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.s.name)}</td>${any ? `<td class="n"><strong>${x.us ? `${g(x.us.lo)}–${g(x.us.hi)}` : "–"}</strong></td>` : ""}${x.v.map((v) => `<td class="n">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    return `<h3>Same mornings, every model</h3><div class="scroll"><table class="tbl"><thead><tr><th>Inches</th>${any ? `<th class="n">Our call</th>` : ""}<th class="n">NBM</th><th class="n">NWS</th><th class="n">European</th><th class="n">American</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.s.name)}</td>${any ? `<td class="n" style="white-space:nowrap"><strong>${x.us ? `${g(x.us.lo)}–${g(x.us.hi)}` : "–"}</strong></td>` : ""}${x.v.map((v) => `<td class="n">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <p class="small">European and American are the averages of the members on the Utah Snow Ensemble charts. ≈ means the two lines overlap on the chart, so each number is good to about an inch. A dash means that model has no usable number for those mornings.</p>`;
   }
 

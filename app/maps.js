@@ -452,6 +452,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
   }
   const L = lines.regions[region];
   polylines(ctx, L.lakes, to, "#22304a", 1);
+  polylines(ctx, L.counties || [], to, "#17132bd9", 1);
   polylines(ctx, L.states, to, "#fff", 1.6);
   polylines(ctx, L.roads, to, "#fff", 3.4);
   polylines(ctx, L.roads, to, "#c0392b", 1.8);
@@ -469,7 +470,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
   for (const [n, lo, la, side = 0] of NEAR[region]) {
     const [x, y] = to(lo, la);
     if (x < 24 || x > w - 24 || y < 24 || y > h - 24) continue;
-    if (!big && n === "Breckenridge") continue;
+    if (!big && ["Breckenridge", "Grand Teton"].includes(n)) continue;
     spot(x, y, 2.5);
     const s = `${n} ${inch(val(lo, mer(la)))}`;
     label(ctx, s, x + side * 7, side ? y : y - 12, {
@@ -483,7 +484,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close) {
   }
   for (const s of sites) {
     const [x, y] = to(s.lon, s.lat),
-      side = SIDE[s.code] ?? 0,
+      side = SIDE[s.code] ?? (big || s.code !== "JHRV" ? 0 : 1),
       al = side > 0 ? "left" : side < 0 ? "right" : "center",
       c = ours[s.code],
       dx = side * 10;

@@ -2,9 +2,9 @@
 """Build the web app's fixed map backgrounds (run by hand, once; the results are committed in app/assets/).
 
 Usage: python3 pipeline/app_assets.py --out app/assets [--only flow|states|terrain]
-Needs numpy, Pillow, scipy (for netCDF 3/4 reading: netCDF4) and network. Nothing here changes from day to day:
+Needs numpy, Pillow, shapely, scipy (for netCDF 3/4 reading: netCDF4) and network. Nothing here changes from day to day:
 - outline.json   coast, country and state lines (Natural Earth, public domain), thinned, as [lon, lat, ...] lists;
-                 `flow` for the big map, `states` (with interstates) for the state maps.
+                 `flow` for the big map, `regions` (states, counties, interstates, lakes) for the state maps.
 - normal500.json the 1991-2020 average 500 hPa height for each month on the reanalysis's own 2.5 degree grid
                  (NOAA PSL, NCEP/NCAR Reanalysis 1), so the flow map can show ridges and troughs as a difference
                  from normal. The forecast is ECMWF's; the two systems differ by a few metres, far below what is drawn.
@@ -83,6 +83,23 @@ def lines(name, box, tol, keep=lambda p: True):
     return out
 
 
+def counties(r):
+    """County lines of a region as [lon, lat, ...] lists: each shared border once, none along a state line (needs shapely)."""
+    from shapely.geometry import LineString, box, shape
+    from shapely.ops import linemerge, unary_union
+    b, seg = box(r["w"] - .1, r["s"] - .1, r["e"] + .1, r["n"] + .1), set()
+    for f in json.loads(get(NE + "ne_10m_admin_2_counties.geojson"))["features"]:
+        g = shape(f["geometry"])
+        for p in getattr(g, "geoms", [g]) if g.intersects(b) else ():
+            for ring in (p.exterior, *p.interiors):
+                c = [(round(x, 5), round(y, 5)) for x, y in ring.coords]
+                seg |= {tuple(sorted(q)) for q in zip(c, c[1:]) if q[0] != q[1]}
+    states = [shape(f["geometry"]) for f in json.loads(get(NE + "ne_10m_admin_1_states_provinces_lines.geojson"))["features"] if f["geometry"]]
+    near = unary_union([s for s in states if s.intersects(b)]).buffer(.004)
+    got = linemerge(unary_union([LineString(s) for s in seg]).intersection(b).difference(near))
+    return [[round(v, 3) for q in l.simplify(.002).coords for v in q] for l in getattr(got, "geoms", [got]) if l.length > .02]
+
+
 def outline(out):
     f = (FLOW["w"], FLOW["e"], FLOW["s"], FLOW["n"])
     res = {"flow": lines("ne_50m_coastline", f, 0.06) + lines("ne_50m_admin_0_boundary_lines_land", f, 0.06),
@@ -93,7 +110,8 @@ def outline(out):
         res["regions"][k] = {
             "states": lines("ne_10m_admin_1_states_provinces_lines", box, 0.002),
             "roads": lines("ne_10m_roads", box, 0.002, lambda p: "Interstate" in str(p.get("level"))),
-            "lakes": lines("ne_10m_lakes", box, 0.002) + lines("ne_10m_lakes_north_america", box, 0.002)}
+            "lakes": lines("ne_10m_lakes", box, 0.002) + lines("ne_10m_lakes_north_america", box, 0.002),
+            "counties": counties(r)}
     (out / "outline.json").write_text(json.dumps(res, separators=(",", ":")))
     print("outline", {k: len(v) for k, v in res.items()})
 
