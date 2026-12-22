@@ -300,6 +300,12 @@ main {
 .chips > * {
   flex: none;
 }
+.chips.views {
+  margin: 10px 0 14px;
+}
+.chips.views[hidden] {
+  display: none;
+}
 .days .chip {
   padding: 6px 10px 3px;
   line-height: 1.2;
@@ -385,9 +391,22 @@ main {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr));
   gap: 16px;
   margin-top: 18px;
+}
+.band h2.storm {
+  font-size: 18px;
+  margin: 24px 0 0;
+}
+.band h2.storm small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dim);
+  margin-left: 6px;
+}
+.storm + .cards {
+  margin-top: 10px;
 }
 .card {
   background: var(--panel);
@@ -656,6 +675,21 @@ footer p {
   }
 }
 @media (max-width: 560px) {
+  .cards {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  .cards > .card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+  .cards > .card:only-child {
+    flex-basis: 100%;
+  }
   .key {
     font-size: 11px;
   }

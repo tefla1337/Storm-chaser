@@ -408,12 +408,16 @@ def build(main, git, now, maps):
             data["snow"][k] = {"run": j["run"], "mornings": [f["morning"] for f in j["frames"] if f["morning"] > today.isoformat()]}
         except (OSError, ValueError, KeyError) as e:
             problems.append({"what": f"snow map, {REGIONS[k]['name']}", "why": str(e)[:200]})
-    try:
-        run = when(json.loads((maps / "flow.json").read_text())["run"])
-        if now - run > dt.timedelta(hours=36):
-            problems.append({"what": "a flow map from the last 36 hours", "why": f"newest run is {iso(run)}"})
-    except (OSError, ValueError, KeyError) as e:
-        problems.append({"what": "flow map", "why": str(e)[:200]})
+    for name in ("flow", "track"):
+        what = {"flow": "flow map", "track": "storm track map"}[name]
+        try:
+            run = when(json.loads((maps / f"{name}.json").read_text())["run"])
+            if name == "track":
+                data["track"] = iso(run)
+            if now - run > dt.timedelta(hours=36):
+                problems.append({"what": f"a {what} from the last 36 hours", "why": f"newest run is {iso(run)}"})
+        except (OSError, ValueError, KeyError) as e:
+            problems.append({"what": what, "why": str(e)[:200]})
     m, data["runs"] = models(git, runs, now, problems, maps)
     issued, calls, data["timing"] = data.pop("calls")
     data["issued"] = issued

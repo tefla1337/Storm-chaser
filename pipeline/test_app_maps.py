@@ -74,18 +74,40 @@ def test_resampling_keeps_place_and_amount():
     assert abs(f(lo)[:, 0].mean() + 112) < .03 and abs(f(lo)[:, -1].mean() + 111) < .03
 
 
+def test_storm_track_byte_holds_amount_and_type():
+    tp = np.array([[0, 0.004, 0.01, 0.1, 0.5, 2.5, 9, -0.01, 0.2]])
+    sf = np.array([[0, 0, 0.01, 0.04, 0.25, 2.5, 0, 0, 0.21]])
+    b = np.frombuffer(base64.b64decode(am.pack_water(tp, sf)), "u1")
+    assert list(b > 127) == [False, False, True, False, True, True, False, False, True]          # half or more as snow
+    got = ((b & 127) / 80.) ** 2
+    assert (abs(got[:6] - tp[0, :6]) <= .013 * np.sqrt(np.maximum(tp[0, :6], .01)) + 1e-9).all() and got[7] == 0
+    assert (got[1] < .01) and got[2] >= .01 and abs(got[6] - 2.52) < .01                         # capped, never wrapped round
+
+
+def test_pressure_centers_are_found_once_and_not_at_the_edge():
+    box = {"w": -130, "e": -100, "s": 30, "n": 50, "step": 0.25}
+    la, lo = np.meshgrid(np.arange(50, 29.9, -.25), np.arange(-130, -99.9, .25), indexing="ij")
+    bump = lambda lat, lon, d: d * np.exp(-((la - lat) ** 2 + (lo - lon) ** 2) / 8)
+    p = am.smooth(1012 + bump(42, -120, -20) + bump(38, -108, 15) + bump(49.5, -110, -20) + bump(33, -118, -1), 4)
+    got = am.centers(p, box)
+    assert sorted((k, lon, lat) for k, lon, lat, _ in got) == [("H", -108, 38), ("L", -120, 42)]
+    assert abs(next(h for k, _, _, h in got if k == "L") - 992) <= 1
+    flat = np.full((9, 9), 1000.)
+    assert np.allclose(am.smooth(flat, 3), flat)
+
+
 def test_a_failed_part_leaves_its_last_files_and_fails_the_job():
     out = pathlib.Path(tempfile.mkdtemp())
     (out / "flow.json").write_text('{"run": "last good"}')
-    real = am.flow, am.snow
+    real = am.flow, am.track, am.snow
     try:
         done = []
-        am.flow, am.snow = lambda *a: 1 / 0, lambda *a: done.append(1)
+        am.flow, am.track, am.snow = lambda *a: 1 / 0, lambda *a: done.append(0), lambda *a: done.append(1)
         with contextlib.redirect_stderr(io.StringIO()) as err:
             assert am.main(["--out", str(out)]) == 1
     finally:
-        am.flow, am.snow = real
-    assert done == [1] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
+        am.flow, am.track, am.snow = real
+    assert done == [0, 1] and "flow map not updated" in err.getvalue() and am.old_run(out / "flow.json") == "last good"
 
 
 if __name__ == "__main__":

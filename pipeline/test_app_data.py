@@ -152,17 +152,18 @@ def test_old_model_runs_are_named_not_shown():
     d = pathlib.Path(tempfile.mkdtemp())
     for k in ad.REGIONS:
         (d / f"snow-{k}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z", "frames": [{"morning": "2026-12-23"}], "sites": {"CLN": [3.0]}}))
-    (d / "flow.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
+    for name in ("flow", "track"):
+        (d / f"{name}.json").write_text(json.dumps({"run": "2026-12-20T00:00Z"}))
     data = ad.build(ROOT, NoGit(), NOW, d)
     why = {p["what"]: p["why"] for p in data["problems"]}
-    assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
+    assert "2026-12-20" in why["NBM by resort"] and "a flow map from the last 36 hours" in why and "a storm track map from the last 36 hours" in why and data["sites"]["CLN"]["mornings"] == []
 
 
 def test_missing_models_are_named_and_the_real_log_still_reads():
     data = ad.build(ROOT, NoGit(), dt.datetime.now(ad.UTC), pathlib.Path(tempfile.mkdtemp()))
     named = [p["what"] for p in data["problems"]]
     assert not set(named) & set(ad.OURS), named
-    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map"} <= set(named)
+    assert {"rarity", "NBM by resort", "NWS grid", "Ensembles", "snow map, Utah", "flow map", "storm track map"} <= set(named)
     assert data["brief"]["lead"] and data["brief"]["picture"] and all(s["fell"]["stake"] and s["mornings"] == [] for s in data["sites"].values())
     json.dumps(data)
 

@@ -15,7 +15,34 @@ const SNOW = [
   [21, "#e9d08a"],
   [24, "#b98f5a"],
 ];
+/* Water in 6 hours, inches: snow in blue to purple, rain in green. */
+const SNOWY = [
+    [0.01, "#c3d5ec"],
+    [0.1, "#8fa9d9"],
+    [0.25, "#6b7cc6"],
+    [0.5, "#5a4fb0"],
+    [0.75, "#5b2496"],
+    [1, "#8a2a9e"],
+    [1.5, "#c23a9a"],
+  ],
+  RAINY = [
+    [0.01, "#cdeab9"],
+    [0.1, "#97d287"],
+    [0.25, "#5db562"],
+    [0.5, "#2f934a"],
+    [0.75, "#177038"],
+    [1, "#0c5230"],
+    [1.5, "#083a2c"],
+  ];
+const VIEWS = {
+  west: { name: "The West", lon: -112.5, lat: 40.5, w: 0.42, h: 0.34 },
+  wide: { name: "Pacific to Plains", lon: -122, lat: 41, w: 0.62, h: 0.5 },
+};
 const LAYERS = {
+  track: {
+    name: "Storm track",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green as rain. Black lines are sea-level pressure (L and H mark the storm and high centers). Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+  },
   shape: {
     name: "Troughs and ridges",
     unit: "m",
@@ -160,14 +187,13 @@ function finer(v, nx, ny) {
 }
 
 /* Lambert conformal view (standard parallels 30 and 60 N): the usual look of a flow map. Units: Earth radii. */
-const LCC = (() => {
+const lambert = (lon0, lat0) => {
   const r = Math.PI / 180,
     t = (p) => Math.tan(Math.PI / 4 + (p * r) / 2),
     n = Math.log(Math.cos(30 * r) / Math.cos(60 * r)) / Math.log(t(60) / t(30));
   const F = (Math.cos(30 * r) * t(30) ** n) / n,
-    lon0 = -124,
     rho = (p) => F / t(p) ** n,
-    r0 = rho(44);
+    r0 = rho(lat0);
   return {
     to: (lon, lat) => {
       const a = n * (lon - lon0) * r,
@@ -180,7 +206,18 @@ const LCC = (() => {
       return [lon0 + Math.atan2(x, Y) / n / r, (2 * Math.atan((F / q) ** (1 / n)) - Math.PI / 2) / r];
     },
   };
-})();
+};
+const LCC = lambert(-124, 44);
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+/* The frame to draw: number k, or the first one valid at time t or later. */
+const pickFrame = (g, k, t) => {
+  if (t == null) return Math.min(k, g.frames.length - 1);
+  const i = g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 >= t);
+  return i < 0 ? g.frames.length - 1 : i;
+};
 
 function sizeCanvas(cv, h) {
   const w = cv.clientWidth,
@@ -260,14 +297,179 @@ function contour(v, nx, ny, z, line) {
       for (let k = 0; k + 3 < e.length; k += 4) line(e[k], e[k + 1], e[k + 2], e[k + 3]);
     }
 }
+/* The same contour as whole lines, [[x, y], ...] each, so that dashes run on instead of starting over at every grid cell. */
+function contourLines(v, nx, ny, z) {
+  const ends = new Map(),
+    key = (x, y) => Math.round(x * 1e4) * 1e8 + Math.round(y * 1e4),
+    add = (k, s) => (ends.get(k) || ends.set(k, []).get(k)).push(s),
+    segs = [],
+    out = [];
+  contour(v, nx, ny, z, (a, b, c, d) => {
+    const s = { p: [a, b], q: [c, d], i: key(a, b), j: key(c, d) };
+    if (s.i === s.j) return;
+    segs.push(s);
+    add(s.i, s);
+    add(s.j, s);
+  });
+  for (const s of segs) {
+    if (s.used) continue;
+    s.used = true;
+    const grow = (k, line) => {
+      for (let n; (n = ends.get(k).find((x) => !x.used)); ) {
+        n.used = true;
+        const on = n.i === k;
+        line.push(on ? n.q : n.p);
+        k = on ? n.j : n.i;
+      }
+      return line;
+    };
+    out.push([...grow(s.i, [s.p]).reverse(), ...grow(s.j, [s.q])]);
+  }
+  return out;
+}
 const PLACES = [
   ["Alta", -111.64, 40.58, -12, "right"],
   ["Jackson", -110.87, 43.6, -12, "right"],
   ["Colorado", -106.2, 39.6, 12, "left"],
 ];
 
-/* The flow map: canvas, layer name, frame index -> draws it. Returns read(x, y) for the pointer. */
-async function drawFlow(cv, layer, k) {
+function places(ctx, to) {
+  for (const [n, lo, la, dx, al] of PLACES) {
+    const [x, y] = to(lo, la);
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, 7);
+    ctx.fillStyle = "#c81673";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+    label(ctx, n, x + dx, y, { size: 14, fill: "#17132b", halo: "#fff", align: al });
+  }
+}
+/* The storm track map: water by type, sea-level pressure and thickness from one ECMWF run. Returns what drawFlow returns. */
+async function drawTrack(cv, view, k, t) {
+  const [g, lines] = await Promise.all([getJSON("data/track.json"), getJSON("assets/outline.json")]);
+  k = pickFrame(g, k, t);
+  const F = g.frames[k],
+    V = VIEWS[view],
+    P = lambert(V.lon, V.lat);
+  if (!F.wet) {
+    const b = bytes(F.b);
+    F.wet = Float32Array.from(b, (q) => ((q & 127) / 80) ** 2);
+    F.snow = Float32Array.from(b, (q) => (q > 127 ? 1 : 0));
+    /* A dry point has no type of its own: it takes a wet neighbour's, so a snow area keeps no green rim. */
+    for (let p = 0; p < b.length; p++) if (!b[p]) F.snow[p] = Math.max(...[p - 1, p + 1, p - g.nx, p + g.nx].map((i) => (b[i] > 127 ? 1 : 0)));
+    const nx = (g.nx + 1) / 2,
+      ny = (g.ny + 1) / 2,
+      line = (s, scale) => {
+        const v = decode({ nx, ny, delta: true, frames: [{ b: s }] }, 0);
+        return finer(scale === 1 ? v : v.map((x) => x * scale), nx, ny);
+      };
+    F.msl = line(F.p, 0.1);
+    F.thick = line(F.t, 1);
+  }
+  const w = cv.clientWidth,
+    h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 640)),
+    ctx = sizeCanvas(cv, h),
+    S = Math.max(w / V.w, h / V.h);
+  const to = (lon, lat) => {
+    const [x, y] = P.to(lon, lat);
+    return [w / 2 + x * S, h / 2 - y * S];
+  };
+  const grid = (x, y) => {
+    const [lo, la] = P.from((x - w / 2) / S, (h / 2 - y) / S);
+    return [(lo - g.w) / g.step, (g.n - la) / g.step];
+  };
+  /* Pixel -> grid position, kept until the canvas changes size or view. */
+  const W = Math.ceil(w);
+  if (cv.track?.id !== view + w) {
+    const n = W * Math.ceil(h),
+      gx = new Float32Array(n),
+      gy = new Float32Array(n);
+    for (let p = 0; p < n; p++) [gx[p], gy[p]] = grid(p % W, (p / W) | 0);
+    cv.track = { id: view + w, gx, gy };
+  }
+  const { gx, gy } = cv.track;
+  ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
+  ctx.fillRect(0, 0, w, h);
+  const wetAt = (a, b) => at(F.wet, g.nx, g.ny, a, b),
+    snowy = (a, b) => at(F.snow, g.nx, g.ny, a, b) >= 0.5;
+  for (const [stops, type] of [
+    [SNOWY, true],
+    [RAINY, false],
+  ])
+    paint(ctx, w, h, stops, (x, y) => {
+      const p = y * W + x,
+        q = wetAt(gx[p], gy[p]);
+      return q >= 0.01 && snowy(gx[p], gy[p]) === type ? q : NaN;
+    });
+  polylines(ctx, lines.flowStates, to, "#5d5875b0", 0.9);
+  polylines(ctx, lines.flow, to, "#2a2540", 1.2);
+  const px = (x, y) => to(g.w + x * g.step, g.n - y * g.step),
+    seen = [];
+  const draw = (z, lo, hi, step, look) => {
+    for (let lev = lo; lev <= hi; lev += step) {
+      const L = look(lev);
+      ctx.beginPath();
+      for (const l of contourLines(z.v, z.nx, z.ny, lev)) l.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...px(...p)));
+      ctx.strokeStyle = L.color;
+      ctx.lineWidth = L.width;
+      ctx.stroke();
+    }
+  };
+  const tag = (z, lo, hi, step, cols, look) => {
+    for (const lon of cols)
+      for (let j = 0, i = Math.round((lon - g.w) / g.step); j < z.ny - 1; j++)
+        for (let lev = lo; lev <= hi; lev += step) {
+          const a = z.v[j * z.nx + i],
+            b = z.v[(j + 1) * z.nx + i];
+          if (a < lev === b < lev) continue;
+          const [x, y] = px(i, j + (lev - a) / (b - a));
+          if (x < 20 || x > w - 20 || y < 72 || y > h - 12 || seen.some((s) => Math.hypot(s[0] - x, s[1] - y) < 40)) continue;
+          seen.push([x, y]);
+          label(ctx, look(lev).text, x, y, { size: 12, weight: 600, fill: look(lev).color, halo: "#fffffff0" });
+        }
+  };
+  const cold = (l) => ({ color: l <= 5400 ? "#2457c5" : "#c2342b", width: l === 5400 ? 2 : 1.1, text: String(l / 10) }),
+    iso = (l) => ({ color: "#17132b", width: 1.3, text: String(l) });
+  ctx.setLineDash([5, 4]);
+  draw(F.thick, 4800, 5940, 60, cold);
+  ctx.setLineDash([]);
+  draw(F.msl, 940, 1060, 4, iso);
+  for (const [kind, lo, la, hpa] of F.c) {
+    const [x, y] = to(lo, la);
+    if (x < 24 || x > w - 24 || y < 76 || y > h - 30) continue;
+    const color = kind === "L" ? "#c2342b" : "#2457c5";
+    seen.push([x, y], [x, y + 20]);
+    label(ctx, kind, x, y, { size: 28, weight: 800, fill: color, halo: "#fff", w: 6 });
+    label(ctx, String(hpa), x, y + 21, { size: 13, fill: color, halo: "#fff" });
+  }
+  for (const [, lo, la, dx] of PLACES) {
+    const [x, y] = to(lo, la);
+    seen.push([x, y], [x + 3 * dx, y]);
+  }
+  tag(F.msl, 940, 1060, 4, view === "west" ? [-120, -108, -100] : [-146, -128, -112, -100], iso);
+  tag(F.thick, 4800, 5940, 60, view === "west" ? [-116, -103] : [-138, -120, -104], cold);
+  places(ctx, to);
+  return {
+    time: new Date(Date.parse(g.run) + F.h * 36e5),
+    hour: F.h,
+    run: g.run,
+    k,
+    count: g.frames.length,
+    read: (x, y) => {
+      const [a, b] = grid(x, y),
+        q = wetAt(a, b),
+        p = at(F.msl.v, F.msl.nx, F.msl.ny, a, b);
+      return p !== p
+        ? null
+        : `<b>${q < 0.01 ? "Dry" : `${q < 0.1 ? q.toFixed(2) : q.toFixed(1)}" of water as ${snowy(a, b) ? "snow" : "rain"}`}</b>In 6 hours. Pressure ${Math.round(p)} mb, thickness ${Math.round(at(F.thick.v, F.thick.nx, F.thick.ny, a, b) / 10)}`;
+    },
+  };
+}
+
+/* The flow map: canvas, layer name, frame number (or the time to show) -> draws it. Returns read(x, y), the pointer's text. */
+async function drawFlow(cv, layer, k, at0) {
   const L = LAYERS[layer],
     [g, extra, normal, lines] = await Promise.all([
       getJSON("data/flow-height.json"),
@@ -275,6 +477,7 @@ async function drawFlow(cv, layer, k) {
       getJSON("assets/normal500.json"),
       getJSON("assets/outline.json"),
     ]);
+  k = pickFrame(g, k, at0);
   const w = cv.clientWidth,
     h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 640)),
     ctx = sizeCanvas(cv, h);
@@ -314,12 +517,7 @@ async function drawFlow(cv, layer, k) {
   let ek = extra ? extra.frames.findIndex((q) => q.h >= hour) : -1;
   const ev = ek >= 0 ? decode(extra, ek) : null;
   const val = extra ? (x, y) => at(ev, extra.nx, extra.ny, x, y) : (x, y) => heightAt(x, y) - usualAt(x, y);
-  const dark =
-    (getComputedStyle(document.documentElement).colorScheme !== "light" &&
-      matchMedia("(prefers-color-scheme: dark)").matches &&
-      document.documentElement.dataset.theme !== "light") ||
-    document.documentElement.dataset.theme === "dark";
-  ctx.fillStyle = dark ? "#c9c6d4" : "#f3f2f7";
+  ctx.fillStyle = isDark() ? "#c9c6d4" : "#f3f2f7";
   ctx.fillRect(0, 0, w, h);
   paint(ctx, w, h, L.stops, (x, y) => {
     const p = y * G.W + x;
@@ -353,27 +551,23 @@ async function drawFlow(cv, layer, k) {
           }
         }
     }
-  for (const [n, lo, la, dx, al] of PLACES) {
-    const [x, y] = to(lo, la);
-    ctx.beginPath();
-    ctx.arc(x, y, 5, 0, 7);
-    ctx.fillStyle = "#c81673";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#fff";
-    ctx.stroke();
-    label(ctx, n, x + dx, y, { size: 14, fill: "#17132b", halo: "#fff", align: al });
-  }
+  places(ctx, to);
   return {
     time: t,
     hour,
+    run: g.run,
+    k,
+    count: g.frames.length,
     read: (x, y) => {
       const [lo, la] = LCC.from(X(x), Y(y)),
         a = lo - g.w,
         b = g.n - la,
         H = heightAt(a, b),
-        v = val(a, b);
-      return { height: H, off: H - usualAt(a, b), v };
+        v = val(a, b),
+        off = Math.round(H - usualAt(a, b));
+      return H !== H
+        ? null
+        : `<b>${Math.round(H / 10)} dam</b>${Math.abs(off)} m ${off < 0 ? "below" : "above"} normal${extra && v === v ? `<br>${L.name}: ${Math.round(v)} ${L.unit}` : ""}`;
     },
   };
 }

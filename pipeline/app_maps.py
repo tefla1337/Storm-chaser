@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Map data for the web app: the European ensemble's large-scale flow, and NBM snowfall around our resorts.
 
-Usage: python3 pipeline/app_maps.py --out DIR [--only flow|snow] [--force]      (needs numpy and pygrib)
+Usage: python3 pipeline/app_maps.py --out DIR [--only flow|track|snow] [--force]      (needs numpy and pygrib)
 Run by .github/workflows/app.yml. Writes small number grids, never pictures; app/app.js draws them. A file whose run is
 already the newest is left alone, so an hourly check costs a few index requests. Each part writes its files only once
 everything it needs has been read: a failed part leaves the last good files, and the page prints each run's age.
@@ -12,6 +12,14 @@ the Google mirror. The newest 00z or 12z run whose 15-day file is posted (06z an
   spread  standard deviation of the members' 500 hPa height, m
   jet     ensemble-mean 250 hPa wind speed, kt
   wet     share of members with 5 mm (0.2") or more of water in the 24 h ending then, % (first frame: hour 24)
+DIR/track.json: the storm track, from ECMWF's single high-resolution run (IFS, not the ensemble; open data, CC BY 4.0), newest
+00z or 12z run posted to hour 360, every 6 h. Each frame has
+  b   one byte a point (0.25 degree): the water that fell in the 6 h ending then, as round(80 * sqrt(inches)), at most 127, plus
+      128 where at least half of it fell as snow (the run's own snowfall, `sf`, against its total, `tp`). Freezing rain and
+      sleet are not told apart from rain.
+  p   sea-level pressure in tenths of a hPa and t  1000-500 hPa thickness in m, "delta" int16 rows at 0.5 degree, lightly smoothed
+      (sea-level pressure is a guess under high ground, and raw contours there are noise)
+  c   pressure centers [L or H, lon, lat, hPa]: the lowest or highest point within 5 degrees, away from the map's edge
 DIR/snow-<region>.json: NBM snowfall (ASNOW, the blend's own snow ratio), inches per report morning: the four 6 h periods
 from 12Z to 12Z (5 am to 5 am MST), read from the newest 00/06/12/18z run that is posted through the last hour (hours of the
 current day that are already past come from the run that started them), resampled from its 2.5 km grid. "sites" holds each resort's own number per morning: the NBM cell nearest its point (flow.json,
@@ -35,6 +43,8 @@ import urllib.request
 
 FLOW = {"w": -200, "e": -70, "s": 15, "n": 75, "step": 1.0}
 FLOW_HOURS = list(range(0, 361, 12))
+TRACK = {"w": -152, "e": -92, "s": 25, "n": 57, "step": 0.25}
+TRACK_HOURS = list(range(6, 361, 6))
 WET = "tpg5"
 REGIONS = {
     "colorado": {"w": -109.2, "e": -104.4, "s": 36.9, "n": 41.1, "nx": 240, "tile_zoom": 8},
@@ -43,6 +53,7 @@ REGIONS = {
 }
 MORNINGS = 10
 EC = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/enfo/{d:%Y%m%d%H}0000-{f}h-enfo-ep"
+EC1 = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/oper/{d:%Y%m%d%H}0000-{f}h-oper-fc"
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
 UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
@@ -121,14 +132,14 @@ def flow_index(run):
     return out
 
 
-def crop(v, lat, lon):
-    """The FLOW box at 1 degree from ECMWF's global 0.25 degree grid (every fourth point: no smoothing)."""
+def crop(v, lat, lon, box=FLOW):
+    """The box at its own step from ECMWF's global 0.25 degree grid (picked points: no smoothing)."""
     import numpy as np
     la, lo = lat[:, 0], np.round(lon[0], 4)
-    want = [((x + 180) % 360) - 180 for x in np.arange(FLOW["w"], FLOW["e"] + 1e-6, FLOW["step"])]
+    want = [((x + 180) % 360) - 180 for x in np.arange(box["w"], box["e"] + 1e-6, box["step"])]
     i = [int(np.argmin(abs(lo - x))) for x in want]
-    j = [int(np.argmin(abs(la - y))) for y in np.arange(FLOW["n"], FLOW["s"] - 1e-6, -FLOW["step"])]
-    if max(abs(lo[i] - want)) > 1e-3 or abs(la[j[0]] - FLOW["n"]) > 1e-3:
+    j = [int(np.argmin(abs(la - y))) for y in np.arange(box["n"], box["s"] - 1e-6, -box["step"])]
+    if max(abs(lo[i] - want)) > 1e-3 or abs(la[j[0]] - box["n"]) > 1e-3:
         raise ValueError("ECMWF grid is not the 0.25 degree one this expects")
     return v[np.ix_(j, i)]
 
@@ -176,6 +187,90 @@ def flow(out, now, force):
         (out / f"flow-{name}.json").write_text(json.dumps({**head, "delta": name == "height", "frames": frames[name]}, separators=(",", ":")))
     (out / "flow.json").write_text(json.dumps({**head, "hours": FLOW_HOURS, "source": "ECMWF IFS ensemble, open data, CC BY 4.0"}))
     print("flow: wrote", iso(run))
+
+
+# ------------------------------------------------------------------ storm track
+def pack_water(tp, sf):
+    """6 h water (inches) and the part of it that fell as snow -> one byte a point; see the header."""
+    import numpy as np
+    tp, sf = np.maximum(tp, 0), np.maximum(sf, 0)
+    q = np.minimum(np.round(80 * np.sqrt(tp)), 127).astype("u1")
+    return base64.b64encode((q + np.where((sf >= tp / 2) & (q > 0), 128, 0).astype("u1")).tobytes()).decode()
+
+
+def smooth(a, times):
+    """1-2-1 in both directions, edges held."""
+    import numpy as np
+    for _ in range(times):
+        for ax in (0, 1):
+            b = np.pad(a, [(1, 1) if ax == k else (0, 0) for k in (0, 1)], mode="edge")
+            a = (np.take(b, range(0, a.shape[ax]), ax) + 2 * a + np.take(b, range(2, a.shape[ax] + 2), ax)) / 4
+    return a
+
+
+def centers(p, box, reach=5.0, edge=2.0, depth=2.0):
+    """[[L|H, lon, lat, hPa]]: extremes of smoothed pressure (hPa) within `reach` degrees, `edge` degrees inside the box, and at
+    least `depth` hPa lower or higher than the average around them."""
+    st, out = box["step"], []
+    r, m = round(reach / st), round(edge / st)
+    for kind, s in (("L", 1), ("H", -1)):
+        q = p * s
+        for j in range(m, p.shape[0] - m):
+            for i in range(m, p.shape[1] - m):
+                if q[j, i] > q[j - 1:j + 2, i - 1:i + 2].min():
+                    continue
+                near = q[max(0, j - r):j + r + 1, max(0, i - r):i + r + 1]
+                if q[j, i] <= near.min() and near.mean() - q[j, i] >= depth:
+                    out.append([kind, box["w"] + i * st, box["n"] - j * st, round(float(p[j, i]))])
+    return out
+
+
+def track(out, now, force):
+    run = now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 12 * 12)
+    for _ in range(5):
+        if get(EC1.format(d=run, f=TRACK_HOURS[-1]) + ".index"):
+            break
+        run -= dt.timedelta(hours=12)
+    else:
+        raise RuntimeError("no complete ECMWF high-resolution run in the last 60 h")
+    if old_run(out / "track.json") == iso(run) and not force:
+        print("track: already has", iso(run))
+        return
+    want = {("tp", None): "tp", ("sf", None): "sf", ("msl", None): "msl", ("gh", "1000"): "z1000", ("gh", "500"): "z500"}
+
+    def one(h):
+        base, got = EC1.format(d=run, f=h), {}
+        for line in (get(base + ".index") or b"").decode().splitlines():
+            r = json.loads(line)
+            if (k := want.get((r["param"], r.get("levelist")))):
+                got[k] = get(base + ".grib2", (r["_offset"], r["_offset"] + r["_length"] - 1))
+        if len(got) != len(want) or None in got.values():
+            raise RuntimeError(f"hour {h} has only {sorted(got)}")
+        return got
+
+    frames, last = [], None
+    ny, nx = (round((TRACK[a] - TRACK[b]) / TRACK["step"]) + 1 for a, b in (("n", "s"), ("e", "w")))
+    with cf.ThreadPoolExecutor(6) as ex:
+        for h, raw in zip(TRACK_HOURS, ex.map(one, TRACK_HOURS)):
+            v = {}
+            for k, b in raw.items():
+                a, lat, lon, g = grib(b)
+                if dt.datetime(g.year, g.month, g.day, g.hour, tzinfo=UTC) != run or g.endStep != h:
+                    raise ValueError(f"{k} {h} h is from another run or hour")
+                v[k] = crop(a, lat, lon, TRACK)
+                assert v[k].shape == (ny, nx)
+            tot = {k: v[k] * 39.3701 for k in ("tp", "sf")}                     # m of water since the start -> inches
+            six = {k: tot[k] - last[k] if last else tot[k] for k in tot}
+            last = tot
+            p, thick = smooth(v["msl"] / 100, 4), smooth(v["z500"] - v["z1000"], 2)
+            if not 900 < p.min() < p.max() < 1080 or not 4600 < thick.min() < thick.max() < 6100 or six["tp"].max() > 15:
+                raise ValueError(f"values out of range at {h} h")
+            frames.append({"h": h, "b": pack_water(six["tp"], six["sf"]), "p": pack_delta(p[::2, ::2] * 10), "t": pack_delta(thick[::2, ::2]),
+                           "c": centers(p, TRACK)})
+    (out / "track.json").write_text(json.dumps(
+        {"run": iso(run), "made": iso(now), "w": TRACK["w"], "n": TRACK["n"], "step": TRACK["step"], "nx": nx, "ny": ny,
+         "source": "ECMWF IFS high-resolution run, open data, CC BY 4.0", "frames": frames}, separators=(",", ":")))
+    print("track: wrote", iso(run))
 
 
 # ------------------------------------------------------------------ snow
@@ -289,17 +384,17 @@ def snow(out, now, force):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--only", choices=("flow", "snow"))
+    ap.add_argument("--only", choices=("flow", "track", "snow"))
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     bad, now = [], dt.datetime.now(UTC)
-    for name, f in (("flow", flow), ("snow", snow)):
+    for name, f in (("flow", flow), ("track", track), ("snow", snow)):
         if a.only in (None, name):
             try:
                 f(out, now, a.force)
-            except Exception as e:  # noqa: BLE001  one part failing must not stop the other
+            except Exception as e:  # noqa: BLE001  one part failing must not stop the others
                 bad.append(name)
                 print(f"::error::{name} map not updated: {type(e).__name__}: {e}", file=sys.stderr)
     return 1 if bad else 0

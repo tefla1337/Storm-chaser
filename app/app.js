@@ -182,10 +182,11 @@
     return v.length < 2 ? [null] : [v.reduce((a, b) => a + b) / v.length, e.map(([n, x]) => `${esc(n)}: ${x[d]}%`).join("<br>")];
   };
 
-  function flowMap(id, layer, big) {
-    const pick = Object.entries(LAYERS)
-      .map(([k, l]) => `<button class="chip" data-layer="${k}" aria-pressed="${k === layer}">${l.name}</button>`)
-      .join("");
+  function flowMap(id, names) {
+    let layer = names[0],
+      view = store.get("view") in VIEWS ? store.get("view") : "west";
+    const chips = (kind, all, on) =>
+      all.map(([k, l]) => `<button class="chip" data-${kind}="${k}" aria-pressed="${k === on}">${l.name}</button>`).join("");
     setTimeout(() => {
       const el = $("#" + id);
       if (!el) return;
@@ -196,7 +197,8 @@
       let now = null,
         busy = false,
         again = false,
-        timer = 0;
+        timer = 0,
+        want = Date.now(); // the time to show on the first draw and after a change of layer; then the slider's number counts
       const draw = async () => {
         if (busy) {
           again = true;
@@ -204,18 +206,33 @@
         }
         busy = true;
         try {
-          now = await drawFlow(cv, layer, +sl.value);
+          const track = layer === "track";
+          now = await (track ? drawTrack(cv, view, +sl.value, want) : drawFlow(cv, layer, +sl.value, want));
+          want = null;
+          sl.max = now.count - 1;
+          sl.value = now.k;
           const t = now.time,
             h = now.hour;
-          wh.innerHTML = `${mt(t, { weekday: "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })}<small>${h ? `${g(h / 24)} days after the ${mt(D.flow.run, { weekday: "short", hour: "numeric" })} run` : "Start of the run"}. Mountain Time</small>`;
-          const L = LAYERS[layer];
-          el.querySelector(".key").innerHTML = L.stops
-            .map((s, i) => `<span><i style="background:${s[1] || "var(--line)"}"></i>${L.key[i]}</span>`)
-            .join("");
+          wh.innerHTML = `${track ? "6 hours to " : ""}${mt(t, { weekday: track ? "short" : "long", month: "short", day: "numeric" })}, ${mt(t, { hour: "numeric" })}<small>${h ? `${h < 24 ? `${h} hours` : h === 24 ? "1 day" : `${g(h / 24)} days`} after the ${mt(now.run, { weekday: "short", hour: "numeric" })} run` : "Start of the run"}. Mountain Time</small>`;
+          const L = LAYERS[layer],
+            key = (stops, names) => stops.map((s, i) => `<span><i style="background:${s[1] || "var(--line)"}"></i>${names[i]}</span>`).join("");
+          el.querySelector(".key").innerHTML = track
+            ? key(
+                SNOWY,
+                SNOWY.map((s, i) => (i ? s[0] : "Snow") + (i ? '"' : "")),
+              )
+            : key(L.stops, L.key);
+          el.querySelector(".key.rain").innerHTML = track
+            ? key(
+                RAINY,
+                RAINY.map((s, i) => (i ? s[0] + '"' : "Rain")),
+              )
+            : "";
+          el.querySelector(".views").hidden = !track;
           el.querySelector(".says").textContent = L.says;
           sl.setAttribute("aria-valuetext", wh.textContent);
         } catch (e) {
-          wh.textContent = "The flow map didn't load";
+          wh.textContent = "This map didn't load";
           console.error(e);
         }
         busy = false;
@@ -231,6 +248,7 @@
       };
       sl.oninput = () => {
         stop();
+        want = null;
         draw();
       };
       pl.onclick = () => {
@@ -247,26 +265,35 @@
         (b) =>
           (b.onclick = () => {
             layer = b.dataset.layer;
+            want = now && +now.time;
             el.querySelectorAll("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+            draw();
+          }),
+      );
+      el.querySelectorAll("[data-view]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            store.set("view", (view = b.dataset.view));
+            el.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", x === b));
             draw();
           }),
       );
       cv.onpointermove = (e) => {
         const r = cv.getBoundingClientRect(),
           q = now?.read(e.clientX - r.left, e.clientY - r.top);
-        if (!q || q.height !== q.height) return hide();
-        const L = LAYERS[layer];
-        show(
-          e,
-          `<b>${Math.round(q.height / 10)} dam</b>${Math.abs(Math.round(q.off))} m ${q.off < 0 ? "below" : "above"} normal${L.file && q.v === q.v ? `<br>${L.name}: ${Math.round(q.v)} ${L.unit}` : ""}`,
-        );
+        if (!q) return hide();
+        show(e, q);
       };
       cv.onpointerleave = hide;
       draws.push(draw);
       draw();
     });
-    return `<div id="${id}">${big ? `<div class="chips scroll">${pick}</div>` : ""}<div class="map"><canvas role="img" aria-label="Map of the 500 mb flow over the North Pacific and North America, European ensemble average"></canvas><div class="when"></div></div>
-    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="${big ? 0 : 4}" aria-label="Forecast time"></div><div class="key"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
+    return `<div id="${id}"><div class="chips scroll">${chips(
+      "layer",
+      names.map((k) => [k, LAYERS[k]]),
+      layer,
+    )}</div><div class="map"><canvas role="img" aria-label="Weather map from the European model; the words below it say what it shows"></canvas><div class="when"></div></div>
+    <div class="play"><button class="btn go">Play</button><input type="range" min="0" max="30" value="0" aria-label="Forecast time"></div><div class="chips views" hidden>${chips("view", Object.entries(VIEWS), view)}</div><div class="key"></div><div class="key rain"></div><p class="small says" style="border:0;padding:8px 0 0"></p></div>`;
   }
 
   /* ---- pages ---- */
@@ -283,13 +310,13 @@
       )
       .join("");
     return `<section class="band hero"><div><h1>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a></p>${more ? `<p>${esc(more)}</p>` : ""}<div class="calls">${R}</div></div>
-    <div>${flowMap("flow-s", "shape", false)}</div></section>
+    <div>${flowMap("flow-s", ["track", "shape"])}</div></section>
   <section class="band panel"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>
   <section class="band two md"><div><h2>On the radar</h2><br>${markdown(b.radar)}</div><div><h2>The big picture</h2><br>${markdown(b.picture)}</div></section>`;
   }
   function outlook() {
     const E = D.experts.big || [];
-    return `<section class="band"><h1>The next 15 days</h1><p class="sub">European ensemble, average of 51 members. Run of ${mt(D.flow.run, { weekday: "short", month: "short", day: "numeric", hour: "numeric" })} Mountain Time.</p>${flowMap("flow-b", "shape", true)}</section>
+    return `<section class="band"><h1>The next 15 days</h1><p class="sub">European model. The storm track is one high-resolution run; the other maps are the average or spread of its 51-member ensemble.</p>${flowMap("flow-b", ["track", "shape", "wet", "jet", "spread"])}</section>
   <section class="band panel"><h2>Snow days, model by model</h2><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one.</p>
     ${[
       ["CLN", "Alta"],
@@ -334,7 +361,7 @@
         return `<p class="small" style="margin:12px 0 0">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts)</p><div class="odds falls">${part.join("")}</div>`;
       })
       .join("");
-    return `<article class="card"><div class="top"><div><h3>${esc(s.name)}</h3><span class="small">${esc(s.fell.stake)}, ${s.fell.ft.toLocaleString("en-US")} ft<br><strong>${esc(k.head)}</strong><br>${esc(k.dates)}</span></div><div class="big">${g(k.ml)}"<small>most likely</small></div></div>
+    return `<article class="card"><div class="top"><div><h3>${esc(s.name)}</h3><span class="small">${esc(s.fell.stake)}, ${s.fell.ft.toLocaleString("en-US")} ft</span></div><div class="big">${g(k.ml)}"<small>most likely</small></div></div>
   <div class="rng" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}"><i class="ax"></i><i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i><em style="left:${p(k.lo)}%">${g(k.lo)}"</em><em style="left:${p(k.hi)}%">${g(k.hi)}"</em></div>
   ${falls}
   ${k.odds.length ? `<div class="odds">${k.odds.map(([t, q]) => `<div style="--p:${q * 100}%"><b>${Math.round(q * 100)}%</b>${t}" or more</div>`).join("")}</div>` : ""}
@@ -351,6 +378,12 @@
     const cards = sites
       .flatMap((x) => D.sites[x].calls.map((k) => [x, k]))
       .sort((p, q) => (p[1].first < q[1].first ? -1 : p[1].first > q[1].first ? 1 : (q[0] === c?.site) - (p[0] === c?.site) || q[1].ml - p[1].ml));
+    /* One row per storm window, so resorts sit side by side (a phone swipes each row). */
+    const storms = [];
+    for (const [x, k] of cards) {
+      const id = k.first + k.last;
+      (storms.find((q) => q.id === id) || storms[storms.push({ id, k, list: [] }) - 1]).list.push(card(x, k));
+    }
     setTimeout(() => {
       snowMap(r);
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
@@ -364,7 +397,7 @@
             .join("")}</div>`
         : ""
     }
-    ${cards.length ? `<div class="cards">${cards.map(([x, k]) => card(x, k)).join("")}</div><p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the card names an earlier day. The pale bar is the range, the dark bar the likely part, the pink line the most likely. Odds are estimates.</p>` : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`}</section>
+    ${cards.length ? storms.map((q) => `<h2 class="storm">${esc(q.k.head)} <small>${esc(q.k.dates)}</small></h2><div class="cards" tabindex="0" role="group" aria-label="${esc(q.k.head)}, by resort">${q.list.join("")}</div>`).join("") + `<p class="small" style="margin-top:12px">Our forecast, from the brief of ${wd(D.issued)} ${md(D.issued)} unless the card names an earlier day. The pale bar is the range, the dark bar the likely part, the pink line the most likely. Odds are estimates.</p>` : `<p style="margin-top:18px">The brief has no snow range open for ${esc(R.name)} right now. The models are below.</p>`}</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors are the National Blend of Models (NBM), not our forecast. A number beside a resort is our most likely call. Yellow lines are the resort boundaries. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
   <section class="band"><h2>Resort detail</h2><br><div class="tabs scroll" role="tablist">${R.sites.map((x) => `<button role="tab" data-site="${x}">${esc(D.sites[x].name)}</button>`).join("")}</div><div id="resort"></div></section>
   <section class="band panel two"><div class="md"><h2>What our brief says</h2>${w.pm ? `<br><h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : "<br>" + markdown(w.am)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>
@@ -708,8 +741,8 @@
       const run = (n, t) => (t ? `${n} ${mt(t, { weekday: "short", hour: "numeric" })}` : null),
         R = D.runs;
       $("#foot").innerHTML =
-        `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow map", f?.run), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
-      <p>Flow map: ECMWF open data (CC BY 4.0), changed by us: averaged, cropped and drawn. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
+        `<p>Runs shown (start time, Mountain): ${[run("European ensemble", R.ens?.European), run("flow maps", f?.run), run("storm track", D.track), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>
+      <p>Storm track and flow maps: ECMWF open data (CC BY 4.0), changed by us: averaged or smoothed, cropped and drawn. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Terrain: AWS Terrain Tiles. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
       addEventListener("hashchange", route);
       document.addEventListener("visibilitychange", async () => {
         if (document.hidden || Date.now() - Date.parse(D.made) < 36e5) return;
