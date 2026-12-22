@@ -1160,7 +1160,80 @@ block votes at both cells (a sign, not a test).
 snowfall from the 12z, 18z and 00z runs, the hours of W1, W2 and W3, read **at the resort points HRRR uses**, the same
 seasons; sized first with the fetch's index-only count. One pull removes both the age and the place handicap. W3 never
 decides an outcome; it is printed so that pull can be weighed.
-Built, not run: `pipeline/blend_archive_fetch.py --product asnow1h`, points `research/nbm_points.json`; its `size` command sizes a pull (definition: the script's header).
+Built in PR 122 and dispatched Dec 22 2026: `pipeline/blend_archive_fetch.py --product asnow1h`, points `research/nbm_points.json`; its `size` command sizes a pull (definition: the script's header).
+
+**The same-time rerun (design fixed Dec 22 2026, after the first reading and before any same-time value was set beside
+a report).** For this rerun only, this block replaces §10's statements that W3 is never a reading and never decides an
+outcome, and that the pull is not held; the first reading keeps them. Outcomes 2 and 3 are numbered the other way round
+from the first list, so cite them by name. Aybars chose the pull on Dec 22 (four seasons, 2022-23 to 2025-26; `DECISIONS.md`); it is being written to
+`research-data` `blend/asnow1h/{00z,12z,18z}/`. Nothing is scored until every run-day Nov 1 to Apr 30 of the four seasons is
+stored in all three cycles or named with its reason. A failed run is not in `-missing.csv`, so step 0 counts stored
+run-days against the calendar (2023-01-10 18z failed and needs a rerun). **Not blind to** the first reading (`research/backtest.md`, "Short range against NBM":
+outcome 5; X passed against the older N in eight cells, H in none; all three ran high on the bigger Colorado days; W3's description leaned
+toward X at the cell now named (Colorado pool 3"+, X/N 28/12 [30/10]), and at Collins 3"+ (29/5); X was nearer than N at Collins,
+Jackson and Steamboat and in the eve pool; HRRR was the less biased at Steamboat and Jackson; X's rank correlation was
+above N's in every W1 and W2-quiet table). So this is a second look on the same storms with the two handicaps removed,
+not a fresh test. Every pass carries one of two evidence labels (beside the bias label where it applies), printed with the cell and used in any wording the outcome
+proposes: **"survives a same-time, same-place NBM"** if that cell and pair passed in the first reading; otherwise
+**"shown on a second look at the same storms"**. Neither is an independent confirmation; the live card is the unseen
+test. Of the pull, only its request counts, byte counts and missing lists (empty, which does not show a season is
+complete) were seen when this was written.
+- **What changes.** N becomes **N′**: NBM's 1 h snowfall from the run that starts when H's does, read at the resort
+  point H uses (`research/nbm_points.json`), the periods that tile the window exactly. W1: the 12z run of d, periods
+  ending f01 to f24 (f23 where E is 11Z). W2: the 18z run of d, f01 to f18 (f17). W3: the 00z run of d+1, f01 to f12
+  (f11). **X′** = (H + N′) ÷ 2. H, truth, series, seasons, cuts, quiet rules, statistics and the pass rule are §10's,
+  unchanged. A row needs H and N′; a missing hour gives no row.
+- **What "same time" means.** Same run hour. NBM posts about half an hour before HRRR (nominal, above), and an NBM run
+  is normally built from model runs older than its own hour (source not checked), so the HRRR inside N′ is older than H. That is how the two reach a
+  forecaster at the same clock time, so it is the fair comparison for a decision, and it is not a test of the models'
+  physics. The age label is dropped; the place label is dropped (same requested point; each still reads its own grid:
+  step 0 prints the distance between H's cell and N′'s grid point per series; H's rule cell is chosen to match the stake's
+  height and N′'s point is not, so the nearest cell is the like-for-like one). The bias label stays.
+- **Windows.** W1 and W2-quiet are reading windows as before. **W3 becomes a reading window** (quiet days, §10's rule):
+  with N′ it is the only night-before comparison we can make, which is the question asked. It was a description in the
+  first reading because N was 18 h older; its first-reading tables were seen, and they leaned toward X (above): a W3 pass is
+  "shown on a second look", not an independent confirmation. It still leaves out storms under way before 00Z.
+- **Cells.** Three windows × six series × 3"+ and 6"+ × H against N′ and X′ against N′: 72 reading cells (about four
+  would pass by chance at 5%, not independent). On the first reading's rows only about two of the 24 W3 cells can pass
+  (the pool at 3"+; the others lack rows, blocks or three counting seasons): the page prints passes against cells that
+  could pass. **Primary, unchanged:** W1, either says 3"+, Colorado pool, both pairs.
+  **Night-before cell, named now:** W3, either says 3"+, Colorado pool, both pairs. "Either says" now uses H and N′, so
+  a cut's rows are not the first reading's rows; the page prints both row counts.
+- **Descriptions beside.** (a) N′ against N (the 06z run at its old point) on rows holding both, each window: what a
+  fresher, better-placed NBM is worth by itself; medians, mean errors and vote counts only, no P and no "pass". (b) For each of the eight cells that passed in the first reading, the
+  same cell now, with both row counts (the rows differ, so a cell can change because its days did). (c) The given-the-forecast table for H, N′ and X′, all three windows. (d) Winter Park, Snowmass and
+  Targhee as before; Snowbird and Aspen Highlands where §6 holds truth for them (they have an N′ point now).
+- **Step 0, shape (counts only, checked before any closeness).** Rows and blocks per cell; gaps by reason; N′'s gap rate
+  under 5% of H's rows per season and window; no all-days table holds more rows than H alone gives; stored run-days against the calendar, per
+  season and cycle; cells that cannot reach 20 non-tied blocks or three counting seasons. Outside a bound: explained on the PR before step 1.
+- **Outcomes, ordered on the primary cells, first match wins; each a proposal for Aybars, none edits a brief or card.**
+  1. *"NBM closer":* N′ passes against H and against X′. A morning-before Colorado amount leans on NBM; no shadow line
+     for the average for the morning before; HRRR stays for timing.
+  2. *"HRRR closer":* H passes against N′, and X′ does not pass or X′ against H favours H. Proposal: a scored shadow
+     line for HRRR's number on the live card.
+  3. *"The average closer":* X′ passes against N′ and 2 does not hold. Proposal: a scored shadow line for the average
+     on the live card (as Jackson's, `DECISIONS.md` Dec 21), not a rule.
+  4. *"NBM closer than one of them":* N′ passes against H or X′ only. No change; the page says which.
+  5. *"Shown the night before or at eve only":* no primary cell passes, and H or X′ passes against N′ in the W3 or the
+     W2-quiet Colorado pool, either cut. Proposal: a scored shadow line for the member that passed (both pairs: X′, unless X′
+     against H favours H), scored only on forecasts issued from the run hour of the window that passed (18z for W2, 00z
+     for W3), with the storms-under-way limit stated. If both windows pass, each window's member is chosen and scored
+     separately on its own run hour.
+  6. *"Not shown":* none of the above. For the **Colorado pool**, no gain over an NBM of the same hour and place is
+     shown, and no Colorado shadow line is proposed. The site cells that passed or stopped passing are listed beside it
+     (description b) and are not covered by this outcome. The power line above is printed and the three are not called
+     equal.
+  Under every outcome the page says whether the night-before cell passed, for whom, and with which label, and what a
+  first match hides: under "NBM closer" or "NBM closer than one of them", whether H or X′ passed in W2-quiet or W3; under
+  "the average closer", whether N′ passed against H.
+- **Built in** `pipeline/hrrr_score.py` (`score --nbm-same`, its own section of `paired.md`; the first reading's section
+  is not rewritten), tests first: a January W1 row sums N′'s 24 periods ending f01 to f24 of the 12z run and an April
+  one 23, and a January Collins row 23; Snowmass's N′ is read at `R-SNOWMASS-PLUME` (H's point), not `R-SNOWMASS`; a row
+  whose cycle or valid end does not match the window is refused; a run-day absent from both the data and the missing
+  list is reported; W2 reads the 18z run and W3 the 00z run of d+1; N′ is read at the resort point, never the `flow.json` one; a
+  missing hour drops the row; no age or place label can print; seasons before 2022-23 are in no table; W3 cells count
+  among the 72; the outcome list returns one outcome for every combination of passes.
+  **Done when:** `research/backtest.md` has "Short range against NBM, same time" with counts and one of the six outcomes.
 
 **RRFS.** No winter of RRFS exists to backtest: the Jan 8 to Feb 8 2024 retrospective is read (§6: 32 days, no winner
 established), NOAA's operational archive starts Aug 12 2026 and our save Oct 1 2026. The test is live, and today it is
