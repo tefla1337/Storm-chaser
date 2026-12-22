@@ -120,6 +120,12 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
     same day for the same mornings, the later line now wins for every row. Before, only rows sharing a ledger key did
     that; two with other start..end days went to the earlier line. No real row was in that class on Dec 22. A revision
     that is the final call is counted in that line only: its "counted" stays False in scored_snow.csv.
+  Water final call (Aybars, Dec 22 2026: DECISIONS.md; no real row had blank water that day): the latest row issued before
+    the storm's first day that covers all of it AND has all three water numbers usable ("Rows that can't be read"), so a
+    later snow-only row leaves the last water number standing. No such row = no water final call. A usable row whose days
+    can't be scored stays the final call: no earlier row steps in. Storms are still grouped on every logged row, so a
+    snow-only row with a longer window still leaves the storm without one. The snow final call never needed this: only
+    rows with their own snow range and mornings are grouped for it.
   Expert and model rows keep their own rule ("Expert and outside-model rows"): the first scorable row with a key is
     scored, a repeat is listed unscorable. Shadow rows: one per issue day, the first.
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
@@ -1308,12 +1314,13 @@ def final_calls(xs, a, b):
     """(storms, final calls). A storm's final call is the last row issued before the storm's first day
     that covers the whole storm. A storm with only narrower or mid-storm updates has none and is left
     out of the final-call rate (ChatGPT review of PR 6: a Dec 14 update for Dec 15-16 must not stand in
-    for a Dec 14-16 storm)."""
+    for a Dec 14-16 storm). A row with "usable" False still belongs to its storm but can't be the final call (header,
+    "Water final call")."""
     storms = storms_of(xs, a, b)
     finals = []
     for s in storms:
         lo, hi = min(x[a] for x in s), max(x[b] for x in s)
-        ok = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo]
+        ok = [x for x in s if x[a] == lo and x[b] == hi and d(x["issued"]) < lo and x.get("usable", True)]
         if ok:
             finals.append(max(ok, key=lambda x: (x["issued"], x.get("_i", 0))))   # same day: the later line
     return storms, finals
@@ -4257,14 +4264,16 @@ def main():
             out.append(block("Blind second forecaster", blind))
         with_nbm = [x for x in counted if x["nbm_err"] is not None and x["nbm_method"] == "matched"]
         out += old_point_lines(with_nbm) + gauge_check_lines(with_nbm)
-        # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored.
+        # Same rule as snow: group every logged row, scored or not, then count a final call only if it is scored. Only a
+        # row with all three water numbers can be the final call (header, "Water final call").
         logged = [{"_i": i, "site": r["site"], "source": "system", "issued": r["issued"],
-                   "_a": d(r["start"]), "_b": d(r["end"])} for i, r in enumerate(rows) if r.get("source", "system") in ("", "system")]
+                   "_a": d(r["start"]), "_b": d(r["end"]), "usable": not not_numbers(r, ("water_ml", "water_lo", "water_hi"))}
+                  for i, r in enumerate(rows) if r.get("source", "system") in ("", "system")]
         storms, issued_finals = final_calls(logged, "_a", "_b")
         finals = [water_by_i[f["_i"]] for f in issued_finals if f["_i"] in water_by_i]
         out += ["", f"Storms: {len(storms)} (every logged row for one site whose days overlap or touch is one storm). "
                 f"{len(issued_finals)} have a final call (the last row issued before the storm's first day that covers all "
-                f"of it); {len(finals)} of those are scored: {sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
+                f"of it and has all three water numbers); {len(finals)} of those are scored: {sum(1 for x in finals if x['hit'])} of {len(finals)} in range."]
         out += ["", "### Latest scored (newest 10)", "| Issued | Site | Window | Ours (lo-hi) | Obs | NBM | Hit |",
                 "|---|---|---|---|---|---|---|"]
         for x in sorted(scored, key=lambda x: (x["end"], x["issued"]))[-10:]:
