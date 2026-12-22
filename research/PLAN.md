@@ -1240,10 +1240,8 @@ established), NOAA's operational archive starts Aug 12 2026 and our save Oct 1 2
 thin: the scorecard scores `rrfs-model` and `hrrr-model` on 7 to 8 report mornings a site, but its same-day snow pair
 set pools co-located sites only, which on Dec 22 is **Alta alone (7 rows)**; Copper, Arapahoe Basin, Steamboat and
 Jackson print "not co-located", and it holds no NBM snow (the lane keeps NBM's snow as 24 h to 6 am MT, not the report
-clock: `pipeline/score_forecasts.py`, "Same-day pairing"). **Proposed, not built here:** measure the model point's
-distance to each stake so the Colorado sites can pair; store NBM's snow on the report clock; then add it and the fixed
-mixes (HRRR + NBM, RRFS + HRRR, each ÷ 2) to the snow pair set, read under the scorecard's slice rule (counts only under
-20 rows; nothing read before 30 rows from 30 storms). The Utah chart reader is another job's (`IMPROVE.md`, RRFS save).
+clock: `pipeline/score_forecasts.py`, "Same-day pairing"). The live test, its mixes and its reading
+rule are §11, on its own page; the scorecard's pair set stays as it is.
 
 **Built in** `pipeline/hrrr_score.py` (a `nbm` section of `paired.md` and `coverage.md`), tests first: a January resort
 morning sums N's 24 periods ending f07 to f30 and an April one the 23 ending f07 to f29, never the period ending f06; a missing NBM hour drops the row from all three members; X is
@@ -1252,6 +1250,112 @@ the mean at each cell; a 6 h period is never read; W3 uses the 00z run of d+1 an
 when Steamboat does not agree; the outcome list returns one outcome for every combination of passes on the two primary
 cells and the W2-quiet Colorado pool.
 **Done when:** `research/backtest.md` has "Short range against NBM" with counts and one of the six outcomes, or says why not.
+
+## 11. Does the Utah RRFS help? Live, beside NBM and HRRR (rules fixed Dec 22 2026, before any comparison was computed)
+**Why (Aybars, Dec 22: "scoring the RRFS ensemble from Utah is a high priority to see if it helps our forecast").** §10 found
+no RRFS winter to backtest, so the test is live. **The question:** on the same report mornings, is the Utah chart's snow
+number, alone or averaged with NBM, closer to the resort's report than NBM alone? **Gate:** it decides whether a brief's
+number for the next morning leans on the Utah chart. It will hold counts only at the Jan 3 short-range review.
+**Not blind to:** the scorecard's row list (single RRFS and HRRR rows of Dec 19 to 21, one with a large miss at Jackson),
+§10's result for HRRR and NBM, and how often RRFS said 3"+ since Oct 1 (used below for timing). No Utah chart value has
+been set beside an NBM snow value or a report for this section.
+
+**Members (inches of snow over the report's own 24 h; the same model run hour for all).**
+- **U** = the Utah chart's mean line (`rrfs_save.py` part B, `mean`, `snow_utah`), `verified` charts only, at the chart's
+  point. Utah applies its own snow ratio to the six RRFS members.
+- **N** = NBM's 1 h ASNOW summed over exactly the window's hours. **H** = HRRR ASNOW, by run-total difference.
+- **R** = the mean of NOAA's own RRFS snowfall for the same six members (part A), a description: U against R shows what
+  Utah's ratio adds.
+- **Mixes, plain averages, never fitted:** UN = (U + N) / 2, HN = (H + N) / 2, UHN = (U + H + N) / 3. No other mix is tried.
+
+**Windows and runs.** The report's clock (`obs.json` `report_mt`) on the morning before (S) to the same clock on the report
+morning (E); a clock-change morning is 23 or 25 h and is scored on its own hours. Run, for every member: the newest of
+00/06/12/18z at or before S. That is 12z for a 05:00 MST report (06z in daylight time) and 06z at Alta all year, the run
+the existing RRFS rows use. The Utah chart posts about 5 h after the run, about 10 am MST the morning before (4 am at Alta).
+**So this is a morning-before forecast, not a night-before one:** no single later run covers a 24 h report. At the
+05:00 sites in standard time it is also later than the morning brief usually has: the 12z chart lands as the scan runs, 5 h
+into the 24 h, so there a pass speaks for the afternoon look. The same table from the 06z run (f07 to f30), the one the morning
+brief does have, is printed as a description, on the
+main table's site-mornings where the 06z U, N and H also exist. A missing run or hour gives no row, never an older run.
+
+**Sites.** Alta (Collins), Jackson (Rendezvous Bowl), Steamboat (summit), Arapahoe Basin, Copper: the primary stake in `obs.json`,
+on a counted report. Winter Park and Snowmass have no confirmed report clock and join, from that day on, when one is entered.
+Targhee has no RRFS chart.
+**Where each member is read.** Utah draws its charts for fixed points and we cannot move them: about 7.6 km from Copper (Vail Pass)
+and 6.7 km from Arapahoe Basin (the tunnel's east portal), 1 to 2 km at the other three. N and H are stored at **both** the resort point
+(`research/hrrr_points.json`, `R-` rows; the stake at Alta) and the chart's point.
+- **The reading uses N and H at the resort point**, U where it is drawn, because that is how a forecaster would use them.
+- The same table at the chart's point for all three is printed beside it as a description. If U loses at the resort point but
+  not there, the page says the place may be why.
+
+**Which mornings.** One population for every pair: site-mornings where U, N, H and the report all exist, and U, N or H (resort
+point) says 3"+. Chosen by forecast, never by what fell. 6"+ the same way is a description. All mornings is a count only.
+Printed with the counts: which member selected each row, and N's mean forecast on rows lost to an unverified chart beside the kept
+ones (a wet chart may be likelier to fail).
+
+**Votes.** A storm is a run of consecutive mornings in one region (Utah, Jackson, Colorado) on each of which any member that
+exists (U, N or H at the resort point) says 3"+ at one of its sites. Unlike the scorecard's storms, reports play no part. **Runs are
+drawn before incomplete rows are dropped**, so a lost chart splits a storm only when it alone would have said 3"+ that morning; a storm with no selected row (complete, and
+3"+ itself) casts no vote.
+Each storm casts one vote per pair, the majority of its selected rows that are not tied; "closer" is the smaller absolute error,
+unrounded; an even split is no vote.
+**Joined count.** One weather system can vote in two regions (Nov 1 to Dec 22: 27 region storms, 13 runs of dates), so the P below is
+nominal. The same vote with all regions as one is printed with its own P, and **a pass needs the joined votes to favour the same side**; a joined
+tie or the other side means the pair does not pass.
+
+**Three pairs are read, no others.**
+1. **UN against N (primary): does adding the Utah chart to NBM help?**
+2. U against N: is the chart closer by itself?
+3. UHN against HN: does it add anything once HRRR is in the mix?
+HN against N and U against R are printed as descriptions. Beside each pair: rows, storms, votes, each member's mean error and
+median absolute error, mean forecast and mean report, by region.
+
+**Limits to carry.** U and H are read from a run's first hour in standard time at the 05:00 sites and from hour 6 elsewhere, so they may
+differ by site and season (§10); NBM already takes in HRRR, so H and N are not independent.
+
+**When it is read, and what counts.** Until a look is due, the page prints counts (rows, storms, rows lost by reason) and the forecast
+means named above, no more. No error, vote or tie count. Two looks, no more:
+- **Look 1:** the first 10th of a month (reports through the 9th) with 30+ storms that have a selected row; a storm still going
+  counts with its rows so far.
+- **Look 2:** Apr 30 2027 (reports through that morning), whatever the count. If look 1 is not reached before then, this is the only look.
+- **A pass of pair 1 at look 1, either way, is final** and fixes the outcome, pair 3's result at that look included; look 2 is then a
+  description. Otherwise look 2 decides every pair.
+- **A pair passes** at a look with 20+ non-tied votes and exact two-sided P under 0.025 (half of 0.05, for two looks) and the
+  joined count on the same side: 16 of 20, 22 of 30, 28
+  of 40, 34 of 50. The three pairs share their rows and their N, so pairs 2 and 3 are read as support for pair 1, never
+  instead of it. Under 20 votes: "too few storms", a description.
+- **By region:** no test. A pass whose votes in a region with 5+ votes lean the other way is worded for the other regions only.
+
+**How long this takes, said now.** RRFS said 3"+ at one of the five sites in 27 region-storms in Nov 1 to Dec 22 (Colorado 10, Alta
+7, Jackson 10), about 15 a month; charts start on Dec 14, and some mornings lose a chart, a report or a tie. At 10 to 12
+usable storms a month, 30 come in about mid-March, so **the first look is likely the Mar 10 or Apr 10 review**, and look 2
+has about 45. Power: if the mix truly wins 60% of storms, a pass is unlikely this season (about 1 in 7 at 45 votes); at 70%, about 3 in 5; at
+80%, nearly certain; the joined count can only lower these. "Not shown" is therefore a likely answer even to a real, modest gain, and is never read as "no use".
+
+**Outcomes, first match wins; each is a proposal to Aybars, none edits a brief.** Until pair 1 passes or look 2 is done there is none.
+1. *Pair 1 passes for UN.* Proposal: next-morning amounts at these sites start from UN, or from UHN if
+   pair 3 passes for UHN, as an `observed` card that names the run it was tested on. One season never makes it more.
+2. *Pair 1 passes for N.* Proposal: stop leaning on the Utah chart for next-morning amounts; its use for timing stands.
+   The proposal names the Alta long-NW-flow trial card (`DECISIONS.md`, Dec 16), whose floor is the RRFS mean, and what to do with it.
+3. *Neither.* No change. The page gives the counts and the power line. The test carries on next season, on new storms only,
+   if Aybars wants it.
+Until then a brief may show the chart but gives it no fixed weight from this test (`playbook/model-trust.md` stands).
+
+**The night before ("inside of 12 hours").** Only a report that starts when the lifts close can test the 18z run (00z starts after the lifts close, so
+no report matches it). Steamboat's
+summit prints one (`snow_since_close`), on some mornings; Jackson's is for its headline, not the scored plot. Those mornings are a
+description: hours 23Z to 12Z in standard time and 22Z to 11Z in daylight time (lift close is 3 to 4 pm, so up to 1 h is missed), 18z run, U, N and H. No reading: one site cannot
+reach the count. Charts of every run are kept, so other resorts can be scored back to the day their overnight hours are confirmed.
+
+**What is saved, and nothing is lost meanwhile.** Charts and NOAA's RRFS are saved since Dec 14. N and H are new files on
+`runs-<season>` (`shortrange/<YYYYMMDD>.csv`: run, model, site, point, lead start and end, inches), append-only, about 40 MB of
+downloads a day, refilled from NOAA's archive back to Dec 14; the storm of Dec 22 to 23 is covered whenever the code merges.
+**Built in** a new `pipeline/utah_rrfs_score.py` with its own page on `obs` (`latest/utah-rrfs.md`); it changes no existing row, table
+or ledger. **Tests first:** a January Copper morning sums N's hours f01 to f24 of the 12z run, a daylight-time one the 06z run's f06 to f29, Alta f06
+to f29; a missing hour, an unverified chart or an uncounted report drops the row from every member; membership does not change
+when the report does; a storm of win, tie, win is one vote; a storm with its middle chart lost, N still 3"+, is one vote; a joined tie blocks a pass; before a look the page holds no error or vote; on each look's date the outcome
+list returns one outcome for every combination of passes, and a look 1 pass is not undone at look 2.
+**Done when:** the outcome (pair 1's pass at look 1, or look 2) is written up in `research/backtest.md`, or Aybars drops it.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
@@ -1264,3 +1368,4 @@ cells and the W2-quiet Colorado pool.
 4. Last week: findings pages, rule-card proposals, prune. Reported at the Jan 10 review.
 5. Added Dec 21: §9's big-day diagnosis (design in full review), then its run where `private/` is staged.
 6. Added Dec 22: §10's HRRR, NBM and mix comparison (design reviewed first, then the run where `private/` is staged).
+7. Added Dec 22: §11's live test of the Utah RRFS beside NBM and HRRR (rules reviewed first, then the build).

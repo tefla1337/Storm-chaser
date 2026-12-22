@@ -5,7 +5,9 @@ python3 pipeline/test_forecast_points.py   (exits 1 on the first failure)
 1. Copper, A-Basin and Winter Park are asked for at the resort by the NBM and NWS lanes; the other five are unchanged.
 2. The plume, flow and archive readers still get the plume site.
 3. The pages name the point; a stored NWS grid from another point is never carried, compared or used for its cell.
-4. A value stored at the old point is labelled on the scorecard and never averaged with the new point's."""
+4. A value stored at the old point is labelled on the scorecard and never averaged with the new point's.
+5. Those three sites are also read at the plume site (`gauge_check`): NBM water is scored on that read, NBM snow on the
+   resort's, a missing one is never replaced by the resort's, and a run without the key scores as before."""
 import contextlib
 import datetime as dt
 import io
@@ -130,12 +132,42 @@ with tempfile.TemporaryDirectory() as tmp:
         t0 = dt.datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=1)
         times = [(t0 + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(72)]
         return {"elevation": 3000, "hourly": {"time": times, **{v: [0.0] * 72 for v in fn.VARS}}} if "forecast" in url else None
-    fn.get_json, argv = answers, sys.argv
+    def counted(url, *a, **k):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        if "latitude" not in q:
+            return None
+        at = (float(q["latitude"][0]), float(q["longitude"][0]))
+        reads.append(at)
+        d = answers(url)
+        if at == dead[0]:
+            return None
+        d["hourly"]["precipitation"] = [0.02 if at in RESORTS else 0.01] * 72
+        return d
+
+    RESORTS, reads, dead = {POINT[c] for c in MOVED}, [], [None]
+    fn.get_json, argv = counted, sys.argv
     sys.argv = ["fetch_nbm.py", str(HERE / "flow.json"), str(root)]
     with contextlib.redirect_stdout(io.StringIO()):
         fn.main()
-    fn.get_json, sys.argv = real_nbm, argv
-    saved = json.loads(next((root / "runs/nbm").glob("*.json")).read_text())["sites"]
+    first = json.loads(next((root / "runs/nbm").glob("*.json")).read_text())["sites"]
+    page, asked_at = (root / "latest/nbm.md").read_text(), list(reads)
+    dead[0] = PLUME["CO070"][:2]
+    with contextlib.redirect_stdout(io.StringIO()):
+        fn.main()
+    second = json.loads(sorted((root / "runs/nbm").glob("*.json"))[-1].read_text())["sites"]
+    fn.get_json, sys.argv, saved = real_nbm, argv, first
+    check(sorted(asked_at) == sorted([*POINT.values(), *(PLUME[c][:2] for c in MOVED)]) and set(asked_at[8:]) ==
+          {PLUME[c][:2] for c in MOVED}, "NBM asks 11 times: the eight points, then the three plume sites")
+    check({c for c, v in saved.items() if "gauge_check" in v} == set(MOVED), "NBM the three moved sites hold two reads, the other five one")
+    check(all((g["point"]["lat"], g["point"]["lon"], g["point"]["name"]) == PLUME[c] and g["hourly_water"]["in"][0] == 0.01
+              and saved[c]["hourly_water"]["in"][0] == 0.02 for c in MOVED for g in [saved[c]["gauge_check"]]),
+          "NBM the second read is the plume site's, apart from the resort's")
+    row = next(x for x in page.split("## CO070")[1].splitlines() if x.startswith("Gauge check only"))
+    d0, g0 = saved["CO070"]["days"][0], saved["CO070"]["gauge_check"]["days"][0]
+    check(page.count("Gauge check only") == 3 and "plume site Vail Pass (39.531, -106.216" in row and f"{g0['water_in']:.2f}/0.0" in row
+          and d0["water_in"] == 2 * g0["water_in"] and f"| {d0['water_in']:.2f} |" in page.replace("*", ""), "nbm.md: one line per moved site; its table stays the resort's")
+    check(second["CO070"]["gauge_check"] is None and second["SCEC2"]["gauge_check"]
+          and "Vail Pass: no data this fetch" in (root / "latest/nbm.md").read_text(), "NBM a failed second read is stored as null and said")
     check({c: (v["point"]["lat"], v["point"]["lon"]) for c, v in saved.items()} == POINT, "NBM every stored site keeps its point")
 
 # ---------- 4a. nws rows ----------
@@ -272,5 +304,92 @@ with tempfile.TemporaryDirectory() as tmp:
     got = {(x["run"], x["nbm_point"], x["nbm_old_point"]) for x in fam["scored"]}
     check(got == {("2026121800", "", True), ("2026122000", "39.47859 -106.16511", False)},
           "Utah family means: the NBM beside a row keeps its point in the ledger")
+
+# ---------- 5. the gauge check on the scorecard ----------
+PLUME_AT = {"lat": 39.531, "lon": -106.216, "name": "Vail Pass"}
+HOURS = {"t0": "2026-12-18T00:00Z"}
+
+
+def two_read_run(gauge):
+    """Copper with 0.02 an hour and 4.0" at the resort, 0.01 an hour and 9.0" at the plume site; gauge: a block, or None."""
+    run = json.loads(nbm_run(4.0, NEW))
+    run["sites"]["CO070"]["hourly_water"] = {**HOURS, "in": [0.02] * 240}
+    run["sites"]["CO070"]["gauge_check"] = gauge
+    return json.dumps(run)
+
+
+GAUGE = {"point": PLUME_AT, "hourly_water": {**HOURS, "in": [0.01] * 240},
+         "days": [{"morning": f"2026-12-{x}", "snow_in": 9.0, "water_in": 0.24} for x in range(19, 28)]}
+with tempfile.TemporaryDirectory() as tmp:
+    t = pathlib.Path(tmp)
+    for sub in ("main/live/briefs", "main/pipeline", "obs/daily", "flow/runs/nbm"):
+        (t / sub).mkdir(parents=True)
+    for f in ("flow.json", "obs.json"):
+        (t / "main/pipeline" / f).write_text((HERE / f).read_text())
+    # one brief a day: before the move, resort read only, both reads, a failed second read
+    runs = [("2026-12-18", nbm_run(9.0)), ("2026-12-19", nbm_run(4.0, NEW)), ("2026-12-20", two_read_run(GAUGE)),
+            ("2026-12-21", two_read_run(None))]
+    rows, reported = [HEAD], ["morning,resort,snow_24h,kind,captured,window"]
+    for issued, snap in runs:
+        day, stem = (dt.date.fromisoformat(issued) + dt.timedelta(1)).isoformat(), issued.replace("-", "") + "1500"
+        (t / f"flow/runs/nbm/{stem}.json").write_text(snap)
+        (t / f"main/live/briefs/{issued}.inputs.json").write_text(json.dumps(
+            {"issued_utc": f"{issued}T16:00:00Z", "nbm": {"snapshot": stem}, "snotel": {"CO070": ["415:CO:SNTL"]}}))
+        rows.append(f"{issued},CO070,{day},{day},0.3,0.1,0.5,5,high,system,x,3,7,{day},{day},,,,m4,opus-5.6/scan")
+        reported.append(f"{day},copper,5,reported,{day},report")
+    (t / "main/live/forecasts.csv").write_text("\n".join(rows) + "\n")
+    (t / "main/live/reported.csv").write_text("\n".join(reported) + "\n")
+    water = {"415:CO:SNTL": {f"2026-12-{x}": 0.2 for x in range(18, 24)}}
+    (t / "obs/daily/2026-12-23.json").write_text(json.dumps({"stations": {"415:CO:SNTL": {
+        "site": "CO070", "daily_water": water["415:CO:SNTL"], "daily_depth": {}}}}))
+    argv, sys.argv = sys.argv, ["score_forecasts.py", str(t / "main"), str(t / "obs"), str(t / "flow")]
+    with contextlib.redirect_stdout(io.StringIO()):
+        sf.main()
+        sf.main()
+    sys.argv = argv
+    frozen = {k[:10]: (v["value"], v.get("point")) for k, v in json.loads((t / "obs/scores/nbm_frozen.json").read_text()).items()}
+    check(frozen == {"2026-12-18": (0.24, None), "2026-12-19": (0.24, "39.47859 -106.16511"), "2026-12-20": (0.24, "39.531 -106.216")},
+          "water: the plume-site read is frozen with its point; older runs as before; a failed read freezes nothing")
+    snow = {k[:10]: (v["value"], v.get("point")) for k, v in json.loads((t / "obs/scores/nbm_snow_frozen.json").read_text()).items()}
+    check(snow == {"2026-12-18": (9.0, None), **{f"2026-12-{x}": (4.0, "39.47859 -106.16511") for x in (19, 20, 21)}},
+          "snow: always the resort read")
+    card = (t / "obs/latest/scorecard.md").read_text()
+    cell = next(x for x in card.splitlines() if x.startswith("| All |")).split("|")[8]
+    check(cell.count("(n=1,") == 3 and "; at the plume site (gauge check): " in cell and "; at the old NBM point: " in cell
+          and card.count(" (plume site) |") == 1 and "Gauge check: 1 row(s) at CO070" in card,
+          "scorecard: the three kinds of water read stand apart, labelled")
+
+    # the same-day baseline: day D's night-before run is the newest by 20:00 MT the day before
+    points = sf.fcst_points(t / "main")
+    built, notes = sf.blend_rows(t / "flow", ["CO070"], dt.date(2026, 12, 19), dt.date(2026, 12, 22), points)
+    got = {(r["day"].day, r["source"]): (r["value"], r["point"]) for r in built if r["label"] == "night-before"}
+    at = "CO070 at 39.47859 -106.16511"
+    check(got == {(19, "blend"): (0.24, "CO070"), (20, "blend"): (0.24, at), (21, "blend"): (0.24, "CO070"),
+                  (21, "blend-resort"): (0.48, at), (22, "blend-resort"): (0.48, at)},
+          "Blend day rows: both reads where the run has them, the only read where it has one, no stand-in for a failed one")
+    check([n[:4] for n in notes if n[3] == "night-before"] == [("blend", "CO070", dt.date(2026, 12, 22), "night-before")],
+          "Blend day rows: a failed second read is noted")
+    now = dt.datetime(2026, 12, 23, 18, tzinfo=UTC)
+
+    def ledger():
+        return sf.ledger_day_rows(built, t / "blend.csv", t / "scored.csv", water, {"415:CO:SNTL": "CO070"},
+                                  {"415:CO:SNTL": {k: "x" for k in water["415:CO:SNTL"]}}, t / "main", now, "x")
+    ledger()
+    bs, keys = ledger(), [x["key"] for x in sf.read_ledger(t / "blend.csv")]
+    check(len(keys) == len(set(keys)) == len(built) and "blend-resort|CO070|2026-12-21|night-before" in keys,
+          "the two reads have their own ledger keys, and a rerun adds nothing")
+    base = [{**x, "source": s, "point": "CO070"} for x in bs if x["source"] == "blend" for s in ("rrfs", "hrrr")]
+    out = "\n".join(sf.hrrr_notes(
+        {"scored": [x for x in base if x["source"] == "hrrr"], "pairs": {}, "store": {}, "built": [], "notes": [],
+         "bscored": bs, "bbuilt": built, "bnotes": notes, "reads": sf.read_points(t / "main")},
+        ([x for x in base if x["source"] == "rrfs"], [], [], [], {}, {("rrfs", "CO070"): ("x", True)}), []))
+    trio = [x for x in out.splitlines() if x.startswith("| water, night-before: rrfs + hrrr + blend |")]
+    check(len(trio) == 3 and all("| 2 (2 days" in x for x in trio), "the pairing takes the plume-site rows (Dec 19 and 21), not the resort's")
+    n = sum(1 for x in bs if x["source"] == "blend")
+    check(n < len(bs) and f"- Blend (blend): rows built {n}, scored {n} (" in out, "scorecard: the Blend line does not count the resort reads")
+    check("| CO070, night-before | plume site (Vail Pass) | Copper Mountain 6.0 km | 1 (1 day" in out
+          and "| CO070, night-before | resort (Copper Mountain) | Copper Mountain 1.3 km | 1 (1 day" in out
+          and "| 2026-12-21 | CO070 | 0.24 | 0.48 | 0.20 |" in out and "| 2026-12-22 | CO070 |" not in out,
+          "scorecard: the two reads side by side, same station days, with each point's distance to the gauge")
 
 print("forecast points: all tests pass")
