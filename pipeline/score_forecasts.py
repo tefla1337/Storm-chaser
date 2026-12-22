@@ -124,6 +124,21 @@ Same-day revisions (Dec 22 2026). Fixed before any such row could be graded; no 
   Limit: a revision that also changes the window or the report mornings has a different key and stays a separate,
     counted row, so that storm day still counts twice in our tallies.
 
+Moved away from NBM (Aybars, Dec 22 2026: DECISIONS.md; fixed before any real row was split by it). Does moving our most
+likely off the NBM's land closer to the report? Snow only.
+  Rows: the snow table's "Us vs NBM" pairs on "every row", nothing else: counted system rows (own range and mornings, every
+    morning a verified report, a call's first same-day row; never blind, expert, model or shadow rows) with a frozen NBM
+    snow value. Every issue date, so not the Slices' population.
+  Moved: |snow_ml - NBM| is 1" or more AND 20% or more of the NBM's value; else stayed. The two numbers are compared
+    as stored (ours as logged, the NBM's to 0.1") and the difference is not rounded: 0.95" is not 1". With an NBM of 0
+    the 20% part always holds, so 1" alone decides. Up = ours above the NBM's.
+  Closer, farther, tied: our absolute error against the NBM's, moved rows only, each to 0.1" as in the snow table's
+    column; equal = tied.
+  Old-point rows ("Forecast point" above) are counted on their own line, never in another, and never get a share.
+  Leads: the Slices' lead groups on every current-point row (not only 3"+ rows), counts only at any size.
+  Under MOVED_THIN moved current-point rows: counts only, no rate. From it, closer, farther and tied as shares of the
+    moved rows (ties stay in the total). A description at any count: rows of one storm are not independent.
+
 Snow score (Aybars, Dec 14 2026: the number he is given and skis on). Observed = the site's primary
 entry in obs.json "reports": the resort's headline, or the stake he named (Jackson = Rendezvous Bowl,
 Steamboat = the summit stake). A "compare" entry (Raymer, Steamboat mid-mountain) is shown beside it and
@@ -1667,6 +1682,47 @@ def revision_lines(scored, revs, rows):
             f"| {len(pairs)} | {k} | {'thin: counts only' if thin else 'description'} | " + " | ".join(cells) + " |"]
 
 
+MOVED_IN, MOVED_SHARE = 1.0, 0.20   # both at once = we moved off the NBM (header, "Moved away from NBM")
+MOVED_THIN = 20                     # moved rows; under it counts only (DECISIONS.md, Dec 22)
+
+
+def moved_off_nbm(x):
+    diff = round(abs(num(x["snow_ml"]) - x["nbm_snow"]), 6)   # 6: float noise only
+    return diff >= MOVED_IN and diff >= round(MOVED_SHARE * x["nbm_snow"], 6)
+
+
+def moved_lines(sysrows):
+    """Did moving off the NBM's snow land closer? Counted system rows in, counts out (header, "Moved away from NBM")."""
+    paired = [x for x in sysrows if x["nbm_err"] is not None]
+    new, old = [x for x in paired if not x["nbm_old_point"]], [x for x in paired if x["nbm_old_point"]]
+    out = ["", "### Moved away from NBM (snow; definition: `pipeline/score_forecasts.py` header, \"Moved away from NBM\")",
+           "Rows in: the rows behind \"Us vs NBM snow\" on \"every row\" above (our counted rows, a call's first same-day row, with "
+           f"an NBM snow number). Moved = our most likely differs from the NBM's by {MOVED_IN:g}\" or more and by {MOVED_SHARE:.0%} or more "
+           f"of the NBM's value (NBM 0: by {MOVED_IN:g}\" or more); the difference is not rounded. Up = ours is higher. Closer, farther, "
+           "tied: moved rows only, our miss against the NBM's, each to 0.1\". The lead lines are a description."]
+    if not paired:
+        return out + ["", "No counted row with an NBM snow number yet."]
+
+    def split(xs):
+        mv = [x for x in xs if moved_off_nbm(x)]
+        up = sum(1 for x in mv if num(x["snow_ml"]) > x["nbm_snow"])
+        closer = sum(1 for x in mv if abs(x["err"]) < abs(x["nbm_err"]))
+        farther = sum(1 for x in mv if abs(x["err"]) > abs(x["nbm_err"]))
+        return len(xs), len(xs) - len(mv), len(mv), up, len(mv) - up, closer, farther, len(mv) - closer - farther
+    groups = [("All, current NBM point", new)]
+    groups += [(f"All, {name}", [x for x in new if lead_slice(x["lead"]) == name]) for name, _, _ in SLICE_LEADS]
+    rest = [x for x in new if lead_slice(x["lead"]) is None]
+    groups += ([("All, lead 0 or 8+", rest)] if rest else []) + ([("Old NBM point (apart)", old)] if old else [])
+    out += ["", "| Rows in | With an NBM number | Stayed | Moved | Moved up | Moved down | Closer | Farther | Tied |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    out += [f"| {name} | " + " | ".join(map(str, split(xs))) + " |" for name, xs in groups]
+    _, _, n, _, _, closer, farther, tied = split(new)
+    if n < MOVED_THIN:
+        return out + ["", f"Fewer than {MOVED_THIN} moved rows at the current NBM point: counts only, no rate is given yet."]
+    return out + ["", f"Of {n} moved rows: closer {closer} ({closer / n:.0%}), farther {farther} ({farther / n:.0%}), tied {tied} "
+                  f"({tied / n:.0%}). A description, not a finding: rows of one storm are not independent."]
+
+
 def snow_section(scored, waiting, unscorable, windows=(), rows=()):
     out = ["## Snow at the resort (primary score)",
            "Observed = the reported 24 h at the stake each site is scored on (`pipeline/obs.json` \"reports\"), "
@@ -1741,6 +1797,7 @@ def snow_section(scored, waiting, unscorable, windows=(), rows=()):
     out += revision_lines(scored, same_day_revisions(rows), rows)
     ours = [x for x in scored if not is_compare(x)]   # the tables below are our rows (system and blind) only
     out += old_point_lines([x for x in scored if x["nbm_err"] is not None])
+    out += moved_lines(sysrows)
     compare = ([x for x in scored if is_compare(x)], [w for w in waiting if is_compare(w[0])],
                [u for u in unscorable if is_compare(u[0])])
     waiting = [w for w in waiting if not is_compare(w[0])]
