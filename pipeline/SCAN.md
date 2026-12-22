@@ -273,13 +273,24 @@ the morning row or its issue record: a revised number is appended to `live/forec
 counts the first row and shows the revision beside it (`score_forecasts.py` header, "Same-day revisions").
 
 **When it falls** (Aybars, Dec 21 2026: fine that it is rough "as long as it's still based on some decent reasoning").
-At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose hourly timing this run read
-(the RRFS plume, HRRR, or the NWS or NBM hourly or 6 h amounts), append one row to `live/timing.csv` (hours and columns:
-its header). The split's shape comes from that timing; its size comes from our own number, so the blocks that fall inside
-a logged total's mornings never add up to more than its most likely. When the sources disagree on timing, weigh them as
-above and say which one set it. `basis` names the source, run and hourly numbers used. No hourly timing read: no row,
-and no guess from the storm total. The brief's words on first chair and lift hours use the same three numbers. A changed
-split at the afternoon look is a new row. `brief_visual.py` draws it.
+At either look, for each Tier 3 candidate day inside 60 h and each resort in play there whose timing this run read hour by
+hour (the RRFS plume or HRRR), append one row to `live/timing.csv` (hours and columns: its header). NWS or NBM 6 h steps
+end at 5 and 11 am MST, so they check a split but can't make one: neither says what fell by 9 am.
+1. Read the source's snow in each block, and its total over the report mornings of our logged total that holds the day
+   (5 am the day before the first report to 5 am of the last). For the RRFS, take them from the saved chart rows once the
+   run is there (`runs-2026-27` `rrfs/<YYYYMMDD>.csv`, member `mean`, var `snow_utah`, a `verified` status, running total by
+   `valid_utc`; 4 pm = 23Z, 9 am = 16Z, 5 am = 12Z in standard time), else off the plume. Hours before the run started
+   come from the previous run. If the run ends before a block does, use a longer one.
+2. Factor = our most likely ÷ that total. Multiply all three blocks by it, the parts outside those mornings too, and round
+   to the half inch. The shape is the source's, the size is ours.
+3. If the factor is below 0.5 or above 2, the source is telling another story: use the next hourly source, or write no row.
+   With no logged total for the day, write no row.
+4. Move a block off that result only for a named reason (e.g. HRRR brings the burst in three hours later).
+5. `basis`: source, run, its three blocks and total, the factor, any reason from step 4.
+For two ski days in a row, the first day's after close is the second day's before first chair: same number. When the
+afternoon look changes the total or the timing, it writes a new row. No hourly read: no row, and no guess from the storm
+total. The brief's words on first chair and lift hours use the same numbers. `brief_visual.py` draws the row and names any
+it refuses: fix that row's typing with a new one.
 
 **RRFS rows in the scorecard (Dec 16).** The scorer builds them itself from the daily RRFS save
 (`pipeline/rrfs_save.py`, `runs-<season>` `rrfs/`): `rrfs` (NOAA water mean against SNOTEL water for the station

@@ -17,7 +17,7 @@ It makes no number of its own. One card per call, by report window, most snow fi
   Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
   the big number is since the last call of an earlier day, named when that wasn't yesterday.
 - When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
-  darker for more snow. Nothing is drawn without a row.
+  to the half inch, darker for more snow, above the key because they need none. Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
@@ -177,14 +177,18 @@ def days(rows, issued, afternoon=False):
     FALLS]}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
     seen = {}
     for r in rows:
-        if (r.get("issued") or "").strip() != issued or (is_pm(r) and not afternoon):
+        if (r.get("issued") or "").strip() != issued:
             continue
         try:
+            if None in r:                       # a comma in basis shifts writer, so the look can't be told
+                raise ValueError("too many fields: no commas in basis")
+            if is_pm(r) and not afternoon:
+                continue
             site, day = r["site"].strip(), dt.date.fromisoformat(r["ski_day"].strip())
-            inches = [float(r[k]) for k in ("before_chair", "lift_hours", "after_close")]
-            if not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
-                raise ValueError("needs a basis, three amounts and a ski day after the issue day")
-        except (KeyError, TypeError, ValueError, AttributeError) as e:
+            inches = [round(2 * float(r[k])) / 2 for k in ("before_chair", "lift_hours", "after_close")]
+            if site not in NAMES or not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
+                raise ValueError("needs a known site, a basis, three amounts and a ski day after the issue day")
+        except (KeyError, TypeError, ValueError, OverflowError, AttributeError) as e:
             print(f"live/timing.csv row not drawn ({e}): {r}", file=sys.stderr)
             continue
         seen[site, day] = inches
@@ -290,8 +294,9 @@ def draw(cs, issued, theme, afternoon=False, ds=()):
     s.text(PAD, 25, "Our snow forecast", 19, weight=700)
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
-    key(s, 38)
-    y = falls(s, ds, 152)
+    y = falls(s, ds, 44)
+    key(s, y - 6)
+    y += 108
     yday = (issued - dt.timedelta(1)).strftime("%a")
     for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
         head, dates = window_text(*win)

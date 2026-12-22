@@ -75,9 +75,10 @@ def test_when_it_falls():
     assert dict((d["site"], d["inches"][0]) for d in bv.days(rows, "2026-12-21", True))["CABTP"] == 5
     with contextlib.redirect_stderr(io.StringIO()) as err:
         bad = [timing(basis=""), timing(before=""), timing(after="-1"), timing(before="nan"), timing(day="2026-12-21"),
-               timing(day="Tue"), {"issued": "2026-12-21", "site": "CABTP"}]
+               timing(day="Tue"), timing("WPARK"), {**timing(writer="m1"), None: ["m/afternoon"]}, timing(before="inf"), {"issued": "2026-12-21", "site": "CABTP"}]
         assert bv.days(bad, "2026-12-21") == []
     assert err.getvalue().count("not drawn") == len(bad)
+    assert bv.days([timing(before="2.66667")], "2026-12-21")[0]["inches"][0] == 2.5
     cs = bv.calls([row()], "2026-12-21")
     svg = bv.draw(cs, DAY, "dark", ds=bv.days(rows, "2026-12-21"))
     xml.dom.minidom.parseString(svg)

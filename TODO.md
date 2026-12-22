@@ -92,7 +92,8 @@ item when it's done (CLAUDE.md, "One home per fact").
          the one he cares about most, then the Utah Snow Ensemble). A small, lighter chart, inches per report window
          only. What each needs:
          1. Short range (RRFS, `runs-2026-27` `rrfs/<day>.csv`): use the Utah chart's mean line (part B, `snow_utah`), which
-            has every whole hour 0 to 60, once PR 112's reader fix is merged and the days are re-read. An 18z run starts
+            has every whole hour 0 to 60 (`verified` rows). Winter Park's, A-Basin's and Copper's charts are Berthoud Pass,
+            the Eisenhower Tunnel's east portal and Vail Pass, 6 to 8 km off: label them so. An 18z run starts
             after the report window opened, so it needs a rule for the missing first hours (the 12z run's, or say "from
             11 am"). No member spread from the chart; NOAA's member rows (part A) keep too few hours for these windows.
          2. Utah Snow Ensemble (GEFS and ECMWF family means, `runs-2026-27` `utah/<site>-fam/`): saved already. Needs a
