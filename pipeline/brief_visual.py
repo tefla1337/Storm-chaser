@@ -16,9 +16,12 @@ It makes no number of its own. One card per call, by report window, most snow fi
   the morning brief and "pm" for the afternoon update, which logs a call only when it changes it; the newest TREND_N.
   Other mornings are never compared: "new" means these exact mornings had no call on an earlier day. The change beside
   the big number is since the last call of an earlier day, named when that wasn't yesterday.
+- When it falls: the day's `live/timing.csv` rows (hours and rules in its header), three amounts per day-trip resort,
+  to the half inch, darker for more snow, above the key because they need none. Nothing is drawn without a row.
 - Stake: `obs.json` "reports", the primary entry's stake and stake_ft (approximate).
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import math
@@ -169,6 +172,67 @@ def trend(s, c, y):
                "ink" if now else "dim", "middle", 600 if now else 400)
 
 
+def days(rows, issued, afternoon=False):
+    """The day's "when it falls" rows: the newest per site and ski day still ahead, as {site, day, inches: [one per
+    FALLS]}, by day, most by last chair first. A row with no basis or an unreadable number is left out and named."""
+    seen = {}
+    for r in rows:
+        if (r.get("issued") or "").strip() != issued:
+            continue
+        try:
+            if None in r:                       # a comma in basis shifts writer, so the look can't be told
+                raise ValueError("too many fields: no commas in basis")
+            if is_pm(r) and not afternoon:
+                continue
+            site, day = r["site"].strip(), dt.date.fromisoformat(r["ski_day"].strip())
+            inches = [round(2 * float(r[k])) / 2 for k in ("before_chair", "lift_hours", "after_close")]
+            if site not in NAMES or not (r["basis"] or "").strip() or not all(0 <= v < 100 for v in inches) or day.isoformat() <= issued:
+                raise ValueError("needs a known site, a basis, three amounts and a ski day after the issue day")
+        except (KeyError, TypeError, ValueError, OverflowError, AttributeError) as e:
+            print(f"live/timing.csv row not drawn ({e}): {r}", file=sys.stderr)
+            continue
+        seen[site, day] = inches
+    out = [{"site": site, "day": day, "inches": v} for (site, day), v in seen.items()]
+    return sorted(out, key=lambda d: (d["day"], -sum(d["inches"][:2]), d["site"]))
+
+
+def read_timing(main_dir):
+    path = pathlib.Path(main_dir) / "live" / "timing.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(line for line in fh if line.strip() and not line.startswith("#")))
+
+
+FALLS = ("before first chair", "lifts running", "after close")
+
+
+def falls(s, ds, y):
+    """The "when it falls" section: a card per resort, three tiles side by side, darker for more snow."""
+    for day in dict.fromkeys(d["day"] for d in ds):
+        s.text(PAD, y + 8, f'When it falls: {day.strftime("%a %b")} {day.day}', 15, weight=700)
+        s.text(PAD, y + 23, "Overnight from 4 pm, lifts 9 am to 4 pm, after close to 9 am", 11, "dim")
+        y += 30
+        for d in (d for d in ds if d["day"] == day):
+            s.rect(PAD, y, W - 2 * PAD, 74, "card", 6)
+            title(s, d["site"], y)
+            for i, (name, v) in enumerate(zip(FALLS, d["inches"])):
+                a, w = 22 + i * 117, 112
+                heavy = min(v / 8, 1)
+                s.rect(a, y + 29, w, 36, mix(s.t["card"], s.t["blue"], 0.10 + 0.55 * heavy), 4)
+                s.text(a + w / 2, y + 46, f'~{bs.inch(v)}"', 15, "ink", "middle", 700)
+                s.text(a + w / 2, y + 59, name, 10, "ink", "middle")
+            y += 74 + GAP
+        y += 16
+    return y
+
+
+def title(s, site, y):
+    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{s.t["ink"]}">'
+                   f'{escape(NAMES.get(site, site))}<tspan dx="6" font-size="10.5" font-weight="400" fill="{s.t["dim"]}">'
+                   f'{STAKES.get(site, "")}</tspan></text>')
+
+
 def height(c):
     return CARD + (TREND if len(c["trend"]) > 1 else 0)
 
@@ -176,11 +240,8 @@ def height(c):
 def card(s, c, issued, x, top, y):
     t = s.t
     s.rect(PAD, y, W - 2 * PAD, height(c), "card", 6)
-    name = NAMES.get(c["site"], c["site"])
     best = "?" if c["ml"] is None else f'{bs.inch(c["ml"])}"'
-    s.parts.append(f'<text x="22" y="{y + 20:.1f}" font-size="14.5" font-weight="700" fill="{t["ink"]}">{escape(name)}'
-                   f'<tspan dx="6" font-size="10.5" font-weight="400" fill="{t["dim"]}">{STAKES.get(c["site"], "")}'
-                   '</tspan></text>')
+    title(s, c["site"], y)
     s.text(W - 18, y + 22, best, 20, anchor="end", weight=700)
     ch = change(c, issued)
     word, fill = "new", "dim"
@@ -225,7 +286,7 @@ def since_morning(c):
     return " → ".join("?" if v is None else f'{bs.inch(v)}"' for v in (ml, c["ml"]))
 
 
-def draw(cs, issued, theme, afternoon=False):
+def draw(cs, issued, theme, afternoon=False, ds=()):
     s = Svg(theme)
     # room for the 24"+ box whenever it is drawn, and for the largest high end
     top = max([24] + [6 * math.ceil(c["hi"] / 6) for c in cs] + [30 for c in cs if c["hi"] >= bs.LINE24])
@@ -233,8 +294,9 @@ def draw(cs, issued, theme, afternoon=False):
     s.text(PAD, 25, "Our snow forecast", 19, weight=700)
     s.text(W - PAD, 25, f'{issued.strftime("%a %b")} {issued.day}, {"afternoon update" if afternoon else "morning brief"}',
            11, "dim", "end")
-    key(s, 38)
-    y = 152
+    y = falls(s, ds, 44)
+    key(s, y - 6)
+    y += 108
     yday = (issued - dt.timedelta(1)).strftime("%a")
     for win in dict.fromkeys((c["first"], c["last"]) for c in cs):
         head, dates = window_text(*win)
@@ -268,10 +330,10 @@ def draw(cs, issued, theme, afternoon=False):
     s.text(PAD, y, "Low and high are our judgment, aiming for 1 in 10 to land beyond each.", 10.5, "dim")
     y += 14
     s.text(PAD, y, "Likely (about an even chance) and the odds are worked out from them.", 10.5, "dim")
-    return s.done(y + 14, alt(cs, issued, afternoon))
+    return s.done(y + 14, alt(cs, issued, afternoon, ds))
 
 
-def alt(cs, issued, afternoon=False):
+def alt(cs, issued, afternoon=False, ds=()):
     """The picture in words, for a screen reader or when the image doesn't load."""
     def one(c):
         name = NAMES.get(c["site"], c["site"])
@@ -283,6 +345,9 @@ def alt(cs, issued, afternoon=False):
         return (f'{name}, {bs.window_label(c["first"], c["last"])}: '
                 f'{bs.inch(c["lo"])}–{bs.inch(c["hi"])} in, most likely {best} ({moved}), {chances}')
     text = f'Our snow forecast, {issued} {"afternoon" if afternoon else "morning"}. ' + "; ".join(map(one, cs)) + "."
+    for d in ds:
+        text += (f' When it falls, {NAMES.get(d["site"], d["site"])} {d["day"]:%a}: '
+                 + ", ".join(f'about {bs.inch(v)} in {name}' for name, v in zip(FALLS, d["inches"])) + ".")
     moved = [c for c in cs if c["am"] != (c["lo"], c["ml"], c["hi"])] if afternoon else []
     if moved:
         text += " Since this morning's brief: " + "; ".join(
@@ -302,12 +367,13 @@ def main(argv=None):
     if not cs:
         print(f"no picture: no system rows with a snow range issued {a.issued}")
         return
+    ds = days(read_timing(a.main), a.issued, a.afternoon)
     out = pathlib.Path(a.out or pathlib.Path(a.main) / "live" / "briefs")
     stem = f'{issued}{"-pm" if a.afternoon else ""}'
     for theme in THEMES:
-        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon), encoding="utf-8", newline="\n")
+        (out / f"{stem}.{theme}.svg").write_text(draw(cs, issued, theme, a.afternoon, ds), encoding="utf-8", newline="\n")
     print(f'<picture><source media="(prefers-color-scheme: dark)" srcset="{stem}.dark.svg">'
-          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon))}"></picture>')
+          f'<img src="{stem}.light.svg" width="480" alt="{escape(alt(cs, issued, a.afternoon, ds))}"></picture>')
 
 
 if __name__ == "__main__":
