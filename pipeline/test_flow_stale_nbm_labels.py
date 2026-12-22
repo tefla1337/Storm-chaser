@@ -45,7 +45,7 @@ gust = [60.0 if dt.datetime.fromisoformat(t).replace(tzinfo=dt.timezone.utc) <= 
 d = {"hourly": {"time": times, "precipitation": [0.0] * len(times), "snowfall": [0.0] * len(times),
                 "temperature_2m": [20.0] * len(times), "wind_gusts_10m": gust}, "elevation": 3000}
 site = CFG["sites"][0]
-red = fn.reduce(d, nbm_now, 2)
+red = fn.reduce(d, nbm_now, 2, now + dt.timedelta(days=9))
 check(red["days"][0]["gust_max_mph"] == 60, "NBM the first morning's gust is the 24 h before it (period unchanged)")
 page = fn.render(CFG["nbm"], [site], {site["code"]: red}, now, now)
 header = next(x for x in page.splitlines() if x.startswith("| Morning"))

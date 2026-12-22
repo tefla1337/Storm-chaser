@@ -177,7 +177,8 @@
     ],
     "mornings": 10,
     "bold_water_in": 0.5,
-    "_note": "National Blend at the same sites (at fcst_point where a site has one), run by fetch_nbm.py in the flow Action (every check, not only new ENS runs). forecast_days: tried in order until one works (NBM length on Open-Meteo not confirmed). bold_water_in: bold a morning's 24 h water at or above this. Added Dec 11 2026."
+    "hourly_water_h": 36,
+    "_note": "National Blend at the same sites (at fcst_point where a site has one), run by fetch_nbm.py in the flow Action (every check, not only new ENS runs). forecast_days: tried in order until one works (NBM length on Open-Meteo not confirmed). bold_water_in: bold a morning's 24 h water at or above this. hourly_water_h: water is shown only this far past the run, where Open-Meteo stops reading NBM's hourly amounts (fetch_nbm.py header). Added Dec 11 2026."
   },
   "_terrain_note": "target_m = Open-Meteo's default elevation for the point (90 m DEM, the summit or plot). grid_m = the model's own mean grid-cell height (request with elevation=nan), per table model. Checked Dec 13 2026 (audit F-01). Each step compares the ensemble-median 700 hPa height with them: below grid_m, 700 hPa is under the model's ground (extrapolated; wind and temperature suppressed); between grid_m and target_m, it is real but below the summit (regional flow, not a summit wind). Grid heights only change if Open-Meteo changes the model grid; fetch_flow.py warns if target_m stops matching.",
   "coverage_min": 0.9,

@@ -13,7 +13,9 @@ the cited cases. How the Utah Snow Ensemble is built and read: `sources.md` (Too
 
 The 4–6 day row is supported by the backtest: at 3 to 6 days an NBM day of 0.50–1.00" of water marked a
 likely storm, not an amount, and supports no fixed correction or range change; "likely" is firmest at the
-Alta stake and weaker in the pooled Jackson and Colorado gauge figures (well-paired and mismatched gauges together; untested per gauge). `[backtest: n=53–71 per cell at the stake, six seasons, research/backtest.md]`
+Alta stake and weaker in the pooled Jackson and Colorado gauge figures (well-paired and mismatched gauges
+together; untested per gauge). That was NBM v4: since v5.0 (May 2026) its water past 36 h of the run is low, and
+`latest/nbm.md` leaves it out, so this doesn't carry to today's NBM. `[backtest: n=53–71 per cell at the stake, six seasons, research/backtest.md]`
 
 ## Inside 60 hours
 - RRFS and HRRR are good inside about 24 h and much less reliable beyond it; HRRR is the better of the two
@@ -149,7 +151,7 @@ that keep getting cut and still miss warns the next one will too.
 ### Global models at any mountain site
 **Rule:** ~25 km global models smooth terrain and undercount orographic precipitation; prefer
 downscaled or site-calibrated products. Jackson has no Utah-style downscaled ensemble.  **Status:** working at Alta, prior elsewhere
-**When:** reading water from a raw global-model grid at a mountain site.  **Do:** at Alta, raw IFS 0.25° water is not an amount (it held about a third of the stake's); use the downscaled ensemble or NBM.
+**When:** reading water from a raw global-model grid at a mountain site.  **Do:** at Alta, raw IFS 0.25° water is not an amount (it held about a third of the stake's); use the downscaled ensemble, or NBM within 36 h of its run.
 **Evidence:** `[backtest: n=71–152 a season, 3 seasons, research/backtest.md]`  **Against:** not shown in the pooled Colorado or Jackson gauge figures (n=21–51; well-paired and mismatched gauges together, untested per gauge).  **Reviewed:** 2026-12-15
 
 ## To track (no verdict yet)
