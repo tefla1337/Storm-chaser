@@ -1,0 +1,24 @@
+# BOUNDS, not posting times: the latest time each kept Alta Utah Snow Ensemble text run (utah/alta/ on runs-2026-27) can
+# have posted, for the 16 runs from before plumes publish-times.csv logged the text ("alta-text" rows, from Dec 22 2026).
+# Read by score_forecasts.py (header, "Posting check"). Closed list: later runs have log rows; never add one by judgement.
+# latest_utc = when GitHub received the first push of the plumes branch whose text/alta/ held the run, rounded up to the
+# minute. Found by listing file names in every superseded plumes commit still on GitHub on Dec 21 2026 (GitHub's
+# activity list for the branch: 190 pushes, none missing); no forecast value or snow report was read. A run may have
+# posted hours before its bound: a bound after an issue time proves nothing either way.
+run,latest_utc
+2026121112,2026-12-12T08:17Z
+2026121200,2026-12-12T16:47Z
+2026121212,2026-12-13T07:04Z
+2026121300,2026-12-13T17:12Z
+2026121412,2026-12-15T08:56Z
+2026121512,2026-12-16T00:19Z
+2026121600,2026-12-16T17:12Z
+2026121612,2026-12-17T02:00Z
+2026121700,2026-12-17T13:12Z
+2026121712,2026-12-18T03:59Z
+2026121800,2026-12-18T12:12Z
+2026121812,2026-12-19T02:12Z
+2026121900,2026-12-19T13:12Z
+2026122000,2026-12-20T13:15Z
+2026122012,2026-12-21T05:12Z
+2026122100,2026-12-21T16:12Z
