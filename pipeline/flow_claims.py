@@ -6,7 +6,9 @@ Usage:
     flow_claims.py counts <data_dir> [--private DIR]              days and storms per cell; no snow amount, ratio or error
     flow_claims.py score  <data_dir> <out_dir> --reviewed [--private DIR]   writes flow-claims.md
     flow_claims.py stress <data_dir> <out_dir> --reviewed [--private DIR]  writes stress.md: descriptions of A1, written after its result
+    flow_claims.py log    <runs checkout> [out.md]                A1's forecast-wind log, from the saved runs; never what fell
 
+`log` reads runs/nbm and runs/ecmwf_ifs025_ensemble of a runs-<season> checkout and nothing else; rules: section 12, "Forecast-wind log".
 `stress` tries to break A1 and changes no outcome. It also reads blend/core and backtest/obs/snotel_daily.csv.
 `score` refuses without --reviewed (design before results) and while a 700 mb wind file is missing or short. Both read whether
 a report exists; only `score` reads its amount.
@@ -30,6 +32,7 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import json
 import math
 import pathlib
 import random
@@ -669,14 +672,112 @@ def stress_lines(rd, rows, n=BOOT_N):
                   f"{sum(r['R'] > r['n'] for r in o)} of {len(o)} in other flows."]
 
 
+# ---------------------------------------------------------------- the forecast-wind log (PLAN section 12, same name)
+LOG_FROM, LOG_COUNTS = dt.date(2026, 12, 12), dt.date(2026, 12, 23)   # first row; first row that counts
+LOG_MAX_AGE = dt.timedelta(hours=24)          # a run older than this at the cutoff is not used
+LOG_WEIGHTS = (0.5, 1, 1, 1, 0.5)             # the 12, 18, 00, 06 and 12Z steps
+LOG_ENS = "ecmwf_ifs025_ensemble"
+NEAR_DEG, NEAR_C = 5, 1
+
+
+def load_saved(runs, lane):
+    """[{run, saved, site}] of a lane's files: run start, when Alta's numbers were in hand, Alta's block. No run time: left out."""
+    out = []
+    for f in sorted((runs / "runs" / lane).glob("*.json")):
+        j = json.loads(f.read_text())
+        if j.get("run"):
+            run = dt.datetime.fromisoformat(j["run"]) if lane == "nbm" else dt.datetime.strptime(j["run"] + "+0000", "%Y%m%d%H%z")
+            out.append({"run": run, "saved": dt.datetime.fromisoformat(j.get("patched") or j["fetched"]),
+                        "site": j["sites"].get(CLAIMS["A1"]["site"]) or {}})
+    if not out:
+        raise SystemExit(f"refused: no saved runs in {runs / 'runs' / lane}")
+    return out
+
+
+def newest_by(files, cutoff):
+    """(file, None): the newest run fetched by the cutoff; or (None, why not)."""
+    f = max((f for f in files if f["saved"] <= cutoff), key=lambda f: (f["run"], f["saved"]), default=None)
+    if f is None:
+        return None, "none saved by the cutoff"
+    if cutoff - f["run"] > LOG_MAX_AGE:
+        return None, f"newest run {f['run']:%b %d %H}Z, over 24 h old"
+    return f, None
+
+
+def forecast_flow(steps, m):
+    """{"wd", "t"} over 12Z to 12Z, the end steps at half weight, or None when any of the five is missing."""
+    by, x, y, t = {s["valid"]: s for s in steps}, 0.0, 0.0, 0.0
+    for i, w in enumerate(LOG_WEIGHTS):
+        at = dt.datetime(m.year, m.month, m.day, 12) - D1 + i * dt.timedelta(hours=6)
+        s = by.get(f"{at:%Y-%m-%dT%H:%MZ}") or {}
+        if s.get("dir") is None or not s.get("wind") or not s.get("temp"):
+            return None
+        x += w * s["wind"][1] * math.sin(math.radians(s["dir"]))
+        y += w * s["wind"][1] * math.cos(math.radians(s["dir"]))
+        t += w * s["temp"][1]
+    # rounded so that a mean on a boundary is on it, not a hair off in floating point
+    return {"wd": round(math.degrees(math.atan2(x, y)), 3) % 360, "t": round(t / sum(LOG_WEIGHTS), 3)}
+
+
+def flag_of(n, flow):
+    """(flagged, near the line); (None, False) when it cannot be said."""
+    if n is not None and n < CUT_IN:
+        return False, False
+    if n is None or flow is None:
+        return None, False
+    def hit(d, t):
+        return cell("A1", {"wd": (flow["wd"] + d) % 360, "t": flow["t"] + t}) == "claim"
+    return hit(0, 0), any(hit(d, t) != hit(0, 0) for d in (-NEAR_DEG, 0, NEAR_DEG) for t in (-NEAR_C, 0, NEAR_C))
+
+
+def log_rows(runs):
+    nbm, ens = load_saved(runs, "nbm"), load_saved(runs, LOG_ENS)
+    last, out = max(f["saved"] for f in nbm + ens), []
+    for m in mornings(LOG_FROM.year):
+        cutoff = rp.report_end_utc(CLOCK[CLAIMS["A1"]["site"]], m - D1)
+        if m < LOG_FROM or cutoff >= last:
+            continue
+        (a, why_n), (b, why_f) = newest_by(nbm, cutoff), newest_by(ens, cutoff)
+        n = next((x["snow_in"] for x in a["site"].get("days", []) if x["morning"] == m.isoformat()), None) if a else None
+        flow = forecast_flow(b["site"].get("steps", []), m) if b else None
+        out.append({"day": m, "n": n, "flow": flow, "flag": flag_of(n, flow), "counts": m >= LOG_COUNTS,
+                    "nbm": why_n or f"{a['run']:%b %d %H}Z" + ("" if n is not None else ", no snow for this morning"),
+                    "ens": why_f or f"{b['run']:%b %d %H}Z" + ("" if flow else ", a step is missing")})
+    return out
+
+
+def log_lines(rows):
+    c = CLAIMS["A1"]
+    out = ["# Alta: forecast wind beside NBM's call (generated)", "",
+           "What was in hand at 4:00 am MST the day before each report morning. What fell is never read here. Rules: `research/PLAN.md` "
+           "section 12, \"Forecast-wind log\". NBM's snow is for the 24 h to 6 am Mountain; the wind and temperature are ECMWF's ensemble at "
+           "700 mb, 5 am to 5 am MST; the stake's day is 4 am to 4 am MST.",
+           f'Flag: NBM {CUT_IN:g}"+, {c["dir"][0]} to {c["dir"][1]} deg, {c["t_max"]:g} C or colder. Near the line: up to {NEAR_DEG} deg and '
+           f"{NEAR_C} C would change it.", "",
+           "| Report morning | NBM's call | NBM run | Wind from | Temp | ECMWF run | Flag | |", "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        f, (hit, near) = r["flow"], r["flag"]
+        out.append(f"| {r['day']:%b %d %Y} | " + (f'{r["n"]:.1f}"' if r["n"] is not None else "blank") + f" | {r['nbm']} | "
+                   + (f"{f['wd']:.1f} deg | {f['t']:.2f} C" if f else "blank | blank") + f" | {r['ens']} | "
+                   + ("can't say" if hit is None else ("yes" if hit else "no") + (", near the line" if near else ""))
+                   + f" | {'counts' if r['counts'] else 'before the log'} |")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Four flow-pattern claims (research/PLAN.md section 12)")
-    ap.add_argument("mode", choices=("counts", "score", "stress"))
+    ap.add_argument("mode", choices=("counts", "score", "stress", "log"))
     ap.add_argument("data_dir", type=pathlib.Path)
     ap.add_argument("out_dir", type=pathlib.Path, nargs="?")
     ap.add_argument("--private", type=pathlib.Path, default=HERE.parent / "private")
     ap.add_argument("--reviewed", action="store_true")
     a = ap.parse_args(argv)
+    if a.mode == "log":
+        text = "\n".join(log_lines(log_rows(a.data_dir))) + "\n"
+        if a.out_dir:   # for this mode a file, not a folder
+            a.out_dir.write_text(text, encoding="utf-8")
+        print(text)
+        return
     missing = wind_files_missing(a.data_dir)
     if a.mode == "counts":
         print("\n".join(counts_lines(load(a.data_dir, a.private, amounts=False), missing)))

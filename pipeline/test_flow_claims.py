@@ -440,6 +440,121 @@ with tempfile.TemporaryDirectory() as tmp:
     check(code == 0 and len(calls_made) == 9 and "700 hPa only" in (root / "fetch-log.md").read_text(), "the command exits 0 when all is there, and logs")
 bf.get = real_get
 
+# --- the forecast-wind log
+LOG_DAY = dt.date(2026, 12, 24)                          # its cutoff: Dec 23 11Z
+STEPS5 = [f"2026-12-{x}Z" for x in ("23T12:00", "23T18:00", "24T00:00", "24T06:00", "24T12:00")]
+
+
+def ens_steps(dirs=(300,) * 5, temps=(-15.0,) * 5, kt=(20,) * 5):
+    return [{"valid": v, "dir": d, "wind": [1, k, 99], "temp": [-40.0, t, 9.0]} for v, d, t, k in zip(STEPS5, dirs, temps, kt)]
+
+
+def one_row(nbm=(("2026-12-23T09:00", "2026-12-23T10:20", 4.0),), ens=(("2026122312", "2026-12-24T00:00"), ("2026122218", "2026-12-23T03:17")),
+            steps=None, day=LOG_DAY, extra=None):
+    """The log's row for a morning, from invented saved runs: nbm (run, fetched, snow), ens (run, fetched[, patched])."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        for lane in ("nbm", fc.LOG_ENS):
+            (root / "runs" / lane).mkdir(parents=True)
+        for i, (run, got, snow) in enumerate(nbm):
+            (root / "runs/nbm" / f"{i}.json").write_text(json.dumps(
+                {"run": run and run + ":00+00:00", "fetched": got + ":00+00:00", "sites": {"CLN": {"days": [{"morning": day.isoformat(), "snow_in": snow}]}}}))
+        for run, got, *patched in ens:
+            (root / "runs" / fc.LOG_ENS / f"{run}.json").write_text(json.dumps(
+                {"run": run, "fetched": got + "+00:00", **({"patched": patched[0] + "+00:00"} if patched else {}),
+                 "sites": {"CLN": {"steps": ens_steps() if steps is None else steps}}}))
+        if extra:
+            extra(root)
+        return next((r for r in fc.log_rows(root) if r["day"] == day), None)
+
+
+r = one_row()
+check((r["n"], r["flow"], r["flag"], r["nbm"], r["ens"]) == (4.0, {"wd": 300.0, "t": -15.0}, (True, False), "Dec 23 09Z", "Dec 22 18Z"),
+      "a row: NBM's snow and ECMWF's flow from the newest runs in hand at 4 am MST the day before")
+r = one_row(nbm=(("2026-12-23T08:00", "2026-12-23T09:20", 2.0), ("2026-12-23T09:00", "2026-12-23T11:00", 4.0), ("2026-12-23T10:00", "2026-12-23T11:01", 9.0)))
+check(r["n"] == 4.0, "a file fetched at the cutoff counts, one a minute later does not")
+r = one_row(nbm=(("2027-03-19T09:00", "2027-03-19T10:30", 4.0),), ens=(("2027032000", "2027-03-20T05:00"),), day=dt.date(2027, 3, 20))
+check(r["n"] == 4.0, "the cutoff stays at 4 am standard time (11Z) after the clocks change")
+r = one_row(nbm=(("2026-12-23T09:00", "2026-12-23T10:20", 4.0), ("2026-12-23T09:00", "2026-12-23T10:40", 5.0), ("2026-12-23T08:00", "2026-12-23T10:50", 6.0), (None, "2026-12-23T10:55", 7.0)))
+check(r["n"] == 5.0, "newest run, then its latest fetch; a file without a run time is not used")
+r = one_row(ens=(("2026122218", "2026-12-23T03:17", "2026-12-23T11:17"), ("2026122212", "2026-12-22T23:17")))
+check(r["ens"] == "Dec 22 12Z", "a run whose missing sites were filled in later is dated by the later fetch")
+r = one_row(nbm=(("2026-12-22T11:00", "2026-12-22T12:20", 4.0),), ens=(("2026122206", "2026-12-22T15:17"), ("2026122312", "2026-12-24T00:00")))
+check(r["n"] == 4.0 and r["flow"] is None and "over 24 h old" in r["ens"] and r["flag"] == (None, False),
+      "a run 24 h old at the cutoff is used, an older one is blank with the reason, and the flag cannot be said")
+r = one_row(nbm=(("2026-12-23T10:00", "2026-12-23T11:20", 4.0),))
+check(r["n"] is None and "none saved" in r["nbm"] and r["flag"] == (None, False), "nothing saved by the cutoff: blank with the reason")
+r = one_row(nbm=(("2026-12-23T08:00", "2026-12-23T09:20", 4.0), ("2026-12-23T09:00", "2026-12-23T10:20", None)))
+check(r["n"] is None and "no snow for this morning" in r["nbm"], "a gap in the newest NBM run is a blank, never an older run's number")
+check(all(one_row(steps=ens_steps()[:i] + ens_steps()[i + 1:])["flow"] is None for i in range(5)), "any one of the five steps missing: no flow")
+bad = [ens_steps() for _ in range(2)]
+bad[0][2]["dir"], bad[1][2]["temp"] = None, None
+check(all(one_row(steps=b)["flow"] is None and "a step is missing" in one_row(steps=b)["ens"] for b in bad), "a step without direction or temperature is a missing step")
+check(one_row(ens=(("2026122218", "2026-12-23T03:17"),), nbm=(("2026-12-23T09:00", "2026-12-23T10:20", 4.0),)) is None,
+      "no row until a file fetched after the cutoff shows the row is final")
+f = fc.forecast_flow(ens_steps(temps=(-20.0, -10.0, -10.0, -10.0, -10.0)), LOG_DAY)
+g = fc.forecast_flow(ens_steps(temps=(-10.0, -20.0, -10.0, -10.0, -10.0)), LOG_DAY)
+check((f["t"], g["t"]) == (-11.25, -12.5), "the end steps weigh half")
+f = fc.forecast_flow(ens_steps(dirs=(270, 270, 270, 0, 0), kt=(10, 10, 10, 10, 30)), LOG_DAY)
+check(f["wd"] == 315.0, "direction is a vector mean on speed, the end steps at half weight there too")
+f = fc.forecast_flow(ens_steps(dirs=(350, 350, 0, 10, 10)), LOG_DAY)
+check(f["wd"] == 0.0, "directions either side of north average to north")
+
+
+def flagged(n, wd, t):
+    return fc.flag_of(n, {"wd": wd, "t": t})
+
+
+check([flagged(*a)[0] for a in ((1.0, 280, -10.0), (0.9, 300, -15), (4, 279.999, -15), (4, 339.999, -15), (4, 340, -15), (4, 300, -9.999))]
+      == [True, False, False, True, False, False], 'the flag: NBM 1"+, 280 up to but not 340 deg, -10.0 C or colder')
+check([fc.flag_of(4, fc.forecast_flow(ens_steps((d,) * 5, (t,) * 5), LOG_DAY))[0] for d, t in ((280, -10.0), (340, -10.0), (280, -9.9))]
+      == [True, False, False] and fc.forecast_flow(ens_steps(temps=(-9.7, -9.7, -10.0, -10.3, -10.3)), LOG_DAY)["t"] == -10.0, "five steps sitting on a boundary average to it, not a hair off")
+check([flagged(4, *a) for a in ((284.9, -15), (285.1, -15), (335, -15), (334.9, -15), (300, -10.9), (300, -11.0))]
+      == [(True, n) for n in (True, False, True, False, True, False)], "a flagged row is near the line when 5 deg or 1 C would lift the flag")
+check([flagged(4, *a) for a in ((275, -15), (274.9, -15), (300, -9.0), (300, -8.9), (344.9, -15), (345, -15), (278, -9.5), (278, -8.5))]
+      == [(False, n) for n in (True, False, True, False, True, False, True, False)], "an unflagged row is near when 5 deg, 1 C or both would raise it")
+check(flagged(0.9, 281, -10.0) == (False, False), "under 1 inch nothing is near the line")
+check([one_row(nbm=((f"2026-12-{d - 1}T09:00", f"2026-12-{d - 1}T10:20", 4.0),), day=dt.date(2026, 12, d))["counts"] for d in (22, 23)] == [False, True],
+      "rows through Dec 22 are before the log, Dec 23 on count")
+
+seen, real_open = [], pathlib.Path.read_text
+
+
+def spy(self, *a, **k):
+    seen.append(self.parent.name)
+    return real_open(self, *a, **k)
+
+
+def run_log(root):
+    """The command itself, beside files that hold what fell, with every report reader taken away."""
+    for name in ("scores/obs.csv", "backtest/obs/alta.csv"):
+        (root / name).parent.mkdir(parents=True)
+        (root / name).write_text("2026-12-24,77.7\n")
+    saved, pathlib.Path.read_text = [(o, n, getattr(o, n)) for o, n in ((fc, "load"), (fc.bs, "load_alta"), (fc.rp, "read_resort"))], spy
+    for o, n, _ in saved:
+        setattr(o, n, None)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            fc.main(["log", str(root), str(root / "out.md")])
+    finally:
+        pathlib.Path.read_text = real_open
+        for o, n, v in saved:
+            setattr(o, n, v)
+    page.append((buf.getvalue(), (root / "out.md").read_text()))
+
+
+page = []
+one_row(extra=run_log)
+said, written = page[0]
+check(set(seen) == {"nbm", fc.LOG_ENS} and "77.7" not in said and said.strip() == written.strip(),
+      "the log opens the two saved forecast folders and nothing else, and prints no snow that fell")
+check("| Dec 24 2026 | 4.0\" | Dec 23 09Z | 300.0 deg | -15.00 C | Dec 22 18Z | yes | counts |" in said
+      and "| Dec 12 2026 | blank | none saved by the cutoff | blank | blank | none saved by the cutoff | can't say | before the log |" in said
+      and said.count("| before the log |") == 11,
+      "the page starts at Dec 12 and names every blank")
+with tempfile.TemporaryDirectory() as tmp:
+    check(refused(["log", tmp], "no saved runs"), "a folder that is not the run archive is refused")
+
 steps = (HERE.parent / ".github/workflows/research-backtest.yml").read_text().split("      - name: ")[1:]
 runs = {s.splitlines()[0]: s for s in steps}
 winds = [n for n, s in runs.items() if "inputs.job != 'flow-winds'" not in s]
