@@ -12,6 +12,22 @@ process, advocate.
 
 - [accuracy] **Alta's own two records differ enough to flip a small weather lean.** *Evidence:* the cold-morning index in `research/backtest.md`, "Alta against Snowbird", is 1.07 with
   Alta's report and 0.94 with the Collins stake's daily record, on the same mornings. *Proposal:* any Alta result under about 10% is checked with both before it is worded as a lean. (Claude, Dec 22)
+- [process] **The scan's instructions leave some points open or say them two ways; the split (PR 142) kept the words.** *Evidence:* the
+  old file and a cold dry run of the Dec 22 scan. Two ways: (1) COMMIT is 2–3 days, but 1–3 in Lookalikes; (2) Lookalikes is for a
+  storm within ~7 days, then has a 7–10 day rule; (3) Seth is read for Colorado at a signal 3–10 days out (effort ladder), or with snow in
+  5 days or a WATCH (his section); (4) avalanche centers are a COMMIT read (ladder), or COMMIT, EXECUTE and every Tier 3 GO (section);
+  (5) the light look lists no expert posts, but "either look" logs any it read. Open: (6) whether a trip "reaches COMMIT" (blind second
+  forecast, Jackson's avalanche line) by lead time (`ROADMAP.md` §2, `method.md` "Decision stages by lead time") or only if it isn't a SKIP
+  (`method.md` "COMMIT or SKIP"; Jackson's SKIP on Dec 22, 3 days out, ran no blind call); (7) a forecast row's `end` when its first report
+  is tomorrow's: the last report morning (Dec 21 rows) or the day before it (Jackson, Dec 19 and 20); (8) how a run opens the project-memory
+  file: the dry run found no such file or memory folder; (9) which page to read for roads: only UDOT, WYDOT and CDOT are named; (10) whether
+  a short NWS update with a long-term section counts as "latest full". *Proposal:* Aybars settles (6), since it decides when the blind call
+  runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
+- [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
+  same saved data: no Alta plume image though `alta.md` said SKEW (the dry run saw two clusters there), no Colorado plume montage, no avalanche
+  line for Jackson (3 days out, see (6) above), and no weekend amount for A-Basin, Copper or Snowmass, where the file asks for one line per
+  Colorado resort. That scan read the old, unsplit file. *Proposal:* watch the first week under the Run order; for what is still skipped, add a
+  check, or move the sections needed only on some days (about 20 KB) to files opened on a trigger. (Claude, Dec 22)
 - [process] **A forecast chat moved the GO and the decision log never heard.** *Evidence:* on Dec 22, before the lifts opened, a chat changed the day's pick from
   Winter Park to Copper and he skied Copper. It wrote "for the record" in its answer and no row; the row came in that afternoon because he pasted the chat. `PROJECT_INSTRUCTIONS.md` never
   mentions `live/decisions.csv`, and `pipeline/SCAN.md` Write step 3's fallback for a chat that can't push covers his answers, not calls. *Proposal:* the chat instructions say to
@@ -55,12 +71,6 @@ process, advocate.
   the brief is written; (2) decide whether HRRR's amount should be shown at all for these two resorts, or timing only. Also
   owed in code: two tests in `pipeline/test_hrrr_nbm_same.py` (the eve/night outcome needs the Colorado pool; a run-day counts
   as named only when all its missing periods are), asked by the PR 127 code review. (Claude, Dec 22)
-- [weight] **`pipeline/SCAN.md` is about five times its Dec 11 size, and every scan reads all of it.** 11.7 KB at the end of
-  Dec 11, about 63 KB now.
-  Dates, reasons and history sit inside the steps, so a step is easy to miss: on Dec 21 neither look gave its GO an
-  avalanche line, and the afternoon look's two decision rows had to be added afterwards. `pipeline/brief_check.py` now catches some
-  skipped steps; it does not make the file shorter. Proposal: at the January review, split it into the steps (what to
-  read, run and write) and a history file read only when a step is questioned, with no step changed. (Claude, Dec 21)
 - [accuracy] **Three Colorado resorts are still read 6 to 8 km off outside the NBM and NWS lanes.** Those two lanes read
   Copper (CO070), Arapahoe Basin (SCEC2) and Winter Park (CABTP) at the resort now (`fcst_point` in `pipeline/flow.json`). Left:
   (1) the live RRFS and HRRR (`rrfs_save.py` parts A and H; the scorecard's `rrfs-model` and `hrrr-model` rows) read the
@@ -322,6 +332,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").
 - Dec 22: [process] Scan logged clock times it hadn't reached → `time` comes from `date`; `brief_check.py` prints MISS for a later one.
