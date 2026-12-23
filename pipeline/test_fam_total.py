@@ -200,12 +200,14 @@ def test_split_check():
     assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
     assert 'is 9" (rounded to the European' in say((10.4, 10.4), (6.0, 6.0), "STORM") and 'is 8" (rounded' in say((6.1, 6.1), (11.0, 11.0), "STORM")
     assert "2 or 3 mornings and this is 4" in say((6.0, 6.0), (12.0, 12.0), mornings=4) and "this is 1" in say((6.0, 6.0), (12.0, 12.0), mornings=1)
+    assert 'is 6" (rounded' in say((3.0, 3.0), (8.999999999999998, 8.999999999999998), "STORM"), "a whole-inch middle stays"
+    assert "stops at the morning 9" in say((6.0, 6.0), (12.0, 12.0), lead=8) and "SPLIT:" in say((6.0, 6.0), (12.0, 12.0), lead=7)
     assert "hide each other" in say((3.0, 12.0), (4.0, 13.0))
     assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
     assert "may be a split" in say((5.0, 8.0), (10.0, 10.0)) and "middle of" not in say((5.0, 8.0), (10.0, 10.0))
     assert say((0.0, 0.0), (4.0, 4.0)).startswith("SPLIT")
     for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
-        assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead), lead
+        assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead, mornings=2), lead
     assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
 
 
