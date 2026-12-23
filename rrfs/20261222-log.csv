@@ -2,6 +2,7 @@ run_utc,site,part,status,detail
 2026122200,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122200,*,A,fetch,requests=308 MB=138.0
 2026122200,*,A,done,"requests=308 MB=138.0 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2026122200,*,A,fill,612 rows added at CABTP-resort CO070-resort SCEC2-resort; requests=306 MB=138.0; 0 stored values differ from the file now
 2026122200,CABTP,B,verified,"17 hours, worst 0.0059 in, tolerance 0.0151 in (2.5 px)"
 2026122200,CLN,B,verified,"17 hours, worst 0.0046 in, tolerance 0.0151 in (2.5 px)"
 2026122200,CO070,B,verified,"17 hours, worst 0.0054 in, tolerance 0.0151 in (2.5 px)"
