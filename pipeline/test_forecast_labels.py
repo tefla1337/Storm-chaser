@@ -166,4 +166,23 @@ check("- By method version (system rows): before versioning 1; m1 1; unlabelled 
 check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": "0.2", "pw_hi": "0.6"}]) == []
       and len(sf.shifted_lines([{"issued": "2026-12-18", "site": "X", "pw_hi": "m1"}])) == 2,
       "blank or numeric pw fields are not flagged; a non-number in any pw field is")
+# ---------------------------------------------------------------- SCAN.md: what a row's dates mean, when a trip reaches COMMIT, links
+import re  # noqa: E402
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+scan = (ROOT / "pipeline" / "SCAN.md").read_text(encoding="utf-8")
+win = next(ln for ln in scan.splitlines() if ln.startswith("- **Window** (`start`..`end`)"))
+check("the day before the first report morning to the day before the last, each never before tomorrow" in win, "SCAN.md: a row's end is the day before its last report")
+day = r"(\d{4}-\d\d-\d\d)"
+a, b, c, e = re.search(rf"`end` {day}\.\.{day}, `snow_from`\.\.`snow_to` {day}\.\.{day}", win).groups()
+check(tuple(map(str, sf.snow_window({"start": a, "end": b})[:2])) == (c, e), "its example: the scorer derives the same report mornings from start..end")
+check("for the Wed and Thu reports, 23..23 and 23..24" in win, "its example with a first report tomorrow: start stays tomorrow, end is the day before the last")
+card = next(ln for ln in scan.splitlines() if ln.startswith("- **A Tier 1–2 trip reaches COMMIT**"))
+name = re.search(r'`chase-rules\.md`, "([^"]+)"', card).group(1)
+check(re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (ROOT / "playbook" / "chase-rules.md").read_text(encoding="utf-8")) is not None,
+      "the COMMIT test points at a line of chase-rules.md that gives inches")
+check(all(s in scan for s in ("[reaches COMMIT](#at-watch-or-higher)", "**Avalanche centers**, for a Tier 1–2 trip that reaches COMMIT", "**Roads**, for a Tier 1–2 trip that reaches COMMIT")),
+      "the blind forecast, avalanche and road steps use that one test")
+heads = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", scan)}
+lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) if x not in heads}
+check(not lost, f"every link inside SCAN.md has its heading: {sorted(lost)}")
 print("all forecast-label checks passed")

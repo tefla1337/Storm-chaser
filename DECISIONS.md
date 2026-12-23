@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-23
+- A Tier 1 or 2 trip "reaches COMMIT", so gets the blind second forecast and the avalanche and road lines, at 2 to 3 days out when the call is GO or WATCH, or is a SKIP whose snow range still reaches a trip's inches at its top; any other SKIP gets none of them (Claude's proposal; accepted by merging the PR that added this line). → `pipeline/SCAN.md` "At WATCH or higher"
 - The rules for reading the fall's RRFS and HRRR runs at Copper, A-Basin and Winter Park against snow gauges are fixed, and the fall gets read once under them before Jan 3 (decision card for PR 161, option "Merge, then grade the fall"). → `research/PLAN.md` §18
 - The app reads flat light hour by hour from HRRR's direct sun, for the day or two it covers, instead of guessing from cloud and snow (card for PR 162, "Merge it"). → `pipeline/app_light.py`, `research/light_check.py`
 - When ECMWF and GEFS are far apart 3 to 8 days out, the brief shows both and starts the most likely at the middle, never at GEFS alone; in Colorado the middle is rounded to ECMWF's side (drafted on the card for PR 149, option "Merge and draft the rule"; merged on his yes, PR 150). → `playbook/model-trust.md` "ECMWF and GEFS far apart"
