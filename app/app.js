@@ -344,10 +344,10 @@
         }),
       )
       .join("");
-    return `<section class="band hero"><div><h1${head.length > 48 ? ' class="long"' : ""}>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a></p><div class="lead">${more}</div><div class="calls">${R}</div></div>
+    return `<section class="band hero"><div><h1${head.length > 48 ? ' class="long"' : ""}>${esc(head)}</h1><p class="sub">From the brief of ${wd(b.day)} ${md(b.day)}${b.pmLead ? ", afternoon update" : ""}. <a href="${esc(b.url)}">Read all of it</a>. Its amounts are from when it was written; the tables use the newest runs.</p><div class="lead">${more}</div><div class="calls">${R}</div></div>
     <div>${flowMap("flow-s", ["track", "shape"])}</div></section>
   <section class="band panel md"><h2>On the radar</h2>${radar(b)}</section>
-  <section class="band"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>
+  <section class="band"><h2>Which days have snow in the models</h2><p class="sub">Average share of members, across five ensembles, with 0.04" or more of water that day (1 mm). It is about timing. It does not say how much. Days here run midnight to midnight, so snow under Friday can land in Friday's or Saturday's morning report.</p>${wetGrid(["CLN", "JHRV", "CABTP", "SMASS", "STORM"].map((c) => [D.sites[c].name, siteWet(c)]))}</section>
   <section class="band panel md"><h2>The big picture</h2><br>${markdown(b.picture)}</section>${questions()}`;
   }
   /* The brief's questions wait at the end of the page, and a count of them stays in the header until each is dealt with. The page can't
@@ -414,7 +414,7 @@
     return `<section class="band"><h1>The next 15 days</h1><p class="sub">European model. The storm track is one high-resolution run; the other maps are the average or spread of its 51-member ensembles: the regular one, and the one run by its AI model (AIFS).</p>${flowMap("flow-b", ["track", "shape", "diff", "wet", "jet", "spread"])}</section>
   <section class="band panel two"><div class="md"><h2>Where the AI and the regular European differ</h2>${D.overview.ai ? `<p class="sub">Written ${wd(D.overview.aiDay)} ${md(D.overview.aiDay)}${D.overview.aiRun ? ` from the ${mt(D.overview.aiRun, { weekday: "short", hour: "numeric" })} run` : ""}.</p>${markdown(D.overview.ai)}` : `<p class="sub">No written comparison in the last two days. The chart is current.</p>`}</div>
   <div><h3>Upper-level heights over the West, compared with normal</h3><p class="small">Below the line is a trough: storms and colder air. Above it is a ridge: dry and milder. "Match" is how alike the two maps are from Hawaii to the Plains; 100 is the same pattern.</p><svg id="versus" height="300" role="img" aria-label="Height over the West in both ensembles, day by day"></svg><p class="small" id="versusRun"></p></div></section>
-  <section class="band"><h2>Snow days, model by model</h2><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one.</p>
+  <section class="band"><h2>Snow days, model by model</h2><p class="sub">Share of each ensemble's members with 0.04" or more of water that day. When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one. Days run midnight to midnight here, not 5 am to 5 am as in the morning reports.</p>
     ${[
       ["CLN", "Alta"],
       ["JHRV", "Jackson Hole"],
@@ -533,7 +533,7 @@
         return `<div class="wide"><p class="small">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts)</p><div class="odds falls">${part.join("")}</div></div>`;
       })
       .join("");
-    return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.ft.toLocaleString("en-US")} ft</small></div>
+    return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")} ft</small></div>
     <div class="num"><b>${g(k.ml)}"</b>${trend(k)}</div>
     <div class="plot" role="img" aria-label="Range ${g(k.lo)} to ${g(k.hi)} inches, most likely ${g(k.ml)}, on a scale of 0 to ${max}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i><em style="left:${p(t)}%">${t}"</em>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i>${got.length ? `<i class="got" style="width:${p(sum)}%"></i>` : ""}</div>
     <dl class="facts"><div><dt>Likely</dt><dd>${k.band ? `${g(k.band[0])}–${g(k.band[1])}"` : "–"}</dd></div><div><dt>Possible</dt><dd>${g(k.lo)}–${g(k.hi)}"</dd></div>${got.length ? `<div class="so"><dt>So far</dt><dd>${g(sum)}" <small>${got.length} of ${n} reports</small></dd></div>` : ""}</dl>
@@ -584,7 +584,7 @@
     }</section>
   <section class="band panel"><h2>Where the snow falls</h2><p class="sub">Colors are the National Blend of Models (NBM), not our forecast. A number beside a resort is our most likely call. Yellow lines are the resort boundaries. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
   <section class="band"><h2>Resort detail</h2><br><div class="tabs scroll" role="tablist">${R.sites.map((x) => `<button role="tab" data-site="${x}">${esc(D.sites[x].name)}</button>`).join("")}</div><div id="resort"></div></section>
-  <section class="band panel two"><div class="md"><h2>What our brief says</h2>${w.pm ? `<br><h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : "<br>" + markdown(w.am)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>
+  <section class="band panel two"><div class="md"><h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>
   <section class="band"><h2>Go deeper</h2><ul class="links">${links(r)
     .map(([n, u]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`)
     .join("")}</ul></section>`;
@@ -704,7 +704,9 @@
     cv.onpointermove = (e) => {
       const q = cv.getBoundingClientRect(),
         v = map?.read(e.clientX - q.left, e.clientY - q.top);
-      v === v && v != null ? show(e, `<b>${v < 0.1 ? "No snow" : v.toFixed(1) + '"'}</b>NBM`) : hide();
+      v?.v === v?.v && v?.v != null
+        ? show(e, `<b>${v.v < 0.1 ? "No snow" : v.v.toFixed(1) + '"'}</b>NBM${v.name ? ` at ${esc(v.name)}` : ""}`)
+        : hide();
     };
     cv.onpointerleave = hide;
     draws.push(draw);
@@ -737,7 +739,14 @@
     const mine = (s) => {
       const calls = s.calls.filter((k) => k.first >= a && k.last <= b),
         rest = s.mornings.filter((m) => m.d >= a && m.d <= b && !calls.some((k) => k.first <= m.d && m.d <= k.last)),
-        fill = rest.map((m) => ["nbm", "nws", "ecmwf", "gefs"].map((k) => m[k]).filter((v) => v != null)).filter((v) => v.length);
+        fill = rest
+          .map((m) =>
+            ["nbm", "nws", "ecmwf", "gefs"]
+              .filter((k) => k !== "ecmwf" || !m.one)
+              .map((k) => m[k])
+              .filter((v) => v != null),
+          )
+          .filter((v) => v.length);
       const ml = calls.reduce((t, k) => t + k.ml, 0) + fill.reduce((t, v) => t + (v.length > 2 ? median(v) : v[0]), 0);
       if (!calls.length && !fill.length) return "No data";
       if (calls.length === 1 && !rest.length) return `<strong>${amount(ml)}</strong><small>${g(calls[0].lo)}–${g(calls[0].hi)}"</small>`;
@@ -792,7 +801,7 @@
     const F = s.fell,
       total = F.days.reduce((a, x) => a + (x.in || 0), 0);
     el.innerHTML = `<div class="two"><div><h3>Models by morning report</h3><p class="small">New snow in the 24 hours to each morning. A wide gap between marks means the models disagree.${D.runs.utah?.[c] && M.some((m) => m.one) ? " Where the European and American lines overlap on the Utah chart, one triangle stands for both." : ""}${s.proxy ? ` The Utah chart is for ${esc(s.proxy)}, a few miles away.` : ""}</p><div class="legend">${used.map(([k, n]) => `<span><svg viewBox="0 0 14 14">${mark(k, 7, 7)}</svg>${n}</span>`).join("")}</div>${M.length ? `<svg id="models" height="250"></svg>` : "<p>No current model numbers.</p>"}
-      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's, for the 24 hours before that morning.</p></details></div>
+      <details><summary>Show the numbers</summary><div class="scroll"><table class="tbl"><thead><tr><th>Morning</th>${used.map(([, n]) => `<th class="n">${n.replace(/ \(.+| forecast grid| members/g, "")}</th>`).join("")}<th class="n">Low / high</th><th class="n">Gust</th></tr></thead><tbody>${M.map((m) => `<tr><td>${wd(m.d)} ${md(m.d)}</td>${used.map(([k]) => `<td class="n">${m[k] == null ? "–" : (m.about && (k === "gefs" || k === "ecmwf") ? "≈" : "") + m[k].toFixed(1) + '"'}</td>`).join("")}<td class="n">${m.lo ?? "–"} / ${m.hi ?? "–"}°</td><td class="n">${m.gust ?? "–"} mph</td></tr>`).join("")}</tbody></table></div><p class="small">Low, high and gust are the NBM's for 6 am to 6 am, from its run of ${D.runs.nbm_temps ? mt(D.runs.nbm_temps) : "the last day"}; its snow is from the run of ${D.runs.nbm ? mt(D.runs.nbm.run) : "the last day"}.</p></details></div>
     <div><h3>Hour by hour, short range</h3>${s.hourly?.length ? `<p class="small">Average of the short-range (RRFS) ensemble, run of ${mt(D.runs.rrfs[c], { weekday: "short", hour: "numeric" })}. Shaded: lifts running, about 9 am to 4 pm.${s.proxy ? ` Read at ${esc(s.proxy)}, a few miles away.` : ""}</p><svg id="hours" height="250"></svg><p id="split" class="small"></p>` : `<p class="small">${c === "GTFM" ? "We don't fetch the short-range ensemble for Targhee." : "No checked run in the last 36 hours."}</p>`}</div></div>
   <div class="block"><h3>Weather on the mountain</h3><p class="small">NWS ${esc(D.runs.nws?.[c]?.office)} forecast grid${D.runs.nws?.[c]?.ft ? `, at ${D.runs.nws[c].ft.toLocaleString("en-US")} ft` : ""}. Each column is the 6 hours from the time shown.</p>${
     steps.length

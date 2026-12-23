@@ -81,7 +81,7 @@ const VIEWS = {
 const LAYERS = {
   track: {
     name: "Storm track",
-    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green to red as rain (freezing rain and sleet show as rain). Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
+    says: "One run of the European model, the high-resolution one. Color is the water that falls in the 6 hours ending at the time shown: blue to purple as snow, green to red as rain (freezing rain and sleet show as rain). Solid lines are sea-level pressure, lightly smoothed; L and H mark the centers, which can read a few millibars milder than the raw model. Dashed lines are thickness, a stand-in for how cold the air is: blue is 540 and colder, red is warmer. Past about day 5, read it as one possible track, not the forecast.",
   },
   shape: {
     name: "Troughs and ridges",
@@ -289,30 +289,31 @@ function sizeCanvas(cv, h) {
   c.setTransform(d, 0, 0, d, 0, 0);
   return c;
 }
-/* Paint value(p), p counting the pixels of a W by H picture, stretched over the canvas. Colours blend from the middle of one step to the
-   middle of the next; a null colour is clear, and its neighbours fade into it. */
+/* Fill the canvas with a field, W x H points of it: value(p) in reading order, colours from `stops`. Every colour is pure at the value
+   its legend chip names and runs smoothly into the next. A null colour is clear: the colour beside it fades in over the last
+   fifth of the way to its own value, so nothing the legend leaves blank is painted. */
 function paint(ctx, w, h, W, H, stops, value, alpha = 1) {
   const im = new ImageData(W, H),
     d = im.data,
-    n = stops.length,
-    lim = stops.map((s) => s[0]),
-    mid = lim.map((v, i) => (i === 0 ? (v < -1e6 ? lim[1] : v) : i === n - 1 ? v : (v + lim[i + 1]) / 2)),
-    /* Between two steps: from A to B. A clear step borrows its neighbour's colour at no strength. */
-    ink = (c, o) => [...rgb(c), o],
-    A = stops.map((s, i) => (s[1] ? ink(s[1], 255 * alpha) : ink(stops[Math.min(i + 1, n - 1)][1], 0))),
-    B = stops.map((s, i) => (s[1] ? A[i] : ink(stops[Math.max(i - 1, 0)][1] || stops[i + 1][1], 0)));
+    gap = stops.findIndex((s) => !s[1]),
+    full = 255 * alpha,
+    /* Below a clear step a colour belongs to the top of its step (-90 to -40 is the "-40" chip), elsewhere to the bottom. */
+    pure = stops.flatMap(([v, c], i) => {
+      if (c) return [[i < gap ? stops[i + 1][0] : v, ...rgb(c), full]];
+      const [a, b] = [stops[i - 1]?.[1], stops[i + 1]],
+        lo = v < 0 && a ? [[0.8 * v, ...rgb(a), 0]] : [];
+      return [...lo, [0.8 * b[0], ...rgb(b[1]), 0]];
+    }),
+    least = gap === -1 ? stops[0][0] : -Infinity;
   for (let p = 0, q = 0; p < W * H; p++, q += 4) {
     const v = value(p);
-    if (v !== v || v < lim[0]) continue;
-    let k = n - 1;
-    while (k && v < mid[k]) k--;
-    const a = A[k],
-      b = k + 1 < n ? B[k + 1] : a,
-      f = k + 1 < n ? Math.max(0, Math.min(1, (v - mid[k]) / (mid[k + 1] - mid[k]))) : 0;
-    d[q] = a[0] + (b[0] - a[0]) * f;
-    d[q + 1] = a[1] + (b[1] - a[1]) * f;
-    d[q + 2] = a[2] + (b[2] - a[2]) * f;
-    d[q + 3] = a[3] + (b[3] - a[3]) * f;
+    if (v !== v || v < least) continue;
+    let k = pure.length - 1;
+    while (k && v < pure[k][0]) k--;
+    const a = pure[k],
+      b = pure[k + 1] || a,
+      f = b === a ? 0 : Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0])));
+    for (let c = 0; c < 4; c++) d[q + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * f;
   }
   const t = document.createElement("canvas");
   t.width = W;
@@ -859,7 +860,9 @@ async function drawSnow(cv, region, first, last, ours, sites, close, look = "rel
   const own = (s) => use.reduce((t, i) => t + g.sites[s.code][i], 0);
   const cell = (g.e - g.w) / g.nx,
     top = mer(g.n),
-    spot = (lo, my) => [Math.max(0, (lo - g.w) / cell - 0.5), Math.max(0, (top - my) / cell - 0.5)],
+    /* the outer half of an edge cell reads that cell */
+    edge = (n, q) => Math.max(0, Math.min(n - 1, q)),
+    spot = (lo, my) => [edge(g.nx, (lo - g.w) / cell - 0.5), edge(g.ny, (top - my) / cell - 0.5)],
     val = (lo, my) => at(sum, g.nx, g.ny, ...spot(lo, my)); // the pointer reads NBM itself; the picture is softened
   const big = w > 520,
     [PW, PH, fold] = fine(w, h),
@@ -932,5 +935,12 @@ async function drawSnow(cv, region, first, last, ours, sites, close, look = "rel
     ctx.textBaseline = "middle";
     ctx.fillText(text, bx + 9, y + 1.5);
   }
-  return { read: (x, y) => val(v.w + x / k, mer(v.n) - y / k), at: own };
+  return {
+    /* At a resort the pointer reads that resort's own number, the one in the table; elsewhere the cells around it. */
+    read: (x, y) => {
+      const s = sites.find((q) => Math.hypot(to(q.lon, q.lat)[0] - x, to(q.lon, q.lat)[1] - y) < 14);
+      return s ? { v: own(s), name: s.name } : { v: val(v.w + x / k, mer(v.n) - y / k) };
+    },
+    at: own,
+  };
 }

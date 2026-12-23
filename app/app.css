@@ -746,7 +746,11 @@ footer p {
     padding-top: 10px;
     gap: 0 12px;
   }
+  #asks {
+    margin-left: auto;
+  }
   nav {
+    order: 1;
     flex: 1 0 100%;
     margin: 0 -16px;
     padding: 0 6px;

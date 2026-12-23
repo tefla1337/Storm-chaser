@@ -30,9 +30,9 @@ DIR/track.json: the storm track, from ECMWF's single high-resolution run (IFS, n
       (sea-level pressure is a guess under high ground, and raw contours there are noise)
   c   pressure centers [L or H, lon, lat, hPa]: the lowest or highest point within 5 degrees, away from the map's edge
 DIR/snow-<region>.json: NBM snowfall (ASNOW, the blend's own snow ratio), inches per report morning: the four 6 h periods
-from 12Z to 12Z (5 am to 5 am MST), read from the newest 00/06/12/18z run that is posted through the last hour (hours of the
+from 12Z to 12Z (5 am to 5 am MST), read from the newest run that is posted through the last hour with whole 6 h periods (00/06/12/18z, and 05/11/17/23z) (hours of the
 current day that are already past come from the run that started them), resampled from its 2.5 km grid. "sites" holds each resort's own number per morning: the NBM cell nearest its point (flow.json,
-`fcst_point` where it has one), not the resampled map. It is the NBM, not our forecast: the page says so on the map.
+`fcst_point` where it has one; NBM_CELL for two), not the resampled map. It is the NBM, not our forecast: the page says so on the map.
 
 Grid format: {"w","n","dx","dy","nx","ny", "frames":[{...,"b":base64}]}; row by row from the north-west. Bytes are
 value / scale; "delta" layers store each row's first value, then differences (int16, little-endian). 255 = no value.
@@ -70,6 +70,10 @@ UTC = dt.timezone.utc
 SNOW_SCALE = 0.2
 NORMAL = pathlib.Path(__file__).resolve().parents[1] / "app" / "assets" / "normal500.json"
 SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads(pathlib.Path(__file__).with_name("flow.json").read_text(encoding="utf-8"))["sites"]}
+# Jackson and Targhee sit near the edge of a cell on a steep slope. fetch_nbm.py's source (Open-Meteo) reads the neighbour for both, and the
+# brief and the scorer use that number, so the app reads the same cell. Found Dec 22 2026: with these cells every site agrees with it to
+# 0.05" a morning on one run; with the nearest cell Jackson was 12% low over eight mornings.
+NBM_CELL = {"JHRV": {"lat": 43.585, "lon": -110.885}, "GTFM": {"lat": 43.773, "lon": -110.920}}
 
 
 def get(url, span=None, tries=4):
@@ -471,14 +475,22 @@ def snow_hours(run):
     return out
 
 
+def posted(run, f):
+    """Is the 6 h ASNOW ending at forecast hour f there? Most hourly runs have none that far out."""
+    try:
+        return asnow_span(run, f) is not None
+    except ValueError:
+        return False
+
+
 def snow(out, now, force):
     import numpy as np
-    run = now.replace(minute=0, second=0, microsecond=0, hour=now.hour // 6 * 6)
-    for _ in range(6):
+    run = now.replace(minute=0, second=0, microsecond=0)
+    for _ in range(36):
         days = snow_hours(run)
-        if get(NBM.format(d=run, f=days[-1][1][-1][1]) + ".idx"):
+        if posted(run, days[-1][1][-1][1]):
             break
-        run -= dt.timedelta(hours=6)
+        run -= dt.timedelta(hours=1)
     else:
         raise RuntimeError("no complete NBM run in the last 36 h")
     names = [out / f"snow-{k}.json" for k in REGIONS]
@@ -501,7 +513,7 @@ def snow(out, now, force):
             raise ValueError(f"NBM {iso(p[0])} f{p[1]} is from another run")
         if grid is None:
             grid = {k: weights(lat, lon, r) for k, r in REGIONS.items()}
-            cells = {c: nearest(lat, lon, q) for c, q in SITES.items()}
+            cells = {c: nearest(lat, lon, NBM_CELL.get(c, q)) for c, q in SITES.items()}
         at[p] = {c: float(v.ravel()[i]) * 39.3701 for c, i in cells.items()}
         val[p] = {k: (v.ravel()[ids] * w).sum(1) * 39.3701 for k, (ids, w) in grid.items()}
     for k, r in REGIONS.items():

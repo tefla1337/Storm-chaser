@@ -139,12 +139,15 @@ def fam(gefs, ecmwf, over=()):
 
 def test_utah_mornings_leave_out_what_the_scorer_would_refuse():
     # 12Z steps are 1, 3, 5, 7. A missing end, and a fall below an earlier step, each cost the mornings that touch them,
-    cum = fam([0, 1, 2, 4.04, 5, None, 7, 8], [0, 1, 1, 3, 3, 2, 5, 6])
+    cum = fam([0, 1, 2, 4.04, 5, None, 7.5, 8], [0, 1, 1, 3, 3, 2, 5.5, 6])
     assert ad.fam_mornings(cum) == {"2026-12-23": {"gefs": 3.0, "ecmwf": 2}}
     assert set(cum["ecmwf"]) == {"2026-12-22", "2026-12-23", "2026-12-25"}
-    # unless the steps on both sides pin it to an inch: Copper's European line, Dec 27 2026
+    # unless the middle of the steps on both sides is good to an inch: Copper's European line, Dec 27 2026
     cum = fam([0, 1, 2, 4, 5, 6, 7, 8], [0, 1, 1, 3, 3, 2.5, 3.6, 5])
     assert cum["ecmwf"]["2026-12-24"] == [3.3, True] and ad.fam_mornings(cum)["2026-12-24"] == {"gefs": 2, "ecmwf": .3, "about": True}
+    # and nothing has fallen when the run begins, which pins a line hidden at first: Alta's European line, Dec 22 2026
+    cum = fam([0, 1, 2, 4], [None, None, 1.6, 5])
+    assert cum["ecmwf"]["2026-12-22"] == [.8, True] and ad.fam_mornings(cum)["2026-12-23"] == {"gefs": 3, "ecmwf": 4.2, "about": True}
 
 
 def test_overlapping_lines_are_one_number_marked_as_such():

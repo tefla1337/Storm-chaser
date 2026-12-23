@@ -258,21 +258,21 @@ def experts(main, now):
 
 # ------------------------------------------------------------------ models
 def fam_cum(j, text):
-    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only (or pinned to an inch by the steps around). text: the same run's
+    """{family: {day: [inches since the run began, lines overlap?]}} at 12Z, plausible steps only (or pinned to within an inch by the steps around). text: the same run's
     pooled Min-Max tables where the site has them (Alta), else None."""
     out = {}
     for fam in ("gefs", "ecmwf"):
         ok = plausible(j, text, fam)
-        good = [(i, ok[x][0]) for i, x in enumerate(j["times"]) if ok[x][0] is not None]
+        good = [(-1, 0.0)] + [(i, ok[x][0]) for i, x in enumerate(j["times"]) if ok[x][0] is not None]      # nothing has fallen when the run begins
         out[fam] = {}
         for i, (x, flag) in enumerate(zip(j["times"], j["flags"][fam])):
             if when(x).hour != 12:
                 continue
             v, about = ok[x][0], flag == "overlap"
             if v is None:
-                # A running total never falls, so a refused step lies between its accepted neighbours: used where they pin it to an inch
+                # A running total never falls, so a refused step lies between its accepted neighbours: the middle, where that is good to an inch
                 lo, hi = [q for k, q in good if k < i][-1:], [q for k, q in good if k > i][:1]
-                if lo and hi and abs(hi[0] - lo[0]) <= 1:
+                if lo and hi and abs(hi[0] - lo[0]) <= 2:
                     v, about = round((lo[0] + hi[0]) / 2, 2), True
             if v is not None:
                 out[fam][x[:10]] = [v, about]
@@ -325,7 +325,7 @@ def models(git, runs, now, problems, maps):
 
     def nbm_temps():
         j = json.loads(git.read("flow", git.newest("flow", "runs/nbm")[-1]))
-        fresh(when(j["run"]), 36)
+        head["nbm_temps"] = fresh(when(j["run"]), 36)
         for c, s in j["sites"].items():
             for d in s["days"]:
                 if d["morning"] > today.isoformat():
@@ -389,7 +389,7 @@ def models(git, runs, now, problems, maps):
                 continue
             head["rrfs"][c] = iso(t0)
             hs = [h for h in range(1, 61) if h in v and (h - 1 in v or h == 1)]
-            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 2)} for h in hs]
+            out[c]["hourly"] = [{"t": iso(t0 + dt.timedelta(hours=h)), "in": round(max(0, v[h] - v.get(h - 1, 0)), 4)} for h in hs]
 
     def ensembles():
         head["ens"] = {}
@@ -422,10 +422,12 @@ def fell(main, today):
         stake = next(x for x in REPORTS[c] if x["primary"])
         days = [(today - dt.timedelta(k)).isoformat() for k in range(9, -1, -1)]
         got = [{"d": d, "in": num(last[stake["slug"], d]["snow_24h"])} for d in days if (stake["slug"], d) in last]
-        base = next((last[HEADLINE[c], d] for d in reversed(days) if (HEADLINE[c], d) in last and last[HEADLINE[c], d]["base"]), None)
-        out[c] = {"stake": stake["stake"], "ft": stake["stake_ft"], "days": got,
+        # base at the stake itself where the report gives one, else the resort's headline; terrain open is on the headline row
+        base, pct = (next((last[k, d] for k in slugs for d in reversed(days) if (k, d) in last and last[k, d][col]), None)
+                     for slugs, col in (((stake["slug"], HEADLINE[c]), "base"), ((HEADLINE[c], stake["slug"]), "pct_open")))
+        out[c] = {"stake": stake["stake"], "ft": stake["stake_ft"], "about": "not stated by the resort" in stake["stake_src"], "days": got,
                   "also": also.get(c) and {"name": also[c][0], "days": [{"d": d, "in": num(last[also[c][1], d]["snow_24h"])} for d in days if (also[c][1], d) in last]},
-                  "base": base and num(base["base"]), "open": base and num(base["pct_open"]), "asOf": base and base["morning"]}
+                  "base": base and num(base["base"]), "open": pct and base and pct["morning"] == base["morning"] and num(pct["pct_open"]) or None, "asOf": base and base["morning"]}
     return out
 
 

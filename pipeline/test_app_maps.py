@@ -26,7 +26,7 @@ def raises(f, *a):
 
 
 def test_every_run_hour_gives_whole_days_with_no_gap_or_overlap():
-    for h in (0, 6, 12, 18):
+    for h in (0, 5, 6, 11, 12, 17, 18, 23):
         run = utc(22, h)
         days = am.snow_hours(run)
         ends = [r + dt.timedelta(hours=f) for _, ps in days for r, f in ps]
@@ -43,6 +43,7 @@ def test_asnow_record_is_the_plain_six_hour_one():
         am.get = lambda url: "\n".join(rec).encode()
         assert am.asnow_span(utc(22, 12), 24) == (0, 99)
         assert raises(am.asnow_span, utc(22, 12), 30)            # not there
+        assert am.posted(utc(22, 12), 24) and not am.posted(utc(22, 12), 30)
         rec.insert(1, rec[0])
         assert raises(am.asnow_span, utc(22, 12), 24)            # two of them
         am.get = lambda url: None
