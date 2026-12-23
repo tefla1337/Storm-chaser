@@ -64,7 +64,8 @@ jobs:
       # The experimental wind and sun maps: a finished page kept on its own branch (its README), 49 MB, so main and `site` don't carry it. Without it the app
       # shows no link to it (app_data.py looks for the folder).
       - name: Copy the storm maps
-        continue-on-error: true
+        id: storm
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         timeout-minutes: 3
         run: |
           cd main
@@ -132,9 +133,10 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.drawn.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.drawn.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
+          if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.drawn.outcome }}" = failure ]; then echo "::error::a map on the published page doesn't draw: see \"Draw every map\""; fi
           exit 1
 
