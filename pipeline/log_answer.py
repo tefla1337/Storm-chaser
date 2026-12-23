@@ -32,9 +32,9 @@ NOTE_MAX = 400
 
 
 def clean(text, n=NOTE_MAX):
-    """One line, no commas or quotes, nothing a spreadsheet would run."""
+    """One line, no commas or quotes, no formula or comment mark in front."""
     text = re.sub(r"\s+", " ", "".join(ch if ch.isprintable() else " " for ch in text)).replace(",", ";").replace('"', "in ").strip()
-    return re.sub(r"\s+", " ", text).lstrip("=+-@#").strip()[:n]
+    return re.sub(r"\s+", " ", text).lstrip("=+@#").strip()[:n]
 
 
 def row(event):

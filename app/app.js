@@ -468,8 +468,17 @@
               : m?.nbm != null
                 ? `${amount(m.nbm)} on the report (NBM, 24 h)`
                 : "",
-          since = got?.since != null ? `${g(got.since)}"` : t?.report != null ? `${g(t.report)}"` : part(c, 0);
-        return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
+          /* To first chair, so nothing between the 5 am report and the lifts drops out; then the part the report itself can hold. */
+          since = t ? `${g(t.inches[0])}"` : sum(c, 0, 1),
+          by5 =
+            got?.since != null
+              ? `${g(got.since)}" of it reported by 5 am`
+              : t
+                ? `our split${t.report != null ? `, ${g(t.report)}" of it by 5 am` : ""}`
+                : part(c, 0) && since && since !== '0"'
+                  ? `${part(c, 0)} of it by 5 am`
+                  : "";
+        return `<div class="nx"><h3>${esc(s.name)}</h3><p><b>${since || "–"}</b><small>${by5}</small><small>${total}</small></p><p><b>${t ? `${g(t.inches[1])}"` : sum(c, 2, 3) || "–"}</b><small>${t ? "our split of the day" : part(c, 2) && part(c, 3) ? `${part(c, 2)} by noon` : ""}</small></p><div class="wx">${
           w
             ? `<span class="tag ${w.tag}">${TAG[w.tag]}</span><span>${esc(cap(w.why.join(", ")))}</span><small>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday, gusts ${w.gust} mph</small>`
             : `<small>No full NWS forecast for this day.</small>`
@@ -482,7 +491,7 @@
     <div class="nexts"><div class="nx head"><span></span><span>New since lifts closed</span><span>While lifts run</span><span>What it's like outside</span></div>${rows}</div>
     <p class="small">${
       runs
-        ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed is 4 pm ${wd(plus(d, -1))} to 5 am ${wd(d)}; lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
+        ? `Snow ranges run from the lower to the higher of two short-range models (${runs}). New since lifts closed runs from 4 pm ${wd(plus(d, -1))} to first chair, about 9 am ${wd(d)}; the 24-hour number stops at the morning report, about 5 am. Lifts run 9 am to 4 pm. TR is a trace, under a quarter inch. Only NBM gives the 24-hour number, from another part of that model, so the two can differ a little.`
         : "The short-range models aren't in right now, so there is no split of the snow by time of day."
     }</p>
     <div class="two ways"><div><h3>Avalanche danger, backcountry</h3>${danger(d, list)}</div><div><h3>Getting there</h3>${roads()}</div></div></section>`;
@@ -554,8 +563,9 @@
             .map((d) => {
               const w = D.sites[c].days.find((x) => x.d === d);
               if (!w) return `<span class="cell">–</span>`;
-              const n = D.sites[c].mornings.find((x) => x.d === d)?.nbm;
-              return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%<br>Snow while it's light: ${w.snow}" (NWS)${n == null ? "" : `<br>On the morning report: ${amount(n)} (NBM)`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
+              const got = D.sites[c].fell.days.find((x) => x.d === d)?.in,
+                n = got ?? D.sites[c].mornings.find((x) => x.d === d)?.nbm;
+              return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%<br>Snow while it's light: ${w.snow}" (NWS)${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (NBM)` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(w.why.join(", "))}</small>${n >= 1 ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
             })
             .join("")}`,
       )
@@ -653,7 +663,7 @@
       due = mtHour(now) >= 13 ? mtDay(now) : plus(mtDay(now), -1),
       late = Math.round((day(due) - day(D.brief.day)) / 864e5);
     return late > 0
-      ? `<p class="late"><b>These words are old.</b> The last brief is from ${wd(D.brief.day)} ${md(D.brief.day)}${late > 1 ? `, ${late} days behind` : ", and today's hasn't come in"}. The maps, tables and ski-day weather are still updating.</p>`
+      ? `<p class="late"><b>These words are old.</b> The last brief is from ${wd(D.brief.day)} ${md(D.brief.day)}${late > 1 ? `, ${late} days behind` : `, and ${due === mtDay(now) ? "today" : "yesterday"}'s hasn't come in`}. The maps, tables and ski-day weather are still updating.</p>`
       : "";
   }
   function askCount() {
@@ -832,7 +842,9 @@
           since =
             t.report == null
               ? ""
-              : ` ${all != null && t.report >= all ? "Nearly all" : `About ${g(t.report)}"`} of ${all == null ? "it" : `the ${g(all)}" on ${wd(t.day)}'s report`} falls after the lifts close at 4 pm ${wd(plus(t.day, -1))}.`;
+              : t.report === 0
+                ? ` None of it falls between 4 pm ${wd(plus(t.day, -1))}, when the lifts close, and the ${wd(t.day)} morning report.`
+                : ` ${all != null && t.report >= all ? "Nearly all" : `About ${g(t.report)}"`} of ${all == null ? "it" : `the ${g(all)}" on ${wd(t.day)}'s report`} falls after the lifts close at 4 pm ${wd(plus(t.day, -1))}.`;
         return `<div class="wide"><p class="small">When it falls, ${wd(t.day)} ${md(t.day)} (rough, about 9 am to 4 pm for the lifts).${since}</p><div class="odds falls">${part.join("")}</div></div>`;
       })
       .join("");

@@ -1142,6 +1142,7 @@ h1.long {
 @media (max-width: 760px) {
   .nx {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 6px 14px;
   }
   .nx.head {

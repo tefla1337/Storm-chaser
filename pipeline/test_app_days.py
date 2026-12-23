@@ -182,8 +182,10 @@ def test_bad_answers_change_nothing():
 def test_a_note_can_only_be_a_note():
     r = la.row(event(SKIED.replace("light, dry snow", '=cmd|"x"\u0007\n\n#did,2026\n$(rm -rf)' + "z" * 900)))
     assert r["note"].startswith("cmd|in xin  #did;2026 $(rm -rf)".replace("  ", " ")) and len(r["note"]) == la.NOTE_MAX and "," not in r["note"]
+    assert la.clean("-10 at the top, =5") == "-10 at the top; =5"
     wf = (HERE.parent / ".github/workflows/answers.yml").read_text()
     assert "github.event.issue.body" not in wf and wf.count("github.event.issue.title") == 1
+    assert "concurrency:" not in wf             # a waiting run would be dropped, and an answer lost
     assert "github.event.issue.user.login == github.repository_owner" in wf
 
 

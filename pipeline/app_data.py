@@ -352,10 +352,13 @@ def models(git, runs, now, problems, maps):
     def nws():
         paths = git.newest("flow", "runs/nws", 12)
         snaps = [(pathlib.PurePosixPath(p).stem, json.loads(git.read("flow", p))) for p in paths]
-        head["nws"] = {}
+        head["nws"], old = {}, []
         for c in SITES:
             g = next((d["sites"][c] for _, d in reversed(snaps) if (d.get("sites") or {}).get(c)), None)
             if not g:
+                continue
+            if g.get("fetched") and now - when(g["fetched"]) > dt.timedelta(hours=18):
+                old.append(bv.NAMES[c])
                 continue
             head["nws"][c] = {"office": g["wfo"], "issued": iso(when(g["update"])), "ft": g.get("elev_ft")}
             out[c]["steps"] = [{"t": r["t"], "lo": r["t_lo_f"], "hi": r["t_hi_f"], "wind": r["wind_mph"], "dir": r["wind_dir"], "gust": r["gust_mph"],
@@ -367,6 +370,8 @@ def models(git, runs, now, problems, maps):
                 except ValueError:
                     continue
                 put(c, d.isoformat(), nws=r1(sum(xs)))
+        if old:
+            raise ValueError(f"not read for over 18 h: {', '.join(old)}")
 
     def utah():
         head["utah"] = {}
