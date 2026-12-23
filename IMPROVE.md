@@ -10,6 +10,10 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **The past winters hold too few storms for most wind claims.** *Evidence:* of six claims tried at three mountains on 2021-26, one passed (A1), one was too thin. A real 25% miss
+  would have passed 7 to 9 times in 100 for A2 (`research/PLAN.md` §15) and 7 to 21 for A1 (§12); a 50% miss 24 to 52 and 24 to 70. Each round costs a design, a scorer and two reviews. *Proposal:*
+  before the next claim is designed, work out its counts and its chance of passing on invented reports, and put that to Aybars first, so a round likely to end in "not shown" is his choice. (Claude, Dec 22)
+
 - [accuracy] **We held a belief about ECMWF and GEFS that no test backed, and said past ensembles did not exist when a free archive had them.** *Evidence:* `research/PLAN.md` §1 (Dec 15) ruled out ensemble history after checking
   one provider and sizing NOAA's raw files; dynamical.org's copy took 6 minutes to read, and the test (`research/backtest.md`, "ECMWF against GEFS") found ECMWF's average miss about a tenth smaller on corrected gauge water (raw, GEFS runs about a fifth wetter than ECMWF at Alta and Jackson, and drier at Steamboat), with neither shown closer at Alta; it does not grade the charts. *Proposal:* the same archive can answer
   question 2's open half, how wide a brief's range should be from the real ensembles, on six winters now instead of at season's end. (Claude, Dec 22)
