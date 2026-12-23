@@ -5,6 +5,7 @@ name: Data freshness check
 # missing after the 12th, or an ensemble model saved fewer runs than its cadence two days running
 # or the Utah RRFS charts have stopped being read or the short-range NBM and HRRR save has stopped,
 # or the snow-by-the-hour page on flow has stopped being refreshed
+# or the summit wind or lift status save has stopped
 # or (once the evening edition is on) an evening write-up is missing
 # (pipeline/check_freshness.py).
 # The evening run also fails when a line in today's live files can't be read (pipeline/preflight.py), which the

@@ -1,0 +1,114 @@
+{
+ "Name": "Winter Park",
+ "LastUpdate": "2026-12-23T14:02:21-0700",
+ "MountainAreas": [
+  {
+   "Name": "Winter Park",
+   "Lifts": [
+    {
+     "Id": 61,
+     "Name": "Arrow",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    },
+    {
+     "Id": 107,
+     "Name": "Cabriolet",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    },
+    {
+     "Id": 62,
+     "Name": "Comet",
+     "Status": "Open Ski & Ride School Only",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    }
+   ]
+  },
+  {
+   "Name": "Terrain Park",
+   "Lifts": []
+  },
+  {
+   "Name": "Mary Jane",
+   "Lifts": [
+    {
+     "Id": 77,
+     "Name": "Challenger",
+     "Status": "Closed",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    },
+    {
+     "Id": 78,
+     "Name": "Galloping Goose",
+     "Status": "Open",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    },
+    {
+     "Id": 79,
+     "Name": "Iron Horse",
+     "Status": "Closed",
+     "UpdateDate": "2026-12-23T05:11:34-0700"
+    }
+   ]
+  }
+ ],
+ "CurrentConditions": {
+  "Base": {
+   "Name": "Village",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "1",
+   "WindDirection": "NNW",
+   "WindStrengthMph": 13,
+   "WindGustsMph": 28
+  },
+  "MidMountain": {
+   "Name": "Mid-Mountain",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "-6",
+   "WindDirection": "WNW",
+   "WindStrengthMph": 4,
+   "WindGustsMph": 19
+  },
+  "Summit": {
+   "Name": "Summit",
+   "FeedSavedTime": "2026-12-23T14:02:18-0700",
+   "TemperatureF": "31",
+   "WindDirection": "NNW",
+   "WindStrengthMph": 4,
+   "WindGustsMph": 9
+  },
+  "Station4": {
+   "Name": "Mary Jane",
+   "FeedSavedTime": "2026-12-23T14:02:19-0700",
+   "TemperatureF": "0",
+   "WindDirection": "--",
+   "WindStrengthMph": "--",
+   "WindGustsMph": "--"
+  },
+  "Station5": {
+   "Name": "Lunch Rock",
+   "FeedSavedTime": "2026-12-23T14:02:19-0700",
+   "TemperatureF": "-9",
+   "WindDirection": "NW",
+   "WindStrengthMph": 10,
+   "WindGustsMph": 17
+  },
+  "Station6": {
+   "Name": "Eagle Wind ",
+   "FeedSavedTime": "2026-12-23T14:02:20-0700",
+   "TemperatureF": "-11",
+   "WindDirection": "N",
+   "WindStrengthMph": 28,
+   "WindGustsMph": 42
+  },
+  "Station7": {
+   "Name": "Cirque",
+   "FeedSavedTime": "2026-12-23T14:02:20-0700",
+   "TemperatureF": "-28",
+   "WindDirection": "WNW",
+   "WindStrengthMph": 23,
+   "WindGustsMph": 36
+  }
+ }
+}

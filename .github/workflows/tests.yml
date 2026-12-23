@@ -31,10 +31,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      # pygrib and numpy for the GRIB readers, Pillow for the plume pictures, tesseract for test_rrfs_save.py.
-      - name: Install pygrib, numpy, Pillow and tesseract
+      # pygrib and numpy for the GRIB readers, netCDF4 for the summit wind files, Pillow for the plume pictures, tesseract for test_rrfs_save.py.
+      - name: Install pygrib, numpy, netCDF4, Pillow and tesseract
         run: |
-          pip install -q pygrib numpy pillow
+          pip install -q pygrib numpy netCDF4 pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr >/dev/null
 
