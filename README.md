@@ -1,0 +1,19 @@
+# storm-maps: the experimental wind and sun maps for the web app
+
+`maps/` is a finished page the app copies as it is. It opens on its own at any address, uses only its own files,
+and links back with `../`. It is **experimental and unreviewed**: a guide to compare with what you find, within one
+mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
+
+- **Open on a mountain:** `maps/?m=<key>&day=<0-3>&wind=<0-7>`. Days: snowing, sunny after snow, dry and cold, spring
+  thaw. Wind: N, NE, E, SE, S, SW, W, NW. Keys: `copper`, `winterpark`, `abasin`, `steamboat`, `snowmass`,
+  `highlands`, `altabird:Alta`, `altabird:Snowbird`, `jackson`.
+- **Finished drawing:** the map canvas gets `data-drawn="<key>"` (without the part after the colon).
+- **How it is made** (`make/`, in order): terrain and runs `get`, `run`, `extend`, `hi`, `hi2`; wind `wind2` (the average
+  of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; run ratings
+  `rates`; then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
+  source is `maps/index.html`. The scripts read work files that are not here, so treat them as the record of the method.
+- **Rules fixed before results:** `make/CLAIMS.md`, `RULE-5.md`, `SUN-CLAIMS.md`, `RULE-4.md`.
+- **Sources:** USGS 3DEP terrain and aerial photos, USFS tree cover, OpenStreetMap runs and lifts (ODbL), run ratings
+  from each resort's own list except Snowmass and Aspen Highlands (OpenStreetMap). three.js r128 is MIT, Barlow is OFL.
+
+This branch shares no history with `main` and is never merged into it; it only holds the heavy files.
