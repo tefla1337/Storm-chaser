@@ -66,7 +66,8 @@ def calls(rows, issued, afternoon=False):
     """The day's calls, one per site and report window: {site, first, last, lo, ml, hi, ok, trend: [(issue
     day, afternoon?, most likely)] of each look that logged one, am: this morning's (lo, ml, hi), None if not called then,
     alone: {day, lo, ml, hi, am} of the newest single-morning row inside the window, or None,
-    mornings: {day: most likely} of the newest single-morning row for each day in it}."""
+    mornings: {day: most likely} of the newest single-morning row for each day in it}.
+    A window the afternoon moved replaces the morning's: a morning-only window that an afternoon one at that site overlaps is left out."""
     import score_forecasts as sf
     seen = {}
     for r in bs.system_ranged(rows):
@@ -100,6 +101,9 @@ def calls(rows, issued, afternoon=False):
                     "am": next((x[2:] for x in reversed(today) if not x[1]), None), "alone": alone(site, first, last),
                     "mornings": {sf.d(r["snow_from"]): sf.num(r["snow_ml"]) for r in days
                                  if r["site"].strip() == site and first <= sf.d(r["snow_from"]) <= last}})
+    moved = [(site, first, last) for (site, first, last), xs in seen.items() if (issued, True) in {x[:2] for x in xs}]
+    out = [c for c in out if (c["site"], c["first"], c["last"]) in moved
+           or not any(s == c["site"] and a <= c["last"] and c["first"] <= b for s, a, b in moved)]
     return sorted(out, key=lambda c: (c["first"], c["last"], -(c["ml"] if c["ml"] is not None else -1), c["site"]))
 
 

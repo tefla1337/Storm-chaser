@@ -40,6 +40,18 @@ def test_newest_row_and_morning_mode():
     assert bv.since_morning(c) == 'range 10–30" → 10–34"'
 
 
+def test_a_window_the_afternoon_moved_replaces_the_mornings():
+    later, earlier, wider = (row(first=a, last=b, ml="7", writer="m/afternoon") for a, b in
+                             (("2026-12-23", "2026-12-24"), ("2026-12-21", "2026-12-22"), ("2026-12-21", "2026-12-24")))
+    for pm in (later, earlier, wider):
+        assert one(row(), pm, pm=True)["ml"] == 7 and one(row(), pm)["ml"] == 16                    # the morning's own picture stays
+    both = lambda *r: [(c["site"], c["ml"]) for c in bv.calls([row(), *r], "2026-12-21", True)]
+    assert both(row(first="2026-12-24", last="2026-12-25", ml="7", writer="m/afternoon")) == [("CLN", 16), ("CLN", 7)]      # another storm
+    assert both(row("STORM", first="2026-12-23", last="2026-12-24", ml="7", writer="m/afternoon")) == [("CLN", 16), ("STORM", 7)]
+    assert both(row(first="2026-12-22", last="2026-12-22", ml="5", writer="m/afternoon"),                                   # split in two
+                row(first="2026-12-23", last="2026-12-24", ml="9", writer="m/afternoon")) == [("CLN", 5), ("CLN", 9)]
+
+
 def test_trend_same_mornings_only():
     c = one(row(issued="2026-12-19", ml="14"), row(issued="2026-12-20", ml="18"),
             row(issued="2026-12-20", ml="19", writer="m/afternoon"), row())
