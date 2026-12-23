@@ -21,7 +21,7 @@ Done by about 5:20, for the resorts that row names (`site`, `alt_sites`). **For 
 8. **Write it in two places.** Change no heading's date, or the app drops the section.
    - `live/states.md`: `### 5 am check (Wed 12/23)`, first under the state, 4 to 8 lines: the pick, whether it changed and why; new snow; hours to come; avalanche; roads.
    - `live/overview.md`: one sentence first under `## Overall (…)`, starting `**Wednesday 5:15 am:**`. It may name the call.
-9. `python3 pipeline/save_update.py`, then `python3 pipeline/preflight.py` (fix each line it names; one you can't fix: push all the same). One commit with the row, both word files and the `live/updates/` file it named (`5 am check YYYY-MM-DD`), push. The message is step 8's lines, pick first, and the app's link (`https://tefla1337.github.io/Storm-chaser/`).
+9. `python3 pipeline/save_update.py`, then `python3 pipeline/preflight.py` (fix each line it names and run both again; one you can't fix: push all the same). One commit with the row, both word files and the `live/updates/` file it named (`5 am check YYYY-MM-DD`), push; [refused](SCAN.md#late-missed-twice-or-refused). The message is step 8's lines, pick first, and the app's link (`https://tefla1337.github.io/Storm-chaser/`).
 
 ## What needs his PC
 No step needs a signed-in page: OpenSnow, WeatherBell and Facebook aren't read. Step 2 needs the PC's browser, since the resorts' pages build themselves on screen.

@@ -7,43 +7,50 @@ themselves live only in `SCAN.md`, under the same headings. Split out Dec 22 202
 - The procedure was agreed with Aybars Dec 11 2026. Two written updates of the app instead of a brief: Aybars, Dec 23 (`DECISIONS.md`).
 
 ## Side-by-side week
-Sun Dec 27 to Sat Jan 2: every update writes the app **and** the brief. The judgment is written once, in `live/states.md` and `live/overview.md`; this assembles the brief from them, so never edit the brief by hand. Our numbers with band and odds, the snow after the lifts close, a line for every Colorado resort (ours, else OpenSnow's model by name, else a dash) and the What fell table come from the logs by code: write none of them.
+Sun Dec 27 to Sat Jan 2: every update writes the app **and** the brief. The judgment is written once, in `live/states.md` and `live/overview.md`; this assembles the brief from them, so never edit the brief by hand. By code, from the logs: our numbers with band and odds, the snow after the lifts close, a line for every Colorado resort (ours, else OpenSnow's model by name, else a dash), What fell, the snow since the close, how our last calls did. The calls line at the top is the bold start of each Ahead bullet. Write none of them.
 1. Write `live/states.md` and `live/overview.md`, with every row logged.
-2. From the repo root (5:15 pm: `pm` for `am`; no brief yet today: `am`): `sed -n '/^```python/,/^```$/p' pipeline/SCAN-NOTES.md | sed '1d;$d' > /tmp/brief.py && python3 /tmp/brief.py am`
-   It writes `live/briefs/<today>.md`, or replaces its `## Afternoon update`, and draws the picture. No picture (`brief_visual.py` failed): say so in Data gaps.
+2. From the repo root, the same at every update: `sed -n '/^```python/,/^```$/p' pipeline/SCAN-NOTES.md | sed '1d;$d' > /tmp/brief.py && python3 /tmp/brief.py`
+   At 10 am it writes `live/briefs/<today>.md` anew, at 5:15 pm its `## Afternoon update` (after a missed 10 am, both), with the picture. No row to draw: no picture, nothing to say. A row but no picture: Data gaps.
 3. Go on with `SCAN.md` Write step 7, from its check. A MISS is fixed in the two files or the rows, then step 2 again. "Its Days line names no day … (days 4-7)" needs no fix: Days is a sentence or two now.
-4. Commit the brief and its `.svg` files with the update.
+4. Commit the brief and its `.svg` files (if any) with the update.
 
 ```python
-import csv, datetime as dt, pathlib, re, subprocess, sys
+import datetime as dt, pathlib, re, subprocess, sys
 sys.path.insert(0, "pipeline")
-import band_score as bs, brief_visual as bv, score_forecasts as sf
-from zoneinfo import ZoneInfo
-now = dt.datetime.now(ZoneInfo("America/Denver"))
-pm = sys.argv[1:2] == ["pm"]
-day = sys.argv[2] if len(sys.argv) > 2 else f"{now:%F}"
+import app_data as ad, band_score as bs, brief_visual as bv, score_forecasts as sf
+now = dt.datetime.now(sf.MT)
+day = sys.argv[1] if len(sys.argv) > 1 else f"{now:%F}"
 L, d0 = pathlib.Path("live"), dt.date.fromisoformat(day)
-def parts(name):                      # {heading without its date: (is it a 5:15 pm one, text)}, today's sections only
+def parts(name):                      # {heading without its date: (", afternoon" or "", text)}, today's sections only
     t = (L / name).read_text(encoding="utf-8")
-    return {m[1]: (bool(m[2]), m[3].strip()) for m in re.finditer(rf"(?ms)^## ([^(\n]+?) \({day}(, afternoon)?[^)\n]*\)\n(.*?)(?=^## |\Z)", t)}
+    return {m[1]: (m[2] or "", m[3].strip()) for m in re.finditer(rf"(?ms)^## ([^(\n]+?) \({day}(, afternoon)?[^)\n]*\)\n(.*?)(?=^## |\Z)", t)}
 S, O = parts("states.md"), parts("overview.md")
-say = lambda h: O.get(h, (0, ""))[1]
-bold = lambda t: re.sub(r"(?m)^### (.+)$", r"**\1:**", t)          # brief_check.py looks for "Days:" in bold
-sub = lambda t, h: (re.search(rf"(?ms)^### {h}[^\n]*\n(.*?)(?=^### |\Z)", t) or ["", ""])[1].strip()
+pm = bool(S["Notes"][0])
+say = lambda h: O.get(h, ("", ""))[1]
+sub = lambda state, h: (re.search(rf"(?ms)^### {h}[^\n]*\n(.*?)(?=^### |\Z)", S[state][1]) or ["", ""])[1].strip()
 link = f"https://github.com/tefla1337/Storm-chaser/blob/main/live/briefs/{day}.md"
 pic = subprocess.run([sys.executable, "pipeline/brief_visual.py", "--issued", day] + ["--afternoon"] * pm, capture_output=True, text=True).stdout.strip()
-notes = S["Notes"][1]
-log = [r for r in bs.read_forecasts(".") if r["issued"].strip() == day and (pm or not bv.is_pm(r))]
-ours = {sf.call_key(r): r for r in bs.system_ranged(log, ("system", sf.DAY_SOURCE))}.values()      # the newest row of each call
-split = {(d["site"], d["day"]): d["report"] for d in bv.days(bv.read_timing("."), day, pm)}
+pic = pic if pic.startswith("<picture>") else ""                  # no row to draw: no picture
+calls = sorted((h.strip().rstrip(".:") for s in ("Colorado", "Utah", "Wyoming") for h in re.findall(r"(?m)^- \*\*(.+?)\*\*", sub(s, "Ahead"))),
+               key=lambda h: 0 if re.search(r"\bGO\b", h) else 1 if "WATCH" in h else 2)
+opening = f"**{say('What changed')}** {say('Headline')}\n\n**Calls and dates:** " + (" | ".join(calls) or "none ahead") + "."
+log = [r for r in bs.read_forecasts(".") if r["issued"].strip() <= day]
+rows = bs.system_ranged(log, ("system", sf.DAY_SOURCE))
+last = max((r["issued"].strip() for r in rows), default=day)      # the newest day with numbers, as in the app; both updates' rows
+rows = list({sf.call_key(r): r for r in rows if r["issued"].strip() == last and sf.snow_window(r)[1] > d0}.values())
+cut = lambda r, x: not bv.is_pm(r) and bv.is_pm(x) and r["site"] == x["site"] and sf.is_day(r) == sf.is_day(x) and all(sf.snow_window(p)[0] <= sf.snow_window(q)[1] for p, q in ((r, x), (x, r)))
+rows = [r for r in rows if not any(cut(r, x) for x in rows)]      # the 5:15 pm update moved a storm's mornings: its row replaces the 10 am one
+split = {(d["site"], d["day"]): d["report"] for d in bv.days(bv.read_timing("."), last, True)}
 def numbers(region):                  # our rows as band_score.py prints them, with the snow after the lifts close; in Colorado every resort
     out, name = [], bv.NAMES
-    for r in ours:
+    for r in rows:
         c, (a, b, _), (lo, ml, hi) = r["site"].strip(), sf.snow_window(r), (sf.num(r[k]) for k in ("snow_lo", "snow_ml", "snow_hi"))
         if sf.SLICE_REGION[c] != region:
             continue
         when = f"{a:%A} morning's report alone" if sf.is_day(r) else f"{bs.window_label(a, b)} (reports {a.month}/{a.day}–{b.month}/{b.day})"
         x = f'- **{name[c]}, {when}: {bs.inch(lo)}–{bs.inch(hi)}", most likely {bs.inch(ml)}", {bs.brief_text(lo, ml, hi)}**'
+        if last < day:
+            x += f" ({dt.date.fromisoformat(last):%A}'s number, not logged again since.)"
         near = [d for d in (a + dt.timedelta(n) for n in range((b - a).days + 1)) if (d - d0).days <= 2 or (c, d) in split] if region == "Colorado" else []
         for d in near:
             v = split.get((c, d))
@@ -51,48 +58,63 @@ def numbers(region):                  # our rows as band_score.py prints them, w
         out.append(x)
     for r in log if region == "Colorado" else []:
         c = r["site"].strip()
-        if sf.source_of(r) == "opensnow-model" and sf.SLICE_REGION[c] == region and not any(x.startswith(f"- **{name[c]}") for x in out):
+        if sf.source_of(r) == "opensnow-model" and r["issued"].strip() == day and sf.SLICE_REGION[c] == region and not any(x.startswith(f"- **{name[c]}") for x in out):
             a, b, _ = sf.snow_window(r)
             out.append(f'- **{name[c]}:** {bs.inch(sf.num(r["snow_ml"]))}" in OpenSnow\'s model over the {a:%a} to {b:%a} reports; no number of ours.')
     out += [f"- **{n}:** –" for c, n in name.items() if region == "Colorado" == sf.SLICE_REGION[c] and not any(x.startswith(f"- **{n}") for x in out)]
     return "\n".join(out)
+def fell():                           # what the resorts reported, since the close, and how the storms just over did (app_data.graded(), as in the app)
+    named = {x["slug"]: bv.NAMES[c] + (f' ({x["stake"]})' if len(xs) > 1 and x["primary"] and c in ("JHRV", "STORM") else "") for c, xs in ad.REPORTS.items() for x in xs if x["primary"]}
+    named |= {"snowbird": "Snowbird", "jacksonhole": "Jackson Hole (resort)", "jacksonhole-raymer": "Jackson (Raymer)", "steamboat-mid": "Steamboat (mid-mountain)", "aspenhighlands": "Aspen Highlands"}
+    got = {(r["resort"], r["morning"]): r for r in ad.rows(L / "reported.csv") if r["window"] == "report" and r["kind"] != "estimated"}
+    days = [d0 - dt.timedelta(n) for n in (2, 1, 0)]
+    val = lambda x, d, k: (got.get((x, f"{d}")) or {}).get(k) or ""
+    out = ["| Resort | " + " | ".join(f"{d:%a} {d.month}/{d.day}" for d in days) + " | Three days | Base | Open |", "|---" * 7 + "|"]
+    for x, n in named.items():
+        v = [val(x, d, "snow_24h") for d in days]
+        total = bs.inch(sum(map(float, v))) + '"' if all(v) else "–"
+        base, pct = val(x, d0, "base"), val(x, d0, "pct_open")
+        out.append(f"| {n} | " + " | ".join(i + '"' if i else "–" for i in v) + f" | {total} | {base and base + chr(34) or '–'} | {pct and pct + '%' or '–'} |")
+    since = [f'{n} {s}"' for x, n in named.items() if (s := val(x, d0, "snow_since_close"))]
+    out += ["", f"**Of {d0:%A}'s reports, since the lifts closed:** " + (", ".join(since) + ". The others: not published." if since else "not published.")]
+    done = [f'- **{bv.NAMES[c]}, {k["dates"]}:** {bs.inch(k["got"])}" against {bs.inch(k["ml"])}" ({bs.inch(k["lo"])}–{bs.inch(k["hi"])}")' for c, v in ad.graded(pathlib.Path("."), d0).items() for k in v]
+    return "\n".join(out + (["", "**How our last calls did, reported against called:**", *done] if done else []))
 path = L / "briefs" / f"{day}.md"
+missed = "No 10 am update ran today"
+old = path.read_text(encoding="utf-8").split("\n## Afternoon update")[0].rstrip() if pm and path.exists() else ""
+if not old or missed in old:          # the brief itself; after a missed 10 am, with only what the section below doesn't hold
+    def state(s, n):
+        t = "\n\n".join(f"**{h}:**\n{x}" for h in ("Skiing", "Days", "Sources") if (x := sub(s, h))) if pm else re.sub(r"(?m)^### (.+)$", r"**\1:**", S[s][1])
+        return f"## {n}\n" + ("" if pm else f"**Our numbers:**\n{numbers(n.split(' ')[0]) or 'none ahead.'}\n\n") + t
+    old = "\n\n".join(filter(None, [f"# Daily brief — {d0:%a} {d0.month}/{d0.day}\n{link}", opening, f"{missed}: calls, numbers and reasons are in the afternoon update below." if pm else "",
+        f"## Our snow forecast\n{pic}" if pic and not pm else "", f"## The big picture\n{say('Overall')}\n\n{say('Long range')}", "## What fell (resort-reported)\n" + fell(),
+        *(state(s, n) for s, n in (("Colorado", "Colorado"), ("Utah", "Utah (Alta/Snowbird)"), ("Wyoming", "Jackson (JHMR · Targhee)"))),
+        "## On the radar\n" + ("\n".join(filter(None, (sub(s, "Ahead") for s in ("Wyoming", "Utah", "Colorado")))) or "- Nothing ahead."),
+        "---\nAfternoon look: the 5:15 pm update runs daily · Read today: under Sources in each state\n" + S["Notes"][1]]))
+out = [old]
 if pm:
-    out = [f"## Afternoon update\n{link}", f"**{say('What changed')}**", pic]
-    for state, name in (("Colorado", "Colorado"), ("Utah", "Utah"), ("Wyoming", "Jackson")):
-        t = "\n\n".join(f"**{h}:**\n{x}" for h in ("Next ski day", "Ahead", "Our numbers", "Avalanche and roads", "Why") if (x := numbers(name) if h == "Our numbers" else sub(S[state][1], h)))
-        out.append(f"- **{name}:** " + "\n".join("  " + x if x.strip() else "" for x in t.splitlines()).strip())
-    old = path.read_text(encoding="utf-8").split("\n## Afternoon update")[0].rstrip()
-    path.write_text(old + "\n\n" + "\n\n".join(out + [notes]) + "\n", encoding="utf-8")
-else:
-    rows = [r for r in csv.DictReader(x for x in (L / "reported.csv").open(encoding="utf-8") if not x.startswith("#")) if r["kind"] != "estimated"]
-    days = [str(d0 - dt.timedelta(n)) for n in (2, 1, 0)]
-    got = {(r["resort"], r["morning"]): r for r in rows if r["window"] == "report" and r["morning"] in days}
-    cell = lambda r, k, unit: (r or {}).get(k) and r[k] + unit or "–"
-    table = ["| Resort | " + " | ".join(days) + " | Base | Open |", "|---" * 6 + "|"]
-    for x in dict.fromkeys(k[0] for k in got):
-        table.append(f"| {x} | " + " | ".join(cell(got.get((x, m)), "snow_24h", '"') for m in days) + f" | {cell(got.get((x, day)), 'base', chr(34))} | {cell(got.get((x, day)), 'pct_open', '%')} |")
-    foot = "Afternoon look: the 5:15 pm update runs daily · Read today: under Sources in each state\n" + notes
-    path.write_text("\n\n".join([f"# Daily brief — {d0:%a} {d0.month}/{d0.day}\n{link}", f"**{say('What changed') or say('Headline')}** {say('Headline') if say('What changed') else ''}".strip()]
-        + ([f"## Our snow forecast\n{pic}"] if pic else [])
-        + [f"## The big picture\n{say('Overall')}\n\n{say('Long range')}", "## What fell (resort-reported)\n" + "\n".join(table)]
-        + [f"## {n}\n**Our numbers:**\n{numbers(n.split(' ')[0]) or 'none ahead.'}\n\n{bold(S[s][1])}" for s, n in (("Colorado", "Colorado"), ("Utah", "Utah (Alta/Snowbird)"), ("Wyoming", "Jackson (JHMR · Targhee)"))]
-        + ["## On the radar\n" + "\n".join(filter(None, (sub(S[s][1], "Ahead") for s in ("Wyoming", "Utah", "Colorado")))), "---\n" + foot]) + "\n", encoding="utf-8")
+    out += [f"## Afternoon update\n{link}", opening, pic]
+    for s, n in (("Colorado", "Colorado"), ("Utah", "Utah"), ("Wyoming", "Jackson")):
+        t = "\n\n".join(f"**{h}:**\n{x}" for h in ("Next ski day", "Ahead", "Our numbers", "Avalanche and roads", "Why") if (x := numbers(n) if h == "Our numbers" else sub(s, h)))
+        out.append(f"- **{n}:** " + "\n".join("  " + x if x.strip() else "" for x in t.splitlines()).strip())
+    out.append(S["Notes"][1])
+path.write_text("\n\n".join(filter(None, out)) + "\n", encoding="utf-8")
 print(path, path.stat().st_size, "bytes")
 ```
 
 ### The Jan 3 switch
 Only with his yes, asked Sun Jan 3 (`TODO.md`). One PR; no task's clock time changes.
 - [ ] `SCAN.md`: cut in the opening "**through Sat Jan 2 2027 each update also makes the brief** …", the brief in Write step 7 item 1 (the check stays), and in Write step 8 item 4 "Through Jan 2 …".
-- [ ] **Rows, with PR 176's `STANDING_START` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). Not in force before Jan 3: through Jan 2 the endings are `/scan`, `/afternoon` and `/5am`, graded as now. In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, and `SCAN-5AM.md` step 7:
-  - `writer` ends `/am@HH:MM`, `/pm@HH:MM` or `/5am@HH:MM`: MT from `date`, one time per update for all its rows, taken right before the commit.
+- [ ] **Rows, with PR 176's `STANDING_START = dt.date(2027, 1, 4)` in the same PR** (rule: `score_forecasts.py` header, "Standing forecast"). **Merge it after the Jan 3 5:15 pm update and before 10 am on Jan 4.** Not Jan 3: that morning's rows end `/scan` with no time, count as logged at 23:59, miss that day's 7 pm cutoff, and an older number would be graded in their place. Through Jan 3 the endings stay `/scan`, `/afternoon` and `/5am`, graded as now (an `/am` or `/pm` row dated before the start isn't scored). In `SCAN.md` "Method version", Write step 4, 5:15 pm item 4, and `SCAN-5AM.md` step 7:
+  - `writer` ends `/am@HH:MM`, `/pm@HH:MM`, `/5am@HH:MM`, or in a chat `/chat@HH:MM` (`PROJECT_INSTRUCTIONS.md` too): MT from `date`, one time per update for all its rows, taken right before the commit.
   - 10 am logs a row for every number the page shows, changed or not. 5:15 pm logs only what changed.
   - A dropped or moved storm needs a row for its old mornings (0" is a forecast). A new row that overlaps an older one replaces **all** of it: log again any morning it leaves out.
   - 5 am: one `call` row per region checked, every run, "kept" included; no snow number.
   - `issue_record.py` once a day, in the first update.
 - [ ] Delete `SCAN-EVENING.md` with what reads it in `test_forecast_labels.py` (the `evening` text, its run-order check and links); no need to wait for Jan 3.
 - [ ] This file: "Side-by-side week" down to here.
-- [ ] **Code first, or the check and the app break:** `brief_check.py` reads `live/states.md` and `live/overview.md` instead of the brief (and drops its "Afternoon look:", picture and `radar.md` checks); `app_data.py` and `app.js` still need a newest brief for the link "Read the full brief", its day, and what a reader without `states.md` sees (`written_day()` already takes the later of brief and overview); the missed-run alert and the page's own note come with `STANDING_START`; `issue_record.py` still writes to `live/briefs/`, which the scorer and `nws_rows.py` read: leave the path.
+- [ ] **Code first, or the check, the tally and the app break:** `rules_check.py` `moved_the_call()` reads "Moved the call:" only from `live/briefs/`: from Jan 3 read it from the Notes in `live/updates/` (one a day), or his monthly tally stops with no error; `brief_check.py` reads `live/states.md` and `live/overview.md` instead of the brief (and drops its "Afternoon look:", picture and `radar.md` checks); `app_data.py` and `app.js` still need a newest brief for the link "Read the full brief", its day, and what a reader without `states.md` sees (`written_day()` already takes the later of brief and overview); the missed-run alert and the page's own note come with `STANDING_START`; `issue_record.py` still writes to `live/briefs/`, which the scorer and `nws_rows.py` read: leave the path.
+- [ ] **Jackson shadow line:** he picked a labelled line in the brief (Dec 21). In Notes it is folded under the app's "System notes, for debugging", so paste it as the last line of Wyoming's `### Why` instead (`SCAN.md`, "Jackson headline shadow"), unless he drops it when asked.
 - [ ] Words that name the brief: `CLAUDE.md` (tiered read, rules), `PROJECT_INSTRUCTIONS.md` (the "Always" read; "the daily brief has its own format"; tell Aybars to paste it), `ROADMAP.md` §1 and its daily-scan lines, `playbook/decide.md`, `playbook/method.md` "Answer format", `pipeline/README.md`, `pipeline/REVIEW.md` item 4, `live/briefs/README.md` (closed, kept as the record), root `README.md`.
 - [ ] Aybars: rename "Storm Chaser daily brief" and "afternoon look"; prompts say "Follow pipeline/SCAN.md, the 10 am (5:15 pm) update, exactly".
 - [ ] Going back: revert the PR. The logs need no repair.
@@ -104,7 +126,7 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 |---|---|---|
 | Dispatch, stale branches | Keep; to code later | Hourly jobs dispatch too (cron-job.org), but a run needs the newest page at its own minute |
 | Always: playbook, decisions, NWS, WPC, CPC, experts | Keep | Every call rests on them |
-| Always: last two briefs | **Cut** | "What changed" compares with `states.md` and `overview.md`: about 40 KB less to read |
+| Always: last two briefs | **Cut** | "What changed" compares with `states.md` and `overview.md`: about 40 KB less to read. What was asked before: one `grep` |
 | `fam_total.py` and its change lines | Keep; to code | Could run in the flow job and print one page for all seven sites |
 | Resort reports, since close, stakes, spot-check | Keep | They are what our numbers are scored on. Copper's feed could be read by code; the others build in a browser |
 | Colorado by resort | Keep | `opensnow-model` rows |
@@ -116,7 +138,7 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 | Rarity | **Moved** to `RARITY.md` §6 | Needed only at WATCH or higher. The table lookup could be code |
 | Lookalikes, NWS totals, blind forecast | Keep | Judgment, or already one command |
 | Brief format, big picture, On the radar | **Cut** as writing | State detail and overview hold them; the brief is assembled |
-| What fell table by hand | **Cut** | From `reported.csv` by code. So is the grading (`app.js`, "How our last calls did") |
+| What fell table by hand | **Cut** | From `reported.csv` by code. So is the grading: `app_data.py` `graded()`, in the app and the brief |
 | Each day's weather by hand (Days) | **Cut** | The app's Ski days tab has it by code. Best day, day to avoid and why stay, in a sentence or two |
 | Picture by code | **Cut** from the steps | The assembly runs it; gone on Jan 3, since the app draws the numbers |
 | Band and odds pasted into words | **Cut** | The app shows them from the row; the brief gets them by code while `brief_check.py` looks for the text |
@@ -128,6 +150,10 @@ Dec 23 2026, for the two updates. **Cut** = done in this file's PR. The rest wai
 | Evening gate, quiet morning log, trial in a scratch copy | **Cut** | Superseded Dec 23 |
 | `brief_check.py` | Keep; needs a states edition | Listed under the switch |
 | Final message | **Shortened** | The app is where he reads it |
+
+## Late, missed, twice or refused
+Why 3 pm: the NWS offices' afternoon issues start about 2:30, and the run has to end before 17:17. A `call` row stays allowed after 9 pm since the decision log has its own cutoff.
+A second `save_update.py` after the commit would keep the same words twice in the app's list of earlier updates.
 
 ## 1. Read (text first, images last; read each thing once)
 
@@ -157,6 +183,7 @@ Agreed Dec 11.
 - **IFS · GEFS column:** its direction is unproven (`IMPROVE.md`).
 
 ### Stale or missing branches
+- Don't run the fetchers from a cloud shell instead of the Action: Open-Meteo resets connections there.
 - SNOTEL and alta.com did answer from a cloud session on Dec 11 late evening, but keep it in the Actions.
 - The Utah text script works locally only with the emSign root added (`SSL_CERT_FILE` = the normal bundle + `pipeline/certs/emsign-root-ca-g1.pem`).
 
