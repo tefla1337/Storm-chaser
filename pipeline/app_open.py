@@ -17,7 +17,7 @@ import sys
 import tempfile
 import threading
 
-TABS = ["today", "outlook", "colorado", "utah", "wyoming"]
+TABS = ["today", "days", "outlook", "colorado", "utah", "wyoming"]
 CHROME = next((p for p in (os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"), "/opt/pw-browsers/chromium") if p and os.path.exists(p)), None)
 
 
