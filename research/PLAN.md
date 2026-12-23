@@ -1923,6 +1923,7 @@ The real count is smaller: 374 windows at days 3 to 5 before the factor, 239 and
 
 **Built in** `pipeline/range_width.py`: `counts` and `briefs` read no result; `past` refuses without `--reviewed`; `utah` prints counts, and refuses to read before Apr 30. Tests: `pipeline/test_range_width.py`, invented data.
 **Order of work:** (1) these rules and the code reviewed; (2) one run; (3) the reading, `research/backtest.md`, "How wide should a range be". One PR, one builder and one reviewer on different models.
+**Done Dec 22 (Part 1):** scored at 4cd9f25; the ensembles' own range too narrow in all three windows; the fixed share holds, not shown better; our briefs narrower than it on both sides from day 3.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next
