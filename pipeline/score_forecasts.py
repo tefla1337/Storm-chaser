@@ -170,8 +170,9 @@ row existed. Off: EVENING_START is None and nothing below changes a number until
   Expert and model rows pair with our evening row of the same issue day, site and mornings, as now. A post read that morning is
     then about 7 to 10 h older than our number, and our run has read it: the pairs favour us more than the
     morning edition's did, and are no evidence that we beat a forecaster. Pairing with the evening before instead would favour the
-    forecaster by about 17 h. `nws` rows are made in the evening run, so their grid is that evening's. The Jackson shadow reads
-    one fixed NBM run whatever the hour: not split.
+    forecaster by about 17 h. `nws` rows are made in the evening run from that evening's grid, except tomorrow morning's: its
+    first step is over, so it comes from a grid fetched before 11 am MST (nws_rows.py), 6 h or more older than our number. The
+    Jackson shadow reads one fixed NBM run whatever the hour: not split.
   Time: a write-up counts as that evening's if it STARTS by 21:00 MT (check_freshness.EVENING_LATEST). Until then no
     00z run is in (flow branch fetch times, Dec 17-23: one GEFS at 21:17, every other after midnight). One from about 19:00 to
     20:00 has the 18z ensembles a 17:15 run lacks: accepted, to lose fewer evenings. A start from 18:00 is /evening-late: same
