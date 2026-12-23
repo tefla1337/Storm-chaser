@@ -47,7 +47,8 @@ GitHub's failed-run email):
    `## Overall (YYYY-MM-DD, evening)` in live/overview.md on main, must be there; before it, the evening before's. The 04:40
    UTC dispatch is 9:40 pm MST and 10:40 pm MDT, so it sees a missed evening the same night; the 16:40 one repeats it.
 9. Summit wind and lift status (Dec 23 2026; summit_wind.py, branch summit-wind): a resort's feed not read for LIFTS_LIMIT_H, or no
-   new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count). A failing feed does not
+   new hour of station wind read for WIND_LIMIT_H (a fill of old hours does not count), or no whole HRRRCast run that started in the last
+   CAST_LIMIT_H. A failing feed does not
    turn its own hourly job red; it is named here. A branch or file that does not exist yet is "not started" until SUMMIT_STARTS.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
@@ -119,7 +120,9 @@ HOURS_STARTS = datetime(2026, 12, 25, tzinfo=timezone.utc)
 
 # Lift feeds are read about hourly after flow runs, so the same 14 h as flow. Wind is read about once a day (summit_wind.MIN_AGE_H);
 # 60 h lets two daily saves be missed. NOAA keeps its files, so a late wind save loses nothing; the lift feeds keep no past.
-LIFTS_LIMIT_H, WIND_LIMIT_H = 14, 60
+# HRRRCast's age is counted from the start of the newest whole run: up to 33 h when healthy, 57 h with one run lost. Its bucket keeps a
+# run about 48 h, so 60 h speaks up while the newest run can still be had.
+LIFTS_LIMIT_H, WIND_LIMIT_H, CAST_LIMIT_H = 14, 60, 60
 SUMMIT_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
 
 # MT hours at which an evening write-up may start: on time, late (writer .../evening-late), then words only until midnight.
@@ -326,10 +329,10 @@ def check_hours(names, now, limit=HOURS_LIMIT_H):
 
 
 def check_summit(saved, now):
-    """saved: {"lifts": rows of lifts/log.csv, "wind": rows of wind/hours.csv} on summit-wind, each NOT_STARTED if it does not exist
-    and None if unreadable. Returns (lines, failing)."""
+    """saved: {"lifts": rows of lifts/log.csv, "wind": rows of wind/hours.csv, "cast": rows of cast/runs.csv} on summit-wind, each
+    NOT_STARTED if it does not exist and None if unreadable. Returns (lines, failing)."""
     lines, bad = [], []
-    for part, limit in (("lifts", LIFTS_LIMIT_H), ("wind", WIND_LIMIT_H)):
+    for part, limit in (("lifts", LIFTS_LIMIT_H), ("wind", WIND_LIMIT_H), ("cast", CAST_LIMIT_H)):
         rows, name = saved[part], f"summit {part}"
         if rows == NOT_STARTED and now < SUMMIT_STARTS:
             lines.append(f"ok    {name}: not started (checked from {SUMMIT_STARTS:%Y-%m-%d})")
@@ -345,7 +348,7 @@ def check_summit(saved, now):
             last = min(good[k] for k in summit_wind.SOURCES)
             last, name = None if last == never else last, name + (f" ({', '.join(late)})" if late else "")
         else:
-            last = summit_wind.last_recent(rows)
+            last = (summit_wind.last_recent if part == "wind" else summit_wind.last_cast)(rows)
         age = (now - last).total_seconds() / 3600 if last else None
         ok = last is not None and age <= limit
         lines.append(f"{'ok   ' if ok else 'STALE'} {name}: "
@@ -527,7 +530,7 @@ def hours_names():
 
 def summit_saved():
     """What check_summit reads. Files are read as git blobs: the contents API returns nothing over 1 MB, which log.csv passes in a season."""
-    paths = {"lifts": "lifts/log.csv", "wind": "wind/hours.csv"}
+    paths = {"lifts": "lifts/log.csv", "wind": "wind/hours.csv", "cast": "cast/runs.csv"}
     tree = gh(f"repos/{REPO}/git/trees/{summit_wind.BRANCH}?recursive=1", '.tree[] | .path + " " + .sha')
     if not tree:
         return dict.fromkeys(paths, NOT_STARTED if branch_missing(summit_wind.BRANCH) else None)
@@ -619,7 +622,8 @@ def main(now=None):
     if w_bad:
         print(f"\nThe save for the storm maps has stopped ({', '.join(w_bad)}): open the summit_wind workflow's recent runs; a resort named here may have changed its feed (its reason is in"
               " lifts/log.csv). NOAA keeps the "
-              "wind files and the next good run catches up; lift status and resort sensors missed now are lost.")
+              "wind files and the next good run catches up; lift status, resort sensors "
+              "and HRRRCast runs (kept about 48 h) missed now are lost.")
     if e_bad:
         print("\nNo evening write-up. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a "
               "permission prompt)? Until 9 pm MT a late run still counts; after that it writes words only (pipeline/README.md, "

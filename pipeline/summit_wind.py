@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measured wind at and around the tops of our mountains, and the resorts' live lift status, saved for the 3D storm maps.
+"""Measured wind at and around the tops of our mountains, the resorts' live lift status, and HRRRCast's forecast there, saved for the 3D storm maps.
 
 Aybars, Dec 23 2026 (DECISIONS.md): save it "and ensure that data is earmarked for this purpose". Raw: nothing here is scored or
 shown. Branch `summit-wind`, never pruned, never force-pushed (its README is README below; it lists every file).
@@ -19,11 +19,21 @@ shown. Branch `summit-wind`, never pruned, never force-pushed (its README is REA
   says every time each feed was looked at. Alta's status is the page's own true/false per lift, stored as open/closed.
   Known oddities, kept as printed: Winter Park's Summit sensor read 31F with -11F and -28F around it (Dec 23 2026); Jackson prints no
   direction or gust.
+`cast`: HRRRCast, NOAA's experimental AI version of HRRR, at the same stations and the two airport ones, so that it can one day be tested
+  beside HRRR (Aybars, Dec 23 2026: which other models would be good additions to our blend). A forecast, not a measurement.
+  On Dec 23 2026 at 22z its bucket held nothing posted before Dec 22 00z, so a 00z run seems to go about 48 h after it starts. No other
+  archive was looked for: a run not saved in time is lost.
+  The 00z run only, CAST_LEADS: wind 80 m above the model's ground (as app_wind.py, with no hill factor) and water since the run began.
+  member `avg` is the mean of the members' u and v: where they disagree on direction it reads slower than they do, so its speed is
+  not a fair match for HRRR's. `m00` is one member, saved for that. Read by byte range, three records of ~2 MB a file.
+  Posted about 7.5 h after the run starts. An automatic run takes every 00z run under CAST_KEEP_H old that is not whole, oldest first
+  since it goes first, and asks only for the leads not held. Its grid is HRRR's; read_lead() refuses any other.
 
 Usage:
-  summit_wind.py due   --out DIR                       (prints wind=yes or wind=no: is a wind save due?)
+  summit_wind.py due   --out DIR                       (prints wind=yes or no, and cast=yes or no: is a save due?)
   summit_wind.py lifts --out DIR [--publish] [--min-minutes 50]
   summit_wind.py wind  --out DIR [--publish] [--max-hours 30] [--since YYYY-MM-DD[THH]] [--until ...] [--every N]
+  summit_wind.py cast  --out DIR [--publish]           (needs numpy and pygrib)
 """
 import argparse
 import concurrent.futures as cf
@@ -94,6 +104,16 @@ STATIONS = {
 WIND_FIELDS = ["time_utc", "station", "mph", "gust_mph", "dir", "temp_f", "flags"]
 HOUR_FIELDS = ["hour", "status", "rows", "read_utc"]
 
+# ---- cast
+CAST = "https://noaa-gsl-experimental-pds.s3.amazonaws.com/HRRRCast/{t:%Y%m%d}/{t:%H}/hrrrcast.{m}.t{t:%H}z.pgrb2.f{f:02d}"
+CAST_LEADS = (*range(12, 34, 3), 36, 42, 48)        # to 33: what research/top_wind_check.py reads of HRRR
+CAST_MEMBERS = ("avg", "m00")
+CAST_READY_H, CAST_KEEP_H = 8, 60
+CAST_POINTS = {k: {"lat": v[3], "lon": v[4]} for k, v in STATIONS.items()} | {
+    "KCCU": {"lat": 39.47523, "lon": -106.15228}, "K0CO": {"lat": 39.79453, "lon": -105.76393}}
+CAST_FIELDS = ["run_utc", "lead_h", "station", "member", "mph", "dir", "water_in"]
+RUN_FIELDS = ["run", "status", "rows", "read_utc"]
+
 # ---- lifts
 SENSOR_FIELDS = ["fetched_utc", "feed_time", "resort", "sensor", "mph", "gust_mph", "dir", "temp_f"]
 STATUS_FIELDS = ["fetched_utc", "resort", "lift", "status", "feed_updated"]
@@ -103,7 +123,7 @@ MAX_BYTES = 20_000_000
 
 README = """# Summit wind and lift status, kept for the storm maps
 
-Saved so the 3D storm maps can one day use measured wind speed and direction (Aybars, Dec 23 2026). Written by
+Saved so the 3D storm maps can one day use measured wind speed and direction (Aybars, Dec 23 2026), and so HRRRCast can be tested. Written by
 `.github/workflows/summit_wind.yml` (`pipeline/summit_wind.py` on main). **Raw and unscored.** No forecast, brief or page uses it.
 Never pruned. All `_utc` times are UTC. An empty cell means no reading; a 0 is a zero the station sent.
 
@@ -117,6 +137,11 @@ Never pruned. All `_utc` times are UTC. An empty cell means no reading; a 0 is a
   (Alta: open or closed); `(not in feed)` = the resort stopped listing it. `feed_updated` as printed (Copper and Snowbird: unix
   seconds; Alta: mountain time; Jackson prints none per lift).
 - `lifts/log.csv`: each look at each resort, `ok` or `failed`. A lift with no new status row did not change on the `ok` looks.
+- `cast/YYYY-MM.csv`: **a forecast, not a measurement**: HRRRCast, NOAA's experimental AI version of HRRR, 00z runs, at the stations below
+  plus KCCU (Copper's top) and K0CO (Berthoud Pass): `run_utc, lead_h` (hours after the run)`, station, member, mph, dir` (80 m above the
+  model's ground; true degrees the wind comes from)`, water_in` (inches of water since the run began). `avg` is the mean of the members'
+  u and v, so it reads slow where they disagree on direction; `m00` is one member. The bucket keeps a run about two days.
+- `cast/runs.csv`: each run asked for: `ok` (every lead of both members held), `partial` or `missing`, its rows, and when that was last so.
 
 | Station | Mountain | Place | Height ft | Lat | Lon | Note |
 |---|---|---|---|---|---|---|
@@ -249,6 +274,96 @@ def read_hours(todo, pool):
         if all(out[t][0] == "failed" for t in batch):
             break
     return out
+
+
+# ---------------------------------------------------------------- cast
+
+def cast_wanted(runs, now):
+    """00z runs that should be posted, may still be in the bucket and are not whole, oldest first."""
+    ok = {r["run"] for r in runs if r["status"] == "ok"}
+    day = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    days = [day - k * 24 * H for k in range(CAST_KEEP_H // 24, -1, -1)]
+    return [t for t in days if CAST_READY_H * H <= now - t <= CAST_KEEP_H * H and stamp(t) not in ok]
+
+
+def read_lead(run, f, member):
+    """The rows of one forecast hour of one member, or None if it is not in the bucket."""
+    import app_light as al
+    import app_maps as am
+    from app_wind import wind
+    url = CAST.format(t=run, f=f, m=member)
+    index = am.get(url + ".idx")
+    if index is None:
+        return None
+    since = {f"0-{f} hour acc fcst"} | ({f"0-{f // 24} day acc fcst"} if f % 24 == 0 else set())
+    lines, got = [x.split(":") for x in index.decode().splitlines()], {}
+    for var, level, times in (("UGRD", "80 m above ground", {f"{f} hour fcst"}), ("VGRD", "80 m above ground", {f"{f} hour fcst"}),
+                              ("APCP", "surface", since)):
+        hit = [i for i, p in enumerate(lines) if p[3] == var and p[4] == level and p[5] in times]
+        if len(hit) != 1 or hit[0] + 1 >= len(lines):
+            raise ValueError(f"{len(hit)} records of {var} {level}")
+        b = am.get(url, (int(lines[hit[0]][1]), int(lines[hit[0] + 1][1]) - 1))
+        if b is None:
+            return None
+        v, lat, lon, g = am.grib(b)
+        if (g.gridType, g.LoVInDegrees, g.Latin1InDegrees, g.uvRelativeToGrid) != ("lambert", 262.5, 38.5, 1):
+            raise ValueError("not HRRR's grid, which app_wind.wind() turns the wind from")
+        if (g.year, g.month, g.day, g.hour, g.endStep) != (run.year, run.month, run.day, run.hour, f):
+            raise ValueError(f"{var} is from another run or hour")
+        got[var] = {k: float(v.flat[al.cell(lat, lon, k, p)]) for k, p in CAST_POINTS.items()}
+        if not all(map(math.isfinite, got[var].values())):
+            raise ValueError(f"{var} has a hole at a station")
+    rows = []
+    for k, p in CAST_POINTS.items():
+        mph, way = wind(got["UGRD"][k], got["VGRD"][k], p["lon"])
+        rows.append({"run_utc": stamp(run), "lead_h": str(f), "station": k, "member": member, "mph": f"{mph:.1f}",
+                     "dir": str(round(way) % 360), "water_in": f"{got['APCP'][k] / 25.4:.3f}"})
+    return rows
+
+
+def cast_held(root, run):
+    """{(lead, member)} of a run already saved."""
+    return {(int(r["lead_h"]), r["member"]) for r in _read(root / "cast" / f"{run:%Y-%m}.csv", CAST_FIELDS) if r["run_utc"] == stamp(run)}
+
+
+def read_cast(run, held):
+    """(rows, [what went wrong]) of the leads of a run not held yet."""
+    def one(job):
+        try:
+            rows = read_lead(run, *job)
+            return rows or [], None if rows else "not in the bucket"
+        except Exception as e:   # one bad file must not cost the others
+            return [], f"{type(e).__name__}: {e}"
+    todo = [(f, m) for m in CAST_MEMBERS for f in CAST_LEADS if (f, m) not in held]
+    with cf.ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(one, todo))
+    return [r for rows, _ in got for r in rows], [f"{m} f{f:02d} {why}" for (f, m), (_, why) in zip(todo, got) if why]
+
+
+def apply_cast(root, run, rows, now):
+    """Merges into cast/. A row already held is never changed; the run's status is what the branch then holds."""
+    path = root / "cast" / f"{run:%Y-%m}.csv"
+    def key(r):
+        return r["run_utc"], r["member"], int(r["lead_h"]), r["station"]
+    store = {}
+    for r in _read(path, CAST_FIELDS) + rows:
+        store.setdefault(key(r), r)
+    if rows:
+        _write(path, CAST_FIELDS, [store[k] for k in sorted(store)])
+    n = sum(k[0] == stamp(run) for k in store)
+    whole = len(cast_held(root, run)) == len(CAST_LEADS) * len(CAST_MEMBERS)
+    new = {"run": stamp(run), "status": "ok" if whole else "partial" if n else "missing", "rows": str(n), "read_utc": stamp(now)}
+    path = root / "cast" / "runs.csv"
+    log = {r["run"]: r for r in _read(path, RUN_FIELDS)}
+    old = log.get(new["run"], {})
+    if (old.get("status"), old.get("rows")) != (new["status"], new["rows"]):      # an hourly retry that found nothing new is no commit
+        log[new["run"]] = new
+        _write(path, RUN_FIELDS, [log[k] for k in sorted(log)])
+
+
+def last_cast(runs):
+    """Start of the newest whole run held. None if none."""
+    return max((when(r["run"]) for r in runs if r["status"] == "ok"), default=None)
 
 
 # ---------------------------------------------------------------- lifts
@@ -394,7 +509,7 @@ def apply_lifts(root, results, now):
 # ---------------------------------------------------------------- publish
 
 def publish(out, apply, message, tries=6, wait=5):
-    """Apply this run's results to the branch as published and push, never forced. The lift and wind jobs share the branch,
+    """Apply this run's results to the branch as published and push, never forced. The jobs share the branch,
     so a rejected push starts again from the newer branch and applies the same results to it."""
     for k in range(tries):
         if k:
@@ -467,6 +582,18 @@ def cmd_wind(a):
     return 0          # NOAA keeps the files; check_freshness.py goes red when no new hour has come for 60 h
 
 
+def cmd_cast(a):
+    now = dt.datetime.now(UTC).replace(second=0, microsecond=0)
+    for run in cast_wanted(_read(a.out / "cast" / "runs.csv", RUN_FIELDS), now):
+        rows, bad = read_cast(run, cast_held(a.out, run))
+        save(a, lambda root: apply_cast(root, run, rows, now), f"HRRRCast {stamp(run)}")
+        print(f"cast {stamp(run)}: {len(rows)} new rows")
+        if bad:
+            print(f"::warning::HRRRCast {stamp(run)}: {len(bad)} files not read, asked for again while the run is under {CAST_KEEP_H} h old: "
+                  + "; ".join(bad[:3]))
+    return 0          # check_freshness.py goes red when the newest whole run is more than 60 h old
+
+
 def hour_arg(s):
     """YYYY-MM-DD or YYYY-MM-DDTHH, UTC."""
     return dt.datetime.strptime(s, "%Y-%m-%dT%H" if "T" in s else "%Y-%m-%d").replace(tzinfo=UTC)
@@ -482,7 +609,7 @@ def positive(s):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("due", "lifts", "wind"):
+    for name in ("due", "lifts", "wind", "cast"):
         p = sub.add_parser(name)
         p.add_argument("--out", required=True, type=pathlib.Path, help=f"checkout of the {BRANCH} branch")
         if name != "due":
@@ -496,11 +623,13 @@ def main(argv=None):
             p.add_argument("--every", type=positive, default=1, help="take every Nth hour")
     a = ap.parse_args(argv)
     if a.cmd == "due":
-        print("wind=" + ("yes" if wind_due(a.out, dt.datetime.now(UTC)) else "no"))
+        now = dt.datetime.now(UTC)
+        print("wind=" + ("yes" if wind_due(a.out, now) else "no"))
+        print("cast=" + ("yes" if cast_wanted(_read(a.out / "cast" / "runs.csv", RUN_FIELDS), now) else "no"))
         return 0
     if a.cmd == "wind" and a.since is None and (a.until or a.every > 1):
         ap.error("--until and --every need --since")
-    return cmd_lifts(a) if a.cmd == "lifts" else cmd_wind(a)
+    return {"lifts": cmd_lifts, "wind": cmd_wind, "cast": cmd_cast}[a.cmd](a)
 
 
 if __name__ == "__main__":
