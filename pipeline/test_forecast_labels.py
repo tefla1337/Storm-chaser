@@ -166,23 +166,47 @@ check("- By method version (system rows): before versioning 1; m1 1; unlabelled 
 check(sf.shifted_lines([{"pw_ml": "", "pw_lo": None}, {"pw_ml": "0.4", "pw_lo": "0.2", "pw_hi": "0.6"}]) == []
       and len(sf.shifted_lines([{"issued": "2026-12-18", "site": "X", "pw_hi": "m1"}])) == 2,
       "blank or numeric pw fields are not flagged; a non-number in any pw field is")
-# ---------------------------------------------------------------- SCAN.md: what a row's dates mean, when a trip reaches COMMIT, links
+# ---------------------------------------------------------------- SCAN.md: what a row's dates mean, what a live trip is, links
+import datetime as dt  # noqa: E402
 import re  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-scan = (ROOT / "pipeline" / "SCAN.md").read_text(encoding="utf-8")
+scan, evening = ((ROOT / "pipeline" / n).read_text(encoding="utf-8") for n in ("SCAN.md", "SCAN-EVENING.md"))
 win = next(ln for ln in scan.splitlines() if ln.startswith("- **Window** (`start`..`end`)"))
-check("the day before the first report morning to the day before the last, each never before tomorrow" in win, "SCAN.md: a row's end is the day before its last report")
 day = r"(\d{4}-\d\d-\d\d)"
 a, b, c, e = re.search(rf"`end` {day}\.\.{day}, `snow_from`\.\.`snow_to` {day}\.\.{day}", win).groups()
 check(tuple(map(str, sf.snow_window({"start": a, "end": b})[:2])) == (c, e), "its example: the scorer derives the same report mornings from start..end")
-check("for the Wed and Thu reports, 23..23 and 23..24" in win, "its example with a first report tomorrow: start stays tomorrow, end is the day before the last")
-card = next(ln for ln in scan.splitlines() if ln.startswith("- **A Tier 1–2 trip reaches COMMIT**"))
+D, one = (lambda n: dt.date(2026, 12, n)), dt.timedelta(1)
+
+
+def window(issued, first, last):
+    """start..end as the Window line has it."""
+    end = last - one
+    return max(first - one, min(issued + one, end)), end
+
+
+said = [tuple(map(int, re.search(p, win).groups())) for p in (r"Wed and Thu reports, (\d\d)\.\.(\d\d)", r"Wed's alone, (\d\d)\.\.(\d\d)")]
+check([tuple(x.day for x in window(D(22), D(23), n)) for n in (D(24), D(23))] == said, "its two examples issued Tue 12/22 follow the same rule")
+for first, last in ((D(23), D(23)), (D(23), D(24)), (D(23), D(26))):
+    logged = []
+    for n in range(19, last.day):   # a row every day until the last report; mornings already reported drop out
+        x, y = window(D(n), max(first, D(n + 1)), last)
+        logged.append({"site": "CLN", "issued": str(D(n)), "a": x, "b": y})
+    storms, finals = sf.final_calls(logged, "a", "b")
+    check(len(storms) == 1 and [f["issued"] for f in finals] == [str(first - 2 * one)],
+          f"rows logged daily for the reports {first}..{last}: one water storm, its final call the last one made before the snow's first day")
+card = scan.split("### Draft call and live trips\n")[1].split("\n## ")[0]
 name = re.search(r'`chase-rules\.md`, "([^"]+)"', card).group(1)
 check(re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (ROOT / "playbook" / "chase-rules.md").read_text(encoding="utf-8")) is not None,
-      "the COMMIT test points at a line of chase-rules.md that gives inches")
-check(all(s in scan for s in ("[reaches COMMIT](#at-watch-or-higher)", "**Avalanche centers**, for a Tier 1–2 trip that reaches COMMIT", "**Roads**, for a Tier 1–2 trip that reaches COMMIT")),
+      "the live-trip test points at a line of chase-rules.md that gives inches")
+check("reaches COMMIT" not in scan + evening and "trip at COMMIT" not in evening, "COMMIT is only the 2-3 day stage, never the name of the live-trip test")
+to = "[live trip](#draft-call-and-live-trips)"
+check(all(s in scan for s in (f"for a {to} and **every Tier 3 GO**", f"**Roads**, for a {to}", f"Jackson is a {to} 2–3 days out")),
       "the blind forecast, avalanche and road steps use that one test")
+for text, where in ((scan.split("**Morning**")[1].split("**Afternoon**")[0], "SCAN.md"), (evening.split("### Run order")[1].split("### ")[0], "SCAN-EVENING.md")):
+    steps = re.findall(r"(?m)^\d+\. (.+)$", text)
+    at = [next(i for i, s in enumerate(steps) if w in s) for w in ("draft call](", "lind second forecast", "avalanche and road lines](#" if where == "SCAN.md" else "avalanche and road lines", "single")]
+    check(at[0] < at[1] == at[2] < at[3], f"{where}: the draft call comes before the steps that read it, and those before the rows")
 heads = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", scan)}
-lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) if x not in heads}
-check(not lost, f"every link inside SCAN.md has its heading: {sorted(lost)}")
+lost = {x for x in re.findall(r"\]\(#([^)]+)\)", scan) + re.findall(r"\]\(SCAN\.md#([^)]+)\)", evening) if x not in heads}
+check(not lost, f"every link to a SCAN.md heading has one: {sorted(lost)}")
 print("all forecast-label checks passed")

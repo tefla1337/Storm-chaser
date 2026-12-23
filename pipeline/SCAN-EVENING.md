@@ -27,8 +27,8 @@ Run `python3 pipeline/check_freshness.py --evening` before anything else, and do
 4. Fetch the branches about 8 minutes after step 1; one that is [stale or missing](SCAN.md#stale-or-missing-branches) gets its one dispatch and second look. Then the family totals ([section 2](#2-late-utah-charts)).
 5. What the [effort ladder](SCAN.md#effort-ladder) adds: [signal](SCAN.md#when-a-target-has-a-signal), [WATCH or higher](SCAN.md#at-watch-or-higher).
 6. [Short-range trial](SCAN.md#short-range-guidance-trial), while it runs: provisional call first, then one look, this one. The candidates are the resorts in play tomorrow and the day after.
-7. [Blind second forecast](SCAN.md#blind-second-forecast-tier-12-at-commit-only) if due, before our own call.
-8. [Think](SCAN.md#2-think): **tomorrow first**, then the week, then the long range.
+7. [Think](SCAN.md#2-think): **tomorrow first**, then the week, then the long range, ending with the [draft call](SCAN.md#draft-call-and-live-trips).
+8. On the draft call, before it is written up: a [live trip](SCAN.md#draft-call-and-live-trips)'s blind second forecast if due, and the avalanche and road lines, for every Tier 3 GO too.
 9. Rows ([section 5](#5-what-each-run-logs)): [forecast](SCAN.md#write-step-4-forecast-log), [single morning](SCAN.md#single-morning-number), [expert log](SCAN.md#expert-log), [expert rows](SCAN.md#expert-rows), [timing](SCAN.md#when-it-falls).
 10. Lines made by code, in this order: `nws` rows ([section 5](#5-what-each-run-logs)), [Jackson shadow](SCAN.md#jackson-headline-shadow), [band and odds](SCAN.md#band-and-odds-by-code), [picture](SCAN.md#picture-by-code), each in its morning form (no `--afternoon`).
 11. [Open calls, `TODO.md` verify line, decision row, "Did you ski" line](SCAN.md#write-step-3-open-calls-and-the-decision-log). The "Did you ski" line may be asked the same evening.
@@ -52,7 +52,7 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
 | OpenSnow posts (Evan, Alan, Joel, Sam) | From the morning, usually 8 to 13 h old | Read them all. Label each "Tue morning"; if one was updated since, use that |
 | [Colorado by resort](SCAN.md#colorado-by-resort) pages | OpenSnow's model, current | Read for the numbers. Their `opensnow-model` rows are the morning log's: make none here |
 | Seth, Jim, WeatherBell | As in `SCAN.md` | Same triggers. Seth often posts at night: take the last 24 h |
-| NWS discussions | Afternoon ones: Riverton, Boulder and Grand Junction about 2:30 to 5 pm, Salt Lake about noon to 1 pm (next about 9 pm) | These replace the morning ones; don't read both. Take the newest full issuance and any later update. **One product can carry parts written hours or a day earlier: quote each part by its own "Issued at" line** |
+| NWS discussions | Afternoon ones: Riverton, Boulder and Grand Junction about 2:30 to 5 pm, Salt Lake about noon to 1 pm (next about 9 pm) | These replace the morning ones; don't read both. Take the newest issuance, updates included, as in `SCAN.md`. **One product can carry parts written hours or a day earlier: quote each part by its own "Issued at" line** |
 | WPC `PMDEPD`, CPC `PMDMRD` | Early afternoon issue | Read as always |
 | NWS point forecast | Offices re-issue at different hours, 11 am to 5 pm | Give each grid's issue time |
 | `flow` | 12z IFS, AIFS, GEFS; NBM 22z or 23z | Name any 12z run that isn't in; don't wait |
@@ -60,7 +60,7 @@ The [Always](SCAN.md#always) list, with these differences. **Every source is quo
 | RRFS plume | 18z | Under the trial's cap |
 | Utah Snow Ensemble | 12z on some evenings | [Section 2](#2-late-utah-charts) |
 | Avalanche | CAIC's new forecast (4:30 pm) already covers tomorrow. Bridger-Teton's line gives tomorrow. Utah's covers until morning only | Paste `avalanche.py`'s line. Alta, or a line with no rating for tomorrow: "tomorrow's rating isn't out yet", with the link |
-| Roads | Tonight's status, not tomorrow's | One line with the time checked, for a Tier 3 GO or a Tier 1 or 2 trip at COMMIT |
+| Roads | Tonight's status, not tomorrow's | One line with the time checked, for a Tier 3 GO or a [live trip](SCAN.md#draft-call-and-live-trips) |
 
 ### What to write
 **`live/briefs/YYYY-MM-DD.md`, dated the evening it is written**, in the format and [writing rules](SCAN.md#rules-for-the-writing) of [Write step 1](SCAN.md#write-step-1-the-brief), with these differences:
@@ -164,7 +164,7 @@ for f in forecasts timing decisions; do [ ! -e live/evening/$f.csv ] || cat live
 ```
 **Then section 1 from step 1, every command run in `/tmp/eve`**, with these differences:
 - **Until the finish, don't open:** anything under the real clone's `live/`; today's commits (`git log`, `git diff`) or the repo's GitHub pages; the app, or `app.json` beyond `sites.<CODE>.days`; the season note beyond availability; the scorecard beyond its top lines. "Yesterday's call" is `live/evening/<yesterday>.md` (the first evening: yesterday's brief).
-- **Every `writer` ends `/evening-trial`**, decision rows too. **Step 2:** no rows for today: say so in Data gaps and go on; don't do the morning log's steps. **Step 7:** no blind forecast. **Step 10:** no `jackson_shadow.py`. **Step 11:** no "Did you ski" line. **Step 13:** `issue_record.py --replace`; a system problem goes in the message, not in `IMPROVE.md`.
+- **Every `writer` ends `/evening-trial`**, decision rows too. **Step 2:** no rows for today: say so in Data gaps and go on; don't do the morning log's steps. **Step 8:** no blind forecast. **Step 10:** no `jackson_shadow.py`. **Step 11:** no "Did you ski" line. **Step 13:** `issue_record.py --replace`; a system problem goes in the message, not in `IMPROVE.md`.
 - **First line under the title:** `TRIAL evening write-up. The morning brief still counts; a scan or chat looking for the newest brief skips this file.` **Last line of the file:** `Trial run: started HH:MM, written HH:MM MT · brief_check: <misses, or none> · steps not done: <names, or none>`.
 - **`brief_check.py`:** expected, not misses: no "Afternoon look:"; the avalanche or road line of a GO whose day is over. It can't see these, so look: Tomorrow has all its parts, each Days line starts tomorrow, every number names its source and window, no "tomorrow" without the day's name.
 

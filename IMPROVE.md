@@ -50,7 +50,7 @@ process, advocate.
 
 - [process] **What is left of the scan's ten open points.** The ten have one wording each since Dec 23 (`pipeline/SCAN.md`; why: `SCAN-NOTES.md`). *Evidence:* not
   settled by wording: (a) whether a scheduled run can open the project-memory file, which nothing in the repo shows; (b) no page is set for Utah's I-80, and COtrip failed
-  from the cloud run on Dec 21; (c) (6) is settled, but `brief_check.py` doesn't look for the avalanche line of a SKIP whose range still reaches a trip's inches (Jackson,
+  from the cloud run on Dec 21; (c) (6) is settled, but `brief_check.py` doesn't look for the avalanche line of a live trip whose call is SKIP (Jackson,
   Dec 22), or for its blind row; (d) a trip's inches are one rough figure he gave for Tier 1, used for Tier 2 as well. *Proposal:* (a) shows in Data gaps within a few
   runs; Claude proposes one wording for each of the others in one PR, with a method bump if a read changes. (Claude, Dec 22)
 - [process] **The Dec 22 morning scan skipped steps that `brief_check.py` doesn't catch.** *Evidence:* its brief against the dry run's, from the
@@ -372,7 +372,7 @@ History is in the git log; older entries were pruned on Dec 21.
 - Dec 22: [accuracy] Ensemble family amounts were read off the plume by eye, Jackson's Christmas ones wrongly → `pipeline/fam_total.py` prints them from the saved pixel readings and the scan quotes it (m6).
 - Dec 22: [process] A chat moved the GO and logged no row → chats append their own `call` row, or end with a `Decision log row:` line the next scan copies (`PROJECT_INSTRUCTIONS.md`, `SCAN.md` Write step 3).
 - Dec 22: [accuracy] "Go elsewhere if the lift goes on hold" switched too fast → a routine avalanche hold gets a time to wait until (`playbook/chase-rules.md`).
-- Dec 23: [process] The scan's steps said ten things two ways or not at all → one wording each, in `pipeline/SCAN.md` (method `m10`; what a trip at COMMIT is, was Aybars's to accept).
+- Dec 23: [process] The scan's steps said ten things two ways or not at all → one wording each, in `pipeline/SCAN.md` (method `m10`; what a live trip is, was Aybars's to accept).
 - Dec 22: [weight] `SCAN.md` mixed steps with dates, reasons and history → steps and a run-order list stay in `SCAN.md`; the rest is in `SCAN-NOTES.md`, not read by the scan (no step changed).
 - Dec 22: [process] A day-trip GO could rest on snow its main grade doesn't count → allowed as a "storm day" with the timing spelled out (Aybars; `playbook/chase-rules.md`).
 - Dec 22: [accuracy] Snow-only revision took the storm's water final call away → the last row with all three water numbers keeps it (`score_forecasts.py` header, "Water final call").

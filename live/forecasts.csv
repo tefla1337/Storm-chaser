@@ -1,7 +1,7 @@
 # Forecast log: every site amount the system calls, scored automatically by pipeline/score_forecasts.py
 # (obs workflow, daily) into the obs branch's latest/scorecard.md. Append only; never edit old rows.
 # issued: brief date (MT). site: obs code (CLN JHRV GTFM STORM CABTP SCEC2 CO070 SMASS).
-# start/end: calendar days MT, inclusive, start >= issued + 1. water_*: inches of water at the site's
+# start/end: calendar days MT, inclusive, start >= issued + 1 (a system row for tomorrow's report alone: both = issued). water_*: inches of water at the site's
 # SNOTEL station(s) (ml = most likely; lo-hi = ~10th-90th percentile). snow_ml: upper-mountain inches.
 # conf: low|medium|high. source: system|blind, or an expert or outside model: opensnow|nws|steenburgh|linden|opensnow-model
 # (snow only, water blank, start..end = snow_from..snow_to; rules: pipeline/SCAN.md Write step 4 "Expert rows"),
