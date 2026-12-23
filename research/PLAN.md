@@ -2038,6 +2038,7 @@ still works. It is not new evidence that the ensembles warn.
 **If it holds.** The line's two shares are the test's big-miss shares, warned and not warned (weighted), each to the nearest 1 in 10. The live factor is the newest era's.
 
 **Built in** `pipeline/bigday_ens.py carry`; tests in `pipeline/test_bigday_ens.py`. One run.
+**Done Dec 23:** run at 3c127df. HOLDS (`research/backtest.md`, same section, item 7). **Live** (`pipeline/bigday_flag.py`): both sides are read 6 am to 6 am MT, two hours later than here, because NBM's stored days run that way.
 
 ## Order
 1. Done Dec 15: the archive probe; the Rendezvous Bowl record; the first extraction sample (result and next

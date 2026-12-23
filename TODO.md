@@ -5,7 +5,8 @@ proposals in `IMPROVE.md`, what's built in `pipeline/README.md`, history in the 
 item when it's done (CLAUDE.md, "One home per fact").
 
 ## Next working session (raise first)
-- [ ] **Build the Alta big-day warning** (Aybars, card, Dec 22): `research/backtest.md`, "Do the ensembles warn of big days?", proposal. Computed daily as §17 tested it, one line in the brief at Alta 1 to 2 days out, logged everywhere, scored; ask him before it goes live.
+- [ ] **Alta big-day warning: ask Aybars before it goes live** (his card, Dec 22). Built (`pipeline/bigday_flag.py`, `SCAN.md` "Alta big day watch"); merging turns it on. Put to him with it: the past rate in its line leans on older winters, when NBM snow ran low (`research/backtest.md`, "Do the ensembles warn of big days?", item 7).
+- [ ] **Apr 30 2027, or at 20 warned rows: score the Alta big day watch** (`bigday_flag.py score` on a `runs-2026-27` checkout).
 - [ ] **Correct the big-day under-call** (Aybars, Dec 21: a priority, "let's not bury that one too far"; placed first
       here by Claude on that basis; `IMPROVE.md`, "[accuracy] The three biggest days so far were all called at about half
       of what fell"). Design written: `research/PLAN.md` §9 (condition on the forecast, not on what fell; a counts-only

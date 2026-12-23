@@ -15,7 +15,7 @@ A checklist of links. It adds no rule; the linked section is the step.
 7. [Blind second forecast](#blind-second-forecast-tier-12-at-commit-only), before our own call.
 8. [Think](#2-think): [NWS totals](#nws-totals), [rarity](#rarity), [lookalikes](#lookalikes).
 9. [Forecast rows](#write-step-4-forecast-log), [single-morning rows](#single-morning-number), [expert-log rows](#expert-log), [expert rows](#expert-rows); then [timing rows](#when-it-falls) (scaled from the logged total), the words [after the lifts close](#snow-after-the-lifts-close-in-the-brief) and the [trial entry](#after-reading).
-10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
+10. Lines made by code: `nws_rows.py` ([expert rows](#expert-rows)), [Jackson shadow](#jackson-headline-shadow), [Alta big day watch](#alta-big-day-watch), [band and odds](#band-and-odds-by-code), [picture](#picture-by-code).
 11. [Write step 3](#write-step-3-open-calls-and-the-decision-log): `live/` call, `TODO.md` verify line, **decision-log row**, "Did you ski" line, **[spot-check](#spot-check)**.
 12. [The brief](#write-step-1-the-brief), with its [writing rules](#rules-for-the-writing) and a [Days line](#days-line) per region; [radar line](#write-step-2-radar-line).
 13. [Thursday season note](#write-step-5-thursdays-the-weekly-season-note); [system problem](#write-step-6-system-problems).
@@ -306,6 +306,11 @@ From `flow` `manifest.json` (`flow_status` sites_missing; `nbm` status and fetch
 A scored test, not the call. After appending today's rows and before `issue_record.py`, run `python3 pipeline/jackson_shadow.py --write`.
 - It prints a line: paste it unchanged as the last line of the Jackson section; it moves no number, range or odds of ours and no row we log.
 - It prints nothing: the brief says nothing about it. Its message says no 06z run was stored: name that in Data gaps.
+
+#### Alta big day watch
+A warning beside the call, not the call. Read `flow` `latest/bigday.md`; the run date it names must be today.
+- It has a line starting "**Big day watch, Alta:**": paste it unchanged as the last line of the Utah section. It moves no number, range or odds of ours and no row we log.
+- "no line": the brief says nothing about it. If the page names a missing run, is dated another day or isn't there, name that in Data gaps.
 
 #### Band and odds by code
 After appending today's rows and before `issue_record.py`, run `python3 pipeline/band_score.py --issued <today>` and paste each site's likely band and odds (or "n/a") from its line unchanged; never work them out by hand.
