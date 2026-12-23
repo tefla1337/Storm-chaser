@@ -21,8 +21,14 @@ AMOUNTS. HRRR stores a run total, so an hour is the difference of two; NBM store
 difference spans two hours: it counts in a window that holds both and in neither window when it straddles a cut. A window
 missing any hour is never printed as a total: it says how many hours it holds. A missing run is "missing", never 0.
 NEXT: the page says when the next run that reaches as far should be up (NEXT_MIN after its start).
+BIG GAP (the page's first line; fixed Dec 23 2026 before counting how often it fires). For each Colorado day-trip resort (HOURLY), HRRR's and
+NBM's snow over one whole ski day, 4 pm to 4 pm, as printed (to 0.1"). The day is the next one still to be skied: today's until 9 am, then
+tomorrow's. A gap is big at GAP_IN or more: 3", half the 6" day-trip bar, so one model alone could turn half a bar into a full one or into
+nothing, and more than a skier would shrug off. Either model short of any hour of that day, or STALE: "can't compare", never "no gap". It says that
+the two disagree, not which is right, and it moves no number.
 FAILURES. A listing, a read or an hour NOAA listed but did not give is named at the top of the page. If the page itself cannot be
-built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. Files are replaced whole; one that
+built, hours.md says so and hours/page-failed stays behind, which check_freshness.py alarms on. The mark is made before anything is
+fetched and cleared by a whole page, so a run stopped part-way leaves it too. Files are replaced whole; one that
 cannot be parsed counts as not held and is read again.
 STALE: the day's run started more than STALE_H ago. The longest healthy wait is 18z to 00z: about 8.3 h with hourly checks
 (00z is posted through the next 4 pm about 80 min after it starts, read at the next hourly check). The page prints the time
@@ -51,6 +57,7 @@ HOURLY = ("CABTP", "CO070", "SCEC2", "STORM", "SMASS")   # the hour table: day-t
 MODELS = {"hrrr": "HRRR", "nbm": "NBM"}
 EARLY = {"hrrr": (3, 4), "nbm": (4,)}   # local start hours; why: pipeline/README.md, "Snow by the hour"
 STALE_H = 10
+GAP_IN = 3.0
 SEASON = (11, 12, 1, 2, 3, 4, 5)
 # minutes from a run's start until NOAA had posted its hours through the current ski day's close, and through the next one's:
 # the longest of 10 runs of each start hour used, Dec 13 to 22 2026
@@ -344,11 +351,40 @@ def run_line(model, seg, runs, day, now, k):
     return line + f". Newer run ({r:%H}z) due up by {when(up)}."
 
 
+def gap_line(store, now):
+    """The page's first line: where HRRR and NBM are far apart for the next ski day (header, "BIG GAP")."""
+    day = ski_days(now)[1 if 9 <= local(now).hour < 16 else 0]
+    w = windows(day)
+    a, b, st, names, stale = w[0][0], w[-1][1], {}, [], []
+    for m in MODELS:
+        seg, st[m] = day_steps(m, store[m], day)
+        run = f"{MODELS[m]} {f'{seg[-1][0]:%H}z' if seg else 'missing'}"
+        if seg and now > seg[-1][0] + STALE_H * H:
+            run += " STALE"
+            stale.append(f"{MODELS[m]}'s run started over {STALE_H} h ago")
+        names.append(run)
+    big, small, cannot = [], [], []
+    for s in HOURLY:
+        got = {m: window(st[m][s], a, b) for m in MODELS}
+        short = [f"{MODELS[m]} has {held} of {want} h" for m, (_, held, want) in got.items() if held != want]
+        h, n = (round(got[m][0], 1) for m in MODELS)
+        if short or stale:
+            cannot.append(SITES[s] + (f" ({', '.join(short)})" if short else ""))
+        elif round(abs(h - n), 1) >= GAP_IN:
+            big.append(f'{SITES[s]} (HRRR {h:.1f}", NBM {n:.1f}")')
+        else:
+            small.append(SITES[s])
+    said = [f'big gap ({GAP_IN:g}"+) at {", ".join(big)}'] if big else [f'no big gap ({GAP_IN:g}"+) at {", ".join(small)}'] if small else []
+    said += [f"can't compare {', '.join(cannot)}" + (f": {' and '.join(stale)}" if stale else "")] if cannot else []
+    return (f"**HRRR against NBM, {day:%a} {day.month}/{day.day} ski day (4 pm {local(a):%a} to 4 pm {local(b):%a}; {', '.join(names)}): "
+            f"{'; '.join(said)}.** Information only: it doesn't say which is right.")
+
+
 def page(root, now, rebuilt=False, failed=None):
     if local(now).month not in SEASON:
         return f"{BANNER}\n\nOff season: nothing is read from June to October. Written {when(now)} MT.\n"
     store = load(root)
-    out = [BANNER, ""]
+    out = [BANNER, "", gap_line(store, now), ""]
     if rebuilt:
         out += [f"**A rebuild of how the page could have stood at {when(now)} MT, from runs posted by then. Not a live page.**", ""]
     out += [f"Written {when(now)} MT. The models' own snowfall in inches, a forecast only. **If this was written over 2 hours ago, or it is "
@@ -404,11 +440,11 @@ def main(argv=None, now=None, src=None):
     if a.now:
         now = dt.datetime.strptime(a.now, "%Y-%m-%dT%H:%MZ")
     now = now or dt.datetime.now(UTC).replace(tzinfo=None, second=0, microsecond=0)
-    failed = fetch(a.root, now, src or sources()) if local(now).month in SEASON else {}
     latest, flag = a.root / "latest" / "hours.md", a.root / "hours" / "page-failed"
     for f in (latest, flag):
         f.parent.mkdir(parents=True, exist_ok=True)
-    flag.write_text("snow_hours.py did not finish hours.md\n")   # taken away once the page is written
+    flag.write_text("snow_hours.py did not finish hours.md\n")   # before the fetch; taken away once the page is written
+    failed = fetch(a.root, now, src or sources()) if local(now).month in SEASON else {}
     try:
         put(latest, page(a.root, now, bool(a.now), failed))
         flag.unlink()

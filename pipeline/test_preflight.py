@@ -4,13 +4,15 @@ Run: python3 pipeline/test_preflight.py   (no network, no pytest)
 
 The sample, pipeline/fixtures/day/, is live/ and TODO.md as committed on Dec 23 2026 (6669a28), whose radar holds the "Chrome check"
 bullet that turned every pull request red that day. Cut down: the last 40 expert rows, five briefs, three storm logs (front matter; of
-the scored one also its score) and two rule cards. The other tests read it too. Never "refresh" it from today's files: add a line that
-broke something as a case here instead."""
+the scored one also its score), two rule cards and the chase rules' line of inches. The other tests read it too. Never "refresh" it
+from today's files: add a line that broke something as a case here instead."""
 import contextlib
 import datetime as dt
 import io
+import json
 import os
 import pathlib
+import re
 import shutil
 import socket
 import subprocess
@@ -21,19 +23,29 @@ from unittest import mock
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import preflight as pf  # noqa: E402
+import save_update as su  # noqa: E402
 
 DAY = HERE / "fixtures" / "day"
 NOW = dt.datetime(2026, 12, 23, 18, tzinfo=dt.timezone.utc)
 BRIEF, F, D, T, R, X, O = ("live/briefs/2026-12-23.md", "live/forecasts.csv", "live/decisions.csv", "live/timing.csv", "live/reported.csv",
                            "live/experts.csv", "live/overview.md")
+KEPT = "live/updates/2026-12-23-1034.json"
 ODD = next(x for x in (DAY / BRIEF).read_text(encoding="utf-8").splitlines() if x.startswith("- **Chrome check:**"))
+
+
+def sample(t):
+    """A copy of the sample to change, with one kept update."""
+    main = pathlib.Path(t) / "main"
+    shutil.copytree(DAY, main)
+    (main / KEPT).parent.mkdir()
+    (main / KEPT).write_text(json.dumps({k: {} for k in su.PARTS} | {"at": "2026-12-23T17:34Z"}), encoding="utf-8")
+    return main
 
 
 def run(*edits, now=NOW):
     """problems() on the sample with the odd bullet out, after (file, old, new) edits; old None appends."""
     with tempfile.TemporaryDirectory() as t:
-        main = pathlib.Path(t) / "main"
-        shutil.copytree(DAY, main)
+        main = sample(t)
         for f, old, new in ((BRIEF, ODD + "\n", ""), *edits):
             s = (main / f).read_text(encoding="utf-8")
             assert old is None or old in s, (f, old)
@@ -57,11 +69,15 @@ def one(words, *edits, f=None, n=None):
     return out
 
 
-def test_a_good_day_passes_and_dec_23_is_named():
+def test_a_good_day_passes_and_an_odd_bullet_is_named():
     with mock.patch.object(socket.socket, "connect", side_effect=AssertionError("network")):
         assert run() == [], run()
-    out = pf.problems(DAY, NOW)
-    assert len(out) == 1 and BRIEF in out[0] and "Chrome check" in out[0] and "write it `- **" in out[0] and "Data gaps" in out[0], out
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        assert pf.problems(main, NOW) == [], "written before this check, and that brief is not edited"
+        new = (main / BRIEF).rename(main / BRIEF.replace("23.md", "24.md"))
+        out = pf.problems(main, NOW)
+    assert len(out) == 1 and new.name in out[0] and "Chrome check" in out[0] and "write it `- **" in out[0] and "Data gaps" in out[0], out
 
 
 def test_any_later_day_reads_the_same():
@@ -110,7 +126,6 @@ def with_states(text, *edits, now=NOW):
 
 
 def test_states():
-    """Same answers from app_data.states() and from the lines that stand in until it is there."""
     assert with_states(STATES) == [], with_states(STATES)
     assert with_states(STATES.replace("(2026-12-23)", "(2026-12-23, afternoon)")) == []
     bad = lambda old, new: [x for x in with_states(STATES.replace(old, new, 1)) if x.startswith("live/states.md")]  # noqa: E731
@@ -128,16 +143,18 @@ def test_states():
     assert not any("live/overview.md" in x for x in with_states(STATES.replace("## Utah (2026-12-23)", "## Utah (12/23)"))), "named once, in its own file"
 
 
-def test_what_the_app_will_name_once_updates_are_kept():
-    real = pf.ad.build
-    more = [{"what": "words", "why": "boom"}, {"what": "the kept update 2026-12-23-1034.json", "why": "can't be read"}, {"what": "NWS grid", "why": "old"}]
-
-    def build(*a, **k):
-        data = real(*a, **k)
-        return data | {"problems": data["problems"] + more}
-    with mock.patch.object(pf.ad, "build", build):
-        out = run()
-    assert len(out) == 2 and "live/states.md: the app can't read it (boom)" in out[0] and out[1].startswith("live/updates/2026-12-23-1034.json: can't be read"), out
+def test_kept_updates():
+    one("can't be read", (KEPT, "{", ""))
+    one("can't be read", (KEPT, '"calls"', '"cals"'))
+    old = KEPT.replace("12-23-1034", "12-01-1000")              # further back than the app looks
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        for n in range(8):
+            shutil.copy(main / KEPT, main / KEPT.replace("1034", f"110{n}"))
+        (main / old).write_text("<<<<<<< HEAD", encoding="utf-8")
+        assert [x.split(":")[0] for x in pf.problems(main, NOW)] == [old]
+        shutil.rmtree(main / "live" / "updates")
+        assert [x.split(":")[0] for x in pf.problems(main, NOW)] == ["live/updates"]
 
 
 def test_the_brief_is_checked_until_it_stops():
@@ -202,6 +219,29 @@ def test_experts_and_overview():
     one("nothing under", (BRIEF, "## The big picture", "## The pattern"))
 
 
+def test_a_log_that_lost_its_rows_is_named():
+    for f in (F, D, R, X, "live/reported_check.csv"):
+        text = (DAY / f).read_text(encoding="utf-8")
+        head = "".join(x for x in text.splitlines(True)[:next(i for i, x in enumerate(text.splitlines()) if not x.startswith("#")) + 1])
+        one("no rows left", (f, text, head))
+    text = (DAY / R).read_text(encoding="utf-8")
+    one("no row has snow_since_close", (R, text, re.sub(r"(?m)^(2026-\S.*),[\d.]+$", r"\1,", text)))
+
+
+def test_a_padded_value_is_named():
+    """The app and the old checks take values as written: region ' colorado ' files a post under "big", not Colorado."""
+    n, row = last(X)
+    region = row.split(",")[pf.COLUMNS["experts"].index("region")]
+    assert region in pf.REGIONS
+    one(f"region ' {region} ' has a space", (X, None, row.replace(f",{region},", f", {region} ,", 1) + "\n"), n=n + 1)
+    one("snow_ml ' 3' has a space", (F, None, "2026-12-23,CLN,2026-12-24,2026-12-24,0.1,0.1,0.2, 3,low,system,x,1,5,2026-12-24,2026-12-24,,,,m9,opus-5.5/scan\n"))
+    assert run((X, None, row.replace(row.split(",")[-1], row.split(",")[-1] + " ") + "\n")) == [], "a note may end in a space"
+
+
+def test_the_live_trip_inches():
+    one("live-trip test", ("playbook/chase-rules.md", "Target conditions for", "Conditions for"))
+
+
 def test_a_check_that_stops_is_never_a_pass():
     for name in ("sf.main", "rules_check.cli", "bv.draw", "ad.build"):
         mod, f = name.split(".")
@@ -214,10 +254,87 @@ def test_a_check_that_stops_is_never_a_pass():
 def test_command():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        assert pf.main(["--main", str(DAY), "--now", "2026-12-23T18:00Z"]) == 1
+        assert pf.main(["--main", str(DAY / "none"), "--now", "2026-12-23T18:00Z"]) == 1
     assert out.getvalue().startswith("FIX: ") and "never holds an update back" in out.getvalue()
     with mock.patch.object(pf, "problems", return_value=[]), contextlib.redirect_stdout(out):
         assert pf.main([]) == 0
+
+
+def test_long_lines_are_cut_in_the_middle():
+    out = io.StringIO()
+    with mock.patch.object(pf, "problems", return_value=["live/x.csv line 3: \n" + "z" * 5000 + " write it so", "short"]), contextlib.redirect_stdout(out):
+        pf.main([])
+    a, b, _ = out.getvalue().splitlines()
+    assert len(a) < 620 and a.startswith("FIX: live/x.csv line 3: z") and a.endswith("write it so") and b == "FIX: short", a
+
+
+def test_a_crash_is_one_line_and_never_holds_an_update_back():
+    """Whatever breaks before the checks start: a module that won't import, or this script's own constants."""
+    for f, old, new in (("nws_rows.py", None, "def ("), ("score_forecasts.py", "SNOW_FIELDS = ", "SNOW_FIELD = ")):
+        with tempfile.TemporaryDirectory() as t:
+            pipe = pathlib.Path(t) / "pipeline"
+            shutil.copytree(HERE, pipe, ignore=shutil.ignore_patterns("fixtures", "test_*", "__pycache__"))
+            s = (pipe / f).read_text(encoding="utf-8")
+            assert old is None or old in s, old
+            (pipe / f).write_text(s + "\n" + new if old is None else s.replace(old, new, 1), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(pipe / "preflight.py"), "--main", str(DAY)], capture_output=True, text=True)
+        assert p.returncode == 1 and p.stderr == "" and p.stdout.count("\n") == 1, (f, p)
+        assert p.stdout.startswith("FIX: preflight itself stopped") and "push all the same" in p.stdout, p.stdout
+
+
+def test_a_pull_request_answers_only_for_its_own_lines():
+    n, row = last(F)
+    bad = row.replace("2026-12-23", "12/23/26", 1) + "\n"
+
+    def compare(ours, theirs):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            mains = sample(a), sample(b)
+            for main, text in zip(mains, (ours, theirs)):
+                with (main / F).open("a", encoding="utf-8") as fh:
+                    fh.write(text)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = pf.main(["--main", str(mains[0]), "--base", str(mains[1]), "--now", "2026-12-23T18:00Z"])
+        return code, out.getvalue()
+    assert compare(bad, bad)[0] == 0, "main's own bad line"
+    assert compare(row + "\n" + bad, bad)[0] == 0, "the same line, moved down"
+    code, said = compare(bad + bad, bad)
+    assert code == 1 and said.count("FIX: ") == 1 and f"line {n + 2}:" in said, said
+    assert compare(bad, "")[0] == 1
+
+
+def test_the_pull_request_check():
+    """live.yml, run on a real little repo as GitHub hands it over: the merge commit, whose first parent is main."""
+    wf = (HERE.parent / ".github" / "workflows" / "live.yml").read_text(encoding="utf-8")
+    on = wf.split("\non:")[1].split("\npermissions:")[0]
+    assert re.findall(r"^  (\w+):", on, re.M) == ["pull_request"] and re.findall(r'- "(.*)"', on) == ["live/**"], on
+    assert "fetch-depth: 2" in wf
+    step = "\n".join(x[10:] for x in wf.split("run: |\n")[1].splitlines())
+    with tempfile.TemporaryDirectory() as t:
+        main = sample(t)
+        shutil.copytree(HERE, main / "pipeline", ignore=shutil.ignore_patterns("fixtures", "test_*", "__pycache__"))
+        git = lambda *a: subprocess.run(["git", "-C", str(main), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)  # noqa: E731
+        go = lambda i: subprocess.run(["bash", "-e", "-c", step], cwd=main, capture_output=True, text=True, env={**os.environ, "RUNNER_TEMP": f"{t}/{i}", "GITHUB_STEP_SUMMARY": f"{t}/said"})  # noqa: E731
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-qm", "main")
+        for i, (f, text, code) in enumerate(((X, ",".join(["x"] * 30) + "\n", 1), (O, "\nMore.\n", 0))):
+            (pathlib.Path(t) / str(i)).mkdir()
+            with (main / f).open("a", encoding="utf-8") as fh:
+                fh.write(text)
+            git("commit", "-qam", "change")
+            p = go(i)
+            assert p.returncode == code and ("FIX: live/experts.csv" in p.stdout) == bool(code), (p.stdout, p.stderr)
+
+
+def test_both_updates_run_it_last():
+    scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
+    morning = scan.split("### Write step 7")[1].split("\n### ")[0]
+    afternoon = scan.split("**Either look**")[1].split("\n### ")[0]
+    for name, part, push in (("morning", morning, "Commit and push"), ("afternoon", afternoon, "Push.")):
+        at = [part.find(x) for x in ("brief_check.py", "`python3 pipeline/preflight.py`", push)]
+        assert -1 not in at and at == sorted(at), (name, at)
+    assert "push all the same" in morning and "the script stopping" in morning
 
 
 def test_no_daily_file_can_turn_a_pull_request_red():

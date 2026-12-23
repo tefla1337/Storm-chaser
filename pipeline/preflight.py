@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Can everything that reads today's live files still read them? Run by the scan right before it pushes (pipeline/SCAN.md, Write step 7).
 
-Usage: python3 pipeline/preflight.py [--main DIR] [--now 2026-12-23T18:00Z]
+Usage: python3 pipeline/preflight.py [--main DIR] [--base DIR] [--now 2026-12-23T18:00Z]
+--base: main without this change; only what DIR doesn't have already is named (.github/workflows/live.yml, on a pull request that edits live/).
 Repo files only: no network, writes nothing, a few seconds. One line per problem: the file, the line, what is wrong and how to write
-it. Exits 1 if there is any, else 0. A problem means: fix that line. It is never a reason to hold an update back.
+it; a crash of this script itself is one such line too. Exits 1 if there is any, else 0. A problem means: fix that line. It is never a
+reason to hold an update back.
 
 brief_check.py asks whether a step was skipped; this asks whether what was written can be read. It holds every check on live content
 that used to sit in the tests (rule: pipeline/README.md, "Tests and live content"), so an odd line shows up here, for the run that
@@ -12,12 +14,14 @@ wrote it, and not as a red X on somebody's code:
 - live/states.md, where there is one: its three states, then Notes; headings and parts as app_data.py's own reader takes them; "Ahead" bullets
   as in the brief;
 - live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
-  each reader's own refusals;
+  each reader's own refusals; no value with a space around it, no log that lost its rows;
+- live/updates/: every kept update opens;
 - the picture draws and the app's data builds from our files (a missing model source is not our line, so it is not named);
-- the scorer and the monthly rules check run through.
+- the scorer and the monthly rules check run through; the inches SCAN.md's live-trip test points at are in playbook/chase-rules.md.
 .github/workflows/freshness.yml runs it once a day on main, so a run that skipped it is seen.
 """
 import argparse
+import collections
 import contextlib
 import csv
 import datetime as dt
@@ -32,12 +36,24 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+
+
+def cut(x):
+    """A problem as one line; a long one keeps its start (the file and line) and its end (how to write it)."""
+    x = " ".join(x.split())
+    return x if len(x) <= 600 else f"{x[:380]} ... {x[-200:]}"
+
+
+if __name__ == "__main__":          # set before our own modules load, so one that can't be imported is a line too, not a traceback
+    sys.excepthook = lambda kind, e, tb: print("FIX:", cut(f"preflight itself stopped ({kind.__name__}: {e}), so no live file was checked."),
+                                               "Name it in Data gaps and push all the same.")
 import app_data as ad  # noqa: E402
 import band_score as bs  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import log_answer  # noqa: E402
 import nws_rows  # noqa: E402
 import rules_check  # noqa: E402
+import save_update as su  # noqa: E402
 import score_forecasts as sf  # noqa: E402
 
 COLUMNS = {
@@ -49,12 +65,14 @@ COLUMNS = {
     "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
                 "snow_lo,snow_hi,snow_ml,water_lo,water_hi,snow_level_ft,timing,confidence,note").split(",")}
 RADAR = "write it `- **Tue 12/29 · Colorado (Tier 3): GO.** what's needed`: date, ` · `, place and call, all inside one bold"
+FREE = ("summary", "quote", "note", "confidence")          # columns of plain words
 STAKES = {x["slug"]: x.get("since_close", "") for xs in ad.REPORTS.values() for x in xs}
 
 
 def table(main, name):
-    """(rows as [(line number, {column: stripped text})], problems) of live/<name>.csv: its columns, and every row's field count.
-    Columns added later left older rows short, so a row may be short only above the first full one."""
+    """(rows as [(line number, {column: stripped text})], problems) of live/<name>.csv: its columns, every row's field count, and values with
+    a space around them, which the app reads as another word. Columns added later left older rows short, so a row may be short only above
+    the first full one."""
     path, want = main / "live" / f"{name}.csv", COLUMNS[name]
     at = f"live/{name}.csv"
     lines = [(n, x) for n, x in enumerate(path.read_text(encoding="utf-8").splitlines(keepends=True), 1) if x.strip() and not x.startswith("#")]
@@ -68,7 +86,10 @@ def table(main, name):
             bad.append(f"{at} line {n}: {len(r)} fields, want {len(want)}: a comma inside a field, or an empty one left out (write rows with Python's csv module)")
             continue
         full = full or len(r) == len(want)
+        bad += [f"{at} line {n}: {k} {v!r} has a space before or after it; take it out" for k, v in zip(want, r) if v != v.strip() and k not in FREE]
         rows.append((n, dict.fromkeys(want, "") | {k: v.strip() for k, v in zip(want, r)}))
+    if not rows and not bad and name != "timing":          # no timing row had been logged by Dec 23 2026
+        bad.append(f"{at}: no rows left under the header; it only ever grows, so restore it (git log -- {at})")
     return rows, bad
 
 
@@ -105,6 +126,8 @@ def radar(main):
         return ["live/briefs: no brief to read"]
     at = f"live/briefs/{path.name}, \"On the radar\""
     text = ad.sections(path.read_text(encoding="utf-8")).get("On the radar", "")
+    if path.stem == "2026-12-23":          # one bullet from before this check; that brief is not edited
+        text = re.sub(r"^- \*\*Chrome check:\*\*.*\n?", "", text, flags=re.M)
     return bullets(at, text) if text else [f"{at}: the section is missing or empty; {RADAR}"]
 
 
@@ -113,12 +136,7 @@ STATE = "write `## Colorado (YYYY-MM-DD)` at 10 am, `## Colorado (YYYY-MM-DD, af
 
 
 def read_states(main, now):
-    """({state: its "Ahead" bullets}, [what can't be placed]) by app_data.states(), the app's own reader. Until PR 175 brings it, by the lines under
-    the `if`: delete them then."""
-    if not hasattr(ad, "states"):
-        text = ad.sections((main / "live" / "states.md").read_text(encoding="utf-8"))
-        odd = [h for h in text if h and not re.fullmatch(rf"({'|'.join(STATES)}) \(\d{{4}}-\d\d-\d\d(, afternoon|, evening)?\)", h)]
-        return {h.split(" (")[0]: re.split(r"^### ", (re.split(r"^### Ahead[ \t]*\n", t, flags=re.M) + [""])[1], flags=re.M)[0] for h, t in text.items()}, odd
+    """({state: its "Ahead" bullets}, [what can't be placed]) by app_data.states(), the app's own reader."""
     today = now.astimezone(ad.MT).date()
     got = ad.states(main, today, ad.written_day(main, today))
     return {r["name"]: got.get(k, {}).get("ahead", "") for k, r in ad.REGIONS.items()}, got.get("odd", [])
@@ -251,6 +269,8 @@ def reported(main):
         before[k] = r
         if why:
             out.append(f"live/reported.csv line {n}: {'; '.join(why)}")
+    if rows and not any(r["snow_since_close"] for _, r in rows):
+        out.append("live/reported.csv: no row has snow_since_close any more; restore the values that were logged")
     checks, bad = table(main, "reported_check")
     return out + bad + [f"live/reported_check.csv line {n}: result {r['result']!r} is not one of {', '.join(sf.DLOG_CHECK)}"
                         for n, r in checks if r["result"].lower() not in sf.DLOG_CHECK]
@@ -306,6 +326,14 @@ def experts(main):
     return out
 
 
+def kept(main):
+    """Every kept update, not only the few the app offers."""
+    bad = []
+    some = su.load(main, 9999, bad)
+    return ([f"live/updates/{x}: can't be read; restore it, or if it is new delete it and run save_update.py again" for x in bad]
+            or ([] if some else ["live/updates: no kept update left; restore them"]))
+
+
 # ------------------------------------------------------------------ what is built from them
 class NoBranches:
     """The app's model branches, absent: they are not ours to fix here, and reading them needs a fetch."""
@@ -334,7 +362,7 @@ def picture(main):
 
 OWN = {"brief": "the newest live/briefs/ file", "overview": "live/overview.md", "calls": "live/forecasts.csv or live/timing.csv", "decisions": "live/decisions.csv",
        "experts": "live/experts.csv", "fell": "live/reported.csv", "asks": "live/decisions.csv or live/reported.csv",
-       "words": "live/overview.md or live/states.md", "graded": "live/forecasts.csv or live/reported.csv", "updates": "live/updates/"}      # these three: PR 175
+       "words": "live/overview.md or live/states.md", "graded": "live/forecasts.csv or live/reported.csv", "updates": "live/updates/"}
 
 
 def app(main, now):
@@ -343,7 +371,6 @@ def app(main, now):
     json.dumps(data)
     in_states = {f"the section \u201c{h[:60]}\u201d of the write-up" for h in (read_states(main, now)[1] if headings(main) else ())}     # states() names these
     out = [f"{OWN[p['what']]}: the app can't read it ({p['why']})" for p in data["problems"] if p["what"] in OWN]
-    out += [f"live/updates/{p['what'].split()[-1]}: {p['why']}; save it again (save_update.py)" for p in data["problems"] if p["what"].startswith("the kept update ")]
     out += [f"live/overview.md: {p['what']} has a heading the app doesn't know; write `## Overall (YYYY-MM-DD)` (names: {', '.join(ad.WORDS)})"
             for p in data["problems"] if p["why"] == "heading not understood" and p["what"] not in in_states]
     b = None if brief_done(main) else data["brief"]
@@ -352,6 +379,14 @@ def app(main, now):
     if b and not b["picture"]:
         out.append(f"live/briefs/{b['day']}.md: nothing under `## The big picture`")
     return out
+
+
+def live_trip(main):
+    """The line of inches that SCAN.md's live-trip test sends the run to."""
+    name = re.search(r'`chase-rules\.md`, "([^"]+)"', (HERE / "SCAN.md").read_text(encoding="utf-8"))[1]
+    if re.search(rf'\*\*{re.escape(name)}:\*\* \d+–\d+"', (main / "playbook" / "chase-rules.md").read_text(encoding="utf-8")):
+        return []
+    return [f"playbook/chase-rules.md: no line `**{name}:** 20–40\"`, which SCAN.md's live-trip test reads; put it back, or change both"]
 
 
 def scorer(main):
@@ -376,8 +411,8 @@ def problems(main, now=None):
     """Every problem, in the order of the files. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main), now or dt.datetime.now(dt.timezone.utc), []
     for name, f in (("the radar bullets", radar), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
-                    ("live/reported.csv", reported), ("live/experts.csv", experts), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
-                    ("the scorer", scorer), ("the monthly rules check", rules)):
+                    ("live/reported.csv", reported), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
+                    ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:
             out += f(main)
         except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -388,11 +423,23 @@ def problems(main, now=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--main", default=str(HERE.parent))
+    ap.add_argument("--base", help="main without this change: name only what it doesn't have already")
     ap.add_argument("--now", help="UTC, for a rerun of a past hour")
     a = ap.parse_args(argv)
-    out = problems(a.main, ad.when(a.now))
+    now = ad.when(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
+    out = problems(a.main, now)
+    if a.base:
+        same = lambda x: re.sub(r" line \d+", "", x)  # noqa: E731
+        old, new = collections.Counter(same(x) for x in problems(a.base, now)), []
+        for x in out:                       # a line that only moved down is still the old one
+            old[same(x)] -= 1
+            new += [x] if old[same(x)] < 0 else []
+        for x in new:
+            print("FIX:", cut(x))
+        print(f"{len(new)} new with this change, {len(out) - len(new)} on main already")
+        return 1 if new else 0
     for x in out:
-        print("FIX:", x)
+        print("FIX:", cut(x))
     print(f"{len(out)} to fix. Fix each line above and run this again. One you can't fix: name it in Data gaps and push all the same; this never holds an update back."
           if out else "preflight: every live file reads, and the picture and the app build from them")
     return 1 if out else 0

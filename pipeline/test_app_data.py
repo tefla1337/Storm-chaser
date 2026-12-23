@@ -235,7 +235,7 @@ def test_the_old_words_note():
     pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
     code = (pick("  const mtDay =", "  const plus") + pick("  const plus =", "  const inch") + pick("  function oldWords()", "  function askCount") + """
       const day = (s) => new Date(s + "T12:00:00"), wd = (s) => s, md = () => "", dayName = (s) => s, Real = Date;
-      let D, SET = null;
+      let D, SET = null, OLD = null;
       const at = (now, brief, evening, made = now, saved = null) => {
         SET = saved;
         D = { brief: { day: brief }, evening, made };
