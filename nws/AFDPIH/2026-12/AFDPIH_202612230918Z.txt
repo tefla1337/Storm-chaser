@@ -1,0 +1,85 @@
+FXUS65 KPIH 230918
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+218 AM MST Wed Dec 23 2026
+
+.KEY MESSAGES...
+
+- Frigid start to the day for many, chilly and dry for the rest
+  of today. 
+
+- Next system begins to move into the area Thursday night into Friday
+  morning with light to moderate snow expected for many.
+
+- Snow chances continue on and off through the weekend. 
+
+&&
+
+.DISCUSSION...
+Issued at 215 AM MST Wed Dec 23 2026
+
+Northerly flow is bringing in quite a bit of COLD air early this 
+morning with many in the Stanley basin and Island Park area seeing 
+temperatures start in the 10 to 20 degree below zero range. We're a 
+bit warmer (relatively speaking) in the Snake River Plain, still 10 
+to 20 degrees, but above zero. Given these cold temperatures, re-
+freeze will likely make for some slick spots during the Wednesday 
+morning commute. Highs this afternoon will warm to around 15 degrees 
+in the Central Mountains and Eastern Highlands with the Snake River 
+Plain and Magic Valley warming into the mid to upper 20s. 
+
+A ridge of high pressure is moving over Idaho today, too, giving us 
+dry conditions. We will stay dry for at least the first half of 
+Thursday, too, before a shortwave begins to move into the West and 
+arrives in the Central Mountains Thursday night before spreading 
+eastward during Friday. Snow amounts haven't changed drastically 
+from yesterday, with the NBM generally still showing 2 to 4 inches 
+in the Central Mountains with 4 to 6 inches around Galena Summit, 
+and 3 to 5 inches in the Eastern Highlands with 4 to 6 inches of 
+snow at Pine Creek Pass and Emigration Summit. There is a 30 to 40 
+percent chance of greater than 6 inches of snow on Galena Summit and 
+a 20 percent chance of the same at Pine Creek Pass and Emigration 
+Summit. These amounts are borderline Winter Weather Advisory levels, 
+but if you have late Christmas Eve and Christmas Day plans to be out 
+and about, be prepared for winter driving conditions. Snow amounts 
+have decreased slightly in the Snake River Plain with the NBM now 
+forecasting closer to a half inch to an inch with about a 50 to 70 
+percent chance of at least an inch of snow for Pocatello, Blackfoot, 
+and Idaho Falls. Some of our short-range models should begin to 
+capture this event a bit better later today, so we will see what 
+they show for snow amounts, too. Look for an increase in winds on 
+Thursday with gusts around 25 to 35 mph. 
+
+For the weekend, we get a short break in the precipitation on 
+Saturday before another trough makes its way through Idaho on Sunday 
+bringing another round of snow showers.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z THURSDAY/...
+Issued at 911 PM MST Tue Dec 22 2026
+
+VFR stratus continues to linger across parts of the Snake Plain
+with the SPC REFS showing it persisting into the morning hours 
+on Wednesday before dissipating. Winds have weakened across most
+of the sites for the overnight period. Expect sunny or mostly 
+sunny skies for Wednesday with a few gusts to 20kts possible 
+around BYI in the afternoon. The GFS is picking up on stratus 
+tomorrow night around 4000ft AGL across the upper Snake Plain 
+which has made its way into the NBM. This looks like an outlier 
+compared to the REFS and ECMWF so will simply introduce high 
+clouds working into the region for Wednesday night.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...AMM
+AVIATION...13
