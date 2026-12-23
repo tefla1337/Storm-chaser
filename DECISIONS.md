@@ -19,6 +19,7 @@ Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memor
 - The big-day test is merged (PR 155) and its warning gets built: ~~shown at Alta only, 1 to 2 days out, logged silently elsewhere~~, moving no number; asked again before it goes live (card, "Merge and build the warning"). → `research/backtest.md` "Do the ensembles warn of big days?"
 
 ## 2026-12-22
+- Download RRFS and HRRR at Copper, A-Basin and Winter Park for runs of Oct 1 to Dec 10, with no grades until the rules for reading them are set (decision card "Run one big download overnight...?", option "Run it tonight"). → `runs-2026-27` `rrfs/`
 - Merge the web app (PR 134; decision card, option "Merge it"): it rebuilds hourly, and goes on a public page, hidden from search engines, once GitHub Pages is switched on.
 - The web app gets a total snow map by the Kuchera ratio "too", and the University of Utah's snow ratio if it can be had (it can, published 2025), with "the same number of runs as the other map". Built from the European high-resolution run, one run and not our call; the Utah ratio shows first because it missed by less at western mountains, that order being Claude's choice.
 - The web app is to replace the daily brief as "my primary touch point", written up in full once a day in the evening, with a short 5 am check on days a GO or WATCH covers (decision card, option "Evening, plus 5 am on ski days"). The morning brief stays as it is until a trial week is done and he switches, about Jan 3. → `TODO.md` "Evening edition"
