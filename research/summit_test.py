@@ -48,6 +48,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 import app_light as al  # noqa: E402
+import app_maps as am  # noqa: E402
 import summit_wind as sw  # noqa: E402
 from app_wind import wind  # noqa: E402
 
@@ -171,10 +172,119 @@ def test_two(obs, fc, ratio):
         print(f"   {new} {a:.1f} against {old} {b:.1f} ({a / b - 1:+.0%}); more than 10% worse at {worse}; better in {share:.0%} of redraws -> {'PASSES' if ok else 'fails'}")
 
 
+RRFS = "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.{d:%Y%m%d}/{d:%H}/rrfs.t{d:%H}z.2dfld.3km.f{f:03d}.conus.grib2"        # HRRR's own grid
+NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{d:%Y%m%d}/{d:%H}/core/blend.t{d:%H}z.core.f{f:03d}.co.grib2"
+EURO = "https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/{d:%H}z/ifs/0p25/oper/{d:%Y%m%d%H}0000-{f}h-oper-fc"
+CANADA = ("https://dd.weather.gc.ca/{d:%Y%m%d}/WXO-DD/model_hrdps/continental/2.5km/{d:%H}/{f:03d}/"
+          "{d:%Y%m%d}T{d:%H}Z_MSC_HRDPS_{v}_AGL-80m_RLatLon0.0225_PT{f:03d}H.grib2")
+FIRST_HRDPS = dt.datetime(2026, 11, 25, tzinfo=UTC)
+MPH = 2.23694
+
+
+def spot(blob, points):
+    v, lat, lon, _ = am.grib(blob)
+    return {s: float(v.flat[am.nearest(lat, lon, p)]) for s, p in points.items()}
+
+
+def rrfs(run, f):
+    x = al.read(run, f, POINTS, {c: (f"{c.upper()}GRD", "80 m above ground") for c in "uv"}, RRFS)
+    return x and {s: wind(x["u"][s], x["v"][s], p["lon"]) for s, p in POINTS.items()}
+
+
+def nbm(run, f):
+    x = al.read(run, f, POINTS, {"mph": ("WIND", "10 m above ground"), "way": ("WDIR", "10 m above ground")}, NBM)
+    return x and {s: (x["mph"][s] * MPH, x["way"][s] % 360) for s in POINTS}
+
+
+def euro(run, f):
+    url = EURO.format(d=run, f=f)
+    index = am.get(url + ".index")
+    if index is None:
+        return None
+    at = {r["param"]: (r["_offset"], r["_offset"] + r["_length"] - 1) for r in map(json.loads, index.decode().splitlines()) if r["param"] in ("100u", "100v")}
+    u, v = (spot(am.get(url + ".grib2", at[c]), POINTS) for c in ("100u", "100v"))
+    return {s: (math.hypot(u[s], v[s]) * MPH, math.degrees(math.atan2(-u[s], -v[s])) % 360) for s in POINTS}
+
+
+def hrdps(run, f):
+    got = [am.get(CANADA.format(d=run, f=f, v=v)) for v in ("WIND", "WDIR")] if run >= FIRST_HRDPS else [None]
+    if None in got:
+        return None
+    mph, way = (spot(b, {"JHS": POINTS["JHS"]})["JHS"] for b in got)
+    return {"JHS": (mph * MPH, way % 360)}
+
+
+def others(cache):
+    """{model: {(hour, station): (mph, direction)}}. A run a server no longer has is left out; the count is printed."""
+    def one(job):
+        model, run, f = job
+        path = cache / f"{model.__name__}-{run:%m%d}-{f}.json"
+        if not path.exists():
+            path.write_text(json.dumps(model(run, f)))
+        return model.__name__, run + f * H, json.loads(path.read_text())
+    out, gone = {m.__name__: {} for m in (rrfs, nbm, euro, hrdps)}, {}
+    with cf.ThreadPoolExecutor(8) as pool:
+        for m, t, x in pool.map(one, [(m, r, f) for m in (rrfs, nbm, euro, hrdps) for r in RUNS for f in LEADS]):
+            if x:
+                out[m] |= {(t, s): tuple(v) for s, v in x.items()}
+            else:
+                gone[m] = gone.get(m, 0) + 1
+    print("forecast hours not on the server:", gone)
+    return out
+
+
+def test_three(obs, fc, more):
+    print("TEST 3, other models beside HRRR")
+    models, rows, ways = {"hrrr": fc} | {m: more[m] for m in ("rrfs", "nbm", "euro")}, [], []
+    for s in ONE:
+        have = [t for t in sorted(obs[s]) if all((t, s) in x for x in models.values())]
+        old, new = [t for t in have if t < CUT], [t for t in have if t >= CUT]
+        if s == "CAABT" or len(old) < 60 or len(new) < 60:
+            continue
+        k = {m: sum(obs[s][t][0] for t in old) / sum(x[t, s][0] for t in old) for m, x in models.items()}
+        for t in new:
+            est = {m: k[m] * x[t, s][0] for m, x in models.items()}
+            est |= {f"hrrr+{m}": (est["hrrr"] + est[m]) / 2 for m in ("rrfs", "nbm", "euro")}
+            rows.append((t, s, {m: abs(e - obs[s][t][0]) for m, e in est.items()}))
+            if obs[s][t][0] >= 10 and obs[s][t][1] is not None:
+                ways.append((s, {m: near(x[t, s][1], obs[s][t][1]) for m, x in models.items()}))
+        print(f"   {s:6} {len(new):3} hours; factors " + ", ".join(f"{m} {v:.2f}" for m, v in k.items()))
+    stations = list(dict.fromkeys(r[1] for r in rows))
+
+    def score(data, n):
+        return {s: st.mean(m) for s in stations if (m := [r[2][n] for r in data if r[1] == s])}
+    base = score(rows, "hrrr")
+    for n in rows[0][2]:
+        x = score(rows, n)
+        a, b = st.mean(x.values()), st.mean(base.values())
+        worse = [s for s in stations if x[s] > 1.1 * base[s]]
+        share = redraws(rows, lambda d: st.mean(score(d, n).values()) < st.mean(score(d, "hrrr").values()))
+        bar = 0.95 if "+" in n else 0.9
+        word = "" if n == "hrrr" else (" -> " + ("PASSES" if a <= bar * b and len(worse) <= 1 and share >= 0.9 else "fails"))
+        print(f"   {n:10} {a:.2f} ({a / b - 1:+.0%}) " + " ".join(f"{s} {v:.1f}" for s, v in x.items()) + f"; more than 10% worse at {worse}; better in {share:.0%}{word}")
+    for s in stations:
+        w = [x for z, x in ways if z == s]
+        print(f"   direction {s:6} of {len(w)}: " + ", ".join(f"{m} {sum(x[m] for x in w)}" for m in models))
+    print("   Canada's model at JHS, three one-week blocks (decides nothing)")
+    have = [t for t in sorted(obs["JHS"]) if (t, "JHS") in more["hrdps"] and (t, "JHS") in fc]
+    week, both = (lambda t: ((t - 12 * H) - FIRST_HRDPS).days // 7), {"hrrr": fc, "hrdps": more["hrdps"]}
+    miss = {"hrrr": [], "hrdps": [], "mean": []}
+    for t in have:
+        rest = [u for u in have if week(u) != week(t)]
+        est = {m: x[t, "JHS"][0] * sum(obs["JHS"][u][0] for u in rest) / sum(x[u, "JHS"][0] for u in rest) for m, x in both.items()}
+        for m, e in (est | {"mean": st.mean(est.values())}).items():
+            miss[m].append(abs(e - obs["JHS"][t][0]))
+    way = [t for t in have if obs["JHS"][t][0] >= 10 and obs["JHS"][t][1] is not None]
+    print(f"   {len(have)} hours; miss " + ", ".join(f"{m} {st.mean(v):.1f}" for m, v in miss.items())
+          + f"; within 45 of {len(way)}: " + ", ".join(f"{m} {sum(near(x[t, 'JHS'][1], obs['JHS'][t][1]) for t in way)}" for m, x in both.items()))
+
+
 def main(folder, cache):
     obs, fc = measured(folder), forecasts(cache)
+    more = others(cache)
     test_one(obs, fc)
     test_two(obs, fc, ratios())
+    test_three(obs, fc, more)
 
 
 if __name__ == "__main__":
