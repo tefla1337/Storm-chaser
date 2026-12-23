@@ -96,4 +96,8 @@ if __name__ == "__main__":
 #   Snowbird 14, 36 of 55; false calls 16, 20 and 14, 12.
 # Highlands (descriptions; the reviewer had already seen a cell like it): miss 8.7, 4.9; direction 38, 48 of 62. The first look, at Snowmass's cell: 7.3; 50 of 62, and 113 against 71 of 120 in November.
 # Not all of it is height: Snowmass's own cell is lower than Highlands' and still did better, and in Utah the high cell is only 42 ft higher but stands elsewhere. Where a cell stands matters too.
+# From the review, after the result: without Snowbird the gain is 2.7%, under the bar. A radius of 4 or 5 miles passes too; 3 fails direction, 7 fails speed and 8 fails both. So 6 miles is a
+#   choice that works here, not a law. The cell used for Highlands and Snowmass is one the first review had seen at Highlands.
+# When the measured wind had turned 45 degrees or more within six hours (every third hour looked at, all months, six stations), direction was right in 199 of 263 hours at the own cell and 193 at
+#   the high one, against 964 and 974 of 1,051 in steady wind: a front costs accuracy but most hours still hold.
 # Limits: one fall and one half-December; Alta and Snowbird share one high cell, so they are not two separate checks. Picking the better cell mountain by mountain would be choosing after the result.
